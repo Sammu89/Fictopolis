@@ -590,28 +590,11 @@ class Fanfic_Shortcodes_User {
 		// Handle form submission
 		if ( isset( $_POST['fanfic_save_notification_settings'] ) &&
 		     check_admin_referer( 'fanfic_notification_settings_' . $user_id, 'fanfic_notification_settings_nonce' ) ) {
-			self::save_notification_settings( $user_id );
+			Fanfic_Notification_Preferences::save_from_request( $user_id );
 		}
 
 		// Get current settings
-		$settings = get_user_meta( $user_id, 'fanfic_notification_settings', true );
-
-		if ( ! is_array( $settings ) ) {
-			$settings = array();
-		}
-
-		// Default settings
-		$defaults = array(
-			'email_followed_stories' => true,
-			'email_followed_chapters'=> true,
-			'email_followed_authors' => true,
-			'email_new_comment'      => true,
-			'inapp_new_chapter'      => true,
-			'inapp_new_comment'      => true,
-			'inapp_author_update'    => true,
-		);
-
-		$settings = wp_parse_args( $settings, $defaults );
+		$settings = Fanfic_Notification_Preferences::get_settings( $user_id );
 
 		// Build output
 		$output = '<div class="fanfic-notification-settings">';
@@ -648,7 +631,7 @@ class Fanfic_Shortcodes_User {
 
 		$output .= self::checkbox_field(
 			'email_new_comment',
-			__( 'New comments on my stories', 'fanfiction-manager' ),
+			__( 'New comments on my stories and replies to my comments', 'fanfiction-manager' ),
 			$settings['email_new_comment']
 		);
 
@@ -665,7 +648,7 @@ class Fanfic_Shortcodes_User {
 
 		$output .= self::checkbox_field(
 			'inapp_new_comment',
-			__( 'New comments on my stories', 'fanfiction-manager' ),
+			__( 'New comments on my stories and replies to my comments', 'fanfiction-manager' ),
 			$settings['inapp_new_comment']
 		);
 
@@ -685,27 +668,6 @@ class Fanfic_Shortcodes_User {
 		$output .= '</div>';
 
 		return $output;
-	}
-
-	/**
-	 * Save notification settings
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID.
-	 * @return void
-	 */
-	private static function save_notification_settings( $user_id ) {
-		$settings = array(
-			'email_followed_stories'  => isset( $_POST['email_followed_stories'] ),
-			'email_followed_chapters' => isset( $_POST['email_followed_chapters'] ),
-			'email_followed_authors'  => isset( $_POST['email_followed_authors'] ),
-			'email_new_comment'       => isset( $_POST['email_new_comment'] ),
-			'inapp_new_chapter'   => isset( $_POST['inapp_new_chapter'] ),
-			'inapp_new_comment'   => isset( $_POST['inapp_new_comment'] ),
-			'inapp_author_update' => isset( $_POST['inapp_author_update'] ),
-		);
-
-		update_user_meta( $user_id, 'fanfic_notification_settings', $settings );
 	}
 
 	/**
@@ -1143,7 +1105,7 @@ class Fanfic_Shortcodes_User {
 		}
 
 		// View All link
-		$notifications_url = home_url( '/dashboard/notifications/' );
+		$notifications_url = fanfic_get_dashboard_url();
 		$output .= '<div class="fanfic-notification-footer">';
 		$output .= '<a href="' . esc_url( $notifications_url ) . '" class="fanfic-view-all-notifications">' . esc_html__( 'View All Notifications', 'fanfiction-manager' ) . '</a>';
 		$output .= '</div>';

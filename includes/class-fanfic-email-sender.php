@@ -56,9 +56,6 @@ class Fanfic_Email_Sender {
 		add_action( 'fanfic_process_email_queue', array( __CLASS__, 'process_email_queue' ) );
 		add_action( 'fanfic_retry_failed_emails', array( __CLASS__, 'retry_failed_emails' ) );
 
-		// Hook into notification creation to queue emails
-		add_action( 'fanfic_notification_created', array( __CLASS__, 'on_notification_created' ), 10, 3 );
-
 		// Register custom cron schedules
 		add_filter( 'cron_schedules', array( __CLASS__, 'add_cron_schedules' ) );
 
@@ -117,11 +114,6 @@ class Fanfic_Email_Sender {
 		$user = get_user_by( 'ID', $user_id );
 		if ( ! $user ) {
 			return false;
-		}
-
-		// Check if user has email notifications enabled for this type
-		if ( ! Fanfic_Notification_Preferences::should_send_email( $user_id, $notification_type ) ) {
-			return false; // User has disabled email notifications for this type
 		}
 
 		// Get current queue
@@ -378,84 +370,5 @@ class Fanfic_Email_Sender {
 	public static function get_queue_size() {
 		$queue = get_option( self::QUEUE_OPTION, array() );
 		return count( $queue );
-	}
-
-	/**
-	 * Send test email
-	 *
-	 * Admin utility to send test email.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID to send test email to.
-	 * @return bool True on success, false on failure.
-	 */
-	public static function send_test_email( $user_id ) {
-		$user = get_user_by( 'ID', $user_id );
-		if ( ! $user ) {
-			return false;
-		}
-
-		// Prepare test variables
-		$variables = array(
-			'user_name'     => $user->display_name,
-			'author_name'   => 'Test Author',
-			'story_title'   => 'Test Story Title',
-			'story_url'     => home_url( '/test-story' ),
-			'chapter_title' => 'Test Chapter Title',
-			'chapter_url'   => home_url( '/test-chapter' ),
-			'comment_text'  => 'This is a test comment to demonstrate the email template.',
-		);
-
-		// Render template (use new_comment as test)
-		$rendered = Fanfic_Email_Templates::render_template( Fanfic_Email_Templates::TYPE_NEW_COMMENT, $variables );
-
-		// Send email
-		$result = self::send_email( $user->user_email, '[TEST] ' . $rendered['subject'], $rendered['body'] );
-
-		// Log result
-		if ( $result ) {
-			self::log_email( $user_id, 'test_email', 'success' );
-		} else {
-			self::log_email( $user_id, 'test_email', 'failed', __( 'Test email failed', 'fanfiction-manager' ) );
-		}
-
-		return $result;
-	}
-
-	/**
-	 * Hook callback when notification is created
-	 *
-	 * Queues email if user has email notifications enabled.
-	 *
-	 * @since 1.0.0
-	 * @param int    $notification_id Notification ID.
-	 * @param int    $user_id         User ID.
-	 * @param string $type            Notification type.
-	 * @return void
-	 */
-	public static function on_notification_created( $notification_id, $user_id, $type ) {
-		// Get notification data
-		global $wpdb;
-		$table_name = $wpdb->prefix . 'fanfic_notifications';
-		$notification = $wpdb->get_row( $wpdb->prepare(
-			"SELECT * FROM {$table_name} WHERE id = %d",
-			$notification_id
-		) );
-
-		if ( ! $notification ) {
-			return;
-		}
-
-		// Prepare variables based on notification type
-		$variables = array();
-
-		// Parse link to extract IDs and build variables
-		// This is a simplified version - you may need to enhance this based on your URL structure
-		if ( $notification->link ) {
-			$variables['link_url'] = $notification->link;
-		}
-
-		// Queue email
-		self::queue_email( $user_id, $type, $variables );
 	}
 }

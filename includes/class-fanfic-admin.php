@@ -326,6 +326,7 @@ jQuery(document).ready(function($) {
 			FANFIC_VERSION,
 			true
 		);
+		wp_set_script_translations( 'fanfiction-admin', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 		// Prepare localization data
 		$localize_data = array(
@@ -444,7 +445,7 @@ jQuery(document).ready(function($) {
 	/**
 	 * Render Settings page
 	 *
-	 * Displays the settings page with tabs: General, URL Name, Stats and Status, Cache.
+	 * Displays the settings page with tabs: General, URL Name, Stats and Status, Cache, Import / Export, Logs.
 	 *
 	 * @since 1.0.0
 	 * @since 1.2.0 Reorganized tabs - moved Email Templates, Page Templates, Custom CSS to Layout page.
@@ -457,7 +458,7 @@ jQuery(document).ready(function($) {
 		}
 
 		// Get current tab with validation
-		$allowed_tabs = array( 'general', 'url-name', 'stats-status', 'cache' );
+		$allowed_tabs = array( 'general', 'url-name', 'stats-status', 'cache', 'import-export', 'logs' );
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
 		$current_tab = in_array( $current_tab, $allowed_tabs, true ) ? $current_tab : 'general';
 
@@ -481,6 +482,12 @@ jQuery(document).ready(function($) {
 				<a href="?page=fanfiction-settings&tab=cache" class="nav-tab <?php echo $current_tab === 'cache' ? 'nav-tab-active' : ''; ?>">
 					<?php esc_html_e( 'Cache', 'fanfiction-manager' ); ?>
 				</a>
+				<a href="?page=fanfiction-settings&tab=import-export" class="nav-tab <?php echo $current_tab === 'import-export' ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Import / Export', 'fanfiction-manager' ); ?>
+				</a>
+				<a href="?page=fanfiction-settings&tab=logs" class="nav-tab <?php echo $current_tab === 'logs' ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Logs', 'fanfiction-manager' ); ?>
+				</a>
 			</nav>
 
 			<div class="tab-content">
@@ -497,6 +504,12 @@ jQuery(document).ready(function($) {
 						if ( class_exists( 'Fanfic_Cache_Admin' ) ) {
 							Fanfic_Cache_Admin::render_cache_management();
 						}
+						break;
+					case 'import-export':
+						Fanfic_Export_Import_Admin::render_page();
+						break;
+					case 'logs':
+						Fanfic_Settings::render_logs_tab();
 						break;
 					case 'general':
 					default:

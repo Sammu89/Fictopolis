@@ -62,8 +62,7 @@
 
 ## Ideas for Upgrade
 - Authors invite co-authors to collaborate on stories.
-- Story collections & series: Group multiple stories into a "series" with metadata (title, description, reading order) and separate pages/URLs.
-- Readers create custom collections/lists of stories.
+- Series and collections (planned): see [series-and-collections.md](series-and-collections.md).
 - Reading statistics (time spent reading, reading streaks).
 - Stories translatable (multiple language versions).
 - Mods issue warnings to authors before deletion (via email/private note?).

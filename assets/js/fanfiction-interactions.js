@@ -21,6 +21,8 @@
 (function($) {
 	'use strict';
 
+	const { __, _n, sprintf } = wp.i18n;
+
 	/**
 	 * Convert a 0-1 fill fraction to an SVG star state string.
 	 * Used by both FanficInteractions and FanficUnifiedInteractions.
@@ -109,16 +111,18 @@
 
 	function fanficFormatLikeCountText(count) {
 		if (count <= 0) {
-			return fanficAjax.i18n && fanficAjax.i18n.like ? fanficAjax.i18n.like : 'Like';
+			return __('Like', 'fanfiction-manager');
 		}
-		return fanficFormatCompactMetricCount(count) + ' ' + (count === 1 ? 'like' : 'likes');
+		/* translators: %s: number of likes */
+		return sprintf(_n('%s like', '%s likes', count, 'fanfiction-manager'), fanficFormatCompactMetricCount(count));
 	}
 
 	function fanficFormatDislikeCountText(count) {
 		if (count <= 0) {
-			return fanficAjax.i18n && fanficAjax.i18n.dislike ? fanficAjax.i18n.dislike : 'Dislike';
+			return __('Dislike', 'fanfiction-manager');
 		}
-		return fanficFormatCompactMetricCount(count) + ' ' + (count === 1 ? 'dislike' : 'dislikes');
+		/* translators: %s: number of dislikes */
+		return sprintf(_n('%s dislike', '%s dislikes', count, 'fanfiction-manager'), fanficFormatCompactMetricCount(count));
 	}
 
 	/**
@@ -836,7 +840,7 @@
 							.prop('disabled', false)
 							.text(nextBanned ? unbanLabel : banLabel);
 
-						self.showSuccess($button, (response.data && response.data.message) || (nextBanned ? 'User blocked.' : 'User unblocked.'));
+						self.showSuccess($button, (response.data && response.data.message) || (nextBanned ? __('User blocked.', 'fanfiction-manager') : __('User unblocked.', 'fanfiction-manager')));
 						return;
 					}
 
@@ -1015,7 +1019,7 @@
 				const email = $modal.find('.fanfic-follow-email-input').val().trim();
 
 				if (!self.validateEmail(email)) {
-					self.showError($modal.find('.fanfic-modal-body'), 'Please enter a valid email address.');
+					self.showError($modal.find('.fanfic-modal-body'), __('Please enter a valid email address.', 'fanfiction-manager'));
 					return;
 				}
 
@@ -1056,8 +1060,8 @@
 			} catch (err) {}
 			$modal.find('.fanfic-follow-email-input').val(savedEmail);
 			const description = this._pendingFollowData && this._pendingFollowData.followType === 'author'
-				? 'Get notified when this author publishes a new story or updates a chapter.'
-				: 'Get notified when new chapters become visible for this story.';
+				? __('Get notified when this author publishes a new story or updates a chapter.', 'fanfiction-manager')
+				: __('Get notified when new chapters become visible for this story.', 'fanfiction-manager');
 			$modal.find('#fanfic-follow-email-modal-description').text(description);
 
 			// Show modal
@@ -1964,15 +1968,15 @@
 	getReportReasonLabel: function(reason) {
 		switch ((reason || '').toString()) {
 			case 'spam':
-				return 'Spam';
+				return __('Spam', 'fanfiction-manager');
 			case 'harassment':
-				return 'Harassment or Bullying';
+				return __('Harassment or Bullying', 'fanfiction-manager');
 			case 'inappropriate':
-				return 'Inappropriate Content';
+				return __('Inappropriate Content', 'fanfiction-manager');
 			case 'copyright':
-				return 'Copyright Violation';
+				return __('Copyright Violation', 'fanfiction-manager');
 			case 'other':
-				return 'Other';
+				return __('Other', 'fanfiction-manager');
 			default:
 				return '';
 		}
@@ -2310,11 +2314,10 @@
 				const $countEl = $widget.find('.fanfic-rating-count');
 
 				if (count === 0) {
-					$countEl.text('(No ratings yet)');
-				} else if (count === 1) {
-					$countEl.text('(1 rating)');
+					$countEl.text(__('(No ratings yet)', 'fanfiction-manager'));
 				} else {
-					$countEl.text('(' + count + ' ratings)');
+					/* translators: %d: number of ratings */
+					$countEl.text(sprintf(_n('(%d rating)', '(%d ratings)', count, 'fanfiction-manager'), count));
 				}
 			}
 		},
@@ -3748,11 +3751,10 @@
 				if ($container.hasClass('fanfic-story-rating-display')) {
 					$countEl.text('(' + newCount + ')');
 				} else if (newCount === 0) {
-					$countEl.text('(No ratings yet)');
-				} else if (newCount === 1) {
-					$countEl.text('(1 rating)');
+					$countEl.text(__('(No ratings yet)', 'fanfiction-manager'));
 				} else {
-					$countEl.text('(' + newCount + ' ratings)');
+					/* translators: %d: number of ratings */
+					$countEl.text(sprintf(_n('(%d rating)', '(%d ratings)', newCount, 'fanfiction-manager'), newCount));
 				}
 			});
 		},
@@ -3825,9 +3827,11 @@
 					$c.find('.fanfic-rating-average').text(avg.toFixed(1));
 					var $countEl = $c.find('.fanfic-rating-count');
 					if ($c.hasClass('fanfic-story-rating-display')) { $countEl.text('(' + rCount + ')'); }
-					else if (rCount === 0) { $countEl.text('(No ratings yet)'); }
-					else if (rCount === 1) { $countEl.text('(1 rating)'); }
-					else { $countEl.text('(' + rCount + ' ratings)'); }
+					else if (rCount === 0) { $countEl.text(__('(No ratings yet)', 'fanfiction-manager')); }
+					else {
+					/* translators: %d: number of ratings */
+					$countEl.text(sprintf(_n('(%d rating)', '(%d ratings)', rCount, 'fanfiction-manager'), rCount));
+				}
 				});
 			}
 		},
@@ -3995,14 +3999,18 @@
 							? ( fanficAjax.strings.unfeatureStory || 'Unfeature' )
 							: ( fanficAjax.strings.featureStory || 'Feature' );
 						$btn.find('.fanfic-button-text').text(label);
-						$btn.attr('aria-label', isFeatured ? 'Unfeature story' : 'Feature story');
-						$btn.attr('title', isFeatured ? 'Unfeature story' : 'Feature story');
+						$btn.attr('aria-label', isFeatured ? __('Unfeature story', 'fanfiction-manager') : __('Feature story', 'fanfiction-manager'));
+						$btn.attr('title', isFeatured ? __('Unfeature story', 'fanfiction-manager') : __('Feature story', 'fanfiction-manager'));
 
 						// Update star badge in the title
 						var $title = $btn.closest('.fanfic-story-title-row').find('.fanfic-story-title');
 						if ( isFeatured ) {
 							if ( ! $title.find('.fanfic-featured-star').length ) {
-								$title.prepend('<span class="fanfic-featured-star" aria-label="Featured story" title="Featured"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span></span>');
+								$title.prepend('<span class="fanfic-featured-star"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span></span>');
+						$title.find('.fanfic-featured-star').attr({
+							'aria-label': __('Featured story', 'fanfiction-manager'),
+							title: __('Featured', 'fanfiction-manager')
+						});
 							}
 						} else {
 							$title.find('.fanfic-featured-star').remove();

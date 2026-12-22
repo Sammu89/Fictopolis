@@ -221,6 +221,7 @@ class Fanfic_Core {
 		// Unified interactions system
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-interactions.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cron-cleanup.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-privacy.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-media-cleanup.php';
 
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-follows.php';
@@ -405,15 +406,13 @@ class Fanfic_Core {
 		Fanfic_Interactions::init();
 		Fanfic_Cron_Cleanup::init();
 		Fanfic_Media_Cleanup::init();
+		Fanfic_Privacy::init();
 
 		// Initialize co-author system
 		Fanfic_Coauthors::init();
 
 		// Initialize notifications system
 		Fanfic_Notifications::init();
-
-		// Initialize notification preferences
-		Fanfic_Notification_Preferences::init();
 
 		// Initialize email templates
 		Fanfic_Email_Templates::init();
@@ -2333,6 +2332,7 @@ class Fanfic_Core {
 				$js_version,
 				true
 			);
+			wp_set_script_translations( 'fanfiction-frontend', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 			// Localize script with AJAX URL and nonce
 			wp_localize_script(
@@ -2376,6 +2376,7 @@ class Fanfic_Core {
 				$interactions_js_version,
 				true
 			);
+			wp_set_script_translations( 'fanfiction-interactions', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 			// Localize script with unified nonce name (same as frontend and likes/rating)
 			wp_localize_script(
@@ -2465,6 +2466,7 @@ class Fanfic_Core {
 		// Recent Activity tracker (localStorage-based, no server storage)
 		$activity_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfic-recent-activity.js';
 		if ( file_exists( $activity_js_file ) ) {
+			global $wp_locale;
 			$activity_js_version = (string) filemtime( $activity_js_file );
 			wp_enqueue_script(
 				'fanfic-recent-activity',
@@ -2473,6 +2475,7 @@ class Fanfic_Core {
 				$activity_js_version,
 				true
 			);
+			wp_set_script_translations( 'fanfic-recent-activity', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 			wp_localize_script(
 				'fanfic-recent-activity',
@@ -2480,6 +2483,13 @@ class Fanfic_Core {
 				array(
 					'dateFormat' => get_option( 'date_format', 'F j, Y' ),
 					'timeFormat' => str_replace( ':s', '', get_option( 'time_format', 'H:i' ) ),
+					'locale'     => array(
+						'months'      => array_values( $wp_locale->month ),
+						'monthsShort' => array_values( $wp_locale->month_abbrev ),
+						'days'        => array_values( $wp_locale->weekday ),
+						'daysShort'   => array_values( $wp_locale->weekday_abbrev ),
+						'meridiem'    => $wp_locale->meridiem,
+					),
 					'strings'    => array(
 						'emptyMessage' => __( 'No recent activity', 'fanfiction-manager' ),
 						'showMore'     => __( 'Show more', 'fanfiction-manager' ),
@@ -2539,6 +2549,7 @@ class Fanfic_Core {
 				FANFIC_VERSION,
 				true
 			);
+			wp_set_script_translations( 'fanfiction-image-upload', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 			$max_image_bytes = min( fanfic_get_image_upload_settings()['max_bytes'], wp_max_upload_size() );
 
@@ -3102,6 +3113,10 @@ class Fanfic_Core {
 		wp_clear_scheduled_hook( 'fanfic_anonymize_old_data_continue' );
 		wp_clear_scheduled_hook( 'fanfic_cleanup_orphaned_media_continue' );
 		wp_clear_scheduled_hook( 'fanfic_auto_transition_story_statuses_continue' );
+		wp_unschedule_hook( 'fanfic_announce_to_followers' );
+		wp_unschedule_hook( 'fanfic_send_email_batch' );
+		wp_unschedule_hook( 'fanfic_process_email_queue' );
+		wp_unschedule_hook( 'fanfic_retry_failed_emails' );
 
 		// Check if user wants to delete all data
 		$delete_data = get_option( 'fanfic_delete_on_deactivate', false );

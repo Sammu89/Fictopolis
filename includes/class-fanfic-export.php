@@ -62,7 +62,7 @@ class Fanfic_Export {
 		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
 
 		// Write CSV headers
-		fputcsv( $output, array(
+		self::write_row( $output, array(
 			'ID',
 			'Title',
 			'Author ID',
@@ -108,7 +108,7 @@ class Fanfic_Export {
 			$featured = get_post_meta( $story->ID, 'fanfic_is_featured', true ) ? 'Yes' : 'No';
 
 			// Write row
-			fputcsv( $output, array(
+			self::write_row( $output, array(
 				$story->ID,
 				$story->post_title,
 				$story->post_author,
@@ -168,7 +168,7 @@ class Fanfic_Export {
 		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
 
 		// Write CSV headers
-		fputcsv( $output, array(
+		self::write_row( $output, array(
 			'ID',
 			'Story ID',
 			'Story Title',
@@ -205,7 +205,7 @@ class Fanfic_Export {
 			}
 
 			// Write row
-			fputcsv( $output, array(
+			self::write_row( $output, array(
 				$chapter->ID,
 				$chapter->post_parent,
 				$story_title,
@@ -248,7 +248,7 @@ class Fanfic_Export {
 		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
 
 		// Write CSV headers
-		fputcsv( $output, array(
+		self::write_row( $output, array(
 			'Taxonomy',
 			'Term ID',
 			'Term Name',
@@ -295,7 +295,7 @@ class Fanfic_Export {
 				}
 
 				// Write row
-				fputcsv( $output, array(
+				self::write_row( $output, array(
 					$taxonomy,
 					$term->term_id,
 					$term->name,
@@ -312,87 +312,23 @@ class Fanfic_Export {
 	}
 
 	/**
-	 * Export stories with filter options
+	 * Write a CSV row
 	 *
-	 * Allows filtering by status, genre, date range, etc.
+	 * Authors write this text. A quote before formula characters stops
+	 * spreadsheet programs from running it; the import removes the quote.
 	 *
-	 * @since 1.0.0
-	 * @param array $filters Filter options.
+	 * @since 2.7.0
+	 * @param resource $output Output stream.
+	 * @param array    $row    Cell values.
 	 * @return void
 	 */
-	public static function export_stories_filtered( $filters = array() ) {
-		$args = array(
-			'post_type'      => 'fanfiction_story',
-			'posts_per_page' => -1,
-			'orderby'        => 'date',
-			'order'          => 'DESC',
-		);
-
-		// Apply post status filter
-		if ( ! empty( $filters['post_status'] ) ) {
-			$args['post_status'] = sanitize_text_field( $filters['post_status'] );
-		} else {
-			$args['post_status'] = 'publish';
+	private static function write_row( $output, $row ) {
+		foreach ( $row as $i => $value ) {
+			$value     = (string) $value;
+			$row[ $i ] = preg_match( '/^[=+\-@\t\r]/', $value ) && ! is_numeric( $value ) ? "'" . $value : $value;
 		}
 
-		// Apply date range filter
-		if ( ! empty( $filters['date_from'] ) || ! empty( $filters['date_to'] ) ) {
-			$date_query = array();
-
-			if ( ! empty( $filters['date_from'] ) ) {
-				$date_query['after'] = sanitize_text_field( $filters['date_from'] );
-			}
-
-			if ( ! empty( $filters['date_to'] ) ) {
-				$date_query['before'] = sanitize_text_field( $filters['date_to'] );
-			}
-
-			if ( ! empty( $date_query ) ) {
-				$args['date_query'] = array( $date_query );
-			}
-		}
-
-		// Apply taxonomy filters
-		if ( ! empty( $filters['genre'] ) || ! empty( $filters['status'] ) ) {
-			$tax_query = array( 'relation' => 'AND' );
-
-			if ( ! empty( $filters['genre'] ) ) {
-				$tax_query[] = array(
-					'taxonomy' => 'fanfiction_genre',
-					'field'    => 'term_id',
-					'terms'    => absint( $filters['genre'] ),
-				);
-			}
-
-			if ( ! empty( $filters['status'] ) ) {
-				$tax_query[] = array(
-					'taxonomy' => 'fanfiction_status',
-					'field'    => 'term_id',
-					'terms'    => absint( $filters['status'] ),
-				);
-			}
-
-			$args['tax_query'] = $tax_query;
-		}
-
-		// Apply author filter
-		if ( ! empty( $filters['author'] ) ) {
-			$args['author'] = absint( $filters['author'] );
-		}
-
-		// Apply featured filter
-		if ( isset( $filters['featured'] ) && '' !== $filters['featured'] ) {
-			$args['meta_query'] = array(
-				array(
-					'key'     => 'fanfic_is_featured',
-					'value'   => $filters['featured'] ? '1' : '0',
-					'compare' => '=',
-				),
-			);
-		}
-
-		// Call main export function
-		self::export_stories( $args );
+		fputcsv( $output, $row, ',', '"', '' );
 	}
 
 	/**

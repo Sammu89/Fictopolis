@@ -60,8 +60,8 @@ class Fanfic_Comments {
 		// Customize comment form defaults
 		add_filter( 'comment_form_defaults', array( __CLASS__, 'customize_comment_form' ) );
 
-		// Add comment moderation integration
-		add_action( 'wp_insert_comment', array( __CLASS__, 'on_comment_inserted' ), 10, 2 );
+		// The plugin emails authors itself, following their notification settings
+		add_filter( 'notify_post_author', array( __CLASS__, 'disable_core_author_email' ), 10, 2 );
 
 		// Block banned users from posting comments.
 		add_filter( 'preprocess_comment', array( __CLASS__, 'block_banned_user_comment_submission' ) );
@@ -536,68 +536,20 @@ class Fanfic_Comments {
 	}
 
 	/**
-	 * Handle comment insertion
+	 * Stop the WordPress email to authors about comments on fanfiction content
 	 *
-	 * Triggered when a new comment is posted.
-	 *
-	 * @since 1.0.0
-	 * @param int        $comment_id Comment ID.
-	 * @param WP_Comment $comment    Comment object.
-	 * @return void
+	 * @since 2.7.0
+	 * @param bool $notify     Whether WordPress emails the post author.
+	 * @param int  $comment_id Comment ID.
+	 * @return bool
 	 */
-	public static function on_comment_inserted( $comment_id, $comment ) {
-		// Only handle fanfiction comments
-		$post = get_post( $comment->comment_post_ID );
-		if ( ! $post || ! in_array( $post->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
-			return;
-		}
+	public static function disable_core_author_email( $notify, $comment_id ) {
+		$comment   = get_comment( $comment_id );
+		$post_type = $comment ? get_post_type( $comment->comment_post_ID ) : '';
 
-		// Send notification to story/chapter author
-		$author_id = absint( $post->post_author );
-		$commenter_id = absint( $comment->user_id );
-
-		// Don't notify if author comments on their own content
-		if ( $author_id === $commenter_id ) {
-			return;
-		}
-
-		// Get post URL
-		$post_url = get_permalink( $post->ID );
-		$post_url = add_query_arg( 'comment_id', $comment_id, $post_url ) . '#comment-' . $comment_id;
-
-		// Create notification message
-		$message = sprintf(
-			/* translators: 1: Commenter name, 2: Post type, 3: Post title */
-			__( '%1$s commented on your %2$s: "%3$s"', 'fanfiction-manager' ),
-			$comment->comment_author,
-			'fanfiction_story' === $post->post_type ? __( 'story', 'fanfiction-manager' ) : __( 'chapter', 'fanfiction-manager' ),
-			get_the_title( $post )
-		);
-
-		// Create in-app notification if user preferences allow
-		if ( Fanfic_Notification_Preferences::should_create_inapp( $author_id, Fanfic_Notifications::TYPE_NEW_COMMENT ) ) {
-			Fanfic_Notifications::create_notification(
-				$author_id,
-				Fanfic_Notifications::TYPE_NEW_COMMENT,
-				$message,
-				$post_url
-			);
-		}
-
-		// Queue email notification if user preferences allow
-		if ( Fanfic_Notification_Preferences::should_send_email( $author_id, Fanfic_Notifications::TYPE_NEW_COMMENT ) ) {
-			Fanfic_Email_Sender::queue_email(
-				$author_id,
-				Fanfic_Notifications::TYPE_NEW_COMMENT,
-				array(
-					'commenter_name' => $comment->comment_author,
-					'content_title'  => get_the_title( $post ),
-					'content_url'    => $post_url,
-					'comment_text'   => wp_trim_words( $comment->comment_content, 50 ),
-				)
-			);
-		}
+		return in_array( $post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ? false : $notify;
 	}
+
 
 	/**
 	 * Check if user can edit comment (within grace period or moderator)

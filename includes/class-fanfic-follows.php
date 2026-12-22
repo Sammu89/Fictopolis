@@ -38,69 +38,6 @@ class Fanfic_Follows {
 	private static $latest_chapter_cache = array();
 
 	/**
-	 * Check whether a logged-in user wants email updates for followed stories.
-	 *
-	 * @since 2.2.0
-	 * @param int $user_id User ID.
-	 * @return bool
-	 */
-	public static function should_email_followed_stories( $user_id ) {
-		return self::get_follow_email_setting( $user_id, 'email_followed_stories' );
-	}
-
-	/**
-	 * Check whether a logged-in user wants email updates for followed chapters.
-	 *
-	 * @since 2.2.0
-	 * @param int $user_id User ID.
-	 * @return bool
-	 */
-	public static function should_email_followed_chapters( $user_id ) {
-		return self::get_follow_email_setting( $user_id, 'email_followed_chapters' );
-	}
-
-	/**
-	 * Check whether a logged-in user wants email updates for followed authors.
-	 *
-	 * @since 2.2.0
-	 * @param int $user_id User ID.
-	 * @return bool
-	 */
-	public static function should_email_followed_authors( $user_id ) {
-		return self::get_follow_email_setting( $user_id, 'email_followed_authors' );
-	}
-
-	/**
-	 * Read follow-email settings from the private notification settings panel.
-	 *
-	 * @since 2.2.0
-	 * @param int    $user_id User ID.
-	 * @param string $key     Settings key.
-	 * @return bool
-	 */
-	private static function get_follow_email_setting( $user_id, $key ) {
-		$user_id = absint( $user_id );
-		if ( ! $user_id ) {
-			return false;
-		}
-
-		$settings = get_user_meta( $user_id, 'fanfic_notification_settings', true );
-		if ( ! is_array( $settings ) ) {
-			$settings = array();
-		}
-
-		$defaults = array(
-			'email_followed_stories'  => true,
-			'email_followed_chapters' => true,
-			'email_followed_authors'  => true,
-		);
-
-		$settings = wp_parse_args( $settings, $defaults );
-
-		return ! empty( $settings[ $key ] );
-	}
-
-	/**
 	 * Toggle follow for a post (story or chapter).
 	 *
 	 * @since 1.8.0
@@ -760,6 +697,32 @@ class Fanfic_Follows {
 		$output .= '</div>';
 
 		return $output;
+	}
+
+	/**
+	 * Get logged-in user IDs who follow a story or chapter.
+	 *
+	 * @since 2.7.0
+	 * @param int $post_id   Story or chapter ID.
+	 * @param int $author_id Author user ID to exclude.
+	 * @return array<int>
+	 */
+	public static function get_post_follower_user_ids( $post_id, $author_id ) {
+		global $wpdb;
+
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT DISTINCT user_id FROM {$wpdb->prefix}fanfic_interactions
+				WHERE chapter_id = %d
+				  AND interaction_type = 'follow'
+				  AND user_id > 0
+				  AND user_id != %d",
+				absint( $post_id ),
+				absint( $author_id )
+			)
+		);
+
+		return array_map( 'absint', $ids );
 	}
 
 	/**

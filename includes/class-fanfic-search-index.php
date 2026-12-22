@@ -37,6 +37,7 @@ class Fanfic_Search_Index {
 		add_action( 'before_delete_post', array( __CLASS__, 'on_chapter_delete' ) );
 		add_action( 'transition_post_status', array( __CLASS__, 'on_chapter_status_transition' ), 10, 3 );
 		add_action( 'post_updated', array( __CLASS__, 'on_chapter_parent_change' ), 10, 3 );
+		add_action( 'post_updated', array( __CLASS__, 'check_chapter_content_change' ), 10, 3 );
 
 		// Author profile update hook
 		add_action( 'profile_update', array( __CLASS__, 'on_author_profile_update' ), 10, 2 );
@@ -1215,11 +1216,6 @@ class Fanfic_Search_Index {
 			update_post_meta( $post_id, '_fanfic_chapter_content_updated_date', current_time( 'mysql' ) );
 		}
 
-		// On edits, only significant chapter content changes update the chapter timestamp.
-		if ( $update ) {
-			self::check_chapter_content_change( $post_id, $post, $story_id );
-		}
-
 		fanfic_sync_story_content_updated_date( $story_id );
 
 		// Update index
@@ -1774,35 +1770,34 @@ class Fanfic_Search_Index {
 	}
 
 	/**
-	 * Check if chapter content changed significantly (10%+ change)
+	 * Hook: On post update, before save_post.
+	 *
+	 * Only significant changes (10%+) to the text update the chapter timestamp.
 	 *
 	 * @since 1.5.0
-	 * @param int     $chapter_id Chapter post ID.
-	 * @param WP_Post $post       New post object.
-	 * @param int     $story_id   Parent story ID.
+	 * @param int     $post_id     Post ID.
+	 * @param WP_Post $post_after  Post object after update.
+	 * @param WP_Post $post_before Post object before update.
 	 * @return void
 	 */
-	private static function check_chapter_content_change( $chapter_id, $post, $story_id ) {
-		// Get old chapter content from database
-		global $wpdb;
-		$old_content = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT post_content FROM {$wpdb->posts} WHERE ID = %d",
-				$chapter_id
-			)
-		);
-
-		if ( ! $old_content ) {
+	public static function check_chapter_content_change( $post_id, $post_after, $post_before ) {
+		if ( 'fanfiction_chapter' !== $post_after->post_type || '' === $post_before->post_content ) {
 			return;
 		}
 
-		$new_content = $post->post_content;
+		if ( self::is_content_significantly_changed( $post_before->post_content, $post_after->post_content ) ) {
+			update_post_meta( $post_id, '_fanfic_chapter_content_updated_date', current_time( 'mysql' ) );
 
-		// Check if content changed significantly
-		if ( self::is_content_significantly_changed( $old_content, $new_content ) ) {
-			update_post_meta( $chapter_id, '_fanfic_chapter_content_updated_date', current_time( 'mysql' ) );
+			/**
+			 * Fires when the text of a chapter changes significantly.
+			 *
+			 * @since 2.7.0
+			 * @param int $post_id Chapter ID.
+			 */
+			do_action( 'fanfic_chapter_content_updated', $post_id );
 		}
 	}
+
 
 	/**
 	 * Check if content changed by 10% or more

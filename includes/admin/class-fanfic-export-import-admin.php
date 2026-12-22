@@ -37,9 +37,6 @@ class Fanfic_Export_Import_Admin {
 
 		// Handle import requests
 		add_action( 'admin_post_fanfic_import_upload', array( __CLASS__, 'handle_import_upload' ) );
-
-		// AJAX handlers
-		add_action( 'wp_ajax_fanfic_preview_import', array( __CLASS__, 'ajax_preview_import' ) );
 	}
 
 	/**
@@ -58,9 +55,11 @@ class Fanfic_Export_Import_Admin {
 		$stats = Fanfic_Export::get_export_stats();
 
 		?>
-		<div class="wrap fanfic-export-import-admin">
-			<h1><?php esc_html_e( 'Export / Import', 'fanfiction-manager' ); ?></h1>
-			<p><?php esc_html_e( 'Export your fanfiction data to CSV files for backup or migration. Import data from CSV files to add stories, chapters, or taxonomies.', 'fanfiction-manager' ); ?></p>
+		<div class="fanfic-export-import-admin">
+			<?php self::display_notices(); ?>
+			<p><?php esc_html_e( 'Export visible stories, chapters and taxonomies to CSV files, or add them from CSV files.', 'fanfiction-manager' ); ?></p>
+			<p><?php esc_html_e( 'The files hold text, genres and status. They do not hold covers, fandoms, warnings, tags, comments, users or interactions, so they do not replace a site backup.', 'fanfiction-manager' ); ?></p>
+			<p><?php esc_html_e( 'To copy stories, import the taxonomies file first, then stories, then chapters. Imported stories stay hidden until you publish them.', 'fanfiction-manager' ); ?></p>
 
 			<div class="fanfic-export-import-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
 
@@ -245,6 +244,7 @@ class Fanfic_Export_Import_Admin {
 									</ul>
 									<p><strong><?php esc_html_e( 'Optional columns:', 'fanfiction-manager' ); ?></strong></p>
 									<ul style="margin: 5px 0; padding-left: 20px;">
+										<li><code>ID</code> - Story ID that the chapters file uses</li>
 										<li><code>Publication Date</code> - Publication date</li>
 										<li><code>Featured</code> - "Yes" or "No"</li>
 									</ul>
@@ -259,12 +259,12 @@ class Fanfic_Export_Import_Admin {
 									<p><strong><?php esc_html_e( 'Required columns:', 'fanfiction-manager' ); ?></strong></p>
 									<ul style="margin: 5px 0; padding-left: 20px;">
 										<li><code>Story ID</code> - Parent story ID</li>
-										<li><code>Title</code> - Chapter title</li>
+										<li><code>Title</code> - Chapter title (may be empty)</li>
 										<li><code>Content</code> - Chapter content (HTML allowed)</li>
 									</ul>
 									<p><strong><?php esc_html_e( 'Optional columns:', 'fanfiction-manager' ); ?></strong></p>
 									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Chapter Number</code> - Sequential number</li>
+										<li><code>Chapter Number</code> - Next free number if empty</li>
 										<li><code>Chapter Type</code> - "prologue", "chapter", or "epilogue"</li>
 										<li><code>Publication Date</code> - Publication date</li>
 									</ul>
@@ -284,7 +284,7 @@ class Fanfic_Export_Import_Admin {
 									</ul>
 									<p><strong><?php esc_html_e( 'Optional columns:', 'fanfiction-manager' ); ?></strong></p>
 									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Parent ID</code> - Parent term ID (for hierarchical)</li>
+										<li><code>Parent Name</code> - Parent term name (for hierarchical)</li>
 										<li><code>Description</code> - Term description</li>
 									</ul>
 								</div>
@@ -448,14 +448,11 @@ class Fanfic_Export_Import_Admin {
 				$result = Fanfic_Import::import_chapters( $file_path, $dry_run );
 				break;
 			case 'taxonomies':
-				$result = Fanfic_Import::import_taxonomies( $file_path );
+				$result = Fanfic_Import::import_taxonomies( $file_path, $dry_run );
 				break;
 			default:
 				$result = new WP_Error( 'invalid_type', __( 'Invalid import type.', 'fanfiction-manager' ) );
 		}
-
-		// Clean up temp file
-		Fanfic_Import::cleanup_temp_file( $file_path );
 
 		// Handle result
 		if ( is_wp_error( $result ) ) {
@@ -466,16 +463,12 @@ class Fanfic_Export_Import_Admin {
 		// Prepare success message
 		$success_count = $result['success_count'];
 		$error_count   = $result['error_count'];
-		$type          = $import_type;
-		$dry_run_text  = $dry_run ? __( 'Dry run complete:', 'fanfiction-manager' ) : __( 'Import complete:', 'fanfiction-manager' );
 
-		$message = sprintf(
-			/* translators: 1: Dry run or Import complete, 2: success count, 3: import type */
-			__( '%1$s %2$d %3$s imported successfully.', 'fanfiction-manager' ),
-			$dry_run_text,
-			$success_count,
-			esc_html( $type )
-		);
+		$message = $dry_run
+			/* translators: %d: number of rows */
+			? sprintf( __( 'Dry run complete: %d rows can be imported. Nothing was changed.', 'fanfiction-manager' ), $success_count )
+			/* translators: %d: number of rows */
+			: sprintf( __( 'Import complete: %d rows imported.', 'fanfiction-manager' ), $success_count );
 
 		if ( $error_count > 0 ) {
 			$message .= ' ' . sprintf(
@@ -483,16 +476,9 @@ class Fanfic_Export_Import_Admin {
 				__( '%d errors occurred.', 'fanfiction-manager' ),
 				$error_count
 			);
-			Fanfic_Flash_Messages::add_message( 'warning', $message );
-		} else {
-			Fanfic_Flash_Messages::add_message( 'success', $message );
 		}
 
-		// Store errors in transient if any
-		if ( ! empty( $result['errors'] ) ) {
-			set_transient( 'fanfic_import_errors_' . get_current_user_id(), $result['errors'], 300 );
-		}
-		
+		self::store_result( $error_count > 0 ? 'warning' : 'success', $message, $result['errors'] );
 		wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=import-export' ) );
 		exit;
 	}
@@ -505,86 +491,49 @@ class Fanfic_Export_Import_Admin {
 	 * @return void
 	 */
 	private static function redirect_with_error( $message ) {
-		Fanfic_Flash_Messages::add_message( 'error', $message );
+		self::store_result( 'error', $message );
 		wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=import-export' ) );
 		exit;
 	}
 
 	/**
-	 * Display import/export notices
+	 * Keep the import result for the page that follows
 	 *
-	 * @since 1.0.0
+	 * @since 2.7.0
+	 * @param string $type    Notice type: success, warning or error.
+	 * @param string $message Message.
+	 * @param array  $errors  Optional. Row errors.
 	 * @return void
 	 */
-	public static function display_notices() {
-		// Only show on our page
-		if ( ! isset( $_GET['page'] ) || 'fanfiction-settings' !== $_GET['page'] ||
-		     ! isset( $_GET['tab'] ) || 'import-export' !== $_GET['tab'] ) {
-			return;
-		}
-
-		// Retrieve flash messages
-		$flash_messages = Fanfic_Flash_Messages::get_messages();
-
-		// Display flash messages as admin notices
-		if ( ! empty( $flash_messages ) ) {
-			foreach ( $flash_messages as $msg ) {
-				$type = $msg['type'];
-				$message = $msg['message'];
-				$notice_class = 'notice-info'; // Default
-				if ( 'success' === $type ) {
-					$notice_class = 'notice-success';
-				} elseif ( 'error' === $type ) {
-					$notice_class = 'notice-error';
-				} elseif ( 'warning' === $type ) {
-					$notice_class = 'notice-warning';
-				}
-				?>
-				<div class="notice <?php echo esc_attr( $notice_class ); ?> is-dismissible">
-					<p><?php echo wp_kses_post( $message ); ?></p>
-				</div>
-				<?php
-			}
-		}
-
-		// Display specific import errors stored in transient if any
-		$import_errors = get_transient( 'fanfic_import_errors_' . get_current_user_id() );
-		if ( ! empty( $import_errors ) && is_array( $import_errors ) ) {
-			?>
-			<div class="notice notice-error is-dismissible">
-				<p><strong><?php esc_html_e( 'Detailed Import Errors:', 'fanfiction-manager' ); ?></strong></p>
-				<details style="margin-top: 10px;"><summary style="cursor: pointer; font-weight: 600;"><?php esc_html_e( 'Show Details', 'fanfiction-manager' ); ?></summary>
-					<ul style="margin: 10px 0; padding-left: 20px; max-height: 300px; overflow-y: auto;">
-						<?php foreach ( $import_errors as $error ) : ?>
-							<li><?php echo esc_html( $error ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</details>
-			</div>
-			<?php
-			delete_transient( 'fanfic_import_errors_' . get_current_user_id() );
-		}
+	private static function store_result( $type, $message, $errors = array() ) {
+		set_transient( 'fanfic_import_result_' . get_current_user_id(), compact( 'type', 'message', 'errors' ), 5 * MINUTE_IN_SECONDS );
 	}
 
 	/**
-	 * AJAX handler for import preview
+	 * Display the import result
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
-	public static function ajax_preview_import() {
-		// Verify nonce
-		if ( ! check_ajax_referer( 'fanfic_preview_import', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
+	private static function display_notices() {
+		$key    = 'fanfic_import_result_' . get_current_user_id();
+		$result = get_transient( $key );
+		if ( ! $result ) {
+			return;
 		}
-
-		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
-
-		// This would be implemented if we wanted real-time AJAX preview
-		// For now, the dry run functionality handles preview
-		wp_send_json_success( array( 'message' => __( 'Preview feature coming soon.', 'fanfiction-manager' ) ) );
+		delete_transient( $key );
+		?>
+		<div class="notice notice-<?php echo esc_attr( $result['type'] ); ?> is-dismissible">
+			<p><?php echo esc_html( $result['message'] ); ?></p>
+			<?php if ( $result['errors'] ) : ?>
+				<ul style="padding-left: 20px; max-height: 300px; overflow-y: auto; list-style: disc;">
+					<?php foreach ( $result['errors'] as $error ) : ?>
+						<li><?php echo esc_html( $error ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</div>
+		<?php
 	}
+
 }

@@ -381,7 +381,7 @@ class Fanfic_Moderation_Stamps {
 			if ( ! empty( $stamp['data'] ) ) {
 				if ( isset( $stamp['data']['previous_status'] ) && isset( $stamp['data']['new_status'] ) ) {
 					echo '<div class="fanfic-stamp-details" style="margin-top: 4px; font-size: 11px;">';
-					echo esc_html( sprintf( __( 'Status changed: %s → %s', 'fanfiction-manager' ), $stamp['data']['previous_status'], $stamp['data']['new_status'] ) );
+					echo esc_html( sprintf( __( 'Status changed: %1$s → %2$s', 'fanfiction-manager' ), $stamp['data']['previous_status'], $stamp['data']['new_status'] ) );
 					echo '</div>';
 				}
 			}
