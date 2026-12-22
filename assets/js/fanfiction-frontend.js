@@ -1021,13 +1021,13 @@
 	 */
 	const CharCounter = {
 		init: function() {
-			$('[maxlength]').each((i, field) => {
+			$('[maxlength]').not('#wpadminbar *').each((i, field) => {
 				const $field = $(field);
 				if ($field.is('[data-skip-char-counter="true"]')) {
 					return;
 				}
 				const maxLength = $field.attr('maxlength');
-				const $counter = $('<div class="fanfic-char-counter"><small><span class="current">0</span> / ' + maxLength + ' characters</small></div>');
+				const $counter = $('<div class="fanfic-char-counter"><small><span class="current">0</span> / ' + maxLength + ' ' + __('characters', 'fanfiction-manager') + '</small></div>');
 
 				$field.after($counter);
 				this.updateCounter($field, $counter);
