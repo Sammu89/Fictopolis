@@ -194,8 +194,7 @@ class Fanfic_Core {
 		// Load cache hooks class (handles automatic cache invalidation)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache-hooks.php';
 
-		// Load security and performance classes (Phase 4: Security Hardening)
-		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-performance-monitor.php';
+		// Load security classes (Phase 4: Security Hardening)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-rate-limit.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-security.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache-manager.php';
@@ -437,11 +436,9 @@ class Fanfic_Core {
 		// Initialize cache manager (Phase 4: Enhanced caching with incremental updates)
 		Fanfic_Cache_Manager::init();
 
-		// Initialize security and performance monitoring (Phase 4: Security Hardening)
-		Fanfic_Performance_Monitor::init();
+		// Initialize security (Phase 4: Security Hardening)
 		Fanfic_Rate_Limit::init();
 		Fanfic_Security::init();
-		Fanfic_AJAX_Security::init();
 
 		// Initialize AJAX handlers (Phase 5: Unified AJAX endpoints)
 		Fanfic_AJAX_Handlers::init();

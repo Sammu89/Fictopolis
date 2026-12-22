@@ -52,7 +52,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.5.0';
+	const DB_VERSION = '2.6.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1114,6 +1114,14 @@ class Fanfic_Database_Setup {
 					$wpdb->query( "ALTER TABLE {$messages_table} ADD KEY idx_author_context_status (author_id, thread_context, status)" );
 				}
 			}
+		}
+
+		// v2.6.0: Delete the data left by the removed performance monitor.
+		if ( version_compare( $current_version, '2.6.0', '<' ) ) {
+			delete_option( 'fanfic_slow_queries' );
+			delete_option( 'fanfic_memory_log' );
+			delete_option( 'fanfic_page_metrics' );
+			delete_option( 'fanfic_performance_settings' );
 		}
 
 	}
