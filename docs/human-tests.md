@@ -24,3 +24,10 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Follow the series with a third account, then add a story. One notice appears and one email arrives.
 - [ ] Follow the series without logging in, with an email address. The email arrives when a story enters.
 - [ ] Look at the series page and the edit page on a phone, with the theme of the site.
+
+## Reading mode
+
+- [ ] Open a chapter and choose "Reading mode". Only the title, the text and the chapter navigation remain.
+- [ ] Go to the next chapter. The mode stays on. Exit with the × button. The page returns to the same place in the text.
+- [ ] Repeat on a phone, with the theme of the site.
+- [ ] Turn off "Enable Reading Mode" in the settings. The button disappears.

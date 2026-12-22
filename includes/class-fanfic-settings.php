@@ -167,6 +167,7 @@ class Fanfic_Settings {
 			'enable_likes'                   => true,
 			'enable_dislikes'                => false,
 			'enable_share'                   => true,
+			'enable_reading_mode'            => true,
 			'enable_report'                  => true,
 			'enable_warnings'                => true,
 			'enable_story_age_confirmation'  => false,
@@ -273,6 +274,7 @@ class Fanfic_Settings {
 		$sanitized['enable_likes']     = isset( $settings['enable_likes'] ) && $settings['enable_likes'];
 		$sanitized['enable_dislikes']  = isset( $settings['enable_dislikes'] ) && $settings['enable_dislikes'];
 		$sanitized['enable_share']     = isset( $settings['enable_share'] ) && $settings['enable_share'];
+		$sanitized['enable_reading_mode'] = isset( $settings['enable_reading_mode'] ) ? (bool) $settings['enable_reading_mode'] : true;
 		$sanitized['enable_report']    = isset( $settings['enable_report'] ) && $settings['enable_report'];
 		$sanitized['enable_warnings']  = isset( $settings['enable_warnings'] ) && $settings['enable_warnings'];
 		$sanitized['enable_story_age_confirmation'] = isset( $settings['enable_story_age_confirmation'] ) && $settings['enable_story_age_confirmation'];
@@ -1489,6 +1491,18 @@ class Fanfic_Settings {
 
 						<tr>
 							<th scope="row">
+								<label for="enable_reading_mode"><?php esc_html_e( 'Enable Reading Mode', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<label>
+									<input type="checkbox" id="enable_reading_mode" name="fanfic_settings[enable_reading_mode]" value="1" <?php checked( $settings['enable_reading_mode'] ?? true, true ); ?>>
+									<?php esc_html_e( 'Show a button on chapters that hides everything except the text.', 'fanfiction-manager' ); ?>
+								</label>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
 								<label for="enable_report"><?php esc_html_e( 'Enable Content Reporting', 'fanfiction-manager' ); ?></label>
 							</th>
 							<td>
@@ -2561,6 +2575,7 @@ class Fanfic_Settings {
 			'enable_likes',
 			'enable_dislikes',
 			'enable_share',
+			'enable_reading_mode',
 			'enable_report',
 			'allow_anonymous_reports',
 			'enable_coauthors',

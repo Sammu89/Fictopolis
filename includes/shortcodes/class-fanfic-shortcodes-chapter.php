@@ -44,7 +44,7 @@ class Fanfic_Shortcodes_Chapter {
 	 *
 	 * [fanfic-chapter-image]
 	 *
-	 * @since 2.1.0
+	 * @since 1.0.26
 	 * @param array $atts Shortcode attributes.
 	 * @return string Image HTML tag.
 	 */
@@ -384,10 +384,50 @@ class Fanfic_Shortcodes_Chapter {
 				. '<h4 class="fanfic-author-notes-title">' . esc_html__( "Author's Notes", 'fanfiction-manager' ) . '</h4>'
 				. '<div class="fanfic-author-notes-content">' . wp_kses_post( wpautop( $notes_raw ) ) . '</div>'
 				. '</aside>';
-			return ( 'above' === $notes_position ) ? $notes_html . $content : $content . $notes_html;
+			$content = ( 'above' === $notes_position ) ? $notes_html . $content : $content . $notes_html;
 		}
 
-		return $content;
+		return self::add_reading_mode( $content );
+	}
+
+	/**
+	 * Add the reading mode button and window to the chapter content.
+	 *
+	 * The window is a native dialog, which the browser draws above the whole
+	 * page, so it hides everything else in any theme. While it is open, the
+	 * script moves the chapter content into it.
+	 *
+	 * @since 1.0.26
+	 * @param string $content Chapter content.
+	 * @return string
+	 */
+	private static function add_reading_mode( $content ) {
+		if ( ! Fanfic_Settings::get_setting( 'enable_reading_mode', true ) ) {
+			return $content;
+		}
+
+		$title = self::chapter_title( array() );
+
+		ob_start();
+		?>
+		<div class="fanfic-reading-mode-actions">
+			<button type="button" class="fanfic-button secondary" data-fanfic-reading-mode-open>
+				<span class="dashicons dashicons-book-alt" aria-hidden="true"></span>
+				<?php esc_html_e( 'Reading mode', 'fanfiction-manager' ); ?>
+			</button>
+		</div>
+		<div class="fanfic-reading-mode-text"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<dialog class="fanfic-reading-mode" data-story-id="<?php echo esc_attr( Fanfic_Shortcodes::get_current_story_id() ); ?>" aria-label="<?php echo esc_attr( wp_strip_all_tags( $title ) ); ?>">
+			<div class="fanfic-reading-mode-bar">
+				<button type="button" class="fanfic-reading-mode-close" data-fanfic-reading-mode-close aria-label="<?php esc_attr_e( 'Exit reading mode', 'fanfiction-manager' ); ?>" title="<?php esc_attr_e( 'Exit reading mode', 'fanfiction-manager' ); ?>">&times;</button>
+			</div>
+			<div class="fanfic-reading-mode-page" tabindex="-1" autofocus>
+				<h2 class="fanfic-reading-mode-title"><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
+				<div class="fanfic-chapter-navigation"><?php echo Fanfic_Shortcodes_Navigation::chapters_nav( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			</div>
+		</dialog>
+		<?php
+		return ob_get_clean();
 	}
 
 	/**

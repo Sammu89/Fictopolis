@@ -63,6 +63,12 @@
 - Admins turn series on or off and set the limits in the settings.
 - Rules: see [series-and-collections.md](series-and-collections.md).
 
+## Reading Mode
+- A button on each chapter hides everything except the title, the text and the chapter navigation.
+- The mode stays on from chapter to chapter of the same story, until the reader exits with the × button or Escape.
+- It works in any theme, and with custom chapter templates that use `[fanfic-chapter-content]`.
+- Admins turn it on or off in the general settings.
+
 ## Export/Import
 - CSV format for stories, chapters, taxonomies (idea for upgrade—see ideas-for-upgrade.md).
 
