@@ -1989,11 +1989,8 @@
 		 */
 		bindArrowKeyNavigation: function() {
 			$(document).on('keydown', function(e) {
-				// Only activate on chapter pages
-				const isChapterPage = $('body').hasClass('template-chapter-view') ||
-				                      $('[data-page-type="chapter"]').length > 0;
-
-				if (!isChapterPage) {
+				// The links below exist only on chapter pages. Leave browser shortcuts and open dialogs alone.
+				if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || $('.fanfic-modal:visible, .glightbox-open').length) {
 					return;
 				}
 
@@ -2012,7 +2009,7 @@
 
 				// Left arrow: Previous chapter
 				if (e.keyCode === 37 || e.key === 'ArrowLeft') {
-					const $prevButton = $('a[aria-label*="Previous chapter"], .fanfic-chapter-nav-prev, .prev-chapter');
+					const $prevButton = $('.chapter-nav-prev').first();
 					if ($prevButton.length > 0 && $prevButton.attr('href')) {
 						e.preventDefault();
 						KeyboardNavigation.announceNavigation('Navigating to previous chapter');
@@ -2022,7 +2019,7 @@
 
 				// Right arrow: Next chapter
 				if (e.keyCode === 39 || e.key === 'ArrowRight') {
-					const $nextButton = $('a[aria-label*="Next chapter"], .fanfic-chapter-nav-next, .next-chapter');
+					const $nextButton = $('.chapter-nav-next').first();
 					if ($nextButton.length > 0 && $nextButton.attr('href')) {
 						e.preventDefault();
 						KeyboardNavigation.announceNavigation('Navigating to next chapter');

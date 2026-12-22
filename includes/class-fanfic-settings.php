@@ -63,6 +63,7 @@ class Fanfic_Settings {
 		add_action( 'admin_post_fanfic_save_custom_css', array( __CLASS__, 'save_custom_css' ) );
 		add_action( 'admin_post_fanfic_run_cron_now', array( __CLASS__, 'run_cron_now' ) );
 		add_action( 'admin_post_fanfic_run_demotion_now', array( __CLASS__, 'run_demotion_now' ) );
+		add_action( 'admin_post_fanfic_clear_logs', array( __CLASS__, 'clear_logs' ) );
 		add_action( 'admin_post_fanfic_delete_data', array( __CLASS__, 'handle_delete_data' ) );
 		add_action( 'admin_post_fanfic_sync_homepage_settings', array( __CLASS__, 'sync_homepage_settings' ) );
 
@@ -84,7 +85,7 @@ class Fanfic_Settings {
 	 */
 	public static function handle_reset_page_template() {
 		if ( isset( $_GET['reset_template'] ) && isset( $_GET['_wpnonce'] ) ) {
-			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fanfic_reset_page_template' ) ) {
+			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fanfic_reset_page_template' ) ) {
 				wp_die( 'Security check failed.' );
 			}
 
@@ -101,7 +102,7 @@ class Fanfic_Settings {
 					break;
 			}
 
-			wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=page-templates&template_reset=true' ) );
+			wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-layout&tab=page-templates&template_reset=true' ) );
 			exit;
 		}
 	}
@@ -2324,11 +2325,11 @@ class Fanfic_Settings {
 									<?php esc_html_e( 'Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fanfiction-manager' ); ?>
 									<br><code>[fanfic-story-title]</code> <code>[story-author-link]</code> <code>[story-intro]</code> <code>[story-genres]</code>
 									<code>[story-fandoms]</code> <code>[story-status]</code> <code>[story-word-count-estimate]</code> <code>[story-chapters]</code> <code>[story-views]</code>
-									<code>[story-rating-form]</code> <code>[story-actions]</code> <code>[edit-story-button]</code> <code>[chapters-list]</code>
+									<code>[story-rating-form]</code> <code>[fanfiction-action-buttons]</code> <code>[edit-story-button]</code> <code>[chapters-list]</code>
 									<code>[story-chapters-dropdown]</code> <code>[story-featured-image]</code> <code>[story-comments]</code>
 								</p>
 								<p>
-									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fanfiction-settings', 'tab' => 'page-templates', 'reset_template' => 'story'), admin_url( 'admin.php' ) ), 'fanfic_reset_page_template' ) ); ?>" class="button">
+									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fanfiction-layout', 'tab' => 'page-templates', 'reset_template' => 'story'), admin_url( 'admin.php' ) ), 'fanfic_reset_page_template' ) ); ?>" class="button">
 										<?php esc_html_e( 'Reset to Default', 'fanfiction-manager' ); ?>
 									</a>
 								</p>
@@ -2360,12 +2361,12 @@ class Fanfic_Settings {
 								?>
 								<p class="description">
 									<?php esc_html_e( 'Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fanfiction-manager' ); ?>
-									<br><code>[chapter-breadcrumb]</code> <code>[chapter-story]</code> <code>[chapters-nav]</code> <code>[chapter-actions]</code>
+									<br><code>[chapter-breadcrumb]</code> <code>[chapter-story]</code> <code>[chapters-nav]</code> <code>[fanfiction-action-buttons]</code>
 									<code>[chapter-rating-form]</code> <code>[chapter-comments]</code>
 									<br><?php esc_html_e( 'Note: Chapter content is automatically displayed. Do not add it manually.', 'fanfiction-manager' ); ?>
 								</p>
 								<p>
-									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fanfiction-settings', 'tab' => 'page-templates', 'reset_template' => 'chapter'), admin_url( 'admin.php' ) ), 'fanfic_reset_page_template' ) ); ?>" class="button">
+									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fanfiction-layout', 'tab' => 'page-templates', 'reset_template' => 'chapter'), admin_url( 'admin.php' ) ), 'fanfic_reset_page_template' ) ); ?>" class="button">
 										<?php esc_html_e( 'Reset to Default', 'fanfiction-manager' ); ?>
 									</a>
 								</p>
@@ -2398,11 +2399,11 @@ class Fanfic_Settings {
 								<p class="description">
 									<?php esc_html_e( 'Customize how user profiles are displayed. Uses shortcodes to build the layout. Use {user_id} placeholder in shortcodes. Available shortcodes:', 'fanfiction-manager' ); ?>
 									<br><code>[author-display-name]</code> <code>[author-bio]</code> <code>[author-story-list]</code>
-									<code>[author-actions]</code> <code>[edit-profile-button]</code> <code>[author-avatar]</code>
-									<code>[author-joined-date]</code> <code>[author-story-count]</code>
+									<code>[fanfiction-action-buttons]</code> <code>[author-avatar]</code>
+									<code>[author-story-count]</code>
 								</p>
 								<p>
-									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fanfiction-settings', 'tab' => 'page-templates', 'reset_template' => 'profile'), admin_url( 'admin.php' ) ), 'fanfic_reset_page_template' ) ); ?>" class="button">
+									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fanfiction-layout', 'tab' => 'page-templates', 'reset_template' => 'profile'), admin_url( 'admin.php' ) ), 'fanfic_reset_page_template' ) ); ?>" class="button">
 										<?php esc_html_e( 'Reset to Default', 'fanfiction-manager' ); ?>
 									</a>
 								</p>
@@ -2768,7 +2769,7 @@ class Fanfic_Settings {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'    => 'fanfiction-settings',
+					'page'    => 'fanfiction-layout',
 					'tab'     => 'custom-css',
 					'updated' => 'true',
 				),
@@ -2810,7 +2811,7 @@ class Fanfic_Settings {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'    => 'fanfiction-settings',
+					'page'    => 'fanfiction-layout',
 					'tab'     => 'page-templates',
 					'updated' => 'true',
 				),
@@ -3248,6 +3249,117 @@ class Fanfic_Settings {
 		}
 
 		return $variables;
+	}
+
+	/**
+	 * Render Logs tab
+	 *
+	 * Shows the newest emails and security events.
+	 *
+	 * @since 2.7.0
+	 * @return void
+	 */
+	public static function render_logs_tab() {
+		$sections = array(
+			array(
+				'title'   => __( 'Emails', 'fanfiction-manager' ),
+				'empty'   => __( 'No emails were sent yet.', 'fanfiction-manager' ),
+				'columns' => array( __( 'Date', 'fanfiction-manager' ), __( 'User', 'fanfiction-manager' ), __( 'Type', 'fanfiction-manager' ), __( 'Result', 'fanfiction-manager' ) ),
+				'rows'    => array_map(
+					function ( $entry ) {
+						return array(
+							// Stored in the site's local time.
+							gmdate( 'Y-m-d H:i:s', $entry['timestamp'] ),
+							self::get_log_user_name( $entry['user_id'] ),
+							$entry['notification_type'],
+							'success' === $entry['status'] ? __( 'Sent', 'fanfiction-manager' ) : trim( __( 'Failed', 'fanfiction-manager' ) . '. ' . $entry['error_message'] ),
+						);
+					},
+					Fanfic_Email_Sender::get_email_log( null, 100 )
+				),
+			),
+			array(
+				'title'   => __( 'Security events', 'fanfiction-manager' ),
+				'empty'   => __( 'No security events were recorded.', 'fanfiction-manager' ),
+				'columns' => array( __( 'Date', 'fanfiction-manager' ), __( 'User', 'fanfiction-manager' ), __( 'Event', 'fanfiction-manager' ), __( 'Details', 'fanfiction-manager' ) ),
+				'rows'    => array_map(
+					function ( $entry ) {
+						return array(
+							$entry['timestamp'],
+							self::get_log_user_name( $entry['user_id'] ),
+							$entry['event_type'],
+							$entry['details'] ? wp_json_encode( $entry['details'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) : '',
+						);
+					},
+					Fanfic_Security::get_security_logs( 100 )
+				),
+			),
+		);
+
+		if ( isset( $_GET['logs_cleared'] ) ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Logs cleared.', 'fanfiction-manager' ) . '</p></div>';
+		}
+
+		echo '<p>' . esc_html__( 'The newest 100 entries of each log.', 'fanfiction-manager' ) . '</p>';
+
+		foreach ( $sections as $section ) {
+			echo '<h2>' . esc_html( $section['title'] ) . '</h2>';
+			if ( empty( $section['rows'] ) ) {
+				echo '<p>' . esc_html( $section['empty'] ) . '</p>';
+				continue;
+			}
+
+			echo '<table class="widefat striped"><thead><tr>';
+			foreach ( $section['columns'] as $column ) {
+				echo '<th scope="col">' . esc_html( $column ) . '</th>';
+			}
+			echo '</tr></thead><tbody>';
+			foreach ( $section['rows'] as $row ) {
+				echo '<tr><td>' . implode( '</td><td>', array_map( 'esc_html', $row ) ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="fanfic_clear_logs">
+			<?php
+			wp_nonce_field( 'fanfic_clear_logs' );
+			submit_button( __( 'Clear Logs', 'fanfiction-manager' ), 'secondary' );
+			?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Get the name to show for a user in the logs
+	 *
+	 * @since 2.7.0
+	 * @param int $user_id User ID.
+	 * @return string
+	 */
+	private static function get_log_user_name( $user_id ) {
+		$user = $user_id ? get_userdata( $user_id ) : false;
+
+		return $user ? $user->user_login : __( 'None', 'fanfiction-manager' );
+	}
+
+	/**
+	 * Clear the email and security logs
+	 *
+	 * @since 2.7.0
+	 * @return void
+	 */
+	public static function clear_logs() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+		}
+		check_admin_referer( 'fanfic_clear_logs' );
+
+		Fanfic_Email_Sender::clear_log();
+		Fanfic_Security::clear_security_logs();
+
+		wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=logs&logs_cleared=1' ) );
+		exit;
 	}
 
 	/**
