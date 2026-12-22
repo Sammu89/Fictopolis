@@ -18,3 +18,7 @@ wp-config.php
 .git/
 .codex/local-auth.json
 codex-chrome-fanfiction-remote/
+
+# Tests
+vendor/
+.phpunit.result.cache
