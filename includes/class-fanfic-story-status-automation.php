@@ -323,13 +323,7 @@ class Fanfic_Story_Status_Automation {
 		$index_table = $wpdb->prefix . 'fanfic_story_search_index';
 		$map_table   = $wpdb->prefix . 'fanfic_story_filter_map';
 
-		$index_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $index_table ) );
-		if ( $index_exists !== $index_table ) {
-			return false;
-		}
-
-		$map_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $map_table ) );
-		return $map_exists === $map_table;
+		return Fanfic_Database_Setup::table_exists( $index_table ) && Fanfic_Database_Setup::table_exists( $map_table );
 	}
 
 	/**

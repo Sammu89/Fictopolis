@@ -1319,10 +1319,8 @@ class Fanfic_Coauthors {
 	 * @return bool
 	 */
 	private static function table_ready() {
-		global $wpdb;
-
 		$table = self::get_table_name();
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**

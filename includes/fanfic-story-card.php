@@ -70,8 +70,7 @@ function fanfic_preload_story_card_index_data( $story_ids ) {
 	}
 
 	$table = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	if ( $table_exists !== $table ) {
+	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 		$GLOBALS['fanfic_story_card_index_cache'] = $cache;
 		return;
 	}

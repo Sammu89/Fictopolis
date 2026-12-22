@@ -637,12 +637,11 @@ class Fanfic_Languages {
 	 * @return bool
 	 */
 	public static function tables_ready() {
-		global $wpdb;
 		$languages_table = self::get_languages_table();
 		$relations_table = self::get_story_languages_table();
 
-		$languages_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $languages_table ) ) === $languages_table;
-		$relations_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $relations_table ) ) === $relations_table;
+		$languages_ready = Fanfic_Database_Setup::table_exists( $languages_table );
+		$relations_ready = Fanfic_Database_Setup::table_exists( $relations_table );
 
 		return $languages_ready && $relations_ready;
 	}

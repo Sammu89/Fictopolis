@@ -47,7 +47,7 @@ class Fanfic_Moderation_Log {
 	private static function table_ready() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_moderation_log';
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**

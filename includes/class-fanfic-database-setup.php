@@ -63,6 +63,14 @@ class Fanfic_Database_Setup {
 	const VERSION_OPTION = 'fanfic_db_version';
 
 	/**
+	 * Plugin tables found during this request, by table prefix
+	 *
+	 * @since 2.6.0
+	 * @var array|null
+	 */
+	private static $tables = null;
+
+	/**
 	 * Initialize the class and create tables
 	 *
 	 * Called on plugin activation.
@@ -833,7 +841,7 @@ class Fanfic_Database_Setup {
 		);
 
 		foreach ( $tables as $table ) {
-			if ( ! self::verify_table_exists( $table ) ) {
+			if ( ! self::table_exists( $table ) ) {
 				return false;
 			}
 		}
@@ -1245,18 +1253,30 @@ class Fanfic_Database_Setup {
 	 * @return bool True if table exists, false otherwise.
 	 */
 	private static function verify_table_exists( $table_name ) {
-		global $wpdb;
-
-		$result = $wpdb->get_var(
-			$wpdb->prepare(
-				'SHOW TABLES LIKE %s',
-				$table_name
-			)
-		);
-
-		return $result === $table_name;
+		self::$tables = null;
+		return self::table_exists( $table_name );
 	}
 
+	/**
+	 * Check whether a plugin table exists
+	 *
+	 * All plugin tables are listed with one query per request.
+	 *
+	 * @since 2.6.0
+	 * @param string $table_name Full table name with prefix.
+	 * @return bool True if the table exists.
+	 */
+	public static function table_exists( $table_name ) {
+		global $wpdb;
+
+		if ( ! isset( self::$tables[ $wpdb->prefix ] ) ) {
+			self::$tables[ $wpdb->prefix ] = $wpdb->get_col(
+				$wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'fanfic_' ) . '%' )
+			);
+		}
+
+		return in_array( $table_name, self::$tables[ $wpdb->prefix ], true );
+	}
 
 	/**
 	 * Drop all custom tables
@@ -1312,6 +1332,8 @@ class Fanfic_Database_Setup {
 			$wpdb->query( "DROP TABLE IF EXISTS {$table}" );
 		}
 
+		self::$tables = null;
+
 		// Remove database version option
 		delete_option( self::VERSION_OPTION );
 
@@ -1355,7 +1377,7 @@ class Fanfic_Database_Setup {
 		);
 
 		foreach ( $tables as $table ) {
-			if ( ! self::verify_table_exists( $table ) ) {
+			if ( ! self::table_exists( $table ) ) {
 				return false;
 			}
 		}

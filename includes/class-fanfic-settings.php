@@ -499,14 +499,7 @@ class Fanfic_Settings {
 			}
 		}
 
-		$reports_table_exists = $wpdb->get_var(
-			$wpdb->prepare(
-				'SHOW TABLES LIKE %s',
-				$wpdb->esc_like( $reports_table )
-			)
-		);
-
-		if ( $reports_table_exists === $reports_table ) {
+		if ( Fanfic_Database_Setup::table_exists( $reports_table ) ) {
 			$stats['pending_reports'] = (int) $wpdb->get_var(
 				"SELECT COUNT(*) FROM {$reports_table} WHERE {$pending_where}"
 			);

@@ -597,12 +597,11 @@ class Fanfic_Fandoms {
 	 * @return bool
 	 */
 	public static function tables_ready() {
-		global $wpdb;
 		$fandoms_table = self::get_fandoms_table();
 		$relations_table = self::get_story_fandoms_table();
 
-		$fandoms_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $fandoms_table ) ) === $fandoms_table;
-		$relations_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $relations_table ) ) === $relations_table;
+		$fandoms_ready = Fanfic_Database_Setup::table_exists( $fandoms_table );
+		$relations_ready = Fanfic_Database_Setup::table_exists( $relations_table );
 
 		return $fandoms_ready && $relations_ready;
 	}

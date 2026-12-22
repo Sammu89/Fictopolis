@@ -1042,9 +1042,8 @@ class Fanfic_Translations {
 	 * @return bool
 	 */
 	public static function table_ready() {
-		global $wpdb;
 		$table = self::get_translations_table();
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**

@@ -780,8 +780,7 @@ jQuery(document).ready(function($) {
 		);
 
 		$reports_table = $wpdb->prefix . 'fanfic_reports';
-		$table_exists  = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $reports_table ) );
-		if ( $table_exists === $reports_table ) {
+		if ( Fanfic_Database_Setup::table_exists( $reports_table ) ) {
 			$counts['reports'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$reports_table} WHERE status = %s", 'pending' ) );
 		}
 

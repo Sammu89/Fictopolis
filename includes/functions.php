@@ -4927,8 +4927,7 @@ function fanfic_get_available_age_filters() {
 	}
 
 	$index_table = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $index_table ) );
-	if ( $table_ready === $index_table ) {
+	if ( Fanfic_Database_Setup::table_exists( $index_table ) ) {
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$index_ages = $wpdb->get_col(
 			"SELECT DISTINCT age_rating
@@ -5299,8 +5298,8 @@ function fanfic_search_filter_map_tables_ready() {
 	$index_table = $wpdb->prefix . 'fanfic_story_search_index';
 	$map_table   = $wpdb->prefix . 'fanfic_story_filter_map';
 
-	$index_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $index_table ) ) === $index_table;
-	$map_ready   = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $map_table ) ) === $map_table;
+	$index_ready = Fanfic_Database_Setup::table_exists( $index_table );
+	$map_ready   = Fanfic_Database_Setup::table_exists( $map_table );
 
 	$ready = ( $index_ready && $map_ready );
 
@@ -5414,8 +5413,7 @@ function fanfic_get_story_ids_by_min_rating( $rating_min, $post_in = null, $post
 	}
 
 	$table        = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	if ( $table_exists !== $table ) {
+	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 		return array();
 	}
 
@@ -5459,8 +5457,7 @@ function fanfic_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged,
 	global $wpdb;
 
 	$table        = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	if ( $table_exists !== $table ) {
+	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 		return array( 'ids' => array(), 'total' => 0 );
 	}
 

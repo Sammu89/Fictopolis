@@ -27,13 +27,6 @@ class Fanfic_Interactions {
 	private static $instance = null;
 
 	/**
-	 * Table existence cache.
-	 *
-	 * @var array<string,bool>
-	 */
-	private static $table_exists_cache = array();
-
-	/**
 	 * Get singleton instance.
 	 *
 	 * @since 1.6.0
@@ -172,7 +165,7 @@ class Fanfic_Interactions {
 
 		try {
 			$table = $wpdb->prefix . 'fanfic_interactions';
-			if ( ! self::table_exists( $table ) ) {
+			if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 				return new WP_Error( 'reaction_table_missing', __( 'Reaction storage is unavailable.', 'fanfiction-manager' ) );
 			}
 
@@ -433,7 +426,7 @@ class Fanfic_Interactions {
 		if ( 'none' === $target ) {
 			global $wpdb;
 			$table = $wpdb->prefix . 'fanfic_interactions';
-			if ( ! self::table_exists( $table ) ) {
+			if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 				return false;
 			}
 
@@ -828,7 +821,7 @@ class Fanfic_Interactions {
 		}
 
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return new WP_Error( 'follow_table_missing', __( 'Follow storage is unavailable.', 'fanfiction-manager' ) );
 		}
 
@@ -904,7 +897,7 @@ class Fanfic_Interactions {
 		}
 
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return new WP_Error( 'author_follow_table_missing', __( 'Follow storage is unavailable.', 'fanfiction-manager' ) );
 		}
 
@@ -1112,7 +1105,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_chapter_search_index';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return $defaults;
 		}
 
@@ -1163,7 +1156,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return $defaults;
 		}
 
@@ -1219,7 +1212,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_chapter_search_index';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return $indexed;
 		}
 
@@ -1267,7 +1260,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return array();
 		}
 
@@ -1614,7 +1607,7 @@ class Fanfic_Interactions {
 		global $wpdb;
 		$table_story = $wpdb->prefix . 'fanfic_story_search_index';
 		$posts_table = $wpdb->posts;
-		if ( ! self::table_exists( $table_story ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_story ) ) {
 			return array();
 		}
 
@@ -1660,7 +1653,7 @@ class Fanfic_Interactions {
 		$table_interactions = $wpdb->prefix . 'fanfic_interactions';
 		$posts_table        = $wpdb->posts;
 
-		if ( ! self::table_exists( $table_interactions ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_interactions ) ) {
 			return array();
 		}
 
@@ -1709,7 +1702,7 @@ class Fanfic_Interactions {
 		global $wpdb;
 		$table_story = $wpdb->prefix . 'fanfic_story_search_index';
 		$posts_table = $wpdb->posts;
-		if ( ! self::table_exists( $table_story ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_story ) ) {
 			return array();
 		}
 
@@ -1760,7 +1753,7 @@ class Fanfic_Interactions {
 		global $wpdb;
 		$table_story = $wpdb->prefix . 'fanfic_story_search_index';
 		$posts_table = $wpdb->posts;
-		if ( ! self::table_exists( $table_story ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_story ) ) {
 			return array();
 		}
 
@@ -1842,7 +1835,7 @@ class Fanfic_Interactions {
 
 		$chapter_table = $wpdb->prefix . 'fanfic_chapter_search_index';
 		$story_table   = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $chapter_table ) || ! self::table_exists( $story_table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $chapter_table ) || ! Fanfic_Database_Setup::table_exists( $story_table ) ) {
 			return;
 		}
 
@@ -1944,7 +1937,7 @@ class Fanfic_Interactions {
 
 		$chapter_table = $wpdb->prefix . 'fanfic_chapter_search_index';
 		$story_table   = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $chapter_table ) || ! self::table_exists( $story_table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $chapter_table ) || ! Fanfic_Database_Setup::table_exists( $story_table ) ) {
 			return;
 		}
 
@@ -2026,7 +2019,7 @@ class Fanfic_Interactions {
 		}
 
 		$story_table = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $story_table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $story_table ) ) {
 			return;
 		}
 
@@ -2075,7 +2068,7 @@ class Fanfic_Interactions {
 
 		$chapter_table = $wpdb->prefix . 'fanfic_chapter_search_index';
 		$story_table   = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $chapter_table ) || ! self::table_exists( $story_table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $chapter_table ) || ! Fanfic_Database_Setup::table_exists( $story_table ) ) {
 			return;
 		}
 
@@ -2204,7 +2197,7 @@ class Fanfic_Interactions {
 
 		$chapter_table = $wpdb->prefix . 'fanfic_chapter_search_index';
 		$story_table   = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $chapter_table ) || ! self::table_exists( $story_table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $chapter_table ) || ! Fanfic_Database_Setup::table_exists( $story_table ) ) {
 			return;
 		}
 
@@ -2372,7 +2365,7 @@ class Fanfic_Interactions {
 
 		$chapter_table = $wpdb->prefix . 'fanfic_chapter_search_index';
 		$story_table   = $wpdb->prefix . 'fanfic_story_search_index';
-		if ( ! self::table_exists( $chapter_table ) || ! self::table_exists( $story_table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $chapter_table ) || ! Fanfic_Database_Setup::table_exists( $story_table ) ) {
 			return;
 		}
 
@@ -2491,7 +2484,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return;
 		}
 
@@ -2634,7 +2627,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return;
 		}
 
@@ -2692,24 +2685,6 @@ class Fanfic_Interactions {
 	}
 
 	/**
-	 * Check table existence.
-	 *
-	 * @since 1.6.0
-	 * @param string $table_name Full table name.
-	 * @return bool
-	 */
-	private static function table_exists( $table_name ) {
-		if ( isset( self::$table_exists_cache[ $table_name ] ) ) {
-			return self::$table_exists_cache[ $table_name ];
-		}
-
-		global $wpdb;
-		$exists = ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === $table_name );
-		self::$table_exists_cache[ $table_name ] = $exists;
-		return $exists;
-	}
-
-	/**
 	 * Upsert one interaction.
 	 *
 	 * @since 1.6.0
@@ -2728,7 +2703,7 @@ class Fanfic_Interactions {
 		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
 
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return false;
 		}
 
@@ -2833,7 +2808,7 @@ class Fanfic_Interactions {
 		$type           = sanitize_key( $type );
 
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return false;
 		}
 
@@ -2894,7 +2869,7 @@ class Fanfic_Interactions {
 		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
 
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return false;
 		}
 
@@ -2964,7 +2939,7 @@ class Fanfic_Interactions {
 		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
 
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return false;
 		}
 
@@ -3020,7 +2995,7 @@ class Fanfic_Interactions {
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! self::table_exists( $table ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 			return array();
 		}
 

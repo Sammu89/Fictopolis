@@ -105,7 +105,7 @@ class Fanfic_Warnings {
 	private static function tables_ready() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_warnings';
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**

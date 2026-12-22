@@ -73,7 +73,7 @@ class Fanfic_Search_Index {
 	private static function table_ready() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_story_search_index';
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**
@@ -85,7 +85,7 @@ class Fanfic_Search_Index {
 	private static function filter_map_table_ready() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_story_filter_map';
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**
@@ -1494,8 +1494,7 @@ class Fanfic_Search_Index {
 	public static function on_fandom_updated( $fandom_id ) {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_story_fandoms';
-		$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-		if ( $table_exists ) {
+		if ( Fanfic_Database_Setup::table_exists( $table ) ) {
 			$story_ids = $wpdb->get_col(
 				$wpdb->prepare( "SELECT story_id FROM {$table} WHERE fandom_id = %d", $fandom_id )
 			);
@@ -1516,8 +1515,7 @@ class Fanfic_Search_Index {
 	public static function on_warning_updated( $warning_id ) {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_story_warnings';
-		$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-		if ( $table_exists ) {
+		if ( Fanfic_Database_Setup::table_exists( $table ) ) {
 			$story_ids = $wpdb->get_col(
 				$wpdb->prepare( "SELECT story_id FROM {$table} WHERE warning_id = %d", $warning_id )
 			);
@@ -1547,9 +1545,7 @@ class Fanfic_Search_Index {
 
 		$table_terms = $wpdb->prefix . 'fanfic_custom_terms';
 		$table_relations = $wpdb->prefix . 'fanfic_story_custom_terms';
-		$relations_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_relations ) );
-		$terms_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_terms ) );
-		if ( $relations_exists !== $table_relations || $terms_exists !== $table_terms ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_relations ) || ! Fanfic_Database_Setup::table_exists( $table_terms ) ) {
 			return;
 		}
 
@@ -1599,8 +1595,7 @@ class Fanfic_Search_Index {
 		}
 
 		$table_relations = $wpdb->prefix . 'fanfic_story_custom_terms';
-		$relations_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_relations ) );
-		if ( $relations_exists !== $table_relations ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_relations ) ) {
 			return;
 		}
 

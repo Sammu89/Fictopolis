@@ -117,15 +117,8 @@ class Fanfic_Custom_Taxonomies {
 	public static function tables_ready() {
 		global $wpdb;
 
-		static $ready = null;
-		if ( null !== $ready ) {
-			return $ready;
-		}
-
 		$table = $wpdb->prefix . 'fanfic_custom_taxonomies';
-		$ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
-
-		return $ready;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	// =========================================================================
