@@ -2465,6 +2465,28 @@ function fanfic_get_dashboard_url() {
 }
 
 /**
+ * Get the name of a chapter for notifications, such as "Chapter 3: The Storm".
+ *
+ * @since 2.7.0
+ * @param WP_Post $chapter Chapter.
+ * @return string
+ */
+function fanfic_get_chapter_notification_label( $chapter ) {
+	$type = get_post_meta( $chapter->ID, '_fanfic_chapter_type', true );
+
+	if ( 'prologue' === $type ) {
+		$label = __( 'Prologue', 'fanfiction-manager' );
+	} elseif ( 'epilogue' === $type ) {
+		$label = __( 'Epilogue', 'fanfiction-manager' );
+	} else {
+		/* translators: %s: chapter number */
+		$label = sprintf( __( 'Chapter %s', 'fanfiction-manager' ), get_post_meta( $chapter->ID, '_fanfic_chapter_number', true ) );
+	}
+
+	return '' === $chapter->post_title ? $label : $label . ': ' . $chapter->post_title;
+}
+
+/**
  * Get URL for the login page
  *
  * @return string The login page URL.

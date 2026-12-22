@@ -38,40 +38,16 @@ if ( ! fanfic_effective_is_user_logged_in() ) {
 $current_user = wp_get_current_user();
 $is_banned_user = fanfic_is_user_suspended( $current_user->ID );
 $notification_settings_saved = false;
-$notification_settings       = get_user_meta( $current_user->ID, 'fanfic_notification_settings', true );
-
-if ( ! is_array( $notification_settings ) ) {
-	$notification_settings = array();
-}
-
-$notification_settings_defaults = array(
-	'email_followed_stories'  => true,
-	'email_followed_chapters' => true,
-	'email_followed_authors'  => true,
-	'email_new_comment'       => true,
-	'inapp_new_chapter'       => true,
-	'inapp_new_comment'       => true,
-	'inapp_author_update'     => true,
-);
 
 if ( isset( $_POST['fanfic_save_notification_settings'] ) &&
 	isset( $_POST['fanfic_notification_settings_nonce'] ) &&
-	wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_notification_settings_nonce'] ) ), 'fanfic_notification_settings_' . $current_user->ID ) ) {
-	$notification_settings = array(
-		'email_followed_stories'  => isset( $_POST['email_followed_stories'] ),
-		'email_followed_chapters' => isset( $_POST['email_followed_chapters'] ),
-		'email_followed_authors'  => isset( $_POST['email_followed_authors'] ),
-		'email_new_comment'       => isset( $_POST['email_new_comment'] ),
-		'inapp_new_chapter'       => isset( $_POST['inapp_new_chapter'] ),
-		'inapp_new_comment'       => isset( $_POST['inapp_new_comment'] ),
-		'inapp_author_update'     => isset( $_POST['inapp_author_update'] ),
-	);
-
-	update_user_meta( $current_user->ID, 'fanfic_notification_settings', $notification_settings );
+	wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_notification_settings_nonce'] ) ), 'fanfic_notification_settings_' . $current_user->ID )
+) {
+	Fanfic_Notification_Preferences::save_from_request( $current_user->ID );
 	$notification_settings_saved = true;
 }
 
-$notification_settings = wp_parse_args( $notification_settings, $notification_settings_defaults );
+$notification_settings = Fanfic_Notification_Preferences::get_settings( $current_user->ID );
 
 // Check if user can access dashboard.
 // Banned users keep read-only dashboard/profile access.
@@ -656,6 +632,10 @@ fanfic_render_page_header( 'dashboard' );
 				<?php if ( ! empty( $notif_all ) ) : ?>
 					<div class="fanfic-notifications-list">
 						<?php foreach ( $notif_all as $notification ) : ?>
+							<?php
+							$notif_data = json_decode( (string) $notification->data, true );
+							$notif_url  = is_array( $notif_data ) && ! empty( $notif_data['post_url'] ) ? $notif_data['post_url'] : '';
+							?>
 							<div class="fanfic-notification-item fanfic-notification-<?php echo esc_attr( $notification->type ); ?>" data-notification-id="<?php echo esc_attr( $notification->id ); ?>">
 								<div class="fanfic-notification-icon" aria-hidden="true">
 									<?php
@@ -667,6 +647,8 @@ fanfic_render_page_header( 'dashboard' );
 										case Fanfic_Notifications::TYPE_NEW_CHAPTER:
 										case Fanfic_Notifications::TYPE_NEW_STORY:
 										case Fanfic_Notifications::TYPE_STORY_UPDATE:
+										case Fanfic_Notifications::TYPE_CHAPTER_UPDATE:
+										case Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE:
 											echo '<span class="dashicons dashicons-book-alt"></span>';
 											break;
 										case Fanfic_Notifications::TYPE_COAUTHOR_INVITE:
@@ -688,7 +670,13 @@ fanfic_render_page_header( 'dashboard' );
 									?>
 								</div>
 								<div class="fanfic-notification-content">
-									<p class="fanfic-notification-message"><?php echo esc_html( $notification->message ); ?></p>
+									<p class="fanfic-notification-message">
+										<?php if ( $notif_url ) : ?>
+											<a href="<?php echo esc_url( $notif_url ); ?>"><?php echo esc_html( $notification->message ); ?></a>
+										<?php else : ?>
+											<?php echo esc_html( $notification->message ); ?>
+										<?php endif; ?>
+									</p>
 									<time class="fanfic-notification-timestamp" datetime="<?php echo esc_attr( $notification->created_at ); ?>">
 										<?php echo esc_html( Fanfic_Notifications::get_relative_time( $notification->created_at ) ); ?>
 									</time>
@@ -762,7 +750,7 @@ fanfic_render_page_header( 'dashboard' );
 						</label><br>
 						<label>
 							<input type="checkbox" name="email_new_comment" value="1" <?php checked( $notification_settings['email_new_comment'], true ); ?>>
-							<?php esc_html_e( 'New comments on my stories', 'fanfiction-manager' ); ?>
+							<?php esc_html_e( 'New comments on my stories and replies to my comments', 'fanfiction-manager' ); ?>
 						</label>
 					</div>
 
@@ -774,7 +762,7 @@ fanfic_render_page_header( 'dashboard' );
 						</label><br>
 						<label>
 							<input type="checkbox" name="inapp_new_comment" value="1" <?php checked( $notification_settings['inapp_new_comment'], true ); ?>>
-							<?php esc_html_e( 'New comments on my stories', 'fanfiction-manager' ); ?>
+							<?php esc_html_e( 'New comments on my stories and replies to my comments', 'fanfiction-manager' ); ?>
 						</label><br>
 						<label>
 							<input type="checkbox" name="inapp_author_update" value="1" <?php checked( $notification_settings['inapp_author_update'], true ); ?>>

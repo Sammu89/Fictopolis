@@ -39,13 +39,6 @@ class Fanfic_Settings {
 	const CSS_OPTION_NAME = 'fanfic_custom_css';
 
 	/**
-	 * Option name for storing email templates
-	 *
-	 * @var string
-	 */
-	const EMAIL_TEMPLATES_OPTION = 'fanfic_email_templates';
-
-	/**
 	 * Initialize the settings class
 	 *
 	 * Sets up WordPress hooks for settings functionality.
@@ -135,17 +128,6 @@ class Fanfic_Settings {
 			)
 		);
 
-		// Register email templates
-		register_setting(
-			'fanfic_email_templates_group',
-			self::EMAIL_TEMPLATES_OPTION,
-			array(
-				'type'              => 'array',
-				'sanitize_callback' => array( __CLASS__, 'sanitize_email_templates' ),
-				'default'           => self::get_default_email_templates(),
-			)
-		);
-
 		// Register Page Template & Layout Settings (synced with Customizer)
 		register_setting(
 			'fanfic_settings_group',
@@ -206,20 +188,6 @@ class Fanfic_Settings {
 			'hiatus_threshold_unit'          => 'months',
 			'abandoned_threshold_value'      => 10,
 			'abandoned_threshold_unit'       => 'months',
-		);
-	}
-
-	/**
-	 * Get default email templates
-	 *
-	 * @since 1.0.0
-	 * @return array Default email templates
-	 */
-	private static function get_default_email_templates() {
-		return array(
-			'new_comment' => "Hi {user_name},\n\n{commenter_name} left a comment on your story \"{story_title}\":\n\n{comment_content}\n\nView the comment: {comment_url}\n\nBest regards,\n{site_name}",
-			'new_story_from_author' => "Hi {user_name},\n\n{author_name}, an author you subscribed to, has published a new story: \"{story_title}\"\n\n{story_summary}\n\nRead it now: {story_url}\n\nBest regards,\n{site_name}",
-			'new_chapter' => "Hi {user_name},\n\nA new chapter has been published in \"{story_title}\", a story you subscribed to.\n\nChapter {chapter_number}: {chapter_title}\n\nRead it now: {chapter_url}\n\nBest regards,\n{site_name}",
 		);
 	}
 
@@ -347,26 +315,6 @@ class Fanfic_Settings {
 			? $settings['hiatus_threshold_unit'] : 'months';
 		$sanitized['abandoned_threshold_unit'] = in_array( $settings['abandoned_threshold_unit'] ?? '', $allowed_units, true )
 			? $settings['abandoned_threshold_unit'] : 'months';
-
-		return $sanitized;
-	}
-
-	/**
-	 * Sanitize email templates
-	 *
-	 * @since 1.0.0
-	 * @param array $templates Email templates array
-	 * @return array Sanitized templates
-	 */
-	public static function sanitize_email_templates( $templates ) {
-		$sanitized = array();
-		$valid_keys = array( 'new_comment', 'new_story_from_author', 'new_chapter' );
-
-		foreach ( $valid_keys as $key ) {
-			$sanitized[ $key ] = isset( $templates[ $key ] )
-				? wp_kses_post( $templates[ $key ] )
-				: '';
-		}
 
 		return $sanitized;
 	}
@@ -1936,18 +1884,14 @@ class Fanfic_Settings {
 
 		// Get current active template type
 		$active_template = isset( $_GET['template_type'] ) ? sanitize_text_field( wp_unslash( $_GET['template_type'] ) ) : 'new_comment';
-		$allowed_types = array( 'new_comment', 'new_chapter', 'new_story' );
+		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 		$active_template = in_array( $active_template, $allowed_types, true ) ? $active_template : 'new_comment';
 
 		// Get current user for test email
 		$current_user = wp_get_current_user();
 
 		// Template type labels
-		$template_labels = array(
-			'new_comment'  => __( 'New Comment', 'fanfiction-manager' ),
-			'new_chapter'  => __( 'New Chapter', 'fanfiction-manager' ),
-			'new_story'    => __( 'New Story', 'fanfiction-manager' ),
-		);
+		$template_labels = Fanfic_Email_Templates::get_types();
 
 		// Get templates from Phase 9 class
 		$template_data = Fanfic_Email_Templates::get_template( $active_template );
@@ -1961,7 +1905,7 @@ class Fanfic_Settings {
 			<!-- Template Type Navigation -->
 			<h3 class="nav-tab-wrapper" style="margin-bottom: 20px;">
 				<?php foreach ( $template_labels as $type => $label ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fanfiction-settings&tab=email-templates&template_type=' . $type ) ); ?>"
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fanfiction-layout&tab=email-templates&template_type=' . $type ) ); ?>"
 					   class="nav-tab <?php echo $active_template === $type ? 'nav-tab-active' : ''; ?>">
 						<?php echo esc_html( $label ); ?>
 					</a>
@@ -2712,7 +2656,7 @@ class Fanfic_Settings {
 
 		// Get template type
 		$template_type = isset( $_POST['template_type'] ) ? sanitize_text_field( wp_unslash( $_POST['template_type'] ) ) : '';
-		$allowed_types = array( 'new_comment', 'new_chapter', 'new_story' );
+		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 
 		if ( ! in_array( $template_type, $allowed_types, true ) ) {
 			wp_die( __( 'Invalid template type.', 'fanfiction-manager' ) );
@@ -2729,7 +2673,7 @@ class Fanfic_Settings {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'          => 'fanfiction-settings',
+					'page'          => 'fanfiction-layout',
 					'tab'           => 'email-templates',
 					'template_type' => $template_type,
 					'updated'       => $result ? 'true' : 'false',
@@ -3018,18 +2962,6 @@ class Fanfic_Settings {
 	}
 
 	/**
-	 * Get an email template
-	 *
-	 * @since 1.0.0
-	 * @param string $template_key Template key
-	 * @return string Template content
-	 */
-	public static function get_email_template( $template_key ) {
-		$templates = get_option( self::EMAIL_TEMPLATES_OPTION, self::get_default_email_templates() );
-		return isset( $templates[ $template_key ] ) ? $templates[ $template_key ] : '';
-	}
-
-	/**
 	 * Get custom CSS
 	 *
 	 * @since 1.0.0
@@ -3058,7 +2990,7 @@ class Fanfic_Settings {
 
 		// Get template type
 		$template_type = isset( $_POST['template_type'] ) ? sanitize_text_field( wp_unslash( $_POST['template_type'] ) ) : '';
-		$allowed_types = array( 'new_comment', 'new_chapter', 'new_story' );
+		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 
 		if ( ! in_array( $template_type, $allowed_types, true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid template type.', 'fanfiction-manager' ) ) );
@@ -3069,7 +3001,7 @@ class Fanfic_Settings {
 		$body = isset( $_POST['body'] ) ? wp_kses_post( wp_unslash( $_POST['body'] ) ) : '';
 
 		// Get sample variables for preview
-		$sample_vars = self::get_sample_template_variables( $template_type );
+		$sample_vars = self::get_sample_template_variables();
 
 		// Replace variables in subject
 		$preview_subject = $subject;
@@ -3110,7 +3042,7 @@ class Fanfic_Settings {
 
 		// Get template type
 		$template_type = isset( $_POST['template_type'] ) ? sanitize_text_field( wp_unslash( $_POST['template_type'] ) ) : '';
-		$allowed_types = array( 'new_comment', 'new_chapter', 'new_story' );
+		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 
 		if ( ! in_array( $template_type, $allowed_types, true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid template type.', 'fanfiction-manager' ) ) );
@@ -3124,7 +3056,7 @@ class Fanfic_Settings {
 		$current_user = wp_get_current_user();
 
 		// Get sample variables for test
-		$sample_vars = self::get_sample_template_variables( $template_type );
+		$sample_vars = self::get_sample_template_variables();
 		$sample_vars['user_name'] = $current_user->display_name;
 
 		// Replace variables in subject
@@ -3180,7 +3112,7 @@ class Fanfic_Settings {
 
 		// Get template type
 		$template_type = isset( $_POST['template_type'] ) ? sanitize_text_field( wp_unslash( $_POST['template_type'] ) ) : '';
-		$allowed_types = array( 'new_comment', 'new_chapter', 'new_story' );
+		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 
 		if ( ! in_array( $template_type, $allowed_types, true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid template type.', 'fanfiction-manager' ) ) );
@@ -3208,46 +3140,28 @@ class Fanfic_Settings {
 	 * Get sample template variables for preview/testing
 	 *
 	 * @since 1.0.0
-	 * @param string $template_type Template type.
 	 * @return array Sample variables.
 	 */
-	private static function get_sample_template_variables( $template_type ) {
+	private static function get_sample_template_variables() {
 		$common = array(
 			'site_name'    => get_bloginfo( 'name' ),
 			'site_url'     => home_url(),
 			'user_name'    => 'John Doe',
-			'settings_url' => home_url( '/dashboard?tab=notifications' ),
+			'settings_url' => fanfic_get_dashboard_url() . '#notification-settings',
 		);
 
-		$type_specific = array(
-			'new_comment' => array(
+		return array_merge(
+			$common,
+			array(
 				'author_name'   => 'Jane Smith',
 				'story_title'   => 'Sample Story Title',
 				'story_url'     => home_url( '/story/sample-story' ),
+				'story_status'  => 'Finished',
 				'chapter_title' => 'Chapter 5: The Adventure Begins',
 				'chapter_url'   => home_url( '/story/sample-story/chapter-5' ),
 				'comment_text'  => 'This is a great chapter! I really enjoyed the character development and can\'t wait to see what happens next.',
-			),
-			'new_chapter' => array(
-				'author_name'   => 'Bob Williams',
-				'story_title'   => 'Epic Adventure',
-				'story_url'     => home_url( '/story/epic-adventure' ),
-				'chapter_title' => 'Chapter 12: The Final Battle',
-				'chapter_url'   => home_url( '/story/epic-adventure/chapter-12' ),
-			),
-			'new_story' => array(
-				'author_name' => 'Emma Davis',
-				'story_title' => 'A New Beginning',
-				'story_url'   => home_url( '/story/a-new-beginning' ),
-			),
+			)
 		);
-
-		$variables = $common;
-		if ( isset( $type_specific[ $template_type ] ) ) {
-			$variables = array_merge( $variables, $type_specific[ $template_type ] );
-		}
-
-		return $variables;
 	}
 
 	/**

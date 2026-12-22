@@ -29,13 +29,6 @@ class Fanfic_Email_Templates {
 	const OPTION_NAME = 'fanfic_email_templates';
 
 	/**
-	 * Template types
-	 */
-	const TYPE_NEW_COMMENT = 'new_comment';
-	const TYPE_NEW_CHAPTER = 'new_chapter';
-	const TYPE_NEW_STORY = 'new_story';
-
-	/**
 	 * Initialize the email templates class
 	 *
 	 * @since 1.0.0
@@ -43,6 +36,28 @@ class Fanfic_Email_Templates {
 	 */
 	public static function init() {
 		// Initialization if needed
+	}
+
+	/**
+	 * Get the editable email types
+	 *
+	 * @since 2.7.0
+	 * @return array<string,string> Labels by notification type.
+	 */
+	public static function get_types() {
+		return array_intersect_key(
+			Fanfic_Notifications::get_notification_types(),
+			array_flip(
+				array(
+					Fanfic_Notifications::TYPE_NEW_COMMENT,
+					Fanfic_Notifications::TYPE_COMMENT_REPLY,
+					Fanfic_Notifications::TYPE_NEW_STORY,
+					Fanfic_Notifications::TYPE_NEW_CHAPTER,
+					Fanfic_Notifications::TYPE_CHAPTER_UPDATE,
+					Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE,
+				)
+			)
+		);
 	}
 
 	/**
@@ -92,17 +107,49 @@ class Fanfic_Email_Templates {
 	 */
 	public static function get_default_template( $type ) {
 		$defaults = array(
-			self::TYPE_NEW_COMMENT => array(
+			Fanfic_Notifications::TYPE_NEW_COMMENT => array(
 				'subject' => __( 'New comment on "{{story_title}}"', 'fanfiction-manager' ),
-				'body'    => self::get_default_comment_template(),
+				'body'    => self::get_default_template_body(
+					__( 'New Comment', 'fanfiction-manager' ),
+					__( '{{author_name}} left a new comment on your story:', 'fanfiction-manager' ),
+					true
+				),
 			),
-			self::TYPE_NEW_CHAPTER => array(
-				'subject' => __( 'New chapter: "{{chapter_title}}" by {{author_name}}', 'fanfiction-manager' ),
-				'body'    => self::get_default_new_chapter_template(),
+			Fanfic_Notifications::TYPE_COMMENT_REPLY => array(
+				'subject' => __( '{{author_name}} replied to your comment on "{{story_title}}"', 'fanfiction-manager' ),
+				'body'    => self::get_default_template_body(
+					__( 'New Reply', 'fanfiction-manager' ),
+					__( '{{author_name}} replied to your comment on:', 'fanfiction-manager' ),
+					true
+				),
 			),
-			self::TYPE_NEW_STORY => array(
+			Fanfic_Notifications::TYPE_NEW_CHAPTER => array(
+				'subject' => __( 'New chapter in "{{story_title}}": {{chapter_title}}', 'fanfiction-manager' ),
+				'body'    => self::get_default_template_body(
+					__( 'New Chapter Published', 'fanfiction-manager' ),
+					__( '{{author_name}} just published {{chapter_title}} in:', 'fanfiction-manager' )
+				),
+			),
+			Fanfic_Notifications::TYPE_CHAPTER_UPDATE => array(
+				'subject' => __( 'Updated chapter in "{{story_title}}": {{chapter_title}}', 'fanfiction-manager' ),
+				'body'    => self::get_default_template_body(
+					__( 'Chapter Updated', 'fanfiction-manager' ),
+					__( '{{author_name}} updated {{chapter_title}} in:', 'fanfiction-manager' )
+				),
+			),
+			Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE => array(
+				'subject' => __( '"{{story_title}}" is now {{story_status}}', 'fanfiction-manager' ),
+				'body'    => self::get_default_template_body(
+					__( 'Story Status Changed', 'fanfiction-manager' ),
+					__( 'A story you follow by {{author_name}} is now {{story_status}}:', 'fanfiction-manager' )
+				),
+			),
+			Fanfic_Notifications::TYPE_NEW_STORY => array(
 				'subject' => __( 'New story: "{{story_title}}" by {{author_name}}', 'fanfiction-manager' ),
-				'body'    => self::get_default_new_story_template(),
+				'body'    => self::get_default_template_body(
+					__( 'New Story Published', 'fanfiction-manager' ),
+					__( '{{author_name}} just published a new story:', 'fanfiction-manager' )
+				),
 			),
 		);
 
@@ -130,17 +177,12 @@ class Fanfic_Email_Templates {
 			'story_url'      => '',
 			'chapter_title'  => '',
 			'chapter_url'    => '',
+			'story_status'   => '',
 			'comment_text'   => '',
-			'settings_url'   => '', // Will be set below
+			'settings_url'   => fanfic_get_dashboard_url() . '#notification-settings',
 		);
 
 		$variables = array_merge( $defaults, $variables );
-
-		// Add settings URL
-		$dashboard_page_id = get_option( 'fanfic_page_dashboard' );
-		if ( $dashboard_page_id ) {
-			$variables['settings_url'] = get_permalink( $dashboard_page_id ) . '?tab=notifications';
-		}
 
 		// Replace variables in subject
 		$subject = $template['subject'];
@@ -151,7 +193,8 @@ class Fanfic_Email_Templates {
 		// Replace variables in body
 		$body = $template['body'];
 		foreach ( $variables as $key => $value ) {
-			$body = str_replace( '{{' . $key . '}}', $value, $body );
+			$value = '_url' === substr( $key, -4 ) ? esc_url( $value ) : esc_html( $value );
+			$body  = str_replace( '{{' . $key . '}}', $value, $body );
 		}
 
 		return array(
@@ -175,26 +218,30 @@ class Fanfic_Email_Templates {
 			'settings_url' => __( 'Notification settings URL', 'fanfiction-manager' ),
 		);
 
+		$story = array(
+			'author_name' => __( 'Story author name', 'fanfiction-manager' ),
+			'story_title' => __( 'Story title', 'fanfiction-manager' ),
+			'story_url'   => __( 'Story URL', 'fanfiction-manager' ),
+		);
+		$chapter = array(
+			'chapter_title' => __( 'Chapter title', 'fanfiction-manager' ),
+			'chapter_url'   => __( 'Chapter URL', 'fanfiction-manager' ),
+		);
+		$comment = array(
+			'author_name'  => __( 'Comment author name', 'fanfiction-manager' ),
+			'chapter_url'  => __( 'Comment URL', 'fanfiction-manager' ),
+			'comment_text' => __( 'Comment text (truncated)', 'fanfiction-manager' ),
+		);
+
 		$type_specific = array(
-			self::TYPE_NEW_COMMENT => array(
-				'author_name'   => __( 'Comment author name', 'fanfiction-manager' ),
-				'story_title'   => __( 'Story title', 'fanfiction-manager' ),
-				'story_url'     => __( 'Story URL', 'fanfiction-manager' ),
-				'chapter_title' => __( 'Chapter title', 'fanfiction-manager' ),
-				'chapter_url'   => __( 'Chapter URL', 'fanfiction-manager' ),
-				'comment_text'  => __( 'Comment text (truncated)', 'fanfiction-manager' ),
-			),
-			self::TYPE_NEW_CHAPTER => array(
-				'author_name'   => __( 'Story author name', 'fanfiction-manager' ),
-				'story_title'   => __( 'Story title', 'fanfiction-manager' ),
-				'story_url'     => __( 'Story URL', 'fanfiction-manager' ),
-				'chapter_title' => __( 'Chapter title', 'fanfiction-manager' ),
-				'chapter_url'   => __( 'Chapter URL', 'fanfiction-manager' ),
-			),
-			self::TYPE_NEW_STORY => array(
-				'author_name' => __( 'Story author name', 'fanfiction-manager' ),
-				'story_title' => __( 'Story title', 'fanfiction-manager' ),
-				'story_url'   => __( 'Story URL', 'fanfiction-manager' ),
+			Fanfic_Notifications::TYPE_NEW_COMMENT         => array_merge( $story, $chapter, $comment ),
+			Fanfic_Notifications::TYPE_COMMENT_REPLY       => array_merge( $story, $chapter, $comment ),
+			Fanfic_Notifications::TYPE_NEW_CHAPTER         => array_merge( $story, $chapter ),
+			Fanfic_Notifications::TYPE_CHAPTER_UPDATE      => array_merge( $story, $chapter ),
+			Fanfic_Notifications::TYPE_NEW_STORY           => $story,
+			Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE => array_merge(
+				$story,
+				array( 'story_status' => __( 'New story status', 'fanfiction-manager' ) )
 			),
 		);
 
@@ -250,151 +297,40 @@ class Fanfic_Email_Templates {
 	}
 
 	/**
-	 * Default template for new comment notification
+	 * Default email body
 	 *
-	 * @since 1.0.0
+	 * @since 2.7.0
+	 * @param string $heading     Email heading.
+	 * @param string $intro       Sentence above the story title.
+	 * @param bool   $has_comment Whether the email quotes a comment.
 	 * @return string HTML template.
 	 */
-	private static function get_default_comment_template() {
+	private static function get_default_template_body( $heading, $intro, $has_comment = false ) {
 		ob_start();
 		?>
-<!DOCTYPE html>
-<html>
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title><?php esc_html_e( 'New Comment', 'fanfiction-manager' ); ?></title>
-	<style>
-		body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4f4f4; margin: 0; padding: 0; }
-		.container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-		.header { background: #0073aa; color: #fff; padding: 20px; text-align: center; }
-		.content { padding: 30px; }
-		.footer { background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666; }
-		.button { display: inline-block; padding: 12px 24px; background: #0073aa; color: #fff !important; text-decoration: none; border-radius: 4px; margin: 10px 0; }
-		.comment-box { background: #f8f8f8; padding: 15px; border-left: 4px solid #0073aa; margin: 15px 0; }
-	</style>
-</head>
-<body>
-	<div class="container">
-		<div class="header">
-			<h1><?php esc_html_e( 'New Comment', 'fanfiction-manager' ); ?></h1>
-		</div>
-		<div class="content">
-			<p><?php esc_html_e( 'Hello {{user_name}},', 'fanfiction-manager' ); ?></p>
-			<p><?php esc_html_e( '{{author_name}} left a new comment on your story:', 'fanfiction-manager' ); ?></p>
-			<h2><a href="{{story_url}}" style="color: #0073aa;">{{story_title}}</a></h2>
-			<div class="comment-box">
-				<strong><?php esc_html_e( 'Comment:', 'fanfiction-manager' ); ?></strong><br>
-				{{comment_text}}
-			</div>
-			<p style="text-align: center;">
-				<a href="{{chapter_url}}" class="button"><?php esc_html_e( 'Read Full Comment', 'fanfiction-manager' ); ?></a>
-			</p>
-		</div>
-		<div class="footer">
-			<p><?php esc_html_e( 'You received this email because you have notifications enabled for {{site_name}}.', 'fanfiction-manager' ); ?></p>
-			<p><a href="{{settings_url}}" style="color: #0073aa;"><?php esc_html_e( 'Manage your notification preferences', 'fanfiction-manager' ); ?></a></p>
-		</div>
+<div style="max-width: 600px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+	<div style="background: #0073aa; color: #fff; padding: 20px; text-align: center;">
+		<h1 style="margin: 0; color: #fff;"><?php echo esc_html( $heading ); ?></h1>
 	</div>
-</body>
-</html>
-		<?php
-		return ob_get_clean();
-	}
-
-	/**
-	 * Default template for new chapter notification
-	 *
-	 * @since 1.0.0
-	 * @return string HTML template.
-	 */
-	private static function get_default_new_chapter_template() {
-		ob_start();
-		?>
-<!DOCTYPE html>
-<html>
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title><?php esc_html_e( 'New Chapter', 'fanfiction-manager' ); ?></title>
-	<style>
-		body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4f4f4; margin: 0; padding: 0; }
-		.container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-		.header { background: #0073aa; color: #fff; padding: 20px; text-align: center; }
-		.content { padding: 30px; }
-		.footer { background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666; }
-		.button { display: inline-block; padding: 12px 24px; background: #0073aa; color: #fff !important; text-decoration: none; border-radius: 4px; margin: 10px 0; }
-	</style>
-</head>
-<body>
-	<div class="container">
-		<div class="header">
-			<h1><?php esc_html_e( 'New Chapter Published', 'fanfiction-manager' ); ?></h1>
+	<div style="padding: 30px;">
+		<p><?php esc_html_e( 'Hello {{user_name}},', 'fanfiction-manager' ); ?></p>
+		<p><?php echo esc_html( $intro ); ?></p>
+		<h2><a href="{{story_url}}" style="color: #0073aa;">{{story_title}}</a></h2>
+		<?php if ( $has_comment ) : ?>
+		<div style="background: #f8f8f8; padding: 15px; border-left: 4px solid #0073aa; margin: 15px 0;">
+			<strong><?php esc_html_e( 'Comment:', 'fanfiction-manager' ); ?></strong><br>
+			{{comment_text}}
 		</div>
-		<div class="content">
-			<p><?php esc_html_e( 'Hello {{user_name}},', 'fanfiction-manager' ); ?></p>
-			<p><?php esc_html_e( '{{author_name}} just published a new chapter:', 'fanfiction-manager' ); ?></p>
-			<h2><a href="{{chapter_url}}" style="color: #0073aa;">{{chapter_title}}</a></h2>
-			<p><?php esc_html_e( 'From the story:', 'fanfiction-manager' ); ?> <strong><a href="{{story_url}}" style="color: #0073aa;">{{story_title}}</a></strong></p>
-			<p style="text-align: center;">
-				<a href="{{chapter_url}}" class="button"><?php esc_html_e( 'Read Now', 'fanfiction-manager' ); ?></a>
-			</p>
-		</div>
-		<div class="footer">
-			<p><?php esc_html_e( 'You received this email because you subscribed to updates from {{author_name}} on {{site_name}}.', 'fanfiction-manager' ); ?></p>
-			<p><a href="{{settings_url}}" style="color: #0073aa;"><?php esc_html_e( 'Manage your notification preferences', 'fanfiction-manager' ); ?></a></p>
-		</div>
+		<?php endif; ?>
+		<p style="text-align: center;">
+			<a href="{{chapter_url}}" style="display: inline-block; padding: 12px 24px; background: #0073aa; color: #fff; text-decoration: none; border-radius: 4px;"><?php echo esc_html( $has_comment ? __( 'Read Full Comment', 'fanfiction-manager' ) : __( 'Read Now', 'fanfiction-manager' ) ); ?></a>
+		</p>
 	</div>
-</body>
-</html>
-		<?php
-		return ob_get_clean();
-	}
-
-	/**
-	 * Default template for new story notification
-	 *
-	 * @since 1.0.0
-	 * @return string HTML template.
-	 */
-	private static function get_default_new_story_template() {
-		ob_start();
-		?>
-<!DOCTYPE html>
-<html>
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title><?php esc_html_e( 'New Story', 'fanfiction-manager' ); ?></title>
-	<style>
-		body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4f4f4; margin: 0; padding: 0; }
-		.container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-		.header { background: #0073aa; color: #fff; padding: 20px; text-align: center; }
-		.content { padding: 30px; }
-		.footer { background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666; }
-		.button { display: inline-block; padding: 12px 24px; background: #0073aa; color: #fff !important; text-decoration: none; border-radius: 4px; margin: 10px 0; }
-	</style>
-</head>
-<body>
-	<div class="container">
-		<div class="header">
-			<h1><?php esc_html_e( 'New Story Published', 'fanfiction-manager' ); ?></h1>
-		</div>
-		<div class="content">
-			<p><?php esc_html_e( 'Hello {{user_name}},', 'fanfiction-manager' ); ?></p>
-			<p><?php esc_html_e( '{{author_name}} just published a new story:', 'fanfiction-manager' ); ?></p>
-			<h2><a href="{{story_url}}" style="color: #0073aa;">{{story_title}}</a></h2>
-			<p style="text-align: center;">
-				<a href="{{story_url}}" class="button"><?php esc_html_e( 'Start Reading', 'fanfiction-manager' ); ?></a>
-			</p>
-		</div>
-		<div class="footer">
-			<p><?php esc_html_e( 'You received this email because you subscribed to updates from {{author_name}} on {{site_name}}.', 'fanfiction-manager' ); ?></p>
-			<p><a href="{{settings_url}}" style="color: #0073aa;"><?php esc_html_e( 'Manage your notification preferences', 'fanfiction-manager' ); ?></a></p>
-		</div>
+	<div style="background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666;">
+		<p><?php esc_html_e( 'You received this email because you have notifications enabled for {{site_name}}.', 'fanfiction-manager' ); ?></p>
+		<p><a href="{{settings_url}}" style="color: #0073aa;"><?php esc_html_e( 'Manage your notification preferences', 'fanfiction-manager' ); ?></a></p>
 	</div>
-</body>
-</html>
+</div>
 		<?php
 		return ob_get_clean();
 	}

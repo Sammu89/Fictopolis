@@ -34,12 +34,6 @@ class Fanfic_Email_Subscriptions {
 	 * @return void
 	 */
 	public static function init() {
-		// Hook into chapter publish event
-		add_action( 'transition_post_status', array( __CLASS__, 'handle_chapter_publish' ), 10, 3 );
-
-		// Hook into comment notifications
-		add_action( 'wp_insert_comment', array( __CLASS__, 'handle_comment_notify' ), 10, 2 );
-
 		// AJAX handlers are now registered in class-fanfic-ajax-handlers.php
 
 		// Handle unsubscribe from query parameters
@@ -379,65 +373,6 @@ class Fanfic_Email_Subscriptions {
 		) );
 
 		return $emails ? $emails : array();
-	}
-
-	/**
-	 * Handle chapter publish event
-	 *
-	 * Triggered when chapter transitions to publish status.
-	 * Passes to Email Queue for async processing.
-	 *
-	 * @since 1.0.0
-	 * @param string  $new_status New post status.
-	 * @param string  $old_status Old post status.
-	 * @param WP_Post $post       Post object.
-	 * @return void
-	 */
-	public static function handle_chapter_publish( $new_status, $old_status, $post ) {
-		// Only handle chapter posts
-		if ( 'fanfiction_chapter' !== $post->post_type ) {
-			return;
-		}
-
-		// Only trigger on publish (not on updates)
-		if ( 'publish' !== $new_status || 'publish' === $old_status ) {
-			return;
-		}
-
-		// Let Email Queue handle the async processing
-		if ( class_exists( 'Fanfic_Email_Queue' ) ) {
-			Fanfic_Email_Queue::handle_chapter_publish( $new_status, $old_status, $post );
-		}
-	}
-
-	/**
-	 * Handle comment notification
-	 *
-	 * @since 1.0.0
-	 * @param int        $comment_id Comment ID.
-	 * @param int|string $approved   Comment approval status.
-	 * @return void
-	 */
-	public static function handle_comment_notify( $comment_id, $approved ) {
-		// Only process approved comments
-		if ( 1 !== $approved && 'approved' !== $approved ) {
-			return;
-		}
-
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			return;
-		}
-
-		$post = get_post( $comment->comment_post_ID );
-		if ( ! $post || ! in_array( $post->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
-			return;
-		}
-
-		// Create notification for post author (handled by Notifications class)
-		if ( class_exists( 'Fanfic_Notifications' ) ) {
-			Fanfic_Notifications::create_comment_notification( $comment_id );
-		}
 	}
 
 	/**

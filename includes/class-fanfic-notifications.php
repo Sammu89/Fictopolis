@@ -49,6 +49,29 @@ class Fanfic_Notifications {
 	const TYPE_MOD_MESSAGE_REPLY = 'mod_message_reply';
 
 	/**
+	 * Cron hook that announces a story or chapter to its followers.
+	 *
+	 * @var string
+	 */
+	const ANNOUNCE_HOOK = 'fanfic_announce_to_followers';
+
+	/**
+	 * Post meta set once followers know about a story or chapter.
+	 *
+	 * Hiding and publishing it again does not announce it twice.
+	 *
+	 * @var string
+	 */
+	const ANNOUNCED_META = '_fanfic_announced';
+
+	/**
+	 * Post meta with the last story status followers know about.
+	 *
+	 * @var string
+	 */
+	const ANNOUNCED_STATUS_META = '_fanfic_announced_status';
+
+	/**
 	 * Cron continuation hook for old-notification cleanup.
 	 *
 	 * @var string
@@ -112,15 +135,17 @@ class Fanfic_Notifications {
 
 		// Hook into WordPress comment system
 		add_action( 'wp_insert_comment', array( __CLASS__, 'handle_new_comment' ), 10, 2 );
+		add_action( 'comment_unapproved_to_approved', array( __CLASS__, 'handle_approved_comment' ) );
 
-		// Hook into chapter publish
+		// Announce new and changed content to followers through WP-Cron
+		add_action( self::ANNOUNCE_HOOK, array( __CLASS__, 'process_announcement' ), 10, 2 );
+		add_action( 'fanfic_chapter_content_updated', array( __CLASS__, 'handle_chapter_content_updated' ) );
+
+		// Hook into story and chapter publish
 		add_action( 'transition_post_status', array( __CLASS__, 'handle_post_transition' ), 10, 3 );
 
-		// Hook into taxonomy changes
+		// Hook into story status changes
 		add_action( 'set_object_terms', array( __CLASS__, 'handle_taxonomy_change' ), 10, 6 );
-
-		// Hook into post updates (for title changes)
-		add_action( 'post_updated', array( __CLASS__, 'handle_title_change' ), 10, 3 );
 	}
 
 	/**
@@ -143,30 +168,7 @@ class Fanfic_Notifications {
 			return false;
 		}
 
-		$valid_types = array(
-			self::TYPE_NEW_COMMENT,
-			self::TYPE_NEW_CHAPTER,
-			self::TYPE_NEW_STORY,
-			self::TYPE_COMMENT_REPLY,
-			self::TYPE_STORY_UPDATE,
-			self::TYPE_COAUTHOR_INVITE,
-			self::TYPE_COAUTHOR_ACCEPTED,
-			self::TYPE_COAUTHOR_REFUSED,
-			self::TYPE_COAUTHOR_REMOVED,
-			self::TYPE_COAUTHOR_DISABLED,
-			self::TYPE_COAUTHOR_ENABLED,
-			self::TYPE_CHAPTER_UPDATE,
-			self::TYPE_STORY_STATUS_CHANGE,
-			self::TYPE_USER_BANNED,
-			self::TYPE_USER_UNBANNED,
-			self::TYPE_MOD_CONTENT_BLOCKED,
-			self::TYPE_MOD_MESSAGE_UNBLOCKED,
-			self::TYPE_MOD_MESSAGE_IGNORED,
-			self::TYPE_MOD_MESSAGE_DELETED,
-			self::TYPE_MOD_MESSAGE_REPLY,
-		);
-
-		if ( ! in_array( $type, $valid_types, true ) ) {
+		if ( ! array_key_exists( $type, self::get_notification_types() ) ) {
 			return false;
 		}
 
@@ -752,6 +754,10 @@ class Fanfic_Notifications {
 			self::TYPE_STORY_STATUS_CHANGE => __( 'Story Status Change', 'fanfiction-manager' ),
 			self::TYPE_USER_BANNED => __( 'Account Suspended', 'fanfiction-manager' ),
 			self::TYPE_USER_UNBANNED => __( 'Account Reinstated', 'fanfiction-manager' ),
+			self::TYPE_MOD_CONTENT_BLOCKED => __( 'Content Blocked', 'fanfiction-manager' ),
+			self::TYPE_MOD_MESSAGE_UNBLOCKED => __( 'Content Unblocked', 'fanfiction-manager' ),
+			self::TYPE_MOD_MESSAGE_IGNORED => __( 'Moderation Message Closed', 'fanfiction-manager' ),
+			self::TYPE_MOD_MESSAGE_DELETED => __( 'Moderation Message Deleted', 'fanfiction-manager' ),
 			self::TYPE_MOD_MESSAGE_REPLY => __( 'Moderation Reply', 'fanfiction-manager' ),
 		);
 	}
@@ -804,21 +810,7 @@ class Fanfic_Notifications {
 		}
 
 		// Validate type
-		$valid_types = array(
-			self::TYPE_NEW_COMMENT,
-			self::TYPE_NEW_CHAPTER,
-			self::TYPE_NEW_STORY,
-			self::TYPE_COMMENT_REPLY,
-			self::TYPE_STORY_UPDATE,
-			self::TYPE_COAUTHOR_INVITE,
-			self::TYPE_COAUTHOR_ACCEPTED,
-			self::TYPE_COAUTHOR_REFUSED,
-			self::TYPE_COAUTHOR_REMOVED,
-			self::TYPE_COAUTHOR_DISABLED,
-			self::TYPE_COAUTHOR_ENABLED,
-		);
-
-		if ( ! in_array( $type, $valid_types, true ) ) {
+		if ( ! array_key_exists( $type, self::get_notification_types() ) ) {
 			return 0;
 		}
 
@@ -833,7 +825,7 @@ class Fanfic_Notifications {
 
 		foreach ( $user_ids as $user_id ) {
 			$user_id = absint( $user_id );
-			if ( ! $user_id || ! get_user_by( 'ID', $user_id ) ) {
+			if ( ! $user_id || ! get_user_by( 'ID', $user_id ) || ! Fanfic_Notification_Preferences::should_create_inapp( $user_id, $type ) ) {
 				continue;
 			}
 
@@ -860,81 +852,147 @@ class Fanfic_Notifications {
 	}
 
 	/**
-	 * Create chapter notification
+	 * Check whether followers may be told about a story or chapter
 	 *
-	 * Legacy chapter notifications are disabled.
-	 *
-	 * @since 1.0.0
-	 * @param int $chapter_id Chapter ID.
-	 * @param int $story_id   Story ID.
-	 * @return int Count of notifications created.
+	 * @since 2.7.0
+	 * @param int $post_id Story or chapter ID.
+	 * @return bool
 	 */
-	public static function create_chapter_notification( $chapter_id, $story_id ) {
-		$chapter = get_post( $chapter_id );
-		$story   = get_post( $story_id );
-
-		if ( ! $chapter || ! $story ) {
-			return 0;
+	public static function can_announce( $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post || 'publish' !== $post->post_status || fanfic_is_post_blocked( $post->ID ) ) {
+			return false;
 		}
 
-		$follower_ids = self::get_author_follower_user_ids( $story->post_author );
-		if ( empty( $follower_ids ) ) {
-			return 0;
+		if ( 'fanfiction_story' === $post->post_type ) {
+			return true;
 		}
 
-		$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
-		$chapter_label  = $chapter_number ? sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $chapter_number ) : $chapter->post_title;
-		$author_name    = get_the_author_meta( 'display_name', $story->post_author );
-
-		$message = sprintf(
-			/* translators: 1: author name, 2: chapter label, 3: story title */
-			__( '%1$s published %2$s in "%3$s"', 'fanfiction-manager' ),
-			$author_name,
-			$chapter_label,
-			$story->post_title
-		);
-
-		$data = array(
-			'chapter_id' => $chapter_id,
-			'story_id'   => $story_id,
-			'post_url'   => get_permalink( $chapter_id ),
-		);
-
-		return self::batch_create_notifications( $follower_ids, self::TYPE_NEW_CHAPTER, $message, $data );
+		return 'fanfiction_chapter' === $post->post_type && self::can_announce( $post->post_parent );
 	}
 
 	/**
-	 * Create new-story notifications for author followers.
+	 * Schedule an announcement
 	 *
-	 * @since 2.2.0
-	 * @param int $story_id Story ID.
-	 * @return int
+	 * WP-Cron ignores a repeated announcement within 10 minutes.
+	 *
+	 * @since 2.7.0
+	 * @param string $type    Notification type.
+	 * @param int    $post_id Story or chapter ID.
+	 * @return void
 	 */
-	public static function create_author_new_story_notification( $story_id ) {
-		$story = get_post( $story_id );
-		if ( ! $story || 'fanfiction_story' !== $story->post_type ) {
-			return 0;
+	private static function schedule_announcement( $type, $post_id ) {
+		if ( self::can_announce( $post_id ) ) {
+			wp_schedule_single_event( time(), self::ANNOUNCE_HOOK, array( $type, (int) $post_id ) );
+		}
+	}
+
+	/**
+	 * Notify and email the followers of a story or chapter
+	 *
+	 * WP-Cron action handler.
+	 *
+	 * @since 2.7.0
+	 * @param string $type    Notification type.
+	 * @param int    $post_id Story or chapter ID.
+	 * @return void
+	 */
+	public static function process_announcement( $type, $post_id ) {
+		if ( ! self::can_announce( $post_id ) ) {
+			return;
 		}
 
-		$follower_ids = self::get_author_follower_user_ids( $story->post_author );
-		if ( empty( $follower_ids ) ) {
-			return 0;
+		$is_new = in_array( $type, array( self::TYPE_NEW_STORY, self::TYPE_NEW_CHAPTER ), true );
+		if ( $is_new && get_post_meta( $post_id, self::ANNOUNCED_META, true ) ) {
+			return;
 		}
 
-		$author_name = get_the_author_meta( 'display_name', $story->post_author );
-		$message     = sprintf(
-			/* translators: 1: author name, 2: story title */
-			__( '%1$s published a new story: "%2$s"', 'fanfiction-manager' ),
-			$author_name,
-			$story->post_title
-		);
-
-		$data = array(
+		$post      = get_post( $post_id );
+		$story_id  = 'fanfiction_chapter' === $post->post_type ? (int) $post->post_parent : $post->ID;
+		$author_id = (int) get_post_field( 'post_author', $story_id );
+		$variables = Fanfic_Email_Queue::get_post_variables( $post );
+		$user_ids  = Fanfic_Follows::get_author_follower_user_ids( $author_id );
+		$data      = array(
 			'story_id' => $story_id,
-			'post_url' => get_permalink( $story_id ),
+			'post_url' => $variables['chapter_url'],
 		);
 
-		return self::batch_create_notifications( $follower_ids, self::TYPE_NEW_STORY, $message, $data );
+		if ( self::TYPE_NEW_STORY !== $type ) {
+			$user_ids = array_merge( $user_ids, Fanfic_Follows::get_post_follower_user_ids( $story_id, $author_id ) );
+		}
+
+		switch ( $type ) {
+			case self::TYPE_NEW_STORY:
+				/* translators: 1: author name, 2: story title */
+				$message = sprintf( __( '%1$s published a new story: "%2$s"', 'fanfiction-manager' ), $variables['author_name'], $variables['story_title'] );
+
+				// The announcement covers the chapters the story already has.
+				foreach ( self::get_unannounced_chapter_ids( $story_id ) as $chapter_id ) {
+					update_post_meta( $chapter_id, self::ANNOUNCED_META, 1 );
+				}
+				break;
+
+			case self::TYPE_NEW_CHAPTER:
+				/* translators: 1: author name, 2: chapter label, 3: story title */
+				$message = sprintf( __( '%1$s published %2$s in "%3$s"', 'fanfiction-manager' ), $variables['author_name'], $variables['chapter_title'], $variables['story_title'] );
+				$data['chapter_id'] = $post_id;
+				break;
+
+			case self::TYPE_CHAPTER_UPDATE:
+				/* translators: 1: chapter label, 2: story title */
+				$message  = sprintf( __( '%1$s of "%2$s" has been updated', 'fanfiction-manager' ), $variables['chapter_title'], $variables['story_title'] );
+				$user_ids = array_merge( $user_ids, Fanfic_Follows::get_post_follower_user_ids( $post_id, $author_id ) );
+				$data['chapter_id'] = $post_id;
+				break;
+
+			case self::TYPE_STORY_STATUS_CHANGE:
+				// The author may have put the previous status back.
+				if ( get_post_meta( $post_id, self::ANNOUNCED_STATUS_META, true ) === $variables['story_status'] ) {
+					return;
+				}
+				update_post_meta( $post_id, self::ANNOUNCED_STATUS_META, $variables['story_status'] );
+
+				/* translators: 1: story title, 2: new status */
+				$message = sprintf( __( '"%1$s" is now %2$s', 'fanfiction-manager' ), $variables['story_title'], $variables['story_status'] );
+				break;
+
+			default:
+				return;
+		}
+
+		if ( $is_new ) {
+			update_post_meta( $post_id, self::ANNOUNCED_META, 1 );
+		}
+
+		self::batch_create_notifications( array_unique( $user_ids ), $type, $message, $data );
+		Fanfic_Email_Queue::schedule_announcement( $type, $post_id );
+	}
+
+	/**
+	 * Get the published chapters of a story that followers do not know about
+	 *
+	 * @since 2.7.0
+	 * @param int $story_id Story ID.
+	 * @return array<int>
+	 */
+	private static function get_unannounced_chapter_ids( $story_id ) {
+		return get_posts(
+			array(
+				'post_type'      => 'fanfiction_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+				'meta_query'     => array(
+					array(
+						'key'     => self::ANNOUNCED_META,
+						'compare' => 'NOT EXISTS',
+					),
+				),
+			)
+		);
 	}
 
 	/**
@@ -957,6 +1015,8 @@ class Fanfic_Notifications {
 			return false;
 		}
 
+		$post_title = wp_specialchars_decode( $post->post_title, ENT_QUOTES );
+
 		$commenter = get_userdata( $comment->user_id );
 		$commenter_name = $commenter ? $commenter->display_name : $comment->comment_author;
 
@@ -966,7 +1026,13 @@ class Fanfic_Notifications {
 			'post_title'     => $post->post_title,
 			'commenter_name' => $commenter_name,
 			'comment_text'   => wp_trim_words( $comment->comment_content, 20 ),
+			'post_url'       => get_comment_link( $comment ),
 		);
+
+		$email_variables                 = Fanfic_Email_Queue::get_post_variables( $post );
+		$email_variables['author_name']  = $commenter_name;
+		$email_variables['comment_text'] = wp_trim_words( $comment->comment_content, 50 );
+		$email_variables['chapter_url']  = $data['post_url'];
 
 		$notified_users = array();
 
@@ -980,17 +1046,12 @@ class Fanfic_Notifications {
 						/* translators: 1: commenter name, 2: post title */
 						__( '%1$s replied to your comment on "%2$s"', 'fanfiction-manager' ),
 						$commenter_name,
-						$post->post_title
+						$post_title
 					);
 
-					self::create_notification(
-						$parent_comment->user_id,
-						self::TYPE_COMMENT_REPLY,
-						$reply_message,
-						$data
-					);
+					self::notify_about_comment( (int) $parent_comment->user_id, self::TYPE_COMMENT_REPLY, $reply_message, $data, $email_variables );
 
-					$notified_users[] = $parent_comment->user_id;
+					$notified_users[] = (int) $parent_comment->user_id;
 				}
 			}
 		}
@@ -998,198 +1059,76 @@ class Fanfic_Notifications {
 		// 2. Notify the post author (story/chapter author) of ALL comments on their content
 		// Don't notify author of their own comments
 		// Don't notify if already notified as parent comment author
-		if ( $post->post_author > 0 && $post->post_author != $comment->user_id && ! in_array( $post->post_author, $notified_users, true ) ) {
+		if ( $post->post_author > 0 && $post->post_author != $comment->user_id && ! in_array( (int) $post->post_author, $notified_users, true ) ) {
 			$author_message = sprintf(
 				/* translators: 1: commenter name, 2: post title */
 				__( '%1$s commented on "%2$s"', 'fanfiction-manager' ),
 				$commenter_name,
-				$post->post_title
+				$post_title
 			);
 
-			self::create_notification(
-				$post->post_author,
-				self::TYPE_NEW_COMMENT,
-				$author_message,
-				$data
-			);
+			self::notify_about_comment( (int) $post->post_author, self::TYPE_NEW_COMMENT, $author_message, $data, $email_variables );
 		}
 
 		return true;
 	}
 
 	/**
-	 * Create chapter update notification for story followers
+	 * Notify and email one user about a comment, as their settings allow
 	 *
-	 * Notifies users who follow the parent story when a chapter is updated.
-	 *
-	 * @since 1.8.0
-	 * @param int $chapter_id Chapter ID.
-	 * @param int $story_id   Story ID.
-	 * @return int Count of notifications created.
+	 * @since 2.7.0
+	 * @param int    $user_id         User ID.
+	 * @param string $type            Notification type.
+	 * @param string $message         Notification message.
+	 * @param array  $data            Notification data.
+	 * @param array  $email_variables Email template variables.
+	 * @return void
 	 */
-	public static function create_chapter_update_notification( $chapter_id, $story_id ) {
-		$chapter = get_post( $chapter_id );
-		$story   = get_post( $story_id );
-
-		if ( ! $chapter || ! $story ) {
-			return 0;
+	private static function notify_about_comment( $user_id, $type, $message, $data, $email_variables ) {
+		if ( Fanfic_Notification_Preferences::should_create_inapp( $user_id, $type ) ) {
+			self::create_notification( $user_id, $type, $message, $data );
 		}
 
-		$chapter_number = get_post_meta( $chapter_id, '_chapter_number', true );
-		$chapter_label  = $chapter_number ? sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $chapter_number ) : $chapter->post_title;
-
-		$message = sprintf(
-			/* translators: 1: chapter label, 2: story title */
-			__( '%1$s of "%2$s" has been updated', 'fanfiction-manager' ),
-			$chapter_label,
-			$story->post_title
-		);
-
-		$data = array(
-			'chapter_id' => $chapter_id,
-			'story_id'   => $story_id,
-			'post_url'   => get_permalink( $chapter_id ),
-		);
-
-		// Notify story followers and author followers without duplicating users.
-		$follower_ids = array_unique(
-			array_merge(
-				self::get_story_follower_user_ids( $story_id, $story->post_author ),
-				self::get_author_follower_user_ids( $story->post_author )
-			)
-		);
-
-		if ( empty( $follower_ids ) ) {
-			return 0;
+		if ( Fanfic_Notification_Preferences::should_send_comment_email( $user_id ) ) {
+			Fanfic_Email_Sender::queue_email( $user_id, $type, $email_variables );
 		}
-
-		return self::batch_create_notifications( $follower_ids, self::TYPE_CHAPTER_UPDATE, $message, $data );
-	}
-
-	/**
-	 * Create story status change notification
-	 *
-	 * Notifies story followers when story status changes (e.g., ongoing → completed).
-	 *
-	 * @since 1.8.0
-	 * @param int    $story_id   Story ID.
-	 * @param string $new_status New status term name.
-	 * @param string $old_status Old status term name.
-	 * @return int Count of notifications created.
-	 */
-	public static function create_story_status_notification( $story_id, $new_status, $old_status ) {
-		$story = get_post( $story_id );
-		if ( ! $story ) {
-			return 0;
-		}
-
-		$message = sprintf(
-			/* translators: 1: story title, 2: new status */
-			__( '"%1$s" is now %2$s', 'fanfiction-manager' ),
-			$story->post_title,
-			$new_status
-		);
-
-		$data = array(
-			'story_id'   => $story_id,
-			'old_status' => $old_status,
-			'new_status' => $new_status,
-			'post_url'   => get_permalink( $story_id ),
-		);
-
-		$follower_ids = array_unique(
-			array_merge(
-				self::get_story_follower_user_ids( $story_id, $story->post_author ),
-				self::get_author_follower_user_ids( $story->post_author )
-			)
-		);
-
-		if ( empty( $follower_ids ) ) {
-			return 0;
-		}
-
-		return self::batch_create_notifications( $follower_ids, self::TYPE_STORY_STATUS_CHANGE, $message, $data );
-	}
-
-	/**
-	 * Get logged-in user IDs who follow a story
-	 *
-	 * Queries the interactions table for users who have followed the story.
-	 * Excludes the story author to avoid self-notifications.
-	 *
-	 * @since 1.8.0
-	 * @param int $story_id  Story ID.
-	 * @param int $author_id Story author ID to exclude.
-	 * @return array Array of user IDs.
-	 */
-	private static function get_story_follower_user_ids( $story_id, $author_id = 0 ) {
-		global $wpdb;
-
-		$table = $wpdb->prefix . 'fanfic_interactions';
-		$sql   = $wpdb->prepare(
-			"SELECT DISTINCT user_id FROM {$table}
-			WHERE chapter_id = %d AND interaction_type = 'follow' AND user_id > 0",
-			absint( $story_id )
-		);
-
-		if ( $author_id ) {
-			$sql .= $wpdb->prepare( ' AND user_id != %d', absint( $author_id ) );
-		}
-
-		$ids = $wpdb->get_col( $sql );
-
-		return $ids ? array_map( 'absint', $ids ) : array();
-	}
-
-	/**
-	 * Get logged-in user IDs who follow an author.
-	 *
-	 * @since 2.2.0
-	 * @param int $author_id Author user ID.
-	 * @return array<int>
-	 */
-	private static function get_author_follower_user_ids( $author_id ) {
-		if ( ! class_exists( 'Fanfic_Follows' ) ) {
-			return array();
-		}
-
-		return Fanfic_Follows::get_author_follower_user_ids( $author_id );
 	}
 
 	/**
 	 * Handle new comment
 	 *
-	 * WordPress hook handler for wp_insert_comment.
+	 * WordPress hook handler for wp_insert_comment. A comment that waits for
+	 * moderation is notified when it is approved.
 	 *
 	 * @since 1.0.0
 	 * @param int        $comment_id Comment ID.
-	 * @param int|string $approved   Comment approval status.
+	 * @param WP_Comment $comment    Comment object.
 	 * @return void
 	 */
-	public static function handle_new_comment( $comment_id, $approved ) {
-		// Only process approved comments
-		if ( 1 !== $approved && 'approved' !== $approved ) {
-			return;
+	public static function handle_new_comment( $comment_id, $comment ) {
+		if ( '1' === (string) $comment->comment_approved ) {
+			self::handle_approved_comment( $comment );
 		}
+	}
 
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			return;
-		}
-
+	/**
+	 * Handle a comment that became public
+	 *
+	 * @since 2.7.0
+	 * @param WP_Comment $comment Comment object.
+	 * @return void
+	 */
+	public static function handle_approved_comment( $comment ) {
 		$post = get_post( $comment->comment_post_ID );
-		if ( ! $post || ! in_array( $post->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
-			return;
+		if ( $post && in_array( $post->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
+			self::create_comment_notification( $comment->comment_ID );
 		}
-
-		// Create notification
-		self::create_comment_notification( $comment_id );
 	}
 
 	/**
 	 * Handle post status transition
 	 *
-	 * WordPress hook handler for transition_post_status.
+	 * Announces stories and chapters the first time readers can see them.
 	 *
 	 * @since 1.0.0
 	 * @param string  $new_status New post status.
@@ -1198,36 +1137,45 @@ class Fanfic_Notifications {
 	 * @return void
 	 */
 	public static function handle_post_transition( $new_status, $old_status, $post ) {
-		// Handle chapter publish
-		if ( 'fanfiction_chapter' === $post->post_type ) {
-			if ( 'publish' !== $new_status ) {
-				return;
-			}
-
-			if ( 'publish' !== $old_status ) {
-				// New publish — create chapter notification
-				self::create_chapter_notification( $post->ID, $post->post_parent );
-			} else {
-				// Re-publish (update) — notify chapter bookmarkers and story followers
-				self::create_chapter_update_notification( $post->ID, $post->post_parent );
-			}
+		if ( 'publish' !== $new_status || 'publish' === $old_status ) {
 			return;
 		}
 
-		// Handle story status changes
-		if ( 'fanfiction_story' === $post->post_type ) {
-			if ( 'publish' === $new_status && 'publish' !== $old_status ) {
-				self::create_author_new_story_notification( $post->ID );
-			}
-
+		if ( 'fanfiction_chapter' === $post->post_type ) {
+			self::schedule_announcement( self::TYPE_NEW_CHAPTER, $post->ID );
 			return;
+		}
+
+		if ( 'fanfiction_story' !== $post->post_type ) {
+			return;
+		}
+
+		if ( ! get_post_meta( $post->ID, self::ANNOUNCED_META, true ) ) {
+			self::schedule_announcement( self::TYPE_NEW_STORY, $post->ID );
+			return;
+		}
+
+		// Chapters published while the story was hidden.
+		foreach ( self::get_unannounced_chapter_ids( $post->ID ) as $chapter_id ) {
+			self::schedule_announcement( self::TYPE_NEW_CHAPTER, $chapter_id );
 		}
 	}
 
 	/**
-	 * Handle taxonomy changes for stories
+	 * Handle a significant change to a chapter's text
 	 *
-	 * Handles story taxonomy change events.
+	 * @since 2.7.0
+	 * @param int $chapter_id Chapter ID.
+	 * @return void
+	 */
+	public static function handle_chapter_content_updated( $chapter_id ) {
+		if ( get_post_meta( $chapter_id, self::ANNOUNCED_META, true ) ) {
+			self::schedule_announcement( self::TYPE_CHAPTER_UPDATE, $chapter_id );
+		}
+	}
+
+	/**
+	 * Handle story status changes
 	 *
 	 * @since 1.0.16
 	 * @param int    $object_id  Object ID (post ID).
@@ -1239,339 +1187,28 @@ class Fanfic_Notifications {
 	 * @return void
 	 */
 	public static function handle_taxonomy_change( $object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids ) {
-		// Get the post
-		$post = get_post( $object_id );
-
-		if ( ! $post || 'fanfiction_story' !== $post->post_type ) {
+		if ( 'fanfiction_status' !== $taxonomy || empty( $old_tt_ids ) || empty( $tt_ids ) ) {
 			return;
 		}
 
-		// Only notify for published stories
-		if ( 'publish' !== $post->post_status ) {
+		if ( array_map( 'intval', $tt_ids ) === array_map( 'intval', $old_tt_ids ) || ! get_post_meta( $object_id, self::ANNOUNCED_META, true ) ) {
 			return;
 		}
 
-		// Check if terms actually changed
-		if ( $tt_ids === $old_tt_ids ) {
+		if ( metadata_exists( 'post', $object_id, self::ANNOUNCED_STATUS_META ) ) {
+			self::schedule_announcement( self::TYPE_STORY_STATUS_CHANGE, $object_id );
 			return;
 		}
 
-		// Get relevant taxonomies (genre, status, and custom taxonomies)
-		$relevant_taxonomies = array( 'fanfiction_genre', 'fanfiction_status' );
-
-		// Add custom taxonomies registered for stories
-		$custom_taxonomies = get_object_taxonomies( 'fanfiction_story', 'names' );
-		foreach ( $custom_taxonomies as $custom_tax ) {
-			if ( ! in_array( $custom_tax, $relevant_taxonomies, true ) ) {
-				$relevant_taxonomies[] = $custom_tax;
+		$old_names = array();
+		foreach ( $old_tt_ids as $tt_id ) {
+			$term = get_term_by( 'term_taxonomy_id', $tt_id );
+			if ( $term ) {
+				$old_names[] = $term->name;
 			}
 		}
 
-		// Only notify for relevant taxonomies
-		if ( ! in_array( $taxonomy, $relevant_taxonomies, true ) ) {
-			return;
-		}
-
-		// For fanfiction_status changes, notify story followers immediately
-		if ( 'fanfiction_status' === $taxonomy ) {
-			$old_terms = array();
-			if ( ! empty( $old_tt_ids ) ) {
-				foreach ( $old_tt_ids as $tt_id ) {
-					$term = get_term_by( 'term_taxonomy_id', $tt_id );
-					if ( $term && ! is_wp_error( $term ) ) {
-						$old_terms[] = $term->name;
-					}
-				}
-			}
-
-			$new_terms = array();
-			if ( ! empty( $tt_ids ) ) {
-				foreach ( $tt_ids as $tt_id ) {
-					$term = get_term_by( 'term_taxonomy_id', $tt_id );
-					if ( $term && ! is_wp_error( $term ) ) {
-						$new_terms[] = $term->name;
-					}
-				}
-			}
-
-			$old_status_name = ! empty( $old_terms ) ? implode( ', ', $old_terms ) : __( 'none', 'fanfiction-manager' );
-			$new_status_name = ! empty( $new_terms ) ? implode( ', ', $new_terms ) : __( 'none', 'fanfiction-manager' );
-
-			if ( $old_status_name !== $new_status_name ) {
-				self::create_story_status_notification( $object_id, $new_status_name, $old_status_name );
-			}
-			return;
-		}
-
-		// Queue debounced notification (waits 20 minutes, consolidates multiple changes)
-		self::queue_debounced_notification(
-			$object_id,
-			'taxonomy_' . $taxonomy,
-			array(
-				'taxonomy' => $taxonomy,
-				'tt_ids'   => $tt_ids,
-			)
-		);
-	}
-
-	/**
-	 * Handle title changes for stories and chapters
-	 *
-	 * Handles story/chapter title change events.
-	 *
-	 * @since 1.0.16
-	 * @param int     $post_id     Post ID.
-	 * @param WP_Post $post_after  Post object after update.
-	 * @param WP_Post $post_before Post object before update.
-	 * @return void
-	 */
-	public static function handle_title_change( $post_id, $post_after, $post_before ) {
-		// Only handle stories and chapters
-		if ( ! in_array( $post_after->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
-			return;
-		}
-
-		// Only notify for published content
-		if ( 'publish' !== $post_after->post_status ) {
-			return;
-		}
-
-		// Check if title actually changed
-		if ( $post_before->post_title === $post_after->post_title ) {
-			return;
-		}
-
-		// Handle story title changes - queue debounced notification
-		if ( 'fanfiction_story' === $post_after->post_type ) {
-			self::queue_debounced_notification(
-				$post_id,
-				'title',
-				array(
-					'old_title' => $post_before->post_title,
-					'new_title' => $post_after->post_title,
-				)
-			);
-		}
-
-		// Handle chapter title changes - queue debounced notification for parent story
-		if ( 'fanfiction_chapter' === $post_after->post_type ) {
-			$story_id = $post_after->post_parent;
-
-			if ( $story_id ) {
-				self::queue_debounced_notification(
-					$story_id,
-					'chapter_title_' . $post_id,
-					array(
-						'chapter_id' => $post_id,
-						'old_title'  => $post_before->post_title,
-						'new_title'  => $post_after->post_title,
-					)
-				);
-			}
-		}
-	}
-
-	/**
-	 * Queue a debounced notification for story updates
-	 *
-	 * Instead of sending notifications immediately, this queues the notification
-	 * and waits 20 minutes. If more changes happen, the timer resets. Only the
-	 * final net changes are notified.
-	 *
-	 * @since 1.0.16
-	 * @param int    $story_id Story ID.
-	 * @param string $change_type Type of change: 'title', 'taxonomy', 'chapter_title'.
-	 * @param array  $change_data Data about the change.
-	 * @return void
-	 */
-	private static function queue_debounced_notification( $story_id, $change_type, $change_data ) {
-		return;
-	}
-
-	/**
-	 * Process debounced notification
-	 *
-	 * This is called 20 minutes after the last change. It compares the current
-	 * state with the original state and sends notifications only for net changes.
-	 *
-	 * @since 1.0.16
-	 * @param int $story_id Story ID.
-	 * @return void
-	 */
-	public static function process_debounced_notification( $story_id ) {
-		$story_id = absint( $story_id );
-		delete_transient( 'fanfic_debounced_notify_' . $story_id );
-	}
-
-	/**
-	 * Capture current state of a story
-	 *
-	 * @since 1.0.16
-	 * @param int $story_id Story ID.
-	 * @return array Story state data.
-	 */
-	private static function capture_story_state( $story_id ) {
-		$story = get_post( $story_id );
-
-		if ( ! $story ) {
-			return array();
-		}
-
-		$state = array(
-			'title'      => $story->post_title,
-			'taxonomies' => array(),
-			'chapters'   => array(),
-		);
-
-		// Capture standard taxonomies
-		$taxonomies = array( 'fanfiction_genre', 'fanfiction_status' );
-
-		foreach ( $taxonomies as $taxonomy ) {
-			$terms = wp_get_object_terms( $story_id, $taxonomy, array( 'fields' => 'names' ) );
-			if ( ! is_wp_error( $terms ) ) {
-				$state['taxonomies'][ $taxonomy ] = $terms;
-			}
-		}
-
-		// Capture custom taxonomies
-		$custom_taxonomies = get_object_taxonomies( 'fanfiction_story', 'names' );
-		$state['custom_taxonomies'] = array();
-
-		foreach ( $custom_taxonomies as $custom_tax ) {
-			if ( ! in_array( $custom_tax, $taxonomies, true ) ) {
-				$state['custom_taxonomies'][] = $custom_tax;
-				$terms = wp_get_object_terms( $story_id, $custom_tax, array( 'fields' => 'names' ) );
-				if ( ! is_wp_error( $terms ) ) {
-					$state['taxonomies'][ $custom_tax ] = $terms;
-				}
-			}
-		}
-
-		// Capture chapter titles
-		$chapters = get_posts(
-			array(
-				'post_type'      => 'fanfiction_chapter',
-				'post_parent'    => $story_id,
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'orderby'        => 'menu_order',
-				'order'          => 'ASC',
-			)
-		);
-
-		foreach ( $chapters as $chapter ) {
-			$state['chapters'][ $chapter->ID ] = $chapter->post_title;
-		}
-
-		return $state;
-	}
-
-	/**
-	 * Build consolidated notification message
-	 *
-	 * Creates a human-readable message describing multiple changes.
-	 *
-	 * @since 1.0.16
-	 * @param int   $story_id    Story ID.
-	 * @param array $net_changes Array of net changes.
-	 * @return string Notification message.
-	 */
-	private static function build_consolidated_message( $story_id, $net_changes ) {
-		$story_title = get_the_title( $story_id );
-		$change_descriptions = array();
-
-		foreach ( $net_changes as $change_type => $change_data ) {
-			if ( 'title' === $change_type ) {
-				// Title change
-				$change_descriptions[] = sprintf(
-					/* translators: 1: Old title, 2: New title */
-					__( 'title changed from "%1$s" to "%2$s"', 'fanfiction-manager' ),
-					$change_data['old'],
-					$change_data['new']
-				);
-			} elseif ( strpos( $change_type, 'chapter_title_' ) === 0 ) {
-				// Chapter title change
-				$chapter_id = $change_data['chapter_id'];
-				$old_title = $change_data['old'];
-				$new_title = $change_data['new'];
-
-				// Get chapter label (Prologue, Chapter X, Epilogue)
-				$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
-				$chapter_type = get_post_meta( $chapter_id, '_fanfic_chapter_type', true );
-
-				if ( 'prologue' === $chapter_type || 'prologue' === $chapter_number ) {
-					$chapter_label = __( 'Prologue', 'fanfiction-manager' );
-				} elseif ( 'epilogue' === $chapter_type || 'epilogue' === $chapter_number ) {
-					$chapter_label = __( 'Epilogue', 'fanfiction-manager' );
-				} else {
-					$chapter_label = sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $chapter_number );
-				}
-
-				// Handle empty titles (optional titles)
-				$old_display = ! empty( $old_title ) ? $old_title : $chapter_label;
-				$new_display = ! empty( $new_title ) ? $new_title : $chapter_label;
-
-				$change_descriptions[] = sprintf(
-					/* translators: 1: Chapter label, 2: Old title, 3: New title */
-					__( '%1$s title changed from "%2$s" to "%3$s"', 'fanfiction-manager' ),
-					$chapter_label,
-					$old_display,
-					$new_display
-				);
-			} elseif ( strpos( $change_type, 'taxonomy_' ) === 0 ) {
-				// Taxonomy change
-				$taxonomy = $change_data['taxonomy'];
-				$tax_obj = get_taxonomy( $taxonomy );
-				$tax_label = $tax_obj ? $tax_obj->labels->singular_name : ucfirst( str_replace( array( 'fanfiction_', '_' ), array( '', ' ' ), $taxonomy ) );
-
-				$old_terms = $change_data['old'];
-				$new_terms = $change_data['new'];
-
-				if ( empty( $old_terms ) && ! empty( $new_terms ) ) {
-					// Terms added
-					$change_descriptions[] = sprintf(
-						/* translators: 1: Taxonomy label, 2: New terms */
-						__( '%1$s set to %2$s', 'fanfiction-manager' ),
-						$tax_label,
-						implode( ', ', $new_terms )
-					);
-				} elseif ( ! empty( $old_terms ) && empty( $new_terms ) ) {
-					// Terms removed
-					$change_descriptions[] = sprintf(
-						/* translators: %s: Taxonomy label */
-						__( '%s removed', 'fanfiction-manager' ),
-						$tax_label
-					);
-				} else {
-					// Terms changed
-					$change_descriptions[] = sprintf(
-						/* translators: 1: Taxonomy label, 2: Old terms, 3: New terms */
-						__( '%1$s changed from %2$s to %3$s', 'fanfiction-manager' ),
-						$tax_label,
-						implode( ', ', $old_terms ),
-						implode( ', ', $new_terms )
-					);
-				}
-			}
-		}
-
-		// Build final message
-		if ( count( $change_descriptions ) === 1 ) {
-			// Single change
-			return sprintf(
-				/* translators: 1: Story title, 2: Change description */
-				__( 'Story "%1$s" updated: %2$s', 'fanfiction-manager' ),
-				$story_title,
-				$change_descriptions[0]
-			);
-		} else {
-			// Multiple changes
-			return sprintf(
-				/* translators: 1: Story title, 2: List of changes */
-				__( 'Story "%1$s" updated: %2$s', 'fanfiction-manager' ),
-				$story_title,
-				implode( ', ', $change_descriptions )
-			);
-		}
+		update_post_meta( $object_id, self::ANNOUNCED_STATUS_META, implode( ', ', $old_names ) );
+		self::schedule_announcement( self::TYPE_STORY_STATUS_CHANGE, $object_id );
 	}
 }

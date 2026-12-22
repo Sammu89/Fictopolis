@@ -2640,6 +2640,9 @@
 	 */
 	function buildNotificationHtml(notification) {
 		const iconHtml = getNotificationIcon(notification.type);
+		const url = notification.data && notification.data.post_url ? notification.data.post_url : '';
+		const message = escapeHtml(notification.message);
+		const messageHtml = url ? `<a href="${escapeHtml(url)}">${message}</a>` : message;
 
 		return `
 			<div class="fanfic-notification-item fanfic-notification-${notification.type}" data-notification-id="${notification.id}">
@@ -2647,7 +2650,7 @@
 					${iconHtml}
 				</div>
 				<div class="fanfic-notification-content">
-					<p class="fanfic-notification-message">${escapeHtml(notification.message)}</p>
+					<p class="fanfic-notification-message">${messageHtml}</p>
 					<time class="fanfic-notification-timestamp" datetime="${notification.created_at}">
 						${notification.relative_time}
 					</time>

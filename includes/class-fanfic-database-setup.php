@@ -52,7 +52,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.6.0';
+	const DB_VERSION = '2.7.0';
 
 	/**
 	 * Option name for database version tracking
@@ -396,7 +396,7 @@ class Fanfic_Database_Setup {
 			user_id bigint(20) UNSIGNED NULL DEFAULT NULL,
 			anon_hash binary(32) DEFAULT NULL,
 			chapter_id bigint(20) UNSIGNED NOT NULL,
-			interaction_type enum('like','dislike','rating','view','read','follow') NOT NULL,
+			interaction_type enum('like','dislike','rating','view','read','follow','follow_author') NOT NULL,
 			`value` decimal(3,1) DEFAULT NULL,
 			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -1130,6 +1130,30 @@ class Fanfic_Database_Setup {
 			delete_option( 'fanfic_memory_log' );
 			delete_option( 'fanfic_page_metrics' );
 			delete_option( 'fanfic_performance_settings' );
+		}
+
+		// v2.7.0: Store author follows and mark published content as announced.
+		if ( version_compare( $current_version, '2.7.0', '<' ) ) {
+			global $wpdb;
+
+			$interactions_table = $wpdb->prefix . 'fanfic_interactions';
+			$wpdb->query( "ALTER TABLE {$interactions_table} MODIFY interaction_type enum('like','dislike','rating','view','read','follow','follow_author') NOT NULL" );
+
+			// The missing type made MySQL save author follows with an empty type.
+			$wpdb->query( "UPDATE {$interactions_table} SET interaction_type = 'follow_author' WHERE interaction_type = ''" );
+
+			// Templates saved by the old settings registration lost their subject.
+			$email_templates = get_option( 'fanfic_email_templates', array() );
+			update_option( 'fanfic_email_templates', array_filter( (array) $email_templates, 'is_array' ) );
+
+			$wpdb->query(
+				"INSERT INTO {$wpdb->postmeta} (post_id, meta_key, meta_value)
+				SELECT p.ID, '_fanfic_announced', '1' FROM {$wpdb->posts} p
+				LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_fanfic_announced'
+				WHERE p.post_type IN ('fanfiction_story', 'fanfiction_chapter')
+				AND p.post_status = 'publish'
+				AND pm.meta_id IS NULL"
+			);
 		}
 
 	}

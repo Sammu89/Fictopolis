@@ -412,9 +412,6 @@ class Fanfic_Core {
 		// Initialize notifications system
 		Fanfic_Notifications::init();
 
-		// Initialize notification preferences
-		Fanfic_Notification_Preferences::init();
-
 		// Initialize email templates
 		Fanfic_Email_Templates::init();
 
@@ -3102,6 +3099,10 @@ class Fanfic_Core {
 		wp_clear_scheduled_hook( 'fanfic_anonymize_old_data_continue' );
 		wp_clear_scheduled_hook( 'fanfic_cleanup_orphaned_media_continue' );
 		wp_clear_scheduled_hook( 'fanfic_auto_transition_story_statuses_continue' );
+		wp_unschedule_hook( 'fanfic_announce_to_followers' );
+		wp_unschedule_hook( 'fanfic_send_email_batch' );
+		wp_unschedule_hook( 'fanfic_process_email_queue' );
+		wp_unschedule_hook( 'fanfic_retry_failed_emails' );
 
 		// Check if user wants to delete all data
 		$delete_data = get_option( 'fanfic_delete_on_deactivate', false );
