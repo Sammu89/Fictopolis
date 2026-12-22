@@ -267,6 +267,11 @@ class Fanfic_Languages {
 	 * @return array
 	 */
 	public static function get_active_languages() {
+		static $languages = null;
+		if ( null !== $languages ) {
+			return $languages;
+		}
+
 		if ( ! self::tables_ready() ) {
 			return array();
 		}
@@ -282,7 +287,8 @@ class Fanfic_Languages {
 			ARRAY_A
 		);
 
-		return is_array( $results ) ? $results : array();
+		$languages = is_array( $results ) ? $results : array();
+		return $languages;
 	}
 
 	/**

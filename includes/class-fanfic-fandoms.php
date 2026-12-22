@@ -707,6 +707,11 @@ class Fanfic_Fandoms {
 	 * @return array Array of active fandom objects.
 	 */
 	public static function get_all_active() {
+		static $fandoms = null;
+		if ( null !== $fandoms ) {
+			return $fandoms;
+		}
+
 		if ( ! self::tables_ready() ) {
 			return array();
 		}
@@ -719,7 +724,8 @@ class Fanfic_Fandoms {
 			ARRAY_A
 		);
 
-		return is_array( $results ) ? $results : array();
+		$fandoms = is_array( $results ) ? $results : array();
+		return $fandoms;
 	}
 
 	/**

@@ -4904,6 +4904,11 @@ function fanfic_wrap_story_age_confirmation_gate( $content, $story_id, $context 
  * @return string[] Age values.
  */
 function fanfic_get_available_age_filters() {
+	static $age_filters = null;
+	if ( null !== $age_filters ) {
+		return $age_filters;
+	}
+
 	global $wpdb;
 
 	$ages = array();
@@ -4950,7 +4955,8 @@ function fanfic_get_available_age_filters() {
 		$ages[] = $default_age;
 	}
 
-	return fanfic_sort_age_filter_values( $ages );
+	$age_filters = fanfic_sort_age_filter_values( $ages );
+	return $age_filters;
 }
 
 /**
