@@ -175,6 +175,10 @@ class Fanfic_Shortcodes_Buttons {
 			return 'chapter';
 		}
 
+		if ( Fanfic_Series::POST_TYPE === $post->post_type ) {
+			return 'series';
+		}
+
 		// Check if we're on an author archive page
 		if ( is_author() ) {
 			return 'author';
@@ -213,6 +217,10 @@ class Fanfic_Shortcodes_Buttons {
 
 			case 'author':
 				$actions = array( 'follow', 'share', 'report' );
+				break;
+
+			case 'series':
+				$actions = array( 'follow', 'share' );
 				break;
 		}
 
@@ -264,6 +272,10 @@ class Fanfic_Shortcodes_Buttons {
 				// Get chapter number from post meta for mark-as-read functionality
 				$chapter_number = get_post_meta( $post->ID, '_fanfic_chapter_number', true );
 				$ids['chapter_number'] = $chapter_number ? absint( $chapter_number ) : 1;
+				break;
+
+			case 'series':
+				$ids['series_id'] = $post->ID;
 				break;
 
 			case 'author':
@@ -374,6 +386,12 @@ class Fanfic_Shortcodes_Buttons {
 				$data_attrs['data-chapter-id']  = $context_ids['author_id'];
 				$data_attrs['data-author-id']   = $context_ids['author_id'];
 				$data_attrs['data-follow-type'] = 'author';
+			} elseif ( isset( $context_ids['series_id'] ) ) {
+				// The browser stores a followed series like a followed story, by post ID.
+				$data_attrs['data-post-id']     = $context_ids['series_id'];
+				$data_attrs['data-story-id']    = $context_ids['series_id'];
+				$data_attrs['data-chapter-id']  = 0;
+				$data_attrs['data-follow-type'] = 'series';
 			} elseif ( isset( $context_ids['story_id'] ) ) {
 				$data_attrs['data-post-id']    = $context_ids['story_id'];
 				$data_attrs['data-story-id']   = $context_ids['story_id'];
@@ -543,6 +561,12 @@ class Fanfic_Shortcodes_Buttons {
 				}
 				break;
 
+			case 'series':
+				$share_data['url']   = get_permalink( $context_ids['series_id'] );
+				$share_data['title'] = get_the_title( $context_ids['series_id'] );
+				$share_data['text']  = self::normalize_share_text( get_post_field( 'post_content', $context_ids['series_id'] ) );
+				break;
+
 			case 'author':
 				$author_id = isset( $context_ids['author_id'] ) ? absint( $context_ids['author_id'] ) : 0;
 				if ( ! $author_id ) {
@@ -613,6 +637,8 @@ class Fanfic_Shortcodes_Buttons {
 
 				if ( isset( $context_ids['chapter_id'] ) && absint( $context_ids['chapter_id'] ) > 0 ) {
 					$follow_post_id = absint( $context_ids['chapter_id'] );
+				} elseif ( isset( $context_ids['series_id'] ) ) {
+					$follow_post_id = absint( $context_ids['series_id'] );
 				} elseif ( isset( $context_ids['story_id'] ) ) {
 					$follow_post_id = absint( $context_ids['story_id'] );
 				}
@@ -769,6 +795,8 @@ class Fanfic_Shortcodes_Buttons {
 			$object_type = 'chapter';
 		} elseif ( 'author' === $context ) {
 			$object_type = 'author';
+		} elseif ( 'series' === $context ) {
+			$object_type = 'series';
 		}
 
 		$labels = array(

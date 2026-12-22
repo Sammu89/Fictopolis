@@ -39,25 +39,26 @@ class Fanfic_Email_Queue {
 	 * @return void
 	 */
 	public static function init() {
-		add_action( 'fanfic_send_email_batch', array( __CLASS__, 'send_batch' ), 10, 3 );
+		add_action( 'fanfic_send_email_batch', array( __CLASS__, 'send_batch' ), 10, 4 );
 	}
 
 	/**
 	 * Schedule the emails of one announcement
 	 *
 	 * @since 2.7.0
-	 * @param string $type    Notification type.
-	 * @param int    $post_id Announced story or chapter ID.
+	 * @param string $type      Notification type.
+	 * @param int    $post_id   Announced story or chapter ID.
+	 * @param int    $series_id Series that the story entered.
 	 * @return int Number of recipients.
 	 */
-	public static function schedule_announcement( $type, $post_id ) {
-		$recipients = self::get_recipients( $type, $post_id );
+	public static function schedule_announcement( $type, $post_id, $series_id = 0 ) {
+		$recipients = self::get_recipients( $type, $post_id, $series_id );
 
 		foreach ( array_chunk( $recipients, self::BATCH_SIZE ) as $i => $chunk ) {
 			wp_schedule_single_event(
 				time() + ( $i * self::BATCH_DELAY ),
 				'fanfic_send_email_batch',
-				array( $chunk, $type, $post_id )
+				array( $chunk, $type, $post_id, $series_id )
 			);
 		}
 
@@ -70,11 +71,12 @@ class Fanfic_Email_Queue {
 	 * An address that both subscribed and follows receives one email.
 	 *
 	 * @since 2.7.0
-	 * @param string $type    Notification type.
-	 * @param int    $post_id Announced story or chapter ID.
+	 * @param string $type      Notification type.
+	 * @param int    $post_id   Announced story or chapter ID.
+	 * @param int    $series_id Series that the story entered.
 	 * @return array<int,array<string,mixed>> Rows with email, and user_id or subscription_type and target_id.
 	 */
-	private static function get_recipients( $type, $post_id ) {
+	private static function get_recipients( $type, $post_id, $series_id ) {
 		$post       = get_post( $post_id );
 		$is_chapter = 'fanfiction_chapter' === $post->post_type;
 		$story      = $is_chapter ? get_post( $post->post_parent ) : $post;
@@ -109,6 +111,13 @@ class Fanfic_Email_Queue {
 			case Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE:
 				$followers = array(
 					'email_followed_stories' => Fanfic_Follows::get_post_follower_user_ids( $story->ID, $author_id ),
+				);
+				break;
+
+			case Fanfic_Notifications::TYPE_SERIES_STORY:
+				$subscriptions = array( 'series' => $series_id );
+				$followers     = array(
+					'email_followed_series' => Fanfic_Series::get_follower_user_ids( $series_id, $story->ID ),
 				);
 				break;
 		}
@@ -152,15 +161,20 @@ class Fanfic_Email_Queue {
 	 * @param array  $recipients Rows from get_recipients().
 	 * @param string $type       Notification type.
 	 * @param int    $post_id    Announced story or chapter ID.
+	 * @param int    $series_id  Series that the story entered.
 	 * @return void
 	 */
-	public static function send_batch( $recipients, $type, $post_id ) {
+	public static function send_batch( $recipients, $type, $post_id, $series_id = 0 ) {
 		// The content may have been hidden or blocked since the batch was scheduled.
-		if ( ! Fanfic_Notifications::can_announce( $post_id ) ) {
+		if ( ! Fanfic_Notifications::can_announce( $post_id ) || ( $series_id && ! Fanfic_Series::can_announce( $series_id, $post_id ) ) ) {
 			return;
 		}
 
 		$variables = self::get_post_variables( get_post( $post_id ) );
+		if ( $series_id ) {
+			$variables['series_title'] = wp_specialchars_decode( get_post_field( 'post_title', $series_id ), ENT_QUOTES );
+			$variables['series_url']   = get_permalink( $series_id );
+		}
 
 		foreach ( $recipients as $recipient ) {
 			$user = isset( $recipient['user_id'] ) ? get_userdata( $recipient['user_id'] ) : false;

@@ -303,7 +303,7 @@ function fanfic_get_frontend_preview_modes( $context = '' ) {
 		),
 	);
 
-	if ( in_array( $context, array( 'dashboard', 'edit-story', 'edit-chapter', 'edit-profile' ), true ) ) {
+	if ( in_array( $context, array( 'dashboard', 'edit-story', 'edit-chapter', 'edit-series', 'edit-profile' ), true ) ) {
 		unset( $modes['guest'], $modes['banned'] );
 	}
 
@@ -341,6 +341,10 @@ function fanfic_get_frontend_preview_context() {
 
 	if ( is_singular( 'fanfiction_chapter' ) && 'edit' === $action ) {
 		return 'edit-chapter';
+	}
+
+	if ( is_singular( 'fanfiction_series' ) && 'edit' === $action ) {
+		return 'edit-series';
 	}
 
 	return '';
@@ -2727,6 +2731,8 @@ function fanfic_render_page_alerts( $context = '' ) {
  * 'edit-chapter' — Chapter create / edit form
  * 'view-story'   — Story reading page
  * 'view-chapter' — Chapter reading page
+ * 'view-series'  — Series page
+ * 'edit-series'  — Series edit form
  * 'edit-profile' — Profile edit form
  * 'view-profile' — Public author profile
  * 'members'      — Members listing
@@ -3527,6 +3533,7 @@ function fanfic_render_breadcrumb( $context, $args = array() ) {
 		'story_title'   => '',
 		'chapter_id'    => 0,
 		'chapter_title' => '',
+		'series_id'     => 0,
 		'user_id'       => 0,
 		'username'      => '',
 		'is_edit_mode'  => false,
@@ -3703,6 +3710,34 @@ function fanfic_render_breadcrumb( $context, $args = array() ) {
 					'active' => true,
 				);
 			}
+			break;
+
+		case 'view-series':
+			$items[] = array(
+				'url'   => $stories_breadcrumb_url,
+				'label' => __( 'Stories', 'fanfiction-manager' ),
+			);
+			$items[] = array(
+				'url'    => '',
+				'label'  => get_the_title( $args['series_id'] ),
+				'active' => true,
+			);
+			break;
+
+		case 'edit-series':
+			$items[] = array(
+				'url'   => fanfic_get_dashboard_url(),
+				'label' => __( 'Dashboard', 'fanfiction-manager' ),
+			);
+			$items[] = array(
+				'url'   => get_permalink( $args['series_id'] ),
+				'label' => get_the_title( $args['series_id'] ),
+			);
+			$items[] = array(
+				'url'    => '',
+				'label'  => __( 'Edit', 'fanfiction-manager' ),
+				'active' => true,
+			);
 			break;
 
 		case 'view-profile':

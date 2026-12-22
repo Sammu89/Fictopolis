@@ -65,6 +65,9 @@ $user_id = fanfic_get_effective_current_user_id();
 
 $coauthors_enabled = class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled();
 $pending_invitations = $coauthors_enabled ? Fanfic_Coauthors::get_pending_invitations( $user_id ) : array();
+
+$series_enabled     = Fanfic_Series::is_enabled();
+$series_invitations = $series_enabled && $user_id && ! $is_banned_user ? Fanfic_Series::get_author_entries( $user_id, Fanfic_Series::STATUS_PENDING ) : array();
 ?>
 
 <?php
@@ -74,24 +77,7 @@ add_action( 'fanfic_page_alerts', function( $context ) {
 		return;
 	}
 
-	$flash_messages = class_exists( 'Fanfic_Flash_Messages' ) ? Fanfic_Flash_Messages::get_messages() : array();
-	foreach ( $flash_messages as $msg ) {
-		$type    = sanitize_key( $msg['type'] ?? 'info' );
-		$message = esc_html( $msg['message'] ?? '' );
-		if ( '' === $message ) {
-			continue;
-		}
-		$icon = ( 'success' === $type || 'info' === $type ) ? '&#10003;' : ( 'warning' === $type ? '&#9888;' : '&#10007;' );
-		$role = ( 'error' === $type ) ? 'alert' : 'status';
-		printf(
-			"<div class='fanfic-message fanfic-message-%1\$s' role='%2\$s'><span class='fanfic-message-icon' aria-hidden='true'>%3\$s</span><span class='fanfic-message-content'>%4\$s</span><button class='fanfic-message-close' aria-label='%5\$s'>&times;</button></div>",
-			esc_attr( $type ),
-			esc_attr( $role ),
-			$icon,
-			$message,
-			esc_attr__( 'Dismiss message', 'fanfiction-manager' )
-		);
-	}
+	Fanfic_Flash_Messages::render_messages();
 
 	if ( isset( $_GET['error'] ) ) {
 		printf(
@@ -262,6 +248,45 @@ fanfic_render_page_header( 'dashboard' );
 									<?php echo fanfic_get_button_content_markup( __( 'Refuse & Block', 'fanfiction-manager' ), 'dashicons-lock' ); ?>
 								</button>
 							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<?php if ( $series_invitations ) : ?>
+			<section class="fanfic-dashboard-invitations" id="series-invitations" aria-labelledby="series-invitations-heading">
+				<h2 id="series-invitations-heading"><?php esc_html_e( 'Pending Series Invitations', 'fanfiction-manager' ); ?></h2>
+				<div class="fanfic-invitations-list">
+					<?php foreach ( $series_invitations as $invitation ) : ?>
+						<?php
+						$inviter = get_userdata( $invitation->invited_by );
+						?>
+						<div class="fanfic-invitation-item">
+							<p class="fanfic-invitation-text">
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: 1: user name, 2: story title, 3: series title */
+										__( '%1$s is asking to add "%2$s" to the series "%3$s".', 'fanfiction-manager' ),
+										$inviter ? $inviter->display_name : __( 'Someone', 'fanfiction-manager' ),
+										get_post_field( 'post_title', $invitation->story_id ),
+										get_post_field( 'post_title', $invitation->series_id )
+									)
+								);
+								?>
+								<?php if ( Fanfic_Series::get_visible_story_ids( $invitation->series_id ) ) : ?>
+									<a href="<?php echo esc_url( get_permalink( $invitation->series_id ) ); ?>" class="fanfic-invitation-story-link"><?php esc_html_e( 'View Series', 'fanfiction-manager' ); ?></a>
+								<?php endif; ?>
+							</p>
+							<form method="post" class="fanfic-invitation-actions">
+								<?php
+								Fanfic_Series::render_form_fields( $invitation->series_id, $invitation->story_id );
+								Fanfic_Series::render_form_button( 'accept', __( 'Accept', 'fanfiction-manager' ), 'dashicons-yes' );
+								Fanfic_Series::render_form_button( 'refuse', __( 'Refuse', 'fanfiction-manager' ), 'dashicons-no-alt', 'danger' );
+								Fanfic_Series::render_form_button( 'block', __( 'Refuse & Block', 'fanfiction-manager' ), 'dashicons-lock', 'danger' );
+								?>
+							</form>
 						</div>
 					<?php endforeach; ?>
 				</div>
@@ -600,6 +625,86 @@ fanfic_render_page_header( 'dashboard' );
 			<?php wp_reset_postdata(); ?>
 		</section>
 
+		<?php if ( $series_enabled && $user_id ) : ?>
+			<?php
+			$own_series    = Fanfic_Series::get_user_series( $user_id );
+			$other_entries = Fanfic_Series::get_author_entries( $user_id, Fanfic_Series::STATUS_ACCEPTED );
+			?>
+			<section class="fanfic-dashboard-series" id="my-series" aria-labelledby="series-heading">
+				<h2 id="series-heading"><?php esc_html_e( 'Your Series', 'fanfiction-manager' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Different stories that are read in order. For the universe, use the fandom.', 'fanfiction-manager' ); ?></p>
+
+				<?php if ( $own_series ) : ?>
+					<div class="fanfic-stories-table-wrapper">
+						<table class="fanfic-stories-table">
+							<thead>
+								<tr>
+									<th><?php esc_html_e( 'Title', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Stories', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Actions', 'fanfiction-manager' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $own_series as $series ) : ?>
+									<tr>
+										<td><a href="<?php echo esc_url( get_permalink( $series ) ); ?>"><?php echo esc_html( $series->post_title ); ?></a></td>
+										<td><?php echo absint( count( Fanfic_Series::get_visible_story_ids( $series->ID ) ) ); ?></td>
+										<td>
+											<?php if ( ! $is_banned_user ) : ?>
+												<a href="<?php echo esc_url( Fanfic_URL_Manager::get_instance()->get_edit_url( 'series', $series->ID ) ); ?>" class="fanfic-button small">
+													<?php echo fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ); ?>
+												</a>
+											<?php endif; ?>
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( Fanfic_Series::can_create( $user_id ) ) : ?>
+					<form method="post" class="fanfic-form-field fanfic-series-add">
+						<?php Fanfic_Series::render_form_fields(); ?>
+						<label for="fanfic_new_series_title"><?php esc_html_e( 'Title of the new series', 'fanfiction-manager' ); ?></label>
+						<input type="text" id="fanfic_new_series_title" name="fanfic_series_title" class="fanfic-input" maxlength="200" required>
+						<?php Fanfic_Series::render_form_button( 'create', __( 'Create Series', 'fanfiction-manager' ), 'dashicons-plus-alt' ); ?>
+					</form>
+				<?php endif; ?>
+
+				<?php if ( $other_entries ) : ?>
+					<h3><?php esc_html_e( 'Your stories in series of other people', 'fanfiction-manager' ); ?></h3>
+					<div class="fanfic-stories-table-wrapper">
+						<table class="fanfic-stories-table">
+							<thead>
+								<tr>
+									<th><?php esc_html_e( 'Story', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Series', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Actions', 'fanfiction-manager' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $other_entries as $entry ) : ?>
+									<tr>
+										<td><?php echo esc_html( get_post_field( 'post_title', $entry->story_id ) ); ?></td>
+										<td><?php echo esc_html( get_post_field( 'post_title', $entry->series_id ) ); ?></td>
+										<td>
+											<form method="post">
+												<?php
+												Fanfic_Series::render_form_fields( $entry->series_id, $entry->story_id );
+												Fanfic_Series::render_form_button( 'withdraw', __( 'Withdraw Story', 'fanfiction-manager' ), 'dashicons-no-alt', 'small danger' );
+												?>
+											</form>
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				<?php endif; ?>
+			</section>
+		<?php endif; ?>
+
 		<?php
 		if ( function_exists( 'fanfic_render_moderation_message_modal' ) ) {
 			fanfic_render_moderation_message_modal();
@@ -658,6 +763,11 @@ fanfic_render_page_header( 'dashboard' );
 										case Fanfic_Notifications::TYPE_COAUTHOR_DISABLED:
 										case Fanfic_Notifications::TYPE_COAUTHOR_ENABLED:
 											echo '<span class="dashicons dashicons-groups"></span>';
+											break;
+										case Fanfic_Notifications::TYPE_SERIES_INVITE:
+										case Fanfic_Notifications::TYPE_SERIES_UPDATE:
+										case Fanfic_Notifications::TYPE_SERIES_STORY:
+											echo '<span class="dashicons dashicons-list-view"></span>';
 											break;
 										case Fanfic_Notifications::TYPE_USER_BANNED:
 										case Fanfic_Notifications::TYPE_USER_UNBANNED:
@@ -748,6 +858,12 @@ fanfic_render_page_header( 'dashboard' );
 							<input type="checkbox" name="email_followed_authors" value="1" <?php checked( $notification_settings['email_followed_authors'], true ); ?>>
 							<?php esc_html_e( 'Followed authors: new stories and chapter updates', 'fanfiction-manager' ); ?>
 						</label><br>
+						<?php // Hidden, not removed, when series are off: saving the form must keep the choice. ?>
+						<label<?php echo $series_enabled ? '' : ' hidden'; ?>>
+							<input type="checkbox" name="email_followed_series" value="1" <?php checked( $notification_settings['email_followed_series'], true ); ?>>
+							<?php esc_html_e( 'Followed series: new stories', 'fanfiction-manager' ); ?>
+							<br>
+						</label>
 						<label>
 							<input type="checkbox" name="email_new_comment" value="1" <?php checked( $notification_settings['email_new_comment'], true ); ?>>
 							<?php esc_html_e( 'New comments on my stories and replies to my comments', 'fanfiction-manager' ); ?>
@@ -767,6 +883,10 @@ fanfic_render_page_header( 'dashboard' );
 						<label>
 							<input type="checkbox" name="inapp_author_update" value="1" <?php checked( $notification_settings['inapp_author_update'], true ); ?>>
 							<?php esc_html_e( 'Story update notifications', 'fanfiction-manager' ); ?>
+						</label><br>
+						<label<?php echo $series_enabled ? '' : ' hidden'; ?>>
+							<input type="checkbox" name="inapp_series_story" value="1" <?php checked( $notification_settings['inapp_series_story'], true ); ?>>
+							<?php esc_html_e( 'New stories in followed series', 'fanfiction-manager' ); ?>
 						</label>
 					</div>
 
@@ -814,6 +934,26 @@ fanfic_render_page_header( 'dashboard' );
 				</div>
 			</div>
 		</section>
+
+		<!-- Followed Series -->
+		<?php if ( $series_enabled ) : ?>
+			<section class="fanfic-dashboard-widget" aria-labelledby="follows-series-heading">
+				<h3 id="follows-series-heading"><?php esc_html_e( 'Followed Series', 'fanfiction-manager' ); ?></h3>
+				<div class="fanfic-user-follows" data-user-id="<?php echo absint( get_current_user_id() ); ?>" data-follow-type="series" data-current-offset="0">
+					<div class="fanfic-follows-list">
+						<?php echo Fanfic_Follows::render_user_follows_dashboard( get_current_user_id(), 'series', 20, 0 ); ?>
+					</div>
+					<?php if ( Fanfic_Follows::get_follows_count( get_current_user_id(), 'series' ) > 20 ) : ?>
+						<button class="fanfic-load-more-follows" data-offset="20" data-follow-type="series">
+							<?php esc_html_e( 'Show More', 'fanfiction-manager' ); ?>
+						</button>
+					<?php endif; ?>
+					<div class="fanfic-follows-loading" style="display: none;">
+						<?php esc_html_e( 'Loading...', 'fanfiction-manager' ); ?>
+					</div>
+				</div>
+			</section>
+		<?php endif; ?>
 
 		<!-- Bookmarked Chapters -->
 		<section class="fanfic-dashboard-widget" aria-labelledby="follows-chapters-heading">

@@ -2589,9 +2589,9 @@
 			success: function(response) {
 				if (response.success) {
 					// Remove all items that are not co-author invites
-					$('.fanfic-notification-item').not('.fanfic-notification-coauthor_invite').addClass('dismissing');
+					$('.fanfic-notification-item').not('.fanfic-notification-coauthor_invite, .fanfic-notification-series_invite').addClass('dismissing');
 					setTimeout(function() {
-						$('.fanfic-notification-item').not('.fanfic-notification-coauthor_invite').remove();
+						$('.fanfic-notification-item').not('.fanfic-notification-coauthor_invite, .fanfic-notification-series_invite').remove();
 
 						if (response.data && typeof response.data.unread_count !== 'undefined') {
 							updateNotificationBadge(response.data.unread_count);
@@ -2703,6 +2703,9 @@
 			'coauthor_removed': 'dashicons-groups',
 			'coauthor_disabled': 'dashicons-groups',
 			'coauthor_enabled': 'dashicons-groups',
+			'series_invite': 'dashicons-list-view',
+			'series_update': 'dashicons-list-view',
+			'series_story': 'dashicons-list-view',
 			'user_banned': 'dashicons-shield',
 			'user_unbanned': 'dashicons-shield'
 		};

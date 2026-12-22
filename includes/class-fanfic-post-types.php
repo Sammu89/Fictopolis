@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Fanfic_Post_Types
  *
- * Handles registration of custom post types for stories and chapters.
+ * Handles registration of custom post types for stories, chapters and series.
  */
 class Fanfic_Post_Types {
 
@@ -27,6 +27,7 @@ class Fanfic_Post_Types {
 		self::register_image_sizes();
 		self::register_story_post_type();
 		self::register_chapter_post_type();
+		self::register_series_post_type();
 	}
 
 	/**
@@ -168,5 +169,40 @@ class Fanfic_Post_Types {
 		);
 
 		register_post_type( 'fanfiction_chapter', $args );
+	}
+
+	/**
+	 * Register the Series post type.
+	 *
+	 * Fanfic_URL_Manager owns the URLs and Fanfic_Series the permissions.
+	 *
+	 * @since 2.8.0
+	 */
+	private static function register_series_post_type() {
+		register_post_type(
+			'fanfiction_series',
+			array(
+				'labels'              => array(
+					'name'          => __( 'Series', 'fanfiction-manager' ),
+					'singular_name' => _x( 'Series', 'singular', 'fanfiction-manager' ),
+				),
+				'description'         => __( 'Different stories that are read in order', 'fanfiction-manager' ),
+				'public'              => true,
+				'show_ui'             => false,
+				'show_in_menu'        => false,
+				'show_in_nav_menus'   => false,
+				'query_var'           => true,
+				'rewrite'             => false,
+				'capability_type'     => array( 'fanfiction_story', 'fanfiction_stories' ),
+				'map_meta_cap'        => true,
+				'has_archive'         => false,
+				'hierarchical'        => false,
+				'supports'            => array( 'title', 'editor' ),
+				'exclude_from_search' => true,
+				'show_in_rest'        => false,
+				// A series stays without an owner when its creator's account is deleted.
+				'delete_with_user'    => false,
+			)
+		);
 	}
 }

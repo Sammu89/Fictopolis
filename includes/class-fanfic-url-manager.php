@@ -86,6 +86,7 @@ class Fanfic_URL_Manager {
 		// Permalink filtering.
 		add_filter( 'post_type_link', array( $this, 'filter_story_permalink' ), 10, 2 );
 		add_filter( 'post_type_link', array( $this, 'filter_chapter_permalink' ), 10, 2 );
+		add_filter( 'post_type_link', array( $this, 'filter_series_permalink' ), 10, 2 );
 		add_filter( 'preview_post_link', array( $this, 'filter_preview_link' ), 10, 2 );
 
 		// Virtual page system - creates fake pages that work with any theme.
@@ -128,6 +129,7 @@ class Fanfic_URL_Manager {
 			// use array_filter / prefix helpers to omit it automatically.
 			'base'       => $use_base_slug ? $this->sanitize_slug( get_option( 'fanfic_base_slug', self::DEFAULT_BASE_SLUG ) ) : '',
 			'story_path' => $this->sanitize_slug( get_option( 'fanfic_story_path', 'stories' ) ),
+			'series'     => $this->sanitize_slug( get_option( 'fanfic_series_slug', 'series' ) ),
 			'chapters'   => wp_parse_args( get_option( 'fanfic_chapter_slugs', array() ), $chapter_defaults ),
 			'dynamic'    => $dynamic_slugs,
 			'system'     => get_option( 'fanfic_system_page_slugs', array() ),
@@ -200,6 +202,13 @@ class Fanfic_URL_Manager {
 		add_rewrite_rule(
 			'^' . $prefix . $story_path . '/([^/]+)/?$',
 			'index.php?fanfiction_story=$matches[1]&post_type=fanfiction_story',
+			'top'
+		);
+
+		// Series: /[base/]series/{series-slug}/
+		add_rewrite_rule(
+			'^' . $prefix . $this->slugs['series'] . '/([^/]+)/?$',
+			'index.php?fanfiction_series=$matches[1]&post_type=fanfiction_series',
 			'top'
 		);
 	}
@@ -331,6 +340,21 @@ class Fanfic_URL_Manager {
 	}
 
 	/**
+	 * Build series URL
+	 *
+	 * @param int|WP_Post $series Series ID or post object.
+	 * @return string Series URL.
+	 */
+	public function get_series_url( $series ) {
+		$series = get_post( $series );
+		if ( ! $series || 'fanfiction_series' !== $series->post_type ) {
+			return '';
+		}
+
+		return $this->build_url( array( $this->slugs['base'], $this->slugs['series'], $series->post_name ) );
+	}
+
+	/**
 	 * Build system or dynamic page URL
 	 *
 	 * @param string $page_key Page key (dashboard, login, etc.).
@@ -440,7 +464,7 @@ class Fanfic_URL_Manager {
 	/**
 	 * Build edit URL for any content type
 	 *
-	 * @param string $type Content type (story, chapter, profile).
+	 * @param string $type Content type (story, chapter, series, profile).
 	 * @param int    $id   Content ID.
 	 * @return string Edit URL with ?action=edit.
 	 */
@@ -454,6 +478,10 @@ class Fanfic_URL_Manager {
 
 			case 'chapter':
 				$base_url = $this->get_chapter_url( $id );
+				break;
+
+			case 'series':
+				$base_url = $this->get_series_url( $id );
 				break;
 
 			case 'profile':
@@ -536,6 +564,17 @@ class Fanfic_URL_Manager {
 		$built_url = $this->get_chapter_url( $post );
 
 		return ! empty( $built_url ) ? $built_url : $permalink;
+	}
+
+	/**
+	 * Filter the permalink for series posts
+	 *
+	 * @param string  $permalink The post's permalink.
+	 * @param WP_Post $post      The post object.
+	 * @return string The filtered permalink.
+	 */
+	public function filter_series_permalink( $permalink, $post ) {
+		return 'fanfiction_series' === $post->post_type ? $this->get_series_url( $post ) : $permalink;
 	}
 
 	/**
@@ -866,6 +905,9 @@ class Fanfic_URL_Manager {
 		if ( is_singular( 'fanfiction_chapter' ) ) {
 			$classes[] = 'fanfic-chapter';
 			$classes[] = 'fanfic-chapter-view';
+		}
+		if ( is_singular( 'fanfiction_series' ) ) {
+			$classes[] = 'fanfic-series';
 		}
 		if ( is_post_type_archive( 'fanfiction_story' ) ) {
 			$classes[] = 'fanfic-story-archive';

@@ -238,7 +238,7 @@ class Fanfic_Follows {
 	 *
 	 * @since 1.8.0
 	 * @param int    $user_id       User ID.
-	 * @param string $follow_type 'story' or 'chapter'.
+	 * @param string $follow_type 'story', 'chapter', 'series' or 'author'.
 	 * @param int    $limit         Limit.
 	 * @param int    $offset        Offset.
 	 * @return array Array of follow data.
@@ -248,7 +248,7 @@ class Fanfic_Follows {
 		$limit   = absint( $limit );
 		$offset  = absint( $offset );
 
-		if ( ! $user_id || ! in_array( $follow_type, array( 'story', 'chapter', 'author' ), true ) ) {
+		if ( ! $user_id || ! in_array( $follow_type, array( 'story', 'chapter', 'author', 'series' ), true ) ) {
 			return array();
 		}
 
@@ -281,7 +281,7 @@ class Fanfic_Follows {
 			return $results;
 		}
 
-		$post_type = ( 'story' === $follow_type ) ? 'fanfiction_story' : 'fanfiction_chapter';
+		$post_type = 'fanfiction_' . $follow_type;
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
@@ -315,13 +315,13 @@ class Fanfic_Follows {
 	 *
 	 * @since 1.8.0
 	 * @param int    $user_id       User ID.
-	 * @param string $follow_type 'story' or 'chapter'.
+	 * @param string $follow_type 'story', 'chapter', 'series' or 'author'.
 	 * @return int
 	 */
 	public static function get_follows_count( $user_id, $follow_type = 'story' ) {
 		$user_id = absint( $user_id );
 
-		if ( ! $user_id || ! in_array( $follow_type, array( 'story', 'chapter', 'author' ), true ) ) {
+		if ( ! $user_id || ! in_array( $follow_type, array( 'story', 'chapter', 'author', 'series' ), true ) ) {
 			return 0;
 		}
 
@@ -341,7 +341,7 @@ class Fanfic_Follows {
 			);
 		}
 
-		$post_type = ( 'story' === $follow_type ) ? 'fanfiction_story' : 'fanfiction_chapter';
+		$post_type = 'fanfiction_' . $follow_type;
 
 		$count = (int) $wpdb->get_var(
 			$wpdb->prepare(
@@ -535,7 +535,7 @@ class Fanfic_Follows {
 	 *
 	 * @since 1.8.0
 	 * @param int    $user_id       User ID.
-	 * @param string $type          'story' or 'chapter'.
+	 * @param string $type          'story', 'chapter', 'series' or 'author'.
 	 * @param int    $limit         Limit.
 	 * @param int    $offset        Offset.
 	 * @return string HTML.
@@ -563,6 +563,8 @@ class Fanfic_Follows {
 				$output .= self::render_chapter_follow_item( $follow );
 			} elseif ( 'author' === $type ) {
 				$output .= self::render_author_follow_item( $follow );
+			} elseif ( 'series' === $type ) {
+				$output .= self::render_series_follow_item( $follow );
 			} else {
 				$output .= self::render_story_follow_item( $follow );
 			}
@@ -700,10 +702,32 @@ class Fanfic_Follows {
 	}
 
 	/**
-	 * Get logged-in user IDs who follow a story or chapter.
+	 * Render series follow item.
+	 *
+	 * @since 2.8.0
+	 * @param array $follow_data Follow data with 'post_id'.
+	 * @return string HTML.
+	 */
+	public static function render_series_follow_item( $follow_data ) {
+		$series_id = absint( $follow_data['post_id'] );
+		$count     = count( Fanfic_Series::get_visible_story_ids( $series_id ) );
+		$title     = esc_html( get_the_title( $series_id ) );
+
+		// A series without visible stories has no public page.
+		if ( $count ) {
+			$title = '<a href="' . esc_url( get_permalink( $series_id ) ) . '">' . $title . '</a>';
+		}
+
+		return '<div class="fanfic-follow-item fanfic-follow-series"><h4>' . $title . '</h4><p class="fanfic-follow-meta">'
+			/* translators: %d: number of stories */
+			. esc_html( sprintf( _n( '%d story', '%d stories', $count, 'fanfiction-manager' ), $count ) ) . '</p></div>';
+	}
+
+	/**
+	 * Get logged-in user IDs who follow a story, chapter or series.
 	 *
 	 * @since 2.7.0
-	 * @param int $post_id   Story or chapter ID.
+	 * @param int $post_id   Story, chapter or series ID.
 	 * @param int $author_id Author user ID to exclude.
 	 * @return array<int>
 	 */

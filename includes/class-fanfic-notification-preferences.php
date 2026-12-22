@@ -39,10 +39,12 @@ class Fanfic_Notification_Preferences {
 			'email_followed_stories'  => true,
 			'email_followed_chapters' => true,
 			'email_followed_authors'  => true,
+			'email_followed_series'   => true,
 			'email_new_comment'       => true,
 			'inapp_new_chapter'       => true,
 			'inapp_new_comment'       => true,
 			'inapp_author_update'     => true,
+			'inapp_series_story'      => true,
 		);
 	}
 
@@ -120,6 +122,7 @@ class Fanfic_Notification_Preferences {
 			Fanfic_Notifications::TYPE_NEW_STORY           => 'inapp_author_update',
 			Fanfic_Notifications::TYPE_CHAPTER_UPDATE      => 'inapp_author_update',
 			Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE => 'inapp_author_update',
+			Fanfic_Notifications::TYPE_SERIES_STORY        => 'inapp_series_story',
 		);
 
 		return ! isset( $keys[ $notification_type ] ) || self::is_enabled( $user_id, $keys[ $notification_type ] );

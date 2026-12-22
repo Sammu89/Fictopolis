@@ -75,6 +75,17 @@ class Fanfic_URL_Schema {
                 'group'            => 'primary',
             ),
 
+            'series' => array(
+                'type'             => 'primary',
+                'default'          => 'series',
+                'label'            => __( 'Series Slug', 'fanfiction-manager' ),
+                'description'      => __( 'The subdirectory where series are placed.', 'fanfiction-manager' ),
+                'preview_template' => '{home}{base}/{series}/my-series-title/',
+                'required'         => true,
+                'option_key'       => 'fanfic_series_slug',
+                'group'            => 'primary',
+            ),
+
             // ========================================
             // CHAPTER TYPE SLUGS
             // ========================================
@@ -248,6 +259,8 @@ class Fanfic_URL_Schema {
                         $current_slugs[ $key ] = ! empty( $primary_base ) ? $primary_base : $slug_config['default'];
                     } elseif ( $key === 'story_path' ) {
                         $current_slugs[ $key ] = ! empty( $primary_story ) ? $primary_story : $slug_config['default'];
+                    } elseif ( $key === 'series' ) {
+                        $current_slugs[ $key ] = get_option( 'fanfic_series_slug', '' ) ?: $slug_config['default'];
                     }
                     break;
 

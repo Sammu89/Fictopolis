@@ -133,6 +133,15 @@ class Fanfic_Templates {
 			}
 		}
 
+		if ( is_singular( 'fanfiction_series' ) ) {
+			$fanfic_content_template = 'edit' === $action ? 'template-series-form.php' : 'template-series-view.php';
+
+			$custom_template = self::locate_template( self::TEMPLATE_FILE );
+			if ( $custom_template ) {
+				return $custom_template;
+			}
+		}
+
 		if ( is_singular( 'fanfiction_chapter' ) ) {
 			// Determine which content template to load
 			$content_template = 'template-chapter-view.php';
@@ -1700,6 +1709,7 @@ class Fanfic_Templates {
 			// Add story path
 			$story_path = get_option( 'fanfic_story_path', 'stories' );
 			$reserved[] = $story_path;
+			$reserved[] = get_option( 'fanfic_series_slug', 'series' );
 
 			// Add members slug
 			$members_slug = get_option( 'fanfic_members_slug', 'members' );

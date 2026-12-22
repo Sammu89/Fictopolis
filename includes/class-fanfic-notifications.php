@@ -38,6 +38,9 @@ class Fanfic_Notifications {
 	const TYPE_COAUTHOR_REMOVED = 'coauthor_removed';
 	const TYPE_COAUTHOR_DISABLED = 'coauthor_disabled';
 	const TYPE_COAUTHOR_ENABLED = 'coauthor_enabled';
+	const TYPE_SERIES_INVITE = 'series_invite';
+	const TYPE_SERIES_UPDATE = 'series_update';
+	const TYPE_SERIES_STORY = 'series_story';
 	const TYPE_CHAPTER_UPDATE = 'chapter_update';
 	const TYPE_STORY_STATUS_CHANGE = 'story_status_change';
 	const TYPE_USER_BANNED = 'user_banned';
@@ -493,10 +496,10 @@ class Fanfic_Notifications {
 	}
 
 	/**
-	 * Delete all notifications for a user except co-author invites.
+	 * Delete all notifications for a user except invites.
 	 *
-	 * Used by the "Clear all" dashboard action. Preserves coauthor_invite
-	 * notifications because they require an explicit response from the user.
+	 * Used by the "Clear all" dashboard action. Preserves co-author and
+	 * series invites because they require an explicit response from the user.
 	 *
 	 * @since 1.0.0
 	 * @param int $user_id User ID.
@@ -514,9 +517,10 @@ class Fanfic_Notifications {
 
 		$result = $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table_name} WHERE user_id = %d AND type != %s",
+				"DELETE FROM {$table_name} WHERE user_id = %d AND type NOT IN (%s, %s)",
 				$user_id,
-				self::TYPE_COAUTHOR_INVITE
+				self::TYPE_COAUTHOR_INVITE,
+				self::TYPE_SERIES_INVITE
 			)
 		);
 
@@ -750,6 +754,9 @@ class Fanfic_Notifications {
 			self::TYPE_COAUTHOR_REMOVED => __( 'Co-Author Removed', 'fanfiction-manager' ),
 			self::TYPE_COAUTHOR_DISABLED => __( 'Co-Authors Disabled', 'fanfiction-manager' ),
 			self::TYPE_COAUTHOR_ENABLED => __( 'Co-Authors Enabled', 'fanfiction-manager' ),
+			self::TYPE_SERIES_INVITE => __( 'Series Invite', 'fanfiction-manager' ),
+			self::TYPE_SERIES_UPDATE => __( 'Series Update', 'fanfiction-manager' ),
+			self::TYPE_SERIES_STORY => __( 'New Story in a Series', 'fanfiction-manager' ),
 			self::TYPE_CHAPTER_UPDATE => __( 'Chapter Update', 'fanfiction-manager' ),
 			self::TYPE_STORY_STATUS_CHANGE => __( 'Story Status Change', 'fanfiction-manager' ),
 			self::TYPE_USER_BANNED => __( 'Account Suspended', 'fanfiction-manager' ),

@@ -1,6 +1,6 @@
 # Series and collections
 
-Status: rules agreed, **not built yet**. Build series first, then collections, in separate branches.
+Status: **series are built**. Collections have agreed rules but are not built yet; build them in a separate branch.
 
 A series is made by people who write. A collection is made by people who read.
 
@@ -23,6 +23,12 @@ A series is made by people who write. A collection is made by people who read.
 6. The story page links to the previous and next story of the series.
 7. Readers can follow a series and are notified when a story enters it.
 8. Moderators can manage any series.
+9. Only the creator and moderators manage a series. Other authors accept or refuse an invitation, and can withdraw their own story later.
+10. When the creator's account is deleted, the series stays without an owner. Moderators can still manage it.
+11. Followers are notified when readers can see the story, and only once for each story in a series.
+12. A series without visible stories has no public page.
+
+Code: `includes/class-fanfic-series.php`, `templates/template-series-view.php` and `templates/template-series-form.php`. Stories and their order are in the table `fanfic_series_stories`.
 
 ## Collections
 
@@ -37,6 +43,7 @@ A series is made by people who write. A collection is made by people who read.
 
 - Hidden and blocked stories do not show in series or collections.
 - Administrators can turn series and collections on or off separately.
+- Administrators set the maximum number of series per author and of stories per series. Both start at 50, and 0 means no limit.
 - Administrators set the maximum number of collections per user and of stories per collection.
 
 ## Avoiding confusion
@@ -52,6 +59,6 @@ A series is made by people who write. A collection is made by people who read.
 
 ## To decide when building
 
-- Default values of the limits
+- Default values of the limits of collections
 - Whether readers can follow collections
-- What happens to a series or collection when its creator's account is deleted
+- What happens to a collection when its creator's account is deleted

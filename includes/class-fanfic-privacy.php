@@ -342,6 +342,9 @@ class Fanfic_Privacy {
 			if ( count_user_posts( $user->ID, array( 'fanfiction_story', 'fanfiction_chapter' ) ) || Fanfic_Coauthors::get_user_coauthored_stories( $user->ID ) ) {
 				$messages[] = __( 'Stories and chapters were kept. Delete the user to remove them.', 'fanfiction-manager' );
 			}
+			if ( count_user_posts( $user->ID, Fanfic_Series::POST_TYPE ) ) {
+				$messages[] = __( 'Series were kept. They stay without an owner when the user is deleted.', 'fanfiction-manager' );
+			}
 			if ( self::has_moderation_records( $user->ID ) ) {
 				$messages[] = __( 'The history of moderation actions was kept.', 'fanfiction-manager' );
 			}
