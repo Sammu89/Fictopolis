@@ -1258,6 +1258,18 @@ class Fanfic_Database_Setup {
 	}
 
 	/**
+	 * Whether this request should check that the default data exists
+	 *
+	 * True on admin pages and WP-CLI, including plugin activation.
+	 *
+	 * @since 2.6.0
+	 * @return bool
+	 */
+	public static function should_check_defaults() {
+		return ( is_admin() && ! wp_doing_ajax() ) || ( defined( 'WP_CLI' ) && WP_CLI );
+	}
+
+	/**
 	 * Check whether a plugin table exists
 	 *
 	 * All plugin tables are listed with one query per request.

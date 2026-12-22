@@ -520,19 +520,17 @@ class Fanfic_Core {
 		//   b) we are actually serving the wizard page itself.
 		// Once either condition clears the fallback at the bottom will
 		// create the tables so nothing is left missing permanently.
-		$skip_classification = (bool) get_transient( 'fanfic_skip_classification' );
-		if ( ! $skip_classification ) {
-			$on_wizard_page      = is_admin()
-				&& isset( $_GET['page'] )
-				&& 'fanfic-setup-wizard' === $_GET['page'];
-			$skip_classification = $on_wizard_page
-				&& ! Fanfic_Database_Setup::classification_tables_exist();
-		}
+		$classification_missing = ! Fanfic_Database_Setup::classification_tables_exist();
+		$on_wizard_page         = is_admin()
+			&& isset( $_GET['page'] )
+			&& 'fanfic-setup-wizard' === $_GET['page'];
+		$skip_classification    = $classification_missing
+			&& ( $on_wizard_page || get_transient( 'fanfic_skip_classification' ) );
 		$this->mark_post_delete_stage(
 			'maybe_initialize_database:skip_evaluated',
 			array(
 				'skip_classification' => $skip_classification,
-				'classification_exist' => Fanfic_Database_Setup::classification_tables_exist(),
+				'classification_exist' => ! $classification_missing,
 			)
 		);
 
@@ -570,8 +568,10 @@ class Fanfic_Core {
 			$this->mark_post_delete_stage( 'maybe_initialize_database:create_classification_tables:done' );
 		}
 
-		// Seed classification datasets only when their tables actually exist.
-		if ( Fanfic_Database_Setup::classification_tables_exist() ) {
+		// Seed classification datasets after creating or upgrading the tables, and
+		// check them again in the admin. Public visits do not need these queries.
+		$check_defaults = $needs_setup || $classification_missing || Fanfic_Database_Setup::should_check_defaults();
+		if ( $check_defaults && Fanfic_Database_Setup::classification_tables_exist() ) {
 			if ( class_exists( 'Fanfic_Fandoms' ) ) {
 				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_fandoms:start' );
 				Fanfic_Fandoms::maybe_seed_fandoms();
@@ -589,7 +589,7 @@ class Fanfic_Core {
 			}
 		}
 
-		if ( taxonomy_exists( 'fanfiction_genre' ) && taxonomy_exists( 'fanfiction_status' ) && class_exists( 'Fanfic_Taxonomies' ) ) {
+		if ( $check_defaults && taxonomy_exists( 'fanfiction_genre' ) && taxonomy_exists( 'fanfiction_status' ) && class_exists( 'Fanfic_Taxonomies' ) ) {
 			$this->mark_post_delete_stage( 'maybe_initialize_database:ensure_default_terms:start' );
 			Fanfic_Taxonomies::ensure_default_terms();
 			$this->mark_post_delete_stage( 'maybe_initialize_database:ensure_default_terms:done' );

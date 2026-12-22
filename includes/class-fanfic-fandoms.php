@@ -34,7 +34,6 @@ class Fanfic_Fandoms {
 		}
 
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
-		add_action( 'init', array( __CLASS__, 'maybe_seed_fandoms' ), 12 );
 		add_action( 'before_delete_post', array( __CLASS__, 'cleanup_story_relations' ) );
 	}
 
