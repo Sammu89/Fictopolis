@@ -2490,31 +2490,6 @@ class Fanfic_Core {
 			);
 		}
 
-		// Stories archive enhancements (Phase 5)
-		$stories_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfiction-stories.js';
-		$is_stories_context = is_post_type_archive( 'fanfiction_story' ) ||
-			'stories' === get_query_var( 'fanfic_page' );
-
-		if ( $is_stories_context && file_exists( $stories_js_file ) ) {
-			wp_enqueue_script(
-				'fanfiction-stories',
-				FANFIC_PLUGIN_URL . 'assets/js/fanfiction-stories.js',
-				array( 'jquery' ),
-				FANFIC_VERSION,
-				true
-			);
-
-			wp_localize_script(
-				'fanfiction-stories',
-				'fanficBrowse',
-				array(
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'action'  => 'fanfic_search',
-					'nonce'   => wp_create_nonce( 'fanfic_search' ),
-				)
-			);
-		}
-
 		$load_more_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfic-load-more.js';
 		$is_fanfic_frontend_page = (bool) get_query_var( 'fanfic_page' ) || is_post_type_archive( 'fanfiction_story' );
 		if ( $is_fanfic_frontend_page && file_exists( $load_more_js_file ) ) {
