@@ -221,6 +221,7 @@ class Fanfic_Core {
 		// Unified interactions system
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-interactions.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cron-cleanup.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-privacy.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-media-cleanup.php';
 
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-follows.php';
@@ -405,6 +406,7 @@ class Fanfic_Core {
 		Fanfic_Interactions::init();
 		Fanfic_Cron_Cleanup::init();
 		Fanfic_Media_Cleanup::init();
+		Fanfic_Privacy::init();
 
 		// Initialize co-author system
 		Fanfic_Coauthors::init();
