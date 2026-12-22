@@ -2116,6 +2116,15 @@ function fanfic_get_image_upload_settings() {
 }
 
 /**
+ * Check whether the current user can pick or upload cover images
+ *
+ * @return bool True if uploads are enabled or the user has media library access.
+ */
+function fanfic_current_user_can_add_images() {
+	return current_user_can( 'upload_files' ) || fanfic_get_image_upload_settings()['enabled'];
+}
+
+/**
  * Handle an image upload from a form field
  *
  * @param string $file_key Upload field name.
@@ -2205,7 +2214,7 @@ function fanfic_handle_image_upload( $file_key, $context_label, &$errors ) {
 
 			// 2. Convert to WebP
 			$path_info = pathinfo( $upload['file'] );
-			$new_filename = $path_info['filename'] . '.webp';
+			$new_filename = wp_unique_filename( $path_info['dirname'], $path_info['filename'] . '.webp' );
 			$new_filepath = trailingslashit( $path_info['dirname'] ) . $new_filename;
 
 			// Save the processed image as WebP

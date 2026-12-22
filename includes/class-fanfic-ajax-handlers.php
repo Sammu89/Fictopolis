@@ -212,7 +212,7 @@ class Fanfic_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'upload_files', // Users must have upload capability
+				'capability' => 'edit_fanfiction_stories', // Authors upload covers without media library access
 			)
 		);
 
@@ -571,6 +571,14 @@ class Fanfic_AJAX_Handlers {
 				$params->get_error_code(),
 				$params->get_error_message(),
 				400
+			);
+		}
+
+		if ( ! fanfic_get_image_upload_settings()['enabled'] ) {
+			Fanfic_AJAX_Security::send_error_response(
+				'uploads_disabled',
+				__( 'Image uploads are disabled.', 'fanfiction-manager' ),
+				403
 			);
 		}
 

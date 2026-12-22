@@ -2554,33 +2554,39 @@ class Fanfic_Core {
 		$current_template = ! empty( $fanfic_content_template ) ? basename( $fanfic_content_template ) : '';
 
 		if ( in_array( $current_template, $upload_form_templates, true ) ) {
-			// Enqueue WordPress media library
-			wp_enqueue_media();
+			// Only users with media library access get the library; others pick a file
+			$use_library = current_user_can( 'upload_files' );
+			if ( $use_library ) {
+				wp_enqueue_media();
+			}
 
-			// Enqueue our custom media uploader script with wp-media dependency
 			wp_enqueue_script(
 				'fanfiction-image-upload',
 				FANFIC_PLUGIN_URL . 'assets/js/fanfiction-image-upload.js',
-				array( 'jquery', 'media-upload', 'media-views' ),
+				$use_library ? array( 'jquery', 'media-upload', 'media-views' ) : array( 'jquery' ),
 				FANFIC_VERSION,
 				true
 			);
 
-			$image_upload_settings = fanfic_get_image_upload_settings();
+			$max_image_bytes = min( fanfic_get_image_upload_settings()['max_bytes'], wp_max_upload_size() );
 
 			wp_localize_script(
 				'fanfiction-image-upload',
 				'fanficUploader',
 				array(
-					'maxBytes'  => $image_upload_settings['max_bytes'],
+					'maxBytes'  => $max_image_bytes,
 					'tooLarge'  => sprintf(
 						/* translators: %s: maximum size, e.g. "1 MB" */
 						__( 'The image exceeds the maximum size of %s.', 'fanfiction-manager' ),
-						$image_upload_settings['max_value'] . ' ' . strtoupper( $image_upload_settings['max_unit'] )
+						size_format( $max_image_bytes )
 					),
-					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-					'restUrl'   => esc_url_raw( rest_url() ),
-					'restNonce' => wp_create_nonce( 'wp_rest' ),
+					'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+					'nonce'        => wp_create_nonce( 'fanfic_ajax_image_upload' ),
+					'useLibrary'   => $use_library,
+					'context'      => __( 'Cover image', 'fanfiction-manager' ),
+					'uploading'    => __( 'Uploading...', 'fanfiction-manager' ),
+					'uploadFailed' => __( 'The upload failed. Please try again.', 'fanfiction-manager' ),
+					'notAnImage'   => __( 'Please choose an image file.', 'fanfiction-manager' ),
 				)
 			);
 		}

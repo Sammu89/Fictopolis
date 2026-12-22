@@ -39,6 +39,7 @@
         this.$dropzone = $(dropzoneSelector);
         this.$target = $(targetSelector);
         this.mediaFrame = null;
+        this.hintText = this.$dropzone.find('.fanfic-dropzone-placeholder-hint').text();
 
         // Validate elements
         if (this.$dropzone.length === 0) {
@@ -198,103 +199,66 @@
             }
 
             // Take only the first file if multiple were dropped
-            var file = files[0];
-
-            // Validate file type
-            if (!file.type.match('image.*')) {
-                self.handleError('Please drop an image file');
-                return;
-            }
-
-            if (typeof fanficUploader !== 'undefined' && fanficUploader.maxBytes && file.size > Number(fanficUploader.maxBytes)) {
-                self.handleError(fanficUploader.tooLarge);
-                return;
-            }
-
-            // Upload the file
-            self.uploadFile(file);
+            self.uploadFile(files[0]);
         };
 
         /**
-         * Upload a file directly to WordPress media library
+         * Let the user pick a file from their device
+         */
+        this.pickFile = function() {
+            $('<input type="file" accept="image/jpeg,image/png,image/gif,image/webp">').on('change', function() {
+                if (this.files.length) {
+                    self.uploadFile(this.files[0]);
+                }
+            }).trigger('click');
+        };
+
+        /**
+         * Upload an image through the plugin, which checks and optimizes it
          *
          * @param {File} file - The file to upload
          */
         this.uploadFile = function(file) {
-            // Show uploading state
-            self.$dropzone.addClass('fanfic-dropzone-uploading');
-            var $placeholder = self.$dropzone.find('.fanfic-dropzone-placeholder');
-            var originalText = $placeholder.text();
-            $placeholder.text('Uploading...');
+            if (!file.type.match('image.*')) {
+                self.handleError(fanficUploader.notAnImage);
+                return;
+            }
 
-            // Create FormData object
+            if (file.size > Number(fanficUploader.maxBytes)) {
+                self.handleError(fanficUploader.tooLarge);
+                return;
+            }
+
+            var $hint = self.$dropzone.find('.fanfic-dropzone-placeholder-hint');
             var formData = new FormData();
-            formData.append('file', file);
-            formData.append('title', file.name.replace(/\.[^/.]+$/, '')); // Filename without extension
+            formData.append('action', 'fanfic_ajax_image_upload');
+            formData.append('nonce', fanficUploader.nonce);
+            formData.append('upload_file_key', 'fanfic_cover_file');
+            formData.append('context', fanficUploader.context);
+            formData.append('fanfic_cover_file', file);
 
-            // Get REST API URL and nonce from localized script data
-            var restUrl = typeof fanficUploader !== 'undefined' && fanficUploader.restUrl
-                ? fanficUploader.restUrl + 'wp/v2/media'
-                : '/wp-json/wp/v2/media';
+            self.$dropzone.removeClass('fanfic-dropzone-error').addClass('fanfic-dropzone-uploading');
+            $hint.text(fanficUploader.uploading);
 
-            var nonce = '';
-
-            // Try to get nonce from our localized data first
-            if (typeof fanficUploader !== 'undefined' && fanficUploader.restNonce) {
-                nonce = fanficUploader.restNonce;
-            }
-            // Fallback to wpApiSettings (WordPress core)
-            else if (typeof wpApiSettings !== 'undefined' && wpApiSettings.nonce) {
-                nonce = wpApiSettings.nonce;
-            }
-            // Another fallback to wp.api.settings
-            else if (typeof wp !== 'undefined' && typeof wp.api !== 'undefined' && wp.api.settings && wp.api.settings.nonce) {
-                nonce = wp.api.settings.nonce;
-            }
-
-            // Upload via REST API
             $.ajax({
-                url: restUrl,
+                url: fanficUploader.ajaxUrl,
                 type: 'POST',
                 data: formData,
                 processData: false,
-                contentType: false,
-                headers: nonce ? {
-                    'X-WP-Nonce': nonce
-                } : {},
-                success: function(response) {
-                    // Handle successful upload
-                    if (response && response.source_url) {
-                        self.handleImageSelect({
-                            url: response.source_url,
-                            id: response.id,
-                            title: response.title.rendered || ''
-                        });
-                    } else {
-                        self.handleError('Upload successful but no URL returned');
-                    }
-
-                    // Remove uploading state
-                    self.$dropzone.removeClass('fanfic-dropzone-uploading');
-                    $placeholder.text(originalText);
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = 'Upload failed';
-
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        errorMessage = xhr.responseJSON.message;
-                    } else if (xhr.status === 401 || xhr.status === 403) {
-                        errorMessage = 'You do not have permission to upload files';
-                    } else if (error) {
-                        errorMessage = 'Upload failed: ' + error;
-                    }
-
-                    self.handleError(errorMessage);
-
-                    // Remove uploading state
-                    self.$dropzone.removeClass('fanfic-dropzone-uploading');
-                    $placeholder.text(originalText);
+                contentType: false
+            }).done(function(response) {
+                var url = response && response.data && response.data.data && response.data.data.url;
+                if (!url) {
+                    self.handleError(fanficUploader.uploadFailed);
+                    return;
                 }
+                $hint.text(self.hintText);
+                self.handleImageSelect({ url: url });
+            }).fail(function(xhr) {
+                var data = xhr.responseJSON && xhr.responseJSON.data;
+                self.handleError(data && data.message ? data.message : fanficUploader.uploadFailed);
+            }).always(function() {
+                self.$dropzone.removeClass('fanfic-dropzone-uploading');
             });
         };
 
@@ -302,10 +266,14 @@
          * Bind all event handlers
          */
         this.bindEvents = function() {
-            // Click to open media library
+            // Click to open the media library, or a file picker without library access
             self.$dropzone.on('click', function(e) {
                 e.preventDefault();
-                self.initMediaFrame();
+                if (fanficUploader.useLibrary) {
+                    self.initMediaFrame();
+                } else {
+                    self.pickFile();
+                }
             });
 
             // Drag and drop events
@@ -326,7 +294,7 @@
          */
         this.init = function() {
             // Check if WordPress media library is available
-            if (typeof wp === 'undefined' || typeof wp.media === 'undefined') {
+            if (fanficUploader.useLibrary && (typeof wp === 'undefined' || typeof wp.media === 'undefined')) {
                 console.error('FanficMediaUploader: WordPress media library not available');
                 return;
             }

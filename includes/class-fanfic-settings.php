@@ -1635,7 +1635,7 @@ class Fanfic_Settings {
 									<input type="checkbox" id="enable_image_uploads" name="fanfic_settings[enable_image_uploads]" value="1" <?php checked( isset( $settings['enable_image_uploads'] ) ? $settings['enable_image_uploads'] : false, true ); ?>>
 									<?php esc_html_e( 'Enable users to upload images for story covers and profile avatars', 'fanfiction-manager' ); ?>
 								</label>
-								<p class="description"><?php esc_html_e( 'When disabled, users can only provide image URLs.', 'fanfiction-manager' ); ?></p>
+								<p class="description"><?php esc_html_e( 'When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it.', 'fanfiction-manager' ); ?></p>
 							</td>
 						</tr>
 
