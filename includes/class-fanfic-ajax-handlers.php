@@ -663,6 +663,22 @@ class Fanfic_AJAX_Handlers {
 			);
 		}
 
+		if ( ! fanfic_current_user_can_view_post( $chapter_id ) ) {
+			Fanfic_AJAX_Security::send_error_response(
+				'chapter_not_found',
+				__( 'Chapter not found.', 'fanfiction-manager' ),
+				404
+			);
+		}
+
+		if ( ! $user_id && in_array( $type, array( 'like', 'dislike', 'rating' ), true ) && ! Fanfic_Rate_Limit::can_anonymous_vote( $chapter_id, $anonymous_uuid ) ) {
+			Fanfic_AJAX_Security::send_error_response(
+				'too_many_votes',
+				__( 'Too many votes on this chapter from your network. Log in to vote.', 'fanfiction-manager' ),
+				429
+			);
+		}
+
 		$result = null;
 
 		switch ( $type ) {

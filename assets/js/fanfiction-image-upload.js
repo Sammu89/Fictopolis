@@ -154,6 +154,7 @@
          */
         this.handleError = function(message) {
             self.$dropzone.addClass('fanfic-dropzone-error');
+            self.$dropzone.find('.fanfic-dropzone-placeholder-hint').text(message);
 
             if (typeof self.options.onError === 'function') {
                 self.options.onError(message);
@@ -202,6 +203,11 @@
             // Validate file type
             if (!file.type.match('image.*')) {
                 self.handleError('Please drop an image file');
+                return;
+            }
+
+            if (typeof fanficUploader !== 'undefined' && fanficUploader.maxBytes && file.size > Number(fanficUploader.maxBytes)) {
+                self.handleError(fanficUploader.tooLarge);
                 return;
             }
 

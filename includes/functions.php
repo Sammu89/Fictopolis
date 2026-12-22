@@ -2106,7 +2106,6 @@ function fanfic_get_image_upload_settings() {
 	}
 
 	$max_bytes = ( 'mb' === $max_unit ) ? $max_value * MB_IN_BYTES : $max_value * KB_IN_BYTES;
-	$max_bytes = 0; // Disable size limits; WordPress handles resizing.
 
 	return array(
 		'enabled'   => $enabled,
@@ -5741,28 +5740,28 @@ function fanfic_build_stories_url_args( $params ) {
 	$args = array();
 
 	if ( ! empty( $params['search'] ) ) {
-		$args['q'] = $params['search'];
+		$args['q'] = urlencode( $params['search'] );
 	}
 	if ( ! empty( $params['genres'] ) ) {
-		$args['genre'] = implode( ' ', $params['genres'] );
+		$args['genre'] = implode( '+', array_map( 'urlencode', $params['genres'] ) );
 	}
 	if ( ! empty( $params['statuses'] ) ) {
-		$args['status'] = implode( ' ', $params['statuses'] );
+		$args['status'] = implode( '+', array_map( 'urlencode', $params['statuses'] ) );
 	}
 	if ( ! empty( $params['fandoms'] ) ) {
-		$args['fandom'] = implode( ' ', $params['fandoms'] );
+		$args['fandom'] = implode( '+', array_map( 'urlencode', $params['fandoms'] ) );
 	}
 	if ( ! empty( $params['languages'] ) ) {
-		$args['language'] = implode( ' ', $params['languages'] );
+		$args['language'] = implode( '+', array_map( 'urlencode', $params['languages'] ) );
 	}
 	if ( ! empty( $params['exclude_warnings'] ) ) {
-		$args['warnings_exclude'] = implode( ' ', $params['exclude_warnings'] );
+		$args['warnings_exclude'] = implode( '+', array_map( 'urlencode', $params['exclude_warnings'] ) );
 	}
 	if ( ! empty( $params['include_warnings'] ) ) {
-		$args['warnings_include'] = implode( ' ', $params['include_warnings'] );
+		$args['warnings_include'] = implode( '+', array_map( 'urlencode', $params['include_warnings'] ) );
 	}
 	if ( ! empty( $params['age'] ) ) {
-		$args['age'] = implode( ' ', (array) $params['age'] );
+		$args['age'] = implode( '+', array_map( 'urlencode', (array) $params['age'] ) );
 	}
 	if ( ! empty( $params['sort'] ) ) {
 		$args['sort'] = $params['sort'];
@@ -5778,7 +5777,7 @@ function fanfic_build_stories_url_args( $params ) {
 	if ( ! empty( $params['custom'] ) && is_array( $params['custom'] ) ) {
 		foreach ( $params['custom'] as $taxonomy_slug => $term_slugs ) {
 			if ( ! empty( $term_slugs ) ) {
-				$args[ $taxonomy_slug ] = implode( ' ', $term_slugs );
+				$args[ $taxonomy_slug ] = implode( '+', array_map( 'urlencode', $term_slugs ) );
 			}
 		}
 	}

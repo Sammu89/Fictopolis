@@ -715,20 +715,20 @@ if ( $is_edit_mode ) {
 								$current_language_id = Fanfic_Languages::get_story_language_id( $story_id );
 							} else {
 								// Default to WordPress locale with explicit pt/es fallback priority.
-								$wp_locale = strtolower( str_replace( '_', '-', (string) get_locale() ) );
-								$wp_base   = strtok( $wp_locale, '-' );
+								$site_locale = strtolower( str_replace( '_', '-', (string) get_locale() ) );
+								$site_locale_base   = strtok( $site_locale, '-' );
 								$candidates = array();
 
-								if ( 'pt' === $wp_base ) {
-									$candidates = ( 'pt-br' === $wp_locale )
+								if ( 'pt' === $site_locale_base ) {
+									$candidates = ( 'pt-br' === $site_locale )
 										? array( 'pt-br', 'pt', 'en' )
 										: array( 'pt', 'pt-br', 'en' );
-								} elseif ( 'es' === $wp_base ) {
-									$candidates = ( 'es-es' === $wp_locale || 'es' === $wp_locale )
+								} elseif ( 'es' === $site_locale_base ) {
+									$candidates = ( 'es-es' === $site_locale || 'es' === $site_locale )
 										? array( 'es-es', 'es-419', 'en' )
 										: array( 'es-419', 'es-es', 'en' );
 								} else {
-									$candidates = array( $wp_locale, $wp_base, 'en' );
+									$candidates = array( $site_locale, $site_locale_base, 'en' );
 								}
 
 								$candidates = array_values( array_unique( array_filter( array_map( 'sanitize_title', $candidates ) ) ) );
@@ -2955,6 +2955,8 @@ fanfic_render_breadcrumb( 'edit-story', array(
 
 			storyForm.addEventListener('submit', function(e) {
 				var submitter = e.submitter || document.activeElement;
+				// Kept apart because the buttons are relabelled after a successful save.
+				var submittedAction = submitter ? submitter.value : '';
 				var titleField = document.getElementById('fanfic_story_title');
 				var titleValue = titleField ? titleField.value.trim() : '';
 				var genreCheckboxes = document.querySelectorAll('input[name="fanfic_story_genres[]"]:checked');
@@ -3100,7 +3102,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 
 					updateStoryOriginalState();
 
-					if (submitter && submitter.value === 'add_chapter' && data.redirect_url) {
+					if (submittedAction === 'add_chapter' && data.redirect_url) {
 						window.location.href = data.redirect_url;
 						return;
 					}

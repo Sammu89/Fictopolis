@@ -66,7 +66,7 @@ class Fanfic_Profile_Handler {
 				$current_user = wp_get_current_user();
 				set_transient( 'fanfic_profile_errors_' . $current_user->ID, array( __( 'Security verification failed (missing nonce). Please try again.', 'fanfiction-manager' ) ), 60 );
 			}
-			wp_safe_redirect( wp_get_referer() ? wp_get_referer() : home_url() );
+			wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
 			exit;
 		}
 
@@ -77,7 +77,7 @@ class Fanfic_Profile_Handler {
 				$current_user = wp_get_current_user();
 				set_transient( 'fanfic_profile_errors_' . $current_user->ID, array( __( 'Security verification failed. Please try again.', 'fanfiction-manager' ) ), 60 );
 			}
-			wp_safe_redirect( wp_get_referer() ? wp_get_referer() : home_url() );
+			wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
 			exit;
 		}
 
@@ -155,7 +155,7 @@ class Fanfic_Profile_Handler {
 					)
 				);
 			} else {
-				wp_safe_redirect( wp_get_referer() ? wp_get_referer() : home_url() );
+				wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
 				exit;
 			}
 		}
@@ -193,7 +193,7 @@ class Fanfic_Profile_Handler {
 					)
 				);
 			} else {
-				wp_safe_redirect( wp_get_referer() ? wp_get_referer() : home_url() );
+				wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
 				exit;
 			}
 		}

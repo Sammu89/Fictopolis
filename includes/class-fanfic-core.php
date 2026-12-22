@@ -2566,10 +2566,18 @@ class Fanfic_Core {
 				true
 			);
 
+			$image_upload_settings = fanfic_get_image_upload_settings();
+
 			wp_localize_script(
 				'fanfiction-image-upload',
 				'fanficUploader',
 				array(
+					'maxBytes'  => $image_upload_settings['max_bytes'],
+					'tooLarge'  => sprintf(
+						/* translators: %s: maximum size, e.g. "1 MB" */
+						__( 'The image exceeds the maximum size of %s.', 'fanfiction-manager' ),
+						$image_upload_settings['max_value'] . ' ' . strtoupper( $image_upload_settings['max_unit'] )
+					),
 					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 					'restUrl'   => esc_url_raw( rest_url() ),
 					'restNonce' => wp_create_nonce( 'wp_rest' ),

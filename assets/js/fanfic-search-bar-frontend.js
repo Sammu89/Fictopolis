@@ -1213,7 +1213,7 @@
             var queryParts = [];
             Object.keys(params).forEach(function(key) {
                 if (params[key] !== '' && params[key] !== null && params[key] !== undefined) {
-                    var encoded = String(params[key]).split(/\s+/).map(encodeURIComponent).join(',');
+                    var encoded = String(params[key]).split(/\s+/).map(encodeURIComponent).join('+');
                     queryParts.push(encodeURIComponent(key) + '=' + encoded);
                 }
             });
