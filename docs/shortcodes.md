@@ -33,9 +33,7 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 **Interactive Shortcodes** provide user interaction capabilities:
 - `[story-rating-form]` - 1-5 star rating interface for the story (displays mean of chapter ratings).
 - `[chapter-rating-form]` - 1-5 star rating for individual chapters.
-- `[story-actions]` - Action buttons: Follow Story, Share Story, Report Story (with reCAPTCHA protection).
-- `[chapter-actions]` - Action buttons: Follow Chapter, Share Chapter, Report Chapter.
-- `[author-actions]` - Follow/Unfollow button for an author.
+- `[fanfiction-action-buttons]` - Action buttons for the current story, chapter or author profile: follow or bookmark, like, mark as read, share, report, edit.
 
 **Navigation Shortcodes** provide reading navigation:
 - `[chapters-nav]` - Previous/Next chapter buttons plus dropdown chapter selector.
