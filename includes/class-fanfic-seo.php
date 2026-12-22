@@ -836,17 +836,28 @@ class Fanfic_SEO {
 
         // Exclude posts with noindex meta
         $args['meta_query'] = array(
-            'relation' => 'OR',
+            'relation' => 'AND',
             array(
-                'key' => '_fanfic_noindex',
-                'compare' => 'NOT EXISTS',
-            ),
-            array(
-                'key' => '_fanfic_noindex',
-                'value' => array('1', 'yes'),
-                'compare' => 'NOT IN',
+                'relation' => 'OR',
+                array(
+                    'key' => '_fanfic_noindex',
+                    'compare' => 'NOT EXISTS',
+                ),
+                array(
+                    'key' => '_fanfic_noindex',
+                    'value' => array('1', 'yes'),
+                    'compare' => 'NOT IN',
+                ),
             ),
         );
+
+        // Exclude blocked content and chapters of hidden stories
+        if ($post_type === 'fanfiction_story') {
+            $args['meta_query'][] = fanfic_get_unblocked_story_meta_clause();
+        } else {
+            $args['fanfic_filter_by_parent_status'] = true;
+            $args['fanfic_exclude_blocked'] = true;
+        }
 
         return $args;
     }

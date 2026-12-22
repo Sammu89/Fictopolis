@@ -483,6 +483,7 @@ class Fanfic_Featured_Stories {
 					'key'   => self::META_IS_FEATURED,
 					'value' => '1',
 				),
+				fanfic_get_unblocked_story_meta_clause(),
 			),
 		) );
 

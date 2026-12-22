@@ -592,6 +592,7 @@ class Fanfic_Shortcodes_Author {
 			'paged'          => $paged,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
+			'meta_query'     => array( fanfic_get_unblocked_story_meta_clause() ),
 		);
 
 		$stories = new WP_Query( $query_args );
@@ -763,6 +764,7 @@ class Fanfic_Shortcodes_Author {
 					'value'   => '1',
 					'compare' => '=',
 				),
+				fanfic_get_unblocked_story_meta_clause(),
 			),
 		);
 
@@ -829,6 +831,7 @@ class Fanfic_Shortcodes_Author {
 			'paged'          => $paged,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
+			'meta_query'     => array( fanfic_get_unblocked_story_meta_clause() ),
 		);
 
 		// Add status filter if provided

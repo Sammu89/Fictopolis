@@ -96,7 +96,7 @@ class Fanfic_Widget_Most_Followed extends WP_Widget {
 	 */
 	private function render_story_item( $story_data, $show_author, $show_count ) {
 		$story = get_post( $story_data->story_id );
-		if ( ! $story ) {
+		if ( ! $story || ! fanfic_is_story_publicly_visible( $story->ID ) ) {
 			return;
 		}
 

@@ -465,6 +465,7 @@ class Fanfic_Core {
 		// Hide blocked stories in public views
 		add_action( 'pre_get_posts', array( $this, 'hide_banned_users_content' ) );
 		add_filter( 'the_posts', array( $this, 'filter_inaccessible_fanfiction_posts' ), 10, 2 );
+		add_filter( 'oembed_request_post_id', array( $this, 'hide_restricted_oembed' ) );
 		// Block/unblock stories when users are banned/unbanned
 		add_action( 'fanfic_user_banned', array( $this, 'handle_user_banned' ), 10, 2 );
 		add_action( 'fanfic_user_unbanned', array( $this, 'handle_user_unbanned' ), 10, 2 );
@@ -654,10 +655,7 @@ class Fanfic_Core {
 
 		$meta_query = (array) $query->get( 'meta_query', array() );
 		if ( 'fanfiction_story' === $post_type ) {
-			$meta_query[] = array(
-				'key'     => '_fanfic_story_blocked',
-				'compare' => 'NOT EXISTS',
-			);
+			$meta_query[] = fanfic_get_unblocked_story_meta_clause();
 		} elseif ( 'fanfiction_chapter' === $post_type ) {
 			$meta_query[] = array(
 				'key'     => '_fanfic_chapter_blocked',
@@ -665,6 +663,27 @@ class Fanfic_Core {
 			);
 		}
 		$query->set( 'meta_query', $meta_query );
+	}
+
+	/**
+	 * Answer oEmbed requests for hidden or blocked fanfiction as not found.
+	 *
+	 * @since 2.6.0
+	 * @param int $post_id Requested post ID.
+	 * @return int Post ID, or 0 when it is not public.
+	 */
+	public function hide_restricted_oembed( $post_id ) {
+		$post_type = get_post_type( $post_id );
+
+		if ( 'fanfiction_story' === $post_type && ! fanfic_is_story_publicly_visible( $post_id ) ) {
+			return 0;
+		}
+
+		if ( 'fanfiction_chapter' === $post_type && ! fanfic_is_chapter_publicly_visible( $post_id ) ) {
+			return 0;
+		}
+
+		return $post_id;
 	}
 
 	/**

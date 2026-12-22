@@ -696,7 +696,7 @@ function fanfic_story_card_build_clean_filter_url( $facet, $value, $custom_taxon
  */
 function fanfic_get_story_card_html( $story_id ) {
 	$story = get_post( $story_id );
-	if ( ! $story || 'fanfiction_story' !== $story->post_type ) {
+	if ( ! $story || 'fanfiction_story' !== $story->post_type || ! fanfic_current_user_can_view_post( $story_id ) ) {
 		return '';
 	}
 

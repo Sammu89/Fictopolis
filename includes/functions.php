@@ -634,6 +634,19 @@ function fanfic_is_story_publicly_visible( $story_id ) {
 }
 
 /**
+ * Get the meta_query clause that excludes blocked stories.
+ *
+ * @since 2.6.0
+ * @return array Single meta_query clause.
+ */
+function fanfic_get_unblocked_story_meta_clause() {
+	return array(
+		'key'     => '_fanfic_story_blocked',
+		'compare' => 'NOT EXISTS',
+	);
+}
+
+/**
  * Check whether a chapter is publicly visible.
  *
  * @since 1.0.0
@@ -5462,6 +5475,9 @@ function fanfic_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged,
 	$order_expr   = ! empty( $sort_config['expression'] ) ? $order_col : "{$order_col} {$order_dir}";
 
 	$where_clauses = array( "story_status = 'publish'" );
+	if ( ! fanfic_current_user_can_use_moderation_controls() ) {
+		$where_clauses[] = "story_id NOT IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fanfic_story_blocked')";
+	}
 	$bind_values   = array();
 	$rating_min    = max( 0.0, min( 5.0, (float) $rating_min ) );
 
