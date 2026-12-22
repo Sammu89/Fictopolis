@@ -1,0 +1,54 @@
+<?php
+/**
+ * Database updates for sites that already have the plugin.
+ */
+
+class UpgradeTest extends WP_UnitTestCase {
+
+	private $columns;
+
+	public function set_up() {
+		parent::set_up();
+		global $wpdb;
+		$this->columns = "{$wpdb->prefix}fanfic_email_subscriptions MODIFY subscription_type";
+
+		// Change the real tables, as an update does. The test creates no users or posts,
+		// because changing a table saves the changes made before it.
+		remove_filter( 'query', array( $this, '_create_temporary_tables' ) );
+		remove_filter( 'query', array( $this, '_drop_temporary_tables' ) );
+	}
+
+	public function test_series_are_added_to_an_existing_site() {
+		global $wpdb;
+		$template = get_option( 'fanfic_shortcode_story_view' );
+		$wpdb->query( "DROP TABLE {$wpdb->prefix}fanfic_series_stories" );
+		$wpdb->query( "ALTER TABLE {$this->columns} enum('story','author') NOT NULL" );
+		update_option( 'fanfic_shortcode_story_view', "<header>\n\t[fanfic-story-title with-badge]\n\t<p>Mine</p>\n</header>" );
+		update_option( 'rewrite_rules', array( 'old' => 'rule' ) );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.7.0' );
+
+		$result = Fanfic_Database_Setup::init();
+
+		$updated = get_option( 'fanfic_shortcode_story_view' );
+		$rules   = get_option( 'rewrite_rules' );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.7.0' );
+		Fanfic_Database_Setup::init();
+		$updated_twice = get_option( 'fanfic_shortcode_story_view' );
+		delete_option( 'fanfic_shortcode_story_view' );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.7.0' );
+		Fanfic_Database_Setup::init();
+		$never_saved = get_option( 'fanfic_shortcode_story_view' );
+		if ( false !== $template ) {
+			update_option( 'fanfic_shortcode_story_view', $template );
+		}
+
+		$this->assertTrue( $result );
+		$this->assertSame( Fanfic_Database_Setup::DB_VERSION, get_option( Fanfic_Database_Setup::VERSION_OPTION ) );
+		$this->assertSame( "{$wpdb->prefix}fanfic_series_stories", $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}fanfic_series_stories'" ) );
+		$this->assertStringContainsString( "'series'", $wpdb->get_row( "SHOW COLUMNS FROM {$wpdb->prefix}fanfic_email_subscriptions LIKE 'subscription_type'" )->Type );
+		$this->assertSame( "<header>\n\t[fanfic-story-title with-badge]\n\t[story-series]\n\t<p>Mine</p>\n</header>", $updated );
+		$this->assertSame( $updated, $updated_twice );
+		$this->assertFalse( $never_saved );
+		$this->assertFalse( $rules );
+	}
+}

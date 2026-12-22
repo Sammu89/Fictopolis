@@ -1187,7 +1187,7 @@ class Fanfic_Database_Setup {
 
 			// Show the series on story pages that already have a saved template.
 			$story_template = get_option( 'fanfic_shortcode_story_view', '' );
-			if ( is_string( $story_template ) && false === strpos( $story_template, '[story-series]' ) ) {
+			if ( is_string( $story_template ) && '' !== $story_template && false === strpos( $story_template, '[story-series]' ) ) {
 				update_option(
 					'fanfic_shortcode_story_view',
 					preg_replace( '/^([ \t]*)(.*\[fanfic-story-title[^\]]*\].*)$/m', "$1$2\n$1[story-series]", $story_template, 1 )
