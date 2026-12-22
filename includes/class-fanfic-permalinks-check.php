@@ -122,22 +122,27 @@ class Fanfic_Permalinks_Check {
             ?>
             <div class="notice error-message fanfic-permalinks-notice">
                 <p>
-                    <strong><?php echo $just_activated ? '⚠️ ' : ''; ?>Fanfiction Manager requires Pretty Permalinks to be enabled to function correctly.</strong>
+                    <strong><?php echo $just_activated ? '⚠️ ' : ''; ?><?php esc_html_e( 'Fanfiction Manager requires Pretty Permalinks to be enabled to function correctly.', 'fanfiction-manager' ); ?></strong>
                 </p>
                 <p>
-                    Your WordPress site is currently using "Plain" permalinks, which are not compatible with this plugin.
-                    The plugin functionality is disabled until this is resolved.
+                    <?php esc_html_e( 'Your WordPress site is currently using "Plain" permalinks, which are not compatible with this plugin. The plugin functionality is disabled until this is resolved.', 'fanfiction-manager' ); ?>
                 </p>
                 <p>
                     <a href="<?php echo esc_url($fix_url); ?>" class="button button-primary fanfic-fix-button">
-                        Auto-Fix Permalinks
+                        <?php esc_html_e( 'Auto-Fix Permalinks', 'fanfiction-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url(admin_url('options-permalink.php')); ?>" class="button button-secondary">
-                        Configure Manually
+                        <?php esc_html_e( 'Configure Manually', 'fanfiction-manager' ); ?>
                     </a>
                 </p>
                 <p class="description">
-                    <strong>Note:</strong> The "Auto-Fix Permalinks" button will set your permalink structure to <code>/%postname%/</code>.
+                    <?php
+                    printf(
+                        /* translators: %s: permalink structure */
+                        esc_html__( 'The "Auto-Fix Permalinks" button will set your permalink structure to %s.', 'fanfiction-manager' ),
+                        '<code>/%postname%/</code>'
+                    );
+                    ?>
                 </p>
             </div>
             <?php
@@ -145,13 +150,18 @@ class Fanfic_Permalinks_Check {
             // Show success notice after fixing
             ?>
             <div class="notice notice-success is-dismissible">
-                <h2>Success!</h2>
+                <h2><?php esc_html_e( 'Success!', 'fanfiction-manager' ); ?></h2>
                 <p>
-                    <strong>Pretty Permalinks have been successfully enabled.</strong>
+                    <strong><?php esc_html_e( 'Pretty Permalinks have been successfully enabled.', 'fanfiction-manager' ); ?></strong>
                 </p>
                 <p>
-                    Your permalink structure is now set to <code>/%postname%/</code>.
-                    The Fanfiction Manager plugin is now fully active and ready to use.
+                    <?php
+                    printf(
+                        /* translators: %s: permalink structure */
+                        esc_html__( 'Your permalink structure is now set to %s. The Fanfiction Manager plugin is now fully active and ready to use.', 'fanfiction-manager' ),
+                        '<code>/%postname%/</code>'
+                    );
+                    ?>
                 </p>
             </div>
             <?php
@@ -170,12 +180,12 @@ class Fanfic_Permalinks_Check {
         // Verify nonce
         if (!isset($_GET['fanfic_permalinks_nonce']) ||
             !wp_verify_nonce($_GET['fanfic_permalinks_nonce'], 'fanfic_fix_permalinks')) {
-            wp_die('Security check failed. Please try again.');
+            wp_die( esc_html__( 'Security check failed. Please try again.', 'fanfiction-manager' ) );
         }
 
         // Check user capabilities
         if (!current_user_can('manage_options')) {
-            wp_die('You do not have permission to perform this action.');
+            wp_die( esc_html__( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
         }
 
         // Set permalink structure to /%postname%/ (multilingual-friendly)

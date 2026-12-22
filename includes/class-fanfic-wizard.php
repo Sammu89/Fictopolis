@@ -272,6 +272,7 @@ class Fanfic_Wizard {
 			time(), // Force cache bust for debugging
 			true
 		);
+		wp_set_script_translations( 'fanfic-wizard', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 		// Localize script with AJAX URL and nonces
 		wp_localize_script(

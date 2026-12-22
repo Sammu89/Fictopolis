@@ -8,6 +8,8 @@
 (function($) {
 	'use strict';
 
+	const { __, sprintf } = wp.i18n;
+
 	/**
 	 * Initialize admin functionality
 	 */
@@ -199,7 +201,7 @@
 
 			return '<h2>' + escapeHtml(strings.authorMessageTitle || 'Author Message') + '</h2>' +
 				'<div class="fanfic-report-details"><table class="widefat"><tbody>' +
-				'<tr><th>Title</th><td>' + escapeHtml(title) + '</td></tr>' +
+				'<tr><th>' + escapeHtml(__('Title', 'fanfiction-manager')) + '</th><td>' + escapeHtml(title) + '</td></tr>' +
 				'<tr><th>Author</th><td>' + escapeHtml(author) + '</td></tr>' +
 				'<tr><th>' + escapeHtml(strings.authorMessageLabel || 'Message') + '</th><td>' + entriesHtml + '</td></tr>' +
 				'</tbody></table></div>' +
@@ -209,7 +211,7 @@
 				'<textarea id="fanfic-thread-reply-' + messageId + '" class="fanfic-thread-reply-input" rows="4" maxlength="1000"' + disabledAttr + '></textarea>' +
 				'<div class="fanfic-admin-modal-actions">' +
 				'<button type="button" class="button button-primary fanfic-thread-send-reply" data-message-id="' + messageId + '"' + disabledAttr + '>' + escapeHtml(sendLabel) + '</button>' +
-				'<button type="button" class="button fanfic-admin-modal-close">Close</button>' +
+				'<button type="button" class="button fanfic-admin-modal-close">' + escapeHtml(__('Close', 'fanfiction-manager')) + '</button>' +
 				'</div>' +
 				'</div>';
 		}
@@ -696,7 +698,11 @@
 			var updateNonce = $tag.data('update-nonce');
 			var deleteNonce = $tag.data('delete-nonce');
 
-			$modal.find('.fanfic-fandom-edit-title').text('Edit ' + name);
+			$modal.find('.fanfic-fandom-edit-title').text(sprintf(
+				/* translators: %s: fandom name */
+				__('Edit %s', 'fanfiction-manager'),
+				name
+			));
 			$modal.find('input[name="fandom_id"]').val(id);
 			$modal.find('input[name="fanfic_update_fandom_nonce"]').val(updateNonce);
 			$modal.find('input[name="fandom_name"]').val(name);
@@ -815,7 +821,7 @@
 		});
 
 		$(document).on('submit', '#fanfic-fandom-delete-form', function() {
-			return window.confirm('Delete this fandom?');
+			return window.confirm(__('Delete this fandom?', 'fanfiction-manager'));
 		});
 
 		$(document).on('click', '.fanfic-action-activate, .fanfic-action-deactivate, .fanfic-action-delete', function() {
@@ -828,7 +834,7 @@
 				return;
 			}
 
-			if (action === 'delete' && !window.confirm('Delete selected items?')) {
+			if (action === 'delete' && !window.confirm(__('Delete selected items?', 'fanfiction-manager'))) {
 				return;
 			}
 
@@ -949,7 +955,7 @@
 			$chip.attr('data-slug', slug);
 			$chip.text(name);
 
-			var $remove = $('<button type="button" class="fanfic-taxonomy-remove" aria-label="Remove"></button>');
+			var $remove = $('<button type="button" class="fanfic-taxonomy-remove"></button>').attr('aria-label', __('Remove', 'fanfiction-manager'));
 			$remove.text('×');
 			$chip.append($remove);
 			$selected.append($chip);
@@ -993,20 +999,20 @@
 
 	function buildReportMessageHTML(report) {
 		var message = String(report.message || '').trim();
-		var messageLabel = String(report.message_label || 'Message');
+		var messageLabel = String(report.message_label || __('Message', 'fanfiction-manager'));
 		var secondaryMessage = String(report.secondary_message || '').trim();
 		var secondaryRow = '';
 		if (secondaryMessage) {
-			secondaryRow = '<tr><th>Reporter message</th><td><div class="fanfic-report-message-copy">' + escapeHtml(secondaryMessage).replace(/\n/g, '<br>') + '</div></td></tr>';
+			secondaryRow = '<tr><th>' + escapeHtml(__('Reporter message', 'fanfiction-manager')) + '</th><td><div class="fanfic-report-message-copy">' + escapeHtml(secondaryMessage).replace(/\n/g, '<br>') + '</div></td></tr>';
 		}
 		return '<h2>' + escapeHtml((fanfictionAdmin.strings && fanfictionAdmin.strings.reportMessageTitle) || 'Report Message') + '</h2>' +
 			'<div class="fanfic-report-details"><table class="widefat"><tbody>' +
-			'<tr><th>Title</th><td>' + escapeHtml(report.title || '') + '</td></tr>' +
-			'<tr><th>Reported by</th><td>' + escapeHtml(report.reported_by || '') + '</td></tr>' +
-			'<tr><th>Reason</th><td>' + escapeHtml(report.reason || '') + '</td></tr>' +
+			'<tr><th>' + escapeHtml(__('Title', 'fanfiction-manager')) + '</th><td>' + escapeHtml(report.title || '') + '</td></tr>' +
+			'<tr><th>' + escapeHtml(__('Reported by', 'fanfiction-manager')) + '</th><td>' + escapeHtml(report.reported_by || '') + '</td></tr>' +
+			'<tr><th>' + escapeHtml(__('Reason', 'fanfiction-manager')) + '</th><td>' + escapeHtml(report.reason || '') + '</td></tr>' +
 			'<tr><th>' + escapeHtml(messageLabel) + '</th><td>' + (message ? '<div class="fanfic-report-message-copy">' + escapeHtml(message).replace(/\n/g, '<br>') + '</div>' : '<span class="fanfic-report-message-empty">' + escapeHtml((fanfictionAdmin.strings && fanfictionAdmin.strings.reportMessageEmpty) || 'This report does not include a message.') + '</span>') + '</td></tr>' +
 			secondaryRow +
-			'</tbody></table></div><div class="fanfic-admin-modal-actions"><button type="button" class="button fanfic-admin-modal-close">Close</button></div>';
+			'</tbody></table></div><div class="fanfic-admin-modal-actions"><button type="button" class="button fanfic-admin-modal-close">' + escapeHtml(__('Close', 'fanfiction-manager')) + '</button></div>';
 	}
 
 	function viewReportDetails(e) {
@@ -1240,7 +1246,7 @@
 		var errorHtml = '<h2>Error</h2>' +
 			'<p class="error">' + escapeHtml(message) + '</p>' +
 			'<div class="fanfic-admin-modal-actions">' +
-				'<button type="button" class="button fanfic-admin-modal-close">Close</button>' +
+				'<button type="button" class="button fanfic-admin-modal-close">' + escapeHtml(__('Close', 'fanfiction-manager')) + '</button>' +
 			'</div>';
 		$('.fanfic-admin-modal-content').html(errorHtml);
 	}

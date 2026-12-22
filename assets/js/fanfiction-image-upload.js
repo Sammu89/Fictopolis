@@ -11,6 +11,8 @@
 (function ($) {
     'use strict';
 
+    const { __ } = wp.i18n;
+
     /**
      * Initialize WordPress Media Library integration
      *
@@ -24,8 +26,8 @@
 
         // Default options
         var defaults = {
-            title: 'Select or Upload Image',
-            buttonText: 'Use This Image',
+            title: __('Select or Upload Image', 'fanfiction-manager'),
+            buttonText: __('Use This Image', 'fanfiction-manager'),
             multiple: false,
             library: {
                 type: 'image'
@@ -89,7 +91,7 @@
          */
         this.handleImageSelect = function(attachment) {
             if (!attachment || !attachment.url) {
-                self.handleError('Invalid image selection');
+                self.handleError(__('Invalid image selection', 'fanfiction-manager'));
                 return;
             }
 
@@ -119,7 +121,9 @@
 
             if ($preview.length === 0) {
                 // Create preview element if it doesn't exist
-                $preview = $('<div class="fanfic-dropzone-preview"><img src="" alt="Preview" /><button type="button" class="fanfic-dropzone-remove" aria-label="Remove image">&times;</button></div>');
+                $preview = $('<div class="fanfic-dropzone-preview"><img src="" /><button type="button" class="fanfic-dropzone-remove">&times;</button></div>');
+                $preview.find('img').attr('alt', __('Preview', 'fanfiction-manager'));
+                $preview.find('button').attr('aria-label', __('Remove image', 'fanfiction-manager'));
                 self.$dropzone.append($preview);
 
                 // Add remove button handler
@@ -194,7 +198,7 @@
             var files = e.originalEvent.dataTransfer.files;
 
             if (files.length === 0) {
-                self.handleError('No files were dropped');
+                self.handleError(__('No files were dropped', 'fanfiction-manager'));
                 return;
             }
 
@@ -344,12 +348,12 @@
         $('.fanfic-image-dropzone').each(function() {
             var $dropzone = $(this);
             var targetSelector = $dropzone.data('target');
-            var title = $dropzone.data('title') || 'Select or Upload Image';
+            var title = $dropzone.data('title') || __('Select or Upload Image', 'fanfiction-manager');
 
             if (targetSelector) {
                 new window.FanficMediaUploader('#' + $dropzone.attr('id'), targetSelector, {
                     title: title,
-                    buttonText: 'Use This Image'
+                    buttonText: __('Use This Image', 'fanfiction-manager')
                 });
             }
         });

@@ -132,7 +132,7 @@ class Fanfic_Author_Dashboard {
 			$chapter_result = wp_delete_post( $chapter_id, true );
 			if ( ! $chapter_result || is_wp_error( $chapter_result ) ) {
 				$error_message = is_wp_error( $chapter_result ) ? $chapter_result->get_error_message() : 'Unknown error';
-				$chapter_errors[] = sprintf( __( 'Failed to delete chapter %d: %s', 'fanfiction-manager' ), $chapter_id, $error_message );
+				$chapter_errors[] = sprintf( __( 'Failed to delete chapter %1$d: %2$s', 'fanfiction-manager' ), $chapter_id, $error_message );
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					error_log( 'Story Delete: Failed to delete chapter ' . $chapter_id . ': ' . $error_message );
 				}

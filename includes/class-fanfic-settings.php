@@ -85,7 +85,7 @@ class Fanfic_Settings {
 	public static function handle_reset_page_template() {
 		if ( isset( $_GET['reset_template'] ) && isset( $_GET['_wpnonce'] ) ) {
 			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fanfic_reset_page_template' ) ) {
-				wp_die( 'Security check failed.' );
+				wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 			}
 
 			$template_to_reset = sanitize_key( $_GET['reset_template'] );
