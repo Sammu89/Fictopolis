@@ -1017,7 +1017,7 @@ foreach ( $definitions as $key => $def ) {
     public static function render() {
         // Check user capabilities
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You do not have sufficient permissions to access this page.', 'Permission Denied', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ), esc_html__( 'Permission Denied', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         $use_base_slug = get_option( 'fanfic_use_base_slug', true );
@@ -1165,13 +1165,13 @@ foreach ( $definitions as $key => $def ) {
     public function save_url_config() {
         // Check user capabilities
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You do not have sufficient permissions to access this page.', 'Permission Denied', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ), esc_html__( 'Permission Denied', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Verify nonce
         if ( ! isset( $_POST['fanfic_url_config_nonce'] ) ||
              ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_url_config_nonce'] ) ), 'fanfic_save_url_config' ) ) {
-            wp_die( 'Security check failed.', 'Security Error', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ), esc_html__( 'Security Error', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         $errors = array();
@@ -1390,7 +1390,7 @@ foreach ( $definitions as $key => $def ) {
     public function delete_redirect() {
         // Check user capabilities
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You do not have sufficient permissions to access this page.', 'Permission Denied', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ), esc_html__( 'Permission Denied', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Verify nonce
@@ -1402,12 +1402,12 @@ foreach ( $definitions as $key => $def ) {
         }
 
         if ( ! $nonce_verified ) {
-            wp_die( 'Security check failed.', 'Security Error', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ), esc_html__( 'Security Error', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Get the old slug to delete
         if ( ! isset( $_GET['old_slug'] ) ) {
-            wp_die( 'Missing redirect identifier.', 'Invalid Request', array( 'response' => 400 ) );
+            wp_die( esc_html__( 'Missing redirect identifier.', 'fanfiction-manager' ), esc_html__( 'Invalid Request', 'fanfiction-manager' ), array( 'response' => 400 ) );
         }
 
         $old_slug = sanitize_text_field( wp_unslash( $_GET['old_slug'] ) );
@@ -1509,13 +1509,13 @@ foreach ( $definitions as $key => $def ) {
     public function switch_url_mode() {
         // Check user capabilities
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You do not have sufficient permissions to access this page.', 'Permission Denied', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ), esc_html__( 'Permission Denied', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Verify nonce
         if ( ! isset( $_POST['fanfic_url_mode_nonce'] ) ||
              ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_url_mode_nonce'] ) ), 'fanfic_switch_url_mode' ) ) {
-            wp_die( 'Security check failed.', 'Security Error', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ), esc_html__( 'Security Error', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Get the new mode as int 0/1 (see save_wizard_url_settings for why
@@ -1922,13 +1922,13 @@ foreach ( $definitions as $key => $def ) {
     public function save_homepage() {
         // Check user capabilities
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You do not have sufficient permissions to access this page.', 'Permission Denied', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ), esc_html__( 'Permission Denied', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Verify nonce
         if ( ! isset( $_POST['fanfic_homepage_nonce'] ) ||
              ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_homepage_nonce'] ) ), 'fanfic_save_homepage' ) ) {
-            wp_die( 'Security check failed.', 'Security Error', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ), esc_html__( 'Security Error', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
         // Save main page mode

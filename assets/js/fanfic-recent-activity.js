@@ -11,6 +11,8 @@
 (function() {
 	'use strict';
 
+	const { __, sprintf } = wp.i18n;
+
 	var STORAGE_KEY = 'fanfic_recent_activity';
 	var MAX_ENTRIES = 200;
 	var PAGE_SIZE = 20;
@@ -49,16 +51,7 @@
 	 * Minimal PHP date() compatible formatter for common WordPress tokens.
 	 */
 	function wpDateFormat(date, format) {
-		var monthsFull = [
-			'January', 'February', 'March', 'April', 'May', 'June',
-			'July', 'August', 'September', 'October', 'November', 'December'
-		];
-		var monthsShort = [
-			'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-			'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-		];
-		var daysFull = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-		var daysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+		var locale = fanficActivity.locale;
 
 		var result = '';
 		var escaped = false;
@@ -77,8 +70,8 @@
 				// Day
 				case 'd': result += pad(date.getDate()); break;
 				case 'j': result += date.getDate(); break;
-				case 'D': result += daysShort[date.getDay()]; break;
-				case 'l': result += daysFull[date.getDay()]; break;
+				case 'D': result += locale.daysShort[date.getDay()]; break;
+				case 'l': result += locale.days[date.getDay()]; break;
 				case 'S':
 					var day = date.getDate();
 					if (day >= 11 && day <= 13) { result += 'th'; }
@@ -88,8 +81,8 @@
 					else { result += 'th'; }
 					break;
 				// Month
-				case 'F': result += monthsFull[date.getMonth()]; break;
-				case 'M': result += monthsShort[date.getMonth()]; break;
+				case 'F': result += locale.months[date.getMonth()]; break;
+				case 'M': result += locale.monthsShort[date.getMonth()]; break;
 				case 'm': result += pad(date.getMonth() + 1); break;
 				case 'n': result += (date.getMonth() + 1); break;
 				// Year
@@ -104,8 +97,8 @@
 					var h12 = date.getHours() % 12;
 					result += (h12 === 0 ? 12 : h12);
 					break;
-				case 'A': result += (date.getHours() >= 12 ? 'PM' : 'AM'); break;
-				case 'a': result += (date.getHours() >= 12 ? 'pm' : 'am'); break;
+				case 'A': result += (date.getHours() >= 12 ? locale.meridiem.PM : locale.meridiem.AM); break;
+				case 'a': result += (date.getHours() >= 12 ? locale.meridiem.pm : locale.meridiem.am); break;
 				// Separators / literals
 				default: result += ch; break;
 			}
@@ -326,66 +319,85 @@
 
 		switch (entry.type) {
 			case 'browse':
-				return 'You browsed ' + storyLink;
+				/* translators: %s: story */
+				return sprintf(__('You browsed %s', 'fanfiction-manager'), storyLink);
 
 			case 'read':
 				if (chapterLink && storyLink) {
-					return 'You read ' + chapterLink + ', part of ' + storyLink;
+					/* translators: 1: chapter, 2: story */
+					return sprintf(__('You read %1$s, part of %2$s', 'fanfiction-manager'), chapterLink, storyLink);
 				}
-				return 'You read ' + (chapterLink || storyLink);
+				/* translators: %s: story or chapter */
+				return sprintf(__('You read %s', 'fanfiction-manager'), chapterLink || storyLink);
 
 			case 'rate':
 				var stars = d.ratingValue ? d.ratingValue : '?';
 				if (chapterLink) {
-					return 'You rated (' + escHtml(String(stars)) + ' stars) ' + chapterLink;
+					/* translators: 1: number of stars, 2: story or chapter */
+					return sprintf(__('You rated %1$s stars: %2$s', 'fanfiction-manager'), escHtml(String(stars)), chapterLink);
 				}
-				return 'You rated (' + escHtml(String(stars)) + ' stars) ' + storyLink;
+				/* translators: 1: number of stars, 2: story or chapter */
+				return sprintf(__('You rated %1$s stars: %2$s', 'fanfiction-manager'), escHtml(String(stars)), storyLink);
 
 			case 'like':
-				return 'You liked ' + (chapterLink || storyLink);
+				/* translators: %s: story or chapter */
+				return sprintf(__('You liked %s', 'fanfiction-manager'), chapterLink || storyLink);
 
 			case 'dislike':
-				return 'You disliked ' + (chapterLink || storyLink);
+				/* translators: %s: story or chapter */
+				return sprintf(__('You disliked %s', 'fanfiction-manager'), chapterLink || storyLink);
 
 			case 'bookmark_story':
-				return 'You bookmarked ' + storyLink;
+				/* translators: %s: story or chapter */
+				return sprintf(__('You bookmarked %s', 'fanfiction-manager'), storyLink);
 
 			case 'bookmark_chapter':
 				if (chapterLink && storyLink) {
-					return 'You bookmarked ' + chapterLink + ' of ' + storyLink;
+					/* translators: 1: chapter, 2: story */
+					return sprintf(__('You bookmarked %1$s of %2$s', 'fanfiction-manager'), chapterLink, storyLink);
 				}
-				return 'You bookmarked ' + (chapterLink || storyLink);
+				/* translators: %s: story or chapter */
+				return sprintf(__('You bookmarked %s', 'fanfiction-manager'), chapterLink || storyLink);
 
 			case 'comment':
 				if (chapterLink && storyLink) {
-					return 'You commented on ' + chapterLink + ' of ' + storyLink;
+					/* translators: 1: chapter, 2: story */
+					return sprintf(__('You commented on %1$s of %2$s', 'fanfiction-manager'), chapterLink, storyLink);
 				}
-				return 'You commented on ' + (chapterLink || storyLink);
+				/* translators: %s: story or chapter */
+				return sprintf(__('You commented on %s', 'fanfiction-manager'), chapterLink || storyLink);
 
 			case 'report':
-				var reasonText = d.reasonLabel ? ' for <strong>' + escHtml(d.reasonLabel) + '</strong>' : '';
+				var reasonText = d.reasonLabel ? ' ' + sprintf(
+					/* translators: %s: reason of a report */
+					__('for %s', 'fanfiction-manager'),
+					'<strong>' + escHtml(d.reasonLabel) + '</strong>'
+				) : '';
 				if (d.reportTargetType === 'comment') {
 					if (chapterLink && storyLink) {
-						return 'You reported a comment on ' + chapterLink + ' of ' + storyLink + reasonText;
+						/* translators: 1: chapter, 2: story */
+						return sprintf(__('You reported a comment on %1$s of %2$s', 'fanfiction-manager'), chapterLink, storyLink) + reasonText;
 					}
-					return 'You reported a comment' + reasonText;
+					return __('You reported a comment', 'fanfiction-manager') + reasonText;
 				}
 				if (d.reportTargetType === 'chapter') {
-					return 'You reported ' + (chapterLink || '<strong>' + escHtml(d.contentLabel || 'chapter') + '</strong>') + reasonText;
+					/* translators: %s: story or chapter */
+					return sprintf(__('You reported %s', 'fanfiction-manager'), chapterLink || '<strong>' + escHtml(d.contentLabel || __('chapter', 'fanfiction-manager')) + '</strong>') + reasonText;
 				}
 				if (d.reportTargetType === 'story') {
-					return 'You reported ' + (storyLink || '<strong>' + escHtml(d.contentLabel || 'story') + '</strong>') + reasonText;
+					/* translators: %s: story or chapter */
+					return sprintf(__('You reported %s', 'fanfiction-manager'), storyLink || '<strong>' + escHtml(d.contentLabel || __('story', 'fanfiction-manager')) + '</strong>') + reasonText;
 				}
-				return 'You submitted a report' + reasonText;
+				return __('You submitted a report', 'fanfiction-manager') + reasonText;
 
 			case 'login':
-				return 'You logged in';
+				return __('You logged in', 'fanfiction-manager');
 
 			case 'logout':
-				return 'You logged out';
+				return __('You logged out', 'fanfiction-manager');
 
 			default:
-				return 'Activity recorded';
+				return __('Activity recorded', 'fanfiction-manager');
 		}
 	}
 

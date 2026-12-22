@@ -1195,7 +1195,7 @@ if ( $is_edit_mode ) {
 						successNotice.className = 'fanfic-message fanfic-message-success';
 						successNotice.setAttribute('role', 'status');
 						successNotice.setAttribute('aria-live', 'polite');
-						successNotice.innerHTML = '<span class="fanfic-message-icon" aria-hidden="true">&#10003;</span><span class="fanfic-message-content">' + data.data.message + '</span><button class="fanfic-message-close" aria-label="Close message">&times;</button>';
+						successNotice.innerHTML = '<span class="fanfic-message-icon" aria-hidden="true">&#10003;</span><span class="fanfic-message-content">' + data.data.message + '</span><button class="fanfic-message-close" aria-label="<?php echo esc_attr__( 'Close message', 'fanfiction-manager' ); ?>">&times;</button>';
 
 						var container = document.getElementById('fanfic-messages');
 						if (container) {
@@ -1246,7 +1246,7 @@ if ( $is_edit_mode ) {
 						errorNotice.className = 'fanfic-message fanfic-message-error';
 						errorNotice.setAttribute('role', 'alert');
 						errorNotice.setAttribute('aria-live', 'assertive');
-						errorNotice.innerHTML = '<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span><span class="fanfic-message-content">' + errorMessage + '</span><button class="fanfic-message-close" aria-label="Close message">&times;</button>';
+						errorNotice.innerHTML = '<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span><span class="fanfic-message-content">' + errorMessage + '</span><button class="fanfic-message-close" aria-label="<?php echo esc_attr__( 'Close message', 'fanfiction-manager' ); ?>">&times;</button>';
 
 						var container = document.getElementById('fanfic-messages');
 						if (container) {

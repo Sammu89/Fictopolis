@@ -1,6 +1,8 @@
 (function($) {
     'use strict';
 
+    const { __ } = wp.i18n;
+
     // Keep the applied search term separate from the draft text in the input.
     // Filter changes should not promote a new search string until the user submits.
     var searchFormState = {
@@ -38,7 +40,7 @@
             document.querySelectorAll('.multi-select:not(.fanfic-fandom-multiselect)').forEach(function(select) {
                 var trigger = select.querySelector('.multi-select__trigger');
                 var checkboxes = select.querySelectorAll('input[type="checkbox"]');
-                var placeholder = select.dataset.placeholder || 'Select';
+                var placeholder = select.dataset.placeholder || __('Select', 'fanfiction-manager');
 
                 var checked = Array.from(checkboxes).filter(function(cb) { return cb.checked; });
 
@@ -189,7 +191,7 @@
             var trigger = $multiSelect.find('.multi-select__trigger')[0];
             if (!trigger) return;
             var checkboxes = $multiSelect.find('input[type="checkbox"]');
-            var placeholder = $multiSelect.data('placeholder') || 'Select';
+            var placeholder = $multiSelect.data('placeholder') || __('Select', 'fanfiction-manager');
             var checked = checkboxes.filter(':checked');
 
             if (checked.length === 0) {
@@ -389,13 +391,13 @@
 
         // Taxonomy order (determines pill order)
         taxonomyOrder: [
-            { key: 'status', label: 'Status', type: 'multi-select' },
-            { key: 'genres', label: 'Genre', type: 'multi-select' },
-            { key: 'language', label: 'Language', type: 'multi-select' },
-            { key: 'age', label: 'Age', type: 'multi-select' },
-            { key: 'fandoms', label: 'Fandom', type: 'custom', selector: '[name="fanfic_story_fandoms[]"]' },
-            { key: 'warnings_include', label: 'Including', type: 'warnings' },
-            { key: 'warnings_exclude', label: 'Excluding', type: 'warnings' },
+            { key: 'status', label: __('Status', 'fanfiction-manager'), type: 'multi-select' },
+            { key: 'genres', label: __('Genre', 'fanfiction-manager'), type: 'multi-select' },
+            { key: 'language', label: __('Language', 'fanfiction-manager'), type: 'multi-select' },
+            { key: 'age', label: __('Age', 'fanfiction-manager'), type: 'multi-select' },
+            { key: 'fandoms', label: __('Fandom', 'fanfiction-manager'), type: 'custom', selector: '[name="fanfic_story_fandoms[]"]' },
+            { key: 'warnings_include', label: __('Including', 'fanfiction-manager'), type: 'warnings' },
+            { key: 'warnings_exclude', label: __('Excluding', 'fanfiction-manager'), type: 'warnings' },
         ],
 
         /**
@@ -429,8 +431,8 @@
                 order = order.concat(customTaxonomies);
             }
 
-            order.push({ key: 'rating', label: 'Rating', type: 'single-select' });
-            order.push({ key: 'match_all', label: 'Match all filters', type: 'toggle', naked: true });
+            order.push({ key: 'rating', label: __('Rating', 'fanfiction-manager'), type: 'single-select' });
+            order.push({ key: 'match_all', label: __('Match all filters', 'fanfiction-manager'), type: 'toggle', naked: true });
 
             return order;
         },
@@ -861,7 +863,7 @@
             document.querySelectorAll('.multi-select:not(.fanfic-fandom-multiselect)').forEach(function(select) {
                 var trigger = select.querySelector('.multi-select__trigger');
                 var checkboxes = select.querySelectorAll('input[type="checkbox"]');
-                var placeholder = select.dataset.placeholder || 'Select';
+                var placeholder = select.dataset.placeholder || __('Select', 'fanfiction-manager');
 
                 var checked = Array.from(checkboxes).filter(function(cb) { return cb.checked; });
 
@@ -1348,7 +1350,7 @@
             }
 
             if (isNaN(numericValue) || numericValue <= 0) {
-                $ratingValue.text('Any');
+                $ratingValue.text(__('Any', 'fanfiction-manager'));
                 return;
             }
 
@@ -1405,14 +1407,14 @@
                 $warningsExcludeMultiSelect.find('input[type="checkbox"]').prop('checked', false);
                 var $excludeTrigger = $warningsExcludeMultiSelect.find('.multi-select__trigger')[0];
                 if ($excludeTrigger) {
-                    $excludeTrigger.textContent = $warningsExcludeMultiSelect.data('placeholder') || 'Select Warnings to Exclude';
+                    $excludeTrigger.textContent = $warningsExcludeMultiSelect.data('placeholder') || __('Select Warnings to Exclude', 'fanfiction-manager');
                 }
             }
             if ($warningsIncludeMultiSelect.length) {
                 $warningsIncludeMultiSelect.find('input[type="checkbox"]').prop('checked', false);
                 var $includeTrigger = $warningsIncludeMultiSelect.find('.multi-select__trigger')[0];
                 if ($includeTrigger) {
-                    $includeTrigger.textContent = $warningsIncludeMultiSelect.data('placeholder') || 'Select Warnings to Include';
+                    $includeTrigger.textContent = $warningsIncludeMultiSelect.data('placeholder') || __('Select Warnings to Include', 'fanfiction-manager');
                 }
             }
 
@@ -1423,7 +1425,7 @@
                     cb.checked = false;
                 });
                 var trigger = select.querySelector('.multi-select__trigger');
-                var placeholder = select.dataset.placeholder || 'Select';
+                var placeholder = select.dataset.placeholder || __('Select', 'fanfiction-manager');
                 if (trigger) {
                     trigger.textContent = placeholder;
                 }
@@ -1477,7 +1479,7 @@
         document.querySelectorAll('.multi-select:not(.fanfic-fandom-multiselect)').forEach(function(select) {
             var trigger = select.querySelector('.multi-select__trigger');
             var checkboxes = select.querySelectorAll('input[type="checkbox"]');
-            var placeholder = select.dataset.placeholder || 'Select';
+            var placeholder = select.dataset.placeholder || __('Select', 'fanfiction-manager');
 
             function updateLabel() {
                 var checked = Array.from(checkboxes).filter(function(cb) { return cb.checked; });

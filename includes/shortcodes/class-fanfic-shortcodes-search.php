@@ -608,6 +608,7 @@ class Fanfic_Shortcodes_Search {
 			FANFIC_VERSION,
 			true
 		);
+		wp_set_script_translations( 'fanfic-search-bar-frontend', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 		// Enqueue fandoms script if Fanfic_Fandoms is enabled
 		if ( class_exists( 'Fanfic_Fandoms' ) && Fanfic_Fandoms::is_enabled() ) {

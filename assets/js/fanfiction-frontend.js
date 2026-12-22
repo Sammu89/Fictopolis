@@ -10,6 +10,8 @@
 (function($) {
 	'use strict';
 
+	const { __, _n, sprintf } = wp.i18n;
+
 	/**
 	 * Form Validation Handler
 	 */
@@ -32,19 +34,27 @@
 			// Check if required
 			if (isRequired && !value) {
 				isValid = false;
-				errorMessage = 'This field is required.';
+				errorMessage = __('This field is required.', 'fanfiction-manager');
 			}
 
 			// Check min length
 			if (isValid && minLength && value && value.length < parseInt(minLength)) {
 				isValid = false;
-				errorMessage = 'Minimum ' + minLength + ' characters required.';
+				errorMessage = sprintf(
+					/* translators: %s: number of characters */
+					__('Minimum %s characters required.', 'fanfiction-manager'),
+					minLength
+				);
 			}
 
 			// Check max length
 			if (isValid && maxLength && value.length > parseInt(maxLength)) {
 				isValid = false;
-				errorMessage = 'Maximum ' + maxLength + ' characters allowed.';
+				errorMessage = sprintf(
+					/* translators: %s: number of characters */
+					__('Maximum %s characters allowed.', 'fanfiction-manager'),
+					maxLength
+				);
 			}
 
 			// Check pattern (email, URL, etc.)
@@ -52,7 +62,7 @@
 				const regex = new RegExp('^' + pattern + '$');
 				if (!regex.test(value)) {
 					isValid = false;
-					errorMessage = 'Invalid format.';
+					errorMessage = __('Invalid format.', 'fanfiction-manager');
 				}
 			}
 
@@ -232,7 +242,7 @@
 				this.$warning.text(options.warning || '');
 			}
 			if (this.$confirm.length) {
-				this.$confirm.text(options.confirmLabel || 'Delete');
+				this.$confirm.text(options.confirmLabel || __('Delete', 'fanfiction-manager'));
 			}
 
 			this.$modal.attr('aria-hidden', 'false');
@@ -267,15 +277,15 @@
 	 */
 	const StoryDeleteAction = {
 		getDeleteButtonLabel: function() {
-			return (window.FanficMessages && FanficMessages.delete) ? FanficMessages.delete : 'Delete';
+			return (window.FanficMessages && FanficMessages.delete) ? FanficMessages.delete : __('Delete', 'fanfiction-manager');
 		},
 
 		getDeletingLabel: function() {
-			return (window.FanficMessages && FanficMessages.deleting) ? FanficMessages.deleting : 'Deleting...';
+			return (window.FanficMessages && FanficMessages.deleting) ? FanficMessages.deleting : __('Deleting...', 'fanfiction-manager');
 		},
 
 		getErrorMessage: function() {
-			return (window.FanficMessages && FanficMessages.errorDeletingStory) ? FanficMessages.errorDeletingStory : 'An error occurred while deleting the story.';
+			return (window.FanficMessages && FanficMessages.errorDeletingStory) ? FanficMessages.errorDeletingStory : __('An error occurred while deleting the story.', 'fanfiction-manager');
 		},
 
 		reportError: function(message) {
@@ -370,14 +380,14 @@
 			var storyTitle = String(options.storyTitle || '').trim();
 			var title = (window.FanficDeleteMessages && FanficDeleteMessages.deleteStoryTitle)
 				? FanficDeleteMessages.deleteStoryTitle
-				: 'Delete Story';
+				: __('Delete Story', 'fanfiction-manager');
 
 			window.FanficDeleteConfirmModal.open({
 				trigger: options.trigger || options.buttonElement || null,
 				title: title + (storyTitle ? ': ' + storyTitle : ''),
 				warning: (window.FanficDeleteMessages && FanficDeleteMessages.deleteStoryWarning)
 					? FanficDeleteMessages.deleteStoryWarning
-					: 'Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.',
+					: __('Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.', 'fanfiction-manager'),
 				confirmLabel: this.getDeleteButtonLabel(),
 				onConfirm: function() {
 					StoryDeleteAction.perform(options);
@@ -396,11 +406,11 @@
 	 */
 	const ChapterDeleteAction = {
 		getDeleteButtonLabel: function() {
-			return (window.FanficMessages && FanficMessages.delete) ? FanficMessages.delete : 'Delete';
+			return (window.FanficMessages && FanficMessages.delete) ? FanficMessages.delete : __('Delete', 'fanfiction-manager');
 		},
 
 		getDeletingLabel: function() {
-			return (window.FanficMessages && FanficMessages.deleting) ? FanficMessages.deleting : 'Deleting...';
+			return (window.FanficMessages && FanficMessages.deleting) ? FanficMessages.deleting : __('Deleting...', 'fanfiction-manager');
 		},
 
 		queueMessage: function(type, content, persistent) {
@@ -484,7 +494,7 @@
 							'warning',
 							(window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterAutoDraftAlert)
 								? FanficDeleteMessages.deleteChapterAutoDraftAlert
-								: 'Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.',
+								: __('Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fanfiction-manager'),
 							true
 						);
 					} else {
@@ -492,7 +502,7 @@
 							'success',
 							(window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterSuccess)
 								? FanficDeleteMessages.deleteChapterSuccess
-								: 'Chapter deleted successfully.',
+								: __('Chapter deleted successfully.', 'fanfiction-manager'),
 							false
 						);
 					}
@@ -503,13 +513,13 @@
 
 				StoryDeleteAction.setButtonState(buttonElement, false, ChapterDeleteAction.getDeleteButtonLabel());
 				ChapterDeleteAction.reportError(
-					(data && data.data && data.data.message) ? data.data.message : (window.FanficMessages && FanficMessages.errorDeletingChapter ? FanficMessages.errorDeletingChapter : 'An error occurred while deleting the chapter.')
+					(data && data.data && data.data.message) ? data.data.message : (window.FanficMessages && FanficMessages.errorDeletingChapter ? FanficMessages.errorDeletingChapter : __('An error occurred while deleting the chapter.', 'fanfiction-manager'))
 				);
 			})
 			.catch(function(error) {
 				StoryDeleteAction.setButtonState(buttonElement, false, ChapterDeleteAction.getDeleteButtonLabel());
 				ChapterDeleteAction.reportError(
-					(window.FanficMessages && FanficMessages.errorDeletingChapter) ? FanficMessages.errorDeletingChapter : 'An error occurred while deleting the chapter.'
+					(window.FanficMessages && FanficMessages.errorDeletingChapter) ? FanficMessages.errorDeletingChapter : __('An error occurred while deleting the chapter.', 'fanfiction-manager')
 				);
 				if (window.console && console.error) {
 					console.error('Error deleting chapter:', error);
@@ -531,10 +541,10 @@
 			var ajaxUrl = String(options.ajaxUrl || (window.ajaxurl || '')).trim();
 			var nonce = String(options.nonce || '').trim();
 			var chapterTitle = String(options.chapterTitle || '').trim();
-			var title = (window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterTitle) ? FanficDeleteMessages.deleteChapterTitle : 'Delete Chapter';
+			var title = (window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterTitle) ? FanficDeleteMessages.deleteChapterTitle : __('Delete Chapter', 'fanfiction-manager');
 			var warning = (window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterWarning)
 				? FanficDeleteMessages.deleteChapterWarning
-				: 'Are you sure you want to delete this chapter? This will permanently delete the chapter.';
+				: __('Are you sure you want to delete this chapter? This will permanently delete the chapter.', 'fanfiction-manager');
 
 			if (!chapterId) {
 				return false;
@@ -582,7 +592,7 @@
 				if (checkData && checkData.success && checkData.data && checkData.data.is_last_chapter) {
 					modalWarning += ' ' + ((window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterLastWarning)
 						? FanficDeleteMessages.deleteChapterLastWarning
-						: 'If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers.');
+						: __('If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers.', 'fanfiction-manager'));
 				}
 				openModalWithWarning(modalWarning);
 			})
@@ -653,7 +663,7 @@
 					id: this.containerId,
 					class: 'fanfic-messages-container',
 					role: 'region',
-					'aria-label': 'System messages',
+					'aria-label': __('System messages', 'fanfiction-manager'),
 					'aria-live': 'polite'
 				});
 				// Try to find the best place to insert it
@@ -704,7 +714,7 @@
 			if (dismissible) {
 				const $closeBtn = $('<button>', {
 					class: 'fanfic-message-close',
-					'aria-label': 'Dismiss message',
+					'aria-label': __('Dismiss message', 'fanfiction-manager'),
 					type: 'button'
 				}).html('&times;');
 
@@ -890,7 +900,7 @@
 				.hide();
 
 			// Add close button
-			const $closeBtn = $('<button class="fanfic-notice-close" aria-label="Close notice">&times;</button>');
+			const $closeBtn = $('<button class="fanfic-notice-close">&times;</button>').attr('aria-label', __('Close notice', 'fanfiction-manager'));
 			$closeBtn.on('click', function() {
 				$notice.fadeOut(200, function() { $(this).remove(); });
 			});
@@ -1054,7 +1064,11 @@
 				const itemId = $button.data('delete-id');
 				const itemType = $button.data('delete-type') || 'item';
 
-				if (confirm('Are you sure you want to delete "' + itemName + '"? This action cannot be undone.')) {
+				if (confirm(sprintf(
+					/* translators: %s: item name */
+					__('Are you sure you want to delete "%s"? This action cannot be undone.', 'fanfiction-manager'),
+					itemName
+				))) {
 					const url = new URL(window.location.href);
 					url.searchParams.set('action', 'delete_' + itemType);
 					url.searchParams.set(itemType + '_id', itemId);
@@ -1077,7 +1091,7 @@
 				}
 
 				const allowStaticClose = $modal.is('[data-static-modal="true"]');
-				const $close = $('<button type="button" class="fanfic-modal-close" aria-label="Close modal">&times;</button>');
+				const $close = $('<button type="button" class="fanfic-modal-close">&times;</button>').attr('aria-label', __('Close modal', 'fanfiction-manager'));
 				if (allowStaticClose) {
 					$close.attr('data-allow-static-close', 'true');
 				}
@@ -1241,13 +1255,13 @@
 				},
 				success: (response) => {
 					if (response.success) {
-						Notice.show('success', 'Rating submitted!');
+						Notice.show('success', __('Rating submitted!', 'fanfiction-manager'));
 					} else {
-						Notice.show('error', response.data?.message || 'Failed to submit rating.');
+						Notice.show('error', response.data?.message || __('Failed to submit rating.', 'fanfiction-manager'));
 					}
 				},
 				error: () => {
-					Notice.show('error', 'An error occurred.');
+					Notice.show('error', __('An error occurred.', 'fanfiction-manager'));
 				}
 			});
 		}
@@ -1544,7 +1558,7 @@
 		 */
 		saveComment: function(commentId, newContent) {
 			if (!newContent || newContent.trim() === '') {
-				alert('Comment cannot be empty.');
+				alert(__('Comment cannot be empty.', 'fanfiction-manager'));
 				return;
 			}
 
@@ -1552,7 +1566,7 @@
 			const $saveBtn = $comment.find('.fanfic-save-button');
 
 			// Disable button and show loading
-			$saveBtn.prop('disabled', true).text('Saving...');
+			$saveBtn.prop('disabled', true).text(__('Saving...', 'fanfiction-manager'));
 
 			$.ajax({
 				url: fanficComments.ajaxurl,
@@ -1586,7 +1600,7 @@
 					}
 				},
 				error: function() {
-					alert('An error occurred. Please try again.');
+					alert(__('An error occurred. Please try again.', 'fanfiction-manager'));
 					$saveBtn.prop('disabled', false).text(fanficComments.saveLabel);
 				}
 			});
@@ -1624,7 +1638,7 @@
 					}
 				},
 				error: function() {
-					alert('An error occurred. Please try again.');
+					alert(__('An error occurred. Please try again.', 'fanfiction-manager'));
 				}
 			});
 		},
@@ -1650,7 +1664,11 @@
 						$timer.data('remaining', remaining);
 						
 						if (remaining > 0) {
-							$timer.text('(' + remaining + ' min left)');
+							$timer.text(sprintf(
+								/* translators: %d: Remaining minutes */
+								__('(%d min left)', 'fanfiction-manager'),
+								remaining
+							));
 						} else {
 							// Grace period expired - hide edit/delete buttons
 							$timer.closest('.fanfic-comment-actions').fadeOut(300, function() {
@@ -1699,7 +1717,7 @@
 				const notificationId = $button.data('notification-id');
 				const nonce = $button.data('nonce');
 
-				if (confirm('Are you sure you want to delete this notification?')) {
+				if (confirm(__('Are you sure you want to delete this notification?', 'fanfiction-manager'))) {
 					self.deleteNotification(notificationId, nonce, $button);
 				}
 			});
@@ -1762,14 +1780,14 @@
 						self.updateBadgeCount();
 
 						// Show success message
-						self.showMessage('Marked as read', 'success');
+						self.showMessage(__('Marked as read', 'fanfiction-manager'), 'success');
 					} else {
 						self.showMessage(response.data.message || 'Failed to mark as read', 'error');
 						$button.prop('disabled', false);
 					}
 				},
 				error: function() {
-					self.showMessage('Network error. Please try again.', 'error');
+					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
 					$button.prop('disabled', false);
 				}
 			});
@@ -1812,14 +1830,14 @@
 						self.updateBadgeCount();
 
 						// Show success message
-						self.showMessage('Notification deleted', 'success');
+						self.showMessage(__('Notification deleted', 'fanfiction-manager'), 'success');
 					} else {
 						self.showMessage(response.data.message || 'Failed to delete notification', 'error');
 						$button.prop('disabled', false);
 					}
 				},
 				error: function() {
-					self.showMessage('Network error. Please try again.', 'error');
+					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
 					$button.prop('disabled', false);
 				}
 			});
@@ -1839,7 +1857,7 @@
 					nonce: nonce
 				},
 				beforeSend: function() {
-					$button.prop('disabled', true).text('Processing...');
+					$button.prop('disabled', true).text(__('Processing...', 'fanfiction-manager'));
 				},
 				success: function(response) {
 					if (response.success) {
@@ -1853,15 +1871,15 @@
 						self.updateBadgeCount();
 
 						// Show success message
-						self.showMessage('All notifications marked as read', 'success');
+						self.showMessage(__('All notifications marked as read', 'fanfiction-manager'), 'success');
 					} else {
 						self.showMessage(response.data.message || 'Failed to mark all as read', 'error');
-						$button.prop('disabled', false).text('Mark All as Read');
+						$button.prop('disabled', false).text(__('Mark All as Read', 'fanfiction-manager'));
 					}
 				},
 				error: function() {
-					self.showMessage('Network error. Please try again.', 'error');
-					$button.prop('disabled', false).text('Mark All as Read');
+					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
+					$button.prop('disabled', false).text(__('Mark All as Read', 'fanfiction-manager'));
 				}
 			});
 		},
@@ -1919,20 +1937,20 @@
 				type: 'POST',
 				data: formData + '&action=fanfic_save_notification_settings',
 				beforeSend: function() {
-					$button.prop('disabled', true).text('Saving...');
+					$button.prop('disabled', true).text(__('Saving...', 'fanfiction-manager'));
 				},
 				success: function(response) {
 					if (response.success) {
-						self.showMessage('Settings saved successfully', 'success');
-						$button.prop('disabled', false).text('Save Settings');
+						self.showMessage(__('Settings saved successfully', 'fanfiction-manager'), 'success');
+						$button.prop('disabled', false).text(__('Save Settings', 'fanfiction-manager'));
 					} else {
 						self.showMessage(response.data.message || 'Failed to save settings', 'error');
-						$button.prop('disabled', false).text('Save Settings');
+						$button.prop('disabled', false).text(__('Save Settings', 'fanfiction-manager'));
 					}
 				},
 				error: function() {
-					self.showMessage('Network error. Please try again.', 'error');
-					$button.prop('disabled', false).text('Save Settings');
+					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
+					$button.prop('disabled', false).text(__('Save Settings', 'fanfiction-manager'));
 				}
 			});
 		},
@@ -2012,7 +2030,7 @@
 					const $prevButton = $('.chapter-nav-prev').first();
 					if ($prevButton.length > 0 && $prevButton.attr('href')) {
 						e.preventDefault();
-						KeyboardNavigation.announceNavigation('Navigating to previous chapter');
+						KeyboardNavigation.announceNavigation(__('Navigating to previous chapter', 'fanfiction-manager'));
 						window.location.href = $prevButton.attr('href');
 					}
 				}
@@ -2022,7 +2040,7 @@
 					const $nextButton = $('.chapter-nav-next').first();
 					if ($nextButton.length > 0 && $nextButton.attr('href')) {
 						e.preventDefault();
-						KeyboardNavigation.announceNavigation('Navigating to next chapter');
+						KeyboardNavigation.announceNavigation(__('Navigating to next chapter', 'fanfiction-manager'));
 						window.location.href = $nextButton.attr('href');
 					}
 				}
@@ -2152,7 +2170,7 @@
 
 				if ($newContent.length > 0) {
 					// Announce via aria-live region
-					self.announceContent('Content loaded');
+					self.announceContent(__('Content loaded', 'fanfiction-manager'));
 
 					// Focus first focusable element in new content
 					const focusableSelector = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])';
@@ -2333,7 +2351,11 @@
 			// Announce to screen readers
 			const modalTitle = $modal.find('h2, h3, .fanfic-modal-title').first().text();
 			if (modalTitle) {
-				KeyboardNavigation.announceContent('Dialog opened: ' + modalTitle);
+				KeyboardNavigation.announceContent(sprintf(
+					/* translators: %s: dialog title */
+					__('Dialog opened: %s', 'fanfiction-manager'),
+					modalTitle
+				));
 			}
 		},
 
@@ -2356,7 +2378,7 @@
 			}, 250);
 
 			// Announce to screen readers
-			KeyboardNavigation.announceContent('Dialog closed');
+			KeyboardNavigation.announceContent(__('Dialog closed', 'fanfiction-manager'));
 		}
 	};
 
@@ -2487,14 +2509,14 @@
 					notificationItem.removeClass('dismissing');
 					button.prop('disabled', false);
 					showNotificationError(
-						(response.data && response.data.message) ? response.data.message : 'Failed to dismiss notification'
+						(response.data && response.data.message) ? response.data.message : __('Failed to dismiss notification', 'fanfiction-manager')
 					);
 				}
 			},
 			error: function() {
 				notificationItem.removeClass('dismissing');
 				button.prop('disabled', false);
-				showNotificationError('Network error. Please try again.');
+				showNotificationError(__('Network error. Please try again.', 'fanfiction-manager'));
 			}
 		});
 	}
@@ -2537,13 +2559,13 @@
 					}
 				} else {
 					button.prop('disabled', false);
-					showNotificationError('Failed to load notifications.');
+					showNotificationError(__('Failed to load notifications.', 'fanfiction-manager'));
 				}
 			},
 			error: function() {
 				hideNotificationsLoading();
 				button.prop('disabled', false);
-				showNotificationError('Network error. Please try again.');
+				showNotificationError(__('Network error. Please try again.', 'fanfiction-manager'));
 			}
 		});
 	}
@@ -2589,12 +2611,12 @@
 					}, 300);
 				} else {
 					button.prop('disabled', false);
-					showNotificationError('Failed to clear notifications.');
+					showNotificationError(__('Failed to clear notifications.', 'fanfiction-manager'));
 				}
 			},
 			error: function() {
 				button.prop('disabled', false);
-				showNotificationError('Network error. Please try again.');
+				showNotificationError(__('Network error. Please try again.', 'fanfiction-manager'));
 			}
 		});
 	}
@@ -2656,8 +2678,8 @@
 					<button type="button"
 						class="fanfic-notification-dismiss"
 						data-notification-id="${notification.id}"
-						aria-label="Dismiss notification"
-						title="Dismiss">
+						aria-label="${escapeHtml(__('Dismiss notification', 'fanfiction-manager'))}"
+						title="${escapeHtml(__('Dismiss', 'fanfiction-manager'))}">
 						<span class="dashicons dashicons-no-alt"></span>
 					</button>
 				</div>
@@ -2701,7 +2723,11 @@
 				badge.text(count);
 			} else {
 				// Create badge if it doesn't exist
-				heading.append(`<span class="fanfic-badge fanfic-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="${count} unread notifications">${count}</span>`);
+				heading.append(`<span class="fanfic-badge fanfic-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="${escapeHtml(sprintf(
+					/* translators: %d: number of notifications */
+					_n('%d unread notification', '%d unread notifications', count, 'fanfiction-manager'),
+					count
+				))}">${count}</span>`);
 			}
 		} else {
 			// Remove badge if count is 0
@@ -2870,12 +2896,12 @@
 					}
 				} else {
 					console.error('Failed to load follows:', response.message);
-					showFollowsError('Failed to load follows. Please try again.');
+					showFollowsError(__('Failed to load follows. Please try again.', 'fanfiction-manager'));
 				}
 			},
 			error: function(xhr, status, error) {
 				console.error('AJAX error:', error);
-				showFollowsError('An error occurred while loading follows. Please try again.');
+				showFollowsError(__('An error occurred while loading follows. Please try again.', 'fanfiction-manager'));
 			},
 			complete: function() {
 				// Hide loading and re-enable button

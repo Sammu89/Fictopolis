@@ -326,6 +326,7 @@ jQuery(document).ready(function($) {
 			FANFIC_VERSION,
 			true
 		);
+		wp_set_script_translations( 'fanfiction-admin', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
 		// Prepare localization data
 		$localize_data = array(

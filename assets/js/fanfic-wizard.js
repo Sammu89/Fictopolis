@@ -10,6 +10,8 @@
 (function($) {
 	'use strict';
 
+	const { __, sprintf } = wp.i18n;
+
 	/**
 	 * Wizard object
 	 */
@@ -179,7 +181,7 @@
 					if (response.success) {
 						window.location.href = response.data.next_url;
 					} else {
-						$button.prop('disabled', false).text('Next');
+						$button.prop('disabled', false).text(__('Next', 'fanfiction-manager'));
 					}
 				});
 			} else {
@@ -288,7 +290,7 @@
 					}
 				}
 
-				errorMsg += '<br><br><strong>Please check the WordPress debug log at:</strong><br><code>wp-content/debug.log</code>';
+				errorMsg += '<br><br><strong>' + __('Please check the WordPress debug log at:', 'fanfiction-manager') + '</strong><br><code>wp-content/debug.log</code>';
 
 				FanficWizard.showMessage('error', errorMsg);
 				$button.prop('disabled', false);
@@ -320,7 +322,7 @@
 			});
 
 			if (!isValid) {
-				this.showMessage('error', 'Please fill in all required fields correctly.');
+				this.showMessage('error', __('Please fill in all required fields correctly.', 'fanfiction-manager'));
 			}
 
 			return isValid;
@@ -342,7 +344,7 @@
 			// Check if required field is empty
 			if ($field.prop('required') && value === '') {
 				isValid = false;
-				errorMessage = 'This field is required.';
+				errorMessage = __('This field is required.', 'fanfiction-manager');
 			}
 
 			// Check pattern validation
@@ -350,14 +352,18 @@
 				var regex = new RegExp('^' + pattern + '$');
 				if (!regex.test(value)) {
 					isValid = false;
-					errorMessage = 'Please use only lowercase letters, numbers, and hyphens.';
+					errorMessage = __('Please use only lowercase letters, numbers, and hyphens.', 'fanfiction-manager');
 				}
 			}
 
 			// Check max length
 			if (isValid && maxLength && value.length > maxLength) {
 				isValid = false;
-				errorMessage = 'Maximum ' + maxLength + ' characters allowed.';
+				errorMessage = sprintf(
+					/* translators: %s: number of characters */
+					__('Maximum %s characters allowed.', 'fanfiction-manager'),
+					maxLength
+				);
 			}
 
 			// Show/hide error message
