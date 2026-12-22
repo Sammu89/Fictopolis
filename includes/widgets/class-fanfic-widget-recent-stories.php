@@ -71,6 +71,7 @@ class Fanfic_Widget_Recent_Stories extends WP_Widget {
 				'orderby'        => 'date',
 				'order'          => 'DESC',
 				'no_found_rows'  => true,
+				'meta_query'     => array( fanfic_get_unblocked_story_meta_clause() ),
 			) );
 
 			// Cache for 10 minutes
@@ -109,6 +110,11 @@ class Fanfic_Widget_Recent_Stories extends WP_Widget {
 	 * @return void
 	 */
 	private function render_story_item( $story, $show_author, $show_date ) {
+		// The list is cached, so a story may have been blocked since.
+		if ( ! fanfic_is_story_publicly_visible( $story->ID ) ) {
+			return;
+		}
+
 		echo '<li class="fanfic-widget-item">';
 
 		// Story title and link

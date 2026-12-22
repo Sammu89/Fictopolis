@@ -32,7 +32,6 @@ class Fanfic_Languages {
 		}
 
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
-		add_action( 'init', array( __CLASS__, 'maybe_seed_languages' ), 12 );
 		add_action( 'before_delete_post', array( __CLASS__, 'cleanup_story_relations' ) );
 	}
 
@@ -268,6 +267,11 @@ class Fanfic_Languages {
 	 * @return array
 	 */
 	public static function get_active_languages() {
+		static $languages = null;
+		if ( null !== $languages ) {
+			return $languages;
+		}
+
 		if ( ! self::tables_ready() ) {
 			return array();
 		}
@@ -283,7 +287,8 @@ class Fanfic_Languages {
 			ARRAY_A
 		);
 
-		return is_array( $results ) ? $results : array();
+		$languages = is_array( $results ) ? $results : array();
+		return $languages;
 	}
 
 	/**
@@ -637,12 +642,11 @@ class Fanfic_Languages {
 	 * @return bool
 	 */
 	public static function tables_ready() {
-		global $wpdb;
 		$languages_table = self::get_languages_table();
 		$relations_table = self::get_story_languages_table();
 
-		$languages_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $languages_table ) ) === $languages_table;
-		$relations_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $relations_table ) ) === $relations_table;
+		$languages_ready = Fanfic_Database_Setup::table_exists( $languages_table );
+		$relations_ready = Fanfic_Database_Setup::table_exists( $relations_table );
 
 		return $languages_ready && $relations_ready;
 	}

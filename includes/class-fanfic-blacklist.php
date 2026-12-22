@@ -69,16 +69,12 @@ class Fanfic_Blacklist {
 			return self::$table_ready;
 		}
 
-		global $wpdb;
 		$table_name = self::get_table_name();
-		$exists     = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) );
-
-		if ( $exists !== $table_name && class_exists( 'Fanfic_Database_Setup' ) && method_exists( 'Fanfic_Database_Setup', 'ensure_blacklist_table' ) ) {
+		if ( ! Fanfic_Database_Setup::table_exists( $table_name ) ) {
 			Fanfic_Database_Setup::ensure_blacklist_table();
-			$exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) );
 		}
 
-		self::$table_ready = ( $exists === $table_name );
+		self::$table_ready = Fanfic_Database_Setup::table_exists( $table_name );
 		return self::$table_ready;
 	}
 

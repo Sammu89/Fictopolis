@@ -28,6 +28,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fanfic_Rate_Limit {
 
 	/**
+	 * How many times the per-visitor limit one network may use.
+	 *
+	 * @since 2.6.0
+	 */
+	const NETWORK_LIMIT_FACTOR = 5;
+
+	/**
 	 * Default rate limits per action (requests per window)
 	 *
 	 * @var array
@@ -400,21 +407,116 @@ class Fanfic_Rate_Limit {
 	/**
 	 * Get IP address
 	 *
+	 * Visitors can send any forwarding header, so those are only read when the
+	 * connection comes from a proxy on the server's own network. Sites behind an
+	 * external proxy that does not restore the address can use the filter.
+	 *
 	 * @since 1.0.15
 	 * @return string IP address.
 	 */
 	public static function get_ip_address() {
-		$ip = '';
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
-		if ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$ip = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED_FOR'] );
-		} elseif ( isset( $_SERVER['HTTP_X_REAL_IP'] ) ) {
-			$ip = sanitize_text_field( $_SERVER['HTTP_X_REAL_IP'] );
-		} elseif ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-			$ip = sanitize_text_field( $_SERVER['REMOTE_ADDR'] );
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+			$forwarded = '';
+			if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+				// The last entry is the one the local proxy added itself.
+				$entries   = explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) );
+				$forwarded = trim( end( $entries ) );
+			} elseif ( ! empty( $_SERVER['HTTP_X_REAL_IP'] ) ) {
+				$forwarded = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_REAL_IP'] ) );
+			}
+
+			if ( filter_var( $forwarded, FILTER_VALIDATE_IP ) ) {
+				$ip = $forwarded;
+			}
 		}
 
-		return $ip;
+		/**
+		 * Filters the visitor IP address.
+		 *
+		 * @since 2.6.0
+		 *
+		 * @param string $ip IP address.
+		 */
+		return (string) apply_filters( 'fanfic_client_ip', $ip );
+	}
+
+	/**
+	 * Get a key for the network an anonymous visitor connects from.
+	 *
+	 * IPv6 visitors control a whole /64 block, so it counts as one network.
+	 *
+	 * @since 2.6.0
+	 * @return string Network key.
+	 */
+	private static function get_network_key() {
+		$ip     = self::get_ip_address();
+		$packed = filter_var( $ip, FILTER_VALIDATE_IP ) ? inet_pton( $ip ) : $ip;
+		if ( 16 === strlen( $packed ) ) {
+			$packed = substr( $packed, 0, 8 );
+		}
+
+		return 'net_' . md5( $packed );
+	}
+
+	/**
+	 * Count an anonymous request against its network.
+	 *
+	 * The anonymous ID comes from the browser and can be changed at will, so it
+	 * cannot be the only limit. The allowance is larger because people share networks.
+	 *
+	 * @since 2.6.0
+	 * @param string $action Action name.
+	 * @return bool True when the network is over its limit.
+	 */
+	public static function is_network_rate_limited( $action ) {
+		$limits  = self::get_action_limits( $action );
+		$network = self::get_network_key();
+		$bucket  = $action . '_' . floor( time() / max( 1, $limits['window'] ) );
+
+		if ( self::is_rate_limited( $network, $bucket, $limits['limit'] * self::NETWORK_LIMIT_FACTOR ) ) {
+			return true;
+		}
+
+		self::increment_counter( $network, $bucket, $limits['window'] );
+		return false;
+	}
+
+	/**
+	 * Check whether an anonymous visitor may vote on a chapter.
+	 *
+	 * The anonymous_votes_per_network setting caps how many different anonymous IDs
+	 * per network can vote on the same chapter each day. An ID that already voted
+	 * can still change its vote.
+	 *
+	 * @since 2.6.0
+	 * @param int    $chapter_id     Chapter ID.
+	 * @param string $anonymous_uuid Anonymous ID sent by the browser.
+	 * @return bool
+	 */
+	public static function can_anonymous_vote( $chapter_id, $anonymous_uuid ) {
+		$max_voters = absint( Fanfic_Settings::get_setting( 'anonymous_votes_per_network', 3 ) );
+		if ( 0 === $max_voters ) {
+			return true;
+		}
+
+		$key    = self::get_transient_key( self::get_network_key(), 'vote_' . absint( $chapter_id ) );
+		$voters = get_transient( $key );
+		$voters = is_array( $voters ) ? $voters : array();
+		$voter  = md5( $anonymous_uuid );
+
+		if ( in_array( $voter, $voters, true ) ) {
+			return true;
+		}
+
+		if ( count( $voters ) >= $max_voters ) {
+			return false;
+		}
+
+		$voters[] = $voter;
+		set_transient( $key, $voters, DAY_IN_SECONDS );
+		return true;
 	}
 
 	/**

@@ -101,7 +101,8 @@ class Fanfic_Post_Types {
 			'menu_icon'          => 'dashicons-book',
 			'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields', 'comments', 'revisions' ),
 			'exclude_from_search' => true,
-			'show_in_rest'       => true,
+			// Core REST routes ignore blocks and hidden parent stories.
+			'show_in_rest'       => false,
 		);
 
 		register_post_type( 'fanfiction_story', $args );
@@ -162,7 +163,8 @@ class Fanfic_Post_Types {
 			'menu_icon'          => 'dashicons-media-document',
 			'supports'           => array( 'title', 'editor', 'custom-fields', 'page-attributes', 'comments', 'revisions' ),
 			'exclude_from_search' => true,
-			'show_in_rest'       => true,
+			// Core REST routes ignore blocks and hidden parent stories.
+			'show_in_rest'       => false,
 		);
 
 		register_post_type( 'fanfiction_chapter', $args );

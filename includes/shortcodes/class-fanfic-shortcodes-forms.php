@@ -36,10 +36,11 @@ class Fanfic_Shortcodes_Forms {
 		add_shortcode( 'story-rating-form', array( __CLASS__, 'story_rating_form' ) );
 		add_shortcode( 'chapter-rating-form', array( __CLASS__, 'chapter_rating_form' ) );
 
-		// Register form submission handlers
-		add_action( 'init', array( __CLASS__, 'handle_login_submission' ) );
-		add_action( 'init', array( __CLASS__, 'handle_register_submission' ) );
-		add_action( 'init', array( __CLASS__, 'handle_password_reset_submission' ) );
+		// Register form submission handlers. This method already runs on init at the
+		// default priority, so the handlers need a later one to be called at all.
+		add_action( 'init', array( __CLASS__, 'handle_login_submission' ), 20 );
+		add_action( 'init', array( __CLASS__, 'handle_register_submission' ), 20 );
+		add_action( 'init', array( __CLASS__, 'handle_password_reset_submission' ), 20 );
 	}
 
 	/**
@@ -199,28 +200,10 @@ class Fanfic_Shortcodes_Forms {
 				'</div>';
 		}
 
-		// Get validation errors from transient
-		$errors = array();
-		$errors = get_transient( 'fanfic_register_errors' );
-		if ( ! is_array( $errors ) ) {
-			$errors = array();
-		}
-		delete_transient( 'fanfic_register_errors' );
-
 		ob_start();
 		?>
 		<div class="fanfic-register-form-wrapper">
 			<?php echo self::render_flash_messages(); ?>
-
-			<?php if ( ! empty( $errors ) ) : ?>
-				<div class="fanfic-info-box fanfic-error" role="alert">
-					<ul>
-						<?php foreach ( $errors as $error ) : ?>
-							<li><?php echo esc_html( $error ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			<?php endif; ?>
 
 			<form class="fanfic-register-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fanfic_register_action', 'fanfic_register_nonce' ); ?>
@@ -488,6 +471,20 @@ class Fanfic_Shortcodes_Forms {
 	}
 
 	/**
+	 * Redirect back to the page that holds the submitted form.
+	 *
+	 * The forms post to their own page, a case in which wp_get_referer() returns false.
+	 *
+	 * @since 2.6.0
+	 * @return void
+	 */
+	private static function redirect_back() {
+		$referer = wp_get_raw_referer();
+		wp_safe_redirect( $referer ? $referer : home_url() );
+		exit;
+	}
+
+	/**
 	 * Handle login form submission
 	 *
 	 * @since 1.0.0
@@ -512,8 +509,7 @@ class Fanfic_Shortcodes_Forms {
 		// Validate
 		if ( empty( $username ) || empty( $password ) ) {
 			Fanfic_Flash_Messages::add_message( 'error', __( 'Please enter your username and password.', 'fanfiction-manager' ) );
-			wp_redirect( wp_get_referer() );
-			exit;
+			self::redirect_back();
 		}
 
 		// Attempt login
@@ -527,12 +523,11 @@ class Fanfic_Shortcodes_Forms {
 
 		if ( is_wp_error( $user ) ) {
 			Fanfic_Flash_Messages::add_message( 'error', __( 'Login failed. Please check your username and password.', 'fanfiction-manager' ) );
-			wp_redirect( wp_get_referer() );
-			exit;
+			self::redirect_back();
 		}
 
 		// Success - redirect
-		wp_redirect( $redirect_to );
+		wp_safe_redirect( wp_validate_redirect( $redirect_to, home_url() ) );
 		exit;
 	}
 
@@ -556,8 +551,6 @@ class Fanfic_Shortcodes_Forms {
 		if ( ! get_option( 'users_can_register' ) ) {
 			return;
 		}
-
-		// Initialize error collection (will be stored in transient)
 
 		$errors = array();
 
@@ -599,20 +592,20 @@ class Fanfic_Shortcodes_Forms {
 			$errors[] = __( 'Bio must be less than 3000 characters.', 'fanfiction-manager' );
 		}
 
-		// If errors, store in transient and redirect back
+		// If errors, show them to this visitor only and redirect back
 		if ( ! empty( $errors ) ) {
-			set_transient( 'fanfic_register_errors', $errors, HOUR_IN_SECONDS );
-			wp_redirect( wp_get_referer() );
-			exit;
+			foreach ( $errors as $error ) {
+				Fanfic_Flash_Messages::add_message( 'error', $error );
+			}
+			self::redirect_back();
 		}
 
 		// Create user
 		$user_id = wp_create_user( $username, $password, $email );
 
 		if ( is_wp_error( $user_id ) ) {
-			set_transient( 'fanfic_register_errors', array( $user_id->get_error_message() ), HOUR_IN_SECONDS );
-			wp_redirect( wp_get_referer() );
-			exit;
+			Fanfic_Flash_Messages::add_message( 'error', $user_id->get_error_message() );
+			self::redirect_back();
 		}
 
 		// Set display name
@@ -634,8 +627,7 @@ class Fanfic_Shortcodes_Forms {
 
 		// Success - redirect to login with success message
         Fanfic_Flash_Messages::add_message( 'success', __( 'Registration successful! You can now log in.', 'fanfiction-manager' ) );
-		wp_redirect( wp_get_referer() );
-		exit;
+		self::redirect_back();
 	}
 
 	/**
@@ -660,14 +652,12 @@ class Fanfic_Shortcodes_Forms {
 		// Validate
 		if ( empty( $email ) ) {
 			Fanfic_Flash_Messages::add_message( 'error', __( 'Please enter your email address.', 'fanfiction-manager' ) );
-			wp_redirect( wp_get_referer() );
-			exit;
+			self::redirect_back();
 		}
 
 		if ( ! is_email( $email ) ) {
 			Fanfic_Flash_Messages::add_message( 'error', __( 'Invalid email address.', 'fanfiction-manager' ) );
-			wp_redirect( wp_get_referer() );
-			exit;
+			self::redirect_back();
 		}
 
 		// Get user by email
@@ -676,8 +666,7 @@ class Fanfic_Shortcodes_Forms {
 		if ( ! $user ) {
 			// For security, don't reveal if email exists or not, but still show a success message.
 			Fanfic_Flash_Messages::add_message( 'success', __( 'Password reset instructions have been sent to your email address.', 'fanfiction-manager' ) );
-			wp_redirect( wp_get_referer() );
-			exit;
+			self::redirect_back();
 		}
 
 		// Send password reset email
@@ -685,13 +674,11 @@ class Fanfic_Shortcodes_Forms {
 
 		if ( is_wp_error( $result ) ) {
 			Fanfic_Flash_Messages::add_message( 'error', $result->get_error_message() );
-			wp_redirect( wp_get_referer() );
-			exit;
+			self::redirect_back();
 		}
 
 		// Success
 		Fanfic_Flash_Messages::add_message( 'success', __( 'Password reset instructions have been sent to your email address.', 'fanfiction-manager' ) );
-		wp_redirect( wp_get_referer() );
-		exit;
+		self::redirect_back();
 	}
 }

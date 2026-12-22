@@ -99,8 +99,8 @@ class Fanfic_Author_Dashboard {
 			);
 		}
 
-		// Check if user owns this story or has mod/admin capabilities
-		if ( absint( $story->post_author ) !== get_current_user_id() && ! current_user_can( 'delete_others_fanfiction_stories' ) ) {
+		// Owners and moderators only; blocked stories can only be deleted by moderators
+		if ( ! current_user_can( 'delete_post', $story_id ) ) {
 			wp_send_json_error(
 				array(
 					'message' => __( 'You do not have permission to delete this story.', 'fanfiction-manager' ),
@@ -263,7 +263,7 @@ class Fanfic_Author_Dashboard {
 			);
 		}
 
-		if ( absint( $story->post_author ) !== get_current_user_id() && ! current_user_can( 'delete_others_fanfiction_chapters' ) ) {
+		if ( ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
 			wp_send_json_error(
 				array(
 					'message' => __( 'You do not have permission to delete chapters for this story.', 'fanfiction-manager' ),

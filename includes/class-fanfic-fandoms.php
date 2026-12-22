@@ -34,7 +34,6 @@ class Fanfic_Fandoms {
 		}
 
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
-		add_action( 'init', array( __CLASS__, 'maybe_seed_fandoms' ), 12 );
 		add_action( 'before_delete_post', array( __CLASS__, 'cleanup_story_relations' ) );
 	}
 
@@ -597,12 +596,11 @@ class Fanfic_Fandoms {
 	 * @return bool
 	 */
 	public static function tables_ready() {
-		global $wpdb;
 		$fandoms_table = self::get_fandoms_table();
 		$relations_table = self::get_story_fandoms_table();
 
-		$fandoms_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $fandoms_table ) ) === $fandoms_table;
-		$relations_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $relations_table ) ) === $relations_table;
+		$fandoms_ready = Fanfic_Database_Setup::table_exists( $fandoms_table );
+		$relations_ready = Fanfic_Database_Setup::table_exists( $relations_table );
 
 		return $fandoms_ready && $relations_ready;
 	}
@@ -709,6 +707,11 @@ class Fanfic_Fandoms {
 	 * @return array Array of active fandom objects.
 	 */
 	public static function get_all_active() {
+		static $fandoms = null;
+		if ( null !== $fandoms ) {
+			return $fandoms;
+		}
+
 		if ( ! self::tables_ready() ) {
 			return array();
 		}
@@ -721,7 +724,8 @@ class Fanfic_Fandoms {
 			ARRAY_A
 		);
 
-		return is_array( $results ) ? $results : array();
+		$fandoms = is_array( $results ) ? $results : array();
+		return $fandoms;
 	}
 
 	/**

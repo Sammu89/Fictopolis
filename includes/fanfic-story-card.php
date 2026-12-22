@@ -70,8 +70,7 @@ function fanfic_preload_story_card_index_data( $story_ids ) {
 	}
 
 	$table = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	if ( $table_exists !== $table ) {
+	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 		$GLOBALS['fanfic_story_card_index_cache'] = $cache;
 		return;
 	}
@@ -696,7 +695,7 @@ function fanfic_story_card_build_clean_filter_url( $facet, $value, $custom_taxon
  */
 function fanfic_get_story_card_html( $story_id ) {
 	$story = get_post( $story_id );
-	if ( ! $story || 'fanfiction_story' !== $story->post_type ) {
+	if ( ! $story || 'fanfiction_story' !== $story->post_type || ! fanfic_current_user_can_view_post( $story_id ) ) {
 		return '';
 	}
 

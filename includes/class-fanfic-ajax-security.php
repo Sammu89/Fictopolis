@@ -44,17 +44,6 @@ class Fanfic_AJAX_Security {
 	const REQUEST_LOG_OPTION = 'fanfic_ajax_request_log';
 
 	/**
-	 * Initialize AJAX security
-	 *
-	 * @since 1.0.15
-	 * @return void
-	 */
-	public static function init() {
-		// Hook for logging slow AJAX requests
-		add_action( 'shutdown', array( __CLASS__, 'log_ajax_performance' ) );
-	}
-
-	/**
 	 * Register AJAX handler with security wrapper
 	 *
 	 * @since 1.0.15
@@ -161,8 +150,8 @@ class Fanfic_AJAX_Security {
 		if ( $options['rate_limit'] ) {
 			$identifier = self::get_rate_limit_identifier();
 
-			if ( Fanfic_Rate_Limit::is_rate_limited( $identifier, $action ) ) {
-				$wait_time = Fanfic_Rate_Limit::get_wait_time( $identifier, $action );
+			if ( Fanfic_Rate_Limit::is_rate_limited( $identifier, $action ) || ( ! is_user_logged_in() && Fanfic_Rate_Limit::is_network_rate_limited( $action ) ) ) {
+				$wait_time = Fanfic_Rate_Limit::get_wait_time( $identifier, $action ) ?: MINUTE_IN_SECONDS;
 
 				self::send_error_response(
 					'rate_limited',
@@ -326,30 +315,6 @@ class Fanfic_AJAX_Security {
 		}
 
 		update_option( self::REQUEST_LOG_OPTION, $log, false );
-	}
-
-	/**
-	 * Log AJAX performance on shutdown
-	 *
-	 * @since 1.0.15
-	 * @return void
-	 */
-	public static function log_ajax_performance() {
-		if ( ! wp_doing_ajax() ) {
-			return;
-		}
-
-		// Get current action
-		$action = isset( $_POST['action'] ) ? sanitize_key( $_POST['action'] ) : '';
-
-		if ( empty( $action ) || strpos( $action, 'fanfic_' ) !== 0 ) {
-			return;
-		}
-
-		// Log memory usage for AJAX requests
-		if ( Fanfic_Performance_Monitor::is_monitoring_enabled() ) {
-			Fanfic_Performance_Monitor::log_memory_usage();
-		}
 	}
 
 	/**

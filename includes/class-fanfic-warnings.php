@@ -105,7 +105,7 @@ class Fanfic_Warnings {
 	private static function tables_ready() {
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_warnings';
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return Fanfic_Database_Setup::table_exists( $table );
 	}
 
 	/**
@@ -661,6 +661,12 @@ class Fanfic_Warnings {
 	 * @return array Array of warning objects
 	 */
 	public static function get_all( $enabled_only = true ) {
+		static $warnings = array();
+		$cache_key = $enabled_only ? 'enabled' : 'all';
+		if ( isset( $warnings[ $cache_key ] ) ) {
+			return $warnings[ $cache_key ];
+		}
+
 		global $wpdb;
 		$table = $wpdb->prefix . 'fanfic_warnings';
 
@@ -671,7 +677,8 @@ class Fanfic_Warnings {
 			ARRAY_A
 		);
 
-		return is_array( $results ) ? $results : array();
+		$warnings[ $cache_key ] = is_array( $results ) ? $results : array();
+		return $warnings[ $cache_key ];
 	}
 
 	/**

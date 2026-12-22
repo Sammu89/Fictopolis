@@ -94,7 +94,9 @@ class Fanfic_Taxonomies {
 	public static function register() {
 		self::register_genre_taxonomy();
 		self::register_status_taxonomy();
-		self::ensure_default_terms();
+		if ( Fanfic_Database_Setup::should_check_defaults() ) {
+			self::ensure_default_terms();
+		}
 		self::register_genre_constraint_hooks();
 
 		// Hook for registering dynamic custom taxonomies (to be implemented)

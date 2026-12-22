@@ -634,6 +634,19 @@ function fanfic_is_story_publicly_visible( $story_id ) {
 }
 
 /**
+ * Get the meta_query clause that excludes blocked stories.
+ *
+ * @since 2.6.0
+ * @return array Single meta_query clause.
+ */
+function fanfic_get_unblocked_story_meta_clause() {
+	return array(
+		'key'     => '_fanfic_story_blocked',
+		'compare' => 'NOT EXISTS',
+	);
+}
+
+/**
  * Check whether a chapter is publicly visible.
  *
  * @since 1.0.0
@@ -2093,7 +2106,6 @@ function fanfic_get_image_upload_settings() {
 	}
 
 	$max_bytes = ( 'mb' === $max_unit ) ? $max_value * MB_IN_BYTES : $max_value * KB_IN_BYTES;
-	$max_bytes = 0; // Disable size limits; WordPress handles resizing.
 
 	return array(
 		'enabled'   => $enabled,
@@ -2101,6 +2113,15 @@ function fanfic_get_image_upload_settings() {
 		'max_value' => $max_value,
 		'max_unit'  => $max_unit,
 	);
+}
+
+/**
+ * Check whether the current user can pick or upload cover images
+ *
+ * @return bool True if uploads are enabled or the user has media library access.
+ */
+function fanfic_current_user_can_add_images() {
+	return current_user_can( 'upload_files' ) || fanfic_get_image_upload_settings()['enabled'];
 }
 
 /**
@@ -2193,7 +2214,7 @@ function fanfic_handle_image_upload( $file_key, $context_label, &$errors ) {
 
 			// 2. Convert to WebP
 			$path_info = pathinfo( $upload['file'] );
-			$new_filename = $path_info['filename'] . '.webp';
+			$new_filename = wp_unique_filename( $path_info['dirname'], $path_info['filename'] . '.webp' );
 			$new_filepath = trailingslashit( $path_info['dirname'] ) . $new_filename;
 
 			// Save the processed image as WebP
@@ -4883,6 +4904,11 @@ function fanfic_wrap_story_age_confirmation_gate( $content, $story_id, $context 
  * @return string[] Age values.
  */
 function fanfic_get_available_age_filters() {
+	static $age_filters = null;
+	if ( null !== $age_filters ) {
+		return $age_filters;
+	}
+
 	global $wpdb;
 
 	$ages = array();
@@ -4906,8 +4932,7 @@ function fanfic_get_available_age_filters() {
 	}
 
 	$index_table = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $index_table ) );
-	if ( $table_ready === $index_table ) {
+	if ( Fanfic_Database_Setup::table_exists( $index_table ) ) {
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$index_ages = $wpdb->get_col(
 			"SELECT DISTINCT age_rating
@@ -4930,7 +4955,8 @@ function fanfic_get_available_age_filters() {
 		$ages[] = $default_age;
 	}
 
-	return fanfic_sort_age_filter_values( $ages );
+	$age_filters = fanfic_sort_age_filter_values( $ages );
+	return $age_filters;
 }
 
 /**
@@ -5278,8 +5304,8 @@ function fanfic_search_filter_map_tables_ready() {
 	$index_table = $wpdb->prefix . 'fanfic_story_search_index';
 	$map_table   = $wpdb->prefix . 'fanfic_story_filter_map';
 
-	$index_ready = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $index_table ) ) === $index_table;
-	$map_ready   = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $map_table ) ) === $map_table;
+	$index_ready = Fanfic_Database_Setup::table_exists( $index_table );
+	$map_ready   = Fanfic_Database_Setup::table_exists( $map_table );
 
 	$ready = ( $index_ready && $map_ready );
 
@@ -5393,8 +5419,7 @@ function fanfic_get_story_ids_by_min_rating( $rating_min, $post_in = null, $post
 	}
 
 	$table        = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	if ( $table_exists !== $table ) {
+	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 		return array();
 	}
 
@@ -5438,8 +5463,7 @@ function fanfic_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged,
 	global $wpdb;
 
 	$table        = $wpdb->prefix . 'fanfic_story_search_index';
-	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	if ( $table_exists !== $table ) {
+	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
 		return array( 'ids' => array(), 'total' => 0 );
 	}
 
@@ -5462,6 +5486,9 @@ function fanfic_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged,
 	$order_expr   = ! empty( $sort_config['expression'] ) ? $order_col : "{$order_col} {$order_dir}";
 
 	$where_clauses = array( "story_status = 'publish'" );
+	if ( ! fanfic_current_user_can_use_moderation_controls() ) {
+		$where_clauses[] = "story_id NOT IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fanfic_story_blocked')";
+	}
 	$bind_values   = array();
 	$rating_min    = max( 0.0, min( 5.0, (float) $rating_min ) );
 
@@ -5725,28 +5752,28 @@ function fanfic_build_stories_url_args( $params ) {
 	$args = array();
 
 	if ( ! empty( $params['search'] ) ) {
-		$args['q'] = $params['search'];
+		$args['q'] = urlencode( $params['search'] );
 	}
 	if ( ! empty( $params['genres'] ) ) {
-		$args['genre'] = implode( ' ', $params['genres'] );
+		$args['genre'] = implode( '+', array_map( 'urlencode', $params['genres'] ) );
 	}
 	if ( ! empty( $params['statuses'] ) ) {
-		$args['status'] = implode( ' ', $params['statuses'] );
+		$args['status'] = implode( '+', array_map( 'urlencode', $params['statuses'] ) );
 	}
 	if ( ! empty( $params['fandoms'] ) ) {
-		$args['fandom'] = implode( ' ', $params['fandoms'] );
+		$args['fandom'] = implode( '+', array_map( 'urlencode', $params['fandoms'] ) );
 	}
 	if ( ! empty( $params['languages'] ) ) {
-		$args['language'] = implode( ' ', $params['languages'] );
+		$args['language'] = implode( '+', array_map( 'urlencode', $params['languages'] ) );
 	}
 	if ( ! empty( $params['exclude_warnings'] ) ) {
-		$args['warnings_exclude'] = implode( ' ', $params['exclude_warnings'] );
+		$args['warnings_exclude'] = implode( '+', array_map( 'urlencode', $params['exclude_warnings'] ) );
 	}
 	if ( ! empty( $params['include_warnings'] ) ) {
-		$args['warnings_include'] = implode( ' ', $params['include_warnings'] );
+		$args['warnings_include'] = implode( '+', array_map( 'urlencode', $params['include_warnings'] ) );
 	}
 	if ( ! empty( $params['age'] ) ) {
-		$args['age'] = implode( ' ', (array) $params['age'] );
+		$args['age'] = implode( '+', array_map( 'urlencode', (array) $params['age'] ) );
 	}
 	if ( ! empty( $params['sort'] ) ) {
 		$args['sort'] = $params['sort'];
@@ -5762,7 +5789,7 @@ function fanfic_build_stories_url_args( $params ) {
 	if ( ! empty( $params['custom'] ) && is_array( $params['custom'] ) ) {
 		foreach ( $params['custom'] as $taxonomy_slug => $term_slugs ) {
 			if ( ! empty( $term_slugs ) ) {
-				$args[ $taxonomy_slug ] = implode( ' ', $term_slugs );
+				$args[ $taxonomy_slug ] = implode( '+', array_map( 'urlencode', $term_slugs ) );
 			}
 		}
 	}

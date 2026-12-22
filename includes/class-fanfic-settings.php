@@ -199,6 +199,7 @@ class Fanfic_Settings {
 			'enable_image_uploads'           => false,
 			'image_upload_max_value'         => 1,
 			'image_upload_max_unit'          => 'mb',
+			'anonymous_votes_per_network'    => 3,
 			'allow_sexual_content'           => true,
 			'allow_pornographic_content'     => false,
 			'hiatus_threshold_value'         => 4,
@@ -292,6 +293,9 @@ class Fanfic_Settings {
 		}
 		$sanitized['image_upload_max_value'] = $max_value;
 		$sanitized['image_upload_max_unit'] = $max_unit;
+
+		// Anonymous votes per chapter, network and day (0 = no limit)
+		$sanitized['anonymous_votes_per_network'] = isset( $settings['anonymous_votes_per_network'] ) ? absint( $settings['anonymous_votes_per_network'] ) : 3;
 
 		// Feature toggles (booleans)
 		$sanitized['enable_likes']     = isset( $settings['enable_likes'] ) && $settings['enable_likes'];
@@ -495,14 +499,7 @@ class Fanfic_Settings {
 			}
 		}
 
-		$reports_table_exists = $wpdb->get_var(
-			$wpdb->prepare(
-				'SHOW TABLES LIKE %s',
-				$wpdb->esc_like( $reports_table )
-			)
-		);
-
-		if ( $reports_table_exists === $reports_table ) {
+		if ( Fanfic_Database_Setup::table_exists( $reports_table ) ) {
 			$stats['pending_reports'] = (int) $wpdb->get_var(
 				"SELECT COUNT(*) FROM {$reports_table} WHERE {$pending_where}"
 			);
@@ -1451,6 +1448,16 @@ class Fanfic_Settings {
 
 						<tr>
 							<th scope="row">
+								<label for="anonymous_votes_per_network"><?php esc_html_e( 'Anonymous Vote Limit', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<input type="number" id="anonymous_votes_per_network" name="fanfic_settings[anonymous_votes_per_network]" value="<?php echo esc_attr( $settings['anonymous_votes_per_network'] ?? 3 ); ?>" min="0" style="width: 80px;">
+								<p class="description"><?php esc_html_e( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fanfiction-manager' ); ?></p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
 								<label for="fanfic_enable_coauthors"><?php esc_html_e( 'Enable Co-Authors', 'fanfiction-manager' ); ?></label>
 							</th>
 							<td>
@@ -1621,7 +1628,29 @@ class Fanfic_Settings {
 									<input type="checkbox" id="enable_image_uploads" name="fanfic_settings[enable_image_uploads]" value="1" <?php checked( isset( $settings['enable_image_uploads'] ) ? $settings['enable_image_uploads'] : false, true ); ?>>
 									<?php esc_html_e( 'Enable users to upload images for story covers and profile avatars', 'fanfiction-manager' ); ?>
 								</label>
-								<p class="description"><?php esc_html_e( 'When disabled, users can only provide image URLs.', 'fanfiction-manager' ); ?></p>
+								<p class="description"><?php esc_html_e( 'When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it.', 'fanfiction-manager' ); ?></p>
+							</td>
+						</tr>
+
+						<tr id="image_upload_max_row" style="<?php echo ! empty( $settings['enable_image_uploads'] ) ? '' : 'display:none;'; ?>">
+							<th scope="row"></th>
+							<td style="padding-left: 24px;">
+								<?php $image_upload_unit = $settings['image_upload_max_unit'] ?? 'mb'; ?>
+								<label for="image_upload_max_value"><?php esc_html_e( 'Maximum image size', 'fanfiction-manager' ); ?></label>
+								<input type="number" id="image_upload_max_value" name="fanfic_settings[image_upload_max_value]" value="<?php echo esc_attr( $settings['image_upload_max_value'] ?? 1 ); ?>" min="1" style="width: 80px;">
+								<select id="image_upload_max_unit" name="fanfic_settings[image_upload_max_unit]" aria-label="<?php esc_attr_e( 'Image size unit', 'fanfiction-manager' ); ?>">
+									<option value="kb" <?php selected( $image_upload_unit, 'kb' ); ?>>KB</option>
+									<option value="mb" <?php selected( $image_upload_unit, 'mb' ); ?>>MB</option>
+								</select>
+								<p class="description">
+									<?php
+									printf(
+										/* translators: %s: server upload limit, e.g. "8 MB" */
+										esc_html__( 'Larger images are refused. Your server accepts files up to %s.', 'fanfiction-manager' ),
+										esc_html( size_format( wp_max_upload_size() ) )
+									);
+									?>
+								</p>
 							</td>
 						</tr>
 
@@ -1859,6 +1888,7 @@ class Fanfic_Settings {
 				$('#allow_anonymous_comments_row').toggle(commentsEnabled);
 				$('#enable_dislikes_row').toggle(likesEnabled);
 				$('#allow_anonymous_reports_row').toggle(reportEnabled);
+				$('#image_upload_max_row').toggle($('#enable_image_uploads').is(':checked'));
 
 				if (!commentsEnabled) {
 					$('#allow_anonymous_comments').prop('checked', false);
@@ -1871,7 +1901,7 @@ class Fanfic_Settings {
 				}
 			}
 
-			$('#enable_comments, #enable_likes, #enable_report').on('change', syncActionChildRows);
+			$('#enable_comments, #enable_likes, #enable_report, #enable_image_uploads').on('change', syncActionChildRows);
 			syncActionChildRows();
 
 			var $coauthorCheckbox = $('#fanfic_enable_coauthors');
@@ -2571,6 +2601,9 @@ class Fanfic_Settings {
 			'hiatus_threshold_unit',
 			'abandoned_threshold_value',
 			'abandoned_threshold_unit',
+			'image_upload_max_value',
+			'image_upload_max_unit',
+			'anonymous_votes_per_network',
 		);
 
 		foreach ( $value_fields as $field ) {

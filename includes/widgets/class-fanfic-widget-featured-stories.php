@@ -93,6 +93,11 @@ class Fanfic_Widget_Featured_Stories extends WP_Widget {
 	 * @return void
 	 */
 	private function render_story_item( $story, $show_author, $show_date ) {
+		// The list is cached, so a story may have been blocked since.
+		if ( ! fanfic_is_story_publicly_visible( $story->ID ) ) {
+			return;
+		}
+
 		echo '<li class="fanfic-widget-item">';
 
 		// Story title and link

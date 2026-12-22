@@ -212,7 +212,7 @@ class Fanfic_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'upload_files', // Users must have upload capability
+				'capability' => 'edit_fanfiction_stories', // Authors upload covers without media library access
 			)
 		);
 
@@ -574,6 +574,14 @@ class Fanfic_AJAX_Handlers {
 			);
 		}
 
+		if ( ! fanfic_get_image_upload_settings()['enabled'] ) {
+			Fanfic_AJAX_Security::send_error_response(
+				'uploads_disabled',
+				__( 'Image uploads are disabled.', 'fanfiction-manager' ),
+				403
+			);
+		}
+
 		$file_key = sanitize_key( $params['upload_file_key'] );
 		$context = sanitize_text_field( $params['context'] );
 
@@ -660,6 +668,22 @@ class Fanfic_AJAX_Handlers {
 				'chapter_not_found',
 				__( 'Chapter not found.', 'fanfiction-manager' ),
 				404
+			);
+		}
+
+		if ( ! fanfic_current_user_can_view_post( $chapter_id ) ) {
+			Fanfic_AJAX_Security::send_error_response(
+				'chapter_not_found',
+				__( 'Chapter not found.', 'fanfiction-manager' ),
+				404
+			);
+		}
+
+		if ( ! $user_id && in_array( $type, array( 'like', 'dislike', 'rating' ), true ) && ! Fanfic_Rate_Limit::can_anonymous_vote( $chapter_id, $anonymous_uuid ) ) {
+			Fanfic_AJAX_Security::send_error_response(
+				'too_many_votes',
+				__( 'Too many votes on this chapter from your network. Log in to vote.', 'fanfiction-manager' ),
+				429
 			);
 		}
 

@@ -297,6 +297,14 @@ class Fanfic_Roles_Caps {
 			}
 		}
 
+		// Blocked content is moderation evidence: only moderators may delete it.
+		if ( in_array( $cap, array( 'delete_post', 'delete_fanfiction_story', 'delete_fanfiction_chapter' ), true ) && ! empty( $args[0] ) ) {
+			$post = get_post( $args[0] );
+			if ( $post && ( fanfic_is_post_blocked( $post->ID ) || ( 'fanfiction_chapter' === $post->post_type && fanfic_is_story_blocked( (int) $post->post_parent ) ) ) ) {
+				return array( 'moderate_fanfiction' );
+			}
+		}
+
 		// Handle edit_post capability for fanfiction stories and chapters
 		// WordPress checks 'edit_post' (not 'edit_fanfiction_story') when verifying edit permissions
 		if ( 'edit_post' === $cap && ! empty( $args[0] ) ) {

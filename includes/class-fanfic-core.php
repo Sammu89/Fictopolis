@@ -194,8 +194,7 @@ class Fanfic_Core {
 		// Load cache hooks class (handles automatic cache invalidation)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache-hooks.php';
 
-		// Load security and performance classes (Phase 4: Security Hardening)
-		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-performance-monitor.php';
+		// Load security classes (Phase 4: Security Hardening)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-rate-limit.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-security.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache-manager.php';
@@ -437,11 +436,9 @@ class Fanfic_Core {
 		// Initialize cache manager (Phase 4: Enhanced caching with incremental updates)
 		Fanfic_Cache_Manager::init();
 
-		// Initialize security and performance monitoring (Phase 4: Security Hardening)
-		Fanfic_Performance_Monitor::init();
+		// Initialize security (Phase 4: Security Hardening)
 		Fanfic_Rate_Limit::init();
 		Fanfic_Security::init();
-		Fanfic_AJAX_Security::init();
 
 		// Initialize AJAX handlers (Phase 5: Unified AJAX endpoints)
 		Fanfic_AJAX_Handlers::init();
@@ -465,6 +462,7 @@ class Fanfic_Core {
 		// Hide blocked stories in public views
 		add_action( 'pre_get_posts', array( $this, 'hide_banned_users_content' ) );
 		add_filter( 'the_posts', array( $this, 'filter_inaccessible_fanfiction_posts' ), 10, 2 );
+		add_filter( 'oembed_request_post_id', array( $this, 'hide_restricted_oembed' ) );
 		// Block/unblock stories when users are banned/unbanned
 		add_action( 'fanfic_user_banned', array( $this, 'handle_user_banned' ), 10, 2 );
 		add_action( 'fanfic_user_unbanned', array( $this, 'handle_user_unbanned' ), 10, 2 );
@@ -522,19 +520,17 @@ class Fanfic_Core {
 		//   b) we are actually serving the wizard page itself.
 		// Once either condition clears the fallback at the bottom will
 		// create the tables so nothing is left missing permanently.
-		$skip_classification = (bool) get_transient( 'fanfic_skip_classification' );
-		if ( ! $skip_classification ) {
-			$on_wizard_page      = is_admin()
-				&& isset( $_GET['page'] )
-				&& 'fanfic-setup-wizard' === $_GET['page'];
-			$skip_classification = $on_wizard_page
-				&& ! Fanfic_Database_Setup::classification_tables_exist();
-		}
+		$classification_missing = ! Fanfic_Database_Setup::classification_tables_exist();
+		$on_wizard_page         = is_admin()
+			&& isset( $_GET['page'] )
+			&& 'fanfic-setup-wizard' === $_GET['page'];
+		$skip_classification    = $classification_missing
+			&& ( $on_wizard_page || get_transient( 'fanfic_skip_classification' ) );
 		$this->mark_post_delete_stage(
 			'maybe_initialize_database:skip_evaluated',
 			array(
 				'skip_classification' => $skip_classification,
-				'classification_exist' => Fanfic_Database_Setup::classification_tables_exist(),
+				'classification_exist' => ! $classification_missing,
 			)
 		);
 
@@ -572,8 +568,10 @@ class Fanfic_Core {
 			$this->mark_post_delete_stage( 'maybe_initialize_database:create_classification_tables:done' );
 		}
 
-		// Seed classification datasets only when their tables actually exist.
-		if ( Fanfic_Database_Setup::classification_tables_exist() ) {
+		// Seed classification datasets after creating or upgrading the tables, and
+		// check them again in the admin. Public visits do not need these queries.
+		$check_defaults = $needs_setup || $classification_missing || Fanfic_Database_Setup::should_check_defaults();
+		if ( $check_defaults && Fanfic_Database_Setup::classification_tables_exist() ) {
 			if ( class_exists( 'Fanfic_Fandoms' ) ) {
 				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_fandoms:start' );
 				Fanfic_Fandoms::maybe_seed_fandoms();
@@ -591,7 +589,7 @@ class Fanfic_Core {
 			}
 		}
 
-		if ( taxonomy_exists( 'fanfiction_genre' ) && taxonomy_exists( 'fanfiction_status' ) && class_exists( 'Fanfic_Taxonomies' ) ) {
+		if ( $check_defaults && taxonomy_exists( 'fanfiction_genre' ) && taxonomy_exists( 'fanfiction_status' ) && class_exists( 'Fanfic_Taxonomies' ) ) {
 			$this->mark_post_delete_stage( 'maybe_initialize_database:ensure_default_terms:start' );
 			Fanfic_Taxonomies::ensure_default_terms();
 			$this->mark_post_delete_stage( 'maybe_initialize_database:ensure_default_terms:done' );
@@ -654,10 +652,7 @@ class Fanfic_Core {
 
 		$meta_query = (array) $query->get( 'meta_query', array() );
 		if ( 'fanfiction_story' === $post_type ) {
-			$meta_query[] = array(
-				'key'     => '_fanfic_story_blocked',
-				'compare' => 'NOT EXISTS',
-			);
+			$meta_query[] = fanfic_get_unblocked_story_meta_clause();
 		} elseif ( 'fanfiction_chapter' === $post_type ) {
 			$meta_query[] = array(
 				'key'     => '_fanfic_chapter_blocked',
@@ -665,6 +660,27 @@ class Fanfic_Core {
 			);
 		}
 		$query->set( 'meta_query', $meta_query );
+	}
+
+	/**
+	 * Answer oEmbed requests for hidden or blocked fanfiction as not found.
+	 *
+	 * @since 2.6.0
+	 * @param int $post_id Requested post ID.
+	 * @return int Post ID, or 0 when it is not public.
+	 */
+	public function hide_restricted_oembed( $post_id ) {
+		$post_type = get_post_type( $post_id );
+
+		if ( 'fanfiction_story' === $post_type && ! fanfic_is_story_publicly_visible( $post_id ) ) {
+			return 0;
+		}
+
+		if ( 'fanfiction_chapter' === $post_type && ! fanfic_is_chapter_publicly_visible( $post_id ) ) {
+			return 0;
+		}
+
+		return $post_id;
 	}
 
 	/**
@@ -2474,31 +2490,6 @@ class Fanfic_Core {
 			);
 		}
 
-		// Stories archive enhancements (Phase 5)
-		$stories_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfiction-stories.js';
-		$is_stories_context = is_post_type_archive( 'fanfiction_story' ) ||
-			'stories' === get_query_var( 'fanfic_page' );
-
-		if ( $is_stories_context && file_exists( $stories_js_file ) ) {
-			wp_enqueue_script(
-				'fanfiction-stories',
-				FANFIC_PLUGIN_URL . 'assets/js/fanfiction-stories.js',
-				array( 'jquery' ),
-				FANFIC_VERSION,
-				true
-			);
-
-			wp_localize_script(
-				'fanfiction-stories',
-				'fanficBrowse',
-				array(
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'action'  => 'fanfic_search',
-					'nonce'   => wp_create_nonce( 'fanfic_search' ),
-				)
-			);
-		}
-
 		$load_more_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfic-load-more.js';
 		$is_fanfic_frontend_page = (bool) get_query_var( 'fanfic_page' ) || is_post_type_archive( 'fanfiction_story' );
 		if ( $is_fanfic_frontend_page && file_exists( $load_more_js_file ) ) {
@@ -2535,25 +2526,39 @@ class Fanfic_Core {
 		$current_template = ! empty( $fanfic_content_template ) ? basename( $fanfic_content_template ) : '';
 
 		if ( in_array( $current_template, $upload_form_templates, true ) ) {
-			// Enqueue WordPress media library
-			wp_enqueue_media();
+			// Only users with media library access get the library; others pick a file
+			$use_library = current_user_can( 'upload_files' );
+			if ( $use_library ) {
+				wp_enqueue_media();
+			}
 
-			// Enqueue our custom media uploader script with wp-media dependency
 			wp_enqueue_script(
 				'fanfiction-image-upload',
 				FANFIC_PLUGIN_URL . 'assets/js/fanfiction-image-upload.js',
-				array( 'jquery', 'media-upload', 'media-views' ),
+				$use_library ? array( 'jquery', 'media-upload', 'media-views' ) : array( 'jquery' ),
 				FANFIC_VERSION,
 				true
 			);
+
+			$max_image_bytes = min( fanfic_get_image_upload_settings()['max_bytes'], wp_max_upload_size() );
 
 			wp_localize_script(
 				'fanfiction-image-upload',
 				'fanficUploader',
 				array(
-					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-					'restUrl'   => esc_url_raw( rest_url() ),
-					'restNonce' => wp_create_nonce( 'wp_rest' ),
+					'maxBytes'  => $max_image_bytes,
+					'tooLarge'  => sprintf(
+						/* translators: %s: maximum size, e.g. "1 MB" */
+						__( 'The image exceeds the maximum size of %s.', 'fanfiction-manager' ),
+						size_format( $max_image_bytes )
+					),
+					'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+					'nonce'        => wp_create_nonce( 'fanfic_ajax_image_upload' ),
+					'useLibrary'   => $use_library,
+					'context'      => __( 'Cover image', 'fanfiction-manager' ),
+					'uploading'    => __( 'Uploading...', 'fanfiction-manager' ),
+					'uploadFailed' => __( 'The upload failed. Please try again.', 'fanfiction-manager' ),
+					'notAnImage'   => __( 'Please choose an image file.', 'fanfiction-manager' ),
 				)
 			);
 		}

@@ -1030,17 +1030,20 @@ class Fanfic_Story_Handler {
 		$current_user = wp_get_current_user();
 		$story = get_post( $story_id );
 
-		// Check permissions
-		if ( ! $story || ! current_user_can( 'delete_fanfiction_story', $story_id ) ) {
+		if ( ! $story ) {
 			return;
 		}
 
-		$is_blocked = (bool) get_post_meta( $story_id, '_fanfic_story_blocked', true );
-		if ( $is_blocked && ! current_user_can( 'delete_others_posts' ) ) {
+		if ( fanfic_is_story_blocked( $story_id ) && fanfic_current_user_is_content_owner( $story_id ) && ! current_user_can( 'delete_fanfiction_story', $story_id ) ) {
 			Fanfic_Flash_Messages::add_message( 'error', fanfic_get_blocked_story_message( $story_id ) );
 			$redirect_url = self::get_page_url_with_fallback( 'manage-stories' );
 			$fallback_url = self::get_story_edit_url( $story_id );
 			self::redirect_with_fallback( $redirect_url, $fallback_url );
+		}
+
+		// Check permissions
+		if ( ! current_user_can( 'delete_fanfiction_story', $story_id ) ) {
+			return;
 		}
 
 		// Delete all chapters first
@@ -1097,7 +1100,7 @@ class Fanfic_Story_Handler {
 		}
 
 		// Check permissions.
-		if ( ! current_user_can( 'edit_fanfiction_story', $story_id ) ) {
+		if ( ! fanfic_current_user_can_edit( 'story', $story_id ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to make this story visible.', 'fanfiction-manager' ) ) );
 		}
 

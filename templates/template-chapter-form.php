@@ -570,7 +570,8 @@ if ( $is_edit_mode ) {
 				<div class="fanfic-form-field fanfic-has-dropzone">
 					<label for="fanfic_chapter_image_url"><?php esc_html_e( 'Chapter Cover Image', 'fanfiction-manager' ); ?> <span class="description"><?php esc_html_e( '(Optional)', 'fanfiction-manager' ); ?></span></label>
 
-					<!-- Dropzone for WordPress Media Library -->
+					<?php if ( fanfic_current_user_can_add_images() ) : ?>
+					<!-- Dropzone for choosing or uploading an image -->
 					<div
 						id="fanfic_chapter_image_dropzone"
 						class="fanfic-image-dropzone"
@@ -586,8 +587,9 @@ if ( $is_edit_mode ) {
 							<span class="fanfic-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fanfiction-manager' ); ?></span>
 						</div>
 					</div>
+					<?php endif; ?>
 
-					<!-- Hidden URL input (populated by dropzone) -->
+					<!-- Image URL (filled in by the dropzone) -->
 					<input
 						type="url"
 						id="fanfic_chapter_image_url"
@@ -598,7 +600,7 @@ if ( $is_edit_mode ) {
 						aria-label="<?php esc_attr_e( 'Chapter cover image URL', 'fanfiction-manager' ); ?>"
 					/>
 					<p class="description">
-						<?php esc_html_e( 'Select an image from your media library or enter a URL directly.', 'fanfiction-manager' ); ?>
+						<?php echo esc_html( fanfic_current_user_can_add_images() ? __( 'Select an image or enter a URL directly.', 'fanfiction-manager' ) : __( 'Enter the URL of an image.', 'fanfiction-manager' ) ); ?>
 					</p>
 				</div>
 

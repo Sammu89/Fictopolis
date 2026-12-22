@@ -1179,6 +1179,13 @@ class Fanfic_Chapter_Handler {
 		// Exclude chapters whose parent story is draft
 		$where .= " AND parent_story.post_status = 'publish'";
 
+		// Public listings such as the sitemap also leave out blocked content
+		if ( $query->get( 'fanfic_exclude_blocked' ) ) {
+			global $wpdb;
+			$where .= " AND parent_story.ID NOT IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fanfic_story_blocked')";
+			$where .= " AND {$wpdb->posts}.ID NOT IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fanfic_chapter_blocked')";
+		}
+
 		return $where;
 	}
 

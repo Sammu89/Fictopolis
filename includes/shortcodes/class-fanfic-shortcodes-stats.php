@@ -145,7 +145,7 @@ class Fanfic_Shortcodes_Stats {
 			$count = $story_data['count'];
 
 			$story = get_post( $story_id );
-			if ( ! $story ) {
+			if ( ! $story || ! fanfic_is_story_publicly_visible( $story_id ) ) {
 				continue;
 			}
 
@@ -188,7 +188,7 @@ class Fanfic_Shortcodes_Stats {
 
 		foreach ( $story_ids as $story_id ) {
 			$story = get_post( $story_id );
-			if ( ! $story ) {
+			if ( ! $story || ! fanfic_is_story_publicly_visible( $story_id ) ) {
 				continue;
 			}
 
@@ -384,7 +384,7 @@ class Fanfic_Shortcodes_Stats {
 			$follow_count = $story_data->follow_count;
 
 			$story = get_post( $story_id );
-			if ( ! $story ) {
+			if ( ! $story || ! fanfic_is_story_publicly_visible( $story_id ) ) {
 				continue;
 			}
 
@@ -526,7 +526,7 @@ class Fanfic_Shortcodes_Stats {
 			$views = $story_data['views'];
 
 			$story = get_post( $story_id );
-			if ( ! $story ) {
+			if ( ! $story || ! fanfic_is_story_publicly_visible( $story_id ) ) {
 				continue;
 			}
 
@@ -570,7 +570,7 @@ class Fanfic_Shortcodes_Stats {
 
 		foreach ( $story_ids as $story_id ) {
 			$story = get_post( $story_id );
-			if ( ! $story ) {
+			if ( ! $story || ! fanfic_is_story_publicly_visible( $story_id ) ) {
 				continue;
 			}
 
