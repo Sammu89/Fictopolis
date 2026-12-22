@@ -5377,6 +5377,26 @@ body.fanfiction-page .entry-content::after {
 	margin: 0;
 }
 
+.fanfic-chapter-move-buttons {
+	display: inline-flex;
+	gap: 4px;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+.fanfic-chapter-order-bar:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.fanfic-chapter-order-bar p {
+	flex: 1 1 260px;
+	margin: 0;
+}
+
 /* Chapter Content - Optimized for Reading */
 .fanfic-chapter-content {
 	font-family: Georgia, 'Times New Roman', serif;

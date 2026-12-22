@@ -326,8 +326,6 @@ class Fanfic_Author_Dashboard {
 	/**
 	 * Handle chapter reordering.
 	 *
-	 * Updates the menu_order for multiple chapters.
-	 *
 	 * @since 1.0.0
 	 */
 	public function handle_reorder_chapters() {
@@ -341,41 +339,11 @@ class Fanfic_Author_Dashboard {
 			);
 		}
 
-		// Check user capability
-		if ( ! current_user_can( 'edit_fanfiction_chapters' ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'You do not have permission to reorder chapters.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
+		$story_id    = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0;
+		$chapter_ids = isset( $_POST['chapter_order'] ) && is_array( $_POST['chapter_order'] ) ? array_map( 'absint', wp_unslash( $_POST['chapter_order'] ) ) : array();
 
-		// Get story ID and chapter order
-		$story_id = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0;
-		$chapter_order = isset( $_POST['chapter_order'] ) && is_array( $_POST['chapter_order'] ) ? array_map( 'absint', wp_unslash( $_POST['chapter_order'] ) ) : array();
-
-		if ( ! $story_id || empty( $chapter_order ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Story ID and chapter order are required.', 'fanfiction-manager' ),
-				),
-				400
-			);
-		}
-
-		// Verify story exists and user has permission
-		$story = get_post( $story_id );
-		if ( ! $story || $story->post_type !== 'fanfiction_story' ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Story not found.', 'fanfiction-manager' ),
-				),
-				404
-			);
-		}
-
-		if ( absint( $story->post_author ) !== get_current_user_id() && ! current_user_can( 'edit_others_fanfiction_chapters' ) ) {
+		// Accepted co-authors can manage chapters as well.
+		if ( 'fanfiction_story' !== get_post_type( $story_id ) || ! current_user_can( 'edit_fanfiction_story', $story_id ) || ! fanfic_current_user_can_edit( 'story', $story_id ) ) {
 			wp_send_json_error(
 				array(
 					'message' => __( 'You do not have permission to reorder chapters for this story.', 'fanfiction-manager' ),
@@ -384,24 +352,20 @@ class Fanfic_Author_Dashboard {
 			);
 		}
 
-		// Reorder chapters
-		$result = $this->reorder_chapters( $story_id, $chapter_order );
-
-		if ( ! $result ) {
+		if ( ! self::reorder_chapters( $story_id, $chapter_ids ) ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Failed to reorder chapters.', 'fanfiction-manager' ),
+					'message' => __( 'The chapters of this story have changed. Please refresh the page and try again.', 'fanfiction-manager' ),
 				),
-				500
+				409
 			);
 		}
 
-		// Prepare success response
-		$response = array(
-			'message' => __( 'Chapters reordered successfully.', 'fanfiction-manager' ),
+		wp_send_json_success(
+			array(
+				'message' => __( 'Chapters reordered successfully.', 'fanfiction-manager' ),
+			)
 		);
-
-		wp_send_json_success( $response );
 	}
 
 	/**
@@ -529,29 +493,44 @@ class Fanfic_Author_Dashboard {
 	/**
 	 * Reorder chapters for a story.
 	 *
-	 * Updates the menu_order for chapters based on the provided order array.
+	 * The chapters share out the numbers they already have, so a gap in the
+	 * numbering stays where it is. The prologue and the epilogue have a fixed place.
 	 *
 	 * @since 1.0.0
-	 * @param int   $story_id          Story ID.
-	 * @param array $chapter_order_array Array of chapter IDs in desired order.
-	 * @return bool True on success, false on failure.
+	 * @param int   $story_id    Story ID.
+	 * @param int[] $chapter_ids IDs of all the regular chapters, in the desired order.
+	 * @return bool False if the IDs are not exactly the regular chapters of the story.
 	 */
-	public function reorder_chapters( $story_id, $chapter_order_array ) {
-		// Verify all chapters belong to this story
-		foreach ( $chapter_order_array as $index => $chapter_id ) {
-			$chapter = get_post( $chapter_id );
-			if ( ! $chapter || $chapter->post_type !== 'fanfiction_chapter' || absint( $chapter->post_parent ) !== $story_id ) {
-				return false;
+	public static function reorder_chapters( $story_id, $chapter_ids ) {
+		$numbers = array();
+		$posts   = get_posts(
+			array(
+				'post_type'      => 'fanfiction_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => array( 'publish', 'draft', 'pending' ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $posts as $chapter_id ) {
+			if ( ! in_array( get_post_meta( $chapter_id, '_fanfic_chapter_type', true ), array( 'prologue', 'epilogue' ), true ) ) {
+				$numbers[ $chapter_id ] = absint( get_post_meta( $chapter_id, '_fanfic_chapter_number', true ) );
 			}
-
-			// Update menu_order
-			wp_update_post(
-				array(
-					'ID'         => $chapter_id,
-					'menu_order' => $index,
-				)
-			);
 		}
+
+		if ( ! $numbers || count( $chapter_ids ) !== count( $numbers ) || array_diff( array_keys( $numbers ), $chapter_ids ) ) {
+			return false;
+		}
+
+		sort( $numbers );
+		$previous = 0;
+		foreach ( array_values( $chapter_ids ) as $index => $chapter_id ) {
+			// Hidden chapters may repeat a number or have none.
+			$previous = max( $previous + 1, $numbers[ $index ] );
+			update_post_meta( $chapter_id, '_fanfic_chapter_number', $previous );
+		}
+
+		Fanfic_Cache::invalidate_story( $story_id );
 
 		return true;
 	}

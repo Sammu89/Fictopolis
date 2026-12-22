@@ -24,3 +24,8 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Follow the series with a third account, then add a story. One notice appears and one email arrives.
 - [ ] Follow the series without logging in, with an email address. The email arrives when a story enters.
 - [ ] Look at the series page and the edit page on a phone, with the theme of the site.
+
+## Chapter order
+
+- [ ] Edit a story, move a chapter with the arrows and choose "Save Order". The story page and the previous and next links follow the new order.
+- [ ] Do the same on a phone, with the theme of the site.

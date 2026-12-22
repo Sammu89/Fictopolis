@@ -1435,6 +1435,12 @@ if ( $is_edit_mode ) {
 
 		if ( ! empty( $chapters ) ) :
 			?>
+			<div class="fanfic-chapter-order-bar" id="chapter-order-bar" hidden>
+				<p><?php esc_html_e( 'The new order is not saved yet. Saving it changes the numbers of the chapters and their links.', 'fanfiction-manager' ); ?></p>
+				<button type="button" class="fanfic-button small" id="chapter-order-save"><?php esc_html_e( 'Save Order', 'fanfiction-manager' ); ?></button>
+				<button type="button" class="fanfic-button small secondary" id="chapter-order-cancel"><?php esc_html_e( 'Cancel', 'fanfiction-manager' ); ?></button>
+			</div>
+			<span class="screen-reader-text" id="chapter-order-status" role="status"></span>
 			<table class="fanfic-table" role="table">
 				<thead>
 					<tr>
@@ -1479,9 +1485,16 @@ if ( $is_edit_mode ) {
 						$status_class = $is_chapter_blocked ? 'blocked' : $status;
 						$status_tone_class = function_exists( 'fanfic_get_badge_tone_for_status' ) ? fanfic_get_badge_tone_for_status( $status_class ) : 'is-muted';
 						?>
-						<tr class="fanfic-chapter-row" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-post-status="<?php echo esc_attr( $status ); ?>">
+						<?php $is_movable = ! in_array( $chapter_type, array( 'prologue', 'epilogue' ), true ); ?>
+						<tr class="fanfic-chapter-row<?php echo $is_movable ? ' fanfic-chapter-movable' : ''; ?>" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-post-status="<?php echo esc_attr( $status ); ?>">
 							<td data-label="<?php esc_attr_e( 'Chapter #', 'fanfiction-manager' ); ?>">
-								<strong><?php echo esc_html( $display_number ); ?></strong>
+								<strong class="fanfic-chapter-label"><?php echo esc_html( $display_number ); ?></strong>
+								<?php if ( $is_movable ) : ?>
+									<span class="fanfic-chapter-move-buttons">
+										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="-1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" up', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Up', 'fanfiction-manager' ); ?>"><?php echo fanfic_get_button_icon_markup( 'dashicons-arrow-up-alt2' ); ?></button>
+										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" down', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Down', 'fanfiction-manager' ); ?>"><?php echo fanfic_get_button_icon_markup( 'dashicons-arrow-down-alt2' ); ?></button>
+									</span>
+								<?php endif; ?>
 							</td>
 							<td data-label="<?php esc_attr_e( 'Title', 'fanfiction-manager' ); ?>">
 								<?php echo esc_html( $chapter->post_title ); ?>
@@ -2413,6 +2426,98 @@ fanfic_render_breadcrumb( 'edit-story', array(
 				});
 			}
 
+		// Chapter order: the rows move at once, and "Save Order" stores the result.
+		var chapterOrderBar = document.getElementById('chapter-order-bar');
+
+		function getMovableChapterRows() {
+			return Array.prototype.slice.call(document.querySelectorAll('.fanfic-chapter-movable'));
+		}
+
+		function updateChapterMoveButtons() {
+			var rows = getMovableChapterRows();
+			rows.forEach(function(row, index) {
+				row.querySelector('[data-offset="-1"]').disabled = index === 0;
+				row.querySelector('[data-offset="1"]').disabled = index === rows.length - 1;
+			});
+		}
+
+		if (chapterOrderBar) {
+			var chapterOrderSave = document.getElementById('chapter-order-save');
+
+			updateChapterMoveButtons();
+
+			document.querySelectorAll('.fanfic-move-chapter').forEach(function(button) {
+				button.addEventListener('click', function() {
+					var row = button.closest('.fanfic-chapter-row');
+					var rows = getMovableChapterRows();
+					var isUp = button.getAttribute('data-offset') === '-1';
+					var other = rows[rows.indexOf(row) + (isUp ? -1 : 1)];
+					if (!other) {
+						return;
+					}
+
+					// The other row is the one that moves in the page, so this button keeps the focus.
+					row.parentNode.insertBefore(other, isUp ? row.nextSibling : row);
+
+					// Numbers belong to the places, not to the chapters.
+					var label = row.querySelector('.fanfic-chapter-label');
+					var otherLabel = other.querySelector('.fanfic-chapter-label');
+					var labelText = label.textContent;
+					label.textContent = otherLabel.textContent;
+					otherLabel.textContent = labelText;
+
+					updateChapterMoveButtons();
+					if (button.disabled) {
+						row.querySelector('.fanfic-move-chapter:not(:disabled)').focus();
+					}
+
+					document.getElementById('chapter-order-status').textContent = label.textContent;
+					chapterOrderBar.hidden = false;
+				});
+			});
+
+			document.getElementById('chapter-order-cancel').addEventListener('click', function() {
+				location.reload();
+			});
+
+			chapterOrderSave.addEventListener('click', function() {
+				var errorMessage = '<?php echo esc_js( __( 'The new order could not be saved. Please try again.', 'fanfiction-manager' ) ); ?>';
+				var formData = new FormData();
+				formData.append('action', 'fanfic_chapters_reorder');
+				formData.append('story_id', '<?php echo absint( $story_id ); ?>');
+				formData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_reorder_chapters' ) ); ?>');
+				getMovableChapterRows().forEach(function(row) {
+					formData.append('chapter_order[]', row.getAttribute('data-chapter-id'));
+				});
+
+				chapterOrderSave.disabled = true;
+				fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
+					method: 'POST',
+					credentials: 'same-origin',
+					body: formData
+				})
+				.then(function(response) {
+					return response.json();
+				})
+				.then(function(data) {
+					if (data.success) {
+						// Reload because the links of the chapters have changed.
+						chapterOrderBar.hidden = true;
+						queueStoryFormMessage('success', data.data.message);
+						location.reload();
+						return;
+					}
+					chapterOrderSave.disabled = false;
+					appendStoryFormMessage('error', (data.data && data.data.message) || errorMessage, true);
+				})
+				.catch(function(error) {
+					chapterOrderSave.disabled = false;
+					appendStoryFormMessage('error', errorMessage, true);
+					console.error('Error:', error);
+				});
+			});
+		}
+
 		// Chapter hide buttons with AJAX
 		var chapterHideButtons = document.querySelectorAll('.fanfic-hide-chapter');
 			chapterHideButtons.forEach(function(button) {
@@ -2639,6 +2744,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 
 						setTimeout(function() {
 							rowElement.remove();
+							updateChapterMoveButtons();
 
 							var tableBody = document.querySelector('.fanfic-chapters-table tbody');
 							if (tableBody && tableBody.children.length === 0) {
