@@ -317,8 +317,7 @@ class Fanfic_Media_Cleanup {
 				INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
 				WHERE pm.meta_key = '_fanfic_featured_image'
 				AND pm.meta_value = %s
-				AND p.post_type = 'fanfiction_story'
-				AND p.post_author = %d
+				AND ( ( p.post_type = 'fanfiction_story' AND p.post_author = %d ) OR p.post_type = 'fanfiction_series' )
 				LIMIT 1",
 				$attachment_url,
 				$user_id

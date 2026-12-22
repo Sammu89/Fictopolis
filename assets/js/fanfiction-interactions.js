@@ -1008,18 +1008,18 @@
 			});
 
 			// "Follow Only" button
-			$modal.on('click', '.fanfic-follow-only-btn', function(e) {
+			$modal.on('click', '#fanfic-follow-only-btn', function(e) {
 				e.preventDefault();
 				self.closeFollowEmailModal('follow_only');
 			});
 
 			// "Follow & Subscribe" button
-			$modal.on('click', '.fanfic-follow-subscribe-btn', function(e) {
+			$modal.on('click', '#fanfic-follow-subscribe-btn', function(e) {
 				e.preventDefault();
-				const email = $modal.find('.fanfic-follow-email-input').val().trim();
+				const email = $modal.find('#fanfic-follow-email-input').val().trim();
 
 				if (!self.validateEmail(email)) {
-					self.showError($modal.find('.fanfic-modal-body'), __('Please enter a valid email address.', 'fanfiction-manager'));
+					self.showError($modal.find('.fanfic-modal-content'), __('Please enter a valid email address.', 'fanfiction-manager'));
 					return;
 				}
 
@@ -1058,10 +1058,14 @@
 			try {
 				savedEmail = window.localStorage.getItem('fanfic_user_email') || '';
 			} catch (err) {}
-			$modal.find('.fanfic-follow-email-input').val(savedEmail);
-			const description = this._pendingFollowData && this._pendingFollowData.followType === 'author'
-				? __('Get notified when this author publishes a new story or updates a chapter.', 'fanfiction-manager')
-				: __('Get notified when new chapters become visible for this story.', 'fanfiction-manager');
+			$modal.find('#fanfic-follow-email-input').val(savedEmail);
+			const followType = this._pendingFollowData ? this._pendingFollowData.followType : 'post';
+			let description = __('Get notified when new chapters become visible for this story.', 'fanfiction-manager');
+			if (followType === 'author') {
+				description = __('Get notified when this author publishes a new story or updates a chapter.', 'fanfiction-manager');
+			} else if (followType === 'series') {
+				description = __('Get notified when a story enters this series.', 'fanfiction-manager');
+			}
 			$modal.find('#fanfic-follow-email-modal-description').text(description);
 
 			// Show modal

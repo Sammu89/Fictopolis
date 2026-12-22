@@ -60,4 +60,27 @@ class Fanfic_Flash_Messages {
         
         return $messages;
     }
+
+    /**
+     * Print all messages and clear them from the session.
+     */
+    public static function render_messages() {
+        foreach ( self::get_messages() as $msg ) {
+            $type    = sanitize_key( $msg['type'] ?? 'info' );
+            $message = esc_html( $msg['message'] ?? '' );
+            if ( '' === $message ) {
+                continue;
+            }
+            $icon = ( 'success' === $type || 'info' === $type ) ? '&#10003;' : ( 'warning' === $type ? '&#9888;' : '&#10007;' );
+            $role = ( 'error' === $type ) ? 'alert' : 'status';
+            printf(
+                "<div class='fanfic-message fanfic-message-%1\$s' role='%2\$s'><span class='fanfic-message-icon' aria-hidden='true'>%3\$s</span><span class='fanfic-message-content'>%4\$s</span><button class='fanfic-message-close' aria-label='%5\$s'>&times;</button></div>",
+                esc_attr( $type ),
+                esc_attr( $role ),
+                $icon,
+                $message,
+                esc_attr__( 'Dismiss message', 'fanfiction-manager' )
+            );
+        }
+    }
 }

@@ -180,8 +180,8 @@ class Fanfic_Input_Validation {
 	public static function validate_subscription_type( $type ) {
 		$type = sanitize_text_field( $type );
 
-		if ( ! in_array( $type, array( 'story', 'author' ), true ) ) {
-			return new WP_Error( 'invalid_subscription_type', __( 'Invalid subscription type. Must be "story" or "author".', 'fanfiction-manager' ) );
+		if ( ! in_array( $type, array( 'story', 'author', 'series' ), true ) ) {
+			return new WP_Error( 'invalid_subscription_type', __( 'Invalid subscription type. Must be "story", "author" or "series".', 'fanfiction-manager' ) );
 		}
 
 		return $type;
@@ -236,8 +236,8 @@ class Fanfic_Input_Validation {
 	 * @since 1.0.0
 	 * @param string $token             Unsubscribe token to verify.
 	 * @param string $email             Email address.
-	 * @param int    $target_id         Target ID (story or author).
-	 * @param string $subscription_type Subscription type ('story' or 'author').
+	 * @param int    $target_id         Target ID (story, author or series).
+	 * @param string $subscription_type Subscription type ('story', 'author' or 'series').
 	 * @return true|WP_Error True on success, WP_Error on failure.
 	 */
 	public static function verify_unsubscribe_token( $token, $email, $target_id, $subscription_type ) {
@@ -254,7 +254,7 @@ class Fanfic_Input_Validation {
 		}
 
 		// Validate subscription type
-		if ( ! in_array( $subscription_type, array( 'story', 'author' ), true ) ) {
+		if ( ! in_array( $subscription_type, array( 'story', 'author', 'series' ), true ) ) {
 			return new WP_Error( 'invalid_subscription_type', __( 'Invalid subscription type.', 'fanfiction-manager' ) );
 		}
 

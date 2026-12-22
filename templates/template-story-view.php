@@ -32,6 +32,7 @@ function fanfic_get_default_story_view_template() {
 <div class="fanfic-story-single">
 	<header class="fanfic-story-header">
 		[fanfic-story-title with-badge]
+		[story-series]
 		<div class="fanfic-story-meta-details">
 			<div class="fanfic-story-meta-details-left">[story-genres-pills]</div>
 			<div class="fanfic-story-meta-details-right">[story-language] [story-translations]</div>

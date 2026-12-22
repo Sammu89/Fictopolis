@@ -95,7 +95,7 @@ abstract class Fanfic_Test_Case extends WP_UnitTestCase {
 	protected function run_notifications() {
 		global $wpdb;
 
-		$hooks = array( Fanfic_Notifications::ANNOUNCE_HOOK, 'fanfic_send_email_batch' );
+		$hooks = array( Fanfic_Notifications::ANNOUNCE_HOOK, Fanfic_Series::ANNOUNCE_HOOK, 'fanfic_send_email_batch' );
 		// A notice may schedule an email.
 		for ( $i = 0; $i < 3; $i++ ) {
 			foreach ( _get_cron_array() as $timestamp => $events ) {

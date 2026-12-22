@@ -226,6 +226,7 @@ class Fanfic_Core {
 
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-follows.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-coauthors.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-series.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-reading-progress.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-batch-loader.php';
 
@@ -410,6 +411,9 @@ class Fanfic_Core {
 
 		// Initialize co-author system
 		Fanfic_Coauthors::init();
+
+		// Initialize series system
+		Fanfic_Series::init();
 
 		// Initialize notifications system
 		Fanfic_Notifications::init();
@@ -2530,6 +2534,7 @@ class Fanfic_Core {
 			'template-story-form.php',
 			'template-edit-profile.php',
 			'template-chapter-form.php',
+			'template-series-form.php',
 		);
 
 		// Get the current template name being used by the plugin
@@ -3019,6 +3024,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-warnings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-languages.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-coauthors.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-series.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-translations.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-search-index.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-moderation-log.php';
@@ -3286,6 +3292,18 @@ class Fanfic_Core {
 			wp_delete_post( $chapter_id, true );
 		}
 
+		// Delete all series
+		$series = get_posts( array(
+			'post_type'      => 'fanfiction_series',
+			'posts_per_page' => -1,
+			'post_status'    => 'any',
+			'fields'         => 'ids',
+		) );
+
+		foreach ( $series as $series_id ) {
+			wp_delete_post( $series_id, true );
+		}
+
 		// Delete system pages
 		$page_ids = get_option( 'fanfic_system_page_ids', array() );
 		foreach ( $page_ids as $page_id ) {
@@ -3309,6 +3327,7 @@ class Fanfic_Core {
 			'story_search_index',
 			'story_filter_map',
 			'coauthors',
+			'series_stories',
 			'fandoms',
 			'story_fandoms',
 			'warnings',

@@ -14,3 +14,13 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 ## Notifications
 
 - [ ] Follow an author with a second account and publish a chapter. One notice appears and one email arrives.
+
+## Series
+
+- [ ] On a copy of the site, open any page after installing. Existing stories still open, and the settings show "Enable Series".
+- [ ] In the dashboard, create a series, add two stories and change their order. The series page shows them in the right order.
+- [ ] Open the second story. "Part 2 of the series" appears near the title, with a link to the previous story.
+- [ ] Invite a story by a second account. It enters the series only after that account accepts.
+- [ ] Follow the series with a third account, then add a story. One notice appears and one email arrives.
+- [ ] Follow the series without logging in, with an email address. The email arrives when a story enters.
+- [ ] Look at the series page and the edit page on a phone, with the theme of the site.

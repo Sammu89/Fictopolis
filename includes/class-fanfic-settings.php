@@ -175,6 +175,9 @@ class Fanfic_Settings {
 			'enable_comments'                => true,
 			'allow_anonymous_comments'       => true,
 			'enable_coauthors'               => false,
+			'enable_series'                  => true,
+			'max_series_per_author'          => 50,
+			'max_stories_per_series'         => 50,
 			'allow_anonymous_reports'        => false,
 			'enable_fandom_classification'   => false,
 			'enable_language_classification' => false,
@@ -276,6 +279,9 @@ class Fanfic_Settings {
 		$sanitized['enable_tags']      = isset( $settings['enable_tags'] ) && $settings['enable_tags'];
 		$sanitized['enable_comments']  = isset( $settings['enable_comments'] ) && $settings['enable_comments'];
 		$sanitized['enable_coauthors'] = isset( $settings['enable_coauthors'] ) && $settings['enable_coauthors'];
+		$sanitized['enable_series'] = isset( $settings['enable_series'] ) ? (bool) $settings['enable_series'] : true;
+		$sanitized['max_series_per_author'] = isset( $settings['max_series_per_author'] ) ? absint( $settings['max_series_per_author'] ) : 50;
+		$sanitized['max_stories_per_series'] = isset( $settings['max_stories_per_series'] ) ? absint( $settings['max_stories_per_series'] ) : 50;
 		$sanitized['enable_licence']   = isset( $settings['enable_licence'] ) && $settings['enable_licence'];
 		$story_age_confirmation_minimum = isset( $settings['story_age_confirmation_minimum'] ) ? absint( $settings['story_age_confirmation_minimum'] ) : 18;
 		$sanitized['story_age_confirmation_minimum'] = min( 18, max( 1, $story_age_confirmation_minimum ) );
@@ -1419,6 +1425,34 @@ class Fanfic_Settings {
 
 						<tr>
 							<th scope="row">
+								<label for="enable_series"><?php esc_html_e( 'Enable Series', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<label>
+									<input type="checkbox" id="enable_series" name="fanfic_settings[enable_series]" value="1" <?php checked( $settings['enable_series'] ?? true, true ); ?>>
+									<?php esc_html_e( 'Allow authors to put different stories in a reading order.', 'fanfiction-manager' ); ?>
+								</label>
+								<p class="description"><?php esc_html_e( 'When disabled, series are hidden but not deleted.', 'fanfiction-manager' ); ?></p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Series Limits', 'fanfiction-manager' ); ?></th>
+							<td>
+								<p>
+									<input type="number" id="max_series_per_author" name="fanfic_settings[max_series_per_author]" value="<?php echo esc_attr( $settings['max_series_per_author'] ?? 50 ); ?>" min="0" style="width: 80px;">
+									<label for="max_series_per_author"><?php esc_html_e( 'series per author', 'fanfiction-manager' ); ?></label>
+								</p>
+								<p>
+									<input type="number" id="max_stories_per_series" name="fanfic_settings[max_stories_per_series]" value="<?php echo esc_attr( $settings['max_stories_per_series'] ?? 50 ); ?>" min="0" style="width: 80px;">
+									<label for="max_stories_per_series"><?php esc_html_e( 'stories per series', 'fanfiction-manager' ); ?></label>
+								</p>
+								<p class="description"><?php esc_html_e( 'Use 0 for no limit.', 'fanfiction-manager' ); ?></p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
 								<label for="fanfic_enable_licence"><?php esc_html_e( 'Enable Licence', 'fanfiction-manager' ); ?></label>
 							</th>
 							<td>
@@ -2530,6 +2564,7 @@ class Fanfic_Settings {
 			'enable_report',
 			'allow_anonymous_reports',
 			'enable_coauthors',
+			'enable_series',
 			'enable_licence',
 			'enable_tags',
 		);
@@ -2549,6 +2584,8 @@ class Fanfic_Settings {
 			'image_upload_max_value',
 			'image_upload_max_unit',
 			'anonymous_votes_per_network',
+			'max_series_per_author',
+			'max_stories_per_series',
 		);
 
 		foreach ( $value_fields as $field ) {
@@ -3830,6 +3867,10 @@ class Fanfic_Settings {
 		self::log_delete_data_progress( 'deleting_stories_start' );
 		self::delete_posts_by_type( 'fanfiction_story' );
 		self::log_delete_data_progress( 'stories_deleted' );
+
+		self::log_delete_data_progress( 'deleting_series_start' );
+		self::delete_posts_by_type( 'fanfiction_series' );
+		self::log_delete_data_progress( 'series_deleted' );
 
 		// Delete system pages by their saved IDs.
 		self::log_delete_data_progress( 'deleting_system_pages' );

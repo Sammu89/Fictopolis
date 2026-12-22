@@ -747,6 +747,10 @@ class Fanfic_SEO {
             $post_types['fanfiction_chapter'] = get_post_type_object('fanfiction_chapter');
         }
 
+        if (!Fanfic_Series::is_enabled()) {
+            unset($post_types['fanfiction_series']);
+        }
+
         return $post_types;
     }
 
@@ -819,6 +823,12 @@ class Fanfic_SEO {
      * @return array Modified query arguments.
      */
     public static function sitemap_query_args($args, $post_type) {
+        // A series without visible stories has no public page
+        if ('fanfiction_series' === $post_type) {
+            $args['post__in'] = Fanfic_Series::get_public_series_ids() ?: array(0);
+            return $args;
+        }
+
         // Only process fanfiction post types
         if (!in_array($post_type, array('fanfiction_story', 'fanfiction_chapter'), true)) {
             return $args;

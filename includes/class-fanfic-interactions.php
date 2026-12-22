@@ -1294,7 +1294,7 @@ class Fanfic_Interactions {
 			if ( 'follow' === $type ) {
 				$post      = get_post( $chapter_id );
 				$post_type = $post ? $post->post_type : '';
-				if ( 'fanfiction_story' === $post_type ) {
+				if ( in_array( $post_type, array( 'fanfiction_story', 'fanfiction_series' ), true ) ) {
 					$key = self::build_local_key( $chapter_id, 0 );
 				} elseif ( 'fanfiction_chapter' === $post_type ) {
 					$parent_id = absint( $post->post_parent );

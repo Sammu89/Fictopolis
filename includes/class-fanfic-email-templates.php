@@ -55,6 +55,7 @@ class Fanfic_Email_Templates {
 					Fanfic_Notifications::TYPE_NEW_CHAPTER,
 					Fanfic_Notifications::TYPE_CHAPTER_UPDATE,
 					Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE,
+					Fanfic_Notifications::TYPE_SERIES_STORY,
 				)
 			)
 		);
@@ -151,6 +152,13 @@ class Fanfic_Email_Templates {
 					__( '{{author_name}} just published a new story:', 'fanfiction-manager' )
 				),
 			),
+			Fanfic_Notifications::TYPE_SERIES_STORY => array(
+				'subject' => __( 'New story in the series "{{series_title}}": {{story_title}}', 'fanfiction-manager' ),
+				'body'    => self::get_default_template_body(
+					__( 'New Story in a Series', 'fanfiction-manager' ),
+					__( 'The series {{series_title}} has a new story by {{author_name}}:', 'fanfiction-manager' )
+				),
+			),
 		);
 
 		return isset( $defaults[ $type ] ) ? $defaults[ $type ] : array( 'subject' => '', 'body' => '' );
@@ -178,6 +186,8 @@ class Fanfic_Email_Templates {
 			'chapter_title'  => '',
 			'chapter_url'    => '',
 			'story_status'   => '',
+			'series_title'   => '',
+			'series_url'     => '',
 			'comment_text'   => '',
 			'settings_url'   => fanfic_get_dashboard_url() . '#notification-settings',
 		);
@@ -242,6 +252,13 @@ class Fanfic_Email_Templates {
 			Fanfic_Notifications::TYPE_STORY_STATUS_CHANGE => array_merge(
 				$story,
 				array( 'story_status' => __( 'New story status', 'fanfiction-manager' ) )
+			),
+			Fanfic_Notifications::TYPE_SERIES_STORY        => array_merge(
+				$story,
+				array(
+					'series_title' => __( 'Series title', 'fanfiction-manager' ),
+					'series_url'   => __( 'Series URL', 'fanfiction-manager' ),
+				)
 			),
 		);
 

@@ -57,12 +57,18 @@
 - Scheduled deletion: Using WordPress's system for post soft delete.
 - No undo/rollback for bulk operations.
 
+## Series
+- Authors put different stories in a reading order, and can invite stories by other authors.
+- Readers follow a series and are notified when a story enters it.
+- Admins turn series on or off and set the limits in the settings.
+- Rules: see [series-and-collections.md](series-and-collections.md).
+
 ## Export/Import
 - CSV format for stories, chapters, taxonomies (idea for upgrade—see ideas-for-upgrade.md).
 
 ## Ideas for Upgrade
 - Authors invite co-authors to collaborate on stories.
-- Series and collections (planned): see [series-and-collections.md](series-and-collections.md).
+- Collections (planned): see [series-and-collections.md](series-and-collections.md).
 - Reading statistics (time spent reading, reading streaks).
 - Stories translatable (multiple language versions).
 - Mods issue warnings to authors before deletion (via email/private note?).

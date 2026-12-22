@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Fanfic_Email_Subscriptions
  *
- * Handles email subscription management for story and author updates.
+ * Handles email subscription management for story, author and series updates.
  * Supports both anonymous users (email-only) and logged-in users.
  *
  * @since 1.0.0
@@ -41,14 +41,14 @@ class Fanfic_Email_Subscriptions {
 	}
 
 	/**
-	 * Subscribe user to story or author
+	 * Subscribe user to story, author or series
 	 *
 	 * No email verification required — subscriptions are immediately active.
 	 *
 	 * @since 1.0.0
 	 * @param string $email             Email address.
 	 * @param int    $target_id         Story ID or Author ID.
-	 * @param string $subscription_type Subscription type: 'story' or 'author'.
+	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
 	 * @param string $source            Source of subscription: 'form', 'api', 'follow', etc.
 	 * @return array|WP_Error Result array on success, WP_Error on failure.
 	 */
@@ -133,7 +133,7 @@ class Fanfic_Email_Subscriptions {
 	 * @since 1.8.0
 	 * @param string $email    Email address.
 	 * @param int    $target_id Target ID.
-	 * @param string $subscription_type Subscription type: 'story' or 'author'.
+	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
 	 * @return array|WP_Error Result array on success, WP_Error on failure.
 	 */
 	public static function subscribe_from_follow( $email, $target_id, $subscription_type = 'story' ) {
@@ -191,7 +191,7 @@ class Fanfic_Email_Subscriptions {
 	 * @since 1.8.0
 	 * @param string $email    Email address.
 	 * @param int    $target_id Target ID.
-	 * @param string $subscription_type Subscription type: 'story' or 'author'.
+	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
 	 * @return bool True if a subscription was removed, false if none existed.
 	 */
 	public static function unsubscribe_on_unfollow( $email, $target_id, $subscription_type = 'story' ) {
@@ -201,7 +201,7 @@ class Fanfic_Email_Subscriptions {
 		$target_id         = absint( $target_id );
 		$subscription_type = sanitize_key( $subscription_type );
 
-		if ( ! is_email( $email ) || ! $target_id || ! in_array( $subscription_type, array( 'story', 'author' ), true ) ) {
+		if ( ! is_email( $email ) || ! $target_id || ! in_array( $subscription_type, array( 'story', 'author', 'series' ), true ) ) {
 			return false;
 		}
 
@@ -350,8 +350,8 @@ class Fanfic_Email_Subscriptions {
 	 * Get verified subscribers for a target
 	 *
 	 * @since 1.0.0
-	 * @param int    $target_id         Target ID (story or author).
-	 * @param string $subscription_type Subscription type: 'story' or 'author'.
+	 * @param int    $target_id         Target ID (story, author or series).
+	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
 	 * @return array Array of verified email addresses.
 	 */
 	public static function get_verified_subscribers( $target_id, $subscription_type = 'story' ) {
@@ -432,7 +432,7 @@ class Fanfic_Email_Subscriptions {
 
 			// Build a descriptive confirmation message.
 			$story_name = '';
-			if ( 'story' === $type ) {
+			if ( 'author' !== $type ) {
 				$story = get_post( $target_id );
 				if ( $story ) {
 					$story_name = $story->post_title;
@@ -441,7 +441,7 @@ class Fanfic_Email_Subscriptions {
 
 			if ( $story_name ) {
 				$message = sprintf(
-					/* translators: %s: story title */
+					/* translators: %s: story or series title */
 					__( 'You will no longer receive email updates for "%s".', 'fanfiction-manager' ),
 					$story_name
 				);

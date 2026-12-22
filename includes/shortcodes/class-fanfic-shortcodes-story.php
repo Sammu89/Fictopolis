@@ -52,6 +52,7 @@ class Fanfic_Shortcodes_Story {
 		add_shortcode( 'story-visible-tags', array( __CLASS__, 'story_visible_tags' ) );
 		add_shortcode( 'story-age-badge', array( __CLASS__, 'story_age_badge' ) );
 		add_shortcode( 'story-translations', array( __CLASS__, 'story_translations' ) );
+		add_shortcode( 'story-series', array( __CLASS__, 'story_series' ) );
 	}
 
 	/**
@@ -483,6 +484,46 @@ class Fanfic_Shortcodes_Story {
 		</div>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * Series of the story, with links to the previous and next story
+	 *
+	 * [story-series]
+	 *
+	 * @since 2.8.0
+	 * @return string Series HTML.
+	 */
+	public static function story_series() {
+		$story_id = Fanfic_Shortcodes::get_current_story_id();
+		if ( ! $story_id || ! Fanfic_Series::is_enabled() ) {
+			return '';
+		}
+
+		$output = '';
+		foreach ( Fanfic_Series::get_story_places( $story_id ) as $place ) {
+			$title   = get_the_title( $place['series_id'] );
+			$output .= '<nav class="fanfic-story-series" aria-label="' . esc_attr( wp_strip_all_tags( $title ) ) . '"><p>';
+			$output .= sprintf(
+				/* translators: 1: place of the story in the series, 2: link to the series */
+				esc_html__( 'Part %1$d of the series %2$s', 'fanfiction-manager' ),
+				$place['part'],
+				'<a href="' . esc_url( get_permalink( $place['series_id'] ) ) . '">' . esc_html( $title ) . '</a>'
+			);
+			$output .= '</p>';
+
+			if ( $place['previous'] ) {
+				/* translators: %s: story title */
+				$output .= '<a class="fanfic-story-series-previous" rel="prev" href="' . esc_url( get_permalink( $place['previous'] ) ) . '">' . esc_html( sprintf( __( 'Previous story: %s', 'fanfiction-manager' ), get_the_title( $place['previous'] ) ) ) . '</a>';
+			}
+			if ( $place['next'] ) {
+				/* translators: %s: story title */
+				$output .= '<a class="fanfic-story-series-next" rel="next" href="' . esc_url( get_permalink( $place['next'] ) ) . '">' . esc_html( sprintf( __( 'Next story: %s', 'fanfiction-manager' ), get_the_title( $place['next'] ) ) ) . '</a>';
+			}
+			$output .= '</nav>';
+		}
+
+		return $output;
 	}
 
 	/**

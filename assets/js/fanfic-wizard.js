@@ -120,6 +120,11 @@
 			var storyPathPreview = baseUrl + '<span class="fanfic-dynamic-slug">' + storyPath + '</span>/my-story-title/';
 			$('#story-path-preview-code').html(storyPathPreview);
 
+			// Update series preview
+			var seriesSlugInput = $('#fanfic_series_slug');
+			var seriesSlug = seriesSlugInput.length ? seriesSlugInput.val().trim() : '';
+			$('#series-preview-code').html(baseUrl + '<span class="fanfic-dynamic-slug">' + seriesSlug + '</span>/my-series-title/');
+
 			// Update chapter previews
 			var prologueSlugInput = $('#fanfic_prologue_slug');
 			var prologueSlug = prologueSlugInput.length ? prologueSlugInput.val().trim() : '';

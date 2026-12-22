@@ -912,6 +912,9 @@ class Fanfic_AJAX_Handlers {
 			if ( $post && 'fanfiction_chapter' === $post->post_type && $post->post_parent ) {
 				$story_id = absint( $post->post_parent );
 			}
+			if ( $post && Fanfic_Series::POST_TYPE === $post->post_type ) {
+				$email_type = 'series';
+			}
 			$target_id    = $story_id;
 			$follow_count = Fanfic_Follows::get_follow_count( $story_id );
 		} else {
@@ -1325,7 +1328,7 @@ class Fanfic_AJAX_Handlers {
 		$user_id       = get_current_user_id();
 
 		// Validate follow_type — must be 'story' or 'chapter'
-		$allowed_types = array( 'story', 'chapter' );
+		$allowed_types = array( 'story', 'chapter', 'series' );
 		if ( ! in_array( $follow_type, $allowed_types, true ) ) {
 			Fanfic_AJAX_Security::send_error_response(
 				'invalid_follow_type',
@@ -1360,6 +1363,8 @@ class Fanfic_AJAX_Handlers {
 		foreach ( $follows as $follow ) {
 			if ( 'chapter' === $follow_type ) {
 				$html_output .= Fanfic_Follows::render_chapter_follow_item( $follow );
+			} elseif ( 'series' === $follow_type ) {
+				$html_output .= Fanfic_Follows::render_series_follow_item( $follow );
 			} else {
 				$html_output .= Fanfic_Follows::render_story_follow_item( $follow );
 			}
@@ -1477,7 +1482,7 @@ class Fanfic_AJAX_Handlers {
 	 * AJAX: Clear all notifications except co-author invites
 	 *
 	 * Deletes all notifications for the current user, preserving
-	 * coauthor_invite notifications that require a response.
+	 * co-author and series invites that require a response.
 	 * Authenticated users only.
 	 *
 	 * @since 1.0.16
