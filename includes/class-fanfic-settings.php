@@ -2667,6 +2667,12 @@ class Fanfic_Settings {
 			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
+		// Handle the appearance: colour, background, font and corners
+		if ( isset( $_POST['fanfic_appearance'] ) && is_array( $_POST['fanfic_appearance'] ) ) {
+			$appearance = array_map( 'sanitize_text_field', wp_unslash( $_POST['fanfic_appearance'] ) );
+			update_option( Fanfic_Appearance::OPTION_NAME, Fanfic_Appearance::sanitize( $appearance ) );
+		}
+
 		// Handle Show Sidebar setting
 		if ( isset( $_POST['fanfic_show_sidebar'] ) && '1' === $_POST['fanfic_show_sidebar'] ) {
 			update_option( 'fanfic_show_sidebar', '1' );

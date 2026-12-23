@@ -23,6 +23,7 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 - `[story-word-count-estimate]` - Total word count across all chapters.
 - `[story-chapters]` - Count of published chapters (excluding prologue/epilogue).
 - `[story-views]` - Story view counter (sum of all chapters views on the story).
+- `[story-follow-count]` - Number of followers of the story.
 
 **Taxonomy Shortcodes** display categorization:
 - `[story-genres]` - Built-in genre taxonomy.

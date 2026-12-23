@@ -64,6 +64,15 @@ Configures core plugin behavior:
 - Define hour of wp_cron tasks (explain to user that sync tasks occur once per day, and user should choose an hour of least traffic not to overload the server).
 - A “Run Cron Now” button allows admins to manually trigger the daily WP-Cron tasks (e.g., author demotion, view count sync) if cron is disabled or delayed on the hosting environment. The button is in the Settings > General tab, protected by a nonce, and logs the manual run timestamp in wp_options (fanfic_last_cron_run).
 
+### Layout > General Tab
+Appearance of every plugin page, stored in the `fanfic_appearance` option (see `Fanfic_Appearance`):
+- Main colour: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
+- Background: white, light grey, paper, a light shade of the main colour, or the background of the theme.
+- Fonts: four pairs served from the plugin (no request to other sites), or the font of the theme.
+- Corners: straight, soft or round.
+
+The frontend CSS takes these choices from the `--fanfic-*` properties.
+
 ### Email Templates Tab
 Manages email template system:
 - Displays email templates as editable textareas for each notification type:

@@ -293,11 +293,10 @@ class Fanfic_Shortcodes_Stats {
 		$count = Fanfic_Follows::get_follow_count( $story_id );
 
 		return sprintf(
-			'<span class="fanfic-follow-count" data-story-id="%d" data-count="%d">%s %s</span>',
+			'<span class="fanfic-follow-count fanfic-story-metric-value" data-story-id="%d" data-count="%d">%s</span>',
 			$story_id,
 			$count,
-			esc_html( number_format_i18n( $count ) ),
-			esc_html( _n( 'follow', 'follows', $count, 'fanfiction-manager' ) )
+			esc_html( Fanfic_Shortcodes::format_engagement_number( $count ) )
 		);
 	}
 

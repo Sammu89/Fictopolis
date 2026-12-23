@@ -71,4 +71,27 @@ class UpgradeTest extends WP_UnitTestCase {
 		$this->assertSame( "{$wpdb->prefix}fanfic_collection_stories", $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}fanfic_collection_stories'" ) );
 		$this->assertSame( "<div>\n\t[fanfiction-action-buttons]\n\t[story-collections]\n\t<p>Mine</p>\n</div>", $updated );
 	}
+
+	public function test_action_buttons_move_under_the_title_of_an_existing_template() {
+		$template = get_option( 'fanfic_shortcode_story_view' );
+		update_option( 'fanfic_shortcode_story_view', "<div>\n\t<header>Mine</header>\n\n\t<p>Text</p>\n\n\t[fanfiction-action-buttons]\n</div>" );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.9.0' );
+
+		Fanfic_Database_Setup::init();
+		$updated = get_option( 'fanfic_shortcode_story_view' );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.9.0' );
+		Fanfic_Database_Setup::init();
+		$updated_twice = get_option( 'fanfic_shortcode_story_view' );
+		if ( false !== $template ) {
+			update_option( 'fanfic_shortcode_story_view', $template );
+		} else {
+			delete_option( 'fanfic_shortcode_story_view' );
+		}
+
+		$this->assertSame(
+			"<div>\n\t<header>Mine</header>\n\n\t<div class=\"fanfic-story-actions\">\n\t\t[first-chapter]\n\t\t[fanfiction-action-buttons]\n\t</div>\n\n\t<p>Text</p>\n\n</div>",
+			$updated
+		);
+		$this->assertSame( $updated, $updated_twice );
+	}
 }
