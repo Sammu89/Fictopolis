@@ -1767,7 +1767,7 @@ class Fanfic_Settings {
 					<?php
 					printf(
 						/* translators: %s: URL to Google reCAPTCHA admin page */
-						esc_html__( 'Configure Google reCAPTCHA v2 to protect forms from spam and abuse. Get your keys from %s', 'fanfiction-manager' ),
+						esc_html__( 'Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s', 'fanfiction-manager' ),
 						'<a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener noreferrer">https://www.google.com/recaptcha/admin</a>'
 					);
 					?>

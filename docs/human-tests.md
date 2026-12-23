@@ -2,6 +2,27 @@
 
 Tests to do by hand on a real site. **Pending: not done yet.** Do them before installing this version on a site that people use, and back up the database first.
 
+## Registration
+
+- [ ] In Settings, fill in the two Google reCAPTCHA keys. The box appears in the registration page and on the registration screen of WordPress.
+- [ ] Register without solving reCAPTCHA. A message asks for it and no account is created.
+- [ ] Register with a real address. The email arrives, not in the spam folder, and its link lets you choose a password.
+- [ ] Log in with that password on the login page of the site.
+
+## Look
+
+- [ ] Open the story list, a story, a chapter and the dashboard on a phone and on a computer, with the theme of the site. Nothing overlaps and the text is easy to read.
+- [ ] In the appearance settings, change the colours, the corners and the fonts. The pages change and stay readable.
+- [ ] Open "Details" on a story in the list. The rest of the information is there.
+- [ ] Repeat with a second theme.
+
+## Home page
+
+- [ ] In the settings, turn blocks on and off and change their order. The home page follows.
+- [ ] Mark stories as featured. The carousel moves with a finger, with the arrows and with the keyboard.
+- [ ] Read a chapter with an account and go back to the home page. "Continue reading" shows the next chapter.
+- [ ] In the URL settings, switch between the custom home page and the story archive. The home page changes.
+
 ## Login and email
 
 - [ ] Log in with a wrong password. An error message appears, not a blank page.

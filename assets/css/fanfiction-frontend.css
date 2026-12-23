@@ -2751,8 +2751,25 @@ input:disabled,
 .fanfic-field-description {
 	margin: 10px 0 0 0;
 	font-size: 13.5px;
-	color: var(--accent-color);
+	color: var(--color-text-muted);
 	line-height: 1.5;
+}
+
+.fanfic-form-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	margin-top: 16px;
+}
+
+.fanfic-form-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--touch-target-min);
+}
+
+:is(.fanfic-login-form-wrapper, .fanfic-register-form-wrapper, .fanfic-password-reset-form-wrapper) .fanfic-messages-container {
+	margin-bottom: 24px;
 }
 
 .fanfic-field-description .char-count {

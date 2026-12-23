@@ -2082,6 +2082,66 @@ function fanfic_get_page_url( $page_key, $args = array() ) {
 }
 
 /**
+ * Check whether both Google reCAPTCHA keys are set.
+ *
+ * @since 2.12.0
+ * @return bool
+ */
+function fanfic_has_recaptcha_keys() {
+	return '' !== (string) get_option( 'fanfic_recaptcha_site_key', '' ) && '' !== (string) get_option( 'fanfic_recaptcha_secret_key', '' );
+}
+
+/**
+ * Get the Google reCAPTCHA box, and load its script.
+ *
+ * @since 2.12.0
+ * @param string $size Size of the box: 'normal' or 'compact'.
+ * @return string
+ */
+function fanfic_get_recaptcha_field( $size = 'normal' ) {
+	// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google serves the current version.
+	wp_enqueue_script( 'google-recaptcha', 'https://www.google.com/recaptcha/api.js', array(), null, true );
+
+	return sprintf(
+		'<div class="g-recaptcha" data-sitekey="%1$s" data-size="%2$s"></div>',
+		esc_attr( get_option( 'fanfic_recaptcha_site_key', '' ) ),
+		esc_attr( $size )
+	);
+}
+
+/**
+ * Ask Google whether a reCAPTCHA answer is valid.
+ *
+ * @since 2.12.0
+ * @param string $token Answer sent by the browser.
+ * @return true|WP_Error
+ */
+function fanfic_verify_recaptcha( $token ) {
+	if ( '' === $token ) {
+		return new WP_Error( 'missing_recaptcha_token', __( 'Please complete the reCAPTCHA verification.', 'fanfiction-manager' ) );
+	}
+
+	$response = wp_remote_post(
+		'https://www.google.com/recaptcha/api/siteverify',
+		array(
+			'timeout' => 10,
+			'body'    => array(
+				'secret'   => get_option( 'fanfic_recaptcha_secret_key', '' ),
+				'response' => $token,
+				'remoteip' => Fanfic_Rate_Limit::get_ip_address(),
+			),
+		)
+	);
+
+	$body = is_wp_error( $response ) ? array() : json_decode( wp_remote_retrieve_body( $response ), true );
+	if ( empty( $body['success'] ) ) {
+		return new WP_Error( 'invalid_recaptcha', __( 'reCAPTCHA verification failed. Please try again.', 'fanfiction-manager' ) );
+	}
+
+	return true;
+}
+
+/**
  * Get current URL safely (works for virtual pages too)
  *
  * @return string Current URL.

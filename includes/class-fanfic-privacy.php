@@ -32,7 +32,6 @@ class Fanfic_Privacy {
 	const PERSONAL_META = array(
 		'_fanfic_avatar_url',
 		'fanfic_notification_settings',
-		'fanfic_reading_history',
 		'fanfic_frontend_preview_mode',
 		'fanfic_last_login',
 	);

@@ -47,7 +47,6 @@ Use this order when preparing the repository for browser or helper work:
 - `database/` - database-related files
 - `docs/` - feature and architecture docs
 - `Implementation/` - implementation notes and artifacts
-- `Bugs.txt` - known issues and workarounds
 
 ## Standards and Conventions
 - PHP uses singleton-style classes where appropriate: `private __construct()` plus `get_instance()`.

@@ -87,18 +87,6 @@ class Fanfic_Comments {
 	}
 
 	/**
-	 * Check whether reCAPTCHA keys are configured.
-	 *
-	 * @since 1.0.0
-	 * @return bool
-	 */
-	private static function has_recaptcha_keys() {
-		$site_key = get_option( 'fanfic_recaptcha_site_key', '' );
-		$secret_key = get_option( 'fanfic_recaptcha_secret_key', '' );
-		return ! empty( $site_key ) && ! empty( $secret_key );
-	}
-
-	/**
 	 * Check whether guest comments are enabled in plugin settings.
 	 *
 	 * @since 1.0.0
@@ -157,7 +145,7 @@ class Fanfic_Comments {
 			return 1;
 		}
 
-		return self::has_recaptcha_keys() ? 0 : 1;
+		return fanfic_has_recaptcha_keys() ? 0 : 1;
 	}
 
 	/**
@@ -472,17 +460,6 @@ class Fanfic_Comments {
 				'cancelLabel'   => __( 'Cancel', 'fanfiction-manager' ),
 			)
 		);
-
-		// Guest comments require reCAPTCHA on fanfiction posts.
-		if ( ! is_user_logged_in() && self::guest_comments_enabled() && self::has_recaptcha_keys() ) {
-			wp_enqueue_script(
-				'google-recaptcha',
-				'https://www.google.com/recaptcha/api.js',
-				array(),
-				null,
-				true
-			);
-		}
 	}
 
 	/**
@@ -515,8 +492,8 @@ class Fanfic_Comments {
 		$defaults['cancel_reply_link']    = __( 'Cancel Reply', 'fanfiction-manager' );
 		$defaults['label_submit']         = __( 'Post Comment', 'fanfiction-manager' );
 		$defaults['comment_field']        = '<p class="comment-form-comment"><label for="comment">' . __( 'Comment', 'fanfiction-manager' ) . ' <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true"></textarea></p>';
-		if ( ! is_user_logged_in() && self::guest_comments_enabled() && self::has_recaptcha_keys() ) {
-			$defaults['comment_field'] .= '<div class="fanfic-comment-recaptcha"><div class="g-recaptcha" data-sitekey="' . esc_attr( get_option( 'fanfic_recaptcha_site_key', '' ) ) . '"></div></div>';
+		if ( ! is_user_logged_in() && self::guest_comments_enabled() && fanfic_has_recaptcha_keys() ) {
+			$defaults['comment_field'] .= '<div class="fanfic-comment-recaptcha">' . fanfic_get_recaptcha_field() . '</div>';
 		}
 		$defaults['must_log_in']          = '<p class="must-log-in">' . sprintf(
 			/* translators: %s: Login URL */
@@ -669,9 +646,7 @@ class Fanfic_Comments {
 			);
 		}
 
-		$site_key = get_option( 'fanfic_recaptcha_site_key', '' );
-		$secret_key = get_option( 'fanfic_recaptcha_secret_key', '' );
-		if ( empty( $site_key ) || empty( $secret_key ) ) {
+		if ( ! fanfic_has_recaptcha_keys() ) {
 			wp_die(
 				esc_html__( 'Guest comments are unavailable because reCAPTCHA is not configured.', 'fanfiction-manager' ),
 				esc_html__( 'Commenting Disabled', 'fanfiction-manager' ),
@@ -679,39 +654,10 @@ class Fanfic_Comments {
 			);
 		}
 
-		$recaptcha_response = isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '';
-		if ( empty( $recaptcha_response ) ) {
+		$verified = fanfic_verify_recaptcha( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '' );
+		if ( is_wp_error( $verified ) ) {
 			wp_die(
-				esc_html__( 'Please complete the reCAPTCHA verification.', 'fanfiction-manager' ),
-				esc_html__( 'Verification Required', 'fanfiction-manager' ),
-				array( 'response' => 403 )
-			);
-		}
-
-		$verify_response = wp_remote_post(
-			'https://www.google.com/recaptcha/api/siteverify',
-			array(
-				'timeout' => 10,
-				'body'    => array(
-					'secret'   => $secret_key,
-					'response' => $recaptcha_response,
-					'remoteip' => Fanfic_Rate_Limit::get_ip_address(),
-				),
-			)
-		);
-
-		if ( is_wp_error( $verify_response ) ) {
-			wp_die(
-				esc_html__( 'reCAPTCHA verification failed. Please try again.', 'fanfiction-manager' ),
-				esc_html__( 'Verification Failed', 'fanfiction-manager' ),
-				array( 'response' => 403 )
-			);
-		}
-
-		$response_body = json_decode( wp_remote_retrieve_body( $verify_response ), true );
-		if ( empty( $response_body['success'] ) ) {
-			wp_die(
-				esc_html__( 'reCAPTCHA verification failed. Please try again.', 'fanfiction-manager' ),
+				esc_html( $verified->get_error_message() ),
 				esc_html__( 'Verification Failed', 'fanfiction-manager' ),
 				array( 'response' => 403 )
 			);

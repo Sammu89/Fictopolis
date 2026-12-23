@@ -1059,8 +1059,6 @@ foreach ( $definitions as $key => $def ) {
             wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ), esc_html__( 'Permission Denied', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
-        $use_base_slug = get_option( 'fanfic_use_base_slug', true );
-
         ?>
         <div class="wrap fanfic-url-config-wrap">
             <h1><?php echo esc_html__( 'URL Configuration', 'fanfiction-manager' ); ?></h1>
@@ -1075,8 +1073,7 @@ foreach ( $definitions as $key => $def ) {
                 <?php self::render_url_mode_selection( false ); ?>
             </form>
 
-            <!-- Homepage Settings (separate form, only shown when not using base slug) -->
-            <?php if ( ! $use_base_slug ) : ?>
+            <!-- Homepage Settings (separate form) -->
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fanfic-homepage-settings-form">
                 <?php wp_nonce_field( 'fanfic_save_homepage', 'fanfic_homepage_nonce' ); ?>
                 <input type="hidden" name="action" value="fanfic_save_homepage">
@@ -1085,7 +1082,6 @@ foreach ( $definitions as $key => $def ) {
                     <?php submit_button( __( 'Save Homepage Settings', 'fanfiction-manager' ), 'primary large', 'submit_homepage_settings' ); ?>
                 </div>
             </form>
-            <?php endif; ?>
 
             <!-- URL Slugs Configuration (separate form) -->
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fanfic-url-config-form">

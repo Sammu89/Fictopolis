@@ -1154,10 +1154,12 @@ function fanfic_get_story_card_html( $story_id ) {
 					<span class="fanfic-status status-<?php echo esc_attr( sanitize_title( $status ) ); ?>"><?php echo esc_html( $status ); ?></span>
 				<?php endif; ?>
 				<?php echo wp_kses_post( $age_badge ); ?>
-				<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
-					<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-					<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
-				</span>
+				<?php if ( $story_rating_avg > 0 ) : ?>
+					<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
+						<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+						<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
+					</span>
+				<?php endif; ?>
 			</div>
 
 			<details class="search-story-card-details">
