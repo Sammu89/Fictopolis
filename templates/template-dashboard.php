@@ -449,7 +449,7 @@ fanfic_render_page_header( 'dashboard' );
 						FROM {$wpdb->posts}
 						WHERE post_type = %s
 						AND post_parent IN ({$story_ids_str})
-						AND post_status IN ('publish', 'draft', 'pending')
+						AND post_status IN ('publish', 'draft', 'pending', 'future')
 						GROUP BY post_parent",
 						'fanfiction_chapter'
 					),

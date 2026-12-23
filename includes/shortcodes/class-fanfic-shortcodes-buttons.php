@@ -212,7 +212,7 @@ class Fanfic_Shortcodes_Buttons {
 
 		switch ( $context ) {
 			case 'story':
-				$actions = array( 'follow', 'share', 'report' );
+				$actions = array( 'follow', 'share', 'rss', 'report' );
 				break;
 
 			case 'chapter':
@@ -234,6 +234,9 @@ class Fanfic_Shortcodes_Buttons {
 		}
 
 		// Apply settings toggles.
+		if ( ! Fanfic_Feeds::is_enabled() ) {
+			$actions = array_diff( $actions, array( 'rss' ) );
+		}
 		if ( ! $enable_likes ) {
 			$actions = array_diff( $actions, array( 'like' ) );
 		}
@@ -334,6 +337,13 @@ class Fanfic_Shortcodes_Buttons {
 		// Handle Report button separately (opens modal/form)
 		if ( 'report' === $action ) {
 			return self::render_report_button( $context, $context_ids, $nonce );
+		}
+
+		// A link to the feed of the story
+		if ( 'rss' === $action ) {
+			return '<a href="' . esc_url( Fanfic_Feeds::get_url( $context_ids['story_id'] ) ) . '" class="fanfic-button fanfic-button-rss" type="application/rss+xml" aria-label="' . esc_attr__( 'RSS feed of new chapters', 'fanfiction-manager' ) . '">'
+				. fanfic_get_button_content_markup( 'RSS', 'dashicons-rss' )
+				. '</a>';
 		}
 
 		// Check if action requires login and user is not logged in

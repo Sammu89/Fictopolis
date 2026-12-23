@@ -297,7 +297,7 @@ class Fanfic_Search_Index {
 				'post_type'      => 'fanfiction_chapter',
 				'post_parent'    => $story_id,
 				'posts_per_page' => -1,
-				'post_status'    => 'any',
+				'post_status'    => 'publish',
 				'fields'         => 'ids',
 				'orderby'        => 'menu_order',
 				'order'          => 'ASC',
@@ -1655,7 +1655,7 @@ class Fanfic_Search_Index {
 		$limit = max( 1, absint( $limit ) );
 		$cache_key = '';
 		if ( class_exists( 'Fanfic_Cache' ) ) {
-			$cache_key = Fanfic_Cache::get_key( 'search', 'index_' . md5( $keyword . '|' . $limit ) );
+			$cache_key = Fanfic_Cache::get_key( 'search', 'index_' . md5( $keyword . '|' . $limit . '|' . (int) Fanfic_Chapter_Text_Index::is_enabled() ) );
 			$cached = Fanfic_Cache::get( $cache_key, null, Fanfic_Cache::SHORT );
 			if ( false !== $cached ) {
 				return array_map( 'intval', (array) $cached );
@@ -1677,6 +1677,12 @@ class Fanfic_Search_Index {
 		);
 
 		$results = is_array( $results ) ? array_map( 'intval', $results ) : array();
+
+		// Stories found only by the text of a chapter come after the others.
+		if ( Fanfic_Chapter_Text_Index::is_enabled() ) {
+			$results = array_merge( $results, Fanfic_Chapter_Text_Index::search( $keyword, $limit ) );
+			$results = array_slice( array_values( array_unique( $results ) ), 0, $limit );
+		}
 
 		if ( ! empty( $cache_key ) ) {
 			Fanfic_Cache::set( $cache_key, $results, Fanfic_Cache::SHORT );

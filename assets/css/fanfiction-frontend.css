@@ -972,6 +972,7 @@ a:focus {
 .fanfic-form-field input[type="number"],
 .fanfic-form-field input[type="url"],
 .fanfic-form-field input[type="date"],
+.fanfic-form-field input[type="datetime-local"],
 .fanfic-form-field input[type="file"],
 .fanfic-form-field select,
 .fanfic-form-field textarea {
@@ -986,7 +987,8 @@ a:focus {
 }
 
 
-.fanfic-form-field input[type="date"]
+.fanfic-form-field input[type="date"],
+.fanfic-form-field input[type="datetime-local"]
  {
 	width: auto;
 }
@@ -3422,11 +3424,44 @@ body.fanfiction-page .entry-content::after {
 	margin: 0;
 }
 
-/* Reading mode */
-.fanfic-reading-mode-actions {
+/* Text size and reading mode */
+.fanfic-reading-tools {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	justify-content: flex-end;
+	gap: 8px;
 	margin-bottom: 1.5rem;
+	font-size: 16px;
+}
+
+.fanfic-reading-steps {
+	display: inline-flex;
+}
+
+:is(#fanfic, html) .fanfic-reading-step {
+	min-width: var(--touch-target-min);
+	height: var(--touch-target-min);
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--fanfic-radius-button);
+	/* Themes style every button, often with very specific selectors. */
+	background: transparent !important;
+	color: var(--color-text) !important;
+	font: 600 17px/1 var(--fanfic-font-text);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+:is(#fanfic, html) .fanfic-reading-step:hover,
+:is(#fanfic, html) .fanfic-reading-step:focus-visible {
+	background: var(--base-lighter) !important;
+}
+
+:is(#fanfic, html) .fanfic-reading-step[aria-disabled="true"] {
+	background: transparent !important;
+	opacity: 0.35;
+	cursor: default;
 }
 
 html.fanfic-reading-mode-open,
@@ -3454,8 +3489,8 @@ html.fanfic-reading-mode-open body {
 
 .fanfic-reading-mode-page {
 	/* Pixels, because some themes change the size of the rem unit. */
-	font-size: 18px;
-	max-width: 65ch;
+	font-size: var(--fanfic-reading-size, 18px);
+	max-width: var(--fanfic-reading-width, 65ch);
 	margin: 0 auto;
 	padding: 16px 20px 64px;
 	outline: none;
@@ -3486,12 +3521,20 @@ html.fanfic-reading-mode-open body {
 	top: 0;
 	z-index: 1;
 	display: flex;
-	justify-content: flex-end;
+	align-items: center;
 	padding: 4px 8px;
 	background: white;
 }
 
+/* On a narrow screen the text already uses the whole width. */
+@media (max-width: 700px) {
+	.fanfic-reading-steps-width {
+		display: none;
+	}
+}
+
 :is(#fanfic, html) .fanfic-reading-mode-close {
+	margin-left: auto;
 	width: var(--touch-target-min);
 	height: var(--touch-target-min);
 	padding: 0;
@@ -4672,7 +4715,10 @@ html.fanfic-reading-mode-open body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     font-size: 14px;
     font-weight: 500;
-    white-space: nowrap;
+    white-space: normal;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 32px));
+    margin-left: var(--fanfic-balloon-shift, 0px);
     z-index: 10000;
     pointer-events: none;
     opacity: 0;
@@ -4684,7 +4730,7 @@ html.fanfic-reading-mode-open body {
     content: '';
     position: absolute;
     top: 100%;
-    left: 50%;
+    left: calc(50% - var(--fanfic-balloon-shift, 0px));
     transform: translateX(-50%);
     width: 0;
     height: 0;
@@ -4698,7 +4744,7 @@ html.fanfic-reading-mode-open body {
     content: '';
     position: absolute;
     top: 100%;
-    left: 50%;
+    left: calc(50% - var(--fanfic-balloon-shift, 0px));
     transform: translateX(-50%);
     width: 0;
     height: 0;
@@ -7533,14 +7579,14 @@ input:checked + .fanfic-slider:before {
 }
 
 :is(#fanfic, html) .fanfic-button.secondary,
-:is(#fanfic, html) .fanfic-button:is(.fanfic-button-follow, .fanfic-button-share, .fanfic-button-mark-read, .fanfic-button-read-list, .fanfic-button-like, .fanfic-button-dislike, .fanfic-report-button) {
+:is(#fanfic, html) .fanfic-button:is(.fanfic-button-follow, .fanfic-button-share, .fanfic-button-rss, .fanfic-button-mark-read, .fanfic-button-read-list, .fanfic-button-like, .fanfic-button-dislike, .fanfic-report-button) {
 	border-color: var(--fanfic-line-strong);
 	background: transparent;
 	color: var(--color-text);
 }
 
 :is(#fanfic, html) .fanfic-button.secondary:hover,
-:is(#fanfic, html) .fanfic-button:is(.fanfic-button-follow, .fanfic-button-share, .fanfic-button-mark-read, .fanfic-button-read-list, .fanfic-button-like, .fanfic-button-dislike, .fanfic-report-button):hover {
+:is(#fanfic, html) .fanfic-button:is(.fanfic-button-follow, .fanfic-button-share, .fanfic-button-rss, .fanfic-button-mark-read, .fanfic-button-read-list, .fanfic-button-like, .fanfic-button-dislike, .fanfic-report-button):hover {
 	border-color: var(--accent-dark);
 	background: var(--background);
 	color: var(--color-text);
@@ -7591,7 +7637,7 @@ input:checked + .fanfic-slider:before {
 	margin: 0;
 }
 
-:is(#fanfic, html) .fanfic-page-dynamic-actions .fanfic-buttons .fanfic-button:is(.fanfic-button-share, .fanfic-report-button) {
+:is(#fanfic, html) .fanfic-page-dynamic-actions .fanfic-buttons .fanfic-button:is(.fanfic-button-share, .fanfic-button-rss, .fanfic-report-button) {
 	min-width: 0;
 	padding-inline: var(--space-3);
 	border-color: transparent;
@@ -7599,7 +7645,7 @@ input:checked + .fanfic-slider:before {
 	font-weight: 600;
 }
 
-:is(#fanfic, html) .fanfic-page-dynamic-actions .fanfic-button:is(.fanfic-button-share, .fanfic-report-button) .fanfic-button-text {
+:is(#fanfic, html) .fanfic-page-dynamic-actions .fanfic-button:is(.fanfic-button-share, .fanfic-button-rss, .fanfic-report-button) .fanfic-button-text {
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
@@ -8458,7 +8504,7 @@ ol.fanfic-list-stories {
 	margin-bottom: 40px;
 	color: var(--color-text);
 	font-family: var(--fanfic-font-reading);
-	font-size: 18px;
+	font-size: var(--fanfic-reading-size, 18px);
 	line-height: 1.75;
 	overflow-wrap: break-word;
 }
@@ -8467,7 +8513,7 @@ ol.fanfic-list-stories {
 	margin: 0 0 1.1em;
 }
 
-.fanfic-chapter-content .fanfic-reading-mode-actions {
+.fanfic-chapter-content .fanfic-reading-tools {
 	font-family: var(--fanfic-font-text);
 }
 

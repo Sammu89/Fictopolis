@@ -146,6 +146,8 @@ class SeriesTest extends Fanfic_Test_Case {
 	public function test_followers_hear_once_about_a_visible_story() {
 		Fanfic_Follows::toggle_follow( $this->reader_id, $this->series_id );
 		Fanfic_Email_Subscriptions::subscribe_from_follow( 'guest@example.org', $this->series_id, 'series' );
+		$this->confirm_subscription( 'guest@example.org' );
+		$this->mails = array();
 
 		$story_id = $this->add_story( 'Hidden', 'draft' );
 		$this->assertSame( array( 'mails' => array(), 'notices' => array() ), $this->run_notifications() );

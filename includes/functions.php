@@ -4827,7 +4827,7 @@ function fanfic_get_badge_tone_for_status( $status ) {
 	$success = array( 'publish', 'published', 'visible', 'active', 'enabled', 'resolved', 'success' );
 	$warning = array( 'draft', 'hidden', 'pending', 'warning', 'unread' );
 	$danger  = array( 'blocked', 'suspended', 'deleted', 'danger', 'error' );
-	$info    = array( 'info', 'dismissed' );
+	$info    = array( 'info', 'dismissed', 'future' );
 	$muted   = array( 'inactive', 'disabled', 'private', 'ignored', 'muted' );
 
 	if ( in_array( $status, $success, true ) ) {

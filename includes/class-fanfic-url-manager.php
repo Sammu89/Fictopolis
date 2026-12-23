@@ -207,6 +207,13 @@ class Fanfic_URL_Manager {
 			'top'
 		);
 
+		// New chapters of a story: /[base/]stories/{story-slug}/feed/fanfic/
+		add_rewrite_rule(
+			'^' . $prefix . $story_path . '/([^/]+)/feed/' . Fanfic_Feeds::FEED . '/?$',
+			'index.php?fanfiction_story=$matches[1]&post_type=fanfiction_story&feed=' . Fanfic_Feeds::FEED,
+			'top'
+		);
+
 		// Series: /[base/]series/{series-slug}/
 		add_rewrite_rule(
 			'^' . $prefix . $this->slugs['series'] . '/([^/]+)/?$',

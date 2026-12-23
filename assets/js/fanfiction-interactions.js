@@ -673,7 +673,7 @@
 			const success = ['publish', 'published', 'visible', 'active', 'enabled', 'resolved', 'success'];
 			const warning = ['draft', 'hidden', 'pending', 'warning', 'unread'];
 			const danger = ['blocked', 'suspended', 'deleted', 'danger', 'error'];
-			const info = ['info', 'dismissed'];
+			const info = ['info', 'dismissed', 'future'];
 			const muted = ['inactive', 'disabled', 'private', 'ignored', 'muted'];
 
 			if (success.indexOf(normalized) !== -1) {
@@ -728,7 +728,7 @@
 
 			$('.fanfic-chapter-row[data-chapter-id="' + chapterId + '"]').each(function() {
 				const $row = $(this);
-				const badgeText = isBlocked ? blockedLabel : (postStatus === 'publish' ? visibleLabel : hiddenLabel);
+				const badgeText = isBlocked ? blockedLabel : (payload.status_label || (postStatus === 'publish' ? visibleLabel : hiddenLabel));
 				const badgeClass = isBlocked ? 'blocked' : postStatus;
 				$row.attr('data-post-status', postStatus);
 				$row.find('[data-badge-type="status"][data-badge-scope="chapter-row-status"]')
@@ -755,7 +755,7 @@
 				}
 
 				$actions.find('#hide-chapter-button').prop('hidden', isBlocked || !isPublished);
-				$actions.find('#make-chapter-visible-button').prop('hidden', isBlocked || isPublished);
+				$actions.find('#make-chapter-visible-button, #cancel-chapter-schedule-button').prop('hidden', isBlocked || isPublished);
 				$actions.find('a[data-fanfic-chapter-view="1"]').prop('hidden', isBlocked || !isPublished);
 
 				if (!$statusBadge.length) {
@@ -773,6 +773,10 @@
 					$statusBadge.attr('class', self.getChapterFormStatusBadgeClass('published'));
 					$statusBadge.attr('data-status', 'published');
 					$statusBadge.text(visibleLabel);
+				} else if (postStatus === 'future') {
+					$statusBadge.attr('class', self.getChapterFormStatusBadgeClass('future'));
+					$statusBadge.attr('data-status', 'future');
+					$statusBadge.html('<span class="dashicons dashicons-clock"></span>' + (payload.status_label || ''));
 				} else {
 					$statusBadge.attr('class', self.getChapterFormStatusBadgeClass('draft'));
 					$statusBadge.attr('data-status', 'draft');
@@ -2380,7 +2384,7 @@
 		// Use BalloonNotification if available (from fanfiction-frontend.js)
 		if (typeof window.BalloonNotification !== 'undefined') {
 			this.log('Using BalloonNotification for:', message);
-			window.BalloonNotification.show($element, message, type, 3000);
+			window.BalloonNotification.show($element, message, type, Math.max(3000, message.length * 60));
 		} else {
 			this.log('BalloonNotification not available, using fallback for:', message);
 			// Fallback: Create inline notification (old behavior)

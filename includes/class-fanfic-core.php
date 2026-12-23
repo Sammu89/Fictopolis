@@ -257,6 +257,8 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-custom-taxonomies.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-licence.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-search-index.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-chapter-text-index.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-feeds.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-moderation-log.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-moderation-messages.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-blacklist.php';
@@ -466,6 +468,8 @@ class Fanfic_Core {
 		Fanfic_Translations::init();
 		Fanfic_Custom_Taxonomies::init();
 		Fanfic_Search_Index::init();
+		Fanfic_Chapter_Text_Index::init();
+		Fanfic_Feeds::init();
 		Fanfic_Moderation_Log::init();
 
 		// Register widgets
@@ -938,7 +942,7 @@ class Fanfic_Core {
 		if ( $can_view_drafts ) {
 			// Include draft and publish statuses in the query
 			// WordPress will still check read_post capability before displaying
-			$query->set( 'post_status', array( 'publish', 'draft', 'private' ) );
+			$query->set( 'post_status', array( 'publish', 'draft', 'private', 'future' ) );
 		}
 	}
 
@@ -974,7 +978,7 @@ class Fanfic_Core {
 
 			if ( $can_view_drafts ) {
 				// Set query to look for both published and draft posts
-				$query->set( 'post_status', array( 'publish', 'draft', 'private' ) );
+				$query->set( 'post_status', array( 'publish', 'draft', 'private', 'future' ) );
 			}
 		}
 	}
@@ -1024,7 +1028,7 @@ class Fanfic_Core {
 		// Replace the post_status restriction to include draft, private, and publish
 		$where = str_replace(
 			"{$wpdb->posts}.post_status = 'publish'",
-			"({$wpdb->posts}.post_status = 'publish' OR {$wpdb->posts}.post_status = 'draft' OR {$wpdb->posts}.post_status = 'private')",
+			"({$wpdb->posts}.post_status = 'publish' OR {$wpdb->posts}.post_status = 'draft' OR {$wpdb->posts}.post_status = 'private' OR {$wpdb->posts}.post_status = 'future')",
 			$where
 		);
 
@@ -3038,6 +3042,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-series.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-collections.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-translations.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-feeds.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-search-index.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-moderation-log.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-status-automation.php';
@@ -3121,6 +3126,7 @@ class Fanfic_Core {
 		Fanfic_Story_Status_Automation::unschedule_cron();
 		// Unschedule old cron jobs from previous versions (pre-v2.0)
 		wp_clear_scheduled_hook( 'fanfic_daily_sync_anonymous_likes' );
+		wp_unschedule_hook( 'fanfic_build_chapter_text_index' );
 		wp_clear_scheduled_hook( 'fanfic_daily_user_role_check' );
 		wp_clear_scheduled_hook( 'fanfic_daily_author_demotion' );
 		wp_clear_scheduled_hook( 'fanfic_daily_author_demotion_continue' );
@@ -3336,6 +3342,7 @@ class Fanfic_Core {
 			'daily_views',
 			'interactions',
 			'chapter_search_index',
+			'chapter_text',
 			'story_search_index',
 			'story_filter_map',
 			'coauthors',

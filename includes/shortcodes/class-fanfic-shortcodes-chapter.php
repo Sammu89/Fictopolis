@@ -388,13 +388,16 @@ class Fanfic_Shortcodes_Chapter {
 			$content = ( 'above' === $notes_position ) ? $notes_html . $content : $content . $notes_html;
 		}
 
-		return self::add_reading_mode( $content );
+		return self::add_reading_tools( $content );
 	}
 
 	/**
-	 * Add the reading mode button and window to the chapter content.
+	 * Add the text size buttons and the reading mode to the chapter content.
 	 *
-	 * The window is a native dialog, which the browser draws above the whole
+	 * The small script applies the saved size before the browser draws the text,
+	 * so the text does not jump.
+	 *
+	 * The reading mode window is a native dialog, which the browser draws above the whole
 	 * page, so it hides everything else in any theme. While it is open, the
 	 * script moves the chapter content into it.
 	 *
@@ -402,24 +405,31 @@ class Fanfic_Shortcodes_Chapter {
 	 * @param string $content Chapter content.
 	 * @return string
 	 */
-	private static function add_reading_mode( $content ) {
-		if ( ! Fanfic_Settings::get_setting( 'enable_reading_mode', true ) ) {
-			return $content;
-		}
-
-		$title = self::chapter_title( array() );
+	private static function add_reading_tools( $content ) {
+		$has_reading_mode = Fanfic_Settings::get_setting( 'enable_reading_mode', true );
+		$title            = self::chapter_title( array() );
 
 		ob_start();
 		?>
-		<div class="fanfic-reading-mode-actions">
+		<script>(function(style){try{[['size','px'],['width','ch']].forEach(function(item){var value=parseInt(localStorage.getItem('fanfic_reading_'+item[0]),10);if(value){style.setProperty('--fanfic-reading-'+item[0],value+item[1]);}});}catch(error){}})(document.documentElement.style);</script>
+		<div class="fanfic-reading-tools">
+			<?php self::render_reading_steps( 'size' ); ?>
+			<?php if ( $has_reading_mode ) : ?>
 			<button type="button" class="fanfic-button secondary" data-fanfic-reading-mode-open>
 				<span class="dashicons dashicons-book-alt" aria-hidden="true"></span>
 				<?php esc_html_e( 'Reading mode', 'fanfiction-manager' ); ?>
 			</button>
+			<?php endif; ?>
 		</div>
+		<?php if ( ! $has_reading_mode ) : ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php return ob_get_clean(); ?>
+		<?php endif; ?>
 		<div class="fanfic-reading-mode-text"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		<dialog class="fanfic-reading-mode" data-story-id="<?php echo esc_attr( Fanfic_Shortcodes::get_current_story_id() ); ?>" aria-label="<?php echo esc_attr( wp_strip_all_tags( $title ) ); ?>">
 			<div class="fanfic-reading-mode-bar">
+				<?php self::render_reading_steps( 'size' ); ?>
+				<?php self::render_reading_steps( 'width' ); ?>
 				<button type="button" class="fanfic-reading-mode-close" data-fanfic-reading-mode-close aria-label="<?php esc_attr_e( 'Exit reading mode', 'fanfiction-manager' ); ?>" title="<?php esc_attr_e( 'Exit reading mode', 'fanfiction-manager' ); ?>">&times;</button>
 			</div>
 			<div class="fanfic-reading-mode-page" tabindex="-1" autofocus>
@@ -429,6 +439,38 @@ class Fanfic_Shortcodes_Chapter {
 		</dialog>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * Print the two buttons that change the size or the width of the text.
+	 *
+	 * @since 1.0.32
+	 * @param string $property size or width.
+	 * @return void
+	 */
+	private static function render_reading_steps( $property ) {
+		$steps = array(
+			'size'  => array(
+				-1 => array( __( 'Smaller text', 'fanfiction-manager' ), 'A&minus;' ),
+				1  => array( __( 'Larger text', 'fanfiction-manager' ), 'A+' ),
+			),
+			'width' => array(
+				-1 => array( __( 'Narrower text', 'fanfiction-manager' ), '&rarr;&#8239;&larr;' ),
+				1  => array( __( 'Wider text', 'fanfiction-manager' ), '&larr;&#8239;&rarr;' ),
+			),
+		);
+
+		echo '<span class="fanfic-reading-steps fanfic-reading-steps-' . esc_attr( $property ) . '">';
+		foreach ( $steps[ $property ] as $step => list( $label, $sign ) ) {
+			printf(
+				'<button type="button" class="fanfic-reading-step" data-fanfic-reading-%1$s="%2$d" aria-label="%3$s" title="%3$s">%4$s</button>',
+				esc_attr( $property ),
+				(int) $step,
+				esc_attr( $label ),
+				$sign // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed text above.
+			);
+		}
+		echo '</span>';
 	}
 
 	/**

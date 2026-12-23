@@ -1412,7 +1412,7 @@ if ( $is_edit_mode ) {
 			'posts_per_page' => -1,
 			'orderby'        => 'date',
 			'order'          => 'ASC',
-			'post_status'    => array( 'publish', 'draft', 'pending' ),
+			'post_status'    => array( 'publish', 'draft', 'pending', 'future' ),
 		);
 
 		$chapters_query = new WP_Query( $chapters_args );
@@ -1480,6 +1480,7 @@ if ( $is_edit_mode ) {
 							'publish' => __( 'Visible', 'fanfiction-manager' ),
 							'draft'   => __( 'Hidden', 'fanfiction-manager' ),
 							'pending' => __( 'Pending', 'fanfiction-manager' ),
+							'future'  => __( 'Scheduled', 'fanfiction-manager' ),
 						);
 						$status_label = $is_chapter_blocked ? __( 'Blocked', 'fanfiction-manager' ) : ( isset( $status_labels[ $status ] ) ? $status_labels[ $status ] : $status );
 						$status_class = $is_chapter_blocked ? 'blocked' : $status;
@@ -1503,6 +1504,9 @@ if ( $is_edit_mode ) {
 								<span class="fanfic-badge fanfic-badge--status <?php echo esc_attr( $status_tone_class ); ?> fanfic-status-<?php echo esc_attr( $status_class ); ?>" data-badge-type="status" data-badge-scope="chapter-row-status" data-status="<?php echo esc_attr( $status_class ); ?>">
 									<?php echo esc_html( $status_label ); ?>
 								</span>
+								<?php if ( 'future' === $status && ! $is_chapter_blocked ) : ?>
+									<small class="fanfic-chapter-schedule"><?php echo esc_html( get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $chapter ) ); ?></small>
+								<?php endif; ?>
 							</td>
 							<td data-label="<?php esc_attr_e( 'Word Count', 'fanfiction-manager' ); ?>">
 								<?php echo esc_html( number_format_i18n( $word_count ) ); ?>

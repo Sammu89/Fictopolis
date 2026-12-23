@@ -507,7 +507,7 @@ class Fanfic_Author_Dashboard {
 			array(
 				'post_type'      => 'fanfiction_chapter',
 				'post_parent'    => $story_id,
-				'post_status'    => array( 'publish', 'draft', 'pending' ),
+				'post_status'    => array( 'publish', 'draft', 'pending', 'future' ),
 				'posts_per_page' => -1,
 				'fields'         => 'ids',
 			)

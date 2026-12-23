@@ -46,7 +46,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Open the second story. "Part 2 of the series" appears near the title, with a link to the previous story.
 - [ ] Invite a story by a second account. It enters the series only after that account accepts.
 - [ ] Follow the series with a third account, then add a story. One notice appears and one email arrives.
-- [ ] Follow the series without logging in, with an email address. The email arrives when a story enters.
+- [ ] Follow the series without logging in, with an email address, and open the link in the email. The notice arrives when a story enters.
 - [ ] Look at the series page and the edit page on a phone, with the theme of the site.
 
 ## Collections
@@ -69,3 +69,26 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Go to the next chapter. The mode stays on. Exit with the × button. The page returns to the same place in the text.
 - [ ] Repeat on a phone, with the theme of the site.
 - [ ] Turn off "Enable Reading Mode" in the settings. The button disappears.
+
+## Text size
+
+- [ ] Open a chapter on a phone and make the text larger. Open the next chapter. The size stays.
+- [ ] On a computer, open reading mode and change the width of the text.
+
+## Follow by email
+
+- [ ] Follow a story without logging in, with an email address. An email with a link arrives. Open it, publish a chapter, and the notice arrives.
+
+## Scheduled chapters
+
+- [ ] Write a chapter with a date a few minutes ahead. The story shows it as "Scheduled", and visitors cannot see it.
+- [ ] After that time, open any page of the site. The chapter is visible and followers receive the notice.
+
+## RSS
+
+- [ ] Open a story, choose "RSS" and add the address to a feed reader. The chapters appear.
+
+## Search in chapter text
+
+- [ ] Turn on "Search in Chapter Text" in the settings. After some minutes, "Chapters ready to search" shows all the chapters.
+- [ ] Search for a rare word from the middle of a chapter. The story appears.
