@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Your Name
+# Copyright (C) 2026 Samuel Leça
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T00:23:06+00:00\n"
-"Project-Id-Version: Fanfiction Manager 1.0.25\n"
+"POT-Creation-Date: 2026-12-23T00:30:25+00:00\n"
+"Project-Id-Version: Fanfiction Manager 1.0.26\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/fanfiction/issues\n"
 "X-Domain: fanfiction-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -24,7 +24,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: fanfiction-manager.php:4
-msgid "https://example.com/fanfiction-manager"
+msgid "https://github.com/Sammu89/fanfiction"
 msgstr ""
 
 #. Description of the plugin
@@ -34,12 +34,12 @@ msgstr ""
 
 #. Author of the plugin
 #: fanfiction-manager.php:7
-msgid "Your Name"
+msgid "Samuel Leça"
 msgstr ""
 
 #. Author URI of the plugin
 #: fanfiction-manager.php:8
-msgid "https://example.com"
+msgid "https://github.com/Sammu89"
 msgstr ""
 
 #: includes/admin/class-fanfic-cache-admin.php:142
