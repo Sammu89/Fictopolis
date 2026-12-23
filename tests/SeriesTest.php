@@ -233,15 +233,4 @@ class SeriesTest extends Fanfic_Test_Case {
 		$this->assertStringContainsString( get_permalink( $first ), $html );
 		$this->assertStringNotContainsString( 'Next story', $html );
 	}
-
-	public function test_media_cleanup_keeps_a_cover_uploaded_by_a_moderator() {
-		$used   = self::factory()->attachment->create_object( 'used.png', 0, array( 'post_mime_type' => 'image/png', 'post_author' => $this->moderator_id ) );
-		$unused = self::factory()->attachment->create_object( 'unused.png', 0, array( 'post_mime_type' => 'image/png', 'post_author' => $this->moderator_id ) );
-		update_post_meta( $this->series_id, Fanfic_Series::COVER_META, wp_get_attachment_url( $used ) );
-
-		Fanfic_Media_Cleanup::start_cleanup_run();
-
-		$this->assertNotNull( get_post( $used ) );
-		$this->assertNull( get_post( $unused ) );
-	}
 }

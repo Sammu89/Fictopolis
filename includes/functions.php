@@ -2336,6 +2336,8 @@ function fanfic_create_image_attachment( $upload, $name, $optimize = true, $auth
 		);
 
 		if ( $attachment_id ) {
+			// Only images with this mark are deleted when nothing uses them.
+			add_post_meta( $attachment_id, Fanfic_Media_Cleanup::UPLOAD_META, 1, true );
 			$attachment_data = wp_generate_attachment_metadata( $attachment_id, $upload['file'] );
 			wp_update_attachment_metadata( $attachment_id, $attachment_data );
 		}

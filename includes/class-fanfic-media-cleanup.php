@@ -2,8 +2,8 @@
 /**
  * Media Cleanup Class
  *
- * Deletes image attachments that are not referenced by the uploader's
- * fanfiction stories, chapters, or avatar.
+ * Deletes images that people uploaded in the forms of this plugin and that
+ * nothing uses any more. It never touches other images of the site.
  *
  * @package FanfictionManager
  * @since 2.0.0
@@ -43,6 +43,18 @@ class Fanfic_Media_Cleanup {
 	 * @var int
 	 */
 	const CRON_OFFSET_MINUTES = 20;
+
+	/**
+	 * Post meta of the images uploaded in the forms of this plugin.
+	 *
+	 * Images without it, such as logos and images of blog posts, are never deleted.
+	 */
+	const UPLOAD_META = '_fanfic_upload';
+
+	/**
+	 * Seconds before an unused image is deleted, because its form may not be saved yet.
+	 */
+	const MIN_AGE = DAY_IN_SECONDS;
 
 	/**
 	 * Batch size per query.
@@ -155,7 +167,7 @@ class Fanfic_Media_Cleanup {
 	}
 
 	/**
-	 * Cleanup orphaned image attachments for each user.
+	 * Delete the uploaded images that nothing uses.
 	 *
 	 * @since 2.0.0
 	 * @return void
@@ -222,8 +234,7 @@ class Fanfic_Media_Cleanup {
 				$last_attachment_id = max( $last_attachment_id, $attachment_id );
 				$result['processed']++;
 
-				$author_id = (int) get_post_field( 'post_author', $attachment_id );
-				if ( $author_id > 0 && ! self::is_attachment_referenced_by_user( $attachment_id, $author_id ) ) {
+				if ( ! self::is_attachment_used( $attachment_id ) ) {
 					if ( wp_delete_attachment( $attachment_id, true ) ) {
 						$result['deleted']++;
 					}
@@ -275,18 +286,19 @@ class Fanfic_Media_Cleanup {
 		$limit = max( 1, absint( $limit ) );
 
 		$sql = $wpdb->prepare(
-			"SELECT ID
-			FROM {$wpdb->posts}
-			WHERE ID > %d
-				AND post_type = %s
-				AND post_status = %s
-				AND post_mime_type LIKE %s
-			ORDER BY ID ASC
+			"SELECT DISTINCT p.ID
+			FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = %s
+			WHERE p.ID > %d
+				AND p.post_type = 'attachment'
+				AND p.post_mime_type LIKE %s
+				AND p.post_date_gmt < %s
+			ORDER BY p.ID ASC
 			LIMIT %d",
+			self::UPLOAD_META,
 			$after_id,
-			'attachment',
-			'inherit',
 			'image/%',
+			gmdate( 'Y-m-d H:i:s', time() - self::MIN_AGE ),
 			$limit
 		);
 
@@ -295,88 +307,52 @@ class Fanfic_Media_Cleanup {
 	}
 
 	/**
-	 * Check if an attachment is referenced by the uploader's fanfic data.
+	 * Check whether anything on the site uses an image.
 	 *
-	 * @since 2.0.0
+	 * @since 2.15.0
 	 * @param int $attachment_id Attachment ID.
-	 * @param int $user_id User ID.
-	 * @return bool True if referenced.
+	 * @return bool
 	 */
-	private static function is_attachment_referenced_by_user( $attachment_id, $user_id ) {
+	private static function is_attachment_used( $attachment_id ) {
 		global $wpdb;
 
-		$attachment_url = wp_get_attachment_url( $attachment_id );
-		if ( empty( $attachment_url ) ) {
-			return false;
-		}
-
-		$story_url_match = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT pm.post_id
-				FROM {$wpdb->postmeta} pm
-				INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				WHERE pm.meta_key = '_fanfic_featured_image'
-				AND pm.meta_value = %s
-				AND ( ( p.post_type = 'fanfiction_story' AND p.post_author = %d ) OR p.post_type = 'fanfiction_series' )
-				LIMIT 1",
-				$attachment_url,
-				$user_id
-			)
-		);
-		if ( $story_url_match ) {
+		$file = (string) get_post_meta( $attachment_id, '_wp_attached_file', true );
+		if ( '' === $file ) {
 			return true;
 		}
 
-		$story_thumbnail_match = $wpdb->get_var(
+		// Covers and chapter images are most of the cases, and this query is fast.
+		$is_used = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT pm.post_id
-				FROM {$wpdb->postmeta} pm
-				INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				WHERE pm.meta_key = '_thumbnail_id'
-				AND pm.meta_value = %d
-				AND p.post_type = 'fanfiction_story'
-				AND p.post_author = %d
+				"SELECT 1 FROM {$wpdb->postmeta}
+				WHERE ( meta_key IN ( '_fanfic_featured_image', '_fanfic_chapter_image_url' ) AND meta_value = %s )
+					OR ( meta_key = '_thumbnail_id' AND meta_value = %s )
+				LIMIT 1",
+				(string) wp_get_attachment_url( $attachment_id ),
+				(string) $attachment_id
+			)
+		);
+		if ( $is_used ) {
+			return true;
+		}
+
+		// Without the extension, so that it also finds the smaller sizes, such as cover-150x150.webp.
+		$path = '%' . $wpdb->esc_like( '/' . preg_replace( '/\.[^.\/]+$/', '', $file ) ) . '%';
+
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$wpdb->posts} WHERE ID <> %d AND ( post_content LIKE %s OR post_excerpt LIKE %s )
+				UNION ALL SELECT 1 FROM {$wpdb->postmeta} WHERE post_id <> %d AND meta_value LIKE %s
+				UNION ALL SELECT 1 FROM {$wpdb->usermeta} WHERE meta_value LIKE %s
 				LIMIT 1",
 				$attachment_id,
-				$user_id
+				$path,
+				$path,
+				$attachment_id,
+				$path,
+				$path
 			)
 		);
-		if ( $story_thumbnail_match ) {
-			return true;
-		}
-
-		$chapter_url_match = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT pm.post_id
-				FROM {$wpdb->postmeta} pm
-				INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				WHERE pm.meta_key = '_fanfic_chapter_image_url'
-				AND pm.meta_value = %s
-				AND p.post_type = 'fanfiction_chapter'
-				AND p.post_author = %d
-				LIMIT 1",
-				$attachment_url,
-				$user_id
-			)
-		);
-		if ( $chapter_url_match ) {
-			return true;
-		}
-
-		$avatar_url_match = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT umeta_id
-				FROM {$wpdb->usermeta}
-				WHERE user_id = %d
-				AND meta_key = '_fanfic_avatar_url'
-				AND meta_value = %s
-				LIMIT 1",
-				$user_id,
-				$attachment_url
-			)
-		);
-
-		return ! empty( $avatar_url_match );
 	}
 
 	/**
