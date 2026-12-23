@@ -2980,9 +2980,98 @@
 		});
 	}
 
+	/**
+	 * Reading mode: shows only the chapter text, in a dialog above the whole page.
+	 * It stays on from chapter to chapter of the same story until the reader exits.
+	 */
+	const ReadingMode = {
+		storageKey: 'fanfic_reading_mode_story',
+
+		init: function() {
+			const self = this;
+
+			this.dialog = document.querySelector('.fanfic-reading-mode');
+			if (!this.dialog) {
+				return;
+			}
+			this.text = document.querySelector('.fanfic-reading-mode-text');
+			this.openButton = document.querySelector('[data-fanfic-reading-mode-open]');
+
+			$(this.openButton).on('click', function() {
+				self.open();
+			});
+			$('[data-fanfic-reading-mode-close]').on('click', function() {
+				self.close();
+			});
+			this.dialog.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') {
+					// The page has its own Escape handlers. They must not act on what is behind.
+					e.preventDefault();
+					e.stopPropagation();
+					self.close();
+				}
+			});
+			// The browser can also close the dialog, for example with the back button on Android.
+			this.dialog.addEventListener('cancel', function(e) {
+				e.preventDefault();
+				self.close();
+			});
+
+			if (this.getStoredStory() === this.dialog.dataset.storyId && !this.dialog.closest('.fanfic-age-gate-is-locked')) {
+				this.open();
+			}
+		},
+
+		getStoredStory: function() {
+			try {
+				return window.sessionStorage.getItem(this.storageKey);
+			} catch (error) {
+				return null;
+			}
+		},
+
+		open: function() {
+			this.dialog.querySelector('.fanfic-reading-mode-title').after(this.text);
+			this.dialog.showModal();
+			this.dialog.scrollTop = 0;
+			document.documentElement.classList.add('fanfic-reading-mode-open');
+
+			try {
+				window.sessionStorage.setItem(this.storageKey, this.dialog.dataset.storyId);
+			} catch (error) {
+				// Without sessionStorage the mode works for the current chapter only.
+			}
+		},
+
+		close: function() {
+			const blocks = Array.from(this.text.children);
+			const barBottom = this.dialog.querySelector('.fanfic-reading-mode-bar').getBoundingClientRect().bottom;
+			const current = blocks.find(function(block) {
+				return block.getBoundingClientRect().bottom > barBottom;
+			}) || blocks[blocks.length - 1];
+
+			this.dialog.close();
+			this.dialog.before(this.text);
+			document.documentElement.classList.remove('fanfic-reading-mode-open');
+			this.openButton.focus({ preventScroll: true });
+
+			// Keep the reader's place in the text.
+			if (blocks.indexOf(current) > 0) {
+				current.scrollIntoView();
+			}
+
+			try {
+				window.sessionStorage.removeItem(this.storageKey);
+			} catch (error) {
+				// Nothing was stored.
+			}
+		}
+	};
+
 	$(document).ready(function() {
 		initializeStoryMediaGridLayout();
 		AgeConfirmationGate.init();
+		ReadingMode.init();
 	});
 
 	// Author's Notes toggle
