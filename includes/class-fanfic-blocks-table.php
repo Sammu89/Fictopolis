@@ -165,7 +165,7 @@ class Fanfic_Blocks_Table extends WP_List_Table {
 		if ( 'comments' === $this->block_type ) {
 			return array(
 				'comment'      => __( 'Comment', 'fanfiction-manager' ),
-				'on'           => __( 'On', 'fanfiction-manager' ),
+				'on'           => _x( 'On', 'story or chapter of the comment', 'fanfiction-manager' ),
 				'moderated_by' => __( 'Moderated By', 'fanfiction-manager' ),
 				'date'         => __( 'Date', 'fanfiction-manager' ),
 				'actions'      => __( 'Actions', 'fanfiction-manager' ),

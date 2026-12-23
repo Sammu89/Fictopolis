@@ -394,7 +394,7 @@ class Fanfic_Validation {
 	}
 
 	/**
-	 * Handle chapter status changes (e.g., hideing a chapter).
+	 * Handle chapter status changes (e.g., hiding a chapter).
 	 *
 	 * When a chapter is hidden, check if the story becomes invalid and auto-draft it.
 	 *
@@ -409,7 +409,7 @@ class Fanfic_Validation {
 			return;
 		}
 
-		// Only care if a chapter is being hideed
+		// Only care if a chapter is being hidden
 		if ( 'publish' === $old_status && 'publish' !== $new_status ) {
 			$story_id = $post->post_parent;
 			$story = get_post( $story_id );
@@ -431,11 +431,11 @@ class Fanfic_Validation {
 				);
 
 				/**
-				 * Fires when a story is auto-drafted due to chapter hideing.
+				 * Fires when a story is auto-drafted due to chapter hiding.
 				 *
 				 * @since 1.0.0
 				 * @param int $story_id The story post ID.
-				 * @param int $chapter_id The chapter post ID being hideed.
+				 * @param int $chapter_id The chapter post ID being hidden.
 				 */
 				do_action( 'fanfic_story_auto_drafted_on_chapter_hide', $story_id, $post->ID );
 			}
@@ -478,7 +478,7 @@ class Fanfic_Validation {
 	/**
 	 * Check if removing a specific chapter will cause the story to auto-draft.
 	 *
-	 * This centralizes the logic for determining whether deleting or hideing
+	 * This centralizes the logic for determining whether deleting or hiding
 	 * a chapter will trigger auto-drafting of its parent story.
 	 *
 	 * @since 1.0.8

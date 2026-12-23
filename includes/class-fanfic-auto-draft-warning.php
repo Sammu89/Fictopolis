@@ -37,7 +37,7 @@ class Fanfic_Auto_Draft_Warning {
 	}
 
 	/**
-	 * AJAX handler for hideing a chapter
+	 * AJAX handler for hiding a chapter
 	 *
 	 * @since 1.0.8
 	 */
@@ -85,7 +85,7 @@ class Fanfic_Auto_Draft_Warning {
 			wp_send_json_error( array( 'message' => __( 'Only visible chapters can be hidden.', 'fanfiction-manager' ) ) );
 		}
 
-		// Check if story will auto-draft BEFORE hideing
+		// Check if story will auto-draft BEFORE hiding
 		$story_will_auto_draft = Fanfic_Validation::will_story_auto_draft_if_chapter_removed( $chapter_id );
 
 		// Update chapter status to draft
@@ -99,7 +99,7 @@ class Fanfic_Auto_Draft_Warning {
 		}
 
 		wp_send_json_success( array(
-			'message'               => __( 'Chapter hideed.', 'fanfiction-manager' ),
+			'message'               => __( 'Chapter hidden.', 'fanfiction-manager' ),
 			'story_auto_drafted'    => $story_will_auto_draft,
 			'story_id'              => $story->ID,
 			'story_title'           => $story->post_title,

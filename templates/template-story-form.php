@@ -2459,7 +2459,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 
 					// User confirmed - proceed with hide
 					buttonElement.disabled = true;
-					buttonElement.textContent = FanficMessages.hideing;
+					buttonElement.textContent = FanficMessages.hiding;
 
 					// Prepare AJAX request
 					var formData = new FormData();
@@ -2488,14 +2488,14 @@ fanfic_render_breadcrumb( 'edit-story', array(
 							// Re-enable button and show error
 							buttonElement.disabled = false;
 							buttonElement.textContent = FanficMessages.hide;
-							appendStoryFormMessage('error', data.data.message || FanficMessages.errorHideingChapter, true);
+							appendStoryFormMessage('error', data.data.message || FanficMessages.errorHidingChapter, true);
 						}
 					})
 					.catch(function(error) {
 						// Re-enable button and show error
 						buttonElement.disabled = false;
 						buttonElement.textContent = FanficMessages.hide;
-						appendStoryFormMessage('error', FanficMessages.errorHideingChapter, true);
+						appendStoryFormMessage('error', FanficMessages.errorHidingChapter, true);
 						console.error('Error:', error);
 					});
 				})
@@ -2505,7 +2505,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 					if (confirm('<?php esc_html_e( 'Are you sure you want to hide', 'fanfiction-manager' ); ?> "' + chapterTitle + '"?')) {
 						// Proceed with hide even if check failed
 						buttonElement.disabled = true;
-						buttonElement.textContent = FanficMessages.hideing;
+						buttonElement.textContent = FanficMessages.hiding;
 
 						var formData = new FormData();
 						formData.append('action', 'fanfic_hide_chapter');
@@ -2529,7 +2529,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 							} else {
 								buttonElement.disabled = false;
 								buttonElement.textContent = FanficMessages.hide;
-								appendStoryFormMessage('error', data.data.message || FanficMessages.errorHideingChapter, true);
+								appendStoryFormMessage('error', data.data.message || FanficMessages.errorHidingChapter, true);
 							}
 						});
 					}
