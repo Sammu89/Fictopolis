@@ -54,7 +54,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.12.0';
+	const DB_VERSION = '2.13.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1230,6 +1230,11 @@ class Fanfic_Database_Setup {
 		// v2.12.0: More stories from the author on the story page.
 		if ( version_compare( $current_version, '2.12.0', '<' ) ) {
 			self::add_to_story_template( '[more-from-author]', 'story-collections' );
+		}
+
+		// v2.13.0: Age rating on the story page.
+		if ( version_compare( $current_version, '2.13.0', '<' ) ) {
+			self::add_to_story_template( '[story-age-badge]', 'fanfic-story-title' );
 		}
 	}
 
