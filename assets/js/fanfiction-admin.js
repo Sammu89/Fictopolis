@@ -21,8 +21,24 @@
 		initBanReasonModal();
 		initTaxonomyFilter();
 		initFandomsManager();
+		initHomeBlocks();
 
 		console.log('Fanfiction Manager Admin loaded');
+	}
+
+	/**
+	 * Move the blocks of the home page up and down.
+	 */
+	function initHomeBlocks() {
+		$('.fanfic-home-blocks').on('click', '[data-fanfic-move]', function() {
+			const item = this.closest('li');
+			if ('up' === this.dataset.fanficMove && item.previousElementSibling) {
+				item.previousElementSibling.before(item);
+			} else if ('down' === this.dataset.fanficMove && item.nextElementSibling) {
+				item.nextElementSibling.after(item);
+			}
+			this.focus();
+		});
 	}
 
 	function initBanReasonModal() {

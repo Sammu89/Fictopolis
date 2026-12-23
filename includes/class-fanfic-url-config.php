@@ -1405,7 +1405,7 @@ foreach ( $definitions as $key => $def ) {
         }
 
         // Redirect back
-        wp_safe_redirect( add_query_arg( 'page', 'fanfiction-url-rules', admin_url( 'admin.php' ) ) );
+        wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=url-name' ) );
         exit;
     }
 
@@ -1483,7 +1483,7 @@ foreach ( $definitions as $key => $def ) {
         }
 
         // Redirect back
-        wp_safe_redirect( add_query_arg( 'page', 'fanfiction-url-rules', admin_url( 'admin.php' ) ) );
+        wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=url-name' ) );
         exit;
     }
 
@@ -2012,6 +2012,8 @@ foreach ( $definitions as $key => $def ) {
             wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ), esc_html__( 'Security Error', 'fanfiction-manager' ), array( 'response' => 403 ) );
         }
 
+        $previous_content = Fanfic_Templates::get_main_page_content();
+
         // Save main page mode
         if ( isset( $_POST['fanfic_main_page_mode'] ) ) {
             $main_page_mode = sanitize_text_field( wp_unslash( $_POST['fanfic_main_page_mode'] ) );
@@ -2042,6 +2044,8 @@ foreach ( $definitions as $key => $def ) {
             }
         }
 
+        Fanfic_Templates::update_main_page_content( $previous_content );
+
         // Use helper to sync WordPress homepage settings
         if ( class_exists( 'Fanfic_Homepage_State' ) ) {
             Fanfic_Homepage_State::sync_homepage_settings();
@@ -2051,7 +2055,7 @@ foreach ( $definitions as $key => $def ) {
         set_transient( 'fanfic_url_config_success', __( 'Homepage settings saved successfully.', 'fanfiction-manager' ), 30 );
 
         // Redirect back
-        wp_safe_redirect( add_query_arg( 'page', 'fanfiction-url-rules', admin_url( 'admin.php' ) ) );
+        wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=url-name' ) );
         exit;
     }
 } // Class closing brace

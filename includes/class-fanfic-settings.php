@@ -2673,6 +2673,15 @@ class Fanfic_Settings {
 			update_option( Fanfic_Appearance::OPTION_NAME, Fanfic_Appearance::sanitize( $appearance ) );
 		}
 
+		// Handle the home page: blocks in order and welcome texts
+		if ( isset( $_POST['fanfic_home'] ) && is_array( $_POST['fanfic_home'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fanfic_Home::from_form() sanitizes it.
+			update_option( Fanfic_Home::OPTION_NAME, Fanfic_Home::from_form( wp_unslash( $_POST['fanfic_home'] ) ) );
+			if ( ! empty( $_POST['fanfic_home']['use'] ) ) {
+				Fanfic_Home::use_in_main_page();
+			}
+		}
+
 		// Handle Show Sidebar setting
 		if ( isset( $_POST['fanfic_show_sidebar'] ) && '1' === $_POST['fanfic_show_sidebar'] ) {
 			update_option( 'fanfic_show_sidebar', '1' );

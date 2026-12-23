@@ -844,15 +844,9 @@ class Fanfic_Templates {
 
 		// Get URL strategy settings
 		$use_base_slug  = get_option( 'fanfic_use_base_slug', true );
-		$main_page_mode = get_option( 'fanfic_main_page_mode', 'custom_homepage' );
 
 		// ALWAYS create main page - determine slug and content based on settings
 		$main_page_slug = '';
-		$main_page_content = '';
-
-		// Resolve main page content based on mode and source
-		$homepage_source    = get_option( 'fanfic_homepage_source', 'fanfiction_page' );
-		$homepage_source_id = (int) get_option( 'fanfic_homepage_source_id', 0 );
 
 		if ( $use_base_slug ) {
 			// With base slug: main page lives at /base_slug/
@@ -862,26 +856,7 @@ class Fanfic_Templates {
 			$main_page_slug = self::resolve_slug_conflict( 'fanfiction-home' );
 		}
 
-		// Determine main page content
-		if ( 'stories_homepage' === $main_page_mode && ! $use_base_slug ) {
-			// No base slug + stories archive: the stories page itself becomes the WP front page,
-			// so the main page just gets default welcome content (lives at /fanfiction-home/).
-			$main_page_content = self::get_default_template_content( 'main' );
-		} elseif ( 'stories_homepage' === $main_page_mode && $use_base_slug ) {
-			// Base slug + stories archive: main page at /base_slug/ shows the stories archive.
-			// The actual stories page also exists at /base_slug/stories/ and can be customized.
-			$main_page_content = self::get_default_template_content( 'stories' );
-		} elseif ( 'existing_page' === $homepage_source && $homepage_source_id > 0 ) {
-			// Use existing page content
-			$existing_page = get_post( $homepage_source_id );
-			$main_page_content = $existing_page ? $existing_page->post_content : self::get_default_template_content( 'main' );
-		} elseif ( 'wordpress_archive' === $homepage_source ) {
-			// WordPress post archive
-			$main_page_content = '<!-- wp:latest-posts {"postsToShow":10,"displayPostContent":true,"excerptLength":55} /-->';
-		} else {
-			// Fanfiction homepage (default)
-			$main_page_content = self::get_default_template_content( 'main' );
-		}
+		$main_page_content = self::get_main_page_content();
 
 		// Always create the main page
 		$main_page_id = self::create_or_update_page(
@@ -1647,6 +1622,67 @@ class Fanfic_Templates {
 	}
 
 	/**
+	 * Get the content that the homepage settings give to the main page.
+	 *
+	 * @since 1.0.28
+	 * @return string Page content.
+	 */
+	public static function get_main_page_content() {
+		$homepage_source_id = (int) get_option( 'fanfic_homepage_source_id', 0 );
+		$homepage_source    = get_option( 'fanfic_homepage_source', 'fanfiction_page' );
+
+		if ( 'stories_homepage' === get_option( 'fanfic_main_page_mode', 'custom_homepage' ) ) {
+			// Without a base slug the stories page itself is the front page of WordPress.
+			return self::get_default_template_content( get_option( 'fanfic_use_base_slug', true ) ? 'stories' : 'main' );
+		}
+
+		if ( 'existing_page' === $homepage_source && $homepage_source_id > 0 ) {
+			$existing_page = get_post( $homepage_source_id );
+			if ( $existing_page ) {
+				return $existing_page->post_content;
+			}
+		}
+
+		if ( 'wordpress_archive' === $homepage_source ) {
+			return '<!-- wp:latest-posts {"postsToShow":10,"displayPostContent":true,"excerptLength":55} /-->';
+		}
+
+		return self::get_default_template_content( 'main' );
+	}
+
+	/**
+	 * Give the main page the content of the current homepage settings, unless someone edited it.
+	 *
+	 * @since 1.0.28
+	 * @param string $previous_content Content that the settings gave before the change.
+	 * @return void
+	 */
+	public static function update_main_page_content( $previous_content ) {
+		$page_ids  = get_option( 'fanfic_system_page_ids', array() );
+		$main_page = isset( $page_ids['main'] ) ? get_post( $page_ids['main'] ) : null;
+		if ( ! $main_page ) {
+			return;
+		}
+
+		$normalize = static function( $content ) {
+			return preg_replace( '/\s+/', ' ', trim( $content ) );
+		};
+		$content   = self::get_main_page_content();
+		if ( $normalize( $main_page->post_content ) !== $normalize( $previous_content ) || $main_page->post_content === $content ) {
+			return;
+		}
+
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $main_page->ID,
+					'post_content' => $content,
+				)
+			)
+		);
+	}
+
+	/**
 	 * Get template content for a specific page
 	 *
 	 * Returns the default template content for system pages.
@@ -1656,19 +1692,8 @@ class Fanfic_Templates {
 	 * @return string Template content with shortcodes.
 	 */
 	public static function get_default_template_content( $page_slug ) {
-		// Special handling for main page - load from template file
-		if ( 'main' === $page_slug ) {
-			$template_path = FANFIC_PLUGIN_DIR . 'templates/template-main-page.php';
-			if ( file_exists( $template_path ) ) {
-				ob_start();
-				include $template_path;
-				return ob_get_clean();
-			}
-			// Fallback if template file doesn't exist
-			return '<!-- wp:paragraph --><p>' . __( 'Welcome to the Fanfiction Archive', 'fanfiction-manager' ) . '</p><!-- /wp:paragraph -->';
-		}
-
 		$templates = array(
+			'main'           => '<!-- wp:shortcode -->[fanfic-home]<!-- /wp:shortcode -->',
 			'login'          => '<!-- wp:paragraph --><p>[fanfic-login-form]</p><!-- /wp:paragraph -->',
 			'register'       => '<!-- wp:paragraph --><p>[fanfic-register-form]</p><!-- /wp:paragraph -->',
 			'password-reset' => '<!-- wp:paragraph --><p>[fanfic-password-reset-form]</p><!-- /wp:paragraph -->',
