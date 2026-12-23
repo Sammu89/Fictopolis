@@ -259,12 +259,12 @@ $chapter_number = '';
 $chapter_type = 'chapter';
 $chapter_image_url = '';
 $can_edit_publish_date = function_exists( 'fanfic_can_edit_publish_date' ) ? fanfic_can_edit_publish_date( get_current_user_id() ) : false;
-$chapter_publish_date = current_time( 'Y-m-d' );
+$chapter_publish_date = current_time( 'Y-m-d\TH:i' );
 
 if ( $is_edit_mode ) {
 	$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
 	$chapter_type = get_post_meta( $chapter_id, '_fanfic_chapter_type', true );
-	$chapter_publish_date = mysql2date( 'Y-m-d', $chapter->post_date, false );
+	$chapter_publish_date = mysql2date( 'Y-m-d\TH:i', $chapter->post_date, false );
 	if ( empty( $chapter_type ) ) {
 		$chapter_type = 'chapter';
 	}
@@ -446,8 +446,8 @@ if ( $is_edit_mode ) {
 					$chapter_badge_class = 'blocked';
 					$chapter_badge_text  = __( 'Blocked', 'fanfiction-manager' );
 				} else {
-					$chapter_badge_class = 'publish' === $chapter_post_status ? 'published' : 'draft';
-					$chapter_badge_text  = 'publish' === $chapter_post_status ? __( 'Visible', 'fanfiction-manager' ) : __( 'Hidden', 'fanfiction-manager' );
+					$chapter_badge_class = 'publish' === $chapter_post_status ? 'published' : ( 'future' === $chapter_post_status ? 'future' : 'draft' );
+					$chapter_badge_text  = 'publish' === $chapter_post_status ? __( 'Visible', 'fanfiction-manager' ) : ( 'future' === $chapter_post_status ? __( 'Scheduled', 'fanfiction-manager' ) : __( 'Hidden', 'fanfiction-manager' ) );
 				}
 				$chapter_badge_tone_class = function_exists( 'fanfic_get_badge_tone_for_status' ) ? fanfic_get_badge_tone_for_status( $chapter_badge_class ) : 'is-muted';
 				?>
@@ -455,7 +455,7 @@ if ( $is_edit_mode ) {
 					<?php if ( $is_chapter_blocked ) : ?>
 						<span class="dashicons dashicons-lock"></span>
 					<?php elseif ( 'publish' !== $chapter_post_status ) : ?>
-						<span class="dashicons dashicons-hidden"></span>
+						<span class="dashicons <?php echo 'future' === $chapter_post_status ? 'dashicons-clock' : 'dashicons-hidden'; ?>"></span>
 					<?php endif; ?>
 					<?php echo esc_html( $chapter_badge_text ); ?>
 				</span>
@@ -555,14 +555,20 @@ if ( $is_edit_mode ) {
 					<div class="fanfic-form-field">
 						<label for="fanfic_chapter_publish_date"><?php esc_html_e( 'Publication Date', 'fanfiction-manager' ); ?></label>
 						<input
-							type="date"
+							type="datetime-local"
 							id="fanfic_chapter_publish_date"
 							name="fanfic_chapter_publish_date"
 							class="fanfic-input"
-							max="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>"
+							data-site-time="<?php echo esc_attr( current_time( 'Y-m-d\TH:i:s' ) ); ?>"
 							value="<?php echo esc_attr( $chapter_publish_date ); ?>"
 						/>
-						<p class="description"><?php esc_html_e( 'Use this for importing older chapters. Changing this date does not count as a qualifying update for inactivity status.', 'fanfiction-manager' ); ?></p>
+						<p class="description">
+							<?php
+							/* translators: %s: current date and time of the site */
+							printf( esc_html__( 'Choose a future date and time to schedule the chapter. Followers hear about it when it becomes visible. On this site it is now %s.', 'fanfiction-manager' ), esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ) );
+							?>
+						</p>
+						<p class="description"><?php esc_html_e( 'Use a past date when importing older chapters. Changing this date does not count as a qualifying update for inactivity status.', 'fanfiction-manager' ); ?></p>
 					</div>
 				<?php endif; ?>
 
@@ -757,6 +763,10 @@ if ( $is_edit_mode ) {
 					<?php if ( $is_chapter_published ) : ?>
 						<button type="submit" name="fanfic_chapter_action" value="draft" class="fanfic-button secondary" id="hide-chapter-button" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-story-id="<?php echo absint( $story_id ); ?>">
 							<?php echo fanfic_get_button_content_markup( __( 'Hide Chapter', 'fanfiction-manager' ), 'dashicons-hidden' ); ?>
+						</button>
+					<?php elseif ( 'future' === $current_chapter_status ) : ?>
+						<button type="submit" name="fanfic_chapter_action" value="draft" class="fanfic-button secondary" id="cancel-chapter-schedule-button">
+							<?php echo fanfic_get_button_content_markup( __( 'Cancel Scheduling', 'fanfiction-manager' ), 'dashicons-dismiss' ); ?>
 						</button>
 					<?php else : ?>
 						<button type="submit" name="fanfic_chapter_action" value="publish" class="fanfic-button secondary" id="make-chapter-visible-button">
@@ -1526,7 +1536,7 @@ if ( $is_edit_mode ) {
 				if (['blocked', 'suspended', 'deleted'].indexOf(normalized) !== -1) {
 					return 'is-danger';
 				}
-				if (['dismissed', 'info'].indexOf(normalized) !== -1) {
+				if (['dismissed', 'info', 'future'].indexOf(normalized) !== -1) {
 					return 'is-info';
 				}
 				return 'is-muted';
@@ -1538,6 +1548,26 @@ if ( $is_edit_mode ) {
 				return 'fanfic-badge fanfic-badge--status fanfic-badge--status-lg ' + toneClass + ' fanfic-status-' + normalized;
 			}
 
+			// The button schedules the chapter when the date is in the future.
+			function syncMakeVisibleLabel() {
+				var button = document.getElementById('make-chapter-visible-button');
+				if (!button) {
+					return;
+				}
+				var dateField = document.getElementById('fanfic_chapter_publish_date');
+				// Both are times of the site, so the timezone of the browser does not matter.
+				var isFuture = !!dateField && Date.parse(dateField.value + 'Z') > Date.parse(dateField.getAttribute('data-site-time') + 'Z') + performance.now();
+				button.innerHTML = isFuture
+					? getChapterButtonMarkup('<?php echo esc_js( __( 'Schedule', 'fanfiction-manager' ) ); ?>', 'dashicons-clock')
+					: getChapterButtonMarkup('<?php echo esc_js( __( 'Make Visible', 'fanfiction-manager' ) ); ?>', 'dashicons-visibility');
+			}
+
+			var schedulingDateField = document.getElementById('fanfic_chapter_publish_date');
+			if (schedulingDateField) {
+				schedulingDateField.addEventListener('input', syncMakeVisibleLabel);
+				syncMakeVisibleLabel();
+			}
+
 			function syncChapterActionButtons(chapterStatus, chapterId, storyId, editUrl) {
 				var actionsContainer = chapterForm.querySelector('.fanfic-form-actions');
 				if (!actionsContainer) {
@@ -1545,7 +1575,7 @@ if ( $is_edit_mode ) {
 				}
 
 				var primaryButton = actionsContainer.querySelector('#update-chapter-button, button[type="submit"][name="fanfic_chapter_action"]');
-				var secondaryButton = actionsContainer.querySelector('#hide-chapter-button, #make-chapter-visible-button');
+				var secondaryButton = actionsContainer.querySelector('#hide-chapter-button, #make-chapter-visible-button, #cancel-chapter-schedule-button');
 				if (!primaryButton || !secondaryButton) {
 					return;
 				}
@@ -1566,6 +1596,10 @@ if ( $is_edit_mode ) {
 						statusBadge.className = getChapterStatusBadgeClass('visible');
 						statusBadge.setAttribute('data-status', 'visible');
 						statusBadge.textContent = '<?php echo esc_js( __( 'Visible', 'fanfiction-manager' ) ); ?>';
+					} else if (chapterStatus === 'future') {
+						statusBadge.className = getChapterStatusBadgeClass('future');
+						statusBadge.setAttribute('data-status', 'future');
+						statusBadge.innerHTML = '<span class="dashicons dashicons-clock"></span><?php echo esc_js( __( 'Scheduled', 'fanfiction-manager' ) ); ?>';
 					} else {
 						statusBadge.className = getChapterStatusBadgeClass('hidden');
 						statusBadge.setAttribute('data-status', 'hidden');
@@ -1612,10 +1646,16 @@ if ( $is_edit_mode ) {
 						viewLink.removeAttribute('tabindex');
 					}
 				} else {
-					// Secondary becomes Make Visible
-					secondaryButton.value = 'publish';
-					secondaryButton.id = 'make-chapter-visible-button';
-					secondaryButton.innerHTML = getChapterButtonMarkup('<?php echo esc_js( __( 'Make Visible', 'fanfiction-manager' ) ); ?>', 'dashicons-visibility');
+					// Secondary becomes Cancel Scheduling or Make Visible
+					if (chapterStatus === 'future') {
+						secondaryButton.value = 'draft';
+						secondaryButton.id = 'cancel-chapter-schedule-button';
+						secondaryButton.innerHTML = getChapterButtonMarkup('<?php echo esc_js( __( 'Cancel Scheduling', 'fanfiction-manager' ) ); ?>', 'dashicons-dismiss');
+					} else {
+						secondaryButton.value = 'publish';
+						secondaryButton.id = 'make-chapter-visible-button';
+						syncMakeVisibleLabel();
+					}
 					secondaryButton.disabled = false;
 					secondaryButton.removeAttribute('aria-disabled');
 					secondaryButton.removeAttribute('data-chapter-id');

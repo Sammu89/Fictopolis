@@ -88,6 +88,31 @@ abstract class Fanfic_Test_Case extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Open the newest confirmation link sent to an address.
+	 *
+	 * @return string Page shown.
+	 */
+	protected function confirm_subscription( $email ) {
+		foreach ( $this->mails as $mail ) {
+			if ( $email === $mail['to'] && preg_match( '/href="([^"]*confirm_subscription[^"]*)"/', $mail['message'], $match ) ) {
+				$link = html_entity_decode( $match[1] );
+			}
+		}
+		$this->assertNotEmpty( $link, 'The address received a link.' );
+
+		parse_str( wp_parse_url( $link, PHP_URL_QUERY ), $_GET );
+		try {
+			Fanfic_Email_Subscriptions::handle_confirmation_link();
+			$page = '';
+		} catch ( WPDieException $e ) {
+			$page = $e->getMessage();
+		}
+		$_GET = array();
+
+		return $page;
+	}
+
+	/**
 	 * Run the scheduled notices and emails, and forget earlier ones.
 	 *
 	 * @return array{mails:string[],notices:array<int,string[]>} Recipients, and notice types by user.

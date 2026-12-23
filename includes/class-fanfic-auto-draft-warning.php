@@ -150,8 +150,8 @@ class Fanfic_Auto_Draft_Warning {
 			wp_send_json_error( array( 'message' => __( 'Blocked chapters cannot be made visible.', 'fanfiction-manager' ) ) );
 		}
 
-		// Check if chapter is draft
-		if ( 'draft' !== $chapter->post_status ) {
+		// Check if chapter is hidden or scheduled
+		if ( ! in_array( $chapter->post_status, array( 'draft', 'future' ), true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Only hidden chapters can be made visible.', 'fanfiction-manager' ) ) );
 		}
 
@@ -167,10 +167,17 @@ class Fanfic_Auto_Draft_Warning {
 		}
 
 		// Update chapter status to publish
-		$result = wp_update_post( array(
+		$update_data = array(
 			'ID'          => $chapter_id,
 			'post_status' => 'publish',
-		) );
+		);
+		// With a future date, WordPress would schedule it instead.
+		if ( $chapter->post_date > current_time( 'mysql' ) ) {
+			$update_data['post_date']     = current_time( 'mysql' );
+			$update_data['post_date_gmt'] = current_time( 'mysql', true );
+			$update_data['edit_date']     = true;
+		}
+		$result = wp_update_post( $update_data );
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => __( 'Failed to make chapter visible.', 'fanfiction-manager' ) ) );

@@ -24,6 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - wp_fanfic_coauthors: Story co-author relationships
  * - wp_fanfic_series_stories: Stories in a series, with order and consent (NEW in 2.8.0)
  * - wp_fanfic_collection_stories: Stories in a collection, with order (NEW in 2.9.0)
+ * - wp_fanfic_chapter_text: Text of the chapters, for the optional search in it (NEW in 2.14.0)
  * - wp_fanfic_fandoms: Fandom definitions
  * - wp_fanfic_story_fandoms: Story-fandom relations
  * - wp_fanfic_warnings: Warning definitions (NEW in 1.2.0)
@@ -54,7 +55,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.12.0';
+	const DB_VERSION = '2.14.0';
 
 	/**
 	 * Option name for database version tracking
@@ -239,6 +240,22 @@ class Fanfic_Database_Setup {
 		$result = dbDelta( $sql_collection_stories );
 		if ( empty( $result ) || ! self::verify_table_exists( $table_collection_stories ) ) {
 			$errors[] = 'Failed to create collection stories table';
+		}
+
+		// 6d. Chapter Text Table: empty until the site turns on the search in the text.
+		// InnoDB, because the search depends on its rules for short and common words.
+		$table_chapter_text = $prefix . 'fanfic_chapter_text';
+		$sql_chapter_text   = "CREATE TABLE IF NOT EXISTS {$table_chapter_text} (
+			chapter_id bigint(20) UNSIGNED NOT NULL,
+			story_id bigint(20) UNSIGNED NOT NULL,
+			content longtext NOT NULL,
+			PRIMARY KEY  (chapter_id),
+			FULLTEXT KEY idx_content (content)
+		) ENGINE=InnoDB {$charset_collate};";
+
+		$result = dbDelta( $sql_chapter_text );
+		if ( empty( $result ) || ! self::verify_table_exists( $table_chapter_text ) ) {
+			$errors[] = 'Failed to create chapter text table';
 		}
 
 		// 9-14. Classification tables (fandoms, warnings, languages).
@@ -1231,6 +1248,11 @@ class Fanfic_Database_Setup {
 		if ( version_compare( $current_version, '2.12.0', '<' ) ) {
 			self::add_to_story_template( '[more-from-author]', 'story-collections' );
 		}
+
+		// v2.14.0: RSS feeds. WordPress builds the rules again on the next visit.
+		if ( version_compare( $current_version, '2.14.0', '<' ) ) {
+			delete_option( 'rewrite_rules' );
+		}
 	}
 
 	/**
@@ -1531,6 +1553,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
 			$prefix . 'fanfic_collection_stories',
+			$prefix . 'fanfic_chapter_text',
 			$prefix . 'fanfic_email_subscriptions',
 
 			$prefix . 'fanfic_reading_progress',
@@ -1572,6 +1595,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
 			$prefix . 'fanfic_collection_stories',
+			$prefix . 'fanfic_chapter_text',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1694,6 +1718,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
 			$prefix . 'fanfic_collection_stories',
+			$prefix . 'fanfic_chapter_text',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1778,6 +1803,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
 			$prefix . 'fanfic_collection_stories',
+			$prefix . 'fanfic_chapter_text',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1824,6 +1850,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
 			$prefix . 'fanfic_collection_stories',
+			$prefix . 'fanfic_chapter_text',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1890,6 +1917,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
 			$prefix . 'fanfic_collection_stories',
+			$prefix . 'fanfic_chapter_text',
 			$prefix . 'fanfic_email_subscriptions',
 
 			$prefix . 'fanfic_reading_progress',

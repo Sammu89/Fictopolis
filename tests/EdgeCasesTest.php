@@ -155,7 +155,7 @@ class EdgeCasesTest extends Fanfic_Test_Case {
 		wp_update_post( wp_slash( array( 'ID' => $chapter_id, 'post_content' => $text ) ) );
 		update_post_meta( $story_id, '_fanfic_content_updated_date', '2020-01-01 00:00:00' );
 
-		$answer = $this->send_chapter( $chapter_id, array( 'fanfic_chapter_content' => $text, 'fanfic_chapter_publish_date' => '2021-01-01' ) );
+		$answer = $this->send_chapter( $chapter_id, array( 'fanfic_chapter_content' => $text, 'fanfic_chapter_publish_date' => '2021-01-01T00:00' ) );
 
 		$this->assertTrue( $answer['success'] );
 		$this->assertSame( '2021-01-01', get_the_date( 'Y-m-d', $chapter_id ) );
@@ -243,5 +243,68 @@ class EdgeCasesTest extends Fanfic_Test_Case {
 		$this->set_status( $story_id, 'draft' );
 		$this->expectException( WPDieException::class );
 		Fanfic_Comments::block_comment_on_hidden_content( $comment );
+	}
+
+	public function test_chapter_with_a_future_date_waits_and_is_announced_when_visible() {
+		$story_id = $this->create_story( $this->author_id );
+		$this->create_chapter( $story_id, 1 );
+		$reader_id = $this->create_user( 'reader' );
+		Fanfic_Follows::toggle_follow( $reader_id, $story_id );
+		$this->run_notifications();
+		wp_set_object_terms( $story_id, $this->get_term_ids( 'On Hiatus', 'fanfiction_status' ), 'fanfiction_status' );
+		$this->run_notifications();
+
+		$date   = wp_date( 'Y-m-d\TH:i', time() + 2 * DAY_IN_SECONDS );
+		$answer = $this->send_new_chapter( $story_id, array( 'fanfic_chapter_number' => 2, 'fanfic_chapter_publish_date' => $date ) );
+		$id     = $answer['data']['chapter_id'];
+		$this->assertStringContainsString( 'scheduled', $answer['data']['message'] );
+		$this->assertSame( 'future', get_post_status( $id ) );
+		$this->assertNotFalse( wp_next_scheduled( 'publish_future_post', array( $id ) ) );
+		$this->assertSame( array(), $this->run_notifications()['mails'] );
+		$this->assertCount( 1, Fanfic_Feeds::get_chapters( $story_id ) );
+
+		// Saving it again changes nothing, and it can move further away.
+		$this->assertSame( 'future', $this->send_chapter( $id, array( 'fanfic_chapter_number' => 2, 'fanfic_chapter_publish_date' => $date ) )['data']['chapter_status'] );
+		$later = wp_date( 'Y-m-d\TH:i', time() + 3 * DAY_IN_SECONDS );
+		$this->assertSame( 'future', $this->send_chapter( $id, array( 'fanfic_chapter_number' => 2, 'fanfic_chapter_publish_date' => $later ) )['data']['chapter_status'] );
+
+		update_post_meta( $id, '_fanfic_chapter_content_updated_date', '2020-01-01 00:00:00' );
+		wp_publish_post( $id );
+		$this->assertSame( array( 'reader@example.org' ), $this->run_notifications()['mails'] );
+		$this->assertSame( current_time( 'Y-m-d' ), substr( get_post_meta( $story_id, '_fanfic_content_updated_date', true ), 0, 10 ) );
+		$this->assertCount( 2, Fanfic_Feeds::get_chapters( $story_id ) );
+	}
+
+	public function test_scheduling_can_be_cancelled_but_not_used_on_a_visible_chapter() {
+		$story_id = $this->create_story( $this->author_id );
+		$visible  = $this->create_chapter( $story_id, 1 );
+		$hidden   = $this->create_chapter( $story_id, 2, 'draft' );
+		$date     = wp_date( 'Y-m-d\TH:i', time() + DAY_IN_SECONDS );
+		$fields   = array( 'fanfic_chapter_number' => 2, 'fanfic_chapter_publish_date' => $date );
+
+		$new_text = array( 'fanfic_chapter_content' => 'Something completely different', 'fanfic_chapter_publish_date' => $date );
+		$this->assertFalse( $this->send_chapter( $visible, $new_text )['success'] );
+		$this->assertSame( 'publish', get_post_status( $visible ) );
+
+		$this->assertSame( 'future', $this->send_chapter( $hidden, $fields + array( 'fanfic_chapter_action' => 'publish' ) )['data']['chapter_status'] );
+		$this->assertSame( 'draft', $this->send_chapter( $hidden, $fields + array( 'fanfic_chapter_action' => 'draft' ) )['data']['chapter_status'] );
+		$this->assertFalse( wp_next_scheduled( 'publish_future_post', array( $hidden ) ) );
+
+		$this->send_chapter( $hidden, $fields + array( 'fanfic_chapter_action' => 'publish' ) );
+		$answer = $this->send(
+			array( 'Fanfic_Auto_Draft_Warning', 'ajax_publish_chapter' ),
+			array( 'chapter_id' => $hidden, 'nonce' => wp_create_nonce( 'fanfic_publish_chapter' ) )
+		);
+		$this->assertTrue( $answer['success'] );
+		$this->assertSame( 'publish', get_post_status( $hidden ) );
+		$this->assertLessThanOrEqual( time(), get_post_time( 'U', true, $hidden ) );
+	}
+
+	public function test_dates_that_do_not_exist_are_refused() {
+		$story_id = $this->create_story( $this->author_id );
+
+		foreach ( array( '2026-02-30T10:00', '2026-02-10T25:00', 'tomorrow' ) as $date ) {
+			$this->assertFalse( $this->send_new_chapter( $story_id, array( 'fanfic_chapter_publish_date' => $date ) )['success'], $date );
+		}
 	}
 }

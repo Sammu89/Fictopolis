@@ -922,7 +922,7 @@ class Fanfic_AJAX_Handlers {
 		}
 
 		// Handle email subscription based on follow state.
-		$email_subscribed   = false;
+		$email_message      = '';
 		$email_unsubscribed = false;
 		$unsubscribed_email = '';
 
@@ -933,7 +933,7 @@ class Fanfic_AJAX_Handlers {
 				if ( $result['is_followed'] ) {
 					// Follow: subscribe email to story updates.
 					$sub_result = Fanfic_Email_Subscriptions::subscribe_from_follow( $email, $target_id, $email_type );
-					$email_subscribed = ! is_wp_error( $sub_result );
+					$email_message = is_wp_error( $sub_result ) ? $sub_result->get_error_message() : $sub_result['message'];
 				} else {
 					// Unfollow: remove email subscription if it exists.
 					$email_unsubscribed = Fanfic_Email_Subscriptions::unsubscribe_on_unfollow( $email, $target_id, $email_type );
@@ -946,7 +946,7 @@ class Fanfic_AJAX_Handlers {
 
 		// Build response message.
 		if ( $result['is_followed'] ) {
-			$message = __( 'Follow added!', 'fanfiction-manager' );
+			$message = trim( __( 'Follow added!', 'fanfiction-manager' ) . ' ' . $email_message );
 		} elseif ( $email_unsubscribed ) {
 			$message = sprintf(
 				/* translators: %s: email address */
@@ -961,7 +961,6 @@ class Fanfic_AJAX_Handlers {
 		Fanfic_AJAX_Security::send_success_response(
 			array(
 				'is_followed'        => $result['is_followed'],
-				'email_subscribed'   => $email_subscribed,
 				'email_unsubscribed' => $email_unsubscribed,
 				'follow_count'       => $follow_count,
 				'story_id'           => $story_id,
@@ -2384,8 +2383,8 @@ class Fanfic_AJAX_Handlers {
 			}
 
 			$post_status  = get_post_status( $chapter_id );
-			$status_class = 'publish' === $post_status ? 'published' : 'draft';
-			$status_label = 'publish' === $post_status ? __( 'Visible', 'fanfiction-manager' ) : __( 'Hidden', 'fanfiction-manager' );
+			$status_class = 'publish' === $post_status ? 'published' : ( 'future' === $post_status ? 'future' : 'draft' );
+			$status_label = 'publish' === $post_status ? __( 'Visible', 'fanfiction-manager' ) : ( 'future' === $post_status ? __( 'Scheduled', 'fanfiction-manager' ) : __( 'Hidden', 'fanfiction-manager' ) );
 
 			wp_send_json_success(
 				array(

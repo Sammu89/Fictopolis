@@ -94,4 +94,15 @@ class UpgradeTest extends WP_UnitTestCase {
 		);
 		$this->assertSame( $updated, $updated_twice );
 	}
+
+	public function test_chapter_text_search_is_added_to_an_existing_site() {
+		global $wpdb;
+		$wpdb->query( "DROP TABLE {$wpdb->prefix}fanfic_chapter_text" );
+		update_option( 'rewrite_rules', array( 'old' => 'rule' ) );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.12.0' );
+
+		$this->assertTrue( Fanfic_Database_Setup::init() );
+		$this->assertSame( "{$wpdb->prefix}fanfic_chapter_text", $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}fanfic_chapter_text'" ) );
+		$this->assertFalse( get_option( 'rewrite_rules' ) );
+	}
 }
