@@ -18,7 +18,7 @@ msgstr "Fanfiction Manager"
 
 #. Plugin URI of the plugin
 #: fanfiction-manager.php:4
-msgid "https://example.com/fanfiction-manager"
+msgid "https://github.com/Sammu89/fanfiction"
 msgstr ""
 
 #. Description of the plugin
@@ -28,12 +28,12 @@ msgstr "Um plugin completo que transforma o WordPress numa plataforma de publica
 
 #. Author of the plugin
 #: fanfiction-manager.php:7
-msgid "Your Name"
+msgid "Samuel Leça"
 msgstr ""
 
 #. Author URI of the plugin
 #: fanfiction-manager.php:8
-msgid "https://example.com"
+msgid "https://github.com/Sammu89"
 msgstr ""
 
 #: includes/admin/class-fanfic-cache-admin.php:142
