@@ -209,7 +209,7 @@ class Fanfic_Shortcodes_Navigation {
 	 * @param string $chapter_title Optional. Chapter title (if already fetched).
 	 * @return string Full display title.
 	 */
-	private static function get_chapter_display_title( $chapter_id, $chapter_title = '' ) {
+	public static function get_chapter_display_title( $chapter_id, $chapter_title = '' ) {
 		if ( empty( $chapter_title ) ) {
 			$chapter_title = get_the_title( $chapter_id );
 		}

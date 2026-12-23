@@ -195,7 +195,7 @@ docs/
 
 ## Recent Changes & Known Issues
 
-Check `Bugs.txt` for logged issues and workarounds. Key known areas:
+Key known areas:
 - URL rewrite edge cases in Multisite
 - Homepage state sync timing during wizard completion
 - Cache invalidation in high-concurrency scenarios

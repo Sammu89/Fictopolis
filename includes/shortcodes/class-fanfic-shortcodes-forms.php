@@ -41,6 +41,10 @@ class Fanfic_Shortcodes_Forms {
 		add_action( 'init', array( __CLASS__, 'handle_login_submission' ), 20 );
 		add_action( 'init', array( __CLASS__, 'handle_register_submission' ), 20 );
 		add_action( 'init', array( __CLASS__, 'handle_password_reset_submission' ), 20 );
+
+		// These hooks belong to WordPress, so its own registration form gets reCAPTCHA too.
+		add_action( 'register_form', array( __CLASS__, 'show_register_recaptcha' ) );
+		add_filter( 'registration_errors', array( __CLASS__, 'validate_register_recaptcha' ) );
 	}
 
 	/**
@@ -171,6 +175,12 @@ class Fanfic_Shortcodes_Forms {
 					</button>
 				</div>
 			</form>
+			<p class="fanfic-form-links">
+				<a href="<?php echo esc_url( fanfic_get_password_reset_url() ); ?>"><?php esc_html_e( 'Lost your password?', 'fanfiction-manager' ); ?></a>
+				<?php if ( get_option( 'users_can_register' ) ) : ?>
+					<a href="<?php echo esc_url( fanfic_get_register_url() ); ?>"><?php esc_html_e( 'Create account', 'fanfiction-manager' ); ?></a>
+				<?php endif; ?>
+			</p>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -241,38 +251,7 @@ class Fanfic_Shortcodes_Forms {
 						autocomplete="email"
 						value="<?php echo isset( $_POST['fanfic_reg_email'] ) ? esc_attr( $_POST['fanfic_reg_email'] ) : ''; ?>"
 					/>
-				</div>
-
-				<div class="fanfic-form-field">
-					<label for="fanfic_reg_password">
-						<?php esc_html_e( 'Password', 'fanfiction-manager' ); ?>
-						<span class="required" aria-label="<?php esc_attr_e( 'required', 'fanfiction-manager' ); ?>">*</span>
-					</label>
-					<input
-						type="password"
-						name="fanfic_reg_password"
-						id="fanfic_reg_password"
-						class="fanfic-input"
-						required
-						aria-required="true"
-						autocomplete="new-password"
-					/>
-				</div>
-
-				<div class="fanfic-form-field">
-					<label for="fanfic_reg_password_confirm">
-						<?php esc_html_e( 'Confirm Password', 'fanfiction-manager' ); ?>
-						<span class="required" aria-label="<?php esc_attr_e( 'required', 'fanfiction-manager' ); ?>">*</span>
-					</label>
-					<input
-						type="password"
-						name="fanfic_reg_password_confirm"
-						id="fanfic_reg_password_confirm"
-						class="fanfic-input"
-						required
-						aria-required="true"
-						autocomplete="new-password"
-					/>
+					<p class="fanfic-field-description"><?php esc_html_e( 'We will send a link to this address so that you can choose your password.', 'fanfiction-manager' ); ?></p>
 				</div>
 
 				<div class="fanfic-form-field">
@@ -304,6 +283,11 @@ class Fanfic_Shortcodes_Forms {
 					<p class="fanfic-field-description"><?php esc_html_e( 'Plain text only, max 3000 characters.', 'fanfiction-manager' ); ?></p>
 				</div>
 
+				<?php
+				/** This action is documented in wp-login.php */
+				do_action( 'register_form' );
+				?>
+
 				<input type="hidden" name="fanfic_register_submit" value="1" />
 
 				<div class="fanfic-form-actions">
@@ -312,6 +296,9 @@ class Fanfic_Shortcodes_Forms {
 					</button>
 				</div>
 			</form>
+			<p class="fanfic-form-links">
+				<a href="<?php echo esc_url( fanfic_get_login_url() ); ?>"><?php esc_html_e( 'Already have an account? Log in', 'fanfiction-manager' ); ?></a>
+			</p>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -501,7 +488,8 @@ class Fanfic_Shortcodes_Forms {
 		}
 
 		// Get form data
-		$username = isset( $_POST['fanfic_username'] ) ? sanitize_text_field( $_POST['fanfic_username'] ) : '';
+		$username = isset( $_POST['fanfic_username'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_username'] ) ) : '';
+		// Not unslashed, because WordPress also saves and checks passwords with the slashes
 		$password = isset( $_POST['fanfic_password'] ) ? $_POST['fanfic_password'] : '';
 		$remember = isset( $_POST['fanfic_remember'] ) ? true : false;
 		$redirect_to = isset( $_POST['fanfic_redirect_to'] ) ? esc_url_raw( $_POST['fanfic_redirect_to'] ) : home_url();
@@ -532,6 +520,79 @@ class Fanfic_Shortcodes_Forms {
 	}
 
 	/**
+	 * Show reCAPTCHA in the registration forms when the keys are set
+	 *
+	 * @since 2.12.0
+	 * @return void
+	 */
+	public static function show_register_recaptcha() {
+		if ( fanfic_has_recaptcha_keys() ) {
+			// The WordPress form is narrower than the normal box
+			echo '<div class="fanfic-form-field">' . fanfic_get_recaptcha_field( did_action( 'login_init' ) ? 'compact' : 'normal' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+	}
+
+	/**
+	 * Refuse a registration without a valid reCAPTCHA answer
+	 *
+	 * @since 2.12.0
+	 * @param WP_Error $errors Registration errors.
+	 * @return WP_Error
+	 */
+	public static function validate_register_recaptcha( $errors ) {
+		if ( fanfic_has_recaptcha_keys() && ! $errors->has_errors() ) {
+			$verified = fanfic_verify_recaptcha( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			if ( is_wp_error( $verified ) ) {
+				$errors->add( $verified->get_error_code(), $verified->get_error_message() );
+			}
+		}
+
+		return $errors;
+	}
+
+	/**
+	 * Create a reader account with the registration of WordPress
+	 *
+	 * WordPress checks the data and sends the link to choose the password, so
+	 * nobody can enter without access to the email address.
+	 *
+	 * @since 2.12.0
+	 * @param string $username     Username.
+	 * @param string $email        Email address.
+	 * @param string $display_name Optional. Display name.
+	 * @param string $bio          Optional. Bio.
+	 * @return int|WP_Error User ID.
+	 */
+	public static function register_reader( $username, $email, $display_name = '', $bio = '' ) {
+		if ( strlen( $bio ) > 3000 ) {
+			return new WP_Error( 'bio_too_long', __( 'Bio must be less than 3000 characters.', 'fanfiction-manager' ) );
+		}
+
+		$user_id = register_new_user( $username, $email );
+		if ( is_wp_error( $user_id ) ) {
+			return $user_id;
+		}
+
+		if ( '' !== $display_name ) {
+			wp_update_user(
+				array(
+					'ID'           => $user_id,
+					'display_name' => wp_slash( $display_name ),
+				)
+			);
+		}
+
+		if ( '' !== $bio ) {
+			update_user_meta( $user_id, 'description', wp_slash( $bio ) );
+		}
+
+		$user = new WP_User( $user_id );
+		$user->set_role( 'fanfiction_reader' );
+
+		return $user_id;
+	}
+
+	/**
 	 * Handle registration form submission
 	 *
 	 * @since 1.0.0
@@ -552,82 +613,38 @@ class Fanfic_Shortcodes_Forms {
 			return;
 		}
 
-		$errors = array();
+		$email_failed = false;
+		add_action(
+			'wp_mail_failed',
+			function () use ( &$email_failed ) {
+				$email_failed = true;
+			}
+		);
 
-		// Get form data
-		$username = isset( $_POST['fanfic_reg_username'] ) ? sanitize_user( $_POST['fanfic_reg_username'] ) : '';
-		$email = isset( $_POST['fanfic_reg_email'] ) ? sanitize_email( $_POST['fanfic_reg_email'] ) : '';
-		$password = isset( $_POST['fanfic_reg_password'] ) ? $_POST['fanfic_reg_password'] : '';
-		$password_confirm = isset( $_POST['fanfic_reg_password_confirm'] ) ? $_POST['fanfic_reg_password_confirm'] : '';
-		$display_name = isset( $_POST['fanfic_reg_display_name'] ) ? sanitize_text_field( $_POST['fanfic_reg_display_name'] ) : '';
-		$bio = isset( $_POST['fanfic_reg_bio'] ) ? sanitize_textarea_field( $_POST['fanfic_reg_bio'] ) : '';
+		$user_id = self::register_reader(
+			isset( $_POST['fanfic_reg_username'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_reg_username'] ) ) : '',
+			isset( $_POST['fanfic_reg_email'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_reg_email'] ) ) : '',
+			isset( $_POST['fanfic_reg_display_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_reg_display_name'] ) ) : '',
+			isset( $_POST['fanfic_reg_bio'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fanfic_reg_bio'] ) ) : ''
+		);
 
-		// Validate username
-		if ( empty( $username ) ) {
-			$errors[] = __( 'Username is required.', 'fanfiction-manager' );
-		} elseif ( username_exists( $username ) ) {
-			$errors[] = __( 'Username already exists.', 'fanfiction-manager' );
-		}
-
-		// Validate email
-		if ( empty( $email ) ) {
-			$errors[] = __( 'Email is required.', 'fanfiction-manager' );
-		} elseif ( ! is_email( $email ) ) {
-			$errors[] = __( 'Invalid email address.', 'fanfiction-manager' );
-		} elseif ( email_exists( $email ) ) {
-			$errors[] = __( 'Email already registered.', 'fanfiction-manager' );
-		}
-
-		// Validate password
-		if ( empty( $password ) ) {
-			$errors[] = __( 'Password is required.', 'fanfiction-manager' );
-		} elseif ( strlen( $password ) < 8 ) {
-			$errors[] = __( 'Password must be at least 8 characters.', 'fanfiction-manager' );
-		} elseif ( $password !== $password_confirm ) {
-			$errors[] = __( 'Passwords do not match.', 'fanfiction-manager' );
-		}
-
-		// Validate bio length
-		if ( ! empty( $bio ) && strlen( $bio ) > 3000 ) {
-			$errors[] = __( 'Bio must be less than 3000 characters.', 'fanfiction-manager' );
-		}
-
-		// If errors, show them to this visitor only and redirect back
-		if ( ! empty( $errors ) ) {
-			foreach ( $errors as $error ) {
-				Fanfic_Flash_Messages::add_message( 'error', $error );
+		// Show the errors to this visitor only
+		if ( is_wp_error( $user_id ) ) {
+			foreach ( $user_id->get_error_messages() as $error ) {
+				Fanfic_Flash_Messages::add_message( 'error', html_entity_decode( wp_strip_all_tags( $error ), ENT_QUOTES, 'UTF-8' ) );
 			}
 			self::redirect_back();
 		}
 
-		// Create user
-		$user_id = wp_create_user( $username, $password, $email );
-
-		if ( is_wp_error( $user_id ) ) {
-			Fanfic_Flash_Messages::add_message( 'error', $user_id->get_error_message() );
-			self::redirect_back();
+		if ( $email_failed ) {
+			Fanfic_Flash_Messages::add_message( 'error', __( 'Your account was created, but the site could not send you the email to choose your password. Try "Lost your password?" on this page later, or contact the site administrator.', 'fanfiction-manager' ) );
+		} else {
+			Fanfic_Flash_Messages::add_message( 'success', __( 'Almost done! Open the link we sent to your email address to choose your password. If you do not see the email, look in the spam folder.', 'fanfiction-manager' ) );
 		}
 
-		// Set display name
-		if ( ! empty( $display_name ) ) {
-			wp_update_user( array(
-				'ID'           => $user_id,
-				'display_name' => $display_name,
-			) );
-		}
-
-		// Set bio
-		if ( ! empty( $bio ) ) {
-			update_user_meta( $user_id, 'description', $bio );
-		}
-
-		// Set default role to Fanfiction Reader
-		$user = new WP_User( $user_id );
-		$user->set_role( 'fanfiction_reader' );
-
-		// Success - redirect to login with success message
-        Fanfic_Flash_Messages::add_message( 'success', __( 'Registration successful! You can now log in.', 'fanfiction-manager' ) );
-		self::redirect_back();
+		$login_url = fanfic_get_login_url();
+		wp_safe_redirect( $login_url ? $login_url : wp_login_url() );
+		exit;
 	}
 
 	/**

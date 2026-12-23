@@ -1648,12 +1648,10 @@ class Fanfic_AJAX_Handlers {
 
 		$settings = get_option( 'fanfic_settings', array() );
 		$recaptcha_require_logged_in = ! empty( $settings['recaptcha_require_logged_in'] );
-		$recaptcha_site_key = get_option( 'fanfic_recaptcha_site_key', '' );
-		$recaptcha_secret_key = get_option( 'fanfic_recaptcha_secret_key', '' );
 		$should_verify_recaptcha = $is_anonymous || $recaptcha_require_logged_in;
 
 		if ( $should_verify_recaptcha ) {
-			if ( empty( $recaptcha_site_key ) || empty( $recaptcha_secret_key ) ) {
+			if ( ! fanfic_has_recaptcha_keys() ) {
 				Fanfic_AJAX_Security::send_error_response(
 					'recaptcha_not_configured',
 					__( 'reCAPTCHA is not configured. Please contact the site administrator.', 'fanfiction-manager' ),
@@ -1662,7 +1660,7 @@ class Fanfic_AJAX_Handlers {
 			}
 
 			$recaptcha_token = isset( $params['recaptcha_token'] ) ? sanitize_text_field( $params['recaptcha_token'] ) : '';
-			$recaptcha_result = self::verify_report_recaptcha( $recaptcha_token, $recaptcha_secret_key, $reporter_ip );
+			$recaptcha_result = fanfic_verify_recaptcha( $recaptcha_token );
 			if ( is_wp_error( $recaptcha_result ) ) {
 				Fanfic_AJAX_Security::send_error_response(
 					$recaptcha_result->get_error_code(),
@@ -1766,44 +1764,6 @@ class Fanfic_AJAX_Handlers {
 			array( 'report_id' => $wpdb->insert_id ),
 			__( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fanfiction-manager' )
 		);
-	}
-
-	/**
-	 * Verify report reCAPTCHA token with Google.
-	 *
-	 * @since 1.0.16
-	 * @param string $token      reCAPTCHA token.
-	 * @param string $secret_key reCAPTCHA secret key.
-	 * @param string $remote_ip  User IP.
-	 * @return true|WP_Error
-	 */
-	private static function verify_report_recaptcha( $token, $secret_key, $remote_ip ) {
-		if ( empty( $token ) ) {
-			return new WP_Error( 'missing_recaptcha_token', __( 'Please complete the reCAPTCHA verification.', 'fanfiction-manager' ) );
-		}
-
-		$response = wp_remote_post(
-			'https://www.google.com/recaptcha/api/siteverify',
-			array(
-				'timeout' => 10,
-				'body'    => array(
-					'secret'   => $secret_key,
-					'response' => $token,
-					'remoteip' => $remote_ip,
-				),
-			)
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'recaptcha_request_failed', __( 'reCAPTCHA verification failed. Please try again.', 'fanfiction-manager' ) );
-		}
-
-		$body = json_decode( wp_remote_retrieve_body( $response ), true );
-		if ( empty( $body['success'] ) ) {
-			return new WP_Error( 'invalid_recaptcha', __( 'reCAPTCHA verification failed. Please try again.', 'fanfiction-manager' ) );
-		}
-
-		return true;
 	}
 
 	/**

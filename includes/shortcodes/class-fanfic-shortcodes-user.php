@@ -226,6 +226,8 @@ class Fanfic_Shortcodes_User {
 	 * @return string Reading history list HTML.
 	 */
 	public static function user_reading_history( $atts ) {
+		global $wpdb;
+
 		// Check if user is logged in
 		if ( ! is_user_logged_in() ) {
 			return self::login_prompt( __( 'Please log in to view your reading history.', 'fanfiction-manager' ) );
@@ -237,56 +239,47 @@ class Fanfic_Shortcodes_User {
 
 		$user_id = get_current_user_id();
 
-		// Get reading history from user meta (session-based tracking)
-		$reading_history = get_user_meta( $user_id, 'fanfic_reading_history', true );
+		$history = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT i.chapter_id, TIMESTAMPDIFF(SECOND, i.updated_at, NOW()) AS age
+				FROM {$wpdb->prefix}fanfic_interactions i
+				INNER JOIN {$wpdb->posts} c ON c.ID = i.chapter_id
+				INNER JOIN {$wpdb->posts} s ON s.ID = c.post_parent
+				WHERE i.user_id = %d AND i.interaction_type = 'read'
+				AND c.post_type = 'fanfiction_chapter' AND c.post_status = 'publish'
+				AND s.post_type = 'fanfiction_story' AND s.post_status = 'publish'
+				ORDER BY i.updated_at DESC, i.id DESC
+				LIMIT %d",
+				$user_id,
+				absint( $atts['limit'] )
+			)
+		);
 
-		if ( ! $reading_history || ! is_array( $reading_history ) ) {
+		if ( empty( $history ) ) {
 			return '<div class="fanfic-reading-history fanfic-empty-state"><p>' . esc_html__( 'No reading history yet. Start reading stories!', 'fanfiction-manager' ) . '</p></div>';
 		}
-
-		// Sort by timestamp (most recent first)
-		usort( $reading_history, function( $a, $b ) {
-			return $b['timestamp'] - $a['timestamp'];
-		} );
-
-		// Limit results
-		$reading_history = array_slice( $reading_history, 0, absint( $atts['limit'] ) );
 
 		// Build output
 		$output = '<div class="fanfic-reading-history">';
 		$output .= '<h2>' . esc_html__( 'Recently Read', 'fanfiction-manager' ) . '</h2>';
 		$output .= '<ul class="fanfic-history-list">';
 
-		foreach ( $reading_history as $item ) {
-			$chapter_id = isset( $item['chapter_id'] ) ? absint( $item['chapter_id'] ) : 0;
-			$timestamp = isset( $item['timestamp'] ) ? absint( $item['timestamp'] ) : 0;
-
-			if ( ! $chapter_id || ! $timestamp ) {
-				continue;
-			}
-
-			$chapter = get_post( $chapter_id );
-
-			if ( ! $chapter || 'fanfiction_chapter' !== $chapter->post_type || 'publish' !== $chapter->post_status ) {
-				continue;
-			}
-
-			$story_id = $chapter->post_parent;
-			$story = get_post( $story_id );
-
-			if ( ! $story || 'fanfiction_story' !== $story->post_type ) {
+		foreach ( $history as $item ) {
+			$chapter = get_post( $item->chapter_id );
+			$story   = get_post( $chapter->post_parent );
+			if ( ! fanfic_current_user_can_view_post( $story->ID ) ) {
 				continue;
 			}
 
 			$chapter_url = get_permalink( $chapter->ID );
 			$story_url = get_permalink( $story->ID );
-			$time_ago = human_time_diff( $timestamp, current_time( 'timestamp' ) );
+			$time_ago = human_time_diff( time() - (int) $item->age );
 
 			$output .= '<li class="fanfic-history-item">';
 			$output .= '<div class="fanfic-history-info">';
 			$output .= '<h3><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h3>';
 			$output .= '<p class="fanfic-history-chapter">';
-			$output .= '<a href="' . esc_url( $chapter_url ) . '">' . esc_html( $chapter->post_title ) . '</a>';
+			$output .= '<a href="' . esc_url( $chapter_url ) . '">' . esc_html( Fanfic_Shortcodes_Navigation::get_chapter_display_title( $chapter->ID, $chapter->post_title ) ) . '</a>';
 			$output .= '</p>';
 			$output .= '<p class="fanfic-history-meta">';
 			$output .= sprintf(
@@ -793,96 +786,6 @@ class Fanfic_Shortcodes_User {
 		set_transient( $cache_key, $count, 5 * MINUTE_IN_SECONDS );
 
 		return max( 0, $count );
-	}
-
-	/**
-	 * Render reading history
-	 *
-	 * Public helper method for templates to render reading history.
-	 *
-	 * @since 1.0.0
-	 * @param array $args Arguments (limit, etc).
-	 * @return string HTML output of reading history.
-	 */
-	public static function render_reading_history( $args = array() ) {
-		$defaults = array(
-			'limit' => 5,
-		);
-		$args = wp_parse_args( $args, $defaults );
-
-		// Check if user is logged in
-		if ( ! is_user_logged_in() ) {
-			return '<div class="fanfic-reading-history fanfic-empty-state"><p>' . esc_html__( 'Please log in to view your reading history.', 'fanfiction-manager' ) . '</p></div>';
-		}
-
-		$user_id = get_current_user_id();
-
-		// Get reading history from user meta (session-based tracking)
-		$reading_history = get_user_meta( $user_id, 'fanfic_reading_history', true );
-
-		if ( ! $reading_history || ! is_array( $reading_history ) ) {
-			return '<div class="fanfic-reading-history fanfic-empty-state"><p>' . esc_html__( 'No reading history yet. Start reading stories!', 'fanfiction-manager' ) . '</p></div>';
-		}
-
-		// Sort by timestamp (most recent first)
-		usort( $reading_history, function( $a, $b ) {
-			return $b['timestamp'] - $a['timestamp'];
-		} );
-
-		// Limit results
-		$reading_history = array_slice( $reading_history, 0, absint( $args['limit'] ) );
-
-		// Build output
-		$output = '<div class="fanfic-reading-history">';
-		$output .= '<h2>' . esc_html__( 'Recently Read', 'fanfiction-manager' ) . '</h2>';
-		$output .= '<ul class="fanfic-history-list">';
-
-		foreach ( $reading_history as $item ) {
-			$chapter_id = isset( $item['chapter_id'] ) ? absint( $item['chapter_id'] ) : 0;
-			$timestamp = isset( $item['timestamp'] ) ? absint( $item['timestamp'] ) : 0;
-
-			if ( ! $chapter_id || ! $timestamp ) {
-				continue;
-			}
-
-			$chapter = get_post( $chapter_id );
-
-			if ( ! $chapter || 'fanfiction_chapter' !== $chapter->post_type || 'publish' !== $chapter->post_status ) {
-				continue;
-			}
-
-			$story_id = $chapter->post_parent;
-			$story = get_post( $story_id );
-
-			if ( ! $story || 'fanfiction_story' !== $story->post_type ) {
-				continue;
-			}
-
-			$chapter_url = get_permalink( $chapter->ID );
-			$story_url = get_permalink( $story->ID );
-			$time_ago = human_time_diff( $timestamp, current_time( 'timestamp' ) );
-
-			$output .= '<li class="fanfic-history-item">';
-			$output .= '<div class="fanfic-history-info">';
-			$output .= '<h3><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h3>';
-			$output .= '<p class="fanfic-history-chapter">';
-			$output .= '<a href="' . esc_url( $chapter_url ) . '">' . esc_html( $chapter->post_title ) . '</a>';
-			$output .= '</p>';
-			$output .= '<p class="fanfic-history-meta">';
-			$output .= sprintf(
-				/* translators: %s: time ago */
-				esc_html__( 'Read %s ago', 'fanfiction-manager' ),
-				esc_html( $time_ago )
-			);
-			$output .= '</p>';
-			$output .= '</div>';
-			$output .= '</li>';
-		}
-
-		$output .= '</ul>';
-		$output .= '</div>';
-
-		return $output;
 	}
 
 	/**

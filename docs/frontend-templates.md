@@ -28,7 +28,7 @@ These pages exist as real WordPress pages in `wp_posts` table:
   - Shortcode: `[fanfic-login-form]`
 
 - **Register Page** (`/plugin_base_name/register/`)
-  - Custom registration form with username, email, password, and optional author profile fields (display name, bio)
+  - Registration form with username, email and optional profile fields (display name, bio). It uses the registration of WordPress (`register_new_user()`), which emails a link to choose the password. With the Google reCAPTCHA keys set, the form asks for reCAPTCHA. The `register_form` and `registration_errors` hooks of WordPress work, so other captcha plugins do too
   - Shortcode: `[fanfic-register-form]`
 
 - **Password Reset Page** (`/plugin_base_name/password-reset/`)
