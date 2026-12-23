@@ -65,6 +65,7 @@ class Fanfic_Comments {
 
 		// Block banned users from posting comments.
 		add_filter( 'preprocess_comment', array( __CLASS__, 'block_banned_user_comment_submission' ) );
+		add_filter( 'preprocess_comment', array( __CLASS__, 'block_comment_on_hidden_content' ) );
 		add_filter( 'preprocess_comment', array( __CLASS__, 'validate_guest_comment_recaptcha' ) );
 	}
 
@@ -615,6 +616,32 @@ class Fanfic_Comments {
 			esc_html__( 'Commenting Disabled', 'fanfiction-manager' ),
 			array( 'response' => 403 )
 		);
+	}
+
+	/**
+	 * Refuse comments on stories and chapters that readers cannot see.
+	 *
+	 * WordPress only looks at the chapter, not at its hidden or blocked story.
+	 *
+	 * @since 2.8.1
+	 * @param array $commentdata Raw comment payload.
+	 * @return array
+	 */
+	public static function block_comment_on_hidden_content( $commentdata ) {
+		$post_id   = isset( $commentdata['comment_post_ID'] ) ? absint( $commentdata['comment_post_ID'] ) : 0;
+		$post_type = get_post_type( $post_id );
+		$is_hidden = ( 'fanfiction_story' === $post_type && ! fanfic_is_story_publicly_visible( $post_id ) )
+			|| ( 'fanfiction_chapter' === $post_type && ! fanfic_is_chapter_publicly_visible( $post_id ) );
+
+		if ( $is_hidden ) {
+			wp_die(
+				esc_html__( 'Comments are closed for this content.', 'fanfiction-manager' ),
+				esc_html__( 'Commenting Disabled', 'fanfiction-manager' ),
+				array( 'response' => 403 )
+			);
+		}
+
+		return $commentdata;
 	}
 
 	/**

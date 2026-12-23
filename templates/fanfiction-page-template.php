@@ -129,6 +129,9 @@ if ( $use_block_shell ) {
 		);
 
 		echo $header_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	} elseif ( null !== $header_output ) {
+		// WordPress loads header.php only once, so print the header captured for detection
+		echo $header_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	} else {
 		// No modification needed, just output header directly
 		$fanfic_render_theme_header();

@@ -131,7 +131,7 @@ class Fanfic_Validation {
 		// }
 
 		// Check content
-		if ( ! $chapter || empty( trim( strip_tags( $chapter->post_content ) ) ) ) {
+		if ( ! $chapter || ! self::has_text( $chapter->post_content ) ) {
 			$missing_fields['content'] = __( 'Your chapter must have content.', 'fanfiction-manager' );
 		}
 
@@ -151,22 +151,7 @@ class Fanfic_Validation {
 				$missing_fields['chapter_number'] = __( 'Your chapter must have a number assigned.', 'fanfiction-manager' );
 			} else {
 				// Check if another chapter has the same number
-				$duplicate_chapters = get_posts( array(
-					'post_type'      => 'fanfiction_chapter',
-					'post_parent'    => $chapter->post_parent,
-					'post_status'    => 'any',
-					'posts_per_page' => 1,
-					'fields'         => 'ids',
-					'post__not_in'   => array( $chapter_id ),
-					'meta_query'     => array(
-						array(
-							'key'   => '_fanfic_chapter_number',
-							'value' => $chapter_number,
-						),
-					),
-				) );
-
-				if ( ! empty( $duplicate_chapters ) ) {
+				if ( self::is_chapter_number_taken( $chapter->post_parent, $chapter_number, $chapter_id ) ) {
 					$missing_fields['duplicate_chapter_number'] = __( 'Another chapter in this story already has this number.', 'fanfiction-manager' );
 				}
 			}
@@ -176,6 +161,47 @@ class Fanfic_Validation {
 			'can_publish'    => empty( $missing_fields ),
 			'missing_fields' => $missing_fields,
 		);
+	}
+
+	/**
+	 * Check if another chapter of the story has a number.
+	 *
+	 * Hidden chapters count too, because the number is part of the address.
+	 *
+	 * @since 2.8.1
+	 * @param int $story_id   Story ID.
+	 * @param int $number     Chapter number.
+	 * @param int $exclude_id Optional. Chapter ID to ignore.
+	 * @return bool
+	 */
+	public static function is_chapter_number_taken( $story_id, $number, $exclude_id = 0 ) {
+		return (bool) get_posts( array(
+			'post_type'      => 'fanfiction_chapter',
+			'post_parent'    => $story_id,
+			'post_status'    => 'any',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'post__not_in'   => array_filter( array( $exclude_id ) ),
+			'meta_query'     => array(
+				array(
+					'key'   => '_fanfic_chapter_number',
+					'value' => $number,
+				),
+			),
+		) );
+	}
+
+	/**
+	 * Check if content has text, and not only tags or blank spaces.
+	 *
+	 * @since 2.8.1
+	 * @param string $content HTML content.
+	 * @return bool
+	 */
+	public static function has_text( $content ) {
+		$text = html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES, 'UTF-8' );
+
+		return '' !== preg_replace( '/[\s\x{00A0}]+/u', '', $text );
 	}
 
 	/**
