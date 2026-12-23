@@ -1244,12 +1244,14 @@ class Fanfic_Database_Setup {
 	/**
 	 * Move the action buttons of a saved story template under the header, next to a link to the first chapter.
 	 *
+	 * A template without the buttons stays as it is: its owner took them out.
+	 *
 	 * @since 2.10.0
 	 * @return void
 	 */
 	private static function move_story_template_actions() {
 		$template = get_option( 'fanfic_shortcode_story_view', '' );
-		if ( ! is_string( $template ) || false === strpos( $template, '</header>' ) || false !== strpos( $template, '[first-chapter]' ) ) {
+		if ( ! is_string( $template ) || false === strpos( $template, '</header>' ) || false === strpos( $template, '[fanfiction-action-buttons]' ) || false !== strpos( $template, '[first-chapter]' ) ) {
 			return;
 		}
 
