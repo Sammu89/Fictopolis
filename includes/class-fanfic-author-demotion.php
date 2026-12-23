@@ -86,6 +86,9 @@ class Fanfic_Author_Demotion {
 		add_action( self::CRON_HOOK, array( __CLASS__, 'start_demotion_run' ) );
 		add_action( self::CONTINUATION_HOOK, array( __CLASS__, 'run_demotion_batch' ) );
 
+		// Promotion happens as soon as a reader has a visible story
+		add_action( 'transition_post_status', array( __CLASS__, 'auto_promote_to_author' ), 10, 3 );
+
 		// Re-schedule when cron hour setting changes
 		add_action( 'update_option_fanfic_settings', array( __CLASS__, 'reschedule_on_settings_change' ), 10, 2 );
 
@@ -236,7 +239,7 @@ class Fanfic_Author_Demotion {
 				$result['processed']++;
 				$last_user_id = max( $last_user_id, absint( $author_id ) );
 
-				$story_count = count_user_posts( $author_id, 'fanfiction_story', true );
+				$story_count = (int) count_user_posts( $author_id, 'fanfiction_story', true );
 				if ( 0 === $story_count && self::demote_author( $author_id ) ) {
 					$result['demoted']++;
 				}
@@ -292,7 +295,7 @@ class Fanfic_Author_Demotion {
 			$processed++;
 
 			// Count published stories
-			$story_count = count_user_posts( $author_id, 'fanfiction_story', true );
+			$story_count = (int) count_user_posts( $author_id, 'fanfiction_story', true );
 
 			// Demote if no published stories
 			if ( 0 === $story_count ) {
@@ -312,7 +315,7 @@ class Fanfic_Author_Demotion {
 	/**
 	 * Demote a single author to 'fanfiction_reader' role
 	 *
-	 * Changes role to subscriber and stores tracking metadata.
+	 * Changes role to reader and stores tracking metadata.
 	 *
 	 * @since 1.0.0
 	 * @param int $user_id User ID to demote.
@@ -335,8 +338,9 @@ class Fanfic_Author_Demotion {
 			return false;
 		}
 
-		// Demote to subscriber (fanfiction_reader)
-		$user->set_role( 'subscriber' );
+		// Other WordPress roles of the user stay as they are
+		$user->remove_role( 'fanfiction_author' );
+		$user->add_role( 'fanfiction_reader' );
 
 		// Store metadata
 		update_user_meta( $user_id, '_fanfic_auto_demoted', '1' );
@@ -344,9 +348,6 @@ class Fanfic_Author_Demotion {
 
 		// Log the demotion
 		self::log_demotion( $user_id );
-
-		// Send notification email
-		self::send_demotion_notification( $user_id );
 
 		// Fire action hook for extensibility
 		do_action( 'fanfic_author_demoted', $user_id );
@@ -382,73 +383,6 @@ class Fanfic_Author_Demotion {
 	}
 
 	/**
-	 * Send demotion notification email to user
-	 *
-	 * Queues an email notification informing the user of their demotion.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID to notify.
-	 * @return void
-	 */
-	private static function send_demotion_notification( $user_id ) {
-		// Check if email sender class is available
-		if ( ! class_exists( 'Fanfic_Email_Sender' ) ) {
-			return;
-		}
-
-		$user = get_userdata( $user_id );
-		if ( ! $user ) {
-			return;
-		}
-
-		// Prepare notification variables
-		$variables = array(
-			'user_name'    => $user->display_name,
-			'site_name'    => get_bloginfo( 'name' ),
-			'site_url'     => home_url(),
-			'dashboard_url' => home_url( '/dashboard' ),
-		);
-
-		// Queue email (if notification system is implemented)
-		// For now, we'll send a simple email directly
-		$subject = sprintf(
-			/* translators: %s: Site name */
-			__( 'Your author status on %s has been updated', 'fanfiction-manager' ),
-			get_bloginfo( 'name' )
-		);
-
-		$message = sprintf(
-			/* translators: 1: User display name, 2: Site name */
-			__( 'Hi %1$s,
-
-Your account on %2$s has been updated to Reader status because you don\'t currently have any published stories.
-
-This is an automatic process to keep our user roles accurate. If you publish a new story, you will automatically be promoted back to Author status.
-
-You can still:
-- Read and follow stories
-- Comment on stories
-- Follow your favorite authors
-- Manage your reading preferences
-
-To regain Author status, simply publish a new story!
-
-Best regards,
-The %2$s Team', 'fanfiction-manager' ),
-			$user->display_name,
-			get_bloginfo( 'name' )
-		);
-
-		// Send email using WordPress wp_mail
-		wp_mail(
-			$user->user_email,
-			$subject,
-			$message,
-			array( 'Content-Type: text/plain; charset=UTF-8' )
-		);
-	}
-
-	/**
 	 * Get demotion statistics
 	 *
 	 * Returns counts of auto-demoted users and candidates for demotion.
@@ -477,7 +411,7 @@ The %2$s Team', 'fanfiction-manager' ),
 
 		$candidates = 0;
 		foreach ( $all_authors as $author_id ) {
-			$story_count = count_user_posts( $author_id, 'fanfiction_story', true );
+			$story_count = (int) count_user_posts( $author_id, 'fanfiction_story', true );
 			if ( 0 === $story_count ) {
 				$candidates++;
 			}
@@ -591,5 +525,50 @@ The %2$s Team', 'fanfiction-manager' ),
 			$budget = max( 10, min( $budget, $max_exec - 5 ) );
 		}
 		return $budget;
+	}
+
+	/**
+	 * Auto-promote reader to author when first story is published
+	 *
+	 * @since 1.0.0
+	 * @param string  $new_status New post status
+	 * @param string  $old_status Old post status
+	 * @param WP_Post $post       Post object
+	 * @return void
+	 */
+	public static function auto_promote_to_author( $new_status, $old_status, $post ) {
+		// Only for fanfiction stories
+		if ( 'fanfiction_story' !== $post->post_type ) {
+			return;
+		}
+
+		// Only when transitioning to published
+		if ( 'publish' !== $new_status || 'publish' === $old_status ) {
+			return;
+		}
+
+		// Get author
+		$author = get_userdata( $post->post_author );
+		if ( ! $author ) {
+			return;
+		}
+
+		// Check if user is a reader (fanfiction_reader role)
+		if ( ! in_array( 'fanfiction_reader', $author->roles, true ) ) {
+			return;
+		}
+
+		// Count total published stories
+		$story_count = (int) count_user_posts( $post->post_author, 'fanfiction_story', true );
+
+		// Promote to author as soon as they have a published story
+		if ( $story_count > 0 ) {
+			$author->remove_role( 'fanfiction_reader' );
+			$author->add_role( 'fanfiction_author' );
+			update_user_meta( $post->post_author, 'fanfic_auto_promoted', '1' );
+			update_user_meta( $post->post_author, 'fanfic_auto_promoted_at', current_time( 'mysql' ) );
+
+			do_action( 'fanfic_user_auto_promoted', $post->post_author );
+		}
 	}
 }

@@ -22,9 +22,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 2.8.0
  */
-class Fanfic_Series {
+class Fanfic_Series extends Fanfic_Story_List {
 
 	const POST_TYPE       = 'fanfiction_series';
+	const TABLE           = 'fanfic_series_stories';
+	const LIST_COLUMN     = 'series_id';
+	const FORM_PREFIX     = 'fanfic_series';
 	const COVER_META      = '_fanfic_featured_image';
 	const STATUS_PENDING  = 'pending';
 	const STATUS_ACCEPTED = 'accepted';
@@ -76,18 +79,6 @@ class Fanfic_Series {
 	 */
 	public static function is_enabled() {
 		return (bool) Fanfic_Settings::get_setting( 'enable_series', true );
-	}
-
-	/**
-	 * Get the stories table name.
-	 *
-	 * @since 2.8.0
-	 * @return string
-	 */
-	private static function get_table_name() {
-		global $wpdb;
-
-		return $wpdb->prefix . 'fanfic_series_stories';
 	}
 
 	// ========================================================================
@@ -323,33 +314,6 @@ class Fanfic_Series {
 		);
 	}
 
-	/**
-	 * Find a story by the address of its page or of one of its chapters.
-	 *
-	 * @since 2.8.0
-	 * @param string $url Story URL.
-	 * @return int Story ID, 0 when there is none.
-	 */
-	public static function find_story_by_url( $url ) {
-		$manager = Fanfic_URL_Manager::get_instance();
-		$base    = wp_parse_url( $manager->build_url( array( $manager->get_base_slug(), $manager->get_story_path() ) ) );
-		$url     = wp_parse_url( trim( $url ) );
-
-		if ( empty( $url['host'] ) || empty( $url['path'] ) ) {
-			return 0;
-		}
-
-		$same_host = preg_replace( '/^www\./i', '', strtolower( $url['host'] ) ) === preg_replace( '/^www\./i', '', strtolower( $base['host'] ) );
-		if ( ! $same_host || 0 !== strpos( $url['path'], $base['path'] ) ) {
-			return 0;
-		}
-
-		$slug  = strtok( substr( $url['path'], strlen( $base['path'] ) ), '/' );
-		$story = $slug ? get_page_by_path( $slug, OBJECT, 'fanfiction_story' ) : null;
-
-		return $story ? (int) $story->ID : 0;
-	}
-
 	// ========================================================================
 	// CHANGING
 	// ========================================================================
@@ -565,41 +529,6 @@ class Fanfic_Series {
 		return true;
 	}
 
-	/**
-	 * Move a story one place up or down.
-	 *
-	 * @since 2.8.0
-	 * @param int $series_id Series ID.
-	 * @param int $story_id  Story ID.
-	 * @param int $offset    -1 for up, 1 for down.
-	 * @return void
-	 */
-	public static function move_story( $series_id, $story_id, $offset ) {
-		global $wpdb;
-
-		$story_ids = array_map( 'intval', wp_list_pluck( self::get_entries( $series_id ), 'story_id' ) );
-		$from      = array_search( (int) $story_id, $story_ids, true );
-		if ( false === $from || ! isset( $story_ids[ $from + $offset ] ) ) {
-			return;
-		}
-
-		$story_ids[ $from ]           = $story_ids[ $from + $offset ];
-		$story_ids[ $from + $offset ] = (int) $story_id;
-
-		foreach ( $story_ids as $index => $id ) {
-			$wpdb->update(
-				self::get_table_name(),
-				array( 'position' => $index + 1 ),
-				array(
-					'series_id' => $series_id,
-					'story_id'  => $id,
-				),
-				array( '%d' ),
-				array( '%d', '%d' )
-			);
-		}
-	}
-
 	// ========================================================================
 	// REQUESTS
 	// ========================================================================
@@ -620,52 +549,7 @@ class Fanfic_Series {
 			return;
 		}
 
-		global $wp_query;
-		$wp_query->set_404();
-		status_header( 404 );
-		nocache_headers();
-		include get_404_template();
-		exit;
-	}
-
-	/**
-	 * Print the hidden fields that identify a series form.
-	 *
-	 * The button that sends the form names the action.
-	 *
-	 * @since 2.8.0
-	 * @param int $series_id Series ID, 0 for a new series.
-	 * @param int $story_id  Story ID, 0 when the form is not about one story.
-	 * @return void
-	 */
-	public static function render_form_fields( $series_id = 0, $story_id = 0 ) {
-		// The same nonce appears in many forms of a page, so the field has no ID.
-		printf( '<input type="hidden" name="fanfic_series_nonce" value="%s">', esc_attr( wp_create_nonce( 'fanfic_series_' . $series_id ) ) );
-		printf( '<input type="hidden" name="fanfic_series_id" value="%d">', absint( $series_id ) );
-		if ( $story_id ) {
-			printf( '<input type="hidden" name="fanfic_series_story_id" value="%d">', absint( $story_id ) );
-		}
-	}
-
-	/**
-	 * Print a button that sends a series form.
-	 *
-	 * @since 2.8.0
-	 * @param string $action   Action name.
-	 * @param string $label    Label.
-	 * @param string $icon     Dashicon class.
-	 * @param string $classes  Extra button classes.
-	 * @param bool   $disabled Whether the button does nothing.
-	 * @return void
-	 */
-	public static function render_form_button( $action, $label, $icon, $classes = '', $disabled = false ) {
-		printf(
-			'<button type="submit" name="fanfic_series_action" value="%1$s" class="fanfic-button %2$s"%3$s>%4$s</button>',
-			esc_attr( $action ),
-			esc_attr( $classes ),
-			disabled( $disabled, true, false ),
-			fanfic_get_button_content_markup( $label, $icon ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		);
+		self::show_not_found();
 	}
 
 	/**
@@ -798,22 +682,6 @@ class Fanfic_Series {
 	}
 
 	/**
-	 * Show the outcome of a form on the next page.
-	 *
-	 * @since 2.8.0
-	 * @param mixed  $result  WP_Error on failure.
-	 * @param string $success Message for success.
-	 * @return void
-	 */
-	private static function add_result_message( $result, $success ) {
-		if ( is_wp_error( $result ) ) {
-			Fanfic_Flash_Messages::add_message( 'error', $result->get_error_message() );
-		} else {
-			Fanfic_Flash_Messages::add_message( 'success', $success );
-		}
-	}
-
-	/**
 	 * Go to the edit page of a series, or to the series in the dashboard.
 	 *
 	 * @since 2.8.0
@@ -890,17 +758,6 @@ class Fanfic_Series {
 				'%' . $wpdb->esc_like( sprintf( '"story_id":%d,"series_id":%d,', $story_id, $series_id ) ) . '%'
 			)
 		);
-	}
-
-	/**
-	 * Get a title as plain text.
-	 *
-	 * @since 2.8.0
-	 * @param int $post_id Story or series ID.
-	 * @return string
-	 */
-	private static function get_plain_title( $post_id ) {
-		return wp_specialchars_decode( get_post_field( 'post_title', $post_id ), ENT_QUOTES );
 	}
 
 	/**

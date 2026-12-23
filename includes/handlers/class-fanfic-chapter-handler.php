@@ -109,6 +109,29 @@ class Fanfic_Chapter_Handler {
 	}
 
 	/**
+	 * Get the chapter type sent by the form.
+	 *
+	 * @since 2.8.1
+	 * @return string prologue, chapter or epilogue.
+	 */
+	private static function get_submitted_chapter_type() {
+		$type = isset( $_POST['fanfic_chapter_type'] ) ? sanitize_key( wp_unslash( $_POST['fanfic_chapter_type'] ) ) : '';
+
+		return in_array( $type, array( 'prologue', 'epilogue' ), true ) ? $type : 'chapter';
+	}
+
+	/**
+	 * Use the same line breaks as the saved content, because browsers send others.
+	 *
+	 * @since 2.8.1
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private static function normalize_line_breaks( $text ) {
+		return trim( str_replace( "\r\n", "\n", (string) $text ) );
+	}
+
+	/**
 	 * Check whether content changed significantly (same threshold as search index logic).
 	 *
 	 * @since 2.1.0
@@ -258,7 +281,7 @@ class Fanfic_Chapter_Handler {
 		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( $_POST['fanfic_chapter_action'] ) : 'publish';
 		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
 		error_log( 'Create chapter - Action: ' . $chapter_action . ', Status: ' . $chapter_status );
-		$chapter_type = isset( $_POST['fanfic_chapter_type'] ) ? sanitize_text_field( $_POST['fanfic_chapter_type'] ) : 'chapter';
+		$chapter_type = self::get_submitted_chapter_type();
 		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( $_POST['fanfic_chapter_title'] ) : '';
 		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( $_POST['fanfic_chapter_content'] ) : '';
 		$publish_date_raw = isset( $_POST['fanfic_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_publish_date'] ) ) : '';
@@ -287,15 +310,19 @@ class Fanfic_Chapter_Handler {
 			$chapter_number = isset( $_POST['fanfic_chapter_number'] ) ? absint( $_POST['fanfic_chapter_number'] ) : 0;
 		}
 
-		// Validate
-		if ( 'chapter' === $chapter_type && ! $chapter_number ) {
-			$errors[] = __( 'Chapter number is required.', 'fanfiction-manager' );
+		// Validate before saving, so a refused chapter never stays behind as a hidden copy
+		if ( 'chapter' === $chapter_type ) {
+			if ( ! $chapter_number ) {
+				$errors[] = __( 'Chapter number is required.', 'fanfiction-manager' );
+			} elseif ( Fanfic_Validation::is_chapter_number_taken( $story_id, $chapter_number ) ) {
+				$errors[] = __( 'Another chapter in this story already has this number.', 'fanfiction-manager' );
+			}
 		}
 
 		// Note: Chapter title is optional - chapters can have no title
 		// and will display as "Prologue", "Chapter X", "Epilogue" instead
 
-		if ( empty( $content ) ) {
+		if ( ! Fanfic_Validation::has_text( $content ) ) {
 			$errors[] = __( 'Chapter content is required.', 'fanfiction-manager' );
 		}
 
@@ -357,7 +384,7 @@ class Fanfic_Chapter_Handler {
 		update_post_meta( $chapter_id, '_fanfic_author_notes_enabled', $notes_enabled );
 		update_post_meta( $chapter_id, '_fanfic_author_notes_position', $notes_position );
 		update_post_meta( $chapter_id, '_fanfic_author_notes', $notes_content );
-		$chapter_comments_enabled = isset( $_POST['fanfic_chapter_comments_enabled'] ) ? '1' : '0';
+		$chapter_comments_enabled = isset( $_POST['fanfic_chapter_comments_enabled'] ) && '1' === $_POST['fanfic_chapter_comments_enabled'] ? '1' : '0';
 		update_post_meta( $chapter_id, '_fanfic_chapter_comments_enabled', $chapter_comments_enabled );
 
 		// If user wants to publish, validate chapter first
@@ -518,7 +545,10 @@ class Fanfic_Chapter_Handler {
 		// Get and sanitize form data
 		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( $_POST['fanfic_chapter_action'] ) : 'publish';
 		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
-		$chapter_type = isset( $_POST['fanfic_chapter_type'] ) ? sanitize_text_field( $_POST['fanfic_chapter_type'] ) : 'chapter';
+		if ( 'update' === $chapter_action ) {
+			$chapter_status = $chapter->post_status;
+		}
+		$chapter_type = self::get_submitted_chapter_type();
 		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( $_POST['fanfic_chapter_title'] ) : '';
 		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( $_POST['fanfic_chapter_content'] ) : '';
 		$publish_date_raw = isset( $_POST['fanfic_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_publish_date'] ) ) : '';
@@ -533,7 +563,8 @@ class Fanfic_Chapter_Handler {
 		$current_publish_date = isset( $chapter->post_date ) ? substr( (string) $chapter->post_date, 0, 10 ) : '';
 		$new_publish_date = is_array( $publish_date_data ) ? substr( (string) $publish_date_data['local'], 0, 10 ) : $current_publish_date;
 		$publish_date_changed = is_array( $publish_date_data ) && $new_publish_date !== $current_publish_date;
-		$content_unchanged = ( (string) $chapter->post_content === (string) $content );
+		$new_content = self::normalize_line_breaks( wp_unslash( $content ) );
+		$content_unchanged = self::normalize_line_breaks( $chapter->post_content ) === $new_content;
 		$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
 		$is_forward_publish_date_change = false;
 		if ( is_array( $publish_date_data ) ) {
@@ -545,7 +576,7 @@ class Fanfic_Chapter_Handler {
 		}
 
 		// Anti-cheat validation: forward date changes require qualifying chapter content update.
-		if ( $is_forward_publish_date_change && ! self::is_content_significantly_changed( (string) $chapter->post_content, (string) $content ) ) {
+		if ( $is_forward_publish_date_change && ! self::is_content_significantly_changed( (string) $chapter->post_content, $new_content ) ) {
 			$errors[] = __( 'To set a newer publication date, first make a substantial update to the chapter content. Date-only changes are not allowed.', 'fanfiction-manager' );
 		}
 
@@ -575,9 +606,9 @@ class Fanfic_Chapter_Handler {
 			}
 		} elseif ( 'epilogue' === $chapter_type ) {
 			// When editing, preserve the existing epilogue number if it was already an epilogue
-			if ( 'epilogue' === $old_type ) {
-				$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
-			} else {
+			$chapter_number = 'epilogue' === $old_type ? absint( get_post_meta( $chapter_id, '_fanfic_chapter_number', true ) ) : 0;
+			// A lower number would place the epilogue before the chapters
+			if ( $chapter_number < 1000 ) {
 				$chapter_number = self::get_next_epilogue_number( $story_id );
 			}
 		} else {
@@ -585,15 +616,19 @@ class Fanfic_Chapter_Handler {
 			$chapter_number = isset( $_POST['fanfic_chapter_number'] ) ? absint( $_POST['fanfic_chapter_number'] ) : 0;
 		}
 
-		// Validate
-		if ( 'chapter' === $chapter_type && ! $chapter_number ) {
-			$errors[] = __( 'Chapter number is required.', 'fanfiction-manager' );
+		// Validate before saving, so a refused chapter never stays behind as a hidden copy
+		if ( 'chapter' === $chapter_type ) {
+			if ( ! $chapter_number ) {
+				$errors[] = __( 'Chapter number is required.', 'fanfiction-manager' );
+			} elseif ( Fanfic_Validation::is_chapter_number_taken( $story_id, $chapter_number, $chapter_id ) ) {
+				$errors[] = __( 'Another chapter in this story already has this number.', 'fanfiction-manager' );
+			}
 		}
 
 		// Note: Chapter title is optional - chapters can have no title
 		// and will display as "Prologue", "Chapter X", "Epilogue" instead
 
-		if ( empty( $content ) ) {
+		if ( ! Fanfic_Validation::has_text( $content ) ) {
 			$errors[] = __( 'Chapter content is required.', 'fanfiction-manager' );
 		}
 
@@ -653,7 +688,7 @@ class Fanfic_Chapter_Handler {
 		update_post_meta( $chapter_id, '_fanfic_author_notes_enabled', $notes_enabled );
 		update_post_meta( $chapter_id, '_fanfic_author_notes_position', $notes_position );
 		update_post_meta( $chapter_id, '_fanfic_author_notes', $notes_content );
-		$chapter_comments_enabled = isset( $_POST['fanfic_chapter_comments_enabled'] ) ? '1' : '0';
+		$chapter_comments_enabled = isset( $_POST['fanfic_chapter_comments_enabled'] ) && '1' === $_POST['fanfic_chapter_comments_enabled'] ? '1' : '0';
 		update_post_meta( $chapter_id, '_fanfic_chapter_comments_enabled', $chapter_comments_enabled );
 
 		// If user wants to publish (and it wasn't already published), validate chapter first

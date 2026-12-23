@@ -50,6 +50,7 @@ Changing a chapter number reorders all subsequent `menu_order` values automatica
 - Stories: `post_type = 'story'`, hierarchical = true (post_parent = main plugin page ID).
 - Chapters: `post_type = 'chapter'`, hierarchical = true (post_parent = story ID).
 - Series: `post_type = 'fanfiction_series'`. Their stories and order are in the table `fanfic_series_stories`.
+- Collections: `post_type = 'fanfic_collection'`. A private collection has the status `private`. Their stories and order are in the table `fanfic_collection_stories`.
 
 URLs generated like `/plugin_base_name/my-story/chapter-1/`.
 

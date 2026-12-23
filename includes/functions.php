@@ -303,7 +303,7 @@ function fanfic_get_frontend_preview_modes( $context = '' ) {
 		),
 	);
 
-	if ( in_array( $context, array( 'dashboard', 'edit-story', 'edit-chapter', 'edit-series', 'edit-profile' ), true ) ) {
+	if ( in_array( $context, array( 'dashboard', 'edit-story', 'edit-chapter', 'edit-series', 'edit-collection', 'edit-profile' ), true ) ) {
 		unset( $modes['guest'], $modes['banned'] );
 	}
 
@@ -345,6 +345,10 @@ function fanfic_get_frontend_preview_context() {
 
 	if ( is_singular( 'fanfiction_series' ) && 'edit' === $action ) {
 		return 'edit-series';
+	}
+
+	if ( is_singular( 'fanfic_collection' ) && 'edit' === $action ) {
+		return 'edit-collection';
 	}
 
 	return '';
@@ -2733,6 +2737,8 @@ function fanfic_render_page_alerts( $context = '' ) {
  * 'view-chapter' — Chapter reading page
  * 'view-series'  — Series page
  * 'edit-series'  — Series edit form
+ * 'view-collection' — Collection page
+ * 'edit-collection' — Collection edit form
  * 'edit-profile' — Profile edit form
  * 'view-profile' — Public author profile
  * 'members'      — Members listing
@@ -3534,6 +3540,7 @@ function fanfic_render_breadcrumb( $context, $args = array() ) {
 		'chapter_id'    => 0,
 		'chapter_title' => '',
 		'series_id'     => 0,
+		'collection_id' => 0,
 		'user_id'       => 0,
 		'username'      => '',
 		'is_edit_mode'  => false,
@@ -3720,6 +3727,34 @@ function fanfic_render_breadcrumb( $context, $args = array() ) {
 			$items[] = array(
 				'url'    => '',
 				'label'  => get_the_title( $args['series_id'] ),
+				'active' => true,
+			);
+			break;
+
+		case 'view-collection':
+			$items[] = array(
+				'url'   => $stories_breadcrumb_url,
+				'label' => __( 'Stories', 'fanfiction-manager' ),
+			);
+			$items[] = array(
+				'url'    => '',
+				'label'  => get_the_title( $args['collection_id'] ),
+				'active' => true,
+			);
+			break;
+
+		case 'edit-collection':
+			$items[] = array(
+				'url'   => fanfic_get_dashboard_url(),
+				'label' => __( 'Dashboard', 'fanfiction-manager' ),
+			);
+			$items[] = array(
+				'url'   => get_permalink( $args['collection_id'] ),
+				'label' => get_the_title( $args['collection_id'] ),
+			);
+			$items[] = array(
+				'url'    => '',
+				'label'  => __( 'Edit', 'fanfiction-manager' ),
 				'active' => true,
 			);
 			break;
@@ -6788,6 +6823,9 @@ function fanfic_get_report_revision_token( $content_id, $content_type ) {
 			$normalized_type = 'comment';
 			$revision_source = trim( preg_replace( '/\s+/', ' ', (string) $comment->comment_content ) );
 		}
+	} elseif ( in_array( $content_type, array( 'collection', 'fanfic_collection' ), true ) ) {
+		$normalized_type = 'collection';
+		$revision_source = get_post_field( 'post_title', $content_id ) . '|' . get_post_field( 'post_content', $content_id );
 	}
 
 	if ( '' === $revision_source ) {

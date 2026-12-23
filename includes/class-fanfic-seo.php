@@ -751,6 +751,10 @@ class Fanfic_SEO {
             unset($post_types['fanfiction_series']);
         }
 
+        if (!Fanfic_Collections::is_enabled()) {
+            unset($post_types['fanfic_collection']);
+        }
+
         return $post_types;
     }
 
@@ -826,6 +830,11 @@ class Fanfic_SEO {
         // A series without visible stories has no public page
         if ('fanfiction_series' === $post_type) {
             $args['post__in'] = Fanfic_Series::get_public_series_ids() ?: array(0);
+            return $args;
+        }
+
+        if ('fanfic_collection' === $post_type) {
+            $args['post__in'] = Fanfic_Collections::get_public_collection_ids() ?: array(0);
             return $args;
         }
 

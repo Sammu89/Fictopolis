@@ -87,6 +87,7 @@ function fanfic_get_default_story_view_template() {
 	</section>
 
 	[fanfiction-action-buttons]
+	[story-collections]
 
 	<?php if ( $enable_comments ) : ?>
 		<section class="fanfic-story-comments" aria-labelledby="comments-heading">
@@ -138,6 +139,7 @@ $story_post       = get_post();
 $is_story_author  = $story_post && fanfic_effective_is_user_logged_in() && function_exists( 'fanfic_user_is_story_author_or_coauthor' ) && fanfic_user_is_story_author_or_coauthor( $story_post->ID, fanfic_get_effective_current_user_id() );
 $is_story_blocked = $story_post && fanfic_is_story_blocked( $story_post->ID );
 
+add_action( 'fanfic_page_alerts', array( 'Fanfic_Flash_Messages', 'render_messages' ) );
 add_action( 'fanfic_page_alerts', function( $context ) use ( $story_post, $is_story_author, $is_story_blocked ) {
 	if ( 'view-story' !== $context || ! $story_post || 'fanfiction_story' !== $story_post->post_type ) {
 		return;

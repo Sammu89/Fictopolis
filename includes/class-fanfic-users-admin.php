@@ -899,14 +899,6 @@ class Fanfic_Users_Admin {
 		// Bulk actions
 		add_action( 'admin_init', array( __CLASS__, 'process_bulk_actions' ) );
 
-		// Track last login
-		add_action( 'wp_login', array( __CLASS__, 'track_last_login' ), 10, 2 );
-
-		// Auto role adjustments
-		// Reader -> Author promotion remains event-driven on publish.
-		// Daily author demotion is handled by Fanfic_Author_Demotion (cron_hour-aware).
-		add_action( 'transition_post_status', array( __CLASS__, 'auto_promote_to_author' ), 10, 3 );
-
 		// Remove legacy duplicate demotion cron from older versions.
 		if ( wp_next_scheduled( 'fanfic_daily_user_role_check' ) ) {
 			wp_clear_scheduled_hook( 'fanfic_daily_user_role_check' );
@@ -1982,95 +1974,6 @@ class Fanfic_Users_Admin {
 				</div>
 				<?php
 			}
-		}
-	}
-
-	/**
-	 * Track user last login
-	 *
-	 * @since 1.0.0
-	 * @param string  $user_login Username
-	 * @param WP_User $user       User object
-	 * @return void
-	 */
-	public static function track_last_login( $user_login, $user ) {
-		update_user_meta( $user->ID, 'fanfic_last_login', time() );
-	}
-
-	/**
-	 * Auto-demote authors with 0 published stories (daily WP-Cron)
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function auto_demote_authors() {
-		// Get all fanfiction authors
-		$authors = get_users(
-			array(
-				'role'   => 'fanfiction_author',
-				'fields' => 'ID',
-			)
-		);
-
-		foreach ( $authors as $author_id ) {
-			// Count published stories
-			$story_count = count_user_posts( $author_id, 'fanfiction_story', true );
-
-			// Demote if no published stories
-			if ( 0 === $story_count ) {
-				$user = get_userdata( $author_id );
-				if ( $user ) {
-					$user->set_role( 'fanfiction_reader' );
-					update_user_meta( $author_id, 'fanfic_auto_demoted', '1' );
-					update_user_meta( $author_id, 'fanfic_auto_demoted_at', current_time( 'mysql' ) );
-
-					do_action( 'fanfic_user_auto_demoted', $author_id );
-				}
-			}
-		}
-	}
-
-	/**
-	 * Auto-promote reader to author when first story is published
-	 *
-	 * @since 1.0.0
-	 * @param string  $new_status New post status
-	 * @param string  $old_status Old post status
-	 * @param WP_Post $post       Post object
-	 * @return void
-	 */
-	public static function auto_promote_to_author( $new_status, $old_status, $post ) {
-		// Only for fanfiction stories
-		if ( 'fanfiction_story' !== $post->post_type ) {
-			return;
-		}
-
-		// Only when transitioning to published
-		if ( 'publish' !== $new_status || 'publish' === $old_status ) {
-			return;
-		}
-
-		// Get author
-		$author = get_userdata( $post->post_author );
-		if ( ! $author ) {
-			return;
-		}
-
-		// Check if user is a reader (fanfiction_reader role)
-		if ( ! in_array( 'fanfiction_reader', $author->roles, true ) ) {
-			return;
-		}
-
-		// Count total published stories
-		$story_count = count_user_posts( $post->post_author, 'fanfiction_story', true );
-
-		// Promote to author if this is their first published story
-		if ( 1 === $story_count ) {
-			$author->set_role( 'fanfiction_author' );
-			update_user_meta( $post->post_author, 'fanfic_auto_promoted', '1' );
-			update_user_meta( $post->post_author, 'fanfic_auto_promoted_at', current_time( 'mysql' ) );
-
-			do_action( 'fanfic_user_auto_promoted', $post->post_author );
 		}
 	}
 }

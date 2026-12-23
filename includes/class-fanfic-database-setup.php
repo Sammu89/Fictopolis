@@ -23,6 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - wp_fanfic_notifications: In-app notifications
  * - wp_fanfic_coauthors: Story co-author relationships
  * - wp_fanfic_series_stories: Stories in a series, with order and consent (NEW in 2.8.0)
+ * - wp_fanfic_collection_stories: Stories in a collection, with order (NEW in 2.9.0)
  * - wp_fanfic_fandoms: Fandom definitions
  * - wp_fanfic_story_fandoms: Story-fandom relations
  * - wp_fanfic_warnings: Warning definitions (NEW in 1.2.0)
@@ -53,7 +54,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.8.0';
+	const DB_VERSION = '2.9.0';
 
 	/**
 	 * Option name for database version tracking
@@ -219,6 +220,25 @@ class Fanfic_Database_Setup {
 		$result = dbDelta( $sql_series_stories );
 		if ( empty( $result ) || ! self::verify_table_exists( $table_series_stories ) ) {
 			$errors[] = 'Failed to create series stories table';
+		}
+
+		// 6c. Collection Stories Table
+		$table_collection_stories = $prefix . 'fanfic_collection_stories';
+		$sql_collection_stories   = "CREATE TABLE IF NOT EXISTS {$table_collection_stories} (
+			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+			collection_id bigint(20) UNSIGNED NOT NULL,
+			story_id bigint(20) UNSIGNED NOT NULL,
+			position int(11) UNSIGNED NOT NULL DEFAULT 0,
+			status enum('listed','removed') NOT NULL DEFAULT 'listed',
+			created_at datetime DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			UNIQUE KEY unique_collection_story (collection_id, story_id),
+			KEY idx_story_status (story_id, status)
+		) $charset_collate;";
+
+		$result = dbDelta( $sql_collection_stories );
+		if ( empty( $result ) || ! self::verify_table_exists( $table_collection_stories ) ) {
+			$errors[] = 'Failed to create collection stories table';
 		}
 
 		// 9-14. Classification tables (fandoms, warnings, languages).
@@ -1185,17 +1205,34 @@ class Fanfic_Database_Setup {
 
 			$wpdb->query( "ALTER TABLE {$wpdb->prefix}fanfic_email_subscriptions MODIFY subscription_type enum('story','author','series') NOT NULL" );
 
-			// Show the series on story pages that already have a saved template.
-			$story_template = get_option( 'fanfic_shortcode_story_view', '' );
-			if ( is_string( $story_template ) && '' !== $story_template && false === strpos( $story_template, '[story-series]' ) ) {
-				update_option(
-					'fanfic_shortcode_story_view',
-					preg_replace( '/^([ \t]*)(.*\[fanfic-story-title[^\]]*\].*)$/m', "$1$2\n$1[story-series]", $story_template, 1 )
-				);
-			}
+			self::add_to_story_template( '[story-series]', 'fanfic-story-title' );
 
 			// WordPress builds the rules again, with the series URLs, on the next visit.
 			delete_option( 'rewrite_rules' );
+		}
+
+		// v2.9.0: Collections.
+		if ( version_compare( $current_version, '2.9.0', '<' ) ) {
+			self::add_to_story_template( '[story-collections]', 'fanfiction-action-buttons' );
+			delete_option( 'rewrite_rules' );
+		}
+	}
+
+	/**
+	 * Show a new shortcode on story pages that already have a saved template.
+	 *
+	 * @since 2.9.0
+	 * @param string $shortcode New shortcode, with brackets.
+	 * @param string $after     Name of the shortcode that comes before it.
+	 * @return void
+	 */
+	private static function add_to_story_template( $shortcode, $after ) {
+		$template = get_option( 'fanfic_shortcode_story_view', '' );
+		if ( is_string( $template ) && '' !== $template && false === strpos( $template, $shortcode ) ) {
+			update_option(
+				'fanfic_shortcode_story_view',
+				preg_replace( '/^([ \t]*)(.*\[' . preg_quote( $after, '/' ) . '[^\]]*\].*)$/m', "$1$2\n$1{$shortcode}", $template, 1 )
+			);
 		}
 	}
 
@@ -1397,6 +1434,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_notifications',
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
+			$prefix . 'fanfic_collection_stories',
 			$prefix . 'fanfic_email_subscriptions',
 
 			$prefix . 'fanfic_reading_progress',
@@ -1437,6 +1475,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_moderation_message_entries',
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
+			$prefix . 'fanfic_collection_stories',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1558,6 +1597,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_notifications',
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
+			$prefix . 'fanfic_collection_stories',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1641,6 +1681,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_notifications',
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
+			$prefix . 'fanfic_collection_stories',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1686,6 +1727,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_notifications',
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
+			$prefix . 'fanfic_collection_stories',
 			$prefix . 'fanfic_fandoms',
 			$prefix . 'fanfic_story_fandoms',
 			$prefix . 'fanfic_warnings',
@@ -1751,6 +1793,7 @@ class Fanfic_Database_Setup {
 			$prefix . 'fanfic_notifications',
 			$prefix . 'fanfic_coauthors',
 			$prefix . 'fanfic_series_stories',
+			$prefix . 'fanfic_collection_stories',
 			$prefix . 'fanfic_email_subscriptions',
 
 			$prefix . 'fanfic_reading_progress',

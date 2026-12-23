@@ -511,8 +511,9 @@ class Fanfic_Story_Handler {
 		// CREATE MODE
 		if ( ! $is_edit_mode ) {
 			// Generate unique slug
-			$base_slug = sanitize_title( $title );
-			$unique_slug = wp_unique_post_slug( $base_slug, 0, 'draft', 'fanfiction_story', 0 );
+			$base_slug = sanitize_title( $title, 'story' );
+			// WordPress does not make the slugs of drafts unique, but the edit address uses them.
+			$unique_slug = wp_unique_post_slug( $base_slug, 0, 'publish', 'fanfiction_story', 0 );
 
 			// Create story as draft
 			$insert_data = array(
@@ -673,7 +674,7 @@ class Fanfic_Story_Handler {
 			$current_publish_date = isset( $story->post_date ) ? substr( (string) $story->post_date, 0, 10 ) : '';
 			$new_publish_date = is_array( $publish_date_data ) ? substr( (string) $publish_date_data['local'], 0, 10 ) : $current_publish_date;
 			$publish_date_changed = is_array( $publish_date_data ) && $new_publish_date !== $current_publish_date;
-			$content_unchanged = ( (string) $story->post_title === (string) $title ) && ( (string) $story->post_excerpt === (string) $introduction );
+			$content_unchanged = ( (string) $story->post_title === wp_unslash( $title ) ) && ( (string) $story->post_excerpt === str_replace( "\r\n", "\n", wp_unslash( $introduction ) ) );
 			$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
 			$is_forward_publish_date_change = false;
 			if ( is_array( $publish_date_data ) ) {
@@ -688,6 +689,10 @@ class Fanfic_Story_Handler {
 			// Content update recency is chapter-driven only.
 			if ( $is_forward_publish_date_change ) {
 				$errors[] = __( 'Story update date is controlled by chapter activity. You can backdate publication for imports, but you cannot move it forward from the story form.', 'fanfiction-manager' );
+			}
+
+			if ( 'publish' === $current_status && 'save_draft' !== $form_action && empty( $genres ) ) {
+				$errors[] = __( 'Your story must be classified in at least one genre.', 'fanfiction-manager' );
 			}
 
 			if ( ! empty( $errors ) ) {
@@ -773,9 +778,15 @@ class Fanfic_Story_Handler {
 			error_log( 'Verified post_excerpt: ' . substr( $verify->post_excerpt, 0, 50 ) );
 			error_log( '=== STORY HANDLER UPDATE END ===' );
 
+			// Update genres before validating, because a visible story needs one
+			wp_set_post_terms( $story_id, $genres, 'fanfiction_genre' );
+
+			// Update status
+			wp_set_post_terms( $story_id, $status, 'fanfiction_status' );
+
 			// NOW validate if user wanted to publish
 			if ( 'publish' === $form_action ) {
-				$validation_errors = Fanfic_Validation::get_validation_errors( $story_id );
+				$validation_errors = Fanfic_Validation::can_publish_story( $story_id )['missing_fields'];
 
 				if ( ! empty( $validation_errors ) ) {
 					if ( $is_ajax ) {
@@ -806,12 +817,6 @@ class Fanfic_Story_Handler {
 				wp_cache_delete( $story_id, 'posts' );
 				wp_cache_delete( $story_id, 'post_meta' );
 			}
-
-			// Update genres
-			wp_set_post_terms( $story_id, $genres, 'fanfiction_genre' );
-
-			// Update status
-			wp_set_post_terms( $story_id, $status, 'fanfiction_status' );
 
 			// Save fandoms
 			if ( class_exists( 'Fanfic_Fandoms' ) && Fanfic_Fandoms::is_enabled() ) {

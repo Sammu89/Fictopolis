@@ -1110,181 +1110,7 @@ if ( $is_edit_mode ) {
 			input.addEventListener('change', toggleChapterNumberField);
 		});
 
-		// Change detection and AJAX for Update buttons (edit mode only)
-
-		// Handle Update button click via AJAX
-		function handleUpdateClick(e, button) {
-			e.preventDefault();
-
-			// Disable button and show loading state
-			button.disabled = true;
-			var originalText = button.textContent;
-			button.textContent = '<?php echo esc_js( __( 'Updating...', 'fanfiction-manager' ) ); ?>';
-
-			// Get form data
-			var titleField = document.getElementById('fanfic_chapter_title');
-			var typeRadios = document.querySelectorAll('.fanfic-chapter-type-input:checked');
-			var numberField = document.getElementById('fanfic_chapter_number');
-			var publishDateField = document.getElementById('fanfic_chapter_publish_date');
-
-			var chapterTitle = titleField ? titleField.value : '';
-			var chapterType = typeRadios.length > 0 ? typeRadios[0].value : '';
-			var chapterNumber = (numberField && chapterType === 'chapter') ? numberField.value : '';
-			var chapterPublishDate = publishDateField ? publishDateField.value : '';
-			var notesEnabledField = document.querySelector('input[name="fanfic_author_notes_enabled"]');
-			var notesPositionField = document.querySelector('select[name="fanfic_author_notes_position"]');
-			var notesTextarea = document.querySelector('textarea[name="fanfic_author_notes"]');
-			var notesEnabled = notesEnabledField && notesEnabledField.checked;
-			var notesPosition = notesPositionField ? notesPositionField.value : 'below';
-
-			// Get content from TinyMCE if available
-			var chapterContent = '';
-			if (typeof tinymce !== 'undefined' && tinymce.get('fanfic_chapter_content')) {
-				chapterContent = tinymce.get('fanfic_chapter_content').getContent();
-			} else {
-				var contentField = document.getElementById('fanfic_chapter_content');
-				chapterContent = contentField ? contentField.value : '';
-			}
-
-			// Get notes content from TinyMCE if available
-			var notesContent = '';
-			if (typeof tinymce !== 'undefined' && tinymce.get('fanfic_chapter_author_notes')) {
-				notesContent = tinymce.get('fanfic_chapter_author_notes').getContent();
-			} else if (notesTextarea) {
-				notesContent = notesTextarea.value;
-			}
-
-			// Prepare form data
-			var formData = new FormData();
-			formData.append('action', 'fanfic_update_chapter');
-			var chapterIdInput = document.querySelector('input[name="fanfic_chapter_id"]');
-			formData.append('chapter_id', chapterIdInput ? chapterIdInput.value : '<?php echo absint( $chapter_id ); ?>');
-			formData.append('chapter_title', chapterTitle);
-			formData.append('chapter_content', chapterContent);
-			formData.append('chapter_type', chapterType);
-			formData.append('chapter_number', chapterNumber);
-			formData.append('chapter_publish_date', chapterPublishDate);
-			if (notesEnabled) {
-				formData.append('fanfic_author_notes_enabled', '1');
-			}
-			formData.append('fanfic_author_notes_position', notesPosition);
-			formData.append('fanfic_author_notes', notesContent);
-			var commentsField = document.getElementById('fanfic_chapter_comments_enabled');
-			if (commentsField && !commentsField.disabled && commentsField.checked) {
-				formData.append('fanfic_chapter_comments_enabled', '1');
-			}
-			formData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_update_chapter' ); ?>');
-
-			// Send AJAX request
-			fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
-				method: 'POST',
-				credentials: 'same-origin',
-				body: formData
-			})
-			.then(function(response) {
-				return response.json();
-			})
-			.then(function(data) {
-				if (data.success) {
-					// Update succeeded - show success message using unified message system
-					if (window.FanficMessages) {
-						window.FanficMessages.success(data.data.message);
-					} else {
-						// Fallback if FanficMessages not available
-						var successNotice = document.createElement('div');
-						successNotice.className = 'fanfic-message fanfic-message-success';
-						successNotice.setAttribute('role', 'status');
-						successNotice.setAttribute('aria-live', 'polite');
-						successNotice.innerHTML = '<span class="fanfic-message-icon" aria-hidden="true">&#10003;</span><span class="fanfic-message-content">' + data.data.message + '</span><button class="fanfic-message-close" aria-label="<?php echo esc_attr__( 'Close message', 'fanfiction-manager' ); ?>">&times;</button>';
-
-						var container = document.getElementById('fanfic-messages');
-						if (container) {
-							container.appendChild(successNotice);
-							var closeBtn = successNotice.querySelector('.fanfic-message-close');
-							if (closeBtn) {
-								closeBtn.addEventListener('click', function() {
-									successNotice.style.opacity = '0';
-									setTimeout(function() { successNotice.remove(); }, 300);
-								});
-							}
-							setTimeout(function() {
-								successNotice.style.opacity = '0';
-								setTimeout(function() { successNotice.remove(); }, 300);
-							}, 5000);
-						}
-					}
-
-					// Update original values to match current values
-					form.setAttribute('data-original-title', chapterTitle);
-					form.setAttribute('data-original-content', chapterContent);
-					form.setAttribute('data-original-type', chapterType);
-					form.setAttribute('data-original-number', chapterNumber);
-					form.setAttribute('data-original-publish-date', chapterPublishDate);
-					form.setAttribute('data-original-notes-enabled', notesEnabled ? '1' : '0');
-					form.setAttribute('data-original-notes-position', notesPosition);
-					form.setAttribute('data-original-notes-content', notesContent);
-					var commentsVal = commentsField && commentsField.checked ? '1' : '0';
-					form.setAttribute('data-original-comments-enabled', commentsVal);
-
-					// Re-enable button and disable it again (no changes)
-					button.textContent = originalText;
-					button.disabled = true;
-				} else {
-					// Update failed - show error message using unified message system
-					var errorMessage = '';
-					if (data.data && data.data.errors) {
-						errorMessage = data.data.errors.join(', ');
-					} else {
-						errorMessage = data.data.message || '<?php echo esc_js( __( 'Failed to update chapter.', 'fanfiction-manager' ) ); ?>';
-					}
-
-					if (window.FanficMessages) {
-						window.FanficMessages.error(errorMessage, { autoDismiss: false });
-					} else {
-						// Fallback if FanficMessages not available
-						var errorNotice = document.createElement('div');
-						errorNotice.className = 'fanfic-message fanfic-message-error';
-						errorNotice.setAttribute('role', 'alert');
-						errorNotice.setAttribute('aria-live', 'assertive');
-						errorNotice.innerHTML = '<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span><span class="fanfic-message-content">' + errorMessage + '</span><button class="fanfic-message-close" aria-label="<?php echo esc_attr__( 'Close message', 'fanfiction-manager' ); ?>">&times;</button>';
-
-						var container = document.getElementById('fanfic-messages');
-						if (container) {
-							container.appendChild(errorNotice);
-							var closeBtn = errorNotice.querySelector('.fanfic-message-close');
-							if (closeBtn) {
-								closeBtn.addEventListener('click', function() {
-									errorNotice.style.opacity = '0';
-									setTimeout(function() { errorNotice.remove(); }, 300);
-								});
-							}
-						}
-					}
-
-					// Re-enable button
-					button.textContent = originalText;
-					button.disabled = false;
-				}
-			})
-			.catch(function(error) {
-				console.error('Error updating chapter:', error);
-				showChapterFormMessage('error', '<?php echo esc_js( __( 'An error occurred while updating the chapter.', 'fanfiction-manager' ) ); ?>', true);
-
-				// Re-enable button
-				button.textContent = originalText;
-				button.disabled = false;
-			});
-		}
-
-		// Handle update button click through delegation.
-		if (form) {
-			form.addEventListener('click', function(e) {
-				var updateButton = e.target.closest('#update-chapter-button');
-				if (updateButton) {
-					handleUpdateClick(e, updateButton);
-				}
-			});
-		}
+		// Change detection for the Update button
 
 		if (form) {
 			var tinymceInitialized = false; // Track if TinyMCE has finished initial load
@@ -1753,6 +1579,7 @@ if ( $is_edit_mode ) {
 					secondaryButton.id = 'hide-chapter-button';
 					secondaryButton.innerHTML = getChapterButtonMarkup('<?php echo esc_js( __( 'Hide Chapter', 'fanfiction-manager' ) ); ?>', 'dashicons-hidden');
 					secondaryButton.disabled = false;
+					secondaryButton.removeAttribute('aria-disabled');
 					if (chapterId) {
 						secondaryButton.setAttribute('data-chapter-id', String(chapterId));
 					}
@@ -1790,6 +1617,7 @@ if ( $is_edit_mode ) {
 					secondaryButton.id = 'make-chapter-visible-button';
 					secondaryButton.innerHTML = getChapterButtonMarkup('<?php echo esc_js( __( 'Make Visible', 'fanfiction-manager' ) ); ?>', 'dashicons-visibility');
 					secondaryButton.disabled = false;
+					secondaryButton.removeAttribute('aria-disabled');
 					secondaryButton.removeAttribute('data-chapter-id');
 					secondaryButton.removeAttribute('data-story-id');
 
@@ -1806,10 +1634,6 @@ if ( $is_edit_mode ) {
 
 			chapterForm.addEventListener('submit', function(e) {
 				var submitter = e.submitter || document.activeElement;
-				if (submitter && submitter.id === 'update-chapter-button') {
-					return;
-				}
-
 				// Get content from TinyMCE editor
 				var editorContent = '';
 				if (typeof tinymce !== 'undefined' && tinymce.get('fanfic_chapter_content')) {
@@ -1932,6 +1756,8 @@ if ( $is_edit_mode ) {
 					chapterForm.setAttribute('data-original-notes-enabled', notesEnabledField && notesEnabledField.checked ? '1' : '0');
 					chapterForm.setAttribute('data-original-notes-position', notesPositionField ? notesPositionField.value : 'below');
 					chapterForm.setAttribute('data-original-notes-content', savedNotesContent);
+					var commentsEnabledField = document.getElementById('fanfic_chapter_comments_enabled');
+					chapterForm.setAttribute('data-original-comments-enabled', commentsEnabledField && commentsEnabledField.checked ? '1' : '0');
 
 					if (data.chapter_status) {
 						var storyIdInput = chapterForm.querySelector('input[name="fanfic_story_id"]');
@@ -1961,13 +1787,14 @@ if ( $is_edit_mode ) {
 				.finally(function() {
 					allSubmitButtons.forEach(function(button) {
 						button.disabled = false;
+						button.removeAttribute('aria-busy');
 					});
 					if (submitter && shouldRestoreSubmitterLabel) {
 						submitter.textContent = originalButtonLabel;
 					}
-					// Only re-disable the dirty-tracked Update button
+					// After a save, only re-disable the dirty-tracked Update button
 					var updateButton = document.getElementById('update-chapter-button');
-					if (updateButton) {
+					if (updateButton && !shouldRestoreSubmitterLabel) {
 						updateButton.disabled = true;
 					}
 				});

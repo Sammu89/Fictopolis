@@ -87,6 +87,7 @@ class Fanfic_URL_Manager {
 		add_filter( 'post_type_link', array( $this, 'filter_story_permalink' ), 10, 2 );
 		add_filter( 'post_type_link', array( $this, 'filter_chapter_permalink' ), 10, 2 );
 		add_filter( 'post_type_link', array( $this, 'filter_series_permalink' ), 10, 2 );
+		add_filter( 'post_type_link', array( $this, 'filter_collection_permalink' ), 10, 2 );
 		add_filter( 'preview_post_link', array( $this, 'filter_preview_link' ), 10, 2 );
 
 		// Virtual page system - creates fake pages that work with any theme.
@@ -130,6 +131,7 @@ class Fanfic_URL_Manager {
 			'base'       => $use_base_slug ? $this->sanitize_slug( get_option( 'fanfic_base_slug', self::DEFAULT_BASE_SLUG ) ) : '',
 			'story_path' => $this->sanitize_slug( get_option( 'fanfic_story_path', 'stories' ) ),
 			'series'     => $this->sanitize_slug( get_option( 'fanfic_series_slug', 'series' ) ),
+			'collection' => $this->sanitize_slug( get_option( 'fanfic_collections_slug', 'collections' ) ),
 			'chapters'   => wp_parse_args( get_option( 'fanfic_chapter_slugs', array() ), $chapter_defaults ),
 			'dynamic'    => $dynamic_slugs,
 			'system'     => get_option( 'fanfic_system_page_slugs', array() ),
@@ -209,6 +211,13 @@ class Fanfic_URL_Manager {
 		add_rewrite_rule(
 			'^' . $prefix . $this->slugs['series'] . '/([^/]+)/?$',
 			'index.php?fanfiction_series=$matches[1]&post_type=fanfiction_series',
+			'top'
+		);
+
+		// Collection: /[base/]collections/{collection-slug}/
+		add_rewrite_rule(
+			'^' . $prefix . $this->slugs['collection'] . '/([^/]+)/?$',
+			'index.php?fanfic_collection=$matches[1]&post_type=fanfic_collection',
 			'top'
 		);
 	}
@@ -355,6 +364,21 @@ class Fanfic_URL_Manager {
 	}
 
 	/**
+	 * Build collection URL
+	 *
+	 * @param int|WP_Post $collection Collection ID or post object.
+	 * @return string Collection URL.
+	 */
+	public function get_collection_url( $collection ) {
+		$collection = get_post( $collection );
+		if ( ! $collection || 'fanfic_collection' !== $collection->post_type ) {
+			return '';
+		}
+
+		return $this->build_url( array( $this->slugs['base'], $this->slugs['collection'], $collection->post_name ) );
+	}
+
+	/**
 	 * Build system or dynamic page URL
 	 *
 	 * @param string $page_key Page key (dashboard, login, etc.).
@@ -464,7 +488,7 @@ class Fanfic_URL_Manager {
 	/**
 	 * Build edit URL for any content type
 	 *
-	 * @param string $type Content type (story, chapter, series, profile).
+	 * @param string $type Content type (story, chapter, series, collection, profile).
 	 * @param int    $id   Content ID.
 	 * @return string Edit URL with ?action=edit.
 	 */
@@ -482,6 +506,10 @@ class Fanfic_URL_Manager {
 
 			case 'series':
 				$base_url = $this->get_series_url( $id );
+				break;
+
+			case 'collection':
+				$base_url = $this->get_collection_url( $id );
 				break;
 
 			case 'profile':
@@ -575,6 +603,17 @@ class Fanfic_URL_Manager {
 	 */
 	public function filter_series_permalink( $permalink, $post ) {
 		return 'fanfiction_series' === $post->post_type ? $this->get_series_url( $post ) : $permalink;
+	}
+
+	/**
+	 * Filter the permalink for collection posts
+	 *
+	 * @param string  $permalink The post's permalink.
+	 * @param WP_Post $post      The post object.
+	 * @return string The filtered permalink.
+	 */
+	public function filter_collection_permalink( $permalink, $post ) {
+		return 'fanfic_collection' === $post->post_type ? $this->get_collection_url( $post ) : $permalink;
 	}
 
 	/**
@@ -908,6 +947,9 @@ class Fanfic_URL_Manager {
 		}
 		if ( is_singular( 'fanfiction_series' ) ) {
 			$classes[] = 'fanfic-series';
+		}
+		if ( is_singular( 'fanfic_collection' ) ) {
+			$classes[] = 'fanfic-collection';
 		}
 		if ( is_post_type_archive( 'fanfiction_story' ) ) {
 			$classes[] = 'fanfic-story-archive';

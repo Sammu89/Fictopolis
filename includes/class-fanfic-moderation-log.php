@@ -463,6 +463,9 @@ class Fanfic_Moderation_Log {
 		} elseif ( $log_entry['target_type'] === 'chapter' ) {
 			$chapter = get_post( $log_entry['target_id'] );
 			$target_name = $chapter ? $chapter->post_title : __( 'Unknown Chapter', 'fanfiction-manager' );
+		} elseif ( $log_entry['target_type'] === 'collection' ) {
+			$collection = get_post( $log_entry['target_id'] );
+			$target_name = $collection ? $collection->post_title : __( 'Unknown Collection', 'fanfiction-manager' );
 		} elseif ( $log_entry['target_type'] === 'comment' ) {
 			$comment = get_comment( $log_entry['target_id'] );
 			if ( $comment ) {

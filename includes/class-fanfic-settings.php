@@ -167,6 +167,7 @@ class Fanfic_Settings {
 			'enable_likes'                   => true,
 			'enable_dislikes'                => false,
 			'enable_share'                   => true,
+			'enable_reading_mode'            => true,
 			'enable_report'                  => true,
 			'enable_warnings'                => true,
 			'enable_story_age_confirmation'  => false,
@@ -178,6 +179,9 @@ class Fanfic_Settings {
 			'enable_series'                  => true,
 			'max_series_per_author'          => 50,
 			'max_stories_per_series'         => 50,
+			'enable_collections'             => true,
+			'max_collections_per_user'       => 20,
+			'max_stories_per_collection'     => 100,
 			'allow_anonymous_reports'        => false,
 			'enable_fandom_classification'   => false,
 			'enable_language_classification' => false,
@@ -273,6 +277,7 @@ class Fanfic_Settings {
 		$sanitized['enable_likes']     = isset( $settings['enable_likes'] ) && $settings['enable_likes'];
 		$sanitized['enable_dislikes']  = isset( $settings['enable_dislikes'] ) && $settings['enable_dislikes'];
 		$sanitized['enable_share']     = isset( $settings['enable_share'] ) && $settings['enable_share'];
+		$sanitized['enable_reading_mode'] = isset( $settings['enable_reading_mode'] ) ? (bool) $settings['enable_reading_mode'] : true;
 		$sanitized['enable_report']    = isset( $settings['enable_report'] ) && $settings['enable_report'];
 		$sanitized['enable_warnings']  = isset( $settings['enable_warnings'] ) && $settings['enable_warnings'];
 		$sanitized['enable_story_age_confirmation'] = isset( $settings['enable_story_age_confirmation'] ) && $settings['enable_story_age_confirmation'];
@@ -282,6 +287,9 @@ class Fanfic_Settings {
 		$sanitized['enable_series'] = isset( $settings['enable_series'] ) ? (bool) $settings['enable_series'] : true;
 		$sanitized['max_series_per_author'] = isset( $settings['max_series_per_author'] ) ? absint( $settings['max_series_per_author'] ) : 50;
 		$sanitized['max_stories_per_series'] = isset( $settings['max_stories_per_series'] ) ? absint( $settings['max_stories_per_series'] ) : 50;
+		$sanitized['enable_collections'] = isset( $settings['enable_collections'] ) ? (bool) $settings['enable_collections'] : true;
+		$sanitized['max_collections_per_user'] = isset( $settings['max_collections_per_user'] ) ? absint( $settings['max_collections_per_user'] ) : 20;
+		$sanitized['max_stories_per_collection'] = isset( $settings['max_stories_per_collection'] ) ? absint( $settings['max_stories_per_collection'] ) : 100;
 		$sanitized['enable_licence']   = isset( $settings['enable_licence'] ) && $settings['enable_licence'];
 		$story_age_confirmation_minimum = isset( $settings['story_age_confirmation_minimum'] ) ? absint( $settings['story_age_confirmation_minimum'] ) : 18;
 		$sanitized['story_age_confirmation_minimum'] = min( 18, max( 1, $story_age_confirmation_minimum ) );
@@ -1453,6 +1461,34 @@ class Fanfic_Settings {
 
 						<tr>
 							<th scope="row">
+								<label for="enable_collections"><?php esc_html_e( 'Enable Collections', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<label>
+									<input type="checkbox" id="enable_collections" name="fanfic_settings[enable_collections]" value="1" <?php checked( $settings['enable_collections'] ?? true, true ); ?>>
+									<?php esc_html_e( 'Allow logged-in users to put stories they like in lists.', 'fanfiction-manager' ); ?>
+								</label>
+								<p class="description"><?php esc_html_e( 'When disabled, collections are hidden but not deleted.', 'fanfiction-manager' ); ?></p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Collection Limits', 'fanfiction-manager' ); ?></th>
+							<td>
+								<p>
+									<input type="number" id="max_collections_per_user" name="fanfic_settings[max_collections_per_user]" value="<?php echo esc_attr( $settings['max_collections_per_user'] ?? 20 ); ?>" min="0" style="width: 80px;">
+									<label for="max_collections_per_user"><?php esc_html_e( 'collections per user', 'fanfiction-manager' ); ?></label>
+								</p>
+								<p>
+									<input type="number" id="max_stories_per_collection" name="fanfic_settings[max_stories_per_collection]" value="<?php echo esc_attr( $settings['max_stories_per_collection'] ?? 100 ); ?>" min="0" style="width: 80px;">
+									<label for="max_stories_per_collection"><?php esc_html_e( 'stories per collection', 'fanfiction-manager' ); ?></label>
+								</p>
+								<p class="description"><?php esc_html_e( 'Use 0 for no limit.', 'fanfiction-manager' ); ?></p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
 								<label for="fanfic_enable_licence"><?php esc_html_e( 'Enable Licence', 'fanfiction-manager' ); ?></label>
 							</th>
 							<td>
@@ -1483,6 +1519,18 @@ class Fanfic_Settings {
 								<label>
 									<input type="checkbox" id="enable_share" name="fanfic_settings[enable_share]" value="1" <?php checked( isset( $settings['enable_share'] ) ? $settings['enable_share'] : true, true ); ?>>
 									<?php esc_html_e( 'Show share button on stories, chapters, and profiles.', 'fanfiction-manager' ); ?>
+								</label>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
+								<label for="enable_reading_mode"><?php esc_html_e( 'Enable Reading Mode', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<label>
+									<input type="checkbox" id="enable_reading_mode" name="fanfic_settings[enable_reading_mode]" value="1" <?php checked( $settings['enable_reading_mode'] ?? true, true ); ?>>
+									<?php esc_html_e( 'Show a button on chapters that hides everything except the text.', 'fanfiction-manager' ); ?>
 								</label>
 							</td>
 						</tr>
@@ -2561,10 +2609,12 @@ class Fanfic_Settings {
 			'enable_likes',
 			'enable_dislikes',
 			'enable_share',
+			'enable_reading_mode',
 			'enable_report',
 			'allow_anonymous_reports',
 			'enable_coauthors',
 			'enable_series',
+			'enable_collections',
 			'enable_licence',
 			'enable_tags',
 		);
@@ -2586,6 +2636,8 @@ class Fanfic_Settings {
 			'anonymous_votes_per_network',
 			'max_series_per_author',
 			'max_stories_per_series',
+			'max_collections_per_user',
+			'max_stories_per_collection',
 		);
 
 		foreach ( $value_fields as $field ) {
@@ -3871,6 +3923,10 @@ class Fanfic_Settings {
 		self::log_delete_data_progress( 'deleting_series_start' );
 		self::delete_posts_by_type( 'fanfiction_series' );
 		self::log_delete_data_progress( 'series_deleted' );
+
+		self::log_delete_data_progress( 'deleting_collections_start' );
+		self::delete_posts_by_type( 'fanfic_collection' );
+		self::log_delete_data_progress( 'collections_deleted' );
 
 		// Delete system pages by their saved IDs.
 		self::log_delete_data_progress( 'deleting_system_pages' );

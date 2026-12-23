@@ -146,6 +146,24 @@ $fanfic_profile_messages_markup = ob_get_clean();
 					</p>
 				</div>
 
+				<?php if ( Fanfic_Collections::is_enabled() ) : ?>
+				<!-- Collections -->
+				<div class="fanfic-form-field fanfic-checkbox-field">
+					<label for="fanfic_no_collections">
+						<input type="hidden" name="fanfic_collections_choice" value="1">
+						<input
+							type="checkbox"
+							id="fanfic_no_collections"
+							name="fanfic_no_collections"
+							value="1"
+							<?php checked( (bool) get_user_meta( $current_user->ID, Fanfic_Collections::OPT_OUT_META, true ) ); ?>
+						/>
+						<?php esc_html_e( 'Do not allow my stories in the collections of other people', 'fanfiction-manager' ); ?>
+					</label>
+					<p class="description"><?php esc_html_e( 'You can also take a single story out of a collection, on the page of the story.', 'fanfiction-manager' ); ?></p>
+				</div>
+				<?php endif; ?>
+
 				<!-- Avatar Upload -->
 				<div class="fanfic-form-field fanfic-has-dropzone">
 					<label><?php esc_html_e( 'Avatar Image', 'fanfiction-manager' ); ?></label>

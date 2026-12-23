@@ -1962,6 +1962,8 @@
 				return 'fanfiction_story';
 			case 'chapter':
 				return 'fanfiction_chapter';
+			case 'collection':
+				return 'fanfic_collection';
 			case 'comment':
 				return 'comment';
 			default:

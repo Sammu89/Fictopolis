@@ -50,6 +50,13 @@ The plugin defines distinct user roles, each with specific capabilities. Roles b
 - Cannot appear in "most followed authors" lists.
 - Banned users (Fanfic_Banned_Users role) cannot receive notifications (e.g., for comments, followers, or followed authors’ chapters). Their stories, hidden from public view (except to mods/admins and themselves), do not allow new comments. Existing comments remain visible to the banned user and mods/admins but cannot be added to.
 
+## Deleted Accounts
+- When a user is deleted in WordPress with "Delete all content", the stories that are only theirs are deleted for good, with their chapters.
+- A story with an accepted co-author passes to the co-author, with its chapters and images. The oldest co-author who is not suspended receives it.
+- Chapters they wrote in the story of someone else stay in that story.
+- Series stay without an owner.
+- With "Attribute all content to", everything goes to the chosen user.
+
 ## Permissions Granularity
 - No content-level permissions (e.g., mod can edit stories but not suspend users)—admins and mods can both suspend users.
 - No different "mod levels" (junior mod, senior mod)—all same level.

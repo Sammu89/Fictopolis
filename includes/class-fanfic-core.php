@@ -226,7 +226,9 @@ class Fanfic_Core {
 
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-follows.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-coauthors.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-list.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-series.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-collections.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-reading-progress.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-batch-loader.php';
 
@@ -415,6 +417,9 @@ class Fanfic_Core {
 		// Initialize series system
 		Fanfic_Series::init();
 
+		// Initialize collections system
+		Fanfic_Collections::init();
+
 		// Initialize notifications system
 		Fanfic_Notifications::init();
 
@@ -427,6 +432,9 @@ class Fanfic_Core {
 		// Initialize new email subscription and queue systems
 		Fanfic_Email_Subscriptions::init();
 		Fanfic_Email_Queue::init();
+
+		// Not an admin hook, because the login page is outside the admin area
+		add_action( 'wp_login', array( __CLASS__, 'track_last_login' ), 10, 2 );
 
 		// Initialize author demotion
 		Fanfic_Author_Demotion::init();
@@ -770,6 +778,18 @@ class Fanfic_Core {
 				true // persistent — user must see this regardless of cleanup
 			);
 		}
+	}
+
+	/**
+	 * Track user last login
+	 *
+	 * @since 1.0.0
+	 * @param string  $user_login Username
+	 * @param WP_User $user       User object
+	 * @return void
+	 */
+	public static function track_last_login( $user_login, $user ) {
+		update_user_meta( $user->ID, 'fanfic_last_login', time() );
 	}
 
 	/**
@@ -3024,7 +3044,9 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-warnings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-languages.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-coauthors.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-list.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-series.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-collections.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-translations.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-search-index.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-moderation-log.php';
@@ -3292,16 +3314,16 @@ class Fanfic_Core {
 			wp_delete_post( $chapter_id, true );
 		}
 
-		// Delete all series
-		$series = get_posts( array(
-			'post_type'      => 'fanfiction_series',
+		// Delete all series and collections
+		$lists = get_posts( array(
+			'post_type'      => array( 'fanfiction_series', 'fanfic_collection' ),
 			'posts_per_page' => -1,
 			'post_status'    => 'any',
 			'fields'         => 'ids',
 		) );
 
-		foreach ( $series as $series_id ) {
-			wp_delete_post( $series_id, true );
+		foreach ( $lists as $list_id ) {
+			wp_delete_post( $list_id, true );
 		}
 
 		// Delete system pages
@@ -3328,6 +3350,7 @@ class Fanfic_Core {
 			'story_filter_map',
 			'coauthors',
 			'series_stories',
+			'collection_stories',
 			'fandoms',
 			'story_fandoms',
 			'warnings',
