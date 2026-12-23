@@ -142,7 +142,7 @@ function fanfic_get_validation_error_heading( $type = 'story' ) {
 <?php
 /**
  * Story Form Auto-Draft Warning
- * Shows when a story is auto-drafted from hideing a chapter on the story edit form
+ * Shows when a story is auto-drafted from hiding a chapter on the story edit form
  */
 ?>
 <div id="fanfic-story-auto-draft-warning" class="fanfic-auto-draft-warning-container">
@@ -168,7 +168,7 @@ function fanfic_get_validation_error_heading( $type = 'story' ) {
 <?php
 /**
  * Chapter Form Auto-Draft Warning
- * Shows when a story is auto-drafted from hideing a chapter on the chapter edit form
+ * Shows when a story is auto-drafted from hiding a chapter on the chapter edit form
  */
 ?>
 <div id="fanfic-chapter-auto-draft-warning" class="fanfic-auto-draft-warning-container">
@@ -269,13 +269,13 @@ window.FanficDeleteMessages = {
 	errorCheckingLastChapter: '<?php echo esc_js( __( 'Error checking if this is the last chapter. Please try again.', 'fanfiction-manager' ) ); ?>',
 	errorDeletingChapter: '<?php echo esc_js( __( 'An error occurred while deleting the chapter.', 'fanfiction-manager' ) ); ?>',
 	errorDeletingStory: '<?php echo esc_js( __( 'An error occurred while deleting the story.', 'fanfiction-manager' ) ); ?>',
-	errorHideingChapter: '<?php echo esc_js( __( 'An error occurred while hideing the chapter.', 'fanfiction-manager' ) ); ?>',
+	errorHidingChapter: '<?php echo esc_js( __( 'An error occurred while hiding the chapter.', 'fanfiction-manager' ) ); ?>',
 	errorPublishingChapter: '<?php echo esc_js( __( 'An error occurred while making the chapter visible.', 'fanfiction-manager' ) ); ?>',
 	errorUpdatingChapter: '<?php echo esc_js( __( 'An error occurred while updating the chapter.', 'fanfiction-manager' ) ); ?>',
 
 	// Loading States
 	deleting: '<?php echo esc_js( __( 'Deleting...', 'fanfiction-manager' ) ); ?>',
-	hideing: '<?php echo esc_js( __( 'Hideing...', 'fanfiction-manager' ) ); ?>',
+	hiding: '<?php echo esc_js( __( 'Hiding...', 'fanfiction-manager' ) ); ?>',
 	publishing: '<?php echo esc_js( __( 'Making visible...', 'fanfiction-manager' ) ); ?>',
 	updating: '<?php echo esc_js( __( 'Updating...', 'fanfiction-manager' ) ); ?>',
 

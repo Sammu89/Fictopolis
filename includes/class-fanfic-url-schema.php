@@ -30,7 +30,7 @@ class Fanfic_URL_Schema {
      *
      * Returns the centralized configuration for all URL slugs including:
      * - type: Category of slug (primary, chapter, secondary, system)
-     * - default: Translatable default value
+     * - default: Default value, the same in every language
      * - label: Translatable display label
      * - preview_template: URL preview pattern
      * - required: Whether the field is required
@@ -54,7 +54,7 @@ class Fanfic_URL_Schema {
             // ========================================
             'base' => array(
                 'type'             => 'primary',
-                'default'          => __( 'fanfiction', 'fanfiction-manager' ),
+                'default'          => 'fanfiction',
                 'label'            => __( 'Base Slug', 'fanfiction-manager' ),
                 'description'      => __( 'The root path for all fanfiction content. Used in all URLs.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/',
@@ -66,7 +66,7 @@ class Fanfic_URL_Schema {
 
             'story_path' => array(
                 'type'             => 'primary',
-                'default'          => __( 'stories', 'fanfiction-manager' ),
+                'default'          => 'stories',
                 'label'            => __( 'Stories Slug', 'fanfiction-manager' ),
                 'description'      => __( 'The subdirectory where individual stories are placed. Used in all story URLs.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{story_path}/my-story-title/',
@@ -91,7 +91,7 @@ class Fanfic_URL_Schema {
             // ========================================
             'prologue' => array(
                 'type'             => 'chapter',
-                'default'          => __( 'prologue', 'fanfiction-manager' ),
+                'default'          => 'prologue',
                 'label'            => __( 'Prologue', 'fanfiction-manager' ),
                 'description'      => __( 'URL slug for story prologues.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{story_path}/my-story-title/{prologue}/',
@@ -102,7 +102,7 @@ class Fanfic_URL_Schema {
 
             'chapter' => array(
                 'type'             => 'chapter',
-                'default'          => __( 'chapter', 'fanfiction-manager' ),
+                'default'          => 'chapter',
                 'label'            => __( 'Chapter', 'fanfiction-manager' ),
                 'description'      => __( 'URL slug for regular chapters (numbers will be appended).', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{story_path}/my-story-title/{chapter}-1/',
@@ -113,7 +113,7 @@ class Fanfic_URL_Schema {
 
             'epilogue' => array(
                 'type'             => 'chapter',
-                'default'          => __( 'epilogue', 'fanfiction-manager' ),
+                'default'          => 'epilogue',
                 'label'            => __( 'Epilogue', 'fanfiction-manager' ),
                 'description'      => __( 'URL slug for story epilogues.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{story_path}/my-story-title/{epilogue}/',
@@ -128,7 +128,7 @@ class Fanfic_URL_Schema {
             // ========================================
             'login' => array(
                 'type'             => 'system',
-                'default'          => __( 'login', 'fanfiction-manager' ),
+                'default'          => 'login',
                 'label'            => __( 'Login Page', 'fanfiction-manager' ),
                 'description'      => __( 'URL for the login page.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{login}/',
@@ -138,7 +138,7 @@ class Fanfic_URL_Schema {
 
             'register' => array(
                 'type'             => 'system',
-                'default'          => __( 'register', 'fanfiction-manager' ),
+                'default'          => 'register',
                 'label'            => __( 'Register Page', 'fanfiction-manager' ),
                 'description'      => __( 'URL for the registration page.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{register}/',
@@ -148,7 +148,7 @@ class Fanfic_URL_Schema {
 
             'password-reset' => array(
                 'type'             => 'system',
-                'default'          => __( 'password-reset', 'fanfiction-manager' ),
+                'default'          => 'password-reset',
                 'label'            => __( 'Password Reset', 'fanfiction-manager' ),
                 'description'      => __( 'URL for password reset.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{password-reset}/',
@@ -161,7 +161,7 @@ class Fanfic_URL_Schema {
             // ========================================
             'dashboard' => array(
                 'type'             => 'dynamic',
-                'default'          => __( 'dashboard', 'fanfiction-manager' ),
+                'default'          => 'dashboard',
                 'label'            => __( 'Dashboard', 'fanfiction-manager' ),
                 'description'      => __( 'URL for the author dashboard.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{dashboard}/',
@@ -171,7 +171,7 @@ class Fanfic_URL_Schema {
 
             'members' => array(
                 'type'             => 'dynamic',
-                'default'          => __( 'members', 'fanfiction-manager' ),
+                'default'          => 'members',
                 'label'            => __( 'Profile Page', 'fanfiction-manager' ),
                 'description'      => __( 'URL for the members/profile page.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{members}/',
@@ -181,7 +181,7 @@ class Fanfic_URL_Schema {
 
             'error' => array(
                 'type'             => 'system',
-                'default'          => __( 'error', 'fanfiction-manager' ),
+                'default'          => 'error',
                 'label'            => __( 'Default Error Page', 'fanfiction-manager' ),
                 'description'      => __( 'URL for the error page.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{error}/',
@@ -191,7 +191,7 @@ class Fanfic_URL_Schema {
 
             'maintenance' => array(
                 'type'             => 'system',
-                'default'          => __( 'maintenance', 'fanfiction-manager' ),
+                'default'          => 'maintenance',
                 'label'            => __( 'Maintenance Page', 'fanfiction-manager' ),
                 'description'      => __( 'URL for the maintenance page.', 'fanfiction-manager' ),
                 'preview_template' => '{home}{base}/{maintenance}/',

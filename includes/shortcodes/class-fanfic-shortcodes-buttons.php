@@ -780,6 +780,23 @@ class Fanfic_Shortcodes_Buttons {
 	}
 
 	/**
+	 * Get the name of what a button acts on
+	 *
+	 * @param string $context Context (story, chapter, author, series, profile).
+	 * @return string
+	 */
+	private static function get_object_label( $context ) {
+		$labels = array(
+			'chapter' => __( 'chapter', 'fanfiction-manager' ),
+			'author'  => __( 'author', 'fanfiction-manager' ),
+			'series'  => __( 'series', 'fanfiction-manager' ),
+			'profile' => __( 'profile', 'fanfiction-manager' ),
+		);
+
+		return $labels[ $context ] ?? __( 'story', 'fanfiction-manager' );
+	}
+
+	/**
 	 * Get button ARIA label for accessibility
 	 *
 	 * @since 2.0.0
@@ -790,14 +807,7 @@ class Fanfic_Shortcodes_Buttons {
 	 */
 	private static function get_button_aria_label( $action, $current_state, $context ) {
 		// Map context to object type for labels
-		$object_type = 'story';
-		if ( 'chapter' === $context ) {
-			$object_type = 'chapter';
-		} elseif ( 'author' === $context ) {
-			$object_type = 'author';
-		} elseif ( 'series' === $context ) {
-			$object_type = 'series';
-		}
+		$object_type = self::get_object_label( $context );
 
 		$labels = array(
 			'follow' => array(
@@ -946,17 +956,17 @@ class Fanfic_Shortcodes_Buttons {
 		}
 
 		$label = __( 'Edit', 'fanfiction-manager' );
-		$aria_object = $context;
+		$aria_object = self::get_object_label( $context );
 
 		if ( 'story' === $content_type ) {
 			$label = __( 'Edit Story', 'fanfiction-manager' );
-			$aria_object = 'story';
+			$aria_object = self::get_object_label( 'story' );
 		} elseif ( 'chapter' === $content_type ) {
 			$label = __( 'Edit Chapter', 'fanfiction-manager' );
-			$aria_object = 'chapter';
+			$aria_object = self::get_object_label( 'chapter' );
 		} elseif ( 'profile' === $content_type ) {
 			$label = __( 'Edit Profile', 'fanfiction-manager' );
-			$aria_object = 'profile';
+			$aria_object = self::get_object_label( 'profile' );
 		}
 
 		// Render as link (not button) since it navigates to a different page
@@ -999,7 +1009,7 @@ class Fanfic_Shortcodes_Buttons {
 			return '';
 		}
 
-		return self::render_report_trigger( $content_id, $report_type, sprintf( __( 'Report this %s', 'fanfiction-manager' ), $context ) );
+		return self::render_report_trigger( $content_id, $report_type, sprintf( __( 'Report this %s', 'fanfiction-manager' ), self::get_object_label( $context ) ) );
 	}
 
 	/**

@@ -682,7 +682,7 @@ class Fanfic_Shortcodes_Stats {
 
 		$output .= '<div class="fanfic-stat-item">';
 		$output .= '<span class="fanfic-stat-value" title="' . esc_attr( Fanfic_Shortcodes::format_number( $total_views ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $total_views ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $total_views ) ) . '</span>';
-		$output .= '<span class="fanfic-stat-label">' . esc_html( _n( 'View', 'Views', $total_views, 'fanfiction-manager' ) ) . '</span>';
+		$output .= '<span class="fanfic-stat-label">' . esc_html( _nx( 'View', 'Views', $total_views, 'number of views', 'fanfiction-manager' ) ) . '</span>';
 		$output .= '</div>';
 
 		$output .= '</div>';
