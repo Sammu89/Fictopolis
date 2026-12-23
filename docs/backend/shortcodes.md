@@ -82,6 +82,7 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
+| [fanfic-home] | Shows the blocks of the home page, as chosen in Layout > General: featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
 | [fanfic-search-bar] | Shows the stories search/filter interface (search, taxonomies, status, language, warnings, advanced filters, active filters). |
 | [fanfic-story-archive] | Shows story results grid with pagination, no-results state, and taxonomy directory mode when applicable. |
 

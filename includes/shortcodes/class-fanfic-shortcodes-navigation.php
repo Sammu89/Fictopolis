@@ -48,7 +48,7 @@ class Fanfic_Shortcodes_Navigation {
 	 * @param int $story_id Story ID.
 	 * @return array Array of chapter posts sorted by chapter number.
 	 */
-	private static function get_story_chapters( $story_id ) {
+	public static function get_story_chapters( $story_id ) {
 		$can_view_restricted = fanfic_current_user_can_view_restricted_post( $story_id );
 		$chapters = get_posts( array(
 			'post_type'      => 'fanfiction_chapter',

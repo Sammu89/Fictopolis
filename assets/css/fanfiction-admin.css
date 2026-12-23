@@ -1253,3 +1253,44 @@ body.fanfic-admin-modal-open {
 	font-weight: 600;
 	white-space: nowrap;
 }
+
+/* Blocks of the home page */
+.fanfic-home-blocks {
+	max-width: 640px;
+	margin: 0;
+	list-style: none;
+}
+
+.fanfic-home-blocks li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.fanfic-home-blocks li + li {
+	border-top: 0;
+}
+
+.fanfic-home-blocks label {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+}
+
+.fanfic-home-blocks [type="checkbox"] {
+	flex: none;
+}
+
+.fanfic-home-blocks label .description {
+	display: block;
+}
+
+.fanfic-home-blocks li:first-child [data-fanfic-move="up"],
+.fanfic-home-blocks li:last-child [data-fanfic-move="down"] {
+	visibility: hidden;
+}

@@ -3094,8 +3094,59 @@
 		}
 	};
 
+	/**
+	 * Featured stories of the home page: arrows and dots. Swiping is plain scrolling.
+	 */
+	function initializeCarousels() {
+		document.querySelectorAll('[data-fanfic-carousel]').forEach(function(carousel) {
+			const track = carousel.querySelector('[data-fanfic-carousel-track]');
+			const controls = carousel.querySelector('[data-fanfic-carousel-controls]');
+			if (!controls) {
+				return;
+			}
+
+			const slides = Array.from(track.children);
+			const dots = Array.from(controls.querySelectorAll('.fanfic-home-dots > *'));
+			const getCurrent = function() {
+				const distances = slides.map(function(slide) {
+					return Math.abs(slide.getBoundingClientRect().left - track.getBoundingClientRect().left);
+				});
+				return distances.indexOf(Math.min.apply(null, distances));
+			};
+			const update = function() {
+				const current = getCurrent();
+				dots.forEach(function(dot, index) {
+					dot.classList.toggle('is-current', index === current);
+				});
+				// The links of the slides out of view are not reachable with the keyboard.
+				slides.forEach(function(slide, index) {
+					slide.inert = index !== current;
+				});
+			};
+
+			controls.addEventListener('click', function(event) {
+				const button = event.target.closest('[data-fanfic-carousel-step]');
+				if (!button) {
+					return;
+				}
+				const next = slides[(getCurrent() + Number(button.dataset.fanficCarouselStep) + slides.length) % slides.length];
+				track.scrollTo({
+					left: track.scrollLeft + next.getBoundingClientRect().left - track.getBoundingClientRect().left,
+					behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+				});
+			});
+			track.addEventListener('scroll', function() {
+				window.requestAnimationFrame(update);
+			}, { passive: true });
+
+			controls.hidden = false;
+			update();
+		});
+	}
+
 	$(document).ready(function() {
 		initializeStoryMediaGridLayout();
+		initializeCarousels();
 		AgeConfirmationGate.init();
 		ReadingProgress.init();
 		ReadingMode.init();

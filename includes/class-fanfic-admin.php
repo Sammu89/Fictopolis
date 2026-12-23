@@ -656,6 +656,73 @@ jQuery(document).ready(function($) {
 				</tbody>
 			</table>
 
+			<!-- Home page -->
+			<?php
+			$home    = Fanfic_Home::get();
+			$welcome = Fanfic_Home::get_default_welcome();
+			$blocks  = Fanfic_Home::get_blocks();
+			?>
+			<h2 id="fanfic-home"><?php esc_html_e( 'Home page', 'fanfiction-manager' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Choose the blocks of the home page and their order. A block with nothing to show stays hidden.', 'fanfiction-manager' ); ?>
+			</p>
+			<?php if ( ! Fanfic_Home::is_in_main_page() ) : ?>
+				<div class="notice notice-info inline">
+					<p><?php esc_html_e( 'The home page of this site has other content, so these blocks do not show yet.', 'fanfiction-manager' ); ?></p>
+					<p>
+						<label>
+							<input type="checkbox" name="fanfic_home[use]" value="1">
+							<strong><?php esc_html_e( 'Use these blocks as the home page', 'fanfiction-manager' ); ?></strong>
+						</label>
+					</p>
+					<p class="description"><?php esc_html_e( 'The blocks replace the content of the page. WordPress keeps the previous content in the revisions of the page.', 'fanfiction-manager' ); ?></p>
+				</div>
+			<?php endif; ?>
+			<table class="form-table" role="presentation">
+				<tbody>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Home page blocks', 'fanfiction-manager' ); ?></th>
+						<td>
+							<ol class="fanfic-home-blocks">
+								<?php foreach ( $home['blocks'] as $key => $enabled ) : ?>
+									<li>
+										<input type="hidden" name="fanfic_home[order][]" value="<?php echo esc_attr( $key ); ?>">
+										<label>
+											<input type="checkbox" name="fanfic_home[enabled][]" value="<?php echo esc_attr( $key ); ?>" <?php checked( $enabled ); ?>>
+											<span>
+												<strong><?php echo esc_html( $blocks[ $key ]['label'] ); ?></strong>
+												<span class="description"><?php echo esc_html( $blocks[ $key ]['description'] ); ?></span>
+											</span>
+										</label>
+										<?php /* translators: %s: name of a block of the home page */ ?>
+										<button type="button" class="button" data-fanfic-move="up" aria-label="<?php echo esc_attr( sprintf( __( 'Move up: %s', 'fanfiction-manager' ), $blocks[ $key ]['label'] ) ); ?>">↑</button>
+										<?php /* translators: %s: name of a block of the home page */ ?>
+										<button type="button" class="button" data-fanfic-move="down" aria-label="<?php echo esc_attr( sprintf( __( 'Move down: %s', 'fanfiction-manager' ), $blocks[ $key ]['label'] ) ); ?>">↓</button>
+									</li>
+								<?php endforeach; ?>
+							</ol>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_home_welcome_title"><?php esc_html_e( 'Welcome title', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<input type="text" id="fanfic_home_welcome_title" class="large-text" name="fanfic_home[welcome_title]" value="<?php echo esc_attr( $home['welcome_title'] ); ?>" placeholder="<?php echo esc_attr( $welcome['title'] ); ?>">
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_home_welcome_text"><?php esc_html_e( 'Welcome text', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<textarea id="fanfic_home_welcome_text" class="large-text" rows="3" name="fanfic_home[welcome_text]" placeholder="<?php echo esc_attr( $welcome['text'] ); ?>"><?php echo esc_textarea( $home['welcome_text'] ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Leave empty to use the default text.', 'fanfiction-manager' ); ?></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
 			<!-- Page Template Layout Settings -->
 			<h2><?php esc_html_e( 'Page Template & Layout Settings', 'fanfiction-manager' ); ?></h2>
 			<p class="description" style="margin-bottom: 15px;">

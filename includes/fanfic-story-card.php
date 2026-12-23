@@ -717,6 +717,83 @@ function fanfic_get_auto_cover_html( $title ) {
 }
 
 /**
+ * Get the cover of a story: its image, or an automatic cover with the title.
+ *
+ * @since 1.0.28
+ * @param int    $story_id Story ID.
+ * @param string $sizes    Value of the sizes attribute of the image.
+ * @param bool   $lazy     Whether the image loads only when it comes near the screen.
+ * @return string HTML output.
+ */
+function fanfic_get_story_cover_html( $story_id, $sizes, $lazy = true ) {
+	$card_index_data = fanfic_get_story_card_index_data( $story_id );
+	$story_title     = trim( (string) $card_index_data['story_title'] );
+	if ( '' === $story_title ) {
+		$story_title = get_the_title( $story_id );
+	}
+
+	$featured_image_size = 'fanfic_story_card_220';
+	$thumb_id = 0;
+	$featured_meta_attachment_id = 0;
+	$featured_image_id = absint( $card_index_data['featured_image_id'] );
+	$featured_image_url = $featured_image_id ? (string) wp_get_attachment_image_url( $featured_image_id, $featured_image_size ) : '';
+	$featured_image_alt = $featured_image_id ? (string) get_post_meta( $featured_image_id, '_wp_attachment_image_alt', true ) : '';
+	if ( '' === $featured_image_url && $featured_image_id ) {
+		$featured_image_url = (string) wp_get_attachment_image_url( $featured_image_id, 'medium' );
+	}
+	if ( '' === $featured_image_url ) {
+		$thumb_id = get_post_thumbnail_id( $story_id );
+		if ( $thumb_id ) {
+			$featured_image_url = (string) wp_get_attachment_image_url( $thumb_id, $featured_image_size );
+			if ( '' === $featured_image_url ) {
+				$featured_image_url = (string) wp_get_attachment_image_url( $thumb_id, 'medium' );
+			}
+			$featured_image_alt = (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true );
+		}
+	}
+	if ( '' === $featured_image_url ) {
+		$featured_image_meta_url = trim( (string) get_post_meta( $story_id, '_fanfic_featured_image', true ) );
+		if ( '' !== $featured_image_meta_url ) {
+			$featured_meta_attachment_id = attachment_url_to_postid( $featured_image_meta_url );
+			if ( $featured_meta_attachment_id ) {
+				$featured_image_url = (string) wp_get_attachment_image_url( $featured_meta_attachment_id, $featured_image_size );
+				if ( '' === $featured_image_url ) {
+					$featured_image_url = (string) wp_get_attachment_image_url( $featured_meta_attachment_id, 'medium' );
+				}
+				if ( '' === $featured_image_alt ) {
+					$featured_image_alt = (string) get_post_meta( $featured_meta_attachment_id, '_wp_attachment_image_alt', true );
+				}
+			}
+			if ( '' === $featured_image_url ) {
+				$featured_image_url = $featured_image_meta_url;
+			}
+		}
+	}
+	if ( '' === $featured_image_alt ) {
+		$featured_image_alt = $story_title;
+	}
+	if ( '' === $featured_image_url ) {
+		return fanfic_get_auto_cover_html( $story_title );
+	}
+
+	$featured_image_srcset = '';
+	foreach ( array( $featured_image_id, $thumb_id, $featured_meta_attachment_id ) as $attachment_id ) {
+		if ( $attachment_id ) {
+			$featured_image_srcset = (string) wp_get_attachment_image_srcset( $attachment_id, 'large' );
+			break;
+		}
+	}
+
+	return sprintf(
+		'<img src="%1$s"%2$s alt="%3$s"%4$s />',
+		esc_url( $featured_image_url ),
+		$featured_image_srcset ? ' srcset="' . esc_attr( $featured_image_srcset ) . '" sizes="' . esc_attr( $sizes ) . '"' : '',
+		esc_attr( $featured_image_alt ),
+		$lazy ? ' loading="lazy"' : ''
+	);
+}
+
+/**
  * Render a story card (archive style) for a given story.
  *
  * @since 1.2.0
@@ -1038,68 +1115,11 @@ function fanfic_get_story_card_html( $story_id ) {
 		? $members_base_url . rawurlencode( $author_login ) . '/'
 		: fanfic_get_user_profile_url( $author_id );
 
-	$featured_image_size = 'fanfic_story_card_220';
-	$thumb_id = 0;
-	$featured_meta_attachment_id = 0;
-	$featured_image_id = absint( $card_index_data['featured_image_id'] );
-	$featured_image_url = $featured_image_id ? (string) wp_get_attachment_image_url( $featured_image_id, $featured_image_size ) : '';
-	$featured_image_alt = $featured_image_id ? (string) get_post_meta( $featured_image_id, '_wp_attachment_image_alt', true ) : '';
-	if ( '' === $featured_image_url && $featured_image_id ) {
-		$featured_image_url = (string) wp_get_attachment_image_url( $featured_image_id, 'medium' );
-	}
-	if ( '' === $featured_image_url ) {
-		$thumb_id = get_post_thumbnail_id( $story_id );
-		if ( $thumb_id ) {
-			$featured_image_url = (string) wp_get_attachment_image_url( $thumb_id, $featured_image_size );
-			if ( '' === $featured_image_url ) {
-				$featured_image_url = (string) wp_get_attachment_image_url( $thumb_id, 'medium' );
-			}
-			$featured_image_alt = (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true );
-		}
-	}
-	if ( '' === $featured_image_url ) {
-		$featured_image_meta_url = trim( (string) get_post_meta( $story_id, '_fanfic_featured_image', true ) );
-		if ( '' !== $featured_image_meta_url ) {
-			$featured_meta_attachment_id = attachment_url_to_postid( $featured_image_meta_url );
-			if ( $featured_meta_attachment_id ) {
-				$featured_image_url = (string) wp_get_attachment_image_url( $featured_meta_attachment_id, $featured_image_size );
-				if ( '' === $featured_image_url ) {
-					$featured_image_url = (string) wp_get_attachment_image_url( $featured_meta_attachment_id, 'medium' );
-				}
-				if ( '' === $featured_image_alt ) {
-					$featured_image_alt = (string) get_post_meta( $featured_meta_attachment_id, '_wp_attachment_image_alt', true );
-				}
-			}
-			if ( '' === $featured_image_url ) {
-				$featured_image_url = $featured_image_meta_url;
-			}
-		}
-	}
-	if ( '' === $featured_image_alt ) {
-		$featured_image_alt = $story_title;
-	}
-	$has_featured_image = '' !== $featured_image_url;
-	$featured_image_srcset = '';
-	foreach ( array( $featured_image_id, $thumb_id, $featured_meta_attachment_id ) as $attachment_id ) {
-		if ( $attachment_id && $has_featured_image ) {
-			$featured_image_srcset = (string) wp_get_attachment_image_srcset( $attachment_id, 'large' );
-			break;
-		}
-	}
-
 	ob_start();
 	?>
 	<article id="story-<?php echo esc_attr( $story_id ); ?>" class="fanfic-story-card search-story-card" data-language="<?php echo esc_attr( $language_slug ); ?>" data-translation-group="<?php echo esc_attr( $translation_group_id ); ?>" data-views="<?php echo esc_attr( $story_views ); ?>">
 		<a class="search-story-card-cover" href="<?php echo esc_url( $story_url ); ?>" tabindex="-1" aria-hidden="true">
-			<?php if ( $has_featured_image ) : ?>
-				<img src="<?php echo esc_url( $featured_image_url ); ?>"
-					<?php if ( $featured_image_srcset ) : ?>
-						srcset="<?php echo esc_attr( $featured_image_srcset ); ?>" sizes="(max-width: 600px) 45vw, 220px"
-					<?php endif; ?>
-					alt="<?php echo esc_attr( $featured_image_alt ); ?>" loading="lazy" />
-			<?php else : ?>
-				<?php echo fanfic_get_auto_cover_html( $story_title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<?php endif; ?>
+			<?php echo fanfic_get_story_cover_html( $story_id, '(max-width: 600px) 45vw, 220px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 
 		<div class="search-story-card-body">

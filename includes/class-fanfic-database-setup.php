@@ -54,7 +54,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.10.0';
+	const DB_VERSION = '2.11.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1221,6 +1221,68 @@ class Fanfic_Database_Setup {
 		if ( version_compare( $current_version, '2.10.0', '<' ) ) {
 			self::move_story_template_actions();
 		}
+
+		// v2.11.0: The home page is made of blocks.
+		if ( version_compare( $current_version, '2.11.0', '<' ) ) {
+			self::use_home_blocks();
+		}
+	}
+
+	/**
+	 * Replace the fixed home page of older versions with the home blocks.
+	 *
+	 * A page that someone edited stays as it is.
+	 *
+	 * @since 2.11.0
+	 * @return void
+	 */
+	private static function use_home_blocks() {
+		$is_blocks_page = 'custom_homepage' === get_option( 'fanfic_main_page_mode', 'custom_homepage' )
+			&& 'fanfiction_page' === get_option( 'fanfic_homepage_source', 'fanfiction_page' );
+		$page_ids       = get_option( 'fanfic_system_page_ids', array() );
+		$page           = isset( $page_ids['main'] ) ? get_post( $page_ids['main'] ) : null;
+		if ( ! $is_blocks_page || ! $page ) {
+			return;
+		}
+
+		$get_text = static function( $content ) {
+			return trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES ) ) );
+		};
+		$english    = array(
+			'Welcome to the Fanfiction Archive',
+			'Discover amazing stories written by talented authors in our community.',
+			'Browse Stories',
+			'Explore our collection of fanfiction stories across multiple genres and fandoms. Find your next favorite read!',
+			'View All Stories',
+			'Join Our Community',
+			'Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers.',
+			'Create Account',
+		);
+		$translated = array(
+			__( 'Welcome to the Fanfiction Archive', 'fanfiction-manager' ),
+			__( 'Discover amazing stories written by talented authors in our community.', 'fanfiction-manager' ),
+			__( 'Browse Stories', 'fanfiction-manager' ),
+			__( 'Explore our collection of fanfiction stories across multiple genres and fandoms. Find your next favorite read!', 'fanfiction-manager' ),
+			__( 'View All Stories', 'fanfiction-manager' ),
+			__( 'Join Our Community', 'fanfiction-manager' ),
+			__( 'Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers.', 'fanfiction-manager' ),
+			__( 'Create Account', 'fanfiction-manager' ),
+		);
+
+		// The settings could change from the stories to the home page and leave the stories in it.
+		$defaults = array( implode( ' ', $english ), implode( ' ', $translated ), '[fanfic-search-bar] [fanfic-story-archive]' );
+		preg_match_all( '/<!-- wp:([a-z\/-]+)/', $page->post_content, $blocks );
+		if ( ! in_array( $get_text( $page->post_content ), $defaults, true )
+			|| array_diff( $blocks[1], array( 'heading', 'paragraph', 'buttons', 'button', 'shortcode' ) ) ) {
+			return;
+		}
+
+		wp_update_post(
+			array(
+				'ID'           => $page->ID,
+				'post_content' => Fanfic_Templates::get_default_template_content( 'main' ),
+			)
+		);
 	}
 
 	/**

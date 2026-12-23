@@ -266,6 +266,7 @@ class Fanfic_Core {
 		// Load Settings class (needed by cron jobs in all contexts)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-home.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-homepage-state.php';
@@ -441,6 +442,7 @@ class Fanfic_Core {
 		Fanfic_Author_Demotion::init();
 		Fanfic_Story_Status_Automation::init();
 		Fanfic_Featured_Stories::init();
+		Fanfic_Home::init();
 
 		// Initialize cache hooks (automatic cache invalidation)
 		Fanfic_Cache_Hooks::init();
@@ -859,22 +861,7 @@ class Fanfic_Core {
 			return;
 		}
 
-		// Check if this is the main page in stories_homepage mode
-		$main_page_mode = get_option( 'fanfic_main_page_mode', 'custom_homepage' );
-		$is_main_page_archive = false;
-		if ( 'stories_homepage' === $main_page_mode && is_page() ) {
-			$page_ids = get_option( 'fanfic_system_page_ids', array() );
-			if ( isset( $page_ids['main'] ) && is_page( $page_ids['main'] ) ) {
-				$is_main_page_archive = true;
-				// Set query to show fanfiction_story posts
-				$query->set( 'post_type', 'fanfiction_story' );
-				$query->set( 'post_status', 'publish' );
-			}
-		}
-
-		// Only apply to post type archive, taxonomy archives, or main page in stories_homepage mode
-		if ( ! $is_main_page_archive &&
-		     ! is_post_type_archive( 'fanfiction_story' ) &&
+		if ( ! is_post_type_archive( 'fanfiction_story' ) &&
 		     ! is_tax( array( 'fanfiction_genre', 'fanfiction_status', 'fanfiction_rating', 'fanfiction_character', 'fanfiction_relationship' ) ) ) {
 			return;
 		}
@@ -3373,6 +3360,7 @@ class Fanfic_Core {
 		delete_option( 'fanfic_version' );
 		delete_option( 'fanfic_settings' );
 		delete_option( Fanfic_Appearance::OPTION_NAME );
+		delete_option( Fanfic_Home::OPTION_NAME );
 		delete_option( 'fanfic_delete_on_deactivate' );
 		delete_option( 'fanfic_system_page_ids' );
 		delete_option( 'fanfic_wizard_completed' );

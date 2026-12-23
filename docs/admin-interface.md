@@ -73,6 +73,13 @@ Appearance of every plugin page, stored in the `fanfic_appearance` option (see `
 
 The frontend CSS takes these choices from the `--fanfic-*` properties.
 
+Home page, stored in the `fanfic_home` option (see `Fanfic_Home`):
+- Blocks: featured stories (carousel), continue reading, search, recently updated, most followed, popular fandoms, welcome. Each one can be turned on, turned off and moved up or down.
+- Welcome title and text. Empty means the default text.
+- When the home page has other content, a checkbox puts the blocks in its place.
+
+The `[fanfic-home]` shortcode shows the blocks. It is the default content of the main page. A block with nothing to show is left out.
+
 ### Email Templates Tab
 Manages email template system:
 - Displays email templates as editable textareas for each notification type:
