@@ -433,6 +433,9 @@ class Fanfic_Core {
 		Fanfic_Email_Subscriptions::init();
 		Fanfic_Email_Queue::init();
 
+		// Not an admin hook, because the login page is outside the admin area
+		add_action( 'wp_login', array( __CLASS__, 'track_last_login' ), 10, 2 );
+
 		// Initialize author demotion
 		Fanfic_Author_Demotion::init();
 		Fanfic_Story_Status_Automation::init();
@@ -775,6 +778,18 @@ class Fanfic_Core {
 				true // persistent — user must see this regardless of cleanup
 			);
 		}
+	}
+
+	/**
+	 * Track user last login
+	 *
+	 * @since 1.0.0
+	 * @param string  $user_login Username
+	 * @param WP_User $user       User object
+	 * @return void
+	 */
+	public static function track_last_login( $user_login, $user ) {
+		update_user_meta( $user->ID, 'fanfic_last_login', time() );
 	}
 
 	/**

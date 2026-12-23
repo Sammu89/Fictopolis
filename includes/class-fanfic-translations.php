@@ -417,7 +417,7 @@ class Fanfic_Translations {
 			}
 
 			$sibling_post = get_post( $sibling_id );
-			if ( ! $sibling_post || ( $published_only && 'publish' !== $sibling_post->post_status ) ) {
+			if ( ! $sibling_post || ( $published_only && ! fanfic_is_story_publicly_visible( $sibling_id ) ) ) {
 				continue;
 			}
 
@@ -533,7 +533,7 @@ class Fanfic_Translations {
 		$chapter_by_story = array();
 		foreach ( (array) $matched_chapter_ids as $matched_chapter_id ) {
 			$matched_chapter_id = absint( $matched_chapter_id );
-			if ( ! $matched_chapter_id ) {
+			if ( ! $matched_chapter_id || ! fanfic_is_chapter_publicly_visible( $matched_chapter_id ) ) {
 				continue;
 			}
 			$matched_story_id = absint( get_post_field( 'post_parent', $matched_chapter_id ) );
@@ -590,6 +590,15 @@ class Fanfic_Translations {
 		$current_siblings = self::get_translation_siblings( $story_id, false );
 		$current_sibling_ids = wp_list_pluck( $current_siblings, 'story_id' );
 		$current_sibling_ids = array_map( 'absint', $current_sibling_ids );
+
+		// A story whose language changed to that of a linked story is no longer its translation
+		$language_id = Fanfic_Languages::get_story_language_id( $story_id );
+		foreach ( array_intersect( $current_sibling_ids, $linked_story_ids ) as $sibling_id ) {
+			if ( $language_id && (int) Fanfic_Languages::get_story_language_id( $sibling_id ) === (int) $language_id ) {
+				self::remove_from_group( $story_id );
+				return new WP_Error( 'same_language', __( 'Stories in the same language cannot be linked as translations.', 'fanfiction-manager' ) );
+			}
+		}
 
 		// Determine additions and removals
 		$to_add    = array_diff( $linked_story_ids, $current_sibling_ids );
