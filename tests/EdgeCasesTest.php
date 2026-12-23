@@ -204,7 +204,9 @@ class EdgeCasesTest extends Fanfic_Test_Case {
 		$this->assertContains( 'fanfiction_author', get_userdata( $this->author_id )->roles );
 
 		$this->set_status( $story_id, 'draft' );
+		$this->mails = array();
 		Fanfic_Author_Demotion::run_manual();
+		$this->assertSame( array(), $this->mails );
 		$this->assertEqualSets( array( 'editor', 'fanfiction_reader' ), get_userdata( $this->author_id )->roles );
 		$this->assertTrue( user_can( $this->author_id, 'edit_post', $story_id ) );
 

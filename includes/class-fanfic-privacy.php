@@ -47,6 +47,7 @@ class Fanfic_Privacy {
 		add_filter( 'wp_privacy_personal_data_exporters', array( __CLASS__, 'register_exporter' ) );
 		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'register_eraser' ) );
 		add_action( 'admin_init', array( __CLASS__, 'add_policy_content' ) );
+		add_action( 'delete_user', array( __CLASS__, 'on_delete_user' ), 10, 2 );
 		add_action( 'deleted_user', array( __CLASS__, 'on_deleted_user' ), 10, 3 );
 	}
 
@@ -340,7 +341,7 @@ class Fanfic_Privacy {
 				$messages[] = __( 'This user is suspended, so the messages with moderators were kept.', 'fanfiction-manager' );
 			}
 			if ( count_user_posts( $user->ID, array( 'fanfiction_story', 'fanfiction_chapter' ) ) || Fanfic_Coauthors::get_user_coauthored_stories( $user->ID ) ) {
-				$messages[] = __( 'Stories and chapters were kept. Delete the user to remove them.', 'fanfiction-manager' );
+				$messages[] = __( 'Stories and chapters were kept. Deleting the user removes the stories that are only theirs. Stories with a co-author pass to the co-author.', 'fanfiction-manager' );
 			}
 			if ( count_user_posts( $user->ID, Fanfic_Series::POST_TYPE ) ) {
 				$messages[] = __( 'Series were kept. They stay without an owner when the user is deleted.', 'fanfiction-manager' );
@@ -356,6 +357,100 @@ class Fanfic_Privacy {
 			'messages'       => $messages,
 			'done'           => true,
 		);
+	}
+
+	/**
+	 * Delete the stories of a user whose account is about to be deleted
+	 *
+	 * A story with a co-author passes to the co-author instead.
+	 *
+	 * @since 2.8.0
+	 * @param int      $user_id  User ID.
+	 * @param int|null $reassign User who receives the posts.
+	 * @return void
+	 */
+	public static function on_delete_user( $user_id, $reassign ) {
+		global $wpdb;
+
+		$user_id   = (int) $user_id;
+		$story_ids = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'fanfiction_story' AND post_author = %d", $user_id ) ) );
+
+		foreach ( $story_ids as $story_id ) {
+			$new_author_id = $reassign ? (int) $reassign : self::get_next_author( $story_id );
+			if ( $new_author_id ) {
+				self::give_post( $story_id, $user_id, $new_author_id );
+				// The author of a story is not also its co-author.
+				$wpdb->delete( $wpdb->prefix . 'fanfic_coauthors', array( 'story_id' => $story_id, 'user_id' => $new_author_id ), array( '%d', '%d' ) );
+				Fanfic_Search_Index::update_index( $story_id );
+				continue;
+			}
+
+			$chapter_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'fanfiction_chapter' AND post_parent = %d", $story_id ) );
+			foreach ( $chapter_ids as $chapter_id ) {
+				$wpdb->delete( $wpdb->prefix . 'fanfic_interactions', array( 'chapter_id' => $chapter_id ), array( '%d' ) );
+				wp_delete_post( (int) $chapter_id, true );
+			}
+			$wpdb->delete( $wpdb->prefix . 'fanfic_interactions', array( 'chapter_id' => $story_id, 'interaction_type' => 'follow' ), array( '%d', '%s' ) );
+			wp_delete_post( $story_id, true );
+		}
+
+		if ( $reassign ) {
+			return;
+		}
+
+		// What is left are chapters in stories that stay. They go with the story.
+		$chapters = $wpdb->get_results( $wpdb->prepare( "SELECT c.ID, s.post_author FROM {$wpdb->posts} c INNER JOIN {$wpdb->posts} s ON s.ID = c.post_parent WHERE c.post_type = 'fanfiction_chapter' AND c.post_author = %d", $user_id ) );
+		foreach ( $chapters as $chapter ) {
+			self::give_post( (int) $chapter->ID, $user_id, (int) $chapter->post_author );
+		}
+	}
+
+	/**
+	 * Get the co-author who receives a story, the oldest one who is not suspended if possible
+	 *
+	 * @since 2.8.0
+	 * @param int $story_id Story ID.
+	 * @return int User ID, 0 when the story has no co-author.
+	 */
+	private static function get_next_author( $story_id ) {
+		$coauthor_ids = array_map( 'intval', wp_list_pluck( Fanfic_Coauthors::get_story_coauthors( $story_id ), 'ID' ) );
+		foreach ( $coauthor_ids as $coauthor_id ) {
+			if ( '1' !== (string) get_user_meta( $coauthor_id, 'fanfic_banned', true ) ) {
+				return $coauthor_id;
+			}
+		}
+
+		return $coauthor_ids ? $coauthor_ids[0] : 0;
+	}
+
+	/**
+	 * Give a story or chapter to another user, with its images
+	 *
+	 * WordPress deletes the uploads of a deleted user, so the images change owner too.
+	 *
+	 * @since 2.8.0
+	 * @param int $post_id       Story or chapter ID.
+	 * @param int $user_id       Current author.
+	 * @param int $new_author_id New author.
+	 * @return void
+	 */
+	private static function give_post( $post_id, $user_id, $new_author_id ) {
+		global $wpdb;
+
+		$urls = array(
+			get_post_meta( $post_id, '_fanfic_featured_image', true ),
+			get_post_meta( $post_id, '_fanfic_chapter_image_url', true ),
+		);
+		if ( preg_match_all( '/<img[^>]+src=["\']([^"\']+)/i', get_post_field( 'post_content', $post_id, 'raw' ), $matches ) ) {
+			$urls = array_merge( $urls, $matches[1] );
+		}
+		$image_ids   = array_map( 'attachment_url_to_postid', array_filter( $urls ) );
+		$image_ids[] = (int) get_post_thumbnail_id( $post_id );
+
+		foreach ( array_filter( array_merge( array( $post_id ), $image_ids ) ) as $id ) {
+			$wpdb->update( $wpdb->posts, array( 'post_author' => $new_author_id ), array( 'ID' => $id, 'post_author' => $user_id ), array( '%d' ), array( '%d', '%d' ) );
+			clean_post_cache( $id );
+		}
 	}
 
 	/**

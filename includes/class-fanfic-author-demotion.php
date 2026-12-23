@@ -349,9 +349,6 @@ class Fanfic_Author_Demotion {
 		// Log the demotion
 		self::log_demotion( $user_id );
 
-		// Send notification email
-		self::send_demotion_notification( $user_id );
-
 		// Fire action hook for extensibility
 		do_action( 'fanfic_author_demoted', $user_id );
 
@@ -383,73 +380,6 @@ class Fanfic_Author_Demotion {
 				)
 			);
 		}
-	}
-
-	/**
-	 * Send demotion notification email to user
-	 *
-	 * Queues an email notification informing the user of their demotion.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID to notify.
-	 * @return void
-	 */
-	private static function send_demotion_notification( $user_id ) {
-		// Check if email sender class is available
-		if ( ! class_exists( 'Fanfic_Email_Sender' ) ) {
-			return;
-		}
-
-		$user = get_userdata( $user_id );
-		if ( ! $user ) {
-			return;
-		}
-
-		// Prepare notification variables
-		$variables = array(
-			'user_name'    => $user->display_name,
-			'site_name'    => get_bloginfo( 'name' ),
-			'site_url'     => home_url(),
-			'dashboard_url' => home_url( '/dashboard' ),
-		);
-
-		// Queue email (if notification system is implemented)
-		// For now, we'll send a simple email directly
-		$subject = sprintf(
-			/* translators: %s: Site name */
-			__( 'Your author status on %s has been updated', 'fanfiction-manager' ),
-			get_bloginfo( 'name' )
-		);
-
-		$message = sprintf(
-			/* translators: 1: User display name, 2: Site name */
-			__( 'Hi %1$s,
-
-Your account on %2$s has been updated to Reader status because you don\'t currently have any published stories.
-
-This is an automatic process to keep our user roles accurate. If you publish a new story, you will automatically be promoted back to Author status.
-
-You can still:
-- Read and follow stories
-- Comment on stories
-- Follow your favorite authors
-- Manage your reading preferences
-
-To regain Author status, simply publish a new story!
-
-Best regards,
-The %2$s Team', 'fanfiction-manager' ),
-			$user->display_name,
-			get_bloginfo( 'name' )
-		);
-
-		// Send email using WordPress wp_mail
-		wp_mail(
-			$user->user_email,
-			$subject,
-			$message,
-			array( 'Content-Type: text/plain; charset=UTF-8' )
-		);
 	}
 
 	/**
