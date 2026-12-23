@@ -28,4 +28,10 @@ class ReadingModeTest extends Fanfic_Test_Case {
 		$this->assertStringContainsString( 'lorem ipsum', $html );
 		$this->assertStringNotContainsString( 'fanfic-reading-mode', $html );
 	}
+
+	public function test_text_size_stays_without_reading_mode() {
+		Fanfic_Settings::update_setting( 'enable_reading_mode', false );
+
+		$this->assertStringContainsString( 'fanfic-reading-steps', $this->render_chapter() );
+	}
 }

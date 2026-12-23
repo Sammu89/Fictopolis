@@ -972,6 +972,15 @@
 			// Append to element
 			$element.append($balloon);
 
+			// Keep the balloon inside the screen
+			const box = $balloon[0].getBoundingClientRect();
+			const edge = document.documentElement.clientWidth - 8;
+			if (box.left < 8) {
+				$balloon[0].style.setProperty('--fanfic-balloon-shift', (8 - box.left) + 'px');
+			} else if (box.right > edge) {
+				$balloon[0].style.setProperty('--fanfic-balloon-shift', (edge - box.right) + 'px');
+			}
+
 			// Set animation duration
 			$balloon.css('animation-duration', (duration / 1000) + 's');
 
@@ -3007,6 +3016,71 @@
 	};
 
 	/**
+	 * Text size of the chapters, and text width in the reading mode. The browser remembers both.
+	 */
+	const ReadingText = {
+		steps: {
+			size: { values: [14, 16, 18, 20, 22, 25, 28], initial: 18, unit: 'px' },
+			width: { values: [45, 55, 65, 80, 100], initial: 65, unit: 'ch' }
+		},
+
+		init: function() {
+			const self = this;
+
+			Object.keys(this.steps).forEach(function(property) {
+				const buttons = document.querySelectorAll('[data-fanfic-reading-' + property + ']');
+				if (!buttons.length) {
+					return;
+				}
+
+				buttons.forEach(function(button) {
+					button.addEventListener('click', function() {
+						self.change(property, Number(button.getAttribute('data-fanfic-reading-' + property)));
+					});
+				});
+				self.updateButtons(property);
+			});
+		},
+
+		// The page applies the saved value before the text shows, so the style is what counts.
+		getIndex: function(property) {
+			const step = this.steps[property];
+			const current = parseInt(document.documentElement.style.getPropertyValue('--fanfic-reading-' + property), 10);
+			const index = step.values.indexOf(current);
+
+			return index === -1 ? step.values.indexOf(step.initial) : index;
+		},
+
+		change: function(property, offset) {
+			const step = this.steps[property];
+			const value = step.values[this.getIndex(property) + offset];
+			if (!value) {
+				return;
+			}
+
+			document.documentElement.style.setProperty('--fanfic-reading-' + property, value + step.unit);
+			this.updateButtons(property);
+
+			try {
+				window.localStorage.setItem('fanfic_reading_' + property, value);
+			} catch (error) {
+				// Without localStorage the choice lasts for the current page only.
+			}
+		},
+
+		updateButtons: function(property) {
+			const index = this.getIndex(property);
+			const last = this.steps[property].values.length - 1;
+
+			// aria-disabled keeps the keyboard focus on the button at the last step.
+			document.querySelectorAll('[data-fanfic-reading-' + property + ']').forEach(function(button) {
+				const offset = Number(button.getAttribute('data-fanfic-reading-' + property));
+				button.setAttribute('aria-disabled', String(offset < 0 ? index === 0 : index === last));
+			});
+		}
+	};
+
+	/**
 	 * Reading mode: shows only the chapter text, in a dialog above the whole page.
 	 * It stays on from chapter to chapter of the same story until the reader exits.
 	 */
@@ -3149,6 +3223,7 @@
 		initializeCarousels();
 		AgeConfirmationGate.init();
 		ReadingProgress.init();
+		ReadingText.init();
 		ReadingMode.init();
 	});
 

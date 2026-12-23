@@ -168,6 +168,8 @@ class Fanfic_Settings {
 			'enable_dislikes'                => false,
 			'enable_share'                   => true,
 			'enable_reading_mode'            => true,
+			'enable_feeds'                   => true,
+			'enable_chapter_text_search'     => false,
 			'enable_report'                  => true,
 			'enable_warnings'                => true,
 			'enable_story_age_confirmation'  => false,
@@ -278,6 +280,8 @@ class Fanfic_Settings {
 		$sanitized['enable_dislikes']  = isset( $settings['enable_dislikes'] ) && $settings['enable_dislikes'];
 		$sanitized['enable_share']     = isset( $settings['enable_share'] ) && $settings['enable_share'];
 		$sanitized['enable_reading_mode'] = isset( $settings['enable_reading_mode'] ) ? (bool) $settings['enable_reading_mode'] : true;
+		$sanitized['enable_feeds'] = isset( $settings['enable_feeds'] ) ? (bool) $settings['enable_feeds'] : true;
+		$sanitized['enable_chapter_text_search'] = ! empty( $settings['enable_chapter_text_search'] );
 		$sanitized['enable_report']    = isset( $settings['enable_report'] ) && $settings['enable_report'];
 		$sanitized['enable_warnings']  = isset( $settings['enable_warnings'] ) && $settings['enable_warnings'];
 		$sanitized['enable_story_age_confirmation'] = isset( $settings['enable_story_age_confirmation'] ) && $settings['enable_story_age_confirmation'];
@@ -1537,6 +1541,46 @@ class Fanfic_Settings {
 
 						<tr>
 							<th scope="row">
+								<label for="enable_feeds"><?php esc_html_e( 'Enable RSS Feeds', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<label>
+									<input type="checkbox" id="enable_feeds" name="fanfic_settings[enable_feeds]" value="1" <?php checked( $settings['enable_feeds'] ?? true, true ); ?>>
+									<?php esc_html_e( 'Let readers follow new chapters in a feed reader, for the whole site or for one story.', 'fanfiction-manager' ); ?>
+								</label>
+								<p class="description">
+									<?php
+									/* translators: %s: address of the feed */
+									printf( esc_html__( 'Feed of the site: %s', 'fanfiction-manager' ), '<code>' . esc_html( Fanfic_Feeds::get_url() ) . '</code>' );
+									?>
+								</p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
+								<label for="enable_chapter_text_search"><?php esc_html_e( 'Search in Chapter Text', 'fanfiction-manager' ); ?></label>
+							</th>
+							<td>
+								<label>
+									<input type="checkbox" id="enable_chapter_text_search" name="fanfic_settings[enable_chapter_text_search]" value="1" <?php checked( $settings['enable_chapter_text_search'] ?? false, true ); ?>>
+									<?php esc_html_e( 'Also search in the text of the chapters, and not only in titles, summaries, authors and tags.', 'fanfiction-manager' ); ?>
+								</label>
+								<p class="description"><?php esc_html_e( 'Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space.', 'fanfiction-manager' ); ?></p>
+								<?php if ( Fanfic_Chapter_Text_Index::is_enabled() ) : ?>
+									<?php $text_index = Fanfic_Chapter_Text_Index::get_progress(); ?>
+									<p class="description">
+										<?php
+										/* translators: 1: number of chapters ready, 2: number of visible chapters */
+										printf( esc_html__( 'Chapters ready to search: %1$s of %2$s.', 'fanfiction-manager' ), esc_html( number_format_i18n( $text_index['indexed'] ) ), esc_html( number_format_i18n( $text_index['total'] ) ) );
+										?>
+									</p>
+								<?php endif; ?>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">
 								<label for="enable_report"><?php esc_html_e( 'Enable Content Reporting', 'fanfiction-manager' ); ?></label>
 							</th>
 							<td>
@@ -2610,6 +2654,8 @@ class Fanfic_Settings {
 			'enable_dislikes',
 			'enable_share',
 			'enable_reading_mode',
+			'enable_feeds',
+			'enable_chapter_text_search',
 			'enable_report',
 			'allow_anonymous_reports',
 			'enable_coauthors',

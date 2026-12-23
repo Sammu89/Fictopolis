@@ -529,8 +529,8 @@ class Fanfic_Validation {
 			return false;
 		}
 
-		// If chapter is already draft, removing it won't change story status
-		if ( 'draft' === $chapter->post_status ) {
+		// If chapter is not visible, removing it won't change story status
+		if ( 'publish' !== $chapter->post_status ) {
 			return false;
 		}
 

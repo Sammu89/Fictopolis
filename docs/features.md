@@ -36,9 +36,12 @@
 - Follow data is cached in a transient (fanfic_follows_{user_id}) to reduce database queries.
 - Queries use indexes on wp_fanfic_follows (user_id, story_id) for efficiency.
 - Transients are cleared when a follow is added/removed and rebuilt on-demand.
+- Someone who follows with an email address receives an email with a link, and gets updates only after opening it. The own address of a logged-in user needs no confirmation. Addresses that nobody confirms are deleted after 7 days.
 
 ## Search & Filtering
-- Search scans story titles, introductions, and chapter content using basic substring matching (works on low-resource servers without breaking).
+- Search uses an index of the titles, introductions, chapter titles, authors and tags of the stories.
+- "Search in Chapter Text" also searches the text of the visible chapters. It is off by default, because it keeps a second copy of the text: about 30 MB for each 1,000 chapters. WP-Cron builds the index when it is turned on, and turning it off deletes it.
+- In the chapter text, all the words must be in the same chapter. Accents do not matter. Words with fewer than three letters, parts of words and languages without spaces between words are not found. Code: `includes/class-fanfic-chapter-text-index.php`.
 - No advanced operators (AND, OR, NOT).
 - Case-insensitive.
 - No stop words excluded.
@@ -74,6 +77,19 @@
 - The mode stays on from chapter to chapter of the same story, until the reader exits with the × button or Escape.
 - It works in any theme, and with custom chapter templates that use `[fanfic-chapter-content]`.
 - Admins turn it on or off in the general settings.
+
+## Text Size and Width
+- Each chapter has buttons for the size of the text. Reading mode also has them for the width of the column. The browser of the reader remembers the choice.
+
+## Scheduled Chapters
+- Authors choose a future date and time in the chapter form. WordPress makes the chapter visible at that time with its own scheduled posts, so it depends on WP-Cron like any scheduled post.
+- Followers hear about the chapter when it becomes visible, not when it is scheduled.
+- A visible chapter cannot be scheduled. It must be hidden first.
+
+## RSS Feeds
+- `/feed/fanfic/` has the newest chapters of the site, and the address of a story followed by `feed/fanfic/` has the ones of that story. Hidden and blocked content never enters.
+- Stories that ask for the reader's age show their summary instead of the start of the chapter.
+- "Enable RSS Feeds" in the settings turns them off. Code: `includes/class-fanfic-feeds.php`.
 
 ## Export/Import
 - CSV format for stories, chapters, taxonomies (idea for upgrade—see ideas-for-upgrade.md).

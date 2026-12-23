@@ -59,7 +59,10 @@ class Fanfic_Chapter_Handler {
 	}
 
 	/**
-	 * Parse and validate a YYYY-MM-DD publication date input.
+	 * Parse and validate the publication date and time sent by the form.
+	 *
+	 * The time is in the timezone of the site. WordPress schedules the chapter
+	 * when the date is in the future.
 	 *
 	 * @since 2.1.0
 	 * @param string $raw_date Raw request value.
@@ -72,35 +75,14 @@ class Fanfic_Chapter_Handler {
 			return null;
 		}
 
-		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw_date ) ) {
-			$errors[] = __( 'Publication date format is invalid.', 'fanfiction-manager' );
-			return false;
-		}
-
-		$timezone = wp_timezone();
-		$date_obj = DateTime::createFromFormat( '!Y-m-d', $raw_date, $timezone );
-		if ( ! $date_obj ) {
+		$date_obj = DateTime::createFromFormat( '!Y-m-d\TH:i', $raw_date, wp_timezone() );
+		// PHP turns a day or an hour that does not exist into another one.
+		if ( ! $date_obj || $date_obj->format( 'Y-m-d\TH:i' ) !== $raw_date ) {
 			$errors[] = __( 'Publication date is invalid.', 'fanfiction-manager' );
 			return false;
 		}
 
-		$date_errors = DateTime::getLastErrors();
-		if ( ( $date_errors && ! empty( $date_errors['warning_count'] ) ) || ( $date_errors && ! empty( $date_errors['error_count'] ) ) ) {
-			$errors[] = __( 'Publication date is invalid.', 'fanfiction-manager' );
-			return false;
-		}
-
-		$local_datetime = $date_obj->format( 'Y-m-d 00:00:00' );
-		$local_ts       = strtotime( $local_datetime );
-		if ( false === $local_ts ) {
-			$errors[] = __( 'Publication date is invalid.', 'fanfiction-manager' );
-			return false;
-		}
-
-		if ( $local_ts > current_time( 'timestamp' ) ) {
-			$errors[] = __( 'Publication date cannot be in the future.', 'fanfiction-manager' );
-			return false;
-		}
+		$local_datetime = $date_obj->format( 'Y-m-d H:i:s' );
 
 		return array(
 			'local' => $local_datetime,
@@ -174,10 +156,19 @@ class Fanfic_Chapter_Handler {
 	 * @param string $chapter_status Chapter status after save.
 	 * @return string
 	 */
-	private static function get_chapter_success_message( $base_message, $story_id, $chapter_status ) {
-		$message = (string) $base_message;
+	private static function get_chapter_success_message( $base_message, $story_id, $chapter_id ) {
+		$message        = (string) $base_message;
+		$chapter_status = get_post_status( $chapter_id );
 
-		if ( 'publish' === $chapter_status && $story_id && function_exists( 'fanfic_is_story_publicly_visible' ) && ! fanfic_is_story_publicly_visible( $story_id ) ) {
+		if ( 'future' === $chapter_status ) {
+			$message = sprintf(
+				/* translators: %s: date and time */
+				__( 'Chapter scheduled for %s.', 'fanfiction-manager' ),
+				get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $chapter_id )
+			);
+		}
+
+		if ( in_array( $chapter_status, array( 'publish', 'future' ), true ) && $story_id && function_exists( 'fanfic_is_story_publicly_visible' ) && ! fanfic_is_story_publicly_visible( $story_id ) ) {
 			$message .= ' ' . __( 'It will become visible to readers when the parent story is made visible.', 'fanfiction-manager' );
 		}
 
@@ -207,6 +198,8 @@ class Fanfic_Chapter_Handler {
 		add_action( 'wp_ajax_fanfic_edit_chapter', array( __CLASS__, 'handle_edit_chapter_submission' ) );
 		add_action( 'wp_ajax_fanfic_delete_chapter', array( __CLASS__, 'ajax_delete_chapter' ) );
 		add_action( 'wp_ajax_fanfic_check_last_chapter', array( __CLASS__, 'ajax_check_last_chapter' ) );
+
+		add_action( 'transition_post_status', array( __CLASS__, 'handle_scheduled_chapter_published' ), 5, 3 );
 
 		// Filter chapters by parent story status (hide chapters of draft stories on frontend)
 		add_action( 'pre_get_posts', array( __CLASS__, 'filter_chapters_by_story_status' ) );
@@ -420,9 +413,14 @@ class Fanfic_Chapter_Handler {
 				error_log( 'Chapter ' . $chapter_id . ' published after validation' );
 			}
 
+			// WordPress schedules a chapter with a future date instead of publishing it.
+			$chapter_status = get_post_status( $chapter_id );
+
 			// Publishing a NEW chapter automatically moves the story back to Ongoing
 			// (unless it is Completed, which is a deliberate final state).
-			self::maybe_set_story_status_ongoing( $story_id );
+			if ( 'publish' === $chapter_status ) {
+				self::maybe_set_story_status_ongoing( $story_id );
+			}
 		}
 
 		// Check if this is the first published chapter and story is a draft
@@ -450,7 +448,7 @@ class Fanfic_Chapter_Handler {
 		}
 
 		if ( ! $is_ajax ) {
-			$success_message = self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fanfiction-manager' ), $story_id, $chapter_status );
+			$success_message = self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fanfiction-manager' ), $story_id, $chapter_id );
 			Fanfic_Flash_Messages::add_message( 'success', $success_message );
 		}
 
@@ -459,7 +457,7 @@ class Fanfic_Chapter_Handler {
 			// Return JSON response for AJAX
 			$chapter_edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
 			wp_send_json_success( array(
-				'message'            => self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fanfiction-manager' ), $story_id, $chapter_status ),
+				'message'            => self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fanfiction-manager' ), $story_id, $chapter_id ),
 				'redirect_url'       => $edit_url,
 				'edit_url'           => $chapter_edit_url,
 				'chapter_id'         => $chapter_id,
@@ -476,6 +474,26 @@ class Fanfic_Chapter_Handler {
 			wp_redirect( $edit_url );
 			exit;
 		}
+	}
+
+	/**
+	 * Treat a scheduled chapter as new when WordPress makes it visible.
+	 *
+	 * Runs before the search index saves the date of the story.
+	 *
+	 * @since 2.14.0
+	 * @param string  $new_status New post status.
+	 * @param string  $old_status Old post status.
+	 * @param WP_Post $post       Post object.
+	 * @return void
+	 */
+	public static function handle_scheduled_chapter_published( $new_status, $old_status, $post ) {
+		if ( 'publish' !== $new_status || 'future' !== $old_status || 'fanfiction_chapter' !== $post->post_type ) {
+			return;
+		}
+
+		update_post_meta( $post->ID, '_fanfic_chapter_content_updated_date', current_time( 'mysql' ) );
+		self::maybe_set_story_status_ongoing( $post->post_parent );
 	}
 
 	/**
@@ -555,14 +573,17 @@ class Fanfic_Chapter_Handler {
 		$publish_date_data = null;
 		if ( '' !== $publish_date_raw && self::user_can_edit_publish_date( get_current_user_id() ) ) {
 			$publish_date_data = self::parse_publication_date_input( $publish_date_raw, $errors );
+
+			// The form has no seconds, so the same minute is not a change.
+			if ( is_array( $publish_date_data ) && substr( $publish_date_data['local'], 0, 16 ) === substr( (string) $chapter->post_date, 0, 16 ) ) {
+				$publish_date_data = null;
+			}
 		}
 
 		// Get story ID from chapter
 		$story_id = $chapter->post_parent;
 		$existing_content_updated_date = (string) get_post_meta( $story_id, '_fanfic_content_updated_date', true );
-		$current_publish_date = isset( $chapter->post_date ) ? substr( (string) $chapter->post_date, 0, 10 ) : '';
-		$new_publish_date = is_array( $publish_date_data ) ? substr( (string) $publish_date_data['local'], 0, 10 ) : $current_publish_date;
-		$publish_date_changed = is_array( $publish_date_data ) && $new_publish_date !== $current_publish_date;
+		$publish_date_changed = is_array( $publish_date_data );
 		$new_content = self::normalize_line_breaks( wp_unslash( $content ) );
 		$content_unchanged = self::normalize_line_breaks( $chapter->post_content ) === $new_content;
 		$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
@@ -575,7 +596,13 @@ class Fanfic_Chapter_Handler {
 			}
 		}
 
+		if ( 'publish' === $chapter->post_status && 'publish' === $chapter_status && is_array( $publish_date_data ) && strtotime( $publish_date_data['gmt'] . ' UTC' ) > time() ) {
+			$errors[] = __( 'This chapter is already visible, so it cannot be scheduled. Hide it first.', 'fanfiction-manager' );
+		}
+
 		// Anti-cheat validation: forward date changes require qualifying chapter content update.
+		// A chapter that readers never got has nothing to cheat with.
+		$is_forward_publish_date_change = $is_forward_publish_date_change && ( 'publish' === $chapter->post_status || get_post_meta( $chapter_id, Fanfic_Notifications::ANNOUNCED_META, true ) );
 		if ( $is_forward_publish_date_change && ! self::is_content_significantly_changed( (string) $chapter->post_content, $new_content ) ) {
 			$errors[] = __( 'To set a newer publication date, first make a substantial update to the chapter content. Date-only changes are not allowed.', 'fanfiction-manager' );
 		}
@@ -725,11 +752,14 @@ class Fanfic_Chapter_Handler {
 			}
 		}
 
+		// WordPress decides between scheduled and visible by the date.
+		$chapter_status = get_post_status( $chapter_id );
+
 		// Check if this is becoming the first published chapter
 		$is_first_published_chapter = false;
 
-		// Only check if we're publishing a chapter that was draft and story is also draft
-		if ( 'publish' === $chapter_status && 'draft' === $old_status && 'draft' === $story->post_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
+		// Only check if we're publishing a chapter that was not visible and story is draft
+		if ( 'publish' === $chapter_status && 'publish' !== $old_status && 'draft' === $story->post_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
 			// Count other published children
 			$published_chapters = Fanfic_Validation::get_published_story_children( $story_id, $chapter_id );
 
@@ -758,7 +788,7 @@ class Fanfic_Chapter_Handler {
 
 		if ( ! $is_ajax ) {
 			// Add success message
-			Fanfic_Flash_Messages::add_message( 'success', self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fanfiction-manager' ), $story_id, $chapter_status ) );
+			Fanfic_Flash_Messages::add_message( 'success', self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fanfiction-manager' ), $story_id, $chapter_id ) );
 
 			// Add warning message if story was auto-drafted
 			if ( $was_story_auto_drafted ) {
@@ -772,14 +802,15 @@ class Fanfic_Chapter_Handler {
 		}
 
 		// Anti-cheat guard: chapter publish date edits must not count as content updates.
-		if ( $preserve_content_updated_meta ) {
+		// A scheduled chapter that becomes visible is new to the readers, so it does count.
+		if ( $preserve_content_updated_meta && ! ( 'future' === $old_status && 'publish' === $chapter_status ) ) {
 			update_post_meta( $story_id, '_fanfic_content_updated_date', $existing_content_updated_date );
 		}
 
 		if ( $is_ajax ) {
 			$edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
 			wp_send_json_success( array(
-				'message' => self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fanfiction-manager' ), $story_id, $chapter_status ),
+				'message' => self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fanfiction-manager' ), $story_id, $chapter_id ),
 				'chapter_id' => $chapter_id,
 				'chapter_type' => $chapter_type,
 				'chapter_number' => $chapter_number,
