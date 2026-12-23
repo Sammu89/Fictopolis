@@ -33,3 +33,8 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] As the author, choose in the profile not to allow collections. The stories leave the collections of other people.
 - [ ] Report a collection. The report appears in Moderation and opens the edit page of the collection.
 - [ ] Look at the collection page and the edit page on a phone, with the theme of the site.
+
+## Chapter order
+
+- [ ] Edit a story, move a chapter with the arrows and choose "Save Order". The story page and the previous and next links follow the new order.
+- [ ] Do the same on a phone, with the theme of the site.
