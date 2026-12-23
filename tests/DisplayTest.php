@@ -86,7 +86,7 @@ class DisplayTest extends Fanfic_Test_Case {
 
 	public function test_more_from_author_lists_other_visible_stories() {
 		$story_id = $this->create_story( $this->author_id, 'This one' );
-		$this->go_to( get_permalink( $story_id ) );
+		$GLOBALS['post'] = get_post( $story_id );
 		$this->assertSame( '', do_shortcode( '[more-from-author]' ) );
 
 		$this->create_chapter( $this->create_story( $this->author_id, 'Second story' ) );
