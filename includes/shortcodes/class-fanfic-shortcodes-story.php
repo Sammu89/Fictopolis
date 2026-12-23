@@ -53,6 +53,7 @@ class Fanfic_Shortcodes_Story {
 		add_shortcode( 'story-age-badge', array( __CLASS__, 'story_age_badge' ) );
 		add_shortcode( 'story-translations', array( __CLASS__, 'story_translations' ) );
 		add_shortcode( 'story-series', array( __CLASS__, 'story_series' ) );
+		add_shortcode( 'story-collections', array( __CLASS__, 'story_collections' ) );
 	}
 
 	/**
@@ -524,6 +525,99 @@ class Fanfic_Shortcodes_Story {
 		}
 
 		return $output;
+	}
+
+	/**
+	 * Collections of the story, with a form to add the story to one
+	 *
+	 * [story-collections]
+	 *
+	 * @since 2.9.0
+	 * @return string Collections HTML.
+	 */
+	public static function story_collections() {
+		$story_id = Fanfic_Shortcodes::get_current_story_id();
+		if ( ! $story_id || ! Fanfic_Collections::is_enabled() || ! fanfic_is_story_publicly_visible( $story_id ) ) {
+			return '';
+		}
+
+		$user_id        = fanfic_get_effective_current_user_id();
+		$is_author      = $user_id && (int) get_post_field( 'post_author', $story_id ) === $user_id;
+		$collection_ids = Fanfic_Collections::get_story_collection_ids( $story_id );
+		$count          = count( $collection_ids );
+		$can_add        = Fanfic_Collections::can_create( $user_id ) && Fanfic_Collections::is_story_allowed( $story_id, $user_id );
+		if ( ! $count && ! $can_add ) {
+			return '';
+		}
+
+		// The author sees every collection, to be able to take the story out.
+		$shown_ids = $is_author ? $collection_ids : array_slice( $collection_ids, 0, 20 );
+
+		ob_start();
+		?>
+		<div class="fanfic-story-collections">
+			<?php if ( $count ) : ?>
+				<details>
+					<?php /* translators: %d: number of collections */ ?>
+					<summary><?php echo esc_html( sprintf( _n( 'In %d collection', 'In %d collections', $count, 'fanfiction-manager' ), $count ) ); ?></summary>
+					<ul>
+						<?php foreach ( $shown_ids as $collection_id ) : ?>
+							<?php $owner = get_userdata( get_post_field( 'post_author', $collection_id ) ); ?>
+							<li>
+								<a href="<?php echo esc_url( get_permalink( $collection_id ) ); ?>"><?php echo esc_html( get_the_title( $collection_id ) ); ?></a>
+								<?php
+								if ( $owner ) {
+									/* translators: %s: user name */
+									echo esc_html( sprintf( __( 'by %s', 'fanfiction-manager' ), $owner->display_name ) );
+								}
+								?>
+								<?php if ( $is_author && ( ! $owner || $owner->ID !== $user_id ) ) : ?>
+									<form method="post" onsubmit="return confirm('<?php echo esc_js( __( 'Take your story out of this collection? Its owner cannot add it again.', 'fanfiction-manager' ) ); ?>');">
+										<?php
+										Fanfic_Collections::render_form_fields( $collection_id, $story_id );
+										Fanfic_Collections::render_form_button( 'withdraw', __( 'Withdraw Story', 'fanfiction-manager' ), 'dashicons-no-alt', 'small danger' );
+										?>
+									</form>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+						<?php if ( $count > count( $shown_ids ) ) : ?>
+							<?php /* translators: %d: number of collections that are not in the list */ ?>
+							<li><?php echo esc_html( sprintf( __( 'and %d more', 'fanfiction-manager' ), $count - count( $shown_ids ) ) ); ?></li>
+						<?php endif; ?>
+					</ul>
+				</details>
+			<?php endif; ?>
+
+			<?php if ( $can_add ) : ?>
+				<?php $available = Fanfic_Collections::get_available_collections( $user_id, $story_id ); ?>
+				<details>
+					<summary><?php esc_html_e( 'Add to a collection', 'fanfiction-manager' ); ?></summary>
+					<?php if ( $available ) : ?>
+						<form method="post" class="fanfic-form-field fanfic-inline-form">
+							<?php Fanfic_Collections::render_form_fields( 0, $story_id ); ?>
+							<label for="fanfic_collection_target"><?php esc_html_e( 'One of your collections', 'fanfiction-manager' ); ?></label>
+							<select id="fanfic_collection_target" name="fanfic_collection_target" class="fanfic-select" required>
+								<option value=""><?php esc_html_e( 'Select...', 'fanfiction-manager' ); ?></option>
+								<?php foreach ( $available as $collection ) : ?>
+									<option value="<?php echo absint( $collection->ID ); ?>"><?php echo esc_html( get_the_title( $collection ) ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<?php Fanfic_Collections::render_form_button( 'collect', __( 'Add Story', 'fanfiction-manager' ), 'dashicons-plus-alt' ); ?>
+						</form>
+					<?php endif; ?>
+					<form method="post" class="fanfic-form-field fanfic-inline-form">
+						<?php
+						Fanfic_Collections::render_form_fields( 0, $story_id );
+						Fanfic_Collections::render_create_fields();
+						Fanfic_Collections::render_form_button( 'collect', __( 'Create and Add', 'fanfiction-manager' ), 'dashicons-plus-alt' );
+						?>
+					</form>
+				</details>
+			<?php endif; ?>
+		</div>
+		<?php
+		return ob_get_clean();
 	}
 
 	/**

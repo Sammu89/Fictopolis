@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Fanfic_Post_Types
  *
- * Handles registration of custom post types for stories, chapters and series.
+ * Handles registration of custom post types for stories, chapters, series and collections.
  */
 class Fanfic_Post_Types {
 
@@ -28,6 +28,7 @@ class Fanfic_Post_Types {
 		self::register_story_post_type();
 		self::register_chapter_post_type();
 		self::register_series_post_type();
+		self::register_collection_post_type();
 	}
 
 	/**
@@ -202,6 +203,42 @@ class Fanfic_Post_Types {
 				'show_in_rest'        => false,
 				// A series stays without an owner when its creator's account is deleted.
 				'delete_with_user'    => false,
+			)
+		);
+	}
+
+	/**
+	 * Register the Collection post type.
+	 *
+	 * Fanfic_URL_Manager owns the URLs and Fanfic_Collections the permissions.
+	 *
+	 * @since 2.9.0
+	 */
+	private static function register_collection_post_type() {
+		register_post_type(
+			'fanfic_collection',
+			array(
+				'labels'              => array(
+					'name'          => __( 'Collections', 'fanfiction-manager' ),
+					'singular_name' => __( 'Collection', 'fanfiction-manager' ),
+				),
+				'description'         => __( 'Stories that a reader recommends or keeps', 'fanfiction-manager' ),
+				'public'              => true,
+				'show_ui'             => false,
+				'show_in_menu'        => false,
+				'show_in_nav_menus'   => false,
+				'query_var'           => true,
+				'rewrite'             => false,
+				'capability_type'     => array( 'fanfiction_story', 'fanfiction_stories' ),
+				// Moderators can open the private collections of other people.
+				'capabilities'        => array( 'read_private_posts' => 'moderate_fanfiction' ),
+				'map_meta_cap'        => true,
+				'has_archive'         => false,
+				'hierarchical'        => false,
+				'supports'            => array( 'title', 'editor' ),
+				'exclude_from_search' => true,
+				'show_in_rest'        => false,
+				'delete_with_user'    => true,
 			)
 		);
 	}

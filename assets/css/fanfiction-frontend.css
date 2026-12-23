@@ -6932,7 +6932,7 @@ body.fanfic-member-profile .wp-block-post-title {
 }
 
 /* ==========================================================================
-   Series
+   Series and collections
    ========================================================================== */
 
 .fanfic-story-series {
@@ -6955,42 +6955,75 @@ body.fanfic-member-profile .wp-block-post-title {
 	margin-left: auto;
 }
 
-.fanfic-series-stories {
+.fanfic-list-stories {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.fanfic-series-stories li {
+.fanfic-list-stories li {
 	margin-bottom: var(--space-6);
 }
 
-.fanfic-series-part {
+.fanfic-list-part {
 	margin: 0 0 var(--space-2);
 	font-weight: 700;
 }
 
-.fanfic-series-edit section,
-.fanfic-dashboard-series {
+.fanfic-list-edit section,
+.fanfic-dashboard-series,
+.fanfic-dashboard-collections {
 	margin-bottom: var(--space-8);
 }
 
-.fanfic-series-actions,
-.fanfic-series-add {
+.fanfic-list-actions,
+.fanfic-inline-form {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--space-2);
 }
 
-.fanfic-series-add label,
-.fanfic-series-add .description {
+.fanfic-inline-form label,
+.fanfic-inline-form .description {
 	flex: 1 0 100%;
 	margin: 0;
 }
 
-.fanfic-series-add.fanfic-form-field input,
-.fanfic-series-add.fanfic-form-field select {
+.fanfic-inline-form .fanfic-inline-option {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: var(--space-2);
+	font-weight: normal;
+}
+
+.fanfic-inline-form.fanfic-form-field .fanfic-inline-option input {
+	flex: none;
+}
+
+.fanfic-story-collections {
+	margin: var(--space-3) 0;
+	font-size: 0.9em;
+}
+
+.fanfic-story-collections summary {
+	width: fit-content;
+	padding: var(--space-1) 0;
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.fanfic-story-collections li {
+	margin-bottom: var(--space-2);
+}
+
+.fanfic-story-collections li form {
+	display: inline-block;
+}
+
+.fanfic-inline-form.fanfic-form-field input,
+.fanfic-inline-form.fanfic-form-field select {
 	flex: 1 1 240px;
 	width: auto;
 	min-width: 0;

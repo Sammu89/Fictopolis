@@ -97,7 +97,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		$this->single_row_columns( $item );
 		echo '</tr>';
 
-		if ( 'pending' === $status && 'comment' !== $context['target_type'] ) {
+		if ( 'pending' === $status && in_array( $context['target_type'], array( 'story', 'chapter' ), true ) ) {
 			echo '<tr id="fanfic-report-panel-row-' . esc_attr( $report_id ) . '" class="fanfic-report-detail-row" data-report-id="' . esc_attr( $report_id ) . '" style="display:none;">';
 			echo '<td colspan="' . esc_attr( count( $this->get_columns() ) ) . '">';
 			echo $this->render_block_panel( $item );
@@ -349,6 +349,17 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			return $context;
 		}
 
+		if ( Fanfic_Collections::POST_TYPE === $report_type ) {
+			$post                     = get_post( $target_id );
+			$context['target_type']   = 'collection';
+			$context['title']         = $post ? $post->post_title : __( '(Deleted collection)', 'fanfiction-manager' );
+			$context['display_title'] = sprintf( __( 'Collection: %s', 'fanfiction-manager' ), $context['title'] );
+			$context['url']           = $post ? get_permalink( $target_id ) : '';
+			$context['edit_url']      = $post ? Fanfic_URL_Manager::get_instance()->get_edit_url( 'collection', $target_id ) : '';
+			$context['author_id']     = $post ? absint( $post->post_author ) : 0;
+			return $context;
+		}
+
 		$comment                   = get_comment( $target_id );
 		$context['target_type']    = 'comment';
 		$context['title']          = __( '(Deleted context)', 'fanfiction-manager' );
@@ -436,6 +447,8 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$prefix = __( 'Chapter:', 'fanfiction-manager' );
 		} elseif ( 'comment' === $context['target_type'] ) {
 			$prefix = __( 'Comment on:', 'fanfiction-manager' );
+		} elseif ( 'collection' === $context['target_type'] ) {
+			$prefix = __( 'Collection:', 'fanfiction-manager' );
 		}
 
 		if ( $link ) {
@@ -629,6 +642,15 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 					$report_id,
 					esc_html__( 'Block', 'fanfiction-manager' )
 				);
+			} elseif ( 'collection' === $context['target_type'] ) {
+				// Only the title and the description belong to a collection, so moderators edit or delete it.
+				if ( $context['edit_url'] ) {
+					$output .= sprintf(
+						'<a class="button button-primary" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+						esc_url( $context['edit_url'] ),
+						esc_html__( 'Edit Collection', 'fanfiction-manager' )
+					);
+				}
 			} else {
 				$output .= sprintf(
 					'<button type="button" class="button button-primary fanfic-report-toggle-block" data-report-id="%1$d" aria-expanded="false">%2$s</button>',
@@ -814,6 +836,9 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 				</option>
 				<option value="fanfiction_chapter" <?php selected( $current_post_type, 'fanfiction_chapter' ); ?>>
 					<?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?>
+				</option>
+				<option value="fanfic_collection" <?php selected( $current_post_type, 'fanfic_collection' ); ?>>
+					<?php esc_html_e( 'Collections', 'fanfiction-manager' ); ?>
 				</option>
 				<option value="comment" <?php selected( $current_post_type, 'comment' ); ?>>
 					<?php esc_html_e( 'Comments', 'fanfiction-manager' ); ?>
@@ -1272,6 +1297,10 @@ class Fanfic_Moderation_Ajax {
 			Fanfic_Moderation_Table::update_report_status( $report_id, 'blocked', $moderator_id, $notes );
 			Fanfic_Moderation_Table::add_admin_notice( 'success', __( 'Comment blocked successfully.', 'fanfiction-manager' ) );
 			wp_send_json_success( array( 'message' => __( 'Comment blocked successfully.', 'fanfiction-manager' ) ) );
+		}
+
+		if ( 'collection' === $context['target_type'] ) {
+			wp_send_json_error( array( 'message' => __( 'This report cannot be blocked.', 'fanfiction-manager' ) ) );
 		}
 
 		$normalized_reason = function_exists( 'fanfic_normalize_block_reason_code' ) ? fanfic_normalize_block_reason_code( $block_reason, Fanfic_Moderation_Table::get_default_block_reason( $report['reason'] ) ) : $block_reason;

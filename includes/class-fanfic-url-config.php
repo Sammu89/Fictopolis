@@ -89,6 +89,13 @@ class Fanfic_URL_Config {
     const OPTION_SERIES_SLUG = 'fanfic_series_slug';
 
     /**
+     * Option name for storing collections slug
+     *
+     * @var string
+     */
+    const OPTION_COLLECTIONS_SLUG = 'fanfic_collections_slug';
+
+    /**
      * Option name for storing search slug
      *
      * @var string
@@ -301,6 +308,17 @@ class Fanfic_URL_Config {
                                     'required'       => true,
                                     'data_slug_type' => 'series',
                                     'description'    => __( 'The subdirectory where series are placed.', 'fanfiction-manager' ),
+                                ) );
+                                self::render_slug_input_row( array(
+                                    'id'             => 'fanfic_collections_slug',
+                                    'name'           => 'fanfic_collections_slug',
+                                    'label'          => __( 'Collections Slug', 'fanfiction-manager' ),
+                                    'value'          => $current_slugs['collection'],
+                                    'preview_id'     => 'collections-preview-code',
+                                    'preview_html'   => $base_url_for_preview . '<span class="fanfic-dynamic-slug">' . esc_html( $current_slugs['collection'] ) . '</span>/my-collection-title/',
+                                    'required'       => true,
+                                    'data_slug_type' => 'collection',
+                                    'description'    => __( 'The subdirectory where collections are placed.', 'fanfiction-manager' ),
                                 ) );
                                 ?>
                             </tbody>
@@ -1270,6 +1288,16 @@ foreach ( $definitions as $key => $def ) {
             }
         }
 
+        // Collections
+        if ( isset( $_POST['fanfic_collections_slug'] ) ) {
+            $result = $this->save_slug_field( 'fanfic_collections_slug', 'collection', self::OPTION_COLLECTIONS_SLUG, __( 'Collections slug', 'fanfiction-manager' ) );
+            if ( isset( $result['error'] ) ) {
+                $errors[] = $result['error'];
+            } elseif ( isset( $result['success'] ) ) {
+                $success_messages[] = $result['success'];
+            }
+        }
+
         // Members
         if ( isset( $_POST['fanfic_members_slug'] ) ) {
             $result = $this->save_slug_field( 'fanfic_members_slug', 'members', self::OPTION_MEMBERS_SLUG, __( 'Members slug', 'fanfiction-manager' ) );
@@ -1737,6 +1765,17 @@ foreach ( $definitions as $key => $def ) {
                     wp_send_json_error( array( 'message' => __( 'Series: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
                 }
                 update_option( 'fanfic_series_slug', $series_slug );
+            }
+        }
+
+        if ( isset( $_POST['fanfic_collections_slug'] ) ) {
+            $collections_slug = sanitize_title( wp_unslash( $_POST['fanfic_collections_slug'] ) );
+            if ( ! empty( $collections_slug ) ) {
+                $validation = Fanfic_URL_Schema::validate_slug( $collections_slug, array( 'collection' ) );
+                if ( is_wp_error( $validation ) ) {
+                    wp_send_json_error( array( 'message' => __( 'Collections: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
+                }
+                update_option( 'fanfic_collections_slug', $collections_slug );
             }
         }
     }

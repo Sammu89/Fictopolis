@@ -1559,7 +1559,7 @@ class Fanfic_AJAX_Handlers {
 
 		$post_id   = absint( $params['post_id'] );
 		$post_type = sanitize_key( $params['post_type'] );
-		$allowed_post_types = array( 'fanfiction_story', 'fanfiction_chapter', 'comment' );
+		$allowed_post_types = array( 'fanfiction_story', 'fanfiction_chapter', 'fanfic_collection', 'comment' );
 		if ( ! in_array( $post_type, $allowed_post_types, true ) ) {
 			Fanfic_AJAX_Security::send_error_response(
 				'invalid_post_type',
@@ -1605,8 +1605,9 @@ class Fanfic_AJAX_Handlers {
 				);
 			}
 		} else {
-			$post = get_post( $post_id );
-			if ( ! $post || $post_type !== $post->post_type ) {
+			$post      = get_post( $post_id );
+			$is_hidden = 'fanfic_collection' === $post_type && ! Fanfic_Collections::can_view( $post_id, get_current_user_id() );
+			if ( ! $post || $post_type !== $post->post_type || $is_hidden ) {
 				Fanfic_AJAX_Security::send_error_response(
 					'invalid_post',
 					__( 'Content not found.', 'fanfiction-manager' ),

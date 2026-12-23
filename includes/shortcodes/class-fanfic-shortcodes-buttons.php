@@ -179,6 +179,10 @@ class Fanfic_Shortcodes_Buttons {
 			return 'series';
 		}
 
+		if ( Fanfic_Collections::POST_TYPE === $post->post_type ) {
+			return 'collection';
+		}
+
 		// Check if we're on an author archive page
 		if ( is_author() ) {
 			return 'author';
@@ -221,6 +225,11 @@ class Fanfic_Shortcodes_Buttons {
 
 			case 'series':
 				$actions = array( 'follow', 'share' );
+				break;
+
+			case 'collection':
+				// A private collection has no readers.
+				$actions = 'publish' === get_post_status() ? array( 'share', 'report' ) : array();
 				break;
 		}
 
@@ -276,6 +285,10 @@ class Fanfic_Shortcodes_Buttons {
 
 			case 'series':
 				$ids['series_id'] = $post->ID;
+				break;
+
+			case 'collection':
+				$ids['collection_id'] = $post->ID;
 				break;
 
 			case 'author':
@@ -567,6 +580,12 @@ class Fanfic_Shortcodes_Buttons {
 				$share_data['text']  = self::normalize_share_text( get_post_field( 'post_content', $context_ids['series_id'] ) );
 				break;
 
+			case 'collection':
+				$share_data['url']   = get_permalink( $context_ids['collection_id'] );
+				$share_data['title'] = get_the_title( $context_ids['collection_id'] );
+				$share_data['text']  = self::normalize_share_text( get_post_field( 'post_content', $context_ids['collection_id'] ) );
+				break;
+
 			case 'author':
 				$author_id = isset( $context_ids['author_id'] ) ? absint( $context_ids['author_id'] ) : 0;
 				if ( ! $author_id ) {
@@ -782,15 +801,16 @@ class Fanfic_Shortcodes_Buttons {
 	/**
 	 * Get the name of what a button acts on
 	 *
-	 * @param string $context Context (story, chapter, author, series, profile).
+	 * @param string $context Context (story, chapter, author, series, collection, profile).
 	 * @return string
 	 */
 	private static function get_object_label( $context ) {
 		$labels = array(
-			'chapter' => __( 'chapter', 'fanfiction-manager' ),
-			'author'  => __( 'author', 'fanfiction-manager' ),
-			'series'  => __( 'series', 'fanfiction-manager' ),
-			'profile' => __( 'profile', 'fanfiction-manager' ),
+			'chapter'    => __( 'chapter', 'fanfiction-manager' ),
+			'author'     => __( 'author', 'fanfiction-manager' ),
+			'series'     => __( 'series', 'fanfiction-manager' ),
+			'collection' => __( 'collection', 'fanfiction-manager' ),
+			'profile'    => __( 'profile', 'fanfiction-manager' ),
 		);
 
 		return $labels[ $context ] ?? __( 'story', 'fanfiction-manager' );
@@ -1003,6 +1023,9 @@ class Fanfic_Shortcodes_Buttons {
 		} elseif ( 'author' === $context && isset( $context_ids['author_id'] ) ) {
 			$content_id = $context_ids['author_id'];
 			$report_type = 'author';
+		} elseif ( 'collection' === $context && isset( $context_ids['collection_id'] ) ) {
+			$content_id = $context_ids['collection_id'];
+			$report_type = 'collection';
 		}
 
 		if ( ! $content_id ) {
@@ -1076,6 +1099,8 @@ class Fanfic_Shortcodes_Buttons {
 			if ( '' === $content_label ) {
 				$content_label = ( 'chapter' === $report_type ) ? __( 'Chapter', 'fanfiction-manager' ) : __( 'Story', 'fanfiction-manager' );
 			}
+		} elseif ( 'collection' === $report_type ) {
+			$content_label = get_the_title( $content_id );
 		} elseif ( 'comment' === $report_type ) {
 			$comment = get_comment( $content_id );
 			if ( $comment ) {

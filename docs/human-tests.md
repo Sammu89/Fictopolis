@@ -24,3 +24,12 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Follow the series with a third account, then add a story. One notice appears and one email arrives.
 - [ ] Follow the series without logging in, with an email address. The email arrives when a story enters.
 - [ ] Look at the series page and the edit page on a phone, with the theme of the site.
+
+## Collections
+
+- [ ] As a reader, open a story and use "Add to a collection". The link "In 1 collection" appears on the story.
+- [ ] Make the collection private. Another account and a visitor cannot open it.
+- [ ] As the author of the story, take it out of the collection. The reader cannot add it again.
+- [ ] As the author, choose in the profile not to allow collections. The stories leave the collections of other people.
+- [ ] Report a collection. The report appears in Moderation and opens the edit page of the collection.
+- [ ] Look at the collection page and the edit page on a phone, with the theme of the site.

@@ -63,12 +63,17 @@
 - Admins turn series on or off and set the limits in the settings.
 - Rules: see [series-and-collections.md](series-and-collections.md).
 
+## Collections
+- Any logged-in user puts stories they like in lists, public or private, with or without an order.
+- Authors can take a story out of a collection, or keep all their stories out of collections in their profile.
+- Admins turn collections on or off and set the limits in the settings.
+- Rules: see [series-and-collections.md](series-and-collections.md).
+
 ## Export/Import
 - CSV format for stories, chapters, taxonomies (idea for upgrade—see ideas-for-upgrade.md).
 
 ## Ideas for Upgrade
 - Authors invite co-authors to collaborate on stories.
-- Collections (planned): see [series-and-collections.md](series-and-collections.md).
 - Reading statistics (time spent reading, reading streaks).
 - Stories translatable (multiple language versions).
 - Mods issue warnings to authors before deletion (via email/private note?).

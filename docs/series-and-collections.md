@@ -1,6 +1,6 @@
 # Series and collections
 
-Status: **series are built**. Collections have agreed rules but are not built yet; build them in a separate branch.
+Status: **series and collections are built**.
 
 A series is made by people who write. A collection is made by people who read.
 
@@ -37,14 +37,23 @@ Code: `includes/class-fanfic-series.php`, `templates/template-series-view.php` a
 3. An author can remove their story from a collection. The owner cannot add it again.
 4. An author can choose in their profile not to allow their stories in collections.
 5. Users can report a collection's title and description with the existing report system.
-6. Moderators can manage any collection.
+6. Moderators can manage any collection. The report of a collection leads to its edit page, because only the title and the description belong to the collection.
+7. Readers cannot follow a collection. It is a recommendation, so a notice for each added story would be too much.
+8. When the owner's account is deleted, their collections are deleted too. A collection is a personal list and may be private, so nobody else gets it.
+9. A private collection is visible only to its owner and to moderators. It does not count in "In 3 collections".
+10. When an author does not allow collections, their stories also leave the collections they are already in. They come back if the author changes the choice. The author can still use their own stories in their own collections.
+11. The collections of a suspended user are hidden, like their stories.
+12. A collection without visible stories has no public page.
+13. The owner does not see the title of a story that is hidden at the moment.
+
+Code: `includes/class-fanfic-collections.php`, `templates/template-collection-view.php` and `templates/template-collection-form.php`. Stories and their order are in the table `fanfic_collection_stories`. What series and collections share is in `includes/class-fanfic-story-list.php`.
 
 ## Both
 
 - Hidden and blocked stories do not show in series or collections.
 - Administrators can turn series and collections on or off separately.
 - Administrators set the maximum number of series per author and of stories per series. Both start at 50, and 0 means no limit.
-- Administrators set the maximum number of collections per user and of stories per collection.
+- Administrators set the maximum number of collections per user (starts at 20) and of stories per collection (starts at 100). 0 means no limit.
 
 ## Avoiding confusion
 
@@ -56,9 +65,3 @@ Code: `includes/class-fanfic-series.php`, `templates/template-series-view.php` a
 
 - Several people managing one collection
 - Challenges with deadlines
-
-## To decide when building
-
-- Default values of the limits of collections
-- Whether readers can follow collections
-- What happens to a collection when its creator's account is deleted

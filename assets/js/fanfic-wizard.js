@@ -125,6 +125,11 @@
 			var seriesSlug = seriesSlugInput.length ? seriesSlugInput.val().trim() : '';
 			$('#series-preview-code').html(baseUrl + '<span class="fanfic-dynamic-slug">' + seriesSlug + '</span>/my-series-title/');
 
+			// Update collections preview
+			var collectionsSlugInput = $('#fanfic_collections_slug');
+			var collectionsSlug = collectionsSlugInput.length ? collectionsSlugInput.val().trim() : '';
+			$('#collections-preview-code').html(baseUrl + '<span class="fanfic-dynamic-slug">' + collectionsSlug + '</span>/my-collection-title/');
+
 			// Update chapter previews
 			var prologueSlugInput = $('#fanfic_prologue_slug');
 			var prologueSlug = prologueSlugInput.length ? prologueSlugInput.val().trim() : '';

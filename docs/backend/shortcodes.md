@@ -40,6 +40,7 @@ This list contains every shortcode tag registered in the plugin.
 | [story-visible-tags] | Shows visible story tags as text badges. |
 | [story-age-badge] | Shows a derived age-rating badge based on warnings/default policy. |
 | [story-series] | Shows the story's part number in each of its series, with links to the previous and next story. |
+| [story-collections] | Shows the public collections the story is in and, to logged-in users, a form to add it to one. |
 | [story-translations] | Shows available translated versions of the story (single link or language dropdown). |
 
 ## Chapter Navigation

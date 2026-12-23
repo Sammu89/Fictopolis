@@ -1419,6 +1419,9 @@ class Fanfic_Wizard {
 		if ( isset( $_POST['fanfic_series_slug'] ) ) {
 			$step_data['series_slug'] = sanitize_title( wp_unslash( $_POST['fanfic_series_slug'] ) );
 		}
+		if ( isset( $_POST['fanfic_collections_slug'] ) ) {
+			$step_data['collections_slug'] = sanitize_title( wp_unslash( $_POST['fanfic_collections_slug'] ) );
+		}
 
 		error_log( '[Fanfic Wizard Step 2] Collected step data: ' . wp_json_encode( $step_data ) );
 
@@ -2071,6 +2074,10 @@ class Fanfic_Wizard {
 
 			if ( ! empty( $step_2['series_slug'] ) ) {
 				update_option( 'fanfic_series_slug', $step_2['series_slug'] );
+			}
+
+			if ( ! empty( $step_2['collections_slug'] ) ) {
+				update_option( 'fanfic_collections_slug', $step_2['collections_slug'] );
 			}
 
 			if ( isset( $step_2['members_slug'] ) ) {

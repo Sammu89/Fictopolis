@@ -51,4 +51,24 @@ class UpgradeTest extends WP_UnitTestCase {
 		$this->assertFalse( $never_saved );
 		$this->assertFalse( $rules );
 	}
+
+	public function test_collections_are_added_to_an_existing_site() {
+		global $wpdb;
+		$template = get_option( 'fanfic_shortcode_story_view' );
+		$wpdb->query( "DROP TABLE {$wpdb->prefix}fanfic_collection_stories" );
+		update_option( 'fanfic_shortcode_story_view', "<div>\n\t[fanfiction-action-buttons]\n\t<p>Mine</p>\n</div>" );
+		update_option( Fanfic_Database_Setup::VERSION_OPTION, '2.8.0' );
+
+		$result  = Fanfic_Database_Setup::init();
+		$updated = get_option( 'fanfic_shortcode_story_view' );
+		if ( false !== $template ) {
+			update_option( 'fanfic_shortcode_story_view', $template );
+		} else {
+			delete_option( 'fanfic_shortcode_story_view' );
+		}
+
+		$this->assertTrue( $result );
+		$this->assertSame( "{$wpdb->prefix}fanfic_collection_stories", $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}fanfic_collection_stories'" ) );
+		$this->assertSame( "<div>\n\t[fanfiction-action-buttons]\n\t[story-collections]\n\t<p>Mine</p>\n</div>", $updated );
+	}
 }

@@ -211,6 +211,15 @@ class Fanfic_Profile_Handler {
 			delete_user_meta( $current_user->ID, '_fanfic_avatar_attachment_id' );
 		}
 
+		// Whether other people may put the stories of this user in collections.
+		if ( isset( $_POST['fanfic_collections_choice'] ) ) {
+			if ( empty( $_POST['fanfic_no_collections'] ) ) {
+				delete_user_meta( $current_user->ID, Fanfic_Collections::OPT_OUT_META );
+			} else {
+				update_user_meta( $current_user->ID, Fanfic_Collections::OPT_OUT_META, 1 );
+			}
+		}
+
 		// Clear any cached user data
 		clean_user_cache( $current_user->ID );
 

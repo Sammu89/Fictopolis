@@ -74,14 +74,14 @@ fanfic_render_page_header( 'view-series', array( 'series_id' => $series_id ) );
 
 	<section class="fanfic-stories-page" aria-labelledby="series-stories-heading">
 		<h2 id="series-stories-heading"><?php esc_html_e( 'Stories in reading order', 'fanfiction-manager' ); ?></h2>
-		<ol class="fanfic-series-stories">
+		<ol class="fanfic-list-stories">
 			<?php
 			fanfic_preload_story_card_index_data( $story_ids );
 			foreach ( $story_ids as $index => $story_id ) :
 				?>
 				<li>
 					<?php /* translators: %d: place of the story in the series */ ?>
-					<p class="fanfic-series-part"><?php echo esc_html( sprintf( __( 'Part %d', 'fanfiction-manager' ), $index + 1 ) ); ?></p>
+					<p class="fanfic-list-part"><?php echo esc_html( sprintf( __( 'Part %d', 'fanfiction-manager' ), $index + 1 ) ); ?></p>
 					<?php echo fanfic_get_story_card_html( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</li>
 			<?php endforeach; ?>

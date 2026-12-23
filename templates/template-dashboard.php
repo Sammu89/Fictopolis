@@ -664,7 +664,7 @@ fanfic_render_page_header( 'dashboard' );
 				<?php endif; ?>
 
 				<?php if ( Fanfic_Series::can_create( $user_id ) ) : ?>
-					<form method="post" class="fanfic-form-field fanfic-series-add">
+					<form method="post" class="fanfic-form-field fanfic-inline-form">
 						<?php Fanfic_Series::render_form_fields(); ?>
 						<label for="fanfic_new_series_title"><?php esc_html_e( 'Title of the new series', 'fanfiction-manager' ); ?></label>
 						<input type="text" id="fanfic_new_series_title" name="fanfic_series_title" class="fanfic-input" maxlength="200" required>
@@ -701,6 +701,55 @@ fanfic_render_page_header( 'dashboard' );
 							</tbody>
 						</table>
 					</div>
+				<?php endif; ?>
+			</section>
+		<?php endif; ?>
+
+		<?php if ( Fanfic_Collections::is_enabled() && $user_id ) : ?>
+			<?php $own_collections = Fanfic_Collections::get_user_collections( $user_id ); ?>
+			<section class="fanfic-dashboard-collections" id="my-collections" aria-labelledby="collections-heading">
+				<h2 id="collections-heading"><?php esc_html_e( 'Your Collections', 'fanfiction-manager' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Lists of stories you like, by any author.', 'fanfiction-manager' ); ?></p>
+
+				<?php if ( $own_collections ) : ?>
+					<div class="fanfic-stories-table-wrapper">
+						<table class="fanfic-stories-table">
+							<thead>
+								<tr>
+									<th><?php esc_html_e( 'Title', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Stories', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Visibility', 'fanfiction-manager' ); ?></th>
+									<th><?php esc_html_e( 'Actions', 'fanfiction-manager' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $own_collections as $collection ) : ?>
+									<tr>
+										<td><a href="<?php echo esc_url( get_permalink( $collection ) ); ?>"><?php echo esc_html( $collection->post_title ); ?></a></td>
+										<td><?php echo absint( count( Fanfic_Collections::get_visible_story_ids( $collection->ID ) ) ); ?></td>
+										<td><?php echo esc_html( 'private' === $collection->post_status ? __( 'Private', 'fanfiction-manager' ) : __( 'Public', 'fanfiction-manager' ) ); ?></td>
+										<td>
+											<?php if ( ! $is_banned_user ) : ?>
+												<a href="<?php echo esc_url( Fanfic_URL_Manager::get_instance()->get_edit_url( 'collection', $collection->ID ) ); ?>" class="fanfic-button small">
+													<?php echo fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ); ?>
+												</a>
+											<?php endif; ?>
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( Fanfic_Collections::can_create( $user_id ) ) : ?>
+					<form method="post" class="fanfic-form-field fanfic-inline-form">
+						<?php
+						Fanfic_Collections::render_form_fields();
+						Fanfic_Collections::render_create_fields();
+						Fanfic_Collections::render_form_button( 'create', __( 'Create Collection', 'fanfiction-manager' ), 'dashicons-plus-alt' );
+						?>
+					</form>
 				<?php endif; ?>
 			</section>
 		<?php endif; ?>

@@ -36,7 +36,7 @@ $form_url  = Fanfic_URL_Manager::get_instance()->get_edit_url( 'series', $series
 $part      = 0;
 ?>
 
-<div class="fanfic-series-edit">
+<div class="fanfic-list-edit">
 	<header class="fanfic-story-title-row">
 		<h1 class="fanfic-title"><?php esc_html_e( 'Edit Series', 'fanfiction-manager' ); ?></h1>
 		<a href="<?php the_permalink(); ?>" class="fanfic-button small secondary">
@@ -91,7 +91,7 @@ $part      = 0;
 									?>
 								</td>
 								<td>
-									<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fanfic-series-actions">
+									<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fanfic-list-actions">
 										<?php
 										Fanfic_Series::render_form_fields( $series_id, $story_id );
 										Fanfic_Series::render_form_button( 'move_up', __( 'Up', 'fanfiction-manager' ), 'dashicons-arrow-up-alt2', 'small', 0 === $index );
@@ -114,7 +114,7 @@ $part      = 0;
 		<h2 id="series-add-heading"><?php esc_html_e( 'Add a Story', 'fanfiction-manager' ); ?></h2>
 
 		<?php if ( $available ) : ?>
-			<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fanfic-form-field fanfic-series-add">
+			<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fanfic-form-field fanfic-inline-form">
 				<?php Fanfic_Series::render_form_fields( $series_id ); ?>
 				<label for="fanfic_series_story_id"><?php esc_html_e( 'One of your stories', 'fanfiction-manager' ); ?></label>
 				<select id="fanfic_series_story_id" name="fanfic_series_story_id" class="fanfic-select" required>
@@ -134,7 +134,7 @@ $part      = 0;
 			</form>
 		<?php endif; ?>
 
-		<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fanfic-form-field fanfic-series-add">
+		<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fanfic-form-field fanfic-inline-form">
 			<?php Fanfic_Series::render_form_fields( $series_id ); ?>
 			<label for="fanfic_series_story_url"><?php esc_html_e( 'A story by another author', 'fanfiction-manager' ); ?></label>
 			<input type="url" id="fanfic_series_story_url" name="fanfic_series_story_url" class="fanfic-input" placeholder="<?php esc_attr_e( 'Paste the link of the story', 'fanfiction-manager' ); ?>" aria-describedby="fanfic-series-story-url-help" required>

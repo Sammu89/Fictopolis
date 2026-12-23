@@ -206,6 +206,20 @@ class Fanfic_Privacy {
 					);
 				},
 			),
+			'fanfic-collections'   => array(
+				'label'  => __( 'Collections', 'fanfiction-manager' ),
+				'sql'    => "SELECT ID AS id, post_title, post_content, post_status, post_date FROM {$wpdb->posts} WHERE post_type = 'fanfic_collection' AND post_author = %d",
+				'values' => array( $user_id ),
+				'format' => function ( $row ) {
+					return array(
+						__( 'Title', 'fanfiction-manager' )       => $row['post_title'],
+						__( 'Description', 'fanfiction-manager' ) => $row['post_content'],
+						__( 'Private', 'fanfiction-manager' )     => 'private' === $row['post_status'] ? __( 'Yes', 'fanfiction-manager' ) : __( 'No', 'fanfiction-manager' ),
+						__( 'Stories', 'fanfiction-manager' )     => implode( ', ', array_map( array( __CLASS__, 'get_post_name' ), Fanfic_Collections::get_visible_story_ids( $row['id'] ) ) ),
+						__( 'Date', 'fanfiction-manager' )        => $row['post_date'],
+					);
+				},
+			),
 			'fanfic-reports'       => array(
 				'label'  => __( 'Reports sent', 'fanfiction-manager' ),
 				'sql'    => "SELECT id, reported_item_id, reported_item_type, reporter_ip, reason, details, created_at FROM {$prefix}reports WHERE reporter_id = %d",
@@ -266,6 +280,7 @@ class Fanfic_Privacy {
 					__( 'Avatar', 'fanfiction-manager' ) => get_user_meta( $user->ID, '_fanfic_avatar_url', true ),
 					__( 'Last login', 'fanfiction-manager' ) => $last_login ? wp_date( 'Y-m-d H:i:s', $last_login ) : '',
 					__( 'Notification settings', 'fanfiction-manager' ) => $settings ? wp_json_encode( $settings ) : '',
+					__( 'Stories not allowed in collections', 'fanfiction-manager' ) => get_user_meta( $user->ID, Fanfic_Collections::OPT_OUT_META, true ) ? __( 'Yes', 'fanfiction-manager' ) : '',
 					__( 'Suspension reason', 'fanfiction-manager' ) => trim( get_user_meta( $user->ID, 'fanfic_suspension_reason', true ) . ' ' . get_user_meta( $user->ID, 'fanfic_suspension_reason_text', true ) ),
 				)
 			),
@@ -438,6 +453,8 @@ class Fanfic_Privacy {
 		foreach ( array( 'reading_progress', 'notifications' ) as $table ) {
 			$removed += (int) $wpdb->delete( $prefix . $table, array( 'user_id' => $user_id ), array( '%d' ) );
 		}
+
+		$removed += Fanfic_Collections::delete_user_collections( $user_id );
 
 		// Moderators still need the report, but not who sent it.
 		$removed += (int) $wpdb->update(
