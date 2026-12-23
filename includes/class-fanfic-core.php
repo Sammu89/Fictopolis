@@ -246,8 +246,10 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-author-demotion.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-status-automation.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-featured-stories.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings-transfer.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-export.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-import.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-author-transfer.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-widgets.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-seo.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-fandoms.php';
@@ -471,6 +473,8 @@ class Fanfic_Core {
 		Fanfic_Chapter_Text_Index::init();
 		Fanfic_Feeds::init();
 		Fanfic_Moderation_Log::init();
+		Fanfic_Author_Transfer::init();
+		Fanfic_Flash_Messages::init();
 
 		// Register widgets
 		add_action( 'widgets_init', array( 'Fanfic_Widgets', 'register_widgets' ) );

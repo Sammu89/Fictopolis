@@ -22,8 +22,53 @@
 		initTaxonomyFilter();
 		initFandomsManager();
 		initHomeBlocks();
+		initStoryPicker();
 
 		console.log('Fanfiction Manager Admin loaded');
+	}
+
+	/**
+	 * Choose which stories to export.
+	 */
+	function initStoryPicker() {
+		const form = document.querySelector('.fanfic-story-choice')?.closest('form');
+		if (!form) {
+			return;
+		}
+
+		const picker = form.querySelector('.fanfic-story-picker');
+		const boxes = Array.from(picker.querySelectorAll('input[type="checkbox"]'));
+		const update = function() {
+			const ids = boxes.filter((box) => box.checked).map((box) => box.value);
+			// One field for all, because PHP limits the number of fields.
+			form.elements.story_ids.value = ids.join(',');
+			/* translators: %d: number of selected stories */
+			picker.querySelector('.fanfic-story-count').textContent = sprintf(__('%d selected', 'fanfiction-manager'), ids.length);
+			picker.hidden = 'some' !== form.elements.which.value;
+		};
+
+		form.addEventListener('change', update);
+		picker.querySelector('[type="search"]').addEventListener('input', function() {
+			const text = this.value.trim().toLowerCase();
+			boxes.forEach((box) => {
+				const item = box.closest('li');
+				item.hidden = !item.textContent.toLowerCase().includes(text);
+			});
+		});
+		picker.addEventListener('click', function(event) {
+			const select = event.target.dataset.fanficSelect;
+			if (select) {
+				boxes.forEach((box) => {
+					if ('none' === select) {
+						box.checked = false;
+					} else if (!box.closest('li').hidden) {
+						box.checked = true;
+					}
+				});
+				update();
+			}
+		});
+		update();
 	}
 
 	/**
