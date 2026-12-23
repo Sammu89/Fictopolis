@@ -917,6 +917,22 @@ class Fanfic_URL_Manager {
 	}
 
 	/**
+	 * Tell if the visitor is on a page of the plugin.
+	 *
+	 * @since 1.0.27
+	 * @return bool
+	 */
+	private function is_plugin_page() {
+		$page_ids = array_filter( array_map( 'absint', (array) get_option( 'fanfic_system_page_ids', array() ) ) );
+
+		return get_query_var( 'fanfic_page' )
+			|| is_singular( array( 'fanfiction_story', 'fanfiction_chapter', 'fanfiction_series', 'fanfic_collection' ) )
+			|| is_post_type_archive( 'fanfiction_story' )
+			|| is_tax( get_object_taxonomies( 'fanfiction_story' ) )
+			|| ( $page_ids && is_page( $page_ids ) );
+	}
+
+	/**
 	 * Add body classes for dynamic pages
 	 *
 	 * @since 2.0.0
@@ -926,8 +942,10 @@ class Fanfic_URL_Manager {
 	public function add_body_classes( $classes ) {
 		$fanfic_page = get_query_var( 'fanfic_page' );
 		$preview_mode = function_exists( 'fanfic_get_frontend_preview_mode' ) ? fanfic_get_frontend_preview_mode() : 'admin';
-		if ( ! empty( $fanfic_page ) ) {
+		if ( $this->is_plugin_page() ) {
 			$classes[] = 'fanfic-page';
+		}
+		if ( ! empty( $fanfic_page ) ) {
 			$classes[] = 'fanfic-page-' . sanitize_html_class( $fanfic_page );
 		}
 		if ( $preview_mode && 'admin' !== $preview_mode ) {

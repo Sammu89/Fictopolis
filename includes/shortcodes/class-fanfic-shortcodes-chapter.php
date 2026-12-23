@@ -141,6 +141,7 @@ class Fanfic_Shortcodes_Chapter {
 				$meta_content = '<div class="fanfic-story-meta">' .
 					'<span class="fanfic-story-author">' . $avatar_html . ' ' . $author_link . '</span>' .
 					'<span class="fanfic-story-date">' . esc_html__( 'Created on', 'fanfiction-manager' ) . ' ' . $publication_date . '</span>' .
+					'<span class="fanfic-story-date">' . esc_html__( 'Updated:', 'fanfiction-manager' ) . ' ' . do_shortcode( '[story-last-updated]' ) . '</span>' .
 				'</div>';
 
 				return '<div class="fanfic-story-title-row">' .

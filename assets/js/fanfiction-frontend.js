@@ -2981,6 +2981,32 @@
 	}
 
 	/**
+	 * Reading progress: a thin line at the top that fills as the reader moves through the chapter text.
+	 */
+	const ReadingProgress = {
+		init: function() {
+			const text = document.querySelector('body.fanfic-chapter-view .fanfic-chapter-content');
+			if (!text) {
+				return;
+			}
+
+			const bar = document.createElement('div');
+			bar.className = 'fanfic-reading-progress';
+			bar.setAttribute('aria-hidden', 'true');
+			document.body.append(bar);
+
+			const update = function() {
+				const box = text.getBoundingClientRect();
+				const distance = box.top + window.scrollY + box.height - window.innerHeight;
+				const progress = distance > 0 ? Math.min(1, window.scrollY / distance) : 0;
+				bar.style.transform = 'scaleX(' + progress + ')';
+			};
+			window.addEventListener('scroll', update, { passive: true });
+			new ResizeObserver(update).observe(document.body);
+		}
+	};
+
+	/**
 	 * Reading mode: shows only the chapter text, in a dialog above the whole page.
 	 * It stays on from chapter to chapter of the same story until the reader exits.
 	 */
@@ -3071,6 +3097,7 @@
 	$(document).ready(function() {
 		initializeStoryMediaGridLayout();
 		AgeConfirmationGate.init();
+		ReadingProgress.init();
 		ReadingMode.init();
 	});
 

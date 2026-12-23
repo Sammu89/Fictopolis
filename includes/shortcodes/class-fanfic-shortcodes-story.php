@@ -112,7 +112,7 @@ class Fanfic_Shortcodes_Story {
 		}
 
 		if ( empty( $image_url ) ) {
-			return ''; // No image found
+			return fanfic_get_auto_cover_html( get_the_title( $story_id ) );
 		}
 
 		return sprintf(

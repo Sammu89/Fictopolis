@@ -54,7 +54,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.9.0';
+	const DB_VERSION = '2.10.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1216,6 +1216,11 @@ class Fanfic_Database_Setup {
 			self::add_to_story_template( '[story-collections]', 'fanfiction-action-buttons' );
 			delete_option( 'rewrite_rules' );
 		}
+
+		// v2.10.0: The action buttons go under the title of the story.
+		if ( version_compare( $current_version, '2.10.0', '<' ) ) {
+			self::move_story_template_actions();
+		}
 	}
 
 	/**
@@ -1234,6 +1239,30 @@ class Fanfic_Database_Setup {
 				preg_replace( '/^([ \t]*)(.*\[' . preg_quote( $after, '/' ) . '[^\]]*\].*)$/m', "$1$2\n$1{$shortcode}", $template, 1 )
 			);
 		}
+	}
+
+	/**
+	 * Move the action buttons of a saved story template under the header, next to a link to the first chapter.
+	 *
+	 * A template without the buttons stays as it is: its owner took them out.
+	 *
+	 * @since 2.10.0
+	 * @return void
+	 */
+	private static function move_story_template_actions() {
+		$template = get_option( 'fanfic_shortcode_story_view', '' );
+		if ( ! is_string( $template ) || false === strpos( $template, '</header>' ) || false === strpos( $template, '[fanfiction-action-buttons]' ) || false !== strpos( $template, '[first-chapter]' ) ) {
+			return;
+		}
+
+		$template = preg_replace( '/^[ \t]*\[fanfiction-action-buttons\][ \t]*\R?/m', '', $template );
+		$template = preg_replace(
+			'/<\/header>/',
+			"</header>\n\n\t<div class=\"fanfic-story-actions\">\n\t\t[first-chapter]\n\t\t[fanfiction-action-buttons]\n\t</div>",
+			$template,
+			1
+		);
+		update_option( 'fanfic_shortcode_story_view', $template );
 	}
 
 	/**

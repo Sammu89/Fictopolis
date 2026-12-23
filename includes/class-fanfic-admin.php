@@ -602,6 +602,60 @@ jQuery(document).ready(function($) {
 			<input type="hidden" name="action" value="fanfic_save_layout_settings">
 			<?php wp_nonce_field( 'fanfic_save_layout_settings_nonce', 'fanfic_layout_settings_nonce' ); ?>
 
+			<!-- Appearance -->
+			<?php $appearance = Fanfic_Appearance::get(); ?>
+			<h2><?php esc_html_e( 'Appearance', 'fanfiction-manager' ); ?></h2>
+			<table class="form-table" role="presentation">
+				<tbody>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_appearance_color"><?php esc_html_e( 'Main colour', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<input type="color" id="fanfic_appearance_color" name="fanfic_appearance[color]" value="<?php echo esc_attr( $appearance['color'] ); ?>">
+							<p class="description"><?php esc_html_e( 'Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read.', 'fanfiction-manager' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_appearance_background"><?php esc_html_e( 'Background', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<select id="fanfic_appearance_background" name="fanfic_appearance[background]">
+								<?php foreach ( Fanfic_Appearance::get_backgrounds() as $key => $option ) : ?>
+									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $appearance['background'], $key ); ?>><?php echo esc_html( $option ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_appearance_font"><?php esc_html_e( 'Font', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<select id="fanfic_appearance_font" name="fanfic_appearance[font]">
+								<?php foreach ( Fanfic_Appearance::get_fonts() as $key => $option ) : ?>
+									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $appearance['font'], $key ); ?>><?php echo esc_html( $option['label'] ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( "The plugin's fonts are served by this site, not by Google.", 'fanfiction-manager' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_appearance_corners"><?php esc_html_e( 'Corners', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<select id="fanfic_appearance_corners" name="fanfic_appearance[corners]">
+								<?php foreach ( Fanfic_Appearance::get_corners() as $key => $option ) : ?>
+									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $appearance['corners'], $key ); ?>><?php echo esc_html( $option['label'] ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
 			<!-- Page Template Layout Settings -->
 			<h2><?php esc_html_e( 'Page Template & Layout Settings', 'fanfiction-manager' ); ?></h2>
 			<p class="description" style="margin-bottom: 15px;">

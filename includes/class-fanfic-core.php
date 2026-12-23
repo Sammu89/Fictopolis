@@ -265,6 +265,7 @@ class Fanfic_Core {
 
 		// Load Settings class (needed by cron jobs in all contexts)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-homepage-state.php';
@@ -2299,6 +2300,7 @@ class Fanfic_Core {
 			$css_version,
 			'all'
 		);
+		wp_add_inline_style( 'fanfiction-frontend', Fanfic_Appearance::get_css() );
 
 		$glightbox_css_file = FANFIC_PLUGIN_DIR . 'assets/css/glightbox.min.css';
 		if ( file_exists( $glightbox_css_file ) ) {
@@ -3370,6 +3372,7 @@ class Fanfic_Core {
 		// Delete plugin options
 		delete_option( 'fanfic_version' );
 		delete_option( 'fanfic_settings' );
+		delete_option( Fanfic_Appearance::OPTION_NAME );
 		delete_option( 'fanfic_delete_on_deactivate' );
 		delete_option( 'fanfic_system_page_ids' );
 		delete_option( 'fanfic_wizard_completed' );

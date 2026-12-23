@@ -966,8 +966,7 @@
 
 				// Optimistic follow count update
 				self.adjustCount('.fanfic-follow-count', isNowFollowed ? 1 : -1, function(count) {
-					if (count === 0) { return ''; }
-					return count + (count === 1 ? ' follow' : ' follows');
+					return fanficFormatCompactMetricCount(count);
 				});
 
 				// For logged-out users following (not unfollowing), show email modal
@@ -1790,8 +1789,7 @@
 								var $el = $(this);
 								var count = parseInt(response.data.data.follow_count, 10);
 								$el.data('count', count);
-								if (count === 0) { $el.text(''); }
-								else { $el.text(count + (count === 1 ? ' follow' : ' follows')); }
+								$el.text(fanficFormatCompactMetricCount(count));
 							});
 						}
 
@@ -3818,8 +3816,7 @@
 					var $el = $(this);
 					var count = parseInt(stats.follow_count, 10);
 					$el.data('count', count);
-					if (count === 0) { $el.text(''); }
-					else { $el.text(count + (count === 1 ? ' follow' : ' follows')); }
+					$el.text(fanficFormatCompactMetricCount(count));
 				});
 			}
 
