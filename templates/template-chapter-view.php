@@ -156,9 +156,9 @@ if ( empty( $template ) ) {
 
 $enable_comments = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_comments', true ) : true;
 if ( ! $enable_comments ) {
-	$template = preg_replace( '/<section[^>]*fanfic-chapter-comments[^>]*>.*?<\/section>/is', '', (string) $template );
-	$template = str_replace( '[chapter-comments]', '', (string) $template );
+	$template = Fanfic_Display::remove_part( (string) $template, 'fanfic-chapter-comments', 'chapter-comments' );
 }
+$template = Fanfic_Display::filter_template( 'chapter', (string) $template );
 $template = fanfic_inject_dynamic_action_buttons_placeholder( $template, 'view-chapter' );
 $template = preg_replace( '/<div[^>]*fanfic-chapter-actions[^>]*>\s*<\/div>/is', '', (string) $template );
 

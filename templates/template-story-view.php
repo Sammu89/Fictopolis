@@ -99,6 +99,8 @@ function fanfic_get_default_story_view_template() {
 
 	[story-collections]
 
+	[more-from-author]
+
 	<?php if ( $enable_comments ) : ?>
 		<section class="fanfic-story-comments" aria-labelledby="comments-heading">
 			<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fanfiction-manager' ); ?></h2>
@@ -134,15 +136,14 @@ $enable_likes = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_
 $enable_comments = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_comments', true ) : true;
 
 if ( ! $enable_likes ) {
-	$template = preg_replace( '/<div[^>]*fanfic-story-metric-likes[^>]*>.*?<\/div>/is', '', (string) $template );
-	$template = str_replace( '[story-likes]', '', (string) $template );
+	$template = Fanfic_Display::remove_part( (string) $template, 'fanfic-story-metric-likes', 'story-likes' );
 }
 
 if ( ! $enable_comments ) {
-	$template = preg_replace( '/<section[^>]*fanfic-story-comments[^>]*>.*?<\/section>/is', '', (string) $template );
-	$template = str_replace( '[story-comments]', '', (string) $template );
+	$template = Fanfic_Display::remove_part( (string) $template, 'fanfic-story-comments', 'story-comments' );
 }
 
+$template = Fanfic_Display::filter_template( 'story', (string) $template );
 $template = fanfic_inject_dynamic_action_buttons_placeholder( $template, 'view-story' );
 
 $story_post       = get_post();

@@ -2682,6 +2682,12 @@ class Fanfic_Settings {
 			}
 		}
 
+		// Handle the information that each page shows. The hidden field sends the group when nothing is ticked.
+		if ( isset( $_POST['fanfic_display'] ) && is_array( $_POST['fanfic_display'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fanfic_Display::from_form() keeps only known items.
+			update_option( Fanfic_Display::OPTION_NAME, Fanfic_Display::from_form( wp_unslash( $_POST['fanfic_display'] ) ) );
+		}
+
 		// Handle Show Sidebar setting
 		if ( isset( $_POST['fanfic_show_sidebar'] ) && '1' === $_POST['fanfic_show_sidebar'] ) {
 			update_option( 'fanfic_show_sidebar', '1' );

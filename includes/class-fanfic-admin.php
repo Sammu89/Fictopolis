@@ -723,6 +723,34 @@ jQuery(document).ready(function($) {
 				</tbody>
 			</table>
 
+			<!-- Information on each page -->
+			<h2 id="fanfic-display"><?php esc_html_e( 'Information on each page', 'fanfiction-manager' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Choose what readers see. Hidden information is not deleted.', 'fanfiction-manager' ); ?></p>
+			<input type="hidden" name="fanfic_display[sent]" value="1">
+			<table class="form-table" role="presentation">
+				<tbody>
+					<?php foreach ( Fanfic_Display::get_pages() as $page_key => $display_page ) : ?>
+						<tr>
+							<th scope="row"><?php echo esc_html( $display_page['label'] ); ?></th>
+							<td>
+								<fieldset>
+									<legend class="screen-reader-text"><?php echo esc_html( $display_page['label'] ); ?></legend>
+									<div class="fanfic-display-items">
+										<?php foreach ( $display_page['items'] as $item_key => $item_label ) : ?>
+											<label>
+												<input type="checkbox" name="fanfic_display[<?php echo esc_attr( $page_key ); ?>][]" value="<?php echo esc_attr( $item_key ); ?>" <?php checked( Fanfic_Display::shows( $page_key, $item_key ) ); ?>>
+												<?php echo esc_html( $item_label ); ?>
+											</label>
+										<?php endforeach; ?>
+									</div>
+								</fieldset>
+								<p class="description"><?php echo esc_html( $display_page['description'] ); ?></p>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+
 			<!-- Page Template Layout Settings -->
 			<h2><?php esc_html_e( 'Page Template & Layout Settings', 'fanfiction-manager' ); ?></h2>
 			<p class="description" style="margin-bottom: 15px;">

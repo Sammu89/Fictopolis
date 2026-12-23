@@ -37,7 +37,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 ## Estado do projeto
 
-Em desenvolvimento ativo. Versão do plugin: 1.0.29. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
+Em desenvolvimento ativo. Versão do plugin: 1.0.30. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
 
 ## Licença
 

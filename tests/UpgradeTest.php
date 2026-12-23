@@ -69,7 +69,7 @@ class UpgradeTest extends WP_UnitTestCase {
 
 		$this->assertTrue( $result );
 		$this->assertSame( "{$wpdb->prefix}fanfic_collection_stories", $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}fanfic_collection_stories'" ) );
-		$this->assertSame( "<div>\n\t[fanfiction-action-buttons]\n\t[story-collections]\n\t<p>Mine</p>\n</div>", $updated );
+		$this->assertSame( "<div>\n\t[fanfiction-action-buttons]\n\t[story-collections]\n\t[more-from-author]\n\t<p>Mine</p>\n</div>", $updated );
 	}
 
 	public function test_action_buttons_move_under_the_title_of_an_existing_template() {

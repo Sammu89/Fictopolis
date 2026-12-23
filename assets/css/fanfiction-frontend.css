@@ -8036,6 +8036,10 @@ ol.fanfic-list-stories {
 	margin: var(--fanfic-band-space) var(--fanfic-band-space) 0;
 }
 
+.fanfic-story-single:not(:has(.fanfic-story-featured-image)) .fanfic-story-header {
+	padding-top: var(--fanfic-band-space);
+}
+
 .fanfic-story-featured-image .fanfic-lightbox-trigger {
 	display: block;
 }
@@ -8918,7 +8922,7 @@ ol.fanfic-list-stories {
 	box-shadow: 0 10px 24px rgb(0 0 0 / 0.25);
 }
 
-:is(.fanfic-home-slide-cover, .fanfic-home-continue-cover, .fanfic-home-row-cover) img {
+:is(.fanfic-home-slide-cover, .fanfic-home-continue-cover, .fanfic-cover-row-cover) img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -9042,12 +9046,12 @@ ol.fanfic-list-stories {
 	font-size: 20px;
 }
 
-.fanfic-home :is(.fanfic-home-continue h2, .fanfic-home-row, .fanfic-home-fandoms) a {
+.fanfic-page :is(.fanfic-home-continue h2, .fanfic-cover-row, .fanfic-home-fandoms) a {
 	color: inherit;
 	text-decoration: none;
 }
 
-.fanfic-home :is(.fanfic-home-continue h2, .fanfic-home-row, .fanfic-home-fandoms) a:hover {
+.fanfic-page :is(.fanfic-home-continue h2, .fanfic-cover-row, .fanfic-home-fandoms) a:hover {
 	color: var(--accent-dark);
 	text-decoration: underline;
 }
@@ -9090,45 +9094,51 @@ ol.fanfic-list-stories {
 }
 
 /* Lists */
-.fanfic-home-section {
+.fanfic-home-section,
+.fanfic-more-from-author {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 16px;
 }
 
-.fanfic-home-heading {
+.fanfic-section-heading {
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 16px;
 }
 
-.fanfic-home-heading a {
+.fanfic-section-heading a {
 	flex: none;
 	color: var(--accent-dark);
 	font-weight: 600;
 }
 
-.fanfic-home-row {
+.fanfic-cover-row {
 	display: flex;
 	gap: 16px;
 	overflow-x: auto;
-	padding-bottom: 10px;
 	scroll-snap-type: x proximity;
 }
 
-.fanfic-home-row > li {
+.fanfic-page .fanfic-cover-row {
+	margin: 0;
+	padding: 0 0 10px;
+	list-style: none;
+}
+
+.fanfic-cover-row > li {
 	flex: 0 0 min(150px, 38%);
 	min-width: 0;
 	scroll-snap-align: start;
 }
 
-.fanfic-home-row a {
+.fanfic-cover-row a {
 	display: grid;
 	gap: 8px;
 }
 
-.fanfic-home-row-cover {
+.fanfic-cover-row-cover {
 	display: block;
 	aspect-ratio: 2 / 3;
 	overflow: hidden;
@@ -9136,13 +9146,13 @@ ol.fanfic-list-stories {
 	background: var(--background);
 }
 
-.fanfic-home-row-title {
+.fanfic-cover-row-title {
 	font-weight: 700;
 	line-height: 1.25;
 	overflow-wrap: anywhere;
 }
 
-.fanfic-home-row-count {
+.fanfic-cover-row-text {
 	color: var(--color-text-muted);
 	font-size: 14px;
 }

@@ -80,6 +80,10 @@ Home page, stored in the `fanfic_home` option (see `Fanfic_Home`):
 
 The `[fanfic-home]` shortcode shows the blocks. It is the default content of the main page. A block with nothing to show is left out.
 
+Information on each page, stored in the `fanfic_display_hidden` option (see `Fanfic_Display`):
+- Checkboxes for what the story list, the story page and the chapter page show. Everything shows by default. The option has the hidden items, so new items show.
+- The story and chapter pages take the hidden parts out of the page template, also when the template was edited. The parts are found by the CSS classes and shortcodes in `Fanfic_Display::TEMPLATE_PARTS`.
+
 ### Email Templates Tab
 Manages email template system:
 - Displays email templates as editable textareas for each notification type:

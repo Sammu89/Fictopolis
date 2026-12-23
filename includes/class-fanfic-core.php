@@ -267,6 +267,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-home.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-display.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-homepage-state.php';
@@ -3361,6 +3362,7 @@ class Fanfic_Core {
 		delete_option( 'fanfic_settings' );
 		delete_option( Fanfic_Appearance::OPTION_NAME );
 		delete_option( Fanfic_Home::OPTION_NAME );
+		delete_option( Fanfic_Display::OPTION_NAME );
 		delete_option( 'fanfic_delete_on_deactivate' );
 		delete_option( 'fanfic_system_page_ids' );
 		delete_option( 'fanfic_wizard_completed' );

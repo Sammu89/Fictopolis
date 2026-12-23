@@ -54,7 +54,7 @@ class Fanfic_Shortcodes_Taxonomy {
 
 		// Warnings.
 		$warnings = array();
-		if ( class_exists( 'Fanfic_Settings' ) && ! Fanfic_Settings::get_setting( 'enable_warnings', true ) ) {
+		if ( ! Fanfic_Display::shows( 'story', 'warnings' ) || ( class_exists( 'Fanfic_Settings' ) && ! Fanfic_Settings::get_setting( 'enable_warnings', true ) ) ) {
 			$warnings = array();
 		} elseif ( class_exists( 'Fanfic_Warnings' ) ) {
 			$warnings = Fanfic_Warnings::get_story_warnings( $story_id );
@@ -88,7 +88,7 @@ class Fanfic_Shortcodes_Taxonomy {
 		}
 
 		// Fandoms.
-		if ( class_exists( 'Fanfic_Fandoms' ) && Fanfic_Fandoms::is_enabled() ) {
+		if ( Fanfic_Display::shows( 'story', 'fandoms' ) && class_exists( 'Fanfic_Fandoms' ) && Fanfic_Fandoms::is_enabled() ) {
 			$fandoms = Fanfic_Fandoms::get_story_fandom_labels( $story_id );
 			if ( ! empty( $fandoms ) ) {
 				$fandom_items = array();
@@ -120,7 +120,7 @@ class Fanfic_Shortcodes_Taxonomy {
 		}
 
 		// Languages.
-		if ( class_exists( 'Fanfic_Languages' ) && Fanfic_Languages::is_enabled() ) {
+		if ( Fanfic_Display::shows( 'story', 'language' ) && class_exists( 'Fanfic_Languages' ) && Fanfic_Languages::is_enabled() ) {
 			$language = Fanfic_Languages::get_story_language( $story_id );
 			if ( ! empty( $language['name'] ) ) {
 				$language_label = trim( sanitize_text_field( (string) $language['name'] ) );
@@ -147,7 +147,7 @@ class Fanfic_Shortcodes_Taxonomy {
 		}
 
 		// Custom taxonomies (all active taxonomies shown; non-searchable rendered as plain text).
-		if ( class_exists( 'Fanfic_Custom_Taxonomies' ) ) {
+		if ( Fanfic_Display::shows( 'story', 'custom' ) && class_exists( 'Fanfic_Custom_Taxonomies' ) ) {
 			$custom_taxonomies = Fanfic_Custom_Taxonomies::get_active_taxonomies();
 			foreach ( $custom_taxonomies as $taxonomy ) {
 				$terms = Fanfic_Custom_Taxonomies::get_story_terms( $story_id, $taxonomy['id'] );
@@ -197,7 +197,7 @@ class Fanfic_Shortcodes_Taxonomy {
 		}
 
 		// Licence.
-		if ( class_exists( 'Fanfic_Licence' ) && Fanfic_Licence::is_enabled() ) {
+		if ( Fanfic_Display::shows( 'story', 'licence' ) && class_exists( 'Fanfic_Licence' ) && Fanfic_Licence::is_enabled() ) {
 			$licence_slug  = Fanfic_Licence::get_story_licence( $story_id );
 			$licence_label = Fanfic_Licence::get_label( $licence_slug );
 			$licence_desc  = Fanfic_Licence::get_description( $licence_slug );

@@ -350,34 +350,24 @@ class Fanfic_Home {
 	 * @return string HTML output.
 	 */
 	private static function render_followed() {
-		$items = '';
+		$stories = array();
 		foreach ( self::get_story_ids( 'followers', 10 ) as $story_id ) {
-			$data = fanfic_get_story_card_index_data( $story_id );
-			if ( ! absint( $data['follow_count'] ) || ! fanfic_current_user_can_view_post( $story_id ) ) {
-				continue;
+			$followers = absint( fanfic_get_story_card_index_data( $story_id )['follow_count'] );
+			if ( $followers && fanfic_current_user_can_view_post( $story_id ) ) {
+				$stories[ $story_id ] = sprintf(
+					/* translators: %s: number of followers */
+					_n( '%s follower', '%s followers', $followers, 'fanfiction-manager' ),
+					Fanfic_Shortcodes::format_engagement_number( $followers )
+				);
 			}
-
-			$items .= sprintf(
-				'<li><a href="%1$s"><span class="fanfic-home-row-cover">%2$s</span><span class="fanfic-home-row-title">%3$s</span></a><span class="fanfic-home-row-count">%4$s</span></li>',
-				esc_url( get_permalink( $story_id ) ),
-				fanfic_get_story_cover_html( $story_id, '150px' ),
-				esc_html( get_the_title( $story_id ) ),
-				esc_html(
-					sprintf(
-						/* translators: %s: number of followers */
-						_n( '%s follower', '%s followers', absint( $data['follow_count'] ), 'fanfiction-manager' ),
-						Fanfic_Shortcodes::format_engagement_number( absint( $data['follow_count'] ) )
-					)
-				)
-			);
 		}
-		if ( '' === $items ) {
+		if ( empty( $stories ) ) {
 			return '';
 		}
 
 		return '<section class="fanfic-home-section">'
 			. self::render_heading( __( 'Most followed', 'fanfiction-manager' ), 'followers' )
-			. '<ul class="fanfic-home-row">' . $items . '</ul></section>';
+			. fanfic_get_cover_row_html( $stories ) . '</section>';
 	}
 
 	/**
@@ -463,7 +453,7 @@ class Fanfic_Home {
 	 */
 	private static function render_heading( $title, $sort ) {
 		return sprintf(
-			'<div class="fanfic-home-heading"><h2>%1$s</h2><a href="%2$s">%3$s<span class="screen-reader-text">: %1$s</span></a></div>',
+			'<div class="fanfic-section-heading"><h2>%1$s</h2><a href="%2$s">%3$s<span class="screen-reader-text">: %1$s</span></a></div>',
 			esc_html( $title ),
 			esc_url( add_query_arg( 'sort', $sort, fanfic_get_story_archive_url() ) ),
 			esc_html__( 'See all', 'fanfiction-manager' )

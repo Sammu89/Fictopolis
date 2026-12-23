@@ -54,6 +54,7 @@ class Fanfic_Shortcodes_Story {
 		add_shortcode( 'story-translations', array( __CLASS__, 'story_translations' ) );
 		add_shortcode( 'story-series', array( __CLASS__, 'story_series' ) );
 		add_shortcode( 'story-collections', array( __CLASS__, 'story_collections' ) );
+		add_shortcode( 'more-from-author', array( __CLASS__, 'more_from_author' ) );
 	}
 
 	/**
@@ -525,6 +526,47 @@ class Fanfic_Shortcodes_Story {
 		}
 
 		return $output;
+	}
+
+	/**
+	 * Other stories by the author of the story, last updated first
+	 *
+	 * [more-from-author]
+	 *
+	 * @since 1.0.30
+	 * @return string HTML output. Empty when there are no other stories.
+	 */
+	public static function more_from_author() {
+		$story_id  = Fanfic_Shortcodes::get_current_story_id();
+		$author    = $story_id ? get_userdata( get_post_field( 'post_author', $story_id ) ) : false;
+		$story_ids = $author ? get_posts(
+			array(
+				'post_type'      => 'fanfiction_story',
+				'post_status'    => 'publish',
+				'author'         => $author->ID,
+				'fields'         => 'ids',
+				'posts_per_page' => -1,
+				'no_found_rows'  => true,
+			)
+		) : array();
+		$story_ids = array_values( array_filter( array_diff( $story_ids, array( $story_id ) ), 'fanfic_is_story_publicly_visible' ) );
+		if ( empty( $story_ids ) ) {
+			return '';
+		}
+
+		$story_ids = fanfic_sort_story_ids_via_index( $story_ids, array(), 'updated', 1, 8 )['ids'];
+		if ( empty( $story_ids ) ) {
+			return '';
+		}
+
+		return sprintf(
+			'<section class="fanfic-more-from-author"><div class="fanfic-section-heading"><h2>%1$s</h2><a href="%2$s">%3$s<span class="screen-reader-text">: %1$s</span></a></div>%4$s</section>',
+			/* translators: %s: name of the author */
+			esc_html( sprintf( __( 'More from %s', 'fanfiction-manager' ), $author->display_name ) ),
+			esc_url( fanfic_get_user_profile_url( $author->ID ) ),
+			esc_html__( 'See all', 'fanfiction-manager' ),
+			fanfic_get_cover_row_html( array_fill_keys( $story_ids, '' ) )
+		);
 	}
 
 	/**

@@ -74,7 +74,7 @@ class HomeTest extends Fanfic_Test_Case {
 		$this->assertGreaterThan( strpos( $html, 'fanfic-home-welcome' ), strpos( $html, 'fanfic-home-featured' ) );
 		$this->assertStringNotContainsString( 'fanfic-home-search', $html );
 		$this->assertStringNotContainsString( 'data-fanfic-carousel-step', $html, 'One story needs no arrows.' );
-		$this->assertStringNotContainsString( 'fanfic-home-row', $html, 'No story has followers.' );
+		$this->assertStringNotContainsString( 'fanfic-cover-row', $html, 'No story has followers.' );
 
 		wp_set_current_user( $this->author_id );
 		$this->assertStringNotContainsString( 'fanfic-home-welcome', do_shortcode( '[fanfic-home]' ) );

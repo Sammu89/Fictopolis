@@ -75,6 +75,7 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 **User Dashboard Shortcodes:**
 - `[user-favorites]` - List of user's followed stories with timestamps and quick-remove buttons.
 - `[user-followed-authors]` - List of followed authors with their latest story.
+- `[more-from-author]` - Up to 8 other stories by the author of the current story, last updated first.
 - `[user-reading-history]` - Recently read chapters with last-read timestamps.
 - `[user-notification-settings]` - Form for managing notification preferences (which notifications to receive, email vs. in-app, frequency).
 - `[most-followed-stories]` - Platform-wide list of most-followed stories.

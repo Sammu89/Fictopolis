@@ -14,6 +14,8 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Open the story list, a story, a chapter and the dashboard on a phone and on a computer, with the theme of the site. Nothing overlaps and the text is easy to read.
 - [ ] In the appearance settings, change the colours, the corners and the fonts. The pages change and stay readable.
 - [ ] Open "Details" on a story in the list. The rest of the information is there.
+- [ ] In "Information on each page", hide some items. They leave the story list, the story page and the chapter page, and come back when turned on.
+- [ ] Open a story by an author with several stories. "More from" shows the other ones.
 - [ ] Repeat with a second theme.
 
 ## Home page
