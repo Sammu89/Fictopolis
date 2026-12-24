@@ -6,6 +6,15 @@ The plugin defines distinct user roles, each with specific capabilities. Roles b
 
 Only moderators and administrators use the WordPress admin. Readers, authors, suspended users and subscribers do everything on the pages of the site, and go to their dashboard if they open `wp-admin`. A user who also has another role, such as editor, keeps the admin. See `includes/class-fictop-account-pages.php`.
 
+## Individual use
+
+For a site where only its owner publishes. It is chosen in the first step of the wizard or in Settings > General. See `includes/class-fictop-individual-mode.php`.
+
+- Registrations are closed, on the pages of the plugin and on `wp-login.php`. Accounts that already exist still work.
+- Co-authors, invitations to series, content reports, the Moderation and Users screens, the list of members and the links to log in and register are hidden.
+- Comments, likes and ratings start turned off. The stars follow the "Enable Likes" option while the mode is on.
+- `Fictop_Settings::get_setting()` returns false for `COMMUNITY_SETTINGS`, and the stored values stay as they were.
+
 ## Roles
 
 **Normal, Non-Logged-In User**

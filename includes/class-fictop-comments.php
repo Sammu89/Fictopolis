@@ -187,6 +187,14 @@ class Fictop_Comments {
 			return false;
 		}
 
+		// Without registrations, asking a visitor to log in leads nowhere.
+		if ( Fictop_Individual_Mode::is_active()
+			&& ! fictop_effective_is_user_logged_in()
+			&& ( ! self::guest_comments_enabled() || ! fictop_has_recaptcha_keys() )
+		) {
+			return false;
+		}
+
 		// Level 2: Story-level setting
 		if ( 'fictopolis_story' === $post_type ) {
 			$story_meta = get_post_meta( $post_id, '_fictop_comments_enabled', true );

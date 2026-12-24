@@ -123,14 +123,16 @@ class Fictop_Admin {
 		);
 
 		// Add Users submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Users', 'fictopolis' ),
-			__( 'Users', 'fictopolis' ),
-			'moderate_fictopolis',
-			'fictopolis-users',
-			array( __CLASS__, 'render_users_page' )
-		);
+		if ( ! Fictop_Individual_Mode::is_active() ) {
+			add_submenu_page(
+				'fictopolis',
+				__( 'Users', 'fictopolis' ),
+				__( 'Users', 'fictopolis' ),
+				'moderate_fictopolis',
+				'fictopolis-users',
+				array( __CLASS__, 'render_users_page' )
+			);
+		}
 
 		// Add Taxonomies submenu
 		add_submenu_page(
@@ -146,14 +148,16 @@ class Fictop_Admin {
 		// Note: URL Name Rules menu item removed - now accessed via Settings > URL Name tab
 
 		// Add Moderation submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Moderation', 'fictopolis' ),
-			__( 'Moderation', 'fictopolis' ),
-			'moderate_fictopolis',
-			'fictopolis-moderation',
-			array( __CLASS__, 'render_moderation_page' )
-		);
+		if ( ! Fictop_Individual_Mode::is_active() ) {
+			add_submenu_page(
+				'fictopolis',
+				__( 'Moderation', 'fictopolis' ),
+				__( 'Moderation', 'fictopolis' ),
+				'moderate_fictopolis',
+				'fictopolis-moderation',
+				array( __CLASS__, 'render_moderation_page' )
+			);
+		}
 
 		// Add Documentation submenu
 		add_submenu_page(
@@ -991,6 +995,10 @@ class Fictop_Admin {
 	 * @return void
 	 */
 	public static function render_moderation_admin_notice() {
+		if ( Fictop_Individual_Mode::is_active() ) {
+			return;
+		}
+
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
 			return;
 		}

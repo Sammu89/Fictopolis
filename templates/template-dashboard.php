@@ -310,6 +310,7 @@ fictop_render_page_header( 'dashboard' );
 			}
 		}
 		?>
+		<?php if ( $dashboard_threads || ! Fictop_Individual_Mode::is_active() ) : ?>
 		<section class="fictop-dashboard-messages" id="moderation-messages" aria-labelledby="moderation-messages-heading">
 			<h2 id="moderation-messages-heading">
 				<?php esc_html_e( 'Moderation Messages', 'fictopolis' ); ?>
@@ -404,6 +405,7 @@ fictop_render_page_header( 'dashboard' );
 				<p><?php esc_html_e( 'No moderation conversations yet.', 'fictopolis' ); ?></p>
 			<?php endif; ?>
 		</section>
+		<?php endif; ?>
 
 		<!-- Manage Stories Section -->
 		<section class="fictop-dashboard-stories" id="my-stories" aria-labelledby="stories-heading">
