@@ -86,11 +86,11 @@ class Fictop_Author_Transfer {
 
 		if ( is_wp_error( $result ) ) {
 			Fictop_Flash_Messages::add_message( 'error', $result->get_error_message() );
-		} else {
+		} elseif ( is_array( $result ) ) {
 			self::add_report( $result );
 		}
 
-		wp_safe_redirect( fictop_get_dashboard_url() );
+		wp_safe_redirect( fictop_get_dashboard_url() . ( true === $result ? '#my-files' : '' ) );
 		exit;
 	}
 
@@ -113,6 +113,18 @@ class Fictop_Author_Transfer {
 			return new WP_Error( 'permission', __( 'You do not have permission to import stories.', 'fictopolis' ) );
 		}
 
+		return self::count_attempt( $action, $user_id );
+	}
+
+	/**
+	 * Count an export or import, and refuse it when there were too many
+	 *
+	 * @since 1.0.48
+	 * @param string $action  "export" or "import".
+	 * @param int    $user_id User ID.
+	 * @return true|WP_Error
+	 */
+	public static function count_attempt( $action, $user_id ) {
 		$key = 'author_' . $action;
 		if ( Fictop_Rate_Limit::is_rate_limited( $user_id, $key, self::HOURLY_LIMIT, HOUR_IN_SECONDS ) ) {
 			return new WP_Error( 'rate_limit', __( 'You did this too many times. Please try again in an hour.', 'fictopolis' ) );
@@ -127,7 +139,7 @@ class Fictop_Author_Transfer {
 	 *
 	 * @since 2.15.0
 	 * @param int $user_id User ID.
-	 * @return WP_Error Only when it fails. Otherwise the request ends here.
+	 * @return true|WP_Error True when the dashboard shows the parts. A single file ends the request here.
 	 */
 	private static function export( $user_id ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -138,7 +150,7 @@ class Fictop_Author_Transfer {
 			return $result;
 		}
 
-		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'stories', 'zip' ) );
+		return Fictop_Transfer_Files::deliver_export( $path, Fictop_Export::get_file_name( 'stories', 'zip' ), Fictop_Export::KIND_AUTHOR, Fictop_Transfer_Files::get_requested_part_bytes() );
 	}
 
 	/**
@@ -162,7 +174,7 @@ class Fictop_Author_Transfer {
 	 * @param array $report Report.
 	 * @return void
 	 */
-	private static function add_report( $report ) {
+	public static function add_report( $report ) {
 		Fictop_Flash_Messages::add_message( $report['stories'] ? 'success' : 'info', implode( ' ', Fictop_Import::get_summary( $report ) ) );
 		if ( $report['stories'] ) {
 			Fictop_Flash_Messages::add_message( 'info', __( 'The imported stories are hidden. Check them and make them visible when you want.', 'fictopolis' ) );
@@ -195,22 +207,23 @@ class Fictop_Author_Transfer {
 			<?php if ( $has_stories ) : ?>
 				<form method="post" action="<?php echo esc_url( add_query_arg( self::ACTION, 'export', $url ) ); ?>" class="fictop-form-field">
 					<?php wp_nonce_field( self::NONCE, 'fictop_transfer_nonce', false ); ?>
+					<?php Fictop_Transfer_Files::render_size_field( 'fictop_transfer_part_size', 'fictop-input' ); ?>
 					<button type="submit" class="fictop-button">
 						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Export My Stories', 'fictopolis' ), 'dashicons-download' ) ); ?>
 					</button>
 				</form>
+				<?php Fictop_Transfer_Files::render_parts( Fictop_Export::KIND_AUTHOR, 'fictop-button secondary' ); ?>
 			<?php endif; ?>
 
 			<?php if ( self::can_import( $user_id ) ) : ?>
-				<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( add_query_arg( self::ACTION, 'import', $url ) ); ?>" class="fictop-form-field">
+				<?php Fictop_Transfer_Files::enqueue_script(); ?>
+				<form method="post" enctype="multipart/form-data" data-fictop-transfer="<?php echo esc_attr( Fictop_Export::KIND_AUTHOR ); ?>" action="<?php echo esc_url( add_query_arg( self::ACTION, 'import', $url ) ); ?>" class="fictop-form-field">
 					<?php wp_nonce_field( self::NONCE, 'fictop_transfer_nonce', false ); ?>
 					<label for="fictop_transfer_file"><?php esc_html_e( 'File exported from another site', 'fictopolis' ); ?></label>
-					<input type="file" id="fictop_transfer_file" name="fictop_transfer_file" class="fictop-input" accept=".zip" aria-describedby="fictop_transfer_help" required>
+					<input type="file" id="fictop_transfer_file" name="fictop_transfer_file" class="fictop-input" aria-describedby="fictop_transfer_help" required>
 					<p class="description" id="fictop_transfer_help">
-						<?php
-						/* translators: %s: size, for example 64 MB */
-						echo esc_html( sprintf( __( 'ZIP file, up to %s. The stories arrive hidden, so you can check them first.', 'fictopolis' ), size_format( wp_max_upload_size() ) ) );
-						?>
+						<?php esc_html_e( 'Choose the ZIP file, or all the files of an export in parts. The stories arrive hidden, so you can check them first.', 'fictopolis' ); ?>
+						<?php Fictop_Transfer_Files::render_size_limit(); ?>
 					</p>
 					<button type="submit" class="fictop-button secondary">
 						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Import Stories', 'fictopolis' ), 'dashicons-upload' ) ); ?>
