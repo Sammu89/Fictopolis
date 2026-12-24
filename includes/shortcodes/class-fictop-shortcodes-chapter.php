@@ -146,8 +146,12 @@ class Fictop_Shortcodes_Chapter {
 
 				$meta_content = '<div class="fictop-story-meta"><span class="fictop-story-author">' . $avatar_html . ' ' . $author_link . '</span>';
 				if ( ! isset( $raw['dates'] ) || 'false' !== $raw['dates'] ) {
-					$meta_content .= '<span class="fictop-story-date">' . esc_html__( 'Created on', 'fictopolis' ) . ' ' . $publication_date . '</span>' .
-						'<span class="fictop-story-date">' . esc_html__( 'Updated:', 'fictopolis' ) . ' ' . do_shortcode( '[story-last-updated]' ) . '</span>';
+					$meta_content .= '<span class="fictop-story-date">' .
+						/* translators: %s: date */
+						sprintf( esc_html__( 'Created on %s', 'fictopolis' ), $publication_date ) . '</span>' .
+						'<span class="fictop-story-date">' .
+						/* translators: %s: date */
+						sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), do_shortcode( '[story-last-updated]' ) ) . '</span>';
 				}
 				$meta_content .= '</div>';
 
@@ -321,7 +325,7 @@ class Fictop_Shortcodes_Chapter {
 	 */
 	public static function chapter_length() {
 		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
-		$words      = $chapter_id ? str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $chapter_id ) ) ) : 0;
+		$words      = $chapter_id ? fictop_count_words( get_post_field( 'post_content', $chapter_id ) ) : 0;
 		if ( ! $words ) {
 			return '';
 		}
@@ -399,11 +403,15 @@ class Fictop_Shortcodes_Chapter {
 		// A shortcode attribute without a value comes as a value of the list.
 		$with_label = in_array( 'with-label', (array) $atts, true );
 
-		return sprintf(
-			( $with_label ? '<span class="fictop-updated">' . esc_html__( 'Updated', 'fictopolis' ) . ' ' : '' ) . '<time class="fictop-updated-date" datetime="%s" itemprop="dateModified">%s</time>' . ( $with_label ? '</span>' : '' ),
+		$time = sprintf(
+			'<time class="fictop-updated-date" datetime="%s" itemprop="dateModified">%s</time>',
 			esc_attr( $modified_datetime ),
 			esc_html( $modified_date )
 		);
+
+		return $with_label
+			? '<span class="fictop-updated">' . sprintf( /* translators: %s: date */ esc_html__( 'Updated %s', 'fictopolis' ), $time ) . '</span>'
+			: $time;
 	}
 
 	/**

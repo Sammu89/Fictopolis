@@ -124,7 +124,7 @@ class Fictop_Author_Dashboard {
 		foreach ( $chapters as $chapter_id ) {
 			$chapter_result = wp_delete_post( $chapter_id, true );
 			if ( ! $chapter_result || is_wp_error( $chapter_result ) ) {
-				$error_message = is_wp_error( $chapter_result ) ? $chapter_result->get_error_message() : 'Unknown error';
+				$error_message = is_wp_error( $chapter_result ) ? $chapter_result->get_error_message() : __( 'Unknown error', 'fictopolis' );
 				/* translators: 1: chapter ID, 2: error message */
 				$chapter_errors[] = sprintf( __( 'Failed to delete chapter %1$d: %2$s', 'fictopolis' ), $chapter_id, $error_message );
 			}

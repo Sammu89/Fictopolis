@@ -856,12 +856,10 @@ class Fictop_Shortcodes_Buttons {
 			'follow' => array(
 				'inactive' => 'chapter' === $context
 					? __( 'Bookmark this chapter', 'fictopolis' )
-					/* translators: %s: content type */
-					: sprintf( __( 'Follow this %s', 'fictopolis' ), $object_type ),
+					: sprintf( /* translators: %s: content type */ __( 'Follow this %s', 'fictopolis' ), $object_type ),
 				'active'   => 'chapter' === $context
 					? __( 'Remove bookmark from this chapter', 'fictopolis' )
-					/* translators: %s: content type */
-					: sprintf( __( 'Remove follow from this %s', 'fictopolis' ), $object_type ),
+					: sprintf( /* translators: %s: content type */ __( 'Remove follow from this %s', 'fictopolis' ), $object_type ),
 			),
 			'like' => array(
 				/* translators: %s: content type */

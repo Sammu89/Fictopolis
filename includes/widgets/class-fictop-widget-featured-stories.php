@@ -115,10 +115,9 @@ class Fictop_Widget_Featured_Stories extends WP_Widget {
 				$author = get_userdata( $story->post_author );
 				if ( $author ) {
 					printf(
-						'<span class="fictop-widget-author">%s %s</span>',
+						'<span class="fictop-widget-author">%s</span>',
 						/* translators: %s: author name */
-						esc_html__( 'by', 'fictopolis' ),
-						esc_html( $author->display_name )
+						esc_html( sprintf( __( 'by %s', 'fictopolis' ), $author->display_name ) )
 					);
 				}
 			}

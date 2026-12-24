@@ -228,7 +228,7 @@ class Fictop_Export_Import_Admin {
 			<div class="card">
 				<h2><?php esc_html_e( 'Import content', 'fictopolis' ); ?></h2>
 				<p><?php esc_html_e( 'Adds the stories of a content file. Stories that are already here are not repeated or changed.', 'fictopolis' ); ?></p>
-				<p><?php esc_html_e( 'Authors are recognised by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fictopolis' ); ?></p>
+				<p><?php esc_html_e( 'Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fictopolis' ); ?></p>
 				<?php self::render_form_start( 'fictop_import_content', true ); ?>
 					<?php self::render_file_field( 'fictop-content-file', __( 'Content file (.zip)', 'fictopolis' ), '.zip', $size_help ); ?>
 					<p>

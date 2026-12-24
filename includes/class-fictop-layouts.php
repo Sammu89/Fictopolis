@@ -75,7 +75,7 @@ class Fictop_Layouts {
 					),
 					'light' => array(
 						'label'       => __( 'Light', 'fictopolis' ),
-						'description' => __( 'A small cover next to the title, without a coloured band.', 'fictopolis' ),
+						'description' => __( 'A small cover next to the title, without a colored band.', 'fictopolis' ),
 					),
 				),
 			),
@@ -84,7 +84,7 @@ class Fictop_Layouts {
 				'description' => '',
 				'layouts'     => array(
 					'centred' => array(
-						'label'       => __( 'Centred', 'fictopolis' ),
+						'label'       => __( 'Centered', 'fictopolis' ),
 						'description' => __( 'The title in the middle and the whole picture, not too large.', 'fictopolis' ),
 					),
 					'strip'   => array(

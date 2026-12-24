@@ -21,7 +21,14 @@ tests_add_filter(
 tests_add_filter(
 	'init',
 	function () {
+		// Administrators activate it in the admin, where it also creates the default genres and statuses.
+		$GLOBALS['current_screen'] = new class() {
+			public function in_admin() {
+				return true;
+			}
+		};
 		Fictop_Core::activate();
+		unset( $GLOBALS['current_screen'] );
 		// The tests have no setup wizard, so the classification tables are created now.
 		delete_transient( 'fictop_skip_classification' );
 	},

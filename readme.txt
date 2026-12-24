@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.45
+Stable tag: 1.0.46
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,8 +89,16 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 == Changelog ==
 
-= 1.0.45 =
+= 1.0.46 =
 * The plugin is now called Fictopolis – Fanfiction Archive. All its internal names changed too, so it does not use the data of a site that had Fanfiction Manager, and it does not import files exported by it.
+
+= 1.0.45 =
+* New translations: Spanish, Brazilian Portuguese, Indonesian, Filipino, Japanese, Simplified Chinese and Russian. European Portuguese and French are complete.
+* Every text of the plugin can be translated. Sentences are no longer built from pieces, so each language can use its own word order.
+* On a new site, the default genres, statuses and warnings are created in the language of the site. Sites that already exist keep their names.
+* Spanish, French and Portuguese variants without their own translation, such as Spanish (Mexico), use the closest one instead of English.
+* Words are counted correctly in Russian, and in Japanese and Chinese each character counts as one.
+* The color of a story status in the lists no longer depends on its name.
 
 = 1.0.44 =
 * The setup wizard no longer says that continuing accepts statistics. The plugin never sent any.

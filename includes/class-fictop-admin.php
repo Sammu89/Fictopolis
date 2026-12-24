@@ -598,7 +598,7 @@ class Fictop_Admin {
 				<tbody>
 					<tr>
 						<th scope="row">
-							<label for="fictop_appearance_color"><?php esc_html_e( 'Main colour', 'fictopolis' ); ?></label>
+							<label for="fictop_appearance_color"><?php esc_html_e( 'Main color', 'fictopolis' ); ?></label>
 						</th>
 						<td>
 							<input type="color" id="fictop_appearance_color" name="fictop_appearance[color]" value="<?php echo esc_attr( $appearance['color'] ); ?>">
@@ -647,7 +647,7 @@ class Fictop_Admin {
 
 			<!-- Layouts -->
 			<h2 id="fictop-layouts"><?php esc_html_e( 'Layouts', 'fictopolis' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Choose how each page looks. The colours, the font and the information that you choose apply to all the layouts.', 'fictopolis' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts.', 'fictopolis' ); ?></p>
 			<table class="form-table" role="presentation">
 				<tbody>
 					<?php foreach ( Fictop_Layouts::get_pages() as $page_key => $layout_page ) : ?>
@@ -1024,12 +1024,17 @@ class Fictop_Admin {
 			);
 		}
 
-		$summary_text = implode( ' ' . __( 'and', 'fictopolis' ) . ' ', $summary_parts );
+		$summary_text = 2 === count( $summary_parts )
+			? sprintf( /* translators: 1: number of pending reports, 2: number of unread messages */ __( '%1$s and %2$s', 'fictopolis' ), $summary_parts[0], $summary_parts[1] )
+			: $summary_parts[0];
 		?>
 		<div class="notice notice-warning">
 			<p>
 				<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-				<?php echo esc_html__( 'Moderation actions needed -', 'fictopolis' ) . ' ' . esc_html( $summary_text ) . ' ' . esc_html__( 'require review.', 'fictopolis' ); ?>
+				<?php
+				/* translators: %s: what is waiting, such as "2 pending reports and 1 unread message" */
+				echo esc_html( sprintf( __( 'Waiting for moderation: %s.', 'fictopolis' ), $summary_text ) );
+				?>
 				<a class="button button-primary" href="<?php echo esc_url( $moderation_url ); ?>"><?php esc_html_e( 'Open Moderation', 'fictopolis' ); ?></a>
 			</p>
 		</div>

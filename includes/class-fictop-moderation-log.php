@@ -314,7 +314,7 @@ class Fictop_Moderation_Log {
 
 		$reason = get_user_meta( $user_id, 'fictop_suspension_reason', true );
 		if ( ! $reason ) {
-			$reason = 'No reason provided';
+			$reason = __( 'No reason provided', 'fictopolis' );
 		}
 
 		self::insert( $moderator_id, 'ban', 'user', $user_id, $reason );
@@ -333,7 +333,7 @@ class Fictop_Moderation_Log {
 			$moderator_id = get_current_user_id();
 		}
 
-		self::insert( $moderator_id, 'unban', 'user', $user_id, 'User unbanned' );
+		self::insert( $moderator_id, 'unban', 'user', $user_id, __( 'User unbanned', 'fictopolis' ) );
 	}
 
 	/**
@@ -368,7 +368,7 @@ class Fictop_Moderation_Log {
 			$actor_id = get_current_user_id();
 		}
 
-		self::insert( $actor_id, 'unblock', 'story', $story_id, 'Story unblocked' );
+		self::insert( $actor_id, 'unblock', 'story', $story_id, __( 'Story unblocked', 'fictopolis' ) );
 	}
 
 	/**
@@ -402,6 +402,6 @@ class Fictop_Moderation_Log {
 			$actor_id = get_current_user_id();
 		}
 
-		self::insert( $actor_id, 'chapter_unblock', 'chapter', $chapter_id, 'Chapter unblocked' );
+		self::insert( $actor_id, 'chapter_unblock', 'chapter', $chapter_id, __( 'Chapter unblocked', 'fictopolis' ) );
 	}
 }

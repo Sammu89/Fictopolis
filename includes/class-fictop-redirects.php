@@ -89,12 +89,12 @@ class Fictop_Redirects {
         foreach ( $redirects as $old_slug => $data ) {
             $new_slug = isset( $data['new_slug'] ) ? $data['new_slug'] : $data;
             $timestamp = isset( $data['timestamp'] ) ? $data['timestamp'] : 0;
-            $expires = $timestamp ? wp_date( 'Y-m-d', strtotime( '+3 months', $timestamp ) ) : 'Unknown';
+            $expires = $timestamp ? wp_date( 'Y-m-d', strtotime( '+3 months', $timestamp ) ) : __( 'Unknown', 'fictopolis' );
 
             $info[] = array(
                 'old_slug' => $old_slug,
                 'new_slug' => $new_slug,
-                'created'  => $timestamp ? wp_date( 'Y-m-d H:i:s', $timestamp ) : 'Unknown',
+                'created'  => $timestamp ? wp_date( 'Y-m-d H:i:s', $timestamp ) : __( 'Unknown', 'fictopolis' ),
                 'expires'  => $expires,
             );
         }

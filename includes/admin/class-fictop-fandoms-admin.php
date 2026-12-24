@@ -75,7 +75,7 @@ class Fictop_Fandoms_Admin {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-			<p><?php esc_html_e( 'Manage your fandom catalogue with category cards, drag-and-drop, and bulk actions.', 'fictopolis' ); ?></p>
+			<p><?php esc_html_e( 'Manage your fandom catalog with category cards, drag-and-drop, and bulk actions.', 'fictopolis' ); ?></p>
 
 			<div class="fictop-fandoms-manager">
 				<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="fictop-fandoms-search">

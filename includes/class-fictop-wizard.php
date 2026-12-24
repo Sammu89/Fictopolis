@@ -86,9 +86,7 @@ class Fictop_Wizard {
 			1 => array(
 				'id'          => 'welcome',
 				'title'       => __( 'Welcome to Fictopolis!', 'fictopolis' ),
-				'description' => __( 'This wizard will help you set up your fanfiction platform in just a few steps.
-
-', 'fictopolis' ),
+				'description' => __( 'This wizard will help you set up your fanfiction platform in just a few steps.', 'fictopolis' ),
 			),
 			2 => array(
 				'id'          => 'url_settings',
@@ -1425,10 +1423,6 @@ class Fictop_Wizard {
 		// Collect step 4 data
 		$step_data = array();
 
-		// Genre and Status are mandatory - use constants from Fictop_Taxonomies
-		$step_data['genre_terms'] = Fictop_Taxonomies::DEFAULT_GENRES;
-		$step_data['status_terms'] = array_values( Fictop_Taxonomies::DEFAULT_STATUSES );
-
 		// Feature toggles
 		$step_data['enable_fandoms'] = isset( $_POST['fictop_enable_fandom_classification'] ) && '1' === $_POST['fictop_enable_fandom_classification'];
 		$step_data['enable_warnings'] = isset( $_POST['fictop_enable_warnings'] ) && '1' === $_POST['fictop_enable_warnings'];
@@ -1891,15 +1885,6 @@ class Fictop_Wizard {
 		if ( isset( $draft['step_4'] ) ) {
 			$step_4 = $draft['step_4'];
 
-			// Store taxonomy terms for later creation
-			if ( isset( $step_4['genre_terms'] ) ) {
-				update_option( 'fictop_wizard_genre_terms', $step_4['genre_terms'] );
-			}
-
-			if ( isset( $step_4['status_terms'] ) ) {
-				update_option( 'fictop_wizard_status_terms', $step_4['status_terms'] );
-			}
-
 			// Feature toggles
 			if ( isset( $step_4['enable_fandoms'] ) ) {
 				Fictop_Settings::update_setting( 'enable_fandom_classification', $step_4['enable_fandoms'] );
@@ -1936,55 +1921,13 @@ class Fictop_Wizard {
 	}
 
 	/**
-	 * Create taxonomy terms based on wizard selections
-	 *
-	 * Uses committed draft data to create taxonomy terms.
+	 * Create the default genres and statuses that are missing
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	private function create_taxonomy_terms() {
-		// Get selected terms (from committed draft)
-		$genre_terms = get_option( 'fictop_wizard_genre_terms', array() );
-		$status_terms = get_option( 'fictop_wizard_status_terms', array() );
-
-		// Create genre terms
-		if ( ! empty( $genre_terms ) && is_array( $genre_terms ) ) {
-			foreach ( $genre_terms as $term ) {
-				if ( ! empty( $term ) ) {
-					// Check if term already exists
-					$existing_term = term_exists( $term, 'fictopolis_genre' );
-					if ( ! $existing_term ) {
-						$insert_args = array();
-						if ( class_exists( 'Fictop_Taxonomies' ) && method_exists( 'Fictop_Taxonomies', 'get_default_genre_description' ) ) {
-							$description = Fictop_Taxonomies::get_default_genre_description( $term );
-							if ( '' !== $description ) {
-								$insert_args['description'] = $description;
-							}
-						}
-
-						$result = wp_insert_term( $term, 'fictopolis_genre', $insert_args );
-					}
-				}
-			}
-		}
-
-		// Create status terms
-		if ( ! empty( $status_terms ) && is_array( $status_terms ) ) {
-			foreach ( $status_terms as $term ) {
-				if ( ! empty( $term ) ) {
-					// Check if term already exists
-					$existing_term = term_exists( $term, 'fictopolis_status' );
-					if ( ! $existing_term ) {
-						$result = wp_insert_term( $term, 'fictopolis_status' );
-					}
-				}
-			}
-		}
-
-		// Clean up temporary wizard data
-		delete_option( 'fictop_wizard_genre_terms' );
-		delete_option( 'fictop_wizard_status_terms' );
+		Fictop_Taxonomies::ensure_default_terms();
 	}
 
 	/**

@@ -816,7 +816,7 @@ class Fictop_Shortcodes_Story {
 				foreach ( $chapters as $chapter_id ) {
 					$content = get_post_field( 'post_content', $chapter_id );
 					$content = wp_strip_all_tags( $content );
-					$word_count = str_word_count( $content );
+					$word_count = fictop_count_words( $content );
 					$total_words += $word_count;
 				}
 

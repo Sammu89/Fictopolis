@@ -436,7 +436,7 @@ class Fictop_Templates {
 			<div class="notice notice-warning is-dismissible">
 				<p>
 					<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-					<?php esc_html_e( 'Please run the setup wizard to configure and activate the plugin. ', 'fictopolis' ); ?>
+					<?php esc_html_e( 'Please run the setup wizard to configure and activate the plugin.', 'fictopolis' ); ?>
 					<a href="<?php echo esc_url( $wizard_url ); ?>" class="button button-primary">
 						<?php esc_html_e( 'Run Setup Wizard', 'fictopolis' ); ?>
 					</a>

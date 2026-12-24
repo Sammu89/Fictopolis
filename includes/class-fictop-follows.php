@@ -51,12 +51,12 @@ class Fictop_Follows {
 		$post_id = absint( $post_id );
 
 		if ( ! $post_id && ! $user_id && empty( $anonymous_uuid ) ) {
-			return array( 'success' => false, 'error' => 'Invalid parameters' );
+			return array( 'success' => false, 'error' => __( 'Invalid parameters', 'fictopolis' ) );
 		}
 
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			return array( 'success' => false, 'error' => 'Post not found' );
+			return array( 'success' => false, 'error' => __( 'Post not found', 'fictopolis' ) );
 		}
 
 		$result = Fictop_Interactions::toggle_follow( $post_id, $user_id, $anonymous_uuid );
@@ -91,12 +91,12 @@ class Fictop_Follows {
 		$author_id = absint( $author_id );
 
 		if ( ! $author_id && ! $user_id && empty( $anonymous_uuid ) ) {
-			return array( 'success' => false, 'error' => 'Invalid parameters' );
+			return array( 'success' => false, 'error' => __( 'Invalid parameters', 'fictopolis' ) );
 		}
 
 		$author = get_userdata( $author_id );
 		if ( ! $author instanceof WP_User ) {
-			return array( 'success' => false, 'error' => 'Author not found' );
+			return array( 'success' => false, 'error' => __( 'Author not found', 'fictopolis' ) );
 		}
 
 		$result = Fictop_Interactions::toggle_author_follow( $author_id, $user_id, $anonymous_uuid );
@@ -526,10 +526,13 @@ class Fictop_Follows {
 		$output  = '<div class="fictop-follow-item fictop-follow-chapter">';
 		$output .= '<h4><a href="' . esc_url( get_permalink( $chapter->ID ) ) . '">' . esc_html( $chapter_label ) . '</a></h4>';
 		$output .= '<p class="fictop-follow-meta">';
-		$output .= esc_html__( 'part of', 'fictopolis' ) . ' ';
-		$output .= '<a href="' . esc_url( get_permalink( $story->ID ) ) . '">' . esc_html( $story->post_title ) . '</a>, ';
-		$output .= esc_html__( 'by', 'fictopolis' ) . ' ' . esc_html( $author_name ) . ', ';
-		$output .= esc_html__( 'updated on', 'fictopolis' ) . ' ' . esc_html( $formatted_date );
+		$output .= sprintf(
+			/* translators: 1: story title, 2: author name, 3: date */
+			esc_html__( 'part of %1$s, by %2$s, updated on %3$s', 'fictopolis' ),
+			'<a href="' . esc_url( get_permalink( $story->ID ) ) . '">' . esc_html( $story->post_title ) . '</a>',
+			esc_html( $author_name ),
+			esc_html( $formatted_date )
+		);
 		$output .= '</p>';
 
 		if ( $is_read ) {

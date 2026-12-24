@@ -323,13 +323,18 @@ if ( $errors ) {
 // Build error map for field-level validation display
 $field_errors = array();
 if ( is_array( $errors ) ) {
-	foreach ( $errors as $error ) {
-		if ( strpos( $error, 'Chapter number' ) !== false ) {
-			$field_errors['chapter_number'] = $error;
-		} elseif ( strpos( $error, 'Chapter title' ) !== false ) {
-			$field_errors['chapter_title'] = $error;
-		} elseif ( strpos( $error, 'Chapter content' ) !== false ) {
-			$field_errors['chapter_content'] = $error;
+	// The messages come translated, so compare them with the translated texts.
+	$messages_by_field = array(
+		'chapter_number'  => array(
+			__( 'Chapter number is required.', 'fictopolis' ),
+			__( 'Another chapter in this story already has this number.', 'fictopolis' ),
+		),
+		'chapter_content' => array( __( 'Chapter content is required.', 'fictopolis' ) ),
+	);
+	foreach ( $messages_by_field as $field => $messages ) {
+		$found = array_intersect( $messages, $errors );
+		if ( $found ) {
+			$field_errors[ $field ] = reset( $found );
 		}
 	}
 }
@@ -337,8 +342,7 @@ if ( is_array( $errors ) ) {
 // Get page title and description
 $story_title = $story->post_title;
 $page_title = $is_edit_mode
-	/* translators: %s: chapter title */
-	? sprintf( __( 'Edit Chapter: %s', 'fictopolis' ), get_the_title( $chapter_id ) )
+	? sprintf( /* translators: %s: chapter title */ __( 'Edit Chapter: %s', 'fictopolis' ), get_the_title( $chapter_id ) )
 	: __( 'Create Chapter', 'fictopolis' );
 
 $page_description = $is_edit_mode
@@ -532,9 +536,6 @@ if ( $is_edit_mode ) {
 							value="<?php echo isset( $_POST['fictop_chapter_title'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) ) : ( $is_edit_mode ? esc_attr( $chapter->post_title ) : '' ); ?>"
 							placeholder="<?php esc_attr_e( 'Leave blank for default', 'fictopolis' ); ?>"
 						/>
-						<?php if ( isset( $field_errors['chapter_title'] ) ) : ?>
-							<p class="fictop-field-error"><?php echo esc_html( $field_errors['chapter_title'] ); ?></p>
-						<?php endif; ?>
 					</div>
 				</div>
 

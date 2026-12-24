@@ -306,7 +306,7 @@ class Fictop_Shortcodes_Navigation {
 			);
 
 			// Word count from raw content.
-			$word_count = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $chapter_id ) ) );
+			$word_count = fictop_count_words( get_post_field( 'post_content', $chapter_id ) );
 
 			// Comment count.
 			$comment_count = absint( $chapter->comment_count );

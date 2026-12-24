@@ -253,10 +253,10 @@ class Fictop_Users_List_Table extends WP_List_Table {
 		$time_diff = human_time_diff( $date, current_time( 'timestamp' ) );
 
 		return sprintf(
-			'<abbr title="%s">%s %s</abbr>',
+			'<abbr title="%s">%s</abbr>',
 			esc_attr( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date ) ),
-			$time_diff,
-			__( 'ago', 'fictopolis' )
+			/* translators: %s: time difference, such as "2 hours" */
+			esc_html( sprintf( __( '%s ago', 'fictopolis' ), $time_diff ) )
 		);
 	}
 
@@ -277,10 +277,10 @@ class Fictop_Users_List_Table extends WP_List_Table {
 		$time_diff = human_time_diff( $last_login, current_time( 'timestamp' ) );
 
 		return sprintf(
-			'<abbr title="%s">%s %s</abbr>',
+			'<abbr title="%s">%s</abbr>',
 			esc_attr( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $last_login ) ),
-			$time_diff,
-			__( 'ago', 'fictopolis' )
+			/* translators: %s: time difference, such as "2 hours" */
+			esc_html( sprintf( __( '%s ago', 'fictopolis' ), $time_diff ) )
 		);
 	}
 
@@ -1379,7 +1379,7 @@ class Fictop_Users_Admin {
 		do_action( 'fictop_global_user_promoted', $user_id, $target_role, get_current_user_id() );
 
 		// Generate success message with role name
-		$role_label = ( 'fictopolis_admin' === $target_role ) ? 'Admin' : 'Moderator';
+		$role_label = ( 'fictopolis_admin' === $target_role ) ? __( 'Admin', 'fictopolis' ) : __( 'Moderator', 'fictopolis' );
 		/* translators: %s: role name */
 		$message = sprintf( __( 'User promoted to %s successfully.', 'fictopolis' ), $role_label );
 

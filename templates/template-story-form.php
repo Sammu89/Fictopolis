@@ -693,7 +693,7 @@ if ( $is_edit_mode ) {
 							if ( $is_edit_mode ) {
 								$current_language_id = Fictop_Languages::get_story_language_id( $story_id );
 							} else {
-								// Default to WordPress locale with explicit pt/es fallback priority.
+								// Default to WordPress locale with explicit pt/es/zh fallback priority.
 								$site_locale = strtolower( str_replace( '_', '-', (string) get_locale() ) );
 								$site_locale_base   = strtok( $site_locale, '-' );
 								$candidates = array();
@@ -706,6 +706,12 @@ if ( $is_edit_mode ) {
 									$candidates = ( 'es-es' === $site_locale || 'es' === $site_locale )
 										? array( 'es-es', 'es-419', 'en' )
 										: array( 'es-419', 'es-es', 'en' );
+								} elseif ( 'zh' === $site_locale_base ) {
+									$candidates = in_array( $site_locale, array( 'zh-tw', 'zh-hk' ), true )
+										? array( 'zh-hant', 'zh', 'en' )
+										: array( 'zh-hans', 'zh', 'en' );
+								} elseif ( 'tl' === $site_locale_base ) {
+									$candidates = array( 'fil', 'en' );
 								} else {
 									$candidates = array( $site_locale, $site_locale_base, 'en' );
 								}
@@ -1449,7 +1455,7 @@ if ( $is_edit_mode ) {
 
 						// Get word count
 						$content = $chapter->post_content;
-						$word_count = str_word_count( wp_strip_all_tags( $content ) );
+						$word_count = fictop_count_words( $content );
 
 						// Get status
 						$status = $chapter->post_status;

@@ -578,7 +578,7 @@ class Fictop_Taxonomies_Admin {
 		$map          = get_option( 'fictop_default_status_term_ids', array() );
 		$map          = is_array( $map ) ? $map : array();
 		$map_ids      = array_map( 'absint', $map );
-		$required_slugs = array_keys( Fictop_Taxonomies::DEFAULT_STATUSES );
+		$required_slugs = array_keys( Fictop_Taxonomies::get_default_statuses() );
 
 		$term    = get_term( $term_id, 'fictopolis_status' );
 		$is_required = in_array( $term_id, $map_ids, true ) ||

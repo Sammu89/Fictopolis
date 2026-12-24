@@ -356,7 +356,11 @@ class Fictop_AJAX_Handlers {
 		foreach ( $story_ids as $story_id ) {
 			$story = get_post( $story_id );
 			if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
-				$errors[] = sprintf( 'Story ID %d not found.', $story_id );
+				$errors[] = sprintf(
+					/* translators: %d: story ID */
+					__( 'Story ID %d not found.', 'fictopolis' ),
+					$story_id
+				);
 				continue;
 			}
 
@@ -374,7 +378,12 @@ class Fictop_AJAX_Handlers {
 			), true );
 
 			if ( is_wp_error( $result ) ) {
-				$errors[] = sprintf( 'Failed to update story %d: %s', $story_id, $result->get_error_message() );
+				$errors[] = sprintf(
+					/* translators: 1: story ID, 2: error message */
+					__( 'Failed to update story %1$d: %2$s', 'fictopolis' ),
+					$story_id,
+					$result->get_error_message()
+				);
 			} else {
 				// Add to audit log
 				$log_entry = array(
@@ -398,8 +407,13 @@ class Fictop_AJAX_Handlers {
 				)
 			);
 		} else {
-			$error_message = sprintf( 'Processed %d stories with %d errors. ', $updated_count, count( $errors ) );
-			$error_message .= implode( ' ', $errors );
+			$error_message = sprintf(
+				/* translators: 1: number of stories updated, 2: number of errors */
+				__( 'Stories updated: %1$d. Errors: %2$d.', 'fictopolis' ),
+				$updated_count,
+				count( $errors )
+			);
+			$error_message .= ' ' . implode( ' ', $errors );
 			Fictop_AJAX_Security::send_error_response( 'bulk_update_errors', $error_message, 500 );
 		}
 	}
@@ -2407,8 +2421,7 @@ class Fictop_AJAX_Handlers {
 							$title,
 							$reply_suffix
 						)
-						/* translators: %s: moderator reply, or empty */
-						: sprintf( __( 'Your account has been unsuspended.%s', 'fictopolis' ), $reply_suffix );
+						: sprintf( /* translators: %s: moderator reply, or empty */ __( 'Your account has been unsuspended.%s', 'fictopolis' ), $reply_suffix );
 					Fictop_Notifications::create_notification(
 						$author_id,
 						Fictop_Notifications::TYPE_MOD_MESSAGE_UNBLOCKED,

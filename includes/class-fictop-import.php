@@ -259,7 +259,7 @@ class Fictop_Import {
 	public static function get_summary( $report, $dry_run = false ) {
 		$lines = array(
 			/* translators: 1: number of stories, 2: number of chapters */
-			sprintf( $dry_run ? __( 'Stories: %1$d. Chapters: %2$d.', 'fictopolis' ) : __( 'Imported stories: %1$d. Chapters: %2$d.', 'fictopolis' ), $report['stories'], $report['chapters'] ),
+			sprintf( $dry_run ? __( 'Stories: %1$d. Chapters: %2$d.', 'fictopolis' ) : /* translators: 1: number of stories, 2: number of chapters */ __( 'Imported stories: %1$d. Chapters: %2$d.', 'fictopolis' ), $report['stories'], $report['chapters'] ),
 		);
 		if ( $report['comments'] || $report['users'] ) {
 			/* translators: 1: number of comments, 2: number of accounts */

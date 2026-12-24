@@ -207,10 +207,10 @@ class Fictop_AJAX_Security {
 	 * @param string $message Optional. Success message.
 	 * @return void
 	 */
-	public static function send_success_response( $data = array(), $message = 'Success' ) {
+	public static function send_success_response( $data = array(), $message = '' ) {
 		wp_send_json_success( array(
 			'data'      => $data,
-			'message'   => $message,
+			'message'   => $message ? $message : __( 'Success', 'fictopolis' ),
 			'timestamp' => current_time( 'mysql' ),
 		) );
 	}

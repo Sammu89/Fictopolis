@@ -1,5 +1,5 @@
 jQuery(document).ready(function($) {
-	const { __ } = wp.i18n;
+	const { __, sprintf } = wp.i18n;
 
 	// Toggle actions dropdown
 	$('.fictop-actions-toggle').on('click', function(e) {
@@ -174,10 +174,13 @@ $(document).on('click', '.fictop-promote-global', function(e) {
 	var userId = $(this).data('user-id');
 	var nonce = $(this).data('nonce');
 	var targetRole = $(this).data('role');
-	var roleLabel = (targetRole === 'fictopolis_admin') ? 'Admin' : 'Moderator';
+	var roleLabel = (targetRole === 'fictopolis_admin') ? __('Admin', 'fictopolis') : __('Moderator', 'fictopolis');
 
 
-	if (!confirm(__('Are you sure you want to promote this user to ', 'fictopolis') + roleLabel + '?')) {
+	if (!confirm(
+		/* translators: %s: role name */
+		sprintf(__('Are you sure you want to promote this user to %s?', 'fictopolis'), roleLabel)
+	)) {
 		return;
 	}
 

@@ -1,5 +1,5 @@
 (function() {
-	const { __ } = wp.i18n;
+	const { __, _n, sprintf } = wp.i18n;
 
 	document.addEventListener('DOMContentLoaded', function() {
 		// === Licence toggle logic ===
@@ -138,7 +138,8 @@
 						return nameEl ? nameEl.textContent.trim() : '';
 					}).join(', ');
 				} else {
-					trigger.textContent = checked.length + ' ' + __('warnings selected', 'fictopolis');
+					/* translators: %d: number of warnings selected */
+					trigger.textContent = sprintf(_n('%d warning selected', '%d warnings selected', checked.length, 'fictopolis'), checked.length);
 				}
 			}
 
@@ -170,7 +171,8 @@
 						return nameEl ? nameEl.textContent.trim() : '';
 					}).join(', ');
 				} else {
-					trigger.textContent = checked.length + ' ' + __('selected', 'fictopolis');
+					/* translators: %d: number of items selected */
+					trigger.textContent = sprintf(__('%d selected', 'fictopolis'), checked.length);
 				}
 			}
 
@@ -847,7 +849,8 @@
 					return response.json();
 				})
 					.then(function(checkData) {
-						var confirmMessage = __('Are you sure you want to hide', 'fictopolis') + ' "' + chapterTitle + '"?';
+						/* translators: %s: chapter title */
+						var confirmMessage = sprintf(__('Are you sure you want to hide "%s"?', 'fictopolis'), chapterTitle);
 
 						// If this is the last chapter, add warning
 						if (checkData.success && checkData.data.is_last_chapter) {
@@ -903,7 +906,8 @@
 				.catch(function(error) {
 					console.error('Error checking last chapter:', error);
 					// Fall back to simple confirmation
-					if (confirm(__('Are you sure you want to hide', 'fictopolis') + ' "' + chapterTitle + '"?')) {
+					/* translators: %s: chapter title */
+					if (confirm(sprintf(__('Are you sure you want to hide "%s"?', 'fictopolis'), chapterTitle))) {
 						// Proceed with hide even if check failed
 						buttonElement.disabled = true;
 						buttonElement.textContent = FictopFormLabels.hiding;

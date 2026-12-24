@@ -299,7 +299,7 @@
 					} catch (e) {
 						// If response is HTML (PHP error), show first 500 chars
 						if (jqXHR.responseText.indexOf('<!DOCTYPE') === 0 || jqXHR.responseText.indexOf('<br') === 0) {
-							errorMsg += '<br><br><strong>Server Response:</strong><pre style="max-height: 300px; overflow: auto; background: #f0f0f0; padding: 10px; margin-top: 10px;">' +
+							errorMsg += '<br><br><strong>' + __('Server response:', 'fictopolis') + '</strong><pre style="max-height: 300px; overflow: auto; background: #f0f0f0; padding: 10px; margin-top: 10px;">' +
 									   jqXHR.responseText.substring(0, 500) + '...</pre>';
 						}
 					}

@@ -1214,10 +1214,8 @@ class Fictop_Moderation_Ajax {
 		}
 
 		$reason = $user_id
-			/* translators: %d: user ID */
-			? sprintf( __( 'Reporter user ID: %d', 'fictopolis' ), $user_id )
-			/* translators: %s: IP address */
-			: sprintf( __( 'Reporter IP: %s', 'fictopolis' ), $ip_address );
+			? sprintf( /* translators: %d: user ID */ __( 'Reporter user ID: %d', 'fictopolis' ), $user_id )
+			: sprintf( /* translators: %s: IP address */ __( 'Reporter IP: %s', 'fictopolis' ), $ip_address );
 		if ( class_exists( 'Fictop_Moderation_Log' ) ) {
 			Fictop_Moderation_Log::insert( $moderator_id, 'reporter_blacklisted', 'user', $user_id, $reason );
 		}
@@ -1286,10 +1284,8 @@ class Fictop_Moderation_Ajax {
 			? __( 'Reporter removed from blacklist.', 'fictopolis' )
 			: __( 'Author removed from blacklist.', 'fictopolis' );
 		$reason     = $user_id
-			/* translators: %d: user ID */
-			? sprintf( __( 'User ID: %d', 'fictopolis' ), $user_id )
-			/* translators: %s: IP address */
-			: sprintf( __( 'IP: %s', 'fictopolis' ), $ip_address );
+			? sprintf( /* translators: %d: user ID */ __( 'User ID: %d', 'fictopolis' ), $user_id )
+			: sprintf( /* translators: %s: IP address */ __( 'IP: %s', 'fictopolis' ), $ip_address );
 
 		if ( class_exists( 'Fictop_Moderation_Log' ) ) {
 			Fictop_Moderation_Log::insert( $moderator_id, $log_action, 'user', $user_id, $reason );

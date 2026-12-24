@@ -81,7 +81,7 @@ class Fictop_Appearance {
 			'white' => __( 'White', 'fictopolis' ),
 			'grey'  => __( 'Light grey', 'fictopolis' ),
 			'paper' => __( 'Paper', 'fictopolis' ),
-			'tint'  => __( 'Light shade of the main colour', 'fictopolis' ),
+			'tint'  => __( 'Light shade of the main color', 'fictopolis' ),
 			'theme' => __( 'Same as the theme (light themes only)', 'fictopolis' ),
 		);
 	}

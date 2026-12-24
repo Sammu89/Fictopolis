@@ -102,7 +102,8 @@
 	}
 
 	function fictopFormatViewCountText(count) {
-		return fictopFormatCompactMetricCount(count) + ' ' + (count === 1 ? 'view' : 'views');
+		/* translators: %s: number of views */
+		return sprintf(_n('%s view', '%s views', count, 'fictopolis'), fictopFormatCompactMetricCount(count));
 	}
 
 	function fictopFormatSegmentedMetricCount(count) {
