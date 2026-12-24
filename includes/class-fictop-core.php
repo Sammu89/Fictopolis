@@ -2681,8 +2681,9 @@ class Fictop_Core {
 		// Create user roles and capabilities
 		Fictop_Roles_Caps::create_roles();
 
-		// Flush rewrite rules
-		flush_rewrite_rules();
+		// WordPress builds the rewrite rules again on the next request. The addresses of the feeds
+		// and of the dynamic pages are not registered during the activation.
+		delete_option( 'rewrite_rules' );
 
 		// Set activation flag
 		update_option( 'fictop_activated', true );
@@ -2716,8 +2717,8 @@ class Fictop_Core {
 	 * Plugin deactivation callback
 	 */
 	public static function deactivate() {
-		// Flush rewrite rules
-		flush_rewrite_rules();
+		// WordPress builds the rewrite rules again on the next request, without the ones of the plugin
+		delete_option( 'rewrite_rules' );
 
 		// Unschedule cron jobs
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-cron-cleanup.php';

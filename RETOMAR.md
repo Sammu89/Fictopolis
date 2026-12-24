@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.46**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.47**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.47, reativação:** o RSS, a página de membros e o painel continuam a abrir depois de desativar e voltar a ativar o plugin.
 - **1.0.46, nome novo:** o plugin chama-se *Fictopolis – Fanfiction Archive*, e os nomes internos mudaram todos (`fanfic` passou a `fictop` e `fanfiction` a `fictopolis`). O menu "Fanfiction" que os visitantes veem ficou igual. Um site com a versão antiga não passa os dados para a nova, e os ficheiros exportados pela antiga não se importam: use uma instalação limpa.
 - **1.0.45, traduções:** há nove traduções completas em `languages/` (espanhol, francês, português europeu e do Brasil, indonésio, filipino, japonês, chinês simplificado e russo). O inglês é a língua de origem. Foram feitas por IA: **falta** uma revisão por falantes nativos. `tests/TranslationsTest.php` falha se um texto novo ficar por traduzir. Os passos estão em `docs/translations.md`.
 - **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fictop-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
