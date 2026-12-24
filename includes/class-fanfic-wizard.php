@@ -286,6 +286,7 @@ class Fanfic_Wizard {
 				'nonce'                       => wp_create_nonce( 'fanfic_wizard_nonce' ),
 				'current_step'                => $this->get_current_step(),
 				'total_steps'                 => $this->total_steps,
+				'completion_stages'           => $this->get_completion_stages(),
 				'strings'                     => array(
 					'error'           => __( 'An error occurred. Please try again.', 'fanfiction-manager' ),
 					'saving'          => __( 'Saving...', 'fanfiction-manager' ),
@@ -429,6 +430,7 @@ class Fanfic_Wizard {
 				<?php endif; ?>
 
 				<?php if ( $this->current_step === $this->total_steps ) : ?>
+					<p class="fanfic-wizard-status" role="status"></p>
 					<button type="button" class="button button-primary fanfic-wizard-complete">
 						<?php esc_html_e( 'Complete Setup', 'fanfiction-manager' ); ?>
 					</button>
@@ -848,22 +850,16 @@ class Fanfic_Wizard {
 		$moderators = get_option( 'fanfic_wizard_moderators', array() );
 		$admins = get_option( 'fanfic_wizard_admins', array() );
 		?>
-		<div class="fanfic-wizard-synthesis" style="margin: 20px 0; padding: 15px; border: 2px solid #2271b1; background: #f0f6fc; border-radius: 4px;">
-			<h4 style="margin-top: 0; color: #2271b1;">
-				<span class="dashicons dashicons-visibility" style="font-size: 20px; width: 20px; height: 20px; vertical-align: text-bottom;"></span>
-				<?php esc_html_e( 'Configuration Summary', 'fanfiction-manager' ); ?>
-			</h4>
+		<div class="fanfic-wizard-synthesis">
 			<p class="description" style="margin-bottom: 15px;">
 				<?php esc_html_e( 'Please review your configuration carefully before proceeding.', 'fanfiction-manager' ); ?>
 			</p>
 
-			<table class="widefat" style="background: white;">
-				<thead>
-					<tr>
-						<th style="width: 30%;"><?php esc_html_e( 'Setting', 'fanfiction-manager' ); ?></th>
-						<th><?php esc_html_e( 'Value', 'fanfiction-manager' ); ?></th>
-					</tr>
-				</thead>
+			<table class="widefat">
+				<colgroup>
+					<col style="width: 30%;">
+					<col>
+				</colgroup>
 				<tbody>
 					<!-- Step 1: Homepage Settings -->
 					<tr>
@@ -1430,9 +1426,59 @@ class Fanfic_Wizard {
 	}
 
 	/**
+	 * Get the stages that complete the setup, in the order they must run
+	 *
+	 * The browser requests one stage at a time, so the message on screen
+	 * always matches the work in progress.
+	 *
+	 * @since 1.0.37
+	 * @return array List of stages, each with an id and a message.
+	 */
+	private function get_completion_stages() {
+		$draft  = get_option( 'fanfic_wizard_draft', array() );
+		$stages = array(
+			array(
+				'id'      => 'settings',
+				'message' => __( 'Saving your choices...', 'fanfiction-manager' ),
+			),
+			array(
+				'id'      => 'classification',
+				'message' => __( 'Preparing fandoms, warnings and languages...', 'fanfiction-manager' ),
+			),
+			array(
+				'id'      => 'pages',
+				'message' => __( 'Creating the pages of your site...', 'fanfiction-manager' ),
+			),
+			array(
+				'id'      => 'terms',
+				'message' => __( 'Adding genres and story statuses...', 'fanfiction-manager' ),
+			),
+			array(
+				'id'      => 'roles',
+				'message' => __( 'Giving moderators and administrators their roles...', 'fanfiction-manager' ),
+			),
+		);
+
+		if ( ! empty( $draft['step_4']['create_samples'] ) ) {
+			$stages[] = array(
+				'id'      => 'samples',
+				'message' => __( 'Writing the sample stories...', 'fanfiction-manager' ),
+			);
+		}
+
+		$stages[] = array(
+			'id'      => 'finish',
+			'message' => __( 'Checking that everything is in place...', 'fanfiction-manager' ),
+		);
+
+		return $stages;
+	}
+
+	/**
 	 * AJAX handler for completing the wizard
 	 *
-	 * Commits draft configuration, creates pages, and validates setup.
+	 * Runs one completion stage per request. The last one validates the setup
+	 * and marks the wizard as completed.
 	 *
 	 * @since 1.0.0
 	 * @return void
@@ -1460,142 +1506,44 @@ class Fanfic_Wizard {
 			);
 		}
 
+		$stage = isset( $_POST['stage'] ) ? sanitize_key( wp_unslash( $_POST['stage'] ) ) : '';
+		if ( ! in_array( $stage, wp_list_pluck( $this->get_completion_stages(), 'id' ), true ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid step.', 'fanfiction-manager' ) ) );
+		}
+
 		try {
 			$draft = get_option( 'fanfic_wizard_draft', array() );
 
-			$this->commit_draft( $draft );
-
-			// Ensure classification tables/data are prepared at completion time.
-			$classification_result = $this->prepare_classification_for_completion( $draft );
-			if ( is_wp_error( $classification_result ) ) {
-				wp_send_json_error(
-					array(
-						'message' => __( 'Failed to prepare classification data.', 'fanfiction-manager' ),
-						'details' => array( $classification_result->get_error_message() ),
-					)
-				);
-			}
-
-			if ( class_exists( 'Fanfic_Homepage_State' ) ) {
-				Fanfic_Homepage_State::sync_homepage_settings();
-			}
-
-			$base_slug = get_option( 'fanfic_base_slug', 'fanfiction' );
-
-			$page_result = Fanfic_Templates::create_system_pages( $base_slug );
-
-			// Check if page creation was successful
-			if ( ! $page_result['success'] ) {
-				$error_details = array();
-				if ( ! empty( $page_result['failed'] ) ) {
-					foreach ( $page_result['failed'] as $failed_page ) {
-						$error_details[] = sprintf(
-							/* translators: 1: page title, 2: error message */
-							__( '%1$s: %2$s', 'fanfiction-manager' ),
-							$failed_page['title'],
-							$failed_page['message']
-						);
+			switch ( $stage ) {
+				case 'settings':
+					$this->commit_draft( $draft );
+					break;
+				case 'classification':
+					$this->complete_classification( $draft );
+					break;
+				case 'pages':
+					$this->complete_pages();
+					break;
+				case 'terms':
+					$this->create_taxonomy_terms();
+					break;
+				case 'roles':
+					$this->assign_user_roles();
+					break;
+				case 'samples':
+					// Marked before the work, so a retry cannot write the stories twice.
+					if ( empty( $draft['samples_started'] ) ) {
+						$draft['samples_started'] = true;
+						update_option( 'fanfic_wizard_draft', $draft );
+						$this->create_sample_stories();
 					}
-				}
-
-				wp_send_json_error( array(
-					'message' => $page_result['message'],
-					'details' => $error_details,
-				) );
+					break;
+				case 'finish':
+					$this->complete_finish( $draft );
+					break;
 			}
 
-			if ( class_exists( 'Fanfic_Homepage_State' ) ) {
-				Fanfic_Homepage_State::sync_homepage_settings();
-			}
-
-			$this->create_taxonomy_terms();
-
-			$this->assign_user_roles();
-
-			// Create sample stories if requested (saved in step 4 draft)
-			$step_4 = isset( $draft['step_4'] ) ? $draft['step_4'] : array();
-			if ( ! empty( $step_4['create_samples'] ) ) {
-				$this->create_sample_stories();
-			}
-
-			$this->flush_rewrite_rules();
-
-			$gates_passed = true;
-			$gate_errors = array();
-
-			// Check if user chose "no base slug" mode in step 2 (use_base_slug is set in URL settings step)
-			$step_2 = isset( $draft['step_2'] ) && is_array( $draft['step_2'] ) ? $draft['step_2'] : array();
-			$use_base_slug = isset( $step_2['use_base_slug'] )
-				? (int) $step_2['use_base_slug']
-				: (int) get_option( 'fanfic_use_base_slug', 1 );
-
-			if ( 0 === $use_base_slug ) {
-				// No base slug mode - expect empty string
-				$expected_base_slug = '';
-			} else {
-				// Base slug mode - prefer step 2 value, fallback to persisted option.
-				$expected_base_slug = isset( $step_2['base_slug'] )
-					? sanitize_title( (string) $step_2['base_slug'] )
-					: sanitize_title( (string) get_option( 'fanfic_base_slug', 'fanfiction' ) );
-			}
-
-			$actual_base_slug = sanitize_title( (string) get_option( 'fanfic_base_slug', '' ) );
-			if ( $expected_base_slug !== $actual_base_slug ) {
-				$gates_passed = false;
-				$gate_errors[] = sprintf(
-					/* translators: 1: expected slug, 2: current slug */
-					__( 'Base slug mismatch: expected "%1$s", got "%2$s"', 'fanfiction-manager' ),
-					$expected_base_slug,
-					$actual_base_slug
-				);
-			}
-
-			if ( class_exists( 'Fanfic_Homepage_State' ) ) {
-				$is_in_sync = Fanfic_Homepage_State::is_wp_front_page_in_sync();
-				$state = Fanfic_Homepage_State::get_current_state();
-				$target = Fanfic_Homepage_State::resolve_wp_front_page_target( $state );
-
-				if ( ! $is_in_sync && $state['use_base_slug'] == 0 ) {
-					$gates_passed = false;
-					$gate_errors[] = __( 'Homepage settings do not match expected configuration', 'fanfiction-manager' );
-				}
-			}
-
-			if ( ! $this->all_pages_exist() ) {
-				$gates_passed = false;
-				$gate_errors[] = __( 'Some required pages are missing or not visible', 'fanfiction-manager' );
-			}
-
-			// Check if all gates passed
-			if ( ! $gates_passed ) {
-				wp_send_json_error( array(
-					'message' => __( 'Setup verification failed. Please review the configuration.', 'fanfiction-manager' ),
-					'details' => $gate_errors,
-				) );
-			}
-
-			update_option( 'fanfic_wizard_completed', true );
-			delete_option( 'fanfic_show_wizard' );
-
-			// Clean up temporary wizard data
-			delete_option( 'fanfic_wizard_moderators' );
-			delete_option( 'fanfic_wizard_admins' );
-
-			// Clear stale admin notice transients that may have been set before wizard ran
-			delete_transient( 'fanfic_homepage_changed' );
-			delete_transient( 'fanfic_homepage_sync_check_throttle' );
-			delete_transient( 'fanfic_slug_conflict' );
-
-			delete_option( 'fanfic_wizard_draft' );
-
-			// Log completion timestamp
-			$completion_time = current_time( 'mysql' );
-			update_option( 'fanfic_wizard_completed_at', $completion_time );
-
-			wp_send_json_success( array(
-				'message'      => __( 'Setup completed successfully! Redirecting...', 'fanfiction-manager' ),
-				'redirect_url' => admin_url( 'admin.php?page=fanfiction-settings&tab=general' ),
-			) );
+			wp_send_json_success();
 
 		} catch ( Exception $e ) {
 			wp_send_json_error( array(
@@ -1610,6 +1558,153 @@ class Fanfic_Wizard {
 				),
 			) );
 		}
+	}
+
+	/**
+	 * Prepare the classification tables and data, or send the error
+	 *
+	 * @since 1.0.37
+	 * @param array $draft Wizard draft configuration.
+	 * @return void
+	 */
+	private function complete_classification( $draft ) {
+		$classification_result = $this->prepare_classification_for_completion( $draft );
+		if ( is_wp_error( $classification_result ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Failed to prepare classification data.', 'fanfiction-manager' ),
+					'details' => array( $classification_result->get_error_message() ),
+				)
+			);
+		}
+	}
+
+	/**
+	 * Create the system pages and set the homepage, or send the errors
+	 *
+	 * @since 1.0.37
+	 * @return void
+	 */
+	private function complete_pages() {
+		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
+			Fanfic_Homepage_State::sync_homepage_settings();
+		}
+
+		$base_slug = get_option( 'fanfic_base_slug', 'fanfiction' );
+
+		$page_result = Fanfic_Templates::create_system_pages( $base_slug );
+
+		// Check if page creation was successful
+		if ( ! $page_result['success'] ) {
+			$error_details = array();
+			if ( ! empty( $page_result['failed'] ) ) {
+				foreach ( $page_result['failed'] as $failed_page ) {
+					$error_details[] = sprintf(
+						/* translators: 1: page title, 2: error message */
+						__( '%1$s: %2$s', 'fanfiction-manager' ),
+						$failed_page['title'],
+						$failed_page['message']
+					);
+				}
+			}
+
+			wp_send_json_error( array(
+				'message' => $page_result['message'],
+				'details' => $error_details,
+			) );
+		}
+
+		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
+			Fanfic_Homepage_State::sync_homepage_settings();
+		}
+	}
+
+	/**
+	 * Validate the setup and mark the wizard as completed, or send the errors
+	 *
+	 * @since 1.0.37
+	 * @param array $draft Wizard draft configuration.
+	 * @return void
+	 */
+	private function complete_finish( $draft ) {
+		$this->flush_rewrite_rules();
+
+		$gates_passed = true;
+		$gate_errors = array();
+
+		// Check if user chose "no base slug" mode in step 2 (use_base_slug is set in URL settings step)
+		$step_2 = isset( $draft['step_2'] ) && is_array( $draft['step_2'] ) ? $draft['step_2'] : array();
+		$use_base_slug = isset( $step_2['use_base_slug'] )
+			? (int) $step_2['use_base_slug']
+			: (int) get_option( 'fanfic_use_base_slug', 1 );
+
+		if ( 0 === $use_base_slug ) {
+			// No base slug mode - expect empty string
+			$expected_base_slug = '';
+		} else {
+			// Base slug mode - prefer step 2 value, fallback to persisted option.
+			$expected_base_slug = isset( $step_2['base_slug'] )
+				? sanitize_title( (string) $step_2['base_slug'] )
+				: sanitize_title( (string) get_option( 'fanfic_base_slug', 'fanfiction' ) );
+		}
+
+		$actual_base_slug = sanitize_title( (string) get_option( 'fanfic_base_slug', '' ) );
+		if ( $expected_base_slug !== $actual_base_slug ) {
+			$gates_passed = false;
+			$gate_errors[] = sprintf(
+				/* translators: 1: expected slug, 2: current slug */
+				__( 'Base slug mismatch: expected "%1$s", got "%2$s"', 'fanfiction-manager' ),
+				$expected_base_slug,
+				$actual_base_slug
+			);
+		}
+
+		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
+			$is_in_sync = Fanfic_Homepage_State::is_wp_front_page_in_sync();
+			$state = Fanfic_Homepage_State::get_current_state();
+			$target = Fanfic_Homepage_State::resolve_wp_front_page_target( $state );
+
+			if ( ! $is_in_sync && $state['use_base_slug'] == 0 ) {
+				$gates_passed = false;
+				$gate_errors[] = __( 'Homepage settings do not match expected configuration', 'fanfiction-manager' );
+			}
+		}
+
+		if ( ! $this->all_pages_exist() ) {
+			$gates_passed = false;
+			$gate_errors[] = __( 'Some required pages are missing or not visible', 'fanfiction-manager' );
+		}
+
+		// Check if all gates passed
+		if ( ! $gates_passed ) {
+			wp_send_json_error( array(
+				'message' => __( 'Setup verification failed. Please review the configuration.', 'fanfiction-manager' ),
+				'details' => $gate_errors,
+			) );
+		}
+
+		update_option( 'fanfic_wizard_completed', true );
+		delete_option( 'fanfic_show_wizard' );
+
+		// Clean up temporary wizard data
+		delete_option( 'fanfic_wizard_moderators' );
+		delete_option( 'fanfic_wizard_admins' );
+
+		// Clear stale admin notice transients that may have been set before wizard ran
+		delete_transient( 'fanfic_homepage_changed' );
+		delete_transient( 'fanfic_homepage_sync_check_throttle' );
+		delete_transient( 'fanfic_slug_conflict' );
+
+		delete_option( 'fanfic_wizard_draft' );
+
+		// Log completion timestamp
+		$completion_time = current_time( 'mysql' );
+		update_option( 'fanfic_wizard_completed_at', $completion_time );
+
+		wp_send_json_success( array(
+			'message'      => __( 'Setup completed successfully! Redirecting...', 'fanfiction-manager' ),
+			'redirect_url' => admin_url( 'admin.php?page=fanfiction-settings&tab=general' ),
+		) );
 	}
 
 	/**

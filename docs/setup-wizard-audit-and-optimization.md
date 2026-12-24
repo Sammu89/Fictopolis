@@ -221,21 +221,17 @@ On Next:
 
 On Complete button:
 
-- AJAX `fanfic_wizard_complete` (`includes/class-fanfic-wizard.php:1075`).
+- AJAX `fanfic_wizard_complete`, once for each stage of `Fanfic_Wizard::get_completion_stages()`. The browser shows the message of the stage while it runs, and short requests avoid the time limits of slow servers (WordPress Playground gives up after 25 seconds).
 
-Execution order:
+Stages, in order:
 
-1. Read base slug option.
-2. Create or update system pages via `Fanfic_Templates::create_system_pages($base_slug)`.
-3. Create taxonomy terms from temp options.
-4. Assign user roles from temp options.
-5. Optionally create sample stories.
-6. Flush rewrite rules.
-7. Validate required pages exist.
-8. Mark wizard complete:
-   - `fanfic_wizard_completed=true`
-   - delete `fanfic_show_wizard`
-9. Cleanup temp wizard role options.
+1. `settings`: write the draft to the options.
+2. `classification`: create and fill the tables of fandoms, warnings and languages.
+3. `pages`: create or update system pages via `Fanfic_Templates::create_system_pages($base_slug)` and sync the homepage.
+4. `terms`: create genres and statuses.
+5. `roles`: assign user roles from temp options.
+6. `samples`: create sample stories, only if requested. It runs once, even if the request is repeated.
+7. `finish`: flush rewrite rules, validate the setup, set `fanfic_wizard_completed=true` and delete the temporary data.
 
 Critical fact:
 
