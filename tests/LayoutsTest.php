@@ -55,9 +55,18 @@ class LayoutsTest extends Fanfic_Test_Case {
 				Fanfic_Layouts::set( $page, $layout );
 				$template = Fanfic_Layouts::get_template( $page );
 				$this->assertStringContainsString( '--' . $layout . '"', $template );
-				$this->assertSame( $template, wp_kses_post( $template ) );
+				$this->assertSame( $this->get_words( $template ), $this->get_words( wp_kses_post( $template ) ) );
 			}
 		}
+	}
+
+	/**
+	 * Get the pieces of the HTML in alphabetical order, because WordPress can change the order of the attributes.
+	 */
+	private function get_words( $html ) {
+		$words = preg_split( '/[\s<>]+/', $html, -1, PREG_SPLIT_NO_EMPTY );
+		sort( $words );
+		return $words;
 	}
 
 	public function test_upgrade_keeps_a_changed_template() {

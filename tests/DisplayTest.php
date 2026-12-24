@@ -62,7 +62,10 @@ class DisplayTest extends Fanfic_Test_Case {
 		// Every part must still be in the default templates.
 		foreach ( Fanfic_Display::TEMPLATE_PARTS as $page => $parts ) {
 			foreach ( $parts as $item => $part ) {
-				if ( 'updated' !== $item ) {
+				if ( 'story' === $page && 'language' === $item ) {
+					// The list of taxonomies has the language, and hides it by itself.
+					$this->assertStringContainsString( '[story-taxonomies', $story );
+				} elseif ( 'chapter' !== $page || 'updated' !== $item ) {
 					$this->assertStringContainsString( '' !== $part[0] ? $part[0] : '[' . $part[1], 'story' === $page ? $story : $chapter, "{$page}: {$item}" );
 				}
 			}
