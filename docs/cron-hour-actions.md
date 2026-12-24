@@ -36,8 +36,8 @@ All jobs below now use:
 - Frequency: daily
 - Start offset: `+20 min` from `cron_hour`
 - What it does:
-  - Scans image attachments
-  - Deletes images not referenced by uploader story/chapter/avatar data
+  - Scans images uploaded in the forms of the plugin more than a day ago (post meta `_fanfic_upload`)
+  - Deletes the ones that nothing on the site uses. Other images are never touched
   - Timeboxed batches with continuation to reduce long runtime risk
 
 ### 3) Expired Transient Cleanup

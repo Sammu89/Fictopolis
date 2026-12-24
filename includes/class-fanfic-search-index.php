@@ -1006,6 +1006,8 @@ class Fanfic_Search_Index {
 			'rating_month_stamp',
 			'trending_week',
 			'trending_month',
+			'follow_count',
+			'comment_count',
 		);
 		$counters = array_fill_keys( $counter_columns, 0 );
 
@@ -1069,6 +1071,8 @@ class Fanfic_Search_Index {
 			'rating_month_stamp'   => $counters['rating_month_stamp'],
 			'trending_week'        => $counters['trending_week'],
 			'trending_month'       => $counters['trending_month'],
+			'follow_count'         => $counters['follow_count'],
+			'comment_count'        => $counters['comment_count'],
 			'fandom_slugs'         => self::get_fandom_slugs( $story_id ),
 			'language_slug'        => self::get_language_slug( $story_id ),
 			'translation_group_id' => absint( $translation_meta['group_id'] ),

@@ -13,7 +13,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 - Moderação: denúncias, bloqueios, mensagens e registo de moderação.
 - Funções e permissões próprias (autor, moderador), com limitação de pedidos e camada de segurança para AJAX.
 - Assistente de configuração inicial, gestão de URLs/*slugs* e da página inicial, cache baseada em *transients*, SEO, *widgets* e *shortcodes*.
-- Exportação e importação de dados.
+- Exportação e importação do conteúdo e das definições. Cada autor pode levar as suas histórias para outro site.
 
 ## Requisitos
 
@@ -38,7 +38,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 ## Estado do projeto
 
-Em desenvolvimento ativo. Versão do plugin: 1.0.33. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
+Em desenvolvimento ativo. Versão do plugin: 1.0.34. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
 
 ## Licença
 

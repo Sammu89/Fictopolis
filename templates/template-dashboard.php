@@ -755,6 +755,9 @@ fanfic_render_page_header( 'dashboard' );
 		<?php endif; ?>
 
 		<?php
+		if ( $user_id ) {
+			Fanfic_Author_Transfer::render_section( $user_id );
+		}
 		if ( function_exists( 'fanfic_render_moderation_message_modal' ) ) {
 			fanfic_render_moderation_message_modal();
 		}
