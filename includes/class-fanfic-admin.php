@@ -712,6 +712,28 @@ class Fanfic_Admin {
 				</tbody>
 			</table>
 
+			<!-- Menu -->
+			<h2 id="fanfic-menu"><?php esc_html_e( 'Menu', 'fanfiction-manager' ); ?></h2>
+			<table class="form-table" role="presentation">
+				<tbody>
+					<tr>
+						<th scope="row">
+							<label for="fanfic_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fanfiction-manager' ); ?></label>
+						</th>
+						<td>
+							<?php if ( Fanfic_Menu::get_available_menus() ) : ?>
+								<?php Fanfic_Menu::render_menu_select( 0, 'fanfic-add-to-menu' ); ?>
+								<p><button type="submit" class="button" form="fanfic-add-to-menu"><?php esc_html_e( 'Add to the menu', 'fanfiction-manager' ); ?></button></p>
+							<?php elseif ( Fanfic_Menu::get_site_menus() ) : ?>
+								<p><?php esc_html_e( 'All the menus of this site already have the Fanfiction items.', 'fanfiction-manager' ); ?></p>
+							<?php else : ?>
+								<p><?php esc_html_e( 'This site has no other menus. The theme can use the one that the plugin created, "Fanfiction Automatic Menu".', 'fanfiction-manager' ); ?></p>
+							<?php endif; ?>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
 			<!-- Information on each page -->
 			<h2 id="fanfic-display"><?php esc_html_e( 'Information on each page', 'fanfiction-manager' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'Choose what readers see. Hidden information is not deleted.', 'fanfiction-manager' ); ?></p>
@@ -847,6 +869,10 @@ class Fanfic_Admin {
 			<p class="submit">
 				<?php submit_button( __( 'Save Layout Settings', 'fanfiction-manager' ), 'primary', 'submit', false ); ?>
 			</p>
+		</form>
+		<form id="fanfic-add-to-menu" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="fanfic_add_to_menu">
+			<?php wp_nonce_field( 'fanfic_add_to_menu' ); ?>
 		</form>
 		<?php
 	}

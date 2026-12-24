@@ -30,6 +30,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] Put the "Fanfiction Automatic Menu" in the main position of the theme. The submenus Browse and Dashboard open on a computer and on a phone.
 - [ ] Log in and out with the links of the menu. Logging out does not ask for confirmation.
+- [ ] In the layout settings, add Fanfiction to a menu that the site already has. It shows at the end, with the links inside it.
 
 ## Login and email
 

@@ -84,6 +84,8 @@ The plugin stores what members write and what readers do on the site, such as fo
 * The menu follows the settings and the addresses of the site, and keeps the changes that you make to it.
 * The logout link in the menu no longer asks for confirmation.
 * The menu works the same way in block themes.
+* In the setup wizard and in the layout settings, you can add Fanfiction to a menu that the site already has.
+* The error, maintenance and password pages no longer show in the automatic page lists of the themes.
 
 = 1.0.37 =
 * The setup wizard finishes on slow servers and in WordPress Playground, and says what it is doing.

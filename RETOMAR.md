@@ -6,7 +6,7 @@ Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê 
 
 ## O que ficou feito por último
 
-- **1.0.38, menu Fanfiction:** ordem nova, com os submenus Explorar e Painel. Os endereços são calculados quando o menu aparece, em `includes/class-fanfic-menu.php`. Um menu que já exista não é alterado: para receber o novo, apague o antigo em Aparência > Menus e guarde os endereços nas definições de URL.
+- **1.0.38, menu Fanfiction:** ordem nova, com os submenus Explorar e Painel. Os endereços são calculados quando o menu aparece, em `includes/class-fanfic-menu.php`. Quem já tem um menu pode juntar-lhe o "Fanfiction" no assistente ou em Aspeto > Geral. Um menu automático que já exista não é alterado: para receber o novo, apague o antigo em Aparência > Menus e guarde os endereços nas definições de URL.
 - **1.0.37, assistente de configuração:** o setup corre por etapas, cada uma num pedido curto e com a sua frase no ecrã. Os botões para avançar ficam à direita e o resumo perdeu a caixa azul, o título e o cabeçalho. Sem base slug, os endereços das histórias ficam certos.
 - **1.0.36:** as etiquetas guardam os acentos, e a média das estrelas na página da história já não passa a 0.0.
 

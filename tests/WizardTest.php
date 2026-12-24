@@ -103,6 +103,20 @@ class WizardTest extends Fanfic_Test_Case {
 		$this->assertSame( 3, $this->count_stories() );
 	}
 
+	public function test_the_chosen_menu_receives_the_fanfiction_items_once() {
+		$menu_id = wp_create_nav_menu( 'Main' );
+		$this->save_draft( 0 );
+		$draft                      = get_option( 'fanfic_wizard_draft' );
+		$draft['step_1']['menu_id'] = $menu_id;
+		update_option( 'fanfic_wizard_draft', $draft );
+
+		$this->request_stage( 'settings' );
+		$this->assertSame( array( 'success' => true ), $this->request_stage( 'pages' ) );
+		$this->assertSame( array( 'success' => true ), $this->request_stage( 'pages' ) );
+
+		$this->assertCount( 1, wp_list_filter( wp_get_nav_menu_items( $menu_id ), array( 'title' => 'Fanfiction' ) ) );
+	}
+
 	public function test_a_repeated_stage_does_not_repeat_the_sample_stories() {
 		$this->save_draft( 1 );
 		$this->request_stage( 'settings' );

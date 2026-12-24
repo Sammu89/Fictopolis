@@ -138,4 +138,83 @@ class MenuTest extends Fanfic_Test_Case {
 		$this->assertStringContainsString( 'Rules', $this->render() );
 		$this->assertStringContainsString( fanfic_get_story_archive_url(), $this->render() );
 	}
+
+	private function create_site_menu() {
+		$menu_id = wp_create_nav_menu( 'Main' );
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'  => 'Blog',
+				'menu-item-url'    => 'https://example.org/blog/',
+				'menu-item-status' => 'publish',
+			)
+		);
+
+		return $menu_id;
+	}
+
+	public function test_submenu_goes_to_the_end_of_an_existing_menu_once() {
+		$this->set_fandoms( true );
+		$menu_id = $this->create_site_menu();
+		$this->assertSame( array( $menu_id => 'Main' ), Fanfic_Menu::get_available_menus() );
+
+		$this->assertTrue( Fanfic_Menu::add_submenu( $menu_id ) );
+		$this->assertWPError( Fanfic_Menu::add_submenu( $menu_id ) );
+
+		$items = wp_get_nav_menu_items( $menu_id );
+		$this->assertSame( array( 'Blog', 'Fanfiction', 'All Stories' ), array_slice( wp_list_pluck( $items, 'title' ), 0, 3 ) );
+		$this->assertCount( 14, $items );
+		foreach ( array_slice( $items, 2 ) as $item ) {
+			$this->assertSame( $items[1]->ID, (int) $item->menu_item_parent );
+		}
+
+		$html = wp_nav_menu(
+			array(
+				'menu' => $menu_id,
+				'echo' => false,
+			)
+		);
+		$this->assertStringContainsString( 'Login', $html );
+		$this->assertStringNotContainsString( 'Logout', $html );
+		$this->assertStringNotContainsString( '#fanfic-', $html );
+	}
+
+	public function test_deleting_the_data_leaves_the_menus_of_the_site_clean() {
+		$menu_id = $this->create_site_menu();
+		Fanfic_Menu::add_submenu( $menu_id );
+		$link   = '<!-- wp:navigation-link {"label":"Blog","url":"https://example.org/blog/"} /-->';
+		$nav_id = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_navigation',
+				'post_content' => $link . '<!-- wp:navigation-submenu {"label":"Fanfiction","url":"#fanfic-fanfiction"} --><!-- /wp:navigation-submenu -->',
+			)
+		);
+
+		Fanfic_Menu::remove_from_site_menus();
+
+		$this->assertSame( array( 'Blog' ), wp_list_pluck( wp_get_nav_menu_items( $menu_id ), 'title' ) );
+		$this->assertSame( parse_blocks( $link ), parse_blocks( get_post( $nav_id )->post_content ) );
+	}
+
+	public function test_automatic_page_lists_leave_out_the_service_pages() {
+		$list = function () {
+			return wp_list_pages(
+				array(
+					'echo'     => false,
+					'title_li' => '',
+				)
+			);
+		};
+
+		$visitor = $list();
+		$this->assertStringContainsString( 'Stories', $visitor );
+		$this->assertStringContainsString( 'Login', $visitor );
+		foreach ( array( 'Error', 'Maintenance', 'Password Reset' ) as $title ) {
+			$this->assertStringNotContainsString( $title, $visitor );
+		}
+
+		wp_set_current_user( $this->create_user( 'member' ) );
+		$this->assertStringNotContainsString( 'Login', $list() );
+	}
 }
