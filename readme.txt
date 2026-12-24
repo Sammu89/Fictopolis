@@ -85,6 +85,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 == Credits ==
 
 * GLightbox by Biati Digital, MIT licence. Source code: https://github.com/biati-digital/glightbox
+* Pictures of the example stories (`assets/img`) by Samuel Leça, made for this plugin, GPLv2 or later.
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
