@@ -57,16 +57,6 @@
 	line-height: 1.5;
 }
 
-/* The details have the whole summary, after the dates. They only fade, because they take the place of the teaser. */
-.search-story-card-details::details-content {
-	height: auto;
-	transition-property: opacity;
-}
-
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-teaser {
-	display: none;
-}
-
 @media (min-width: 700px) {
 	.search-story-card {
 		padding: 26px 0 16px;

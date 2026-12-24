@@ -48,7 +48,7 @@ class DisplayTest extends Fanfic_Test_Case {
 
 		$this->hide( 'list', array_keys( Fanfic_Display::get_pages()['list']['items'] ) );
 		$html = fanfic_get_story_card_html( $story_id );
-		$this->assertStringNotContainsString( '<details', $html );
+		$this->assertStringNotContainsString( '<dialog', $html );
 		$this->assertStringContainsString( 'Story', $html );
 	}
 

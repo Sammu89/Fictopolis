@@ -7871,63 +7871,174 @@ a.fanfic-botaozinho:hover,
 	font-size: 15px;
 }
 
-/* The rows and the covers show these in their own style sheets */
-.search-story-card :is(.search-story-card-teaser, .search-story-card-byline-fandoms, .search-story-card-moved) {
+/* The rows show these in their own style sheet */
+.search-story-card-byline-fandoms,
+.search-story-card .search-story-card-teaser {
 	display: none;
 }
 
-.search-story-card-details > summary {
+.fanfic-page .search-story-card-open {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	width: fit-content;
 	min-height: var(--touch-target-min);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
 	color: var(--accent-dark);
+	font: inherit;
 	font-weight: 600;
-	list-style: none;
 	cursor: pointer;
 }
 
-.search-story-card-details > summary::-webkit-details-marker {
-	display: none;
-}
-
-.search-story-card-details > summary::after {
+.search-story-card-open::after {
 	content: "+";
 	font-size: 18px;
 	line-height: 1;
 }
 
-.search-story-card-details[open] > summary::after {
-	content: "–";
-}
-
-/* The details open downwards and fade in. Browsers without this open them at once. */
-.search-story-card-details {
-	interpolate-size: allow-keywords;
-}
-
-.search-story-card-details::details-content {
-	height: 0;
-	overflow: clip;
-	overflow-clip-margin: 4px;
+/* The window with the details of a story */
+.fanfic-story-dialog {
+	box-sizing: border-box;
+	width: min(660px, 100% - 32px);
+	max-width: none;
+	max-height: calc(100dvh - 32px);
+	margin: auto;
+	padding: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: var(--fanfic-radius);
+	background: var(--color-white);
+	color: var(--color-text);
+	font-size: 15px;
 	opacity: 0;
-	transition: height 0.3s ease, opacity 0.3s ease, content-visibility 0.3s allow-discrete;
+	transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
 }
 
-.search-story-card-details[open]::details-content {
-	height: auto;
+.fanfic-story-dialog[open] {
 	opacity: 1;
 }
 
-.search-story-card .search-story-card-intro {
+.fanfic-story-dialog::backdrop {
+	background: rgb(0 0 0 / 55%);
+	opacity: 0;
+	transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+.fanfic-story-dialog[open]::backdrop {
+	opacity: 1;
+}
+
+@starting-style {
+	.fanfic-story-dialog[open],
+	.fanfic-story-dialog[open]::backdrop {
+		opacity: 0;
+	}
+}
+
+/* The text runs around the cover */
+.fanfic-story-dialog-page {
+	display: flow-root;
+	padding: 24px;
+}
+
+.fanfic-story-dialog .search-story-card-cover {
+	float: left;
+	width: 34%;
+	margin: 0 20px 10px 0;
+}
+
+.fanfic-story-dialog p {
+	margin: 0 0 6px;
+}
+
+.fanfic-story-dialog a:not(.fanfic-button) {
+	color: inherit;
+	text-decoration: none;
+}
+
+.fanfic-story-dialog a:not(.fanfic-button):hover {
+	text-decoration: underline;
+}
+
+.fanfic-page .fanfic-story-dialog .search-story-card-title {
+	margin-bottom: 6px;
+	font-size: 23px;
+}
+
+.fanfic-story-dialog .search-story-card-fandoms {
+	color: var(--accent-dark);
+	font-weight: 600;
+}
+
+.fanfic-story-dialog :is(.search-story-card-byline, .search-story-card-size) {
+	color: var(--color-text-muted);
+}
+
+/* Lines, because a flex box would stay beside the cover */
+.fanfic-story-dialog :is(.search-story-card-size, .search-story-card-facts) {
+	display: block;
+	margin-bottom: 8px;
+}
+
+.fanfic-story-dialog .search-story-card-facts > * {
+	margin-right: 8px;
+}
+
+.fanfic-story-dialog .fanfic-button {
+	margin-top: 14px;
+}
+
+.fanfic-page .fanfic-story-dialog-close {
+	position: sticky;
+	top: 12px;
+	z-index: 1;
+	float: right;
+	width: 44px;
+	height: 44px;
+	margin: -12px -12px 0 8px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--color-white);
+	box-shadow: none;
+	color: var(--color-text);
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.fanfic-page .fanfic-story-dialog-close:hover {
+	background: var(--background);
+}
+
+@media (max-width: 599.98px) {
+	.fanfic-story-dialog-page {
+		padding: 20px;
+	}
+
+	.fanfic-story-dialog .search-story-card-cover {
+		width: 38%;
+		margin-right: 16px;
+	}
+
+	.fanfic-page .fanfic-story-dialog .search-story-card-title {
+		font-size: 20px;
+	}
+}
+
+.fanfic-story-dialog .search-story-card-intro {
 	margin-bottom: 12px;
 	font-size: 15px;
 	line-height: 1.5;
 }
 
 /* Plain lines, so that they run around the cover too */
-.search-story-card :is(.search-story-card-labels, .search-story-card-numbers, .search-story-card-line) {
+.fanfic-story-dialog :is(.search-story-card-labels, .search-story-card-numbers, .search-story-card-line) {
 	margin: 0 0 8px;
 }
 
@@ -7957,7 +8068,7 @@ a.fanfic-botaozinho:hover,
 	outline-offset: -3px;
 }
 
-.search-story-card .search-story-card-line {
+.fanfic-story-dialog .search-story-card-line {
 	margin-bottom: 4px;
 	color: var(--color-text-muted);
 	font-size: 14px;
@@ -7965,7 +8076,7 @@ a.fanfic-botaozinho:hover,
 }
 
 /* In a narrow card the second line starts under the text, not under the icon */
-.search-story-card :is(.search-story-card-line:not(.search-story-card-date), .search-story-card-date > span) {
+.fanfic-story-dialog :is(.search-story-card-line:not(.search-story-card-date), .search-story-card-date > span) {
 	padding-left: 23px;
 	text-indent: -23px;
 }
@@ -7988,7 +8099,7 @@ a.fanfic-botaozinho:hover,
 	font-weight: 500;
 }
 
-.search-story-card .search-story-card-numbers {
+.fanfic-story-dialog .search-story-card-numbers {
 	margin: 6px 0 10px;
 }
 
@@ -8004,7 +8115,7 @@ a.fanfic-botaozinho:hover,
 	white-space: nowrap;
 }
 
-.search-story-card :is(.search-story-card-numbers, .search-story-card-line) .dashicons {
+.fanfic-story-dialog :is(.search-story-card-numbers, .search-story-card-line) .dashicons {
 	width: 18px;
 	height: 18px;
 	margin-right: 5px;
@@ -8032,20 +8143,20 @@ ol.fanfic-list-stories {
 	font-weight: 600;
 }
 
-.search-story-card .fanfic-facts,
-.search-story-card .fanfic-facts > div {
+.fanfic-story-dialog .fanfic-facts,
+.fanfic-story-dialog .fanfic-facts > div {
 	display: block;
 }
 
-.search-story-card .fanfic-facts > div + div {
+.fanfic-story-dialog .fanfic-facts > div + div {
 	margin-top: 4px;
 }
 
-.search-story-card .fanfic-facts :is(dt, dd) {
+.fanfic-story-dialog .fanfic-facts :is(dt, dd) {
 	display: inline;
 }
 
-.search-story-card .fanfic-facts dt::after {
+.fanfic-story-dialog .fanfic-facts dt::after {
 	content: ":";
 }
 

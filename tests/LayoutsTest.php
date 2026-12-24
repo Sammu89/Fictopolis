@@ -103,8 +103,6 @@ class LayoutsTest extends Fanfic_Test_Case {
 		$this->assertStringContainsString( 'search-story-card-teaser', fanfic_get_story_card_html( $story_id ) );
 
 		Fanfic_Layouts::set( 'list_phone', 'covers' );
-		$html = fanfic_get_story_card_html( $story_id );
-		$this->assertStringNotContainsString( 'search-story-card-teaser', $html );
-		$this->assertStringContainsString( 'search-story-card-moved', $html );
+		$this->assertStringNotContainsString( 'search-story-card-teaser', fanfic_get_story_card_html( $story_id ) );
 	}
 }
