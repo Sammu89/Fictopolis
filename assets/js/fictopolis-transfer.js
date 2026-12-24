@@ -1,8 +1,8 @@
 /**
- * Sends the files of an import in small pieces, so they can be larger than the
- * server accepts in one request, and downloads the files of an export.
+ * Exports and imports in many short requests, because small servers stop long ones,
+ * and sends the files of an import in small pieces, because they refuse large ones.
  *
- * Without this script, the forms send a single file in one request.
+ * Without this script, the forms do everything in one request.
  */
 (function() {
 	'use strict';
@@ -11,17 +11,19 @@
 	const config = window.fictopTransfer;
 	const MAX_ATTEMPTS = 6;
 	const MIN_CHUNK = 64 * 1024;
+	const PIECES_TO_GROW = 10;
 
 	const wait = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
 	/**
 	 * Send one request, and repeat it when the connection or the web server fails.
 	 *
-	 * @param {Object}   fields  Fields of the request.
-	 * @param {Function} onRetry Called before each repetition.
+	 * @param {Object}   fields   Fields of the request.
+	 * @param {Function} onRetry  Called before each repetition.
+	 * @param {number}   attempts How many times to try.
 	 * @return {Promise<Object>} Data of the answer.
 	 */
-	async function request(fields, onRetry) {
+	async function request(fields, onRetry, attempts = MAX_ATTEMPTS) {
 		const body = new FormData();
 		Object.entries({ action: config.action, nonce: config.nonce, ...fields }).forEach(([name, value]) => body.append(name, value));
 
@@ -45,8 +47,10 @@
 			if (413 === status) {
 				throw Object.assign(new Error(__('The server refuses even small pieces of the file. Ask your host to raise the upload limit.', 'fictopolis')), { isTooLarge: true });
 			}
-			if (attempt === MAX_ATTEMPTS) {
-				throw new Error(__('The connection to the server failed. Try again. Stories that already arrived are not repeated.', 'fictopolis'));
+			if (attempt === attempts) {
+				throw Object.assign(new Error('import' === fields.step
+					? __('The connection to the server failed. Try again. Stories that already arrived are not repeated.', 'fictopolis')
+					: __('The connection to the server failed. Try again.', 'fictopolis')), { isConnection: true });
 			}
 			onRetry();
 			await wait(2 * attempt);
@@ -82,20 +86,30 @@
 
 		// The parts without their first lines, one after the other, are the exported file.
 		const whole = new Blob(plan.files.map(({ index, skip }) => files[index].slice(skip)));
-		let chunk = plan.chunk;
+		let largest = plan.chunk;
+		let chunk = largest;
+		let pieces = 0;
 		let sent = 0;
 		while (sent < plan.bytes) {
 			/* translators: %d: percentage */
 			show(sprintf(__('Sending: %d%%. Keep this page open.', 'fictopolis'), Math.floor((100 * sent) / plan.bytes)), sent / plan.bytes);
 			try {
-				const answer = await request({ step: 'chunk', token: plan.token, offset: sent, chunk: whole.slice(sent, sent + chunk) }, retrying);
+				const answer = await request({ step: 'chunk', token: plan.token, offset: sent, chunk: whole.slice(sent, sent + chunk) }, retrying, chunk > MIN_CHUNK ? 2 : MAX_ATTEMPTS);
 				sent = answer.received;
+				if (++pieces >= PIECES_TO_GROW) {
+					pieces = 0;
+					chunk = Math.min(largest, chunk * 2);
+				}
 			} catch (error) {
-				// The web server may have a lower limit than the one PHP knows.
-				if (!error.isTooLarge || chunk <= MIN_CHUNK) {
+				// The web server may have a lower limit than the one PHP knows, or close slow connections.
+				if ((!error.isTooLarge && !error.isConnection) || chunk <= MIN_CHUNK) {
 					throw error;
 				}
+				pieces = 0;
 				chunk = Math.max(MIN_CHUNK, Math.floor(chunk / 2));
+				if (error.isTooLarge) {
+					largest = chunk;
+				}
 			}
 		}
 
@@ -103,31 +117,63 @@
 	}
 
 	/**
-	 * Import the sent files, in as many requests as it takes.
+	 * Repeat a request until the server finished the work.
 	 *
-	 * @param {string}   token  Token.
-	 * @param {string}   dryRun "1" to only check the files.
-	 * @param {Function} show   Shows a text.
+	 * @param {Object}   fields   Fields of the request.
+	 * @param {Function} progress Shows how much is done, as a fraction.
 	 */
-	async function importFiles(token, dryRun, show) {
-		show(__('Importing. This can take a few minutes. Keep this page open.', 'fictopolis'));
+	async function finish(fields, progress) {
 		for (;;) {
-			const answer = await request({ step: 'import', token, dry_run: dryRun }, () => {});
+			const answer = await request(fields, () => {});
 			if (answer.finished) {
 				return;
 			}
 			if (answer.busy) {
-				await wait(5);
+				await wait(3);
 				continue;
 			}
-			/* translators: %d: number of stories */
-			show(sprintf(__('Importing. Stories so far: %d. Keep this page open.', 'fictopolis'), answer.stories));
+			progress(answer.done / answer.total);
 		}
 	}
 
-	function initImport(form) {
-		const input = form.querySelector('input[type="file"]');
+	async function importFiles(form, show) {
+		const files = Array.from(form.querySelector('input[type="file"]').files);
+		const dryRun = form.elements.dry_run?.checked ? '1' : '';
+		show(__('Checking the files…', 'fictopolis'));
+		const token = await upload(form.dataset.fictopImport, files, show);
+
+		show(__('Importing. This can take a few minutes. Keep this page open.', 'fictopolis'));
+		await finish({ step: 'import', token, dry_run: dryRun }, (done) => {
+			/* translators: %d: percentage */
+			show(sprintf(__('Importing: %d%%. Keep this page open.', 'fictopolis'), Math.floor(100 * done)), done);
+		});
+	}
+
+	async function exportFiles(form, show) {
+		const kind = form.dataset.fictopExport;
+		const fields = { step: 'start_export', kind };
+		['which', 'story_ids', 'part_size'].forEach((name) => {
+			fields[name] = form.elements[name]?.value ?? '';
+		});
+		fields.with_readers = form.elements.with_readers?.checked ? '1' : '';
+
+		show(__('Exporting. This can take a few minutes. Keep this page open.', 'fictopolis'));
+		const { token } = await request(fields, () => {});
+		await finish({ step: 'export', kind, token }, (done) => {
+			/* translators: %d: percentage */
+			show(sprintf(__('Exporting: %d%%. Keep this page open.', 'fictopolis'), Math.floor(100 * done)), done);
+		});
+	}
+
+	/**
+	 * Do the work of a form without leaving the page, and show the progress.
+	 *
+	 * @param {HTMLFormElement} form Form.
+	 * @param {Function}        work Gets the form, and a function that shows a text and the done fraction.
+	 */
+	function initForm(form, work) {
 		const button = form.querySelector('[type="submit"]');
+		const input = form.querySelector('input[type="file"]');
 		const status = document.createElement('div');
 		const text = document.createElement('p');
 		const bar = document.createElement('progress');
@@ -136,7 +182,6 @@
 		status.append(text, bar);
 		status.hidden = true;
 		form.append(status);
-		input.multiple = 'settings' !== form.dataset.fictopTransfer;
 
 		const show = (message, fraction) => {
 			text.textContent = message;
@@ -147,31 +192,31 @@
 			}
 		};
 		const warn = (event) => event.preventDefault();
+		const setBusy = (isBusy) => {
+			button.disabled = isBusy;
+			if (input) {
+				input.disabled = isBusy;
+			}
+			window[isBusy ? 'addEventListener' : 'removeEventListener']('beforeunload', warn);
+		};
 
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
-			const files = Array.from(input.files);
-			const dryRun = form.elements.dry_run?.checked ? '1' : '';
-			button.disabled = true;
-			input.disabled = true;
+			setBusy(true);
 			status.hidden = false;
 			bar.hidden = false;
 			status.classList.remove('is-error');
-			show(__('Checking the files…', 'fictopolis'));
-			window.addEventListener('beforeunload', warn);
 			try {
-				await importFiles(await upload(form.dataset.fictopTransfer, files, show), dryRun, show);
+				await work(form, show);
 				window.removeEventListener('beforeunload', warn);
 				// The page shows the result, which the server kept.
-				window.location.hash = '';
+				window.location.hash = form.dataset.fictopExport ? form.parentElement.id : '';
 				window.location.reload();
 			} catch (error) {
-				window.removeEventListener('beforeunload', warn);
+				setBusy(false);
 				bar.hidden = true;
 				status.classList.add('is-error');
 				text.textContent = error.message;
-				button.disabled = false;
-				input.disabled = false;
 			}
 		});
 	}
@@ -189,6 +234,10 @@
 		});
 	}
 
-	document.querySelectorAll('form[data-fictop-transfer]').forEach(initImport);
+	document.querySelectorAll('form[data-fictop-import]').forEach((form) => {
+		form.querySelector('input[type="file"]').multiple = 'settings' !== form.dataset.fictopImport;
+		initForm(form, importFiles);
+	});
+	document.querySelectorAll('form[data-fictop-export]').forEach((form) => initForm(form, exportFiles));
 	document.querySelectorAll('[data-fictop-download-all]').forEach(initDownloads);
 })();

@@ -1,40 +1,40 @@
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: es_ES\n"
-"Language-Team: \n"
-"Last-Translator: \n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T15:49:51+00:00\n"
-"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Fictopolis 1.0.45\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
+"PO-Revision-Date: 2026-12-24T15:49:51+00:00\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: fictopolis\n"
 
 #. Plugin Name of the plugin
-#: fictopolis.php:3
+#: fictopolis.php
 msgid "Fictopolis – Fanfiction Archive"
 msgstr "Fictopolis – Fanfiction Archive"
 
 #. Plugin URI of the plugin
-#: fictopolis.php:4
+#: fictopolis.php
 msgid "https://github.com/Sammu89/Fictopolis"
 msgstr ""
 
 #. Description of the plugin
-#: fictopolis.php:5
+#: fictopolis.php
 msgid "A comprehensive WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform with frontend-only interface for authors and readers."
 msgstr "Un plugin completo que convierte WordPress en una plataforma dedicada a publicar fanfiction, con una interfaz para autores y lectores en la parte pública del sitio."
 
 #. Author of the plugin
-#: fictopolis.php:7
+#: fictopolis.php
 msgid "Samuel Leça"
 msgstr ""
 
 #. Author URI of the plugin
-#: fictopolis.php:8
+#: fictopolis.php
 msgid "https://github.com/Sammu89"
 msgstr ""
 
@@ -62,7 +62,7 @@ msgid "Clear All Caches"
 msgstr "Vaciar todas las cachés"
 
 #: includes/admin/class-fictop-cache-admin.php:135
-#: includes/class-fictop-core.php:2114
+#: includes/class-fictop-core.php:2122
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
 #: templates/template-dashboard.php:877
 #: templates/template-dashboard.php:981
@@ -79,7 +79,7 @@ msgstr "No se pudieron cargar las estadísticas."
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:92
 #: includes/admin/class-fictop-docs-admin.php:52
 #: includes/admin/class-fictop-export-import-admin.php:59
-#: includes/admin/class-fictop-export-import-admin.php:238
+#: includes/admin/class-fictop-export-import-admin.php:250
 #: includes/admin/class-fictop-fandoms-admin.php:54
 #: includes/admin/class-fictop-fandoms-admin.php:995
 #: includes/admin/class-fictop-languages-admin.php:49
@@ -180,8 +180,8 @@ msgstr "Versión de la caché:"
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:308
 #: includes/class-fictop-comments.php:382
-#: includes/class-fictop-core.php:2403
-#: includes/class-fictop-core.php:2453
+#: includes/class-fictop-core.php:2411
+#: includes/class-fictop-core.php:2461
 #: includes/class-fictop-database-setup.php:1008
 #: includes/class-fictop-moderation-table.php:1053
 #: includes/class-fictop-settings.php:77
@@ -535,8 +535,8 @@ msgstr "Añade uno o más términos separados por comas."
 #: includes/admin/class-fictop-warnings-admin.php:402
 #: includes/class-fictop-admin.php:359
 #: includes/class-fictop-comments.php:460
-#: includes/class-fictop-core.php:1669
-#: includes/class-fictop-core.php:1719
+#: includes/class-fictop-core.php:1677
+#: includes/class-fictop-core.php:1727
 #: includes/class-fictop-messages-table.php:312
 #: includes/class-fictop-moderation-table.php:729
 #: includes/class-fictop-stories-table.php:707
@@ -741,148 +741,148 @@ msgstr "Sección de la documentación desconocida."
 msgid "Documentation file not found."
 msgstr "Archivo de documentación no encontrado."
 
-#: includes/admin/class-fictop-export-import-admin.php:91
+#: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
 msgstr "Elige al menos una historia."
 
-#: includes/admin/class-fictop-export-import-admin.php:155
+#: includes/admin/class-fictop-export-import-admin.php:167
 msgid "Nothing was changed. This is what the file would add:"
 msgstr "No se ha cambiado nada. Esto es lo que añadiría el archivo:"
 
-#: includes/admin/class-fictop-export-import-admin.php:157
+#: includes/admin/class-fictop-export-import-admin.php:169
 msgid "The new accounts got no email. Their owners choose a password with the \"Lost your password?\" link of the login page."
 msgstr "Las cuentas nuevas no recibieron ningún correo. Sus dueños eligen una contraseña con el enlace «¿Olvidaste tu contraseña?» de la página de acceso."
 
-#: includes/admin/class-fictop-export-import-admin.php:196
+#: includes/admin/class-fictop-export-import-admin.php:208
 msgid "Settings imported."
 msgstr "Ajustes importados."
 
 #. translators: 1: number of added items, 2: number of changed items
-#: includes/admin/class-fictop-export-import-admin.php:198
+#: includes/admin/class-fictop-export-import-admin.php:210
 #, php-format
 msgid "Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d changed."
 msgstr "Géneros, fandoms, advertencias, idiomas y otras listas: %1$d añadidos, %2$d cambiados."
 
-#: includes/admin/class-fictop-export-import-admin.php:246
+#: includes/admin/class-fictop-export-import-admin.php:258
 msgid "Export content"
 msgstr "Exportar contenido"
 
-#: includes/admin/class-fictop-export-import-admin.php:247
+#: includes/admin/class-fictop-export-import-admin.php:259
 msgid "A ZIP file with stories, hidden ones too: chapters, images, genres, fandoms, warnings, tags, series, translations, authors, comments, views and votes."
 msgstr "Un archivo ZIP con las historias, también las ocultas: capítulos, imágenes, géneros, fandoms, advertencias, etiquetas, series, traducciones, autores, comentarios, visitas y votos."
 
-#: includes/admin/class-fictop-export-import-admin.php:253
+#: includes/admin/class-fictop-export-import-admin.php:265
 msgid "Include the accounts of readers"
 msgstr "Incluir las cuentas de los lectores"
 
-#: includes/admin/class-fictop-export-import-admin.php:256
+#: includes/admin/class-fictop-export-import-admin.php:268
 msgid "With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out."
 msgstr "Con ellas, cada comentario, voto, seguimiento y colección conserva a su dueño. Sin ellas, los comentarios solo conservan el nombre, los votos quedan como totales y se dejan fuera los seguimientos y las colecciones de los lectores."
 
-#: includes/admin/class-fictop-export-import-admin.php:257
+#: includes/admin/class-fictop-export-import-admin.php:269
 msgid "The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks."
 msgstr "El archivo siempre contiene las direcciones de correo de los autores. Guárdalo en un lugar seguro. Nunca contiene contraseñas, direcciones IP, denuncias ni bloqueos."
 
-#: includes/admin/class-fictop-export-import-admin.php:259
+#: includes/admin/class-fictop-export-import-admin.php:271
 msgid "Export Content"
 msgstr "Exportar contenido"
 
-#: includes/admin/class-fictop-export-import-admin.php:265
+#: includes/admin/class-fictop-export-import-admin.php:277
 msgid "Import content"
 msgstr "Importar contenido"
 
-#: includes/admin/class-fictop-export-import-admin.php:266
+#: includes/admin/class-fictop-export-import-admin.php:278
 msgid "Adds the stories of a content file. Stories that are already here are not repeated or changed."
 msgstr "Añade las historias de un archivo de contenido. Las que ya están aquí no se repiten ni se cambian."
 
-#: includes/admin/class-fictop-export-import-admin.php:267
+#: includes/admin/class-fictop-export-import-admin.php:279
 msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
 msgstr "Los autores se reconocen por su dirección de correo. Se crea una cuenta para quien no la tenga, y nadie recibe ningún correo."
 
-#: includes/admin/class-fictop-export-import-admin.php:269
+#: includes/admin/class-fictop-export-import-admin.php:281
 msgid "Content file (.zip)"
 msgstr "Archivo de contenido (.zip)"
 
-#: includes/admin/class-fictop-export-import-admin.php:269
+#: includes/admin/class-fictop-export-import-admin.php:281
 msgid "If the export has several files, choose them all at the same time."
 msgstr "Si la exportación tiene varios archivos, elígelos todos a la vez."
 
-#: includes/admin/class-fictop-export-import-admin.php:273
+#: includes/admin/class-fictop-export-import-admin.php:285
 msgid "Only check the file, without importing"
 msgstr "Solo comprobar el archivo, sin importar"
 
-#: includes/admin/class-fictop-export-import-admin.php:276
+#: includes/admin/class-fictop-export-import-admin.php:288
 msgid "Import Content"
 msgstr "Importar contenido"
 
-#: includes/admin/class-fictop-export-import-admin.php:281
+#: includes/admin/class-fictop-export-import-admin.php:293
 msgid "Export settings"
 msgstr "Exportar ajustes"
 
-#: includes/admin/class-fictop-export-import-admin.php:282
+#: includes/admin/class-fictop-export-import-admin.php:294
 msgid "A file with the options, appearance, home page, email texts, and the lists of genres, statuses, fandoms, warnings, languages and your own taxonomies."
 msgstr "Un archivo con las opciones, la apariencia, la página de inicio, los textos de los correos y las listas de géneros, estados, fandoms, advertencias, idiomas y tus propias taxonomías."
 
-#: includes/admin/class-fictop-export-import-admin.php:283
+#: includes/admin/class-fictop-export-import-admin.php:295
 msgid "The reCAPTCHA keys, the pages and the addresses are left out, because they are different on each site."
 msgstr "Las claves de reCAPTCHA, las páginas y las direcciones quedan fuera, porque son distintas en cada sitio."
 
-#: includes/admin/class-fictop-export-import-admin.php:285
+#: includes/admin/class-fictop-export-import-admin.php:297
 msgid "Export Settings"
 msgstr "Exportar ajustes"
 
-#: includes/admin/class-fictop-export-import-admin.php:290
+#: includes/admin/class-fictop-export-import-admin.php:302
 msgid "Import settings"
 msgstr "Importar ajustes"
 
-#: includes/admin/class-fictop-export-import-admin.php:291
+#: includes/admin/class-fictop-export-import-admin.php:303
 msgid "Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them."
 msgstr "Sustituye los ajustes de este sitio por los del archivo. Las listas se completan y no se elimina nada de ellas."
 
-#: includes/admin/class-fictop-export-import-admin.php:292
+#: includes/admin/class-fictop-export-import-admin.php:304
 msgid "This cannot be undone. Export the current settings first if you may want them back."
 msgstr "Esto no se puede deshacer. Exporta antes los ajustes actuales si crees que los puedes querer de vuelta."
 
-#: includes/admin/class-fictop-export-import-admin.php:294
+#: includes/admin/class-fictop-export-import-admin.php:306
 msgid "Settings file (.json)"
 msgstr "Archivo de ajustes (.json)"
 
-#: includes/admin/class-fictop-export-import-admin.php:295
+#: includes/admin/class-fictop-export-import-admin.php:307
 msgid "Import Settings"
 msgstr "Importar ajustes"
 
-#: includes/admin/class-fictop-export-import-admin.php:388
+#: includes/admin/class-fictop-export-import-admin.php:401
 msgid "Stories to export"
 msgstr "Historias que se exportan"
 
 #. translators: %s: number of stories
-#: includes/admin/class-fictop-export-import-admin.php:394
+#: includes/admin/class-fictop-export-import-admin.php:407
 #, php-format
 msgid "All stories (%s)"
 msgstr "Todas las historias (%s)"
 
-#: includes/admin/class-fictop-export-import-admin.php:399
+#: includes/admin/class-fictop-export-import-admin.php:412
 msgid "Only the stories I choose"
 msgstr "Solo las historias que elija"
 
-#: includes/admin/class-fictop-export-import-admin.php:404
-#: includes/admin/class-fictop-export-import-admin.php:405
+#: includes/admin/class-fictop-export-import-admin.php:417
+#: includes/admin/class-fictop-export-import-admin.php:418
 msgid "Filter by title or author"
 msgstr "Filtrar por título o autor"
 
-#: includes/admin/class-fictop-export-import-admin.php:407
+#: includes/admin/class-fictop-export-import-admin.php:420
 msgid "Select the ones shown"
 msgstr "Seleccionar las que se muestran"
 
-#: includes/admin/class-fictop-export-import-admin.php:408
+#: includes/admin/class-fictop-export-import-admin.php:421
 #: includes/admin/class-fictop-warnings-admin.php:155
 #: includes/class-fictop-moderation.php:317
 msgid "Clear"
 msgstr "Limpiar"
 
-#: includes/admin/class-fictop-export-import-admin.php:421
+#: includes/admin/class-fictop-export-import-admin.php:434
 #: includes/class-fictop-ajax-handlers.php:2259
-#: includes/class-fictop-core.php:2051
+#: includes/class-fictop-core.php:2059
 #: includes/class-fictop-stories-table.php:322
 #: includes/handlers/class-fictop-story-handler.php:635
 #: includes/handlers/class-fictop-story-handler.php:906
@@ -1362,7 +1362,7 @@ msgstr "Acción completada."
 
 #: includes/class-fictop-admin.php:328
 #: includes/class-fictop-ajax-handlers.php:1970
-#: includes/class-fictop-core.php:2002
+#: includes/class-fictop-core.php:2010
 #: includes/class-fictop-wizard.php:289
 #: assets/js/fictopolis-frontend.js:1359
 #: assets/js/fictopolis-frontend.js:1397
@@ -1373,7 +1373,7 @@ msgstr "Se produjo un error. Inténtalo de nuevo."
 #: includes/class-fictop-admin.php:346
 #: includes/class-fictop-blocks-table.php:724
 #: includes/class-fictop-blocks-table.php:738
-#: includes/class-fictop-core.php:2048
+#: includes/class-fictop-core.php:2056
 #: includes/class-fictop-messages-table.php:552
 #: includes/class-fictop-moderation.php:302
 #: includes/class-fictop-stories-table.php:111
@@ -1413,7 +1413,7 @@ msgid "Message"
 msgstr "Mensaje"
 
 #: includes/class-fictop-admin.php:337
-#: includes/class-fictop-core.php:2024
+#: includes/class-fictop-core.php:2032
 msgid "Loading conversation..."
 msgstr "Cargando conversación..."
 
@@ -1517,8 +1517,8 @@ msgid "Loading message..."
 msgstr "Cargando mensaje..."
 
 #: includes/class-fictop-admin.php:364
-#: includes/class-fictop-core.php:2045
-#: includes/class-fictop-core.php:2058
+#: includes/class-fictop-core.php:2053
+#: includes/class-fictop-core.php:2066
 msgid "Blocking..."
 msgstr "Bloqueando..."
 
@@ -1836,8 +1836,8 @@ msgid "%1$s and %2$s"
 msgstr "%1$s y %2$s"
 
 #: includes/class-fictop-admin.php:1033
-#: includes/class-fictop-core.php:2820
-#: includes/class-fictop-core.php:2833
+#: includes/class-fictop-core.php:2828
+#: includes/class-fictop-core.php:2841
 #: includes/class-fictop-database-setup.php:969
 #: includes/class-fictop-database-setup.php:985
 #: includes/class-fictop-templates.php:438
@@ -1950,7 +1950,7 @@ msgstr "Capítulo no válido."
 #: includes/class-fictop-ajax-handlers.php:2247
 #: includes/class-fictop-auto-draft-warning.php:64
 #: includes/class-fictop-auto-draft-warning.php:135
-#: includes/class-fictop-core.php:2412
+#: includes/class-fictop-core.php:2420
 #: includes/class-fictop-moderation-table.php:1332
 #: includes/handlers/class-fictop-chapter-handler.php:843
 #: includes/handlers/class-fictop-chapter-handler.php:921
@@ -2086,7 +2086,7 @@ msgid "You are unable to submit reports at this time."
 msgstr "Ahora mismo no puedes enviar denuncias."
 
 #: includes/class-fictop-ajax-handlers.php:1514
-#: includes/class-fictop-core.php:2007
+#: includes/class-fictop-core.php:2015
 msgid "Anonymous reports are disabled. Please log in to report content."
 msgstr "Las denuncias anónimas están desactivadas. Inicia sesión para denunciar contenido."
 
@@ -2100,12 +2100,12 @@ msgid "Failed to submit report. Please try again."
 msgstr "No se pudo enviar la denuncia. Inténtalo de nuevo."
 
 #: includes/class-fictop-ajax-handlers.php:1599
-#: includes/class-fictop-core.php:2010
+#: includes/class-fictop-core.php:2018
 msgid "You have already reported this version of the content. You can report it again after it receives a qualifying update."
 msgstr "Ya has denunciado esta versión del contenido. Podrás denunciarlo otra vez cuando tenga una actualización importante."
 
 #: includes/class-fictop-ajax-handlers.php:1635
-#: includes/class-fictop-core.php:2013
+#: includes/class-fictop-core.php:2021
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "Denuncia enviada. Gracias por ayudar a mantener segura nuestra comunidad."
 
@@ -2132,7 +2132,7 @@ msgstr "ID de historia no válido."
 #: includes/class-fictop-author-dashboard.php:95
 #: includes/class-fictop-coauthors.php:147
 #: includes/class-fictop-collections.php:388
-#: includes/class-fictop-core.php:2462
+#: includes/class-fictop-core.php:2470
 #: includes/class-fictop-feeds.php:152
 #: includes/class-fictop-moderation-table.php:1313
 #: includes/class-fictop-series.php:376
@@ -2226,7 +2226,7 @@ msgid "The moderation team has closed the chat for this item."
 msgstr "El equipo de moderación cerró el chat de este elemento."
 
 #: includes/class-fictop-ajax-handlers.php:1966
-#: includes/class-fictop-core.php:2022
+#: includes/class-fictop-core.php:2030
 #: includes/class-fictop-moderation-messages.php:229
 #: includes/class-fictop-moderation-messages.php:308
 #: includes/class-fictop-moderation-messages.php:418
@@ -2258,7 +2258,7 @@ msgid "Moderation sent you a direct message: %s"
 msgstr "Moderación te envió un mensaje directo: %s"
 
 #: includes/class-fictop-ajax-handlers.php:2035
-#: includes/class-fictop-core.php:2018
+#: includes/class-fictop-core.php:2026
 msgid "Message sent successfully."
 msgstr "Mensaje enviado."
 
@@ -2349,15 +2349,14 @@ msgstr "Todavía no se detectaron cambios guardados."
 #: includes/class-fictop-ajax-handlers.php:2320
 #: includes/class-fictop-ajax-handlers.php:2576
 #: includes/class-fictop-ajax-handlers.php:2657
-#: includes/class-fictop-core.php:2407
-#: includes/class-fictop-core.php:2457
+#: includes/class-fictop-core.php:2415
+#: includes/class-fictop-core.php:2465
 #: includes/class-fictop-permalinks-check.php:186
 #: includes/class-fictop-security.php:192
 #: includes/class-fictop-stories-table.php:887
 #: includes/class-fictop-stories-table.php:925
-#: includes/class-fictop-transfer-files.php:256
-#: includes/class-fictop-transfer-files.php:443
-#: includes/class-fictop-transfer-files.php:615
+#: includes/class-fictop-transfer-files.php:398
+#: includes/class-fictop-transfer-files.php:458
 #: includes/class-fictop-users-admin.php:1123
 #: includes/class-fictop-users-admin.php:1192
 #: includes/class-fictop-users-admin.php:1247
@@ -2370,7 +2369,7 @@ msgid "You do not have permission to perform this action."
 msgstr "No tienes permiso para realizar esta acción."
 
 #: includes/class-fictop-ajax-handlers.php:2259
-#: includes/class-fictop-core.php:2050
+#: includes/class-fictop-core.php:2058
 #: includes/class-fictop-stories-table.php:319
 #: includes/handlers/class-fictop-story-handler.php:906
 #: includes/shortcodes/class-fictop-shortcodes-user.php:497
@@ -2398,13 +2397,13 @@ msgid "Chapter unblocked successfully."
 msgstr "Capítulo desbloqueado."
 
 #: includes/class-fictop-ajax-handlers.php:2274
-#: includes/class-fictop-core.php:2042
+#: includes/class-fictop-core.php:2050
 msgid "Please choose a block reason."
 msgstr "Elige un motivo de bloqueo."
 
 #: includes/class-fictop-ajax-handlers.php:2279
-#: includes/class-fictop-core.php:2420
-#: includes/class-fictop-core.php:2470
+#: includes/class-fictop-core.php:2428
+#: includes/class-fictop-core.php:2478
 msgid "Invalid block reason."
 msgstr "Motivo de bloqueo no válido."
 
@@ -2418,7 +2417,7 @@ msgid "Chapter blocked successfully."
 msgstr "Capítulo bloqueado."
 
 #: includes/class-fictop-ajax-handlers.php:2299
-#: includes/class-fictop-core.php:2049
+#: includes/class-fictop-core.php:2057
 #: includes/class-fictop-messages-table.php:408
 #: includes/class-fictop-moderation-table.php:308
 #: includes/class-fictop-moderation-table.php:772
@@ -2722,7 +2721,7 @@ msgstr "Llévate tus historias contigo"
 msgid "Save your stories in a file, with their chapters, images, genres, warnings and age rating. You can import the file in your account on another site that uses this plugin. Views, votes and comments stay here."
 msgstr "Guarda tus historias en un archivo, con sus capítulos, imágenes, géneros, advertencias y clasificación por edad. Puedes importarlo en tu cuenta de otro sitio que use este plugin. Las visitas, los votos y los comentarios se quedan aquí."
 
-#: includes/class-fictop-author-transfer.php:212
+#: includes/class-fictop-author-transfer.php:213
 msgid "Export My Stories"
 msgstr "Exportar mis historias"
 
@@ -2829,7 +2828,7 @@ msgid "Failed to add blacklist entry."
 msgstr "No se pudo añadir la entrada a la lista negra."
 
 #: includes/class-fictop-blocks-table.php:56
-#: includes/class-fictop-core.php:2047
+#: includes/class-fictop-core.php:2055
 #: includes/class-fictop-moderation-table.php:651
 #: includes/class-fictop-moderation-table.php:666
 #: includes/class-fictop-moderation.php:301
@@ -3437,28 +3436,28 @@ msgstr "Los comentarios de invitados no están disponibles porque reCAPTCHA no e
 msgid "Verification Failed"
 msgstr "La verificación falló"
 
-#: includes/class-fictop-core.php:612
+#: includes/class-fictop-core.php:620
 msgid "Your account has been suspended. You can still read stories, but making stories and chapters visible and using interactions are disabled."
 msgstr "Tu cuenta está suspendida. Todavía puedes leer historias, pero no puedes hacer visibles historias ni capítulos, ni usar las interacciones."
 
-#: includes/class-fictop-core.php:673
+#: includes/class-fictop-core.php:681
 msgid "Your account suspension has been lifted. You can now make stories and chapters visible and interact again."
 msgstr "Se ha levantado la suspensión de tu cuenta. Ya puedes hacer visibles historias y capítulos e interactuar de nuevo."
 
-#: includes/class-fictop-core.php:960
+#: includes/class-fictop-core.php:968
 msgid "Switch fanfiction frontend preview mode"
 msgstr "Cambiar el modo de vista previa del sitio"
 
-#: includes/class-fictop-core.php:969
+#: includes/class-fictop-core.php:977
 msgid "See as"
 msgstr "Ver como"
 
-#: includes/class-fictop-core.php:978
+#: includes/class-fictop-core.php:986
 msgid "(Current)"
 msgstr "(Actual)"
 
-#: includes/class-fictop-core.php:1065
-#: includes/class-fictop-core.php:1192
+#: includes/class-fictop-core.php:1073
+#: includes/class-fictop-core.php:1200
 #: includes/class-fictop-post-types.php:61
 #: includes/functions.php:2647
 #: includes/functions.php:2653
@@ -3468,43 +3467,43 @@ msgstr "(Actual)"
 msgid "Edit Story"
 msgstr "Editar historia"
 
-#: includes/class-fictop-core.php:1076
+#: includes/class-fictop-core.php:1084
 #: assets/js/fictopolis-frontend.js:280
 msgid "Delete Story"
 msgstr "Eliminar historia"
 
-#: includes/class-fictop-core.php:1098
-#: includes/class-fictop-core.php:1219
+#: includes/class-fictop-core.php:1106
+#: includes/class-fictop-core.php:1227
 msgid "Unfeature Story"
 msgstr "Dejar de destacar la historia"
 
-#: includes/class-fictop-core.php:1099
-#: includes/class-fictop-core.php:1220
+#: includes/class-fictop-core.php:1107
+#: includes/class-fictop-core.php:1228
 msgid "Feature Story"
 msgstr "Destacar historia"
 
-#: includes/class-fictop-core.php:1121
+#: includes/class-fictop-core.php:1129
 #: includes/functions.php:2470
 msgid "Unblock Story"
 msgstr "Desbloquear historia"
 
-#: includes/class-fictop-core.php:1121
-#: includes/class-fictop-core.php:1690
-#: includes/class-fictop-core.php:1697
+#: includes/class-fictop-core.php:1129
+#: includes/class-fictop-core.php:1698
+#: includes/class-fictop-core.php:1705
 #: includes/functions.php:2477
 #: assets/js/fictopolis-admin-bar.js:92
 #: assets/js/fictopolis-admin-bar.js:102
 msgid "Block Story"
 msgstr "Bloquear historia"
 
-#: includes/class-fictop-core.php:1152
-#: includes/class-fictop-core.php:1676
+#: includes/class-fictop-core.php:1160
+#: includes/class-fictop-core.php:1684
 #: includes/class-fictop-stories-table.php:114
 #: includes/class-fictop-stories-table.php:621
 msgid "Change Author"
 msgstr "Cambiar autor"
 
-#: includes/class-fictop-core.php:1181
+#: includes/class-fictop-core.php:1189
 #: includes/class-fictop-post-types.php:127
 #: includes/functions.php:2740
 #: includes/functions.php:2746
@@ -3513,21 +3512,21 @@ msgstr "Cambiar autor"
 msgid "Edit Chapter"
 msgstr "Editar capítulo"
 
-#: includes/class-fictop-core.php:1208
-#: includes/class-fictop-core.php:1747
+#: includes/class-fictop-core.php:1216
+#: includes/class-fictop-core.php:1755
 #: includes/functions.php:2702
 #: includes/functions.php:2795
 msgid "Message Author"
 msgstr "Escribir al autor"
 
-#: includes/class-fictop-core.php:1243
+#: includes/class-fictop-core.php:1251
 #: includes/functions.php:2547
 msgid "Unblock Chapter"
 msgstr "Desbloquear capítulo"
 
-#: includes/class-fictop-core.php:1243
-#: includes/class-fictop-core.php:1690
-#: includes/class-fictop-core.php:1697
+#: includes/class-fictop-core.php:1251
+#: includes/class-fictop-core.php:1698
+#: includes/class-fictop-core.php:1705
 #: includes/functions.php:2554
 #: templates/template-story-form.php:1536
 #: templates/template-story-form.php:1538
@@ -3536,13 +3535,13 @@ msgstr "Desbloquear capítulo"
 msgid "Block Chapter"
 msgstr "Bloquear capítulo"
 
-#: includes/class-fictop-core.php:1271
-#: includes/class-fictop-core.php:1656
+#: includes/class-fictop-core.php:1279
+#: includes/class-fictop-core.php:1664
 #: includes/class-fictop-stories-table.php:684
 msgid "Change Story Author"
 msgstr "Cambiar el autor de la historia"
 
-#: includes/class-fictop-core.php:1300
+#: includes/class-fictop-core.php:1308
 #: includes/class-fictop-menu.php:111
 #: includes/functions.php:2829
 #: includes/functions.php:3313
@@ -3554,66 +3553,66 @@ msgstr "Cambiar el autor de la historia"
 msgid "Edit Profile"
 msgstr "Editar perfil"
 
-#: includes/class-fictop-core.php:1314
-#: includes/class-fictop-core.php:1771
+#: includes/class-fictop-core.php:1322
+#: includes/class-fictop-core.php:1779
 #: includes/functions.php:2863
 msgid "Message User"
 msgstr "Escribir al usuario"
 
-#: includes/class-fictop-core.php:1328
-#: includes/class-fictop-core.php:1783
-#: includes/class-fictop-core.php:1785
-#: includes/class-fictop-core.php:2053
+#: includes/class-fictop-core.php:1336
+#: includes/class-fictop-core.php:1791
+#: includes/class-fictop-core.php:1793
+#: includes/class-fictop-core.php:2061
 #: includes/functions.php:2871
 #: includes/functions.php:2882
 msgid "Unblock User"
 msgstr "Desbloquear usuario"
 
-#: includes/class-fictop-core.php:1328
-#: includes/class-fictop-core.php:1782
-#: includes/class-fictop-core.php:1785
-#: includes/class-fictop-core.php:2052
+#: includes/class-fictop-core.php:1336
+#: includes/class-fictop-core.php:1790
+#: includes/class-fictop-core.php:1793
+#: includes/class-fictop-core.php:2060
 #: includes/functions.php:2870
 #: includes/functions.php:2882
 msgid "Block User"
 msgstr "Bloquear usuario"
 
-#: includes/class-fictop-core.php:1346
+#: includes/class-fictop-core.php:1354
 msgid "You are not allowed to change the preview mode."
 msgstr "No puedes cambiar el modo de vista previa."
 
-#: includes/class-fictop-core.php:1369
+#: includes/class-fictop-core.php:1377
 msgid "You are not allowed to feature stories."
 msgstr "No puedes destacar historias."
 
-#: includes/class-fictop-core.php:1376
-#: includes/class-fictop-core.php:1406
-#: includes/class-fictop-core.php:2265
+#: includes/class-fictop-core.php:1384
+#: includes/class-fictop-core.php:1414
+#: includes/class-fictop-core.php:2273
 msgid "Invalid story."
 msgstr "Historia no válida."
 
-#: includes/class-fictop-core.php:1399
+#: includes/class-fictop-core.php:1407
 msgid "You are not allowed to block stories."
 msgstr "No puedes bloquear historias."
 
-#: includes/class-fictop-core.php:1551
+#: includes/class-fictop-core.php:1559
 #: includes/functions.php:6024
 msgid "Your account has been suspended."
 msgstr "Tu cuenta está suspendida."
 
-#: includes/class-fictop-core.php:1566
+#: includes/class-fictop-core.php:1574
 msgid "You can view your content but cannot create or edit stories."
 msgstr "Puedes ver tu contenido, pero no crear ni editar historias."
 
-#: includes/class-fictop-core.php:1575
+#: includes/class-fictop-core.php:1583
 #: includes/functions.php:6511
 #: templates/template-dashboard.php:554
 msgid "Messaging Unavailable"
 msgstr "Mensajes no disponibles"
 
-#: includes/class-fictop-core.php:1586
-#: includes/class-fictop-core.php:1588
-#: includes/class-fictop-core.php:2019
+#: includes/class-fictop-core.php:1594
+#: includes/class-fictop-core.php:1596
+#: includes/class-fictop-core.php:2027
 #: includes/functions.php:6521
 #: includes/functions.php:6523
 #: templates/template-dashboard.php:344
@@ -3622,51 +3621,51 @@ msgstr "Mensajes no disponibles"
 msgid "Open Moderation Chat"
 msgstr "Abrir el chat de moderación"
 
-#: includes/class-fictop-core.php:1588
+#: includes/class-fictop-core.php:1596
 #: includes/functions.php:6523
 msgid "Message Moderation"
 msgstr "Escribir a moderación"
 
-#: includes/class-fictop-core.php:1657
+#: includes/class-fictop-core.php:1665
 msgid "Changing the author removes the original author edit ownership for this story."
 msgstr "Al cambiar el autor, el autor original deja de poder editar esta historia."
 
-#: includes/class-fictop-core.php:1658
+#: includes/class-fictop-core.php:1666
 msgid "Select the new author"
 msgstr "Selecciona el nuevo autor"
 
-#: includes/class-fictop-core.php:1660
+#: includes/class-fictop-core.php:1668
 #: includes/class-fictop-stories-table.php:694
 msgid "-- Select Author --"
 msgstr "-- Seleccionar autor --"
 
-#: includes/class-fictop-core.php:1692
+#: includes/class-fictop-core.php:1700
 #: assets/js/fictopolis-admin-bar.js:98
 msgid "Choose a reason and optional details for the author before blocking this story."
 msgstr "Elige un motivo y, si quieres, detalles para el autor antes de bloquear esta historia."
 
-#: includes/class-fictop-core.php:1693
+#: includes/class-fictop-core.php:1701
 #: templates/template-story-form.php:1537
 #: assets/js/fictopolis-admin-bar.js:97
 msgid "Choose a reason and optional details for the author before blocking this chapter."
 msgstr "Elige un motivo y, si quieres, detalles para el autor antes de bloquear este capítulo."
 
-#: includes/class-fictop-core.php:1708
+#: includes/class-fictop-core.php:1716
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1242
 msgid "Select a reason:"
 msgstr "Selecciona un motivo:"
 
-#: includes/class-fictop-core.php:1716
+#: includes/class-fictop-core.php:1724
 msgid "Optional details for the author:"
 msgstr "Detalles opcionales para el autor:"
 
-#: includes/class-fictop-core.php:1717
+#: includes/class-fictop-core.php:1725
 msgid "Add a short explanation for the author."
 msgstr "Añade una explicación breve para el autor."
 
-#: includes/class-fictop-core.php:1746
-#: includes/class-fictop-core.php:1770
-#: includes/class-fictop-core.php:2020
+#: includes/class-fictop-core.php:1754
+#: includes/class-fictop-core.php:1778
+#: includes/class-fictop-core.php:2028
 #: includes/functions.php:2687
 #: includes/functions.php:2780
 #: includes/functions.php:2848
@@ -3674,47 +3673,47 @@ msgstr "Añade una explicación breve para el autor."
 msgid "Open Conversation"
 msgstr "Abrir conversación"
 
-#: includes/class-fictop-core.php:1994
+#: includes/class-fictop-core.php:2002
 msgid "Rating submitted!"
 msgstr "¡Valoración enviada!"
 
-#: includes/class-fictop-core.php:1995
+#: includes/class-fictop-core.php:2003
 msgid "Rating updated!"
 msgstr "¡Valoración actualizada!"
 
-#: includes/class-fictop-core.php:2001
+#: includes/class-fictop-core.php:2009
 msgid "Subscription successful!"
 msgstr "¡Suscripción completada!"
 
-#: includes/class-fictop-core.php:2003
+#: includes/class-fictop-core.php:2011
 msgid "Too many requests. Please wait a moment."
 msgstr "Demasiadas solicitudes. Espera un momento."
 
-#: includes/class-fictop-core.php:2004
+#: includes/class-fictop-core.php:2012
 msgid "You must be logged in to do that."
 msgstr "Debes iniciar sesión para hacer eso."
 
-#: includes/class-fictop-core.php:2005
+#: includes/class-fictop-core.php:2013
 msgid "Copied link."
 msgstr "Enlace copiado."
 
-#: includes/class-fictop-core.php:2006
+#: includes/class-fictop-core.php:2014
 msgid "Copy this link:"
 msgstr "Copia este enlace:"
 
-#: includes/class-fictop-core.php:2008
+#: includes/class-fictop-core.php:2016
 msgid "Please choose a report reason."
 msgstr "Elige un motivo de denuncia."
 
-#: includes/class-fictop-core.php:2009
+#: includes/class-fictop-core.php:2017
 msgid "Please add details when selecting Other."
 msgstr "Añade detalles cuando elijas «Otro»."
 
-#: includes/class-fictop-core.php:2011
+#: includes/class-fictop-core.php:2019
 msgid "Reported"
 msgstr "Denunciado"
 
-#: includes/class-fictop-core.php:2012
+#: includes/class-fictop-core.php:2020
 #: includes/class-fictop-moderation-table.php:49
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:759
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:760
@@ -3723,15 +3722,15 @@ msgstr "Denunciado"
 msgid "Report"
 msgstr "Denunciar"
 
-#: includes/class-fictop-core.php:2014
+#: includes/class-fictop-core.php:2022
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "No se pudo cargar reCAPTCHA. Actualiza la página e inténtalo de nuevo."
 
-#: includes/class-fictop-core.php:2015
+#: includes/class-fictop-core.php:2023
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "Completa la verificación de reCAPTCHA e inténtalo de nuevo."
 
-#: includes/class-fictop-core.php:2016
+#: includes/class-fictop-core.php:2024
 #: includes/class-fictop-featured-stories.php:508
 #: includes/class-fictop-featured-stories.php:512
 #: includes/class-fictop-stories-table.php:109
@@ -3739,178 +3738,178 @@ msgstr "Completa la verificación de reCAPTCHA e inténtalo de nuevo."
 msgid "Feature"
 msgstr "Destacar"
 
-#: includes/class-fictop-core.php:2017
+#: includes/class-fictop-core.php:2025
 msgid "Unfeature"
 msgstr "Dejar de destacar"
 
-#: includes/class-fictop-core.php:2021
+#: includes/class-fictop-core.php:2029
 #: includes/class-fictop-moderation-messages.php:343
 msgid "Failed to send message. Please try again."
 msgstr "No se pudo enviar el mensaje. Inténtalo de nuevo."
 
-#: includes/class-fictop-core.php:2023
+#: includes/class-fictop-core.php:2031
 msgid "Please enter a message before sending."
 msgstr "Escribe un mensaje antes de enviarlo."
 
-#: includes/class-fictop-core.php:2025
+#: includes/class-fictop-core.php:2033
 msgid "No messages yet. Send the first message to moderation."
 msgstr "Todavía no hay mensajes. Envía el primero a moderación."
 
-#: includes/class-fictop-core.php:2026
+#: includes/class-fictop-core.php:2034
 msgid "No messages yet in this conversation."
 msgstr "Todavía no hay mensajes en esta conversación."
 
-#: includes/class-fictop-core.php:2027
+#: includes/class-fictop-core.php:2035
 msgid "New moderator reply"
 msgstr "Nueva respuesta de moderación"
 
-#: includes/class-fictop-core.php:2028
+#: includes/class-fictop-core.php:2036
 msgid "This conversation is closed."
 msgstr "Esta conversación está cerrada."
 
-#: includes/class-fictop-core.php:2029
+#: includes/class-fictop-core.php:2037
 msgid "Moderation has not started this conversation yet."
 msgstr "Moderación todavía no ha iniciado esta conversación."
 
-#: includes/class-fictop-core.php:2030
+#: includes/class-fictop-core.php:2038
 msgid "Preview mode: this account is not actually banned."
 msgstr "Modo de vista previa: esta cuenta no está suspendida de verdad."
 
-#: includes/class-fictop-core.php:2031
+#: includes/class-fictop-core.php:2039
 #: includes/functions.php:6372
 msgid "Moderation Chat"
 msgstr "Chat de moderación"
 
-#: includes/class-fictop-core.php:2032
+#: includes/class-fictop-core.php:2040
 msgid "Direct Moderation Message"
 msgstr "Mensaje directo de moderación"
 
-#: includes/class-fictop-core.php:2033
+#: includes/class-fictop-core.php:2041
 msgid "Use this chat to discuss a restriction with moderators."
 msgstr "Usa este chat para hablar de una restricción con los moderadores."
 
-#: includes/class-fictop-core.php:2034
+#: includes/class-fictop-core.php:2042
 msgid "Use this chat to reply to a moderator-initiated conversation."
 msgstr "Usa este chat para responder a una conversación iniciada por un moderador."
 
-#: includes/class-fictop-core.php:2035
+#: includes/class-fictop-core.php:2043
 msgid "Use this chat to send direct messages to this user."
 msgstr "Usa este chat para enviar mensajes directos a este usuario."
 
-#: includes/class-fictop-core.php:2036
-#: includes/class-fictop-core.php:2037
+#: includes/class-fictop-core.php:2044
+#: includes/class-fictop-core.php:2045
 #: includes/functions.php:6382
 msgid "Send message:"
 msgstr "Enviar mensaje:"
 
-#: includes/class-fictop-core.php:2038
+#: includes/class-fictop-core.php:2046
 msgid "Write your message to moderation..."
 msgstr "Escribe tu mensaje a moderación..."
 
-#: includes/class-fictop-core.php:2039
+#: includes/class-fictop-core.php:2047
 #: includes/functions.php:6388
 msgid "Write your message..."
 msgstr "Escribe tu mensaje..."
 
-#: includes/class-fictop-core.php:2040
-#: includes/class-fictop-core.php:2041
+#: includes/class-fictop-core.php:2048
+#: includes/class-fictop-core.php:2049
 #: includes/functions.php:6397
 msgid "Send Message"
 msgstr "Enviar mensaje"
 
-#: includes/class-fictop-core.php:2043
+#: includes/class-fictop-core.php:2051
 msgid "Block this chapter? Authors will be limited to view-only access."
 msgstr "¿Bloquear este capítulo? Los autores solo podrán verlo."
 
-#: includes/class-fictop-core.php:2044
+#: includes/class-fictop-core.php:2052
 msgid "Unblock this chapter?"
 msgstr "¿Desbloquear este capítulo?"
 
-#: includes/class-fictop-core.php:2046
-#: includes/class-fictop-core.php:2059
+#: includes/class-fictop-core.php:2054
+#: includes/class-fictop-core.php:2067
 msgid "Unblocking..."
 msgstr "Desbloqueando..."
 
 #. translators: %s: user display name
-#: includes/class-fictop-core.php:2055
+#: includes/class-fictop-core.php:2063
 #, php-format
 msgid "Block %s?"
 msgstr "¿Bloquear a %s?"
 
 #. translators: %s: user display name
-#: includes/class-fictop-core.php:2057
+#: includes/class-fictop-core.php:2065
 #, php-format
 msgid "Unblock %s?"
 msgstr "¿Desbloquear a %s?"
 
-#: includes/class-fictop-core.php:2090
+#: includes/class-fictop-core.php:2098
 #: templates/template-dashboard.php:953
 msgid "No recent activity"
 msgstr "Sin actividad reciente"
 
-#: includes/class-fictop-core.php:2091
+#: includes/class-fictop-core.php:2099
 #: templates/template-dashboard.php:861
 msgid "Show more"
 msgstr "Mostrar más"
 
-#: includes/class-fictop-core.php:2092
+#: includes/class-fictop-core.php:2100
 #: includes/shortcodes/class-fictop-shortcodes-search.php:765
 #: templates/template-dashboard.php:865
 msgid "Clear all"
 msgstr "Borrar todo"
 
-#: includes/class-fictop-core.php:2093
+#: includes/class-fictop-core.php:2101
 #: includes/class-fictop-moderation-table.php:673
 #: templates/template-dashboard.php:847
 #: assets/js/fictopolis-frontend.js:2151
 msgid "Dismiss"
 msgstr "Descartar"
 
-#: includes/class-fictop-core.php:2113
+#: includes/class-fictop-core.php:2121
 msgid "Load more..."
 msgstr "Cargar más..."
 
 #. translators: %s: maximum size, e.g. "1 MB"
-#: includes/class-fictop-core.php:2158
+#: includes/class-fictop-core.php:2166
 #, php-format
 msgid "The image exceeds the maximum size of %s."
 msgstr "La imagen supera el tamaño máximo de %s."
 
-#: includes/class-fictop-core.php:2164
+#: includes/class-fictop-core.php:2172
 #: templates/template-series-form.php:163
 msgid "Cover image"
 msgstr "Portada"
 
-#: includes/class-fictop-core.php:2165
+#: includes/class-fictop-core.php:2173
 msgid "Uploading..."
 msgstr "Subiendo..."
 
-#: includes/class-fictop-core.php:2166
+#: includes/class-fictop-core.php:2174
 msgid "The upload failed. Please try again."
 msgstr "La subida falló. Inténtalo de nuevo."
 
-#: includes/class-fictop-core.php:2167
+#: includes/class-fictop-core.php:2175
 msgid "Please choose an image file."
 msgstr "Elige un archivo de imagen."
 
-#: includes/class-fictop-core.php:2191
-#: includes/class-fictop-core.php:2216
+#: includes/class-fictop-core.php:2199
+#: includes/class-fictop-core.php:2224
 #: includes/functions.php:3875
 #: includes/shortcodes/class-fictop-shortcodes-search.php:632
 msgid "Remove fandom"
 msgstr "Quitar fandom"
 
-#: includes/class-fictop-core.php:2215
+#: includes/class-fictop-core.php:2223
 #: templates/template-story-form.php:767
 msgid "Remove translation link"
 msgstr "Quitar el enlace a la traducción"
 
-#: includes/class-fictop-core.php:2241
+#: includes/class-fictop-core.php:2249
 #: templates/template-story-form.php:812
 msgid "Remove co-author"
 msgstr "Quitar coautor"
 
-#: includes/class-fictop-core.php:2242
+#: includes/class-fictop-core.php:2250
 #: includes/class-fictop-moderation-table.php:307
 #: includes/class-fictop-moderation-table.php:771
 #: templates/template-story-form.php:810
@@ -3918,36 +3917,36 @@ msgstr "Quitar coautor"
 msgid "Pending"
 msgstr "Pendiente"
 
-#: includes/class-fictop-core.php:2264
+#: includes/class-fictop-core.php:2272
 msgid "Failed to process invitation response."
 msgstr "No se pudo procesar la respuesta a la invitación."
 
-#: includes/class-fictop-core.php:2424
-#: includes/class-fictop-core.php:2474
+#: includes/class-fictop-core.php:2432
+#: includes/class-fictop-core.php:2482
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "Los detalles adicionales del bloqueo deben tener 1000 caracteres como máximo."
 
-#: includes/class-fictop-core.php:2776
+#: includes/class-fictop-core.php:2784
 msgid "Main page template"
 msgstr "Plantilla de la página principal"
 
-#: includes/class-fictop-core.php:2777
+#: includes/class-fictop-core.php:2785
 msgid "Single story template"
 msgstr "Plantilla de historia"
 
-#: includes/class-fictop-core.php:2778
+#: includes/class-fictop-core.php:2786
 msgid "Single chapter template"
 msgstr "Plantilla de capítulo"
 
-#: includes/class-fictop-core.php:2821
+#: includes/class-fictop-core.php:2829
 msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
 msgstr "La carpeta «templates» del plugin no existe o no se puede leer. Instala el plugin otra vez para recuperarla."
 
-#: includes/class-fictop-core.php:2833
+#: includes/class-fictop-core.php:2841
 msgid "Some template files are missing:"
 msgstr "Faltan algunos archivos de plantilla:"
 
-#: includes/class-fictop-core.php:2839
+#: includes/class-fictop-core.php:2847
 msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
 msgstr "Algunas páginas pueden no funcionar bien hasta que vuelvan los archivos. Instala el plugin otra vez para recuperarlos."
 
@@ -4568,19 +4567,17 @@ msgstr "Recibes este correo porque tienes activadas las notificaciones de {{site
 msgid "Manage your notification preferences"
 msgstr "Gestionar tus notificaciones"
 
-#: includes/class-fictop-export.php:240
-msgid "This server cannot make ZIP files. Ask your host to turn on the PHP extension \"zip\"."
-msgstr "Este servidor no puede crear archivos ZIP. Pide a tu proveedor de alojamiento que active la extensión «zip» de PHP."
-
-#: includes/class-fictop-export.php:243
+#: includes/class-fictop-export.php:374
 msgid "There are no stories to export."
 msgstr "No hay historias que exportar."
 
-#: includes/class-fictop-export.php:292
-#: includes/class-fictop-transfer-files.php:781
+#: includes/class-fictop-export.php:508
+#: includes/class-fictop-import.php:335
+#: includes/class-fictop-transfer-files.php:1007
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr "No se pudo escribir el archivo. Comprueba el espacio libre en el disco del servidor."
 
+#. translators: %s: page title
 #: includes/class-fictop-fandoms.php:318
 #: includes/class-fictop-moderation-stamps.php:367
 #: includes/class-fictop-moderation-stamps.php:460
@@ -4630,7 +4627,7 @@ msgstr "Destacar la historia"
 msgid "%1$s: new chapters on %2$s"
 msgstr "%1$s: nuevos capítulos en %2$s"
 
-#. translators: 1: story title, 2: site name
+#. translators: %s: site name
 #: includes/class-fictop-feeds.php:110
 #, php-format
 msgid "New chapters on %s"
@@ -4681,6 +4678,7 @@ msgstr "parte de %1$s, de %2$s, actualizado el %3$s"
 msgid "✓ Read"
 msgstr "✓ Leído"
 
+#. translators: %d: number of stories
 #. translators: %d: Number of stories
 #: includes/class-fictop-follows.php:597
 #: includes/shortcodes/class-fictop-shortcodes-search.php:975
@@ -4854,50 +4852,50 @@ msgstr "Iniciar sesión"
 msgid "See all"
 msgstr "Ver todo"
 
-#: includes/class-fictop-import.php:218
-#: includes/class-fictop-transfer-files.php:549
+#: includes/class-fictop-import.php:233
+#: includes/class-fictop-transfer-files.php:800
 msgid "No file was uploaded."
 msgstr "No se subió ningún archivo."
 
-#: includes/class-fictop-import.php:224
-#: includes/class-fictop-transfer-files.php:416
-#: includes/class-fictop-transfer-files.php:420
-#: includes/class-fictop-transfer-files.php:719
+#: includes/class-fictop-import.php:239
+#: includes/class-fictop-transfer-files.php:630
+#: includes/class-fictop-transfer-files.php:634
+#: includes/class-fictop-transfer-files.php:955
 msgid "File upload failed."
 msgstr "La subida del archivo falló."
 
 #. translators: %s: file extension
-#: includes/class-fictop-import.php:228
+#: includes/class-fictop-import.php:243
 #, php-format
 msgid "Choose a .%s file."
 msgstr "Elige un archivo .%s."
 
 #. translators: %s: size, for example 64 MB
-#: includes/class-fictop-import.php:253
+#: includes/class-fictop-import.php:268
 #, php-format
 msgid "The file is larger than this server accepts (%s)."
 msgstr "El archivo es más grande de lo que acepta este servidor (%s)."
 
 #. translators: 1: number of stories, 2: number of chapters
-#: includes/class-fictop-import.php:267
+#: includes/class-fictop-import.php:282
 #, php-format
 msgid "Stories: %1$d. Chapters: %2$d."
 msgstr "Historias: %1$d. Capítulos: %2$d."
 
 #. translators: 1: number of stories, 2: number of chapters
-#: includes/class-fictop-import.php:267
+#: includes/class-fictop-import.php:282
 #, php-format
 msgid "Imported stories: %1$d. Chapters: %2$d."
 msgstr "Historias importadas: %1$d. Capítulos: %2$d."
 
 #. translators: 1: number of comments, 2: number of accounts
-#: includes/class-fictop-import.php:271
+#: includes/class-fictop-import.php:286
 #, php-format
 msgid "Comments: %1$d. New accounts: %2$d."
 msgstr "Comentarios: %1$d. Cuentas nuevas: %2$d."
 
 #. translators: %d: number of stories
-#: includes/class-fictop-import.php:275
+#: includes/class-fictop-import.php:290
 #, php-format
 msgid "%d story was already here."
 msgid_plural "%d stories were already here."
@@ -4905,70 +4903,71 @@ msgstr[0] "%d historia ya estaba aquí."
 msgstr[1] "%d historias ya estaban aquí."
 
 #. translators: %d: number of images
-#: includes/class-fictop-import.php:279
+#: includes/class-fictop-import.php:294
 #, php-format
 msgid "%d image could not be copied and still points to the old site."
 msgid_plural "%d images could not be copied and still point to the old site."
 msgstr[0] "%d imagen no se pudo copiar y sigue apuntando al sitio antiguo."
 msgstr[1] "%d imágenes no se pudieron copiar y siguen apuntando al sitio antiguo."
 
-#: includes/class-fictop-import.php:282
+#: includes/class-fictop-import.php:297
 msgid "The import is not finished, because there was no time for everything. Import the same file again to continue where it stopped."
 msgstr "La importación no terminó, porque no hubo tiempo para todo. Importa otra vez el mismo archivo para continuar donde se detuvo."
 
-#: includes/class-fictop-import.php:320
+#: includes/class-fictop-import.php:484
 msgid "This server cannot open ZIP files. Ask your host to turn on the PHP extension \"zip\"."
 msgstr "Este servidor no puede abrir archivos ZIP. Pide a tu proveedor de alojamiento que active la extensión «zip» de PHP."
 
-#: includes/class-fictop-import.php:325
+#: includes/class-fictop-import.php:489
 msgid "This is not a valid ZIP file."
 msgstr "Este no es un archivo ZIP válido."
 
-#: includes/class-fictop-import.php:349
-#: includes/class-fictop-import.php:360
-#: includes/class-fictop-transfer-files.php:532
-#: includes/class-fictop-transfer-files.php:560
+#. translators: %d: position of the file in the list of chosen files
+#: includes/class-fictop-import.php:513
+#: includes/class-fictop-import.php:524
+#: includes/class-fictop-transfer-files.php:783
+#: includes/class-fictop-transfer-files.php:811
 msgid "This file was not exported by this plugin."
 msgstr "Este archivo no se exportó con este plugin."
 
-#: includes/class-fictop-import.php:352
+#: includes/class-fictop-import.php:516
 msgid "This file comes from a later version of the plugin. Update the plugin on this site first."
 msgstr "Este archivo viene de una versión posterior del plugin. Actualiza primero el plugin en este sitio."
 
-#: includes/class-fictop-import.php:356
+#: includes/class-fictop-import.php:520
 msgid "This file has the content of a whole site. Only the owner of a site can import it, in the plugin settings."
 msgstr "Este archivo tiene el contenido de un sitio completo. Solo el dueño de un sitio puede importarlo, en los ajustes del plugin."
 
-#: includes/class-fictop-import.php:357
+#: includes/class-fictop-import.php:521
 msgid "This file has the stories of one author. That author imports it in their dashboard."
 msgstr "Este archivo tiene las historias de un autor. Ese autor lo importa en su panel."
 
-#: includes/class-fictop-import.php:358
+#: includes/class-fictop-import.php:522
 msgid "This file has settings. Import it as settings."
 msgstr "Este archivo tiene ajustes. Impórtalo como ajustes."
 
-#: includes/class-fictop-import.php:459
+#: includes/class-fictop-import.php:343
 msgid "This file has no stories."
 msgstr "Este archivo no tiene historias."
 
 #. translators: %d: number of the story in the file
-#: includes/class-fictop-import.php:660
+#: includes/class-fictop-import.php:829
 #, php-format
 msgid "Story %d is damaged and was left out."
 msgstr "La historia %d está dañada y se dejó fuera."
 
-#: includes/class-fictop-import.php:761
+#: includes/class-fictop-import.php:981
 msgid "It stays hidden."
 msgstr "Queda oculta."
 
 #. translators: 1: story title, 2: old age rating, 3: new age rating
-#: includes/class-fictop-import.php:957
+#: includes/class-fictop-import.php:1191
 #, php-format
 msgid "%1$s: the age rating was %2$s and is %3$s here. Check the warnings before you make it visible."
 msgstr "%1$s: la clasificación por edad era %2$s y aquí es %3$s. Revisa las advertencias antes de hacerla visible."
 
 #. translators: 1: story title, 2: names of genres, fandoms, warnings and so on
-#: includes/class-fictop-import.php:968
+#: includes/class-fictop-import.php:1203
 #, php-format
 msgid "%1$s: this site does not have %2$s."
 msgstr "%1$s: este sitio no tiene %2$s."
@@ -5870,7 +5869,7 @@ msgstr "No se indicaron datos del denunciante."
 msgid "Reporter user ID: %d"
 msgstr "ID de usuario del denunciante: %d"
 
-#. translators: %d: user ID
+#. translators: %s: IP address
 #: includes/class-fictop-moderation-table.php:1218
 #, php-format
 msgid "Reporter IP: %s"
@@ -5926,7 +5925,7 @@ msgstr "Autor quitado de la lista negra."
 msgid "User ID: %d"
 msgstr "ID de usuario: %d"
 
-#. translators: %d: user ID
+#. translators: %s: IP address
 #: includes/class-fictop-moderation-table.php:1288
 #, php-format
 msgid "IP: %s"
@@ -6871,6 +6870,7 @@ msgstr "Caché del tema vaciada. Actualiza esta página para ver el estado actua
 msgid "%d pages updated!"
 msgstr "¡%d páginas actualizadas!"
 
+#. translators: %d: number of pages
 #: includes/class-fictop-settings.php:513
 msgid "System pages now have the correct template assigned."
 msgstr "Las páginas del sistema ya tienen la plantilla correcta asignada."
@@ -8982,72 +8982,62 @@ msgstr "El slug «%1$s» está reservado por Fictopolis. Tu página se creó con
 msgid "To use custom slugs without conflicts, enable \"Base Slug\" mode in the plugin URL settings."
 msgstr "Para usar slugs personalizados sin conflictos, activa el modo «Slug base» en los ajustes de URL del plugin."
 
-#. translators: 1: number of files, 2: largest number of files
-#: includes/class-fictop-transfer-files.php:174
-#, php-format
-msgid "With this size the export would have %1$d files, and the limit is %2$d. Choose a larger size."
-msgstr "Con este tamaño, la exportación tendría %1$d archivos, y el límite es %2$d. Elige un tamaño mayor."
-
-#: includes/class-fictop-transfer-files.php:263
+#: includes/class-fictop-transfer-files.php:465
 msgid "This file is no longer available. Export again to get new files."
 msgstr "Este archivo ya no está disponible. Exporta de nuevo para obtener archivos nuevos."
 
-#: includes/class-fictop-transfer-files.php:314
+#: includes/class-fictop-transfer-files.php:520
 msgid "Largest size of each file, in MB (optional)"
 msgstr "Tamaño máximo de cada archivo, en MB (opcional)"
 
-#: includes/class-fictop-transfer-files.php:317
-msgid "A larger export is split into several files of this size. Leave it empty to get a single file."
-msgstr "Una exportación mayor se divide en varios archivos de este tamaño. Déjalo vacío para obtener un solo archivo."
-
 #. translators: %d: number of files
-#: includes/class-fictop-transfer-files.php:339
+#: includes/class-fictop-transfer-files.php:545
 #, php-format
 msgid "Your export is ready, in %d file."
 msgid_plural "Your export is ready, in %d files."
 msgstr[0] "Tu exportación está lista, en %d archivo."
 msgstr[1] "Tu exportación está lista, en %d archivos."
 
-#: includes/class-fictop-transfer-files.php:342
+#: includes/class-fictop-transfer-files.php:549
 msgid "Download them all within a day. To import them, choose them all at the same time."
 msgstr "Descárgalos todos en el plazo de un día. Para importarlos, elígelos todos a la vez."
 
-#: includes/class-fictop-transfer-files.php:343
+#: includes/class-fictop-transfer-files.php:550
 msgid "Download all files"
 msgstr "Descargar todos los archivos"
 
 #. translators: %s: size, for example 64 MB
-#: includes/class-fictop-transfer-files.php:371
+#: includes/class-fictop-transfer-files.php:581
 #, php-format
 msgid "This server accepts files up to %s."
 msgstr "Este servidor acepta archivos de hasta %s."
 
 #. translators: %s: size, for example 512 MB
-#: includes/class-fictop-transfer-files.php:454
+#: includes/class-fictop-transfer-files.php:668
 #, php-format
 msgid "The largest export you can import has %s."
 msgstr "La exportación más grande que puedes importar tiene %s."
 
-#: includes/class-fictop-transfer-files.php:526
-#: includes/class-fictop-transfer-files.php:537
+#: includes/class-fictop-transfer-files.php:777
+#: includes/class-fictop-transfer-files.php:788
 msgid "Choose a single file, or all the files of the same export."
 msgstr "Elige un solo archivo, o todos los archivos de la misma exportación."
 
 #. translators: %d: position of the file in the list of chosen files
-#: includes/class-fictop-transfer-files.php:532
+#: includes/class-fictop-transfer-files.php:783
 #, php-format
 msgid "File %d of this export is incomplete. Download it again."
 msgstr "El archivo %d de esta exportación está incompleto. Descárgalo de nuevo."
 
 #. translators: 1: number of files, 2: list of numbers, for example 3, 7
-#: includes/class-fictop-transfer-files.php:555
+#: includes/class-fictop-transfer-files.php:806
 #, php-format
 msgid "This export has %1$d file. Missing: %2$s. Choose them all at the same time."
 msgid_plural "This export has %1$d files. Missing: %2$s. Choose them all at the same time."
 msgstr[0] "Esta exportación tiene %1$d archivo. Falta: %2$s. Elígelos todos a la vez."
 msgstr[1] "Esta exportación tiene %1$d archivos. Faltan: %2$s. Elígelos todos a la vez."
 
-#: includes/class-fictop-transfer-files.php:611
+#: includes/class-fictop-transfer-files.php:862
 msgid "The server no longer has this file, or you started another import. Choose the file again."
 msgstr "El servidor ya no tiene este archivo, o has empezado otra importación. Elige el archivo de nuevo."
 
@@ -14703,34 +14693,66 @@ msgstr "No se pudo guardar la historia. Inténtalo de nuevo."
 msgid "An unexpected error occurred while saving the story."
 msgstr "Se produjo un error inesperado al guardar la historia."
 
-#: assets/js/fictopolis-transfer.js:46
+#: assets/js/fictopolis-transfer.js:48
 msgid "The server refuses even small pieces of the file. Ask your host to raise the upload limit."
 msgstr "El servidor rechaza incluso trozos pequeños del archivo. Pide a tu alojamiento que aumente el límite de subida."
 
-#: assets/js/fictopolis-transfer.js:49
+#: assets/js/fictopolis-transfer.js:52
 msgid "The connection to the server failed. Try again. Stories that already arrived are not repeated."
 msgstr "La conexión con el servidor ha fallado. Inténtalo de nuevo. Las historias que ya llegaron no se repiten."
 
-#: assets/js/fictopolis-transfer.js:79
+#: assets/js/fictopolis-transfer.js:83
 msgid "The connection failed. Trying again…"
 msgstr "La conexión ha fallado. Intentándolo de nuevo…"
 
 #. translators: %d: percentage
-#: assets/js/fictopolis-transfer.js:89
+#: assets/js/fictopolis-transfer.js:95
 #, js-format
 msgid "Sending: %d%%. Keep this page open."
 msgstr "Enviando: %d%%. Mantén esta página abierta."
 
-#: assets/js/fictopolis-transfer.js:113
+#: assets/js/fictopolis-transfer.js:145
 msgid "Importing. This can take a few minutes. Keep this page open."
 msgstr "Importando. Puede tardar unos minutos. Mantén esta página abierta."
 
-#. translators: %d: number of stories
-#: assets/js/fictopolis-transfer.js:124
-#, js-format
-msgid "Importing. Stories so far: %d. Keep this page open."
-msgstr "Importando. Historias hasta ahora: %d. Mantén esta página abierta."
-
-#: assets/js/fictopolis-transfer.js:160
+#: assets/js/fictopolis-transfer.js:142
 msgid "Checking the files…"
 msgstr "Comprobando los archivos…"
+
+#: includes/class-fictop-transfer-files.php:309
+msgid "The server no longer has this export, or you started another one. Export again."
+msgstr "El servidor ya no tiene esta exportación, o empezaste otra. Exporta de nuevo."
+
+#: includes/class-fictop-transfer-files.php:523
+msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
+msgstr "Una exportación más grande se divide en varios archivos de este tamaño, o mayores si fueran más de 200. Déjalo vacío para obtener un solo archivo."
+
+#: includes/class-fictop-transfer-files.php:552
+msgid "Download it within a day."
+msgstr "Descárgalo antes de que pase un día."
+
+#. translators: %s: size, for example 512 MB
+#: includes/class-fictop-transfer-files.php:680
+#, php-format
+msgid "The server does not have enough free disk space for this import, which needs about %s. Free some space and try again."
+msgstr "El servidor no tiene suficiente espacio libre en disco para esta importación, que necesita unos %s. Libera espacio e inténtalo de nuevo."
+
+#: assets/js/fictopolis-transfer.js:53
+msgid "The connection to the server failed. Try again."
+msgstr "Falló la conexión con el servidor. Inténtalo de nuevo."
+
+#. translators: %d: percentage
+#: assets/js/fictopolis-transfer.js:148
+#, js-format
+msgid "Importing: %d%%. Keep this page open."
+msgstr "Importando: %d%%. Mantén esta página abierta."
+
+#: assets/js/fictopolis-transfer.js:160
+msgid "Exporting. This can take a few minutes. Keep this page open."
+msgstr "Exportando. Puede tardar unos minutos. Mantén esta página abierta."
+
+#. translators: %d: percentage
+#: assets/js/fictopolis-transfer.js:164
+#, js-format
+msgid "Exporting: %d%%. Keep this page open."
+msgstr "Exportando: %d%%. Mantén esta página abierta."

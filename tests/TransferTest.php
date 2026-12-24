@@ -302,11 +302,11 @@ class TransferTest extends Fictop_Test_Case {
 		$this->create_story( $this->author_id, 'Second' );
 		$path = $this->move_site( $this->export( Fictop_Export::KIND_CONTENT ) );
 
-		add_filter( 'fictop_import_time_budget', '__return_zero' );
-		$this->assertSame( 2, Fictop_Import::import_content( $path )['remaining'] );
-		remove_filter( 'fictop_import_time_budget', '__return_zero' );
-
-		$this->assertSame( 2, Fictop_Import::import_content( $path )['stories'] );
+		// Without a log, a story is never left halfway.
+		$report = Fictop_Import::import_content( $path, false, '', 0 );
+		$this->assertSame( array( 1, 1, 1 ), array( $report['stories'], $report['chapters'], $report['remaining'] ) );
+		$report = Fictop_Import::import_content( $path );
+		$this->assertSame( array( 1, 1, 0 ), array( $report['stories'], $report['skipped'], $report['remaining'] ) );
 		$copy = current( get_posts( array( 'post_type' => 'fictopolis_story', 'post_status' => 'any', 'title' => 'First', 'exclude' => array( $first ), 'suppress_filters' => true ) ) );
 
 		// The server stopped in the middle of this one.
@@ -512,21 +512,191 @@ class TransferTest extends Fictop_Test_Case {
 			return count( get_posts( array( 'post_type' => 'fictopolis_story', 'post_status' => 'any', 'posts_per_page' => -1, 'suppress_filters' => true ) ) );
 		};
 
-		// There is only time for one story in the first request.
+		add_filter( 'fictop_transfer_seconds', '__return_zero' );
 		$start = $count();
-		$limit = function () use ( $count, $start ) {
-			return $count() > $start ? 0 : 40;
-		};
-		add_filter( 'fictop_import_time_budget', $limit );
-		$this->assertSame( array( 'finished' => false, 'stories' => 1 ), Fictop_Transfer_Files::import( $token ) );
-		remove_filter( 'fictop_import_time_budget', $limit );
-
-		$done = array( 'finished' => true, 'stories' => 2 );
-		$this->assertSame( $done, Fictop_Transfer_Files::import( $token ) );
+		for ( $requests = 1; ! Fictop_Transfer_Files::import( $token )['finished']; $requests++ ) {
+			$this->assertLessThan( 50, $requests );
+		}
+		$this->assertGreaterThan( 3, $requests );
 		$this->assertSame( $start + 2, $count() );
+
+		$done = array( 'finished' => true, 'done' => 2, 'total' => 2 );
 		// The last answer was lost, so the browser asks again.
 		$this->assertSame( $done, Fictop_Transfer_Files::import( $token ) );
 		$this->assertSame( $start + 2, $count() );
+	}
+
+	private function count_images() {
+		global $wpdb;
+
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment'" );
+	}
+
+	/**
+	 * Export and import again and again with no time, so that every place where the work can stop is used.
+	 */
+	public function test_export_and_import_can_stop_anywhere() {
+		$old_id = $this->create_full_story();
+		$other  = $this->create_story( $this->author_id, 'Other' );
+		$this->create_chapter( $other );
+		$whole  = $this->export( Fictop_Export::KIND_CONTENT, null, true );
+
+		$path = $this->get_path();
+		$this->assertTrue( Fictop_Export::start_content( $path, array(), true ) );
+		for ( $steps = 1; ! Fictop_Export::advance( $path, 0 )['finished']; $steps++ ) {
+			$this->assertLessThan( 50, $steps );
+			// The server stopped while it was writing.
+			file_put_contents( $path, 'half of an entry', FILE_APPEND );
+			file_put_contents( $path . '.list', 'half of an entry', FILE_APPEND );
+		}
+		$this->assertGreaterThan( 4, $steps );
+		$this->assertFileDoesNotExist( $path . '.state' );
+
+		$zips = array( new ZipArchive(), new ZipArchive() );
+		$this->assertTrue( $zips[0]->open( $whole ) );
+		$this->assertTrue( $zips[1]->open( $path, ZipArchive::CHECKCONS ) );
+		$this->assertSame( $zips[0]->numFiles, $zips[1]->numFiles );
+		for ( $i = 0; $i < $zips[0]->numFiles; $i++ ) {
+			$name = $zips[0]->getNameIndex( $i );
+			if ( 'manifest.json' !== $name ) {
+				$this->assertSame( $zips[0]->getFromName( $name ), $zips[1]->getFromName( $name ), $name );
+			}
+		}
+
+		$this->move_site( $path );
+		wp_delete_post( $other, true );
+		$this->delete_everything( $old_id );
+		$images = $this->count_images();
+		$log    = $this->get_path();
+		for ( $steps = 1; true; $steps++ ) {
+			$report = Fictop_Import::import_content( $path, false, $log, 0 );
+			if ( ! $report['remaining'] ) {
+				break;
+			}
+			$this->assertLessThan( 60, $steps );
+			// The server stopped before it wrote the last line completely.
+			file_put_contents( $log, '["current","chap', FILE_APPEND );
+		}
+		$this->assertGreaterThan( 10, $steps );
+		$this->assertSame( array( 2, 3, 2, 2, 0, 0, array() ), array( $report['stories'], $report['chapters'], $report['comments'], $report['users'], $report['skipped'], $report['failed_images'], $report['messages'] ) );
+		$this->assertSame( $images + 1, $this->count_images() );
+
+		$story    = $this->find( 'It\'s a "full" \\ story' );
+		$chapters = $this->get_chapters( $story->ID );
+		$this->assertSame( 'publish', $story->post_status );
+		$this->assertSame( array( 'publish', 'draft' ), wp_list_pluck( $chapters, 'post_status' ) );
+		$comments = get_comments( array( 'post_id' => $chapters[0]->ID, 'orderby' => 'comment_ID', 'order' => 'ASC' ) );
+		$this->assertSame( array( 'Great', 'Thanks' ), wp_list_pluck( $comments, 'comment_content' ) );
+		$this->assertSame( $comments[0]->comment_ID, $comments[1]->comment_parent );
+		$index = $this->get_index( $story->ID );
+		$this->assertSame( array( 123, 7, 1, 2 ), array_map( 'intval', array( $index->view_count, $index->likes_total, $index->follow_count, $index->comment_count ) ) );
+		$this->assertCount( 1, Fictop_Series::get_entries( $this->find( 'Transfer series', Fictop_Series::POST_TYPE )->ID ) );
+	}
+
+	public function test_what_the_server_stopped_is_not_repeated() {
+		$old_id = $this->create_full_story();
+		$path   = $this->move_site( $this->export( Fictop_Export::KIND_CONTENT, null, true ) );
+		$this->delete_everything( $old_id );
+
+		// The server stops after each new chapter and comment, before the log knows about it.
+		$log  = $this->get_path();
+		$stop = function () {
+			throw new RuntimeException( 'stopped' );
+		};
+		foreach ( array( 'save_post_fictopolis_chapter', 'wp_insert_comment' ) as $hook ) {
+			add_action( $hook, $stop, 999 );
+			try {
+				Fictop_Import::import_content( $path, false, $log );
+				$this->fail( 'It did not stop.' );
+			} catch ( RuntimeException $error ) {
+				$this->assertSame( 'stopped', $error->getMessage() );
+			}
+			remove_action( $hook, $stop, 999 );
+		}
+
+		$report = Fictop_Import::import_content( $path, false, $log );
+		$this->assertSame( array( 1, 2, 2 ), array( $report['stories'], $report['chapters'], $report['comments'] ) );
+		$chapters = $this->get_chapters( $this->find( 'It\'s a "full" \\ story' )->ID );
+		$this->assertCount( 2, $chapters );
+		$this->assertCount( 2, get_comments( array( 'post_id' => $chapters[0]->ID ) ) );
+	}
+
+	public function test_image_that_stops_the_server_is_left_out() {
+		$old_id = $this->create_full_story();
+		$path   = $this->move_site( $this->export( Fictop_Export::KIND_CONTENT ) );
+		$this->delete_everything( $old_id );
+
+		$log  = $this->get_path();
+		$stop = function () {
+			throw new RuntimeException( 'stopped' );
+		};
+		add_action( 'add_attachment', $stop );
+		for ( $i = 0; $i < Fictop_Import::IMAGE_ATTEMPTS; $i++ ) {
+			try {
+				Fictop_Import::import_content( $path, false, $log );
+				$this->fail( 'It did not stop.' );
+			} catch ( RuntimeException $error ) {
+				$this->assertSame( 'stopped', $error->getMessage() );
+			}
+		}
+		$report = Fictop_Import::import_content( $path, false, $log );
+		$this->assertSame( array( 1, 1 ), array( $report['stories'], $report['failed_images'] ) );
+	}
+
+	public function test_export_in_several_requests() {
+		$story_id = $this->create_story( $this->author_id, 'First' );
+		$this->create_chapter( $story_id );
+		wp_set_current_user( $this->author_id );
+		$this->assertSame( 'permission', Fictop_Transfer_Files::start_export( Fictop_Export::KIND_CONTENT )->get_error_code() );
+		$this->assertSame( 'expired', Fictop_Transfer_Files::continue_export( Fictop_Export::KIND_AUTHOR, 'x' )->get_error_code() );
+
+		add_filter( 'fictop_transfer_seconds', '__return_zero' );
+		$token = Fictop_Transfer_Files::start_export( Fictop_Export::KIND_AUTHOR )['token'];
+		for ( $steps = 1; ! Fictop_Transfer_Files::continue_export( Fictop_Export::KIND_AUTHOR, $token )['finished']; $steps++ ) {
+			$this->assertLessThan( 10, $steps );
+		}
+		$this->assertSame( 2, $steps );
+		// The last answer was lost, so the browser asks again.
+		$this->assertSame( array( 'finished' => true, 'done' => 1, 'total' => 1 ), Fictop_Transfer_Files::continue_export( Fictop_Export::KIND_AUTHOR, $token ) );
+
+		ob_start();
+		Fictop_Transfer_Files::render_parts( Fictop_Export::KIND_AUTHOR, 'button' );
+		$html = ob_get_clean();
+		$this->assertSame( 1, substr_count( $html, '<li>' ) );
+		$this->assertStringContainsString( '.zip</a>', $html );
+	}
+
+	public function test_requests_get_shorter_when_the_server_stops_them() {
+		$this->create_story( $this->author_id, 'First' );
+		$token   = $this->send( Fictop_Export::KIND_CONTENT, $this->split( $this->move_site( $this->export( Fictop_Export::KIND_CONTENT ) ), 1000 ) );
+		$seconds = function () {
+			return get_transient( Fictop_Transfer_Files::UPLOAD_TRANSIENT . get_current_user_id() )['seconds'];
+		};
+		$stop    = function () {
+			throw new RuntimeException( 'stopped' );
+		};
+		add_action( 'save_post_fictopolis_story', $stop );
+		foreach ( array( 10, 5, 2.5 ) as $expected ) {
+			try {
+				Fictop_Transfer_Files::import( $token );
+				$this->fail( 'It did not stop.' );
+			} catch ( RuntimeException $error ) {
+				$this->assertEquals( $expected, $seconds() );
+			}
+		}
+		remove_action( 'save_post_fictopolis_story', $stop );
+		$this->assertTrue( Fictop_Transfer_Files::import( $token )['finished'] );
+	}
+
+	public function test_import_that_does_not_fit_is_refused_before_it_is_sent() {
+		add_filter( 'fictop_free_disk_space', function () {
+			return 15;
+		} );
+		$start = function ( $bytes ) {
+			$result = Fictop_Transfer_Files::start( Fictop_Export::KIND_CONTENT, array( array( 'size' => $bytes ) ) );
+			return is_wp_error( $result ) ? $result->get_error_code() : 'ok';
+		};
+		$this->assertSame( array( 'ok', 'no_space' ), array( $start( 5 ), $start( 20 ) ) );
 	}
 
 	public function test_images_can_be_larger_than_an_upload() {
@@ -587,6 +757,12 @@ class TransferTest extends Fictop_Test_Case {
 		update_user_meta( $this->author_id, 'fictop_banned', '1' );
 		$this->assertFalse( Fictop_Author_Transfer::can_import( $this->author_id ) );
 		$this->assertFalse( Fictop_Author_Transfer::can_import( 0 ) );
+
+		$this->create_story( $this->author_id, 'First' );
+		wp_set_current_user( $this->author_id );
+		$token = Fictop_Transfer_Files::start_export( Fictop_Export::KIND_AUTHOR )['token'];
+		$this->assertTrue( Fictop_Transfer_Files::continue_export( Fictop_Export::KIND_AUTHOR, $token )['finished'] );
+		$this->assertSame( 'permission', Fictop_Transfer_Files::start( Fictop_Export::KIND_AUTHOR, array( array( 'size' => 10 ) ) )->get_error_code() );
 	}
 
 	public function test_settings_arrive_without_the_keys_of_the_site() {
