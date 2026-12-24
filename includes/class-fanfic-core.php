@@ -93,6 +93,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-slug-tracker.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-redirects.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-templates.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-menu.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-shortcodes.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-author-dashboard.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-comments.php';
@@ -206,6 +207,7 @@ class Fanfic_Core {
 
 		// Initialize template system
 		Fanfic_Templates::init();
+		Fanfic_Menu::init();
 
 		// Initialize shortcodes
 		Fanfic_Shortcodes::init();

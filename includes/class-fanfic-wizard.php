@@ -515,6 +515,11 @@ class Fanfic_Wizard {
 				Fanfic_URL_Config::render_homepage_settings( true );
 			}
 			?>
+			<?php if ( Fanfic_Menu::get_available_menus() ) : ?>
+				<?php $draft = get_option( 'fanfic_wizard_draft', array() ); ?>
+				<h3><label for="fanfic_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fanfiction-manager' ); ?></label></h3>
+				<?php Fanfic_Menu::render_menu_select( isset( $draft['step_1']['menu_id'] ) ? $draft['step_1']['menu_id'] : 0 ); ?>
+			<?php endif; ?>
 			<!-- Statistical Data Notice -->
 			<div class="notice notice-info inline" style="margin: 20px 0;">
 				<p>
@@ -944,6 +949,14 @@ class Fanfic_Wizard {
 						</tr>
 					<?php endif; ?>
 
+					<?php $menus = Fanfic_Menu::get_available_menus(); ?>
+					<?php if ( $menus ) : ?>
+						<tr>
+							<td><?php esc_html_e( 'Add Fanfiction to a menu', 'fanfiction-manager' ); ?></td>
+							<td><?php echo esc_html( isset( $step_1['menu_id'], $menus[ $step_1['menu_id'] ] ) ? $menus[ $step_1['menu_id'] ] : __( 'Do not change my menus', 'fanfiction-manager' ) ); ?></td>
+						</tr>
+					<?php endif; ?>
+
 					<!-- Step 2: URL Settings -->
 					<tr>
 						<td colspan="2" style="background: #f9f9f9; font-weight: bold;">
@@ -1245,6 +1258,11 @@ class Fanfic_Wizard {
 			$step_data['homepage_source_id'] = 0;
 		}
 
+		// Menu that receives the Fanfiction submenu
+		if ( ! empty( $_POST['fanfic_menu_id'] ) ) {
+			$step_data['menu_id'] = absint( $_POST['fanfic_menu_id'] );
+		}
+
 		// Save to draft
 		$draft['step_1'] = $step_data;
 		update_option( 'fanfic_wizard_draft', $draft );
@@ -1522,7 +1540,7 @@ class Fanfic_Wizard {
 					$this->complete_classification( $draft );
 					break;
 				case 'pages':
-					$this->complete_pages();
+					$this->complete_pages( $draft );
 					break;
 				case 'terms':
 					$this->create_taxonomy_terms();
@@ -1580,12 +1598,13 @@ class Fanfic_Wizard {
 	}
 
 	/**
-	 * Create the system pages and set the homepage, or send the errors
+	 * Create the system pages, set the homepage and the menu, or send the errors
 	 *
 	 * @since 1.0.37
+	 * @param array $draft Wizard draft configuration.
 	 * @return void
 	 */
-	private function complete_pages() {
+	private function complete_pages( $draft ) {
 		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
 			Fanfic_Homepage_State::sync_homepage_settings();
 		}
@@ -1616,6 +1635,14 @@ class Fanfic_Wizard {
 
 		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
 			Fanfic_Homepage_State::sync_homepage_settings();
+		}
+
+		// A menu that already has the items is no longer available, so a retry adds nothing.
+		if ( isset( $draft['step_1']['menu_id'], Fanfic_Menu::get_available_menus()[ $draft['step_1']['menu_id'] ] ) ) {
+			$menu_result = Fanfic_Menu::add_submenu( $draft['step_1']['menu_id'] );
+			if ( is_wp_error( $menu_result ) ) {
+				wp_send_json_error( array( 'message' => $menu_result->get_error_message() ) );
+			}
 		}
 	}
 

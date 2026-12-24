@@ -58,7 +58,6 @@ class Fanfic_Templates {
 		add_action( 'admin_post_fanfic_rebuild_pages', array( __CLASS__, 'rebuild_pages' ) );
 		add_action( 'admin_post_fanfic_fix_page_shortcodes', array( __CLASS__, 'fix_page_shortcodes' ) );
 		add_action( 'admin_post_fanfic_fix_homepage', array( __CLASS__, 'fix_homepage_settings' ) );
-		add_filter( 'wp_nav_menu_objects', array( __CLASS__, 'filter_menu_items_by_login_status' ), 10, 2 );
 		add_filter( 'wp_insert_post_data', array( __CLASS__, 'reserve_plugin_urls' ), 10, 2 );
 	}
 
@@ -979,7 +978,7 @@ class Fanfic_Templates {
 
 		// Create navigation menu if pages were created successfully
 		if ( $success ) {
-			self::create_fanfiction_menu( $page_ids );
+			Fanfic_Menu::create();
 		}
 
 		// Build summary message
@@ -1227,145 +1226,6 @@ class Fanfic_Templates {
 			admin_url( 'admin.php' )
 		) );
 		exit;
-	}
-
-	/**
-	 * Create or recreate the Fanfiction Automatic Menu
-	 *
-	 * @since 1.0.0
-	 * @param array $page_ids Array of system page IDs.
-	 * @return int|WP_Error Menu ID on success, WP_Error on failure.
-	 */
-	public static function create_fanfiction_menu( $page_ids ) {
-		$menu_name = 'Fanfiction Automatic Menu';
-		$menu_id = null;
-
-		// Check if the menu exists.
-		$existing_menu = wp_get_nav_menu_object( $menu_name );
-
-		if ( $existing_menu ) {
-			$menu_id = $existing_menu->term_id;
-
-			// Get all items from the menu
-			$menu_items = wp_get_nav_menu_items( $menu_id );
-			$item_count = is_array( $menu_items ) ? count( $menu_items ) : 0;
-
-			if ( ! empty( $menu_items ) ) {
-				$deleted = 0;
-				foreach ( (array) $menu_items as $menu_item ) {
-					wp_delete_post( $menu_item->ID, true );
-					$deleted++;
-				}
-			}
-		} else {
-			$menu_id = wp_create_nav_menu( $menu_name );
-		}
-
-		if ( is_wp_error( $menu_id ) || ! $menu_id ) {
-			return $menu_id;
-		}
-
-		$url_manager = Fanfic_URL_Manager::get_instance();
-
-		// Menu item position counter
-		$position = 0;
-
-		wp_update_nav_menu_item( $menu_id, 0, array(
-			'menu-item-title'   => __( 'Home', 'fanfiction-manager' ),
-			'menu-item-url'     => home_url( '/' ),
-			'menu-item-status'  => 'publish',
-			'menu-item-position' => ++$position,
-			'menu-item-classes' => 'fanfic-menu-home',
-		) );
-
-		$dashboard_url = $url_manager->get_page_url( 'dashboard' );
-		if ( ! empty( $dashboard_url ) ) {
-			wp_update_nav_menu_item( $menu_id, 0, array(
-				'menu-item-title'   => __( 'Dashboard', 'fanfiction-manager' ),
-				'menu-item-url'     => $dashboard_url,
-				'menu-item-status'  => 'publish',
-				'menu-item-position' => ++$position,
-				'menu-item-classes' => 'fanfic-menu-dashboard menu-item-logged-in',
-			) );
-		}
-
-		// 3. STORIES ARCHIVE (always visible)
-		$archive_url = function_exists( 'fanfic_get_story_archive_url' ) ? fanfic_get_story_archive_url() : get_post_type_archive_link( 'fanfiction_story' );
-		if ( ! empty( $archive_url ) ) {
-			wp_update_nav_menu_item( $menu_id, 0, array(
-				'menu-item-title'   => __( 'Stories Archive', 'fanfiction-manager' ),
-				'menu-item-url'     => $archive_url,
-				'menu-item-status'  => 'publish',
-				'menu-item-position' => ++$position,
-				'menu-item-classes' => 'fanfic-menu-archive',
-			) );
-		}
-
-		// 5. MEMBERS (always visible)
-		$members_url = $url_manager->get_page_url( 'members' );
-		if ( ! empty( $members_url ) ) {
-			wp_update_nav_menu_item( $menu_id, 0, array(
-				'menu-item-title'   => __( 'Members', 'fanfiction-manager' ),
-				'menu-item-url'     => $members_url,
-				'menu-item-status'  => 'publish',
-				'menu-item-position' => ++$position,
-				'menu-item-classes' => 'fanfic-menu-members',
-			) );
-		}
-
-		// 6. LOGIN (logged out only)
-		if ( isset( $page_ids['login'] ) && $page_ids['login'] > 0 ) {
-			$login_url = get_permalink( $page_ids['login'] );
-			if ( ! empty( $login_url ) ) {
-				wp_update_nav_menu_item( $menu_id, 0, array(
-					'menu-item-title'   => __( 'Login', 'fanfiction-manager' ),
-					'menu-item-url'     => $login_url,
-					'menu-item-status'  => 'publish',
-					'menu-item-position' => ++$position,
-					'menu-item-classes' => 'fanfic-menu-login menu-item-logged-out',
-				) );
-			}
-		}
-
-		// 7. LOGOUT (logged in only)
-		wp_update_nav_menu_item( $menu_id, 0, array(
-			'menu-item-title'   => __( 'Logout', 'fanfiction-manager' ),
-			'menu-item-url'     => wp_logout_url( home_url( '/' ) ),
-			'menu-item-status'  => 'publish',
-			'menu-item-position' => ++$position,
-			'menu-item-classes' => 'fanfic-menu-logout menu-item-logged-in',
-		) );
-
-		return $menu_id;
-	}
-
-	/**
-	 * Filter menu items based on user login status
-	 *
-	 * Hides items with 'menu-item-logged-in' class if user is logged out
-	 * Hides items with 'menu-item-logged-out' class if user is logged in
-	 *
-	 * @since 1.0.0
-	 * @param array $items Menu items.
-	 * @param mixed $menu Menu object.
-	 * @return array Filtered menu items.
-	 */
-	public static function filter_menu_items_by_login_status( $items, $menu ) {
-		$is_logged_in = is_user_logged_in();
-
-		foreach ( $items as $key => $item ) {
-			// Hide logged-in items if user is logged out
-			if ( ! $is_logged_in && in_array( 'menu-item-logged-in', $item->classes, true ) ) {
-				unset( $items[ $key ] );
-			}
-
-			// Hide logged-out items if user is logged in
-			if ( $is_logged_in && in_array( 'menu-item-logged-out', $item->classes, true ) ) {
-				unset( $items[ $key ] );
-			}
-		}
-
-		return $items;
 	}
 
 	/**

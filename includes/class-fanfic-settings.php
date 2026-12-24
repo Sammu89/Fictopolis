@@ -2783,6 +2783,16 @@ class Fanfic_Settings {
 			<?php
 		}
 
+		// Result of adding the Fanfiction submenu to a menu
+		if ( isset( $_GET['menu_added'] ) ) {
+			$menu_added = 'true' === $_GET['menu_added'];
+			?>
+			<div class="notice notice-<?php echo $menu_added ? 'success' : 'error'; ?> is-dismissible">
+				<p><?php echo $menu_added ? esc_html__( 'Fanfiction is now in the menu.', 'fanfiction-manager' ) : esc_html__( 'Fanfiction could not be added to the menu.', 'fanfiction-manager' ); ?></p>
+			</div>
+			<?php
+		}
+
 		// Success message for template reset
 		if ( isset( $_GET['template_reset'] ) && 'true' === $_GET['template_reset'] ) {
 			?>
@@ -3495,8 +3505,7 @@ class Fanfic_Settings {
 		}
 		self::cleanup_memory();
 
-		$menu_name = 'Fanfiction Automatic Menu';
-		$menu = wp_get_nav_menu_object( $menu_name );
+		$menu = wp_get_nav_menu_object( Fanfic_Menu::NAME );
 
 		if ( $menu ) {
 			// Get the full menu item objects, as 'fields' => 'ids' is buggy in wp_get_nav_menu_items.
@@ -3510,6 +3519,7 @@ class Fanfic_Settings {
 			// Now that the items are gone, it's safe and fast to delete the menu term.
 			wp_delete_nav_menu( $menu->term_id );
 		}
+		Fanfic_Menu::remove_from_site_menus();
 		self::cleanup_memory();
 
 		global $wpdb;
