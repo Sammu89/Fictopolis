@@ -41,6 +41,8 @@ $fanfic_render_theme_header = static function() use ( $use_block_shell, $block_h
 		if ( function_exists( 'wp_body_open' ) ) {
 			wp_body_open();
 		}
+		// WordPress puts the templates of block themes in this element, and the themes give it the side margins
+		echo '<div class="wp-site-blocks">';
 		echo $block_header_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		return;
 	}
@@ -51,6 +53,7 @@ $fanfic_render_theme_header = static function() use ( $use_block_shell, $block_h
 $fanfic_render_theme_footer = static function() use ( $use_block_shell, $block_footer_markup ) {
 	if ( $use_block_shell ) {
 		echo $block_footer_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '</div>';
 		wp_footer();
 		?>
 		</body>

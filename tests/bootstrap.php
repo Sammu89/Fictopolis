@@ -18,7 +18,15 @@ tests_add_filter(
 
 // Before the first test, because each test undoes its own database changes.
 // WordPress activates a plugin before the plugin loads its classes, so this runs before fanfic_init().
-tests_add_filter( 'init', array( 'Fanfic_Core', 'activate' ), -1 );
+tests_add_filter(
+	'init',
+	function () {
+		Fanfic_Core::activate();
+		// The tests have no setup wizard, so the classification tables are created now.
+		delete_transient( 'fanfic_skip_classification' );
+	},
+	-1
+);
 
 require $wp_phpunit_dir . '/includes/bootstrap.php';
 

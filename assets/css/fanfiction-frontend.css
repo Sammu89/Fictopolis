@@ -1146,9 +1146,12 @@ input:disabled,
 
 .fanfic-form-field.fanfic-checkbox-field input[type="checkbox"],
 .fanfic-form-field.fanfic-radio-field input[type="radio"] {
-	width: auto;
+	flex: none;
+	width: 20px;
+	height: 20px;
 	margin-right: 8px;
 	margin-top: 2px;
+	appearance: auto;
 }
 
 .fanfic-comment-option {
@@ -2746,6 +2749,10 @@ input:disabled,
 	min-height: var(--touch-target-min);
 }
 
+:is(.fanfic-login-form, .fanfic-register-form, .fanfic-password-reset-form) {
+	max-width: 480px;
+}
+
 :is(.fanfic-login-form-wrapper, .fanfic-register-form-wrapper, .fanfic-password-reset-form-wrapper) .fanfic-messages-container {
 	margin-bottom: 24px;
 }
@@ -3134,7 +3141,7 @@ color: var(--color-text-muted);
 .fanfic-status-archive {
 	max-width: 1200px;
 	margin: 0 auto;
-	padding: var(--space-6);
+	padding: var(--space-6) 0;
 }
 
 .fanfic-stories-page .fanfic-archive-content,
@@ -5204,6 +5211,7 @@ body.fanfic-member-profile .wp-block-post-title {
 .fanfic-message-fullpage {
 	max-width: 600px;
 	flex-direction: column;
+	align-items: center;
 	text-align: center;
 	padding: 40px 30px;
 	border-radius: var(--radius-lg);
@@ -7447,9 +7455,6 @@ input:checked + .fanfic-slider:before {
 }
 
 .fanfic-breadcrumb-list {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -7457,8 +7462,8 @@ input:checked + .fanfic-slider:before {
 }
 
 .fanfic-breadcrumb-item {
-	display: flex;
-	align-items: center;
+	display: inline;
+	margin: 0;
 	color: var(--color-text-muted);
 }
 
@@ -7863,7 +7868,7 @@ a.fanfic-botaozinho:hover,
 	display: none;
 }
 
-.fanfic-page .search-story-card-open {
+:is(#fanfic, html) .search-story-card .search-story-card-open.search-story-card-open {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -7981,7 +7986,7 @@ a.fanfic-botaozinho:hover,
 	text-align: center;
 }
 
-.fanfic-page .fanfic-story-dialog-close {
+:is(#fanfic, html) .fanfic-story-dialog .fanfic-story-dialog-close.fanfic-story-dialog-close {
 	position: sticky;
 	top: 12px;
 	z-index: 1;
@@ -8000,7 +8005,7 @@ a.fanfic-botaozinho:hover,
 	cursor: pointer;
 }
 
-.fanfic-page .fanfic-story-dialog-close:hover {
+:is(#fanfic, html) .fanfic-story-dialog .fanfic-story-dialog-close.fanfic-story-dialog-close:hover {
 	background: var(--background);
 }
 
@@ -8876,10 +8881,22 @@ ol.fanfic-list-stories {
 	}
 }
 
+/* Room for the three buttons in one line, also in themes with wide margins */
+@container (max-width: 345px) {
+	:is(#fanfic, html) .fanfic-story-actions .first-chapter-link.fanfic-button {
+		flex-basis: 0;
+		padding-inline: 12px;
+	}
+
+	.fanfic-story-page .fanfic-story-actions {
+		gap: 6px;
+	}
+}
+
 /* Light */
 .fanfic-story-page--light .fanfic-story-hero {
 	grid-template-columns: 128px minmax(0, 1fr);
-	align-items: end;
+	align-items: start;
 }
 
 .fanfic-story-page--light .fanfic-story-hero:not(:has(.fanfic-story-featured-image)) {
@@ -8925,6 +8942,7 @@ ol.fanfic-list-stories {
 
 	.fanfic-story-page--light .fanfic-story-hero {
 		grid-template-columns: 200px minmax(0, 1fr);
+		align-items: end;
 		gap: 32px;
 	}
 }
@@ -9390,6 +9408,11 @@ ol.fanfic-list-stories {
 
 .fanfic-chapter-page .chapters-navigation:not(:has(.chapter-nav-next)) .chapter-nav-prev {
 	grid-column: 1 / -1;
+}
+
+/* Some themes add a large space around every section */
+:where(.fanfic-page) section:where([class*="fanfic-"]) {
+	padding-block: 0;
 }
 
 /* The title of the page comes right below */
