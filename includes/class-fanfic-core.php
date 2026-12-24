@@ -42,7 +42,7 @@ class Fanfic_Core {
 	private function __construct() {
 		$this->load_dependencies();
 		// Load text domain immediately before any hooks (WordPress 6.7+ compatibility)
-		$this->load_textdomain();
+		self::load_textdomain();
 		$this->init_hooks();
 	}
 
@@ -2294,12 +2294,7 @@ class Fanfic_Core {
 			if ( $chapter_post instanceof WP_Post && 'fanfiction_chapter' === $chapter_post->post_type ) {
 				$chapter_text = trim( wp_strip_all_tags( (string) $chapter_post->post_content ) );
 				if ( '' !== $chapter_text ) {
-					$word_count = str_word_count( $chapter_text );
-					if ( $word_count <= 0 ) {
-						$split_words = preg_split( '/\s+/u', $chapter_text, -1, PREG_SPLIT_NO_EMPTY );
-						$word_count = is_array( $split_words ) ? count( $split_words ) : 0;
-					}
-					$config['chapterWordCount'] = absint( $word_count );
+					$config['chapterWordCount'] = fanfic_count_words( $chapter_text );
 				}
 			}
 		}
@@ -2575,12 +2570,45 @@ class Fanfic_Core {
 	/**
 	 * Load plugin text domain for translations
 	 */
-	public function load_textdomain() {
+	public static function load_textdomain() {
+		add_filter( 'load_textdomain_mofile', array( __CLASS__, 'use_similar_translation' ) );
+		add_filter( 'load_script_translation_file', array( __CLASS__, 'use_similar_translation' ) );
+
 		load_plugin_textdomain(
 			'fanfiction-manager',
 			false,
 			dirname( plugin_basename( FANFIC_PLUGIN_FILE ) ) . '/languages/'
 		);
+	}
+
+	/**
+	 * Use the translation of the main variant of a language when a variant has none
+	 *
+	 * WordPress shows English in Spanish (Mexico) when only Spanish (Spain) exists.
+	 *
+	 * @since 1.0.45
+	 * @param string|false $file Path of a .mo or .json translation file.
+	 * @return string|false
+	 */
+	public static function use_similar_translation( $file ) {
+		if ( ! $file || false === strpos( $file, 'fanfiction-manager-' ) || file_exists( $file ) ) {
+			return $file;
+		}
+
+		$main_variants = array(
+			'es' => 'es_ES',
+			'fr' => 'fr_FR',
+			'pt' => 'pt_PT',
+		);
+		$similar       = preg_replace_callback(
+			'/(fanfiction-manager-)(es|fr|pt)_[A-Za-z0-9_]+(?=\.mo$|-[^\/]+\.json$)/',
+			static function( $match ) use ( $main_variants ) {
+				return $match[1] . $main_variants[ $match[2] ];
+			},
+			$file
+		);
+
+		return file_exists( $similar ) ? $similar : $file;
 	}
 
 	/**
@@ -2599,7 +2627,11 @@ class Fanfic_Core {
 		// Verify template files exist
 		self::verify_template_files();
 
+		// The default genres and pages are created in the language of the site
+		self::load_textdomain();
+
 		// Load all required classes for activation
+		require_once FANFIC_INCLUDES_DIR . 'functions.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-post-types.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-taxonomies.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-roles-caps.php';
@@ -2734,9 +2766,9 @@ class Fanfic_Core {
 
 		// Critical template files that must exist
 		$required_templates = array(
-			'fanfiction-page-template.php' => 'Main page template',
-			'template-story-view.php'  => 'Single story template',
-			'template-chapter-view.php' => 'Single chapter template',
+			'fanfiction-page-template.php' => __( 'Main page template', 'fanfiction-manager' ),
+			'template-story-view.php'  => __( 'Single story template', 'fanfiction-manager' ),
+			'template-chapter-view.php' => __( 'Single chapter template', 'fanfiction-manager' ),
 		);
 
 		// Check if template directory exists
@@ -2778,8 +2810,8 @@ class Fanfic_Core {
 			?>
 			<div class="notice error-message">
 				<p>
-					<strong>Fanfiction Manager:</strong> The template directory is missing or not readable.
-					Please ensure the <code>templates/</code> directory exists in the plugin folder.
+					<strong><?php esc_html_e( 'Fanfiction Manager:', 'fanfiction-manager' ); ?></strong>
+					<?php esc_html_e( 'The "templates" folder of the plugin is missing or cannot be read. Install the plugin again to restore it.', 'fanfiction-manager' ); ?>
 				</p>
 			</div>
 			<?php
@@ -2791,16 +2823,13 @@ class Fanfic_Core {
 			delete_transient( 'fanfic_missing_templates' );
 			?>
 			<div class="notice notice-warning">
-				<p><strong>Fanfiction Manager:</strong> Some template files are missing:</p>
+				<p><strong><?php esc_html_e( 'Fanfiction Manager:', 'fanfiction-manager' ); ?></strong> <?php esc_html_e( 'Some template files are missing:', 'fanfiction-manager' ); ?></p>
 				<ul style="list-style: disc; margin-left: 20px;">
 					<?php foreach ( $missing_templates as $file => $label ) : ?>
 						<li><code><?php echo esc_html( $file ); ?></code> - <?php echo esc_html( $label ); ?></li>
 					<?php endforeach; ?>
 				</ul>
-				<p>
-					The plugin will attempt to use fallback templates, but functionality may be limited.
-					Please ensure all template files are present in the <code>templates/</code> directory.
-				</p>
+				<p><?php esc_html_e( 'Some pages may not work well until the files are back. Install the plugin again to restore them.', 'fanfiction-manager' ); ?></p>
 			</div>
 			<?php
 		}

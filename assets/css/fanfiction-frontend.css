@@ -8711,7 +8711,8 @@ ol.fanfic-list-stories {
 }
 
 .fanfic-story-details .fanfic-story-taxonomies-group {
-	grid-template-columns: 110px minmax(0, 1fr);
+	/* Wider only when a long word needs it, as in Russian. */
+	grid-template-columns: minmax(110px, min-content) minmax(0, 1fr);
 	margin-bottom: 6px;
 }
 

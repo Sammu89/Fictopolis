@@ -106,10 +106,8 @@ class Fanfic_Feeds {
 		$site_name = self::decode( get_bloginfo( 'name' ) );
 
 		return $story_id
-			/* translators: 1: story title, 2: site name */
-			? sprintf( __( '%1$s: new chapters on %2$s', 'fanfiction-manager' ), self::decode( get_post_field( 'post_title', $story_id ) ), $site_name )
-			/* translators: %s: site name */
-			: sprintf( __( 'New chapters on %s', 'fanfiction-manager' ), $site_name );
+			? sprintf( /* translators: 1: story title, 2: site name */ __( '%1$s: new chapters on %2$s', 'fanfiction-manager' ), self::decode( get_post_field( 'post_title', $story_id ) ), $site_name )
+			: sprintf( /* translators: %s: site name */ __( 'New chapters on %s', 'fanfiction-manager' ), $site_name );
 	}
 
 	/**

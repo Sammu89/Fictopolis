@@ -254,7 +254,7 @@
 				? (strings.chatClosedLabel || 'Chat closed')
 				: (status === 'ignored'
 					? (strings.statusIgnored || 'Ignored')
-					: (status === 'deleted' ? 'Deleted' : (strings.statusResolved || 'Resolved')));
+					: (status === 'deleted' ? __('Deleted', 'fanfiction-manager') : (strings.statusResolved || 'Resolved')));
 			const statusInfo = canSend
 				? ''
 				: '<p class="description">' + escapeHtml(closedLabel) + '</p>';
@@ -262,7 +262,7 @@
 			return '<h2>' + escapeHtml(strings.authorMessageTitle || 'Author Message') + '</h2>' +
 				'<div class="fanfic-report-details"><table class="widefat"><tbody>' +
 				'<tr><th>' + escapeHtml(__('Title', 'fanfiction-manager')) + '</th><td>' + escapeHtml(title) + '</td></tr>' +
-				'<tr><th>Author</th><td>' + escapeHtml(author) + '</td></tr>' +
+				'<tr><th>' + escapeHtml(__('Author', 'fanfiction-manager')) + '</th><td>' + escapeHtml(author) + '</td></tr>' +
 				'<tr><th>' + escapeHtml(strings.authorMessageLabel || 'Message') + '</th><td>' + entriesHtml + '</td></tr>' +
 				'</tbody></table></div>' +
 				statusInfo +
@@ -1303,7 +1303,7 @@
 	 * Show error message in modal
 	 */
 	function showModalError(message) {
-		var errorHtml = '<h2>Error</h2>' +
+		var errorHtml = '<h2>' + escapeHtml(__('Error', 'fanfiction-manager')) + '</h2>' +
 			'<p class="error">' + escapeHtml(message) + '</p>' +
 			'<div class="fanfic-admin-modal-actions">' +
 				'<button type="button" class="button fanfic-admin-modal-close">' + escapeHtml(__('Close', 'fanfiction-manager')) + '</button>' +

@@ -406,10 +406,10 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		$time_diff = human_time_diff( $date, current_time( 'timestamp' ) );
 
 		return sprintf(
-			'<abbr title="%s">%s %s</abbr>',
+			'<abbr title="%s">%s</abbr>',
 			esc_attr( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date ) ),
-			$time_diff,
-			__( 'ago', 'fanfiction-manager' )
+			/* translators: %s: time difference, such as "2 hours" */
+			esc_html( sprintf( __( '%s ago', 'fanfiction-manager' ), $time_diff ) )
 		);
 	}
 

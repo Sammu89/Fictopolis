@@ -81,7 +81,7 @@ class Fanfic_Appearance {
 			'white' => __( 'White', 'fanfiction-manager' ),
 			'grey'  => __( 'Light grey', 'fanfiction-manager' ),
 			'paper' => __( 'Paper', 'fanfiction-manager' ),
-			'tint'  => __( 'Light shade of the main colour', 'fanfiction-manager' ),
+			'tint'  => __( 'Light shade of the main color', 'fanfiction-manager' ),
 			'theme' => __( 'Same as the theme (light themes only)', 'fanfiction-manager' ),
 		);
 	}

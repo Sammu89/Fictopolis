@@ -500,7 +500,7 @@ class Fanfic_Settings {
 		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'fanfic_clear_cache' ) ) {
 			if ( class_exists( 'Fanfic_Templates' ) ) {
 				Fanfic_Templates::clear_theme_cache();
-				echo '<div class="notice notice-success is-dismissible"><p><strong>Theme cache cleared!</strong> Please refresh this page to see updated template status.</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Theme cache cleared. Refresh this page to see the current template status.', 'fanfiction-manager' ) . '</p></div>';
 			}
 		}
 
@@ -3099,20 +3099,20 @@ class Fanfic_Settings {
 		$common = array(
 			'site_name'    => get_bloginfo( 'name' ),
 			'site_url'     => home_url(),
-			'user_name'    => 'John Doe',
+			'user_name'    => __( 'Reader Name', 'fanfiction-manager' ),
 			'settings_url' => fanfic_get_dashboard_url() . '#notification-settings',
 		);
 
 		return array_merge(
 			$common,
 			array(
-				'author_name'   => 'Jane Smith',
-				'story_title'   => 'Sample Story Title',
+				'author_name'   => __( 'Author Name', 'fanfiction-manager' ),
+				'story_title'   => __( 'Sample Story Title', 'fanfiction-manager' ),
 				'story_url'     => home_url( '/story/sample-story' ),
-				'story_status'  => 'Finished',
-				'chapter_title' => 'Chapter 5: The Adventure Begins',
+				'story_status'  => __( 'Finished', 'fanfiction-manager' ),
+				'chapter_title' => __( 'Chapter 5: The Adventure Begins', 'fanfiction-manager' ),
 				'chapter_url'   => home_url( '/story/sample-story/chapter-5' ),
-				'comment_text'  => 'This is a great chapter! I really enjoyed the character development and can\'t wait to see what happens next.',
+				'comment_text'  => __( 'This is a great chapter! I cannot wait to see what happens next.', 'fanfiction-manager' ),
 			)
 		);
 	}

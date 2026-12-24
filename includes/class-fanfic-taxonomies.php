@@ -19,72 +19,110 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Fanfic_Taxonomies {
 	/**
-	 * Default terms used when taxonomy is empty.
+	 * Default genres, keyed by slug.
 	 *
-	 * @var string[]
+	 * The slugs are always in English, because the genre rules and the URLs use them.
+	 *
+	 * @return array[] Name and description of each genre.
 	 */
-	const DEFAULT_GENRES = array(
-		'Romance',
-		'Adventure',
-		'Drama',
-		'Horror',
-		'Mystery',
-		'Thriller',
-		'Crime',
-		'Fantasy',
-		'Science Fiction',
-		'Paranormal',
-		'Historical Fiction',
-		'Contemporary Lit',
-		'Comedy',
-		'Non-Fiction',
-		'Children',
-		'Teen',
-		'Young Adult',
-		'Short Story',
-		'Poetry',
-		'LGBTQ+',
-	);
+	public static function get_default_genres() {
+		return array(
+			'romance' => array(
+				'name'        => __( 'Romance', 'fanfiction-manager' ),
+				'description' => __( 'Stories centered on romantic relationships, emotional bonds, and love in its many forms.', 'fanfiction-manager' ),
+			),
+			'adventure' => array(
+				'name'        => __( 'Adventure', 'fanfiction-manager' ),
+				'description' => __( 'Action-driven stories focused on journeys, quests, danger, and discovery.', 'fanfiction-manager' ),
+			),
+			'drama' => array(
+				'name'        => __( 'Drama', 'fanfiction-manager' ),
+				'description' => __( 'Character-focused narratives exploring conflict, relationships, and emotional tension.', 'fanfiction-manager' ),
+			),
+			'horror' => array(
+				'name'        => __( 'Horror', 'fanfiction-manager' ),
+				'description' => __( 'Stories meant to frighten, disturb, or unsettle through fear, suspense, or the macabre.', 'fanfiction-manager' ),
+			),
+			'mystery' => array(
+				'name'        => __( 'Mystery', 'fanfiction-manager' ),
+				'description' => __( 'Plots built around secrets, investigations, puzzles, or unanswered questions.', 'fanfiction-manager' ),
+			),
+			'thriller' => array(
+				'name'        => __( 'Thriller', 'fanfiction-manager' ),
+				'description' => __( 'Fast-paced, high-tension stories involving danger, urgency, and escalating stakes.', 'fanfiction-manager' ),
+			),
+			'crime' => array(
+				'name'        => __( 'Crime', 'fanfiction-manager' ),
+				'description' => __( 'Stories dealing with criminal acts, investigations, justice, or the underworld.', 'fanfiction-manager' ),
+			),
+			'fantasy' => array(
+				'name'        => __( 'Fantasy', 'fanfiction-manager' ),
+				'description' => __( 'Fiction set in worlds with magic, mythical creatures, or supernatural systems.', 'fanfiction-manager' ),
+			),
+			'science-fiction' => array(
+				'name'        => __( 'Science Fiction', 'fanfiction-manager' ),
+				'description' => __( 'Stories exploring technology, science, space, or speculative futures.', 'fanfiction-manager' ),
+			),
+			'paranormal' => array(
+				'name'        => __( 'Paranormal', 'fanfiction-manager' ),
+				'description' => __( 'Fiction involving ghosts, spirits, supernatural phenomena, or unexplained forces.', 'fanfiction-manager' ),
+			),
+			'historical-fiction' => array(
+				'name'        => __( 'Historical Fiction', 'fanfiction-manager' ),
+				'description' => __( 'Stories set in real past periods, blending fictional narratives with historical settings.', 'fanfiction-manager' ),
+			),
+			'contemporary-lit' => array(
+				'name'        => __( 'Contemporary Lit', 'fanfiction-manager' ),
+				'description' => __( 'Fiction set in the modern world, focused on realistic characters and present-day issues.', 'fanfiction-manager' ),
+			),
+			'comedy' => array(
+				'name'        => __( 'Comedy', 'fanfiction-manager' ),
+				'description' => __( 'Stories written to amuse, entertain, or provoke laughter through humor or satire.', 'fanfiction-manager' ),
+			),
+			'non-fiction' => array(
+				'name'        => __( 'Non-Fiction', 'fanfiction-manager' ),
+				'description' => __( 'Works based on real events, facts, personal experiences, or true stories.', 'fanfiction-manager' ),
+			),
+			'children' => array(
+				'name'        => __( 'Children', 'fanfiction-manager' ),
+				'description' => __( 'Stories written for young readers, with age-appropriate themes and language. Any non-PG story will automatically remove this genre.', 'fanfiction-manager' ),
+			),
+			'teen' => array(
+				'name'        => __( 'Teen', 'fanfiction-manager' ),
+				'description' => __( 'Stories aimed at teenagers, often exploring identity, relationships, and growing up. 18+ warnings will automatically remove this genre.', 'fanfiction-manager' ),
+			),
+			'young-adult' => array(
+				'name'        => __( 'Young Adult', 'fanfiction-manager' ),
+				'description' => __( 'Narratives focused on young adult characters dealing with complex choices and transitions.', 'fanfiction-manager' ),
+			),
+			'short-story' => array(
+				'name'        => __( 'Short Story', 'fanfiction-manager' ),
+				'description' => __( 'Self-contained stories told in a brief format, usually focused on a single plot or idea. More than 10 chapters will automatically remove this genre.', 'fanfiction-manager' ),
+			),
+			'poetry' => array(
+				'name'        => __( 'Poetry', 'fanfiction-manager' ),
+				'description' => __( 'Works written in verse, emphasizing rhythm, imagery, and emotional expression.', 'fanfiction-manager' ),
+			),
+			'lgbtq' => array(
+				'name'        => __( 'LGBTQ+', 'fanfiction-manager' ),
+				'description' => __( 'Stories centered on LGBTQ+ characters, relationships, or themes of identity and representation.', 'fanfiction-manager' ),
+			),
+		);
+	}
 
 	/**
-	 * Default genre descriptions keyed by canonical slug.
+	 * Default statuses, keyed by slug.
 	 *
-	 * @var string[]
+	 * @return string[]
 	 */
-	const DEFAULT_GENRE_DESCRIPTIONS = array(
-		'romance'            => 'Stories centered on romantic relationships, emotional bonds, and love in its many forms.',
-		'adventure'          => 'Action-driven stories focused on journeys, quests, danger, and discovery.',
-		'drama'              => 'Character-focused narratives exploring conflict, relationships, and emotional tension.',
-		'horror'             => 'Stories meant to frighten, disturb, or unsettle through fear, suspense, or the macabre.',
-		'mystery'            => 'Plots built around secrets, investigations, puzzles, or unanswered questions.',
-		'thriller'           => 'Fast-paced, high-tension stories involving danger, urgency, and escalating stakes.',
-		'crime'              => 'Stories dealing with criminal acts, investigations, justice, or the underworld.',
-		'fantasy'            => 'Fiction set in worlds with magic, mythical creatures, or supernatural systems.',
-		'science-fiction'    => 'Stories exploring technology, science, space, or speculative futures.',
-		'paranormal'         => 'Fiction involving ghosts, spirits, supernatural phenomena, or unexplained forces.',
-		'historical-fiction' => 'Stories set in real past periods, blending fictional narratives with historical settings.',
-		'contemporary-lit'   => 'Fiction set in the modern world, focused on realistic characters and present-day issues.',
-		'comedy'             => 'Stories written to amuse, entertain, or provoke laughter through humor or satire.',
-		'non-fiction'        => 'Works based on real events, facts, personal experiences, or true stories.',
-		'children'           => 'Stories written for young readers, with age-appropriate themes and language. Any non-PG story will automatically remove this genre.',
-		'teen'               => 'Stories aimed at teenagers, often exploring identity, relationships, and growing up. 18+ warnings will automatically remove this genre.',
-		'young-adult'        => 'Narratives focused on young adult characters dealing with complex choices and transitions.',
-		'short-story'        => 'Self-contained stories told in a brief format, usually focused on a single plot or idea. More than 10 chapters will automatically remove this genre.',
-		'poetry'             => 'Works written in verse, emphasizing rhythm, imagery, and emotional expression.',
-		'lgbtq'              => 'Stories centered on LGBTQ+ characters, relationships, or themes of identity and representation.',
-	);
-
-	/**
-	 * Canonical status defaults keyed by stable slug.
-	 *
-	 * @var string[]
-	 */
-	const DEFAULT_STATUSES = array(
-		'ongoing'   => 'Ongoing',
-		'finished'  => 'Finished',
-		'on-hiatus' => 'On Hiatus',
-		'abandoned' => 'Abandoned',
-	);
+	public static function get_default_statuses() {
+		return array(
+			'ongoing'   => __( 'Ongoing', 'fanfiction-manager' ),
+			'finished'  => __( 'Finished', 'fanfiction-manager' ),
+			'on-hiatus' => __( 'On Hiatus', 'fanfiction-manager' ),
+			'abandoned' => __( 'Abandoned', 'fanfiction-manager' ),
+		);
+	}
 
 	/**
 	 * Register all taxonomies.
@@ -112,8 +150,12 @@ class Fanfic_Taxonomies {
 	 * @return void
 	 */
 	public static function ensure_default_terms() {
-		self::ensure_default_genres_if_empty();
-		self::ensure_default_statuses();
+		fanfic_run_in_site_language(
+			static function() {
+				self::ensure_default_genres_if_empty();
+				self::ensure_default_statuses();
+			}
+		);
 	}
 
 	/**
@@ -248,28 +290,16 @@ class Fanfic_Taxonomies {
 			return;
 		}
 
-		foreach ( self::DEFAULT_GENRES as $term_name ) {
-			if ( ! term_exists( $term_name, 'fanfiction_genre' ) ) {
-				$description = self::get_default_genre_description( $term_name );
-				$args = array();
-				if ( '' !== $description ) {
-					$args['description'] = $description;
-				}
-				wp_insert_term( $term_name, 'fanfiction_genre', $args );
-			}
+		foreach ( self::get_default_genres() as $slug => $genre ) {
+			wp_insert_term(
+				$genre['name'],
+				'fanfiction_genre',
+				array(
+					'slug'        => $slug,
+					'description' => $genre['description'],
+				)
+			);
 		}
-	}
-
-	/**
-	 * Get default description for a default genre label.
-	 *
-	 * @since 1.0.0
-	 * @param string $genre_name Genre display name.
-	 * @return string
-	 */
-	public static function get_default_genre_description( $genre_name ) {
-		$slug = sanitize_title( (string) $genre_name );
-		return isset( self::DEFAULT_GENRE_DESCRIPTIONS[ $slug ] ) ? (string) self::DEFAULT_GENRE_DESCRIPTIONS[ $slug ] : '';
 	}
 
 	/**
@@ -506,7 +536,7 @@ class Fanfic_Taxonomies {
 		$map = get_option( 'fanfic_default_status_term_ids', array() );
 		$map = is_array( $map ) ? $map : array();
 
-		foreach ( self::DEFAULT_STATUSES as $slug => $label ) {
+		foreach ( self::get_default_statuses() as $slug => $label ) {
 			$term_id = isset( $map[ $slug ] ) ? absint( $map[ $slug ] ) : 0;
 
 			// If we already track a term ID and it still exists, keep it (renamed is fine).
@@ -551,7 +581,7 @@ class Fanfic_Taxonomies {
 		$map     = get_option( 'fanfic_default_status_term_ids', array() );
 		$map     = is_array( $map ) ? $map : array();
 
-		foreach ( self::DEFAULT_STATUSES as $slug => $label ) {
+		foreach ( self::get_default_statuses() as $slug => $label ) {
 			$term_id = isset( $map[ $slug ] ) ? absint( $map[ $slug ] ) : 0;
 			$found   = false;
 

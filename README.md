@@ -7,6 +7,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 - Histórias e capítulos como tipos de conteúdo próprios (`fanfiction_story`, `fanfiction_chapter`), com taxonomias (por exemplo género e estado) e taxonomias personalizadas.
 - Painel do autor no *frontend*, formulários de história e de capítulo, edição de perfil e páginas de membros.
 - Coautores, seguidores, avaliações, contagem de visualizações e progresso de leitura.
+- Interface em inglês, espanhol, francês, português europeu, português do Brasil, indonésio, filipino, japonês, chinês simplificado e russo. Ver `docs/translations.md`.
 - Pesquisa com filtros (fandoms, idiomas, estado), com tabelas de índice de pesquisa. A pesquisa no texto dos capítulos é opcional.
 - Capítulos agendados, RSS por história e do site, e tamanho do texto à escolha do leitor.
 - Comentários, notificações na aplicação e por correio eletrónico (fila de envio).
@@ -40,7 +41,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 Para retomar o trabalho, comece por `RETOMAR.md`.
 
-Em desenvolvimento ativo. Versão do plugin: 1.0.44. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
+Em desenvolvimento ativo. Versão do plugin: 1.0.45. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
 
 ## Pacote para o WordPress.org
 

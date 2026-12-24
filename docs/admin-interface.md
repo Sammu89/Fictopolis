@@ -66,7 +66,7 @@ Configures core plugin behavior:
 
 ### Layout > General Tab
 Appearance of every plugin page, stored in the `fanfic_appearance` option (see `Fanfic_Appearance`):
-- Main colour: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
+- Main color: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
 - Background: white, light grey, paper, a light shade of the main colour, or the background of the theme.
 - Fonts: four pairs served from the plugin (no request to other sites), or the font of the theme.
 - Corners: straight, soft or round.

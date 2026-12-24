@@ -856,12 +856,10 @@ class Fanfic_Shortcodes_Buttons {
 			'follow' => array(
 				'inactive' => 'chapter' === $context
 					? __( 'Bookmark this chapter', 'fanfiction-manager' )
-					/* translators: %s: content type */
-					: sprintf( __( 'Follow this %s', 'fanfiction-manager' ), $object_type ),
+					: sprintf( /* translators: %s: content type */ __( 'Follow this %s', 'fanfiction-manager' ), $object_type ),
 				'active'   => 'chapter' === $context
 					? __( 'Remove bookmark from this chapter', 'fanfiction-manager' )
-					/* translators: %s: content type */
-					: sprintf( __( 'Remove follow from this %s', 'fanfiction-manager' ), $object_type ),
+					: sprintf( /* translators: %s: content type */ __( 'Remove follow from this %s', 'fanfiction-manager' ), $object_type ),
 			),
 			'like' => array(
 				/* translators: %s: content type */

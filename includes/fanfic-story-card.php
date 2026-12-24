@@ -840,6 +840,9 @@ function fanfic_get_story_card_html( $story_id ) {
 	}
 
 	$status = trim( (string) $card_index_data['status_name'] );
+	$status_term = '' !== $status ? get_term_by( 'name', $status, 'fanfiction_status' ) : false;
+	// The color comes from the slug, because the name can be in any language.
+	$status_slug = $status_term ? $status_term->slug : $status;
 	$word_count = absint( $card_index_data['word_count'] );
 	$chapters = absint( $card_index_data['chapter_count'] );
 	$story_views = absint( $card_index_data['view_count'] );
@@ -1151,7 +1154,7 @@ function fanfic_get_story_card_html( $story_id ) {
 
 	<div class="search-story-card-facts">
 		<?php if ( '' !== $status && Fanfic_Display::shows( 'list', 'status' ) ) : ?>
-			<span class="fanfic-status status-<?php echo esc_attr( sanitize_title( $status ) ); ?>"><?php echo esc_html( $status ); ?></span>
+			<span class="fanfic-status status-<?php echo esc_attr( sanitize_title( $status_slug ) ); ?>"><?php echo esc_html( $status ); ?></span>
 		<?php endif; ?>
 		<?php echo Fanfic_Display::shows( 'list', 'age' ) ? wp_kses_post( $age_badge ) : ''; ?>
 		<?php if ( $story_rating_avg > 0 && Fanfic_Display::shows( 'list', 'rating' ) ) : ?>

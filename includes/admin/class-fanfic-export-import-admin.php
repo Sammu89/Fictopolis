@@ -228,7 +228,7 @@ class Fanfic_Export_Import_Admin {
 			<div class="card">
 				<h2><?php esc_html_e( 'Import content', 'fanfiction-manager' ); ?></h2>
 				<p><?php esc_html_e( 'Adds the stories of a content file. Stories that are already here are not repeated or changed.', 'fanfiction-manager' ); ?></p>
-				<p><?php esc_html_e( 'Authors are recognised by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fanfiction-manager' ); ?></p>
+				<p><?php esc_html_e( 'Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fanfiction-manager' ); ?></p>
 				<?php self::render_form_start( 'fanfic_import_content', true ); ?>
 					<?php self::render_file_field( 'fanfic-content-file', __( 'Content file (.zip)', 'fanfiction-manager' ), '.zip', $size_help ); ?>
 					<p>

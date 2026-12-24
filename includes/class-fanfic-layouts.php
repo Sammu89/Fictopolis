@@ -75,7 +75,7 @@ class Fanfic_Layouts {
 					),
 					'light' => array(
 						'label'       => __( 'Light', 'fanfiction-manager' ),
-						'description' => __( 'A small cover next to the title, without a coloured band.', 'fanfiction-manager' ),
+						'description' => __( 'A small cover next to the title, without a colored band.', 'fanfiction-manager' ),
 					),
 				),
 			),
@@ -84,7 +84,7 @@ class Fanfic_Layouts {
 				'description' => '',
 				'layouts'     => array(
 					'centred' => array(
-						'label'       => __( 'Centred', 'fanfiction-manager' ),
+						'label'       => __( 'Centered', 'fanfiction-manager' ),
 						'description' => __( 'The title in the middle and the whole picture, not too large.', 'fanfiction-manager' ),
 					),
 					'strip'   => array(

@@ -800,7 +800,11 @@ foreach ( $definitions as $key => $def ) {
                     $story_path = sanitize_title( wp_unslash( $_POST['fanfic_story_path'] ) );
                     $sync_result = $this->sync_story_path_to_stories_page( $story_path );
                     if ( is_wp_error( $sync_result ) ) {
-                        $errors[] = __( 'Stories page slug sync failed: ', 'fanfiction-manager' ) . $sync_result->get_error_message();
+                        $errors[] = sprintf(
+                            /* translators: %s: error message */
+                            __( 'Stories page slug sync failed: %s', 'fanfiction-manager' ),
+                            $sync_result->get_error_message()
+                        );
                     }
                 }
             }
@@ -1017,9 +1021,9 @@ foreach ( $definitions as $key => $def ) {
             $deleted = Fanfic_Slug_Tracker::delete_redirect( $old_slug );
 
             if ( $deleted ) {
-                set_transient( 'fanfic_url_config_success', 'Redirect deleted successfully.', 30 );
+                set_transient( 'fanfic_url_config_success', __( 'Redirect deleted successfully.', 'fanfiction-manager' ), 30 );
             } else {
-                set_transient( 'fanfic_url_config_error', 'Failed to delete redirect.', 30 );
+                set_transient( 'fanfic_url_config_error', __( 'Failed to delete redirect.', 'fanfiction-manager' ), 30 );
             }
         }
 
