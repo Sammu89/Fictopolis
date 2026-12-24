@@ -56,5 +56,5 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 - **Regras do projeto:** `AGENTS.md`.
 - **Testes automáticos:** `tests/README.md`. O GitHub corre-os em cada *pull request*.
 - **Versão nova:** mude o número em `fictopolis.php` (duas vezes), `readme.txt` e `README.md`.
-- **Traduções:** depois de mudar textos, siga `docs/translations.md`. Em resumo: atualize o `.pot`, os `.po` e os `.mo` em `languages/` com o WP-CLI (`wp i18n make-pot`, `update-po`, `make-mo`, e `make-json` se mudar textos nos ficheiros JavaScript).
+- **Traduções:** depois de mudar textos, siga `docs/translations.md`. Em resumo: atualize o `.pot`, os `.po` e os `.mo` em `languages/` com o WP-CLI (`wp i18n make-pot`, `update-po`, `make-mo`, e `make-json --no-purge` se mudar textos nos ficheiros JavaScript).
 - **Zip para instalar:** `git archive --prefix=fictopolis/ -o fictopolis.zip HEAD`

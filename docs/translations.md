@@ -35,7 +35,7 @@ wp i18n make-mo languages
 ```
 
 ```bash
-wp i18n make-json languages
+wp i18n make-json languages --no-purge
 ```
 
 Commit the `.po`, `.mo` and `.json` files.

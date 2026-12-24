@@ -14053,11 +14053,680 @@ msgstr "Pagination des articles"
 msgid "No posts found."
 msgstr "Aucun article trouvé."
 
+#: assets/js/admin/custom-taxonomies.js:47
+msgid "Are you sure you want to delete this taxonomy? All terms and story associations will be permanently deleted. This cannot be undone."
+msgstr "Voulez-vous vraiment supprimer cette taxonomie ? Tous les termes et leurs liens avec les histoires seront supprimés définitivement. Cette action est irréversible."
+
+#: assets/js/admin/custom-taxonomy-terms.js:51
+msgid "Are you sure you want to delete this term? Stories using this term will lose their assignment."
+msgstr "Voulez-vous vraiment supprimer ce terme ? Les histoires qui l’utilisent le perdront."
+
+#: assets/js/admin/custom-taxonomy-terms.js:71
+msgid "Are you sure you want to delete the selected terms?"
+msgstr "Voulez-vous vraiment supprimer les termes sélectionnés ?"
+
+#: assets/js/admin/docs.js:48
+msgid "Failed to load documentation."
+msgstr "Impossible de charger la documentation."
+
+#: assets/js/admin/docs.js:56
+msgid "Request failed. Please reload the page and try again."
+msgstr "La requête a échoué. Rechargez la page et réessayez."
+
+#: assets/js/admin/email-templates.js:35
+msgid "Preview failed."
+msgstr "L’aperçu a échoué."
+
+#: assets/js/admin/email-templates.js:39
+msgid "Preview request failed."
+msgstr "La requête d’aperçu a échoué."
+
+#: assets/js/admin/email-templates.js:83
+msgid "Test email sent successfully!"
+msgstr "E-mail de test envoyé !"
+
+#: assets/js/admin/email-templates.js:85
+msgid "Failed to send test email."
+msgstr "Impossible d’envoyer l’e-mail de test."
+
+#: assets/js/admin/email-templates.js:89
+msgid "Test email request failed."
+msgstr "La requête d’e-mail de test a échoué."
+
+#: assets/js/admin/email-templates.js:103
+msgid "Are you sure you want to reset this template to default? This cannot be undone."
+msgstr "Voulez-vous vraiment rétablir la valeur par défaut de ce modèle ? Cette action est irréversible."
+
+#: assets/js/admin/email-templates.js:127
+msgid "Reset request failed."
+msgstr "La requête de rétablissement a échoué."
+
+#: assets/js/admin/languages.js:25
+msgid "Are you sure you want to delete this language? Stories using this language will lose their language assignment."
+msgstr "Voulez-vous vraiment supprimer cette langue ? Les histoires qui l’utilisent n’auront plus de langue attribuée."
+
+#: assets/js/admin/languages.js:46
+msgid "Are you sure you want to delete the selected languages?"
+msgstr "Voulez-vous vraiment supprimer les langues sélectionnées ?"
+
+#: assets/js/admin/rebuild-statuses.js:8
+msgid "Rebuilding…"
+msgstr "Reconstruction…"
+
+#: assets/js/admin/rebuild-statuses.js:19
+msgid "Rebuild failed. Please try again."
+msgstr "La reconstruction a échoué. Veuillez réessayer."
+
+#: assets/js/admin/settings-general.js:45
+msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
+msgstr "Attention : désactiver les coauteurs leur retire tout accès aux histoires. Chaque auteur et coauteur concerné recevra une notification. Les données sont conservées et seront rétablies si vous réactivez cette fonctionnalité."
+
+#: assets/js/admin/stories.js:10
+msgid "Please select at least one story."
+msgstr "Sélectionnez au moins une histoire."
+
+#: assets/js/admin/stories.js:15
+msgid "Are you sure you want to delete the selected stories? This action cannot be undone."
+msgstr "Voulez-vous vraiment supprimer les histoires sélectionnées ? Cette action est irréversible."
+
+#: assets/js/admin/stories.js:26
+msgid "Unblock selected stories? Authors will regain access."
+msgstr "Débloquer les histoires sélectionnées ? Les auteurs y auront de nouveau accès."
+
+#: assets/js/admin/stories.js:51
+msgid "Please select at least one story to block."
+msgstr "Sélectionnez au moins une histoire à bloquer."
+
+#: assets/js/admin/stories.js:66
+msgid "Please select a reason for blocking."
+msgstr "Sélectionnez un motif de blocage."
+
+#: assets/js/admin/stories.js:91
+msgid "Please select at least one story to change the author."
+msgstr "Sélectionnez au moins une histoire dont changer l’auteur."
+
+#: assets/js/admin/stories.js:107
+msgid "Please select at least one story to apply a genre to."
+msgstr "Sélectionnez au moins une histoire à laquelle appliquer un genre."
+
+#: assets/js/admin/stories.js:123
+msgid "Please select at least one story to change the status of."
+msgstr "Sélectionnez au moins une histoire dont changer l’état."
+
+#: assets/js/admin/stories.js:201
+msgid "Please select a new author."
+msgstr "Sélectionnez un nouvel auteur."
+
+#: assets/js/admin/stories.js:227
+#: assets/js/admin/stories.js:270
+#: assets/js/admin/stories.js:313
+msgid "An unexpected error occurred. Please try again."
+msgstr "Une erreur inattendue s’est produite. Veuillez réessayer."
+
+#: assets/js/admin/stories.js:249
+msgid "Changing genre..."
+msgstr "Changement du genre..."
+
+#: assets/js/admin/stories.js:292
+msgid "Changing status..."
+msgstr "Changement de l’état..."
+
+#: assets/js/admin/url-config.js:80
+msgid "Too long! Maximum 50 characters."
+msgstr "Trop long ! 50 caractères maximum."
+
+#: assets/js/admin/url-config.js:87
+msgid "Only lowercase letters, numbers, and hyphens allowed."
+msgstr "Seuls les minuscules, les chiffres et les tirets sont autorisés."
+
+#: assets/js/admin/url-config.js:98
+msgid "Valid slug"
+msgstr "Slug valide"
+
+#: assets/js/admin/url-config.js:120
+msgid "Please fix validation errors before saving."
+msgstr "Corrigez les erreurs avant d’enregistrer."
+
+#: assets/js/admin/users.js:29
+msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."
+msgstr "Voulez-vous vraiment suspendre cet utilisateur ? Il pourra toujours se connecter, mais ne pourra ni créer ni modifier de contenu."
+
+#: assets/js/admin/users.js:45
+msgid "Error banning user."
+msgstr "Erreur lors de la suspension de l’utilisateur."
+
+#: assets/js/admin/users.js:57
+msgid "Are you sure you want to unban this user?"
+msgstr "Voulez-vous vraiment lever la suspension de cet utilisateur ?"
+
+#: assets/js/admin/users.js:73
+msgid "Error unbanning user."
+msgstr "Erreur lors de la levée de la suspension."
+
+#: assets/js/admin/users.js:86
+msgid "Are you sure you want to promote this user?"
+msgstr "Voulez-vous vraiment promouvoir cet utilisateur ?"
+
+#: assets/js/admin/users.js:103
+#: assets/js/admin/users.js:201
+msgid "Error promoting user."
+msgstr "Erreur lors de la promotion de l’utilisateur."
+
+#: assets/js/admin/users.js:115
+msgid "Are you sure you want to remove the moderator role from this user? They will become an author if they have visible stories, otherwise they will become a reader."
+msgstr "Voulez-vous vraiment retirer le rôle de modérateur à cet utilisateur ? Il deviendra auteur s’il a des histoires visibles, sinon lecteur."
+
+#: assets/js/admin/users.js:131
+msgid "Error removing moderator role."
+msgstr "Erreur lors du retrait du rôle de modérateur."
+
+#: assets/js/admin/users.js:146
+msgid "Are you sure you want to remove the admin role from this user? They will become a moderator if they had no previous WordPress role, or revert to their previous role."
+msgstr "Voulez-vous vraiment retirer le rôle d’administrateur à cet utilisateur ? Il deviendra modérateur s’il n’avait pas d’autre rôle WordPress, ou retrouvera son rôle précédent."
+
+#: assets/js/admin/users.js:162
+msgid "Error removing admin role."
+msgstr "Erreur lors du retrait du rôle d’administrateur."
+
+#. translators: %s: role name
+#: assets/js/admin/users.js:182
+#, js-format
+msgid "Are you sure you want to promote this user to %s?"
+msgstr "Voulez-vous vraiment promouvoir cet utilisateur au rôle %s ?"
+
+#: assets/js/admin/users.js:198
+msgid "User promoted successfully!"
+msgstr "Utilisateur promu !"
+
+#: assets/js/admin/users.js:205
+msgid "An error occurred while promoting the user."
+msgstr "Une erreur s’est produite lors de la promotion de l’utilisateur."
+
+#: assets/js/admin/warnings.js:69
+msgid "Are you sure you want to delete this warning? This action cannot be undone."
+msgstr "Voulez-vous vraiment supprimer cet avertissement ? Cette action est irréversible."
+
+#. translators: %s: story
+#: assets/js/fictop-recent-activity.js:323
+#, js-format
+msgid "You browsed %s"
+msgstr "Vous avez consulté %s"
+
+#. translators: 1: chapter, 2: story
+#: assets/js/fictop-recent-activity.js:328
+#, js-format
+msgid "You read %1$s, part of %2$s"
+msgstr "Vous avez lu %1$s, de %2$s"
+
+#. translators: %s: story or chapter
+#: assets/js/fictop-recent-activity.js:331
+#, js-format
+msgid "You read %s"
+msgstr "Vous avez lu %s"
+
+#. translators: 1: number of stars, 2: story or chapter
+#: assets/js/fictop-recent-activity.js:337
+#: assets/js/fictop-recent-activity.js:340
+#, js-format
+msgid "You rated %1$s stars: %2$s"
+msgstr "Vous avez donné %1$s étoiles : %2$s"
+
+#. translators: %s: story or chapter
+#: assets/js/fictop-recent-activity.js:344
+#, js-format
+msgid "You liked %s"
+msgstr "Vous avez aimé %s"
+
+#. translators: %s: story or chapter
+#: assets/js/fictop-recent-activity.js:348
+#, js-format
+msgid "You disliked %s"
+msgstr "Vous n’avez pas aimé %s"
+
+#. translators: %s: story or chapter
+#: assets/js/fictop-recent-activity.js:352
+#: assets/js/fictop-recent-activity.js:360
+#, js-format
+msgid "You bookmarked %s"
+msgstr "Vous avez ajouté un marque-page à %s"
+
+#. translators: 1: chapter, 2: story
+#: assets/js/fictop-recent-activity.js:357
+#, js-format
+msgid "You bookmarked %1$s of %2$s"
+msgstr "Vous avez ajouté un marque-page à %1$s, de %2$s"
+
+#. translators: 1: chapter, 2: story
+#: assets/js/fictop-recent-activity.js:365
+#, js-format
+msgid "You commented on %1$s of %2$s"
+msgstr "Vous avez commenté %1$s, de %2$s"
+
+#. translators: %s: story or chapter
+#: assets/js/fictop-recent-activity.js:368
+#, js-format
+msgid "You commented on %s"
+msgstr "Vous avez commenté %s"
+
+#. translators: %s: reason of a report
+#: assets/js/fictop-recent-activity.js:373
+#, js-format
+msgid "for %s"
+msgstr "pour %s"
+
+#. translators: 1: chapter, 2: story
+#: assets/js/fictop-recent-activity.js:379
+#, js-format
+msgid "You reported a comment on %1$s of %2$s"
+msgstr "Vous avez signalé un commentaire sur %1$s, de %2$s"
+
+#: assets/js/fictop-recent-activity.js:381
+msgid "You reported a comment"
+msgstr "Vous avez signalé un commentaire"
+
+#. translators: %s: story or chapter
+#: assets/js/fictop-recent-activity.js:385
+#: assets/js/fictop-recent-activity.js:389
+#, js-format
+msgid "You reported %s"
+msgstr "Vous avez signalé %s"
+
+#: assets/js/fictop-recent-activity.js:391
+msgid "You submitted a report"
+msgstr "Vous avez envoyé un signalement"
+
+#: assets/js/fictop-recent-activity.js:394
+msgid "You logged in"
+msgstr "Vous vous êtes connecté"
+
+#: assets/js/fictop-recent-activity.js:397
+msgid "You logged out"
+msgstr "Vous vous êtes déconnecté"
+
+#: assets/js/fictop-recent-activity.js:400
+msgid "Activity recorded"
+msgstr "Activité enregistrée"
+
+#: assets/js/fictop-search-bar-frontend.js:41
+#: assets/js/fictop-search-bar-frontend.js:187
+#: assets/js/fictop-search-bar-frontend.js:858
+#: assets/js/fictop-search-bar-frontend.js:1414
+#: assets/js/fictop-search-bar-frontend.js:1468
+msgid "Select"
+msgstr "Sélectionner"
+
+#: assets/js/fictop-search-bar-frontend.js:390
+msgid "Age"
+msgstr "Âge"
+
+#: assets/js/fictop-search-bar-frontend.js:392
+msgid "Including"
+msgstr "Inclure"
+
+#: assets/js/fictop-search-bar-frontend.js:393
+msgid "Excluding"
+msgstr "Exclure"
+
+#: assets/js/fictop-wizard.js:316
+msgid "Server response:"
+msgstr "Réponse du serveur :"
+
+#: assets/js/fictop-wizard.js:322
+msgid "Please check the WordPress debug log at:"
+msgstr "Consultez le journal de débogage de WordPress ici :"
+
+#: assets/js/fictop-wizard.js:355
+msgid "Please fill in all required fields correctly."
+msgstr "Remplissez correctement tous les champs obligatoires."
+
+#: assets/js/fictop-wizard.js:377
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+#: assets/js/fictop-wizard.js:385
+msgid "Please use only lowercase letters, numbers, and hyphens."
+msgstr "Utilisez uniquement des minuscules, des chiffres et des tirets."
+
+#. translators: %s: number of characters
+#: assets/js/fictop-wizard.js:394
+#, js-format
+msgid "Maximum %s characters allowed."
+msgstr "%s caractères maximum."
+
+#: assets/js/fictopolis-admin-bar.js:253
+msgid "Select an author first."
+msgstr "Sélectionnez d’abord un auteur."
+
+#: assets/js/fictopolis-admin-bar.js:257
+msgid "Updating author..."
+msgstr "Mise à jour de l’auteur..."
+
+#: assets/js/fictopolis-admin-bar.js:276
+#: assets/js/fictopolis-admin-bar.js:284
+msgid "Author change failed."
+msgstr "Le changement d’auteur a échoué."
+
+#. translators: %s: fandom name
+#: assets/js/fictopolis-admin.js:763
+#, js-format
+msgid "Edit %s"
+msgstr "Modifier %s"
+
+#: assets/js/fictopolis-admin.js:884
+msgid "Delete this fandom?"
+msgstr "Supprimer ce fandom ?"
+
+#: assets/js/fictopolis-admin.js:897
+msgid "Delete selected items?"
+msgstr "Supprimer les éléments sélectionnés ?"
+
+#: assets/js/fictopolis-chapter-form.js:404
+msgid "Schedule"
+msgstr "Programmer"
+
+#: assets/js/fictopolis-chapter-form.js:537
+msgid "Please enter content for your chapter."
+msgstr "Saisissez le contenu de votre chapitre."
+
+#: assets/js/fictopolis-chapter-form.js:596
+msgid "Failed to save chapter. Please try again."
+msgstr "Impossible d’enregistrer le chapitre. Veuillez réessayer."
+
+#: assets/js/fictopolis-chapter-form.js:659
+msgid "Story was automatically hidden because this was its last visible chapter, prologue, or epilogue."
+msgstr "L’histoire a été automatiquement masquée, car c’était son dernier chapitre, prologue ou épilogue visible."
+
+#: assets/js/fictopolis-chapter-form.js:663
+msgid "This is your first visible chapter, prologue, or epilogue. You can now make your story visible."
+msgstr "C’est votre premier chapitre, prologue ou épilogue visible. Vous pouvez maintenant rendre votre histoire visible."
+
+#: assets/js/fictopolis-chapter-form.js:668
+msgid "An unexpected error occurred while saving the chapter."
+msgstr "Une erreur inattendue s’est produite lors de l’enregistrement du chapitre."
+
+#: assets/js/fictopolis-form-modals.js:8
+#: assets/js/fictopolis-frontend.js:462
+msgid "If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers."
+msgstr "S’il s’agit du dernier chapitre, prologue ou épilogue visible, sa suppression masquera l’histoire aux lecteurs."
+
 #: includes/class-fictop-moderation.php:411
 #: assets/js/fictopolis-form-modals.js:9
 #: assets/js/fictopolis-frontend.js:415
 msgid "Delete Chapter"
 msgstr "Supprimer le chapitre"
+
+#: assets/js/fictopolis-form-modals.js:10
+#: assets/js/fictopolis-frontend.js:416
+msgid "Are you sure you want to delete this chapter? This will permanently delete the chapter."
+msgstr "Voulez-vous vraiment supprimer ce chapitre ? Il sera supprimé définitivement."
+
+#: assets/js/fictopolis-form-modals.js:11
+msgid "If this is the last visible chapter, prologue, or epilogue, hiding it will hide your story from readers."
+msgstr "S’il s’agit du dernier chapitre, prologue ou épilogue visible, le masquer masquera aussi l’histoire aux lecteurs."
+
+#: assets/js/fictopolis-form-modals.js:12
+msgid "Chapter hidden. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues."
+msgstr "Chapitre masqué. Votre histoire a été masquée, car elle n’a plus de chapitre, prologue ou épilogue visible."
+
+#: assets/js/fictopolis-form-modals.js:14
+#: assets/js/fictopolis-frontend.js:370
+msgid "Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues."
+msgstr "Chapitre supprimé. Votre histoire a été masquée, car elle n’a plus de chapitre, prologue ou épilogue visible."
+
+#: assets/js/fictopolis-form-modals.js:15
+msgid "Error checking if this is the last chapter. Please try again."
+msgstr "Impossible de vérifier s’il s’agit du dernier chapitre. Veuillez réessayer."
+
+#: assets/js/fictopolis-form-modals.js:16
+#: assets/js/fictopolis-frontend.js:387
+#: assets/js/fictopolis-frontend.js:393
+msgid "An error occurred while deleting the chapter."
+msgstr "Une erreur s’est produite lors de la suppression du chapitre."
+
+#: assets/js/fictopolis-form-modals.js:17
+msgid "An error occurred while hiding the chapter."
+msgstr "Une erreur s’est produite lors du masquage du chapitre."
+
+#: assets/js/fictopolis-form-modals.js:18
+msgid "An error occurred while making the chapter visible."
+msgstr "Une erreur s’est produite en rendant le chapitre visible."
+
+#: assets/js/fictopolis-form-modals.js:19
+#: assets/js/fictopolis-frontend.js:188
+#: assets/js/fictopolis-frontend.js:308
+msgid "Deleting..."
+msgstr "Suppression..."
+
+#: assets/js/fictopolis-form-modals.js:20
+msgid "Hiding..."
+msgstr "Masquage..."
+
+#: assets/js/fictopolis-form-modals.js:21
+#: assets/js/fictopolis-form-modals.js:26
+msgid "Making visible..."
+msgstr "Affichage..."
+
+#: assets/js/fictopolis-form-modals.js:27
+msgid "Click Edit to correct these issues."
+msgstr "Cliquez sur « Modifier » pour corriger ces problèmes."
+
+#: assets/js/fictopolis-form-modals.js:57
+msgid "Close message"
+msgstr "Fermer le message"
+
+#: assets/js/fictopolis-form-modals.js:149
+msgid "Story ID not found."
+msgstr "Identifiant de l’histoire introuvable."
+
+#: assets/js/fictopolis-form-modals.js:189
+msgid "Failed to make story visible."
+msgstr "Impossible de rendre l’histoire visible."
+
+#: assets/js/fictopolis-form-modals.js:196
+msgid "An error occurred while making the story visible."
+msgstr "Une erreur s’est produite en rendant l’histoire visible."
+
+#: assets/js/fictopolis-frontend.js:192
+msgid "An error occurred while deleting the story."
+msgstr "Une erreur s’est produite lors de la suppression de l’histoire."
+
+#: assets/js/fictopolis-frontend.js:285
+msgid "Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments."
+msgstr "Voulez-vous vraiment supprimer cette histoire ? L’histoire, tous les chapitres et tous les commentaires seront supprimés définitivement."
+
+#: assets/js/fictopolis-frontend.js:533
+msgid "System messages"
+msgstr "Messages du système"
+
+#: assets/js/fictopolis-frontend.js:903
+msgid "Close modal"
+msgstr "Fermer la fenêtre"
+
+#: assets/js/fictopolis-frontend.js:1315
+msgid "Comment cannot be empty."
+msgstr "Le commentaire ne peut pas être vide."
+
+#: assets/js/fictopolis-frontend.js:1519
+#: assets/js/fictopolis-frontend.js:2013
+#: assets/js/fictopolis-frontend.js:2060
+#: assets/js/fictopolis-frontend.js:2107
+msgid "Network error. Please try again."
+msgstr "Erreur réseau. Veuillez réessayer."
+
+#: assets/js/fictopolis-frontend.js:1596
+msgid "Navigating to previous chapter"
+msgstr "Passage au chapitre précédent"
+
+#: assets/js/fictopolis-frontend.js:1606
+msgid "Navigating to next chapter"
+msgstr "Passage au chapitre suivant"
+
+#. translators: %s: dialog title
+#: assets/js/fictopolis-frontend.js:1865
+#, js-format
+msgid "Dialog opened: %s"
+msgstr "Fenêtre ouverte : %s"
+
+#: assets/js/fictopolis-frontend.js:1890
+msgid "Dialog closed"
+msgstr "Fenêtre fermée"
+
+#: assets/js/fictopolis-frontend.js:2006
+msgid "Failed to dismiss notification"
+msgstr "Impossible de fermer la notification"
+
+#: assets/js/fictopolis-frontend.js:2054
+msgid "Failed to load notifications."
+msgstr "Impossible de charger les notifications."
+
+#: assets/js/fictopolis-frontend.js:2102
+msgid "Failed to clear notifications."
+msgstr "Impossible d’effacer les notifications."
+
+#: assets/js/fictopolis-frontend.js:2352
+msgid "Failed to load follows. Please try again."
+msgstr "Impossible de charger les suivis. Veuillez réessayer."
+
+#: assets/js/fictopolis-frontend.js:2357
+msgid "An error occurred while loading follows. Please try again."
+msgstr "Une erreur s’est produite lors du chargement des suivis. Veuillez réessayer."
+
+#: assets/js/fictopolis-image-upload.js:29
+#: assets/js/fictopolis-image-upload.js:351
+msgid "Select or Upload Image"
+msgstr "Sélectionner ou téléverser une image"
+
+#: assets/js/fictopolis-image-upload.js:30
+#: assets/js/fictopolis-image-upload.js:356
+msgid "Use This Image"
+msgstr "Utiliser cette image"
+
+#: assets/js/fictopolis-image-upload.js:94
+msgid "Invalid image selection"
+msgstr "Sélection d’image non valide"
+
+#: assets/js/fictopolis-image-upload.js:125
+msgid "Preview"
+msgstr "Aperçu"
+
+#: assets/js/fictopolis-image-upload.js:126
+msgid "Remove image"
+msgstr "Retirer l’image"
+
+#: assets/js/fictopolis-image-upload.js:201
+msgid "No files were dropped"
+msgstr "Aucun fichier déposé"
+
+#. translators: %s: number of views
+#: assets/js/fictopolis-interactions.js:106
+#, js-format
+msgid "%s view"
+msgid_plural "%s views"
+msgstr[0] "%s vue"
+msgstr[1] "%s vues"
+
+#: assets/js/fictopolis-interactions.js:842
+msgid "User blocked."
+msgstr "Utilisateur bloqué."
+
+#: assets/js/fictopolis-interactions.js:842
+msgid "User unblocked."
+msgstr "Utilisateur débloqué."
+
+#: assets/js/fictopolis-interactions.js:1059
+msgid "Get notified when this author publishes a new story or updates a chapter."
+msgstr "Soyez averti lorsque cet auteur publie une nouvelle histoire ou met à jour un chapitre."
+
+#: assets/js/fictopolis-interactions.js:1061
+msgid "Get notified when a story enters this series."
+msgstr "Soyez averti lorsqu’une histoire entre dans cette série."
+
+#. translators: %d: number of ratings
+#: assets/js/fictopolis-interactions.js:2286
+#: assets/js/fictopolis-interactions.js:3651
+#: assets/js/fictopolis-interactions.js:3727
+#, js-format
+msgid "(%d rating)"
+msgid_plural "(%d ratings)"
+msgstr[0] "(%d note)"
+msgstr[1] "(%d notes)"
+
+#. translators: %d: number of warnings selected
+#: assets/js/fictopolis-story-form.js:142
+#, js-format
+msgid "%d warning selected"
+msgid_plural "%d warnings selected"
+msgstr[0] "%d avertissement choisi"
+msgstr[1] "%d avertissements choisis"
+
+#: assets/js/fictopolis-story-form.js:244
+msgid "All matching terms already selected."
+msgstr "Tous les termes correspondants sont déjà sélectionnés."
+
+#: assets/js/fictopolis-story-form.js:246
+msgid "No results found."
+msgstr "Aucun résultat trouvé."
+
+#: assets/js/fictopolis-story-form.js:783
+msgid "The new order could not be saved. Please try again."
+msgstr "Le nouvel ordre n’a pas pu être enregistré. Réessayez."
+
+#: assets/js/fictopolis-story-form.js:832
+msgid "this chapter"
+msgstr "ce chapitre"
+
+#. translators: %s: chapter title
+#: assets/js/fictopolis-story-form.js:853
+#: assets/js/fictopolis-story-form.js:910
+#, js-format
+msgid "Are you sure you want to hide \"%s\"?"
+msgstr "Voulez-vous vraiment masquer « %s » ?"
+
+#: assets/js/fictopolis-story-form.js:857
+msgid "This is the last visible chapter, prologue, or epilogue. Hiding it will hide your story from readers."
+msgstr "C’est le dernier chapitre, prologue ou épilogue visible. Le masquer masquera aussi l’histoire aux lecteurs."
+
+#: assets/js/fictopolis-story-form.js:1035
+msgid "Chapter deleted. Your story has been set to Hidden because it no longer has any visible chapters, prologues, or epilogues."
+msgstr "Chapitre supprimé. Votre histoire a été masquée, car elle n’a plus de chapitre, prologue ou épilogue visible."
+
+#: assets/js/fictopolis-story-form.js:1356
+msgid "Please select at least one genre for your story."
+msgstr "Sélectionnez au moins un genre pour votre histoire."
+
+#: assets/js/fictopolis-story-form.js:1429
+msgid "Failed to save story. Please try again."
+msgstr "Impossible d’enregistrer l’histoire. Veuillez réessayer."
+
+#: assets/js/fictopolis-story-form.js:1495
+msgid "An unexpected error occurred while saving the story."
+msgstr "Une erreur inattendue s’est produite lors de l’enregistrement de l’histoire."
+
+#: assets/js/fictopolis-transfer.js:48
+msgid "The server refuses even small pieces of the file. Ask your host to raise the upload limit."
+msgstr "Le serveur refuse même de petits morceaux du fichier. Demandez à votre hébergeur d’augmenter la limite d’envoi."
+
+#: assets/js/fictopolis-transfer.js:52
+msgid "The connection to the server failed. Try again. Stories that already arrived are not repeated."
+msgstr "La connexion au serveur a échoué. Réessayez. Les histoires déjà arrivées ne sont pas répétées."
+
+#: assets/js/fictopolis-transfer.js:83
+msgid "The connection failed. Trying again…"
+msgstr "La connexion a échoué. Nouvelle tentative…"
+
+#. translators: %d: percentage
+#: assets/js/fictopolis-transfer.js:95
+#, js-format
+msgid "Sending: %d%%. Keep this page open."
+msgstr "Envoi : %d%%. Gardez cette page ouverte."
+
+#: assets/js/fictopolis-transfer.js:145
+msgid "Importing. This can take a few minutes. Keep this page open."
+msgstr "Import en cours. Cela peut prendre quelques minutes. Gardez cette page ouverte."
+
+#: assets/js/fictopolis-transfer.js:142
+msgid "Checking the files…"
+msgstr "Vérification des fichiers…"
 
 #: includes/class-fictop-transfer-files.php:311
 msgid "The server no longer has this export, or you started another one. Export again."
@@ -14076,6 +14745,26 @@ msgstr "Téléchargez-le dans la journée qui suit."
 #, php-format
 msgid "The server does not have enough free disk space for this import, which needs about %s. Free some space and try again."
 msgstr "Le serveur n’a pas assez d’espace disque libre pour cet import, qui nécessite environ %s. Libérez de l’espace et réessayez."
+
+#: assets/js/fictopolis-transfer.js:53
+msgid "The connection to the server failed. Try again."
+msgstr "La connexion au serveur a échoué. Réessayez."
+
+#. translators: %d: percentage
+#: assets/js/fictopolis-transfer.js:148
+#, js-format
+msgid "Importing: %d%%. Keep this page open."
+msgstr "Import : %d%%. Gardez cette page ouverte."
+
+#: assets/js/fictopolis-transfer.js:160
+msgid "Exporting. This can take a few minutes. Keep this page open."
+msgstr "Export en cours. Cela peut prendre quelques minutes. Gardez cette page ouverte."
+
+#. translators: %d: percentage
+#: assets/js/fictopolis-transfer.js:164
+#, js-format
+msgid "Exporting: %d%%. Keep this page open."
+msgstr "Export : %d%%. Gardez cette page ouverte."
 
 #: includes/class-fictop-account-pages.php:336
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:729
