@@ -102,6 +102,34 @@ class Fanfic_System_Pages {
 	}
 
 	/**
+	 * Get a message that takes the place of a page: a drawn cover with the name of the
+	 * site, a title, a text and what the visitor can do next.
+	 *
+	 * @since 1.0.43
+	 * @param string $cover   Drawing of the cover: 'missing', 'closed' or 'private'.
+	 * @param string $title   Title. Empty when the page already shows one.
+	 * @param string $text    Text.
+	 * @param string $actions Escaped HTML of the search box or of the buttons.
+	 * @return string HTML output.
+	 */
+	public static function get_message_html( $cover, $title, $text, $actions = '' ) {
+		$covers                          = array(
+			'missing' => array( 3, 5, 'books' ),
+			'closed'  => array( 1, 8, 'moon' ),
+			'private' => array( 2, 0, 'arches' ),
+		);
+		list( $seed, $palette, $drawing ) = $covers[ $cover ];
+
+		return sprintf(
+			'<section class="fanfic-system-message"><div class="fanfic-system-message-cover">%1$s</div><div class="fanfic-system-message-text">%2$s<p>%3$s</p>%4$s</div></section>',
+			Fanfic_Auto_Cover::draw( $seed, $palette, $drawing, wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+			'' !== $title ? '<h1 class="fanfic-title fanfic-page-title">' . esc_html( $title ) . '</h1>' : '',
+			esc_html( $text ),
+			$actions
+		);
+	}
+
+	/**
 	 * Replace the page of this request with a system page.
 	 *
 	 * @param string $page_key Key of the system page.

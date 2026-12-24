@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.42
+Stable tag: 1.0.43
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.43 =
+* New look for the error and maintenance pages, with a drawn cover in the style of the plugin. The error page also has a search box and the stories updated last.
+* The messages for visitors who need to log in, for closed registrations and for chapters that are not public have the same look.
 
 = 1.0.42 =
 * The maintenance mode now closes the fanfiction pages. Before, the setting did nothing. Administrators keep their access and the login page stays open.

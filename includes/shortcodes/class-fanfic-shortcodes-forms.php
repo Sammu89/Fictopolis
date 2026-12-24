@@ -168,9 +168,12 @@ class Fanfic_Shortcodes_Forms {
 
 		// Check if registration is enabled
 		if ( ! get_option( 'users_can_register' ) ) {
-			return '<div class="fanfic-message fanfic-message-info"><span class="fanfic-message-content">' .
-				esc_html__( 'User registration is currently disabled.', 'fanfiction-manager' ) .
-				'</span></div>';
+			return Fanfic_System_Pages::get_message_html(
+				'private',
+				'',
+				__( 'User registration is currently disabled.', 'fanfiction-manager' ),
+				'<div class="fanfic-buttons"><a href="' . esc_url( fanfic_get_story_archive_url() ) . '" class="fanfic-button">' . esc_html__( 'Back to Stories', 'fanfiction-manager' ) . '</a><a href="' . esc_url( fanfic_get_login_url() ) . '" class="fanfic-button secondary">' . esc_html__( 'Log In', 'fanfiction-manager' ) . '</a></div>'
+			);
 		}
 
 		ob_start();

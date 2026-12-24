@@ -84,4 +84,18 @@ class SystemPagesTest extends Fanfic_Test_Case {
 
 		$this->assertTrue( is_404() );
 	}
+
+	public function test_the_error_page_offers_a_search_and_other_stories() {
+		$story_id = $this->create_story( $this->create_user( 'author' ) );
+		$this->create_chapter( $story_id );
+		set_query_var( 'fanfic_error', 'invalid_story' );
+
+		ob_start();
+		include FANFIC_PLUGIN_DIR . 'templates/template-error.php';
+		$html = ob_get_clean();
+
+		$this->assertStringContainsString( 'We could not find this story', $html );
+		$this->assertStringContainsString( 'fanfic-auto-cover', $html );
+		$this->assertStringContainsString( 'name="q"', $html );
+	}
 }

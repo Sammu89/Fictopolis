@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T12:01:50+00:00\n"
+"PO-Revision-Date: 2026-12-24T14:35:48+00:00\n"
 "POT-Creation-Date: 2026-12-23T11:51:07+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Fanfiction Manager\n"
@@ -67,10 +67,10 @@ msgstr "Limpar todas as caches"
 #: includes/admin/class-fanfic-cache-admin.php:135
 #: includes/class-fanfic-core.php:2110
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:893
-#: templates/template-dashboard.php:881
-#: templates/template-dashboard.php:985
-#: templates/template-dashboard.php:1004
-#: templates/template-dashboard.php:1033
+#: templates/template-dashboard.php:877
+#: templates/template-dashboard.php:981
+#: templates/template-dashboard.php:1000
+#: templates/template-dashboard.php:1029
 msgid "Loading..."
 msgstr "A carregar..."
 
@@ -363,8 +363,8 @@ msgstr "Desativar"
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:412
 #: templates/modal-warnings.php:70
 #: templates/template-chapter-form.php:781
-#: templates/template-dashboard.php:549
-#: templates/template-dashboard.php:586
+#: templates/template-dashboard.php:545
+#: templates/template-dashboard.php:582
 #: templates/template-story-form.php:1227
 #: templates/template-story-form.php:1538
 #: templates/template-story-form.php:1557
@@ -433,8 +433,8 @@ msgstr "Slug"
 #: includes/class-fanfic-taxonomies.php:187
 #: includes/class-fanfic-taxonomies.php:188
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:421
-#: templates/template-dashboard.php:331
-#: templates/template-dashboard.php:474
+#: templates/template-dashboard.php:327
+#: templates/template-dashboard.php:470
 #: templates/template-series-form.php:57
 #: templates/template-story-form.php:633
 #: assets/js/fanfic-search-bar-frontend.js:387
@@ -458,11 +458,11 @@ msgstr "Estado"
 #: includes/class-fanfic-users-admin.php:350
 #: includes/class-fanfic-users-admin.php:1054
 #: templates/template-collection-form.php:55
-#: templates/template-dashboard.php:333
-#: templates/template-dashboard.php:478
-#: templates/template-dashboard.php:644
-#: templates/template-dashboard.php:683
-#: templates/template-dashboard.php:722
+#: templates/template-dashboard.php:329
+#: templates/template-dashboard.php:474
+#: templates/template-dashboard.php:640
+#: templates/template-dashboard.php:679
+#: templates/template-dashboard.php:718
 #: templates/template-series-form.php:58
 #: templates/template-story-form.php:1430
 #: templates/template-story-form.php:1494
@@ -501,10 +501,10 @@ msgstr "Mostrar mais detalhes"
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1013
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:530
 #: templates/template-collection-view.php:45
-#: templates/template-dashboard.php:543
-#: templates/template-dashboard.php:575
-#: templates/template-dashboard.php:655
-#: templates/template-dashboard.php:734
+#: templates/template-dashboard.php:539
+#: templates/template-dashboard.php:571
+#: templates/template-dashboard.php:651
+#: templates/template-dashboard.php:730
 #: templates/template-series-view.php:41
 #: templates/template-story-form.php:1498
 #: templates/template-story-form.php:1542
@@ -895,9 +895,9 @@ msgstr "Limpar"
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:270
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:308
 #: templates/template-chapter-form.php:437
-#: templates/template-chapter-view.php:177
-#: templates/template-chapter-view.php:197
-#: templates/template-dashboard.php:492
+#: templates/template-chapter-view.php:167
+#: templates/template-chapter-view.php:187
+#: templates/template-dashboard.php:488
 #: templates/template-series-form.php:127
 #: templates/template-story-form.php:408
 #: templates/template-story-form.php:1461
@@ -1469,14 +1469,14 @@ msgstr "Confirmar"
 #: includes/class-fanfic-admin.php:348
 #: includes/class-fanfic-ajax-handlers.php:2530
 #: includes/class-fanfic-moderation.php:524
-#: templates/template-dashboard.php:366
+#: templates/template-dashboard.php:362
 msgid "Ignored"
 msgstr "Ignorado"
 
 #: includes/class-fanfic-admin.php:349
 #: includes/class-fanfic-ajax-handlers.php:2531
 #: includes/class-fanfic-moderation.php:525
-#: templates/template-dashboard.php:367
+#: templates/template-dashboard.php:363
 msgid "Resolved"
 msgstr "Resolvido"
 
@@ -2366,8 +2366,8 @@ msgstr "Não tem permissão para realizar esta ação."
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:269
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:307
 #: templates/template-chapter-form.php:437
-#: templates/template-chapter-view.php:176
-#: templates/template-chapter-view.php:196
+#: templates/template-chapter-view.php:166
+#: templates/template-chapter-view.php:186
 #: templates/template-story-form.php:408
 #: templates/template-story-form.php:1460
 #: assets/js/fanfiction-chapter-form.js:441
@@ -2413,8 +2413,8 @@ msgstr "Capítulo bloqueado."
 #: includes/class-fanfic-moderation-table.php:772
 #: includes/class-fanfic-stories-table.php:311
 #: templates/template-chapter-form.php:434
-#: templates/template-dashboard.php:498
-#: templates/template-dashboard.php:509
+#: templates/template-dashboard.php:494
+#: templates/template-dashboard.php:505
 #: templates/template-story-form.php:404
 #: templates/template-story-form.php:1465
 msgid "Blocked"
@@ -2505,7 +2505,7 @@ msgid "Unread"
 msgstr "Não lida"
 
 #: includes/class-fanfic-ajax-handlers.php:2532
-#: templates/template-dashboard.php:368
+#: templates/template-dashboard.php:364
 msgid "Deleted"
 msgstr "Eliminado"
 
@@ -2881,9 +2881,9 @@ msgstr "Moderado por"
 #: includes/class-fanfic-privacy.php:215
 #: includes/functions.php:1386
 #: templates/template-collection-form.php:122
-#: templates/template-dashboard.php:473
-#: templates/template-dashboard.php:642
-#: templates/template-dashboard.php:719
+#: templates/template-dashboard.php:469
+#: templates/template-dashboard.php:638
+#: templates/template-dashboard.php:715
 #: templates/template-series-form.php:153
 #: templates/template-story-form.php:1427
 #: templates/template-story-form.php:1480
@@ -2959,7 +2959,7 @@ msgstr "Visitante"
 #: includes/class-fanfic-moderation-table.php:321
 #: includes/class-fanfic-moderation-table.php:322
 #: includes/class-fanfic-moderation-table.php:508
-#: templates/template-dashboard.php:355
+#: templates/template-dashboard.php:351
 msgid "(Deleted)"
 msgstr "(Eliminado)"
 
@@ -3206,7 +3206,7 @@ msgstr "Título da nova coleção"
 
 #: includes/class-fanfic-collections.php:482
 #: includes/class-fanfic-privacy.php:217
-#: templates/template-dashboard.php:730
+#: templates/template-dashboard.php:726
 msgid "Private"
 msgstr "Privada"
 
@@ -3529,8 +3529,8 @@ msgstr "Mudar o autor da história"
 #: includes/functions.php:3313
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1023
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:238
-#: templates/template-dashboard.php:128
-#: templates/template-dashboard.php:204
+#: templates/template-dashboard.php:124
+#: templates/template-dashboard.php:200
 #: templates/template-edit-profile.php:88
 msgid "Edit Profile"
 msgstr "Editar perfil"
@@ -3588,7 +3588,7 @@ msgstr "Pode ver o seu conteúdo, mas não pode criar nem editar histórias."
 
 #: includes/class-fanfic-core.php:1571
 #: includes/functions.php:6511
-#: templates/template-dashboard.php:558
+#: templates/template-dashboard.php:554
 msgid "Messaging Unavailable"
 msgstr "Mensagens indisponíveis"
 
@@ -3597,9 +3597,9 @@ msgstr "Mensagens indisponíveis"
 #: includes/class-fanfic-core.php:2015
 #: includes/functions.php:6521
 #: includes/functions.php:6523
-#: templates/template-dashboard.php:348
-#: templates/template-dashboard.php:567
-#: templates/template-dashboard.php:569
+#: templates/template-dashboard.php:344
+#: templates/template-dashboard.php:563
+#: templates/template-dashboard.php:565
 msgid "Open Moderation Chat"
 msgstr "Abrir conversa com a moderação"
 
@@ -3651,7 +3651,7 @@ msgstr "Escreva uma breve explicação para o autor."
 #: includes/functions.php:2687
 #: includes/functions.php:2780
 #: includes/functions.php:2848
-#: templates/template-dashboard.php:351
+#: templates/template-dashboard.php:347
 msgid "Open Conversation"
 msgstr "Abrir conversa"
 
@@ -3825,24 +3825,24 @@ msgid "Unblock %s?"
 msgstr "Desbloquear %s?"
 
 #: includes/class-fanfic-core.php:2086
-#: templates/template-dashboard.php:957
+#: templates/template-dashboard.php:953
 msgid "No recent activity"
 msgstr "Sem atividade recente"
 
 #: includes/class-fanfic-core.php:2087
-#: templates/template-dashboard.php:865
+#: templates/template-dashboard.php:861
 msgid "Show more"
 msgstr "Mostrar mais"
 
 #: includes/class-fanfic-core.php:2088
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:765
-#: templates/template-dashboard.php:869
+#: templates/template-dashboard.php:865
 msgid "Clear all"
 msgstr "Limpar tudo"
 
 #: includes/class-fanfic-core.php:2089
 #: includes/class-fanfic-moderation-table.php:673
-#: templates/template-dashboard.php:851
+#: templates/template-dashboard.php:847
 #: assets/js/fanfiction-frontend.js:2151
 msgid "Dismiss"
 msgstr "Fechar"
@@ -4015,7 +4015,7 @@ msgid "Become part of our creative community! Share your own stories, get feedba
 msgstr "Faça parte da nossa comunidade criativa! Partilhe as suas histórias, receba opiniões dos leitores e conheça outros escritores."
 
 #: includes/class-fanfic-database-setup.php:1292
-#: includes/class-fanfic-home.php:424
+#: includes/class-fanfic-home.php:441
 msgid "Create Account"
 msgstr "Criar conta"
 
@@ -4025,7 +4025,7 @@ msgstr "Criar conta"
 #: includes/class-fanfic-stories-table.php:72
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:278
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:717
-#: templates/template-dashboard.php:476
+#: templates/template-dashboard.php:472
 #: templates/template-story-view.php:61
 msgid "Views"
 msgstr "Visualizações"
@@ -4037,7 +4037,7 @@ msgstr "Visualizações"
 #: includes/class-fanfic-post-types.php:122
 #: includes/class-fanfic-settings.php:1070
 #: includes/functions.php:1389
-#: templates/template-dashboard.php:475
+#: templates/template-dashboard.php:471
 #: templates/template-story-form.php:1376
 #: templates/template-story-view.php:59
 #: templates/template-story-view.php:71
@@ -4322,7 +4322,7 @@ msgstr "Não foi possível cancelar a subscrição. Tente novamente."
 
 #: includes/class-fanfic-email-subscriptions.php:395
 #: includes/class-fanfic-input-validation.php:63
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:643
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:646
 msgid "Invalid email address."
 msgstr "Endereço de email inválido."
 
@@ -4547,7 +4547,7 @@ msgstr "Não foi possível gravar o ficheiro. Verifique o espaço livre em disco
 #: includes/class-fanfic-wizard.php:903
 #: includes/fanfic-story-card.php:1217
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:705
-#: templates/template-dashboard.php:490
+#: templates/template-dashboard.php:486
 msgid "Unknown"
 msgstr "Desconhecido"
 
@@ -4591,7 +4591,7 @@ msgstr "Novos capítulos em %s"
 #: includes/class-fanfic-flash-messages.php:83
 #: templates/template-chapter-form.php:382
 #: templates/template-chapter-form.php:402
-#: templates/template-dashboard.php:86
+#: templates/template-dashboard.php:82
 #: templates/template-edit-profile.php:50
 #: templates/template-edit-profile.php:68
 #: templates/template-story-form.php:157
@@ -4711,6 +4711,7 @@ msgstr "Uma caixa de pesquisa que abre os resultados na lista de histórias."
 
 #: includes/class-fanfic-home.php:63
 #: includes/class-fanfic-home.php:343
+#: includes/class-fanfic-home.php:360
 msgid "Recently updated"
 msgstr "Atualizadas agora"
 
@@ -4719,7 +4720,7 @@ msgid "The 8 stories updated last."
 msgstr "As 8 histórias atualizadas mais recentemente."
 
 #: includes/class-fanfic-home.php:67
-#: includes/class-fanfic-home.php:369
+#: includes/class-fanfic-home.php:386
 msgid "Most followed"
 msgstr "Mais seguidas"
 
@@ -4728,7 +4729,7 @@ msgid "The 10 stories with the most followers, in a row."
 msgstr "As 10 histórias com mais seguidores, em fila."
 
 #: includes/class-fanfic-home.php:71
-#: includes/class-fanfic-home.php:399
+#: includes/class-fanfic-home.php:416
 msgid "Popular fandoms"
 msgstr "Fandoms populares"
 
@@ -4780,23 +4781,24 @@ msgid "Search titles, tags, authors..."
 msgstr "Pesquisar títulos, etiquetas, autores..."
 
 #. translators: %s: number of followers
-#: includes/class-fanfic-home.php:359
+#: includes/class-fanfic-home.php:376
 #, php-format
 msgid "%s follower"
 msgid_plural "%s followers"
 msgstr[0] "%s seguidor"
 msgstr[1] "%s seguidores"
 
-#: includes/class-fanfic-home.php:426
+#: includes/class-fanfic-home.php:443
 #: includes/shortcodes/class-fanfic-shortcodes-forms.php:137
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:175
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:721
 #: templates/template-chapter-form.php:137
-#: templates/template-dashboard.php:30
+#: templates/template-dashboard.php:29
 #: templates/template-story-form.php:27
 msgid "Log In"
 msgstr "Iniciar sessão"
 
-#: includes/class-fanfic-home.php:459
+#: includes/class-fanfic-home.php:476
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:588
 msgid "See all"
 msgstr "Ver todas"
@@ -5581,8 +5583,8 @@ msgstr "Coleção:"
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1137
 #: includes/shortcodes/class-fanfic-shortcodes-stats.php:674
 #: templates/template-collection-form.php:54
-#: templates/template-dashboard.php:354
-#: templates/template-dashboard.php:681
+#: templates/template-dashboard.php:350
+#: templates/template-dashboard.php:677
 #: templates/template-series-form.php:56
 msgid "Story"
 msgid_plural "Stories"
@@ -5598,7 +5600,7 @@ msgstr[1] "Histórias"
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:276
 #: includes/shortcodes/class-fanfic-shortcodes-stats.php:679
 #: templates/template-chapter-form.php:487
-#: templates/template-dashboard.php:354
+#: templates/template-dashboard.php:350
 msgid "Chapter"
 msgid_plural "Chapters"
 msgstr[0] "Capítulo"
@@ -5666,8 +5668,8 @@ msgstr "Todos os tipos"
 #: includes/functions.php:3459
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
-#: templates/template-dashboard.php:643
-#: templates/template-dashboard.php:720
+#: templates/template-dashboard.php:639
+#: templates/template-dashboard.php:716
 #: templates/template-profile-view.php:55
 msgid "Stories"
 msgstr "Histórias"
@@ -6304,7 +6306,7 @@ msgstr "Adicionar nova história"
 
 #: includes/class-fanfic-post-types.php:62
 #: templates/template-chapter-form.php:235
-#: templates/template-dashboard.php:237
+#: templates/template-dashboard.php:233
 #: templates/template-story-form.php:102
 msgid "View Story"
 msgstr "Ver história"
@@ -6425,7 +6427,7 @@ msgid "Fanfiction story chapters"
 msgstr "Capítulos de histórias de fanfiction"
 
 #: includes/class-fanfic-post-types.php:187
-#: templates/template-dashboard.php:682
+#: templates/template-dashboard.php:678
 msgid "Series"
 msgstr "Séries"
 
@@ -6489,7 +6491,7 @@ msgstr "Número do capítulo"
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:319
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:323
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:804
-#: templates/template-dashboard.php:781
+#: templates/template-dashboard.php:777
 msgid "Notifications"
 msgstr "Notificações"
 
@@ -6680,7 +6682,7 @@ msgstr "Esta história não tem um autor que possa aceitar o convite."
 
 #. translators: 1: user name, 2: story title, 3: series title
 #: includes/class-fanfic-series.php:421
-#: templates/template-dashboard.php:271
+#: templates/template-dashboard.php:267
 #, php-format
 msgid "%1$s is asking to add \"%2$s\" to the series \"%3$s\"."
 msgstr "%1$s quer adicionar «%2$s» à série «%3$s»."
@@ -6753,7 +6755,7 @@ msgid "Series deleted. Its stories were kept."
 msgstr "Série eliminada. As histórias foram mantidas."
 
 #: includes/class-fanfic-series.php:730
-#: templates/template-dashboard.php:272
+#: templates/template-dashboard.php:268
 msgid "Someone"
 msgstr "Alguém"
 
@@ -7807,7 +7809,7 @@ msgid "Chapter Count"
 msgstr "Número de capítulos"
 
 #: includes/class-fanfic-stories-table.php:71
-#: templates/template-dashboard.php:721
+#: templates/template-dashboard.php:717
 #: templates/template-story-form.php:1428
 #: templates/template-story-form.php:1483
 msgid "Visibility"
@@ -8120,7 +8122,7 @@ msgstr "Ativar o sistema de línguas das histórias. Os autores podem escolher a
 
 #: includes/class-fanfic-taxonomies-admin.php:260
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:641
-#: templates/template-dashboard.php:946
+#: templates/template-dashboard.php:942
 msgid "Save Settings"
 msgstr "Guardar definições"
 
@@ -8600,7 +8602,7 @@ msgstr "Iniciar sessão"
 #: includes/class-fanfic-templates.php:858
 #: includes/class-fanfic-url-config.php:425
 #: includes/functions.php:3483
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:260
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:263
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:724
 msgid "Register"
 msgstr "Criar conta"
@@ -8614,13 +8616,11 @@ msgstr "Repor palavra-passe"
 
 #: includes/class-fanfic-templates.php:883
 #: includes/functions.php:3499
-#: templates/template-error.php:31
 msgid "Error"
 msgstr "Erro"
 
 #: includes/class-fanfic-templates.php:888
 #: includes/functions.php:3507
-#: templates/template-maintenance.php:21
 msgid "Maintenance"
 msgstr "Manutenção"
 
@@ -9171,20 +9171,20 @@ msgstr "Este slug está em conflito com o slug %s, que já existe."
 
 #: includes/class-fanfic-users-admin.php:56
 #: includes/class-fanfic-users-admin.php:1050
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:188
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:191
 msgid "Username"
 msgstr "Nome de utilizador"
 
 #: includes/class-fanfic-users-admin.php:57
 #: includes/class-fanfic-users-admin.php:1051
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:224
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:227
 #: templates/template-edit-profile.php:97
 msgid "Display Name"
 msgstr "Nome a mostrar"
 
 #: includes/class-fanfic-users-admin.php:58
 #: includes/class-fanfic-users-admin.php:1052
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:206
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:209
 msgid "Email"
 msgstr "Email"
 
@@ -9661,7 +9661,7 @@ msgstr "A concluir a configuração..."
 #: includes/class-fanfic-wizard.php:294
 #: includes/class-fanfic-wizard.php:1207
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:582
-#: templates/template-dashboard.php:892
+#: templates/template-dashboard.php:888
 msgid "Settings saved successfully!"
 msgstr "Definições guardadas!"
 
@@ -10091,8 +10091,8 @@ msgstr "Publicada"
 #: includes/shortcodes/class-fanfic-shortcodes-chapter.php:403
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:292
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:714
-#: templates/template-dashboard.php:332
-#: templates/template-dashboard.php:477
+#: templates/template-dashboard.php:328
+#: templates/template-dashboard.php:473
 #: templates/template-story-view.php:82
 msgid "Updated"
 msgstr "Atualização"
@@ -10405,8 +10405,8 @@ msgstr "Eliminar capítulo"
 #: includes/functions.php:2662
 #: includes/functions.php:3299
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:182
-#: templates/template-dashboard.php:546
-#: templates/template-dashboard.php:578
+#: templates/template-dashboard.php:542
+#: templates/template-dashboard.php:574
 #: templates/template-story-form.php:1174
 #: templates/template-story-form.php:1379
 msgid "Add Chapter"
@@ -10415,7 +10415,7 @@ msgstr "Adicionar capítulo"
 #: includes/functions.php:2692
 #: includes/functions.php:2785
 #: includes/functions.php:2853
-#: templates/template-dashboard.php:554
+#: templates/template-dashboard.php:550
 msgid "Chat Closed"
 msgstr "Conversa fechada"
 
@@ -11133,7 +11133,7 @@ msgid "Get notified when new chapters become visible for this story."
 msgstr "Receba um aviso quando houver novos capítulos visíveis nesta história."
 
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1195
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:300
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:303
 #: templates/template-edit-profile.php:110
 msgid "Email Address"
 msgstr "Endereço de email"
@@ -11311,9 +11311,9 @@ msgstr "Deixar um comentário nesta história"
 #: includes/shortcodes/class-fanfic-shortcodes-comments.php:601
 #: includes/shortcodes/class-fanfic-shortcodes-forms.php:90
 #: includes/shortcodes/class-fanfic-shortcodes-forms.php:107
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:189
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:207
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:301
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:192
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:210
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:304
 msgid "required"
 msgstr "obrigatório"
 
@@ -11370,8 +11370,8 @@ msgid "You are already logged in."
 msgstr "Já tem sessão iniciada."
 
 #: includes/shortcodes/class-fanfic-shortcodes-forms.php:81
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:179
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:292
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:182
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:295
 #: templates/template-chapter-form.php:365
 #: templates/template-story-form.php:147
 #: assets/js/fanfiction-form-modals.js:44
@@ -11402,92 +11402,97 @@ msgstr "Criar conta"
 msgid "You are already registered and logged in."
 msgstr "Já tem conta e sessão iniciada."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:172
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:174
 msgid "User registration is currently disabled."
 msgstr "O registo de utilizadores está desativado de momento."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:201
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:175
+#: templates/template-chapter-view.php:108
+msgid "Back to Stories"
+msgstr "Voltar às histórias"
+
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:204
 msgid "Username cannot be changed later."
 msgstr "O nome de utilizador não pode ser mudado mais tarde."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:219
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:222
 msgid "We will send a link to this address so that you can choose your password."
 msgstr "Vamos enviar um link para este endereço para escolheres a tua palavra-passe."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:234
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:237
 msgid "If left empty, your username will be used."
 msgstr "Se deixar em branco, é usado o nome de utilizador."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:239
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:242
 msgid "Bio (Optional)"
 msgstr "Biografia (opcional)"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:248
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:251
 msgid "Plain text only, max 3000 characters."
 msgstr "Apenas texto simples, no máximo 3000 caracteres."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:265
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:268
 msgid "Already have an account? Log in"
 msgstr "Já tens conta? Inicia sessão"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:285
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:288
 msgid "You are already logged in. If you need to change your password, please use your profile settings."
 msgstr "Já tem sessão iniciada. Se precisar de mudar a palavra-passe, use as definições do perfil."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:313
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:316
 msgid "Enter your email address and we will send you instructions to reset your password."
 msgstr "Introduza o seu endereço de email. Vamos enviar-lhe instruções para repor a palavra-passe."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:320
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:323
 msgid "Reset Password"
 msgstr "Repor palavra-passe"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:359
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:362
 msgid "Story rating"
 msgstr "Avaliação da história"
 
 #. translators: %s: number of ratings
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:367
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:415
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:370
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:418
 #, php-format
 msgid "(%s rating)"
 msgid_plural "(%s ratings)"
 msgstr[0] "(%s avaliação)"
 msgstr[1] "(%s avaliações)"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:411
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:414
 #: assets/js/fanfiction-interactions.js:2282
 #: assets/js/fanfiction-interactions.js:3647
 #: assets/js/fanfiction-interactions.js:3723
 msgid "(No ratings yet)"
 msgstr "(Ainda sem avaliações)"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:466
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:469
 msgid "Please enter your username and password."
 msgstr "Introduza o nome de utilizador e a palavra-passe."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:480
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:483
 msgid "Login failed. Please check your username and password."
 msgstr "Não foi possível iniciar sessão. Verifique o nome de utilizador e a palavra-passe."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:535
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:538
 msgid "Bio must be less than 3000 characters."
 msgstr "A biografia tem de ter menos de 3000 caracteres."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:607
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:610
 msgid "Your account was created, but the site could not send you the email to choose your password. Try \"Lost your password?\" on this page later, or contact the site administrator."
 msgstr "A tua conta foi criada, mas o site não conseguiu enviar-te o email para escolheres a palavra-passe. Tenta mais tarde «Esqueceste-te da palavra-passe?» nesta página ou contacta o administrador do site."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:609
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:612
 msgid "Almost done! Open the link we sent to your email address to choose your password. If you do not see the email, look in the spam folder."
 msgstr "Está quase! Abre o link que enviámos para o teu email para escolheres a palavra-passe. Se não vires o email, procura na pasta de spam."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:638
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:641
 msgid "Please enter your email address."
 msgstr "Introduza o seu endereço de email."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:652
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:665
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:655
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:668
 msgid "Password reset instructions have been sent to your email address."
 msgstr "Enviámos as instruções para repor a palavra-passe para o seu endereço de email."
 
@@ -11659,14 +11664,14 @@ msgstr "Paginação das histórias"
 
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:872
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:684
-#: templates/template-dashboard.php:606
+#: templates/template-dashboard.php:602
 #: templates/template-user-list.php:129
 msgid "&laquo; Previous"
 msgstr "&laquo; Anterior"
 
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:873
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:699
-#: templates/template-dashboard.php:607
+#: templates/template-dashboard.php:603
 #: templates/template-user-list.php:130
 msgid "Next &raquo;"
 msgstr "Seguinte &raquo;"
@@ -11879,7 +11884,7 @@ msgid "Take your story out of this collection? Its owner cannot add it again."
 msgstr "Retirar a sua história desta coleção? O dono da coleção não a pode voltar a adicionar."
 
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:641
-#: templates/template-dashboard.php:695
+#: templates/template-dashboard.php:691
 msgid "Withdraw Story"
 msgstr "Retirar história"
 
@@ -12033,49 +12038,49 @@ msgid "Please log in to manage notification settings."
 msgstr "Inicie sessão para gerir as definições de notificações."
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:578
-#: templates/template-dashboard.php:888
+#: templates/template-dashboard.php:884
 msgid "Notification Settings"
 msgstr "Definições de notificações"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:588
-#: templates/template-dashboard.php:899
+#: templates/template-dashboard.php:895
 msgid "Email Notifications"
 msgstr "Notificações por email"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:593
-#: templates/template-dashboard.php:903
+#: templates/template-dashboard.php:899
 msgid "Followed stories: new chapters and status changes"
 msgstr "Histórias que sigo: novos capítulos e mudanças de estado"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:599
-#: templates/template-dashboard.php:907
+#: templates/template-dashboard.php:903
 msgid "Followed chapters: chapter content updates"
 msgstr "Capítulos que sigo: atualizações do conteúdo"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:605
-#: templates/template-dashboard.php:911
+#: templates/template-dashboard.php:907
 msgid "Followed authors: new stories and chapter updates"
 msgstr "Autores que sigo: novas histórias e atualizações de capítulos"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:611
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:628
-#: templates/template-dashboard.php:921
-#: templates/template-dashboard.php:933
+#: templates/template-dashboard.php:917
+#: templates/template-dashboard.php:929
 msgid "New comments on my stories and replies to my comments"
 msgstr "Novos comentários nas minhas histórias e respostas aos meus comentários"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:617
-#: templates/template-dashboard.php:925
+#: templates/template-dashboard.php:921
 msgid "Dashboard Notifications"
 msgstr "Notificações no painel"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:622
-#: templates/template-dashboard.php:929
+#: templates/template-dashboard.php:925
 msgid "New chapter updates"
 msgstr "Novos capítulos"
 
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:634
-#: templates/template-dashboard.php:937
+#: templates/template-dashboard.php:933
 msgid "Story update notifications"
 msgstr "Atualizações de histórias"
 
@@ -12088,7 +12093,7 @@ msgstr "Página %1$d de %2$d"
 #. translators: %d: unread notification count
 #. translators: %d: number of notifications
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:813
-#: templates/template-dashboard.php:783
+#: templates/template-dashboard.php:779
 #: assets/js/fanfiction-frontend.js:2203
 #, js-format,php-format
 msgid "%d unread notification"
@@ -12240,7 +12245,7 @@ msgstr "A sua conta está suspensa. Pode ver as suas histórias e capítulos, ma
 #: templates/template-chapter-form.php:153
 #: templates/template-chapter-form.php:221
 #: templates/template-chapter-form.php:234
-#: templates/template-chapter-view.php:159
+#: templates/template-chapter-view.php:149
 #: templates/template-edit-profile.php:250
 #: templates/template-story-form.php:43
 #: templates/template-story-form.php:72
@@ -12262,7 +12267,7 @@ msgstr "Não tem permissão para gerir os capítulos desta história."
 #: templates/template-chapter-form.php:248
 #: templates/template-chapter-form.php:735
 #: templates/template-chapter-form.php:776
-#: templates/template-chapter-view.php:168
+#: templates/template-chapter-view.php:158
 msgid "Back to Story"
 msgstr "Voltar à história"
 
@@ -12437,41 +12442,37 @@ msgstr "Publicado a"
 msgid "Did you like this chapter?"
 msgstr "Gostaste deste capítulo?"
 
-#: templates/template-chapter-view.php:109
-msgid "Access Denied"
-msgstr "Acesso recusado"
+#: templates/template-chapter-view.php:106
+msgid "This chapter is not public"
+msgstr "Este capítulo não é público"
 
-#: templates/template-chapter-view.php:110
+#: templates/template-chapter-view.php:107
 msgid "This chapter is part of a story that is not currently visible to the public."
 msgstr "Este capítulo pertence a uma história que não está visível ao público."
 
-#: templates/template-chapter-view.php:113
-msgid "Back to Stories"
-msgstr "Voltar às histórias"
-
 #. translators: %s: visibility status
-#: templates/template-chapter-view.php:185
+#: templates/template-chapter-view.php:175
 #, php-format
 msgid "this chapter is %s"
 msgstr "o capítulo tem este estado: %s"
 
-#: templates/template-chapter-view.php:191
+#: templates/template-chapter-view.php:181
 msgid "this chapter is blocked"
 msgstr "este capítulo está bloqueado"
 
 #. translators: %s: visibility status
-#: templates/template-chapter-view.php:205
+#: templates/template-chapter-view.php:195
 #, php-format
 msgid "the parent story is %s"
 msgstr "a história tem este estado: %s"
 
 #. translators: %s: reasons why it is hidden
-#: templates/template-chapter-view.php:213
+#: templates/template-chapter-view.php:203
 #, php-format
 msgid "This chapter is not visible to the public because %s."
 msgstr "Este capítulo não está visível ao público porque %s."
 
-#: templates/template-chapter-view.php:214
+#: templates/template-chapter-view.php:204
 msgid " and "
 msgstr " e "
 
@@ -12591,244 +12592,248 @@ msgstr "&larr; Comentários mais antigos"
 msgid "Newer Comments &rarr;"
 msgstr "Comentários mais recentes &rarr;"
 
-#: templates/template-dashboard.php:28
-msgid "You must be logged in to view this page."
-msgstr "Tem de iniciar sessão para ver esta página."
+#: templates/template-dashboard.php:27
+msgid "Log in to continue"
+msgstr "Inicie sessão para continuar"
 
-#: templates/template-dashboard.php:58
+#: templates/template-dashboard.php:28
+msgid "Your dashboard has your stories, your notifications and what you are reading."
+msgstr "No painel estão as suas histórias, as notificações e o que está a ler."
+
+#: templates/template-dashboard.php:54
 msgid "Access Denied: You do not have permission to view the author dashboard."
 msgstr "Acesso recusado: não tem permissão para ver o painel do autor."
 
 #. translators: %s: User display name
-#: templates/template-dashboard.php:104
+#: templates/template-dashboard.php:100
 #, php-format
 msgid "Welcome back, %s!"
 msgstr "Olá de novo, %s!"
 
 #. translators: %s: registration date
-#: templates/template-dashboard.php:113
+#: templates/template-dashboard.php:109
 #, php-format
 msgid "Joined %s"
 msgstr "Membro desde %s"
 
-#: templates/template-dashboard.php:123
+#: templates/template-dashboard.php:119
 msgid "View Profile"
 msgstr "Ver perfil"
 
-#: templates/template-dashboard.php:138
+#: templates/template-dashboard.php:134
 msgid "Your Statistics"
 msgstr "As suas estatísticas"
 
-#: templates/template-dashboard.php:147
+#: templates/template-dashboard.php:143
 msgid "Total Stories"
 msgstr "Total de histórias"
 
-#: templates/template-dashboard.php:158
+#: templates/template-dashboard.php:154
 msgid "Total Chapters"
 msgstr "Total de capítulos"
 
-#: templates/template-dashboard.php:169
+#: templates/template-dashboard.php:165
 msgid "Total Views"
 msgstr "Total de visualizações"
 
-#: templates/template-dashboard.php:181
-#: templates/template-dashboard.php:964
+#: templates/template-dashboard.php:177
+#: templates/template-dashboard.php:960
 msgid "Followed Stories"
 msgstr "Histórias que sigo"
 
-#: templates/template-dashboard.php:190
+#: templates/template-dashboard.php:186
 msgid "Quick Actions"
 msgstr "Ações rápidas"
 
 #. translators: %s: story title
-#: templates/template-dashboard.php:195
+#: templates/template-dashboard.php:191
 #: templates/template-story-form.php:398
 msgid "Create New Story"
 msgstr "Criar nova história"
 
-#: templates/template-dashboard.php:200
+#: templates/template-dashboard.php:196
 msgid "View My Stories"
 msgstr "Ver as minhas histórias"
 
-#: templates/template-dashboard.php:214
+#: templates/template-dashboard.php:210
 msgid "Pending Co-Author Invitations"
 msgstr "Convites de coautoria pendentes"
 
 #. translators: 1: inviter display name, 2: story title with link.
-#: templates/template-dashboard.php:231
+#: templates/template-dashboard.php:227
 #, php-format
 msgid "%1$s invited you to co-author %2$s."
 msgstr "%1$s convidou-o para coautor de %2$s."
 
-#: templates/template-dashboard.php:242
-#: templates/template-dashboard.php:285
+#: templates/template-dashboard.php:238
+#: templates/template-dashboard.php:281
 msgid "Accept"
 msgstr "Aceitar"
 
-#: templates/template-dashboard.php:245
-#: templates/template-dashboard.php:286
+#: templates/template-dashboard.php:241
+#: templates/template-dashboard.php:282
 msgid "Refuse"
 msgstr "Recusar"
 
-#: templates/template-dashboard.php:248
-#: templates/template-dashboard.php:287
+#: templates/template-dashboard.php:244
+#: templates/template-dashboard.php:283
 msgid "Refuse & Block"
 msgstr "Recusar e bloquear"
 
-#: templates/template-dashboard.php:259
+#: templates/template-dashboard.php:255
 msgid "Pending Series Invitations"
 msgstr "Convites para séries pendentes"
 
-#: templates/template-dashboard.php:279
+#: templates/template-dashboard.php:275
 #: templates/template-series-form.php:43
 msgid "View Series"
 msgstr "Ver série"
 
-#: templates/template-dashboard.php:316
+#: templates/template-dashboard.php:312
 msgid "Moderation Messages"
 msgstr "Mensagens da moderação"
 
 #. translators: %d: number of conversations
-#: templates/template-dashboard.php:318
+#: templates/template-dashboard.php:314
 #, php-format
 msgid "%d unread conversation"
 msgid_plural "%d unread conversations"
 msgstr[0] "%d conversa não lida"
 msgstr[1] "%d conversas não lidas"
 
-#: templates/template-dashboard.php:329
+#: templates/template-dashboard.php:325
 msgid "Context"
 msgstr "Contexto"
 
-#: templates/template-dashboard.php:330
+#: templates/template-dashboard.php:326
 msgid "Latest message"
 msgstr "Última mensagem"
 
-#: templates/template-dashboard.php:347
+#: templates/template-dashboard.php:343
 msgid "Moderation conversation"
 msgstr "Conversa com a moderação"
 
-#: templates/template-dashboard.php:350
+#: templates/template-dashboard.php:346
 msgid "Direct message from moderation"
 msgstr "Mensagem direta da moderação"
 
-#: templates/template-dashboard.php:358
+#: templates/template-dashboard.php:354
 msgid "Account suspension"
 msgstr "Suspensão da conta"
 
-#: templates/template-dashboard.php:365
+#: templates/template-dashboard.php:361
 msgid "Open"
 msgstr "Aberta"
 
-#: templates/template-dashboard.php:378
+#: templates/template-dashboard.php:374
 msgid "New"
 msgstr "Nova"
 
-#: templates/template-dashboard.php:396
+#: templates/template-dashboard.php:392
 msgid "View Messages"
 msgstr "Ver mensagens"
 
-#: templates/template-dashboard.php:405
+#: templates/template-dashboard.php:401
 msgid "No moderation conversations yet."
 msgstr "Ainda não há conversas com a moderação."
 
-#: templates/template-dashboard.php:411
+#: templates/template-dashboard.php:407
 msgid "Your Stories"
 msgstr "As suas histórias"
 
-#: templates/template-dashboard.php:506
+#: templates/template-dashboard.php:502
 msgid "Co-author"
 msgstr "Coautor"
 
-#: templates/template-dashboard.php:524
+#: templates/template-dashboard.php:520
 msgid "Suspended (read-only)"
 msgstr "Suspensa (só leitura)"
 
-#: templates/template-dashboard.php:581
+#: templates/template-dashboard.php:577
 msgid "Are you sure you want to delete this story and all its chapters? This action cannot be undone."
 msgstr "Tem a certeza de que quer eliminar esta história e todos os seus capítulos? Esta ação não pode ser anulada."
 
-#: templates/template-dashboard.php:615
+#: templates/template-dashboard.php:611
 msgid "You have not created any stories yet."
 msgstr "Ainda não criou histórias."
 
-#: templates/template-dashboard.php:618
+#: templates/template-dashboard.php:614
 msgid "Create Your First Story"
 msgstr "Criar a primeira história"
 
-#: templates/template-dashboard.php:634
+#: templates/template-dashboard.php:630
 msgid "Your Series"
 msgstr "As suas séries"
 
-#: templates/template-dashboard.php:635
+#: templates/template-dashboard.php:631
 msgid "Different stories that are read in order. For the universe, use the fandom."
 msgstr "Histórias diferentes que se leem por ordem. Para o universo, use o fandom."
 
-#: templates/template-dashboard.php:669
+#: templates/template-dashboard.php:665
 msgid "Title of the new series"
 msgstr "Título da nova série"
 
-#: templates/template-dashboard.php:671
+#: templates/template-dashboard.php:667
 msgid "Create Series"
 msgstr "Criar série"
 
-#: templates/template-dashboard.php:676
+#: templates/template-dashboard.php:672
 msgid "Your stories in series of other people"
 msgstr "As suas histórias em séries de outras pessoas"
 
-#: templates/template-dashboard.php:711
+#: templates/template-dashboard.php:707
 msgid "Your Collections"
 msgstr "As suas coleções"
 
-#: templates/template-dashboard.php:712
+#: templates/template-dashboard.php:708
 msgid "Lists of stories you like, by any author."
 msgstr "Listas de histórias de que gosta, de qualquer autor."
 
-#: templates/template-dashboard.php:730
+#: templates/template-dashboard.php:726
 msgid "Public"
 msgstr "Pública"
 
-#: templates/template-dashboard.php:750
+#: templates/template-dashboard.php:746
 msgid "Create Collection"
 msgstr "Criar coleção"
 
-#: templates/template-dashboard.php:769
+#: templates/template-dashboard.php:765
 msgid "Dashboard Sidebar"
 msgstr "Barra lateral do painel"
 
-#: templates/template-dashboard.php:850
+#: templates/template-dashboard.php:846
 #: assets/js/fanfiction-frontend.js:2150
 msgid "Dismiss notification"
 msgstr "Fechar notificação"
 
-#: templates/template-dashboard.php:875
+#: templates/template-dashboard.php:871
 #: assets/js/fanfiction-frontend.js:2234
 msgid "No notifications"
 msgstr "Sem notificações"
 
-#: templates/template-dashboard.php:916
+#: templates/template-dashboard.php:912
 msgid "Followed series: new stories"
 msgstr "Séries que sigo: novas histórias"
 
-#: templates/template-dashboard.php:941
+#: templates/template-dashboard.php:937
 msgid "New stories in followed series"
 msgstr "Novas histórias em séries que sigo"
 
-#: templates/template-dashboard.php:954
+#: templates/template-dashboard.php:950
 msgid "Recent Activity"
 msgstr "Atividade recente"
 
-#: templates/template-dashboard.php:981
-#: templates/template-dashboard.php:1000
-#: templates/template-dashboard.php:1029
+#: templates/template-dashboard.php:977
+#: templates/template-dashboard.php:996
+#: templates/template-dashboard.php:1025
 msgid "Show More"
 msgstr "Mostrar mais"
 
-#: templates/template-dashboard.php:993
+#: templates/template-dashboard.php:989
 msgid "Followed Series"
 msgstr "Séries que sigo"
 
-#: templates/template-dashboard.php:1012
+#: templates/template-dashboard.php:1008
 msgid "Bookmarked Chapters"
 msgstr "Capítulos com marcador"
 
@@ -12910,28 +12915,56 @@ msgid "Profile navigation"
 msgstr "Navegação do perfil"
 
 #: templates/template-error.php:19
-msgid "Something went wrong. Please try again."
-msgstr "Algo correu mal. Tente novamente."
+msgid "We could not find this story"
+msgstr "Não encontrámos esta história"
+
+#: templates/template-error.php:20
+msgid "The author may have removed it, or the address may have changed."
+msgstr "O autor pode tê-la removido, ou o endereço pode ter mudado."
+
+#: templates/template-error.php:23
+msgid "We could not find this chapter"
+msgstr "Não encontrámos este capítulo"
+
+#: templates/template-error.php:24
+msgid "The author may have removed it, or it may have a new number."
+msgstr "O autor pode tê-lo removido, ou o capítulo pode ter um número novo."
+
+#: templates/template-error.php:27
+msgid "We could not find this member"
+msgstr "Não encontrámos este membro"
+
+#: templates/template-error.php:28
+msgid "The account may have been closed, or the name may have changed."
+msgstr "A conta pode ter sido fechada, ou o nome pode ter mudado."
+
+#: templates/template-error.php:34
+msgid "There is nothing to read here"
+msgstr "Aqui não há nada para ler"
 
 #: templates/template-error.php:35
-msgid "Go to Main Page"
-msgstr "Ir para a página principal"
+msgid "This address does not lead to a story. Try a search instead."
+msgstr "Este endereço não leva a nenhuma história. Experimente pesquisar."
+
+#: templates/template-maintenance.php:20
+msgid "Maintenance mode is on. Visitors and members see this page instead of the fanfiction pages. Turn it off in the general settings."
+msgstr "O modo de manutenção está ligado. Os visitantes e os membros veem esta página em vez das páginas de fanfiction. Desligue-o nas definições gerais."
+
+#: templates/template-maintenance.php:21
+msgid "Maintenance mode is off. Only administrators can see this page."
+msgstr "O modo de manutenção está desligado. Só os administradores conseguem ver esta página."
 
 #: templates/template-maintenance.php:22
-msgid "We are currently performing scheduled maintenance. Please check back soon."
-msgstr "Estamos a fazer uma manutenção programada. Volte em breve."
-
-#: templates/template-maintenance.php:25
 msgid "Admin Notice:"
 msgstr "Aviso para administradores:"
 
 #: templates/template-maintenance.php:28
-msgid "Maintenance mode is on. Visitors and members see this page instead of the fanfiction pages. Turn it off in the general settings."
-msgstr "O modo de manutenção está ligado. Os visitantes e os membros veem esta página em vez das páginas de fanfiction. Desligue-o nas definições gerais."
+msgid "We will be back soon"
+msgstr "Voltamos já"
 
-#: templates/template-maintenance.php:30
-msgid "Maintenance mode is off. Only administrators can see this page."
-msgstr "O modo de manutenção está desligado. Só os administradores conseguem ver esta página."
+#: templates/template-maintenance.php:29
+msgid "The archive is closed for maintenance. The stories are safe and will be here when we open again."
+msgstr "O arquivo está fechado para manutenção. As histórias estão a salvo e continuam cá quando reabrirmos."
 
 #: templates/template-profile-view.php:38
 msgid "Joined:"
