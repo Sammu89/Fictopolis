@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T14:33:09+00:00\n"
+"PO-Revision-Date: 2026-12-24T14:37:31+00:00\n"
 "POT-Creation-Date: 2026-12-23T11:51:07+00:00\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "Project-Id-Version: Fanfiction Manager\n"
@@ -9177,23 +9177,23 @@ msgstr "Le slug ne doit contenir que des minuscules, des chiffres et des tirets.
 msgid "This slug conflicts with the existing %s slug."
 msgstr "Ce slug est en conflit avec le slug %s existant."
 
-#: includes/class-fanfic-usage-statistics.php:250
-msgid "Send statistics about this site"
-msgstr "Envoyer des statistiques sur ce site"
+#: includes/class-fanfic-usage-statistics.php:325
+msgid "Send statistics about how the plugin works"
+msgstr "Envoyer des statistiques sur le fonctionnement de l’extension"
 
-#: includes/class-fanfic-usage-statistics.php:252
+#: includes/class-fanfic-usage-statistics.php:327
 msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
 msgstr "Elles montrent à l’auteur de l’extension comment elle est utilisée et si elle a des problèmes, et permettent de l’améliorer."
 
-#: includes/class-fanfic-usage-statistics.php:253
-msgid "Sends the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
-msgstr "Envoie l’adresse du site, les versions de l’extension, de WordPress et de PHP, les fonctionnalités activées et le nombre total d’histoires, de chapitres, d’auteurs, de vues, de mentions J’aime et de commentaires."
+#: includes/class-fanfic-usage-statistics.php:328
+msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
+msgstr "Envoie les erreurs fatales de l’extension (type, fichier, ligne et version), l’adresse du site, les versions de l’extension, de WordPress et de PHP, les fonctionnalités activées et le nombre total d’histoires, de chapitres, d’auteurs, de vues, de mentions J’aime et de commentaires."
 
-#: includes/class-fanfic-usage-statistics.php:255
+#: includes/class-fanfic-usage-statistics.php:330
 msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
 msgstr "N’envoie ni le texte des histoires, ni les noms, e-mails, mots de passe ou l’activité des auteurs et des lecteurs."
 
-#: includes/class-fanfic-usage-statistics.php:256
+#: includes/class-fanfic-usage-statistics.php:331
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 

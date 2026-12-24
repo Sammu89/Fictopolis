@@ -4,7 +4,7 @@ This policy is about the statistics that a site with the Fanfiction Manager plug
 
 **Who receives the data:** Samuel Leça, author of the plugin.
 
-**When:** only if an administrator of the site ticks "Send statistics about this site". The box starts unticked, and the plugin works the same without it. The site then sends a report once a week.
+**When:** only if an administrator of the site ticks "Send statistics about how the plugin works". The box starts unticked, and the plugin works the same without it. The site then sends a report once a week, and also within about an hour of a fatal error of the plugin.
 
 ## What a report has
 
@@ -12,6 +12,7 @@ This policy is about the statistics that a site with the Fanfiction Manager plug
 - The versions of the plugin, WordPress and PHP.
 - The features of the plugin that are on.
 - The total number of published stories, chapters, authors, views, likes and comments.
+- The fatal errors that happened in the files of the plugin: type, file, line, version of the plugin and how many times. The message of the error is left out, because it could have personal data.
 - A random key, which the server stores only as a hash. It lets the site erase its own reports later.
 
 A report never has the text of stories, nor names, emails, passwords, IP addresses or activity of authors and readers. As with any connection, the web server sees the IP address of the server that hosts the site. It is not stored with the reports, but it can stay for some time in the technical logs of the web server.
@@ -19,7 +20,7 @@ A report never has the text of stories, nor names, emails, passwords, IP address
 ## What it is for
 
 - To know whether the plugin is used and which features matter.
-- To find problems. The author may open the public pages of the site, as any visitor can. The report gives no access to the admin area.
+- To find and fix problems. The author may open the public pages of the site, as any visitor can. The report gives no access to the admin area.
 
 The data is not sold, shared or used for advertising.
 

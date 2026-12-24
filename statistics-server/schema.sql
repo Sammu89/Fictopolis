@@ -23,3 +23,16 @@ CREATE TABLE reports (
 	KEY reported_on (reported_on),
 	FOREIGN KEY (site_id) REFERENCES sites (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE errors (
+	site_id INT UNSIGNED NOT NULL,
+	reported_on DATE NOT NULL,
+	plugin_version VARCHAR(40) CHARACTER SET ascii NOT NULL,
+	type VARCHAR(100) CHARACTER SET ascii NOT NULL,
+	file VARCHAR(200) CHARACTER SET ascii NOT NULL,
+	line INT UNSIGNED NOT NULL,
+	occurrences BIGINT UNSIGNED NOT NULL,
+	PRIMARY KEY (site_id, reported_on, plugin_version, file, line, type),
+	KEY reported_on (reported_on),
+	FOREIGN KEY (site_id) REFERENCES sites (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

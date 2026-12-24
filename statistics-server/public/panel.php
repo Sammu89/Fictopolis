@@ -1,6 +1,6 @@
 <?php
 /**
- * Shows the last report of each site. Any user name works, with the password of config.php.
+ * Shows the errors of the plugin and the last report of each site. Any user name works, with the password of config.php.
  */
 
 $config = require dirname( __DIR__ ) . '/config.php';
@@ -25,11 +25,20 @@ $columns = array(
 	'likes'             => 'Gostos',
 	'comments'          => 'Comentários',
 );
-$rows    = connect( $config )->query(
+$db      = connect( $config );
+$rows    = $db->query(
 	'SELECT s.url, s.first_report, r.* FROM sites s
 	INNER JOIN reports r ON r.site_id = s.id
 	WHERE r.reported_on = (SELECT MAX(reported_on) FROM reports WHERE site_id = s.id)
 	ORDER BY r.views DESC'
+)->fetchAll();
+$errors  = $db->query(
+	"SELECT e.plugin_version, e.type, e.file, e.line, MAX(e.reported_on) AS last_day, SUM(e.occurrences) AS occurrences,
+	COUNT(DISTINCT e.site_id) AS site_count, GROUP_CONCAT(DISTINCT s.url SEPARATOR ' ') AS urls
+	FROM errors e INNER JOIN sites s ON s.id = e.site_id
+	GROUP BY e.plugin_version, e.type, e.file, e.line
+	ORDER BY last_day DESC, site_count DESC, occurrences DESC
+	LIMIT 200"
 )->fetchAll();
 
 function escape( $text ) {
@@ -71,6 +80,22 @@ header( "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'"
 						<td><?php echo escape( $row[ $name ] ); ?></td>
 					<?php endforeach; ?>
 					<td><details><summary><?php echo $row['features'] ? substr_count( $row['features'], ',' ) + 1 : 0; ?></summary><?php echo str_replace( ',', '<br>', escape( $row['features'] ) ); ?></details></td>
+				</tr>
+			<?php endforeach; ?>
+		</table>
+	</div>
+	<h2>Erros fatais do plugin: <?php echo count( $errors ); ?></h2>
+	<div>
+		<table>
+			<tr><th>Último dia</th><th>Plugin</th><th>Erro</th><th>Ficheiro e linha</th><th>Vezes</th><th>Sites</th></tr>
+			<?php foreach ( $errors as $error ) : ?>
+				<tr>
+					<td><?php echo escape( $error['last_day'] ); ?></td>
+					<td><?php echo escape( $error['plugin_version'] ); ?></td>
+					<td><?php echo escape( $error['type'] ); ?></td>
+					<td><?php echo escape( $error['file'] . ':' . $error['line'] ); ?></td>
+					<td><?php echo escape( $error['occurrences'] ); ?></td>
+					<td><details><summary><?php echo escape( $error['site_count'] ); ?></summary><?php echo str_replace( ' ', '<br>', escape( $error['urls'] ) ); ?></details></td>
 				</tr>
 			<?php endforeach; ?>
 		</table>

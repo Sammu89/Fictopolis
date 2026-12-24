@@ -67,7 +67,7 @@ class UsageStatisticsTest extends Fanfic_Test_Case {
 
 		$this->assertCount( 1, $this->sent );
 		$report = $this->sent[0];
-		$this->assertSame( array( 'action', 'key', 'site', 'versions', 'features', 'totals' ), array_keys( $report ) );
+		$this->assertSame( array( 'action', 'key', 'site', 'versions', 'features', 'errors', 'totals' ), array_keys( $report ) );
 		$this->assertSame( home_url( '/' ), $report['site'] );
 		$this->assertContains( 'likes', $report['features'] );
 		$this->assertSame(
@@ -83,6 +83,42 @@ class UsageStatisticsTest extends Fanfic_Test_Case {
 		);
 		$this->assertStringNotContainsString( 'writer', wp_json_encode( $report ) );
 		$this->assertStringNotContainsString( 'Secret', wp_json_encode( $report ) );
+	}
+
+	public function test_only_fatal_errors_of_the_plugin_are_sent_and_without_the_message() {
+		$error = array(
+			'type'    => E_ERROR,
+			'message' => 'Uncaught TypeError: writer@example.org in /home/site/file.php:1',
+			'file'    => FANFIC_INCLUDES_DIR . 'functions.php',
+			'line'    => 12,
+		);
+		Fanfic_Usage_Statistics::record_error( $error );
+		$this->assertFalse( get_option( Fanfic_Usage_Statistics::ERRORS_OPTION ), 'Nothing is kept without permission.' );
+
+		Fanfic_Usage_Statistics::set_allowed( true );
+		Fanfic_Usage_Statistics::record_error( null );
+		Fanfic_Usage_Statistics::record_error( array( 'type' => E_WARNING ) + $error );
+		Fanfic_Usage_Statistics::record_error( array( 'file' => dirname( FANFIC_PLUGIN_DIR ) . '/other-plugin/file.php' ) + $error );
+		Fanfic_Usage_Statistics::record_error( $error );
+		Fanfic_Usage_Statistics::record_error( $error );
+
+		$this->status = 500;
+		do_action( Fanfic_Usage_Statistics::SEND_HOOK );
+		$this->status = 200;
+		do_action( Fanfic_Usage_Statistics::SEND_HOOK );
+		do_action( Fanfic_Usage_Statistics::SEND_HOOK );
+
+		$expected = array(
+			array(
+				'version' => FANFIC_VERSION,
+				'type'    => 'TypeError',
+				'file'    => 'includes/functions.php',
+				'line'    => 12,
+				'count'   => 2,
+			),
+		);
+		$this->assertSame( array( $expected, $expected, array() ), array_column( $this->sent, 'errors' ), 'Errors wait until a report arrives, and are sent once.' );
+		$this->assertStringNotContainsString( 'writer@', wp_json_encode( $this->sent ) );
 	}
 
 	public function test_ending_the_permission_stops_the_reports_and_erases_them() {

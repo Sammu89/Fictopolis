@@ -1,6 +1,6 @@
 # Recebedor de estatísticas
 
-Recebe os relatórios semanais dos sites que aceitaram enviá-los e mostra-os numa página protegida por palavra-passe. Não precisa de WordPress. Precisa de PHP 7.4 ou mais recente com `pdo_mysql` (em Debian, `apt install php-mysql`) e de MariaDB.
+Recebe os relatórios e os erros fatais do plugin, dos sites que aceitaram enviá-los, e mostra-os numa página protegida por palavra-passe. Não precisa de WordPress. Precisa de PHP 7.4 ou mais recente com `pdo_mysql` (em Debian, `apt install php-mysql`) e de MariaDB.
 
 O que guarda e durante quanto tempo está em [`docs/statistics-privacy.md`](../docs/statistics-privacy.md). Se mudar uma coisa, mude a outra.
 
