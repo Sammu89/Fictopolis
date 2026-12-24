@@ -1,9 +1,10 @@
 CREATE TABLE sites (
 	id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	plugin VARCHAR(60) CHARACTER SET ascii NOT NULL,
 	url VARCHAR(255) NOT NULL,
 	key_hash CHAR(64) CHARACTER SET ascii NOT NULL,
 	first_report DATE NOT NULL,
-	UNIQUE KEY site_key (key_hash, url)
+	UNIQUE KEY site_key (key_hash, plugin, url)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE reports (
@@ -13,12 +14,7 @@ CREATE TABLE reports (
 	wordpress_version VARCHAR(40) NOT NULL,
 	php_version VARCHAR(40) NOT NULL,
 	features TEXT NOT NULL,
-	stories BIGINT UNSIGNED NOT NULL,
-	chapters BIGINT UNSIGNED NOT NULL,
-	authors BIGINT UNSIGNED NOT NULL,
-	views BIGINT UNSIGNED NOT NULL,
-	likes BIGINT UNSIGNED NOT NULL,
-	comments BIGINT UNSIGNED NOT NULL,
+	totals TEXT NOT NULL,
 	PRIMARY KEY (site_id, reported_on),
 	KEY reported_on (reported_on),
 	FOREIGN KEY (site_id) REFERENCES sites (id) ON DELETE CASCADE
