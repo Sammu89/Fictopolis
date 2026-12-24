@@ -278,7 +278,7 @@ class Fictop_Usage_Statistics {
 
 		$features = array();
 		foreach ( get_option( Fictop_Settings::OPTION_NAME, Fictop_Settings::get_default_settings() ) as $name => $value ) {
-			if ( 0 === strpos( $name, 'enable_' ) && $value ) {
+			if ( 0 === strpos( $name, 'enable_' ) && $value && Fictop_Settings::get_setting( $name ) ) {
 				$features[] = substr( $name, strlen( 'enable_' ) );
 			}
 		}

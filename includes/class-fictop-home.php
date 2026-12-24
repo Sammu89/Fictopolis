@@ -131,6 +131,13 @@ class Fictop_Home {
 	 * @return array{title:string,text:string}
 	 */
 	public static function get_default_welcome() {
+		if ( Fictop_Individual_Mode::is_active() ) {
+			return array(
+				'title' => __( 'Welcome', 'fictopolis' ),
+				'text'  => __( 'Here you can read all my stories, from the first chapter to the latest one.', 'fictopolis' ),
+			);
+		}
+
 		return array(
 			'title' => __( 'Welcome to the Fanfiction Archive', 'fictopolis' ),
 			'text'  => __( 'Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers.', 'fictopolis' ),
@@ -437,10 +444,14 @@ class Fictop_Home {
 			<h2><?php echo esc_html( $title ); ?></h2>
 			<p><?php echo nl2br( esc_html( $text ) ); ?></p>
 			<div class="fictop-buttons">
-				<?php if ( get_option( 'users_can_register' ) ) : ?>
-					<a class="fictop-button" href="<?php echo esc_url( fictop_get_register_url() ); ?>"><?php esc_html_e( 'Create Account', 'fictopolis' ); ?></a>
+				<?php if ( Fictop_Individual_Mode::is_active() ) : ?>
+					<a class="fictop-button" href="<?php echo esc_url( fictop_get_story_archive_url() ); ?>"><?php esc_html_e( 'All Stories', 'fictopolis' ); ?></a>
+				<?php else : ?>
+					<?php if ( get_option( 'users_can_register' ) ) : ?>
+						<a class="fictop-button" href="<?php echo esc_url( fictop_get_register_url() ); ?>"><?php esc_html_e( 'Create Account', 'fictopolis' ); ?></a>
+					<?php endif; ?>
+					<a class="fictop-button secondary" href="<?php echo esc_url( fictop_get_login_url() ); ?>"><?php esc_html_e( 'Log In', 'fictopolis' ); ?></a>
 				<?php endif; ?>
-				<a class="fictop-button secondary" href="<?php echo esc_url( fictop_get_login_url() ); ?>"><?php esc_html_e( 'Log In', 'fictopolis' ); ?></a>
 			</div>
 		</section>
 		<?php

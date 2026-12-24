@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.50
+Stable tag: 1.0.51
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.51 =
+* New individual use, for a site where only its owner publishes. The setup wizard asks who publishes on the site, and the general settings have the same choice with an explanation.
+* Individual use closes registrations and hides co-authors, invitations to series, content reports, the Moderation and Users screens, the list of members and the links to log in and register. Comments and votes start turned off, and can be turned on. Nothing is deleted, and the community features come back when it is turned off.
 
 = 1.0.50 =
 * Readers and authors never need the WordPress admin. If they open it, they go to their dashboard, and the WordPress toolbar no longer shows for them. Moderators, administrators and people with another role, such as editor, keep both.

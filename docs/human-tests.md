@@ -11,6 +11,12 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Change the password in Edit Profile, log out with the button in the dashboard and log in again.
 - [ ] Log in with that password on the login page of the site.
 
+## Individual use
+
+- [ ] Run the setup wizard on a new site and choose "Only me". The step about roles is skipped. In the site, no link offers to log in or to register, and the menu has no list of members.
+- [ ] In Settings, turn on "Enable Likes". The stars and the like button show in the chapters, and a visitor without an account can use them.
+- [ ] Turn individual use off. Co-authors, reports, Moderation and Users come back.
+
 ## Look
 
 - [ ] Open the story list, a story, a chapter and the dashboard on a phone and on a computer, with the theme of the site. Nothing overlaps and the text is easy to read.

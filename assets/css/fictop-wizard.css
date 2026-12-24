@@ -507,3 +507,13 @@
 		display: none;
 	}
 }
+
+/* Step 1: who publishes on the site */
+.fictop-wizard-use > label {
+	display: block;
+	margin: 12px 0 4px;
+}
+
+.fictop-wizard-use-details {
+	margin: 0 0 16px 24px;
+}

@@ -156,6 +156,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-display.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-system-pages.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-account-pages.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-individual-mode.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-layouts.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-auto-cover.php';
 
@@ -216,6 +217,7 @@ class Fictop_Core {
 		Fictop_Menu::init();
 		Fictop_System_Pages::init();
 		Fictop_Account_Pages::init();
+		Fictop_Individual_Mode::init();
 
 		// Initialize shortcodes
 		Fictop_Shortcodes::init();

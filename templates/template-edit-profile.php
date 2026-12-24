@@ -161,8 +161,8 @@ $fictop_profile_messages_markup = ob_get_clean();
 				</div>
 
 				<?php if ( Fictop_Collections::is_enabled() ) : ?>
-				<!-- Collections -->
-				<div class="fictop-form-field fictop-checkbox-field">
+				<!-- Collections. Hidden, not removed, in individual use: saving the form must keep the choice. -->
+				<div class="fictop-form-field fictop-checkbox-field"<?php echo Fictop_Individual_Mode::is_active() ? ' hidden' : ''; ?>>
 					<label for="fictop_no_collections">
 						<input type="hidden" name="fictop_collections_choice" value="1">
 						<input
