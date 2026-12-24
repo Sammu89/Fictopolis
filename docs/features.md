@@ -32,7 +32,7 @@
 - Authors can edit/delete their own comments within 30 min; mods/admins can override anytime.
 
 ## Following System
-- For users with large follow collections (e.g., 1,000+), follows are paginated (10-20 per page) in the [user-favorites] shortcode.
+- For users with large follow collections (e.g., 1,000+), the dashboard loads followed stories in pages.
 - Follow data is cached in a transient (fictop_follows_{user_id}) to reduce database queries.
 - Queries use indexes on wp_fictop_follows (user_id, story_id) for efficiency.
 - Transients are cleared when a follow is added/removed and rebuilt on-demand.

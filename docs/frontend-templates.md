@@ -132,20 +132,22 @@ The plugin provides a **Page Templates** settings tab (`Settings > Fictopolis > 
 
 ### **Available Shortcodes**
 
+The full list is in `docs/backend/shortcodes.md`. These are the most common.
+
 **Story Template:**
-- `[fictop-story-title]` `[story-author-link]` `[story-intro]` `[story-genres]` `[story-status]`
-- `[story-word-count-estimate]` `[story-chapters]` `[story-views]` `[story-rating-form]`
-- `[story-actions]` `[edit-story-button]` `[chapters-list]` `[story-chapters-dropdown]`
-- `[story-featured-image]` `[story-comments]`
+- `[fictop-story-title]` `[story-author-link]` `[story-intro]` `[story-genres-pills]` `[story-status]`
+- `[story-word-count-estimate]` `[story-chapters]` `[story-views]` `[story-rating-display]`
+- `[fictopolis-action-buttons]` `[chapters-list]` `[story-chapters-dropdown]`
+- `[fictop-story-image]` `[story-comments]`
 
 **Chapter Template:**
-- `[chapter-breadcrumb]` `[chapter-story]` `[chapters-nav]` `[chapter-actions]`
-- `[edit-chapter-button]` `[chapter-rating-form]` `[chapter-comments]`
-- **Note:** Chapter content is automatically inserted; do not add it manually
+- `[fictop-chapter-content]` `[fictop-story-title]` `[fictop-chapter-title]` `[chapters-nav]`
+- `[fictopolis-action-buttons]` `[chapter-rating-form]` `[chapter-comments]`
+- **Note:** Without `[fictop-chapter-content]`, the page does not show the text of the chapter
 
 **Profile Template:**
-- `[author-display-name]` `[author-bio]` `[author-story-list]` `[author-actions]`
-- `[edit-profile-button]` `[author-avatar]` `[author-joined-date]` `[author-story-count]`
+- `[author-display-name]` `[author-bio]` `[author-story-list]` `[fictopolis-action-buttons]`
+- `[author-avatar]` `[author-registration-date]` `[author-story-count]` `[author-stats]`
 
 ### **Benefits**
 

@@ -301,6 +301,7 @@ class Fictop_Cache {
 		$types = array(
 			'validity',
 			'chapter_count',
+			'word_count',
 			'chapters',
 			'rating',
 			'follow_count',
@@ -352,11 +353,11 @@ class Fictop_Cache {
 
 		// User-specific caches
 		$types = array(
-			'follows',
-			'stories',
-			'notifications',
-			'statistics',
-			'profile',
+			'story_count',
+			'total_chapters',
+			'total_words',
+			'total_views',
+			'average_rating',
 		);
 
 		foreach ( $types as $type ) {

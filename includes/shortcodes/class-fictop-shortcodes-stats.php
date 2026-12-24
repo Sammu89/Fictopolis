@@ -41,7 +41,6 @@ class Fictop_Shortcodes_Stats {
 		add_shortcode( 'most-followed-stories', array( __CLASS__, 'most_followed_stories' ) );
 
 		// View shortcodes
-		add_shortcode( 'story-view-count', array( __CLASS__, 'story_view_count' ) );
 		add_shortcode( 'chapter-view-count', array( __CLASS__, 'chapter_view_count' ) );
 		add_shortcode( 'most-viewed-stories', array( __CLASS__, 'most_viewed_stories' ) );
 
@@ -50,12 +49,6 @@ class Fictop_Shortcodes_Stats {
 
 		// Author stats shortcode
 		add_shortcode( 'author-stats', array( __CLASS__, 'author_stats' ) );
-
-		// NEW: Like system shortcodes (v2.0)
-		add_shortcode( 'fictopolis-story-like-count', array( __CLASS__, 'story_like_count' ) );
-
-		// Story rating (v2.0)
-		add_shortcode( 'fictopolis-story-rating', array( __CLASS__, 'story_rating' ) );
 	}
 
 	/**
@@ -403,46 +396,6 @@ class Fictop_Shortcodes_Stats {
 	}
 
 	/**
-	 * Story view count shortcode
-	 *
-	 * [story-view-count story_id="123"]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string View count HTML.
-	 */
-	public static function story_view_count( $atts ) {
-		$atts = Fictop_Shortcodes::sanitize_atts(
-			$atts,
-			array(
-				'story_id' => 0,
-			),
-			'story-view-count'
-		);
-
-		$story_id = absint( $atts['story_id'] );
-
-		if ( ! $story_id ) {
-			$story_id = Fictop_Shortcodes::get_current_story_id();
-		}
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		$count = Fictop_Interactions::get_story_views( $story_id );
-
-		return sprintf(
-			'<span class="fictop-view-count" data-story-id="%1$d" data-count="%2$d" title="%3$s" aria-label="%3$s">%4$s %5$s</span>',
-			$story_id,
-			$count,
-			esc_attr( Fictop_Shortcodes::format_number( $count ) ),
-			esc_html( Fictop_Shortcodes::format_engagement_number( $count ) ),
-			esc_html( _n( 'view', 'views', $count, 'fictopolis' ) )
-		);
-	}
-
-	/**
 	 * Chapter view count shortcode
 	 *
 	 * [chapter-view-count chapter_id="123"]
@@ -593,77 +546,14 @@ class Fictop_Shortcodes_Stats {
 	 * @return string Author stats HTML.
 	 */
 	public static function author_stats( $atts ) {
-		global $post;
-
-		$atts = Fictop_Shortcodes::sanitize_atts(
-			$atts,
-			array(
-				'author_id' => 0,
-			),
-			'author-stats'
-		);
-
-		$author_id = absint( $atts['author_id'] );
-
-		if ( ! $author_id && $post ) {
-			$author_id = absint( $post->post_author );
-		}
-
-		if ( ! $author_id ) {
+		$author_id = Fictop_Shortcodes_Author::get_author_id( $atts );
+		if ( ! $author_id || ! get_userdata( $author_id ) ) {
 			return '';
 		}
 
-		$author = get_userdata( $author_id );
-		if ( ! $author ) {
-			return '';
-		}
-
-		// Cache entire stats object together (15 minute cache to avoid N+1 queries)
-		$cache_key = Fictop_Cache::get_key( 'user', 'statistics', $author_id );
-		$stats = Fictop_Cache::get(
-			$cache_key,
-			function() use ( $author_id ) {
-				// Get story count
-				$story_count = count_user_posts( $author_id, 'fictopolis_story' );
-
-				// Get chapter count
-				$chapters = get_posts( array(
-					'post_type'      => 'fictopolis_chapter',
-					'author'         => $author_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
-				$chapter_count = count( $chapters );
-
-				// Get total views
-				$stories = get_posts( array(
-					'post_type'      => 'fictopolis_story',
-					'author'         => $author_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
-
-				$total_views = 0;
-				foreach ( $stories as $story_id ) {
-					$total_views += Fictop_Interactions::get_story_views( $story_id );
-				}
-
-				// Return all stats as an object
-				return array(
-					'story_count'   => $story_count,
-					'chapter_count' => $chapter_count,
-					'total_views'   => $total_views,
-				);
-			},
-			Fictop_Cache::MEDIUM
-		);
-
-		// Extract stats from cached object
-		$story_count = $stats['story_count'];
-		$chapter_count = $stats['chapter_count'];
-		$total_views = $stats['total_views'];
+		$story_count   = Fictop_Shortcodes_Author::get_story_count( $author_id );
+		$chapter_count = Fictop_Shortcodes_Author::get_total_chapters( $author_id );
+		$total_views   = Fictop_Shortcodes_Author::get_total_views( $author_id );
 
 		$output = '<div class="fictop-author-stats" role="region" aria-label="' . esc_attr__( 'Author statistics', 'fictopolis' ) . '">';
 		$output .= '<h3>' . esc_html__( 'Author Statistics', 'fictopolis' ) . '</h3>';
@@ -709,7 +599,11 @@ class Fictop_Shortcodes_Stats {
 
 		$output = '<div class="fictop-story-card">';
 		$output .= '<h4><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h4>';
-		$output .= '<p class="fictop-author">by <a href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a></p>';
+		$output .= '<p class="fictop-author">' . sprintf(
+			/* translators: %s: user name */
+			esc_html__( 'by %s', 'fictopolis' ),
+			'<a href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a>'
+		) . '</p>';
 
 		$output .= '<div class="fictop-story-meta">';
 
@@ -764,7 +658,11 @@ class Fictop_Shortcodes_Stats {
 
 		$output .= '<div class="fictop-story-content">';
 		$output .= '<h4><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h4>';
-		$output .= '<p class="fictop-author">by <a href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a></p>';
+		$output .= '<p class="fictop-author">' . sprintf(
+			/* translators: %s: user name */
+			esc_html__( 'by %s', 'fictopolis' ),
+			'<a href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a>'
+		) . '</p>';
 
 		$output .= '<div class="fictop-story-meta">';
 
@@ -837,90 +735,5 @@ class Fictop_Shortcodes_Stats {
 			default:
 				return esc_html__( '(All Time)', 'fictopolis' );
 		}
-	}
-
-	/**
-	 * Story like count shortcode (NEW v2.0)
-	 *
-	 * [fictopolis-story-like-count id="123"]
-	 *
-	 * @since 2.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Like count HTML.
-	 */
-	public static function story_like_count( $atts ) {
-		$atts = Fictop_Shortcodes::sanitize_atts(
-			$atts,
-			array(
-				'id' => 0,
-			),
-			'fictopolis-story-like-count'
-		);
-
-		$story_id = absint( $atts['id'] );
-
-		// Auto-detect story ID from context if not provided
-		if ( ! $story_id ) {
-			$story_id = Fictop_Shortcodes::get_current_story_id();
-		}
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		// Get like count from Like System
-		$count = Fictop_Interactions::get_story_likes( $story_id );
-
-		// Return empty string if no likes
-		if ( $count === 0 ) {
-			return '';
-		}
-
-		// Use _n() for proper translation (singular/plural)
-		return sprintf(
-			'<span class="fictop-like-count" data-story-id="%1$d" data-count="%2$d" title="%3$s" aria-label="%3$s">%4$s</span>',
-			$story_id,
-			$count,
-			esc_attr( Fictop_Shortcodes::format_number( $count ) ),
-			sprintf(
-				/* translators: %d: number of likes */
-				esc_html( _n( '%d like', '%d likes', $count, 'fictopolis' ) ),
-				esc_html( Fictop_Shortcodes::format_engagement_number( $count ) )
-			)
-		);
-	}
-
-	/**
-	 * Story rating shortcode
-	 *
-	 * [fictopolis-story-rating]
-	 *
-	 * @since 2.0.0
-	 * @param array $atts Shortcode attributes (ignored).
-	 * @return string Rating HTML.
-	 */
-	public static function story_rating( $atts ) {
-		$story_id = Fictop_Shortcodes::get_current_story_id();
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		// Get rating data from Rating System
-		$rating_data = Fictop_Interactions::get_story_rating( $story_id );
-
-		// Return "Not rated" if no ratings
-		if ( ! $rating_data || $rating_data->total_votes === 0 ) {
-			return '<span class="fictop-rating-compact fictop-no-rating">' . esc_html__( 'Not rated', 'fictopolis' ) . '</span>';
-		}
-
-		$rating = $rating_data->average_rating;
-		$count = $rating_data->total_votes;
-
-		return sprintf(
-			'<span class="fictop-rating-compact fictop-rating-short"><span class="fictop-rating-value">%s</span><span class="fictop-rating-star">&#9733;</span><span class="fictop-rating-count">(%s)</span></span>',
-			esc_html( number_format_i18n( $rating, 2 ) ),
-			esc_html( number_format_i18n( $count ) )
-		);
 	}
 }

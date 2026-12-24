@@ -2,40 +2,40 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.49\n"
-"Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T16:53:51+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-24T19:36:32+00:00\n"
+"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.52\n"
+"Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
 "X-Domain: fictopolis\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: fictopolis.php
+#: fictopolis.php:3
 msgid "Fictopolis – Fanfiction Archive"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: fictopolis.php
+#: fictopolis.php:4
 msgid "https://github.com/Sammu89/Fictopolis"
 msgstr ""
 
 #. Description of the plugin
-#: fictopolis.php
+#: fictopolis.php:5
 msgid "A comprehensive WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform with frontend-only interface for authors and readers."
 msgstr ""
 
 #. Author of the plugin
-#: fictopolis.php
+#: fictopolis.php:7
 msgid "Samuel Leça"
 msgstr ""
 
 #. Author URI of the plugin
-#: fictopolis.php
+#: fictopolis.php:8
 msgid "https://github.com/Sammu89"
 msgstr ""
 
@@ -105,7 +105,7 @@ msgstr ""
 #: includes/class-fictop-settings.php:3439
 #: includes/class-fictop-settings.php:3497
 #: includes/class-fictop-taxonomies-admin.php:61
-#: includes/class-fictop-taxonomies-admin.php:870
+#: includes/class-fictop-taxonomies-admin.php:868
 #: includes/class-fictop-url-config.php:607
 #: includes/class-fictop-url-config.php:749
 #: includes/class-fictop-url-config.php:997
@@ -174,9 +174,9 @@ msgstr ""
 #: includes/admin/class-fictop-languages-admin.php:665
 #: includes/admin/class-fictop-warnings-admin.php:693
 #: includes/admin/class-fictop-warnings-admin.php:836
-#: includes/class-fictop-ajax-handlers.php:336
-#: includes/class-fictop-ajax-handlers.php:440
-#: includes/class-fictop-ajax-handlers.php:517
+#: includes/class-fictop-ajax-handlers.php:303
+#: includes/class-fictop-ajax-handlers.php:407
+#: includes/class-fictop-ajax-handlers.php:484
 #: includes/class-fictop-auto-draft-warning.php:46
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:308
@@ -200,8 +200,8 @@ msgstr ""
 #: includes/class-fictop-settings.php:3493
 #: includes/class-fictop-stories-table.php:882
 #: includes/class-fictop-stories-table.php:920
-#: includes/class-fictop-taxonomies-admin.php:671
-#: includes/class-fictop-taxonomies-admin.php:875
+#: includes/class-fictop-taxonomies-admin.php:670
+#: includes/class-fictop-taxonomies-admin.php:873
 #: includes/class-fictop-templates.php:496
 #: includes/class-fictop-templates.php:716
 #: includes/class-fictop-templates.php:1209
@@ -357,8 +357,6 @@ msgstr ""
 #: includes/class-fictop-url-config.php:538
 #: includes/functions.php:2513
 #: includes/functions.php:2599
-#: includes/shortcodes/class-fictop-shortcodes-user.php:410
-#: includes/shortcodes/class-fictop-shortcodes-user.php:412
 #: templates/modal-warnings.php:70
 #: templates/template-chapter-form.php:782
 #: templates/template-dashboard.php:545
@@ -497,7 +495,6 @@ msgstr ""
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:763
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:764
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1011
-#: includes/shortcodes/class-fictop-shortcodes-user.php:530
 #: templates/template-collection-view.php:45
 #: templates/template-dashboard.php:539
 #: templates/template-dashboard.php:571
@@ -882,14 +879,11 @@ msgid "Clear"
 msgstr ""
 
 #: includes/admin/class-fictop-export-import-admin.php:434
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2123
 #: includes/class-fictop-core.php:2059
 #: includes/class-fictop-stories-table.php:322
 #: includes/handlers/class-fictop-story-handler.php:635
 #: includes/handlers/class-fictop-story-handler.php:906
-#: includes/shortcodes/class-fictop-shortcodes-user.php:497
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:270
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:308
 #: templates/template-chapter-form.php:441
 #: templates/template-chapter-view.php:167
 #: templates/template-chapter-view.php:187
@@ -1054,7 +1048,7 @@ msgstr ""
 
 #: includes/admin/class-fictop-languages-admin.php:73
 #: includes/class-fictop-taxonomies-admin.php:121
-#: includes/class-fictop-taxonomies-admin.php:787
+#: includes/class-fictop-taxonomies-admin.php:785
 #: includes/class-fictop-wizard.php:770
 #: includes/functions.php:5268
 msgid "Languages"
@@ -1131,9 +1125,9 @@ msgid "Warnings are disabled. Enable them in the General tab to manage content w
 msgstr ""
 
 #: includes/admin/class-fictop-warnings-admin.php:59
-#: includes/class-fictop-taxonomies-admin.php:749
-#: includes/class-fictop-taxonomies-admin.php:771
-#: includes/class-fictop-taxonomies-admin.php:793
+#: includes/class-fictop-taxonomies-admin.php:747
+#: includes/class-fictop-taxonomies-admin.php:769
+#: includes/class-fictop-taxonomies-admin.php:791
 msgid "Go to General tab"
 msgstr ""
 
@@ -1142,7 +1136,7 @@ msgid "Warnings tables are unavailable. Please check plugin/database setup."
 msgstr ""
 
 #: includes/admin/class-fictop-warnings-admin.php:101
-#: includes/class-fictop-taxonomies-admin.php:743
+#: includes/class-fictop-taxonomies-admin.php:741
 #: templates/template-story-form.php:973
 msgid "Content Warnings"
 msgstr ""
@@ -1357,12 +1351,12 @@ msgid "Delete this moderation message?"
 msgstr ""
 
 #: includes/class-fictop-admin.php:327
-#: includes/class-fictop-ajax-handlers.php:2549
+#: includes/class-fictop-ajax-handlers.php:2413
 msgid "Action completed successfully."
 msgstr ""
 
 #: includes/class-fictop-admin.php:328
-#: includes/class-fictop-ajax-handlers.php:1970
+#: includes/class-fictop-ajax-handlers.php:1834
 #: includes/class-fictop-core.php:2010
 #: includes/class-fictop-wizard.php:289
 #: assets/js/fictopolis-frontend.js:1359
@@ -1440,7 +1434,7 @@ msgid "Please enter a reply before sending."
 msgstr ""
 
 #: includes/class-fictop-admin.php:343
-#: includes/class-fictop-ajax-handlers.php:2638
+#: includes/class-fictop-ajax-handlers.php:2502
 msgid "Reply sent successfully."
 msgstr ""
 
@@ -1453,14 +1447,14 @@ msgid "Confirm"
 msgstr ""
 
 #: includes/class-fictop-admin.php:348
-#: includes/class-fictop-ajax-handlers.php:2543
+#: includes/class-fictop-ajax-handlers.php:2407
 #: includes/class-fictop-moderation.php:524
 #: templates/template-dashboard.php:362
 msgid "Ignored"
 msgstr ""
 
 #: includes/class-fictop-admin.php:349
-#: includes/class-fictop-ajax-handlers.php:2544
+#: includes/class-fictop-ajax-handlers.php:2408
 #: includes/class-fictop-moderation.php:525
 #: templates/template-dashboard.php:363
 msgid "Resolved"
@@ -1574,7 +1568,7 @@ msgid "End the chat for this item? The author will no longer be able to send mes
 msgstr ""
 
 #: includes/class-fictop-admin.php:419
-#: includes/shortcodes/class-fictop-shortcodes-story.php:669
+#: includes/shortcodes/class-fictop-shortcodes-story.php:577
 #: templates/template-collection-form.php:110
 #: templates/template-series-form.php:133
 msgid "Add Story"
@@ -1859,30 +1853,30 @@ msgstr ""
 msgid "Open Moderation"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:344
-#: includes/class-fictop-ajax-handlers.php:452
-#: includes/class-fictop-ajax-handlers.php:524
+#: includes/class-fictop-ajax-handlers.php:311
+#: includes/class-fictop-ajax-handlers.php:419
+#: includes/class-fictop-ajax-handlers.php:491
 msgid "No stories were selected."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:350
+#: includes/class-fictop-ajax-handlers.php:317
 msgid "The selected new author is not a valid user."
 msgstr ""
 
 #. translators: %d: story ID
-#: includes/class-fictop-ajax-handlers.php:361
+#: includes/class-fictop-ajax-handlers.php:328
 #, php-format
 msgid "Story ID %d not found."
 msgstr ""
 
 #. translators: 1: story ID, 2: error message
-#: includes/class-fictop-ajax-handlers.php:383
+#: includes/class-fictop-ajax-handlers.php:350
 #, php-format
 msgid "Failed to update story %1$d: %2$s"
 msgstr ""
 
 #. translators: %d: number of stories updated.
-#: includes/class-fictop-ajax-handlers.php:405
+#: includes/class-fictop-ajax-handlers.php:372
 #, php-format
 msgid "%d story has been successfully updated."
 msgid_plural "%d stories have been successfully updated."
@@ -1890,65 +1884,65 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of stories updated, 2: number of errors
-#: includes/class-fictop-ajax-handlers.php:412
+#: includes/class-fictop-ajax-handlers.php:379
 #, php-format
 msgid "Stories updated: %1$d. Errors: %2$d."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:456
+#: includes/class-fictop-ajax-handlers.php:423
 #: assets/js/admin/stories.js:244
 msgid "Please select at least one genre."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:466
+#: includes/class-fictop-ajax-handlers.php:433
 msgid "The selected genre is not valid."
 msgstr ""
 
 #. translators: %1$s: genre names, %2$d: number of stories.
-#: includes/class-fictop-ajax-handlers.php:491
+#: includes/class-fictop-ajax-handlers.php:458
 #, php-format
 msgid "Genre \"%1$s\" has been applied to %2$d story."
 msgid_plural "Genres \"%1$s\" have been applied to %2$d stories."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-fictop-ajax-handlers.php:530
+#: includes/class-fictop-ajax-handlers.php:497
 msgid "The selected status is not valid."
 msgstr ""
 
 #. translators: %1$s: status name, %2$d: number of stories.
-#: includes/class-fictop-ajax-handlers.php:550
+#: includes/class-fictop-ajax-handlers.php:517
 #, php-format
 msgid "Status \"%1$s\" has been set for %2$d story."
 msgid_plural "Status \"%1$s\" has been set for %2$d stories."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-fictop-ajax-handlers.php:583
+#: includes/class-fictop-ajax-handlers.php:550
 msgid "Image uploads are disabled."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:595
+#: includes/class-fictop-ajax-handlers.php:562
 msgid "No file was uploaded. Please select a file and try again."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:617
+#: includes/class-fictop-ajax-handlers.php:584
 msgid "An unknown error occurred during upload."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:627
+#: includes/class-fictop-ajax-handlers.php:594
 msgid "Image uploaded successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:663
-#: includes/class-fictop-ajax-handlers.php:795
-#: includes/class-fictop-ajax-handlers.php:2242
+#: includes/class-fictop-ajax-handlers.php:630
+#: includes/class-fictop-ajax-handlers.php:762
+#: includes/class-fictop-ajax-handlers.php:2106
 msgid "Invalid chapter."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:672
-#: includes/class-fictop-ajax-handlers.php:680
-#: includes/class-fictop-ajax-handlers.php:2247
+#: includes/class-fictop-ajax-handlers.php:639
+#: includes/class-fictop-ajax-handlers.php:647
+#: includes/class-fictop-ajax-handlers.php:2111
 #: includes/class-fictop-auto-draft-warning.php:64
 #: includes/class-fictop-auto-draft-warning.php:135
 #: includes/class-fictop-core.php:2420
@@ -1959,177 +1953,155 @@ msgstr ""
 msgid "Chapter not found."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:688
+#: includes/class-fictop-ajax-handlers.php:655
 msgid "Too many votes on this chapter from your network. Log in to vote."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:739
+#: includes/class-fictop-ajax-handlers.php:706
 msgid "Invalid interaction type."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:764
+#: includes/class-fictop-ajax-handlers.php:731
 msgid "Interaction recorded successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:815
+#: includes/class-fictop-ajax-handlers.php:782
 msgid "View recorded successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:856
+#: includes/class-fictop-ajax-handlers.php:823
 msgid "Interactions synchronized successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:902
+#: includes/class-fictop-ajax-handlers.php:869
 msgid "Failed to toggle follow."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:952
+#: includes/class-fictop-ajax-handlers.php:919
 msgid "Follow added!"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-fictop-ajax-handlers.php:956
+#: includes/class-fictop-ajax-handlers.php:923
 #, php-format
 msgid "Unfollow successful. \"%s\" will no longer receive email alerts."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:960
+#: includes/class-fictop-ajax-handlers.php:927
 msgid "Follow removed."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1014
+#: includes/class-fictop-ajax-handlers.php:981
 msgid "No chapter IDs provided."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1057
+#: includes/class-fictop-ajax-handlers.php:1024
 msgid "Stats loaded successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1092
-#: includes/class-fictop-ajax-handlers.php:1297
+#: includes/class-fictop-ajax-handlers.php:1059
 msgid "Invalid notification ID."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1103
+#: includes/class-fictop-ajax-handlers.php:1070
 msgid "Failed to delete notification. It may not exist or belong to another user."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1114
+#: includes/class-fictop-ajax-handlers.php:1081
 msgid "Notification dismissed."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1177
+#: includes/class-fictop-ajax-handlers.php:1144
 msgid "Notifications loaded successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1214
+#: includes/class-fictop-ajax-handlers.php:1181
 msgid "Invalid follow type. Must be \"story\" or \"chapter\"."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1263
+#: includes/class-fictop-ajax-handlers.php:1230
 msgid "Follows loaded successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1308
-msgid "Failed to mark notification as read."
-msgstr ""
-
-#: includes/class-fictop-ajax-handlers.php:1318
-msgid "Notification marked as read."
-msgstr ""
-
-#: includes/class-fictop-ajax-handlers.php:1340
-msgid "Failed to mark notifications as read."
-msgstr ""
-
-#: includes/class-fictop-ajax-handlers.php:1347
-msgid "All notifications marked as read."
-msgstr ""
-
-#: includes/class-fictop-ajax-handlers.php:1374
+#: includes/class-fictop-ajax-handlers.php:1257
 msgid "Notifications cleared."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1393
-msgid "Unread count retrieved."
-msgstr ""
-
-#: includes/class-fictop-ajax-handlers.php:1411
+#: includes/class-fictop-ajax-handlers.php:1275
 msgid "Content reporting is currently disabled."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1436
+#: includes/class-fictop-ajax-handlers.php:1300
 #: includes/class-fictop-validation.php:59
 #: includes/class-fictop-validation.php:121
 msgid "Invalid content type."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1446
+#: includes/class-fictop-ajax-handlers.php:1310
 msgid "Invalid report reason."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1455
+#: includes/class-fictop-ajax-handlers.php:1319
 msgid "Details must be less than 1000 characters."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1462
+#: includes/class-fictop-ajax-handlers.php:1326
 msgid "Please provide details when selecting Other."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1473
-#: includes/class-fictop-ajax-handlers.php:1483
+#: includes/class-fictop-ajax-handlers.php:1337
+#: includes/class-fictop-ajax-handlers.php:1347
 msgid "Content not found."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1497
-#: includes/class-fictop-ajax-handlers.php:1505
+#: includes/class-fictop-ajax-handlers.php:1361
+#: includes/class-fictop-ajax-handlers.php:1369
 msgid "You are unable to submit reports at this time."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1514
+#: includes/class-fictop-ajax-handlers.php:1378
 #: includes/class-fictop-core.php:2015
 msgid "Anonymous reports are disabled. Please log in to report content."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1527
+#: includes/class-fictop-ajax-handlers.php:1391
 msgid "reCAPTCHA is not configured. Please contact the site administrator."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1548
-#: includes/class-fictop-ajax-handlers.php:1626
+#: includes/class-fictop-ajax-handlers.php:1412
+#: includes/class-fictop-ajax-handlers.php:1490
 msgid "Failed to submit report. Please try again."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1599
+#: includes/class-fictop-ajax-handlers.php:1463
 #: includes/class-fictop-core.php:2018
 msgid "You have already reported this version of the content. You can report it again after it receives a qualifying update."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1635
+#: includes/class-fictop-ajax-handlers.php:1499
 #: includes/class-fictop-core.php:2021
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1648
+#: includes/class-fictop-ajax-handlers.php:1512
 #: includes/functions.php:108
 #: assets/js/fictopolis-interactions.js:1944
 msgid "Inappropriate Content"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1650
+#: includes/class-fictop-ajax-handlers.php:1514
 #: includes/functions.php:111
 #: includes/functions.php:5929
 #: assets/js/fictopolis-interactions.js:1948
 msgid "Other"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1663
+#: includes/class-fictop-ajax-handlers.php:1527
 #: includes/handlers/class-fictop-story-handler.php:1084
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:374
 msgid "Invalid story ID."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1668
+#: includes/class-fictop-ajax-handlers.php:1532
 #: includes/class-fictop-author-dashboard.php:95
 #: includes/class-fictop-coauthors.php:147
 #: includes/class-fictop-collections.php:388
@@ -2143,16 +2115,16 @@ msgstr ""
 msgid "Story not found."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1673
+#: includes/class-fictop-ajax-handlers.php:1537
 #: includes/class-fictop-stories-table.php:1046
 msgid "Manual featuring is not available in automatic mode."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1734
+#: includes/class-fictop-ajax-handlers.php:1598
 msgid "System"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1738
+#: includes/class-fictop-ajax-handlers.php:1602
 #: includes/class-fictop-blocks-table.php:158
 #: includes/class-fictop-blocks-table.php:177
 #: includes/class-fictop-messages-table.php:122
@@ -2163,7 +2135,7 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1741
+#: includes/class-fictop-ajax-handlers.php:1605
 #: includes/class-fictop-moderation.php:327
 #: includes/class-fictop-privacy.php:243
 #: includes/class-fictop-users-admin.php:194
@@ -2176,57 +2148,57 @@ msgstr ""
 msgid "Moderator"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1766
-#: includes/class-fictop-ajax-handlers.php:2584
+#: includes/class-fictop-ajax-handlers.php:1630
+#: includes/class-fictop-ajax-handlers.php:2448
 #: includes/class-fictop-moderation.php:503
 msgid "Messages system is not available."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1781
-#: includes/class-fictop-ajax-handlers.php:2594
+#: includes/class-fictop-ajax-handlers.php:1645
+#: includes/class-fictop-ajax-handlers.php:2458
 #: includes/class-fictop-moderation-messages.php:506
 msgid "Message thread not found."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1786
+#: includes/class-fictop-ajax-handlers.php:1650
 msgid "You do not have permission to access this thread."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1794
+#: includes/class-fictop-ajax-handlers.php:1658
 msgid "Invalid moderation target."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1801
+#: includes/class-fictop-ajax-handlers.php:1665
 #: includes/class-fictop-moderation-messages.php:424
 msgid "Target user not found."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1826
-#: includes/class-fictop-ajax-handlers.php:1993
+#: includes/class-fictop-ajax-handlers.php:1690
+#: includes/class-fictop-ajax-handlers.php:1857
 msgid "You do not own this content."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1945
-#: includes/class-fictop-ajax-handlers.php:2665
+#: includes/class-fictop-ajax-handlers.php:1809
+#: includes/class-fictop-ajax-handlers.php:2529
 msgid "Invalid target type."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1949
-#: includes/class-fictop-ajax-handlers.php:2669
+#: includes/class-fictop-ajax-handlers.php:1813
+#: includes/class-fictop-ajax-handlers.php:2533
 msgid "Invalid target."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1956
+#: includes/class-fictop-ajax-handlers.php:1820
 #: includes/class-fictop-moderation-messages.php:131
 #: includes/class-fictop-moderation-messages.php:315
 msgid "You are unable to send messages at this time."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1961
+#: includes/class-fictop-ajax-handlers.php:1825
 msgid "The moderation team has closed the chat for this item."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1966
+#: includes/class-fictop-ajax-handlers.php:1830
 #: includes/class-fictop-core.php:2030
 #: includes/class-fictop-moderation-messages.php:229
 #: includes/class-fictop-moderation-messages.php:308
@@ -2235,47 +2207,47 @@ msgstr ""
 msgid "Message must be between 1 and 1000 characters."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1977
+#: includes/class-fictop-ajax-handlers.php:1841
 msgid "Direct moderation messages must target a user profile."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1984
+#: includes/class-fictop-ajax-handlers.php:1848
 msgid "You can only reply to messages sent to your own account."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:1996
+#: includes/class-fictop-ajax-handlers.php:1860
 msgid "You can only message about your own account."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2002
+#: includes/class-fictop-ajax-handlers.php:1866
 #: includes/class-fictop-moderation-messages.php:140
 msgid "This item is no longer restricted."
 msgstr ""
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2022
+#: includes/class-fictop-ajax-handlers.php:1886
 #, php-format
 msgid "Moderation sent you a direct message: %s"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2035
+#: includes/class-fictop-ajax-handlers.php:1899
 #: includes/class-fictop-core.php:2026
 msgid "Message sent successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2056
+#: includes/class-fictop-ajax-handlers.php:1920
 msgid "No cover image"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2062
+#: includes/class-fictop-ajax-handlers.php:1926
 msgid "Cover image preview"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2063
+#: includes/class-fictop-ajax-handlers.php:1927
 msgid "Open image"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2068
+#: includes/class-fictop-ajax-handlers.php:1932
 #: includes/class-fictop-settings.php:3209
 #: includes/class-fictop-stories-table.php:360
 #: includes/class-fictop-wizard.php:1090
@@ -2283,81 +2255,81 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2104
+#: includes/class-fictop-ajax-handlers.php:1968
 msgid "Blocked Story Comparison"
 msgstr ""
 
 #. translators: %s: formatted snapshot date
-#: includes/class-fictop-ajax-handlers.php:2110
+#: includes/class-fictop-ajax-handlers.php:1974
 #, php-format
 msgid "Baseline captured on %s."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2117
+#: includes/class-fictop-ajax-handlers.php:1981
 msgid "Open WordPress revision comparison"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2124
+#: includes/class-fictop-ajax-handlers.php:1988
 msgid "Field"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2125
+#: includes/class-fictop-ajax-handlers.php:1989
 msgid "Blocked Snapshot"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2126
+#: includes/class-fictop-ajax-handlers.php:1990
 msgid "Current Version"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2148
+#: includes/class-fictop-ajax-handlers.php:2012
 msgid "No text diff output is available for this field."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2165
+#: includes/class-fictop-ajax-handlers.php:2029
 msgid "No changes were detected between the snapshot and the current story state."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2183
+#: includes/class-fictop-ajax-handlers.php:2047
 msgid "Invalid message."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2187
-#: includes/class-fictop-ajax-handlers.php:2333
-#: includes/class-fictop-ajax-handlers.php:2673
+#: includes/class-fictop-ajax-handlers.php:2051
+#: includes/class-fictop-ajax-handlers.php:2197
+#: includes/class-fictop-ajax-handlers.php:2537
 #: assets/js/admin/users.js:135
 #: assets/js/admin/users.js:166
 msgid "An error occurred."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2192
-#: includes/class-fictop-ajax-handlers.php:2338
+#: includes/class-fictop-ajax-handlers.php:2056
+#: includes/class-fictop-ajax-handlers.php:2202
 msgid "Message not found."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2197
+#: includes/class-fictop-ajax-handlers.php:2061
 msgid "No blocked-story comparison is available for this message."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2203
+#: includes/class-fictop-ajax-handlers.php:2067
 msgid "No block snapshot was found for this story."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2214
+#: includes/class-fictop-ajax-handlers.php:2078
 msgid "No saved modifications were detected yet."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2238
-#: includes/class-fictop-ajax-handlers.php:2320
-#: includes/class-fictop-ajax-handlers.php:2576
-#: includes/class-fictop-ajax-handlers.php:2657
+#: includes/class-fictop-ajax-handlers.php:2102
+#: includes/class-fictop-ajax-handlers.php:2184
+#: includes/class-fictop-ajax-handlers.php:2440
+#: includes/class-fictop-ajax-handlers.php:2521
 #: includes/class-fictop-core.php:2415
 #: includes/class-fictop-core.php:2465
 #: includes/class-fictop-permalinks-check.php:186
 #: includes/class-fictop-security.php:192
 #: includes/class-fictop-stories-table.php:887
 #: includes/class-fictop-stories-table.php:925
-#: includes/class-fictop-transfer-files.php:398
-#: includes/class-fictop-transfer-files.php:458
+#: includes/class-fictop-transfer-files.php:400
+#: includes/class-fictop-transfer-files.php:460
 #: includes/class-fictop-users-admin.php:1123
 #: includes/class-fictop-users-admin.php:1192
 #: includes/class-fictop-users-admin.php:1247
@@ -2369,13 +2341,10 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2123
 #: includes/class-fictop-core.php:2058
 #: includes/class-fictop-stories-table.php:319
 #: includes/handlers/class-fictop-story-handler.php:906
-#: includes/shortcodes/class-fictop-shortcodes-user.php:497
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:269
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:307
 #: templates/template-chapter-form.php:441
 #: templates/template-chapter-view.php:166
 #: templates/template-chapter-view.php:186
@@ -2385,39 +2354,39 @@ msgstr ""
 msgid "Visible"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2123
 #: templates/template-chapter-form.php:441
 #: templates/template-story-form.php:1469
 #: assets/js/fictopolis-chapter-form.js:445
 msgid "Scheduled"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2263
+#: includes/class-fictop-ajax-handlers.php:2127
 #: includes/class-fictop-moderation-table.php:1347
 msgid "Chapter unblocked successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2274
+#: includes/class-fictop-ajax-handlers.php:2138
 #: includes/class-fictop-core.php:2050
 msgid "Please choose a block reason."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2279
+#: includes/class-fictop-ajax-handlers.php:2143
 #: includes/class-fictop-core.php:2428
 #: includes/class-fictop-core.php:2478
 msgid "Invalid block reason."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2283
+#: includes/class-fictop-ajax-handlers.php:2147
 msgid "Additional block details must be 500 characters or fewer."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2294
+#: includes/class-fictop-ajax-handlers.php:2158
 #: includes/class-fictop-moderation-table.php:1157
 msgid "Chapter blocked successfully."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2299
+#: includes/class-fictop-ajax-handlers.php:2163
 #: includes/class-fictop-core.php:2057
 #: includes/class-fictop-messages-table.php:408
 #: includes/class-fictop-moderation-table.php:308
@@ -2431,116 +2400,115 @@ msgstr ""
 msgid "Blocked"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2324
+#: includes/class-fictop-ajax-handlers.php:2188
 msgid "Invalid message ID."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2329
+#: includes/class-fictop-ajax-handlers.php:2193
 msgid "Invalid action."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2342
+#: includes/class-fictop-ajax-handlers.php:2206
 msgid "This message has already been closed."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2367
+#: includes/class-fictop-ajax-handlers.php:2231
 msgid "Direct profile conversations do not support unblocking actions."
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2371
+#: includes/class-fictop-ajax-handlers.php:2235
 msgid "This target is already unblocked."
 msgstr ""
 
 #. translators: %s: moderator reply text
-#: includes/class-fictop-ajax-handlers.php:2412
-#: includes/class-fictop-ajax-handlers.php:2455
+#: includes/class-fictop-ajax-handlers.php:2276
+#: includes/class-fictop-ajax-handlers.php:2319
 #, php-format
 msgid "Moderator reply: %s"
 msgstr ""
 
 #. translators: 1: content type, 2: content title, 3: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2419
+#: includes/class-fictop-ajax-handlers.php:2283
 #, php-format
 msgid "Your %1$s \"%2$s\" has been unblocked.%3$s"
 msgstr ""
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2424
+#: includes/class-fictop-ajax-handlers.php:2288
 #, php-format
 msgid "Your account has been unsuspended.%s"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2437
+#: includes/class-fictop-ajax-handlers.php:2301
 msgid "This message is already ignored."
 msgstr ""
 
 #. translators: 1: content title, 2: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2462
+#: includes/class-fictop-ajax-handlers.php:2326
 #, php-format
 msgid "Your message regarding \"%1$s\" has been reviewed. The restriction remains in place.%2$s"
 msgstr ""
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2470
+#: includes/class-fictop-ajax-handlers.php:2334
 #, php-format
 msgid "Your direct conversation with moderation has been closed.%s"
 msgstr ""
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2475
+#: includes/class-fictop-ajax-handlers.php:2339
 #, php-format
 msgid "Your message regarding your account suspension has been reviewed. The restriction remains in place.%s"
 msgstr ""
 
 #. translators: 1: content title, 2: message text
-#: includes/class-fictop-ajax-handlers.php:2507
+#: includes/class-fictop-ajax-handlers.php:2371
 #, php-format
 msgid "A moderator replied regarding \"%1$s\": %2$s"
 msgstr ""
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2515
+#: includes/class-fictop-ajax-handlers.php:2379
 #, php-format
 msgid "A moderator replied in your direct conversation: %s"
 msgstr ""
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2520
+#: includes/class-fictop-ajax-handlers.php:2384
 #, php-format
 msgid "A moderator replied regarding your account suspension: %s"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2542
+#: includes/class-fictop-ajax-handlers.php:2406
 #: includes/class-fictop-moderation.php:523
-#: includes/shortcodes/class-fictop-shortcodes-user.php:369
 msgid "Unread"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2545
+#: includes/class-fictop-ajax-handlers.php:2409
 #: templates/template-dashboard.php:364
 #: assets/js/fictopolis-admin.js:257
 msgid "Deleted"
 msgstr ""
 
-#: includes/class-fictop-ajax-handlers.php:2580
+#: includes/class-fictop-ajax-handlers.php:2444
 #: includes/class-fictop-moderation-messages.php:501
 msgid "Invalid message thread."
 msgstr ""
 
 #. translators: 1: content title, 2: message text
-#: includes/class-fictop-ajax-handlers.php:2611
+#: includes/class-fictop-ajax-handlers.php:2475
 #, php-format
 msgid "Moderator replied regarding \"%1$s\": %2$s"
 msgstr ""
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2619
+#: includes/class-fictop-ajax-handlers.php:2483
 #, php-format
 msgid "Moderator replied in your direct conversation: %s"
 msgstr ""
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2624
+#: includes/class-fictop-ajax-handlers.php:2488
 #, php-format
 msgid "Moderator replied regarding your account suspension: %s"
 msgstr ""
@@ -2746,7 +2714,6 @@ msgstr ""
 #: includes/class-fictop-auto-draft-warning.php:128
 #: includes/handlers/class-fictop-chapter-handler.php:835
 #: includes/handlers/class-fictop-chapter-handler.php:916
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:515
 msgid "Invalid chapter ID."
 msgstr ""
 
@@ -2879,9 +2846,8 @@ msgstr ""
 #: includes/class-fictop-blocks-table.php:167
 #: includes/class-fictop-comments.php:495
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1145
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:208
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:460
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:601
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:171
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:303
 msgid "Comment"
 msgstr ""
 
@@ -3275,7 +3241,7 @@ msgstr ""
 #. translators: %d: Remaining minutes
 #: includes/class-fictop-comments.php:285
 #: assets/js/fictopolis-frontend.js:1425
-#, php-format,js-format
+#, js-format,php-format
 msgid "(%d min left)"
 msgstr ""
 
@@ -3354,46 +3320,39 @@ msgstr ""
 
 #: includes/class-fictop-comments.php:480
 #: includes/class-fictop-comments.php:556
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:195
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:442
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:583
-#: templates/template-comments.php:73
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:153
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:285
 msgid "Your account is suspended. You cannot post comments."
 msgstr ""
 
 #: includes/class-fictop-comments.php:490
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:203
 msgid "Leave a Comment"
 msgstr ""
 
 #. translators: %s: comment author name
 #: includes/class-fictop-comments.php:492
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:205
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:457
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:598
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:168
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:300
 #, php-format
 msgid "Reply to %s"
 msgstr ""
 
 #: includes/class-fictop-comments.php:493
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:206
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:458
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:599
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:169
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:301
 msgid "Cancel Reply"
 msgstr ""
 
 #: includes/class-fictop-comments.php:494
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:207
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:459
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:600
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:170
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:302
 msgid "Post Comment"
 msgstr ""
 
 #. translators: %s: Login URL
 #: includes/class-fictop-comments.php:501
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:187
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:433
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:574
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:144
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:276
 #, php-format
 msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
 msgstr ""
@@ -3405,9 +3364,8 @@ msgid "Logged in as <a href=\"%1$s\">%2$s</a>. <a href=\"%3$s\">Log out?</a>"
 msgstr ""
 
 #: includes/class-fictop-comments.php:512
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:210
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:462
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:603
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:173
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:305
 msgid "Your comment will be visible immediately after posting."
 msgstr ""
 
@@ -3419,9 +3377,6 @@ msgid "Commenting Disabled"
 msgstr ""
 
 #: includes/class-fictop-comments.php:579
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:93
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:178
-#: templates/template-comments.php:88
 msgid "Comments are closed for this content."
 msgstr ""
 
@@ -3464,7 +3419,6 @@ msgstr ""
 #: includes/functions.php:2653
 #: includes/functions.php:2755
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1015
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:89
 msgid "Edit Story"
 msgstr ""
 
@@ -3509,7 +3463,6 @@ msgstr ""
 #: includes/functions.php:2740
 #: includes/functions.php:2746
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:136
 msgid "Edit Chapter"
 msgstr ""
 
@@ -3547,7 +3500,6 @@ msgstr ""
 #: includes/functions.php:2829
 #: includes/functions.php:3313
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1021
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:238
 #: templates/template-dashboard.php:124
 #: templates/template-dashboard.php:200
 #: templates/template-edit-profile.php:88
@@ -3862,7 +3814,7 @@ msgstr ""
 #: includes/class-fictop-core.php:2101
 #: includes/class-fictop-moderation-table.php:673
 #: templates/template-dashboard.php:847
-#: assets/js/fictopolis-frontend.js:2151
+#: assets/js/fictopolis-frontend.js:2035
 msgid "Dismiss"
 msgstr ""
 
@@ -4066,7 +4018,7 @@ msgstr ""
 #: includes/class-fictop-display.php:80
 #: includes/class-fictop-display.php:95
 #: includes/class-fictop-stories-table.php:72
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:278
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:276
 #: includes/shortcodes/class-fictop-shortcodes-search.php:717
 #: templates/template-dashboard.php:472
 #: templates/template-story-view.php:61
@@ -4088,7 +4040,7 @@ msgid "Chapters"
 msgstr ""
 
 #: includes/class-fictop-database-setup.php:1342
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:281
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
 msgid "Words"
 msgstr ""
@@ -4096,7 +4048,7 @@ msgstr ""
 #: includes/class-fictop-database-setup.php:1342
 #: includes/class-fictop-display.php:81
 #: includes/class-fictop-display.php:98
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:287
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:285
 #: includes/shortcodes/class-fictop-shortcodes-search.php:715
 #: templates/template-story-view.php:63
 msgid "Likes"
@@ -4114,10 +4066,9 @@ msgstr ""
 #: includes/class-fictop-database-setup.php:1346
 #: includes/class-fictop-moderation-table.php:853
 #: includes/class-fictop-moderation.php:312
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:290
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:288
 #: includes/shortcodes/class-fictop-shortcodes-search.php:716
 #: templates/template-chapter-view.php:67
-#: templates/template-comments.php:18
 #: templates/template-story-form.php:1143
 #: templates/template-story-view.php:97
 msgid "Comments"
@@ -4152,7 +4103,7 @@ msgstr ""
 #: includes/class-fictop-display.php:67
 #: includes/class-fictop-display.php:102
 #: includes/class-fictop-taxonomies-admin.php:116
-#: includes/class-fictop-taxonomies-admin.php:765
+#: includes/class-fictop-taxonomies-admin.php:763
 #: includes/fictop-story-card.php:1121
 #: includes/functions.php:1392
 #: includes/functions.php:3817
@@ -4183,7 +4134,7 @@ msgid "Average rating"
 msgstr ""
 
 #: includes/class-fictop-display.php:73
-#: includes/shortcodes/class-fictop-shortcodes-story.php:227
+#: includes/shortcodes/class-fictop-shortcodes-story.php:206
 msgid "Summary"
 msgstr ""
 
@@ -4239,7 +4190,7 @@ msgstr ""
 #: includes/class-fictop-display.php:94
 #: includes/class-fictop-display.php:116
 #: includes/fictop-story-card.php:1230
-#: includes/shortcodes/class-fictop-shortcodes-story.php:491
+#: includes/shortcodes/class-fictop-shortcodes-story.php:399
 msgid "Translations"
 msgstr ""
 
@@ -4365,7 +4316,7 @@ msgstr ""
 
 #: includes/class-fictop-email-subscriptions.php:395
 #: includes/class-fictop-input-validation.php:63
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:646
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:596
 msgid "Invalid email address."
 msgstr ""
 
@@ -4403,7 +4354,7 @@ msgid "New comment on \"{{story_title}}\""
 msgstr ""
 
 #: includes/class-fictop-email-templates.php:114
-#: includes/class-fictop-notifications.php:687
+#: includes/class-fictop-notifications.php:604
 msgid "New Comment"
 msgstr ""
 
@@ -4476,7 +4427,7 @@ msgid "New story in the series \"{{series_title}}\": {{story_title}}"
 msgstr ""
 
 #: includes/class-fictop-email-templates.php:158
-#: includes/class-fictop-notifications.php:700
+#: includes/class-fictop-notifications.php:617
 msgid "New Story in a Series"
 msgstr ""
 
@@ -4574,11 +4525,10 @@ msgstr ""
 
 #: includes/class-fictop-export.php:508
 #: includes/class-fictop-import.php:335
-#: includes/class-fictop-transfer-files.php:1007
+#: includes/class-fictop-transfer-files.php:1009
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr ""
 
-#. translators: %s: page title
 #: includes/class-fictop-fandoms.php:318
 #: includes/class-fictop-moderation-stamps.php:367
 #: includes/class-fictop-moderation-stamps.php:460
@@ -4590,13 +4540,13 @@ msgstr ""
 #: includes/class-fictop-stories-table.php:287
 #: includes/class-fictop-wizard.php:900
 #: includes/fictop-story-card.php:1220
-#: includes/shortcodes/class-fictop-shortcodes-story.php:705
+#: includes/shortcodes/class-fictop-shortcodes-story.php:613
 #: templates/template-dashboard.php:486
 msgid "Unknown"
 msgstr ""
 
 #: includes/class-fictop-featured-stories.php:472
-#: includes/shortcodes/class-fictop-shortcodes-story.php:957
+#: includes/shortcodes/class-fictop-shortcodes-story.php:859
 #: assets/js/fictopolis-interactions.js:3875
 msgid "Featured story"
 msgstr ""
@@ -4605,7 +4555,7 @@ msgstr ""
 #: includes/class-fictop-featured-stories.php:508
 #: includes/class-fictop-featured-stories.php:512
 #: includes/class-fictop-home.php:185
-#: includes/shortcodes/class-fictop-shortcodes-story.php:957
+#: includes/shortcodes/class-fictop-shortcodes-story.php:859
 #: assets/js/fictopolis-interactions.js:3876
 msgid "Featured"
 msgstr ""
@@ -4628,7 +4578,7 @@ msgstr ""
 msgid "%1$s: new chapters on %2$s"
 msgstr ""
 
-#. translators: %s: site name
+#. translators: 1: story title, 2: site name
 #: includes/class-fictop-feeds.php:110
 #, php-format
 msgid "New chapters on %s"
@@ -4679,7 +4629,6 @@ msgstr ""
 msgid "✓ Read"
 msgstr ""
 
-#. translators: %d: number of stories
 #. translators: %d: Number of stories
 #: includes/class-fictop-follows.php:597
 #: includes/shortcodes/class-fictop-shortcodes-search.php:975
@@ -4709,7 +4658,7 @@ msgstr ""
 #: includes/class-fictop-url-schema.php:106
 #: includes/functions.php:2159
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:287
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:194
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:192
 #: templates/template-chapter-form.php:479
 #: templates/template-story-form.php:1448
 msgid "Prologue"
@@ -4720,7 +4669,7 @@ msgstr ""
 #: includes/class-fictop-url-schema.php:128
 #: includes/functions.php:2161
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:289
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:196
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:194
 #: templates/template-chapter-form.php:504
 #: templates/template-story-form.php:1450
 msgid "Epilogue"
@@ -4730,7 +4679,7 @@ msgstr ""
 #: includes/class-fictop-follows.php:817
 #: includes/functions.php:2164
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:292
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:199
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:197
 #: templates/template-story-form.php:1453
 #, php-format
 msgid "Chapter %s"
@@ -4738,7 +4687,7 @@ msgstr ""
 
 #: includes/class-fictop-home.php:51
 #: includes/class-fictop-home.php:172
-#: includes/shortcodes/class-fictop-shortcodes-author.php:793
+#: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr ""
 
@@ -4839,9 +4788,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-fictop-home.php:443
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:137
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:175
-#: includes/shortcodes/class-fictop-shortcodes-user.php:721
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:136
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
+#: includes/shortcodes/class-fictop-shortcodes-user.php:134
 #: templates/template-chapter-form.php:137
 #: templates/template-dashboard.php:29
 #: templates/template-story-form.php:27
@@ -4849,19 +4798,19 @@ msgid "Log In"
 msgstr ""
 
 #: includes/class-fictop-home.php:476
-#: includes/shortcodes/class-fictop-shortcodes-story.php:588
+#: includes/shortcodes/class-fictop-shortcodes-story.php:496
 msgid "See all"
 msgstr ""
 
 #: includes/class-fictop-import.php:233
-#: includes/class-fictop-transfer-files.php:800
+#: includes/class-fictop-transfer-files.php:802
 msgid "No file was uploaded."
 msgstr ""
 
 #: includes/class-fictop-import.php:239
-#: includes/class-fictop-transfer-files.php:630
-#: includes/class-fictop-transfer-files.php:634
-#: includes/class-fictop-transfer-files.php:955
+#: includes/class-fictop-transfer-files.php:632
+#: includes/class-fictop-transfer-files.php:636
+#: includes/class-fictop-transfer-files.php:957
 msgid "File upload failed."
 msgstr ""
 
@@ -4927,11 +4876,10 @@ msgstr ""
 msgid "This is not a valid ZIP file."
 msgstr ""
 
-#. translators: %d: position of the file in the list of chosen files
 #: includes/class-fictop-import.php:513
 #: includes/class-fictop-import.php:524
-#: includes/class-fictop-transfer-files.php:783
-#: includes/class-fictop-transfer-files.php:811
+#: includes/class-fictop-transfer-files.php:785
+#: includes/class-fictop-transfer-files.php:813
 msgid "This file was not exported by this plugin."
 msgstr ""
 
@@ -5317,7 +5265,6 @@ msgid "Dashboard"
 msgstr ""
 
 #: includes/class-fictop-menu.php:106
-#: includes/shortcodes/class-fictop-shortcodes-user.php:488
 msgid "My Stories"
 msgstr ""
 
@@ -5572,14 +5519,11 @@ msgid "Moderated"
 msgstr ""
 
 #. translators: %s: time difference, such as "2 hours"
-#. translators: %s: time ago
 #: includes/class-fictop-moderation-stamps.php:469
 #: includes/class-fictop-moderation-table.php:754
 #: includes/class-fictop-stories-table.php:412
 #: includes/class-fictop-users-admin.php:259
 #: includes/class-fictop-users-admin.php:283
-#: includes/shortcodes/class-fictop-shortcodes-user.php:389
-#: includes/shortcodes/class-fictop-shortcodes-user.php:864
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -5667,7 +5611,7 @@ msgstr ""
 #: includes/class-fictop-privacy.php:180
 #: includes/class-fictop-privacy.php:203
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:674
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:564
 #: templates/template-collection-form.php:54
 #: templates/template-dashboard.php:350
 #: templates/template-dashboard.php:677
@@ -5683,8 +5627,8 @@ msgstr[1] ""
 #: includes/class-fictop-url-config.php:359
 #: includes/class-fictop-url-schema.php:117
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:276
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:679
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:274
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:569
 #: templates/template-chapter-form.php:491
 #: templates/template-dashboard.php:350
 msgid "Chapter"
@@ -5780,7 +5724,7 @@ msgid "Comment content"
 msgstr ""
 
 #: includes/class-fictop-moderation-table.php:1056
-#: includes/class-fictop-taxonomies-admin.php:667
+#: includes/class-fictop-taxonomies-admin.php:666
 msgid "Permission denied."
 msgstr ""
 
@@ -5870,7 +5814,7 @@ msgstr ""
 msgid "Reporter user ID: %d"
 msgstr ""
 
-#. translators: %s: IP address
+#. translators: %d: user ID
 #: includes/class-fictop-moderation-table.php:1218
 #, php-format
 msgid "Reporter IP: %s"
@@ -5926,7 +5870,7 @@ msgstr ""
 msgid "User ID: %d"
 msgstr ""
 
-#. translators: %s: IP address
+#. translators: %d: user ID
 #: includes/class-fictop-moderation-table.php:1288
 #, php-format
 msgid "IP: %s"
@@ -6197,100 +6141,100 @@ msgstr ""
 msgid "Error: Comment not found."
 msgstr ""
 
-#: includes/class-fictop-notifications.php:688
+#: includes/class-fictop-notifications.php:605
 #: includes/class-fictop-post-types.php:126
 #: templates/template-chapter-form.php:428
 msgid "New Chapter"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:689
+#: includes/class-fictop-notifications.php:606
 #: includes/class-fictop-post-types.php:60
 msgid "New Story"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:690
+#: includes/class-fictop-notifications.php:607
 msgid "Comment Reply"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:691
+#: includes/class-fictop-notifications.php:608
 msgid "Story Update"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:692
+#: includes/class-fictop-notifications.php:609
 msgid "Co-Author Invite"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:693
+#: includes/class-fictop-notifications.php:610
 msgid "Co-Author Accepted"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:694
+#: includes/class-fictop-notifications.php:611
 msgid "Co-Author Refused"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:695
+#: includes/class-fictop-notifications.php:612
 msgid "Co-Author Removed"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:696
+#: includes/class-fictop-notifications.php:613
 msgid "Co-Authors Disabled"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:697
+#: includes/class-fictop-notifications.php:614
 msgid "Co-Authors Enabled"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:698
+#: includes/class-fictop-notifications.php:615
 msgid "Series Invite"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:699
+#: includes/class-fictop-notifications.php:616
 msgid "Series Update"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:701
+#: includes/class-fictop-notifications.php:618
 msgid "Chapter Update"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:702
+#: includes/class-fictop-notifications.php:619
 msgid "Story Status Change"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:703
+#: includes/class-fictop-notifications.php:620
 #: includes/functions.php:6485
 msgid "Account Suspended"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:704
+#: includes/class-fictop-notifications.php:621
 msgid "Account Reinstated"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:705
+#: includes/class-fictop-notifications.php:622
 msgid "Content Blocked"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:706
+#: includes/class-fictop-notifications.php:623
 msgid "Content Unblocked"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:707
+#: includes/class-fictop-notifications.php:624
 msgid "Moderation Message Closed"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:708
+#: includes/class-fictop-notifications.php:625
 msgid "Moderation Message Deleted"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:709
+#: includes/class-fictop-notifications.php:626
 msgid "Moderation Reply"
 msgstr ""
 
-#: includes/class-fictop-notifications.php:726
+#: includes/class-fictop-notifications.php:643
 msgid "Just now"
 msgstr ""
 
 #. translators: %d: number of minutes
-#: includes/class-fictop-notifications.php:730
+#: includes/class-fictop-notifications.php:647
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -6298,7 +6242,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hours
-#: includes/class-fictop-notifications.php:734
+#: includes/class-fictop-notifications.php:651
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -6306,7 +6250,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of days
-#: includes/class-fictop-notifications.php:738
+#: includes/class-fictop-notifications.php:655
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -6314,37 +6258,37 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: author name, 2: story title
-#: includes/class-fictop-notifications.php:878
+#: includes/class-fictop-notifications.php:795
 #, php-format
 msgid "%1$s published a new story: \"%2$s\""
 msgstr ""
 
 #. translators: 1: author name, 2: chapter label, 3: story title
-#: includes/class-fictop-notifications.php:888
+#: includes/class-fictop-notifications.php:805
 #, php-format
 msgid "%1$s published %2$s in \"%3$s\""
 msgstr ""
 
 #. translators: 1: chapter label, 2: story title
-#: includes/class-fictop-notifications.php:894
+#: includes/class-fictop-notifications.php:811
 #, php-format
 msgid "%1$s of \"%2$s\" has been updated"
 msgstr ""
 
 #. translators: 1: story title, 2: new status
-#: includes/class-fictop-notifications.php:907
+#: includes/class-fictop-notifications.php:824
 #, php-format
 msgid "\"%1$s\" is now %2$s"
 msgstr ""
 
 #. translators: 1: commenter name, 2: post title
-#: includes/class-fictop-notifications.php:998
+#: includes/class-fictop-notifications.php:915
 #, php-format
 msgid "%1$s replied to your comment on \"%2$s\""
 msgstr ""
 
 #. translators: 1: commenter name, 2: post title
-#: includes/class-fictop-notifications.php:1016
+#: includes/class-fictop-notifications.php:933
 #, php-format
 msgid "%1$s commented on \"%2$s\""
 msgstr ""
@@ -6406,7 +6350,7 @@ msgid "Parent Stories:"
 msgstr ""
 
 #: includes/class-fictop-post-types.php:66
-#: includes/shortcodes/class-fictop-shortcodes-author.php:862
+#: includes/shortcodes/class-fictop-shortcodes-author.php:730
 #: includes/widgets/class-fictop-widget-recent-stories.php:97
 msgid "No stories found."
 msgstr ""
@@ -6569,7 +6513,7 @@ msgid "Content"
 msgstr ""
 
 #: includes/class-fictop-privacy.php:169
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:284
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:282
 #: includes/shortcodes/class-fictop-shortcodes-search.php:718
 #: assets/js/fictop-search-bar-frontend.js:427
 msgid "Rating"
@@ -6584,9 +6528,6 @@ msgid "Chapter Number"
 msgstr ""
 
 #: includes/class-fictop-privacy.php:187
-#: includes/shortcodes/class-fictop-shortcodes-user.php:319
-#: includes/shortcodes/class-fictop-shortcodes-user.php:323
-#: includes/shortcodes/class-fictop-shortcodes-user.php:804
 #: templates/template-dashboard.php:777
 msgid "Notifications"
 msgstr ""
@@ -6871,7 +6812,6 @@ msgstr ""
 msgid "%d pages updated!"
 msgstr ""
 
-#. translators: %d: number of pages
 #: includes/class-fictop-settings.php:513
 msgid "System pages now have the correct template assigned."
 msgstr ""
@@ -7765,7 +7705,7 @@ msgid "Customize how individual chapters are displayed. Uses shortcodes to build
 msgstr ""
 
 #: includes/class-fictop-settings.php:2266
-msgid "Note: Chapter content is automatically displayed. Do not add it manually."
+msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
 msgstr ""
 
 #: includes/class-fictop-settings.php:2279
@@ -7773,7 +7713,7 @@ msgid "Profile View Shortcode Template"
 msgstr ""
 
 #: includes/class-fictop-settings.php:2297
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Use {user_id} placeholder in shortcodes. Available shortcodes:"
+msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
 msgstr ""
 
 #: includes/class-fictop-settings.php:2313
@@ -8247,7 +8187,6 @@ msgid "Enable the language system for stories. Authors can select the language t
 msgstr ""
 
 #: includes/class-fictop-taxonomies-admin.php:260
-#: includes/shortcodes/class-fictop-shortcodes-user.php:641
 #: templates/template-dashboard.php:942
 msgid "Save Settings"
 msgstr ""
@@ -8337,17 +8276,17 @@ msgid "Manage story genres for categorizing fanfiction by literary genre."
 msgstr ""
 
 #: includes/class-fictop-taxonomies-admin.php:533
-#: includes/class-fictop-taxonomies-admin.php:708
+#: includes/class-fictop-taxonomies-admin.php:707
 msgid "Taxonomy Slug"
 msgstr ""
 
 #: includes/class-fictop-taxonomies-admin.php:537
-#: includes/class-fictop-taxonomies-admin.php:712
+#: includes/class-fictop-taxonomies-admin.php:711
 msgid "Term Count"
 msgstr ""
 
 #: includes/class-fictop-taxonomies-admin.php:541
-#: includes/class-fictop-taxonomies-admin.php:716
+#: includes/class-fictop-taxonomies-admin.php:715
 msgid "Shortcodes"
 msgstr ""
 
@@ -8355,165 +8294,157 @@ msgstr ""
 msgid "Display genre links"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:544
-msgid "Display genre title"
-msgstr ""
-
-#: includes/class-fictop-taxonomies-admin.php:552
+#: includes/class-fictop-taxonomies-admin.php:551
 msgid "Manage Genre Terms"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:592
+#: includes/class-fictop-taxonomies-admin.php:591
 msgid "this status"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:622
+#: includes/class-fictop-taxonomies-admin.php:621
 msgid "Deletion blocked."
 msgstr ""
 
 #. translators: %s: status term name
-#: includes/class-fictop-taxonomies-admin.php:625
+#: includes/class-fictop-taxonomies-admin.php:624
 #, php-format
 msgid "\"%s\" is a required plugin status and cannot be deleted. You may rename it, but removing it will break the automation system."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:633
+#: includes/class-fictop-taxonomies-admin.php:632
 msgid "You can rename and re-slug these status terms freely — the plugin tracks them by ID. However, the four required statuses (Ongoing, Finished, On Hiatus, Abandoned) must not be deleted, as they power the story automation system."
 msgstr ""
 
 #. translators: %s: comma-separated list of missing status slugs
-#: includes/class-fictop-taxonomies-admin.php:645
+#: includes/class-fictop-taxonomies-admin.php:644
 #, php-format
 msgid "The following required status terms are missing and must be restored: %s."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:652
+#: includes/class-fictop-taxonomies-admin.php:651
 #: assets/js/admin/rebuild-statuses.js:21
 msgid "Rebuild Status Terms"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:675
+#: includes/class-fictop-taxonomies-admin.php:674
 msgid "Taxonomies class not available."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:679
+#: includes/class-fictop-taxonomies-admin.php:678
 msgid "Status terms rebuilt successfully."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:695
+#: includes/class-fictop-taxonomies-admin.php:694
 #: includes/class-fictop-taxonomies.php:228
 msgid "Story Status"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:696
+#: includes/class-fictop-taxonomies-admin.php:695
 msgid "Manage story status options (e.g., In Progress, Complete, On Hiatus)."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:700
+#: includes/class-fictop-taxonomies-admin.php:699
 msgid "Important:"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:701
+#: includes/class-fictop-taxonomies-admin.php:700
 msgid "You are free to rename or re-slug any status term — the plugin tracks them by ID. However, the four required terms (Ongoing, Finished, On Hiatus, Abandoned) must never be deleted, as they drive the story automation system."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:718
-msgid "Display status links"
+#: includes/class-fictop-taxonomies-admin.php:717
+msgid "Display story status"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:719
-msgid "Display status title"
-msgstr ""
-
-#: includes/class-fictop-taxonomies-admin.php:727
+#: includes/class-fictop-taxonomies-admin.php:725
 msgid "Manage Status Terms"
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:744
+#: includes/class-fictop-taxonomies-admin.php:742
 msgid "Content warnings and age classifications are not enabled."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:748
+#: includes/class-fictop-taxonomies-admin.php:746
 msgid "Enable warnings in the General tab to manage content warnings."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:766
+#: includes/class-fictop-taxonomies-admin.php:764
 msgid "Fandom classification is not enabled."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:770
+#: includes/class-fictop-taxonomies-admin.php:768
 msgid "Enable fandom classification in the General tab to manage fandoms."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:788
+#: includes/class-fictop-taxonomies-admin.php:786
 msgid "Language classification is not enabled."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:792
+#: includes/class-fictop-taxonomies-admin.php:790
 msgid "Enable language classification in the General tab to manage languages."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:813
+#: includes/class-fictop-taxonomies-admin.php:811
 msgid "Custom taxonomy added successfully. Shortcodes have been generated automatically."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:814
+#: includes/class-fictop-taxonomies-admin.php:812
 msgid "Custom taxonomy deleted successfully. All terms have been removed from stories."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:815
+#: includes/class-fictop-taxonomies-admin.php:813
 msgid "Fandom classification settings saved."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:816
+#: includes/class-fictop-taxonomies-admin.php:814
 msgid "Taxonomy settings saved successfully."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:817
+#: includes/class-fictop-taxonomies-admin.php:815
 msgid "Warning added successfully."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:818
+#: includes/class-fictop-taxonomies-admin.php:816
 msgid "Warning updated successfully."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:819
+#: includes/class-fictop-taxonomies-admin.php:817
 msgid "Warning deleted successfully."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:835
+#: includes/class-fictop-taxonomies-admin.php:833
 msgid "Error: Taxonomy name is required."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:836
+#: includes/class-fictop-taxonomies-admin.php:834
 msgid "Error: Taxonomy name must be 50 characters or less."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:837
+#: includes/class-fictop-taxonomies-admin.php:835
 msgid "Error: Taxonomy slug must be 50 characters or less."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:838
+#: includes/class-fictop-taxonomies-admin.php:836
 msgid "Error: Taxonomy slug cannot be empty."
 msgstr ""
 
+#: includes/class-fictop-taxonomies-admin.php:837
+#: includes/class-fictop-taxonomies-admin.php:838
 #: includes/class-fictop-taxonomies-admin.php:839
-#: includes/class-fictop-taxonomies-admin.php:840
-#: includes/class-fictop-taxonomies-admin.php:841
 msgid "Error: Taxonomy slug already exists."
 msgstr ""
 
 #. translators: %d: Maximum number of custom taxonomies
-#: includes/class-fictop-taxonomies-admin.php:844
+#: includes/class-fictop-taxonomies-admin.php:842
 #, php-format
 msgid "Error: Maximum %d custom taxonomies allowed."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:847
+#: includes/class-fictop-taxonomies-admin.php:845
 msgid "Error: Invalid taxonomy slug provided."
 msgstr ""
 
-#: includes/class-fictop-taxonomies-admin.php:848
+#: includes/class-fictop-taxonomies-admin.php:846
 msgid "Error: Custom taxonomy not found."
 msgstr ""
 
@@ -8746,7 +8677,6 @@ msgid "No genres found"
 msgstr ""
 
 #: includes/class-fictop-taxonomies.php:188
-#: includes/shortcodes/class-fictop-shortcodes-story.php:304
 msgid "No genres"
 msgstr ""
 
@@ -8900,8 +8830,8 @@ msgstr ""
 #: includes/class-fictop-templates.php:858
 #: includes/class-fictop-url-config.php:425
 #: includes/functions.php:3483
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:263
-#: includes/shortcodes/class-fictop-shortcodes-user.php:724
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:262
+#: includes/shortcodes/class-fictop-shortcodes-user.php:137
 msgid "Register"
 msgstr ""
 
@@ -8983,80 +8913,80 @@ msgstr ""
 msgid "To use custom slugs without conflicts, enable \"Base Slug\" mode in the plugin URL settings."
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:309
+#: includes/class-fictop-transfer-files.php:311
 msgid "The server no longer has this export, or you started another one. Export again."
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:465
+#: includes/class-fictop-transfer-files.php:467
 msgid "This file is no longer available. Export again to get new files."
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:520
+#: includes/class-fictop-transfer-files.php:522
 msgid "Largest size of each file, in MB (optional)"
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:523
+#: includes/class-fictop-transfer-files.php:525
 msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
 msgstr ""
 
 #. translators: %d: number of files
-#: includes/class-fictop-transfer-files.php:545
+#: includes/class-fictop-transfer-files.php:547
 #, php-format
 msgid "Your export is ready, in %d file."
 msgid_plural "Your export is ready, in %d files."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-fictop-transfer-files.php:549
+#: includes/class-fictop-transfer-files.php:551
 msgid "Download them all within a day. To import them, choose them all at the same time."
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:550
+#: includes/class-fictop-transfer-files.php:552
 msgid "Download all files"
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:552
+#: includes/class-fictop-transfer-files.php:554
 msgid "Download it within a day."
 msgstr ""
 
 #. translators: %s: size, for example 64 MB
-#: includes/class-fictop-transfer-files.php:581
+#: includes/class-fictop-transfer-files.php:583
 #, php-format
 msgid "This server accepts files up to %s."
 msgstr ""
 
 #. translators: %s: size, for example 512 MB
-#: includes/class-fictop-transfer-files.php:668
+#: includes/class-fictop-transfer-files.php:670
 #, php-format
 msgid "The largest export you can import has %s."
 msgstr ""
 
 #. translators: %s: size, for example 512 MB
-#: includes/class-fictop-transfer-files.php:680
+#: includes/class-fictop-transfer-files.php:682
 #, php-format
 msgid "The server does not have enough free disk space for this import, which needs about %s. Free some space and try again."
 msgstr ""
 
-#: includes/class-fictop-transfer-files.php:777
-#: includes/class-fictop-transfer-files.php:788
+#: includes/class-fictop-transfer-files.php:779
+#: includes/class-fictop-transfer-files.php:790
 msgid "Choose a single file, or all the files of the same export."
 msgstr ""
 
 #. translators: %d: position of the file in the list of chosen files
-#: includes/class-fictop-transfer-files.php:783
+#: includes/class-fictop-transfer-files.php:785
 #, php-format
 msgid "File %d of this export is incomplete. Download it again."
 msgstr ""
 
 #. translators: 1: number of files, 2: list of numbers, for example 3, 7
-#: includes/class-fictop-transfer-files.php:806
+#: includes/class-fictop-transfer-files.php:808
 #, php-format
 msgid "This export has %1$d file. Missing: %2$s. Choose them all at the same time."
 msgid_plural "This export has %1$d files. Missing: %2$s. Choose them all at the same time."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-fictop-transfer-files.php:862
+#: includes/class-fictop-transfer-files.php:864
 msgid "The server no longer has this file, or you started another import. Choose the file again."
 msgstr ""
 
@@ -9577,20 +9507,20 @@ msgstr ""
 
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:1050
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:191
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:190
 msgid "Username"
 msgstr ""
 
 #: includes/class-fictop-users-admin.php:57
 #: includes/class-fictop-users-admin.php:1051
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:227
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:226
 #: templates/template-edit-profile.php:97
 msgid "Display Name"
 msgstr ""
 
 #: includes/class-fictop-users-admin.php:58
 #: includes/class-fictop-users-admin.php:1052
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:209
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:208
 msgid "Email"
 msgstr ""
 
@@ -10207,7 +10137,6 @@ msgstr ""
 
 #: includes/class-fictop-wizard.php:292
 #: includes/class-fictop-wizard.php:1210
-#: includes/shortcodes/class-fictop-shortcodes-user.php:582
 #: templates/template-dashboard.php:888
 msgid "Settings saved successfully!"
 msgstr ""
@@ -10222,14 +10151,14 @@ msgid "Fictopolis Setup Wizard"
 msgstr ""
 
 #: includes/class-fictop-wizard.php:420
-#: includes/shortcodes/class-fictop-shortcodes-author.php:934
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:143
+#: includes/shortcodes/class-fictop-shortcodes-author.php:800
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:141
 msgid "Previous"
 msgstr ""
 
 #: includes/class-fictop-wizard.php:426
-#: includes/shortcodes/class-fictop-shortcodes-author.php:935
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:172
+#: includes/shortcodes/class-fictop-shortcodes-author.php:801
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:170
 #: assets/js/fictop-wizard.js:194
 msgid "Next"
 msgstr ""
@@ -10623,7 +10552,7 @@ msgid "Posted"
 msgstr ""
 
 #: includes/fictop-story-card.php:835
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:292
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:290
 #: includes/shortcodes/class-fictop-shortcodes-search.php:714
 #: templates/template-dashboard.php:328
 #: templates/template-dashboard.php:473
@@ -10663,7 +10592,7 @@ msgstr ""
 
 #. translators: %s: age rating
 #: includes/fictop-story-card.php:1017
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1202
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1104
 #, php-format
 msgid "Age rating: %s"
 msgstr ""
@@ -10831,7 +10760,7 @@ msgid "Author Notes"
 msgstr ""
 
 #: includes/functions.php:1401
-#: includes/shortcodes/class-fictop-shortcodes-story.php:382
+#: includes/shortcodes/class-fictop-shortcodes-story.php:290
 #: templates/template-story-form.php:660
 msgid "Original Work"
 msgstr ""
@@ -10938,7 +10867,6 @@ msgstr ""
 
 #: includes/functions.php:2662
 #: includes/functions.php:3299
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:182
 #: templates/template-dashboard.php:542
 #: templates/template-dashboard.php:574
 #: templates/template-story-form.php:1180
@@ -10997,7 +10925,6 @@ msgid "Create Story"
 msgstr ""
 
 #: includes/functions.php:3525
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:478
 msgid "Breadcrumb"
 msgstr ""
 
@@ -11434,31 +11361,31 @@ msgstr ""
 msgid "Story is now visible to readers."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:143
+#: includes/shortcodes/class-fictop-shortcodes-author.php:128
 msgid "No biography available."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:146
+#: includes/shortcodes/class-fictop-shortcodes-author.php:131
 msgid "Author biography"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:608
+#: includes/shortcodes/class-fictop-shortcodes-author.php:524
 msgid "Co-Authored Stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:612
+#: includes/shortcodes/class-fictop-shortcodes-author.php:528
 msgid "Co-authored stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:785
+#: includes/shortcodes/class-fictop-shortcodes-author.php:662
 msgid "No featured stories found."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:878
+#: includes/shortcodes/class-fictop-shortcodes-author.php:744
 msgid "Author stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:927
+#: includes/shortcodes/class-fictop-shortcodes-author.php:793
 msgid "Story pagination"
 msgstr ""
 
@@ -11477,7 +11404,7 @@ msgstr ""
 #. translators: %s: number of likes
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:508
 #: assets/js/fictopolis-interactions.js:118
-#, php-format,js-format
+#, js-format,php-format
 msgid "%s like"
 msgid_plural "%s likes"
 msgstr[0] ""
@@ -11486,7 +11413,7 @@ msgstr[1] ""
 #. translators: %s: number of dislikes
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:526
 #: assets/js/fictopolis-interactions.js:126
-#, php-format,js-format
+#, js-format,php-format
 msgid "%s dislike"
 msgid_plural "%s dislikes"
 msgstr[0] ""
@@ -11501,16 +11428,16 @@ msgid "Follow Author"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:737
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:247
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:257
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:240
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:250
 msgid "Follow"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:335
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:336
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:333
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:334
 msgid "Bookmarked"
 msgstr ""
 
@@ -11519,8 +11446,8 @@ msgid "Following Author"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:740
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:246
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:258
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:239
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:251
 msgid "Followed"
 msgstr ""
 
@@ -11548,7 +11475,7 @@ msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:752
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:274
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:348
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:346
 msgid "Read"
 msgstr ""
 
@@ -11671,7 +11598,7 @@ msgid "Get notified when new chapters become visible for this story."
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1193
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:303
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:302
 #: templates/template-edit-profile.php:110
 msgid "Email Address"
 msgstr ""
@@ -11722,7 +11649,7 @@ msgstr ""
 
 #. translators: %s: story status
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:215
-#: includes/shortcodes/class-fictop-shortcodes-story.php:715
+#: includes/shortcodes/class-fictop-shortcodes-story.php:623
 #, php-format
 msgid "Story status: %s"
 msgstr ""
@@ -11750,7 +11677,7 @@ msgid "Updated %s"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:451
-#: includes/shortcodes/class-fictop-shortcodes-story.php:239
+#: includes/shortcodes/class-fictop-shortcodes-story.php:218
 msgid "Author's Notes"
 msgstr ""
 
@@ -11787,313 +11714,238 @@ msgid "This chapter is also available in:"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:585
-#: includes/shortcodes/class-fictop-shortcodes-story.php:499
+#: includes/shortcodes/class-fictop-shortcodes-story.php:407
 msgid "Select language..."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:86
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:171
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:303
-msgid "No post specified for comments."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:108
-msgid "No comments yet. Be the first to comment!"
-msgstr ""
-
-#. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:119
-#: templates/template-comments.php:25
-#, php-format
-msgid "%s Comment"
-msgid_plural "%s Comments"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:260
-msgid "No comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:262
-msgid "1 comment"
-msgstr ""
-
-#. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:269
-#, php-format
-msgid "%s comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:367
-msgid "No story specified for comments."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:381
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:522
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:92
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:224
 msgid "Comments are closed."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:396
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:107
 msgid "Story Comments"
 msgstr ""
 
 #. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:403
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:114
 #, php-format
 msgid "%s Comment on this Story"
 msgid_plural "%s Comments on this Story"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:448
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:589
-#: templates/template-comments.php:79
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:159
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:291
 msgid "Guest preview hides the interactive comment form."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:455
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:166
 msgid "Leave a Comment on this Story"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:460
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:601
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:90
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:107
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:192
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:210
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:304
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:171
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:303
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:89
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:106
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:191
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:209
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:303
 msgid "required"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:508
-msgid "No chapter specified for comments."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:537
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:239
 msgid "Chapter Comments"
 msgstr ""
 
 #. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:544
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:246
 #, php-format
 msgid "%s Comment on this Chapter"
 msgid_plural "%s Comments on this Chapter"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:596
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:298
 msgid "Leave a Comment on this Chapter"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:666
-msgid "No story comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:668
-msgid "1 story comment"
-msgstr ""
-
-#. translators: %s: Number of story comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:675
-#, php-format
-msgid "%s story comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:734
-msgid "No chapter comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:736
-msgid "1 chapter comment"
-msgstr ""
-
-#. translators: %s: Number of chapter comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:743
-#, php-format
-msgid "%s chapter comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:63
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:62
 msgid "You are already logged in."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:81
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:182
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:295
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:80
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:181
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:294
 #: templates/template-chapter-form.php:369
 #: templates/template-story-form.php:147
 #: assets/js/fictopolis-form-modals.js:44
 msgid "System Messages"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:89
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:88
 msgid "Username or Email"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:106
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:105
 msgid "Password"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:128
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:127
 msgid "Remember Me"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:142
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:141
 msgid "Lost your password?"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:144
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:143
 msgid "Create account"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:165
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:164
 msgid "You are already registered and logged in."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:173
 msgid "User registration is currently disabled."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:175
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
 #: templates/template-chapter-view.php:108
 msgid "Back to Stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:204
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:203
 msgid "Username cannot be changed later."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:222
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:221
 msgid "We will send a link to this address so that you can choose your password."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:237
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:236
 msgid "If left empty, your username will be used."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:242
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:241
 msgid "Bio (Optional)"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:251
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:250
 msgid "Plain text only, max 3000 characters."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:268
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:267
 msgid "Already have an account? Log in"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:288
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:287
 msgid "You are already logged in. If you need to change your password, please use your profile settings."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:316
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:315
 msgid "Enter your email address and we will send you instructions to reset your password."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:323
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:322
 msgid "Reset Password"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:362
-msgid "Story rating"
-msgstr ""
-
-#. translators: %s: number of ratings
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:370
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:418
-#, php-format
-msgid "(%s rating)"
-msgid_plural "(%s ratings)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:414
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:364
 #: assets/js/fictopolis-interactions.js:2283
 #: assets/js/fictopolis-interactions.js:3648
 #: assets/js/fictopolis-interactions.js:3724
 msgid "(No ratings yet)"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:469
+#. translators: %s: number of ratings
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:368
+#, php-format
+msgid "(%s rating)"
+msgid_plural "(%s ratings)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:419
 msgid "Please enter your username and password."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:483
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:433
 msgid "Login failed. Please check your username and password."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:538
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:488
 msgid "Bio must be less than 3000 characters."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:610
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:560
 msgid "Your account was created, but the site could not send you the email to choose your password. Try \"Lost your password?\" on this page later, or contact the site administrator."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:612
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:562
 msgid "Almost done! Open the link we sent to your email address to choose your password. If you do not see the email, look in the spam folder."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:641
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:591
 msgid "Please enter your email address."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:655
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:668
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:605
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:618
 msgid "Password reset instructions have been sent to your email address."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:134
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:132
 msgid "Chapter navigation"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:142
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:140
 msgid "Previous chapter"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:148
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:576
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:146
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:507
 msgid "Jump to chapter"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:149
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:147
 msgid "Select Chapter"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:171
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:169
 msgid "Next chapter"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:254
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:252
 msgid "No chapters available."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:354
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:352
 msgid "views"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:357
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:355
 msgid "words"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:363
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:361
 msgid "likes"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:371
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:369
 msgid "comments"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:417
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:415
 msgid "Start Reading"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:448
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:446
 msgid "Latest Chapter"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:577
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:508
 msgid "Jump to Chapter"
 msgstr ""
 
@@ -12211,14 +12063,12 @@ msgid "Stories pagination"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:872
-#: includes/shortcodes/class-fictop-shortcodes-user.php:684
 #: templates/template-dashboard.php:602
 #: templates/template-user-list.php:129
 msgid "&laquo; Previous"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:873
-#: includes/shortcodes/class-fictop-shortcodes-user.php:699
 #: templates/template-dashboard.php:603
 #: templates/template-user-list.php:130
 msgid "Next &raquo;"
@@ -12246,181 +12096,85 @@ msgstr[1] ""
 msgid "No terms found with visible stories."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:93
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:86
 msgid "No ratings yet"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:135
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:128
 msgid "No rated stories found."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:138
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:131
 msgid "Top rated stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:139
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:132
 msgid "Top Rated Stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:182
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:175
 msgid "No recently rated stories."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:186
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:179
 msgid "Recently Rated"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:366
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:359
 #: includes/widgets/class-fictop-widget-most-followed.php:82
 msgid "No followed stories found."
 msgstr ""
 
 #. translators: %s: timeframe label
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:373
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:366
 #, php-format
 msgid "Most Followed Stories %s"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:441
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:481
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:731
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:786
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:434
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:625
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:684
 msgid "view"
 msgid_plural "views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:516
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:469
 msgid "No viewed stories found."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:520
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:473
 msgid "Most Viewed Stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:563
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:516
 msgid "No trending stories found."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:567
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:520
 msgid "Trending Stories"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:668
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:558
 msgid "Author statistics"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:669
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:559
 msgid "Author Statistics"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:684
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:574
 msgctxt "number of views"
 msgid "View"
 msgid_plural "Views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:727
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:782
-msgid "follow"
-msgid_plural "follows"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:831
-msgid "(This Week)"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:833
-msgid "(This Month)"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:835
-msgid "(This Year)"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:838
-msgid "(All Time)"
-msgstr ""
-
-#. translators: %d: number of likes
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:887
-#, php-format
-msgid "%d like"
-msgid_plural "%d likes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:914
-msgid "Not rated"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:229
-msgid "No introduction available."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:316
-#: includes/shortcodes/class-fictop-shortcodes-story.php:358
-msgid "Story genres"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:382
-#: includes/shortcodes/class-fictop-shortcodes-story.php:410
-msgid "Fandoms:"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:410
-msgid "Story fandoms"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:456
-msgid "Language:"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:456
-msgid "Story language"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:489
-msgid "Available translations"
-msgstr ""
-
-#. translators: 1: place of the story in the series, 2: link to the series
-#: includes/shortcodes/class-fictop-shortcodes-story.php:532
-#, php-format
-msgid "Part %1$d of the series %2$s"
-msgstr ""
-
-#. translators: %s: story title
-#: includes/shortcodes/class-fictop-shortcodes-story.php:540
-#, php-format
-msgid "Previous story: %s"
-msgstr ""
-
-#. translators: %s: story title
-#: includes/shortcodes/class-fictop-shortcodes-story.php:544
-#, php-format
-msgid "Next story: %s"
-msgstr ""
-
-#. translators: %s: name of the author
-#: includes/shortcodes/class-fictop-shortcodes-story.php:586
-#, php-format
-msgid "More from %s"
-msgstr ""
-
-#. translators: %d: number of collections
-#: includes/shortcodes/class-fictop-shortcodes-story.php:625
-#, php-format
-msgid "In %d collection"
-msgid_plural "In %d collections"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %s: user name
 #. translators: %s: author name
-#: includes/shortcodes/class-fictop-shortcodes-story.php:634
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:604
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:663
+#: includes/shortcodes/class-fictop-shortcodes-story.php:542
 #: includes/widgets/class-fictop-widget-featured-stories.php:120
 #: includes/widgets/class-fictop-widget-most-followed.php:122
 #: templates/template-collection-form.php:72
@@ -12429,238 +12183,169 @@ msgstr[1] ""
 msgid "by %s"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:638
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:621
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:680
+msgid "follow"
+msgid_plural "follows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:729
+msgid "(This Week)"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:731
+msgid "(This Month)"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:733
+msgid "(This Year)"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:736
+msgid "(All Time)"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:208
+msgid "No introduction available."
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:266
+msgid "Story genres"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:290
+#: includes/shortcodes/class-fictop-shortcodes-story.php:318
+msgid "Fandoms:"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:318
+msgid "Story fandoms"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:364
+msgid "Language:"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:364
+msgid "Story language"
+msgstr ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:397
+msgid "Available translations"
+msgstr ""
+
+#. translators: 1: place of the story in the series, 2: link to the series
+#: includes/shortcodes/class-fictop-shortcodes-story.php:440
+#, php-format
+msgid "Part %1$d of the series %2$s"
+msgstr ""
+
+#. translators: %s: story title
+#: includes/shortcodes/class-fictop-shortcodes-story.php:448
+#, php-format
+msgid "Previous story: %s"
+msgstr ""
+
+#. translators: %s: story title
+#: includes/shortcodes/class-fictop-shortcodes-story.php:452
+#, php-format
+msgid "Next story: %s"
+msgstr ""
+
+#. translators: %s: name of the author
+#: includes/shortcodes/class-fictop-shortcodes-story.php:494
+#, php-format
+msgid "More from %s"
+msgstr ""
+
+#. translators: %d: number of collections
+#: includes/shortcodes/class-fictop-shortcodes-story.php:533
+#, php-format
+msgid "In %d collection"
+msgid_plural "In %d collections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:546
 msgid "Take your story out of this collection? Its owner cannot add it again."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:641
+#: includes/shortcodes/class-fictop-shortcodes-story.php:549
 #: templates/template-dashboard.php:691
 msgid "Withdraw Story"
 msgstr ""
 
 #. translators: %d: number of collections that are not in the list
-#: includes/shortcodes/class-fictop-shortcodes-story.php:649
+#: includes/shortcodes/class-fictop-shortcodes-story.php:557
 #, php-format
 msgid "and %d more"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:658
+#: includes/shortcodes/class-fictop-shortcodes-story.php:566
 msgid "Add to a collection"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:662
+#: includes/shortcodes/class-fictop-shortcodes-story.php:570
 msgid "One of your collections"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:664
+#: includes/shortcodes/class-fictop-shortcodes-story.php:572
 #: templates/template-series-form.php:121
 #: templates/template-story-form.php:857
 msgid "Select..."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:676
+#: includes/shortcodes/class-fictop-shortcodes-story.php:584
 msgid "Create and Add"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1007
+#: includes/shortcodes/class-fictop-shortcodes-story.php:909
 msgid "Content Warnings:"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1012
+#: includes/shortcodes/class-fictop-shortcodes-story.php:914
 msgid "None declared"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1043
+#: includes/shortcodes/class-fictop-shortcodes-story.php:945
 msgid "Content warnings"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1099
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1111
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1001
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1013
 msgid "Tags:"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1101
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1003
 msgid "No tags"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1131
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1133
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1033
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1035
 msgid "Story tags"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1191
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1093
 msgid "Age Rating:"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-user.php:56
-msgid "Please log in to view your followed stories."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:88
-#: includes/shortcodes/class-fictop-shortcodes-user.php:105
-msgid "No follows yet. Start exploring stories!"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:109
-msgid "My followed stories"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:110
-msgid "My Followed Stories"
-msgstr ""
-
-#. translators: 1: author name with link, 2: followed date
-#: includes/shortcodes/class-fictop-shortcodes-user.php:132
-#, php-format
-msgid "by %1$s &middot; Followed on %2$s"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:138
-msgid "Remove from follows"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:139
-#: templates/template-collection-form.php:89
-#: templates/template-series-form.php:99
-#: templates/template-story-form.php:916
-#: assets/js/fictopolis-admin.js:1018
-#: assets/js/fictopolis-story-form.js:212
-msgid "Remove"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:217
+#: includes/shortcodes/class-fictop-shortcodes-user.php:52
 msgid "Please log in to view your reading history."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-user.php:243
+#: includes/shortcodes/class-fictop-shortcodes-user.php:78
 msgid "No reading history yet. Start reading stories!"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-user.php:248
+#: includes/shortcodes/class-fictop-shortcodes-user.php:83
 msgid "Recently Read"
 msgstr ""
 
 #. translators: %s: time ago
-#: includes/shortcodes/class-fictop-shortcodes-user.php:271
+#: includes/shortcodes/class-fictop-shortcodes-user.php:106
 #, php-format
 msgid "Read %s ago"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:297
-msgid "Please log in to view your notifications."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:333
-msgid "Mark All as Read"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:342
-#: includes/shortcodes/class-fictop-shortcodes-user.php:826
-msgid "No notifications yet."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:401
-#: includes/shortcodes/class-fictop-shortcodes-user.php:402
-#: includes/shortcodes/class-fictop-shortcodes-user.php:403
-msgid "Mark as read"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:411
-msgid "Delete notification"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:456
-msgid "Please log in to view your stories."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:483
-msgid "You haven't created any stories yet. Start writing!"
-msgstr ""
-
-#. translators: 1: post status, 2: chapter count, 3: story status
-#: includes/shortcodes/class-fictop-shortcodes-user.php:519
-#, php-format
-msgid "%1$s &middot; %2$d chapters"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:562
-msgid "Please log in to manage notification settings."
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:578
-#: templates/template-dashboard.php:884
-msgid "Notification Settings"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:588
-#: templates/template-dashboard.php:895
-msgid "Email Notifications"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:593
-#: templates/template-dashboard.php:899
-msgid "Followed stories: new chapters and status changes"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:599
-#: templates/template-dashboard.php:903
-msgid "Followed chapters: chapter content updates"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:605
-#: templates/template-dashboard.php:907
-msgid "Followed authors: new stories and chapter updates"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:611
-#: includes/shortcodes/class-fictop-shortcodes-user.php:628
-#: templates/template-dashboard.php:917
-#: templates/template-dashboard.php:929
-msgid "New comments on my stories and replies to my comments"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:617
-#: templates/template-dashboard.php:921
-msgid "Dashboard Notifications"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:622
-#: templates/template-dashboard.php:925
-msgid "New chapter updates"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:634
-#: templates/template-dashboard.php:933
-msgid "Story update notifications"
-msgstr ""
-
-#. translators: 1: current page, 2: total pages
-#: includes/shortcodes/class-fictop-shortcodes-user.php:691
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr ""
-
-#. translators: %d: unread notification count
-#. translators: %d: number of notifications
-#: includes/shortcodes/class-fictop-shortcodes-user.php:813
-#: templates/template-dashboard.php:779
-#: assets/js/fictopolis-frontend.js:2203
-#, php-format,js-format
-msgid "%d unread notification"
-msgid_plural "%d unread notifications"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:817
-msgid "No unread notifications"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:821
-msgid "Recent notifications"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:885
-msgid "View All Notifications"
 msgstr ""
 
 #: includes/widgets/class-fictop-widget-featured-stories.php:35
@@ -13062,6 +12747,14 @@ msgstr ""
 msgid "Down"
 msgstr ""
 
+#: templates/template-collection-form.php:89
+#: templates/template-series-form.php:99
+#: templates/template-story-form.php:916
+#: assets/js/fictopolis-admin.js:1018
+#: assets/js/fictopolis-story-form.js:212
+msgid "Remove"
+msgstr ""
+
 #: templates/template-collection-form.php:99
 msgid "This collection has no stories yet."
 msgstr ""
@@ -13135,18 +12828,6 @@ msgstr[1] ""
 #: templates/template-series-view.php:54
 #, php-format
 msgid "Created by %s"
-msgstr ""
-
-#: templates/template-comments.php:49
-msgid "Comment navigation"
-msgstr ""
-
-#: templates/template-comments.php:51
-msgid "&larr; Older Comments"
-msgstr ""
-
-#: templates/template-comments.php:54
-msgid "Newer Comments &rarr;"
 msgstr ""
 
 #: templates/template-dashboard.php:27
@@ -13358,18 +13039,64 @@ msgstr ""
 msgid "Dashboard Sidebar"
 msgstr ""
 
+#. translators: %d: number of notifications
+#: templates/template-dashboard.php:779
+#: assets/js/fictopolis-frontend.js:2084
+#, js-format,php-format
+msgid "%d unread notification"
+msgid_plural "%d unread notifications"
+msgstr[0] ""
+msgstr[1] ""
+
 #: templates/template-dashboard.php:846
-#: assets/js/fictopolis-frontend.js:2150
+#: assets/js/fictopolis-frontend.js:2034
 msgid "Dismiss notification"
 msgstr ""
 
 #: templates/template-dashboard.php:871
-#: assets/js/fictopolis-frontend.js:2234
+#: assets/js/fictopolis-frontend.js:2115
 msgid "No notifications"
+msgstr ""
+
+#: templates/template-dashboard.php:884
+msgid "Notification Settings"
+msgstr ""
+
+#: templates/template-dashboard.php:895
+msgid "Email Notifications"
+msgstr ""
+
+#: templates/template-dashboard.php:899
+msgid "Followed stories: new chapters and status changes"
+msgstr ""
+
+#: templates/template-dashboard.php:903
+msgid "Followed chapters: chapter content updates"
+msgstr ""
+
+#: templates/template-dashboard.php:907
+msgid "Followed authors: new stories and chapter updates"
 msgstr ""
 
 #: templates/template-dashboard.php:912
 msgid "Followed series: new stories"
+msgstr ""
+
+#: templates/template-dashboard.php:917
+#: templates/template-dashboard.php:929
+msgid "New comments on my stories and replies to my comments"
+msgstr ""
+
+#: templates/template-dashboard.php:921
+msgid "Dashboard Notifications"
+msgstr ""
+
+#: templates/template-dashboard.php:925
+msgid "New chapter updates"
+msgstr ""
+
+#: templates/template-dashboard.php:933
+msgid "Story update notifications"
 msgstr ""
 
 #: templates/template-dashboard.php:937
@@ -13798,7 +13525,7 @@ msgstr ""
 #: templates/template-story-form.php:888
 #: assets/js/fictopolis-admin.js:45
 #: assets/js/fictopolis-story-form.js:175
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d selected"
 msgstr ""
 
@@ -14556,48 +14283,47 @@ msgstr ""
 msgid "Comment cannot be empty."
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:1519
-#: assets/js/fictopolis-frontend.js:2013
-#: assets/js/fictopolis-frontend.js:2060
-#: assets/js/fictopolis-frontend.js:2107
-msgid "Network error. Please try again."
-msgstr ""
-
-#: assets/js/fictopolis-frontend.js:1596
+#: assets/js/fictopolis-frontend.js:1491
 msgid "Navigating to previous chapter"
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:1606
+#: assets/js/fictopolis-frontend.js:1501
 msgid "Navigating to next chapter"
 msgstr ""
 
 #. translators: %s: dialog title
-#: assets/js/fictopolis-frontend.js:1865
+#: assets/js/fictopolis-frontend.js:1752
 #, js-format
 msgid "Dialog opened: %s"
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:1890
+#: assets/js/fictopolis-frontend.js:1777
 msgid "Dialog closed"
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:2006
+#: assets/js/fictopolis-frontend.js:1890
 msgid "Failed to dismiss notification"
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:2054
+#: assets/js/fictopolis-frontend.js:1897
+#: assets/js/fictopolis-frontend.js:1944
+#: assets/js/fictopolis-frontend.js:1991
+msgid "Network error. Please try again."
+msgstr ""
+
+#: assets/js/fictopolis-frontend.js:1938
 msgid "Failed to load notifications."
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:2102
+#: assets/js/fictopolis-frontend.js:1986
 msgid "Failed to clear notifications."
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:2352
+#: assets/js/fictopolis-frontend.js:2233
 msgid "Failed to load follows. Please try again."
 msgstr ""
 
-#: assets/js/fictopolis-frontend.js:2357
+#: assets/js/fictopolis-frontend.js:2238
 msgid "An error occurred while loading follows. Please try again."
 msgstr ""
 

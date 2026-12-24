@@ -98,16 +98,7 @@ if ( empty( $template ) ) {
 	$template = fictop_get_default_profile_view_template();
 }
 
-// Replace shortcodes with user_id parameter versions for proper rendering
-// This allows shortcodes to work without needing explicit user_id attributes
 $user_id = $user->ID;
-$template = str_replace( '[author-avatar]', '[author-avatar author_id="' . $user_id . '"]', $template );
-$template = str_replace( '[author-display-name]', '[author-display-name author_id="' . $user_id . '"]', $template );
-$template = str_replace( '[author-registration-date]', '[author-registration-date author_id="' . $user_id . '"]', $template );
-$template = str_replace( '[author-story-count]', '[author-story-count author_id="' . $user_id . '"]', $template );
-$template = str_replace( '[author-bio]', '[author-bio author_id="' . $user_id . '"]', $template );
-$template = str_replace( '[author-story-list]', '[author-story-list author_id="' . $user_id . '"]', $template );
-$template = str_replace( '[author-coauthored-stories]', '[author-coauthored-stories author_id="' . $user_id . '"]', $template );
 $template = fictop_inject_dynamic_action_buttons_placeholder( $template, 'view-profile' );
 
 fictop_render_page_header( 'view-profile', array(

@@ -1,40 +1,40 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-24T19:36:34+00:00\n"
+"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: Fictopolis 1.0.45\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
-"PO-Revision-Date: 2026-12-24T15:49:51+00:00\n"
-"Language: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: fictopolis\n"
 
 #. Plugin Name of the plugin
-#: fictopolis.php
+#: fictopolis.php:3
 msgid "Fictopolis – Fanfiction Archive"
 msgstr "Fictopolis – Fanfiction Archive"
 
 #. Plugin URI of the plugin
-#: fictopolis.php
+#: fictopolis.php:4
 msgid "https://github.com/Sammu89/Fictopolis"
 msgstr ""
 
 #. Description of the plugin
-#: fictopolis.php
+#: fictopolis.php:5
 msgid "A comprehensive WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform with frontend-only interface for authors and readers."
 msgstr "WordPress を二次創作小説の投稿プラットフォームに変える総合プラグイン。作者と読者は管理画面の外で利用できます。"
 
 #. Author of the plugin
-#: fictopolis.php
+#: fictopolis.php:7
 msgid "Samuel Leça"
 msgstr ""
 
 #. Author URI of the plugin
-#: fictopolis.php
+#: fictopolis.php:8
 msgid "https://github.com/Sammu89"
 msgstr ""
 
@@ -104,7 +104,7 @@ msgstr "統計を読み込めませんでした。"
 #: includes/class-fictop-settings.php:3439
 #: includes/class-fictop-settings.php:3497
 #: includes/class-fictop-taxonomies-admin.php:61
-#: includes/class-fictop-taxonomies-admin.php:870
+#: includes/class-fictop-taxonomies-admin.php:868
 #: includes/class-fictop-url-config.php:607
 #: includes/class-fictop-url-config.php:749
 #: includes/class-fictop-url-config.php:997
@@ -173,9 +173,9 @@ msgstr "キャッシュのバージョン："
 #: includes/admin/class-fictop-languages-admin.php:665
 #: includes/admin/class-fictop-warnings-admin.php:693
 #: includes/admin/class-fictop-warnings-admin.php:836
-#: includes/class-fictop-ajax-handlers.php:336
-#: includes/class-fictop-ajax-handlers.php:440
-#: includes/class-fictop-ajax-handlers.php:517
+#: includes/class-fictop-ajax-handlers.php:303
+#: includes/class-fictop-ajax-handlers.php:407
+#: includes/class-fictop-ajax-handlers.php:484
 #: includes/class-fictop-auto-draft-warning.php:46
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:308
@@ -199,8 +199,8 @@ msgstr "キャッシュのバージョン："
 #: includes/class-fictop-settings.php:3493
 #: includes/class-fictop-stories-table.php:882
 #: includes/class-fictop-stories-table.php:920
-#: includes/class-fictop-taxonomies-admin.php:671
-#: includes/class-fictop-taxonomies-admin.php:875
+#: includes/class-fictop-taxonomies-admin.php:670
+#: includes/class-fictop-taxonomies-admin.php:873
 #: includes/class-fictop-templates.php:496
 #: includes/class-fictop-templates.php:716
 #: includes/class-fictop-templates.php:1209
@@ -356,8 +356,6 @@ msgstr "無効にする"
 #: includes/class-fictop-url-config.php:538
 #: includes/functions.php:2513
 #: includes/functions.php:2599
-#: includes/shortcodes/class-fictop-shortcodes-user.php:410
-#: includes/shortcodes/class-fictop-shortcodes-user.php:412
 #: templates/modal-warnings.php:70
 #: templates/template-chapter-form.php:782
 #: templates/template-dashboard.php:545
@@ -496,7 +494,6 @@ msgstr "詳細を表示"
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:763
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:764
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1011
-#: includes/shortcodes/class-fictop-shortcodes-user.php:530
 #: templates/template-collection-view.php:45
 #: templates/template-dashboard.php:539
 #: templates/template-dashboard.php:571
@@ -881,14 +878,11 @@ msgid "Clear"
 msgstr "クリア"
 
 #: includes/admin/class-fictop-export-import-admin.php:434
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2123
 #: includes/class-fictop-core.php:2059
 #: includes/class-fictop-stories-table.php:322
 #: includes/handlers/class-fictop-story-handler.php:635
 #: includes/handlers/class-fictop-story-handler.php:906
-#: includes/shortcodes/class-fictop-shortcodes-user.php:497
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:270
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:308
 #: templates/template-chapter-form.php:441
 #: templates/template-chapter-view.php:167
 #: templates/template-chapter-view.php:187
@@ -1053,7 +1047,7 @@ msgstr "言語のテーブルがありません。プラグインを有効化し
 
 #: includes/admin/class-fictop-languages-admin.php:73
 #: includes/class-fictop-taxonomies-admin.php:121
-#: includes/class-fictop-taxonomies-admin.php:787
+#: includes/class-fictop-taxonomies-admin.php:785
 #: includes/class-fictop-wizard.php:770
 #: includes/functions.php:5268
 msgid "Languages"
@@ -1130,9 +1124,9 @@ msgid "Warnings are disabled. Enable them in the General tab to manage content w
 msgstr "警告は無効です。コンテンツの警告を管理するには「一般」タブで有効にしてください。"
 
 #: includes/admin/class-fictop-warnings-admin.php:59
-#: includes/class-fictop-taxonomies-admin.php:749
-#: includes/class-fictop-taxonomies-admin.php:771
-#: includes/class-fictop-taxonomies-admin.php:793
+#: includes/class-fictop-taxonomies-admin.php:747
+#: includes/class-fictop-taxonomies-admin.php:769
+#: includes/class-fictop-taxonomies-admin.php:791
 msgid "Go to General tab"
 msgstr "「一般」タブへ"
 
@@ -1141,7 +1135,7 @@ msgid "Warnings tables are unavailable. Please check plugin/database setup."
 msgstr "警告のテーブルを利用できません。プラグインのインストールとデータベースを確認してください。"
 
 #: includes/admin/class-fictop-warnings-admin.php:101
-#: includes/class-fictop-taxonomies-admin.php:743
+#: includes/class-fictop-taxonomies-admin.php:741
 #: templates/template-story-form.php:973
 msgid "Content Warnings"
 msgstr "コンテンツの警告"
@@ -1356,12 +1350,12 @@ msgid "Delete this moderation message?"
 msgstr "このモデレーションメッセージを削除しますか？"
 
 #: includes/class-fictop-admin.php:327
-#: includes/class-fictop-ajax-handlers.php:2549
+#: includes/class-fictop-ajax-handlers.php:2413
 msgid "Action completed successfully."
 msgstr "操作が完了しました。"
 
 #: includes/class-fictop-admin.php:328
-#: includes/class-fictop-ajax-handlers.php:1970
+#: includes/class-fictop-ajax-handlers.php:1834
 #: includes/class-fictop-core.php:2010
 #: includes/class-fictop-wizard.php:289
 #: assets/js/fictopolis-frontend.js:1359
@@ -1439,7 +1433,7 @@ msgid "Please enter a reply before sending."
 msgstr "送信する前に返信を入力してください。"
 
 #: includes/class-fictop-admin.php:343
-#: includes/class-fictop-ajax-handlers.php:2638
+#: includes/class-fictop-ajax-handlers.php:2502
 msgid "Reply sent successfully."
 msgstr "返信を送信しました。"
 
@@ -1452,14 +1446,14 @@ msgid "Confirm"
 msgstr "確認"
 
 #: includes/class-fictop-admin.php:348
-#: includes/class-fictop-ajax-handlers.php:2543
+#: includes/class-fictop-ajax-handlers.php:2407
 #: includes/class-fictop-moderation.php:524
 #: templates/template-dashboard.php:362
 msgid "Ignored"
 msgstr "却下済み"
 
 #: includes/class-fictop-admin.php:349
-#: includes/class-fictop-ajax-handlers.php:2544
+#: includes/class-fictop-ajax-handlers.php:2408
 #: includes/class-fictop-moderation.php:525
 #: templates/template-dashboard.php:363
 msgid "Resolved"
@@ -1573,7 +1567,7 @@ msgid "End the chat for this item? The author will no longer be able to send mes
 msgstr "この項目についての会話を終了しますか？作者はこの件についてメッセージを送れなくなります。"
 
 #: includes/class-fictop-admin.php:419
-#: includes/shortcodes/class-fictop-shortcodes-story.php:669
+#: includes/shortcodes/class-fictop-shortcodes-story.php:577
 #: templates/template-collection-form.php:110
 #: templates/template-series-form.php:133
 msgid "Add Story"
@@ -1856,93 +1850,93 @@ msgstr "モデレーション待ち：%s。"
 msgid "Open Moderation"
 msgstr "モデレーションを開く"
 
-#: includes/class-fictop-ajax-handlers.php:344
-#: includes/class-fictop-ajax-handlers.php:452
-#: includes/class-fictop-ajax-handlers.php:524
+#: includes/class-fictop-ajax-handlers.php:311
+#: includes/class-fictop-ajax-handlers.php:419
+#: includes/class-fictop-ajax-handlers.php:491
 msgid "No stories were selected."
 msgstr "作品が選択されていません。"
 
-#: includes/class-fictop-ajax-handlers.php:350
+#: includes/class-fictop-ajax-handlers.php:317
 msgid "The selected new author is not a valid user."
 msgstr "選択した新しい作者は有効なユーザーではありません。"
 
 #. translators: %d: story ID
-#: includes/class-fictop-ajax-handlers.php:361
+#: includes/class-fictop-ajax-handlers.php:328
 #, php-format
 msgid "Story ID %d not found."
 msgstr "ID %d の作品が見つかりません。"
 
 #. translators: 1: story ID, 2: error message
-#: includes/class-fictop-ajax-handlers.php:383
+#: includes/class-fictop-ajax-handlers.php:350
 #, php-format
 msgid "Failed to update story %1$d: %2$s"
 msgstr "作品 %1$d を更新できませんでした：%2$s"
 
 #. translators: %d: number of stories updated.
-#: includes/class-fictop-ajax-handlers.php:405
+#: includes/class-fictop-ajax-handlers.php:372
 #, php-format
 msgid "%d story has been successfully updated."
 msgid_plural "%d stories have been successfully updated."
 msgstr[0] "%d 件の作品を更新しました。"
 
 #. translators: 1: number of stories updated, 2: number of errors
-#: includes/class-fictop-ajax-handlers.php:412
+#: includes/class-fictop-ajax-handlers.php:379
 #, php-format
 msgid "Stories updated: %1$d. Errors: %2$d."
 msgstr "更新した作品：%1$d 件。エラー：%2$d 件。"
 
-#: includes/class-fictop-ajax-handlers.php:456
+#: includes/class-fictop-ajax-handlers.php:423
 #: assets/js/admin/stories.js:244
 msgid "Please select at least one genre."
 msgstr "ジャンルを1つ以上選択してください。"
 
-#: includes/class-fictop-ajax-handlers.php:466
+#: includes/class-fictop-ajax-handlers.php:433
 msgid "The selected genre is not valid."
 msgstr "選択したジャンルは無効です。"
 
 #. translators: %1$s: genre names, %2$d: number of stories.
-#: includes/class-fictop-ajax-handlers.php:491
+#: includes/class-fictop-ajax-handlers.php:458
 #, php-format
 msgid "Genre \"%1$s\" has been applied to %2$d story."
 msgid_plural "Genres \"%1$s\" have been applied to %2$d stories."
 msgstr[0] "%2$d 件の作品にジャンル「%1$s」を適用しました。"
 
-#: includes/class-fictop-ajax-handlers.php:530
+#: includes/class-fictop-ajax-handlers.php:497
 msgid "The selected status is not valid."
 msgstr "選択したステータスは無効です。"
 
 #. translators: %1$s: status name, %2$d: number of stories.
-#: includes/class-fictop-ajax-handlers.php:550
+#: includes/class-fictop-ajax-handlers.php:517
 #, php-format
 msgid "Status \"%1$s\" has been set for %2$d story."
 msgid_plural "Status \"%1$s\" has been set for %2$d stories."
 msgstr[0] "%2$d 件の作品にステータス「%1$s」を適用しました。"
 
-#: includes/class-fictop-ajax-handlers.php:583
+#: includes/class-fictop-ajax-handlers.php:550
 msgid "Image uploads are disabled."
 msgstr "画像のアップロードは無効です。"
 
-#: includes/class-fictop-ajax-handlers.php:595
+#: includes/class-fictop-ajax-handlers.php:562
 msgid "No file was uploaded. Please select a file and try again."
 msgstr "ファイルがアップロードされていません。ファイルを選んでもう一度お試しください。"
 
-#: includes/class-fictop-ajax-handlers.php:617
+#: includes/class-fictop-ajax-handlers.php:584
 msgid "An unknown error occurred during upload."
 msgstr "アップロード中に不明なエラーが発生しました。"
 
-#: includes/class-fictop-ajax-handlers.php:627
+#: includes/class-fictop-ajax-handlers.php:594
 msgid "Image uploaded successfully."
 msgstr "画像をアップロードしました。"
 
-#: includes/class-fictop-ajax-handlers.php:663
-#: includes/class-fictop-ajax-handlers.php:795
-#: includes/class-fictop-ajax-handlers.php:2242
+#: includes/class-fictop-ajax-handlers.php:630
+#: includes/class-fictop-ajax-handlers.php:762
+#: includes/class-fictop-ajax-handlers.php:2106
 msgid "Invalid chapter."
 msgstr "無効な章です。"
 
-#: includes/class-fictop-ajax-handlers.php:672
-#: includes/class-fictop-ajax-handlers.php:680
-#: includes/class-fictop-ajax-handlers.php:2247
+#: includes/class-fictop-ajax-handlers.php:639
+#: includes/class-fictop-ajax-handlers.php:647
+#: includes/class-fictop-ajax-handlers.php:2111
 #: includes/class-fictop-auto-draft-warning.php:64
 #: includes/class-fictop-auto-draft-warning.php:135
 #: includes/class-fictop-core.php:2420
@@ -1953,177 +1947,155 @@ msgstr "無効な章です。"
 msgid "Chapter not found."
 msgstr "章が見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:688
+#: includes/class-fictop-ajax-handlers.php:655
 msgid "Too many votes on this chapter from your network. Log in to vote."
 msgstr "お使いのネットワークからこの章への投票が多すぎます。投票するにはログインしてください。"
 
-#: includes/class-fictop-ajax-handlers.php:739
+#: includes/class-fictop-ajax-handlers.php:706
 msgid "Invalid interaction type."
 msgstr "無効な操作の種類です。"
 
-#: includes/class-fictop-ajax-handlers.php:764
+#: includes/class-fictop-ajax-handlers.php:731
 msgid "Interaction recorded successfully."
 msgstr "操作を記録しました。"
 
-#: includes/class-fictop-ajax-handlers.php:815
+#: includes/class-fictop-ajax-handlers.php:782
 msgid "View recorded successfully."
 msgstr "閲覧を記録しました。"
 
-#: includes/class-fictop-ajax-handlers.php:856
+#: includes/class-fictop-ajax-handlers.php:823
 msgid "Interactions synchronized successfully."
 msgstr "操作を同期しました。"
 
-#: includes/class-fictop-ajax-handlers.php:902
+#: includes/class-fictop-ajax-handlers.php:869
 msgid "Failed to toggle follow."
 msgstr "フォローを変更できませんでした。"
 
-#: includes/class-fictop-ajax-handlers.php:952
+#: includes/class-fictop-ajax-handlers.php:919
 msgid "Follow added!"
 msgstr "すでにフォローしています！"
 
 #. translators: %s: email address
-#: includes/class-fictop-ajax-handlers.php:956
+#: includes/class-fictop-ajax-handlers.php:923
 #, php-format
 msgid "Unfollow successful. \"%s\" will no longer receive email alerts."
 msgstr "フォローを解除しました。「%s」にはメール通知が届かなくなります。"
 
-#: includes/class-fictop-ajax-handlers.php:960
+#: includes/class-fictop-ajax-handlers.php:927
 msgid "Follow removed."
 msgstr "フォローを解除しました。"
 
-#: includes/class-fictop-ajax-handlers.php:1014
+#: includes/class-fictop-ajax-handlers.php:981
 msgid "No chapter IDs provided."
 msgstr "章の ID が指定されていません。"
 
-#: includes/class-fictop-ajax-handlers.php:1057
+#: includes/class-fictop-ajax-handlers.php:1024
 msgid "Stats loaded successfully."
 msgstr "統計を読み込みました。"
 
-#: includes/class-fictop-ajax-handlers.php:1092
-#: includes/class-fictop-ajax-handlers.php:1297
+#: includes/class-fictop-ajax-handlers.php:1059
 msgid "Invalid notification ID."
 msgstr "無効な通知 ID です。"
 
-#: includes/class-fictop-ajax-handlers.php:1103
+#: includes/class-fictop-ajax-handlers.php:1070
 msgid "Failed to delete notification. It may not exist or belong to another user."
 msgstr "通知を削除できませんでした。存在しないか、他のユーザーのものです。"
 
-#: includes/class-fictop-ajax-handlers.php:1114
+#: includes/class-fictop-ajax-handlers.php:1081
 msgid "Notification dismissed."
 msgstr "通知を削除しました。"
 
-#: includes/class-fictop-ajax-handlers.php:1177
+#: includes/class-fictop-ajax-handlers.php:1144
 msgid "Notifications loaded successfully."
 msgstr "通知を読み込みました。"
 
-#: includes/class-fictop-ajax-handlers.php:1214
+#: includes/class-fictop-ajax-handlers.php:1181
 msgid "Invalid follow type. Must be \"story\" or \"chapter\"."
 msgstr "無効なフォローの種類です。「story」または「chapter」を指定してください。"
 
-#: includes/class-fictop-ajax-handlers.php:1263
+#: includes/class-fictop-ajax-handlers.php:1230
 msgid "Follows loaded successfully."
 msgstr "フォローを読み込みました。"
 
-#: includes/class-fictop-ajax-handlers.php:1308
-msgid "Failed to mark notification as read."
-msgstr "通知を既読にできませんでした。"
-
-#: includes/class-fictop-ajax-handlers.php:1318
-msgid "Notification marked as read."
-msgstr "通知を既読にしました。"
-
-#: includes/class-fictop-ajax-handlers.php:1340
-msgid "Failed to mark notifications as read."
-msgstr "通知を既読にできませんでした。"
-
-#: includes/class-fictop-ajax-handlers.php:1347
-msgid "All notifications marked as read."
-msgstr "すべての通知を既読にしました。"
-
-#: includes/class-fictop-ajax-handlers.php:1374
+#: includes/class-fictop-ajax-handlers.php:1257
 msgid "Notifications cleared."
 msgstr "通知を消去しました。"
 
-#: includes/class-fictop-ajax-handlers.php:1393
-msgid "Unread count retrieved."
-msgstr "未読数を取得しました。"
-
-#: includes/class-fictop-ajax-handlers.php:1411
+#: includes/class-fictop-ajax-handlers.php:1275
 msgid "Content reporting is currently disabled."
 msgstr "コンテンツの通報は現在無効です。"
 
-#: includes/class-fictop-ajax-handlers.php:1436
+#: includes/class-fictop-ajax-handlers.php:1300
 #: includes/class-fictop-validation.php:59
 #: includes/class-fictop-validation.php:121
 msgid "Invalid content type."
 msgstr "無効なコンテンツの種類です。"
 
-#: includes/class-fictop-ajax-handlers.php:1446
+#: includes/class-fictop-ajax-handlers.php:1310
 msgid "Invalid report reason."
 msgstr "無効な通報理由です。"
 
-#: includes/class-fictop-ajax-handlers.php:1455
+#: includes/class-fictop-ajax-handlers.php:1319
 msgid "Details must be less than 1000 characters."
 msgstr "詳細は1000文字未満で入力してください。"
 
-#: includes/class-fictop-ajax-handlers.php:1462
+#: includes/class-fictop-ajax-handlers.php:1326
 msgid "Please provide details when selecting Other."
 msgstr "「その他」を選んだ場合は、詳細を入力してください。"
 
-#: includes/class-fictop-ajax-handlers.php:1473
-#: includes/class-fictop-ajax-handlers.php:1483
+#: includes/class-fictop-ajax-handlers.php:1337
+#: includes/class-fictop-ajax-handlers.php:1347
 msgid "Content not found."
 msgstr "コンテンツが見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:1497
-#: includes/class-fictop-ajax-handlers.php:1505
+#: includes/class-fictop-ajax-handlers.php:1361
+#: includes/class-fictop-ajax-handlers.php:1369
 msgid "You are unable to submit reports at this time."
 msgstr "現在、通報を送ることはできません。"
 
-#: includes/class-fictop-ajax-handlers.php:1514
+#: includes/class-fictop-ajax-handlers.php:1378
 #: includes/class-fictop-core.php:2015
 msgid "Anonymous reports are disabled. Please log in to report content."
 msgstr "匿名の通報は無効です。通報するにはログインしてください。"
 
-#: includes/class-fictop-ajax-handlers.php:1527
+#: includes/class-fictop-ajax-handlers.php:1391
 msgid "reCAPTCHA is not configured. Please contact the site administrator."
 msgstr "reCAPTCHA が設定されていません。サイト管理者に連絡してください。"
 
-#: includes/class-fictop-ajax-handlers.php:1548
-#: includes/class-fictop-ajax-handlers.php:1626
+#: includes/class-fictop-ajax-handlers.php:1412
+#: includes/class-fictop-ajax-handlers.php:1490
 msgid "Failed to submit report. Please try again."
 msgstr "通報を送信できませんでした。もう一度お試しください。"
 
-#: includes/class-fictop-ajax-handlers.php:1599
+#: includes/class-fictop-ajax-handlers.php:1463
 #: includes/class-fictop-core.php:2018
 msgid "You have already reported this version of the content. You can report it again after it receives a qualifying update."
 msgstr "このバージョンのコンテンツはすでに通報済みです。大きな更新があれば、もう一度通報できます。"
 
-#: includes/class-fictop-ajax-handlers.php:1635
+#: includes/class-fictop-ajax-handlers.php:1499
 #: includes/class-fictop-core.php:2021
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "通報を送信しました。安全なコミュニティづくりへのご協力ありがとうございます。"
 
-#: includes/class-fictop-ajax-handlers.php:1648
+#: includes/class-fictop-ajax-handlers.php:1512
 #: includes/functions.php:108
 #: assets/js/fictopolis-interactions.js:1944
 msgid "Inappropriate Content"
 msgstr "不適切なコンテンツ"
 
-#: includes/class-fictop-ajax-handlers.php:1650
+#: includes/class-fictop-ajax-handlers.php:1514
 #: includes/functions.php:111
 #: includes/functions.php:5929
 #: assets/js/fictopolis-interactions.js:1948
 msgid "Other"
 msgstr "その他"
 
-#: includes/class-fictop-ajax-handlers.php:1663
+#: includes/class-fictop-ajax-handlers.php:1527
 #: includes/handlers/class-fictop-story-handler.php:1084
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:374
 msgid "Invalid story ID."
 msgstr "無効な作品 ID です。"
 
-#: includes/class-fictop-ajax-handlers.php:1668
+#: includes/class-fictop-ajax-handlers.php:1532
 #: includes/class-fictop-author-dashboard.php:95
 #: includes/class-fictop-coauthors.php:147
 #: includes/class-fictop-collections.php:388
@@ -2137,16 +2109,16 @@ msgstr "無効な作品 ID です。"
 msgid "Story not found."
 msgstr "作品が見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:1673
+#: includes/class-fictop-ajax-handlers.php:1537
 #: includes/class-fictop-stories-table.php:1046
 msgid "Manual featuring is not available in automatic mode."
 msgstr "自動モードでは手動で注目作品に設定できません。"
 
-#: includes/class-fictop-ajax-handlers.php:1734
+#: includes/class-fictop-ajax-handlers.php:1598
 msgid "System"
 msgstr "システム"
 
-#: includes/class-fictop-ajax-handlers.php:1738
+#: includes/class-fictop-ajax-handlers.php:1602
 #: includes/class-fictop-blocks-table.php:158
 #: includes/class-fictop-blocks-table.php:177
 #: includes/class-fictop-messages-table.php:122
@@ -2157,7 +2129,7 @@ msgstr "システム"
 msgid "Author"
 msgstr "作者"
 
-#: includes/class-fictop-ajax-handlers.php:1741
+#: includes/class-fictop-ajax-handlers.php:1605
 #: includes/class-fictop-moderation.php:327
 #: includes/class-fictop-privacy.php:243
 #: includes/class-fictop-users-admin.php:194
@@ -2170,57 +2142,57 @@ msgstr "作者"
 msgid "Moderator"
 msgstr "モデレーター"
 
-#: includes/class-fictop-ajax-handlers.php:1766
-#: includes/class-fictop-ajax-handlers.php:2584
+#: includes/class-fictop-ajax-handlers.php:1630
+#: includes/class-fictop-ajax-handlers.php:2448
 #: includes/class-fictop-moderation.php:503
 msgid "Messages system is not available."
 msgstr "メッセージ機能を利用できません。"
 
-#: includes/class-fictop-ajax-handlers.php:1781
-#: includes/class-fictop-ajax-handlers.php:2594
+#: includes/class-fictop-ajax-handlers.php:1645
+#: includes/class-fictop-ajax-handlers.php:2458
 #: includes/class-fictop-moderation-messages.php:506
 msgid "Message thread not found."
 msgstr "会話が見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:1786
+#: includes/class-fictop-ajax-handlers.php:1650
 msgid "You do not have permission to access this thread."
 msgstr "この会話にアクセスする権限がありません。"
 
-#: includes/class-fictop-ajax-handlers.php:1794
+#: includes/class-fictop-ajax-handlers.php:1658
 msgid "Invalid moderation target."
 msgstr "無効なモデレーション対象です。"
 
-#: includes/class-fictop-ajax-handlers.php:1801
+#: includes/class-fictop-ajax-handlers.php:1665
 #: includes/class-fictop-moderation-messages.php:424
 msgid "Target user not found."
 msgstr "ユーザーが見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:1826
-#: includes/class-fictop-ajax-handlers.php:1993
+#: includes/class-fictop-ajax-handlers.php:1690
+#: includes/class-fictop-ajax-handlers.php:1857
 msgid "You do not own this content."
 msgstr "これはあなたのコンテンツではありません。"
 
-#: includes/class-fictop-ajax-handlers.php:1945
-#: includes/class-fictop-ajax-handlers.php:2665
+#: includes/class-fictop-ajax-handlers.php:1809
+#: includes/class-fictop-ajax-handlers.php:2529
 msgid "Invalid target type."
 msgstr "無効な対象の種類です。"
 
-#: includes/class-fictop-ajax-handlers.php:1949
-#: includes/class-fictop-ajax-handlers.php:2669
+#: includes/class-fictop-ajax-handlers.php:1813
+#: includes/class-fictop-ajax-handlers.php:2533
 msgid "Invalid target."
 msgstr "無効な対象です。"
 
-#: includes/class-fictop-ajax-handlers.php:1956
+#: includes/class-fictop-ajax-handlers.php:1820
 #: includes/class-fictop-moderation-messages.php:131
 #: includes/class-fictop-moderation-messages.php:315
 msgid "You are unable to send messages at this time."
 msgstr "現在、メッセージを送ることはできません。"
 
-#: includes/class-fictop-ajax-handlers.php:1961
+#: includes/class-fictop-ajax-handlers.php:1825
 msgid "The moderation team has closed the chat for this item."
 msgstr "モデレーションチームがこの項目についての会話を終了しました。"
 
-#: includes/class-fictop-ajax-handlers.php:1966
+#: includes/class-fictop-ajax-handlers.php:1830
 #: includes/class-fictop-core.php:2030
 #: includes/class-fictop-moderation-messages.php:229
 #: includes/class-fictop-moderation-messages.php:308
@@ -2229,47 +2201,47 @@ msgstr "モデレーションチームがこの項目についての会話を終
 msgid "Message must be between 1 and 1000 characters."
 msgstr "メッセージは1〜1000文字で入力してください。"
 
-#: includes/class-fictop-ajax-handlers.php:1977
+#: includes/class-fictop-ajax-handlers.php:1841
 msgid "Direct moderation messages must target a user profile."
 msgstr "モデレーションからのダイレクトメッセージは、ユーザーのプロフィール宛てにする必要があります。"
 
-#: includes/class-fictop-ajax-handlers.php:1984
+#: includes/class-fictop-ajax-handlers.php:1848
 msgid "You can only reply to messages sent to your own account."
 msgstr "自分のアカウント宛てのメッセージにのみ返信できます。"
 
-#: includes/class-fictop-ajax-handlers.php:1996
+#: includes/class-fictop-ajax-handlers.php:1860
 msgid "You can only message about your own account."
 msgstr "自分のアカウントについてのメッセージのみ送れます。"
 
-#: includes/class-fictop-ajax-handlers.php:2002
+#: includes/class-fictop-ajax-handlers.php:1866
 #: includes/class-fictop-moderation-messages.php:140
 msgid "This item is no longer restricted."
 msgstr "この項目はもう制限されていません。"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2022
+#: includes/class-fictop-ajax-handlers.php:1886
 #, php-format
 msgid "Moderation sent you a direct message: %s"
 msgstr "モデレーションからダイレクトメッセージが届きました：%s"
 
-#: includes/class-fictop-ajax-handlers.php:2035
+#: includes/class-fictop-ajax-handlers.php:1899
 #: includes/class-fictop-core.php:2026
 msgid "Message sent successfully."
 msgstr "メッセージを送信しました。"
 
-#: includes/class-fictop-ajax-handlers.php:2056
+#: includes/class-fictop-ajax-handlers.php:1920
 msgid "No cover image"
 msgstr "表紙画像なし"
 
-#: includes/class-fictop-ajax-handlers.php:2062
+#: includes/class-fictop-ajax-handlers.php:1926
 msgid "Cover image preview"
 msgstr "表紙画像のプレビュー"
 
-#: includes/class-fictop-ajax-handlers.php:2063
+#: includes/class-fictop-ajax-handlers.php:1927
 msgid "Open image"
 msgstr "画像を開く"
 
-#: includes/class-fictop-ajax-handlers.php:2068
+#: includes/class-fictop-ajax-handlers.php:1932
 #: includes/class-fictop-settings.php:3209
 #: includes/class-fictop-stories-table.php:360
 #: includes/class-fictop-wizard.php:1090
@@ -2277,81 +2249,81 @@ msgstr "画像を開く"
 msgid "None"
 msgstr "なし"
 
-#: includes/class-fictop-ajax-handlers.php:2104
+#: includes/class-fictop-ajax-handlers.php:1968
 msgid "Blocked Story Comparison"
 msgstr "ブロックされた作品の比較"
 
 #. translators: %s: formatted snapshot date
-#: includes/class-fictop-ajax-handlers.php:2110
+#: includes/class-fictop-ajax-handlers.php:1974
 #, php-format
 msgid "Baseline captured on %s."
 msgstr "%s に保存された基準バージョン。"
 
-#: includes/class-fictop-ajax-handlers.php:2117
+#: includes/class-fictop-ajax-handlers.php:1981
 msgid "Open WordPress revision comparison"
 msgstr "WordPress のリビジョン比較を開く"
 
-#: includes/class-fictop-ajax-handlers.php:2124
+#: includes/class-fictop-ajax-handlers.php:1988
 msgid "Field"
 msgstr "項目"
 
-#: includes/class-fictop-ajax-handlers.php:2125
+#: includes/class-fictop-ajax-handlers.php:1989
 msgid "Blocked Snapshot"
 msgstr "ブロック時のバージョン"
 
-#: includes/class-fictop-ajax-handlers.php:2126
+#: includes/class-fictop-ajax-handlers.php:1990
 msgid "Current Version"
 msgstr "現在のバージョン"
 
-#: includes/class-fictop-ajax-handlers.php:2148
+#: includes/class-fictop-ajax-handlers.php:2012
 msgid "No text diff output is available for this field."
 msgstr "この項目のテキスト比較はありません。"
 
-#: includes/class-fictop-ajax-handlers.php:2165
+#: includes/class-fictop-ajax-handlers.php:2029
 msgid "No changes were detected between the snapshot and the current story state."
 msgstr "保存されたバージョンと現在の作品に違いは見つかりませんでした。"
 
-#: includes/class-fictop-ajax-handlers.php:2183
+#: includes/class-fictop-ajax-handlers.php:2047
 msgid "Invalid message."
 msgstr "無効なメッセージです。"
 
-#: includes/class-fictop-ajax-handlers.php:2187
-#: includes/class-fictop-ajax-handlers.php:2333
-#: includes/class-fictop-ajax-handlers.php:2673
+#: includes/class-fictop-ajax-handlers.php:2051
+#: includes/class-fictop-ajax-handlers.php:2197
+#: includes/class-fictop-ajax-handlers.php:2537
 #: assets/js/admin/users.js:135
 #: assets/js/admin/users.js:166
 msgid "An error occurred."
 msgstr "エラーが発生しました。"
 
-#: includes/class-fictop-ajax-handlers.php:2192
-#: includes/class-fictop-ajax-handlers.php:2338
+#: includes/class-fictop-ajax-handlers.php:2056
+#: includes/class-fictop-ajax-handlers.php:2202
 msgid "Message not found."
 msgstr "メッセージが見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:2197
+#: includes/class-fictop-ajax-handlers.php:2061
 msgid "No blocked-story comparison is available for this message."
 msgstr "このメッセージに対応するブロック作品の比較はありません。"
 
-#: includes/class-fictop-ajax-handlers.php:2203
+#: includes/class-fictop-ajax-handlers.php:2067
 msgid "No block snapshot was found for this story."
 msgstr "この作品のブロック時のバージョンが見つかりません。"
 
-#: includes/class-fictop-ajax-handlers.php:2214
+#: includes/class-fictop-ajax-handlers.php:2078
 msgid "No saved modifications were detected yet."
 msgstr "保存された変更はまだありません。"
 
-#: includes/class-fictop-ajax-handlers.php:2238
-#: includes/class-fictop-ajax-handlers.php:2320
-#: includes/class-fictop-ajax-handlers.php:2576
-#: includes/class-fictop-ajax-handlers.php:2657
+#: includes/class-fictop-ajax-handlers.php:2102
+#: includes/class-fictop-ajax-handlers.php:2184
+#: includes/class-fictop-ajax-handlers.php:2440
+#: includes/class-fictop-ajax-handlers.php:2521
 #: includes/class-fictop-core.php:2415
 #: includes/class-fictop-core.php:2465
 #: includes/class-fictop-permalinks-check.php:186
 #: includes/class-fictop-security.php:192
 #: includes/class-fictop-stories-table.php:887
 #: includes/class-fictop-stories-table.php:925
-#: includes/class-fictop-transfer-files.php:398
-#: includes/class-fictop-transfer-files.php:458
+#: includes/class-fictop-transfer-files.php:400
+#: includes/class-fictop-transfer-files.php:460
 #: includes/class-fictop-users-admin.php:1123
 #: includes/class-fictop-users-admin.php:1192
 #: includes/class-fictop-users-admin.php:1247
@@ -2363,13 +2335,10 @@ msgstr "保存された変更はまだありません。"
 msgid "You do not have permission to perform this action."
 msgstr "この操作を行う権限がありません。"
 
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2123
 #: includes/class-fictop-core.php:2058
 #: includes/class-fictop-stories-table.php:319
 #: includes/handlers/class-fictop-story-handler.php:906
-#: includes/shortcodes/class-fictop-shortcodes-user.php:497
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:269
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:307
 #: templates/template-chapter-form.php:441
 #: templates/template-chapter-view.php:166
 #: templates/template-chapter-view.php:186
@@ -2379,39 +2348,39 @@ msgstr "この操作を行う権限がありません。"
 msgid "Visible"
 msgstr "公開"
 
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2123
 #: templates/template-chapter-form.php:441
 #: templates/template-story-form.php:1469
 #: assets/js/fictopolis-chapter-form.js:445
 msgid "Scheduled"
 msgstr "予約済み"
 
-#: includes/class-fictop-ajax-handlers.php:2263
+#: includes/class-fictop-ajax-handlers.php:2127
 #: includes/class-fictop-moderation-table.php:1347
 msgid "Chapter unblocked successfully."
 msgstr "章のブロックを解除しました。"
 
-#: includes/class-fictop-ajax-handlers.php:2274
+#: includes/class-fictop-ajax-handlers.php:2138
 #: includes/class-fictop-core.php:2050
 msgid "Please choose a block reason."
 msgstr "ブロックの理由を選んでください。"
 
-#: includes/class-fictop-ajax-handlers.php:2279
+#: includes/class-fictop-ajax-handlers.php:2143
 #: includes/class-fictop-core.php:2428
 #: includes/class-fictop-core.php:2478
 msgid "Invalid block reason."
 msgstr "無効なブロックの理由です。"
 
-#: includes/class-fictop-ajax-handlers.php:2283
+#: includes/class-fictop-ajax-handlers.php:2147
 msgid "Additional block details must be 500 characters or fewer."
 msgstr "ブロックの詳細は500文字以内で入力してください。"
 
-#: includes/class-fictop-ajax-handlers.php:2294
+#: includes/class-fictop-ajax-handlers.php:2158
 #: includes/class-fictop-moderation-table.php:1157
 msgid "Chapter blocked successfully."
 msgstr "章をブロックしました。"
 
-#: includes/class-fictop-ajax-handlers.php:2299
+#: includes/class-fictop-ajax-handlers.php:2163
 #: includes/class-fictop-core.php:2057
 #: includes/class-fictop-messages-table.php:408
 #: includes/class-fictop-moderation-table.php:308
@@ -2425,116 +2394,115 @@ msgstr "章をブロックしました。"
 msgid "Blocked"
 msgstr "ブロック済み"
 
-#: includes/class-fictop-ajax-handlers.php:2324
+#: includes/class-fictop-ajax-handlers.php:2188
 msgid "Invalid message ID."
 msgstr "無効なメッセージ ID です。"
 
-#: includes/class-fictop-ajax-handlers.php:2329
+#: includes/class-fictop-ajax-handlers.php:2193
 msgid "Invalid action."
 msgstr "無効な操作です。"
 
-#: includes/class-fictop-ajax-handlers.php:2342
+#: includes/class-fictop-ajax-handlers.php:2206
 msgid "This message has already been closed."
 msgstr "このメッセージはすでに終了しています。"
 
-#: includes/class-fictop-ajax-handlers.php:2367
+#: includes/class-fictop-ajax-handlers.php:2231
 msgid "Direct profile conversations do not support unblocking actions."
 msgstr "プロフィールのダイレクト会話からはブロックを解除できません。"
 
-#: includes/class-fictop-ajax-handlers.php:2371
+#: includes/class-fictop-ajax-handlers.php:2235
 msgid "This target is already unblocked."
 msgstr "この項目のブロックはすでに解除されています。"
 
 #. translators: %s: moderator reply text
-#: includes/class-fictop-ajax-handlers.php:2412
-#: includes/class-fictop-ajax-handlers.php:2455
+#: includes/class-fictop-ajax-handlers.php:2276
+#: includes/class-fictop-ajax-handlers.php:2319
 #, php-format
 msgid "Moderator reply: %s"
 msgstr "モデレーターの返信：%s"
 
 #. translators: 1: content type, 2: content title, 3: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2419
+#: includes/class-fictop-ajax-handlers.php:2283
 #, php-format
 msgid "Your %1$s \"%2$s\" has been unblocked.%3$s"
 msgstr "あなたのコンテンツ（%1$s）「%2$s」のブロックが解除されました。%3$s"
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2424
+#: includes/class-fictop-ajax-handlers.php:2288
 #, php-format
 msgid "Your account has been unsuspended.%s"
 msgstr "アカウントの利用停止が解除されました。%s"
 
-#: includes/class-fictop-ajax-handlers.php:2437
+#: includes/class-fictop-ajax-handlers.php:2301
 msgid "This message is already ignored."
 msgstr "このメッセージはすでに却下されています。"
 
 #. translators: 1: content title, 2: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2462
+#: includes/class-fictop-ajax-handlers.php:2326
 #, php-format
 msgid "Your message regarding \"%1$s\" has been reviewed. The restriction remains in place.%2$s"
 msgstr "「%1$s」についてのメッセージを確認しました。制限は継続されます。%2$s"
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2470
+#: includes/class-fictop-ajax-handlers.php:2334
 #, php-format
 msgid "Your direct conversation with moderation has been closed.%s"
 msgstr "モデレーションとのダイレクト会話が終了しました。%s"
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2475
+#: includes/class-fictop-ajax-handlers.php:2339
 #, php-format
 msgid "Your message regarding your account suspension has been reviewed. The restriction remains in place.%s"
 msgstr "アカウントの利用停止についてのメッセージを確認しました。制限は継続されます。%s"
 
 #. translators: 1: content title, 2: message text
-#: includes/class-fictop-ajax-handlers.php:2507
+#: includes/class-fictop-ajax-handlers.php:2371
 #, php-format
 msgid "A moderator replied regarding \"%1$s\": %2$s"
 msgstr "「%1$s」についてモデレーターから返信がありました：%2$s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2515
+#: includes/class-fictop-ajax-handlers.php:2379
 #, php-format
 msgid "A moderator replied in your direct conversation: %s"
 msgstr "ダイレクト会話にモデレーターから返信がありました：%s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2520
+#: includes/class-fictop-ajax-handlers.php:2384
 #, php-format
 msgid "A moderator replied regarding your account suspension: %s"
 msgstr "アカウントの利用停止についてモデレーターから返信がありました：%s"
 
-#: includes/class-fictop-ajax-handlers.php:2542
+#: includes/class-fictop-ajax-handlers.php:2406
 #: includes/class-fictop-moderation.php:523
-#: includes/shortcodes/class-fictop-shortcodes-user.php:369
 msgid "Unread"
 msgstr "未読"
 
-#: includes/class-fictop-ajax-handlers.php:2545
+#: includes/class-fictop-ajax-handlers.php:2409
 #: templates/template-dashboard.php:364
 #: assets/js/fictopolis-admin.js:257
 msgid "Deleted"
 msgstr "削除済み"
 
-#: includes/class-fictop-ajax-handlers.php:2580
+#: includes/class-fictop-ajax-handlers.php:2444
 #: includes/class-fictop-moderation-messages.php:501
 msgid "Invalid message thread."
 msgstr "無効な会話です。"
 
 #. translators: 1: content title, 2: message text
-#: includes/class-fictop-ajax-handlers.php:2611
+#: includes/class-fictop-ajax-handlers.php:2475
 #, php-format
 msgid "Moderator replied regarding \"%1$s\": %2$s"
 msgstr "「%1$s」についてモデレーターが返信しました：%2$s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2619
+#: includes/class-fictop-ajax-handlers.php:2483
 #, php-format
 msgid "Moderator replied in your direct conversation: %s"
 msgstr "ダイレクト会話でモデレーターが返信しました：%s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2624
+#: includes/class-fictop-ajax-handlers.php:2488
 #, php-format
 msgid "Moderator replied regarding your account suspension: %s"
 msgstr "アカウントの利用停止についてモデレーターが返信しました：%s"
@@ -2740,7 +2708,6 @@ msgstr "章を非公開にするにはログインしてください。"
 #: includes/class-fictop-auto-draft-warning.php:128
 #: includes/handlers/class-fictop-chapter-handler.php:835
 #: includes/handlers/class-fictop-chapter-handler.php:916
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:515
 msgid "Invalid chapter ID."
 msgstr "無効な章 ID です。"
 
@@ -2873,9 +2840,8 @@ msgstr "日付"
 #: includes/class-fictop-blocks-table.php:167
 #: includes/class-fictop-comments.php:495
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1145
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:208
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:460
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:601
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:171
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:303
 msgid "Comment"
 msgstr "コメント"
 
@@ -3348,46 +3314,39 @@ msgstr "コメントは無効です"
 
 #: includes/class-fictop-comments.php:480
 #: includes/class-fictop-comments.php:556
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:195
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:442
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:583
-#: templates/template-comments.php:73
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:153
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:285
 msgid "Your account is suspended. You cannot post comments."
 msgstr "アカウントは利用停止中です。コメントを投稿できません。"
 
 #: includes/class-fictop-comments.php:490
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:203
 msgid "Leave a Comment"
 msgstr "コメントを書く"
 
 #. translators: %s: comment author name
 #: includes/class-fictop-comments.php:492
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:205
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:457
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:598
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:168
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:300
 #, php-format
 msgid "Reply to %s"
 msgstr "%s さんに返信"
 
 #: includes/class-fictop-comments.php:493
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:206
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:458
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:599
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:169
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:301
 msgid "Cancel Reply"
 msgstr "返信をキャンセル"
 
 #: includes/class-fictop-comments.php:494
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:207
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:459
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:600
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:170
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:302
 msgid "Post Comment"
 msgstr "コメントを投稿"
 
 #. translators: %s: Login URL
 #: includes/class-fictop-comments.php:501
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:187
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:433
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:574
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:144
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:276
 #, php-format
 msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
 msgstr "コメントを投稿するには<a href=\"%s\">ログイン</a>してください。"
@@ -3399,9 +3358,8 @@ msgid "Logged in as <a href=\"%1$s\">%2$s</a>. <a href=\"%3$s\">Log out?</a>"
 msgstr "<a href=\"%1$s\">%2$s</a> としてログイン中。<a href=\"%3$s\">ログアウトしますか？</a>"
 
 #: includes/class-fictop-comments.php:512
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:210
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:462
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:603
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:173
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:305
 msgid "Your comment will be visible immediately after posting."
 msgstr "コメントは投稿後すぐに表示されます。"
 
@@ -3413,9 +3371,6 @@ msgid "Commenting Disabled"
 msgstr "コメントは無効です"
 
 #: includes/class-fictop-comments.php:579
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:93
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:178
-#: templates/template-comments.php:88
 msgid "Comments are closed for this content."
 msgstr "このコンテンツへのコメントは締め切られています。"
 
@@ -3458,7 +3413,6 @@ msgstr "（現在）"
 #: includes/functions.php:2653
 #: includes/functions.php:2755
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1015
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:89
 msgid "Edit Story"
 msgstr "作品を編集"
 
@@ -3503,7 +3457,6 @@ msgstr "作者を変更"
 #: includes/functions.php:2740
 #: includes/functions.php:2746
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:136
 msgid "Edit Chapter"
 msgstr "章を編集"
 
@@ -3541,7 +3494,6 @@ msgstr "作品の作者を変更"
 #: includes/functions.php:2829
 #: includes/functions.php:3313
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1021
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:238
 #: templates/template-dashboard.php:124
 #: templates/template-dashboard.php:200
 #: templates/template-edit-profile.php:88
@@ -3856,7 +3808,7 @@ msgstr "すべて消去"
 #: includes/class-fictop-core.php:2101
 #: includes/class-fictop-moderation-table.php:673
 #: templates/template-dashboard.php:847
-#: assets/js/fictopolis-frontend.js:2151
+#: assets/js/fictopolis-frontend.js:2035
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -4060,7 +4012,7 @@ msgstr "アカウントを作成"
 #: includes/class-fictop-display.php:80
 #: includes/class-fictop-display.php:95
 #: includes/class-fictop-stories-table.php:72
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:278
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:276
 #: includes/shortcodes/class-fictop-shortcodes-search.php:717
 #: templates/template-dashboard.php:472
 #: templates/template-story-view.php:61
@@ -4082,7 +4034,7 @@ msgid "Chapters"
 msgstr "章"
 
 #: includes/class-fictop-database-setup.php:1342
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:281
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
 msgid "Words"
 msgstr "文字数"
@@ -4090,7 +4042,7 @@ msgstr "文字数"
 #: includes/class-fictop-database-setup.php:1342
 #: includes/class-fictop-display.php:81
 #: includes/class-fictop-display.php:98
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:287
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:285
 #: includes/shortcodes/class-fictop-shortcodes-search.php:715
 #: templates/template-story-view.php:63
 msgid "Likes"
@@ -4108,10 +4060,9 @@ msgstr "フォロワー"
 #: includes/class-fictop-database-setup.php:1346
 #: includes/class-fictop-moderation-table.php:853
 #: includes/class-fictop-moderation.php:312
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:290
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:288
 #: includes/shortcodes/class-fictop-shortcodes-search.php:716
 #: templates/template-chapter-view.php:67
-#: templates/template-comments.php:18
 #: templates/template-story-form.php:1143
 #: templates/template-story-view.php:97
 msgid "Comments"
@@ -4146,7 +4097,7 @@ msgstr "表紙"
 #: includes/class-fictop-display.php:67
 #: includes/class-fictop-display.php:102
 #: includes/class-fictop-taxonomies-admin.php:116
-#: includes/class-fictop-taxonomies-admin.php:765
+#: includes/class-fictop-taxonomies-admin.php:763
 #: includes/fictop-story-card.php:1121
 #: includes/functions.php:1392
 #: includes/functions.php:3817
@@ -4177,7 +4128,7 @@ msgid "Average rating"
 msgstr "平均評価"
 
 #: includes/class-fictop-display.php:73
-#: includes/shortcodes/class-fictop-shortcodes-story.php:227
+#: includes/shortcodes/class-fictop-shortcodes-story.php:206
 msgid "Summary"
 msgstr "あらすじ"
 
@@ -4233,7 +4184,7 @@ msgstr "言語"
 #: includes/class-fictop-display.php:94
 #: includes/class-fictop-display.php:116
 #: includes/fictop-story-card.php:1230
-#: includes/shortcodes/class-fictop-shortcodes-story.php:491
+#: includes/shortcodes/class-fictop-shortcodes-story.php:399
 msgid "Translations"
 msgstr "翻訳"
 
@@ -4359,7 +4310,7 @@ msgstr "登録を解除できませんでした。もう一度お試しくださ
 
 #: includes/class-fictop-email-subscriptions.php:395
 #: includes/class-fictop-input-validation.php:63
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:646
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:596
 msgid "Invalid email address."
 msgstr "無効なメールアドレスです。"
 
@@ -4397,7 +4348,7 @@ msgid "New comment on \"{{story_title}}\""
 msgstr "「{{story_title}}」に新しいコメント"
 
 #: includes/class-fictop-email-templates.php:114
-#: includes/class-fictop-notifications.php:687
+#: includes/class-fictop-notifications.php:604
 msgid "New Comment"
 msgstr "新しいコメント"
 
@@ -4470,7 +4421,7 @@ msgid "New story in the series \"{{series_title}}\": {{story_title}}"
 msgstr "シリーズ「{{series_title}}」の新しい作品：{{story_title}}"
 
 #: includes/class-fictop-email-templates.php:158
-#: includes/class-fictop-notifications.php:700
+#: includes/class-fictop-notifications.php:617
 msgid "New Story in a Series"
 msgstr "シリーズの新しい作品"
 
@@ -4568,11 +4519,10 @@ msgstr "エクスポートする作品がありません。"
 
 #: includes/class-fictop-export.php:508
 #: includes/class-fictop-import.php:335
-#: includes/class-fictop-transfer-files.php:1007
+#: includes/class-fictop-transfer-files.php:1009
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr "ファイルを書き込めませんでした。サーバーの空き容量を確認してください。"
 
-#. translators: %s: page title
 #: includes/class-fictop-fandoms.php:318
 #: includes/class-fictop-moderation-stamps.php:367
 #: includes/class-fictop-moderation-stamps.php:460
@@ -4584,13 +4534,13 @@ msgstr "ファイルを書き込めませんでした。サーバーの空き容
 #: includes/class-fictop-stories-table.php:287
 #: includes/class-fictop-wizard.php:900
 #: includes/fictop-story-card.php:1220
-#: includes/shortcodes/class-fictop-shortcodes-story.php:705
+#: includes/shortcodes/class-fictop-shortcodes-story.php:613
 #: templates/template-dashboard.php:486
 msgid "Unknown"
 msgstr "不明"
 
 #: includes/class-fictop-featured-stories.php:472
-#: includes/shortcodes/class-fictop-shortcodes-story.php:957
+#: includes/shortcodes/class-fictop-shortcodes-story.php:859
 #: assets/js/fictopolis-interactions.js:3875
 msgid "Featured story"
 msgstr "注目作品"
@@ -4599,7 +4549,7 @@ msgstr "注目作品"
 #: includes/class-fictop-featured-stories.php:508
 #: includes/class-fictop-featured-stories.php:512
 #: includes/class-fictop-home.php:185
-#: includes/shortcodes/class-fictop-shortcodes-story.php:957
+#: includes/shortcodes/class-fictop-shortcodes-story.php:859
 #: assets/js/fictopolis-interactions.js:3876
 msgid "Featured"
 msgstr "注目"
@@ -4622,7 +4572,7 @@ msgstr "注目作品にする"
 msgid "%1$s: new chapters on %2$s"
 msgstr "%1$s：%2$s の新しい章"
 
-#. translators: %s: site name
+#. translators: 1: story title, 2: site name
 #: includes/class-fictop-feeds.php:110
 #, php-format
 msgid "New chapters on %s"
@@ -4673,7 +4623,6 @@ msgstr "%1$s の章、作者 %2$s、%3$s 更新"
 msgid "✓ Read"
 msgstr "✓ 既読"
 
-#. translators: %d: number of stories
 #. translators: %d: Number of stories
 #: includes/class-fictop-follows.php:597
 #: includes/shortcodes/class-fictop-shortcodes-search.php:975
@@ -4702,7 +4651,7 @@ msgstr "（%s）"
 #: includes/class-fictop-url-schema.php:106
 #: includes/functions.php:2159
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:287
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:194
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:192
 #: templates/template-chapter-form.php:479
 #: templates/template-story-form.php:1448
 msgid "Prologue"
@@ -4713,7 +4662,7 @@ msgstr "プロローグ"
 #: includes/class-fictop-url-schema.php:128
 #: includes/functions.php:2161
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:289
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:196
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:194
 #: templates/template-chapter-form.php:504
 #: templates/template-story-form.php:1450
 msgid "Epilogue"
@@ -4723,7 +4672,7 @@ msgstr "エピローグ"
 #: includes/class-fictop-follows.php:817
 #: includes/functions.php:2164
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:292
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:199
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:197
 #: templates/template-story-form.php:1453
 #, php-format
 msgid "Chapter %s"
@@ -4731,7 +4680,7 @@ msgstr "第%s章"
 
 #: includes/class-fictop-home.php:51
 #: includes/class-fictop-home.php:172
-#: includes/shortcodes/class-fictop-shortcodes-author.php:793
+#: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "注目作品"
 
@@ -4830,9 +4779,9 @@ msgid_plural "%s followers"
 msgstr[0] "フォロワー %s 人"
 
 #: includes/class-fictop-home.php:443
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:137
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:175
-#: includes/shortcodes/class-fictop-shortcodes-user.php:721
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:136
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
+#: includes/shortcodes/class-fictop-shortcodes-user.php:134
 #: templates/template-chapter-form.php:137
 #: templates/template-dashboard.php:29
 #: templates/template-story-form.php:27
@@ -4840,19 +4789,19 @@ msgid "Log In"
 msgstr "ログイン"
 
 #: includes/class-fictop-home.php:476
-#: includes/shortcodes/class-fictop-shortcodes-story.php:588
+#: includes/shortcodes/class-fictop-shortcodes-story.php:496
 msgid "See all"
 msgstr "すべて見る"
 
 #: includes/class-fictop-import.php:233
-#: includes/class-fictop-transfer-files.php:800
+#: includes/class-fictop-transfer-files.php:802
 msgid "No file was uploaded."
 msgstr "ファイルがアップロードされていません。"
 
 #: includes/class-fictop-import.php:239
-#: includes/class-fictop-transfer-files.php:630
-#: includes/class-fictop-transfer-files.php:634
-#: includes/class-fictop-transfer-files.php:955
+#: includes/class-fictop-transfer-files.php:632
+#: includes/class-fictop-transfer-files.php:636
+#: includes/class-fictop-transfer-files.php:957
 msgid "File upload failed."
 msgstr "ファイルのアップロードに失敗しました。"
 
@@ -4904,6 +4853,10 @@ msgstr[0] "%d 件の画像はコピーされず、元のサイトを参照した
 msgid "The import is not finished, because there was no time for everything. Import the same file again to continue where it stopped."
 msgstr "時間が足りず、インポートが完了しませんでした。同じファイルをもう一度インポートすると、続きから再開します。"
 
+#: includes/class-fictop-import.php:343
+msgid "This file has no stories."
+msgstr "このファイルには作品がありません。"
+
 #: includes/class-fictop-import.php:484
 msgid "This server cannot open ZIP files. Ask your host to turn on the PHP extension \"zip\"."
 msgstr "このサーバーでは ZIP ファイルを開けません。PHP の \"zip\" 拡張を有効にするよう、ホスティング会社に依頼してください。"
@@ -4912,11 +4865,10 @@ msgstr "このサーバーでは ZIP ファイルを開けません。PHP の \"
 msgid "This is not a valid ZIP file."
 msgstr "有効な ZIP ファイルではありません。"
 
-#. translators: %d: position of the file in the list of chosen files
 #: includes/class-fictop-import.php:513
 #: includes/class-fictop-import.php:524
-#: includes/class-fictop-transfer-files.php:783
-#: includes/class-fictop-transfer-files.php:811
+#: includes/class-fictop-transfer-files.php:785
+#: includes/class-fictop-transfer-files.php:813
 msgid "This file was not exported by this plugin."
 msgstr "このファイルはこのプラグインからエクスポートされたものではありません。"
 
@@ -4935,10 +4887,6 @@ msgstr "このファイルには1人の作者の作品が入っています。�
 #: includes/class-fictop-import.php:522
 msgid "This file has settings. Import it as settings."
 msgstr "このファイルには設定が入っています。設定としてインポートしてください。"
-
-#: includes/class-fictop-import.php:343
-msgid "This file has no stories."
-msgstr "このファイルには作品がありません。"
 
 #. translators: %d: number of the story in the file
 #: includes/class-fictop-import.php:829
@@ -5306,7 +5254,6 @@ msgid "Dashboard"
 msgstr "ダッシュボード"
 
 #: includes/class-fictop-menu.php:106
-#: includes/shortcodes/class-fictop-shortcodes-user.php:488
 msgid "My Stories"
 msgstr "自分の作品"
 
@@ -5561,14 +5508,11 @@ msgid "Moderated"
 msgstr "モデレーション済み"
 
 #. translators: %s: time difference, such as "2 hours"
-#. translators: %s: time ago
 #: includes/class-fictop-moderation-stamps.php:469
 #: includes/class-fictop-moderation-table.php:754
 #: includes/class-fictop-stories-table.php:412
 #: includes/class-fictop-users-admin.php:259
 #: includes/class-fictop-users-admin.php:283
-#: includes/shortcodes/class-fictop-shortcodes-user.php:389
-#: includes/shortcodes/class-fictop-shortcodes-user.php:864
 #, php-format
 msgid "%s ago"
 msgstr "%s前"
@@ -5656,7 +5600,7 @@ msgstr "コレクション："
 #: includes/class-fictop-privacy.php:180
 #: includes/class-fictop-privacy.php:203
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:674
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:564
 #: templates/template-collection-form.php:54
 #: templates/template-dashboard.php:350
 #: templates/template-dashboard.php:677
@@ -5671,8 +5615,8 @@ msgstr[0] "作品"
 #: includes/class-fictop-url-config.php:359
 #: includes/class-fictop-url-schema.php:117
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:276
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:679
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:274
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:569
 #: templates/template-chapter-form.php:491
 #: templates/template-dashboard.php:350
 msgid "Chapter"
@@ -5767,7 +5711,7 @@ msgid "Comment content"
 msgstr "コメントの内容"
 
 #: includes/class-fictop-moderation-table.php:1056
-#: includes/class-fictop-taxonomies-admin.php:667
+#: includes/class-fictop-taxonomies-admin.php:666
 msgid "Permission denied."
 msgstr "権限がありません。"
 
@@ -5857,7 +5801,7 @@ msgstr "通報者の情報が指定されていません。"
 msgid "Reporter user ID: %d"
 msgstr "通報者のユーザー ID：%d"
 
-#. translators: %s: IP address
+#. translators: %d: user ID
 #: includes/class-fictop-moderation-table.php:1218
 #, php-format
 msgid "Reporter IP: %s"
@@ -5913,7 +5857,7 @@ msgstr "作者をブラックリストから外しました。"
 msgid "User ID: %d"
 msgstr "ユーザー ID：%d"
 
-#. translators: %s: IP address
+#. translators: %d: user ID
 #: includes/class-fictop-moderation-table.php:1288
 #, php-format
 msgid "IP: %s"
@@ -6183,151 +6127,151 @@ msgstr "エラー：通報のステータスを更新できませんでした。
 msgid "Error: Comment not found."
 msgstr "エラー：コメントが見つかりません。"
 
-#: includes/class-fictop-notifications.php:688
+#: includes/class-fictop-notifications.php:605
 #: includes/class-fictop-post-types.php:126
 #: templates/template-chapter-form.php:428
 msgid "New Chapter"
 msgstr "新しい章"
 
-#: includes/class-fictop-notifications.php:689
+#: includes/class-fictop-notifications.php:606
 #: includes/class-fictop-post-types.php:60
 msgid "New Story"
 msgstr "新しい作品"
 
-#: includes/class-fictop-notifications.php:690
+#: includes/class-fictop-notifications.php:607
 msgid "Comment Reply"
 msgstr "コメントへの返信"
 
-#: includes/class-fictop-notifications.php:691
+#: includes/class-fictop-notifications.php:608
 msgid "Story Update"
 msgstr "作品の更新"
 
-#: includes/class-fictop-notifications.php:692
+#: includes/class-fictop-notifications.php:609
 msgid "Co-Author Invite"
 msgstr "共著の招待"
 
-#: includes/class-fictop-notifications.php:693
+#: includes/class-fictop-notifications.php:610
 msgid "Co-Author Accepted"
 msgstr "共著の承認"
 
-#: includes/class-fictop-notifications.php:694
+#: includes/class-fictop-notifications.php:611
 msgid "Co-Author Refused"
 msgstr "共著の辞退"
 
-#: includes/class-fictop-notifications.php:695
+#: includes/class-fictop-notifications.php:612
 msgid "Co-Author Removed"
 msgstr "共著者の解除"
 
-#: includes/class-fictop-notifications.php:696
+#: includes/class-fictop-notifications.php:613
 msgid "Co-Authors Disabled"
 msgstr "共著者機能の無効化"
 
-#: includes/class-fictop-notifications.php:697
+#: includes/class-fictop-notifications.php:614
 msgid "Co-Authors Enabled"
 msgstr "共著者機能の有効化"
 
-#: includes/class-fictop-notifications.php:698
+#: includes/class-fictop-notifications.php:615
 msgid "Series Invite"
 msgstr "シリーズへの招待"
 
-#: includes/class-fictop-notifications.php:699
+#: includes/class-fictop-notifications.php:616
 msgid "Series Update"
 msgstr "シリーズの更新"
 
-#: includes/class-fictop-notifications.php:701
+#: includes/class-fictop-notifications.php:618
 msgid "Chapter Update"
 msgstr "章の更新"
 
-#: includes/class-fictop-notifications.php:702
+#: includes/class-fictop-notifications.php:619
 msgid "Story Status Change"
 msgstr "作品のステータス変更"
 
-#: includes/class-fictop-notifications.php:703
+#: includes/class-fictop-notifications.php:620
 #: includes/functions.php:6485
 msgid "Account Suspended"
 msgstr "アカウントの利用停止"
 
-#: includes/class-fictop-notifications.php:704
+#: includes/class-fictop-notifications.php:621
 msgid "Account Reinstated"
 msgstr "アカウントの利用再開"
 
-#: includes/class-fictop-notifications.php:705
+#: includes/class-fictop-notifications.php:622
 msgid "Content Blocked"
 msgstr "コンテンツのブロック"
 
-#: includes/class-fictop-notifications.php:706
+#: includes/class-fictop-notifications.php:623
 msgid "Content Unblocked"
 msgstr "コンテンツのブロック解除"
 
-#: includes/class-fictop-notifications.php:707
+#: includes/class-fictop-notifications.php:624
 msgid "Moderation Message Closed"
 msgstr "モデレーションメッセージの終了"
 
-#: includes/class-fictop-notifications.php:708
+#: includes/class-fictop-notifications.php:625
 msgid "Moderation Message Deleted"
 msgstr "モデレーションメッセージの削除"
 
-#: includes/class-fictop-notifications.php:709
+#: includes/class-fictop-notifications.php:626
 msgid "Moderation Reply"
 msgstr "モデレーションの返信"
 
-#: includes/class-fictop-notifications.php:726
+#: includes/class-fictop-notifications.php:643
 msgid "Just now"
 msgstr "たった今"
 
 #. translators: %d: number of minutes
-#: includes/class-fictop-notifications.php:730
+#: includes/class-fictop-notifications.php:647
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] "%d 分前"
 
 #. translators: %d: number of hours
-#: includes/class-fictop-notifications.php:734
+#: includes/class-fictop-notifications.php:651
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d 時間前"
 
 #. translators: %d: number of days
-#: includes/class-fictop-notifications.php:738
+#: includes/class-fictop-notifications.php:655
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 日前"
 
 #. translators: 1: author name, 2: story title
-#: includes/class-fictop-notifications.php:878
+#: includes/class-fictop-notifications.php:795
 #, php-format
 msgid "%1$s published a new story: \"%2$s\""
 msgstr "%1$s さんが新しい作品「%2$s」を公開しました"
 
 #. translators: 1: author name, 2: chapter label, 3: story title
-#: includes/class-fictop-notifications.php:888
+#: includes/class-fictop-notifications.php:805
 #, php-format
 msgid "%1$s published %2$s in \"%3$s\""
 msgstr "%1$s さんが「%3$s」に %2$s を公開しました"
 
 #. translators: 1: chapter label, 2: story title
-#: includes/class-fictop-notifications.php:894
+#: includes/class-fictop-notifications.php:811
 #, php-format
 msgid "%1$s of \"%2$s\" has been updated"
 msgstr "コンテンツの更新：「%2$s」の %1$s"
 
 #. translators: 1: story title, 2: new status
-#: includes/class-fictop-notifications.php:907
+#: includes/class-fictop-notifications.php:824
 #, php-format
 msgid "\"%1$s\" is now %2$s"
 msgstr "「%1$s」の新しいステータス：%2$s"
 
 #. translators: 1: commenter name, 2: post title
-#: includes/class-fictop-notifications.php:998
+#: includes/class-fictop-notifications.php:915
 #, php-format
 msgid "%1$s replied to your comment on \"%2$s\""
 msgstr "%1$s さんが「%2$s」のあなたのコメントに返信しました"
 
 #. translators: 1: commenter name, 2: post title
-#: includes/class-fictop-notifications.php:1016
+#: includes/class-fictop-notifications.php:933
 #, php-format
 msgid "%1$s commented on \"%2$s\""
 msgstr "%1$s さんが「%2$s」にコメントしました"
@@ -6389,7 +6333,7 @@ msgid "Parent Stories:"
 msgstr "親作品："
 
 #: includes/class-fictop-post-types.php:66
-#: includes/shortcodes/class-fictop-shortcodes-author.php:862
+#: includes/shortcodes/class-fictop-shortcodes-author.php:730
 #: includes/widgets/class-fictop-widget-recent-stories.php:97
 msgid "No stories found."
 msgstr "作品が見つかりません。"
@@ -6552,7 +6496,7 @@ msgid "Content"
 msgstr "コンテンツ"
 
 #: includes/class-fictop-privacy.php:169
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:284
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:282
 #: includes/shortcodes/class-fictop-shortcodes-search.php:718
 #: assets/js/fictop-search-bar-frontend.js:427
 msgid "Rating"
@@ -6567,9 +6511,6 @@ msgid "Chapter Number"
 msgstr "章番号"
 
 #: includes/class-fictop-privacy.php:187
-#: includes/shortcodes/class-fictop-shortcodes-user.php:319
-#: includes/shortcodes/class-fictop-shortcodes-user.php:323
-#: includes/shortcodes/class-fictop-shortcodes-user.php:804
 #: templates/template-dashboard.php:777
 msgid "Notifications"
 msgstr "通知"
@@ -6854,7 +6795,6 @@ msgstr "テーマのキャッシュを削除しました。このページを更
 msgid "%d pages updated!"
 msgstr "%d ページを更新しました！"
 
-#. translators: %d: number of pages
 #: includes/class-fictop-settings.php:513
 msgid "System pages now have the correct template assigned."
 msgstr "システムページに正しいテンプレートが設定されました。"
@@ -7748,16 +7688,16 @@ msgid "Customize how individual chapters are displayed. Uses shortcodes to build
 msgstr "各章の表示方法をカスタマイズします。配置はショートコードで行います。利用できるショートコード："
 
 #: includes/class-fictop-settings.php:2266
-msgid "Note: Chapter content is automatically displayed. Do not add it manually."
-msgstr "注意：章の本文は自動で表示されます。手動で追加しないでください。"
+msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
+msgstr "[fictop-chapter-content] は残してください。これがないと、ページに章の本文が表示されません。"
 
 #: includes/class-fictop-settings.php:2279
 msgid "Profile View Shortcode Template"
 msgstr "プロフィールページのテンプレート"
 
 #: includes/class-fictop-settings.php:2297
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Use {user_id} placeholder in shortcodes. Available shortcodes:"
-msgstr "プロフィールの表示方法をカスタマイズします。配置はショートコードで行います。ショートコードには {user_id} を使います。利用できるショートコード："
+msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
+msgstr "プロフィールの表示方法をカスタマイズします。配置はショートコードで行います。利用できるショートコード："
 
 #: includes/class-fictop-settings.php:2313
 msgid "Save Page Templates"
@@ -8221,7 +8161,6 @@ msgid "Enable the language system for stories. Authors can select the language t
 msgstr "作品の言語機能を有効にします。作者は作品が書かれている言語を選べます。"
 
 #: includes/class-fictop-taxonomies-admin.php:260
-#: includes/shortcodes/class-fictop-shortcodes-user.php:641
 #: templates/template-dashboard.php:942
 msgid "Save Settings"
 msgstr "設定を保存"
@@ -8311,17 +8250,17 @@ msgid "Manage story genres for categorizing fanfiction by literary genre."
 msgstr "作品をジャンル別に分類するためのジャンルを管理します。"
 
 #: includes/class-fictop-taxonomies-admin.php:533
-#: includes/class-fictop-taxonomies-admin.php:708
+#: includes/class-fictop-taxonomies-admin.php:707
 msgid "Taxonomy Slug"
 msgstr "タクソノミーのスラッグ"
 
 #: includes/class-fictop-taxonomies-admin.php:537
-#: includes/class-fictop-taxonomies-admin.php:712
+#: includes/class-fictop-taxonomies-admin.php:711
 msgid "Term Count"
 msgstr "項目の数"
 
 #: includes/class-fictop-taxonomies-admin.php:541
-#: includes/class-fictop-taxonomies-admin.php:716
+#: includes/class-fictop-taxonomies-admin.php:715
 msgid "Shortcodes"
 msgstr "ショートコード"
 
@@ -8329,165 +8268,157 @@ msgstr "ショートコード"
 msgid "Display genre links"
 msgstr "ジャンルのリンクを表示"
 
-#: includes/class-fictop-taxonomies-admin.php:544
-msgid "Display genre title"
-msgstr "ジャンルのタイトルを表示"
-
-#: includes/class-fictop-taxonomies-admin.php:552
+#: includes/class-fictop-taxonomies-admin.php:551
 msgid "Manage Genre Terms"
 msgstr "ジャンルを管理"
 
-#: includes/class-fictop-taxonomies-admin.php:592
+#: includes/class-fictop-taxonomies-admin.php:591
 msgid "this status"
 msgstr "このステータス"
 
-#: includes/class-fictop-taxonomies-admin.php:622
+#: includes/class-fictop-taxonomies-admin.php:621
 msgid "Deletion blocked."
 msgstr "削除できません。"
 
 #. translators: %s: status term name
-#: includes/class-fictop-taxonomies-admin.php:625
+#: includes/class-fictop-taxonomies-admin.php:624
 #, php-format
 msgid "\"%s\" is a required plugin status and cannot be deleted. You may rename it, but removing it will break the automation system."
 msgstr "「%s」はプラグインに必須のステータスなので削除できません。名前は変更できますが、削除すると自動変更が動かなくなります。"
 
-#: includes/class-fictop-taxonomies-admin.php:633
+#: includes/class-fictop-taxonomies-admin.php:632
 msgid "You can rename and re-slug these status terms freely — the plugin tracks them by ID. However, the four required statuses (Ongoing, Finished, On Hiatus, Abandoned) must not be deleted, as they power the story automation system."
 msgstr "プラグインは ID で識別するため、これらのステータスの名前とスラッグは自由に変更できます。ただし、必須の4つのステータス（連載中、完結、休載中、打ち切り）は自動変更に使うため削除できません。"
 
 #. translators: %s: comma-separated list of missing status slugs
-#: includes/class-fictop-taxonomies-admin.php:645
+#: includes/class-fictop-taxonomies-admin.php:644
 #, php-format
 msgid "The following required status terms are missing and must be restored: %s."
 msgstr "次の必須ステータスがありません。復元してください：%s。"
 
-#: includes/class-fictop-taxonomies-admin.php:652
+#: includes/class-fictop-taxonomies-admin.php:651
 #: assets/js/admin/rebuild-statuses.js:21
 msgid "Rebuild Status Terms"
 msgstr "ステータスを再構築"
 
-#: includes/class-fictop-taxonomies-admin.php:675
+#: includes/class-fictop-taxonomies-admin.php:674
 msgid "Taxonomies class not available."
 msgstr "タクソノミーのクラスを利用できません。"
 
-#: includes/class-fictop-taxonomies-admin.php:679
+#: includes/class-fictop-taxonomies-admin.php:678
 msgid "Status terms rebuilt successfully."
 msgstr "ステータスを再構築しました。"
 
-#: includes/class-fictop-taxonomies-admin.php:695
+#: includes/class-fictop-taxonomies-admin.php:694
 #: includes/class-fictop-taxonomies.php:228
 msgid "Story Status"
 msgstr "作品のステータス"
 
-#: includes/class-fictop-taxonomies-admin.php:696
+#: includes/class-fictop-taxonomies-admin.php:695
 msgid "Manage story status options (e.g., In Progress, Complete, On Hiatus)."
 msgstr "作品のステータス（連載中、完結、休載中など）を管理します。"
 
-#: includes/class-fictop-taxonomies-admin.php:700
+#: includes/class-fictop-taxonomies-admin.php:699
 msgid "Important:"
 msgstr "重要："
 
-#: includes/class-fictop-taxonomies-admin.php:701
+#: includes/class-fictop-taxonomies-admin.php:700
 msgid "You are free to rename or re-slug any status term — the plugin tracks them by ID. However, the four required terms (Ongoing, Finished, On Hiatus, Abandoned) must never be deleted, as they drive the story automation system."
 msgstr "プラグインは ID で識別するため、どのステータスの名前とスラッグも自由に変更できます。ただし、必須の4つのステータス（連載中、完結、休載中、打ち切り）は自動変更に使うため、決して削除できません。"
 
-#: includes/class-fictop-taxonomies-admin.php:718
-msgid "Display status links"
-msgstr "ステータスのリンクを表示"
+#: includes/class-fictop-taxonomies-admin.php:717
+msgid "Display story status"
+msgstr "作品のステータスを表示"
 
-#: includes/class-fictop-taxonomies-admin.php:719
-msgid "Display status title"
-msgstr "ステータスのタイトルを表示"
-
-#: includes/class-fictop-taxonomies-admin.php:727
+#: includes/class-fictop-taxonomies-admin.php:725
 msgid "Manage Status Terms"
 msgstr "ステータスを管理"
 
-#: includes/class-fictop-taxonomies-admin.php:744
+#: includes/class-fictop-taxonomies-admin.php:742
 msgid "Content warnings and age classifications are not enabled."
 msgstr "コンテンツの警告と年齢区分は有効になっていません。"
 
-#: includes/class-fictop-taxonomies-admin.php:748
+#: includes/class-fictop-taxonomies-admin.php:746
 msgid "Enable warnings in the General tab to manage content warnings."
 msgstr "コンテンツの警告を管理するには、「一般」タブで警告を有効にしてください。"
 
-#: includes/class-fictop-taxonomies-admin.php:766
+#: includes/class-fictop-taxonomies-admin.php:764
 msgid "Fandom classification is not enabled."
 msgstr "ファンダムによる分類は有効になっていません。"
 
-#: includes/class-fictop-taxonomies-admin.php:770
+#: includes/class-fictop-taxonomies-admin.php:768
 msgid "Enable fandom classification in the General tab to manage fandoms."
 msgstr "ファンダムを管理するには、「一般」タブでファンダムによる分類を有効にしてください。"
 
-#: includes/class-fictop-taxonomies-admin.php:788
+#: includes/class-fictop-taxonomies-admin.php:786
 msgid "Language classification is not enabled."
 msgstr "言語による分類は有効になっていません。"
 
-#: includes/class-fictop-taxonomies-admin.php:792
+#: includes/class-fictop-taxonomies-admin.php:790
 msgid "Enable language classification in the General tab to manage languages."
 msgstr "言語を管理するには、「一般」タブで言語による分類を有効にしてください。"
 
-#: includes/class-fictop-taxonomies-admin.php:813
+#: includes/class-fictop-taxonomies-admin.php:811
 msgid "Custom taxonomy added successfully. Shortcodes have been generated automatically."
 msgstr "カスタムタクソノミーを追加しました。ショートコードは自動で作成されました。"
 
-#: includes/class-fictop-taxonomies-admin.php:814
+#: includes/class-fictop-taxonomies-admin.php:812
 msgid "Custom taxonomy deleted successfully. All terms have been removed from stories."
 msgstr "カスタムタクソノミーを削除しました。すべての項目が作品から外されました。"
 
-#: includes/class-fictop-taxonomies-admin.php:815
+#: includes/class-fictop-taxonomies-admin.php:813
 msgid "Fandom classification settings saved."
 msgstr "ファンダム分類の設定を保存しました。"
 
-#: includes/class-fictop-taxonomies-admin.php:816
+#: includes/class-fictop-taxonomies-admin.php:814
 msgid "Taxonomy settings saved successfully."
 msgstr "タクソノミーの設定を保存しました。"
 
-#: includes/class-fictop-taxonomies-admin.php:817
+#: includes/class-fictop-taxonomies-admin.php:815
 msgid "Warning added successfully."
 msgstr "警告を追加しました。"
 
-#: includes/class-fictop-taxonomies-admin.php:818
+#: includes/class-fictop-taxonomies-admin.php:816
 msgid "Warning updated successfully."
 msgstr "警告を更新しました。"
 
-#: includes/class-fictop-taxonomies-admin.php:819
+#: includes/class-fictop-taxonomies-admin.php:817
 msgid "Warning deleted successfully."
 msgstr "警告を削除しました。"
 
-#: includes/class-fictop-taxonomies-admin.php:835
+#: includes/class-fictop-taxonomies-admin.php:833
 msgid "Error: Taxonomy name is required."
 msgstr "エラー：タクソノミーの名前は必須です。"
 
-#: includes/class-fictop-taxonomies-admin.php:836
+#: includes/class-fictop-taxonomies-admin.php:834
 msgid "Error: Taxonomy name must be 50 characters or less."
 msgstr "エラー：タクソノミーの名前は50文字以内にしてください。"
 
-#: includes/class-fictop-taxonomies-admin.php:837
+#: includes/class-fictop-taxonomies-admin.php:835
 msgid "Error: Taxonomy slug must be 50 characters or less."
 msgstr "エラー：タクソノミーのスラッグは50文字以内にしてください。"
 
-#: includes/class-fictop-taxonomies-admin.php:838
+#: includes/class-fictop-taxonomies-admin.php:836
 msgid "Error: Taxonomy slug cannot be empty."
 msgstr "エラー：タクソノミーのスラッグを空にはできません。"
 
+#: includes/class-fictop-taxonomies-admin.php:837
+#: includes/class-fictop-taxonomies-admin.php:838
 #: includes/class-fictop-taxonomies-admin.php:839
-#: includes/class-fictop-taxonomies-admin.php:840
-#: includes/class-fictop-taxonomies-admin.php:841
 msgid "Error: Taxonomy slug already exists."
 msgstr "エラー：タクソノミーのスラッグはすでに存在します。"
 
 #. translators: %d: Maximum number of custom taxonomies
-#: includes/class-fictop-taxonomies-admin.php:844
+#: includes/class-fictop-taxonomies-admin.php:842
 #, php-format
 msgid "Error: Maximum %d custom taxonomies allowed."
 msgstr "エラー：カスタムタクソノミーは %d 件までです。"
 
-#: includes/class-fictop-taxonomies-admin.php:847
+#: includes/class-fictop-taxonomies-admin.php:845
 msgid "Error: Invalid taxonomy slug provided."
 msgstr "エラー：無効なタクソノミーのスラッグです。"
 
-#: includes/class-fictop-taxonomies-admin.php:848
+#: includes/class-fictop-taxonomies-admin.php:846
 msgid "Error: Custom taxonomy not found."
 msgstr "エラー：カスタムタクソノミーが見つかりません。"
 
@@ -8720,7 +8651,6 @@ msgid "No genres found"
 msgstr "ジャンルが見つかりません"
 
 #: includes/class-fictop-taxonomies.php:188
-#: includes/shortcodes/class-fictop-shortcodes-story.php:304
 msgid "No genres"
 msgstr "ジャンルなし"
 
@@ -8872,8 +8802,8 @@ msgstr "ログイン"
 #: includes/class-fictop-templates.php:858
 #: includes/class-fictop-url-config.php:425
 #: includes/functions.php:3483
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:263
-#: includes/shortcodes/class-fictop-shortcodes-user.php:724
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:262
+#: includes/shortcodes/class-fictop-shortcodes-user.php:137
 msgid "Register"
 msgstr "アカウントを作成"
 
@@ -8953,60 +8883,78 @@ msgstr "ページスラッグ「%1$s」は Fictopolis プラグインが予約�
 msgid "To use custom slugs without conflicts, enable \"Base Slug\" mode in the plugin URL settings."
 msgstr "好きなスラッグを競合なしに使うには、プラグインの URL 設定で「ベーススラッグ」モードを有効にしてください。"
 
-#: includes/class-fictop-transfer-files.php:465
+#: includes/class-fictop-transfer-files.php:311
+msgid "The server no longer has this export, or you started another one. Export again."
+msgstr "このエクスポートはサーバーに残っていないか、別のエクスポートが開始されました。もう一度エクスポートしてください。"
+
+#: includes/class-fictop-transfer-files.php:467
 msgid "This file is no longer available. Export again to get new files."
 msgstr "このファイルはもう利用できません。もう一度エクスポートして新しいファイルを取得してください。"
 
-#: includes/class-fictop-transfer-files.php:520
+#: includes/class-fictop-transfer-files.php:522
 msgid "Largest size of each file, in MB (optional)"
 msgstr "各ファイルの最大サイズ（MB、任意）"
 
+#: includes/class-fictop-transfer-files.php:525
+msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
+msgstr "これより大きいエクスポートは、このサイズの複数のファイルに分割されます。200個を超える場合は、各ファイルが大きくなります。1つのファイルにするには空欄にしてください。"
+
 #. translators: %d: number of files
-#: includes/class-fictop-transfer-files.php:545
+#: includes/class-fictop-transfer-files.php:547
 #, php-format
 msgid "Your export is ready, in %d file."
 msgid_plural "Your export is ready, in %d files."
 msgstr[0] "エクスポートの準備ができました（%d ファイル）。"
 
-#: includes/class-fictop-transfer-files.php:549
+#: includes/class-fictop-transfer-files.php:551
 msgid "Download them all within a day. To import them, choose them all at the same time."
 msgstr "1 日以内にすべてダウンロードしてください。インポートするときは、すべてを同時に選択してください。"
 
-#: includes/class-fictop-transfer-files.php:550
+#: includes/class-fictop-transfer-files.php:552
 msgid "Download all files"
 msgstr "すべてのファイルをダウンロード"
 
+#: includes/class-fictop-transfer-files.php:554
+msgid "Download it within a day."
+msgstr "1日以内にダウンロードしてください。"
+
 #. translators: %s: size, for example 64 MB
-#: includes/class-fictop-transfer-files.php:581
+#: includes/class-fictop-transfer-files.php:583
 #, php-format
 msgid "This server accepts files up to %s."
 msgstr "このサーバーが受け付けるファイルは最大 %s です。"
 
 #. translators: %s: size, for example 512 MB
-#: includes/class-fictop-transfer-files.php:668
+#: includes/class-fictop-transfer-files.php:670
 #, php-format
 msgid "The largest export you can import has %s."
 msgstr "インポートできるエクスポートの最大サイズは %s です。"
 
-#: includes/class-fictop-transfer-files.php:777
-#: includes/class-fictop-transfer-files.php:788
+#. translators: %s: size, for example 512 MB
+#: includes/class-fictop-transfer-files.php:682
+#, php-format
+msgid "The server does not have enough free disk space for this import, which needs about %s. Free some space and try again."
+msgstr "このインポートには約%sの空き容量が必要ですが、サーバーのディスク容量が足りません。空き容量を増やしてから、もう一度お試しください。"
+
+#: includes/class-fictop-transfer-files.php:779
+#: includes/class-fictop-transfer-files.php:790
 msgid "Choose a single file, or all the files of the same export."
 msgstr "1 つのファイル、または同じエクスポートのすべてのファイルを選択してください。"
 
 #. translators: %d: position of the file in the list of chosen files
-#: includes/class-fictop-transfer-files.php:783
+#: includes/class-fictop-transfer-files.php:785
 #, php-format
 msgid "File %d of this export is incomplete. Download it again."
 msgstr "このエクスポートのファイル %d は不完全です。もう一度ダウンロードしてください。"
 
 #. translators: 1: number of files, 2: list of numbers, for example 3, 7
-#: includes/class-fictop-transfer-files.php:806
+#: includes/class-fictop-transfer-files.php:808
 #, php-format
 msgid "This export has %1$d file. Missing: %2$s. Choose them all at the same time."
 msgid_plural "This export has %1$d files. Missing: %2$s. Choose them all at the same time."
 msgstr[0] "このエクスポートには %1$d 個のファイルがあります。不足: %2$s。すべてを同時に選択してください。"
 
-#: includes/class-fictop-transfer-files.php:862
+#: includes/class-fictop-transfer-files.php:864
 msgid "The server no longer has this file, or you started another import. Choose the file again."
 msgstr "サーバーにこのファイルがもうないか、別のインポートが開始されました。もう一度ファイルを選択してください。"
 
@@ -9526,20 +9474,20 @@ msgstr "プライバシーポリシー"
 
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:1050
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:191
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:190
 msgid "Username"
 msgstr "ユーザー名"
 
 #: includes/class-fictop-users-admin.php:57
 #: includes/class-fictop-users-admin.php:1051
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:227
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:226
 #: templates/template-edit-profile.php:97
 msgid "Display Name"
 msgstr "表示名"
 
 #: includes/class-fictop-users-admin.php:58
 #: includes/class-fictop-users-admin.php:1052
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:209
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:208
 msgid "Email"
 msgstr "メールアドレス"
 
@@ -10152,7 +10100,6 @@ msgstr "設定を完了しています..."
 
 #: includes/class-fictop-wizard.php:292
 #: includes/class-fictop-wizard.php:1210
-#: includes/shortcodes/class-fictop-shortcodes-user.php:582
 #: templates/template-dashboard.php:888
 msgid "Settings saved successfully!"
 msgstr "設定を保存しました！"
@@ -10167,14 +10114,14 @@ msgid "Fictopolis Setup Wizard"
 msgstr "Fictopolis 設定ウィザード"
 
 #: includes/class-fictop-wizard.php:420
-#: includes/shortcodes/class-fictop-shortcodes-author.php:934
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:143
+#: includes/shortcodes/class-fictop-shortcodes-author.php:800
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:141
 msgid "Previous"
 msgstr "前へ"
 
 #: includes/class-fictop-wizard.php:426
-#: includes/shortcodes/class-fictop-shortcodes-author.php:935
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:172
+#: includes/shortcodes/class-fictop-shortcodes-author.php:801
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:170
 #: assets/js/fictop-wizard.js:194
 msgid "Next"
 msgstr "次へ"
@@ -10568,7 +10515,7 @@ msgid "Posted"
 msgstr "公開"
 
 #: includes/fictop-story-card.php:835
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:292
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:290
 #: includes/shortcodes/class-fictop-shortcodes-search.php:714
 #: templates/template-dashboard.php:328
 #: templates/template-dashboard.php:473
@@ -10608,7 +10555,7 @@ msgstr "評価：%s"
 
 #. translators: %s: age rating
 #: includes/fictop-story-card.php:1017
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1202
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1104
 #, php-format
 msgid "Age rating: %s"
 msgstr "年齢区分：%s"
@@ -10771,7 +10718,7 @@ msgid "Author Notes"
 msgstr "作者のメモ"
 
 #: includes/functions.php:1401
-#: includes/shortcodes/class-fictop-shortcodes-story.php:382
+#: includes/shortcodes/class-fictop-shortcodes-story.php:290
 #: templates/template-story-form.php:660
 msgid "Original Work"
 msgstr "オリジナル作品"
@@ -10878,7 +10825,6 @@ msgstr "章を削除"
 
 #: includes/functions.php:2662
 #: includes/functions.php:3299
-#: includes/shortcodes/class-fictop-shortcodes-utility.php:182
 #: templates/template-dashboard.php:542
 #: templates/template-dashboard.php:574
 #: templates/template-story-form.php:1180
@@ -10937,7 +10883,6 @@ msgid "Create Story"
 msgstr "作品を作成"
 
 #: includes/functions.php:3525
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:478
 msgid "Breadcrumb"
 msgstr "パンくずリスト"
 
@@ -11374,31 +11319,31 @@ msgstr "作品を公開できませんでした。もう一度お試しくださ
 msgid "Story is now visible to readers."
 msgstr "この作品はすでに公開されています。"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:143
+#: includes/shortcodes/class-fictop-shortcodes-author.php:128
 msgid "No biography available."
 msgstr "自己紹介はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:146
+#: includes/shortcodes/class-fictop-shortcodes-author.php:131
 msgid "Author biography"
 msgstr "作者の自己紹介"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:608
+#: includes/shortcodes/class-fictop-shortcodes-author.php:524
 msgid "Co-Authored Stories"
 msgstr "共著作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:612
+#: includes/shortcodes/class-fictop-shortcodes-author.php:528
 msgid "Co-authored stories"
 msgstr "共著作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:785
+#: includes/shortcodes/class-fictop-shortcodes-author.php:662
 msgid "No featured stories found."
 msgstr "注目作品はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:878
+#: includes/shortcodes/class-fictop-shortcodes-author.php:744
 msgid "Author stories"
 msgstr "作者の作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-author.php:927
+#: includes/shortcodes/class-fictop-shortcodes-author.php:793
 msgid "Story pagination"
 msgstr "作品のページ送り"
 
@@ -11439,16 +11384,16 @@ msgid "Follow Author"
 msgstr "作者をフォロー"
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:737
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:247
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:257
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:240
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:250
 msgid "Follow"
 msgstr "フォロー"
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:335
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:336
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:333
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:334
 msgid "Bookmarked"
 msgstr "しおり済み"
 
@@ -11457,8 +11402,8 @@ msgid "Following Author"
 msgstr "作者をフォロー中"
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:740
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:246
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:258
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:239
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:251
 msgid "Followed"
 msgstr "フォロー中"
 
@@ -11486,7 +11431,7 @@ msgstr "既読にする"
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:752
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:274
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:348
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:346
 msgid "Read"
 msgstr "既読"
 
@@ -11609,7 +11554,7 @@ msgid "Get notified when new chapters become visible for this story."
 msgstr "この作品の新しい章が公開されたときにお知らせします。"
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1193
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:303
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:302
 #: templates/template-edit-profile.php:110
 msgid "Email Address"
 msgstr "メールアドレス"
@@ -11660,7 +11605,7 @@ msgstr "更新：%s"
 
 #. translators: %s: story status
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:215
-#: includes/shortcodes/class-fictop-shortcodes-story.php:715
+#: includes/shortcodes/class-fictop-shortcodes-story.php:623
 #, php-format
 msgid "Story status: %s"
 msgstr "作品のステータス：%s"
@@ -11686,7 +11631,7 @@ msgid "Updated %s"
 msgstr "更新日：%s"
 
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:451
-#: includes/shortcodes/class-fictop-shortcodes-story.php:239
+#: includes/shortcodes/class-fictop-shortcodes-story.php:218
 msgid "Author's Notes"
 msgstr "作者のメモ"
 
@@ -11723,309 +11668,235 @@ msgid "This chapter is also available in:"
 msgstr "この章は次の言語でも読めます："
 
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:585
-#: includes/shortcodes/class-fictop-shortcodes-story.php:499
+#: includes/shortcodes/class-fictop-shortcodes-story.php:407
 msgid "Select language..."
 msgstr "言語を選択..."
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:86
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:171
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:303
-msgid "No post specified for comments."
-msgstr "コメントの対象となる投稿が指定されていません。"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:108
-msgid "No comments yet. Be the first to comment!"
-msgstr "まだコメントはありません。最初のコメントを書きましょう！"
-
-#. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:119
-#: templates/template-comments.php:25
-#, php-format
-msgid "%s Comment"
-msgid_plural "%s Comments"
-msgstr[0] "コメント %s 件"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:260
-msgid "No comments"
-msgstr "コメントなし"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:262
-msgid "1 comment"
-msgstr "コメント 1 件"
-
-#. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:269
-#, php-format
-msgid "%s comments"
-msgstr "コメント %s 件"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:367
-msgid "No story specified for comments."
-msgstr "コメントの対象となる作品が指定されていません。"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:381
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:522
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:92
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:224
 msgid "Comments are closed."
 msgstr "コメントは締め切られています。"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:396
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:107
 msgid "Story Comments"
 msgstr "作品へのコメント"
 
 #. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:403
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:114
 #, php-format
 msgid "%s Comment on this Story"
 msgid_plural "%s Comments on this Story"
 msgstr[0] "この作品へのコメント %s 件"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:448
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:589
-#: templates/template-comments.php:79
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:159
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:291
 msgid "Guest preview hides the interactive comment form."
 msgstr "訪問者としてのプレビューでは、コメントフォームは表示されません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:455
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:166
 msgid "Leave a Comment on this Story"
 msgstr "この作品にコメントする"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:460
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:601
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:90
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:107
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:192
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:210
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:304
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:171
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:303
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:89
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:106
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:191
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:209
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:303
 msgid "required"
 msgstr "必須"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:508
-msgid "No chapter specified for comments."
-msgstr "コメントの対象となる章が指定されていません。"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:537
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:239
 msgid "Chapter Comments"
 msgstr "章へのコメント"
 
 #. translators: %s: Number of comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:544
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:246
 #, php-format
 msgid "%s Comment on this Chapter"
 msgid_plural "%s Comments on this Chapter"
 msgstr[0] "この章へのコメント %s 件"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:596
+#: includes/shortcodes/class-fictop-shortcodes-comments.php:298
 msgid "Leave a Comment on this Chapter"
 msgstr "この章にコメントする"
 
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:666
-msgid "No story comments"
-msgstr "作品へのコメントなし"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:668
-msgid "1 story comment"
-msgstr "作品へのコメント 1 件"
-
-#. translators: %s: Number of story comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:675
-#, php-format
-msgid "%s story comments"
-msgstr "作品へのコメント %s 件"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:734
-msgid "No chapter comments"
-msgstr "章へのコメントなし"
-
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:736
-msgid "1 chapter comment"
-msgstr "章へのコメント 1 件"
-
-#. translators: %s: Number of chapter comments
-#: includes/shortcodes/class-fictop-shortcodes-comments.php:743
-#, php-format
-msgid "%s chapter comments"
-msgstr "章へのコメント %s 件"
-
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:63
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:62
 msgid "You are already logged in."
 msgstr "すでにログインしています。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:81
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:182
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:295
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:80
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:181
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:294
 #: templates/template-chapter-form.php:369
 #: templates/template-story-form.php:147
 #: assets/js/fictopolis-form-modals.js:44
 msgid "System Messages"
 msgstr "システムメッセージ"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:89
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:88
 msgid "Username or Email"
 msgstr "ユーザー名またはメールアドレス"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:106
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:105
 msgid "Password"
 msgstr "パスワード"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:128
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:127
 msgid "Remember Me"
 msgstr "ログイン状態を保存"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:142
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:141
 msgid "Lost your password?"
 msgstr "パスワードをお忘れですか？"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:144
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:143
 msgid "Create account"
 msgstr "アカウントを作成"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:165
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:164
 msgid "You are already registered and logged in."
 msgstr "すでにアカウントがあり、ログインしています。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:173
 msgid "User registration is currently disabled."
 msgstr "ユーザー登録は現在無効です。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:175
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
 #: templates/template-chapter-view.php:108
 msgid "Back to Stories"
 msgstr "作品一覧に戻る"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:204
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:203
 msgid "Username cannot be changed later."
 msgstr "ユーザー名はあとで変更できません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:222
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:221
 msgid "We will send a link to this address so that you can choose your password."
 msgstr "パスワードを設定するためのリンクをこのアドレスに送ります。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:237
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:236
 msgid "If left empty, your username will be used."
 msgstr "空欄にするとユーザー名が使われます。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:242
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:241
 msgid "Bio (Optional)"
 msgstr "自己紹介（任意）"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:251
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:250
 msgid "Plain text only, max 3000 characters."
 msgstr "プレーンテキストのみ、3000文字以内。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:268
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:267
 msgid "Already have an account? Log in"
 msgstr "アカウントをお持ちですか？ログイン"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:288
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:287
 msgid "You are already logged in. If you need to change your password, please use your profile settings."
 msgstr "すでにログインしています。パスワードを変更するには、プロフィールの設定を使ってください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:316
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:315
 msgid "Enter your email address and we will send you instructions to reset your password."
 msgstr "メールアドレスを入力してください。パスワードのリセット方法をお送りします。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:323
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:322
 msgid "Reset Password"
 msgstr "パスワードをリセット"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:362
-msgid "Story rating"
-msgstr "作品の評価"
-
-#. translators: %s: number of ratings
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:370
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:418
-#, php-format
-msgid "(%s rating)"
-msgid_plural "(%s ratings)"
-msgstr[0] "（評価 %s 件）"
-
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:414
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:364
 #: assets/js/fictopolis-interactions.js:2283
 #: assets/js/fictopolis-interactions.js:3648
 #: assets/js/fictopolis-interactions.js:3724
 msgid "(No ratings yet)"
 msgstr "（まだ評価がありません）"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:469
+#. translators: %s: number of ratings
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:368
+#, php-format
+msgid "(%s rating)"
+msgid_plural "(%s ratings)"
+msgstr[0] "（評価 %s 件）"
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:419
 msgid "Please enter your username and password."
 msgstr "ユーザー名とパスワードを入力してください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:483
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:433
 msgid "Login failed. Please check your username and password."
 msgstr "ログインできませんでした。ユーザー名とパスワードを確認してください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:538
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:488
 msgid "Bio must be less than 3000 characters."
 msgstr "自己紹介は3000文字未満にしてください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:610
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:560
 msgid "Your account was created, but the site could not send you the email to choose your password. Try \"Lost your password?\" on this page later, or contact the site administrator."
 msgstr "アカウントは作成されましたが、パスワード設定用のメールを送信できませんでした。しばらくしてからこのページの「パスワードをお忘れですか？」を試すか、サイト管理者に連絡してください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:612
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:562
 msgid "Almost done! Open the link we sent to your email address to choose your password. If you do not see the email, look in the spam folder."
 msgstr "あと少しです！メールに送ったリンクを開いてパスワードを設定してください。メールが見当たらない場合は、迷惑メールフォルダーを確認してください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:641
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:591
 msgid "Please enter your email address."
 msgstr "メールアドレスを入力してください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:655
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:668
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:605
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:618
 msgid "Password reset instructions have been sent to your email address."
 msgstr "パスワードのリセット方法をメールアドレスに送りました。"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:134
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:132
 msgid "Chapter navigation"
 msgstr "章のナビゲーション"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:142
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:140
 msgid "Previous chapter"
 msgstr "前の章"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:148
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:576
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:146
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:507
 msgid "Jump to chapter"
 msgstr "章へ移動"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:149
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:147
 msgid "Select Chapter"
 msgstr "章を選択"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:171
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:169
 msgid "Next chapter"
 msgstr "次の章"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:254
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:252
 msgid "No chapters available."
 msgstr "章がありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:354
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:352
 msgid "views"
 msgstr "閲覧"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:357
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:355
 msgid "words"
 msgstr "文字"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:363
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:361
 msgid "likes"
 msgstr "いいね"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:371
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:369
 msgid "comments"
 msgstr "コメント"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:417
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:415
 msgid "Start Reading"
 msgstr "読み始める"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:448
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:446
 msgid "Latest Chapter"
 msgstr "最新の章"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:577
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:508
 msgid "Jump to Chapter"
 msgstr "章へ移動"
 
@@ -12142,14 +12013,12 @@ msgid "Stories pagination"
 msgstr "作品のページ送り"
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:872
-#: includes/shortcodes/class-fictop-shortcodes-user.php:684
 #: templates/template-dashboard.php:602
 #: templates/template-user-list.php:129
 msgid "&laquo; Previous"
 msgstr "&laquo; 前へ"
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:873
-#: includes/shortcodes/class-fictop-shortcodes-user.php:699
 #: templates/template-dashboard.php:603
 #: templates/template-user-list.php:130
 msgid "Next &raquo;"
@@ -12176,176 +12045,83 @@ msgstr[0] "作品のある項目 %d 件。"
 msgid "No terms found with visible stories."
 msgstr "公開中の作品がある項目はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:93
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:86
 msgid "No ratings yet"
 msgstr "まだ評価がありません"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:135
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:128
 msgid "No rated stories found."
 msgstr "評価された作品はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:138
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:131
 msgid "Top rated stories"
 msgstr "評価の高い作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:139
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:132
 msgid "Top Rated Stories"
 msgstr "評価の高い作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:182
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:175
 msgid "No recently rated stories."
 msgstr "最近評価された作品はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:186
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:179
 msgid "Recently Rated"
 msgstr "最近評価された作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:366
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:359
 #: includes/widgets/class-fictop-widget-most-followed.php:82
 msgid "No followed stories found."
 msgstr "フォロワーのいる作品はありません。"
 
 #. translators: %s: timeframe label
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:373
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:366
 #, php-format
 msgid "Most Followed Stories %s"
 msgstr "フォローの多い作品 %s"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:441
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:481
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:731
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:786
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:434
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:625
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:684
 msgid "view"
 msgid_plural "views"
 msgstr[0] "閲覧"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:516
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:469
 msgid "No viewed stories found."
 msgstr "閲覧された作品はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:520
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:473
 msgid "Most Viewed Stories"
 msgstr "閲覧の多い作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:563
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:516
 msgid "No trending stories found."
 msgstr "急上昇中の作品はありません。"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:567
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:520
 msgid "Trending Stories"
 msgstr "急上昇中の作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:668
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:558
 msgid "Author statistics"
 msgstr "作者の統計"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:669
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:559
 msgid "Author Statistics"
 msgstr "作者の統計"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:684
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:574
 msgctxt "number of views"
 msgid "View"
 msgid_plural "Views"
 msgstr[0] "閲覧数"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:727
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:782
-msgid "follow"
-msgid_plural "follows"
-msgstr[0] "フォロワー"
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:831
-msgid "(This Week)"
-msgstr "（今週）"
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:833
-msgid "(This Month)"
-msgstr "（今月）"
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:835
-msgid "(This Year)"
-msgstr "（今年）"
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:838
-msgid "(All Time)"
-msgstr "（全期間）"
-
-#. translators: %d: number of likes
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:887
-#, php-format
-msgid "%d like"
-msgid_plural "%d likes"
-msgstr[0] "いいね %d 件"
-
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:914
-msgid "Not rated"
-msgstr "未評価"
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:229
-msgid "No introduction available."
-msgstr "紹介文はありません。"
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:316
-#: includes/shortcodes/class-fictop-shortcodes-story.php:358
-msgid "Story genres"
-msgstr "作品のジャンル"
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:382
-#: includes/shortcodes/class-fictop-shortcodes-story.php:410
-msgid "Fandoms:"
-msgstr "ファンダム："
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:410
-msgid "Story fandoms"
-msgstr "作品のファンダム"
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:456
-msgid "Language:"
-msgstr "言語："
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:456
-msgid "Story language"
-msgstr "作品の言語"
-
-#: includes/shortcodes/class-fictop-shortcodes-story.php:489
-msgid "Available translations"
-msgstr "利用できる翻訳"
-
-#. translators: 1: place of the story in the series, 2: link to the series
-#: includes/shortcodes/class-fictop-shortcodes-story.php:532
-#, php-format
-msgid "Part %1$d of the series %2$s"
-msgstr "シリーズ「%2$s」第%1$d部"
-
-#. translators: %s: story title
-#: includes/shortcodes/class-fictop-shortcodes-story.php:540
-#, php-format
-msgid "Previous story: %s"
-msgstr "前の作品：%s"
-
-#. translators: %s: story title
-#: includes/shortcodes/class-fictop-shortcodes-story.php:544
-#, php-format
-msgid "Next story: %s"
-msgstr "次の作品：%s"
-
-#. translators: %s: name of the author
-#: includes/shortcodes/class-fictop-shortcodes-story.php:586
-#, php-format
-msgid "More from %s"
-msgstr "%s の他の作品"
-
-#. translators: %d: number of collections
-#: includes/shortcodes/class-fictop-shortcodes-story.php:625
-#, php-format
-msgid "In %d collection"
-msgid_plural "In %d collections"
-msgstr[0] "%d 件のコレクションに収録"
-
 #. translators: %s: user name
 #. translators: %s: author name
-#: includes/shortcodes/class-fictop-shortcodes-story.php:634
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:604
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:663
+#: includes/shortcodes/class-fictop-shortcodes-story.php:542
 #: includes/widgets/class-fictop-widget-featured-stories.php:120
 #: includes/widgets/class-fictop-widget-most-followed.php:122
 #: templates/template-collection-form.php:72
@@ -12354,238 +12130,168 @@ msgstr[0] "%d 件のコレクションに収録"
 msgid "by %s"
 msgstr "作者：%s"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:638
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:621
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:680
+msgid "follow"
+msgid_plural "follows"
+msgstr[0] "フォロワー"
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:729
+msgid "(This Week)"
+msgstr "（今週）"
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:731
+msgid "(This Month)"
+msgstr "（今月）"
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:733
+msgid "(This Year)"
+msgstr "（今年）"
+
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:736
+msgid "(All Time)"
+msgstr "（全期間）"
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:208
+msgid "No introduction available."
+msgstr "紹介文はありません。"
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:266
+msgid "Story genres"
+msgstr "作品のジャンル"
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:290
+#: includes/shortcodes/class-fictop-shortcodes-story.php:318
+msgid "Fandoms:"
+msgstr "ファンダム："
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:318
+msgid "Story fandoms"
+msgstr "作品のファンダム"
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:364
+msgid "Language:"
+msgstr "言語："
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:364
+msgid "Story language"
+msgstr "作品の言語"
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:397
+msgid "Available translations"
+msgstr "利用できる翻訳"
+
+#. translators: 1: place of the story in the series, 2: link to the series
+#: includes/shortcodes/class-fictop-shortcodes-story.php:440
+#, php-format
+msgid "Part %1$d of the series %2$s"
+msgstr "シリーズ「%2$s」第%1$d部"
+
+#. translators: %s: story title
+#: includes/shortcodes/class-fictop-shortcodes-story.php:448
+#, php-format
+msgid "Previous story: %s"
+msgstr "前の作品：%s"
+
+#. translators: %s: story title
+#: includes/shortcodes/class-fictop-shortcodes-story.php:452
+#, php-format
+msgid "Next story: %s"
+msgstr "次の作品：%s"
+
+#. translators: %s: name of the author
+#: includes/shortcodes/class-fictop-shortcodes-story.php:494
+#, php-format
+msgid "More from %s"
+msgstr "%s の他の作品"
+
+#. translators: %d: number of collections
+#: includes/shortcodes/class-fictop-shortcodes-story.php:533
+#, php-format
+msgid "In %d collection"
+msgid_plural "In %d collections"
+msgstr[0] "%d 件のコレクションに収録"
+
+#: includes/shortcodes/class-fictop-shortcodes-story.php:546
 msgid "Take your story out of this collection? Its owner cannot add it again."
 msgstr "このコレクションから自分の作品を外しますか？コレクションの所有者は再び追加できなくなります。"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:641
+#: includes/shortcodes/class-fictop-shortcodes-story.php:549
 #: templates/template-dashboard.php:691
 msgid "Withdraw Story"
 msgstr "作品を外す"
 
 #. translators: %d: number of collections that are not in the list
-#: includes/shortcodes/class-fictop-shortcodes-story.php:649
+#: includes/shortcodes/class-fictop-shortcodes-story.php:557
 #, php-format
 msgid "and %d more"
 msgstr "ほか %d 件"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:658
+#: includes/shortcodes/class-fictop-shortcodes-story.php:566
 msgid "Add to a collection"
 msgstr "コレクションに追加"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:662
+#: includes/shortcodes/class-fictop-shortcodes-story.php:570
 msgid "One of your collections"
 msgstr "自分のコレクション"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:664
+#: includes/shortcodes/class-fictop-shortcodes-story.php:572
 #: templates/template-series-form.php:121
 #: templates/template-story-form.php:857
 msgid "Select..."
 msgstr "選択..."
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:676
+#: includes/shortcodes/class-fictop-shortcodes-story.php:584
 msgid "Create and Add"
 msgstr "作成して追加"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1007
+#: includes/shortcodes/class-fictop-shortcodes-story.php:909
 msgid "Content Warnings:"
 msgstr "コンテンツの警告："
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1012
+#: includes/shortcodes/class-fictop-shortcodes-story.php:914
 msgid "None declared"
 msgstr "申告なし"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1043
+#: includes/shortcodes/class-fictop-shortcodes-story.php:945
 msgid "Content warnings"
 msgstr "コンテンツの警告"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1099
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1111
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1001
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1013
 msgid "Tags:"
 msgstr "タグ："
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1101
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1003
 msgid "No tags"
 msgstr "タグなし"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1131
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1133
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1033
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1035
 msgid "Story tags"
 msgstr "作品のタグ"
 
-#: includes/shortcodes/class-fictop-shortcodes-story.php:1191
+#: includes/shortcodes/class-fictop-shortcodes-story.php:1093
 msgid "Age Rating:"
 msgstr "年齢区分："
 
-#: includes/shortcodes/class-fictop-shortcodes-user.php:56
-msgid "Please log in to view your followed stories."
-msgstr "フォロー中の作品を見るにはログインしてください。"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:88
-#: includes/shortcodes/class-fictop-shortcodes-user.php:105
-msgid "No follows yet. Start exploring stories!"
-msgstr "まだ何もフォローしていません。作品を探してみましょう！"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:109
-msgid "My followed stories"
-msgstr "フォロー中の作品"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:110
-msgid "My Followed Stories"
-msgstr "フォロー中の作品"
-
-#. translators: 1: author name with link, 2: followed date
-#: includes/shortcodes/class-fictop-shortcodes-user.php:132
-#, php-format
-msgid "by %1$s &middot; Followed on %2$s"
-msgstr "作者 %1$s &middot; %2$s からフォロー中"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:138
-msgid "Remove from follows"
-msgstr "フォロー解除"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:139
-#: templates/template-collection-form.php:89
-#: templates/template-series-form.php:99
-#: templates/template-story-form.php:916
-#: assets/js/fictopolis-admin.js:1018
-#: assets/js/fictopolis-story-form.js:212
-msgid "Remove"
-msgstr "外す"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:217
+#: includes/shortcodes/class-fictop-shortcodes-user.php:52
 msgid "Please log in to view your reading history."
 msgstr "読書履歴を見るにはログインしてください。"
 
-#: includes/shortcodes/class-fictop-shortcodes-user.php:243
+#: includes/shortcodes/class-fictop-shortcodes-user.php:78
 msgid "No reading history yet. Start reading stories!"
 msgstr "まだ読書履歴がありません。作品を読んでみましょう！"
 
-#: includes/shortcodes/class-fictop-shortcodes-user.php:248
+#: includes/shortcodes/class-fictop-shortcodes-user.php:83
 msgid "Recently Read"
 msgstr "最近読んだ作品"
 
 #. translators: %s: time ago
-#: includes/shortcodes/class-fictop-shortcodes-user.php:271
+#: includes/shortcodes/class-fictop-shortcodes-user.php:106
 #, php-format
 msgid "Read %s ago"
 msgstr "%s前に読了"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:297
-msgid "Please log in to view your notifications."
-msgstr "通知を見るにはログインしてください。"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:333
-msgid "Mark All as Read"
-msgstr "すべて既読にする"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:342
-#: includes/shortcodes/class-fictop-shortcodes-user.php:826
-msgid "No notifications yet."
-msgstr "まだ通知はありません。"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:401
-#: includes/shortcodes/class-fictop-shortcodes-user.php:402
-#: includes/shortcodes/class-fictop-shortcodes-user.php:403
-msgid "Mark as read"
-msgstr "既読にする"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:411
-msgid "Delete notification"
-msgstr "通知を削除"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:456
-msgid "Please log in to view your stories."
-msgstr "自分の作品を見るにはログインしてください。"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:483
-msgid "You haven't created any stories yet. Start writing!"
-msgstr "まだ作品を作成していません。書き始めましょう！"
-
-#. translators: 1: post status, 2: chapter count, 3: story status
-#: includes/shortcodes/class-fictop-shortcodes-user.php:519
-#, php-format
-msgid "%1$s &middot; %2$d chapters"
-msgstr "%1$s &middot; %2$d 章"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:562
-msgid "Please log in to manage notification settings."
-msgstr "通知設定を管理するにはログインしてください。"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:578
-#: templates/template-dashboard.php:884
-msgid "Notification Settings"
-msgstr "通知設定"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:588
-#: templates/template-dashboard.php:895
-msgid "Email Notifications"
-msgstr "メール通知"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:593
-#: templates/template-dashboard.php:899
-msgid "Followed stories: new chapters and status changes"
-msgstr "フォロー中の作品：新しい章とステータスの変更"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:599
-#: templates/template-dashboard.php:903
-msgid "Followed chapters: chapter content updates"
-msgstr "フォロー中の章：内容の更新"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:605
-#: templates/template-dashboard.php:907
-msgid "Followed authors: new stories and chapter updates"
-msgstr "フォロー中の作者：新しい作品と章の更新"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:611
-#: includes/shortcodes/class-fictop-shortcodes-user.php:628
-#: templates/template-dashboard.php:917
-#: templates/template-dashboard.php:929
-msgid "New comments on my stories and replies to my comments"
-msgstr "自分の作品への新しいコメントと、自分のコメントへの返信"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:617
-#: templates/template-dashboard.php:921
-msgid "Dashboard Notifications"
-msgstr "ダッシュボードの通知"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:622
-#: templates/template-dashboard.php:925
-msgid "New chapter updates"
-msgstr "新しい章"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:634
-#: templates/template-dashboard.php:933
-msgid "Story update notifications"
-msgstr "作品の更新"
-
-#. translators: 1: current page, 2: total pages
-#: includes/shortcodes/class-fictop-shortcodes-user.php:691
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr "%1$d / %2$d ページ"
-
-#. translators: %d: unread notification count
-#. translators: %d: number of notifications
-#: includes/shortcodes/class-fictop-shortcodes-user.php:813
-#: templates/template-dashboard.php:779
-#: assets/js/fictopolis-frontend.js:2203
-#, js-format,php-format
-msgid "%d unread notification"
-msgid_plural "%d unread notifications"
-msgstr[0] "未読の通知 %d 件"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:817
-msgid "No unread notifications"
-msgstr "未読の通知はありません"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:821
-msgid "Recent notifications"
-msgstr "最近の通知"
-
-#: includes/shortcodes/class-fictop-shortcodes-user.php:885
-msgid "View All Notifications"
-msgstr "すべての通知を見る"
 
 #: includes/widgets/class-fictop-widget-featured-stories.php:35
 msgid "Featured Fanfiction Stories"
@@ -12986,6 +12692,14 @@ msgstr "上へ"
 msgid "Down"
 msgstr "下へ"
 
+#: templates/template-collection-form.php:89
+#: templates/template-series-form.php:99
+#: templates/template-story-form.php:916
+#: assets/js/fictopolis-admin.js:1018
+#: assets/js/fictopolis-story-form.js:212
+msgid "Remove"
+msgstr "外す"
+
 #: templates/template-collection-form.php:99
 msgid "This collection has no stories yet."
 msgstr "このコレクションにはまだ作品がありません。"
@@ -13059,18 +12773,6 @@ msgstr[0] "作品 %d 件のコレクション"
 #, php-format
 msgid "Created by %s"
 msgstr "作成者：%s"
-
-#: templates/template-comments.php:49
-msgid "Comment navigation"
-msgstr "コメントのナビゲーション"
-
-#: templates/template-comments.php:51
-msgid "&larr; Older Comments"
-msgstr "&larr; 古いコメント"
-
-#: templates/template-comments.php:54
-msgid "Newer Comments &rarr;"
-msgstr "新しいコメント &rarr;"
 
 #: templates/template-dashboard.php:27
 msgid "Log in to continue"
@@ -13280,19 +12982,64 @@ msgstr "コレクションを作成"
 msgid "Dashboard Sidebar"
 msgstr "ダッシュボードのサイドバー"
 
+#. translators: %d: number of notifications
+#: templates/template-dashboard.php:779
+#: assets/js/fictopolis-frontend.js:2084
+#, js-format,php-format
+msgid "%d unread notification"
+msgid_plural "%d unread notifications"
+msgstr[0] "未読の通知 %d 件"
+
 #: templates/template-dashboard.php:846
-#: assets/js/fictopolis-frontend.js:2150
+#: assets/js/fictopolis-frontend.js:2034
 msgid "Dismiss notification"
 msgstr "通知を閉じる"
 
 #: templates/template-dashboard.php:871
-#: assets/js/fictopolis-frontend.js:2234
+#: assets/js/fictopolis-frontend.js:2115
 msgid "No notifications"
 msgstr "通知はありません"
+
+#: templates/template-dashboard.php:884
+msgid "Notification Settings"
+msgstr "通知設定"
+
+#: templates/template-dashboard.php:895
+msgid "Email Notifications"
+msgstr "メール通知"
+
+#: templates/template-dashboard.php:899
+msgid "Followed stories: new chapters and status changes"
+msgstr "フォロー中の作品：新しい章とステータスの変更"
+
+#: templates/template-dashboard.php:903
+msgid "Followed chapters: chapter content updates"
+msgstr "フォロー中の章：内容の更新"
+
+#: templates/template-dashboard.php:907
+msgid "Followed authors: new stories and chapter updates"
+msgstr "フォロー中の作者：新しい作品と章の更新"
 
 #: templates/template-dashboard.php:912
 msgid "Followed series: new stories"
 msgstr "フォロー中のシリーズ：新しい作品"
+
+#: templates/template-dashboard.php:917
+#: templates/template-dashboard.php:929
+msgid "New comments on my stories and replies to my comments"
+msgstr "自分の作品への新しいコメントと、自分のコメントへの返信"
+
+#: templates/template-dashboard.php:921
+msgid "Dashboard Notifications"
+msgstr "ダッシュボードの通知"
+
+#: templates/template-dashboard.php:925
+msgid "New chapter updates"
+msgstr "新しい章"
+
+#: templates/template-dashboard.php:933
+msgid "Story update notifications"
+msgstr "作品の更新"
 
 #: templates/template-dashboard.php:937
 msgid "New stories in followed series"
@@ -14476,48 +14223,47 @@ msgstr "ウィンドウを閉じる"
 msgid "Comment cannot be empty."
 msgstr "コメントを空にはできません。"
 
-#: assets/js/fictopolis-frontend.js:1519
-#: assets/js/fictopolis-frontend.js:2013
-#: assets/js/fictopolis-frontend.js:2060
-#: assets/js/fictopolis-frontend.js:2107
-msgid "Network error. Please try again."
-msgstr "ネットワークエラーです。もう一度お試しください。"
-
-#: assets/js/fictopolis-frontend.js:1596
+#: assets/js/fictopolis-frontend.js:1491
 msgid "Navigating to previous chapter"
 msgstr "前の章に移動します"
 
-#: assets/js/fictopolis-frontend.js:1606
+#: assets/js/fictopolis-frontend.js:1501
 msgid "Navigating to next chapter"
 msgstr "次の章に移動します"
 
 #. translators: %s: dialog title
-#: assets/js/fictopolis-frontend.js:1865
+#: assets/js/fictopolis-frontend.js:1752
 #, js-format
 msgid "Dialog opened: %s"
 msgstr "ウィンドウが開きました：%s"
 
-#: assets/js/fictopolis-frontend.js:1890
+#: assets/js/fictopolis-frontend.js:1777
 msgid "Dialog closed"
 msgstr "ウィンドウを閉じました"
 
-#: assets/js/fictopolis-frontend.js:2006
+#: assets/js/fictopolis-frontend.js:1890
 msgid "Failed to dismiss notification"
 msgstr "通知を閉じられませんでした"
 
-#: assets/js/fictopolis-frontend.js:2054
+#: assets/js/fictopolis-frontend.js:1897
+#: assets/js/fictopolis-frontend.js:1944
+#: assets/js/fictopolis-frontend.js:1991
+msgid "Network error. Please try again."
+msgstr "ネットワークエラーです。もう一度お試しください。"
+
+#: assets/js/fictopolis-frontend.js:1938
 msgid "Failed to load notifications."
 msgstr "通知を読み込めませんでした。"
 
-#: assets/js/fictopolis-frontend.js:2102
+#: assets/js/fictopolis-frontend.js:1986
 msgid "Failed to clear notifications."
 msgstr "通知を消去できませんでした。"
 
-#: assets/js/fictopolis-frontend.js:2352
+#: assets/js/fictopolis-frontend.js:2233
 msgid "Failed to load follows. Please try again."
 msgstr "フォロー中の項目を読み込めませんでした。もう一度お試しください。"
 
-#: assets/js/fictopolis-frontend.js:2357
+#: assets/js/fictopolis-frontend.js:2238
 msgid "An error occurred while loading follows. Please try again."
 msgstr "フォロー中の項目の読み込み中にエラーが発生しました。もう一度お試しください。"
 
@@ -14637,6 +14383,10 @@ msgstr "サーバーがファイルの小さな断片も拒否しています。
 msgid "The connection to the server failed. Try again. Stories that already arrived are not repeated."
 msgstr "サーバーとの接続に失敗しました。もう一度お試しください。すでに届いた作品が重複することはありません。"
 
+#: assets/js/fictopolis-transfer.js:53
+msgid "The connection to the server failed. Try again."
+msgstr "サーバーへの接続に失敗しました。もう一度お試しください。"
+
 #: assets/js/fictopolis-transfer.js:83
 msgid "The connection failed. Trying again…"
 msgstr "接続に失敗しました。再試行しています…"
@@ -14647,35 +14397,13 @@ msgstr "接続に失敗しました。再試行しています…"
 msgid "Sending: %d%%. Keep this page open."
 msgstr "送信中: %d%%。このページを開いたままにしてください。"
 
-#: assets/js/fictopolis-transfer.js:145
-msgid "Importing. This can take a few minutes. Keep this page open."
-msgstr "インポート中です。数分かかることがあります。このページを開いたままにしてください。"
-
 #: assets/js/fictopolis-transfer.js:142
 msgid "Checking the files…"
 msgstr "ファイルを確認しています…"
 
-#: includes/class-fictop-transfer-files.php:309
-msgid "The server no longer has this export, or you started another one. Export again."
-msgstr "このエクスポートはサーバーに残っていないか、別のエクスポートが開始されました。もう一度エクスポートしてください。"
-
-#: includes/class-fictop-transfer-files.php:523
-msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
-msgstr "これより大きいエクスポートは、このサイズの複数のファイルに分割されます。200個を超える場合は、各ファイルが大きくなります。1つのファイルにするには空欄にしてください。"
-
-#: includes/class-fictop-transfer-files.php:552
-msgid "Download it within a day."
-msgstr "1日以内にダウンロードしてください。"
-
-#. translators: %s: size, for example 512 MB
-#: includes/class-fictop-transfer-files.php:680
-#, php-format
-msgid "The server does not have enough free disk space for this import, which needs about %s. Free some space and try again."
-msgstr "このインポートには約%sの空き容量が必要ですが、サーバーのディスク容量が足りません。空き容量を増やしてから、もう一度お試しください。"
-
-#: assets/js/fictopolis-transfer.js:53
-msgid "The connection to the server failed. Try again."
-msgstr "サーバーへの接続に失敗しました。もう一度お試しください。"
+#: assets/js/fictopolis-transfer.js:145
+msgid "Importing. This can take a few minutes. Keep this page open."
+msgstr "インポート中です。数分かかることがあります。このページを開いたままにしてください。"
 
 #. translators: %d: percentage
 #: assets/js/fictopolis-transfer.js:148
