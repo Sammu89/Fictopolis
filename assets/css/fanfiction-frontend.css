@@ -7724,7 +7724,6 @@ a.fanfic-botaozinho:hover,
 .fanfic-list-stories {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(180px, 42%), 1fr));
-	grid-auto-flow: dense;
 	gap: 26px 16px;
 }
 
@@ -7903,6 +7902,24 @@ a.fanfic-botaozinho:hover,
 	content: "–";
 }
 
+/* The details open downwards and fade in. Browsers without this open them at once. */
+.search-story-card-details {
+	interpolate-size: allow-keywords;
+}
+
+.search-story-card-details::details-content {
+	height: 0;
+	overflow: clip;
+	overflow-clip-margin: 4px;
+	opacity: 0;
+	transition: height 0.3s ease, opacity 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.search-story-card-details[open]::details-content {
+	height: auto;
+	opacity: 1;
+}
+
 .search-story-card .search-story-card-intro {
 	margin-bottom: 12px;
 	font-size: 15px;
@@ -7947,9 +7964,23 @@ a.fanfic-botaozinho:hover,
 	line-height: 1.6;
 }
 
+/* In a narrow card the second line starts under the text, not under the icon */
+.search-story-card :is(.search-story-card-line:not(.search-story-card-date), .search-story-card-date > span) {
+	padding-left: 23px;
+	text-indent: -23px;
+}
+
 .search-story-card-date > span {
 	display: inline-block;
 	margin-right: 14px;
+}
+
+.search-story-card-date strong {
+	white-space: nowrap;
+}
+
+.search-story-card-line .dashicons {
+	text-indent: 0;
 }
 
 .search-story-card-line strong {
@@ -8001,30 +8032,6 @@ ol.fanfic-list-stories {
 	font-weight: 600;
 }
 
-/* An open card takes two places, and its text runs around the cover */
-.search-story-card:has(.search-story-card-details[open]) {
-	display: flow-root;
-}
-
-.search-story-card:has(.search-story-card-details[open]),
-.fanfic-list-stories > li:has(.search-story-card-details[open]) {
-	grid-column: span 2;
-}
-
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-cover {
-	float: left;
-	width: 42%;
-	margin: 0 16px 10px 0;
-}
-
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-body {
-	display: block;
-}
-
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-body > * {
-	margin-bottom: 5px;
-}
-
 .search-story-card .fanfic-facts,
 .search-story-card .fanfic-facts > div {
 	display: block;
@@ -8040,14 +8047,6 @@ ol.fanfic-list-stories {
 
 .search-story-card .fanfic-facts dt::after {
 	content: ":";
-}
-
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-cover {
-	width: 38%;
-}
-
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-body {
-	flex: 1;
 }
 
 /* ============================================

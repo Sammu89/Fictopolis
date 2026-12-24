@@ -7,20 +7,13 @@
 	gap: 0;
 }
 
-.search-story-card,
-.search-story-card:has(.search-story-card-details[open]) {
+.search-story-card {
 	display: flow-root;
-	grid-column: auto;
 	padding: 20px 0 12px;
 	border-top: 1px solid var(--color-border);
 }
 
-.fanfic-list-stories > li:has(.search-story-card-details[open]) {
-	grid-column: auto;
-}
-
-.search-story-card .search-story-card-cover,
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-cover {
+.search-story-card .search-story-card-cover {
 	float: left;
 	width: 104px;
 	margin: 0 16px 8px 0;
@@ -64,19 +57,22 @@
 	line-height: 1.5;
 }
 
-/* The details have the whole summary, after the dates */
+/* The details have the whole summary, after the dates. They only fade, because they take the place of the teaser. */
+.search-story-card-details::details-content {
+	height: auto;
+	transition-property: opacity;
+}
+
 .search-story-card:has(.search-story-card-details[open]) .search-story-card-teaser {
 	display: none;
 }
 
 @media (min-width: 700px) {
-	.search-story-card,
-	.search-story-card:has(.search-story-card-details[open]) {
+	.search-story-card {
 		padding: 26px 0 16px;
 	}
 
-	.search-story-card .search-story-card-cover,
-	.search-story-card:has(.search-story-card-details[open]) .search-story-card-cover {
+	.search-story-card .search-story-card-cover {
 		width: 130px;
 		margin: 0 24px 10px 0;
 	}
