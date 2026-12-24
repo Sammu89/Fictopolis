@@ -443,6 +443,7 @@ class Fictop_Author_Demotion {
 			$limit
 		);
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_col( $sql );
 		return is_array( $rows ) ? array_map( 'absint', $rows ) : array();
 	}

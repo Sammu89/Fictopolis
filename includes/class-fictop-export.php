@@ -293,7 +293,6 @@ class Fictop_Export {
 				'fields'           => 'ids',
 				'orderby'          => 'ID',
 				'order'            => 'ASC',
-				'suppress_filters' => true,
 			)
 		);
 	}
@@ -572,7 +571,6 @@ class Fictop_Export {
 				'posts_per_page'   => -1,
 				'orderby'          => 'ID',
 				'order'            => 'ASC',
-				'suppress_filters' => true,
 			)
 		);
 		foreach ( $chapters as $chapter ) {

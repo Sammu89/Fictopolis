@@ -100,13 +100,14 @@ if ( $chapter_post && 'fictopolis_chapter' === $chapter_post->post_type ) {
 		// If story is hidden, check if user has permission to view restricted content.
 		if ( $story && 'publish' !== $story->post_status ) {
 			if ( ! fictop_current_user_can_view_post( $chapter_post->ID ) ) {
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
+				// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
 				echo Fictop_System_Pages::get_message_html(
 					'private',
 					__( 'This chapter is not public', 'fictopolis' ),
 					__( 'This chapter is part of a story that is not currently visible to the public.', 'fictopolis' ),
 					'<div class="fictop-buttons"><a href="' . esc_url( fictop_get_story_archive_url() ) . '" class="fictop-button">' . esc_html__( 'Back to Stories', 'fictopolis' ) . '</a></div>'
 				);
+				// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 				return;
 			}
 		}

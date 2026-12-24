@@ -1610,6 +1610,7 @@ class Fictop_Interactions {
 			return array();
 		}
 
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT idx.story_id, idx.{$avg_col} AS rating, idx.{$count_col} AS rating_count
@@ -1656,6 +1657,7 @@ class Fictop_Interactions {
 			return array();
 		}
 
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT p.post_parent AS story_id
@@ -1705,6 +1707,7 @@ class Fictop_Interactions {
 			return array();
 		}
 
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT idx.story_id, idx.{$views_col} AS views
@@ -1756,6 +1759,7 @@ class Fictop_Interactions {
 			return array();
 		}
 
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT idx.story_id

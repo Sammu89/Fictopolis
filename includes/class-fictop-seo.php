@@ -39,6 +39,9 @@ class Fictop_SEO {
      * @return void
      */
     public static function init() {
+        // Name chapters without a title in the browser tab and in search results
+        add_filter('document_title_parts', array(__CLASS__, 'name_untitled_chapter'));
+
         // Output meta tags early in head
         add_action('wp_head', array(__CLASS__, 'output_meta_tags'), 5);
 
@@ -58,6 +61,22 @@ class Fictop_SEO {
         add_filter('wp_sitemaps_post_types', array(__CLASS__, 'add_to_sitemap'), 10, 1);
         add_filter('wp_sitemaps_posts_entry', array(__CLASS__, 'filter_sitemap_entry'), 10, 3);
         add_filter('wp_sitemaps_posts_query_args', array(__CLASS__, 'sitemap_query_args'), 10, 2);
+    }
+
+    /**
+     * Give the page of a chapter without a title a name, such as "Prologue - Story"
+     *
+     * @since 1.0.54
+     * @param array $parts Parts of the document title.
+     * @return array
+     */
+    public static function name_untitled_chapter($parts) {
+        if (is_singular('fictopolis_chapter') && empty($parts['title'])) {
+            $chapter        = get_queried_object();
+            $parts['title'] = Fictop_Shortcodes_Navigation::get_chapter_label($chapter->ID) . ' - ' . get_the_title($chapter->post_parent);
+        }
+
+        return $parts;
     }
 
     /**

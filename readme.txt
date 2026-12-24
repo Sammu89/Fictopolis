@@ -1,10 +1,10 @@
 === Fictopolis – Fanfiction Archive ===
 Contributors: sammu89
 Tags: fanfiction, stories, writing, community, archive
-Requires at least: 5.8
+Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.53
+Stable tag: 1.0.54
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,9 +64,9 @@ Its scripts and styles load only on its own pages, and on the pages where you pl
 
 = Google reCAPTCHA =
 
-The plugin can use Google reCAPTCHA to stop automated registrations and reports. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
+The plugin can use Google reCAPTCHA to stop automated registrations, reports and comments of visitors. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
 
-When it is on, the registration form and the report form load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
+When it is on, the registration form, the report form and the comment form for visitors load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
 
 This service is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
@@ -88,6 +88,13 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.54 =
+* The buttons of a chapter keep working after it is marked as read by itself. A script stopped with an error.
+* A prologue or chapter without a title has a name in the browser tab.
+* The first comment of a reader shows at once. WordPress held it for approval, without telling the reader.
+* The plugin now needs WordPress 6.1 or later. Before, it could stop with an error on older versions, when exporting or when choosing a menu.
+* No errors left in Plugin Check, the tool that WordPress.org uses to review plugins.
 
 = 1.0.53 =
 * 42 shortcodes that repeated others, only printed an address or did not work were removed. The 73 that remain are listed in Documentation.

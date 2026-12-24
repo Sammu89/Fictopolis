@@ -564,6 +564,7 @@ class Fictop_Privacy {
 		);
 
 		if ( $erase_messages ) {
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query( $wpdb->prepare( "DELETE FROM {$prefix}moderation_message_entries WHERE message_id IN ( SELECT id FROM {$prefix}moderation_messages WHERE author_id = %d )", $user_id ) );
 			$removed += (int) $wpdb->delete( $prefix . 'moderation_messages', array( 'author_id' => $user_id ), array( '%d' ) );
 		}

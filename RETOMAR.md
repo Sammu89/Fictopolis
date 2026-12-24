@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.53**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.54**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.54, passagem final:** o *Plugin Check* oficial (2.2.0) já não dá erros. O plugin passa a pedir o WordPress 6.1, porque usava funções que não existem antes. O primeiro comentário de um leitor aparece logo (`Fictop_Comments::publish_first_comment()`), em vez de ficar retido pelo WordPress. Um capítulo marcado como lido sozinho já não para os botões da página. Os prólogos sem título têm nome no separador do browser. Visto num browser, no WordPress 7.2 e com o tema Ipsum: assistente, registo, história, comentário, denúncia, bloqueio, ticket e utilização individual.
 - **1.0.53, shortcodes:** saíram 42 que repetiam outras, só escreviam um endereço ou não funcionavam. Ficam 73, descritas em `docs/backend/shortcodes.md`. As do autor reconhecem a página de perfil (`Fictop_Shortcodes_Author::get_author_id()`), e os números do autor atualizam-se quando algo é publicado. `tests/ShortcodesTest.php` falha se um modelo, a ajuda ou a documentação falar de uma shortcode que não existe.
 - **1.0.52, moderadores:** o papel de moderador perdeu as permissões de editor do WordPress (páginas, artigos, média, categorias). Já não apaga histórias nem capítulos de outras pessoas, não muda o autor, não nomeia moderadores, não suspende editores do site e não levanta a suspensão de outro moderador ou administrador através de um ticket. Os botões de bloquear e destacar nas páginas do site, que não faziam nada para os moderadores, funcionam. As ações de apagar e de mudar o autor ficam no registo. Os sites que já existem mudam sozinhos (`Fictop_Database_Setup`, 2.18.0). Os testes estão em `tests/ModerationTest.php`.
 - **1.0.51, utilização individual:** para um site onde só o dono publica. Escolhe-se no primeiro passo do assistente ou em Definições > Geral, com a explicação ao lado (`includes/class-fictop-individual-mode.php`). Fecha os registos e esconde o que é de comunidade. Os comentários e os votos começam desligados. As opções escondidas guardam o valor e voltam quando o modo é desligado.
@@ -17,7 +18,7 @@ Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê 
 - **1.0.45, traduções:** há nove traduções completas em `languages/` (espanhol, francês, português europeu e do Brasil, indonésio, filipino, japonês, chinês simplificado e russo). O inglês é a língua de origem. Foram feitas por IA: **falta** uma revisão por falantes nativos. `tests/TranslationsTest.php` falha se um texto novo ficar por traduzir. Os passos estão em `docs/translations.md`.
 - **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fictop-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
 - **1.0.43, aspeto das páginas de sistema:** erro, manutenção, login necessário, registo fechado e capítulo não público usam a mesma mensagem com capa desenhada, feita por `Fictop_System_Pages::get_message_html()`. A página de erro tem ainda a pesquisa e as últimas histórias atualizadas.
-- **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fictop-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos). Falta vê-los no tema Ipsum.
+- **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fictop-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos).
 - **1.0.41, ativação:** o plugin volta a ativar-se num site novo. As versões 1.0.39 e 1.0.40 paravam com um erro crítico.
 - **1.0.40, menu Fanfiction:** ordem nova, com os submenus Explorar e Painel. Os endereços são calculados quando o menu aparece, em `includes/class-fictop-menu.php`. Quem já tem um menu pode juntar-lhe o "Fanfiction" no assistente ou em Aspeto > Geral. Um menu automático que já exista não é alterado: para receber o novo, apague o antigo em Aparência > Menus e guarde os endereços nas definições de URL.
 - **1.0.39, layouts:** a página da história, a do capítulo e as listas têm layouts prontos, escolhidos em *Layout*. Estão em `includes/class-fictop-layouts.php`. As histórias sem capa recebem um desenho próprio, feito por `includes/class-fictop-auto-cover.php`.
@@ -42,7 +43,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 ### 3. Antes de publicar no WordPress.org
 
 - [ ] Logo depois de submeter, mudar o endereço (*slug*) para `fictopolis`. O WordPress.org tira-o do nome e propõe `fictopolis-fanfiction-archive`. Só se pode mudar uma vez, antes de a revisão começar, e tem de ser igual ao *text domain*.
-- [ ] Correr o plugin oficial *Plugin Check*. Ainda não foi corrido.
+- [x] Correr o plugin oficial *Plugin Check*. Sem erros na 1.0.54. Os avisos que ficam são quase todos sobre consultas diretas às tabelas do plugin e nomes de variáveis em modelos. Corra-o outra vez antes de submeter.
 - [ ] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Foi um palpite.
 - [ ] Confirmar a origem e a licença das três imagens de exemplo: `assets/img/chapter1.jpg`, `assets/img/prologue.jpg` e `assets/img/storyimg.jpg`. Se não forem livres, têm de ser trocadas.
 - [ ] Ver as otimizações de `docs/pre-production.md`.

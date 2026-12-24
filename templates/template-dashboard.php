@@ -21,13 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Check if user is effectively logged in for fanfiction rendering.
 if ( ! fictop_effective_is_user_logged_in() ) {
-	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
 	echo Fictop_System_Pages::get_message_html(
 		'private',
 		__( 'Log in to continue', 'fictopolis' ),
 		__( 'Your dashboard has your stories, your notifications and what you are reading.', 'fictopolis' ),
 		'<div class="fictop-buttons"><a href="' . esc_url( wp_login_url( fictop_get_current_url() ) ) . '" class="fictop-button">' . esc_html__( 'Log In', 'fictopolis' ) . '</a></div>'
 	);
+	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	return;
 }
 

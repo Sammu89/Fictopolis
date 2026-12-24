@@ -10,6 +10,10 @@
  * @subpackage Templates
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // Get current theme and version for caching
 $current_theme = get_template();
 $theme_version = wp_get_theme()->get( 'Version' );

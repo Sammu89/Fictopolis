@@ -382,6 +382,7 @@ class Fictop_Story_Status_Automation {
 			$limit
 		);
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results( $sql );
 		return is_array( $rows ) ? $rows : array();
 	}

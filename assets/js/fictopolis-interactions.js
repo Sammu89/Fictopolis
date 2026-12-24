@@ -3736,7 +3736,6 @@
 			}
 			const settings = options || {};
 			const animateRead = !!settings.animateRead;
-			const self = this;
 			const storyId = this.context.storyId;
 			const chapterId = this.context.chapterId;
 			const entry = FictopLocalStore.getChapter(storyId, chapterId) || {};
@@ -3782,7 +3781,7 @@
 				}
 
 				if (animateRead && !wasRead && isRead) {
-					self.animateReadConfirm($btn);
+					FictopInteractions.animateReadConfirm($btn);
 				}
 
 				if (index === 0) {
@@ -3881,12 +3880,12 @@
 						}
 					} else {
 						var msg = response.data && response.data.message ? response.data.message : (fictopAjax.strings.error || 'An error occurred.');
-						FictopInteractions.showBalloon($btn, msg, 'error');
+						FictopInteractions.showError($btn, msg);
 					}
 				},
 				error: function() {
 					$btn.removeClass('fictop-loading');
-					FictopInteractions.showBalloon($btn, fictopAjax.strings.error || 'An error occurred.', 'error');
+					FictopInteractions.showError($btn, fictopAjax.strings.error || 'An error occurred.');
 				}
 			});
 		}

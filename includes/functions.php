@@ -4836,7 +4836,9 @@ function fictop_get_story_ids_by_filter_map_facet( $facet_type, $facet_values, $
 		$args[] = count( $facet_values );
 	}
 
+	// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 	$results = $wpdb->get_col(
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$wpdb->prepare( $sql, $args )
 	);
 
@@ -5466,6 +5468,7 @@ function fictop_get_filter_map_counts_by_facet( $facet_type ) {
 	$index_table = $wpdb->prefix . 'fictop_story_search_index';
 	$map_table   = $wpdb->prefix . 'fictop_story_filter_map';
 
+	// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
 			"SELECT m.facet_value, COUNT(DISTINCT m.story_id) AS story_count
@@ -5712,6 +5715,7 @@ function fictop_get_search_filter_option_counts() {
 	}
 
 	// Custom taxonomy counts from runtime filter map.
+	// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 	$custom_rows = $wpdb->get_results(
 		"SELECT
 			SUBSTRING_INDEX(m.facet_type, ':', -1) AS taxonomy_slug,

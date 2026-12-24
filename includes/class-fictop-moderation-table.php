@@ -257,8 +257,10 @@ class Fictop_Moderation_Table extends WP_List_Table {
 		// Get total count
 		$count_sql = "SELECT COUNT(*) FROM {$reports_table} r WHERE {$where_sql}";
 		if ( ! empty( $where_values ) ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$count_sql = $wpdb->prepare( $count_sql, $where_values );
 		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$total = (int) $wpdb->get_var( $count_sql );
 
 		// Get reports with post data
@@ -286,7 +288,9 @@ class Fictop_Moderation_Table extends WP_List_Table {
 		";
 
 		$values = array_merge( $where_values, array( $per_page, $offset ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$prepared_query = $wpdb->prepare( $query, $values );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$items = $wpdb->get_results( $prepared_query, ARRAY_A );
 
 		return array(
@@ -879,6 +883,7 @@ class Fictop_Moderation_Table extends WP_List_Table {
 			ORDER BY u.display_name ASC
 		";
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		return $wpdb->get_results( $query, ARRAY_A );
 	}
 

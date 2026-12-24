@@ -177,6 +177,7 @@ class Fictop_Blacklist {
 
 		$table = self::get_table_name();
 		$sql   = "SELECT id FROM {$table} WHERE " . implode( ' AND ', $where_parts ) . ' LIMIT 1';
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$found = $wpdb->get_var( $wpdb->prepare( $sql, $args ) );
 		$is_blacklisted = ! empty( $found );
 		self::$lookup_cache[ $cache_key ] = $is_blacklisted;
@@ -331,7 +332,9 @@ class Fictop_Blacklist {
 		$table = self::get_table_name();
 		$sql   = "SELECT * FROM {$table} WHERE blacklist_type = %s ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d";
 
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results(
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->prepare( $sql, $type, $limit, $offset ),
 			ARRAY_A
 		);

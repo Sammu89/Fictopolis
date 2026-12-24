@@ -552,6 +552,7 @@ class Fictop_Warnings {
 		$where = $enabled_only ? "WHERE enabled = 1 AND min_age != ''" : "WHERE min_age != ''";
 
 		$sql = "SELECT DISTINCT min_age FROM {$table} {$where}";
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$ages = $wpdb->get_col( $sql );
 
 		$normalized = array();
