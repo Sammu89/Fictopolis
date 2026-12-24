@@ -151,6 +151,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-home.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-display.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-system-pages.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-layouts.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-auto-cover.php';
 
@@ -209,6 +210,7 @@ class Fanfic_Core {
 		// Initialize template system
 		Fanfic_Templates::init();
 		Fanfic_Menu::init();
+		Fanfic_System_Pages::init();
 
 		// Initialize shortcodes
 		Fanfic_Shortcodes::init();
@@ -1926,6 +1928,9 @@ class Fanfic_Core {
 			// In block themes the blocks of a page get the width of the theme, one by one
 			$custom_css .= ".fanfic-page .is-layout-constrained > [class*='fanfic-']:not(.fanfic-modal) { max-width: {$value}{$unit}; }";
 
+			// Classic themes limit each element of the content instead
+			$custom_css .= '#fanfiction-wrapper .entry-content > * { max-width: none; }';
+
 			wp_add_inline_style( 'fanfiction-frontend', $custom_css );
 		}
 	}
@@ -2600,6 +2605,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-roles-caps.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-templates.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-layouts.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-database-setup.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-fandoms.php';

@@ -1,12 +1,15 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.43**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.44**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
-- **1.0.43, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fanfic-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
+- **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fanfic-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
+- **1.0.43, aspeto das páginas de sistema:** erro, manutenção, login necessário, registo fechado e capítulo não público usam a mesma mensagem com capa desenhada, feita por `Fanfic_System_Pages::get_message_html()`. A página de erro tem ainda a pesquisa e as últimas histórias atualizadas.
+- **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fanfic-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos). Falta vê-los no tema Ipsum.
+- **1.0.41, ativação:** o plugin volta a ativar-se num site novo. As versões 1.0.39 e 1.0.40 paravam com um erro crítico.
 - **1.0.40, menu Fanfiction:** ordem nova, com os submenus Explorar e Painel. Os endereços são calculados quando o menu aparece, em `includes/class-fanfic-menu.php`. Quem já tem um menu pode juntar-lhe o "Fanfiction" no assistente ou em Aspeto > Geral. Um menu automático que já exista não é alterado: para receber o novo, apague o antigo em Aparência > Menus e guarde os endereços nas definições de URL.
 - **1.0.39, layouts:** a página da história, a do capítulo e as listas têm layouts prontos, escolhidos em *Layout*. Estão em `includes/class-fanfic-layouts.php`. As histórias sem capa recebem um desenho próprio, feito por `includes/class-fanfic-auto-cover.php`.
 - **1.0.37, assistente de configuração:** o setup corre por etapas, cada uma num pedido curto e com a sua frase no ecrã. Os botões para avançar ficam à direita e o resumo perdeu a caixa azul, o título e o cabeçalho. Sem base slug, os endereços das histórias ficam certos.
