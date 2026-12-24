@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.46
+Stable tag: 1.0.47
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,9 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.47 =
+* The RSS feeds, the members page and the dashboard keep working after the plugin is deactivated and activated again.
 
 = 1.0.46 =
 * The plugin is now called Fictopolis – Fanfiction Archive. All its internal names changed too, so it does not use the data of a site that had Fanfiction Manager, and it does not import files exported by it.

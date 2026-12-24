@@ -48,6 +48,21 @@ class FeedsTest extends Fictop_Test_Case {
 		$this->assertSame( get_permalink( $chapter ), (string) $story->item[0]->link );
 	}
 
+	public function test_feed_address_works_after_the_plugin_is_activated_again() {
+		global $wp_rewrite;
+		$this->set_permalink_structure( '/%postname%/' );
+		Fictop_Core::deactivate();
+
+		// The request that activates the plugin does not register its feeds.
+		$feeds             = $wp_rewrite->feeds;
+		$wp_rewrite->feeds = array_diff( $feeds, array( Fictop_Feeds::FEED ) );
+		Fictop_Core::activate();
+
+		$wp_rewrite->feeds = $feeds;
+		$rules             = preg_grep( '/^feed\//', array_keys( $wp_rewrite->wp_rewrite_rules() ) );
+		$this->assertNotEmpty( preg_grep( '/\b' . Fictop_Feeds::FEED . '\b/', $rules ), implode( ' ', $rules ) );
+	}
+
 	public function test_adult_stories_show_only_their_summary() {
 		$story_id = $this->create_story( $this->author_id );
 		$this->create_chapter( $story_id );
