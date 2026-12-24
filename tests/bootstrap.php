@@ -16,9 +16,10 @@ tests_add_filter(
 	}
 );
 
-require $wp_phpunit_dir . '/includes/bootstrap.php';
-
 // Before the first test, because each test undoes its own database changes.
-Fanfic_Core::activate();
+// WordPress activates a plugin before the plugin loads its classes, so this runs before fanfic_init().
+tests_add_filter( 'init', array( 'Fanfic_Core', 'activate' ), -1 );
+
+require $wp_phpunit_dir . '/includes/bootstrap.php';
 
 require __DIR__ . '/class-fanfic-test-case.php';
