@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.44**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.45**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.45, nome novo:** o plugin chama-se *Fictopolis – Fanfiction Archive*, e os nomes internos mudaram todos (`fanfic` passou a `fictop` e `fanfiction` a `fictopolis`). O menu "Fanfiction" que os visitantes veem ficou igual. Um site com a versão antiga não passa os dados para a nova, e os ficheiros exportados pela antiga não se importam: use uma instalação limpa.
 - **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fictop-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
 - **1.0.43, aspeto das páginas de sistema:** erro, manutenção, login necessário, registo fechado e capítulo não público usam a mesma mensagem com capa desenhada, feita por `Fictop_System_Pages::get_message_html()`. A página de erro tem ainda a pesquisa e as últimas histórias atualizadas.
 - **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fictop-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos). Falta vê-los no tema Ipsum.
@@ -32,6 +33,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 3. Antes de publicar no WordPress.org
 
+- [ ] Logo depois de submeter, mudar o endereço (*slug*) para `fictopolis`. O WordPress.org tira-o do nome e propõe `fictopolis-fanfiction-archive`. Só se pode mudar uma vez, antes de a revisão começar, e tem de ser igual ao *text domain*.
 - [ ] Correr o plugin oficial *Plugin Check*. Ainda não foi corrido.
 - [ ] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Foi um palpite.
 - [ ] Confirmar a origem e a licença das três imagens de exemplo: `assets/img/chapter1.jpg`, `assets/img/prologue.jpg` e `assets/img/storyimg.jpg`. Se não forem livres, têm de ser trocadas.

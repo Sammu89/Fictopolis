@@ -60,6 +60,7 @@ Use this order when preparing the repository for browser or helper work:
 - Use `$wpdb->prepare()` for SQL.
 - AJAX handlers should verify a nonce and capability before doing work.
 - Standard AJAX response shape is `array( 'success' => bool, 'data' => mixed, 'message' => string )`.
+- Names in code start with `fictop` (functions, classes, options, tables, CSS classes) or `fictopolis` (post types, roles, capabilities, admin pages, text domain). Keep each name as it is. `fanfiction` is only the ordinary word, as in the default base slug and the menu that visitors see.
 - Cache through transients prefixed with `fictop_`; invalidate through cache hooks.
 - JS should follow the existing admin-ajax pattern in `assets/js`.
 
