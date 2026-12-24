@@ -561,7 +561,7 @@ class Fanfic_Search_Index {
 			if ( ! ( $chapter instanceof WP_Post ) ) {
 				continue;
 			}
-			$total_words += str_word_count( wp_strip_all_tags( $chapter->post_content ) );
+			$total_words += fanfic_count_words( $chapter->post_content );
 		}
 
 		$total_words = absint( $total_words );

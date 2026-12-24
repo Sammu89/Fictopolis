@@ -1,5 +1,5 @@
 jQuery(document).ready(function($) {
-	const { __ } = wp.i18n;
+	const { __, sprintf } = wp.i18n;
 
 	// Toggle actions dropdown
 	$('.fanfic-actions-toggle').on('click', function(e) {
@@ -174,10 +174,13 @@ $(document).on('click', '.fanfic-promote-global', function(e) {
 	var userId = $(this).data('user-id');
 	var nonce = $(this).data('nonce');
 	var targetRole = $(this).data('role');
-	var roleLabel = (targetRole === 'fanfiction_admin') ? 'Admin' : 'Moderator';
+	var roleLabel = (targetRole === 'fanfiction_admin') ? __('Admin', 'fanfiction-manager') : __('Moderator', 'fanfiction-manager');
 
 
-	if (!confirm(__('Are you sure you want to promote this user to ', 'fanfiction-manager') + roleLabel + '?')) {
+	if (!confirm(
+		/* translators: %s: role name */
+		sprintf(__('Are you sure you want to promote this user to %s?', 'fanfiction-manager'), roleLabel)
+	)) {
 		return;
 	}
 

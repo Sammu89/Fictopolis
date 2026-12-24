@@ -146,8 +146,12 @@ class Fanfic_Shortcodes_Chapter {
 
 				$meta_content = '<div class="fanfic-story-meta"><span class="fanfic-story-author">' . $avatar_html . ' ' . $author_link . '</span>';
 				if ( ! isset( $raw['dates'] ) || 'false' !== $raw['dates'] ) {
-					$meta_content .= '<span class="fanfic-story-date">' . esc_html__( 'Created on', 'fanfiction-manager' ) . ' ' . $publication_date . '</span>' .
-						'<span class="fanfic-story-date">' . esc_html__( 'Updated:', 'fanfiction-manager' ) . ' ' . do_shortcode( '[story-last-updated]' ) . '</span>';
+					$meta_content .= '<span class="fanfic-story-date">' .
+						/* translators: %s: date */
+						sprintf( esc_html__( 'Created on %s', 'fanfiction-manager' ), $publication_date ) . '</span>' .
+						'<span class="fanfic-story-date">' .
+						/* translators: %s: date */
+						sprintf( esc_html__( 'Updated: %s', 'fanfiction-manager' ), do_shortcode( '[story-last-updated]' ) ) . '</span>';
 				}
 				$meta_content .= '</div>';
 
@@ -321,7 +325,7 @@ class Fanfic_Shortcodes_Chapter {
 	 */
 	public static function chapter_length() {
 		$chapter_id = Fanfic_Shortcodes::get_current_chapter_id();
-		$words      = $chapter_id ? str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $chapter_id ) ) ) : 0;
+		$words      = $chapter_id ? fanfic_count_words( get_post_field( 'post_content', $chapter_id ) ) : 0;
 		if ( ! $words ) {
 			return '';
 		}
@@ -399,11 +403,15 @@ class Fanfic_Shortcodes_Chapter {
 		// A shortcode attribute without a value comes as a value of the list.
 		$with_label = in_array( 'with-label', (array) $atts, true );
 
-		return sprintf(
-			( $with_label ? '<span class="fanfic-updated">' . esc_html__( 'Updated', 'fanfiction-manager' ) . ' ' : '' ) . '<time class="fanfic-updated-date" datetime="%s" itemprop="dateModified">%s</time>' . ( $with_label ? '</span>' : '' ),
+		$time = sprintf(
+			'<time class="fanfic-updated-date" datetime="%s" itemprop="dateModified">%s</time>',
 			esc_attr( $modified_datetime ),
 			esc_html( $modified_date )
 		);
+
+		return $with_label
+			? '<span class="fanfic-updated">' . sprintf( /* translators: %s: date */ esc_html__( 'Updated %s', 'fanfiction-manager' ), $time ) . '</span>'
+			: $time;
 	}
 
 	/**

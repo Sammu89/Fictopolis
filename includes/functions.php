@@ -6531,3 +6531,41 @@ function fanfic_render_restriction_banner( $context, $nav_buttons = array() ) {
 
 	fanfic_render_moderation_message_modal();
 }
+
+/**
+ * Run a function with the texts in the language of the site
+ *
+ * The admin uses the language of the user. Use this for texts that are saved
+ * and that the visitors read, such as the names of the default genres.
+ *
+ * @since 1.0.41
+ * @param callable $callback Function to run.
+ * @return mixed What the function returns.
+ */
+function fanfic_run_in_site_language( $callback ) {
+	$switched = switch_to_locale( get_locale() );
+	$result   = call_user_func( $callback );
+
+	if ( $switched ) {
+		restore_previous_locale();
+	}
+
+	return $result;
+}
+
+/**
+ * Count the words of a text in any language
+ *
+ * Chinese and Japanese do not put spaces between words, so each character
+ * counts as one word, as word processors do.
+ *
+ * @since 1.0.41
+ * @param string $text Text, with or without HTML.
+ * @return int
+ */
+function fanfic_count_words( $text ) {
+	$text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' );
+	$cjk  = '\p{Han}\p{Hiragana}\p{Katakana}ー';
+
+	return (int) preg_match_all( "/[$cjk]|(?![$cjk])[\\p{L}\\p{N}](?:(?![$cjk])[\\p{L}\\p{M}\\p{N}'’_-])*/u", $text );
+}

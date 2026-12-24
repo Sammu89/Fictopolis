@@ -26,6 +26,7 @@
   { "slug": "et", "name": "Estonian", "native_name": "Eesti" },
   { "slug": "ext", "name": "Extremaduran", "native_name": "Estremeñu" },
 
+  { "slug": "fil", "name": "Filipino", "native_name": "Filipino" },
   { "slug": "fi", "name": "Finnish", "native_name": "Suomi" },
   { "slug": "fr", "name": "French", "native_name": "Français" },
   { "slug": "fr-ca", "name": "French (Canada)", "native_name": "Français (Canada)" },

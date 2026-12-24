@@ -578,7 +578,7 @@ class Fanfic_Taxonomies_Admin {
 		$map          = get_option( 'fanfic_default_status_term_ids', array() );
 		$map          = is_array( $map ) ? $map : array();
 		$map_ids      = array_map( 'absint', $map );
-		$required_slugs = array_keys( Fanfic_Taxonomies::DEFAULT_STATUSES );
+		$required_slugs = array_keys( Fanfic_Taxonomies::get_default_statuses() );
 
 		$term    = get_term( $term_id, 'fanfiction_status' );
 		$is_required = in_array( $term_id, $map_ids, true ) ||

@@ -1024,12 +1024,17 @@ class Fanfic_Admin {
 			);
 		}
 
-		$summary_text = implode( ' ' . __( 'and', 'fanfiction-manager' ) . ' ', $summary_parts );
+		$summary_text = 2 === count( $summary_parts )
+			? sprintf( /* translators: 1: number of pending reports, 2: number of unread messages */ __( '%1$s and %2$s', 'fanfiction-manager' ), $summary_parts[0], $summary_parts[1] )
+			: $summary_parts[0];
 		?>
 		<div class="notice notice-warning">
 			<p>
 				<strong><?php esc_html_e( 'Fanfiction Manager:', 'fanfiction-manager' ); ?></strong>
-				<?php echo esc_html__( 'Moderation actions needed -', 'fanfiction-manager' ) . ' ' . esc_html( $summary_text ) . ' ' . esc_html__( 'require review.', 'fanfiction-manager' ); ?>
+				<?php
+				/* translators: %s: what is waiting, such as "2 pending reports and 1 unread message" */
+				echo esc_html( sprintf( __( 'Waiting for moderation: %s.', 'fanfiction-manager' ), $summary_text ) );
+				?>
 				<a class="button button-primary" href="<?php echo esc_url( $moderation_url ); ?>"><?php esc_html_e( 'Open Moderation', 'fanfiction-manager' ); ?></a>
 			</p>
 		</div>

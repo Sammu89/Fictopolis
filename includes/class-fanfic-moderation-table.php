@@ -1214,10 +1214,8 @@ class Fanfic_Moderation_Ajax {
 		}
 
 		$reason = $user_id
-			/* translators: %d: user ID */
-			? sprintf( __( 'Reporter user ID: %d', 'fanfiction-manager' ), $user_id )
-			/* translators: %s: IP address */
-			: sprintf( __( 'Reporter IP: %s', 'fanfiction-manager' ), $ip_address );
+			? sprintf( /* translators: %d: user ID */ __( 'Reporter user ID: %d', 'fanfiction-manager' ), $user_id )
+			: sprintf( /* translators: %s: IP address */ __( 'Reporter IP: %s', 'fanfiction-manager' ), $ip_address );
 		if ( class_exists( 'Fanfic_Moderation_Log' ) ) {
 			Fanfic_Moderation_Log::insert( $moderator_id, 'reporter_blacklisted', 'user', $user_id, $reason );
 		}
@@ -1286,10 +1284,8 @@ class Fanfic_Moderation_Ajax {
 			? __( 'Reporter removed from blacklist.', 'fanfiction-manager' )
 			: __( 'Author removed from blacklist.', 'fanfiction-manager' );
 		$reason     = $user_id
-			/* translators: %d: user ID */
-			? sprintf( __( 'User ID: %d', 'fanfiction-manager' ), $user_id )
-			/* translators: %s: IP address */
-			: sprintf( __( 'IP: %s', 'fanfiction-manager' ), $ip_address );
+			? sprintf( /* translators: %d: user ID */ __( 'User ID: %d', 'fanfiction-manager' ), $user_id )
+			: sprintf( /* translators: %s: IP address */ __( 'IP: %s', 'fanfiction-manager' ), $ip_address );
 
 		if ( class_exists( 'Fanfic_Moderation_Log' ) ) {
 			Fanfic_Moderation_Log::insert( $moderator_id, $log_action, 'user', $user_id, $reason );

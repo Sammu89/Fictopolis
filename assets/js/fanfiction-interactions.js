@@ -102,7 +102,8 @@
 	}
 
 	function fanficFormatViewCountText(count) {
-		return fanficFormatCompactMetricCount(count) + ' ' + (count === 1 ? 'view' : 'views');
+		/* translators: %s: number of views */
+		return sprintf(_n('%s view', '%s views', count, 'fanfiction-manager'), fanficFormatCompactMetricCount(count));
 	}
 
 	function fanficFormatSegmentedMetricCount(count) {

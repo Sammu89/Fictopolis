@@ -361,7 +361,7 @@ class Fanfic_Shortcodes_Author {
 					foreach ( $chapters as $chapter_id ) {
 						$content = get_post_field( 'post_content', $chapter_id );
 						$content = wp_strip_all_tags( $content );
-						$word_count = str_word_count( $content );
+						$word_count = fanfic_count_words( $content );
 						$total_words += $word_count;
 					}
 				}
@@ -517,7 +517,7 @@ class Fanfic_Shortcodes_Author {
 			return $output;
 		}
 
-		return '<span class="author-average-rating">' . number_format( $average_rating, 1 ) . '</span>';
+		return '<span class="author-average-rating">' . esc_html( number_format_i18n( $average_rating, 1 ) ) . '</span>';
 	}
 
 	/**

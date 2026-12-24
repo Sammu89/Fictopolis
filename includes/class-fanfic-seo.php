@@ -900,7 +900,7 @@ class Fanfic_SEO {
         $text = wp_strip_all_tags(strip_shortcodes($content));
 
         // Count words
-        $word_count = str_word_count($text);
+        $word_count = fanfic_count_words($text);
 
         return intval($word_count);
     }
