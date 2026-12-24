@@ -35,16 +35,16 @@ class DisplayTest extends Fanfic_Test_Case {
 		$story_id = $this->create_story( $this->author_id );
 		$this->create_chapter( $story_id );
 		$html = fanfic_get_story_card_html( $story_id );
-		foreach ( array( 'search-story-card-cover', 'Adventure', 'Ongoing', '<dt>Views</dt>', 'Introduction' ) as $text ) {
+		foreach ( array( 'search-story-card-cover', 'Adventure', 'Ongoing', 'dashicons-visibility', 'Introduction' ) as $text ) {
 			$this->assertStringContainsString( $text, $html );
 		}
 
 		$this->hide( 'list', array( 'cover', 'genres', 'views' ) );
 		$html = fanfic_get_story_card_html( $story_id );
-		foreach ( array( 'search-story-card-cover', 'Adventure', '<dt>Views</dt>' ) as $text ) {
+		foreach ( array( 'search-story-card-cover', 'Adventure', 'dashicons-visibility' ) as $text ) {
 			$this->assertStringNotContainsString( $text, $html );
 		}
-		$this->assertStringContainsString( '<dt>Likes</dt>', $html );
+		$this->assertStringContainsString( 'dashicons-thumbs-up', $html );
 
 		$this->hide( 'list', array_keys( Fanfic_Display::get_pages()['list']['items'] ) );
 		$html = fanfic_get_story_card_html( $story_id );

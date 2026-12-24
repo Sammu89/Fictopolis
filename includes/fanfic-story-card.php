@@ -1177,6 +1177,29 @@ function fanfic_get_story_card_html( $story_id ) {
 				<?php if ( '' !== $story_excerpt && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
 					<p class="fanfic-story-card-excerpt search-story-card-intro"><?php echo esc_html( $story_excerpt ); ?></p>
 				<?php endif; ?>
+				<?php
+				$label_groups = array(
+					'warnings' => array( __( 'Warnings', 'fanfiction-manager' ), $warning_items ),
+					'genres'   => array( __( 'Genres', 'fanfiction-manager' ), $genre_items ),
+					'tags'     => array( __( 'Tags', 'fanfiction-manager' ), array() ),
+				);
+				foreach ( $visible_tag_items as $visible_tag_item ) {
+					$label_groups['tags'][1][] = array(
+						'label' => $visible_tag_item,
+						'url'   => fanfic_story_card_build_clean_filter_url( 'search', $visible_tag_item ),
+					);
+				}
+				?>
+				<?php foreach ( $label_groups as $group_key => list( $group_label, $group_items ) ) : ?>
+					<?php if ( ! empty( $group_items ) && Fanfic_Display::shows( 'list', $group_key ) ) : ?>
+						<p class="search-story-card-labels search-story-card-labels--<?php echo esc_attr( $group_key ); ?>">
+							<span class="screen-reader-text"><?php echo esc_html( $group_label ); ?>:</span>
+							<?php foreach ( $group_items as $group_item ) : ?>
+								<a href="<?php echo esc_url( $group_item['url'] ); ?>"><?php echo esc_html( $group_item['label'] ); ?></a>
+							<?php endforeach; ?>
+						</p>
+					<?php endif; ?>
+				<?php endforeach; ?>
 				<dl class="fanfic-facts">
 					<?php if ( Fanfic_Layouts::lists_use( 'covers' ) ) : // The other layouts show these two outside the details. ?>
 						<?php if ( ! empty( $fandom_items ) && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
@@ -1191,35 +1214,6 @@ function fanfic_get_story_card_html( $story_id ) {
 								<dd title="<?php echo esc_attr( $word_count_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ); ?></dd>
 							</div>
 						<?php endif; ?>
-					<?php endif; ?>
-					<?php if ( ! empty( $genre_items ) && Fanfic_Display::shows( 'list', 'genres' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Genres', 'fanfiction-manager' ); ?></dt>
-							<dd><?php echo fanfic_story_card_build_links( $genre_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $warning_items ) && Fanfic_Display::shows( 'list', 'warnings' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Warnings', 'fanfiction-manager' ); ?></dt>
-							<dd><?php echo fanfic_story_card_build_links( $warning_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $visible_tag_items ) && Fanfic_Display::shows( 'list', 'tags' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Tags', 'fanfiction-manager' ); ?></dt>
-							<dd>
-								<?php
-								$tag_items = array();
-								foreach ( $visible_tag_items as $visible_tag_item ) {
-									$tag_items[] = array(
-										'label' => $visible_tag_item,
-										'url'   => fanfic_story_card_build_clean_filter_url( 'search', $visible_tag_item ),
-									);
-								}
-								echo fanfic_story_card_build_links( $tag_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								?>
-							</dd>
-						</div>
 					<?php endif; ?>
 					<?php foreach ( Fanfic_Display::shows( 'list', 'custom' ) ? $custom_taxonomy_rows : array() as $custom_taxonomy_row ) : ?>
 						<div>
@@ -1259,24 +1253,6 @@ function fanfic_get_story_card_html( $story_id ) {
 							</dd>
 						</div>
 					<?php endif; ?>
-					<?php if ( Fanfic_Display::shows( 'list', 'views' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Views', 'fanfiction-manager' ); ?></dt>
-							<dd title="<?php echo esc_attr( $views_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $story_views ) ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( $shows_likes ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Likes', 'fanfiction-manager' ); ?></dt>
-							<dd title="<?php echo esc_attr( $likes_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $story_likes ) ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( Fanfic_Display::shows( 'list', 'followers' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Followers', 'fanfiction-manager' ); ?></dt>
-							<dd title="<?php echo esc_attr( $follows_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $story_follows ) ); ?></dd>
-						</div>
-					<?php endif; ?>
 					<?php if ( '' !== $display_date_type && '' !== $display_date_value && Fanfic_Display::shows( 'list', 'date' ) ) : ?>
 						<div class="search-story-card-date">
 							<dt><?php echo 'updated' === $display_date_type ? esc_html__( 'Updated', 'fanfiction-manager' ) : esc_html__( 'Posted', 'fanfiction-manager' ); ?></dt>
@@ -1284,6 +1260,20 @@ function fanfic_get_story_card_html( $story_id ) {
 						</div>
 					<?php endif; ?>
 				</dl>
+				<?php
+				$numbers = array(
+					'views'     => array( 'visibility', $story_views, $views_help, true ),
+					'likes'     => array( 'thumbs-up', $story_likes, $likes_help, $shows_likes ),
+					'followers' => array( 'heart', $story_follows, $follows_help, true ),
+				);
+				?>
+				<p class="search-story-card-numbers">
+					<?php foreach ( $numbers as $number_key => list( $icon, $number, $help, $is_enabled ) ) : ?>
+						<?php if ( $is_enabled && Fanfic_Display::shows( 'list', $number_key ) ) : ?>
+							<span title="<?php echo esc_attr( $help ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span><span class="screen-reader-text"><?php echo esc_html( $help ); ?></span><span aria-hidden="true"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $number ) ); ?></span></span>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</p>
 			<?php $details = ob_get_clean(); ?>
 			<?php if ( '' !== trim( wp_strip_all_tags( $details ) ) ) : ?>
 				<details class="search-story-card-details">

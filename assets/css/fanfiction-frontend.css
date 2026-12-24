@@ -7928,6 +7928,72 @@ a.fanfic-botaozinho:hover,
 	line-height: 1.5;
 }
 
+/* Lines of labels and numbers, so that they run around the cover too */
+.search-story-card :is(.search-story-card-labels, .search-story-card-numbers) {
+	margin: 0 0 8px;
+	line-height: 1.9;
+}
+
+.search-story-card-labels a {
+	display: inline-block;
+	margin: 0 3px 4px 0;
+	padding: 3px 11px;
+	border: 1px solid transparent;
+	border-radius: var(--fanfic-radius-button);
+	background: var(--background);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.search-story-card-labels--warnings a {
+	border-color: var(--color-error);
+	background: none;
+	color: var(--color-error);
+}
+
+.search-story-card-labels--warnings a::before {
+	content: "\26A0\FE0E  ";
+}
+
+.search-story-card-labels--tags a {
+	margin-right: 8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--color-text-muted);
+	font-weight: 400;
+}
+
+.search-story-card-labels--tags a::before {
+	content: "#";
+}
+
+.search-story-card .search-story-card-numbers {
+	margin: 10px 0 6px;
+}
+
+.search-story-card-numbers:not(:has([title])) {
+	display: none;
+}
+
+.search-story-card-numbers > span {
+	display: inline-block;
+	margin-right: 16px;
+	font-size: 15px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.search-story-card-numbers .dashicons {
+	width: 18px;
+	height: 18px;
+	margin-right: 5px;
+	color: var(--accent-dark);
+	font-size: 18px;
+	vertical-align: text-bottom;
+}
+
 ul.fanfic-list-stories,
 ol.fanfic-list-stories {
 	margin: 0;
