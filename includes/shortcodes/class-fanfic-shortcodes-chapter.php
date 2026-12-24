@@ -565,7 +565,7 @@ class Fanfic_Shortcodes_Chapter {
 		ob_start();
 		?>
 		<div class="fanfic-story-translations fanfic-chapter-translations" aria-label="<?php esc_attr_e( 'Available chapter translations', 'fanfiction-manager' ); ?>">
-			<span class="fanfic-translations-icon" aria-hidden="true">&#127760;</span>
+			<span class="dashicons dashicons-translation" aria-hidden="true"></span>
 			<strong><?php esc_html_e( 'This chapter is also available in:', 'fanfiction-manager' ); ?></strong>
 			<?php if ( 1 === $count ) : ?>
 				<?php $sibling = $siblings[0]; ?>

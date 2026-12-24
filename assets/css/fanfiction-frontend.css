@@ -5738,11 +5738,6 @@ body.fanfic-member-profile .wp-block-post-title {
 
 /* Story View - Translation Banner */
 
-.fanfic-translations-icon {
-	font-size: 1.2em;
-	line-height: 1;
-}
-
 .fanfic-translation-link {
 	font-weight: 600;
 	text-decoration: none;
@@ -5760,20 +5755,6 @@ body.fanfic-member-profile .wp-block-post-title {
 	background: white;
 	cursor: pointer;
 	font-size: 0.95em;
-}
-
-/* Story Card - Translation Indicator */
-.fanfic-story-translations-indicator {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.3em;
-	font-size: 0.85em;
-	color: var(--color-text-muted);
-	margin-top: 0.5em;
-}
-
-.fanfic-story-translations-indicator .fanfic-translations-icon {
-	font-size: 1em;
 }
 
 /* Story Form - Translation Field */
@@ -7928,17 +7909,15 @@ a.fanfic-botaozinho:hover,
 	line-height: 1.5;
 }
 
-/* Lines of labels and numbers, so that they run around the cover too */
-.search-story-card :is(.search-story-card-labels, .search-story-card-numbers) {
+/* Plain lines, so that they run around the cover too */
+.search-story-card :is(.search-story-card-labels, .search-story-card-numbers, .search-story-card-line) {
 	margin: 0 0 8px;
-	line-height: 1.9;
 }
 
 .search-story-card-labels a {
 	display: inline-block;
 	margin: 0 3px 4px 0;
 	padding: 3px 11px;
-	border: 1px solid transparent;
 	border-radius: var(--fanfic-radius-button);
 	background: var(--background);
 	font-size: 13px;
@@ -7946,31 +7925,40 @@ a.fanfic-botaozinho:hover,
 	line-height: 1.4;
 }
 
-.search-story-card-labels--warnings a {
-	border-color: var(--color-error);
-	background: none;
-	color: var(--color-error);
-}
-
-.search-story-card-labels--warnings a::before {
-	content: "\26A0\FE0E  ";
-}
-
-.search-story-card-labels--tags a {
-	margin-right: 8px;
-	padding: 0;
-	border: 0;
-	background: none;
+/* The shape of a paper tag, with its hole */
+.search-story-card-tags a {
+	padding: 3px 10px 3px 24px;
+	border-radius: 0 5px 5px 0;
+	background: radial-gradient(circle at 14px 50%, var(--color-white) 2.5px, color-mix(in srgb, var(--color-text) 9%, white) 3px);
+	clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
 	color: var(--color-text-muted);
-	font-weight: 400;
+	font-weight: 500;
 }
 
-.search-story-card-labels--tags a::before {
-	content: "#";
+/* The shape cuts what is outside it */
+.search-story-card-tags a:focus-visible {
+	outline-offset: -3px;
+}
+
+.search-story-card .search-story-card-line {
+	margin-bottom: 4px;
+	color: var(--color-text-muted);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.search-story-card-date > span {
+	display: inline-block;
+	margin-right: 14px;
+}
+
+.search-story-card-line strong {
+	color: var(--color-text);
+	font-weight: 500;
 }
 
 .search-story-card .search-story-card-numbers {
-	margin: 10px 0 6px;
+	margin: 6px 0 10px;
 }
 
 .search-story-card-numbers:not(:has([title])) {
@@ -7985,13 +7973,16 @@ a.fanfic-botaozinho:hover,
 	white-space: nowrap;
 }
 
-.search-story-card-numbers .dashicons {
+.search-story-card :is(.search-story-card-numbers, .search-story-card-line) .dashicons {
 	width: 18px;
 	height: 18px;
 	margin-right: 5px;
-	color: var(--accent-dark);
 	font-size: 18px;
 	vertical-align: text-bottom;
+}
+
+.search-story-card-numbers .dashicons {
+	color: var(--accent-dark);
 }
 
 ul.fanfic-list-stories,

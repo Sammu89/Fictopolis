@@ -64,9 +64,8 @@
 	line-height: 1.5;
 }
 
-/* The details have the whole summary only when the teaser is cut */
-.search-story-card:not(:has(.is-cut)) .search-story-card-intro,
-.search-story-card:has(.search-story-card-details[open]) .search-story-card-teaser.is-cut {
+/* The details have the whole summary, after the dates */
+.search-story-card:has(.search-story-card-details[open]) .search-story-card-teaser {
 	display: none;
 }
 

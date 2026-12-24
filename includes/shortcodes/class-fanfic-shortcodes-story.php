@@ -487,8 +487,8 @@ class Fanfic_Shortcodes_Story {
 		ob_start();
 		?>
 		<div class="fanfic-story-translations" aria-label="<?php esc_attr_e( 'Available translations', 'fanfiction-manager' ); ?>">
-			<span class="fanfic-translations-icon" aria-hidden="true">&#127760;</span>
-			<strong><?php esc_html_e( 'Also available in:', 'fanfiction-manager' ); ?></strong>
+			<span class="dashicons dashicons-translation" aria-hidden="true"></span>
+			<strong><?php esc_html_e( 'Translations', 'fanfiction-manager' ); ?>:</strong>
 			<?php if ( 1 === $count ) : ?>
 				<?php $sibling = $siblings[0]; ?>
 				<a href="<?php echo esc_url( $sibling['permalink'] ); ?>" class="fanfic-translation-link">

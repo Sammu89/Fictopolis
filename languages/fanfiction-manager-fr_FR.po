@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T11:07:52+00:00\n"
+"PO-Revision-Date: 2026-12-24T11:15:44+00:00\n"
 "POT-Creation-Date: 2026-12-23T11:51:07+00:00\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "Project-Id-Version: Fanfiction Manager\n"
@@ -4020,7 +4020,7 @@ msgid "Chapters"
 msgstr "Chapitres"
 
 #: includes/class-fanfic-database-setup.php:1342
-#: includes/fanfic-story-card.php:1213
+#: includes/fanfic-story-card.php:1237
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:281
 #: templates/template-story-view.php:60
 msgid "Words"
@@ -4086,7 +4086,7 @@ msgstr "Couverture"
 #: includes/class-fanfic-display.php:102
 #: includes/class-fanfic-taxonomies-admin.php:116
 #: includes/class-fanfic-taxonomies-admin.php:765
-#: includes/fanfic-story-card.php:1207
+#: includes/fanfic-story-card.php:1231
 #: includes/functions.php:1392
 #: includes/functions.php:3817
 #: includes/functions.php:5264
@@ -4126,7 +4126,7 @@ msgstr "Résumé"
 #: includes/class-fanfic-taxonomies-admin.php:527
 #: includes/class-fanfic-taxonomies.php:129
 #: includes/class-fanfic-taxonomies.php:131
-#: includes/fanfic-story-card.php:1183
+#: includes/fanfic-story-card.php:1178
 #: includes/functions.php:1390
 #: includes/functions.php:5254
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:442
@@ -4137,7 +4137,7 @@ msgstr "Genres"
 #: includes/class-fanfic-display.php:75
 #: includes/class-fanfic-display.php:101
 #: includes/class-fanfic-taxonomies-admin.php:111
-#: includes/fanfic-story-card.php:1182
+#: includes/fanfic-story-card.php:1208
 #: includes/functions.php:1393
 #: includes/functions.php:5283
 #: includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:86
@@ -4146,7 +4146,7 @@ msgstr "Avertissements"
 
 #: includes/class-fanfic-display.php:76
 #: includes/class-fanfic-display.php:105
-#: includes/fanfic-story-card.php:1184
+#: includes/fanfic-story-card.php:1200
 msgid "Tags"
 msgstr "Étiquettes"
 
@@ -4158,7 +4158,8 @@ msgstr "Taxonomies personnalisées"
 #: includes/class-fanfic-display.php:78
 #: includes/class-fanfic-display.php:93
 #: includes/class-fanfic-taxonomies-admin.php:247
-#: includes/fanfic-story-card.php:1226
+#: includes/fanfic-story-card.php:1218
+#: includes/fanfic-story-card.php:1219
 #: includes/functions.php:1394
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:470
 #: includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:140
@@ -4170,6 +4171,8 @@ msgstr "Langue"
 #: includes/class-fanfic-display.php:79
 #: includes/class-fanfic-display.php:94
 #: includes/class-fanfic-display.php:116
+#: includes/fanfic-story-card.php:1224
+#: includes/shortcodes/class-fanfic-shortcodes-story.php:491
 msgid "Translations"
 msgstr "Traductions"
 
@@ -4518,7 +4521,7 @@ msgstr "Impossible d’écrire le fichier. Vérifiez l’espace disque libre du 
 #: includes/class-fanfic-settings.php:1166
 #: includes/class-fanfic-stories-table.php:287
 #: includes/class-fanfic-wizard.php:898
-#: includes/fanfic-story-card.php:1230
+#: includes/fanfic-story-card.php:1214
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:705
 #: templates/template-dashboard.php:490
 msgid "Unknown"
@@ -6381,7 +6384,7 @@ msgstr "Signalements envoyés"
 
 #: includes/class-fanfic-privacy.php:231
 #: includes/class-fanfic-settings.php:3128
-#: includes/fanfic-story-card.php:1280
+#: includes/fanfic-story-card.php:1252
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1254
 msgid "Details"
 msgstr "Détails"
@@ -9988,77 +9991,12 @@ msgstr "Espagnol (Espagne)"
 msgid "Spanish (Latin America)"
 msgstr "Espagnol (Amérique latine)"
 
-#. translators: %s: word count
-#: includes/fanfic-story-card.php:861
-#, php-format
-msgid "Word count: %s"
-msgstr "Nombre de mots : %s"
+#: includes/fanfic-story-card.php:832
+#: templates/template-story-view.php:81
+msgid "Posted"
+msgstr "Publiée"
 
-#. translators: %s: view count
-#: includes/fanfic-story-card.php:866
-#, php-format
-msgid "Views: %s"
-msgstr "Vues : %s"
-
-#. translators: %s: like count
-#: includes/fanfic-story-card.php:871
-#, php-format
-msgid "Likes: %s"
-msgstr "J’aime : %s"
-
-#. translators: %s: follow count
-#: includes/fanfic-story-card.php:876
-#, php-format
-msgid "Follows: %s"
-msgstr "Abonnés : %s"
-
-#. translators: %s: average rating
-#: includes/fanfic-story-card.php:881
-#, php-format
-msgid "Rating: %s"
-msgstr "Note : %s"
-
-#. translators: %s: age rating
-#: includes/fanfic-story-card.php:1024
-#: includes/shortcodes/class-fanfic-shortcodes-story.php:1202
-#, php-format
-msgid "Age rating: %s"
-msgstr "Classification par âge : %s"
-
-#: includes/fanfic-story-card.php:1132
-#: includes/fanfic-story-card.php:1134
-#: includes/shortcodes/class-fanfic-shortcodes-chapter.php:124
-#: includes/shortcodes/class-fanfic-shortcodes-chapter.php:125
-msgid "Following"
-msgstr "Suivi"
-
-#: includes/fanfic-story-card.php:1150
-#: includes/shortcodes/class-fanfic-shortcodes-buttons.php:832
-#: assets/js/fanfic-recent-activity.js:385
-msgid "chapter"
-msgid_plural "chapters"
-msgstr[0] "chapitre"
-msgstr[1] "chapitres"
-
-#. translators: %s: number of words
-#: includes/fanfic-story-card.php:1153
-#, php-format
-msgid "%s words"
-msgstr "%s mots"
-
-#: includes/fanfic-story-card.php:1240
-msgid "Also available in"
-msgstr "Aussi disponible en"
-
-#. translators: %d: number of translations
-#: includes/fanfic-story-card.php:1248
-#, php-format
-msgid "%d translation"
-msgid_plural "%d translations"
-msgstr[0] "%d traduction"
-msgstr[1] "%d traductions"
-
-#: includes/fanfic-story-card.php:1258
+#: includes/fanfic-story-card.php:835
 #: includes/shortcodes/class-fanfic-shortcodes-chapter.php:403
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:292
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:714
@@ -10068,10 +10006,63 @@ msgstr[1] "%d traductions"
 msgid "Updated"
 msgstr "Mise à jour"
 
-#: includes/fanfic-story-card.php:1258
-#: templates/template-story-view.php:81
-msgid "Posted"
-msgstr "Publiée"
+#. translators: %s: word count
+#: includes/fanfic-story-card.php:851
+#, php-format
+msgid "Word count: %s"
+msgstr "Nombre de mots : %s"
+
+#. translators: %s: view count
+#: includes/fanfic-story-card.php:856
+#, php-format
+msgid "Views: %s"
+msgstr "Vues : %s"
+
+#. translators: %s: like count
+#: includes/fanfic-story-card.php:861
+#, php-format
+msgid "Likes: %s"
+msgstr "J’aime : %s"
+
+#. translators: %s: follow count
+#: includes/fanfic-story-card.php:866
+#, php-format
+msgid "Follows: %s"
+msgstr "Abonnés : %s"
+
+#. translators: %s: average rating
+#: includes/fanfic-story-card.php:871
+#, php-format
+msgid "Rating: %s"
+msgstr "Note : %s"
+
+#. translators: %s: age rating
+#: includes/fanfic-story-card.php:1014
+#: includes/shortcodes/class-fanfic-shortcodes-story.php:1202
+#, php-format
+msgid "Age rating: %s"
+msgstr "Classification par âge : %s"
+
+#: includes/fanfic-story-card.php:1122
+#: includes/fanfic-story-card.php:1124
+#: includes/shortcodes/class-fanfic-shortcodes-chapter.php:124
+#: includes/shortcodes/class-fanfic-shortcodes-chapter.php:125
+msgid "Following"
+msgstr "Suivi"
+
+#: includes/fanfic-story-card.php:1140
+#: includes/shortcodes/class-fanfic-shortcodes-buttons.php:832
+#: assets/js/fanfic-recent-activity.js:385
+msgid "chapter"
+msgid_plural "chapters"
+msgstr[0] "chapitre"
+msgstr[1] "chapitres"
+
+#. translators: %s: number of words
+#: includes/fanfic-story-card.php:1143
+#, php-format
+msgid "%s words"
+msgstr "%s mots"
 
 #: includes/functions.php:27
 #: includes/functions.php:32
@@ -11748,10 +11739,6 @@ msgstr "Langue de l’histoire"
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:489
 msgid "Available translations"
 msgstr "Traductions disponibles"
-
-#: includes/shortcodes/class-fanfic-shortcodes-story.php:491
-msgid "Also available in:"
-msgstr "Également disponible en :"
 
 #. translators: 1: place of the story in the series, 2: link to the series
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:532
