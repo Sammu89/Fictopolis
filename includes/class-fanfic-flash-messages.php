@@ -17,10 +17,35 @@ class Fanfic_Flash_Messages {
     private static $session_key = 'fanfic_flash_messages';
 
     /**
+     * Messages of the previous page, read before the output starts.
+     */
+    private static $loaded = [];
+
+    /**
+     * Register hooks.
+     */
+    public static function init() {
+        // Last, so that a page that redirects leaves the messages for the next one.
+        add_action( 'template_redirect', [ __CLASS__, 'load_messages' ], PHP_INT_MAX );
+    }
+
+    /**
+     * Read the messages while a session can still start.
+     *
+     * The template shows them after the start of the page was sent, and then it is too late.
+     */
+    public static function load_messages() {
+        if ( isset( $_COOKIE[ session_name() ] ) && ! is_404() && ! is_feed() ) {
+            self::$loaded = self::get_messages();
+            session_write_close();
+        }
+    }
+
+    /**
      * Start the session if it's not already started.
      */
     private static function maybe_start_session() {
-        if ( ! session_id() && ! headers_sent() ) {
+        if ( PHP_SESSION_ACTIVE !== session_status() && ! headers_sent() ) {
             session_start();
         }
     }
@@ -52,9 +77,10 @@ class Fanfic_Flash_Messages {
     public static function get_messages() {
         self::maybe_start_session();
         
-        $messages = [];
+        $messages     = self::$loaded;
+        self::$loaded = [];
         if ( isset( $_SESSION[ self::$session_key ] ) && is_array( $_SESSION[ self::$session_key ] ) ) {
-            $messages = $_SESSION[ self::$session_key ];
+            $messages = array_merge( $messages, $_SESSION[ self::$session_key ] );
             unset( $_SESSION[ self::$session_key ] );
         }
         

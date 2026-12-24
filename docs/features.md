@@ -92,7 +92,13 @@
 - "Enable RSS Feeds" in the settings turns them off. Code: `includes/class-fanfic-feeds.php`.
 
 ## Export/Import
-- CSV format for stories, chapters, taxonomies (idea for upgrade—see ideas-for-upgrade.md).
+- **Content** (Settings → Import / Export): a ZIP file with all the stories or only the chosen ones, hidden ones too, with chapters, images, classification, series, translations, authors, comments, stars, votes and views. Accounts of readers are an option, off by default. Without them, comments keep only the name, votes stay as totals, and follows are left out.
+- **Settings**: a JSON file with the options, appearance, home page, email texts and lists. The reCAPTCHA keys, pages and addresses are left out.
+- **Stories of an author**: a section of the dashboard. The file has no comments, votes or views. The stories arrive hidden, and only with genres, fandoms, warnings and so on that the other site has. Suspended authors can export but not import.
+- Passwords, IP addresses, reports, blocks and moderation messages are never exported.
+- Accounts are matched by email and never changed. Missing ones are created as author or reader, whatever they were before, and nobody gets an email.
+- Importing the same file again skips what is already there. A long import stops after 40 seconds (filter `fanfic_import_time_budget`), and the same file continues it.
+- Every value of a file is treated as untrusted. Code: `includes/class-fanfic-export.php`, `class-fanfic-import.php`, `class-fanfic-settings-transfer.php` and `class-fanfic-author-transfer.php`.
 
 ## Ideas for Upgrade
 - Authors invite co-authors to collaborate on stories.

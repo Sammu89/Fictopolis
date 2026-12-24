@@ -2193,6 +2193,16 @@ function fanfic_current_user_can_add_images() {
 }
 
 /**
+ * Image types that people can upload, by extension.
+ */
+const FANFIC_IMAGE_MIMES = array(
+	'jpg|jpeg|jpe' => 'image/jpeg',
+	'png'          => 'image/png',
+	'gif'          => 'image/gif',
+	'webp'         => 'image/webp',
+);
+
+/**
  * Handle an image upload from a form field
  *
  * @param string $file_key Upload field name.
@@ -2234,12 +2244,7 @@ function fanfic_handle_image_upload( $file_key, $context_label, &$errors ) {
 		return null;
 	}
 
-	$allowed_mimes = array(
-		'jpg|jpeg|jpe' => 'image/jpeg',
-		'png'          => 'image/png',
-		'gif'          => 'image/gif',
-		'webp'         => 'image/webp',
-	);
+	$allowed_mimes = FANFIC_IMAGE_MIMES;
 
 	$filetype = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], $allowed_mimes );
 	if ( empty( $filetype['type'] ) ) {
@@ -2268,8 +2273,22 @@ function fanfic_handle_image_upload( $file_key, $context_label, &$errors ) {
 		return null;
 	}
 
+	return fanfic_create_image_attachment( $upload, $file['name'] );
+}
+
+/**
+ * Put an uploaded image in the media library
+ *
+ * @since 2.15.0
+ * @param array    $upload    Result of wp_handle_upload() or wp_handle_sideload().
+ * @param string   $name      Original file name.
+ * @param bool     $optimize  Whether to make a large image smaller and turn it into WebP.
+ * @param int|null $author_id Owner of the image, null for the current user.
+ * @return array{url:string,attachment_id:int}
+ */
+function fanfic_create_image_attachment( $upload, $name, $optimize = true, $author_id = null ) {
 	// --- Begin Image Optimization ---
-	if ( ! empty( $upload['file'] ) ) {
+	if ( $optimize && ! empty( $upload['file'] ) ) {
 		$image_editor = wp_get_image_editor( $upload['file'] );
 
 		if ( ! is_wp_error( $image_editor ) ) {
@@ -2297,9 +2316,6 @@ function fanfic_handle_image_upload( $file_key, $context_label, &$errors ) {
 				$upload['file'] = $saved_image['path'];
 				$upload['url'] = str_replace( $path_info['basename'], $new_filename, $upload['url'] );
 				$upload['type'] = 'image/webp';
-
-				// Update the file name in the original $_FILES array for consistency
-				$_FILES[ $file_key ]['name'] = $new_filename;
 			}
 		}
 	}
@@ -2311,14 +2327,17 @@ function fanfic_handle_image_upload( $file_key, $context_label, &$errors ) {
 		$attachment_id = wp_insert_attachment(
 			array(
 				'post_mime_type' => $upload['type'],
-				'post_title'     => sanitize_file_name( $file['name'] ),
+				'post_title'     => sanitize_file_name( $name ),
 				'post_content'   => '',
 				'post_status'    => 'inherit',
+				'post_author'    => null === $author_id ? get_current_user_id() : $author_id,
 			),
 			$upload['file']
 		);
 
 		if ( $attachment_id ) {
+			// Only images with this mark are deleted when nothing uses them.
+			add_post_meta( $attachment_id, Fanfic_Media_Cleanup::UPLOAD_META, 1, true );
 			$attachment_data = wp_generate_attachment_metadata( $attachment_id, $upload['file'] );
 			wp_update_attachment_metadata( $attachment_id, $attachment_data );
 		}

@@ -1,6 +1,6 @@
 # Tests
 
-PHPUnit tests that run the plugin inside a real WordPress. They cover follows and notifications, counters, visibility, import and the privacy tools.
+PHPUnit tests that run the plugin inside a real WordPress. They cover follows and notifications, counters, visibility, export and import, and the privacy tools.
 
 GitHub runs them on every pull request. To run them on your computer:
 

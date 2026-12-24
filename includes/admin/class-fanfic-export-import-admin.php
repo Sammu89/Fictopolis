@@ -2,7 +2,7 @@
 /**
  * Export/Import Admin Interface Class
  *
- * Handles the admin interface for CSV export and import functionality.
+ * The page where the owner of the site exports and imports content and settings.
  *
  * @package FanfictionManager
  * @subpackage Admin
@@ -17,11 +17,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Fanfic_Export_Import_Admin
  *
- * Manages the export/import admin page and AJAX handlers.
- *
  * @since 1.0.0
  */
 class Fanfic_Export_Import_Admin {
+
+	/**
+	 * Requests of this page, with the function that handles each one.
+	 */
+	const ACTIONS = array(
+		'fanfic_export_content'  => 'export_content',
+		'fanfic_export_settings' => 'export_settings',
+		'fanfic_import_content'  => 'import_content',
+		'fanfic_import_settings' => 'import_settings',
+	);
+
+	/**
+	 * Start of the transient with the result to show to a user.
+	 */
+	const RESULT_TRANSIENT = 'fanfic_transfer_result_';
 
 	/**
 	 * Initialize the export/import admin class
@@ -30,13 +43,152 @@ class Fanfic_Export_Import_Admin {
 	 * @return void
 	 */
 	public static function init() {
-		// Handle export requests
-		add_action( 'admin_post_fanfic_export_stories', array( __CLASS__, 'handle_export_stories' ) );
-		add_action( 'admin_post_fanfic_export_chapters', array( __CLASS__, 'handle_export_chapters' ) );
-		add_action( 'admin_post_fanfic_export_taxonomies', array( __CLASS__, 'handle_export_taxonomies' ) );
+		foreach ( array_keys( self::ACTIONS ) as $action ) {
+			add_action( 'admin_post_' . $action, array( __CLASS__, 'handle_request' ) );
+		}
+	}
 
-		// Handle import requests
-		add_action( 'admin_post_fanfic_import_upload', array( __CLASS__, 'handle_import_upload' ) );
+	/**
+	 * Check a request of this page and handle it
+	 *
+	 * @since 2.15.0
+	 * @return void
+	 */
+	public static function handle_request() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+		}
+
+		if ( Fanfic_Import::is_upload_too_large() ) {
+			$result = Fanfic_Import::get_too_large_error();
+		} else {
+			$action = substr( current_action(), strlen( 'admin_post_' ) );
+			check_admin_referer( $action );
+			$result = call_user_func( array( __CLASS__, self::ACTIONS[ $action ] ) );
+		}
+
+		if ( is_wp_error( $result ) ) {
+			$result = array(
+				'type'  => 'error',
+				'lines' => array( $result->get_error_message() ),
+			);
+		}
+		set_transient( self::RESULT_TRANSIENT . get_current_user_id(), $result, 10 * MINUTE_IN_SECONDS );
+
+		wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=import-export' ) );
+		exit;
+	}
+
+	/**
+	 * Send a file with stories
+	 *
+	 * @since 2.15.0
+	 * @return WP_Error Only when it fails. Otherwise the request ends here.
+	 */
+	private static function export_content() {
+		// phpcs:disable WordPress.Security.NonceVerification -- Checked in handle_request().
+		$story_ids = array();
+		if ( isset( $_POST['which'] ) && 'some' === $_POST['which'] ) {
+			$story_ids = isset( $_POST['story_ids'] ) ? wp_parse_id_list( sanitize_text_field( wp_unslash( $_POST['story_ids'] ) ) ) : array();
+			$story_ids = array_filter( $story_ids );
+			if ( ! $story_ids ) {
+				return new WP_Error( 'no_stories', __( 'Choose at least one story.', 'fanfiction-manager' ) );
+			}
+		}
+		$with_readers = ! empty( $_POST['with_readers'] );
+		// phpcs:enable
+
+		$path   = wp_tempnam( 'fanfic-export' );
+		$result = Fanfic_Export::export_content( $path, $story_ids, $with_readers );
+		if ( is_wp_error( $result ) ) {
+			wp_delete_file( $path );
+			return $result;
+		}
+
+		Fanfic_Export::send_file( $path, Fanfic_Export::get_file_name( 'content', 'zip' ) );
+	}
+
+	/**
+	 * Send a file with the settings
+	 *
+	 * @since 2.15.0
+	 * @return void
+	 */
+	private static function export_settings() {
+		$path = wp_tempnam( 'fanfic-settings' );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions
+		file_put_contents( $path, wp_json_encode( Fanfic_Settings_Transfer::export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
+
+		Fanfic_Export::send_file( $path, Fanfic_Export::get_file_name( 'settings', 'json' ) );
+	}
+
+	/**
+	 * Import a content file, or only count what it has
+	 *
+	 * @since 2.15.0
+	 * @return array|WP_Error Result to show.
+	 */
+	private static function import_content() {
+		$path = self::get_upload( 'zip' );
+		if ( is_wp_error( $path ) ) {
+			return $path;
+		}
+
+		$dry_run = ! empty( $_POST['dry_run'] ); // phpcs:ignore WordPress.Security.NonceVerification -- Checked in handle_request().
+		$report  = Fanfic_Import::import_content( $path, $dry_run );
+		if ( is_wp_error( $report ) ) {
+			return $report;
+		}
+
+		$lines = Fanfic_Import::get_summary( $report, $dry_run );
+		if ( $dry_run ) {
+			array_unshift( $lines, __( 'Nothing was changed. This is what the file would add:', 'fanfiction-manager' ) );
+		} elseif ( $report['users'] ) {
+			$lines[] = __( 'The new accounts got no email. Their owners choose a password with the "Lost your password?" link of the login page.', 'fanfiction-manager' );
+		}
+
+		return array(
+			'type'  => $dry_run ? 'info' : ( $report['messages'] || $report['remaining'] ? 'warning' : 'success' ),
+			'lines' => $lines,
+			'more'  => $report['messages'],
+		);
+	}
+
+	/**
+	 * Import a settings file
+	 *
+	 * @since 2.15.0
+	 * @return array|WP_Error Result to show.
+	 */
+	private static function import_settings() {
+		$path = self::get_upload( 'json' );
+		$data = is_wp_error( $path ) ? $path : Fanfic_Import::read_settings( $path );
+		if ( is_wp_error( $data ) ) {
+			return $data;
+		}
+
+		$count = Fanfic_Settings_Transfer::import( $data );
+
+		return array(
+			'type'  => 'success',
+			'lines' => array(
+				__( 'Settings imported.', 'fanfiction-manager' ),
+				/* translators: 1: number of added items, 2: number of changed items */
+				sprintf( __( 'Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d changed.', 'fanfiction-manager' ), $count['added'], $count['updated'] ),
+			),
+		);
+	}
+
+	/**
+	 * Get the uploaded file
+	 *
+	 * @since 2.15.0
+	 * @param string $extension Expected extension.
+	 * @return string|WP_Error Path.
+	 */
+	private static function get_upload( $extension ) {
+		// phpcs:ignore WordPress.Security -- The nonce is checked in handle_request(), and the file when it is read.
+		return Fanfic_Import::validate_uploaded_file( isset( $_FILES['file'] ) ? $_FILES['file'] : null, $extension );
 	}
 
 	/**
@@ -46,489 +198,93 @@ class Fanfic_Export_Import_Admin {
 	 * @return void
 	 */
 	public static function render_page() {
-		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
-		// Get export statistics
-		$stats = Fanfic_Export::get_export_stats();
+		/* translators: %s: size, for example 64 MB */
+		$size_help = sprintf( __( 'This server accepts files up to %s.', 'fanfiction-manager' ), size_format( wp_max_upload_size() ) );
 
+		self::render_result();
 		?>
-		<div class="fanfic-export-import-admin">
-			<?php self::display_notices(); ?>
-			<p><?php esc_html_e( 'Export visible stories, chapters and taxonomies to CSV files, or add them from CSV files.', 'fanfiction-manager' ); ?></p>
-			<p><?php esc_html_e( 'The files hold text, genres and status. They do not hold covers, fandoms, warnings, tags, comments, users or interactions, so they do not replace a site backup.', 'fanfiction-manager' ); ?></p>
-			<p><?php esc_html_e( 'To copy stories, import the taxonomies file first, then stories, then chapters. Imported stories stay hidden until you publish them.', 'fanfiction-manager' ); ?></p>
+		<div class="fanfic-transfer">
+			<div class="card">
+				<h2><?php esc_html_e( 'Export content', 'fanfiction-manager' ); ?></h2>
+				<p><?php esc_html_e( 'A ZIP file with stories, hidden ones too: chapters, images, genres, fandoms, warnings, tags, series, translations, authors, comments, views and votes.', 'fanfiction-manager' ); ?></p>
+				<?php self::render_form_start( 'fanfic_export_content' ); ?>
+					<?php self::render_story_choice(); ?>
+					<p>
+						<label>
+							<input type="checkbox" name="with_readers" value="1" aria-describedby="fanfic-readers-help">
+							<?php esc_html_e( 'Include the accounts of readers', 'fanfiction-manager' ); ?>
+						</label>
+					</p>
+					<p class="description" id="fanfic-readers-help"><?php esc_html_e( 'With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out.', 'fanfiction-manager' ); ?></p>
+					<p class="description"><?php esc_html_e( 'The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks.', 'fanfiction-manager' ); ?></p>
+					<?php submit_button( __( 'Export Content', 'fanfiction-manager' ), 'primary', 'submit', true, array( 'id' => 'fanfic-export-content' ) ); ?>
+				</form>
+			</div>
 
-			<div class="fanfic-export-import-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+			<div class="card">
+				<h2><?php esc_html_e( 'Import content', 'fanfiction-manager' ); ?></h2>
+				<p><?php esc_html_e( 'Adds the stories of a content file. Stories that are already here are not repeated or changed.', 'fanfiction-manager' ); ?></p>
+				<p><?php esc_html_e( 'Authors are recognised by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fanfiction-manager' ); ?></p>
+				<?php self::render_form_start( 'fanfic_import_content', true ); ?>
+					<?php self::render_file_field( 'fanfic-content-file', __( 'Content file (.zip)', 'fanfiction-manager' ), '.zip', $size_help ); ?>
+					<p>
+						<label>
+							<input type="checkbox" name="dry_run" value="1">
+							<?php esc_html_e( 'Only check the file, without importing', 'fanfiction-manager' ); ?>
+						</label>
+					</p>
+					<?php submit_button( __( 'Import Content', 'fanfiction-manager' ), 'secondary', 'submit', true, array( 'id' => 'fanfic-import-content' ) ); ?>
+				</form>
+			</div>
 
-				<!-- Export Section -->
-				<div class="fanfic-export-section">
-					<div style="background: #fff; border: 1px solid #ccd0d4; border-radius: 4px; padding: 20px; box-shadow: 0 1px 1px rgba(0,0,0,.04);">
-						<h2 style="margin-top: 0;"><?php esc_html_e( 'Export Data', 'fanfiction-manager' ); ?></h2>
-						<p><?php esc_html_e( 'Download your data as CSV files.', 'fanfiction-manager' ); ?></p>
+			<div class="card">
+				<h2><?php esc_html_e( 'Export settings', 'fanfiction-manager' ); ?></h2>
+				<p><?php esc_html_e( 'A file with the options, appearance, home page, email texts, and the lists of genres, statuses, fandoms, warnings, languages and your own taxonomies.', 'fanfiction-manager' ); ?></p>
+				<p class="description"><?php esc_html_e( 'The reCAPTCHA keys, the pages and the addresses are left out, because they are different on each site.', 'fanfiction-manager' ); ?></p>
+				<?php self::render_form_start( 'fanfic_export_settings' ); ?>
+					<?php submit_button( __( 'Export Settings', 'fanfiction-manager' ), 'primary', 'submit', true, array( 'id' => 'fanfic-export-settings' ) ); ?>
+				</form>
+			</div>
 
-						<!-- Export Statistics -->
-						<div class="fanfic-export-stats" style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
-							<h3 style="margin-top: 0; font-size: 14px;"><?php esc_html_e( 'Available Data', 'fanfiction-manager' ); ?></h3>
-							<ul style="margin: 0; padding-left: 20px;">
-								<li>
-									<?php
-									printf(
-										/* translators: %d: number of stories */
-										esc_html__( 'Stories: %d visible', 'fanfiction-manager' ),
-										absint( $stats['total_stories'] )
-									);
-									?>
-								</li>
-								<li>
-									<?php
-									printf(
-										/* translators: %d: number of chapters */
-										esc_html__( 'Chapters: %d visible', 'fanfiction-manager' ),
-										absint( $stats['total_chapters'] )
-									);
-									?>
-								</li>
-								<li>
-									<?php
-									printf(
-										/* translators: %d: number of genres */
-										esc_html__( 'Genres: %d', 'fanfiction-manager' ),
-										absint( $stats['total_genres'] )
-									);
-									?>
-								</li>
-								<li>
-									<?php
-									printf(
-										/* translators: %d: number of statuses */
-										esc_html__( 'Statuses: %d', 'fanfiction-manager' ),
-										absint( $stats['total_statuses'] )
-									);
-									?>
-								</li>
-							</ul>
-						</div>
-
-						<!-- Export Stories -->
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom: 15px;">
-							<input type="hidden" name="action" value="fanfic_export_stories">
-							<?php wp_nonce_field( 'fanfic_export_stories_nonce', 'fanfic_export_stories_nonce' ); ?>
-
-							<h3 style="font-size: 14px; margin-bottom: 10px;">
-								<span class="dashicons dashicons-book" style="vertical-align: middle;"></span>
-								<?php esc_html_e( 'Export Stories', 'fanfiction-manager' ); ?>
-							</h3>
-							<p class="description" style="margin-bottom: 10px;">
-								<?php esc_html_e( 'Export all visible stories with metadata, genres, status, views, and ratings.', 'fanfiction-manager' ); ?>
-							</p>
-							<?php submit_button( __( 'Download Stories CSV', 'fanfiction-manager' ), 'secondary', 'submit', false, array( 'style' => 'margin-top: 10px;' ) ); ?>
-						</form>
-
-						<hr style="margin: 20px 0;">
-
-						<!-- Export Chapters -->
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom: 15px;">
-							<input type="hidden" name="action" value="fanfic_export_chapters">
-							<?php wp_nonce_field( 'fanfic_export_chapters_nonce', 'fanfic_export_chapters_nonce' ); ?>
-
-							<h3 style="font-size: 14px; margin-bottom: 10px;">
-								<span class="dashicons dashicons-media-text" style="vertical-align: middle;"></span>
-								<?php esc_html_e( 'Export Chapters', 'fanfiction-manager' ); ?>
-							</h3>
-							<p class="description" style="margin-bottom: 10px;">
-								<?php esc_html_e( 'Export all visible chapters with their content, metadata, views, and ratings.', 'fanfiction-manager' ); ?>
-							</p>
-							<?php submit_button( __( 'Download Chapters CSV', 'fanfiction-manager' ), 'secondary', 'submit', false, array( 'style' => 'margin-top: 10px;' ) ); ?>
-						</form>
-
-						<hr style="margin: 20px 0;">
-
-						<!-- Export Taxonomies -->
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-							<input type="hidden" name="action" value="fanfic_export_taxonomies">
-							<?php wp_nonce_field( 'fanfic_export_taxonomies_nonce', 'fanfic_export_taxonomies_nonce' ); ?>
-
-							<h3 style="font-size: 14px; margin-bottom: 10px;">
-								<span class="dashicons dashicons-tag" style="vertical-align: middle;"></span>
-								<?php esc_html_e( 'Export Taxonomies', 'fanfiction-manager' ); ?>
-							</h3>
-							<p class="description" style="margin-bottom: 10px;">
-								<?php esc_html_e( 'Export all genres, statuses, and custom taxonomies with their hierarchies.', 'fanfiction-manager' ); ?>
-							</p>
-							<?php submit_button( __( 'Download Taxonomies CSV', 'fanfiction-manager' ), 'secondary', 'submit', false, array( 'style' => 'margin-top: 10px;' ) ); ?>
-						</form>
-					</div>
-				</div>
-
-				<!-- Import Section -->
-				<div class="fanfic-import-section">
-					<div style="background: #fff; border: 1px solid #ccd0d4; border-radius: 4px; padding: 20px; box-shadow: 0 1px 1px rgba(0,0,0,.04);">
-						<h2 style="margin-top: 0;"><?php esc_html_e( 'Import Data', 'fanfiction-manager' ); ?></h2>
-						<p><?php esc_html_e( 'Upload CSV files to import stories, chapters, or taxonomies.', 'fanfiction-manager' ); ?></p>
-
-						<!-- Import Form -->
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" id="fanfic-import-form">
-							<input type="hidden" name="action" value="fanfic_import_upload">
-							<?php wp_nonce_field( 'fanfic_import_upload_nonce', 'fanfic_import_upload_nonce' ); ?>
-
-							<table class="form-table" role="presentation">
-								<tbody>
-									<tr>
-										<th scope="row">
-											<label for="import_type"><?php esc_html_e( 'Import Type', 'fanfiction-manager' ); ?></label>
-										</th>
-										<td>
-											<select name="import_type" id="import_type" required>
-												<option value=""><?php esc_html_e( '-- Select Type --', 'fanfiction-manager' ); ?></option>
-												<option value="stories"><?php esc_html_e( 'Stories', 'fanfiction-manager' ); ?></option>
-												<option value="chapters"><?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?></option>
-												<option value="taxonomies"><?php esc_html_e( 'Taxonomies', 'fanfiction-manager' ); ?></option>
-											</select>
-										</td>
-									</tr>
-
-									<tr>
-										<th scope="row">
-											<label for="csv_file"><?php esc_html_e( 'CSV File', 'fanfiction-manager' ); ?></label>
-										</th>
-										<td>
-											<input type="file" name="csv_file" id="csv_file" accept=".csv" required>
-											<p class="description">
-												<?php esc_html_e( 'Maximum file size: 10MB. Only CSV files are allowed.', 'fanfiction-manager' ); ?>
-											</p>
-										</td>
-									</tr>
-
-									<tr>
-										<th scope="row">
-											<label for="dry_run"><?php esc_html_e( 'Dry Run', 'fanfiction-manager' ); ?></label>
-										</th>
-										<td>
-											<label>
-												<input type="checkbox" name="dry_run" id="dry_run" value="1" checked>
-												<?php esc_html_e( 'Preview import without making changes (recommended)', 'fanfiction-manager' ); ?>
-											</label>
-											<p class="description">
-												<?php esc_html_e( 'When enabled, the import will validate the CSV file and show what would be imported without actually creating any data.', 'fanfiction-manager' ); ?>
-											</p>
-										</td>
-									</tr>
-								</tbody>
-							</table>
-
-							<p class="submit">
-								<?php submit_button( __( 'Upload and Process', 'fanfiction-manager' ), 'primary', 'submit', false ); ?>
-							</p>
-						</form>
-
-						<!-- Sample CSV Format -->
-						<hr style="margin: 30px 0;">
-						<div class="fanfic-csv-format-info">
-							<h3 style="font-size: 14px;"><?php esc_html_e( 'CSV Format Requirements', 'fanfiction-manager' ); ?></h3>
-
-							<details style="margin: 15px 0;">
-								<summary style="cursor: pointer; font-weight: 600; padding: 5px 0;">
-									<?php esc_html_e( 'Stories CSV Format', 'fanfiction-manager' ); ?>
-								</summary>
-								<div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
-									<p><strong><?php esc_html_e( 'Required columns:', 'fanfiction-manager' ); ?></strong></p>
-									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Title</code> - Story title</li>
-										<li><code>Author ID</code> - WordPress user ID</li>
-										<li><code>Introduction</code> - Story summary/excerpt</li>
-										<li><code>Genres</code> - Pipe-separated (e.g., "Drama|Romance")</li>
-										<li><code>Status</code> - Story status (e.g., "Ongoing")</li>
-									</ul>
-									<p><strong><?php esc_html_e( 'Optional columns:', 'fanfiction-manager' ); ?></strong></p>
-									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>ID</code> - Story ID that the chapters file uses</li>
-										<li><code>Publication Date</code> - Publication date</li>
-										<li><code>Featured</code> - "Yes" or "No"</li>
-									</ul>
-								</div>
-							</details>
-
-							<details style="margin: 15px 0;">
-								<summary style="cursor: pointer; font-weight: 600; padding: 5px 0;">
-									<?php esc_html_e( 'Chapters CSV Format', 'fanfiction-manager' ); ?>
-								</summary>
-								<div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
-									<p><strong><?php esc_html_e( 'Required columns:', 'fanfiction-manager' ); ?></strong></p>
-									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Story ID</code> - Parent story ID</li>
-										<li><code>Title</code> - Chapter title (may be empty)</li>
-										<li><code>Content</code> - Chapter content (HTML allowed)</li>
-									</ul>
-									<p><strong><?php esc_html_e( 'Optional columns:', 'fanfiction-manager' ); ?></strong></p>
-									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Chapter Number</code> - Next free number if empty</li>
-										<li><code>Chapter Type</code> - "prologue", "chapter", or "epilogue"</li>
-										<li><code>Publication Date</code> - Publication date</li>
-									</ul>
-								</div>
-							</details>
-
-							<details style="margin: 15px 0;">
-								<summary style="cursor: pointer; font-weight: 600; padding: 5px 0;">
-									<?php esc_html_e( 'Taxonomies CSV Format', 'fanfiction-manager' ); ?>
-								</summary>
-								<div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
-									<p><strong><?php esc_html_e( 'Required columns:', 'fanfiction-manager' ); ?></strong></p>
-									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Taxonomy</code> - Taxonomy slug (e.g., "fanfiction_genre")</li>
-										<li><code>Term Name</code> - Term name</li>
-										<li><code>Slug</code> - Term slug</li>
-									</ul>
-									<p><strong><?php esc_html_e( 'Optional columns:', 'fanfiction-manager' ); ?></strong></p>
-									<ul style="margin: 5px 0; padding-left: 20px;">
-										<li><code>Parent Name</code> - Parent term name (for hierarchical)</li>
-										<li><code>Description</code> - Term description</li>
-									</ul>
-								</div>
-							</details>
-						</div>
-					</div>
-				</div>
+			<div class="card">
+				<h2><?php esc_html_e( 'Import settings', 'fanfiction-manager' ); ?></h2>
+				<p><?php esc_html_e( 'Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them.', 'fanfiction-manager' ); ?></p>
+				<p class="description"><?php esc_html_e( 'This cannot be undone. Export the current settings first if you may want them back.', 'fanfiction-manager' ); ?></p>
+				<?php self::render_form_start( 'fanfic_import_settings', true ); ?>
+					<?php self::render_file_field( 'fanfic-settings-file', __( 'Settings file (.json)', 'fanfiction-manager' ), '.json', $size_help ); ?>
+					<?php submit_button( __( 'Import Settings', 'fanfiction-manager' ), 'secondary', 'submit', true, array( 'id' => 'fanfic-import-settings' ) ); ?>
+				</form>
 			</div>
 		</div>
-
-		<style>
-		.fanfic-export-import-admin h2 {
-			color: #1d2327;
-			font-size: 18px;
-		}
-		.fanfic-export-import-admin h3 {
-			color: #1d2327;
-		}
-		.fanfic-export-import-admin .button {
-			display: inline-flex;
-			align-items: center;
-			gap: 5px;
-		}
-		.fanfic-export-import-admin .dashicons {
-			font-size: 16px;
-		}
-		.fanfic-export-import-admin details summary {
-			transition: color 0.2s;
-		}
-		.fanfic-export-import-admin details summary:hover {
-			color: #2271b1;
-		}
-		.fanfic-export-import-admin code {
-			background: #fff;
-			padding: 2px 6px;
-			border-radius: 3px;
-			font-family: Consolas, Monaco, monospace;
-			font-size: 13px;
-		}
-		@media (max-width: 1024px) {
-			.fanfic-export-import-container {
-				grid-template-columns: 1fr !important;
-			}
-		}
-		</style>
 		<?php
 	}
 
 	/**
-	 * Handle export stories request
+	 * Render the result of the last import
 	 *
-	 * @since 1.0.0
+	 * @since 2.15.0
 	 * @return void
 	 */
-	public static function handle_export_stories() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_export_stories_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_export_stories_nonce'] ) ), 'fanfic_export_stories_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Export stories
-		Fanfic_Export::export_stories();
-	}
-
-	/**
-	 * Handle export chapters request
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_export_chapters() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_export_chapters_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_export_chapters_nonce'] ) ), 'fanfic_export_chapters_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Export chapters
-		Fanfic_Export::export_chapters();
-	}
-
-	/**
-	 * Handle export taxonomies request
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_export_taxonomies() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_export_taxonomies_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_export_taxonomies_nonce'] ) ), 'fanfic_export_taxonomies_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Export taxonomies
-		Fanfic_Export::export_taxonomies();
-	}
-
-	/**
-	 * Handle import upload request
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_import_upload() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_import_upload_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_import_upload_nonce'] ) ), 'fanfic_import_upload_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Get import type
-		$import_type = isset( $_POST['import_type'] ) ? sanitize_text_field( wp_unslash( $_POST['import_type'] ) ) : '';
-		if ( ! in_array( $import_type, array( 'stories', 'chapters', 'taxonomies' ), true ) ) {
-			wp_die( esc_html__( 'Invalid import type.', 'fanfiction-manager' ) );
-		}
-
-		// Check if file was uploaded
-		if ( empty( $_FILES['csv_file'] ) || empty( $_FILES['csv_file']['tmp_name'] ) ) {
-			self::redirect_with_error( __( 'No file was uploaded.', 'fanfiction-manager' ) );
-			return;
-		}
-
-		// Validate file
-		$file_path = Fanfic_Import::validate_uploaded_file( $_FILES['csv_file'] );
-		if ( is_wp_error( $file_path ) ) {
-			self::redirect_with_error( $file_path->get_error_message() );
-			return;
-		}
-
-		// Check if dry run
-		$dry_run = isset( $_POST['dry_run'] ) && '1' === $_POST['dry_run'];
-
-		// Process import based on type
-		switch ( $import_type ) {
-			case 'stories':
-				$result = Fanfic_Import::import_stories( $file_path, $dry_run );
-				break;
-			case 'chapters':
-				$result = Fanfic_Import::import_chapters( $file_path, $dry_run );
-				break;
-			case 'taxonomies':
-				$result = Fanfic_Import::import_taxonomies( $file_path, $dry_run );
-				break;
-			default:
-				$result = new WP_Error( 'invalid_type', __( 'Invalid import type.', 'fanfiction-manager' ) );
-		}
-
-		// Handle result
-		if ( is_wp_error( $result ) ) {
-			self::redirect_with_error( $result->get_error_message() );
-			return;
-		}
-
-		// Prepare success message
-		$success_count = $result['success_count'];
-		$error_count   = $result['error_count'];
-
-		$message = $dry_run
-			/* translators: %d: number of rows */
-			? sprintf( __( 'Dry run complete: %d rows can be imported. Nothing was changed.', 'fanfiction-manager' ), $success_count )
-			/* translators: %d: number of rows */
-			: sprintf( __( 'Import complete: %d rows imported.', 'fanfiction-manager' ), $success_count );
-
-		if ( $error_count > 0 ) {
-			$message .= ' ' . sprintf(
-				/* translators: %d: error count */
-				__( '%d errors occurred.', 'fanfiction-manager' ),
-				$error_count
-			);
-		}
-
-		self::store_result( $error_count > 0 ? 'warning' : 'success', $message, $result['errors'] );
-		wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=import-export' ) );
-		exit;
-	}
-
-	/**
-	 * Redirect with error message
-	 *
-	 * @since 1.0.0
-	 * @param string $message Error message.
-	 * @return void
-	 */
-	private static function redirect_with_error( $message ) {
-		self::store_result( 'error', $message );
-		wp_safe_redirect( admin_url( 'admin.php?page=fanfiction-settings&tab=import-export' ) );
-		exit;
-	}
-
-	/**
-	 * Keep the import result for the page that follows
-	 *
-	 * @since 2.7.0
-	 * @param string $type    Notice type: success, warning or error.
-	 * @param string $message Message.
-	 * @param array  $errors  Optional. Row errors.
-	 * @return void
-	 */
-	private static function store_result( $type, $message, $errors = array() ) {
-		set_transient( 'fanfic_import_result_' . get_current_user_id(), compact( 'type', 'message', 'errors' ), 5 * MINUTE_IN_SECONDS );
-	}
-
-	/**
-	 * Display the import result
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	private static function display_notices() {
-		$key    = 'fanfic_import_result_' . get_current_user_id();
+	private static function render_result() {
+		$key    = self::RESULT_TRANSIENT . get_current_user_id();
 		$result = get_transient( $key );
-		if ( ! $result ) {
+		if ( ! is_array( $result ) ) {
 			return;
 		}
 		delete_transient( $key );
 		?>
 		<div class="notice notice-<?php echo esc_attr( $result['type'] ); ?> is-dismissible">
-			<p><?php echo esc_html( $result['message'] ); ?></p>
-			<?php if ( $result['errors'] ) : ?>
-				<ul style="padding-left: 20px; max-height: 300px; overflow-y: auto; list-style: disc;">
-					<?php foreach ( $result['errors'] as $error ) : ?>
-						<li><?php echo esc_html( $error ); ?></li>
+			<?php foreach ( $result['lines'] as $line ) : ?>
+				<p><?php echo esc_html( $line ); ?></p>
+			<?php endforeach; ?>
+			<?php if ( ! empty( $result['more'] ) ) : ?>
+				<ul class="ul-disc fanfic-transfer-messages">
+					<?php foreach ( $result['more'] as $line ) : ?>
+						<li><?php echo esc_html( $line ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
@@ -536,4 +292,104 @@ class Fanfic_Export_Import_Admin {
 		<?php
 	}
 
+	/**
+	 * Render the start of a form
+	 *
+	 * The action is in the address, because PHP drops the fields of a file that is too large.
+	 *
+	 * @since 2.15.0
+	 * @param string $action   Action.
+	 * @param bool   $has_file Whether the form uploads a file.
+	 * @return void
+	 */
+	private static function render_form_start( $action, $has_file = false ) {
+		printf(
+			'<form method="post" action="%1$s"%2$s>',
+			esc_url( add_query_arg( 'action', $action, admin_url( 'admin-post.php' ) ) ),
+			$has_file ? ' enctype="multipart/form-data"' : ''
+		);
+		wp_nonce_field( $action, '_wpnonce', false );
+	}
+
+	/**
+	 * Render a file field
+	 *
+	 * @since 2.15.0
+	 * @param string $id     ID of the field.
+	 * @param string $label  Label.
+	 * @param string $accept Extension.
+	 * @param string $help   Text below the field.
+	 * @return void
+	 */
+	private static function render_file_field( $id, $label, $accept, $help ) {
+		?>
+		<p>
+			<label for="<?php echo esc_attr( $id ); ?>"><strong><?php echo esc_html( $label ); ?></strong></label><br>
+			<input type="file" id="<?php echo esc_attr( $id ); ?>" name="file" accept="<?php echo esc_attr( $accept ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help" required>
+		</p>
+		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php echo esc_html( $help ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Render the choice between all stories and some
+	 *
+	 * @since 2.15.0
+	 * @return void
+	 */
+	private static function render_story_choice() {
+		global $wpdb;
+
+		// One query with only what the list shows, because a site can have thousands of stories.
+		$stories = $wpdb->get_results(
+			"SELECT p.ID, p.post_title, p.post_status, u.display_name FROM {$wpdb->posts} p LEFT JOIN {$wpdb->users} u ON u.ID = p.post_author
+			WHERE p.post_type = 'fanfiction_story' AND p.post_status IN ('publish', 'draft', 'pending', 'private', 'future') ORDER BY p.post_title, p.ID"
+		);
+		?>
+		<fieldset class="fanfic-story-choice">
+			<legend class="screen-reader-text"><?php esc_html_e( 'Stories to export', 'fanfiction-manager' ); ?></legend>
+			<p>
+				<label>
+					<input type="radio" name="which" value="all" checked>
+					<?php
+					/* translators: %s: number of stories */
+					echo esc_html( sprintf( __( 'All stories (%s)', 'fanfiction-manager' ), number_format_i18n( count( $stories ) ) ) );
+					?>
+				</label><br>
+				<label>
+					<input type="radio" name="which" value="some">
+					<?php esc_html_e( 'Only the stories I choose', 'fanfiction-manager' ); ?>
+				</label>
+			</p>
+			<div class="fanfic-story-picker" hidden>
+				<input type="hidden" name="story_ids" value="">
+				<label class="screen-reader-text" for="fanfic-story-filter"><?php esc_html_e( 'Filter by title or author', 'fanfiction-manager' ); ?></label>
+				<input type="search" id="fanfic-story-filter" class="widefat" placeholder="<?php esc_attr_e( 'Filter by title or author', 'fanfiction-manager' ); ?>">
+				<p>
+					<button type="button" class="button button-small" data-fanfic-select="all"><?php esc_html_e( 'Select the ones shown', 'fanfiction-manager' ); ?></button>
+					<button type="button" class="button button-small" data-fanfic-select="none"><?php esc_html_e( 'Clear', 'fanfiction-manager' ); ?></button>
+					<span class="fanfic-story-count" aria-live="polite"></span>
+				</p>
+				<ul>
+					<?php foreach ( $stories as $story ) : ?>
+						<li>
+							<label>
+								<input type="checkbox" value="<?php echo absint( $story->ID ); ?>">
+								<?php echo esc_html( $story->post_title ); ?>
+								<span class="description">
+									<?php
+									echo esc_html( '· ' . $story->display_name );
+									if ( 'publish' !== $story->post_status ) {
+										echo ' · ' . esc_html__( 'Hidden', 'fanfiction-manager' );
+									}
+									?>
+								</span>
+							</label>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</fieldset>
+		<?php
+	}
 }
