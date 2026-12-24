@@ -1,0 +1,88 @@
+=== Fanfiction Manager ===
+Contributors: sammu89
+Tags: fanfiction, stories, writing, community, archive
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.0.35
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Turn a WordPress site into a fanfiction archive, where authors publish stories and chapters without opening the admin area.
+
+== Description ==
+
+Fanfiction Manager adds stories, chapters, member profiles and reader tools to a WordPress site. Authors write, edit and publish from the pages of the site. Administrators and moderators keep their tools in the WordPress admin area.
+
+= For authors =
+
+* Stories with chapters, a prologue and an epilogue, and chapters scheduled for a later date.
+* Dashboard, story and chapter forms, and an editable profile.
+* Co-authors, series and links between translations of the same story.
+* Export of their own stories, to take them to another site that uses this plugin.
+
+= For readers =
+
+* Search with filters for fandom, genre, status, language, warning and age rating.
+* Follows, likes, ratings, reading progress and collections.
+* Reading mode and text size of their choice.
+* Notifications on the site and by email, and RSS feeds.
+
+= For administrators =
+
+* Setup wizard for the pages, addresses, user roles and taxonomies.
+* Content warnings, age ratings and custom taxonomies.
+* Reports, blocks, messages to authors and a moderation log.
+* Export and import of the content and of the settings.
+* Widgets, shortcodes, and options for colours, fonts and page layout.
+
+The plugin comes in English, European Portuguese and French.
+
+== Installation ==
+
+1. Upload the plugin folder to `/wp-content/plugins/`, or install it from the Plugins screen.
+2. Activate the plugin.
+3. Follow the setup wizard. It creates the pages and lets you choose their addresses.
+
+The plugin needs a permalink structure other than "Plain". It shows a notice with a button that changes this for you.
+
+== Frequently Asked Questions ==
+
+= Does it work with my theme? =
+
+The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fanfiction > Layout.
+
+= What happens to the stories if I delete the plugin? =
+
+They stay in the database. To erase them, use the option to delete all the data in Fanfiction > Settings before you delete the plugin.
+
+= Does it slow down the rest of the site? =
+
+Its scripts and styles load only on its own pages, and on the pages where you place one of its shortcodes or widgets.
+
+== External services ==
+
+The plugin can use Google reCAPTCHA to stop automated registrations and reports. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
+
+When it is on, the registration form and the report form load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
+
+This service is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+
+== Privacy ==
+
+The plugin stores what members write and what readers do on the site, such as follows, ratings and reports. This data works with the export and erase tools for personal data of WordPress.
+
+== Credits ==
+
+* GLightbox by Biati Digital, MIT licence. Source code: https://github.com/biati-digital/glightbox
+* Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
+
+== Changelog ==
+
+= 1.0.35 =
+* Scripts and styles load only on the pages that use them.
+* Fixed the buttons to edit and delete comments, and the notifications and follows in the dashboard.
+* Fixed the button labels in the story and chapter forms, and the deletion of languages.
+* Fixed redirects from old addresses.
+* Better protection of the data that members send.
+* Removed code that nothing used.

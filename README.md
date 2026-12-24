@@ -38,8 +38,18 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 ## Estado do projeto
 
-Em desenvolvimento ativo. Versão do plugin: 1.0.34. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
+Em desenvolvimento ativo. Versão do plugin: 1.0.35. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
+
+## Pacote para o WordPress.org
+
+O `readme.txt` é o texto da página do plugin no diretório. O pacote sem os ficheiros de desenvolvimento faz-se com o Git, e o que fica de fora está em `.gitattributes`:
+
+```bash
+git archive --prefix=fanfiction-manager/ -o fanfiction-manager.zip HEAD
+```
+
+A cada versão, mude o número em `fanfiction-manager.php` (duas vezes) e em `readme.txt` (`Stable tag` e `Changelog`).
 
 ## Licença
 
-O cabeçalho do plugin indica GPL v2 ou posterior.
+GPL v2 ou posterior. O texto completo está em `license.txt`.
