@@ -1919,6 +1919,9 @@ class Fanfic_Core {
 				}";
 			}
 
+			// In block themes the blocks of a page get the width of the theme, one by one
+			$custom_css .= ".fanfic-page .is-layout-constrained > [class*='fanfic-']:not(.fanfic-modal) { max-width: {$value}{$unit}; }";
+
 			wp_add_inline_style( 'fanfiction-frontend', $custom_css );
 		}
 	}
