@@ -115,7 +115,9 @@ The plugin provides a **Page Templates** settings tab (`Settings > Fanfiction > 
 
 ### **How It Works**
 
-- Templates are stored as HTML with shortcodes in WordPress options:
+- The story and chapter pages use a ready-made layout, chosen in **Layout > General** and stored in the option `fanfic_layouts` (see `Fanfic_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
+- A template that the administrator changed is the **Custom** layout of that page. Choosing a ready-made layout does not delete it.
+- Changed templates are stored as HTML with shortcodes in WordPress options:
   - `fanfic_shortcode_story_view`
   - `fanfic_shortcode_chapter_view`
   - `fanfic_profile_view_template`

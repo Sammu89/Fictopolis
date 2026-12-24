@@ -13,7 +13,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] Open the story list, a story, a chapter and the dashboard on a phone and on a computer, with the theme of the site. Nothing overlaps and the text is easy to read.
 - [ ] In the appearance settings, change the colours, the corners and the fonts. The pages change and stay readable.
-- [ ] Open "Details" on a story in the list. The rest of the information is there.
+- [ ] Open "Details" on a story in the list. A window opens with the rest of the information. The X, Escape and a click outside close it.
 - [ ] In "Information on each page", hide some items. They leave the story list, the story page and the chapter page, and come back when turned on.
 - [ ] Open a story by an author with several stories. "More from" shows the other ones.
 - [ ] Open a story with a warning for adults. The age rating shows near the title.
@@ -62,6 +62,13 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] Edit a story, move a chapter with the arrows and choose "Save Order". The story page and the previous and next links follow the new order.
 - [ ] Do the same on a phone, with the theme of the site.
+
+## Layouts
+
+- [ ] In Layout, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.
+- [ ] Choose a different list layout for computers and for phones. Each one shows on its screen.
+- [ ] Change a word in Page Templates and save. "Custom" appears in Layout and is chosen. Choose another layout, then "Custom" again. Your change is still there.
+- [ ] Publish two stories without a cover. Each one gets its own drawing, which stays the same after a reload.
 
 ## Reading mode
 

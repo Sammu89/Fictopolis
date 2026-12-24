@@ -107,6 +107,7 @@ class Fanfic_Settings_Transfer {
 			},
 			Fanfic_Appearance::OPTION_NAME      => array( 'Fanfic_Appearance', 'sanitize' ),
 			Fanfic_Home::OPTION_NAME            => array( 'Fanfic_Home', 'sanitize' ),
+			Fanfic_Layouts::OPTION_NAME         => array( 'Fanfic_Layouts', 'sanitize' ),
 			Fanfic_Display::OPTION_NAME         => array( __CLASS__, 'sanitize_display' ),
 			Fanfic_Email_Templates::OPTION_NAME => array( __CLASS__, 'sanitize_email_templates' ),
 			'fanfic_show_sidebar'               => $sanitize_switch,

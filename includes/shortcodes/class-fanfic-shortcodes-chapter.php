@@ -36,6 +36,8 @@ class Fanfic_Shortcodes_Chapter {
 		add_shortcode( 'fanfic-chapter-updated', array( __CLASS__, 'chapter_updated' ) );
 		add_shortcode( 'fanfic-chapter-content', array( __CLASS__, 'chapter_content' ) );
 		add_shortcode( 'fanfic-chapter-image', array( __CLASS__, 'fanfic_chapter_image' ) );
+		add_shortcode( 'chapter-label', array( __CLASS__, 'chapter_label' ) );
+		add_shortcode( 'chapter-length', array( __CLASS__, 'chapter_length' ) );
 		add_shortcode( 'chapter-translations', array( __CLASS__, 'chapter_translations' ) );
 	}
 
@@ -91,6 +93,7 @@ class Fanfic_Shortcodes_Chapter {
 	 *
 	 * [fanfic-story-title]
 	 * [fanfic-story-title with-badge]
+	 * [fanfic-story-title dates="false"] leaves out the dates of the story.
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -141,11 +144,12 @@ class Fanfic_Shortcodes_Chapter {
 					? fanfic_get_author_avatar_or_icon( $author_id_for_avatar, 20 )
 					: '<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>';
 
-				$meta_content = '<div class="fanfic-story-meta">' .
-					'<span class="fanfic-story-author">' . $avatar_html . ' ' . $author_link . '</span>' .
-					'<span class="fanfic-story-date">' . esc_html__( 'Created on', 'fanfiction-manager' ) . ' ' . $publication_date . '</span>' .
-					'<span class="fanfic-story-date">' . esc_html__( 'Updated:', 'fanfiction-manager' ) . ' ' . do_shortcode( '[story-last-updated]' ) . '</span>' .
-				'</div>';
+				$meta_content = '<div class="fanfic-story-meta"><span class="fanfic-story-author">' . $avatar_html . ' ' . $author_link . '</span>';
+				if ( ! isset( $raw['dates'] ) || 'false' !== $raw['dates'] ) {
+					$meta_content .= '<span class="fanfic-story-date">' . esc_html__( 'Created on', 'fanfiction-manager' ) . ' ' . $publication_date . '</span>' .
+						'<span class="fanfic-story-date">' . esc_html__( 'Updated:', 'fanfiction-manager' ) . ' ' . do_shortcode( '[story-last-updated]' ) . '</span>';
+				}
+				$meta_content .= '</div>';
 
 				return '<div class="fanfic-story-title-row">' .
 					'<div class="fanfic-story-title-main">' .
@@ -289,6 +293,51 @@ class Fanfic_Shortcodes_Chapter {
 	}
 
 	/**
+	 * Chapter label shortcode, such as "Chapter 1"
+	 *
+	 * A chapter without a title shows its label as the title, so there is nothing to add.
+	 *
+	 * [chapter-label]
+	 *
+	 * @since 1.0.39
+	 * @return string
+	 */
+	public static function chapter_label() {
+		$chapter_id = Fanfic_Shortcodes::get_current_chapter_id();
+		if ( ! $chapter_id || '' === get_the_title( $chapter_id ) ) {
+			return '';
+		}
+
+		return '<p class="fanfic-chapter-label">' . esc_html( Fanfic_Shortcodes_Navigation::get_chapter_label( $chapter_id ) ) . '</p>';
+	}
+
+	/**
+	 * Chapter length shortcode: words and reading time, at 200 words per minute
+	 *
+	 * [chapter-length]
+	 *
+	 * @since 1.0.39
+	 * @return string
+	 */
+	public static function chapter_length() {
+		$chapter_id = Fanfic_Shortcodes::get_current_chapter_id();
+		$words      = $chapter_id ? str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $chapter_id ) ) ) : 0;
+		if ( ! $words ) {
+			return '';
+		}
+
+		$minutes = (int) ceil( $words / 200 );
+
+		return '<span class="fanfic-chapter-words">' .
+			/* translators: %s: number of words */
+			esc_html( sprintf( _n( '%s word', '%s words', $words, 'fanfiction-manager' ), number_format_i18n( $words ) ) ) .
+			'</span><span class="fanfic-chapter-reading-time">' .
+			/* translators: %s: number of minutes */
+			esc_html( sprintf( _n( '%s min read', '%s min read', $minutes, 'fanfiction-manager' ), number_format_i18n( $minutes ) ) ) .
+			'</span>';
+	}
+
+	/**
 	 * Chapter published date shortcode
 	 *
 	 * Displays the chapter publication date (without time)
@@ -322,6 +371,7 @@ class Fanfic_Shortcodes_Chapter {
 	 * Displays the chapter last modified date (only if different from published date)
 	 *
 	 * [fanfic-chapter-updated]
+	 * [fanfic-chapter-updated with-label] adds "Updated" before the date.
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -346,8 +396,11 @@ class Fanfic_Shortcodes_Chapter {
 		$modified_date = wp_date( get_option( 'date_format' ), $modified_timestamp );
 		$modified_datetime = gmdate( 'Y-m-d', $modified_timestamp );
 
+		// A shortcode attribute without a value comes as a value of the list.
+		$with_label = in_array( 'with-label', (array) $atts, true );
+
 		return sprintf(
-			'<time class="fanfic-updated-date" datetime="%s" itemprop="dateModified">%s</time>',
+			( $with_label ? '<span class="fanfic-updated">' . esc_html__( 'Updated', 'fanfiction-manager' ) . ' ' : '' ) . '<time class="fanfic-updated-date" datetime="%s" itemprop="dateModified">%s</time>' . ( $with_label ? '</span>' : '' ),
 			esc_attr( $modified_datetime ),
 			esc_html( $modified_date )
 		);
@@ -512,7 +565,7 @@ class Fanfic_Shortcodes_Chapter {
 		ob_start();
 		?>
 		<div class="fanfic-story-translations fanfic-chapter-translations" aria-label="<?php esc_attr_e( 'Available chapter translations', 'fanfiction-manager' ); ?>">
-			<span class="fanfic-translations-icon" aria-hidden="true">&#127760;</span>
+			<span class="dashicons dashicons-translation" aria-hidden="true"></span>
 			<strong><?php esc_html_e( 'This chapter is also available in:', 'fanfiction-manager' ); ?></strong>
 			<?php if ( 1 === $count ) : ?>
 				<?php $sibling = $siblings[0]; ?>

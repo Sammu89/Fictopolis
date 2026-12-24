@@ -3,7 +3,7 @@
  * Template for single chapter display
  *
  * This template contains two parts:
- * 1. Default content function (for admin settings)
+ * 1. The template of the ready-made layouts (for admin settings)
  * 2. PHP logic and rendering (for frontend display)
  *
  * @package FanfictionManager
@@ -16,82 +16,58 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get default user-editable content template
+ * Get the template of a ready-made chapter layout
  *
- * This function returns the default HTML/shortcode template.
- * This content gets saved to the database and is editable by users.
- * This function can be called safely from admin settings.
+ * The class of the first element gives each layout its look.
+ * An administrator can edit this template, so it can only have HTML that wp_kses_post() keeps.
  *
- * @return string Default template HTML
+ * @param string $layout Layout: 'centred' or 'strip'.
+ * @return string Template with shortcodes.
  */
-function fanfic_get_default_chapter_view_template() {
+function fanfic_get_default_chapter_view_template( $layout ) {
 	ob_start();
 	?>
-<!-- Chapter header with hierarchical titles -->
-<header class="fanfic-chapter-header">
-	<!-- Chapter title as primary heading with bookmark + read badges -->
-	<h1 class="fanfic-chapter-title">[fanfic-chapter-title with-badge]</h1>
+<div class="fanfic-chapter-page fanfic-chapter-page--<?php echo esc_attr( $layout ); ?>">
+	<header class="fanfic-chapter-header">
+		<div class="fanfic-chapter-story">
+			<?php echo 'strip' === $layout ? '[story-cover-small]' : ''; ?>
 
-	<!-- Story context: title link + author (secondary) -->
-	[fanfic-story-title]
+			[fanfic-story-title]
+		</div>
+		[chapter-label]
+		<h1 class="fanfic-chapter-title">[fanfic-chapter-title with-badge]</h1>
+		<div class="fanfic-chapter-meta">
+			[chapter-length]
+			<span class="fanfic-published"><?php esc_html_e( 'Published', 'fanfiction-manager' ); ?> [fanfic-chapter-published]</span>
+			[fanfic-chapter-updated with-label]
+		</div>
+		[fanfic-chapter-image]
+		[chapter-translations]
+	</header>
 
-	<!-- Chapter Cover Image -->
-[fanfic-chapter-image]
-
-	<!-- Meta information (dates) -->
-	<div class="fanfic-chapter-meta">
-		<span class="fanfic-published">
-			<?php esc_html_e( 'Visible since:', 'fanfiction-manager' ); ?> [fanfic-chapter-published]
-		</span>
-		<?php
-		// Only show "Updated:" label if there's been an actual update
-		$chapter_id = get_the_ID();
-		if ( $chapter_id ) {
-			$published_timestamp = get_post_time( 'U', false, $chapter_id );
-			$updated_datetime    = fanfic_get_chapter_content_updated_date( $chapter_id );
-			$modified_timestamp  = $updated_datetime ? strtotime( $updated_datetime ) : false;
-
-			// Only show if modified date is different from published date (more than 1 day difference)
-			if ( false !== $modified_timestamp && abs( $modified_timestamp - $published_timestamp ) >= DAY_IN_SECONDS ) {
-				?>
-				<span class="fanfic-updated">
-					<?php esc_html_e( 'Updated:', 'fanfiction-manager' ); ?> [fanfic-chapter-updated]
-				</span>
-				<?php
-			}
-		}
-		?>
+	<div class="fanfic-chapter-content">
+		[fanfic-chapter-content]
 	</div>
 
-	[chapter-translations]
-</header>
+	<section class="fanfic-chapter-rating" aria-labelledby="rating-heading">
+		<h2 id="rating-heading"><?php esc_html_e( 'Did you like this chapter?', 'fanfiction-manager' ); ?></h2>
+		<div class="fanfic-rating-row">
+			[chapter-rating-form]
+			[fanfic-like-dislike]
+		</div>
+	</section>
 
-<!-- Main chapter content -->
-<div class="fanfic-chapter-content" itemprop="text">
-	[fanfic-chapter-content]
+	<div class="fanfic-chapter-navigation">
+		[chapters-nav with-title]
+	</div>
+
+	[fanfiction-action-buttons]
+
+	<section class="fanfic-chapter-comments" aria-labelledby="comments-heading">
+		<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fanfiction-manager' ); ?></h2>
+		[chapter-comments]
+	</section>
 </div>
-<!-- Visual separator -->
-<hr class="fanfic-content-separator" aria-hidden="true">
-<!-- Rating & Like/Dislike section -->
-<section class="fanfic-chapter-rating" aria-labelledby="rating-heading">
-	<h3 id="rating-heading"><?php esc_html_e( 'Rate this chapter', 'fanfiction-manager' ); ?></h3>
-	<div class="fanfic-rating-row">
-		<div class="fanfic-rating-left">[chapter-rating-form]</div>
-		<div class="fanfic-rating-right">[fanfic-like-dislike]</div>
-	</div>
-</section>
-
-<!-- Chapter navigation (previous/next) -->
-<nav class="fanfic-chapter-navigation" aria-label="<?php esc_attr_e( 'Chapter navigation', 'fanfiction-manager' ); ?>">
-	[chapters-nav]
-</nav>
-
-<!-- Comments section -->
-[fanfiction-action-buttons]
-<section class="fanfic-chapter-comments" aria-labelledby="comments-heading">
-	<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fanfiction-manager' ); ?></h2>
-	[chapter-comments]
-</section>
 <?php
 	return ob_get_clean();
 }
@@ -147,12 +123,7 @@ if ( $chapter_post && 'fanfiction_chapter' === $chapter_post->post_type ) {
 	}
 }
 
-// Load user-customized template from database, or use default
-$template = get_option( 'fanfic_shortcode_chapter_view', '' );
-
-if ( empty( $template ) ) {
-	$template = fanfic_get_default_chapter_view_template();
-}
+$template = Fanfic_Layouts::get_template( 'chapter' );
 
 $enable_comments = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_comments', true ) : true;
 if ( ! $enable_comments ) {

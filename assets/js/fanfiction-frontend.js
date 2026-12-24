@@ -2292,32 +2292,12 @@
 		initializeFollowsPagination();
 	});
 
-	function stripDashboardStoryCardDates(context) {
-		var $scope = context ? $(context) : $(document);
-		$scope.find('.search-story-card .search-story-card-date').each(function() {
-			var $date = $(this);
-			var $storyCard = $date.closest('.search-story-card');
-			if (!$storyCard.length || !$storyCard.closest('.fanfic-user-follows.fanfic-stories-page').length) {
-				return;
-			}
-
-			var $separator = $date.prev('.fanfic-byline-separator');
-			if ($separator.length) {
-				$separator.remove();
-			}
-
-			$date.remove();
-		});
-	}
-
 	function initializeFollowsPagination() {
 		// Find follows container
 		var $followsContainer = $('.fanfic-user-follows');
 		if (!$followsContainer.length) {
 			return;
 		}
-
-		stripDashboardStoryCardDates($followsContainer);
 
 		// Show "Show More" button only if there are follows
 		if ($('.fanfic-follow-item, .fanfic-follow-story-card', $followsContainer).length > 0) {
@@ -2358,7 +2338,6 @@
 				if (response.success && response.data.data.html) {
 					// APPEND new follows to list (not replace)
 					$followsList.append(response.data.data.html);
-					stripDashboardStoryCardDates($followsList);
 
 					// Update offset for next load
 					var nextOffset = offset + 20;
@@ -2700,3 +2679,48 @@
 	});
 
 })(jQuery);
+
+/**
+ * Close the menu of less used actions with a click elsewhere or with Escape.
+ */
+(function() {
+	'use strict';
+
+	function closeMenus(except) {
+		document.querySelectorAll('.fanfic-actions-menu[open]').forEach(function(menu) {
+			if (menu !== except) {
+				menu.open = false;
+			}
+		});
+	}
+
+	document.addEventListener('click', function(event) {
+		var menu = event.target.closest('.fanfic-actions-menu');
+		// A choice in the menu closes it too.
+		closeMenus(menu && event.target.closest('summary') ? menu : null);
+	});
+
+	document.addEventListener('keydown', function(event) {
+		if ('Escape' === event.key) {
+			closeMenus(null);
+		}
+	});
+})();
+
+/**
+ * Window with the details of a story. The browser closes it with Escape and keeps the focus in it.
+ */
+document.addEventListener('click', function(event) {
+	'use strict';
+
+	var opener = event.target.closest('.search-story-card-open');
+	if (opener) {
+		opener.closest('.search-story-card').nextElementSibling.showModal();
+		return;
+	}
+
+	// A click on the window itself, and not on its content, is a click outside.
+	if (event.target.matches('.fanfic-story-dialog') || event.target.closest('.fanfic-story-dialog-close')) {
+		event.target.closest('.fanfic-story-dialog').close();
+	}
+});

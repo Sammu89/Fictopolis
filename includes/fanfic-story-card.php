@@ -706,17 +706,6 @@ function fanfic_story_card_build_links( $items, $with_links = true ) {
 }
 
 /**
- * Build the cover of a story that has no image: its title on the main colour.
- *
- * @since 1.0.27
- * @param string $title Story title.
- * @return string HTML.
- */
-function fanfic_get_auto_cover_html( $title ) {
-	return '<span class="fanfic-auto-cover" aria-hidden="true">' . esc_html( $title ) . '</span>';
-}
-
-/**
  * Get the cover of a story: its image, or an automatic cover with the title.
  *
  * @since 1.0.28
@@ -773,7 +762,7 @@ function fanfic_get_story_cover_html( $story_id, $sizes, $lazy = true ) {
 		$featured_image_alt = $story_title;
 	}
 	if ( '' === $featured_image_url ) {
-		return fanfic_get_auto_cover_html( $story_title );
+		return Fanfic_Auto_Cover::get_html( $story_id, $story_title );
 	}
 
 	$featured_image_srcset = '';
@@ -838,22 +827,12 @@ function fanfic_get_story_card_html( $story_id ) {
 		$story_date = get_the_date( '', $story );
 	}
 	$updated_date = fanfic_story_card_format_index_date( $updated_raw );
-	$display_date_type = '';
-	$display_date_value = '';
-	if ( '' !== $story_date && '' !== $updated_date ) {
-		if ( $updated_timestamp > $published_timestamp ) {
-			$display_date_type = 'updated';
-			$display_date_value = $updated_date;
-		} else {
-			$display_date_type = 'posted';
-			$display_date_value = $story_date;
-		}
-	} elseif ( '' !== $story_date ) {
-		$display_date_type = 'posted';
-		$display_date_value = $story_date;
-	} elseif ( '' !== $updated_date ) {
-		$display_date_type = 'updated';
-		$display_date_value = $updated_date;
+	$dates = array();
+	if ( '' !== $story_date ) {
+		$dates[] = array( 'calendar-alt', __( 'Posted', 'fanfiction-manager' ), $story_date );
+	}
+	if ( '' !== $updated_date && $updated_date !== $story_date && $updated_timestamp > $published_timestamp ) {
+		$dates[] = array( 'update', __( 'Updated', 'fanfiction-manager' ), $updated_date );
 	}
 	$story_excerpt = trim( (string) $card_index_data['story_summary'] );
 	if ( '' === $story_excerpt ) {
@@ -1116,171 +1095,173 @@ function fanfic_get_story_card_html( $story_id ) {
 		? $members_base_url . rawurlencode( $author_login ) . '/'
 		: fanfic_get_user_profile_url( $author_id );
 
+	$lists_use_rows = Fanfic_Layouts::lists_use( 'rows' );
 	$shows_chapters = Fanfic_Display::shows( 'list', 'chapters' );
 	$shows_words    = Fanfic_Display::shows( 'list', 'words' );
 	$shows_likes    = Fanfic_Display::shows( 'list', 'likes' ) && Fanfic_Settings::get_setting( 'enable_likes', true );
 
+	// The card and the window of its details both start with these
+	ob_start();
+	?>
+	<?php if ( Fanfic_Display::shows( 'list', 'cover' ) ) : ?>
+		<a class="search-story-card-cover" href="<?php echo esc_url( $story_url ); ?>" tabindex="-1" aria-hidden="true">
+			<?php echo fanfic_get_story_cover_html( $story_id, '(max-width: 600px) 45vw, 220px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</a>
+	<?php endif; ?>
+	<?php
+	$cover_html = ob_get_clean();
+
+	ob_start();
+	?>
+	<?php if ( ! empty( $fandom_items ) && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
+		<p class="search-story-card-fandoms">
+			<span class="search-story-card-fandoms-label"><?php echo esc_html( 1 === count( $fandom_items ) ? __( 'Fandom', 'fanfiction-manager' ) : __( 'Fandoms', 'fanfiction-manager' ) ); ?>:</span>
+			<?php foreach ( $fandom_items as $index => $fandom_item ) : ?>
+				<?php echo $index > 0 ? ', ' : ''; ?><a href="<?php echo esc_url( $fandom_item['url'] ); ?>"><?php echo esc_html( $fandom_item['label'] ); ?></a><?php endforeach; ?>
+		</p>
+	<?php endif; ?>
+
+	<h2 class="fanfic-story-card-title search-story-card-title">
+		<?php echo Fanfic_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+		<span class="fanfic-badge fanfic-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fanfiction-manager' ); ?>" title="<?php esc_attr_e( 'Following', 'fanfiction-manager' ); ?>">
+			<span class="dashicons dashicons-heart" aria-hidden="true"></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fanfiction-manager' ); ?></span>
+		</span>
+		<a href="<?php echo esc_url( $story_url ); ?>"><?php echo esc_html( $story_title ); ?></a>
+	</h2>
+
+	<p class="search-story-card-byline">
+		<?php echo fanfic_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+		<?php if ( ! empty( $fandom_items ) && $lists_use_rows && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
+			<span class="search-story-card-byline-fandoms"><?php echo fanfic_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+		<?php endif; ?>
+	</p>
+
+	<?php if ( $shows_chapters || $shows_words ) : ?>
+		<p class="search-story-card-size">
+			<?php if ( $shows_chapters ) : ?>
+				<span class="search-story-card-chapters"><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fanfiction-manager' ) ); ?></span>
+			<?php endif; ?>
+			<?php if ( $shows_words ) : ?>
+				<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
+			<?php endif; ?>
+		</p>
+	<?php endif; ?>
+
+	<div class="search-story-card-facts">
+		<?php if ( '' !== $status && Fanfic_Display::shows( 'list', 'status' ) ) : ?>
+			<span class="fanfic-status status-<?php echo esc_attr( sanitize_title( $status ) ); ?>"><?php echo esc_html( $status ); ?></span>
+		<?php endif; ?>
+		<?php echo Fanfic_Display::shows( 'list', 'age' ) ? wp_kses_post( $age_badge ) : ''; ?>
+		<?php if ( $story_rating_avg > 0 && Fanfic_Display::shows( 'list', 'rating' ) ) : ?>
+			<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
+				<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+				<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
+			</span>
+		<?php endif; ?>
+	</div>
+	<?php
+	$head_html = ob_get_clean();
+
+	ob_start();
+	?>
+	<?php if ( ! empty( $dates ) && Fanfic_Display::shows( 'list', 'date' ) ) : ?>
+		<p class="search-story-card-line search-story-card-date">
+			<?php foreach ( $dates as list( $icon, $date_label, $date ) ) : ?>
+				<span><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span><?php echo esc_html( $date_label ); ?> <strong><?php echo esc_html( $date ); ?></strong></span>
+			<?php endforeach; ?>
+		</p>
+	<?php endif; ?>
+	<?php if ( '' !== $story_excerpt && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
+		<p class="fanfic-story-card-excerpt search-story-card-intro"><?php echo esc_html( $story_excerpt ); ?></p>
+	<?php endif; ?>
+	<?php if ( ! empty( $genre_items ) && Fanfic_Display::shows( 'list', 'genres' ) ) : ?>
+		<p class="search-story-card-labels search-story-card-genres">
+			<span class="screen-reader-text"><?php esc_html_e( 'Genres', 'fanfiction-manager' ); ?>:</span>
+			<?php foreach ( $genre_items as $genre_item ) : ?>
+				<a href="<?php echo esc_url( $genre_item['url'] ); ?>"><?php echo esc_html( $genre_item['label'] ); ?></a>
+			<?php endforeach; ?>
+		</p>
+	<?php endif; ?>
+	<?php
+	$numbers = array(
+		'views'     => array( 'visibility', $story_views, $views_help, true ),
+		'likes'     => array( 'thumbs-up', $story_likes, $likes_help, $shows_likes ),
+		'followers' => array( 'heart', $story_follows, $follows_help, true ),
+	);
+	?>
+	<p class="search-story-card-numbers">
+		<?php foreach ( $numbers as $number_key => list( $icon, $number, $help, $is_enabled ) ) : ?>
+			<?php if ( $is_enabled && Fanfic_Display::shows( 'list', $number_key ) ) : ?>
+				<span title="<?php echo esc_attr( $help ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span><span class="screen-reader-text"><?php echo esc_html( $help ); ?></span><span aria-hidden="true"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $number ) ); ?></span></span>
+			<?php endif; ?>
+		<?php endforeach; ?>
+	</p>
+	<?php if ( ! empty( $visible_tag_items ) && Fanfic_Display::shows( 'list', 'tags' ) ) : ?>
+		<p class="search-story-card-labels search-story-card-tags">
+			<span class="screen-reader-text"><?php esc_html_e( 'Tags', 'fanfiction-manager' ); ?>:</span>
+			<?php foreach ( $visible_tag_items as $visible_tag_item ) : ?>
+				<a href="<?php echo esc_url( fanfic_story_card_build_clean_filter_url( 'search', $visible_tag_item ) ); ?>"><?php echo esc_html( $visible_tag_item ); ?></a>
+			<?php endforeach; ?>
+		</p>
+	<?php endif; ?>
+	<?php if ( ! empty( $warning_items ) && Fanfic_Display::shows( 'list', 'warnings' ) ) : ?>
+		<p class="search-story-card-line">
+			<span class="dashicons dashicons-warning" aria-hidden="true"></span><?php esc_html_e( 'Warnings', 'fanfiction-manager' ); ?>: <?php echo fanfic_story_card_build_links( $warning_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</p>
+	<?php endif; ?>
+	<?php if ( $languages_enabled && Fanfic_Display::shows( 'list', 'language' ) ) : ?>
+		<?php
+		$language_item = array(
+			'label' => '' !== $language_label ? $language_label : __( 'Unknown', 'fanfiction-manager' ),
+			'url'   => '' !== $language_slug ? fanfic_story_card_build_clean_filter_url( 'language', $language_slug ) : '',
+		);
+		?>
+		<p class="search-story-card-line" title="<?php esc_attr_e( 'Language', 'fanfiction-manager' ); ?>">
+			<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Language', 'fanfiction-manager' ); ?>: </span><?php echo fanfic_story_card_build_links( array( $language_item ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</p>
+	<?php endif; ?>
+	<?php if ( ( ! empty( $translation_links ) || ( $translation_group_id && $translation_count > 0 ) ) && Fanfic_Display::shows( 'list', 'translations' ) ) : ?>
+		<p class="search-story-card-line">
+			<span class="dashicons dashicons-translation" aria-hidden="true"></span><?php esc_html_e( 'Translations', 'fanfiction-manager' ); ?>: <?php echo ! empty( $translation_links ) ? fanfic_story_card_build_links( $translation_links ) : absint( $translation_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</p>
+	<?php endif; ?>
+	<dl class="fanfic-facts">
+		<?php foreach ( Fanfic_Display::shows( 'list', 'custom' ) ? $custom_taxonomy_rows : array() as $custom_taxonomy_row ) : ?>
+			<div>
+				<dt><?php echo esc_html( $custom_taxonomy_row['label'] ); ?></dt>
+				<dd><?php echo fanfic_story_card_build_links( $custom_taxonomy_row['terms'], ! empty( $custom_taxonomy_row['is_searchable'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
+			</div>
+		<?php endforeach; ?>
+	</dl>
+	<?php
+	$details     = ob_get_clean();
+	$has_details = '' !== trim( wp_strip_all_tags( $details ) );
+
 	ob_start();
 	?>
 	<article id="story-<?php echo esc_attr( $story_id ); ?>" class="fanfic-story-card search-story-card" data-language="<?php echo esc_attr( $language_slug ); ?>" data-translation-group="<?php echo esc_attr( $translation_group_id ); ?>" data-views="<?php echo esc_attr( $story_views ); ?>">
-		<?php if ( Fanfic_Display::shows( 'list', 'cover' ) ) : ?>
-			<a class="search-story-card-cover" href="<?php echo esc_url( $story_url ); ?>" tabindex="-1" aria-hidden="true">
-				<?php echo fanfic_get_story_cover_html( $story_id, '(max-width: 600px) 45vw, 220px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</a>
-		<?php endif; ?>
-
+		<?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
 		<div class="search-story-card-body">
-			<?php if ( ! empty( $fandom_items ) && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
-				<p class="search-story-card-fandoms">
-					<?php foreach ( $fandom_items as $index => $fandom_item ) : ?>
-						<?php echo $index > 0 ? ', ' : ''; ?><a href="<?php echo esc_url( $fandom_item['url'] ); ?>"><?php echo esc_html( $fandom_item['label'] ); ?></a><?php endforeach; ?>
-				</p>
+			<?php echo $head_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+			<?php if ( '' !== $story_excerpt && $lists_use_rows && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
+				<p class="search-story-card-teaser"><?php echo esc_html( wp_trim_words( $story_excerpt, 40, '…' ) ); ?></p>
 			<?php endif; ?>
-
-			<h2 class="fanfic-story-card-title search-story-card-title">
-				<?php echo Fanfic_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
-				<span class="fanfic-badge fanfic-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fanfiction-manager' ); ?>" title="<?php esc_attr_e( 'Following', 'fanfiction-manager' ); ?>">
-					<span class="dashicons dashicons-heart" aria-hidden="true"></span>
-					<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fanfiction-manager' ); ?></span>
-				</span>
-				<a href="<?php echo esc_url( $story_url ); ?>"><?php echo esc_html( $story_title ); ?></a>
-			</h2>
-
-			<p class="search-story-card-byline">
-				<?php echo fanfic_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
-			</p>
-
-			<?php if ( $shows_chapters || $shows_words ) : ?>
-				<p class="search-story-card-size">
-					<?php if ( $shows_chapters ) : ?>
-						<span><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fanfiction-manager' ) ); ?></span>
-					<?php endif; ?>
-					<?php if ( $shows_words ) : ?>
-						<span title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
-					<?php endif; ?>
-				</p>
-			<?php endif; ?>
-
-			<div class="search-story-card-facts">
-				<?php if ( '' !== $status && Fanfic_Display::shows( 'list', 'status' ) ) : ?>
-					<span class="fanfic-status status-<?php echo esc_attr( sanitize_title( $status ) ); ?>"><?php echo esc_html( $status ); ?></span>
-				<?php endif; ?>
-				<?php echo Fanfic_Display::shows( 'list', 'age' ) ? wp_kses_post( $age_badge ) : ''; ?>
-				<?php if ( $story_rating_avg > 0 && Fanfic_Display::shows( 'list', 'rating' ) ) : ?>
-					<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
-						<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-						<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
-					</span>
-				<?php endif; ?>
-			</div>
-
-			<?php ob_start(); ?>
-				<?php if ( '' !== $story_excerpt && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
-					<p class="fanfic-story-card-excerpt search-story-card-intro"><?php echo esc_html( $story_excerpt ); ?></p>
-				<?php endif; ?>
-				<dl class="fanfic-facts">
-					<?php if ( ! empty( $genre_items ) && Fanfic_Display::shows( 'list', 'genres' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Genres', 'fanfiction-manager' ); ?></dt>
-							<dd><?php echo fanfic_story_card_build_links( $genre_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $warning_items ) && Fanfic_Display::shows( 'list', 'warnings' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Warnings', 'fanfiction-manager' ); ?></dt>
-							<dd><?php echo fanfic_story_card_build_links( $warning_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $visible_tag_items ) && Fanfic_Display::shows( 'list', 'tags' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Tags', 'fanfiction-manager' ); ?></dt>
-							<dd>
-								<?php
-								$tag_items = array();
-								foreach ( $visible_tag_items as $visible_tag_item ) {
-									$tag_items[] = array(
-										'label' => $visible_tag_item,
-										'url'   => fanfic_story_card_build_clean_filter_url( 'search', $visible_tag_item ),
-									);
-								}
-								echo fanfic_story_card_build_links( $tag_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								?>
-							</dd>
-						</div>
-					<?php endif; ?>
-					<?php foreach ( Fanfic_Display::shows( 'list', 'custom' ) ? $custom_taxonomy_rows : array() as $custom_taxonomy_row ) : ?>
-						<div>
-							<dt><?php echo esc_html( $custom_taxonomy_row['label'] ); ?></dt>
-							<dd><?php echo fanfic_story_card_build_links( $custom_taxonomy_row['terms'], ! empty( $custom_taxonomy_row['is_searchable'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
-						</div>
-					<?php endforeach; ?>
-					<?php if ( $languages_enabled && Fanfic_Display::shows( 'list', 'language' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Language', 'fanfiction-manager' ); ?></dt>
-							<dd>
-								<?php
-								$language_item = array(
-									'label' => '' !== $language_label ? $language_label : __( 'Unknown', 'fanfiction-manager' ),
-									'url'   => '' !== $language_slug ? fanfic_story_card_build_clean_filter_url( 'language', $language_slug ) : '',
-								);
-								echo fanfic_story_card_build_links( array( $language_item ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								?>
-							</dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( Fanfic_Display::shows( 'list', 'translations' ) && ( ! empty( $translation_links ) || ( $translation_group_id && $translation_count > 0 ) ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Also available in', 'fanfiction-manager' ); ?></dt>
-							<dd>
-								<?php
-								if ( ! empty( $translation_links ) ) {
-									echo fanfic_story_card_build_links( $translation_links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								} else {
-									printf(
-										/* translators: %d: number of translations */
-										esc_html( _n( '%d translation', '%d translations', $translation_count, 'fanfiction-manager' ) ),
-										absint( $translation_count )
-									);
-								}
-								?>
-							</dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( Fanfic_Display::shows( 'list', 'views' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Views', 'fanfiction-manager' ); ?></dt>
-							<dd title="<?php echo esc_attr( $views_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $story_views ) ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( $shows_likes ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Likes', 'fanfiction-manager' ); ?></dt>
-							<dd title="<?php echo esc_attr( $likes_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $story_likes ) ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( Fanfic_Display::shows( 'list', 'followers' ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Followers', 'fanfiction-manager' ); ?></dt>
-							<dd title="<?php echo esc_attr( $follows_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $story_follows ) ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( '' !== $display_date_type && '' !== $display_date_value && Fanfic_Display::shows( 'list', 'date' ) ) : ?>
-						<div class="search-story-card-date">
-							<dt><?php echo 'updated' === $display_date_type ? esc_html__( 'Updated', 'fanfiction-manager' ) : esc_html__( 'Posted', 'fanfiction-manager' ); ?></dt>
-							<dd><?php echo esc_html( $display_date_value ); ?></dd>
-						</div>
-					<?php endif; ?>
-				</dl>
-			<?php $details = ob_get_clean(); ?>
-			<?php if ( '' !== trim( wp_strip_all_tags( $details ) ) ) : ?>
-				<details class="search-story-card-details">
-					<summary><?php esc_html_e( 'Details', 'fanfiction-manager' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></summary>
-					<?php echo $details; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
-				</details>
+			<?php if ( $has_details ) : ?>
+				<button type="button" class="search-story-card-open" aria-haspopup="dialog"><?php esc_html_e( 'Details', 'fanfiction-manager' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></button>
 			<?php endif; ?>
 		</div>
 	</article>
+	<?php if ( $has_details ) : ?>
+		<dialog class="fanfic-story-dialog" aria-label="<?php echo esc_attr( $story_title ); ?>">
+			<div class="fanfic-story-dialog-page">
+				<button type="button" class="fanfic-story-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'fanfiction-manager' ); ?>">&times;</button>
+				<?php echo $cover_html . $head_html . $details; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+				<p class="fanfic-story-dialog-action"><a class="fanfic-button" href="<?php echo esc_url( $story_url ); ?>"><?php esc_html_e( 'See the story', 'fanfiction-manager' ); ?></a></p>
+			</div>
+		</dialog>
+	<?php endif; ?>
 	<?php
 	return ob_get_clean();
 }

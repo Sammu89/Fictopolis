@@ -35,34 +35,37 @@ class DisplayTest extends Fanfic_Test_Case {
 		$story_id = $this->create_story( $this->author_id );
 		$this->create_chapter( $story_id );
 		$html = fanfic_get_story_card_html( $story_id );
-		foreach ( array( 'search-story-card-cover', 'Adventure', 'Ongoing', '<dt>Views</dt>', 'Introduction' ) as $text ) {
+		foreach ( array( 'search-story-card-cover', 'Adventure', 'Ongoing', 'dashicons-visibility', 'Introduction' ) as $text ) {
 			$this->assertStringContainsString( $text, $html );
 		}
 
 		$this->hide( 'list', array( 'cover', 'genres', 'views' ) );
 		$html = fanfic_get_story_card_html( $story_id );
-		foreach ( array( 'search-story-card-cover', 'Adventure', '<dt>Views</dt>' ) as $text ) {
+		foreach ( array( 'search-story-card-cover', 'Adventure', 'dashicons-visibility' ) as $text ) {
 			$this->assertStringNotContainsString( $text, $html );
 		}
-		$this->assertStringContainsString( '<dt>Likes</dt>', $html );
+		$this->assertStringContainsString( 'dashicons-thumbs-up', $html );
 
 		$this->hide( 'list', array_keys( Fanfic_Display::get_pages()['list']['items'] ) );
 		$html = fanfic_get_story_card_html( $story_id );
-		$this->assertStringNotContainsString( '<details', $html );
+		$this->assertStringNotContainsString( '<dialog', $html );
 		$this->assertStringContainsString( 'Story', $html );
 	}
 
 	public function test_templates_lose_only_the_hidden_items() {
 		require_once dirname( __DIR__ ) . '/templates/template-story-view.php';
 		require_once dirname( __DIR__ ) . '/templates/template-chapter-view.php';
-		$story   = fanfic_get_default_story_view_template();
-		$chapter = fanfic_get_default_chapter_view_template();
+		$story   = fanfic_get_default_story_view_template( 'cover' );
+		$chapter = fanfic_get_default_chapter_view_template( 'centred' );
 		$this->assertSame( $story, Fanfic_Display::filter_template( 'story', $story ) );
 
 		// Every part must still be in the default templates.
 		foreach ( Fanfic_Display::TEMPLATE_PARTS as $page => $parts ) {
 			foreach ( $parts as $item => $part ) {
-				if ( 'updated' !== $item ) {
+				if ( 'story' === $page && 'language' === $item ) {
+					// The list of taxonomies has the language, and hides it by itself.
+					$this->assertStringContainsString( '[story-taxonomies', $story );
+				} elseif ( 'chapter' !== $page || 'updated' !== $item ) {
 					$this->assertStringContainsString( '' !== $part[0] ? $part[0] : '[' . $part[1], 'story' === $page ? $story : $chapter, "{$page}: {$item}" );
 				}
 			}
@@ -81,7 +84,7 @@ class DisplayTest extends Fanfic_Test_Case {
 		$this->hide( 'chapter', array( 'rating' ) );
 		$filtered = Fanfic_Display::filter_template( 'chapter', $chapter );
 		$this->assertStringNotContainsString( '[chapter-rating-form]', $filtered );
-		$this->assertStringContainsString( '[chapters-nav]', $filtered );
+		$this->assertStringContainsString( '[chapters-nav with-title]', $filtered );
 	}
 
 	public function test_more_from_author_lists_other_visible_stories() {
