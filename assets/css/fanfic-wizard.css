@@ -317,13 +317,16 @@
 	font-size: 15px;
 }
 
-.fanfic-wizard-prev {
-	margin-right: auto;
+/* WordPress resets the margin of .wp-core-ui .button */
+.fanfic-wizard-navigation .button.fanfic-wizard-next,
+.fanfic-wizard-navigation .button.fanfic-wizard-complete {
+	margin-left: auto;
 }
 
-.fanfic-wizard-next,
-.fanfic-wizard-complete {
-	margin-left: auto;
+.fanfic-wizard-status {
+	margin: 0;
+	font-size: 14px;
+	color: #50575e;
 }
 
 .fanfic-wizard-navigation .button:disabled {

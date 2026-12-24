@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T03:29:03+00:00\n"
+"PO-Revision-Date: 2026-12-24T10:00:33+00:00\n"
 "POT-Creation-Date: 2026-12-23T11:51:07+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Fanfiction Manager\n"
@@ -216,8 +216,8 @@ msgstr "Versão da cache:"
 #: includes/class-fanfic-users-admin.php:1320
 #: includes/class-fanfic-users-admin.php:1404
 #: includes/class-fanfic-users-admin.php:1484
-#: includes/class-fanfic-wizard.php:1156
-#: includes/class-fanfic-wizard.php:1443
+#: includes/class-fanfic-wizard.php:1152
+#: includes/class-fanfic-wizard.php:1489
 #: includes/handlers/class-fanfic-chapter-handler.php:227
 #: includes/handlers/class-fanfic-chapter-handler.php:228
 #: includes/handlers/class-fanfic-chapter-handler.php:503
@@ -1058,7 +1058,7 @@ msgstr "Faltam as tabelas das línguas. Ative novamente o plugin para criar as t
 #: includes/admin/class-fanfic-languages-admin.php:73
 #: includes/class-fanfic-taxonomies-admin.php:121
 #: includes/class-fanfic-taxonomies-admin.php:787
-#: includes/class-fanfic-wizard.php:766
+#: includes/class-fanfic-wizard.php:768
 #: includes/functions.php:5270
 msgid "Languages"
 msgstr "Línguas"
@@ -1190,28 +1190,28 @@ msgstr "Todos os estados"
 #: includes/admin/class-fanfic-warnings-admin.php:262
 #: includes/admin/class-fanfic-warnings-admin.php:392
 #: includes/class-fanfic-settings.php:609
-#: includes/class-fanfic-wizard.php:737
-#: includes/class-fanfic-wizard.php:749
-#: includes/class-fanfic-wizard.php:771
-#: includes/class-fanfic-wizard.php:961
-#: includes/class-fanfic-wizard.php:991
-#: includes/class-fanfic-wizard.php:1001
-#: includes/class-fanfic-wizard.php:1011
-#: includes/class-fanfic-wizard.php:1022
-#: includes/class-fanfic-wizard.php:1032
-#: includes/class-fanfic-wizard.php:1042
+#: includes/class-fanfic-wizard.php:739
+#: includes/class-fanfic-wizard.php:751
+#: includes/class-fanfic-wizard.php:773
+#: includes/class-fanfic-wizard.php:957
+#: includes/class-fanfic-wizard.php:987
+#: includes/class-fanfic-wizard.php:997
+#: includes/class-fanfic-wizard.php:1007
+#: includes/class-fanfic-wizard.php:1018
+#: includes/class-fanfic-wizard.php:1028
+#: includes/class-fanfic-wizard.php:1038
 msgid "Enabled"
 msgstr "Ativado"
 
 #: includes/admin/class-fanfic-warnings-admin.php:150
 #: includes/admin/class-fanfic-warnings-admin.php:264
 #: includes/class-fanfic-settings.php:614
-#: includes/class-fanfic-wizard.php:992
-#: includes/class-fanfic-wizard.php:1002
-#: includes/class-fanfic-wizard.php:1012
-#: includes/class-fanfic-wizard.php:1023
-#: includes/class-fanfic-wizard.php:1033
-#: includes/class-fanfic-wizard.php:1043
+#: includes/class-fanfic-wizard.php:988
+#: includes/class-fanfic-wizard.php:998
+#: includes/class-fanfic-wizard.php:1008
+#: includes/class-fanfic-wizard.php:1019
+#: includes/class-fanfic-wizard.php:1029
+#: includes/class-fanfic-wizard.php:1039
 msgid "Disabled"
 msgstr "Desativado"
 
@@ -1376,7 +1376,7 @@ msgstr "Ação concluída."
 #: includes/class-fanfic-admin.php:328
 #: includes/class-fanfic-ajax-handlers.php:1956
 #: includes/class-fanfic-core.php:1985
-#: includes/class-fanfic-wizard.php:290
+#: includes/class-fanfic-wizard.php:291
 #: assets/js/fanfiction-frontend.js:1359
 #: assets/js/fanfiction-frontend.js:1397
 msgid "An error occurred. Please try again."
@@ -2122,7 +2122,7 @@ msgstr "Autor"
 #: includes/class-fanfic-users-admin.php:194
 #: includes/class-fanfic-users-admin.php:690
 #: includes/class-fanfic-users-admin.php:1076
-#: includes/class-fanfic-wizard.php:612
+#: includes/class-fanfic-wizard.php:614
 #: templates/template-user-list.php:78
 msgid "Moderator"
 msgstr "Moderador"
@@ -2229,8 +2229,8 @@ msgstr "Abrir imagem"
 #: includes/class-fanfic-ajax-handlers.php:2054
 #: includes/class-fanfic-settings.php:3231
 #: includes/class-fanfic-stories-table.php:360
-#: includes/class-fanfic-wizard.php:1078
-#: includes/class-fanfic-wizard.php:1097
+#: includes/class-fanfic-wizard.php:1074
+#: includes/class-fanfic-wizard.php:1093
 msgid "None"
 msgstr "Nenhum"
 
@@ -2313,8 +2313,8 @@ msgstr "Ainda não foram detetadas alterações guardadas."
 #: includes/class-fanfic-users-admin.php:1332
 #: includes/class-fanfic-users-admin.php:1409
 #: includes/class-fanfic-users-admin.php:1489
-#: includes/class-fanfic-wizard.php:1161
-#: includes/class-fanfic-wizard.php:1448
+#: includes/class-fanfic-wizard.php:1157
+#: includes/class-fanfic-wizard.php:1494
 msgid "You do not have permission to perform this action."
 msgstr "Não tem permissão para realizar esta ação."
 
@@ -4449,14 +4449,14 @@ msgstr "Não há histórias para exportar."
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr "Não foi possível gravar o ficheiro. Verifique o espaço livre em disco no servidor."
 
-#: includes/class-fanfic-fandoms.php:325
+#: includes/class-fanfic-fandoms.php:318
 #: includes/class-fanfic-moderation-stamps.php:367
 #: includes/class-fanfic-moderation-stamps.php:460
 #: includes/class-fanfic-moderation.php:343
 #: includes/class-fanfic-settings.php:1156
 #: includes/class-fanfic-settings.php:1166
 #: includes/class-fanfic-stories-table.php:287
-#: includes/class-fanfic-wizard.php:902
+#: includes/class-fanfic-wizard.php:898
 #: includes/fanfic-story-card.php:1224
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:687
 #: templates/template-dashboard.php:490
@@ -5100,7 +5100,7 @@ msgstr "Suspenso"
 #: includes/class-fanfic-messages-table.php:480
 #: includes/class-fanfic-privacy.php:217
 #: includes/class-fanfic-privacy.php:283
-#: includes/class-fanfic-wizard.php:1052
+#: includes/class-fanfic-wizard.php:1048
 #: includes/functions.php:1441
 #: includes/functions.php:1442
 #: templates/template-story-form.php:537
@@ -5111,7 +5111,7 @@ msgstr "Sim"
 
 #: includes/class-fanfic-messages-table.php:481
 #: includes/class-fanfic-privacy.php:217
-#: includes/class-fanfic-wizard.php:1053
+#: includes/class-fanfic-wizard.php:1049
 #: includes/functions.php:1441
 #: includes/functions.php:1442
 #: templates/template-story-form.php:538
@@ -6381,7 +6381,7 @@ msgid "Fanfiction Reader"
 msgstr "Leitor de fanfiction"
 
 #: includes/class-fanfic-roles-caps.php:178
-#: includes/class-fanfic-wizard.php:582
+#: includes/class-fanfic-wizard.php:584
 msgid "Fanfiction Moderator"
 msgstr "Moderador de fanfiction"
 
@@ -7523,7 +7523,7 @@ msgstr "Ainda não foram enviados emails."
 
 #: includes/class-fanfic-settings.php:3155
 #: includes/class-fanfic-settings.php:3172
-#: includes/class-fanfic-wizard.php:610
+#: includes/class-fanfic-wizard.php:612
 msgid "User"
 msgstr "Utilizador"
 
@@ -7855,8 +7855,8 @@ msgid "Example: set this to 16 to require confirmation for 16+ and 18+ stories."
 msgstr "Exemplo: com 16, a confirmação é pedida em histórias 16+ e 18+."
 
 #: includes/class-fanfic-taxonomies-admin.php:237
-#: includes/class-fanfic-wizard.php:732
-#: includes/class-fanfic-wizard.php:987
+#: includes/class-fanfic-wizard.php:734
+#: includes/class-fanfic-wizard.php:983
 msgid "Fandom Classification"
 msgstr "Classificação por fandom"
 
@@ -8451,8 +8451,8 @@ msgid "Fix Now"
 msgstr "Corrigir agora"
 
 #: includes/class-fanfic-templates.php:1189
-#: includes/class-fanfic-wizard.php:459
-#: includes/class-fanfic-wizard.php:1127
+#: includes/class-fanfic-wizard.php:461
+#: includes/class-fanfic-wizard.php:1123
 msgid "Go to Settings"
 msgstr "Ir para as definições"
 
@@ -8533,7 +8533,7 @@ msgstr "São os slugs principais, que definem a estrutura do site. Aparecem em t
 #: includes/class-fanfic-url-config.php:238
 #: includes/class-fanfic-url-config.php:768
 #: includes/class-fanfic-url-schema.php:58
-#: includes/class-fanfic-wizard.php:966
+#: includes/class-fanfic-wizard.php:962
 msgid "Base Slug"
 msgstr "Slug base"
 
@@ -8747,7 +8747,7 @@ msgid "URL mode switched successfully to \"%s\". All pages have been rebuilt."
 msgstr "O modo de URL mudou para «%s». Todas as páginas foram reconstruídas."
 
 #: includes/class-fanfic-url-config.php:1142
-#: includes/class-fanfic-wizard.php:958
+#: includes/class-fanfic-wizard.php:954
 msgid "Base Slug Mode"
 msgstr "Modo de slug base"
 
@@ -8792,7 +8792,7 @@ msgid "Plugin pages live at the wordpress root URL. This may conflict with other
 msgstr "As páginas do plugin ficam na raiz do site. Podem entrar em conflito com outras páginas que tenham um nome semelhante."
 
 #: includes/class-fanfic-url-config.php:1236
-#: includes/class-fanfic-wizard.php:458
+#: includes/class-fanfic-wizard.php:460
 msgid "Warning:"
 msgstr "Atenção:"
 
@@ -9010,7 +9010,7 @@ msgid "Remove Fanfic Roles"
 msgstr "Remover papéis de fanfiction"
 
 #: includes/class-fanfic-users-admin.php:193
-#: includes/class-fanfic-wizard.php:611
+#: includes/class-fanfic-wizard.php:613
 msgid "Administrator"
 msgstr "Administrador"
 
@@ -9108,7 +9108,7 @@ msgstr "Pesquisar utilizadores"
 
 #: includes/class-fanfic-users-admin.php:963
 #: includes/class-fanfic-wizard.php:100
-#: includes/class-fanfic-wizard.php:1061
+#: includes/class-fanfic-wizard.php:1057
 msgid "User Roles"
 msgstr "Papéis dos utilizadores"
 
@@ -9398,7 +9398,7 @@ msgstr ""
 ""
 
 #: includes/class-fanfic-wizard.php:95
-#: includes/class-fanfic-wizard.php:954
+#: includes/class-fanfic-wizard.php:950
 msgid "URL Settings"
 msgstr "Definições de URL"
 
@@ -9411,7 +9411,7 @@ msgid "Assign moderators and administrators"
 msgstr "Atribua moderadores e administradores"
 
 #: includes/class-fanfic-wizard.php:105
-#: includes/class-fanfic-wizard.php:698
+#: includes/class-fanfic-wizard.php:700
 msgid "Taxonomy and Classification"
 msgstr "Taxonomia e classificação"
 
@@ -9433,13 +9433,13 @@ msgstr "Conclua a configuração e crie as páginas"
 #: includes/class-fanfic-wizard.php:185
 #: includes/class-fanfic-wizard.php:201
 #: includes/class-fanfic-wizard.php:217
-#: includes/class-fanfic-wizard.php:370
 #: includes/class-fanfic-wizard.php:371
-#: includes/class-fanfic-wizard.php:452
+#: includes/class-fanfic-wizard.php:372
+#: includes/class-fanfic-wizard.php:454
 msgid "Setup Wizard"
 msgstr "Assistente de configuração"
 
-#: includes/class-fanfic-wizard.php:291
+#: includes/class-fanfic-wizard.php:292
 #: assets/js/admin/stories.js:206
 #: assets/js/fanfiction-chapter-form.js:577
 #: assets/js/fanfiction-frontend.js:1323
@@ -9447,394 +9447,411 @@ msgstr "Assistente de configuração"
 msgid "Saving..."
 msgstr "A guardar..."
 
-#: includes/class-fanfic-wizard.php:292
+#: includes/class-fanfic-wizard.php:293
 msgid "Completing setup..."
 msgstr "A concluir a configuração..."
 
-#: includes/class-fanfic-wizard.php:293
-#: includes/class-fanfic-wizard.php:1198
+#: includes/class-fanfic-wizard.php:294
+#: includes/class-fanfic-wizard.php:1194
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:582
 #: templates/template-dashboard.php:892
 msgid "Settings saved successfully!"
 msgstr "Definições guardadas!"
 
-#: includes/class-fanfic-wizard.php:294
-#: includes/class-fanfic-wizard.php:433
+#: includes/class-fanfic-wizard.php:295
+#: includes/class-fanfic-wizard.php:435
 msgid "Complete Setup"
 msgstr "Concluir a configuração"
 
-#: includes/class-fanfic-wizard.php:389
+#: includes/class-fanfic-wizard.php:390
 msgid "Fanfiction Manager Setup Wizard"
 msgstr "Assistente de configuração do Fanfiction Manager"
 
-#: includes/class-fanfic-wizard.php:421
+#: includes/class-fanfic-wizard.php:422
 #: includes/shortcodes/class-fanfic-shortcodes-author.php:934
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:140
 msgid "Previous"
 msgstr "Anterior"
 
-#: includes/class-fanfic-wizard.php:427
+#: includes/class-fanfic-wizard.php:428
 #: includes/shortcodes/class-fanfic-shortcodes-author.php:935
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:171
 #: assets/js/fanfic-wizard.js:194
 msgid "Next"
 msgstr "Seguinte"
 
-#: includes/class-fanfic-wizard.php:455
+#: includes/class-fanfic-wizard.php:457
 msgid "Wizard Already Completed"
 msgstr "O assistente já foi concluído"
 
-#: includes/class-fanfic-wizard.php:456
+#: includes/class-fanfic-wizard.php:458
 msgid "The setup wizard has already been completed and all required pages exist."
 msgstr "O assistente de configuração já foi concluído e todas as páginas necessárias existem."
 
-#: includes/class-fanfic-wizard.php:457
+#: includes/class-fanfic-wizard.php:459
 msgid "Would you like to run the wizard again or go to the plugin settings?"
 msgstr "Quer voltar a executar o assistente ou ir para as definições do plugin?"
 
-#: includes/class-fanfic-wizard.php:458
+#: includes/class-fanfic-wizard.php:460
 msgid "Running the wizard again is not recommended. If you change URL settings, 301 redirects will be created from old URLs to new ones."
 msgstr "Não é recomendado voltar a executar o assistente. Se mudar as definições de URL, serão criados redirecionamentos 301 dos URL antigos para os novos."
 
-#: includes/class-fanfic-wizard.php:459
+#: includes/class-fanfic-wizard.php:461
 msgid "Run Wizard Again"
 msgstr "Voltar a executar o assistente"
 
-#: includes/class-fanfic-wizard.php:519
+#: includes/class-fanfic-wizard.php:521
 msgid "Anonymous Usage Statistics:"
 msgstr "Estatísticas de utilização anónimas:"
 
-#: includes/class-fanfic-wizard.php:520
+#: includes/class-fanfic-wizard.php:522
 msgid "This plugin collects anonymous statistical data to help improve and maintain the plugin. This includes basic usage metrics such as plugin version, WordPress version, and feature usage. No personal or sensitive information is collected."
 msgstr "Este plugin recolhe dados estatísticos anónimos para ajudar a melhorá-lo e a mantê-lo. Inclui dados básicos de utilização, como a versão do plugin, a versão do WordPress e as funcionalidades usadas. Não são recolhidos dados pessoais nem sensíveis."
 
-#: includes/class-fanfic-wizard.php:523
+#: includes/class-fanfic-wizard.php:525
 msgid "By clicking \"Next\", you accept the collection of anonymous usage statistics and agree to proceed with the setup process."
 msgstr "Ao clicar em «Seguinte», aceita a recolha de estatísticas de utilização anónimas e avança com a configuração."
 
-#: includes/class-fanfic-wizard.php:577
+#: includes/class-fanfic-wizard.php:579
 msgid "Assign User Roles"
 msgstr "Atribuir papéis aos utilizadores"
 
-#: includes/class-fanfic-wizard.php:578
+#: includes/class-fanfic-wizard.php:580
 msgid "You can assign existing WordPress users to fanfiction-specific roles:"
 msgstr "Pode atribuir papéis específicos de fanfiction a utilizadores existentes do WordPress:"
 
-#: includes/class-fanfic-wizard.php:584
+#: includes/class-fanfic-wizard.php:586
 msgid "Can moderate all content (approve, reject, delete)"
 msgstr "Pode moderar todo o conteúdo (aprovar, rejeitar, eliminar)"
 
-#: includes/class-fanfic-wizard.php:585
+#: includes/class-fanfic-wizard.php:587
 msgid "Can manage reports and user suspensions"
 msgstr "Pode gerir denúncias e suspensões de utilizadores"
 
-#: includes/class-fanfic-wizard.php:586
+#: includes/class-fanfic-wizard.php:588
 msgid "Has access to moderation queue"
 msgstr "Tem acesso à fila de moderação"
 
-#: includes/class-fanfic-wizard.php:587
+#: includes/class-fanfic-wizard.php:589
 msgid "Cannot change plugin settings"
 msgstr "Não pode mudar as definições do plugin"
 
-#: includes/class-fanfic-wizard.php:592
+#: includes/class-fanfic-wizard.php:594
 msgid "Fanfiction Administrator"
 msgstr "Administrador de fanfiction"
 
-#: includes/class-fanfic-wizard.php:594
+#: includes/class-fanfic-wizard.php:596
 msgid "Has all moderator capabilities"
 msgstr "Tem todas as capacidades de moderador"
 
-#: includes/class-fanfic-wizard.php:595
+#: includes/class-fanfic-wizard.php:597
 msgid "Can configure plugin settings"
 msgstr "Pode configurar as definições do plugin"
 
-#: includes/class-fanfic-wizard.php:596
+#: includes/class-fanfic-wizard.php:598
 msgid "Can manage taxonomies and URL rules"
 msgstr "Pode gerir taxonomias e regras de URL"
 
-#: includes/class-fanfic-wizard.php:597
+#: includes/class-fanfic-wizard.php:599
 msgid "Full access to all plugin features"
 msgstr "Acesso total a todas as funcionalidades do plugin"
 
-#: includes/class-fanfic-wizard.php:604
+#: includes/class-fanfic-wizard.php:606
 msgid "No other users found. You can assign roles later from the Users page."
 msgstr "Não há outros utilizadores. Pode atribuir papéis mais tarde na página «Utilizadores»."
 
-#: includes/class-fanfic-wizard.php:637
+#: includes/class-fanfic-wizard.php:639
 msgid "Assign as administrator"
 msgstr "Atribuir como administrador"
 
-#: includes/class-fanfic-wizard.php:652
+#: includes/class-fanfic-wizard.php:654
 msgid "Assign as moderator"
 msgstr "Atribuir como moderador"
 
-#: includes/class-fanfic-wizard.php:660
+#: includes/class-fanfic-wizard.php:662
 msgid "Choose at most one role per user. Leave both unchecked to skip that user."
 msgstr "Escolha no máximo um papel por utilizador. Deixe ambos por marcar para não alterar esse utilizador."
 
-#: includes/class-fanfic-wizard.php:699
+#: includes/class-fanfic-wizard.php:701
 msgid "Select the options that will help you organize your stories."
 msgstr "Selecione as opções que o vão ajudar a organizar as histórias."
 
-#: includes/class-fanfic-wizard.php:700
+#: includes/class-fanfic-wizard.php:702
 msgid "You can individually manage each term later in the Taxonomy menu."
 msgstr "Pode gerir cada termo mais tarde no menu «Taxonomias»."
 
-#: includes/class-fanfic-wizard.php:706
+#: includes/class-fanfic-wizard.php:708
 msgid "Genre Terms"
 msgstr "Géneros"
 
-#: includes/class-fanfic-wizard.php:711
-#: includes/class-fanfic-wizard.php:724
+#: includes/class-fanfic-wizard.php:713
+#: includes/class-fanfic-wizard.php:726
 msgid "Enabled (mandatory)"
 msgstr "Ativado (obrigatório)"
 
-#: includes/class-fanfic-wizard.php:713
+#: includes/class-fanfic-wizard.php:715
 msgid "Classifies stories by genre, such as Romance, Adventure, Drama, etc."
 msgstr "Classifica as histórias por género, como romance, aventura, drama, etc."
 
-#: includes/class-fanfic-wizard.php:719
+#: includes/class-fanfic-wizard.php:721
 msgid "Status Terms"
 msgstr "Estados"
 
-#: includes/class-fanfic-wizard.php:726
+#: includes/class-fanfic-wizard.php:728
 msgid "Lets users know if the story is ongoing, finished, on hiatus, etc."
 msgstr "Indica aos utilizadores se a história está em curso, terminada, em pausa, etc."
 
-#: includes/class-fanfic-wizard.php:739
+#: includes/class-fanfic-wizard.php:741
 msgid "Lets users choose from several pre-filled fandoms to classify their story."
 msgstr "Permite que os utilizadores escolham entre vários fandoms já preenchidos para classificar a sua história."
 
-#: includes/class-fanfic-wizard.php:744
-#: includes/class-fanfic-wizard.php:997
+#: includes/class-fanfic-wizard.php:746
+#: includes/class-fanfic-wizard.php:993
 msgid "Warnings/Age System"
 msgstr "Sistema de avisos e idades"
 
-#: includes/class-fanfic-wizard.php:751
+#: includes/class-fanfic-wizard.php:753
 msgid "Lets users choose warnings for story content, enabling the auto age-rating system."
 msgstr "Permite que os utilizadores escolham avisos de conteúdo, que definem automaticamente a classificação etária."
 
-#: includes/class-fanfic-wizard.php:755
+#: includes/class-fanfic-wizard.php:757
 msgid "Allow sexual content"
 msgstr "Permitir conteúdo sexual"
 
-#: includes/class-fanfic-wizard.php:759
+#: includes/class-fanfic-wizard.php:761
 msgid "Allow pornographic content"
 msgstr "Permitir conteúdo pornográfico"
 
-#: includes/class-fanfic-wizard.php:773
+#: includes/class-fanfic-wizard.php:775
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."
 msgstr "Permite que os utilizadores escolham a língua da história e liguem versões da mesma história em línguas diferentes."
 
-#: includes/class-fanfic-wizard.php:778
-#: includes/class-fanfic-wizard.php:1018
+#: includes/class-fanfic-wizard.php:780
+#: includes/class-fanfic-wizard.php:1014
 msgid "Co-author Functionality"
 msgstr "Coautores"
 
-#: includes/class-fanfic-wizard.php:783
+#: includes/class-fanfic-wizard.php:785
 msgid "Enable co-author functionality"
 msgstr "Ativar a funcionalidade de coautores"
 
-#: includes/class-fanfic-wizard.php:785
+#: includes/class-fanfic-wizard.php:787
 msgid "Allow authors to invite co-authors to collaborate on stories."
 msgstr "Permitir que os autores convidem coautores para colaborar nas histórias."
 
-#: includes/class-fanfic-wizard.php:790
-#: includes/class-fanfic-wizard.php:1028
+#: includes/class-fanfic-wizard.php:792
+#: includes/class-fanfic-wizard.php:1024
 msgid "Licence System"
 msgstr "Sistema de licenças"
 
-#: includes/class-fanfic-wizard.php:795
+#: includes/class-fanfic-wizard.php:797
 msgid "Enable licence selection"
 msgstr "Ativar a escolha da licença"
 
-#: includes/class-fanfic-wizard.php:797
+#: includes/class-fanfic-wizard.php:799
 msgid "Lets authors set a licence (All Rights Reserved, Creative Commons, or Public Domain) for their stories."
 msgstr "Permite que os autores definam uma licença para as suas histórias (todos os direitos reservados, Creative Commons ou domínio público)."
 
-#: includes/class-fanfic-wizard.php:802
-#: includes/class-fanfic-wizard.php:1038
+#: includes/class-fanfic-wizard.php:804
+#: includes/class-fanfic-wizard.php:1034
 msgid "Dislikes"
 msgstr "Não gosto"
 
-#: includes/class-fanfic-wizard.php:807
+#: includes/class-fanfic-wizard.php:809
 msgid "Enable dislike interactions"
 msgstr "Ativar «não gosto»"
 
-#: includes/class-fanfic-wizard.php:809
+#: includes/class-fanfic-wizard.php:811
 msgid "Adds a dislike action for chapters. Likes and dislikes are mutually exclusive."
 msgstr "Adiciona a opção «não gosto» aos capítulos. Não é possível gostar e não gostar ao mesmo tempo."
 
-#: includes/class-fanfic-wizard.php:814
-#: includes/class-fanfic-wizard.php:1048
+#: includes/class-fanfic-wizard.php:816
+#: includes/class-fanfic-wizard.php:1044
 msgid "Sample Stories"
 msgstr "Histórias de exemplo"
 
-#: includes/class-fanfic-wizard.php:819
+#: includes/class-fanfic-wizard.php:821
 msgid "Create sample stories for testing"
 msgstr "Criar histórias de exemplo para testar"
 
-#: includes/class-fanfic-wizard.php:854
-msgid "Configuration Summary"
-msgstr "Resumo da configuração"
-
-#: includes/class-fanfic-wizard.php:857
+#: includes/class-fanfic-wizard.php:855
 msgid "Please review your configuration carefully before proceeding."
 msgstr "Reveja a configuração com atenção antes de continuar."
 
-#: includes/class-fanfic-wizard.php:863
-msgid "Setting"
-msgstr "Definição"
-
-#: includes/class-fanfic-wizard.php:864
-msgid "Value"
-msgstr "Valor"
-
-#: includes/class-fanfic-wizard.php:871
+#: includes/class-fanfic-wizard.php:867
 msgid "Homepage Settings"
 msgstr "Definições da página inicial"
 
-#: includes/class-fanfic-wizard.php:875
+#: includes/class-fanfic-wizard.php:871
 msgid "Main Page Mode"
 msgstr "Modo da página principal"
 
-#: includes/class-fanfic-wizard.php:880
+#: includes/class-fanfic-wizard.php:876
 msgid "Stories as Homepage"
 msgstr "Histórias como página inicial"
 
-#: includes/class-fanfic-wizard.php:882
+#: includes/class-fanfic-wizard.php:878
 msgid "Custom Homepage"
 msgstr "Página inicial personalizada"
 
-#: includes/class-fanfic-wizard.php:889
+#: includes/class-fanfic-wizard.php:885
 msgid "Homepage Source"
 msgstr "Origem da página inicial"
 
-#: includes/class-fanfic-wizard.php:895
+#: includes/class-fanfic-wizard.php:891
 msgid "Fanfiction Custom Page"
 msgstr "Página personalizada de fanfiction"
 
 #. translators: %s: page title
-#: includes/class-fanfic-wizard.php:902
+#: includes/class-fanfic-wizard.php:898
 #, php-format
 msgid "Existing Page: %s"
 msgstr "Página existente: %s"
 
-#: includes/class-fanfic-wizard.php:904
+#: includes/class-fanfic-wizard.php:900
 msgid "Existing Page (Not Selected)"
 msgstr "Página existente (não selecionada)"
 
-#: includes/class-fanfic-wizard.php:908
+#: includes/class-fanfic-wizard.php:904
 msgid "WordPress Posts Archive"
 msgstr "Arquivo de artigos do WordPress"
 
-#: includes/class-fanfic-wizard.php:919
+#: includes/class-fanfic-wizard.php:915
 msgid "Expected WordPress Settings"
 msgstr "Definições esperadas do WordPress"
 
-#: includes/class-fanfic-wizard.php:941
+#: includes/class-fanfic-wizard.php:937
 msgid "Not applicable (Base Slug Mode enabled)"
 msgstr "Não se aplica (modo de slug base ativado)"
 
-#: includes/class-fanfic-wizard.php:944
+#: includes/class-fanfic-wizard.php:940
 msgid "Unable to resolve (Homepage State class not loaded)"
 msgstr "Não foi possível determinar (a classe Homepage State não foi carregada)"
 
-#: includes/class-fanfic-wizard.php:961
+#: includes/class-fanfic-wizard.php:957
 msgid "Disabled (Root URL Mode)"
 msgstr "Desativado (modo de URL raiz)"
 
-#: includes/class-fanfic-wizard.php:969
+#: includes/class-fanfic-wizard.php:965
 msgid "N/A (Root URL Mode)"
 msgstr "N/D (modo de URL raiz)"
 
-#: includes/class-fanfic-wizard.php:976
+#: includes/class-fanfic-wizard.php:972
 msgid "Story Path"
 msgstr "Caminho das histórias"
 
-#: includes/class-fanfic-wizard.php:983
+#: includes/class-fanfic-wizard.php:979
 msgid "Feature Toggles"
 msgstr "Funcionalidades"
 
-#: includes/class-fanfic-wizard.php:1007
+#: includes/class-fanfic-wizard.php:1003
 msgid "Language Classification"
 msgstr "Classificação por língua"
 
-#: includes/class-fanfic-wizard.php:1065
+#: includes/class-fanfic-wizard.php:1061
 msgid "Moderators"
 msgstr "Moderadores"
 
-#: includes/class-fanfic-wizard.php:1084
+#: includes/class-fanfic-wizard.php:1080
 msgid "Administrators"
 msgstr "Administradores"
 
-#: includes/class-fanfic-wizard.php:1123
+#: includes/class-fanfic-wizard.php:1119
 msgid "Setup Already Completed!"
 msgstr "A configuração já foi concluída!"
 
-#: includes/class-fanfic-wizard.php:1124
+#: includes/class-fanfic-wizard.php:1120
 msgid "The wizard has already been completed for this installation."
 msgstr "O assistente já foi concluído nesta instalação."
 
-#: includes/class-fanfic-wizard.php:1136
+#: includes/class-fanfic-wizard.php:1132
 msgid "Ready to Complete Setup"
 msgstr "Pronto para concluir a configuração"
 
-#: includes/class-fanfic-wizard.php:1168
+#: includes/class-fanfic-wizard.php:1164
+#: includes/class-fanfic-wizard.php:1511
 msgid "Invalid step."
 msgstr "Passo inválido."
 
-#: includes/class-fanfic-wizard.php:1457
+#: includes/class-fanfic-wizard.php:1442
+msgid "Saving your choices..."
+msgstr "A guardar as suas escolhas..."
+
+#: includes/class-fanfic-wizard.php:1446
+msgid "Preparing fandoms, warnings and languages..."
+msgstr "A preparar os fandoms, os avisos e as línguas..."
+
+#: includes/class-fanfic-wizard.php:1450
+msgid "Creating the pages of your site..."
+msgstr "A criar as páginas do seu site..."
+
+#: includes/class-fanfic-wizard.php:1454
+msgid "Adding genres and story statuses..."
+msgstr "A adicionar os géneros e os estados das histórias..."
+
+#: includes/class-fanfic-wizard.php:1458
+msgid "Giving moderators and administrators their roles..."
+msgstr "A atribuir as funções aos moderadores e administradores..."
+
+#: includes/class-fanfic-wizard.php:1465
+msgid "Writing the sample stories..."
+msgstr "A escrever as histórias de exemplo..."
+
+#: includes/class-fanfic-wizard.php:1471
+msgid "Checking that everything is in place..."
+msgstr "A verificar se está tudo no sítio..."
+
+#: includes/class-fanfic-wizard.php:1503
 msgid "Setup already completed. Redirecting..."
 msgstr "A configuração já foi concluída. A redirecionar..."
 
-#: includes/class-fanfic-wizard.php:1473
+#. translators: %s: error message
+#: includes/class-fanfic-wizard.php:1552
+#, php-format
+msgid "Wizard completion failed: %s"
+msgstr "O assistente falhou: %s"
+
+#: includes/class-fanfic-wizard.php:1556
+msgid "Check the WordPress debug log for more details."
+msgstr "Consulte o registo de depuração do WordPress para mais detalhes."
+
+#: includes/class-fanfic-wizard.php:1575
 msgid "Failed to prepare classification data."
 msgstr "Não foi possível preparar os dados de classificação."
 
 #. translators: 1: page title, 2: error message
-#: includes/class-fanfic-wizard.php:1494
+#: includes/class-fanfic-wizard.php:1604
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
 #. translators: 1: expected slug, 2: current slug
-#: includes/class-fanfic-wizard.php:1547
+#: includes/class-fanfic-wizard.php:1656
 #, php-format
 msgid "Base slug mismatch: expected \"%1$s\", got \"%2$s\""
 msgstr "O slug base não coincide: esperado «%1$s», obtido «%2$s»"
 
-#: includes/class-fanfic-wizard.php:1560
+#: includes/class-fanfic-wizard.php:1669
 msgid "Homepage settings do not match expected configuration"
 msgstr "As definições da página inicial não correspondem à configuração esperada"
 
-#: includes/class-fanfic-wizard.php:1566
+#: includes/class-fanfic-wizard.php:1675
 msgid "Some required pages are missing or not visible"
 msgstr "Algumas páginas obrigatórias não existem ou não estão visíveis"
 
-#: includes/class-fanfic-wizard.php:1572
+#: includes/class-fanfic-wizard.php:1681
 msgid "Setup verification failed. Please review the configuration."
 msgstr "A verificação da configuração falhou. Reveja a configuração."
 
-#: includes/class-fanfic-wizard.php:1596
+#: includes/class-fanfic-wizard.php:1705
 msgid "Setup completed successfully! Redirecting..."
 msgstr "Configuração concluída! A redirecionar..."
 
-#. translators: %s: error message
-#: includes/class-fanfic-wizard.php:1604
-#, php-format
-msgid "Wizard completion failed: %s"
-msgstr "O assistente falhou: %s"
-
-#: includes/class-fanfic-wizard.php:1608
-msgid "Check the WordPress debug log for more details."
-msgstr "Consulte o registo de depuração do WordPress para mais detalhes."
-
-#: includes/class-fanfic-wizard.php:1624
+#: includes/class-fanfic-wizard.php:1719
 msgid "Database setup class is unavailable."
 msgstr "A classe de configuração da base de dados não está disponível."
 
-#: includes/class-fanfic-wizard.php:1650
+#: includes/class-fanfic-wizard.php:1745
 msgid "Classification tables are still missing after creation attempt."
 msgstr "Continuam a faltar tabelas de classificação depois da tentativa de criação."
 
@@ -13584,24 +13601,24 @@ msgstr "Incluir"
 msgid "Excluding"
 msgstr "Excluir"
 
-#: assets/js/fanfic-wizard.js:290
+#: assets/js/fanfic-wizard.js:308
 msgid "Please check the WordPress debug log at:"
 msgstr "Consulte o registo de depuração do WordPress em:"
 
-#: assets/js/fanfic-wizard.js:322
+#: assets/js/fanfic-wizard.js:341
 msgid "Please fill in all required fields correctly."
 msgstr "Preencha corretamente todos os campos obrigatórios."
 
-#: assets/js/fanfic-wizard.js:344
+#: assets/js/fanfic-wizard.js:363
 msgid "This field is required."
 msgstr "Este campo é obrigatório."
 
-#: assets/js/fanfic-wizard.js:352
+#: assets/js/fanfic-wizard.js:371
 msgid "Please use only lowercase letters, numbers, and hyphens."
 msgstr "Use apenas letras minúsculas, números e hífenes."
 
 #. translators: %s: number of characters
-#: assets/js/fanfic-wizard.js:361
+#: assets/js/fanfic-wizard.js:380
 #, js-format
 msgid "Maximum %s characters allowed."
 msgstr "São permitidos no máximo %s caracteres."

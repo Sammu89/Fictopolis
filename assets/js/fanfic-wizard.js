@@ -207,21 +207,27 @@
 		 */
 	handleComplete: function(e) {
 		e.preventDefault();
+		this.clearMessages();
 		this._retryCount = 0;
-		this._doComplete();
+		this._doComplete(0);
 	},
 
 	/**
-	 * Execute the completion AJAX request with auto-retry on failure.
+	 * Run one completion stage, then the next one, with auto-retry on failure.
+	 *
+	 * @param {number} index Position in fanficWizard.completion_stages
 	 */
-	_doComplete: function() {
+	_doComplete: function(index) {
 		var self = this;
+		var stages = fanficWizard.completion_stages;
 		var $button = $('button.fanfic-wizard-complete');
+		var $status = $('.fanfic-wizard-status');
+		var startedAt = Date.now();
 
 		// Disable button and show loading state
 		$button.prop('disabled', true);
 		$button.html('<span class="spinner is-active" style="float: none; margin: 0 8px 0 0;"></span>' + fanficWizard.strings.completing);
-
+		$status.text(stages[index].message);
 
 		$.ajax({
 			url: fanficWizard.ajax_url,
@@ -229,18 +235,29 @@
 			dataType: 'json',
 			data: {
 				action: 'fanfic_wizard_complete',
+				stage: stages[index].id,
 				nonce: fanficWizard.nonce
 			},
 			success: function(response) {
 
 				if (response.success) {
-					window.location.href = response.data.redirect_url;
+					// The last stage, or a setup that was already completed
+					if (response.data && response.data.redirect_url) {
+						window.location.href = response.data.redirect_url;
+						return;
+					}
+
+					// Keep each message on screen long enough to be read
+					self._retryCount = 0;
+					setTimeout(function() {
+						self._doComplete(index + 1);
+					}, Math.max(0, 700 - (Date.now() - startedAt)));
 				} else {
 
 					// Auto-retry once on failure
 					if (self._retryCount < 1) {
 						self._retryCount++;
-						setTimeout(function() { self._doComplete(); }, 1000);
+						setTimeout(function() { self._doComplete(index); }, 1000);
 						return;
 					}
 
@@ -255,6 +272,7 @@
 						errorMsg += '</ul>';
 					}
 
+					$status.empty();
 					FanficWizard.showMessage('error', errorMsg);
 					$button.prop('disabled', false);
 					$button.text(fanficWizard.strings.complete_setup || 'Complete Setup');
@@ -265,7 +283,7 @@
 				// Auto-retry once on failure
 				if (self._retryCount < 1) {
 					self._retryCount++;
-					setTimeout(function() { self._doComplete(); }, 1000);
+					setTimeout(function() { self._doComplete(index); }, 1000);
 					return;
 				}
 
@@ -289,6 +307,7 @@
 
 				errorMsg += '<br><br><strong>' + __('Please check the WordPress debug log at:', 'fanfiction-manager') + '</strong><br><code>wp-content/debug.log</code>';
 
+				$status.empty();
 				FanficWizard.showMessage('error', errorMsg);
 				$button.prop('disabled', false);
 				$button.text(fanficWizard.strings.complete_setup || 'Complete Setup');

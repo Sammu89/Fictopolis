@@ -225,6 +225,7 @@ class Fanfic_Fandoms {
 		$table = self::get_fandoms_table();
 		$inserted = 0;
 		$seen = array();
+		$rows = array();
 
 		foreach ( $data as $category => $names ) {
 			if ( empty( $category ) || ! is_array( $names ) ) {
@@ -238,22 +239,14 @@ class Fanfic_Fandoms {
 					continue;
 				}
 
-				$slug = self::unique_slug( $name, $seen );
-				$result = $wpdb->insert(
-					$table,
-					array(
-						'slug'      => $slug,
-						'name'      => $name,
-						'category'  => $category_slug,
-						'is_active' => 1,
-					),
-					array( '%s', '%s', '%s', '%d' )
-				);
-
-				if ( false !== $result ) {
-					$inserted++;
-				}
+				$rows[] = $wpdb->prepare( '(%s, %s, %s, 1)', self::unique_slug( $name, $seen ), $name, $category_slug );
 			}
+		}
+
+		// There are thousands of rows, and one query for each takes too long on slow servers.
+		foreach ( array_chunk( $rows, 250 ) as $chunk ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL -- Each row was prepared above.
+			$inserted += (int) $wpdb->query( "INSERT IGNORE INTO {$table} (slug, name, category, is_active) VALUES " . implode( ', ', $chunk ) );
 		}
 
 		return $inserted;

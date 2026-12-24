@@ -1,0 +1,45 @@
+# Retomar o trabalho
+
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.37**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+
+Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
+
+## O que ficou feito por último
+
+- **1.0.37, assistente de configuração:** o setup corre por etapas, cada uma num pedido curto e com a sua frase no ecrã. Os botões para avançar ficam à direita e o resumo perdeu a caixa azul, o título e o cabeçalho. Sem base slug, os endereços das histórias ficam certos.
+- **1.0.36:** as etiquetas guardam os acentos, e a média das estrelas na página da história já não passa a 0.0.
+
+A lista completa está em `readme.txt`, em *Changelog*.
+
+## Por fazer
+
+### 1. Confirmar que o "Complete Setup" chega ao fim
+
+No WordPress Playground, a versão 1.0.35 parava com "An error occurred. Please try again.". A causa mais provável é o Playground desistir de um pedido ao fim de 25 segundos, mas o erro não foi reproduzido. Falta instalar a 1.0.37 num Playground novo, com as histórias de exemplo ligadas, e ver se acaba.
+
+Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em que etapa parou. As etapas estão em `Fanfic_Wizard::get_completion_stages()`, em `includes/class-fanfic-wizard.php`.
+
+### 2. Testar à mão
+
+- [ ] Fazer os testes de `docs/human-tests.md`. Nenhum foi feito ainda.
+- [ ] Exportar de um site e importar noutro, com sites verdadeiros.
+
+### 3. Antes de publicar no WordPress.org
+
+- [ ] Correr o plugin oficial *Plugin Check*. Ainda não foi corrido.
+- [ ] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Foi um palpite.
+- [ ] Confirmar a origem e a licença das três imagens de exemplo: `assets/img/chapter1.jpg`, `assets/img/prologue.jpg` e `assets/img/storyimg.jpg`. Se não forem livres, têm de ser trocadas.
+- [ ] Ver as otimizações de `docs/pre-production.md`.
+
+## A saber
+
+- As etiquetas que perderam letras com acento antes da 1.0.36 (por exemplo "mistrio") não se corrigem sozinhas. O autor tem de as escrever de novo.
+- Repetir o assistente num site já configurado ("Run Wizard Again") parece não aplicar as escolhas novas: o último passo responde que o setup já está completo. Foi visto no código e não testado.
+
+## Como trabalhar
+
+- **Regras do projeto:** `AGENTS.md`.
+- **Testes automáticos:** `tests/README.md`. O GitHub corre-os em cada *pull request*.
+- **Versão nova:** mude o número em `fanfiction-manager.php` (duas vezes), `readme.txt` e `README.md`.
+- **Traduções:** depois de mudar textos, atualize o `.pot`, os `.po` e os `.mo` em `languages/` com o WP-CLI (`wp i18n make-pot`, `update-po`, `make-mo`, e `make-json` se mudar textos nos ficheiros JavaScript).
+- **Zip para instalar:** `git archive --prefix=fanfiction-manager/ -o fanfiction-manager.zip HEAD`
