@@ -2,6 +2,8 @@
 
 This is the canonical instruction file for the Fanfiction Manager plugin. `GEMINI.md`, `CODEX.md`, and any similar duplicates should be treated as secondary references and kept in sync with this file.
 
+The current state of the work and what is pending are in `RETOMAR.md` (in Portuguese). Read it before starting, and update it when something there changes.
+
 ## Agent Quick Start
 1. Follow the decision order below.
 2. Inspect the codebase first and prove reuse is insufficient before adding new PHP, JS, CSS, or templates.

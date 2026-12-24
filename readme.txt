@@ -84,6 +84,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Fixed the addresses of the stories after a setup without a base slug.
 * The buttons to go forward in the setup wizard are always on the right.
 
+= 1.0.36 =
+* Tags keep accents and letters of any language.
+* Fixed the average rating on the story page, which changed to 0.0 after the page loaded.
+
 = 1.0.35 =
 * Scripts and styles load only on the pages that use them.
 * Fixed the buttons to edit and delete comments, and the notifications and follows in the dashboard.
