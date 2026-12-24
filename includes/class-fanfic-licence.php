@@ -153,22 +153,4 @@ class Fanfic_Licence {
 		$definitions = self::get_licence_definitions();
 		return isset( $definitions[ $slug ] ) ? $definitions[ $slug ]['description'] : '';
 	}
-
-	/**
-	 * Resolve CC toggle states to a licence slug.
-	 *
-	 * @param bool $commercial    Allow commercial use.
-	 * @param bool $modifications Allow modifications.
-	 * @param bool $share_alike   Require ShareAlike.
-	 * @return string CC licence slug.
-	 */
-	public static function resolve_cc_slug( $commercial, $modifications, $share_alike ) {
-		if ( ! $modifications ) {
-			return $commercial ? 'cc-by-nd' : 'cc-by-nc-nd';
-		}
-		if ( $share_alike ) {
-			return $commercial ? 'cc-by-sa' : 'cc-by-nc-sa';
-		}
-		return $commercial ? 'cc-by' : 'cc-by-nc';
-	}
 }

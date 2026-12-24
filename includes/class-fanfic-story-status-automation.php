@@ -173,24 +173,6 @@ class Fanfic_Story_Status_Automation {
 	}
 
 	/**
-	 * Run status transition automation.
-	 *
-	 * Uses precomputed search tables to avoid per-story taxonomy/meta query fan-out.
-	 *
-	 * @since 2.0.0
-	 * @return array{
-	 *   scanned:int,
-	 *   transitioned:int,
-	 *   to_hiatus:int,
-	 *   to_abandoned:int,
-	 *   errors:int
-	 * }
-	 */
-	public static function run_automation() {
-		return self::start_daily_run();
-	}
-
-	/**
 	 * Start a new daily automation cycle.
 	 *
 	 * @since 2.0.0
@@ -425,20 +407,6 @@ class Fanfic_Story_Status_Automation {
 
 		$rows = $wpdb->get_results( $sql );
 		return is_array( $rows ) ? $rows : array();
-	}
-
-	/**
-	 * Get local-site cutoff datetime string for "N months ago".
-	 *
-	 * @since 2.0.0
-	 * @param int $months Number of months.
-	 * @return string Datetime in `Y-m-d H:i:s`.
-	 */
-	private static function get_cutoff_mysql_datetime( $months ) {
-		$months = max( 1, absint( $months ) );
-		$now    = current_time( 'timestamp' );
-		$cutoff = strtotime( sprintf( '-%d months', $months ), $now );
-		return date_i18n( 'Y-m-d H:i:s', $cutoff );
 	}
 
 	/**

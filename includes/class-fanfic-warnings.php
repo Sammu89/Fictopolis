@@ -628,19 +628,6 @@ class Fanfic_Warnings {
 	}
 
 	/**
-	 * Legacy compatibility hook for deprecated lowest-age flagging.
-	 *
-	 * Deprecated: kept as no-op for backward compatibility.
-	 *
-	 * @since 1.2.0
-	 * @param int $warning_id Warning ID.
-	 * @return void
-	 */
-	public static function set_lowest_age_warning( $warning_id ) {
-		return;
-	}
-
-	/**
 	 * Legacy compatibility hook for deprecated lowest-age assignment.
 	 *
 	 * Deprecated: now only flushes runtime age cache.

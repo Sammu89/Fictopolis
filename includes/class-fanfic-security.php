@@ -410,43 +410,6 @@ class Fanfic_Security {
 	}
 
 	/**
-	 * Check post ownership
-	 *
-	 * @since 1.0.15
-	 * @param int $user_id User ID.
-	 * @param int $post_id Post ID.
-	 * @return true|WP_Error True if user owns post, WP_Error otherwise.
-	 */
-	public static function check_post_ownership( $user_id, $post_id ) {
-		$user_id = absint( $user_id );
-		$post_id = absint( $post_id );
-
-		if ( ! $user_id || ! $post_id ) {
-			return new WP_Error( 'invalid_parameters', __( 'Invalid user or post ID.', 'fanfiction-manager' ) );
-		}
-
-		$post = get_post( $post_id );
-
-		if ( ! $post ) {
-			return new WP_Error( 'post_not_found', __( 'Post not found.', 'fanfiction-manager' ) );
-		}
-
-		$post_author = absint( $post->post_author );
-
-		if ( $user_id !== $post_author ) {
-			self::log_security_event( 'ownership_check_failed', array(
-				'user_id'     => $user_id,
-				'post_id'     => $post_id,
-				'post_author' => $post_author,
-			) );
-
-			return new WP_Error( 'not_post_owner', __( 'You do not own this content.', 'fanfiction-manager' ) );
-		}
-
-		return true;
-	}
-
-	/**
 	 * Require user login
 	 *
 	 * @since 1.0.15
@@ -469,54 +432,6 @@ class Fanfic_Security {
 		}
 
 		return new WP_Error( 'login_required', __( 'You must be logged in to access this page.', 'fanfiction-manager' ) );
-	}
-
-	/**
-	 * Get security statistics
-	 *
-	 * @since 1.0.15
-	 * @return array Security statistics.
-	 */
-	public static function get_security_stats() {
-		$log = get_option( self::SECURITY_LOG_OPTION, array() );
-
-		$stats = array(
-			'total_events'     => count( $log ),
-			'events_by_type'   => array(),
-			'recent_events'    => array_slice( $log, 0, 10 ),
-			'banned_users'     => 0,
-			'suspended_users'  => 0,
-		);
-
-		// Count events by type
-		foreach ( $log as $entry ) {
-			$type = $entry['event_type'] ?? 'unknown';
-
-			if ( ! isset( $stats['events_by_type'][ $type ] ) ) {
-				$stats['events_by_type'][ $type ] = 0;
-			}
-
-			$stats['events_by_type'][ $type ]++;
-		}
-
-		// Count banned/suspended users
-		global $wpdb;
-
-		$stats['banned_users'] = $wpdb->get_var(
-			"SELECT COUNT(DISTINCT user_id)
-			FROM {$wpdb->usermeta}
-			WHERE meta_key = 'fanfic_banned'
-			AND meta_value = '1'"
-		);
-
-		$stats['suspended_users'] = $wpdb->get_var(
-			"SELECT COUNT(DISTINCT user_id)
-			FROM {$wpdb->usermeta}
-			WHERE meta_key = 'fanfic_suspended'
-			AND meta_value = '1'"
-		);
-
-		return $stats;
 	}
 
 	/**

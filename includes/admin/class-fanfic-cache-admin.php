@@ -757,14 +757,4 @@ class Fanfic_Cache_Admin {
 		}
 		return $budget;
 	}
-
-	/**
-	 * Get last cache action info
-	 *
-	 * @since 1.0.0
-	 * @return array|false Last action data or false if none.
-	 */
-	public static function get_last_cache_action() {
-		return get_option( 'fanfic_last_cache_action', false );
-	}
 }

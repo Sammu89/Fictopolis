@@ -444,18 +444,6 @@ class Fanfic_Featured_Stories {
 	}
 
 	/**
-	 * Get the featured type for a story.
-	 *
-	 * @since 2.3.0
-	 * @param int $story_id Story post ID.
-	 * @return string|false 'manual', 'automatic', or false.
-	 */
-	public static function get_featured_type( $story_id ) {
-		$type = get_post_meta( absint( $story_id ), self::META_FEATURED_TYPE, true );
-		return $type ? $type : false;
-	}
-
-	/**
 	 * Get featured stories via WP_Query.
 	 *
 	 * @since 2.3.0
@@ -606,26 +594,6 @@ class Fanfic_Featured_Stories {
 		) );
 
 		return array_map( 'intval', $query->posts );
-	}
-
-	/**
-	 * Get count of manually featured stories.
-	 *
-	 * @since 2.3.0
-	 * @return int
-	 */
-	public static function get_manual_featured_count() {
-		return count( self::get_manual_featured_ids() );
-	}
-
-	/**
-	 * Get count of auto-featured stories.
-	 *
-	 * @since 2.3.0
-	 * @return int
-	 */
-	public static function get_auto_featured_count() {
-		return count( self::get_auto_featured_ids() );
 	}
 
 	/**

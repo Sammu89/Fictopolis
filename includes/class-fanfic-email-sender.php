@@ -338,18 +338,6 @@ class Fanfic_Email_Sender {
 	}
 
 	/**
-	 * Clear email queue
-	 *
-	 * Admin utility to clear all queued emails.
-	 *
-	 * @since 1.0.0
-	 * @return bool True on success.
-	 */
-	public static function clear_queue() {
-		return delete_option( self::QUEUE_OPTION );
-	}
-
-	/**
 	 * Clear email log
 	 *
 	 * Admin utility to clear email log.
@@ -359,16 +347,5 @@ class Fanfic_Email_Sender {
 	 */
 	public static function clear_log() {
 		return delete_option( self::LOG_OPTION );
-	}
-
-	/**
-	 * Get queue size
-	 *
-	 * @since 1.0.0
-	 * @return int Number of emails in queue.
-	 */
-	public static function get_queue_size() {
-		$queue = get_option( self::QUEUE_OPTION, array() );
-		return count( $queue );
 	}
 }

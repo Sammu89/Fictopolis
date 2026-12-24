@@ -889,31 +889,6 @@ jQuery(document).ready(function($) {
 	}
 
 	/**
-	 * Render Fandoms page
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_fandoms_page() {
-		if ( class_exists( 'Fanfic_Fandoms_Admin' ) ) {
-			Fanfic_Fandoms_Admin::render();
-		}
-	}
-
-	/**
-	 * Render URL Name Rules page
-	 *
-	 * Displays the interface to configure URL slugs and rewrite rules.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_url_rules_page() {
-		// Delegate to the URL configuration class
-		Fanfic_URL_Config::render();
-	}
-
-	/**
 	 * Render Moderation Queue page
 	 *
 	 * Displays the moderation queue with reported content.

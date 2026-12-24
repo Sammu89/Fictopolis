@@ -1073,16 +1073,6 @@ class Fanfic_URL_Manager {
 	// ========================================================================
 
 	/**
-	 * Get slug value by key
-	 *
-	 * @param string $key Slug key (base, story_path, chapters, secondary, dynamic, system).
-	 * @return string|array Slug value.
-	 */
-	public function get_slug( $key ) {
-		return isset( $this->slugs[ $key ] ) ? $this->slugs[ $key ] : '';
-	}
-
-	/**
 	 * Get base slug
 	 *
 	 * @return string Base slug.
@@ -1098,33 +1088,6 @@ class Fanfic_URL_Manager {
 	 */
 	public function get_story_path() {
 		return $this->slugs['story_path'];
-	}
-
-	/**
-	 * Get chapter type slugs
-	 *
-	 * @return array Chapter slugs (chapter, prologue, epilogue).
-	 */
-	public function get_chapter_slugs() {
-		return $this->slugs['chapters'];
-	}
-
-	/**
-	 * Get dynamic page slugs
-	 *
-	 * @return array Dynamic page slugs.
-	 */
-	public function get_dynamic_slugs() {
-		return $this->slugs['dynamic'];
-	}
-
-	/**
-	 * Get all slugs
-	 *
-	 * @return array All slug data.
-	 */
-	public function get_all_slugs() {
-		return $this->slugs;
 	}
 
 	/**
@@ -1191,16 +1154,6 @@ class Fanfic_URL_Manager {
 		return sanitize_title( $slug );
 	}
 
-	/**
-	 * Check if a page is a dynamic page
-	 *
-	 * @param string $page_key Page key.
-	 * @return bool Whether page is dynamic.
-	 */
-	public function is_dynamic_page( $page_key ) {
-		return isset( $this->slugs['dynamic'][ $page_key ] );
-	}
-
 	// ========================================================================
 	// REDIRECTS & CACHE
 	// ========================================================================
@@ -1233,13 +1186,6 @@ class Fanfic_URL_Manager {
 	 */
 	public function flush_cache() {
 		$this->slugs = $this->load_all_slugs();
-	}
-
-	/**
-	 * Flush rewrite rules
-	 */
-	public function flush_rules() {
-		flush_rewrite_rules();
 	}
 
 	// ========================================================================

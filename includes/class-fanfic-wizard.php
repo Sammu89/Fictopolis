@@ -240,7 +240,6 @@ class Fanfic_Wizard {
 		if ( isset( $_GET['page'] ) && 'fanfic-setup-wizard' === $_GET['page'] ) {
 			return;
 		}
-
 	}
 
 	/**
@@ -311,37 +310,12 @@ class Fanfic_Wizard {
 	}
 
 	/**
-	 * Log lightweight diagnostics after a delete-data flow.
-	 *
-	 * @param string $message Message to log.
-	 * @param array  $context Optional context.
-	 * @return void
-	 */
-	private function log_post_delete_debug( $message, $context = array() ) {
-		if ( ! get_transient( 'fanfic_post_delete_debug' ) ) {
-			return;
-		}
-
-		$memory_mb = round( memory_get_usage( true ) / 1024 / 1024 );
-		$peak_mb   = round( memory_get_peak_usage( true ) / 1024 / 1024 );
-		$line      = 'Fanfic Wizard Debug: ' . $message . ' | mem=' . $memory_mb . 'MB peak=' . $peak_mb . 'MB';
-
-		if ( ! empty( $context ) ) {
-			$line .= ' | context=' . wp_json_encode( $context );
-		}
-
-		error_log( $line );
-	}
-
-	/**
 	 * Check if all required system pages exist
 	 *
 	 * @since 1.0.0
 	 * @return bool True if all pages exist, false otherwise.
 	 */
 	private function all_pages_exist() {
-		$this->log_post_delete_debug( 'all_pages_exist:start' );
-
 		$page_ids = get_option( 'fanfic_system_page_ids', array() );
 
 		// Only check physical WordPress pages (not dynamic pages)
@@ -355,24 +329,14 @@ class Fanfic_Wizard {
 			'maintenance',
 		);
 
-		error_log( 'Fanfic Wizard: Checking pages exist - required: ' . wp_json_encode( $required_pages ) );
-		error_log( 'Fanfic Wizard: Page IDs from option: ' . wp_json_encode( $page_ids ) );
-
 		// Check if all required pages exist and are published
 		foreach ( $required_pages as $page_key ) {
 			if ( empty( $page_ids[ $page_key ] ) ) {
-				error_log( 'Fanfic Wizard: Missing page ID for: ' . $page_key );
 				return false;
 			}
 
 			$page = get_post( $page_ids[ $page_key ] );
 			if ( ! $page || 'publish' !== $page->post_status ) {
-				error_log( 'Fanfic Wizard: Page check failed for: ' . $page_key . ' (ID: ' . $page_ids[ $page_key ] . ')' );
-				if ( $page ) {
-					error_log( 'Fanfic Wizard: Page status: ' . $page->post_status );
-				} else {
-					error_log( 'Fanfic Wizard: Page does not exist' );
-				}
 				return false;
 			}
 		}
@@ -380,26 +344,13 @@ class Fanfic_Wizard {
 		// Also verify dynamic page slugs are configured
 		$dynamic_slugs = Fanfic_URL_Manager::get_instance()->get_slugs();
 		$dynamic_pages = Fanfic_URL_Manager::get_instance()->get_dynamic_pages();
-		$this->log_post_delete_debug(
-			'all_pages_exist:dynamic_pages_loaded',
-			array(
-				'dynamic_page_count' => is_array( $dynamic_pages ) ? count( $dynamic_pages ) : 0,
-				'dynamic_slug_count' => is_array( $dynamic_slugs ) ? count( $dynamic_slugs ) : 0,
-			)
-		);
-
-		error_log( 'Fanfic Wizard: Checking dynamic pages: ' . wp_json_encode( $dynamic_pages ) );
-		error_log( 'Fanfic Wizard: Dynamic slugs: ' . wp_json_encode( $dynamic_slugs ) );
 
 		foreach ( $dynamic_pages as $page_key ) {
 			if ( empty( $dynamic_slugs[ $page_key ] ) ) {
-				error_log( 'Fanfic Wizard: Missing dynamic slug for: ' . $page_key );
 				return false;
 			}
 		}
 
-		error_log( 'Fanfic Wizard: All pages exist check passed' );
-		$this->log_post_delete_debug( 'all_pages_exist:done' );
 		return true;
 	}
 
@@ -410,8 +361,6 @@ class Fanfic_Wizard {
 	 * @return void
 	 */
 	public function render_wizard_page() {
-		$this->log_post_delete_debug( 'render_wizard_page:start' );
-
 		// Set WordPress page title to prevent deprecation warnings
 		global $title, $parent_file, $admin_title, $hook_suffix;
 
@@ -425,14 +374,6 @@ class Fanfic_Wizard {
 		$wizard_completed = get_option( 'fanfic_wizard_completed', false );
 		$all_pages_exist = $this->all_pages_exist();
 		$force_run = isset( $_GET['force'] ) && 'true' === $_GET['force'];
-		$this->log_post_delete_debug(
-			'render_wizard_page:state_loaded',
-			array(
-				'wizard_completed' => (bool) $wizard_completed,
-				'all_pages_exist'  => (bool) $all_pages_exist,
-				'force_run'        => (bool) $force_run,
-			)
-		);
 
 		// Show choice screen if wizard was completed and pages exist, unless forced
 		if ( $wizard_completed && $all_pages_exist && ! $force_run ) {
@@ -441,7 +382,6 @@ class Fanfic_Wizard {
 		}
 
 		$this->current_step = $this->get_current_step();
-		$this->log_post_delete_debug( 'render_wizard_page:render_step', array( 'step' => (int) $this->current_step ) );
 		?>
 		<div class="wrap fanfic-wizard-wrap">
 			<h1><?php esc_html_e( 'Fanfiction Manager Setup Wizard', 'fanfiction-manager' ); ?></h1>
@@ -519,7 +459,6 @@ class Fanfic_Wizard {
 	</div>
 	<?php
 }
-
 
 	/**
 	 * Render step content
@@ -1296,9 +1235,6 @@ class Fanfic_Wizard {
 	 * @return void
 	 */
 	private function save_welcome_step() {
-		error_log( '[Fanfic Wizard Step 1] Starting save_welcome_step' );
-		error_log( '[Fanfic Wizard Step 1] POST data: ' . wp_json_encode( $_POST ) );
-
 		// Get draft
 		$draft = get_option( 'fanfic_wizard_draft', array() );
 
@@ -1339,13 +1275,9 @@ class Fanfic_Wizard {
 			$step_data['homepage_source_id'] = 0;
 		}
 
-		error_log( '[Fanfic Wizard Step 1] Collected step data: ' . wp_json_encode( $step_data ) );
-
 		// Save to draft
 		$draft['step_1'] = $step_data;
 		update_option( 'fanfic_wizard_draft', $draft );
-
-		error_log( '[Fanfic Wizard Step 1] Saved to draft. Full draft: ' . wp_json_encode( $draft ) );
 	}
 
 	/**
@@ -1357,9 +1289,6 @@ class Fanfic_Wizard {
 	 * @return void
 	 */
 	private function save_url_settings_step() {
-		error_log( '[Fanfic Wizard Step 2] Starting save_url_settings_step' );
-		error_log( '[Fanfic Wizard Step 2] POST data: ' . wp_json_encode( $_POST ) );
-
 		// Get draft
 		$draft = get_option( 'fanfic_wizard_draft', array() );
 
@@ -1423,13 +1352,9 @@ class Fanfic_Wizard {
 			$step_data['collections_slug'] = sanitize_title( wp_unslash( $_POST['fanfic_collections_slug'] ) );
 		}
 
-		error_log( '[Fanfic Wizard Step 2] Collected step data: ' . wp_json_encode( $step_data ) );
-
 		// Save to draft
 		$draft['step_2'] = $step_data;
 		update_option( 'fanfic_wizard_draft', $draft );
-
-		error_log( '[Fanfic Wizard Step 2] Saved to draft. Full draft: ' . wp_json_encode( $draft ) );
 	}
 
 	/**
@@ -1468,8 +1393,6 @@ class Fanfic_Wizard {
 	 * @return void
 	 */
 	private function save_user_roles_step() {
-		error_log( '[Fanfic Wizard] Step 3: Saving user roles' );
-
 		// Save moderators
 		$moderators = array();
 		if ( isset( $_POST['fanfic_moderators'] ) && is_array( $_POST['fanfic_moderators'] ) ) {
@@ -1488,8 +1411,6 @@ class Fanfic_Wizard {
 
 		update_option( 'fanfic_wizard_moderators', $moderators );
 		update_option( 'fanfic_wizard_admins', $admins );
-
-		error_log( '[Fanfic Wizard] Step 3: Saved moderators=' . wp_json_encode( $moderators ) . ', admins=' . wp_json_encode( $admins ) );
 	}
 
 	/**
@@ -1501,9 +1422,6 @@ class Fanfic_Wizard {
 	 * @return void
 	 */
 	private function save_taxonomy_terms_step() {
-		error_log( '[Fanfic Wizard Step 4] Starting save_taxonomy_terms_step' );
-		error_log( '[Fanfic Wizard Step 4] POST data: ' . wp_json_encode( $_POST ) );
-
 		// Get draft
 		$draft = get_option( 'fanfic_wizard_draft', array() );
 
@@ -1532,13 +1450,9 @@ class Fanfic_Wizard {
 		// Sample stories toggle
 		$step_data['create_samples'] = isset( $_POST['fanfic_create_samples'] ) && '1' === $_POST['fanfic_create_samples'];
 
-		error_log( '[Fanfic Wizard Step 4] Collected step data: ' . wp_json_encode( $step_data ) );
-
 		// Save to draft
 		$draft['step_4'] = $step_data;
 		update_option( 'fanfic_wizard_draft', $draft );
-
-		error_log( '[Fanfic Wizard Step 4] Saved to draft. Full draft: ' . wp_json_encode( $draft ) );
 	}
 
 	/**
@@ -1564,7 +1478,6 @@ class Fanfic_Wizard {
 		// This prevents retries/double-clicks from re-running completion with an empty draft.
 		$wizard_completed = (bool) get_option( 'fanfic_wizard_completed', false );
 		if ( $wizard_completed && $this->all_pages_exist() ) {
-			error_log( '[Fanfic Wizard Complete] Already completed; returning success without rerun.' );
 			wp_send_json_success(
 				array(
 					'message'      => __( 'Setup already completed. Redirecting...', 'fanfiction-manager' ),
@@ -1573,34 +1486,14 @@ class Fanfic_Wizard {
 			);
 		}
 
-		// Wrap everything in try-catch for debugging
 		try {
-			error_log( '[Fanfic Wizard Complete] ========== STARTING WIZARD COMPLETION ==========' );
-			error_log( sprintf(
-				'[Fanfic Wizard Complete] Memory: %dMB used, %dMB peak',
-				(int) round( memory_get_usage( true ) / 1048576 ),
-				(int) round( memory_get_peak_usage( true ) / 1048576 )
-			) );
-
-			// Read draft
-			error_log( '[Fanfic Wizard Complete] Reading draft configuration' );
 			$draft = get_option( 'fanfic_wizard_draft', array() );
-			error_log( '[Fanfic Wizard Complete] Draft contents: ' . wp_json_encode( $draft ) );
 
-			if ( empty( $draft ) ) {
-				error_log( '[Fanfic Wizard Complete] WARNING: Draft is empty!' );
-			}
-
-			// Commit draft to options
-			error_log( '[Fanfic Wizard Complete] ========== COMMITTING DRAFT TO OPTIONS ==========' );
 			$this->commit_draft( $draft );
 
 			// Ensure classification tables/data are prepared at completion time.
-			// This keeps Step 1 fast and moves heavy work to the final step.
-			error_log( '[Fanfic Wizard Complete] ========== PREPARING CLASSIFICATION TABLES/DATA ==========' );
 			$classification_result = $this->prepare_classification_for_completion( $draft );
 			if ( is_wp_error( $classification_result ) ) {
-				error_log( '[Fanfic Wizard Complete] ERROR: Classification preparation failed - ' . $classification_result->get_error_message() );
 				wp_send_json_error(
 					array(
 						'message' => __( 'Failed to prepare classification data.', 'fanfiction-manager' ),
@@ -1609,31 +1502,13 @@ class Fanfic_Wizard {
 				);
 			}
 
-			// Sync homepage settings AFTER committing options
-			error_log( '[Fanfic Wizard Complete] ========== SYNCING HOMEPAGE SETTINGS ==========' );
 			if ( class_exists( 'Fanfic_Homepage_State' ) ) {
 				Fanfic_Homepage_State::sync_homepage_settings();
-			} else {
-				error_log( '[Fanfic Wizard Complete] WARNING: Fanfic_Homepage_State class not found!' );
 			}
 
-			// Create system pages
-			error_log( '[Fanfic Wizard Complete] ========== CREATING SYSTEM PAGES ==========' );
 			$base_slug = get_option( 'fanfic_base_slug', 'fanfiction' );
-			error_log( '[Fanfic Wizard Complete] Using base slug: ' . $base_slug );
 
 			$page_result = Fanfic_Templates::create_system_pages( $base_slug );
-			error_log( sprintf(
-				'[Fanfic Wizard Complete] Page creation result - success: %s',
-				$page_result['success'] ? 'YES' : 'NO'
-			) );
-
-			if ( ! empty( $page_result['created'] ) ) {
-				error_log( '[Fanfic Wizard Complete] Pages created: ' . wp_json_encode( $page_result['created'] ) );
-			}
-			if ( ! empty( $page_result['failed'] ) ) {
-				error_log( '[Fanfic Wizard Complete] Pages failed: ' . wp_json_encode( $page_result['failed'] ) );
-			}
 
 			// Check if page creation was successful
 			if ( ! $page_result['success'] ) {
@@ -1649,49 +1524,30 @@ class Fanfic_Wizard {
 					}
 				}
 
-				error_log( '[Fanfic Wizard Complete] ERROR: Page creation failed - ' . wp_json_encode( $error_details ) );
-
 				wp_send_json_error( array(
 					'message' => $page_result['message'],
 					'details' => $error_details,
 				) );
 			}
 
-			// Sync homepage settings AGAIN after pages are created
-			error_log( '[Fanfic Wizard Complete] ========== SYNCING HOMEPAGE SETTINGS (POST-PAGES) ==========' );
 			if ( class_exists( 'Fanfic_Homepage_State' ) ) {
 				Fanfic_Homepage_State::sync_homepage_settings();
 			}
 
-			// Create taxonomy terms
-			error_log( '[Fanfic Wizard Complete] ========== CREATING TAXONOMY TERMS ==========' );
 			$this->create_taxonomy_terms();
 
-			// Assign user roles
-			error_log( '[Fanfic Wizard Complete] ========== ASSIGNING USER ROLES ==========' );
 			$this->assign_user_roles();
 
 			// Create sample stories if requested (saved in step 4 draft)
 			$step_4 = isset( $draft['step_4'] ) ? $draft['step_4'] : array();
 			if ( ! empty( $step_4['create_samples'] ) ) {
-				error_log( '[Fanfic Wizard Complete] ========== CREATING SAMPLE STORIES ==========' );
 				$this->create_sample_stories();
-			} else {
-				error_log( '[Fanfic Wizard Complete] Skipping sample stories (not requested)' );
 			}
 
-			// Flush rewrite rules
-			error_log( '[Fanfic Wizard Complete] ========== FLUSHING REWRITE RULES ==========' );
 			$this->flush_rewrite_rules();
-
-			// ========== VERIFICATION GATES ==========
-			error_log( '[Fanfic Wizard Complete] ========== RUNNING VERIFICATION GATES ==========' );
 
 			$gates_passed = true;
 			$gate_errors = array();
-
-			// Gate 1: Base slug persisted correctly
-			error_log( '[Fanfic Wizard Complete] Gate 1: Verifying base slug persistence' );
 
 			// Check if user chose "no base slug" mode in step 2 (use_base_slug is set in URL settings step)
 			$step_2 = isset( $draft['step_2'] ) && is_array( $draft['step_2'] ) ? $draft['step_2'] : array();
@@ -1710,11 +1566,6 @@ class Fanfic_Wizard {
 			}
 
 			$actual_base_slug = sanitize_title( (string) get_option( 'fanfic_base_slug', '' ) );
-			error_log( sprintf(
-				'[Fanfic Wizard Complete] Gate 1: Expected=%s, Actual=%s',
-				$expected_base_slug,
-				$actual_base_slug
-			) );
 			if ( $expected_base_slug !== $actual_base_slug ) {
 				$gates_passed = false;
 				$gate_errors[] = sprintf(
@@ -1722,86 +1573,32 @@ class Fanfic_Wizard {
 					$expected_base_slug,
 					$actual_base_slug
 				);
-				error_log( '[Fanfic Wizard Complete] Gate 1: FAILED' );
-			} else {
-				error_log( '[Fanfic Wizard Complete] Gate 1: PASSED' );
 			}
 
-			// Gate 2: Homepage settings match expected
-			error_log( '[Fanfic Wizard Complete] Gate 2: Verifying homepage settings' );
 			if ( class_exists( 'Fanfic_Homepage_State' ) ) {
 				$is_in_sync = Fanfic_Homepage_State::is_wp_front_page_in_sync();
 				$state = Fanfic_Homepage_State::get_current_state();
 				$target = Fanfic_Homepage_State::resolve_wp_front_page_target( $state );
 
-				error_log( '[Fanfic Wizard Complete] Gate 2: Current state: ' . wp_json_encode( $state ) );
-				error_log( '[Fanfic Wizard Complete] Gate 2: Expected target: ' . wp_json_encode( $target ) );
-				error_log( sprintf(
-					'[Fanfic Wizard Complete] Gate 2: WP show_on_front=%s, page_on_front=%d',
-					get_option( 'show_on_front' ),
-					(int) get_option( 'page_on_front' )
-				) );
-				error_log( sprintf(
-					'[Fanfic Wizard Complete] Gate 2: In sync? %s',
-					$is_in_sync ? 'YES' : 'NO'
-				) );
-
 				if ( ! $is_in_sync && $state['use_base_slug'] == 0 ) {
 					$gates_passed = false;
 					$gate_errors[] = __( 'Homepage settings do not match expected configuration', 'fanfiction-manager' );
-					error_log( '[Fanfic Wizard Complete] Gate 2: FAILED (settings out of sync)' );
-				} else {
-					error_log( '[Fanfic Wizard Complete] Gate 2: PASSED' );
 				}
-			} else {
-				error_log( '[Fanfic Wizard Complete] Gate 2: SKIPPED (Homepage State class not available)' );
 			}
 
-			// Gate 3: All required pages exist
-			error_log( '[Fanfic Wizard Complete] Gate 3: Verifying all pages exist' );
 			if ( ! $this->all_pages_exist() ) {
 				$gates_passed = false;
 				$gate_errors[] = __( 'Some required pages are missing or not visible', 'fanfiction-manager' );
-				error_log( '[Fanfic Wizard Complete] Gate 3: FAILED (missing pages)' );
-
-				// Log detailed page status
-				$page_ids = get_option( 'fanfic_system_page_ids', array() );
-				foreach ( $page_ids as $key => $id ) {
-					$page = get_post( $id );
-					if ( $page ) {
-						error_log( sprintf(
-							'[Fanfic Wizard Complete] Gate 3: Page %s (ID %d) status: %s',
-							$key,
-							$id,
-							$page->post_status
-						) );
-					} else {
-						error_log( sprintf(
-							'[Fanfic Wizard Complete] Gate 3: Page %s (ID %d) NOT FOUND',
-							$key,
-							$id
-						) );
-					}
-				}
-			} else {
-				error_log( '[Fanfic Wizard Complete] Gate 3: PASSED' );
 			}
 
 			// Check if all gates passed
 			if ( ! $gates_passed ) {
-				error_log( '[Fanfic Wizard Complete] ========== VERIFICATION FAILED ==========' );
-				error_log( '[Fanfic Wizard Complete] Gate errors: ' . wp_json_encode( $gate_errors ) );
-
 				wp_send_json_error( array(
 					'message' => __( 'Setup verification failed. Please review the configuration.', 'fanfiction-manager' ),
 					'details' => $gate_errors,
 				) );
 			}
 
-			error_log( '[Fanfic Wizard Complete] ========== ALL GATES PASSED ==========' );
-
-			// Mark wizard as completed
-			error_log( '[Fanfic Wizard Complete] Marking wizard as completed' );
 			update_option( 'fanfic_wizard_completed', true );
 			delete_option( 'fanfic_show_wizard' );
 
@@ -1814,21 +1611,11 @@ class Fanfic_Wizard {
 			delete_transient( 'fanfic_homepage_sync_check_throttle' );
 			delete_transient( 'fanfic_slug_conflict' );
 
-			// Delete draft on success
-			error_log( '[Fanfic Wizard Complete] Deleting wizard draft' );
 			delete_option( 'fanfic_wizard_draft' );
 
 			// Log completion timestamp
 			$completion_time = current_time( 'mysql' );
-			error_log( '[Fanfic Wizard Complete] Completion timestamp: ' . $completion_time );
 			update_option( 'fanfic_wizard_completed_at', $completion_time );
-
-			error_log( '[Fanfic Wizard Complete] ========== WIZARD COMPLETION SUCCESS ==========' );
-			error_log( sprintf(
-				'[Fanfic Wizard Complete] Final memory: %dMB used, %dMB peak',
-				(int) round( memory_get_usage( true ) / 1048576 ),
-				(int) round( memory_get_peak_usage( true ) / 1048576 )
-			) );
 
 			wp_send_json_success( array(
 				'message'      => __( 'Setup completed successfully! Redirecting...', 'fanfiction-manager' ),
@@ -1836,11 +1623,6 @@ class Fanfic_Wizard {
 			) );
 
 		} catch ( Exception $e ) {
-			error_log( '[Fanfic Wizard Complete] ========== EXCEPTION CAUGHT ==========' );
-			error_log( '[Fanfic Wizard Complete] ERROR: ' . $e->getMessage() );
-			error_log( '[Fanfic Wizard Complete] FILE: ' . $e->getFile() . ' on line ' . $e->getLine() );
-			error_log( '[Fanfic Wizard Complete] TRACE: ' . $e->getTraceAsString() );
-
 			wp_send_json_error( array(
 				'message' => sprintf(
 					/* translators: %s: error message */
@@ -1879,25 +1661,11 @@ class Fanfic_Wizard {
 			? (bool) $step_4['enable_languages']
 			: ( class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_language_classification', true ) : true );
 
-		error_log(
-			'[Fanfic Wizard Complete] Classification flags: ' . wp_json_encode(
-				array(
-					'enable_fandoms'   => $enable_fandoms,
-					'enable_warnings'  => $enable_warnings,
-					'enable_languages' => $enable_languages,
-				)
-			)
-		);
-
 		if ( ! Fanfic_Database_Setup::classification_tables_exist() ) {
-			error_log( '[Fanfic Wizard Complete] Classification tables missing, creating now...' );
 			$result = Fanfic_Database_Setup::create_classification_tables();
 			if ( is_wp_error( $result ) ) {
 				return $result;
 			}
-			error_log( '[Fanfic Wizard Complete] Classification tables created successfully.' );
-		} else {
-			error_log( '[Fanfic Wizard Complete] Classification tables already exist.' );
 		}
 
 		// Wizard is completing now; allow normal DB bootstrap behavior after this point.
@@ -1908,24 +1676,15 @@ class Fanfic_Wizard {
 		}
 
 		if ( $enable_fandoms && class_exists( 'Fanfic_Fandoms' ) ) {
-			error_log( '[Fanfic Wizard Complete] Seeding fandoms (enabled).' );
 			Fanfic_Fandoms::maybe_seed_fandoms();
-		} else {
-			error_log( '[Fanfic Wizard Complete] Skipping fandom seed (disabled).' );
 		}
 
 		if ( $enable_warnings && class_exists( 'Fanfic_Warnings' ) ) {
-			error_log( '[Fanfic Wizard Complete] Seeding warnings (enabled).' );
 			Fanfic_Warnings::maybe_seed_warnings();
-		} else {
-			error_log( '[Fanfic Wizard Complete] Skipping warning seed (disabled).' );
 		}
 
 		if ( $enable_languages && class_exists( 'Fanfic_Languages' ) ) {
-			error_log( '[Fanfic Wizard Complete] Seeding languages (enabled).' );
 			Fanfic_Languages::maybe_seed_languages();
-		} else {
-			error_log( '[Fanfic Wizard Complete] Skipping language seed (disabled).' );
 		}
 
 		return true;
@@ -1941,58 +1700,30 @@ class Fanfic_Wizard {
 	 * @return void
 	 */
 	private function commit_draft( $draft ) {
-		error_log( '[Fanfic Wizard Commit] Starting draft commit' );
-
 		// Commit Step 1: Homepage settings
 		if ( isset( $draft['step_1'] ) ) {
-			error_log( '[Fanfic Wizard Commit] Committing Step 1 (Homepage Settings)' );
 			$step_1 = $draft['step_1'];
 
 			if ( isset( $step_1['main_page_mode'] ) ) {
-				$old = get_option( 'fanfic_main_page_mode', '' );
 				update_option( 'fanfic_main_page_mode', $step_1['main_page_mode'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_main_page_mode: %s → %s',
-					$old,
-					$step_1['main_page_mode']
-				) );
 			}
 
 			if ( isset( $step_1['homepage_source'] ) ) {
-				$old = get_option( 'fanfic_homepage_source', '' );
 				update_option( 'fanfic_homepage_source', $step_1['homepage_source'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_homepage_source: %s → %s',
-					$old,
-					$step_1['homepage_source']
-				) );
 			}
 
 			if ( isset( $step_1['homepage_source_id'] ) ) {
-				$old = get_option( 'fanfic_homepage_source_id', '' );
 				update_option( 'fanfic_homepage_source_id', $step_1['homepage_source_id'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_homepage_source_id: %s → %s',
-					$old,
-					$step_1['homepage_source_id']
-				) );
 			}
 		}
 
 		// Commit Step 2: URL settings
 		if ( isset( $draft['step_2'] ) ) {
-			error_log( '[Fanfic Wizard Commit] Committing Step 2 (URL Settings)' );
 			$step_2 = $draft['step_2'];
 
 			// Save use_base_slug setting (set in step 2 URL settings)
 			if ( isset( $step_2['use_base_slug'] ) ) {
-				$old = get_option( 'fanfic_use_base_slug', '' );
 				update_option( 'fanfic_use_base_slug', $step_2['use_base_slug'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_use_base_slug: %s → %s',
-					$old,
-					$step_2['use_base_slug']
-				) );
 			}
 
 			// Check if user chose "no base slug" mode
@@ -2000,55 +1731,26 @@ class Fanfic_Wizard {
 
 			if ( 0 === $use_base_slug ) {
 				// No base slug mode - explicitly set base_slug to empty string
-				$old = get_option( 'fanfic_base_slug', '' );
 				update_option( 'fanfic_base_slug', '' );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_base_slug: %s → (empty - no base slug mode)',
-					$old
-				) );
 			} elseif ( array_key_exists( 'base_slug', $step_2 ) ) {
 				// Base slug mode - use the value from step 2
-				$old = get_option( 'fanfic_base_slug', '' );
 				update_option( 'fanfic_base_slug', $step_2['base_slug'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_base_slug: %s → %s',
-					$old,
-					$step_2['base_slug']
-				) );
 			}
 
 			if ( isset( $step_2['story_path'] ) ) {
-				$old = get_option( 'fanfic_story_path', '' );
 				update_option( 'fanfic_story_path', $step_2['story_path'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_story_path: %s → %s',
-					$old,
-					$step_2['story_path']
-				) );
 			}
 
 			if ( isset( $step_2['chapter_slugs'] ) ) {
-				$old = get_option( 'fanfic_chapter_slugs', array() );
 				update_option( 'fanfic_chapter_slugs', $step_2['chapter_slugs'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_chapter_slugs: %s → %s',
-					wp_json_encode( $old ),
-					wp_json_encode( $step_2['chapter_slugs'] )
-				) );
 			}
 
 			if ( isset( $step_2['system_page_slugs'] ) ) {
-				$old = get_option( 'fanfic_system_page_slugs', array() );
 				$new_system_page_slugs = is_array( $step_2['system_page_slugs'] ) ? $step_2['system_page_slugs'] : array();
 				if ( isset( $step_2['story_path'] ) ) {
 					$new_system_page_slugs['story_path'] = $step_2['story_path'];
 				}
 				update_option( 'fanfic_system_page_slugs', $new_system_page_slugs );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_system_page_slugs: %s → %s',
-					wp_json_encode( $old ),
-					wp_json_encode( $new_system_page_slugs )
-				) );
 			} elseif ( isset( $step_2['story_path'] ) ) {
 				$existing_system_page_slugs = get_option( 'fanfic_system_page_slugs', array() );
 				if ( ! is_array( $existing_system_page_slugs ) ) {
@@ -2056,20 +1758,10 @@ class Fanfic_Wizard {
 				}
 				$existing_system_page_slugs['story_path'] = $step_2['story_path'];
 				update_option( 'fanfic_system_page_slugs', $existing_system_page_slugs );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_system_page_slugs[story_path] synced to %s',
-					$step_2['story_path']
-				) );
 			}
 
 			if ( isset( $step_2['dashboard_slug'] ) ) {
-				$old = get_option( 'fanfic_dashboard_slug', '' );
 				update_option( 'fanfic_dashboard_slug', $step_2['dashboard_slug'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_dashboard_slug: %s → %s',
-					$old,
-					$step_2['dashboard_slug']
-				) );
 			}
 
 			if ( ! empty( $step_2['series_slug'] ) ) {
@@ -2081,99 +1773,56 @@ class Fanfic_Wizard {
 			}
 
 			if ( isset( $step_2['members_slug'] ) ) {
-				$old = get_option( 'fanfic_members_slug', '' );
 				update_option( 'fanfic_members_slug', $step_2['members_slug'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] fanfic_members_slug: %s → %s',
-					$old,
-					$step_2['members_slug']
-				) );
 			}
 		}
 
 		// Commit Step 4: Taxonomy settings
 		if ( isset( $draft['step_4'] ) ) {
-			error_log( '[Fanfic Wizard Commit] Committing Step 4 (Taxonomy Settings)' );
 			$step_4 = $draft['step_4'];
 
 			// Store taxonomy terms for later creation
 			if ( isset( $step_4['genre_terms'] ) ) {
 				update_option( 'fanfic_wizard_genre_terms', $step_4['genre_terms'] );
-				error_log( '[Fanfic Wizard Commit] Stored genre terms: ' . wp_json_encode( $step_4['genre_terms'] ) );
 			}
 
 			if ( isset( $step_4['status_terms'] ) ) {
 				update_option( 'fanfic_wizard_status_terms', $step_4['status_terms'] );
-				error_log( '[Fanfic Wizard Commit] Stored status terms: ' . wp_json_encode( $step_4['status_terms'] ) );
 			}
 
 			// Feature toggles
 			if ( isset( $step_4['enable_fandoms'] ) ) {
 				Fanfic_Settings::update_setting( 'enable_fandom_classification', $step_4['enable_fandoms'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] enable_fandom_classification → %s',
-					$step_4['enable_fandoms'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['enable_warnings'] ) ) {
 				Fanfic_Settings::update_setting( 'enable_warnings', $step_4['enable_warnings'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] enable_warnings → %s',
-					$step_4['enable_warnings'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['enable_languages'] ) ) {
 				Fanfic_Settings::update_setting( 'enable_language_classification', $step_4['enable_languages'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] enable_language_classification → %s',
-					$step_4['enable_languages'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['enable_coauthors'] ) ) {
 				Fanfic_Settings::update_setting( 'enable_coauthors', $step_4['enable_coauthors'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] enable_coauthors → %s',
-					$step_4['enable_coauthors'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['enable_dislikes'] ) ) {
 				Fanfic_Settings::update_setting( 'enable_dislikes', $step_4['enable_dislikes'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] enable_dislikes → %s',
-					$step_4['enable_dislikes'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['enable_licence'] ) ) {
 				Fanfic_Settings::update_setting( 'enable_licence', $step_4['enable_licence'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] enable_licence → %s',
-					$step_4['enable_licence'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['allow_sexual'] ) ) {
 				Fanfic_Settings::update_setting( 'allow_sexual_content', $step_4['allow_sexual'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] allow_sexual_content → %s',
-					$step_4['allow_sexual'] ? 'true' : 'false'
-				) );
 			}
 
 			if ( isset( $step_4['allow_pornographic'] ) ) {
 				Fanfic_Settings::update_setting( 'allow_pornographic_content', $step_4['allow_pornographic'] );
-				error_log( sprintf(
-					'[Fanfic Wizard Commit] allow_pornographic_content → %s',
-					$step_4['allow_pornographic'] ? 'true' : 'false'
-				) );
 			}
 		}
-
-		error_log( '[Fanfic Wizard Commit] Draft commit completed' );
 	}
 
 	/**
@@ -2188,9 +1837,6 @@ class Fanfic_Wizard {
 		// Get selected terms (from committed draft)
 		$genre_terms = get_option( 'fanfic_wizard_genre_terms', array() );
 		$status_terms = get_option( 'fanfic_wizard_status_terms', array() );
-
-		error_log( '[Fanfic Wizard Taxonomy] Creating genre terms: ' . wp_json_encode( $genre_terms ) );
-		error_log( '[Fanfic Wizard Taxonomy] Creating status terms: ' . wp_json_encode( $status_terms ) );
 
 		// Create genre terms
 		if ( ! empty( $genre_terms ) && is_array( $genre_terms ) ) {
@@ -2208,13 +1854,6 @@ class Fanfic_Wizard {
 						}
 
 						$result = wp_insert_term( $term, 'fanfiction_genre', $insert_args );
-						if ( is_wp_error( $result ) ) {
-							error_log( '[Fanfic Wizard Taxonomy] Failed to create genre term "' . $term . '": ' . $result->get_error_message() );
-						} else {
-							error_log( '[Fanfic Wizard Taxonomy] Created genre term "' . $term . '" (ID: ' . $result['term_id'] . ')' );
-						}
-					} else {
-						error_log( '[Fanfic Wizard Taxonomy] Genre term "' . $term . '" already exists' );
 					}
 				}
 			}
@@ -2228,13 +1867,6 @@ class Fanfic_Wizard {
 					$existing_term = term_exists( $term, 'fanfiction_status' );
 					if ( ! $existing_term ) {
 						$result = wp_insert_term( $term, 'fanfiction_status' );
-						if ( is_wp_error( $result ) ) {
-							error_log( '[Fanfic Wizard Taxonomy] Failed to create status term "' . $term . '": ' . $result->get_error_message() );
-						} else {
-							error_log( '[Fanfic Wizard Taxonomy] Created status term "' . $term . '" (ID: ' . $result['term_id'] . ')' );
-						}
-					} else {
-						error_log( '[Fanfic Wizard Taxonomy] Status term "' . $term . '" already exists' );
 					}
 				}
 			}
@@ -2243,8 +1875,6 @@ class Fanfic_Wizard {
 		// Clean up temporary wizard data
 		delete_option( 'fanfic_wizard_genre_terms' );
 		delete_option( 'fanfic_wizard_status_terms' );
-
-		error_log( '[Fanfic Wizard Taxonomy] Taxonomy term creation completed' );
 	}
 
 	/**
@@ -2258,23 +1888,13 @@ class Fanfic_Wizard {
 		$moderators = get_option( 'fanfic_wizard_moderators', array() );
 		$admins = get_option( 'fanfic_wizard_admins', array() );
 
-		error_log( '[Fanfic Wizard Roles] Moderators to assign: ' . wp_json_encode( $moderators ) );
-		error_log( '[Fanfic Wizard Roles] Admins to assign: ' . wp_json_encode( $admins ) );
-
 		// Assign moderator role
 		foreach ( $moderators as $user_id ) {
 			$user = get_user_by( 'id', $user_id );
 			if ( $user && ! in_array( $user_id, $admins, true ) ) { // Don't assign moderator if also admin
 				$user->add_role( 'fanfiction_moderator' );
-				error_log( sprintf(
-					'[Fanfic Wizard Roles] Added moderator role to user %d (%s)',
-					$user_id,
-					$user->user_login
-				) );
 			} elseif ( ! $user ) {
-				error_log( '[Fanfic Wizard Roles] User ID ' . $user_id . ' not found' );
 			} elseif ( in_array( $user_id, $admins, true ) ) {
-				error_log( '[Fanfic Wizard Roles] Skipping moderator role for user ' . $user_id . ' (is admin)' );
 			}
 		}
 
@@ -2285,17 +1905,8 @@ class Fanfic_Wizard {
 				// Add fanfiction capabilities to their existing role
 				$user->add_cap( 'manage_fanfiction' );
 				$user->add_cap( 'moderate_fanfiction' );
-				error_log( sprintf(
-					'[Fanfic Wizard Roles] Added admin capabilities to user %d (%s)',
-					$user_id,
-					$user->user_login
-				) );
-			} else {
-				error_log( '[Fanfic Wizard Roles] User ID ' . $user_id . ' not found' );
 			}
 		}
-
-		error_log( '[Fanfic Wizard Roles] User role assignment completed' );
 	}
 
 	/**
@@ -2405,13 +2016,11 @@ class Fanfic_Wizard {
 		$source_path         = trailingslashit( FANFIC_PLUGIN_DIR ) . $relative_asset_path;
 
 		if ( empty( $relative_asset_path ) || ! file_exists( $source_path ) || ! is_readable( $source_path ) ) {
-			error_log( '[Fanfic Wizard Samples] Sample image not found or unreadable: ' . $source_path );
 			return 0;
 		}
 
 		$file_contents = file_get_contents( $source_path );
 		if ( false === $file_contents ) {
-			error_log( '[Fanfic Wizard Samples] Failed reading sample image: ' . $source_path );
 			return 0;
 		}
 
@@ -2421,7 +2030,6 @@ class Fanfic_Wizard {
 
 		$uploaded = wp_upload_bits( wp_basename( $source_path ), null, $file_contents );
 		if ( ! empty( $uploaded['error'] ) || empty( $uploaded['file'] ) ) {
-			error_log( '[Fanfic Wizard Samples] Failed uploading sample image: ' . ( $uploaded['error'] ?? 'unknown error' ) );
 			return 0;
 		}
 
@@ -2440,7 +2048,6 @@ class Fanfic_Wizard {
 		);
 
 		if ( is_wp_error( $attachment_id ) || $attachment_id <= 0 ) {
-			error_log( '[Fanfic Wizard Samples] Failed creating attachment for sample image: ' . ( is_wp_error( $attachment_id ) ? $attachment_id->get_error_message() : 'unknown error' ) );
 			return 0;
 		}
 
@@ -2495,9 +2102,7 @@ class Fanfic_Wizard {
 	}
 
 	private function create_sample_stories() {
-		error_log( '[Fanfic Wizard Samples] Starting sample story creation' );
 		$current_user_id = get_current_user_id();
-		error_log( '[Fanfic Wizard Samples] Current user ID: ' . $current_user_id );
 
 		// --- Get available terms/items ---
 
@@ -2507,7 +2112,6 @@ class Fanfic_Wizard {
 			'hide_empty' => false,
 		) );
 		if ( empty( $genre_terms ) || is_wp_error( $genre_terms ) ) {
-			error_log( '[Fanfic Wizard Samples] No genre terms available, aborting sample creation.' );
 			return;
 		}
 
@@ -2525,7 +2129,6 @@ class Fanfic_Wizard {
 			}
 		}
 		if ( empty( $filtered_status_terms ) ) {
-			error_log( '[Fanfic Wizard Samples] No filtered status terms (ongoing, abandoned, hiatus) available, aborting sample creation.' );
 			return;
 		}
 
@@ -2544,9 +2147,6 @@ class Fanfic_Wizard {
 					}
 				)
 			);
-		}
-		if ( empty( $warnings_available ) ) {
-			error_log( '[Fanfic Wizard Samples] No non-sexual/non-pornographic warnings available.' );
 		}
 
 		// Languages (Custom table)
@@ -2578,18 +2178,12 @@ class Fanfic_Wizard {
 				}
 			}
 		}
-		if ( empty( $languages_available ) ) {
-			error_log( '[Fanfic Wizard Samples] No languages available.' );
-		}
 
 		// Fandoms (Custom table)
 		// Check if Fanfic_Fandoms class exists and get_all_active method is callable
 		$fandoms_available = array();
 		if ( class_exists( 'Fanfic_Fandoms' ) && method_exists( 'Fanfic_Fandoms', 'get_all_active' ) ) {
 			$fandoms_available = Fanfic_Fandoms::get_all_active();
-		}
-		if ( empty( $fandoms_available ) ) {
-			error_log( '[Fanfic Wizard Samples] No fandoms available.' );
 		}
 
 		// --- Prepare data for stories ---
@@ -2651,9 +2245,6 @@ class Fanfic_Wizard {
 		$story3_chapter1_title = 'My Boyfriend Snores Like a Pig';
 		$story3_chapter1_content = "I love my boyfriend. Truly. During the day he is charming, sweet, almost silent. But at night... at night he becomes a pig. Not metaphorically. Acoustically.\n\nThe moment he falls asleep is deceptive. He breathes peacefully, as if he were a harmless creature. I think: \"Tonight, I will sleep.\" Naive mistake. Five minutes later comes the first snore. Deep. Wet. Determined. The kind of sound you would expect on a farm at three in the morning.\n\nI try to ignore it. I turn over. I put a pillow over my head. Nothing helps. The snores come in waves: sometimes fast, sometimes long, sometimes with a pause so long that I think he died... until he suddenly explodes with a snore that almost breaks the bed.\n\nI watch him sleeping, completely happy, while I count minutes until sunrise. Love is patience, they say. But no one warned me that love also means sleeping beside a pig with supernatural lung capacity.\n\nAnd so ends my first nightly battle. Spoiler: it will not be the last.";
 
-
-		// ===== STORY 1: Lorem Ipsum (Published) =====
-		error_log( '[Fanfic Wizard Samples] Creating Story 1: Lorem Ipsum (Published)' );
 		$story1_id = wp_insert_post( array(
 			'post_title'   => 'Lorem Ipsum',
 			'post_content' => $lorem_intro, // Keep original Lorem Ipsum.
@@ -2664,7 +2255,6 @@ class Fanfic_Wizard {
 		) );
 
 		if ( ! is_wp_error( $story1_id ) && $story1_id > 0 ) {
-			error_log( '[Fanfic Wizard Samples] Story 1 created with ID: ' . $story1_id );
 			// Set status taxonomy
 			wp_set_object_terms( $story1_id, $random_status_1->term_id, 'fanfiction_status', false );
 
@@ -2696,7 +2286,6 @@ class Fanfic_Wizard {
 				$story1_tag_sets['visible'],
 				$story1_tag_sets['invisible']
 			);
-
 
 			// Chapter 1 (Published)
 			$chapter1_id = wp_insert_post( array(
@@ -2733,8 +2322,6 @@ class Fanfic_Wizard {
 			}
 		}
 
-		// ===== STORY 2: La Sagao de Mia Ronkanta Kunulo (Published) =====
-		error_log( '[Fanfic Wizard Samples] Creating Story 2: La Sagao de Mia Ronkanta Kunulo (Published)' );
 		$story2_id = wp_insert_post( array(
 			'post_title'   => 'La Sagao de Mia Ronkanta Kunulo',
 			'post_content' => $story2_summary,
@@ -2745,7 +2332,6 @@ class Fanfic_Wizard {
 		) );
 
 		if ( ! is_wp_error( $story2_id ) && $story2_id > 0 ) {
-			error_log( '[Fanfic Wizard Samples] Story 2 created with ID: ' . $story2_id );
 			// Set status taxonomy
 			wp_set_object_terms( $story2_id, $random_status_2->term_id, 'fanfiction_status', false );
 
@@ -2836,8 +2422,6 @@ class Fanfic_Wizard {
 				Fanfic_Search_Index::update_index( $story2_id );
 			}
 
-			// ===== STORY 3: English Translation of Story 2 =====
-			error_log( '[Fanfic Wizard Samples] Creating Story 3 translation: The Saga of My Snoring Partner (Published)' );
 			$story3_id = wp_insert_post( array(
 				'post_title'   => $story3_title,
 				'post_content' => $story3_summary,
@@ -2848,7 +2432,6 @@ class Fanfic_Wizard {
 			) );
 
 			if ( ! is_wp_error( $story3_id ) && $story3_id > 0 ) {
-				error_log( '[Fanfic Wizard Samples] Story 3 created with ID: ' . $story3_id );
 				$this->assign_sample_featured_image( $story3_id, $shared_story_featured_image_id );
 
 				// Copy WordPress taxonomies from Story 2.
@@ -2941,15 +2524,8 @@ class Fanfic_Wizard {
 				// Link Story 2 and Story 3 directly in translation groups.
 				if ( class_exists( 'Fanfic_Translations' ) && method_exists( 'Fanfic_Translations', 'add_to_group' ) ) {
 					$link_result = Fanfic_Translations::add_to_group( $story2_id, $story3_id );
-					if ( is_wp_error( $link_result ) ) {
-						error_log( '[Fanfic Wizard Samples] Failed linking Story 2 and Story 3 translations: ' . $link_result->get_error_message() );
-					} else {
-						error_log( '[Fanfic Wizard Samples] Story 2 and Story 3 linked as translations.' );
-
-						if ( method_exists( 'Fanfic_Translations', 'sync_story_classification' ) ) {
-							Fanfic_Translations::sync_story_classification( $story2_id );
-							error_log( '[Fanfic Wizard Samples] Synced shared genres, warnings, and fandoms across the sample translation group.' );
-						}
+					if ( ! is_wp_error( $link_result ) && method_exists( 'Fanfic_Translations', 'sync_story_classification' ) ) {
+						Fanfic_Translations::sync_story_classification( $story2_id );
 					}
 				}
 
@@ -2958,9 +2534,8 @@ class Fanfic_Wizard {
 				}
 			}
 		}
-
-		error_log( '[Fanfic Wizard Samples] Sample story creation completed' );
 	}
+
 	/**
 	 * Check if wizard is completed
 	 *

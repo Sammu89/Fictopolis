@@ -528,43 +528,6 @@ class Fanfic_Comments {
 		return in_array( $post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ? false : $notify;
 	}
 
-
-	/**
-	 * Check if user can edit comment (within grace period or moderator)
-	 *
-	 * @since 1.0.0
-	 * @param int $comment_id Comment ID.
-	 * @param int $user_id    User ID to check.
-	 * @return bool Whether user can edit.
-	 */
-	public static function can_edit_comment( $comment_id, $user_id ) {
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			return false;
-		}
-
-		if ( self::is_user_banned( $user_id ) ) {
-			return false;
-		}
-
-		// Check if moderator
-		$user = get_userdata( $user_id );
-		if ( $user && ( $user->has_cap( 'moderate_fanfiction' ) || $user->has_cap( 'manage_options' ) ) ) {
-			return true;
-		}
-
-		// Check if owner within grace period
-		if ( absint( $comment->user_id ) === absint( $user_id ) ) {
-			$comment_time = strtotime( $comment->comment_date_gmt );
-			$current_time = current_time( 'timestamp', true );
-			$elapsed_minutes = ( $current_time - $comment_time ) / 60;
-
-			return ( $elapsed_minutes <= self::GRACE_PERIOD_MINUTES );
-		}
-
-		return false;
-	}
-
 	/**
 	 * Block comment submissions for banned users on fanfiction content.
 	 *
@@ -664,26 +627,5 @@ class Fanfic_Comments {
 		}
 
 		return $commentdata;
-	}
-
-	/**
-	 * Get remaining grace period in minutes
-	 *
-	 * @since 1.0.0
-	 * @param int $comment_id Comment ID.
-	 * @return int Remaining minutes (0 if expired).
-	 */
-	public static function get_remaining_grace_period( $comment_id ) {
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			return 0;
-		}
-
-		$comment_time = strtotime( $comment->comment_date_gmt );
-		$current_time = current_time( 'timestamp', true );
-		$elapsed_minutes = ( $current_time - $comment_time ) / 60;
-		$remaining = self::GRACE_PERIOD_MINUTES - $elapsed_minutes;
-
-		return max( 0, floor( $remaining ) );
 	}
 }

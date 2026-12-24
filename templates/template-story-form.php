@@ -707,10 +707,10 @@ if ( $is_edit_mode ) {
 							?>
 						<?php endif; ?>
 
+						<?php $current_language_id = 0; ?>
 						<?php if ( class_exists( 'Fanfic_Languages' ) && Fanfic_Languages::is_enabled() ) : ?>
 							<?php
 							// Get current language for edit mode, or default to WP site language for new stories
-							$current_language_id = 0;
 							if ( $is_edit_mode ) {
 								$current_language_id = Fanfic_Languages::get_story_language_id( $story_id );
 							} else {

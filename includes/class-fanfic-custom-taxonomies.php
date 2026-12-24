@@ -38,13 +38,6 @@ class Fanfic_Custom_Taxonomies {
 	private static $cache_expiration = 3600;
 
 	/**
-	 * Registered shortcodes for cleanup.
-	 *
-	 * @var array
-	 */
-	private static $registered_shortcodes = array();
-
-	/**
 	 * Initialize the class.
 	 *
 	 * @since 1.4.0
@@ -56,6 +49,9 @@ class Fanfic_Custom_Taxonomies {
 
 		// Register dynamic shortcodes for all active taxonomies.
 		add_action( 'init', array( __CLASS__, 'register_shortcodes' ), 20 );
+
+		// Remove the terms of a deleted story.
+		add_action( 'before_delete_post', array( __CLASS__, 'delete_story_relations' ) );
 	}
 
 	/**
@@ -969,49 +965,6 @@ class Fanfic_Custom_Taxonomies {
 		return true;
 	}
 
-	/**
-	 * Get story IDs by term slugs for a taxonomy.
-	 *
-	 * @since 1.4.0
-	 * @param string       $taxonomy_slug Taxonomy slug.
-	 * @param array|string $term_slugs    Term slug(s).
-	 * @return array Array of story IDs.
-	 */
-	public static function get_story_ids_by_term_slugs( $taxonomy_slug, $term_slugs ) {
-		if ( ! self::tables_ready() ) {
-			return array();
-		}
-
-		$taxonomy = self::get_taxonomy_by_slug( $taxonomy_slug );
-		if ( ! $taxonomy ) {
-			return array();
-		}
-
-		$term_slugs = array_filter( array_map( 'sanitize_title', (array) $term_slugs ) );
-		if ( empty( $term_slugs ) ) {
-			return array();
-		}
-
-		global $wpdb;
-		$table_terms     = $wpdb->prefix . 'fanfic_custom_terms';
-		$table_relations = $wpdb->prefix . 'fanfic_story_custom_terms';
-
-		$placeholders = implode( ',', array_fill( 0, count( $term_slugs ), '%s' ) );
-		$args         = array_merge( array( $taxonomy['id'] ), $term_slugs );
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$story_ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT DISTINCT r.story_id FROM {$table_relations} r
-				INNER JOIN {$table_terms} t ON r.term_id = t.id
-				WHERE t.taxonomy_id = %d AND t.slug IN ({$placeholders})",
-				$args
-			)
-		);
-
-		return array_map( 'absint', $story_ids );
-	}
-
 	// =========================================================================
 	// Shortcodes
 	// =========================================================================
@@ -1030,7 +983,6 @@ class Fanfic_Custom_Taxonomies {
 
 			if ( ! shortcode_exists( $tag ) ) {
 				add_shortcode( $tag, array( __CLASS__, 'render_shortcode' ) );
-				self::$registered_shortcodes[] = $tag;
 			}
 		}
 	}

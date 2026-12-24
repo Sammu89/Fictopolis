@@ -1946,11 +1946,6 @@ class Fanfic_Settings {
 				</tbody>
 			</table>
 
-			<?php
-			if ( class_exists( 'Fanfic_Debug_Generator' ) ) {
-				Fanfic_Debug_Generator::render_debug_section();
-			}
-			?>
 		</div>
 
 		<script type="text/javascript">
@@ -2959,7 +2954,6 @@ class Fanfic_Settings {
 		exit;
 	}
 
-
 	/**
 	 * Display admin notices
 	 *
@@ -2967,11 +2961,6 @@ class Fanfic_Settings {
 	 * @return void
 	 */
 	public static function display_admin_notices() {
-		// Debug generator notices
-		if ( class_exists( 'Fanfic_Debug_Generator' ) ) {
-			Fanfic_Debug_Generator::display_notices();
-		}
-
 		// Success message for settings updated
 		if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) {
 			?>
@@ -3116,16 +3105,6 @@ class Fanfic_Settings {
 				<?php
 			}
 		}
-	}
-
-	/**
-	 * Get custom CSS
-	 *
-	 * @since 1.0.0
-	 * @return string Custom CSS content
-	 */
-	public static function get_custom_css() {
-		return get_option( self::CSS_OPTION_NAME, '' );
 	}
 
 	/**
@@ -3433,145 +3412,6 @@ class Fanfic_Settings {
 	}
 
 	/**
-	 * Render Cache Management tab
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_cache_management_tab() {
-		?>
-		<div class="fanfiction-settings-tab fanfiction-cache-tab">
-			<h2><?php esc_html_e( 'Cache Management', 'fanfiction-manager' ); ?></h2>
-			<p><?php esc_html_e( 'Manage transient caches to improve plugin performance. Transient caches are automatically invalidated when content changes.', 'fanfiction-manager' ); ?></p>
-
-			<table class="form-table">
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Clear All Caches', 'fanfiction-manager' ); ?></th>
-					<td>
-						<button type="button" class="button button-primary" id="ffm-clear-all-cache">
-							<?php esc_html_e( 'Clear All Transients', 'fanfiction-manager' ); ?>
-						</button>
-						<p class="description">
-							<?php esc_html_e( 'Clears all cached data. Use this if you see stale data after making changes.', 'fanfiction-manager' ); ?>
-						</p>
-						<div id="ffm-cache-result" class="notice" style="display: none; margin-top: 10px;"></div>
-					</td>
-				</tr>
-
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Clean Up Expired Transients', 'fanfiction-manager' ); ?></th>
-					<td>
-						<button type="button" class="button" id="ffm-cleanup-expired">
-							<?php esc_html_e( 'Clean Up Expired', 'fanfiction-manager' ); ?>
-						</button>
-						<p class="description">
-							<?php esc_html_e( 'Removes expired transients from the database. Runs automatically daily via cron.', 'fanfiction-manager' ); ?>
-						</p>
-						<div id="ffm-cleanup-result" class="notice" style="display: none; margin-top: 10px;"></div>
-					</td>
-				</tr>
-
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Cache Statistics', 'fanfiction-manager' ); ?></th>
-					<td>
-						<button type="button" class="button" id="ffm-cache-stats">
-							<?php esc_html_e( 'Get Cache Stats', 'fanfiction-manager' ); ?>
-						</button>
-						<p class="description">
-							<?php esc_html_e( 'View information about transients stored in the database.', 'fanfiction-manager' ); ?>
-						</p>
-						<div id="ffm-stats-result" class="notice" style="display: none; margin-top: 10px;"></div>
-					</td>
-				</tr>
-			</table>
-		</div>
-
-		<script>
-		jQuery(document).ready(function($) {
-			// Clear all caches
-			$('#ffm-clear-all-cache').on('click', function() {
-				var $button = $(this);
-				var $result = $('#ffm-cache-result');
-
-				$button.prop('disabled', true).text('<?php esc_js( _e( 'Clearing...', 'fanfiction-manager' ) ); ?>');
-				$result.hide();
-
-				$.post(ajaxurl, {
-					action: 'fanfic_clear_all_cache',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_cache_action' ) ); ?>'
-				}, function(response) {
-					$button.prop('disabled', false).text('<?php esc_js( _e( 'Clear All Transients', 'fanfiction-manager' ) ); ?>');
-
-					if (response.success) {
-						$result.removeClass('error-message').addClass('notice-success');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					} else {
-						$result.removeClass('notice-success').addClass('error-message');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					}
-				});
-			});
-
-			// Clean up expired transients
-			$('#ffm-cleanup-expired').on('click', function() {
-				var $button = $(this);
-				var $result = $('#ffm-cleanup-result');
-
-				$button.prop('disabled', true).text('<?php esc_js( _e( 'Cleaning...', 'fanfiction-manager' ) ); ?>');
-				$result.hide();
-
-				$.post(ajaxurl, {
-					action: 'fanfic_cleanup_expired_cache',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_cache_action' ) ); ?>'
-				}, function(response) {
-					$button.prop('disabled', false).text('<?php esc_js( _e( 'Clean Up Expired', 'fanfiction-manager' ) ); ?>');
-
-					if (response.success) {
-						$result.removeClass('error-message').addClass('notice-success');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					} else {
-						$result.removeClass('notice-success').addClass('error-message');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					}
-				});
-			});
-
-			// Get cache statistics
-			$('#ffm-cache-stats').on('click', function() {
-				var $button = $(this);
-				var $result = $('#ffm-stats-result');
-
-				$button.prop('disabled', true).text('<?php esc_js( _e( 'Loading...', 'fanfiction-manager' ) ); ?>');
-				$result.hide();
-
-				$.post(ajaxurl, {
-					action: 'fanfic_get_cache_stats',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_cache_action' ) ); ?>'
-				}, function(response) {
-					$button.prop('disabled', false).text('<?php esc_js( _e( 'Get Cache Stats', 'fanfiction-manager' ) ); ?>');
-
-					if (response.success) {
-						var stats = response.data.stats;
-						var html = '<p><strong><?php esc_js( _e( 'Cache Statistics', 'fanfiction-manager' ) ); ?></strong></p>';
-						html += '<ul>';
-						html += '<li><?php esc_js( _e( 'Total Transients:', 'fanfiction-manager' ) ); ?> ' + stats.total_transients + '</li>';
-						html += '<li><?php esc_js( _e( 'Database Size:', 'fanfiction-manager' ) ); ?> ' + stats.db_size + '</li>';
-						html += '</ul>';
-
-						$result.removeClass('error-message').addClass('notice-info');
-						$result.html(html).show();
-					} else {
-						$result.removeClass('notice-info').addClass('error-message');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					}
-				});
-			});
-		});
-		</script>
-		<?php
-	}
-
-	/**
 	 * AJAX handler for clearing all caches
 	 *
 	 * @since 1.0.0
@@ -3762,10 +3602,6 @@ class Fanfic_Settings {
 			// Clean up memory after each batch.
 			self::cleanup_memory();
 
-			// Log progress every 10 batches.
-			if ( 0 === $loop % 10 ) {
-				self::log_delete_data_progress( sprintf( '%s: %d posts deleted', $post_type, $total_deleted ) );
-			}
 		} while ( $loop < $max_loops );
 	}
 
@@ -3859,26 +3695,6 @@ class Fanfic_Settings {
 	}
 
 	/**
-	 * Log delete-data progress with memory usage for debugging.
-	 *
-	 * @since 1.0.0
-	 * @param string $step Progress step label.
-	 * @return void
-	 */
-	private static function log_delete_data_progress( $step ) {
-		if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-			error_log(
-				sprintf(
-					'Fanfic Delete Data: %s | mem=%dMB peak=%dMB',
-					$step,
-					(int) round( memory_get_usage( true ) / 1048576 ),
-					(int) round( memory_get_peak_usage( true ) / 1048576 )
-				)
-			);
-		}
-	}
-
-	/**
 	 * Handle delete data request
 	 *
 	 * @since 1.0.0
@@ -3905,9 +3721,6 @@ class Fanfic_Settings {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
-
-		// Log sync attempt
-		error_log( '[Fanfic Homepage] Manual sync requested by admin' );
 
 		// Perform sync using homepage state helper
 		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
@@ -3976,36 +3789,20 @@ class Fanfic_Settings {
 		// Disable timeout.
 		@set_time_limit( 0 );
 
-		self::log_delete_data_progress( 'start' );
-
-		// Delete all fanfiction content posts first so cleanup hooks can run while tables still exist.
-		self::log_delete_data_progress( 'deleting_chapters_start' );
 		self::delete_posts_by_type( 'fanfiction_chapter' );
-		self::log_delete_data_progress( 'chapters_deleted' );
 
-		self::log_delete_data_progress( 'deleting_stories_start' );
 		self::delete_posts_by_type( 'fanfiction_story' );
-		self::log_delete_data_progress( 'stories_deleted' );
 
-		self::log_delete_data_progress( 'deleting_series_start' );
 		self::delete_posts_by_type( 'fanfiction_series' );
-		self::log_delete_data_progress( 'series_deleted' );
 
-		self::log_delete_data_progress( 'deleting_collections_start' );
 		self::delete_posts_by_type( 'fanfic_collection' );
-		self::log_delete_data_progress( 'collections_deleted' );
 
-		// Delete system pages by their saved IDs.
-		self::log_delete_data_progress( 'deleting_system_pages' );
 		$system_page_ids = get_option( 'fanfic_system_page_ids', array() );
 		foreach ( (array) $system_page_ids as $page_id ) {
 			wp_delete_post( absint( $page_id ), true );
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'system_pages_deleted' );
 
-		// Explicitly delete the navigation menu and its items.
-		self::log_delete_data_progress( 'deleting_nav_menu' );
 		$menu_name = 'Fanfiction Automatic Menu';
 		$menu = wp_get_nav_menu_object( $menu_name );
 
@@ -4022,12 +3819,9 @@ class Fanfic_Settings {
 			wp_delete_nav_menu( $menu->term_id );
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'nav_menu_deleted' );
 
 		global $wpdb;
 
-		// Drop all plugin tables directly by prefix to guarantee full cleanup.
-		self::log_delete_data_progress( 'dropping_tables' );
 		$table_pattern = $wpdb->esc_like( $wpdb->prefix . 'fanfic_' ) . '%';
 		$fanfic_tables = $wpdb->get_col(
 			$wpdb->prepare(
@@ -4046,10 +3840,7 @@ class Fanfic_Settings {
 			}
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'tables_dropped' );
 
-		// Remove terms from built-in plugin taxonomies so wizard rerun starts from an empty state.
-		self::log_delete_data_progress( 'deleting_builtin_taxonomy_terms' );
 		$builtin_taxonomies = array(
 			'fanfiction_genre',
 			'fanfiction_status',
@@ -4112,10 +3903,7 @@ class Fanfic_Settings {
 			}
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'builtin_taxonomy_terms_deleted' );
 
-		// Delete all options and transients with "fanfic" in the name in one query (memory-safe).
-		self::log_delete_data_progress( 'deleting_options' );
 		$options_like           = $wpdb->esc_like( 'fanfic' ) . '%';
 		$transient_like         = $wpdb->esc_like( '_transient_fanfic' ) . '%';
 		$transient_timeout_like = $wpdb->esc_like( '_transient_timeout_fanfic' ) . '%';
@@ -4128,18 +3916,13 @@ class Fanfic_Settings {
 			)
 		);
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'options_deleted' );
 
 		// Keep classification creation/seeding deferred until wizard step 1 explicitly runs.
 		// This prevents background admin requests from triggering heavy rebuilds right after deletion.
 		set_transient( 'fanfic_skip_classification', true, HOUR_IN_SECONDS * 12 );
-		// Enable short-lived post-delete diagnostics to trace any subsequent fatals.
-		set_transient( 'fanfic_post_delete_debug', true, HOUR_IN_SECONDS );
 
 		// Restore original memory limit if it completes.
 		@ini_set( 'memory_limit', $original_memory_limit );
-
-		self::log_delete_data_progress( 'completed' );
 
 		// Redirect to the wizard
 		wp_safe_redirect( admin_url( 'admin.php?page=fanfic-setup-wizard' ) );

@@ -25,13 +25,6 @@ class Fanfic_Core {
 	private static $instance = null;
 
 	/**
-	 * Tracks current bootstrap stage for post-delete debugging.
-	 *
-	 * @var string
-	 */
-	private $post_delete_stage = 'bootstrap';
-
-	/**
 	 * Get singleton instance
 	 *
 	 * @return Fanfic_Core
@@ -68,117 +61,6 @@ class Fanfic_Core {
 	}
 
 	/**
-	 * Whether post-delete debug logging is enabled.
-	 *
-	 * @return bool
-	 */
-	private function is_post_delete_debug_enabled() {
-		static $enabled = null;
-
-		if ( null !== $enabled ) {
-			return $enabled;
-		}
-
-		$enabled = (bool) get_transient( 'fanfic_post_delete_debug' );
-		return $enabled;
-	}
-
-	/**
-	 * Log post-delete debug messages with memory metrics.
-	 *
-	 * @param string $message Debug message.
-	 * @param array  $context Optional context data.
-	 * @return void
-	 */
-	private function log_post_delete_debug( $message, $context = array() ) {
-		if ( ! $this->is_post_delete_debug_enabled() ) {
-			return;
-		}
-
-		$memory_mb = round( memory_get_usage( true ) / 1024 / 1024 );
-		$peak_mb   = round( memory_get_peak_usage( true ) / 1024 / 1024 );
-		$line      = 'Fanfic Post-Delete Debug: ' . $message . ' | mem=' . $memory_mb . 'MB peak=' . $peak_mb . 'MB';
-
-		if ( ! empty( $context ) ) {
-			$line .= ' | context=' . wp_json_encode( $context );
-		}
-
-		error_log( $line );
-	}
-
-	/**
-	 * Mark the current post-delete debug stage.
-	 *
-	 * @param string $stage Stage name.
-	 * @param array  $context Optional context data.
-	 * @return void
-	 */
-	private function mark_post_delete_stage( $stage, $context = array() ) {
-		$this->post_delete_stage = $stage;
-		$this->log_post_delete_debug( 'stage=' . $stage, $context );
-	}
-
-	/**
-	 * Register shutdown diagnostics to capture post-delete fatals.
-	 *
-	 * @return void
-	 */
-	private function register_post_delete_shutdown_debugger() {
-		if ( ! $this->is_post_delete_debug_enabled() ) {
-			return;
-		}
-
-		register_shutdown_function( array( $this, 'handle_post_delete_debug_shutdown' ) );
-	}
-
-	/**
-	 * Shutdown diagnostics for post-delete debugging.
-	 *
-	 * @return void
-	 */
-	public function handle_post_delete_debug_shutdown() {
-		if ( ! $this->is_post_delete_debug_enabled() ) {
-			return;
-		}
-
-		$error = error_get_last();
-		if ( ! empty( $error ) ) {
-			$is_fatal = in_array(
-				$error['type'],
-				array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR ),
-				true
-			);
-			if ( $is_fatal ) {
-				$this->log_post_delete_debug(
-					'fatal_shutdown',
-					array(
-						'stage'     => $this->post_delete_stage,
-						'message'   => isset( $error['message'] ) ? $error['message'] : '',
-						'file'      => isset( $error['file'] ) ? $error['file'] : '',
-						'line'      => isset( $error['line'] ) ? (int) $error['line'] : 0,
-						'request'   => isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
-						'is_wizard' => $this->is_wizard_admin_page(),
-					)
-				);
-				return;
-			}
-		}
-
-		$this->log_post_delete_debug(
-			'shutdown_ok',
-			array(
-				'stage'     => $this->post_delete_stage,
-				'request'   => isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
-				'is_wizard' => $this->is_wizard_admin_page(),
-			)
-		);
-
-		if ( $this->is_wizard_admin_page() ) {
-			delete_transient( 'fanfic_post_delete_debug' );
-		}
-	}
-
-	/**
 	 * Load plugin dependencies
 	 */
 	private function load_dependencies() {
@@ -187,9 +69,6 @@ class Fanfic_Core {
 
 		// Load cache class first (used by many other classes)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache.php';
-
-		// Load cache functions first (used by many other classes)
-		require_once FANFIC_INCLUDES_DIR . 'cache/story-cache.php';
 
 		// Load cache hooks class (handles automatic cache invalidation)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache-hooks.php';
@@ -229,8 +108,6 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-list.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-series.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-collections.php';
-		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-reading-progress.php';
-		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-batch-loader.php';
 
 		// Load input validation class (used by email/notification systems)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-input-validation.php';
@@ -279,9 +156,6 @@ class Fanfic_Core {
 		// Load URL Schema (shared by admin and frontend)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-url-schema.php';
 
-		// Load URL Builder (shared by admin and frontend)
-		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-url-builder.php';
-
 		// Load admin classes
 		if ( is_admin() ) {
 			require_once FANFIC_INCLUDES_DIR . 'admin/class-fanfic-cache-admin.php';
@@ -302,7 +176,6 @@ class Fanfic_Core {
 			require_once FANFIC_INCLUDES_DIR . 'admin/class-fanfic-languages-admin.php';
 			require_once FANFIC_INCLUDES_DIR . 'admin/class-fanfic-custom-taxonomies-admin.php';
 			require_once FANFIC_INCLUDES_DIR . 'admin/class-fanfic-docs-admin.php';
-			require_once FANFIC_INCLUDES_DIR . 'class-fanfic-debug-generator.php';
 			require_once FANFIC_INCLUDES_DIR . 'class-fanfic-admin.php';
 		}
 	}
@@ -311,20 +184,10 @@ class Fanfic_Core {
 	 * Initialize hooks
 	 */
 	private function init_hooks() {
-		$this->register_post_delete_shutdown_debugger();
 		$is_wizard_admin_page = $this->is_wizard_admin_page();
-		$this->mark_post_delete_stage(
-			'init_hooks:start',
-			array(
-				'is_admin'             => is_admin(),
-				'is_wizard_admin_page' => $is_wizard_admin_page,
-			)
-		);
 
 		// Ensure database schema exists even if activation hook was skipped.
-		$this->mark_post_delete_stage( 'init_hooks:maybe_initialize_database:start' );
 		$this->maybe_initialize_database();
-		$this->mark_post_delete_stage( 'init_hooks:maybe_initialize_database:done' );
 
 		// Initialize post types
 		add_action( 'init', array( 'Fanfic_Post_Types', 'register' ) );
@@ -347,13 +210,9 @@ class Fanfic_Core {
 
 		// Initialize admin interface (only in admin)
 		if ( is_admin() ) {
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:start' );
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:cache_wizard_settings:start' );
 			Fanfic_Cache_Admin::init();
 			Fanfic_Wizard::get_instance(); // Initialize wizard singleton
 			Fanfic_Settings::init();
-			Fanfic_Debug_Generator::init();
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:cache_wizard_settings:done' );
 
 			// Classification table health checks and rebuild handler.
 			add_action( 'init', array( 'Fanfic_Database_Setup', 'check_missing_classification_tables' ) );
@@ -362,36 +221,29 @@ class Fanfic_Core {
 
 			// Add admin notices for activation issues
 			add_action( 'admin_notices', array( __CLASS__, 'show_activation_warnings' ) );
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:taxonomy_admin:start' );
 			Fanfic_URL_Config::init();
 			Fanfic_Taxonomies_Admin::init();
 			Fanfic_Fandoms_Admin::init();
 			Fanfic_Warnings_Admin::init();
 			Fanfic_Languages_Admin::init();
 			Fanfic_Custom_Taxonomies_Admin::init();
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:taxonomy_admin:done' );
 
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:moderation_admin:start' );
 			Fanfic_Moderation::init();
 			Fanfic_Moderation_Stamps::init();
 			Fanfic_Users_Admin::init();
 			Fanfic_Export_Import_Admin::init();
 			Fanfic_Docs_Admin::init();
 			Fanfic_Admin::init();
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:moderation_admin:done' );
-			$this->mark_post_delete_stage( 'init_hooks:admin_modules:done' );
 		}
 
 		// The wizard page only needs database/bootstrap + admin modules.
 		// Skip frontend and runtime subsystems there to avoid unnecessary memory usage.
 		if ( $is_wizard_admin_page ) {
 			add_action( 'admin_init', array( $this, 'block_banned_users_from_admin' ) );
-			$this->mark_post_delete_stage( 'init_hooks:wizard_short_circuit:return' );
 			return;
 		}
 
 		// Initialize validation
-		$this->mark_post_delete_stage( 'init_hooks:runtime_modules:start' );
 		Fanfic_Validation::init();
 
 		// Initialize auto-draft warning system
@@ -519,7 +371,6 @@ class Fanfic_Core {
 
 		// Enqueue frontend styles and scripts
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
-		$this->mark_post_delete_stage( 'init_hooks:runtime_modules:done' );
 	}
 
 	/**
@@ -530,10 +381,7 @@ class Fanfic_Core {
 	 * @return void
 	 */
 	private function maybe_initialize_database() {
-		$this->mark_post_delete_stage( 'maybe_initialize_database:start' );
-
 		if ( ! class_exists( 'Fanfic_Database_Setup' ) ) {
-			$this->mark_post_delete_stage( 'maybe_initialize_database:missing_setup_class' );
 			return;
 		}
 
@@ -549,46 +397,23 @@ class Fanfic_Core {
 			&& 'fanfic-setup-wizard' === $_GET['page'];
 		$skip_classification    = $classification_missing
 			&& ( $on_wizard_page || get_transient( 'fanfic_skip_classification' ) );
-		$this->mark_post_delete_stage(
-			'maybe_initialize_database:skip_evaluated',
-			array(
-				'skip_classification' => $skip_classification,
-				'classification_exist' => ! $classification_missing,
-			)
-		);
 
 		$stored_version = Fanfic_Database_Setup::get_db_version();
 		$needs_setup    = version_compare( $stored_version, Fanfic_Database_Setup::DB_VERSION, '<' );
-		$this->mark_post_delete_stage(
-			'maybe_initialize_database:version_check',
-			array(
-				'stored_version' => $stored_version,
-				'db_version'     => Fanfic_Database_Setup::DB_VERSION,
-				'needs_setup'    => $needs_setup,
-			)
-		);
 
 		if ( $needs_setup ) {
-			$this->mark_post_delete_stage( 'maybe_initialize_database:setup_init:start' );
 			$result = Fanfic_Database_Setup::init( ! $skip_classification );
 			if ( is_wp_error( $result ) ) {
 				error_log( 'Fanfiction Manager: Runtime database setup error - ' . $result->get_error_message() );
-				$this->mark_post_delete_stage(
-					'maybe_initialize_database:setup_init:error',
-					array( 'error' => $result->get_error_message() )
-				);
 				return;
 			}
-			$this->mark_post_delete_stage( 'maybe_initialize_database:setup_init:done' );
 		}
 
 		// Fallback: if classification tables are still missing and we are
 		// no longer in a "skip" context (transient expired or user left the
 		// wizard), create them now so the site is fully functional.
 		if ( ! $skip_classification && ! Fanfic_Database_Setup::classification_tables_exist() ) {
-			$this->mark_post_delete_stage( 'maybe_initialize_database:create_classification_tables:start' );
 			Fanfic_Database_Setup::create_classification_tables();
-			$this->mark_post_delete_stage( 'maybe_initialize_database:create_classification_tables:done' );
 		}
 
 		// Seed classification datasets after creating or upgrading the tables, and
@@ -596,29 +421,19 @@ class Fanfic_Core {
 		$check_defaults = $needs_setup || $classification_missing || Fanfic_Database_Setup::should_check_defaults();
 		if ( $check_defaults && Fanfic_Database_Setup::classification_tables_exist() ) {
 			if ( class_exists( 'Fanfic_Fandoms' ) ) {
-				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_fandoms:start' );
 				Fanfic_Fandoms::maybe_seed_fandoms();
-				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_fandoms:done' );
 			}
 			if ( class_exists( 'Fanfic_Warnings' ) ) {
-				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_warnings:start' );
 				Fanfic_Warnings::maybe_seed_warnings();
-				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_warnings:done' );
 			}
 			if ( class_exists( 'Fanfic_Languages' ) ) {
-				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_languages:start' );
 				Fanfic_Languages::maybe_seed_languages();
-				$this->mark_post_delete_stage( 'maybe_initialize_database:seed_languages:done' );
 			}
 		}
 
 		if ( $check_defaults && taxonomy_exists( 'fanfiction_genre' ) && taxonomy_exists( 'fanfiction_status' ) && class_exists( 'Fanfic_Taxonomies' ) ) {
-			$this->mark_post_delete_stage( 'maybe_initialize_database:ensure_default_terms:start' );
 			Fanfic_Taxonomies::ensure_default_terms();
-			$this->mark_post_delete_stage( 'maybe_initialize_database:ensure_default_terms:done' );
 		}
-
-		$this->mark_post_delete_stage( 'maybe_initialize_database:done' );
 	}
 
 	/**
@@ -3072,9 +2887,6 @@ class Fanfic_Core {
 		// tables until wizard completion prepares them.
 		set_transient( 'fanfic_skip_classification', true, HOUR_IN_SECONDS * 12 );
 
-		// Also create legacy tables for backward compatibility
-		self::create_tables();
-
 		// Register post types and taxonomies for rewrite rules
 		Fanfic_Post_Types::register();
 		Fanfic_Taxonomies::register();
@@ -3145,13 +2957,6 @@ class Fanfic_Core {
 		wp_unschedule_hook( 'fanfic_send_email_batch' );
 		wp_unschedule_hook( 'fanfic_process_email_queue' );
 		wp_unschedule_hook( 'fanfic_retry_failed_emails' );
-
-		// Check if user wants to delete all data
-		$delete_data = get_option( 'fanfic_delete_on_deactivate', false );
-
-		if ( $delete_data ) {
-			self::delete_plugin_data();
-		}
 
 		// Remove activation flag
 		delete_option( 'fanfic_activated' );
@@ -3241,146 +3046,6 @@ class Fanfic_Core {
 			</div>
 			<?php
 		}
-
 	}
 
-	/**
-	 * Create custom database tables
-	 *
-	 * Database tables now managed by Fanfic_Database_Setup class
-	 * @see class-fanfic-database-setup.php
-	 */
-	private static function create_tables() {
-		// Database table creation delegated to Fanfic_Database_Setup::init()
-		// This method is kept for backwards compatibility but no longer creates tables
-		// All table management is now centralized in class-fanfic-database-setup.php
-	}
-
-	/**
-	 * Delete all plugin data (stories, chapters, custom tables)
-	 */
-	private static function delete_plugin_data() {
-		global $wpdb;
-
-		// Remove all terms from plugin taxonomies so next wizard/init starts clean.
-		$plugin_taxonomies = array(
-			'fanfiction_genre',
-			'fanfiction_status',
-		);
-
-		foreach ( $plugin_taxonomies as $taxonomy ) {
-			if ( ! taxonomy_exists( $taxonomy ) ) {
-				continue;
-			}
-
-			$term_ids = get_terms(
-				array(
-					'taxonomy'   => $taxonomy,
-					'hide_empty' => false,
-					'fields'     => 'ids',
-				)
-			);
-
-			if ( is_wp_error( $term_ids ) || empty( $term_ids ) ) {
-				continue;
-			}
-
-			foreach ( $term_ids as $term_id ) {
-				wp_delete_term( absint( $term_id ), $taxonomy );
-			}
-		}
-
-		// Delete all stories
-		$stories = get_posts( array(
-			'post_type'      => 'fanfiction_story',
-			'posts_per_page' => -1,
-			'post_status'    => 'any',
-			'fields'         => 'ids',
-		) );
-
-		foreach ( $stories as $story_id ) {
-			wp_delete_post( $story_id, true );
-		}
-
-		// Delete all chapters
-		$chapters = get_posts( array(
-			'post_type'      => 'fanfiction_chapter',
-			'posts_per_page' => -1,
-			'post_status'    => 'any',
-			'fields'         => 'ids',
-		) );
-
-		foreach ( $chapters as $chapter_id ) {
-			wp_delete_post( $chapter_id, true );
-		}
-
-		// Delete all series and collections
-		$lists = get_posts( array(
-			'post_type'      => array( 'fanfiction_series', 'fanfic_collection' ),
-			'posts_per_page' => -1,
-			'post_status'    => 'any',
-			'fields'         => 'ids',
-		) );
-
-		foreach ( $lists as $list_id ) {
-			wp_delete_post( $list_id, true );
-		}
-
-		// Delete system pages
-		$page_ids = get_option( 'fanfic_system_page_ids', array() );
-		foreach ( $page_ids as $page_id ) {
-			wp_delete_post( $page_id, true );
-		}
-
-		// Drop custom tables
-		$table_prefix = $wpdb->prefix . 'fanfic_';
-		$tables = array(
-			'ratings',
-			'follows',
-			'notifications',
-			'reports',
-			'likes',
-			'reading_progress',
-			'read_lists',
-			'subscriptions',
-			'daily_views',
-			'interactions',
-			'chapter_search_index',
-			'chapter_text',
-			'story_search_index',
-			'story_filter_map',
-			'coauthors',
-			'series_stories',
-			'collection_stories',
-			'fandoms',
-			'story_fandoms',
-			'warnings',
-			'story_warnings',
-			'languages',
-			'story_languages',
-			'story_translations',
-			'custom_taxonomies',
-			'custom_terms',
-			'story_custom_terms',
-		);
-
-		foreach ( $tables as $table ) {
-			$wpdb->query( "DROP TABLE IF EXISTS {$table_prefix}{$table}" );
-		}
-
-		// Delete plugin options
-		delete_option( 'fanfic_version' );
-		delete_option( 'fanfic_settings' );
-		delete_option( Fanfic_Appearance::OPTION_NAME );
-		delete_option( Fanfic_Home::OPTION_NAME );
-		delete_option( Fanfic_Display::OPTION_NAME );
-		delete_option( 'fanfic_delete_on_deactivate' );
-		delete_option( 'fanfic_system_page_ids' );
-		delete_option( 'fanfic_wizard_completed' );
-		delete_option( 'fanfic_show_wizard' );
-		delete_option( 'fanfic_default_status_term_ids' );
-
-		// Remove user roles
-		Fanfic_Roles_Caps::remove_roles();
-	}
 }

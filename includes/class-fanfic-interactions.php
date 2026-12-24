@@ -1490,32 +1490,6 @@ class Fanfic_Interactions {
 	}
 
 	/**
-	 * Get chapter rating object.
-	 *
-	 * @since 1.6.0
-	 * @param int $chapter_id Chapter ID.
-	 * @return stdClass
-	 */
-	public static function get_chapter_rating( $chapter_id ) {
-		$stats = self::get_chapter_stats( $chapter_id );
-		$data = new stdClass();
-		$data->average_rating = round( floatval( $stats['rating_avg'] ?? 0 ), 2 );
-		$data->total_votes    = absint( $stats['rating_count'] ?? 0 );
-		return $data;
-	}
-
-	/**
-	 * Get chapter rating stats.
-	 *
-	 * @since 1.6.0
-	 * @param int $chapter_id Chapter ID.
-	 * @return stdClass
-	 */
-	public static function get_chapter_rating_stats( $chapter_id ) {
-		return self::get_chapter_rating( $chapter_id );
-	}
-
-	/**
 	 * Generate stars HTML with half-star support.
 	 *
 	 * @since 1.6.0
@@ -1771,47 +1745,6 @@ class Fanfic_Interactions {
 		);
 
 		return array_map( 'absint', (array) $ids );
-	}
-
-	/**
-	 * Check whether a user has liked a chapter.
-	 *
-	 * @since 1.6.0
-	 * @param int|null $chapter_id Chapter ID.
-	 * @param int|null $user_id User ID.
-	 * @return bool
-	 */
-	public static function user_has_liked( $chapter_id, $user_id ) {
-		$chapter_id = absint( $chapter_id );
-		$user_id    = absint( $user_id );
-		if ( ! $chapter_id || ! $user_id ) {
-			return false;
-		}
-
-		return self::has_interaction( $user_id, $chapter_id, 'like' );
-	}
-
-	/**
-	 * Get user's rating for a chapter.
-	 *
-	 * @since 1.6.0
-	 * @param int|null $chapter_id Chapter ID.
-	 * @param int|null $user_id User ID.
-	 * @return float|false
-	 */
-	public static function user_has_rated( $chapter_id, $user_id ) {
-		$chapter_id = absint( $chapter_id );
-		$user_id    = absint( $user_id );
-		if ( ! $chapter_id || ! $user_id ) {
-			return false;
-		}
-
-		$rows = self::get_user_chapter_interactions_raw( $user_id, $chapter_id );
-		if ( empty( $rows['rating'] ) ) {
-			return false;
-		}
-
-		return floatval( $rows['rating']['value'] ?? 0 );
 	}
 
 	/**
@@ -2788,70 +2721,6 @@ class Fanfic_Interactions {
 	}
 
 	/**
-	 * Insert interaction row only when missing.
-	 *
-	 * This is used for idempotent like/dislike writes under concurrent requests.
-	 *
-	 * @since 1.6.0
-	 * @param int         $user_id        User ID.
-	 * @param int         $chapter_id     Chapter ID.
-	 * @param string      $type           Interaction type.
-	 * @param string|null $anonymous_hash Binary anonymous hash.
-	 * @return int|false Number of inserted rows (0 or 1), false on DB error.
-	 */
-	private static function insert_interaction_if_missing( $user_id, $chapter_id, $type, $anonymous_hash = '' ) {
-		global $wpdb;
-
-		$user_id        = absint( $user_id );
-		$chapter_id     = absint( $chapter_id );
-		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
-		$type           = sanitize_key( $type );
-
-		$table = $wpdb->prefix . 'fanfic_interactions';
-		if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
-			return false;
-		}
-
-		if ( ! in_array( $type, array( 'like', 'dislike' ), true ) ) {
-			return false;
-		}
-
-		if ( ! $chapter_id || ( ! $user_id && empty( $anonymous_hash ) ) ) {
-			return false;
-		}
-
-		if ( $user_id > 0 ) {
-			$result = $wpdb->query(
-				$wpdb->prepare(
-					"INSERT IGNORE INTO {$table}
-						(user_id, anon_hash, chapter_id, interaction_type, `value`, created_at, updated_at)
-					VALUES (%d, NULL, %d, %s, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)",
-					$user_id,
-					$chapter_id,
-					$type
-				)
-			);
-		} else {
-			$result = $wpdb->query(
-				$wpdb->prepare(
-					"INSERT IGNORE INTO {$table}
-						(user_id, anon_hash, chapter_id, interaction_type, `value`, created_at, updated_at)
-					VALUES (NULL, %s, %d, %s, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)",
-					$anonymous_hash,
-					$chapter_id,
-					$type
-				)
-			);
-		}
-
-		if ( false === $result ) {
-			return false;
-		}
-
-		return absint( $result );
-	}
-
-	/**
 	 * Delete interaction row and return affected row count.
 	 *
 	 * @since 1.6.0
@@ -3076,28 +2945,6 @@ class Fanfic_Interactions {
 		}
 
 		return $read_ts >= $revision_ts;
-	}
-
-	/**
-	 * Get raw interaction rows indexed by type for anonymous UUID + chapter.
-	 *
-	 * @since 1.7.0
-	 * @param string $anonymous_uuid Anonymous UUID.
-	 * @param int    $chapter_id     Chapter ID.
-	 * @return array<string,array<string,mixed>>
-	 */
-	public static function get_user_chapter_interactions_raw_by_uuid( $anonymous_uuid, $chapter_id ) {
-		$chapter_id = absint( $chapter_id );
-		if ( ! $chapter_id ) {
-			return array();
-		}
-
-		$anonymous_hash = self::hash_anonymous_uuid( $anonymous_uuid );
-		if ( empty( $anonymous_hash ) ) {
-			return array();
-		}
-
-		return self::get_user_chapter_interactions_raw( 0, $chapter_id, $anonymous_hash );
 	}
 
 	/**

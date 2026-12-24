@@ -92,15 +92,6 @@ class Fanfic_Slug_Tracker {
     }
 
     /**
-     * Get all active redirects
-     *
-     * @return array Redirect mappings
-     */
-    public static function get_redirects() {
-        return get_option( 'fanfic_slug_redirects', array() );
-    }
-
-    /**
      * Cleanup redirects older than 3 months
      */
     public static function cleanup_expired_redirects() {
@@ -138,12 +129,5 @@ class Fanfic_Slug_Tracker {
         update_option( 'fanfic_slug_redirects', $redirects );
 
         return true;
-    }
-
-    /**
-     * Clear all redirects (admin function)
-     */
-    public static function clear_all_redirects() {
-        delete_option( 'fanfic_slug_redirects' );
     }
 }

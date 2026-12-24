@@ -716,13 +716,6 @@ class Fanfic_Story_Handler {
 			}
 			// For 'update' and 'add_chapter' actions, keep current status
 
-			// Update story with the new data
-			error_log( '=== STORY HANDLER UPDATE START ===' );
-			error_log( 'Story ID: ' . $story_id );
-			error_log( 'Introduction length: ' . strlen( $introduction ) );
-			error_log( 'Introduction: ' . substr( $introduction, 0, 50 ) );
-			error_log( 'Form action: ' . $form_action );
-
 			$update_data = array(
 				'ID'           => $story_id,
 				'post_title'   => $title,
@@ -736,8 +729,6 @@ class Fanfic_Story_Handler {
 			}
 
 			$result = wp_update_post( $update_data, true ); // true = return WP_Error on failure
-
-			error_log( 'wp_update_post result: ' . ( is_wp_error( $result ) ? $result->get_error_message() : $result ) );
 
 			if ( is_wp_error( $result ) ) {
 				$errors[] = $result->get_error_message();
@@ -774,9 +765,6 @@ class Fanfic_Story_Handler {
 
 			// Verify the save
 			$verify = get_post( $story_id );
-			error_log( 'Verified post_excerpt length after update: ' . strlen( $verify->post_excerpt ) );
-			error_log( 'Verified post_excerpt: ' . substr( $verify->post_excerpt, 0, 50 ) );
-			error_log( '=== STORY HANDLER UPDATE END ===' );
 
 			// Update genres before validating, because a visible story needs one
 			wp_set_post_terms( $story_id, $genres, 'fanfiction_genre' );
@@ -1005,7 +993,6 @@ class Fanfic_Story_Handler {
 			$url = home_url( "/{$base_slug}/{$page_path}/" );
 		}
 
-		error_log( "Warning: Page '{$page_slug}' not found, using fallback URL: {$url}" );
 		return $url;
 	}
 
@@ -1145,23 +1132,4 @@ class Fanfic_Story_Handler {
 			'story_id' => $story_id
 		) );
 	}
-
-	/**
-	 * Check if a story has chapters
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id Story ID
-	 * @return bool True if story has chapters, false otherwise
-	 */
-	public static function story_has_chapters( $story_id ) {
-		$chapter_count = get_posts( array(
-			'post_type'      => 'fanfiction_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-		) );
-		return ! empty( $chapter_count );
-	}
-
 }

@@ -432,48 +432,6 @@ class Fanfic_Email_Subscriptions {
 	}
 
 	/**
-	 * Get subscriptions
-	 *
-	 * @since 1.0.0
-	 * @param string $email             Email address (optional).
-	 * @param int    $target_id         Target ID (optional).
-	 * @param string $subscription_type Subscription type (optional).
-	 * @return array Array of subscription objects.
-	 */
-	public static function get_subscriptions( $email = null, $target_id = null, $subscription_type = null ) {
-		global $wpdb;
-
-		$table_name = $wpdb->prefix . 'fanfic_email_subscriptions';
-		$sql = "SELECT * FROM {$table_name} WHERE 1=1";
-		$params = array();
-
-		if ( $email ) {
-			$sql .= ' AND email = %s';
-			$params[] = sanitize_email( $email );
-		}
-
-		if ( $target_id ) {
-			$sql .= ' AND target_id = %d';
-			$params[] = absint( $target_id );
-		}
-
-		if ( $subscription_type ) {
-			$sql .= ' AND subscription_type = %s';
-			$params[] = sanitize_text_field( $subscription_type );
-		}
-
-		$sql .= ' ORDER BY created_at DESC';
-
-		if ( ! empty( $params ) ) {
-			$sql = $wpdb->prepare( $sql, $params );
-		}
-
-		$subscriptions = $wpdb->get_results( $sql );
-
-		return $subscriptions ? $subscriptions : array();
-	}
-
-	/**
 	 * Get single subscription
 	 *
 	 * @since 1.0.0
@@ -605,5 +563,4 @@ class Fanfic_Email_Subscriptions {
 			wp_die( $message );
 		}
 	}
-
 }

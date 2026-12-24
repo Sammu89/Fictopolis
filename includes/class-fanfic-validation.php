@@ -205,71 +205,6 @@ class Fanfic_Validation {
 	}
 
 	/**
-	 * Check if a story meets all validation criteria.
-	 *
-	 * A story is valid when it has:
-	 * 1. An introduction (excerpt field is not empty)
-	 * 2. At least one chapter
-	 * 3. At least one genre AND status assigned
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id The story post ID.
-	 * @return bool True if story is valid, false otherwise.
-	 */
-	public static function is_story_valid( $story_id ) {
-		// Verify this is a fanfiction story
-		if ( get_post_type( $story_id ) !== 'fanfiction_story' ) {
-			return false;
-		}
-
-		// Check all three validation criteria
-		$has_excerpt = self::check_story_excerpt( $story_id );
-		$has_chapters = self::check_story_chapters( $story_id );
-		$has_taxonomies = self::check_story_taxonomies( $story_id );
-
-		// All three must be true
-		return $has_excerpt && $has_chapters && $has_taxonomies;
-	}
-
-
-	/**
-	 * Get validation error messages for a story.
-	 *
-	 * Returns an array of human-readable error messages for each
-	 * failed validation criterion.
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id The story post ID.
-	 * @return array Array of validation error messages.
-	 */
-	public static function get_validation_errors( $story_id ) {
-		$errors = array();
-
-		// Verify this is a fanfiction story
-		if ( get_post_type( $story_id ) !== 'fanfiction_story' ) {
-			$errors[] = __( 'Invalid post type.', 'fanfiction-manager' );
-			return $errors;
-		}
-
-		// Check excerpt
-		if ( ! self::check_story_excerpt( $story_id ) ) {
-			$errors[] = __( 'Story must have an introduction (excerpt).', 'fanfiction-manager' );
-		}
-
-		// Check chapters
-		if ( ! self::check_story_chapters( $story_id ) ) {
-			$errors[] = __( 'Story must have at least one chapter.', 'fanfiction-manager' );
-		}
-
-		// Check taxonomies
-		if ( ! self::check_story_taxonomies( $story_id ) ) {
-			$errors[] = __( 'Story must be categorized with at least one genre and status.', 'fanfiction-manager' );
-		}
-
-		return $errors;
-	}
-
-	/**
 	 * Check if story has an introduction (excerpt).
 	 *
 	 * @since 1.0.0
@@ -279,34 +214,11 @@ class Fanfic_Validation {
 	public static function check_story_excerpt( $story_id ) {
 		$story = get_post( $story_id );
 		if ( ! $story ) {
-			error_log( 'check_story_excerpt: Story not found for ID ' . $story_id );
 			return false;
 		}
 
 		$excerpt = trim( $story->post_excerpt );
-		error_log( 'check_story_excerpt: Story ID ' . $story_id . ', excerpt length: ' . strlen( $excerpt ) . ', has excerpt: ' . ( ! empty( $excerpt ) ? 'YES' : 'NO' ) );
-		error_log( 'check_story_excerpt: Excerpt content (first 50 chars): ' . substr( $excerpt, 0, 50 ) );
 		return ! empty( $excerpt );
-	}
-
-	/**
-	 * Check if story has at least one chapter.
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id The story post ID.
-	 * @return bool True if at least one chapter exists, false otherwise.
-	 */
-	public static function check_story_chapters( $story_id ) {
-		$chapters = get_children(
-			array(
-				'post_parent'    => $story_id,
-				'post_type'      => 'fanfiction_chapter',
-				'post_status'    => 'any',
-				'posts_per_page' => 1,
-			)
-		);
-
-		return ! empty( $chapters );
 	}
 
 	/**
@@ -342,29 +254,6 @@ class Fanfic_Validation {
 		}
 
 		return get_posts( $args );
-	}
-
-	/**
-	 * Check if story has required taxonomies (genre and status).
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id The story post ID.
-	 * @return bool True if both genre and status are assigned, false otherwise.
-	 */
-	public static function check_story_taxonomies( $story_id ) {
-		// Check for at least one genre
-		$genres = wp_get_post_terms( $story_id, 'fanfiction_genre', array( 'fields' => 'ids' ) );
-		if ( is_wp_error( $genres ) || empty( $genres ) ) {
-			return false;
-		}
-
-		// Check for at least one status
-		$statuses = wp_get_post_terms( $story_id, 'fanfiction_status', array( 'fields' => 'ids' ) );
-		if ( is_wp_error( $statuses ) || empty( $statuses ) ) {
-			return false;
-		}
-
-		return true;
 	}
 
 	/**
@@ -466,39 +355,6 @@ class Fanfic_Validation {
 				do_action( 'fanfic_story_auto_drafted_on_chapter_hide', $story_id, $post->ID );
 			}
 		}
-	}
-
-
-	/**
-	 * Get a human-readable validation summary for a story.
-	 *
-	 * Useful for displaying validation status in admin interfaces.
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id The story post ID.
-	 * @return string HTML formatted validation summary.
-	 */
-	public static function get_validation_summary( $story_id ) {
-		$is_valid = self::is_story_valid( $story_id );
-
-		if ( $is_valid ) {
-			return '<span class="fanfic-validation-status valid">' .
-				   esc_html__( 'Story is valid and can be made visible.', 'fanfiction-manager' ) .
-				   '</span>';
-		}
-
-		$errors = self::get_validation_errors( $story_id );
-		$output = '<span class="fanfic-validation-status invalid">' .
-				  esc_html__( 'Story cannot be made visible:', 'fanfiction-manager' ) .
-				  '</span><ul class="fanfic-validation-errors">';
-
-		foreach ( $errors as $error ) {
-			$output .= '<li>' . esc_html( $error ) . '</li>';
-		}
-
-		$output .= '</ul>';
-
-		return $output;
 	}
 
 	/**

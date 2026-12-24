@@ -61,7 +61,6 @@ class Fanfic_Profile_Handler {
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_edit_profile_nonce'] ) ) {
-			error_log( 'Nonce not set' );
 			if ( is_user_logged_in() ) {
 				$current_user = wp_get_current_user();
 				set_transient( 'fanfic_profile_errors_' . $current_user->ID, array( __( 'Security verification failed (missing nonce). Please try again.', 'fanfiction-manager' ) ), 60 );
@@ -71,7 +70,6 @@ class Fanfic_Profile_Handler {
 		}
 
 		if ( ! wp_verify_nonce( $_POST['fanfic_edit_profile_nonce'], 'fanfic_edit_profile_action' ) ) {
-			error_log( 'Nonce verification failed' );
 			// Nonce verification failed - add error
 			if ( is_user_logged_in() ) {
 				$current_user = wp_get_current_user();
@@ -142,7 +140,6 @@ class Fanfic_Profile_Handler {
 
 		// If errors, store and redirect back
 		if ( ! empty( $errors ) ) {
-			error_log( 'Validation errors found: ' . implode( ', ', $errors ) );
 			set_transient( 'fanfic_profile_errors_' . $current_user->ID, $errors, 60 );
 
 			// Check if AJAX request
@@ -169,17 +166,10 @@ class Fanfic_Profile_Handler {
 			'description'  => $description,   // Native WP field (bio)
 		);
 
-		// Log the data we're trying to save
-		error_log( 'Attempting to update user with data: ' . print_r( $user_data, true ) );
-
 		// Update user profile
 		$updated = wp_update_user( $user_data );
 
-		// Log the result
-		error_log( 'Update result: ' . print_r( $updated, true ) );
-
 		if ( is_wp_error( $updated ) ) {
-			error_log( 'Update failed with error: ' . $updated->get_error_message() );
 			$errors[] = $updated->get_error_message();
 			set_transient( 'fanfic_profile_errors_' . $current_user->ID, $errors, 60 );
 
@@ -197,8 +187,6 @@ class Fanfic_Profile_Handler {
 				exit;
 			}
 		}
-
-		error_log( 'User updated successfully. User ID: ' . $updated );
 
 		// Update custom avatar URL (non-native field)
 		if ( ! empty( $avatar_url ) ) {
@@ -227,8 +215,6 @@ class Fanfic_Profile_Handler {
 		$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
 
 		if ( $is_ajax ) {
-			// Return JSON response for AJAX
-			error_log( 'AJAX request detected - returning JSON' );
 			wp_send_json_success(
 				array(
 					'message' => __( 'Profile updated successfully!', 'fanfiction-manager' ),
@@ -247,5 +233,4 @@ class Fanfic_Profile_Handler {
 			exit;
 		}
 	}
-
 }

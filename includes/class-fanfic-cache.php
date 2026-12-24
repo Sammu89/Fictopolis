@@ -329,52 +329,6 @@ class Fanfic_Cache {
 	}
 
 	/**
-	 * Invalidate all caches related to a specific chapter
-	 *
-	 * Clears chapter data and updates parent story caches.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param int $chapter_id The chapter post ID.
-	 * @return void
-	 */
-	public static function invalidate_chapter( $chapter_id ) {
-		$chapter_id = absint( $chapter_id );
-
-		if ( $chapter_id <= 0 ) {
-			return;
-		}
-
-		// Chapter-specific caches
-		$types = array(
-			'content',
-			'rating',
-			'view_count',
-			'metadata',
-		);
-
-		foreach ( $types as $type ) {
-			$key = self::get_key( 'chapter', $type, $chapter_id );
-			self::delete( $key );
-		}
-
-		// Invalidate parent story
-		$story_id = wp_get_post_parent_id( $chapter_id );
-		if ( $story_id ) {
-			self::invalidate_story( $story_id );
-		}
-
-		/**
-		 * Fires after chapter caches are invalidated
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param int $chapter_id The chapter ID.
-		 */
-		do_action( 'fanfic_cache_invalidate_chapter', $chapter_id );
-	}
-
-	/**
 	 * Invalidate all caches related to a specific user
 	 *
 	 * Clears user-specific data like follows, notifications,
@@ -450,44 +404,6 @@ class Fanfic_Cache {
 		 * @param int $total Number of caches cleared.
 		 */
 		do_action( 'fanfic_cache_invalidate_lists', $total );
-
-		return $total;
-	}
-
-	/**
-	 * Invalidate all taxonomy-related caches
-	 *
-	 * Clears caches for genre pages, status filters, and custom taxonomies.
-	 * Use when taxonomies are added, updated, or deleted.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return int Number of caches cleared.
-	 */
-	public static function invalidate_taxonomies() {
-		$prefixes = array(
-			'taxonomy_',  // General taxonomy
-			'genre_',     // Genre pages
-			'status_',    // Status filters
-			'term_',      // Term pages
-		);
-
-		$total = 0;
-		foreach ( $prefixes as $prefix ) {
-			$total += self::delete_by_prefix( $prefix );
-		}
-
-		// Also invalidate all lists since they use taxonomies
-		$total += self::invalidate_lists();
-
-		/**
-		 * Fires after taxonomy caches are invalidated
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param int $total Number of caches cleared.
-		 */
-		do_action( 'fanfic_cache_invalidate_taxonomies', $total );
 
 		return $total;
 	}
@@ -662,51 +578,6 @@ class Fanfic_Cache {
 	}
 
 	/**
-	 * Get or set with custom cache key generation
-	 *
-	 * Convenience method that combines key generation and get operations.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string   $type     Type of cached data.
-	 * @param string   $subtype  Subtype or action.
-	 * @param int      $id       Optional. Item ID.
-	 * @param callable $callback Function to generate data if cache miss.
-	 * @param int      $ttl      Time to live in seconds.
-	 * @return mixed The cached or freshly generated data.
-	 */
-	public static function get_or_set( $type, $subtype, $id = 0, $callback = null, $ttl = self::MEDIUM ) {
-		$key = self::get_key( $type, $subtype, $id );
-		return self::get( $key, $callback, $ttl );
-	}
-
-	/**
-	 * Warm up cache for a specific item
-	 *
-	 * Pre-generates cache for an item even if not requested yet.
-	 * Useful after bulk operations or during maintenance.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string   $type     Type of cached data.
-	 * @param string   $subtype  Subtype or action.
-	 * @param int      $id       Item ID.
-	 * @param callable $callback Function to generate data.
-	 * @param int      $ttl      Time to live in seconds.
-	 * @return bool True if cache was warmed, false on failure.
-	 */
-	public static function warm( $type, $subtype, $id, $callback, $ttl = self::MEDIUM ) {
-		if ( ! is_callable( $callback ) ) {
-			return false;
-		}
-
-		$key  = self::get_key( $type, $subtype, $id );
-		$data = call_user_func( $callback );
-
-		return self::set( $key, $data, $ttl );
-	}
-
-	/**
 	 * Check if a cache key exists and is not expired
 	 *
 	 * @since 1.0.0
@@ -716,33 +587,5 @@ class Fanfic_Cache {
 	 */
 	public static function exists( $key ) {
 		return ( false !== get_transient( $key ) );
-	}
-
-	/**
-	 * Get remaining TTL for a cached item
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $key The cache key.
-	 * @return int|false Seconds remaining, or false if expired/not found.
-	 */
-	public static function get_ttl( $key ) {
-		global $wpdb;
-
-		$timeout_key = '_transient_timeout_' . $key;
-		$timeout     = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
-				$timeout_key
-			)
-		);
-
-		if ( ! $timeout ) {
-			return false;
-		}
-
-		$remaining = intval( $timeout ) - time();
-
-		return $remaining > 0 ? $remaining : false;
 	}
 }

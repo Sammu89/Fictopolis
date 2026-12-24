@@ -361,45 +361,6 @@ class Fanfic_Follows {
 	}
 
 	/**
-	 * Batch get follow status for multiple posts.
-	 *
-	 * @since 1.8.0
-	 * @param int   $user_id  User ID.
-	 * @param array $post_ids Post IDs.
-	 * @return array post_id => bool
-	 */
-	public static function batch_get_follow_status( $user_id, $post_ids ) {
-		$user_id  = absint( $user_id );
-		$post_ids = array_values( array_filter( array_map( 'absint', (array) $post_ids ) ) );
-
-		if ( empty( $post_ids ) || ! $user_id ) {
-			return array();
-		}
-
-		$result = array_fill_keys( $post_ids, false );
-
-		global $wpdb;
-		$table        = $wpdb->prefix . 'fanfic_interactions';
-		$placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
-
-		$followed = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT chapter_id FROM {$table}
-				WHERE user_id = %d
-				  AND interaction_type = 'follow'
-				  AND chapter_id IN ({$placeholders})",
-				array_merge( array( $user_id ), $post_ids )
-			)
-		);
-
-		foreach ( $followed as $post_id ) {
-			$result[ absint( $post_id ) ] = true;
-		}
-
-		return $result;
-	}
-
-	/**
 	 * Get most followed stories.
 	 *
 	 * @since 1.8.0
@@ -438,96 +399,6 @@ class Fanfic_Follows {
 		set_transient( $cache_key, $results, 30 * MINUTE_IN_SECONDS );
 
 		return $results;
-	}
-
-	/**
-	 * Get recently followed stories.
-	 *
-	 * @since 1.8.0
-	 * @param int $limit Limit.
-	 * @return array Story IDs.
-	 */
-	public static function get_recently_followed_stories( $limit = 10 ) {
-		$cache_key = 'fanfic_recently_followed_stories_' . $limit;
-		$cached    = get_transient( $cache_key );
-		if ( false !== $cached ) {
-			return $cached;
-		}
-
-		global $wpdb;
-		$table       = $wpdb->prefix . 'fanfic_interactions';
-		$posts_table = $wpdb->posts;
-
-		$results = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT DISTINCT i.chapter_id
-				FROM {$table} i
-				INNER JOIN {$posts_table} p ON p.ID = i.chapter_id
-				WHERE i.interaction_type = 'follow'
-				  AND p.post_type = 'fanfiction_story'
-				  AND p.post_status = 'publish'
-				ORDER BY i.created_at DESC
-				LIMIT %d",
-				absint( $limit )
-			)
-		);
-
-		$story_ids = array_map( 'absint', $results );
-		set_transient( $cache_key, $story_ids, 5 * MINUTE_IN_SECONDS );
-
-		return $story_ids;
-	}
-
-	/**
-	 * Get follow statistics.
-	 *
-	 * @since 1.8.0
-	 * @return array
-	 */
-	public static function get_follow_stats() {
-		$cache_key = 'fanfic_follow_stats';
-		$cached    = get_transient( $cache_key );
-		if ( false !== $cached ) {
-			return $cached;
-		}
-
-		global $wpdb;
-		$table = $wpdb->prefix . 'fanfic_interactions';
-
-		$stats = array(
-			'total_follows'         => 0,
-			'unique_stories'          => 0,
-			'unique_users'            => 0,
-			'avg_follows_per_story' => 0,
-		);
-
-		$stats['total_follows'] = absint( $wpdb->get_var(
-			"SELECT COUNT(*) FROM {$table} WHERE interaction_type = 'follow'"
-		) );
-
-		$stats['unique_stories'] = absint( $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(DISTINCT i.chapter_id)
-				FROM {$table} i
-				INNER JOIN {$wpdb->posts} p ON p.ID = i.chapter_id
-				WHERE i.interaction_type = 'follow'
-				  AND p.post_type = %s",
-				'fanfiction_story'
-			)
-		) );
-
-		$stats['unique_users'] = absint( $wpdb->get_var(
-			"SELECT COUNT(DISTINCT user_id) FROM {$table}
-			WHERE interaction_type = 'follow' AND user_id IS NOT NULL AND user_id > 0"
-		) );
-
-		if ( $stats['unique_stories'] > 0 ) {
-			$stats['avg_follows_per_story'] = round( $stats['total_follows'] / $stats['unique_stories'], 1 );
-		}
-
-		set_transient( $cache_key, $stats, HOUR_IN_SECONDS );
-
-		return $stats;
 	}
 
 	/**
@@ -885,32 +756,6 @@ class Fanfic_Follows {
 				)
 			)
 		);
-	}
-
-	/**
-	 * Get read chapters from in-request cache.
-	 *
-	 * @since 1.8.0
-	 * @param int $user_id  User ID.
-	 * @param int $story_id Story ID.
-	 * @return array
-	 */
-	private static function get_cached_read_chapters_helper( $user_id, $story_id ) {
-		$user_id  = absint( $user_id );
-		$story_id = absint( $story_id );
-		if ( ! $user_id || ! $story_id || ! class_exists( 'Fanfic_Reading_Progress' ) ) {
-			return array();
-		}
-
-		$cache_key = $user_id . ':' . $story_id;
-		if ( isset( self::$read_chapters_cache[ $cache_key ] ) ) {
-			return self::$read_chapters_cache[ $cache_key ];
-		}
-
-		$read_chapters = Fanfic_Reading_Progress::batch_load_read_chapters( $user_id, $story_id );
-		self::$read_chapters_cache[ $cache_key ] = is_array( $read_chapters ) ? $read_chapters : array();
-
-		return self::$read_chapters_cache[ $cache_key ];
 	}
 
 	/**

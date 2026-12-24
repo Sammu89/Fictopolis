@@ -318,54 +318,6 @@ class Fanfic_AJAX_Security {
 	}
 
 	/**
-	 * Get AJAX request log
-	 *
-	 * @since 1.0.15
-	 * @param int $limit Maximum entries to return.
-	 * @return array Request log.
-	 */
-	public static function get_request_log( $limit = 50 ) {
-		$log = get_option( self::REQUEST_LOG_OPTION, array() );
-
-		if ( $limit > 0 && count( $log ) > $limit ) {
-			return array_slice( $log, 0, $limit );
-		}
-
-		return $log;
-	}
-
-	/**
-	 * Clear AJAX request log
-	 *
-	 * @since 1.0.15
-	 * @return bool True on success.
-	 */
-	public static function clear_request_log() {
-		return delete_option( self::REQUEST_LOG_OPTION );
-	}
-
-	/**
-	 * Get registered handlers
-	 *
-	 * @since 1.0.15
-	 * @return array Registered handlers.
-	 */
-	public static function get_registered_handlers() {
-		return self::$handlers;
-	}
-
-	/**
-	 * Check if handler is registered
-	 *
-	 * @since 1.0.15
-	 * @param string $action Action name.
-	 * @return bool True if registered.
-	 */
-	public static function is_handler_registered( $action ) {
-		return isset( self::$handlers[ $action ] );
-	}
-
-	/**
 	 * Build a stable identifier for anonymous and authenticated requests.
 	 *
 	 * Uses user ID for authenticated users. For anonymous users, prefers the

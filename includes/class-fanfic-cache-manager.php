@@ -367,83 +367,6 @@ class Fanfic_Cache_Manager {
 	}
 
 	/**
-	 * Get cache statistics
-	 *
-	 * @since 1.0.15
-	 * @return array Cache statistics.
-	 */
-	public static function get_cache_stats() {
-		global $wpdb;
-
-		$stats = array(
-			'object_cache_enabled' => self::is_object_cache_available(),
-			'cache_group'          => self::CACHE_GROUP,
-		);
-
-		// Count transients
-		$transient_count = $wpdb->get_var(
-			"SELECT COUNT(*) FROM {$wpdb->options}
-			WHERE option_name LIKE '_transient_fanfic_%'"
-		);
-
-		$stats['transient_count'] = absint( $transient_count );
-
-		// Get total transient size (approximate)
-		$transient_size = $wpdb->get_var(
-			"SELECT SUM(LENGTH(option_value)) FROM {$wpdb->options}
-			WHERE option_name LIKE '_transient_fanfic_%'"
-		);
-
-		$stats['transient_size_bytes'] = absint( $transient_size );
-		$stats['transient_size_human'] = size_format( $transient_size );
-
-		// Get oldest transient age
-		$oldest_transient = $wpdb->get_var(
-			"SELECT MIN(option_value) FROM {$wpdb->options}
-			WHERE option_name LIKE '_transient_timeout_fanfic_%'"
-		);
-
-		if ( $oldest_transient ) {
-			$age = time() - absint( $oldest_transient );
-			$stats['oldest_transient_age'] = $age;
-			$stats['oldest_transient_age_human'] = human_time_diff( absint( $oldest_transient ) );
-		}
-
-		return $stats;
-	}
-
-	/**
-	 * Clear all plugin caches
-	 *
-	 * @since 1.0.15
-	 * @return int Number of caches cleared.
-	 */
-	public static function clear_all_caches() {
-		global $wpdb;
-
-		// Log action
-		Fanfic_Security::log_security_event( 'cache_cleared_all', array(
-			'user_id' => get_current_user_id(),
-		) );
-
-		// Delete all fanfic transients
-		$wpdb->query(
-			"DELETE FROM {$wpdb->options}
-			WHERE option_name LIKE '_transient_fanfic_%'
-			OR option_name LIKE '_transient_timeout_fanfic_%'"
-		);
-
-		$count = $wpdb->rows_affected / 2; // Each transient has a timeout entry
-
-		// Clear object cache group
-		if ( self::is_object_cache_available() ) {
-			wp_cache_flush_group( self::CACHE_GROUP );
-		}
-
-		return absint( $count );
-	}
-
-	/**
 	 * Check if object cache is available
 	 *
 	 * @since 1.0.15
@@ -455,38 +378,5 @@ class Fanfic_Cache_Manager {
 		}
 
 		return defined( 'WP_CACHE' ) && WP_CACHE;
-	}
-
-	/**
-	 * Warm up cache for a chapter
-	 *
-	 * @since 1.0.15
-	 * @param int $chapter_id Chapter ID.
-	 * @return bool True on success.
-	 */
-	public static function warm_chapter_cache( $chapter_id ) {
-		global $wpdb;
-
-		// Get stats from interactions table
-		$stats = $wpdb->get_row( $wpdb->prepare(
-			"SELECT
-				COUNT(CASE WHEN interaction_type = 'rating' THEN id END) as rating_count,
-				AVG(CASE WHEN interaction_type = 'rating' THEN value END) as rating_average,
-				SUM(CASE WHEN interaction_type = 'rating' THEN value END) as rating_sum,
-				COUNT(CASE WHEN interaction_type = 'like' THEN id END) as like_count
-			FROM {$wpdb->prefix}fanfic_interactions
-			WHERE chapter_id = %d AND interaction_type IN ('rating','like')",
-			$chapter_id
-		), ARRAY_A );
-
-		$cache_data = array(
-			'rating_count'   => absint( $stats['rating_count'] ),
-			'rating_average' => round( floatval( $stats['rating_average'] ), 2 ),
-			'rating_sum'     => absint( $stats['rating_sum'] ),
-			'like_count'     => absint( $stats['like_count'] ),
-		);
-
-		$cache_key = 'fanfic_chapter_' . $chapter_id . '_stats';
-		return self::set_transient( $cache_key, $cache_data, DAY_IN_SECONDS );
 	}
 }

@@ -174,19 +174,6 @@ class Fanfic_Author_Demotion {
 	}
 
 	/**
-	 * Run automatic author demotion (called by WP-Cron)
-	 *
-	 * Processes up to BATCH_SIZE authors per run. Authors with 0 published stories
-	 * are demoted to 'fanfiction_reader' (subscriber) role.
-	 *
-	 * @since 1.0.0
-	 * @return array Array with 'processed' and 'demoted' counts.
-	 */
-	public static function run_demotion() {
-		return self::start_demotion_run();
-	}
-
-	/**
 	 * Start daily demotion run by resetting state and processing first batch.
 	 *
 	 * @since 2.0.0
@@ -369,17 +356,6 @@ class Fanfic_Author_Demotion {
 		if ( ! $user ) {
 			return;
 		}
-
-		// Log to PHP error log (optional, can be disabled)
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log(
-				sprintf(
-					'[Fanfiction Manager] Auto-demoted author #%d (%s) to Reader role (0 published stories)',
-					$user_id,
-					$user->user_login
-				)
-			);
-		}
 	}
 
 	/**
@@ -421,20 +397,6 @@ class Fanfic_Author_Demotion {
 			'total_demoted' => count( $demoted_users ),
 			'candidates'    => $candidates,
 		);
-	}
-
-	/**
-	 * Clear auto-demotion metadata for a user
-	 *
-	 * Useful when user is manually promoted back to author.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID.
-	 * @return void
-	 */
-	public static function clear_demotion_metadata( $user_id ) {
-		delete_user_meta( $user_id, '_fanfic_auto_demoted' );
-		delete_user_meta( $user_id, '_fanfic_auto_demoted_at' );
 	}
 
 	/**

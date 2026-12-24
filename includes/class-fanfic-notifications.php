@@ -464,38 +464,6 @@ class Fanfic_Notifications {
 	}
 
 	/**
-	 * Delete all user notifications
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID.
-	 * @return bool True on success, false on failure.
-	 */
-	public static function delete_all_notifications( $user_id ) {
-		global $wpdb;
-
-		$user_id = absint( $user_id );
-		if ( ! $user_id ) {
-			return false;
-		}
-
-		$table_name = $wpdb->prefix . 'fanfic_notifications';
-
-		$result = $wpdb->delete(
-			$table_name,
-			array( 'user_id' => $user_id ),
-			array( '%d' )
-		);
-
-		if ( false !== $result ) {
-			// Fire action hook
-			do_action( 'fanfic_all_notifications_deleted', $user_id );
-			return true;
-		}
-
-		return false;
-	}
-
-	/**
 	 * Delete all notifications for a user except invites.
 	 *
 	 * Used by the "Clear all" dashboard action. Preserves co-author and
@@ -574,10 +542,6 @@ class Fanfic_Notifications {
 		}
 
 		self::release_cleanup_lock();
-
-		if ( $total_deleted > 0 ) {
-			error_log( sprintf( 'Fanfiction Manager: Pruned %d notifications (table exceeded %d row limit)', $total_deleted, self::CLEANUP_MAX_ROWS ) );
-		}
 
 		return $total_deleted;
 	}

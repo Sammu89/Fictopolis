@@ -14,15 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get the plugin version
- *
- * @return string Plugin version
- */
-function fanfic_get_version() {
-	return FANFIC_VERSION;
-}
-
-/**
  * Get the blocked story message
  *
  * Shows specific reason and timestamp if available.
@@ -960,37 +951,6 @@ function fanfic_force_create_post_revision( $post_id ) {
 }
 
 /**
- * Keep only baseline and latest revisions for blocked-content diffing.
- *
- * @since 2.3.0
- * @param int $post_id Post ID.
- * @return void
- */
-function fanfic_prune_block_diff_revisions( $post_id ) {
-	$post_id = absint( $post_id );
-	if ( $post_id <= 0 ) {
-		return;
-	}
-
-	$baseline_id = fanfic_get_block_diff_revision_id( $post_id, '_fanfic_block_diff_baseline_revision_id' );
-	$latest_id   = fanfic_get_block_diff_revision_id( $post_id, '_fanfic_block_diff_latest_revision_id' );
-	$keep_ids    = array_filter( array_unique( array( $baseline_id, $latest_id ) ) );
-
-	$revisions = wp_get_post_revisions(
-		$post_id,
-		array(
-			'posts_per_page' => -1,
-		)
-	);
-
-	foreach ( array_map( 'absint', array_keys( $revisions ) ) as $revision_id ) {
-		if ( $revision_id > 0 && ! in_array( $revision_id, $keep_ids, true ) ) {
-			wp_delete_post_revision( $revision_id );
-		}
-	}
-}
-
-/**
  * Ensure the block-time baseline revision exists for diffing.
  *
  * @since 2.3.0
@@ -1011,39 +971,6 @@ function fanfic_ensure_block_diff_baseline_revision( $post_id ) {
 	}
 
 	return $baseline_id;
-}
-
-/**
- * Refresh the latest revision in the block diff pair for a post.
- *
- * @since 2.3.0
- * @param int $post_id Post ID.
- * @return bool
- */
-function fanfic_refresh_block_diff_revision_pair( $post_id ) {
-	$post_id = absint( $post_id );
-	$post    = get_post( $post_id );
-	if ( ! $post || ! in_array( $post->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
-		return false;
-	}
-
-	$baseline_id = fanfic_ensure_block_diff_baseline_revision( $post_id );
-	if ( $baseline_id <= 0 ) {
-		return false;
-	}
-
-	$new_latest_id = fanfic_force_create_post_revision( $post_id );
-	if ( $new_latest_id > 0 ) {
-		update_post_meta( $post_id, '_fanfic_block_diff_latest_revision_id', $new_latest_id );
-	}
-
-	$latest_id = fanfic_get_block_diff_revision_id( $post_id, '_fanfic_block_diff_latest_revision_id' );
-	if ( $latest_id <= 0 ) {
-		update_post_meta( $post_id, '_fanfic_block_diff_latest_revision_id', $baseline_id );
-	}
-
-	fanfic_prune_block_diff_revisions( $post_id );
-	return true;
 }
 
 /**
@@ -1577,163 +1504,6 @@ function fanfic_story_has_block_snapshot_changes( $post_id ) {
 }
 
 /**
- * Build a concise list-diff fragment for a change summary.
- *
- * @since 2.3.0
- * @param string   $label    Field label.
- * @param string[] $old_list Previous values.
- * @param string[] $new_list New values.
- * @return string
- */
-function fanfic_build_block_list_change_summary( $label, $old_list, $new_list ) {
-	$old_list = fanfic_normalize_block_snapshot_list( $old_list );
-	$new_list = fanfic_normalize_block_snapshot_list( $new_list );
-	$added    = array_values( array_diff( $new_list, $old_list ) );
-	$removed  = array_values( array_diff( $old_list, $new_list ) );
-	$parts    = array();
-
-	if ( ! empty( $added ) ) {
-		$parts[] = sprintf(
-			/* translators: %s: comma-separated list of values */
-			__( 'added %s', 'fanfiction-manager' ),
-			implode( ', ', $added )
-		);
-	}
-
-	if ( ! empty( $removed ) ) {
-		$parts[] = sprintf(
-			/* translators: %s: comma-separated list of values */
-			__( 'removed %s', 'fanfiction-manager' ),
-			implode( ', ', $removed )
-		);
-	}
-
-	if ( empty( $parts ) ) {
-		return sprintf(
-			/* translators: %s: field label */
-			__( '%s changed.', 'fanfiction-manager' ),
-			$label
-		);
-	}
-
-	return sprintf(
-		/* translators: 1: field label, 2: change description */
-		__( '%1$s: %2$s.', 'fanfiction-manager' ),
-		$label,
-		implode( ', ', $parts )
-	);
-}
-
-/**
- * Build a moderator-facing change summary for a blocked story re-review.
- *
- * @since 2.3.0
- * @param int $post_id Story ID.
- * @return string
- */
-function fanfic_build_change_summary( $post_id ) {
-	$rows = fanfic_get_block_comparison_rows( $post_id );
-	if ( empty( $rows ) ) {
-		return __( 'Author requested a re-review after editing the blocked story.', 'fanfiction-manager' );
-	}
-
-	$summary_parts = array();
-
-	foreach ( $rows as $row ) {
-		if ( empty( $row['changed'] ) ) {
-			continue;
-		}
-
-		switch ( $row['type'] ) {
-			case 'chapter_structure':
-				$summary_parts[] = __( 'Chapters changed (added, removed, or renamed).', 'fanfiction-manager' );
-				break;
-
-			case 'list':
-				$summary_parts[] = fanfic_build_block_list_change_summary(
-					$row['label'],
-					$row['old_normalized'],
-					$row['new_normalized']
-				);
-				break;
-
-			case 'boolean':
-				$summary_parts[] = sprintf(
-					/* translators: 1: field label, 2: boolean state */
-					__( '%1$s: %2$s.', 'fanfiction-manager' ),
-					$row['label'],
-					'1' === $row['new_normalized'] ? __( 'enabled', 'fanfiction-manager' ) : __( 'disabled', 'fanfiction-manager' )
-				);
-				break;
-
-			case 'image':
-				$summary_parts[] = __( 'Cover image changed.', 'fanfiction-manager' );
-				break;
-
-			default:
-				$summary_parts[] = sprintf(
-					/* translators: %s: field label */
-					__( '%s changed.', 'fanfiction-manager' ),
-					$row['label']
-				);
-				break;
-		}
-	}
-
-	if ( empty( $summary_parts ) ) {
-		return __( 'Author requested a re-review, but no snapshot changes were detected.', 'fanfiction-manager' );
-	}
-
-	$summary = implode( ' ', $summary_parts );
-	if ( function_exists( 'mb_strlen' ) && mb_strlen( $summary ) > 900 ) {
-		$summary = mb_substr( $summary, 0, 897 ) . '...';
-	} elseif ( strlen( $summary ) > 900 ) {
-		$summary = substr( $summary, 0, 897 ) . '...';
-	}
-
-	return $summary;
-}
-
-/**
- * Sync blocked-story review state after author saves edits.
- *
- * Saving keeps comparison data current but does not notify moderators.
- * Moderator unread state is only triggered by explicit author messages.
- *
- * @since 2.3.0
- * @param int $story_id Story ID.
- * @return bool True when an active moderation thread exists.
- */
-function fanfic_refresh_re_review_message( $story_id ) {
-	$story_id = absint( $story_id );
-	if ( ! $story_id || ! class_exists( 'Fanfic_Moderation_Messages' ) ) {
-		return false;
-	}
-
-	$story = get_post( $story_id );
-	if ( ! $story || 'fanfiction_story' !== $story->post_type || ! fanfic_is_story_blocked( $story_id ) ) {
-		return false;
-	}
-
-	$author_id = (int) $story->post_author;
-	if ( $author_id <= 0 ) {
-		return false;
-	}
-
-	// Keep only canonical moderation states: block snapshot + latest saved content.
-	fanfic_refresh_block_diff_revision_pair( $story_id );
-
-	$has_active_message = Fanfic_Moderation_Messages::has_active_message( $author_id, 'story', $story_id );
-	if ( $has_active_message ) {
-		update_post_meta( $story_id, '_fanfic_re_review_requested', 1 );
-		return true;
-	}
-
-	delete_post_meta( $story_id, '_fanfic_re_review_requested' );
-	return false;
-}
-
-/**
  * Get the WordPress revision comparison URL for blocked-content baseline/current pair.
  *
  * @since 2.3.0
@@ -1810,35 +1580,6 @@ function fanfic_filter_revisions_to_keep( $num, $post ) {
 }
 
 /**
- * Check if user is a fanfiction author
- *
- * @param int $user_id User ID (optional, defaults to current user)
- * @return bool True if user is a fanfiction author
- */
-function fanfic_is_author( $user_id = 0 ) {
-	if ( ! $user_id ) {
-		$user_id = fanfic_get_effective_current_user_id();
-	}
-
-	return in_array( 'fanfiction_author', fanfic_get_effective_user_roles( $user_id ), true );
-}
-
-/**
- * Check if user is a fanfiction moderator
- *
- * @param int $user_id User ID (optional, defaults to current user)
- * @return bool True if user is a fanfiction moderator
- */
-function fanfic_is_moderator( $user_id = 0 ) {
-	if ( ! $user_id ) {
-		$user_id = fanfic_get_effective_current_user_id();
-	}
-
-	$roles = fanfic_get_effective_user_roles( $user_id );
-	return in_array( 'fanfiction_moderator', $roles, true ) || in_array( 'fanfiction_admin', $roles, true ) || in_array( 'administrator', $roles, true );
-}
-
-/**
  * Check if user can manually edit publication dates.
  *
  * Allowed: fanfiction_author, fanfiction_admin, WordPress administrator.
@@ -1888,126 +1629,6 @@ function fanfic_get_required_field_indicator_html( $screen_reader_text = '' ) {
  */
 function fanfic_required_field_indicator( $screen_reader_text = '' ) {
 	echo fanfic_get_required_field_indicator_html( $screen_reader_text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup is escaped in helper.
-}
-
-/**
- * Get custom table name with proper prefix
- *
- * @param string $table_name Table name without prefix
- * @return string Full table name with prefix
- */
-function fanfic_get_table_name( $table_name ) {
-	global $wpdb;
-	return $wpdb->prefix . 'fanfic_' . $table_name;
-}
-
-/**
- * Sanitize story content (allow basic HTML)
- *
- * @param string $content Content to sanitize
- * @return string Sanitized content
- */
-function fanfic_sanitize_content( $content ) {
-	$allowed_html = array(
-		'p'      => array( 'class' => array() ),
-		'br'     => array(),
-		'strong' => array(),
-		'em'     => array(),
-		'b'      => array(),
-		'i'      => array(),
-		'ul'     => array(),
-		'ol'     => array(),
-		'li'     => array(),
-		'blockquote' => array( 'class' => array() ),
-		'hr'     => array(),
-	);
-
-	return wp_kses( $content, $allowed_html );
-}
-
-/**
- * Check if current request is in edit mode
- *
- * Checks for ?action=edit or ?edit query parameter.
- * NOTE: This is a display flag only. Always verify nonces and permissions
- * before processing any edit operations.
- *
- * @since 1.0.0
- * @return bool True if in edit mode
- */
-function fanfic_is_edit_mode() {
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check for display purposes
-	if ( isset( $_GET['action'] ) && 'edit' === sanitize_key( $_GET['action'] ) ) {
-		return true;
-	}
-
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check for display purposes
-	if ( isset( $_GET['edit'] ) ) {
-		return true;
-	}
-
-	return false;
-}
-
-/**
- * Get edit URL for a story
- *
- * Appends ?action=edit to the story URL.
- *
- * @since 1.0.0
- * @param int|WP_Post $story Story ID or post object
- * @return string|false Edit URL or false on failure
- */
-function fanfic_get_story_edit_url( $story ) {
-	$story = get_post( $story );
-
-	if ( ! $story || 'fanfiction_story' !== $story->post_type ) {
-		return false;
-	}
-
-	$story_url = get_permalink( $story->ID );
-	return add_query_arg( 'action', 'edit', $story_url );
-}
-
-/**
- * Get edit URL for a chapter
- *
- * Appends ?action=edit to the chapter URL.
- *
- * @since 1.0.0
- * @param int|WP_Post $chapter Chapter ID or post object
- * @return string|false Edit URL or false on failure
- */
-function fanfic_get_chapter_edit_url( $chapter ) {
-	$chapter = get_post( $chapter );
-
-	if ( ! $chapter || 'fanfiction_chapter' !== $chapter->post_type ) {
-		return false;
-	}
-
-	$chapter_url = get_permalink( $chapter->ID );
-	return add_query_arg( 'action', 'edit', $chapter_url );
-}
-
-/**
- * Get edit URL for a user profile
- *
- * Appends ?action=edit to the profile URL.
- *
- * @since 1.0.0
- * @param int $user_id User ID (defaults to current user)
- * @return string|false Edit profile URL or false on failure
- */
-function fanfic_get_profile_edit_url( $user_id = 0 ) {
-	if ( ! $user_id ) {
-		$user_id = get_current_user_id();
-	}
-
-	if ( ! $user_id ) {
-		return false;
-	}
-
-	return Fanfic_URL_Manager::get_instance()->get_edit_url( 'profile', $user_id );
 }
 
 /**
@@ -2488,38 +2109,6 @@ function fanfic_get_chapter_url( $chapter_id ) {
 }
 
 /**
- * Get URL for a taxonomy archive
- *
- * @param string         $taxonomy The taxonomy name (e.g., 'fanfiction_genre').
- * @param string|int|object $term The term slug, ID, or object.
- * @return string The taxonomy archive URL, or empty string if invalid.
- */
-function fanfic_get_taxonomy_url( $taxonomy, $term ) {
-	$term_link = get_term_link( $term, $taxonomy );
-	return is_wp_error( $term_link ) ? '' : $term_link;
-}
-
-/**
- * Get URL for an author's story archive
- *
- * @param int $author_id The author user ID.
- * @return string The author archive URL.
- */
-function fanfic_get_author_url( $author_id ) {
-	if ( ! $author_id ) {
-		return '';
-	}
-
-	return add_query_arg(
-		array(
-			'post_type' => 'fanfiction_story',
-			'author'    => $author_id,
-		),
-		home_url( '/' )
-	);
-}
-
-/**
  * Get user profile URL
  *
  * @param mixed $user User ID, username, or WP_User object.
@@ -2637,15 +2226,6 @@ function fanfic_get_error_url() {
 }
 
 /**
- * Get URL for the maintenance page
- *
- * @return string The maintenance page URL.
- */
-function fanfic_get_maintenance_url() {
-	return fanfic_get_page_url( 'maintenance' );
-}
-
-/**
  * Get error message by error code
  *
  * Returns a translatable error message for a given error code.
@@ -2688,12 +2268,12 @@ function fanfic_get_edit_profile_url( $user_id = null ) {
 	if ( null === $user_id ) {
 		$user_id = get_current_user_id();
 	}
-	
+
 	$user_id = absint( $user_id );
 	if ( ! $user_id ) {
 		return '';
 	}
-	
+
 	return Fanfic_URL_Manager::get_instance()->get_edit_url( 'profile', $user_id );
 }
 
@@ -2708,7 +2288,7 @@ function fanfic_get_edit_story_url( $story_id ) {
 	if ( ! $story_id ) {
 		return '';
 	}
-	
+
 	return Fanfic_URL_Manager::get_instance()->get_edit_url( 'story', $story_id );
 }
 
@@ -2722,7 +2302,7 @@ function fanfic_get_edit_story_url( $story_id ) {
 function fanfic_get_edit_chapter_url( $chapter_id, $story_id = 0 ) {
 	$chapter_id = absint( $chapter_id );
 	$story_id = absint( $story_id );
-	
+
 	// If chapter_id is 0 and story_id is provided, return add-chapter URL
 	if ( 0 === $chapter_id && $story_id > 0 ) {
 		$story_url = get_permalink( $story_id );
@@ -2733,44 +2313,8 @@ function fanfic_get_edit_chapter_url( $chapter_id, $story_id = 0 ) {
 	if ( ! $chapter_id ) {
 		return '';
 	}
-	
+
 	return Fanfic_URL_Manager::get_instance()->get_edit_url( 'chapter', $chapter_id );
-}
-
-/**
- * Get breadcrumb parent URL
- *
- * Returns the appropriate parent URL based on context.
- *
- * @param int $post_id Optional. The post ID to get parent for.
- * @return string The parent URL.
- */
-function fanfic_get_parent_url( $post_id = 0 ) {
-	if ( ! $post_id ) {
-		$post_id = get_the_ID();
-	}
-
-	if ( ! $post_id ) {
-		return fanfic_get_main_url();
-	}
-
-	$post_type = get_post_type( $post_id );
-
-	switch ( $post_type ) {
-		case 'fanfiction_story':
-			return fanfic_get_story_archive_url();
-
-		case 'fanfiction_chapter':
-			$story_id = wp_get_post_parent_id( $post_id );
-			return $story_id ? fanfic_get_story_url( $story_id ) : fanfic_get_story_archive_url();
-
-		case 'page':
-			$parent_id = wp_get_post_parent_id( $post_id );
-			return $parent_id ? get_permalink( $parent_id ) : fanfic_get_main_url();
-
-		default:
-			return fanfic_get_main_url();
-	}
 }
 
 /**
@@ -3972,7 +3516,6 @@ function fanfic_render_breadcrumb( $context, $args = array() ) {
 	<?php
 }
 
-
 /**
  * Clear cached theme detections on theme switch or update
  *
@@ -4179,20 +3722,6 @@ function fanfic_get_invisible_tags( $story_id ) {
 }
 
 /**
- * Get all tags for a story (visible + invisible)
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return array Array with 'visible' and 'invisible' keys
- */
-function fanfic_get_all_tags( $story_id ) {
-	return array(
-		'visible'   => fanfic_get_visible_tags( $story_id ),
-		'invisible' => fanfic_get_invisible_tags( $story_id ),
-	);
-}
-
-/**
  * Save visible tags for a story
  *
  * @since 1.2.0
@@ -4239,51 +3768,6 @@ function fanfic_save_all_tags( $story_id, $visible_tags, $invisible_tags ) {
 	}
 
 	return $success;
-}
-
-/**
- * Delete all tags for a story
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return bool True if both deleted successfully
- */
-function fanfic_delete_all_tags( $story_id ) {
-	$visible_deleted   = delete_post_meta( $story_id, FANFIC_META_VISIBLE_TAGS );
-	$invisible_deleted = delete_post_meta( $story_id, FANFIC_META_INVISIBLE_TAGS );
-
-	return $visible_deleted && $invisible_deleted;
-}
-
-/**
- * Render visible tags as HTML
- *
- * @since 1.2.0
- * @param int    $story_id Story post ID.
- * @param string $wrapper  Wrapper element (default: 'div').
- * @param string $class    CSS class for wrapper (default: 'fanfic-tags').
- * @return string HTML output
- */
-function fanfic_render_visible_tags( $story_id, $wrapper = 'div', $class = 'fanfic-tags' ) {
-	if ( class_exists( 'Fanfic_Settings' ) && ! Fanfic_Settings::get_setting( 'enable_tags', true ) ) {
-		return '';
-	}
-
-	$tags = fanfic_get_visible_tags( $story_id );
-
-	if ( empty( $tags ) ) {
-		return '';
-	}
-
-	$output = '<' . esc_attr( $wrapper ) . ' class="' . esc_attr( $class ) . '">';
-
-	foreach ( $tags as $tag ) {
-		$output .= '<span class="fanfic-tag">' . esc_html( $tag ) . '</span>';
-	}
-
-	$output .= '</' . esc_attr( $wrapper ) . '>';
-
-	return $output;
 }
 
 /**
@@ -4375,24 +3859,6 @@ function fanfic_render_fandom_multiselect_field( $args = array() ) {
 	<?php
 
 	return ob_get_clean();
-}
-
-/**
- * Get combined tag text for search indexing
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return string Space-separated tags
- */
-function fanfic_get_tags_for_indexing( $story_id ) {
-	$all_tags = fanfic_get_all_tags( $story_id );
-
-	$combined = array_merge(
-		$all_tags['visible'],
-		$all_tags['invisible']
-	);
-
-	return implode( ' ', $combined );
 }
 
 // ============================================================================
@@ -4513,121 +3979,6 @@ function fanfic_is_mod_chat_closed( $target_type, $target_id ) {
 	return false;
 }
 
-/**
- * Get block information for a story
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return array|false Block info or false if not blocked
- */
-function fanfic_get_block_info( $story_id ) {
-	if ( ! fanfic_is_post_blocked( $story_id ) ) {
-		return false;
-	}
-
-	return array(
-		'type'      => get_post_meta( $story_id, '_fanfic_block_type', true ),
-		'reason'    => get_post_meta( $story_id, '_fanfic_block_reason', true ),
-		'timestamp' => get_post_meta( $story_id, '_fanfic_blocked_timestamp', true ),
-	);
-}
-
-/**
- * Auto-draft stories due to rule changes
- *
- * Used when content restrictions change (e.g., sexual content disabled).
- * Stories are set to draft but NOT blocked, allowing authors to edit and republish.
- *
- * @since 1.2.0
- * @param array  $story_ids Array of story IDs to auto-draft.
- * @param string $reason    Explanation for the rule change.
- * @return int Number of stories auto-drafted
- */
-function fanfic_autodraft_for_rule_change( $story_ids, $reason ) {
-	if ( empty( $story_ids ) || ! is_array( $story_ids ) ) {
-		return 0;
-	}
-
-	$count = 0;
-	$timestamp = time();
-
-	foreach ( $story_ids as $story_id ) {
-		$story = get_post( $story_id );
-		if ( ! $story || $story->post_type !== 'fanfiction_story' ) {
-			continue;
-		}
-
-		$current_status = get_post_status( $story_id );
-
-		// Only auto-draft published stories
-		if ( $current_status !== 'publish' ) {
-			continue;
-		}
-
-		// Set to draft
-		wp_update_post(
-			array(
-				'ID'          => $story_id,
-				'post_status' => 'draft',
-			)
-		);
-
-		// Set rule-change metadata (NOT blocked, just auto-drafted)
-		update_post_meta( $story_id, '_fanfic_autodraft_rule_change', 1 );
-		update_post_meta( $story_id, '_fanfic_autodraft_reason', $reason );
-		update_post_meta( $story_id, '_fanfic_autodraft_timestamp', $timestamp );
-
-		$count++;
-	}
-
-	return $count;
-}
-
-/**
- * Check if a story was auto-drafted due to rule change
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return bool True if auto-drafted for rule change
- */
-function fanfic_is_autodrafted_for_rule( $story_id ) {
-	return (bool) get_post_meta( $story_id, '_fanfic_autodraft_rule_change', true );
-}
-
-/**
- * Get auto-draft rule change information
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return array|false Auto-draft info or false
- */
-function fanfic_get_autodraft_info( $story_id ) {
-	if ( ! fanfic_is_autodrafted_for_rule( $story_id ) ) {
-		return false;
-	}
-
-	return array(
-		'reason'    => get_post_meta( $story_id, '_fanfic_autodraft_reason', true ),
-		'timestamp' => get_post_meta( $story_id, '_fanfic_autodraft_timestamp', true ),
-	);
-}
-
-/**
- * Clear auto-draft rule change flag
- *
- * Called when author edits/republishes the story.
- *
- * @since 1.2.0
- * @param int $story_id Story post ID.
- * @return bool True on success
- */
-function fanfic_clear_autodraft_flag( $story_id ) {
-	delete_post_meta( $story_id, '_fanfic_autodraft_rule_change' );
-	delete_post_meta( $story_id, '_fanfic_autodraft_reason' );
-	delete_post_meta( $story_id, '_fanfic_autodraft_timestamp' );
-	return true;
-}
-
 // ============================================================================
 // Browse/Search Helpers (Phase 5)
 // ============================================================================
@@ -4658,46 +4009,6 @@ function fanfic_parse_slug_list( $value ) {
 	$values = array_filter( array_unique( array_map( 'trim', $values ) ) );
 
 	return array_values( $values );
-}
-
-/**
- * Parse warning exclusion list (slug list with optional leading "-").
- *
- * @since 1.2.0
- * @param mixed $value Raw param value.
- * @return string[] Warning slugs to exclude.
- */
-function fanfic_parse_warning_exclusions( $value ) {
-	if ( empty( $value ) ) {
-		return array();
-	}
-
-	$values = array();
-	if ( is_array( $value ) ) {
-		$values = $value;
-	} else {
-		$value = sanitize_text_field( wp_unslash( $value ) );
-		$values = preg_split( '/[\s,]+/', $value );
-	}
-
-	$excluded = array();
-	foreach ( (array) $values as $raw ) {
-		$raw = trim( (string) $raw );
-		if ( '' === $raw ) {
-			continue;
-		}
-
-		if ( 0 === strpos( $raw, '-' ) ) {
-			$raw = substr( $raw, 1 );
-		}
-
-		$slug = sanitize_title( $raw );
-		if ( '' !== $slug ) {
-			$excluded[] = $slug;
-		}
-	}
-
-	return array_values( array_unique( $excluded ) );
 }
 
 /**
@@ -5397,69 +4708,6 @@ function fanfic_get_default_language_filter( $source ) {
 }
 
 /**
- * Get warning slugs that exceed a target age rating.
- *
- * Accepts a single age string or an array of ages. When multiple ages are
- * provided, uses the least restrictive (highest priority) to determine which
- * warnings to exclude.
- *
- * @since 1.2.0
- * @param string|string[] $age Age filter(s).
- * @return string[] Warning slugs to exclude.
- */
-function fanfic_get_warning_slugs_above_age( $age ) {
-	if ( empty( $age ) || ! class_exists( 'Fanfic_Warnings' ) ) {
-		return array();
-	}
-
-	$available_ages = fanfic_get_available_age_filters();
-	$priority = array();
-	$rank = 1;
-	foreach ( (array) $available_ages as $age_value ) {
-		$priority[ $age_value ] = $rank++;
-	}
-	if ( empty( $priority ) ) {
-		return array();
-	}
-	$aliases = fanfic_get_age_filter_alias_map( array_keys( $priority ) );
-
-	// Find the least restrictive (highest priority number) among selected ages.
-	$ages = (array) $age;
-	$limit = 0;
-	foreach ( $ages as $a ) {
-		$a = strtoupper( trim( (string) $a ) );
-		$canonical = $aliases[ $a ] ?? '';
-		if ( '' !== $canonical && isset( $priority[ $canonical ] ) && $priority[ $canonical ] > $limit ) {
-			$limit = $priority[ $canonical ];
-		}
-	}
-
-	if ( 0 === $limit ) {
-		return array();
-	}
-
-	$warnings = Fanfic_Warnings::get_all( true );
-	if ( empty( $warnings ) ) {
-		return array();
-	}
-
-	$excluded = array();
-	foreach ( $warnings as $warning ) {
-		$min_age = isset( $warning['min_age'] ) ? $warning['min_age'] : '';
-		$min_age = trim( (string) $min_age );
-		if ( empty( $min_age ) || ! isset( $priority[ $min_age ] ) ) {
-			continue;
-		}
-
-		if ( $priority[ $min_age ] > $limit ) {
-			$excluded[] = $warning['slug'];
-		}
-	}
-
-	return array_values( array_unique( $excluded ) );
-}
-
-/**
  * Check if table-driven search runtime tables are available.
  *
  * @since 1.5.2
@@ -5570,51 +4818,6 @@ function fanfic_intersect_story_id_sets( $current, $incoming ) {
  */
 function fanfic_get_story_ids_with_warnings( $warning_slugs ) {
 	return fanfic_get_story_ids_by_filter_map_facet( 'warning', $warning_slugs, false );
-}
-
-/**
- * Get story IDs that meet a minimum average rating.
- *
- * @since 1.2.0
- * @param float      $rating_min  Minimum average rating.
- * @param int[]|null $post_in     Allowed story IDs.
- * @param int[]      $post_not_in Excluded story IDs.
- * @return int[] Story IDs.
- */
-function fanfic_get_story_ids_by_min_rating( $rating_min, $post_in = null, $post_not_in = array() ) {
-	global $wpdb;
-
-	$rating_min = max( 0.0, min( 5.0, (float) $rating_min ) );
-	if ( $rating_min <= 0 ) {
-		return is_array( $post_in ) ? array_map( 'absint', $post_in ) : array();
-	}
-
-	$table        = $wpdb->prefix . 'fanfic_story_search_index';
-	if ( ! Fanfic_Database_Setup::table_exists( $table ) ) {
-		return array();
-	}
-
-	$where_clauses = array( "story_status = 'publish'", 'rating_avg_total >= %f' );
-	$bind_values   = array( $rating_min );
-
-	if ( is_array( $post_in ) && ! empty( $post_in ) ) {
-		$placeholders    = implode( ',', array_fill( 0, count( $post_in ), '%d' ) );
-		$where_clauses[] = "story_id IN ({$placeholders})";
-		$bind_values     = array_merge( $bind_values, $post_in );
-	}
-
-	if ( ! empty( $post_not_in ) ) {
-		$placeholders    = implode( ',', array_fill( 0, count( $post_not_in ), '%d' ) );
-		$where_clauses[] = "story_id NOT IN ({$placeholders})";
-		$bind_values     = array_merge( $bind_values, $post_not_in );
-	}
-
-	$where_sql = implode( ' AND ', $where_clauses );
-	$results   = $wpdb->get_col(
-		$wpdb->prepare( "SELECT story_id FROM {$table} WHERE {$where_sql}", $bind_values )
-	);
-
-	return array_map( 'absint', (array) $results );
 }
 
 /**
@@ -5993,7 +5196,6 @@ function fanfic_build_stories_url( $base_url, $params, $overrides = array() ) {
 
 	return ! empty( $args ) ? add_query_arg( $args, $base_url ) : $base_url;
 }
-
 
 /**
  * Build active filter pill data for stories pages.
@@ -6483,58 +5685,6 @@ function fanfic_normalize_filter_label_key( $value ) {
 	}
 
 	return function_exists( 'mb_strtolower' ) ? mb_strtolower( $value, 'UTF-8' ) : strtolower( $value );
-}
-
-/**
- * Get CSV-value counts from search index for published stories.
- *
- * @since 1.2.0
- * @param string $column CSV column name in search index.
- * @param int    $max_values Maximum values to split per row.
- * @return array<string,int> Map of value => story count.
- */
-function fanfic_get_search_index_csv_counts( $column, $max_values = 20 ) {
-	global $wpdb;
-
-	$allowed_columns = array( 'fandom_slugs', 'warning_slugs', 'genre_names' );
-	if ( ! in_array( $column, $allowed_columns, true ) ) {
-		return array();
-	}
-
-	$max_values = max( 1, min( 40, absint( $max_values ) ) );
-	$numbers = array();
-	for ( $i = 1; $i <= $max_values; $i++ ) {
-		$numbers[] = 'SELECT ' . $i . ' n';
-	}
-	$numbers_sql = implode( ' UNION ALL ', $numbers );
-
-	$table = $wpdb->prefix . 'fanfic_story_search_index';
-
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$rows = $wpdb->get_results(
-		"SELECT
-			TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX({$column}, ',', numbers.n), ',', -1)) AS value_slug,
-			COUNT(DISTINCT story_id) AS story_count
-		FROM {$table}
-		CROSS JOIN ({$numbers_sql}) numbers
-		WHERE story_status = 'publish'
-		  AND {$column} != ''
-		  AND CHAR_LENGTH({$column}) - CHAR_LENGTH(REPLACE({$column}, ',', '')) >= numbers.n - 1
-		GROUP BY value_slug
-		HAVING value_slug != ''",
-		ARRAY_A
-	);
-
-	$counts = array();
-	foreach ( (array) $rows as $row ) {
-		$value = trim( (string) ( $row['value_slug'] ?? '' ) );
-		if ( '' === $value ) {
-			continue;
-		}
-		$counts[ $value ] = absint( $row['story_count'] ?? 0 );
-	}
-
-	return $counts;
 }
 
 /**

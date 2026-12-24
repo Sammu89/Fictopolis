@@ -497,7 +497,6 @@ class Fanfic_Cache_Hooks {
 		delete_transient( 'fanfic_author_stats_' . $author_id );
 		delete_transient( 'fanfic_author_story_count_' . $author_id );
 		delete_transient( 'fanfic_author_total_words_' . $author_id );
-
 	}
 
 	/**
@@ -650,42 +649,6 @@ class Fanfic_Cache_Hooks {
 		}
 
 		return false;
-	}
-
-	/**
-	 * Manual cache clear utility
-	 *
-	 * Provides a way to manually clear specific cache types.
-	 * Used by admin settings page for manual cache management.
-	 *
-	 * @since 1.0.0
-	 * @param string $type Cache type to clear: 'all', 'stories', 'lists', 'authors', 'stats'.
-	 * @return bool True on success, false on failure.
-	 */
-	public static function clear_cache_by_type( $type ) {
-		switch ( $type ) {
-			case 'all':
-				self::clear_all_caches();
-				return true;
-
-			case 'stories':
-				// Clear all story-related caches
-				self::clear_list_caches();
-				self::clear_archive_caches();
-				return true;
-
-			case 'lists':
-				self::clear_list_caches();
-				return true;
-
-			case 'stats':
-				delete_transient( 'fanfic_follow_stats' );
-				delete_transient( 'fanfic_rating_stats' );
-				return true;
-
-			default:
-				return false;
-		}
 	}
 
 	/**

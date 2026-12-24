@@ -80,9 +80,6 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 - `[user-notification-settings]` - Form for managing notification preferences (which notifications to receive, email vs. in-app, frequency).
 - `[most-followed-stories]` - Platform-wide list of most-followed stories.
 - `[most-followed-authors]` - Platform-wide list of most-followed authors.
-- `[user-ban]` - Demotes user to Fanfic_Banned_Users (only used by moderators and above).
-- `[user-moderator]` - Promotes user to Fanfic_Mod (only by admins).
-- `[user-demoderator]` - Demotes user to Fanfic_Author (only by admins).
 
 **Utility Shortcodes:**
 - `[search-results]` - Search results display (searches story titles, intros, chapter content).

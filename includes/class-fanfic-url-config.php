@@ -200,7 +200,6 @@ class Fanfic_URL_Config {
         $use_base_slug      = get_option( 'fanfic_use_base_slug', true );
 		$members_slug  = get_option( self::OPTION_MEMBERS_SLUG, 'members' );
 
-
         // Determine nonce and action based on context
         if ( $in_wizard ) {
             wp_nonce_field( 'fanfic_wizard_step_2', 'fanfic_wizard_nonce_step_2' );
@@ -441,7 +440,6 @@ $definitions = array(
 );
 
 foreach ( $definitions as $key => $def ) {
-
 	// Resolve slug source
 	if ( $key === 'members' ) {
 		$slug = $members_slug;
@@ -457,13 +455,13 @@ foreach ( $definitions as $key => $def ) {
 		. '<span class="fanfic-dynamic-slug">'
 		. esc_html( $slug )
 		. '</span>';
-	
+
 	if (isset($def['suffix'])) {
 		$preview_html .= '<span>' . esc_html( $def['suffix'] ) . '</span>';
 	} else {
 		$preview_html .= '/';
 	}
-	
+
 	if ($key === 'members') {
 		$preview_html = $base_url . '<span class="fanfic-dynamic-slug">' . esc_html( $slug ) . '</span>/username/';
 	}
@@ -1094,7 +1092,6 @@ foreach ( $definitions as $key => $def ) {
         self::render_scripts();
     }
 
-
     /**
      * Save a single slug field with validation and redirect tracking
      *
@@ -1644,138 +1641,6 @@ foreach ( $definitions as $key => $def ) {
         }
     }
 
-    public static function save_wizard_url_settings() {
-        // This function is called via AJAX from the wizard.
-        // Nonce is verified in the AJAX handler in the wizard class.
-
-        // Save base slug choice.
-        // Must store as int 0/1, not bool. WordPress update_option compares the
-        // incoming value to get_option() (which returns false when the option does
-        // not yet exist) with ===.  Saving boolean false on a fresh install would
-        // match that default and silently skip the write; the option would never
-        // be created, causing get_option( …, true ) to always return the default.
-        $use_base_slug = false;
-        if ( isset( $_POST['fanfic_use_base_slug'] ) ) {
-            $use_base_slug = '1' === $_POST['fanfic_use_base_slug'];
-            update_option( 'fanfic_use_base_slug', $use_base_slug ? 1 : 0 );
-        }
-
-        // --- The rest of this is the validation logic from the original wizard save function ---
-
-        // 1. Validate and save base slug
-        if ( isset( $_POST['fanfic_base_slug'] ) ) {
-            $base_slug = sanitize_title( wp_unslash( $_POST['fanfic_base_slug'] ) );
-            if ( $use_base_slug ) {
-                // Only require base slug if the mode is enabled.
-                if ( empty( $base_slug ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Base Slug cannot be empty when it is enabled.', 'fanfiction-manager' ) ) );
-                }
-                $validation = Fanfic_URL_Schema::validate_slug( $base_slug, array( 'base' ) );
-
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Base Slug: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_base_slug', $base_slug );
-            }
-        }
-
-        // 2. Validate and save story path
-        if ( isset( $_POST['fanfic_story_path'] ) ) {
-            $story_path = sanitize_title( wp_unslash( $_POST['fanfic_story_path'] ) );
-            $validation = Fanfic_URL_Schema::validate_slug( $story_path, array( 'story_path' ) );
-
-            if ( is_wp_error( $validation ) ) {
-                wp_send_json_error( array( 'message' => __( 'Story Path: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-            }
-            update_option( 'fanfic_story_path', $story_path );
-        }
-
-        // 3. Save chapter slugs (prologue, chapter, epilogue)
-        $chapter_slugs = array();
-        $chapter_fields = array( 'prologue', 'chapter', 'epilogue' );
-
-        foreach ( $chapter_fields as $chapter_type ) {
-            $field_name = 'fanfic_' . $chapter_type . '_slug';
-            if ( isset( $_POST[ $field_name ] ) ) {
-                $slug = sanitize_title( wp_unslash( $_POST[ $field_name ] ) );
-                if ( ! empty( $slug ) ) {
-                    $validation = Fanfic_URL_Schema::validate_slug( $slug, array( $chapter_type ) );
-                    if ( is_wp_error( $validation ) ) {
-                        wp_send_json_error( array( 'message' => ucfirst( $chapter_type ) . ': ' . $validation->get_error_message() ) );
-                    }
-                    $chapter_slugs[ $chapter_type ] = $slug;
-                }
-            }
-        }
-
-        if ( ! empty( $chapter_slugs ) ) {
-            update_option( 'fanfic_chapter_slugs', $chapter_slugs );
-        }
-
-        // 4. Save system page slugs (login, register, password-reset, search, error, maintenance)
-        if ( isset( $_POST['fanfic_system_page_slugs'] ) && is_array( $_POST['fanfic_system_page_slugs'] ) ) {
-            $system_slugs = array();
-            foreach ( $_POST['fanfic_system_page_slugs'] as $key => $slug ) {
-                $slug = sanitize_title( wp_unslash( $slug ) );
-                if ( ! empty( $slug ) ) {
-                    $validation = Fanfic_URL_Schema::validate_slug( $slug, array( $key ) );
-                    if ( is_wp_error( $validation ) ) {
-                        wp_send_json_error( array( 'message' => ucfirst( str_replace( '-', ' ', $key ) ) . ': ' . $validation->get_error_message() ) );
-                    }
-                    $system_slugs[ $key ] = $slug;
-                }
-            }
-            if ( ! empty( $system_slugs ) ) {
-                update_option( 'fanfic_system_page_slugs', $system_slugs );
-            }
-        }
-
-        // 5. Save dynamic page slugs (dashboard, members) to individual options
-        if ( isset( $_POST['fanfic_dashboard_slug'] ) ) {
-            $dashboard_slug = sanitize_title( wp_unslash( $_POST['fanfic_dashboard_slug'] ) );
-            if ( ! empty( $dashboard_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $dashboard_slug, array( 'dashboard' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Dashboard: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_dashboard_slug', $dashboard_slug );
-            }
-        }
-
-        if ( isset( $_POST['fanfic_members_slug'] ) ) {
-            $members_slug = sanitize_title( wp_unslash( $_POST['fanfic_members_slug'] ) );
-            if ( ! empty( $members_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $members_slug, array( 'members' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Members: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_members_slug', $members_slug );
-            }
-        }
-
-        if ( isset( $_POST['fanfic_series_slug'] ) ) {
-            $series_slug = sanitize_title( wp_unslash( $_POST['fanfic_series_slug'] ) );
-            if ( ! empty( $series_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $series_slug, array( 'series' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Series: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_series_slug', $series_slug );
-            }
-        }
-
-        if ( isset( $_POST['fanfic_collections_slug'] ) ) {
-            $collections_slug = sanitize_title( wp_unslash( $_POST['fanfic_collections_slug'] ) );
-            if ( ! empty( $collections_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $collections_slug, array( 'collection' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Collections: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_collections_slug', $collections_slug );
-            }
-        }
-    }
-
     public static function render_url_mode_selection( $in_wizard = false ) {
         $use_base_slug = get_option( 'fanfic_use_base_slug', true );
         ?>
@@ -1955,41 +1820,6 @@ foreach ( $definitions as $key => $def ) {
     }
 
     /**
-     * Save homepage settings from POST data (called from wizard).
-     *
-     * @since 1.0.0
-     */
-    public static function save_homepage_settings() {
-        if ( isset( $_POST['fanfic_main_page_mode'] ) ) {
-            $main_page_mode = sanitize_text_field( wp_unslash( $_POST['fanfic_main_page_mode'] ) );
-            if ( in_array( $main_page_mode, array( 'stories_homepage', 'custom_homepage' ), true ) ) {
-                update_option( 'fanfic_main_page_mode', $main_page_mode );
-            }
-        }
-
-        // Only save the source if custom homepage mode is active
-        if ( isset( $_POST['fanfic_main_page_mode'] ) && 'custom_homepage' === $_POST['fanfic_main_page_mode'] ) {
-            if ( isset( $_POST['fanfic_homepage_source_select'] ) ) {
-                $source = sanitize_text_field( wp_unslash( $_POST['fanfic_homepage_source_select'] ) );
-                if ( 'fanfiction_page' === $source ) {
-                    update_option( 'fanfic_homepage_source', 'fanfiction_page' );
-                    update_option( 'fanfic_homepage_source_id', 0 );
-                } elseif ( 'wordpress_archive' === $source ) {
-                    update_option( 'fanfic_homepage_source', 'wordpress_archive' );
-                    update_option( 'fanfic_homepage_source_id', 0 );
-                } elseif ( preg_match( '/^page:(\d+)$/', $source, $matches ) ) {
-                    $post_id   = (int) $matches[1];
-                    $post      = get_post( $post_id );
-                    if ( $post && 'publish' === $post->post_status && 'page' === $post->post_type ) {
-                        update_option( 'fanfic_homepage_source', 'existing_page' );
-                        update_option( 'fanfic_homepage_source_id', $post_id );
-                    }
-                }
-            }
-        }
-    }
-
-    /**
      * Save homepage settings with WordPress native homepage configuration.
      * Handles admin_post_fanfic_save_homepage action from URL settings page.
      *
@@ -2011,6 +1841,7 @@ foreach ( $definitions as $key => $def ) {
         $previous_content = Fanfic_Templates::get_main_page_content();
 
         // Save main page mode
+        $main_page_mode = '';
         if ( isset( $_POST['fanfic_main_page_mode'] ) ) {
             $main_page_mode = sanitize_text_field( wp_unslash( $_POST['fanfic_main_page_mode'] ) );
             if ( in_array( $main_page_mode, array( 'stories_homepage', 'custom_homepage' ), true ) ) {

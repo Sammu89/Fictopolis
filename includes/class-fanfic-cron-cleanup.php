@@ -142,16 +142,6 @@ class Fanfic_Cron_Cleanup {
 	}
 
 	/**
-	 * Compatibility alias.
-	 *
-	 * @since 2.0.0
-	 * @return array
-	 */
-	public static function anonymize_old_votes_and_likes() {
-		return self::start_anonymization_run();
-	}
-
-	/**
 	 * Start a new cleanup cycle.
 	 *
 	 * @since 2.0.0
@@ -259,32 +249,7 @@ class Fanfic_Cron_Cleanup {
 
 		self::release_lock();
 
-		if ( $result['deleted'] > 0 ) {
-			error_log(
-				sprintf(
-					'Fanfic Cleanup: Deleted %d anonymous interaction rows; remaining=%d.',
-					$result['deleted'],
-					$result['remaining']
-				)
-			);
-		}
-
 		return $result;
-	}
-
-	/**
-	 * Manual cleanup trigger.
-	 *
-	 * @since 2.0.0
-	 * @return array<string,mixed>
-	 */
-	public static function manual_anonymize() {
-		$result = self::start_anonymization_run();
-		return array(
-			'success' => true,
-			'message' => __( 'Interaction cleanup executed.', 'fanfiction-manager' ),
-			'result'  => $result,
-		);
 	}
 
 	/**
@@ -392,5 +357,4 @@ class Fanfic_Cron_Cleanup {
 	private static function release_lock() {
 		delete_transient( self::LOCK_KEY );
 	}
-
 }

@@ -1206,6 +1206,7 @@ class Fanfic_Coauthors {
 
 		$story_id = absint( $params['story_id'] );
 		$response = sanitize_text_field( $params['response'] );
+		$ok       = false;
 		$user_id  = get_current_user_id();
 
 		if ( 'accept' === $response ) {

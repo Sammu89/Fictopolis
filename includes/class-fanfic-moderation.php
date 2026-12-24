@@ -102,6 +102,7 @@ class Fanfic_Moderation {
 
 		// Display admin notices
 		Fanfic_Moderation_Table::display_notices();
+		self::display_notices();
 
 		?>
 		<div class="wrap">

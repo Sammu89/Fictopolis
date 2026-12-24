@@ -167,16 +167,6 @@ class Fanfic_Media_Cleanup {
 	}
 
 	/**
-	 * Delete the uploaded images that nothing uses.
-	 *
-	 * @since 2.0.0
-	 * @return void
-	 */
-	public static function cleanup_orphaned_media() {
-		return self::start_cleanup_run();
-	}
-
-	/**
 	 * Start a new cleanup cycle.
 	 *
 	 * @since 2.0.0

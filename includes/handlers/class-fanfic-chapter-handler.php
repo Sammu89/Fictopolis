@@ -273,7 +273,6 @@ class Fanfic_Chapter_Handler {
 		// Get and sanitize form data
 		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( $_POST['fanfic_chapter_action'] ) : 'publish';
 		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
-		error_log( 'Create chapter - Action: ' . $chapter_action . ', Status: ' . $chapter_status );
 		$chapter_type = self::get_submitted_chapter_type();
 		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( $_POST['fanfic_chapter_title'] ) : '';
 		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( $_POST['fanfic_chapter_content'] ) : '';
@@ -349,10 +348,6 @@ class Fanfic_Chapter_Handler {
 
 		$chapter_id = wp_insert_post( $insert_data );
 
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter created with ID: ' . $chapter_id . ', Initial Status: ' . $initial_status );
-		}
-
 		if ( is_wp_error( $chapter_id ) ) {
 			$errors[] = $chapter_id->get_error_message();
 			if ( $is_ajax ) {
@@ -409,10 +404,6 @@ class Fanfic_Chapter_Handler {
 				'post_status' => 'publish',
 			) );
 
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter ' . $chapter_id . ' published after validation' );
-			}
-
 			// WordPress schedules a chapter with a future date instead of publishing it.
 			$chapter_status = get_post_status( $chapter_id );
 
@@ -423,17 +414,13 @@ class Fanfic_Chapter_Handler {
 			}
 		}
 
-		// Check if this is the first published chapter and story is a draft
-		error_log( 'Checking for first published chapter. Chapter status: ' . $chapter_status . ', Story status: ' . $story->post_status . ', Chapter type: ' . $chapter_type );
 		$is_first_published_chapter = false;
 			if ( 'publish' === $chapter_status && 'draft' === $story->post_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
 				// Count published children (excluding the one we just created)
 				$published_chapters = Fanfic_Validation::get_published_story_children( $story_id, $chapter_id );
-			error_log( 'Other published chapters count: ' . count( $published_chapters ) );
 
 			// If there are no other published chapters, this is the first
 			if ( empty( $published_chapters ) ) {
-				error_log( 'This is the FIRST published chapter! Will show prompt.' );
 				$is_first_published_chapter = true;
 			}
 		}
@@ -746,10 +733,6 @@ class Fanfic_Chapter_Handler {
 				'ID'          => $chapter_id,
 				'post_status' => 'publish',
 			) );
-
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter ' . $chapter_id . ' published after validation' );
-			}
 		}
 
 		// WordPress decides between scheduled and visible by the date.
@@ -782,7 +765,6 @@ class Fanfic_Chapter_Handler {
 						'post_status' => 'draft',
 					) );
 					$was_story_auto_drafted = true;
-					error_log( 'Auto-drafted story ' . $story_id . ' because last published child was drafted' );
 				}
 			}
 
@@ -919,11 +901,6 @@ class Fanfic_Chapter_Handler {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this chapter.', 'fanfiction-manager' ) ) );
 		}
 
-		// Debug logging
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter Delete AJAX: Starting deletion for chapter ID ' . $chapter_id . ' (Story ID: ' . $story->ID . ')' );
-		}
-
 		// Get chapter type
 		$chapter_type = get_post_meta( $chapter_id, '_fanfic_chapter_type', true );
 
@@ -939,10 +916,6 @@ class Fanfic_Chapter_Handler {
 				'ID'          => $story->ID,
 				'post_status' => 'draft',
 			) );
-
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete AJAX: Auto-drafted story ' . $story->ID . ' because last published child was deleted' );
-			}
 		}
 
 		// Delete the chapter
@@ -951,9 +924,6 @@ class Fanfic_Chapter_Handler {
 		// Check for errors
 		if ( ! $result || is_wp_error( $result ) ) {
 			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete AJAX: Failed to delete chapter ' . $chapter_id . ': ' . $error_message );
-			}
 			wp_send_json_error( array(
 				'message' => sprintf( __( 'Failed to delete chapter: %s', 'fanfiction-manager' ), $error_message )
 			) );
@@ -962,16 +932,9 @@ class Fanfic_Chapter_Handler {
 		// Verify the post was actually deleted
 		$verify = get_post( $chapter_id );
 		if ( $verify && 'trash' !== $verify->post_status ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete AJAX: Chapter still exists after delete attempt. Status: ' . $verify->post_status );
-			}
 			wp_send_json_error( array(
 				'message' => __( 'Delete operation completed but chapter still exists in database.', 'fanfiction-manager' )
 			) );
-		}
-
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter Delete AJAX: Successfully deleted chapter ' . $chapter_id );
 		}
 
 		wp_send_json_success( array(
@@ -1011,50 +974,6 @@ class Fanfic_Chapter_Handler {
 			'is_last_chapter' => $will_auto_draft,
 			'chapter_type'    => get_post_meta( $chapter_id, '_fanfic_chapter_type', true ),
 		) );
-	}
-
-	/**
-	 * Get available chapter numbers for a story
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id Story ID.
-	 * @param int $exclude_chapter_id Optional. Chapter ID to exclude (for editing).
-	 * @return array Available chapter numbers.
-	 */
-	private static function get_available_chapter_numbers( $story_id, $exclude_chapter_id = 0 ) {
-		// Get existing chapters
-		$args = array(
-			'post_type'      => 'fanfiction_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-		);
-
-		if ( $exclude_chapter_id ) {
-			$args['post__not_in'] = array( $exclude_chapter_id );
-		}
-
-		$chapters = get_posts( $args );
-
-		// Get used chapter numbers
-		$used_numbers = array();
-		foreach ( $chapters as $chapter_id ) {
-			$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
-			if ( $chapter_number ) {
-				$used_numbers[] = absint( $chapter_number );
-			}
-		}
-
-		// Generate available numbers (1-100)
-		$available_numbers = array();
-		for ( $i = 1; $i <= 100; $i++ ) {
-			if ( ! in_array( $i, $used_numbers ) || ( $exclude_chapter_id && get_post_meta( $exclude_chapter_id, '_fanfic_chapter_number', true ) == $i ) ) {
-				$available_numbers[] = $i;
-			}
-		}
-
-		return $available_numbers;
 	}
 
 	/**
@@ -1300,5 +1219,4 @@ class Fanfic_Chapter_Handler {
 			Fanfic_Search_Index::update_index( $story_id );
 		}
 	}
-
 }
