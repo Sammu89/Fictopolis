@@ -149,6 +149,8 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-home.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-display.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-layouts.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-auto-cover.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-homepage-state.php';
@@ -1884,6 +1886,7 @@ class Fanfic_Core {
 			(string) filemtime( FANFIC_PLUGIN_DIR . 'assets/css/fanfiction-frontend.css' )
 		);
 		wp_add_inline_style( 'fanfiction-frontend', Fanfic_Appearance::get_css() );
+		Fanfic_Layouts::enqueue_list_styles();
 
 		// Add inline styles for custom width settings
 		$page_width = get_option( 'fanfic_page_width', '1200px' );

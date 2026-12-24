@@ -2700,3 +2700,30 @@
 	});
 
 })(jQuery);
+
+/**
+ * Close the menu of less used actions with a click elsewhere or with Escape.
+ */
+(function() {
+	'use strict';
+
+	function closeMenus(except) {
+		document.querySelectorAll('.fanfic-actions-menu[open]').forEach(function(menu) {
+			if (menu !== except) {
+				menu.open = false;
+			}
+		});
+	}
+
+	document.addEventListener('click', function(event) {
+		var menu = event.target.closest('.fanfic-actions-menu');
+		// A choice in the menu closes it too.
+		closeMenus(menu && event.target.closest('summary') ? menu : null);
+	});
+
+	document.addEventListener('keydown', function(event) {
+		if ('Escape' === event.key) {
+			closeMenus(null);
+		}
+	});
+})();

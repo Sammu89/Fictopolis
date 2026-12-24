@@ -55,8 +55,8 @@ class DisplayTest extends Fanfic_Test_Case {
 	public function test_templates_lose_only_the_hidden_items() {
 		require_once dirname( __DIR__ ) . '/templates/template-story-view.php';
 		require_once dirname( __DIR__ ) . '/templates/template-chapter-view.php';
-		$story   = fanfic_get_default_story_view_template();
-		$chapter = fanfic_get_default_chapter_view_template();
+		$story   = fanfic_get_default_story_view_template( 'cover' );
+		$chapter = fanfic_get_default_chapter_view_template( 'centred' );
 		$this->assertSame( $story, Fanfic_Display::filter_template( 'story', $story ) );
 
 		// Every part must still be in the default templates.
@@ -81,7 +81,7 @@ class DisplayTest extends Fanfic_Test_Case {
 		$this->hide( 'chapter', array( 'rating' ) );
 		$filtered = Fanfic_Display::filter_template( 'chapter', $chapter );
 		$this->assertStringNotContainsString( '[chapter-rating-form]', $filtered );
-		$this->assertStringContainsString( '[chapters-nav]', $filtered );
+		$this->assertStringContainsString( '[chapters-nav with-title]', $filtered );
 	}
 
 	public function test_more_from_author_lists_other_visible_stories() {

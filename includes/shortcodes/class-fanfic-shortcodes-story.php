@@ -46,6 +46,7 @@ class Fanfic_Shortcodes_Story {
 		add_shortcode( 'story-likes', array( __CLASS__, 'story_likes' ) );
 		add_shortcode( 'story-is-featured', array( __CLASS__, 'story_is_featured' ) );
 		add_shortcode( 'fanfic-story-image', array( __CLASS__, 'fanfic_story_image' ) );
+		add_shortcode( 'story-cover-small', array( __CLASS__, 'story_cover_small' ) );
 
 		// Phase 4.4: Warnings, tags, and age badges
 		add_shortcode( 'story-warnings', array( __CLASS__, 'story_warnings' ) );
@@ -113,7 +114,7 @@ class Fanfic_Shortcodes_Story {
 		}
 
 		if ( empty( $image_url ) ) {
-			return fanfic_get_auto_cover_html( get_the_title( $story_id ) );
+			return Fanfic_Auto_Cover::get_html( $story_id, get_the_title( $story_id ) );
 		}
 
 		wp_enqueue_style( 'fanfic-glightbox' );
@@ -125,6 +126,23 @@ class Fanfic_Shortcodes_Story {
 			esc_attr( $class ),
 			esc_attr( $alt )
 		);
+	}
+
+	/**
+	 * Small cover shortcode, which decorates a page: the blurred background of a story, or next to a chapter title
+	 *
+	 * [story-cover-small]
+	 *
+	 * @since 1.0.39
+	 * @return string
+	 */
+	public static function story_cover_small() {
+		$story_id = Fanfic_Shortcodes::get_current_story_id();
+		if ( ! $story_id || ! Fanfic_Display::shows( is_singular( 'fanfiction_chapter' ) ? 'chapter' : 'story', 'cover' ) ) {
+			return '';
+		}
+
+		return '<div class="fanfic-story-cover-small" aria-hidden="true">' . fanfic_get_story_cover_html( $story_id, '220px', false ) . '</div>';
 	}
 
 	/**

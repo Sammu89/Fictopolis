@@ -706,17 +706,6 @@ function fanfic_story_card_build_links( $items, $with_links = true ) {
 }
 
 /**
- * Build the cover of a story that has no image: its title on the main colour.
- *
- * @since 1.0.27
- * @param string $title Story title.
- * @return string HTML.
- */
-function fanfic_get_auto_cover_html( $title ) {
-	return '<span class="fanfic-auto-cover" aria-hidden="true">' . esc_html( $title ) . '</span>';
-}
-
-/**
  * Get the cover of a story: its image, or an automatic cover with the title.
  *
  * @since 1.0.28
@@ -773,7 +762,7 @@ function fanfic_get_story_cover_html( $story_id, $sizes, $lazy = true ) {
 		$featured_image_alt = $story_title;
 	}
 	if ( '' === $featured_image_url ) {
-		return fanfic_get_auto_cover_html( $story_title );
+		return Fanfic_Auto_Cover::get_html( $story_id, $story_title );
 	}
 
 	$featured_image_srcset = '';
@@ -1154,12 +1143,16 @@ function fanfic_get_story_card_html( $story_id ) {
 			<?php if ( $shows_chapters || $shows_words ) : ?>
 				<p class="search-story-card-size">
 					<?php if ( $shows_chapters ) : ?>
-						<span><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fanfiction-manager' ) ); ?></span>
+						<span class="search-story-card-chapters"><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fanfiction-manager' ) ); ?></span>
 					<?php endif; ?>
 					<?php if ( $shows_words ) : ?>
-						<span title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
+						<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
 					<?php endif; ?>
 				</p>
+			<?php endif; ?>
+
+			<?php if ( '' !== $story_excerpt && Fanfic_Layouts::lists_use( 'rows' ) && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
+				<p class="search-story-card-teaser"><?php echo esc_html( $story_excerpt ); ?></p>
 			<?php endif; ?>
 
 			<div class="search-story-card-facts">
@@ -1180,6 +1173,20 @@ function fanfic_get_story_card_html( $story_id ) {
 					<p class="fanfic-story-card-excerpt search-story-card-intro"><?php echo esc_html( $story_excerpt ); ?></p>
 				<?php endif; ?>
 				<dl class="fanfic-facts">
+					<?php if ( Fanfic_Layouts::lists_use( 'covers' ) ) : // The other layouts show these two outside the details. ?>
+						<?php if ( ! empty( $fandom_items ) && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
+							<div class="search-story-card-moved">
+								<dt><?php esc_html_e( 'Fandoms', 'fanfiction-manager' ); ?></dt>
+								<dd><?php echo fanfic_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
+							</div>
+						<?php endif; ?>
+						<?php if ( $shows_words ) : ?>
+							<div class="search-story-card-moved">
+								<dt><?php esc_html_e( 'Words', 'fanfiction-manager' ); ?></dt>
+								<dd title="<?php echo esc_attr( $word_count_help ); ?>"><?php echo esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ); ?></dd>
+							</div>
+						<?php endif; ?>
+					<?php endif; ?>
 					<?php if ( ! empty( $genre_items ) && Fanfic_Display::shows( 'list', 'genres' ) ) : ?>
 						<div>
 							<dt><?php esc_html_e( 'Genres', 'fanfiction-manager' ); ?></dt>

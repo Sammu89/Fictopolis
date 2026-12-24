@@ -1,0 +1,117 @@
+/* Story lists in rows. The media attribute of the link says on which screens. */
+
+.fanfic-stories-page .fanfic-story-grid,
+.fanfic-followed-stories-grid,
+.fanfic-list-stories {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+}
+
+.search-story-card,
+.search-story-card:has(.search-story-card-details[open]) {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr);
+	grid-column: auto;
+	gap: 16px;
+	align-items: start;
+	padding: 18px 0;
+	border-top: 1px solid var(--color-border);
+}
+
+.search-story-card:not(:has(.search-story-card-cover)) {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.fanfic-list-stories > li:has(.search-story-card-details[open]) {
+	grid-column: auto;
+}
+
+.search-story-card:has(.search-story-card-details[open]) .search-story-card-cover {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+.search-story-card .search-story-card-body,
+.search-story-card:has(.search-story-card-details[open]) .search-story-card-body {
+	display: flex;
+	flex-flow: row wrap;
+	gap: 4px 10px;
+}
+
+.search-story-card .search-story-card-body > * {
+	flex: 0 1 100%;
+	min-width: 0;
+	margin: 0;
+}
+
+/* The title comes first */
+.search-story-card .search-story-card-title {
+	order: -2;
+	font-size: 19px;
+}
+
+.search-story-card .search-story-card-byline,
+.search-story-card .search-story-card-fandoms {
+	order: -1;
+	flex: 0 1 auto;
+	max-width: 100%;
+	color: var(--color-text-muted);
+	font-weight: 400;
+}
+
+.search-story-card .search-story-card-byline {
+	order: -2;
+}
+
+.search-story-card .search-story-card-teaser {
+	display: -webkit-box;
+	margin-block: 2px;
+	overflow: hidden;
+	font-size: 15px;
+	line-height: 1.45;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.search-story-card:has(.search-story-card-details[open]) .search-story-card-teaser {
+	display: block;
+}
+
+.search-story-card .search-story-card-intro {
+	display: none;
+}
+
+.search-story-card .search-story-card-facts,
+.search-story-card .search-story-card-size {
+	flex: 0 1 auto;
+	align-self: center;
+	order: 1;
+	font-size: 14px;
+}
+
+.search-story-card .search-story-card-details {
+	order: 2;
+}
+
+.search-story-card .search-story-card-facts:empty {
+	display: none;
+}
+
+@media (min-width: 700px) {
+	.search-story-card,
+	.search-story-card:has(.search-story-card-details[open]) {
+		grid-template-columns: 120px minmax(0, 1fr);
+		gap: 24px;
+		padding: 24px 0;
+	}
+
+	.search-story-card .search-story-card-title {
+		font-size: 22px;
+	}
+
+	.search-story-card .search-story-card-teaser {
+		max-width: 75ch;
+		font-size: 16px;
+	}
+}

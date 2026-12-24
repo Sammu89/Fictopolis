@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.37
+Stable tag: 1.0.39
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,11 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.39 =
+* Ready-made layouts for the story page, the chapter page and the story lists, on computers and on phones. Choose them in Layout. A template that you changed stays as the custom layout.
+* Stories without a cover get a drawn one, which is always the same for each story.
+* The page templates open as text only, because the visual editor removed parts of them.
 
 = 1.0.37 =
 * The setup wizard finishes on slow servers and in WordPress Playground, and says what it is doing.

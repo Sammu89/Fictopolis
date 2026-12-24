@@ -63,6 +63,13 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Edit a story, move a chapter with the arrows and choose "Save Order". The story page and the previous and next links follow the new order.
 - [ ] Do the same on a phone, with the theme of the site.
 
+## Layouts
+
+- [ ] In Layout, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.
+- [ ] Choose a different list layout for computers and for phones. Each one shows on its screen.
+- [ ] Change a word in Page Templates and save. "Custom" appears in Layout and is chosen. Choose another layout, then "Custom" again. Your change is still there.
+- [ ] Publish two stories without a cover. Each one gets its own drawing, which stays the same after a reload.
+
 ## Reading mode
 
 - [ ] Open a chapter and choose "Reading mode". Only the title, the text and the chapter navigation remain.

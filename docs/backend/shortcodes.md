@@ -14,6 +14,8 @@ This list contains every shortcode tag registered in the plugin.
 | [fanfic-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
 | [fanfic-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
 | [fanfic-chapter-image] | Shows the chapter image if one is set. |
+| [chapter-label] | Shows "Chapter 1", "Prologue" or "Epilogue" when the chapter also has a title. |
+| [chapter-length] | Shows the number of words and the reading time of the chapter. |
 | [chapter-translations] | Shows available translated versions of the current chapter (single link or language dropdown). |
 
 ## Story Metadata and Presentation
@@ -36,6 +38,7 @@ This list contains every shortcode tag registered in the plugin.
 | [story-likes] | Shows story total likes. |
 | [story-is-featured] | Shows a Featured badge if the story is flagged as featured. |
 | [fanfic-story-image] | Shows story image from custom story image field (or featured image fallback). |
+| [story-cover-small] | Shows a small cover that decorates the page, such as the blurred background of the story page. |
 | [story-warnings] | Shows content warnings, optionally including age hints and a None declared state. |
 | [story-visible-tags] | Shows visible story tags as text badges. |
 | [story-age-badge] | Shows a derived age-rating badge based on warnings/default policy. |
@@ -47,7 +50,7 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [chapters-nav] | Shows previous/next chapter controls plus a chapter jump dropdown. |
+| [chapters-nav] | Shows previous/next chapter controls plus a chapter jump dropdown. With `with-title`, the next chapter shows its title. |
 | [chapters-list] | Shows a chapter table with chapter links and key stats (views, words, rating, likes, comments, updated date). |
 | [first-chapter] | Shows a Start Reading link to the first chapter. |
 | [latest-chapter] | Shows a link to the most recent chapter. |
