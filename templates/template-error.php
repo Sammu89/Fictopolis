@@ -2,7 +2,7 @@
 /**
  * Error Page Template
  *
- * Displays error messages passed for the error code in the URL.
+ * Displays the message of the error that Fanfic_System_Pages found.
  *
  * @package FanfictionManager
  * @subpackage Templates
@@ -14,34 +14,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Get the message of the error code in the URL
-$error_message = '';
-if ( isset( $_GET['error'] ) ) {
-	$error_message = fanfic_get_error_message_by_code( sanitize_text_field( wp_unslash( $_GET['error'] ) ) );
-}
+$messages = array(
+	'invalid_story'   => array(
+		__( 'We could not find this story', 'fanfiction-manager' ),
+		__( 'The author may have removed it, or the address may have changed.', 'fanfiction-manager' ),
+	),
+	'invalid_chapter' => array(
+		__( 'We could not find this chapter', 'fanfiction-manager' ),
+		__( 'The author may have removed it, or it may have a new number.', 'fanfiction-manager' ),
+	),
+	'invalid_user'    => array(
+		__( 'We could not find this member', 'fanfiction-manager' ),
+		__( 'The account may have been closed, or the name may have changed.', 'fanfiction-manager' ),
+	),
+);
 
-// Use generic message if no specific error provided
-if ( empty( $error_message ) ) {
-	$error_message = __( 'Something went wrong. Please try again.', 'fanfiction-manager' );
-}
+$error = get_query_var( 'fanfic_error' );
+list( $message_title, $message_text ) = isset( $messages[ $error ] ) ? $messages[ $error ] : array(
+	__( 'There is nothing to read here', 'fanfiction-manager' ),
+	__( 'This address does not lead to a story. Try a search instead.', 'fanfiction-manager' ),
+);
 
-// Get main page URL for back link
-$main_page_url = fanfic_get_main_url();
-if ( empty( $main_page_url ) ) {
-	$main_page_url = home_url( '/' );
-}
-?>
-<section class="fanfic-content-section fanfic-fullpage-message" role="alert" aria-live="assertive">
-	<div class="fanfic-message fanfic-message-error fanfic-message-fullpage">
-		<span class="fanfic-message-icon" aria-hidden="true">&#9888;</span>
-		<span class="fanfic-message-content">
-			<strong class="fanfic-message-title"><?php esc_html_e( 'Error', 'fanfiction-manager' ); ?></strong>
-			<span class="fanfic-message-text"><?php echo esc_html( $error_message ); ?></span>
-			<span class="fanfic-message-actions">
-				<a href="<?php echo esc_url( $main_page_url ); ?>" class="fanfic-button">
-					<?php esc_html_e( 'Go to Main Page', 'fanfiction-manager' ); ?>
-				</a>
-			</span>
-		</span>
-	</div>
-</section>
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the methods.
+echo Fanfic_System_Pages::get_message_html( 'missing', $message_title, $message_text, Fanfic_Home::render_search() );
+echo Fanfic_Home::render_updated_row();
+// phpcs:enable

@@ -1684,7 +1684,7 @@ class Fanfic_Settings {
 							<td>
 								<label>
 									<input type="checkbox" id="maintenance_mode" name="fanfic_settings[maintenance_mode]" value="1" <?php checked( $settings['maintenance_mode'], true ); ?>>
-									<?php esc_html_e( 'Enable maintenance mode (frontend will show a maintenance notice)', 'fanfiction-manager' ); ?>
+									<?php esc_html_e( 'Close the fanfiction pages and show the maintenance page. Administrators can still use them.', 'fanfiction-manager' ); ?>
 								</label>
 							</td>
 						</tr>

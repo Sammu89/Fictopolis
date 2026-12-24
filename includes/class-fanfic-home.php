@@ -316,7 +316,7 @@ class Fanfic_Home {
 	 *
 	 * @return string HTML output.
 	 */
-	private static function render_search() {
+	public static function render_search() {
 		ob_start();
 		?>
 		<form class="fanfic-home-search" method="get" action="<?php echo esc_url( fanfic_get_story_archive_url() ); ?>" role="search">
@@ -342,6 +342,23 @@ class Fanfic_Home {
 		return '<section class="fanfic-home-section fanfic-stories-page">'
 			. self::render_heading( __( 'Recently updated', 'fanfiction-manager' ), 'updated' )
 			. '<div class="fanfic-story-grid">' . $cards . '</div></section>';
+	}
+
+	/**
+	 * Show the stories updated last in a row of covers.
+	 *
+	 * @since 1.0.43
+	 * @return string HTML output.
+	 */
+	public static function render_updated_row() {
+		$story_ids = array_filter( self::get_story_ids( 'updated', 10 ), 'fanfic_current_user_can_view_post' );
+		if ( empty( $story_ids ) ) {
+			return '';
+		}
+
+		return '<section class="fanfic-home-section">'
+			. self::render_heading( __( 'Recently updated', 'fanfiction-manager' ), 'updated' )
+			. fanfic_get_cover_row_html( array_fill_keys( $story_ids, '' ) ) . '</section>';
 	}
 
 	/**

@@ -53,7 +53,7 @@ These pages exist as real WordPress pages in `wp_posts` table:
   - Shortcode: `[search-results]`
 
 - **Error Page** (`/plugin_base_name/error_custom_name/`)
-  - Generic error page for access denied, missing stories, etc
+  - Shown in place of a story, chapter or member that does not exist, with status 404
   - Shortcode: `[fanfic-error-message]`
 
 - **Members Page** (`/plugin_base_name/members/`)

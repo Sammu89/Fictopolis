@@ -41,6 +41,8 @@ $fanfic_render_theme_header = static function() use ( $use_block_shell, $block_h
 		if ( function_exists( 'wp_body_open' ) ) {
 			wp_body_open();
 		}
+		// WordPress puts the templates of block themes in this element, and the themes give it the side margins
+		echo '<div class="wp-site-blocks">';
 		echo $block_header_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		return;
 	}
@@ -51,6 +53,7 @@ $fanfic_render_theme_header = static function() use ( $use_block_shell, $block_h
 $fanfic_render_theme_footer = static function() use ( $use_block_shell, $block_footer_markup ) {
 	if ( $use_block_shell ) {
 		echo $block_footer_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '</div>';
 		wp_footer();
 		?>
 		</body>
@@ -200,7 +203,13 @@ if ( $has_main ) {
                             the_content();
                         }
                     } else {
-                        the_content();
+                        // The theme does not print the title here, so print it when the content has none.
+                        $page_content = apply_filters( 'the_content', get_the_content() );
+                        $page_content = str_replace( ']]>', ']]&gt;', $page_content );
+                        if ( ! is_front_page() && ! preg_match( '/<h1\b|class="fanfic-home/', $page_content ) ) {
+                            the_title( '<header class="fanfic-page-header"><h1 class="fanfic-title fanfic-page-title">', '</h1></header>' );
+                        }
+                        echo $page_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         wp_link_pages(
                             array(
                                 'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'fanfiction-manager' ),
