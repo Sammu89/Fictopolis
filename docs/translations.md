@@ -9,7 +9,7 @@
 
 ## Update the files
 
-Run these from the plugin root, with [WP-CLI](https://wp-cli.org/):
+Run these from the plugin root, with [WP-CLI](https://wp-cli.org/) 3 or later. Version 2 removes the script texts from the `.po` files, and gives the wrong name to the translations of `fictopolis-admin.js`.
 
 ```bash
 wp i18n make-pot . languages/fictopolis.pot --domain=fictopolis --exclude=node_modules,vendor,tests,scripts,docs,Implementation,database,statistics-server --skip-audit --headers='{"Report-Msgid-Bugs-To":"https://github.com/Sammu89/Fictopolis/issues"}'
@@ -35,7 +35,7 @@ wp i18n make-mo languages
 ```
 
 ```bash
-wp i18n make-json languages --no-purge
+wp i18n make-json languages
 ```
 
 Commit the `.po`, `.mo` and `.json` files.

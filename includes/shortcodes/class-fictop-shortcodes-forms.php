@@ -33,7 +33,6 @@ class Fictop_Shortcodes_Forms {
 		add_shortcode( 'fictop-login-form', array( __CLASS__, 'login_form' ) );
 		add_shortcode( 'fictop-register-form', array( __CLASS__, 'register_form' ) );
 		add_shortcode( 'fictop-password-reset-form', array( __CLASS__, 'password_reset_form' ) );
-		add_shortcode( 'story-rating-form', array( __CLASS__, 'story_rating_form' ) );
 		add_shortcode( 'chapter-rating-form', array( __CLASS__, 'chapter_rating_form' ) );
 
 		// Register form submission handlers. This method already runs on init at the
@@ -362,55 +361,6 @@ class Fictop_Shortcodes_Forms {
 					</button>
 				</div>
 			</form>
-		</div>
-		<?php
-		return ob_get_clean();
-	}
-
-	/**
-	 * Story rating form shortcode
-	 *
-	 * [story-rating-form]
-	 * Displays the mean of all chapter ratings (read-only)
-	 *
-	 * @since 1.0.0
-	 * @since 2.0.0 Updated to use new rating system
-	 * @param array $atts Shortcode attributes.
-	 * @return string Story rating display HTML.
-	 */
-	public static function story_rating_form( $atts ) {
-		$story_id = Fictop_Shortcodes::get_current_story_id();
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		// Get story rating data from unified interactions system.
-		$rating_data = Fictop_Interactions::get_story_rating( $story_id );
-
-		if ( ! $rating_data || $rating_data->total_votes === 0 ) {
-			return '';
-		}
-
-		$avg_rating = $rating_data->average_rating;
-		$total_ratings = $rating_data->total_votes;
-
-		ob_start();
-		?>
-		<div class="fictop-story-rating" aria-label="<?php esc_attr_e( 'Story rating', 'fictopolis' ); ?>" data-avg="<?php echo esc_attr( $avg_rating ); ?>" data-count="<?php echo esc_attr( $total_ratings ); ?>">
-			<?php echo Fictop_Interactions::get_stars_html( $avg_rating, false, 'medium' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<div class="fictop-rating-info">
-				<span class="fictop-rating-average"><?php echo esc_html( number_format_i18n( $avg_rating, 1 ) ); ?></span>
-				<span class="fictop-rating-count">
-					<?php
-					printf(
-						/* translators: %s: number of ratings */
-						esc_html( _n( '(%s rating)', '(%s ratings)', $total_ratings, 'fictopolis' ) ),
-						esc_html( number_format_i18n( $total_ratings ) )
-					);
-					?>
-				</span>
-			</div>
 		</div>
 		<?php
 		return ob_get_clean();

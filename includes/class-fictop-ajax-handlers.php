@@ -139,39 +139,6 @@ class Fictop_AJAX_Handlers {
 			)
 		);
 
-		// Mark notification as read (authenticated only)
-		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_mark_notification_read',
-			array( __CLASS__, 'ajax_mark_notification_read' ),
-			true, // Require login
-			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
-			)
-		);
-
-		// Mark all notifications as read (authenticated only)
-		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_mark_all_notifications_read',
-			array( __CLASS__, 'ajax_mark_all_notifications_read' ),
-			true, // Require login
-			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
-			)
-		);
-
-		// Get unread notification count (authenticated only)
-		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_get_unread_count',
-			array( __CLASS__, 'ajax_get_unread_count' ),
-			true, // Require login
-			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
-			)
-		);
-
 		// Clear all notifications except invites (authenticated only)
 		Fictop_AJAX_Security::register_ajax_handler(
 			'fictop_clear_all_notifications',
@@ -1302,90 +1269,6 @@ class Fictop_AJAX_Handlers {
 	}
 
 	/**
-	 * AJAX: Mark notification as read
-	 *
-	 * Marks a single notification as read.
-	 * Authenticated users only.
-	 *
-	 * @since 1.0.16
-	 * @return void Sends JSON response.
-	 */
-	public static function ajax_mark_notification_read() {
-		// Get and validate parameters
-		$params = Fictop_AJAX_Security::get_ajax_parameters(
-			array( 'notification_id' ),
-			array()
-		);
-
-		if ( is_wp_error( $params ) ) {
-			Fictop_AJAX_Security::send_error_response(
-				$params->get_error_code(),
-				$params->get_error_message(),
-				400
-			);
-		}
-
-		$notification_id = absint( $params['notification_id'] );
-		$user_id = get_current_user_id();
-
-		if ( ! $notification_id ) {
-			Fictop_AJAX_Security::send_error_response(
-				'invalid_notification',
-				__( 'Invalid notification ID.', 'fictopolis' ),
-				400
-			);
-		}
-
-		// Mark as read
-		$result = Fictop_Notifications::mark_as_read( $notification_id, $user_id );
-
-		if ( ! $result ) {
-			Fictop_AJAX_Security::send_error_response(
-				'mark_failed',
-				__( 'Failed to mark notification as read.', 'fictopolis' ),
-				400
-			);
-		}
-
-		// Get updated unread count
-		$unread_count = Fictop_Notifications::get_unread_count( $user_id );
-
-		Fictop_AJAX_Security::send_success_response(
-			array( 'unread_count' => $unread_count ),
-			__( 'Notification marked as read.', 'fictopolis' )
-		);
-	}
-
-	/**
-	 * AJAX: Mark all notifications as read
-	 *
-	 * Marks all notifications as read for the current user.
-	 * Authenticated users only.
-	 *
-	 * @since 1.0.16
-	 * @return void Sends JSON response.
-	 */
-	public static function ajax_mark_all_notifications_read() {
-		$user_id = get_current_user_id();
-
-		// Mark all as read
-		$result = Fictop_Notifications::mark_all_as_read( $user_id );
-
-		if ( ! $result ) {
-			Fictop_AJAX_Security::send_error_response(
-				'mark_failed',
-				__( 'Failed to mark notifications as read.', 'fictopolis' ),
-				400
-			);
-		}
-
-		Fictop_AJAX_Security::send_success_response(
-			array( 'unread_count' => 0 ),
-			__( 'All notifications marked as read.', 'fictopolis' )
-		);
-	}
-
-	/**
 	 * AJAX: Clear all notifications except co-author invites
 	 *
 	 * Deletes all notifications for the current user, preserving
@@ -1409,25 +1292,6 @@ class Fictop_AJAX_Handlers {
 				'total_count'  => $total_count,
 			),
 			__( 'Notifications cleared.', 'fictopolis' )
-		);
-	}
-
-	/**
-	 * AJAX: Get unread notification count
-	 *
-	 * Retrieves the count of unread notifications.
-	 * Authenticated users only.
-	 *
-	 * @since 1.0.16
-	 * @return void Sends JSON response.
-	 */
-	public static function ajax_get_unread_count() {
-		$user_id = get_current_user_id();
-		$unread_count = Fictop_Notifications::get_unread_count( $user_id );
-
-		Fictop_AJAX_Security::send_success_response(
-			array( 'unread_count' => $unread_count ),
-			__( 'Unread count retrieved.', 'fictopolis' )
 		);
 	}
 

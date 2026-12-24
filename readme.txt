@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.52
+Stable tag: 1.0.53
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,14 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.53 =
+* 42 shortcodes that repeated others, only printed an address or did not work were removed. The 73 that remain are listed in Documentation.
+* On a profile page, every author shortcode shows the numbers and stories of that member. Several were empty, and [author-stats] could show the numbers of someone else.
+* The numbers and the list of stories of an author change as soon as something is published or deleted.
+* The number of chapters that visitors see no longer includes drafts.
+* The comment shortcodes show nothing on the wrong page, instead of an error message.
+* The help in Page Templates and Taxonomies only names shortcodes that exist.
 
 = 1.0.52 =
 * Moderators manage the stories, comments and users of the archive only. They no longer have the rights of a WordPress editor over pages, posts, media and categories. Existing sites change by themselves.

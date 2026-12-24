@@ -2245,10 +2245,10 @@ class Fictop_Settings {
 								?>
 								<p class="description">
 									<?php esc_html_e( 'Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[fictop-story-title]</code> <code>[story-author-link]</code> <code>[story-intro]</code> <code>[story-genres]</code>
+									<br><code>[fictop-story-title]</code> <code>[story-author-link]</code> <code>[story-intro]</code> <code>[story-genres-pills]</code>
 									<code>[story-fandoms]</code> <code>[story-status]</code> <code>[story-word-count-estimate]</code> <code>[story-chapters]</code> <code>[story-views]</code>
-									<code>[story-rating-form]</code> <code>[fictopolis-action-buttons]</code> <code>[edit-story-button]</code> <code>[chapters-list]</code>
-									<code>[story-chapters-dropdown]</code> <code>[story-featured-image]</code> <code>[story-comments]</code>
+									<code>[story-rating-display]</code> <code>[fictopolis-action-buttons]</code> <code>[chapters-list]</code>
+									<code>[story-chapters-dropdown]</code> <code>[fictop-story-image]</code> <code>[story-comments]</code>
 								</p>
 								<p>
 									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'story'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
@@ -2280,9 +2280,9 @@ class Fictop_Settings {
 								?>
 								<p class="description">
 									<?php esc_html_e( 'Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[chapter-breadcrumb]</code> <code>[chapter-story]</code> <code>[chapters-nav]</code> <code>[fictopolis-action-buttons]</code>
+									<br><code>[fictop-chapter-content]</code> <code>[fictop-story-title]</code> <code>[fictop-chapter-title]</code> <code>[chapters-nav]</code> <code>[fictopolis-action-buttons]</code>
 									<code>[chapter-rating-form]</code> <code>[chapter-comments]</code>
-									<br><?php esc_html_e( 'Note: Chapter content is automatically displayed. Do not add it manually.', 'fictopolis' ); ?>
+									<br><?php esc_html_e( 'Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter.', 'fictopolis' ); ?>
 								</p>
 								<p>
 									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'chapter'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
@@ -2313,7 +2313,7 @@ class Fictop_Settings {
 								);
 								?>
 								<p class="description">
-									<?php esc_html_e( 'Customize how user profiles are displayed. Uses shortcodes to build the layout. Use {user_id} placeholder in shortcodes. Available shortcodes:', 'fictopolis' ); ?>
+									<?php esc_html_e( 'Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
 									<br><code>[author-display-name]</code> <code>[author-bio]</code> <code>[author-story-list]</code>
 									<code>[fictopolis-action-buttons]</code> <code>[author-avatar]</code>
 									<code>[author-story-count]</code>

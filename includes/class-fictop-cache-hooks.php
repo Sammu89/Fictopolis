@@ -183,6 +183,7 @@ class Fictop_Cache_Hooks {
 			// Clear parent story caches
 			if ( $post->post_parent ) {
 				self::clear_story_caches( $post->post_parent );
+				self::clear_author_caches( get_post_field( 'post_author', $post->post_parent ) );
 			}
 		}
 
@@ -428,14 +429,10 @@ class Fictop_Cache_Hooks {
 	private static function clear_story_caches( $story_id ) {
 		$story_id = absint( $story_id );
 
-		// Clear story metadata caches
-		delete_transient( 'fictop_story_meta_' . $story_id );
-		delete_transient( 'fictop_story_chapters_' . $story_id );
-		delete_transient( 'fictop_story_chapter_count_' . $story_id );
-		delete_transient( 'fictop_story_word_count_' . $story_id );
-		delete_transient( 'fictop_story_validity_' . $story_id );
-
-		// Clear view counts
+		// Clear the counts of chapters, words and views
+		foreach ( array( 'chapter_count', 'word_count', 'view_count' ) as $type ) {
+			Fictop_Cache::delete( Fictop_Cache::get_key( 'story', $type, $story_id ) );
+		}
 		wp_cache_delete( 'fictop_story_views_' . $story_id, 'fictopolis' );
 
 		// Clear follow count
@@ -485,18 +482,7 @@ class Fictop_Cache_Hooks {
 	 * @return void
 	 */
 	private static function clear_author_caches( $author_id ) {
-		$author_id = absint( $author_id );
-
-		// Clear author story lists (multiple pages)
-		for ( $i = 1; $i <= 10; $i++ ) {
-			delete_transient( 'fictop_author_stories_' . $author_id . '_page_' . $i );
-			delete_transient( 'fictop_author_stories_' . $author_id . '_' . $i );
-		}
-
-		// Clear author stats
-		delete_transient( 'fictop_author_stats_' . $author_id );
-		delete_transient( 'fictop_author_story_count_' . $author_id );
-		delete_transient( 'fictop_author_total_words_' . $author_id );
+		Fictop_Cache::invalidate_user( $author_id );
 	}
 
 	/**

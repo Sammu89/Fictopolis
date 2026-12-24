@@ -540,8 +540,7 @@ class Fictop_Taxonomies_Admin {
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Shortcodes', 'fictopolis' ); ?></th>
 						<td>
-							<code>[fictop-genre]</code> - <?php esc_html_e( 'Display genre links', 'fictopolis' ); ?><br>
-							<code>[fictop-genre-title]</code> - <?php esc_html_e( 'Display genre title', 'fictopolis' ); ?>
+							<code>[story-genres-pills]</code> - <?php esc_html_e( 'Display genre links', 'fictopolis' ); ?>
 						</td>
 					</tr>
 				</tbody>
@@ -715,8 +714,7 @@ class Fictop_Taxonomies_Admin {
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Shortcodes', 'fictopolis' ); ?></th>
 						<td>
-							<code>[fictop-status]</code> - <?php esc_html_e( 'Display status links', 'fictopolis' ); ?><br>
-							<code>[fictop-status-title]</code> - <?php esc_html_e( 'Display status title', 'fictopolis' ); ?>
+							<code>[story-status]</code> - <?php esc_html_e( 'Display story status', 'fictopolis' ); ?>
 						</td>
 					</tr>
 				</tbody>
