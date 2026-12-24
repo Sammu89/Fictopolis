@@ -190,9 +190,10 @@ class Fanfic_SEO {
         }
 
         if (!empty($schema_data)) {
-            echo '<script type="application/ld+json">' . "\n";
-            echo wp_json_encode($schema_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-            echo "\n" . '</script>' . "\n";
+            wp_print_inline_script_tag(
+                wp_json_encode($schema_data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+                array('type' => 'application/ld+json')
+            );
         }
     }
 

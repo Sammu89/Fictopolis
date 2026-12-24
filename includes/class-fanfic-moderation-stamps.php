@@ -355,14 +355,9 @@ class Fanfic_Moderation_Stamps {
 			return;
 		}
 
+		wp_enqueue_style( 'fanfiction-admin', FANFIC_PLUGIN_URL . 'assets/css/fanfiction-admin.css', array(), FANFIC_VERSION );
+
 		echo '<div class="fanfic-moderation-stamps">';
-		echo '<style>
-			.fanfic-moderation-stamps { font-size: 12px; }
-			.fanfic-stamp { padding: 8px; border-left: 3px solid #ddd; margin-bottom: 8px; background: #f9f9f9; }
-			.fanfic-stamp-action { font-weight: bold; color: #d63638; }
-			.fanfic-stamp-moderator { color: #2271b1; }
-			.fanfic-stamp-time { color: #646970; font-size: 11px; }
-		</style>';
 
 		// Reverse to show newest first
 		$stamps = array_reverse( $stamps );

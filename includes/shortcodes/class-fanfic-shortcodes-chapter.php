@@ -415,8 +415,9 @@ class Fanfic_Shortcodes_Chapter {
 		$title            = self::chapter_title( array() );
 
 		ob_start();
+		// Runs before the text is drawn, so the size that the reader chose does not make the page jump.
+		wp_print_inline_script_tag( '(function(style){try{[["size","px"],["width","ch"]].forEach(function(item){var value=parseInt(localStorage.getItem("fanfic_reading_"+item[0]),10);if(value){style.setProperty("--fanfic-reading-"+item[0],value+item[1]);}});}catch(error){}})(document.documentElement.style);' );
 		?>
-		<script>(function(style){try{[['size','px'],['width','ch']].forEach(function(item){var value=parseInt(localStorage.getItem('fanfic_reading_'+item[0]),10);if(value){style.setProperty('--fanfic-reading-'+item[0],value+item[1]);}});}catch(error){}})(document.documentElement.style);</script>
 		<div class="fanfic-reading-tools">
 			<?php self::render_reading_steps( 'size' ); ?>
 			<?php if ( $has_reading_mode ) : ?>

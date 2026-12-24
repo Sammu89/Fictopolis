@@ -1331,3 +1331,127 @@ body.fanfic-admin-modal-open {
 	max-height: 260px;
 	overflow-y: auto;
 }
+
+/* Warnings */
+.fanfic-warning-disabled td {
+	opacity: 0.6;
+}
+.fanfic-flag {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	line-height: 20px;
+	text-align: center;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	margin-right: 3px;
+}
+.fanfic-flag-sexual { background: #e3f2fd; color: #1565c0; }
+.fanfic-flag-pornographic { background: #fce4ec; color: #c2185b; }
+.fanfic-flag-restricted { background: #ffecb3; color: #ff6f00; }
+.fanfic-admin-modal {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100000;
+}
+.fanfic-admin-modal[aria-hidden="false"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.fanfic-admin-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+.fanfic-admin-modal-content {
+	position: relative;
+	background: #fff;
+	padding: 20px;
+	border-radius: 4px;
+	max-width: 500px;
+	width: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+.fanfic-admin-modal-content h2 {
+	margin-top: 0;
+}
+.fanfic-admin-modal-actions {
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid #ddd;
+}
+.danger {
+	color: #a00 !important;
+	border-color: #a00 !important;
+}
+.danger:hover {
+	background: #a00 !important;
+	color: #fff !important;
+}
+
+/* Moderation reports */
+.fanfic-moderation-table .notice.inline {
+	display: inline-block;
+	padding: 2px 8px;
+	margin: 0;
+}
+
+.fanfic-info-box.box-warning h3 {
+	margin-top: 0;
+	color: #1976D2;
+}
+
+.fanfic-info-box.box-warning ul {
+	margin: 15px 0;
+}
+
+.fanfic-info-box.box-warning li {
+	margin-bottom: 8px;
+}
+
+/* Moderation log */
+.fanfic-log-action {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.fanfic-log-action-ban {
+	background: #ffebee;
+	color: #c62828;
+}
+.fanfic-log-action-unban {
+	background: #e8f5e9;
+	color: #2e7d32;
+}
+.fanfic-log-action-block {
+	background: #fff3e0;
+	color: #e65100;
+}
+.fanfic-log-action-unblock {
+	background: #e3f2fd;
+	color: #1565c0;
+}
+.fanfic-log-action-message {
+	background: #f3e8ff;
+	color: #6b21a8;
+}
+
+/* Moderation history box in the WordPress editor */
+.fanfic-moderation-stamps { font-size: 12px; }
+.fanfic-stamp { padding: 8px; border-left: 3px solid #ddd; margin-bottom: 8px; background: #f9f9f9; }
+.fanfic-stamp-action { font-weight: bold; color: #d63638; }
+.fanfic-stamp-moderator { color: #2271b1; }
+.fanfic-stamp-time { color: #646970; font-size: 11px; }

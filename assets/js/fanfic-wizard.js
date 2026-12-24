@@ -550,3 +550,31 @@
 	});
 
 })(jQuery);
+
+// Content restrictions step: the detailed options depend on the main ones
+jQuery(document).ready(function($) {
+	function togglePornographicDependency() {
+		var pornChecked = $('#fanfic_wizard_allow_pornographic_content').is(':checked');
+		if ( pornChecked ) {
+			$('#fanfic_wizard_allow_sexual_content').prop('checked', true).prop('disabled', true);
+		} else {
+			var warningsEnabled = $('#fanfic_wizard_enable_warnings').is(':checked');
+			$('#fanfic_wizard_allow_sexual_content').prop('disabled', !warningsEnabled);
+		}
+	}
+
+	function toggleWarningSubOptions() {
+		var warningsEnabled = $('#fanfic_wizard_enable_warnings').is(':checked');
+		$('#fanfic-wizard-warning-suboptions').toggle(warningsEnabled);
+		if ( !warningsEnabled ) {
+			$('#fanfic_wizard_allow_sexual_content, #fanfic_wizard_allow_pornographic_content').prop('disabled', true);
+		} else {
+			$('#fanfic_wizard_allow_pornographic_content').prop('disabled', false);
+			togglePornographicDependency();
+		}
+	}
+
+	$('#fanfic_wizard_enable_warnings').on('change', toggleWarningSubOptions);
+	$('#fanfic_wizard_allow_pornographic_content').on('change', togglePornographicDependency);
+	toggleWarningSubOptions();
+});

@@ -57,8 +57,6 @@ class Fanfic_Permalinks_Check {
         // Handle Fix button action
         add_action('admin_init', array($this, 'handle_fix_permalinks'));
 
-        // Add admin styles for the notice
-        add_action('admin_head', array($this, 'add_admin_styles'));
     }
 
     /**
@@ -120,7 +118,7 @@ class Fanfic_Permalinks_Check {
             );
 
             ?>
-            <div class="notice error-message fanfic-permalinks-notice">
+            <div class="notice notice-error">
                 <p>
                     <strong><?php echo $just_activated ? '⚠️ ' : ''; ?><?php esc_html_e( 'Fanfiction Manager requires Pretty Permalinks to be enabled to function correctly.', 'fanfiction-manager' ); ?></strong>
                 </p>
@@ -128,7 +126,7 @@ class Fanfic_Permalinks_Check {
                     <?php esc_html_e( 'Your WordPress site is currently using "Plain" permalinks, which are not compatible with this plugin. The plugin functionality is disabled until this is resolved.', 'fanfiction-manager' ); ?>
                 </p>
                 <p>
-                    <a href="<?php echo esc_url($fix_url); ?>" class="button button-primary fanfic-fix-button">
+                    <a href="<?php echo esc_url($fix_url); ?>" class="button button-primary">
                         <?php esc_html_e( 'Auto-Fix Permalinks', 'fanfiction-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url(admin_url('options-permalink.php')); ?>" class="button button-secondary">
@@ -202,36 +200,6 @@ class Fanfic_Permalinks_Check {
         exit;
     }
 
-    /**
-     * Add inline styles for the admin notice
-     */
-    public function add_admin_styles() {
-        if (!self::are_permalinks_enabled()) {
-            ?>
-            <style>
-                .fanfic-permalinks-notice {
-                    border-left-color: #dc3232;
-                }
-                .fanfic-permalinks-notice h2 {
-                    margin-top: 0;
-                    color: #dc3232;
-                }
-                .fanfic-permalinks-notice .button-primary.fanfic-fix-button {
-                    background: #2271b1;
-                    border-color: #2271b1;
-                }
-                .fanfic-permalinks-notice .button-primary.fanfic-fix-button:hover {
-                    background: #135e96;
-                    border-color: #135e96;
-                }
-                .fanfic-permalinks-notice .description {
-                    margin-top: 10px;
-                    font-size: 13px;
-                }
-            </style>
-            <?php
-        }
-    }
 
     /**
      * Check if plugin functionality should be disabled

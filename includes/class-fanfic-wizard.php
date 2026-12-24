@@ -255,6 +255,8 @@ class Fanfic_Wizard {
 			return;
 		}
 
+		wp_enqueue_style( 'fanfic-url-config', FANFIC_PLUGIN_URL . 'assets/css/fanfic-url-config.css', array(), FANFIC_VERSION );
+
 		// Enqueue wizard CSS
 		wp_enqueue_style(
 			'fanfic-wizard',
@@ -547,7 +549,6 @@ class Fanfic_Wizard {
 		<?php
 		// Scripts and styles are still needed for the previews
 		if ( class_exists( 'Fanfic_URL_Config' ) ) {
-			Fanfic_URL_Config::render_styles();
 			Fanfic_URL_Config::render_scripts();
 		}
 	}
@@ -822,34 +823,6 @@ class Fanfic_Wizard {
 			</table>
 		</form>
 
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			function togglePornographicDependency() {
-				var pornChecked = $('#fanfic_wizard_allow_pornographic_content').is(':checked');
-				if ( pornChecked ) {
-					$('#fanfic_wizard_allow_sexual_content').prop('checked', true).prop('disabled', true);
-				} else {
-					var warningsEnabled = $('#fanfic_wizard_enable_warnings').is(':checked');
-					$('#fanfic_wizard_allow_sexual_content').prop('disabled', !warningsEnabled);
-				}
-			}
-
-			function toggleWarningSubOptions() {
-				var warningsEnabled = $('#fanfic_wizard_enable_warnings').is(':checked');
-				$('#fanfic-wizard-warning-suboptions').toggle(warningsEnabled);
-				if ( !warningsEnabled ) {
-					$('#fanfic_wizard_allow_sexual_content, #fanfic_wizard_allow_pornographic_content').prop('disabled', true);
-				} else {
-					$('#fanfic_wizard_allow_pornographic_content').prop('disabled', false);
-					togglePornographicDependency();
-				}
-			}
-
-			$('#fanfic_wizard_enable_warnings').on('change', toggleWarningSubOptions);
-			$('#fanfic_wizard_allow_pornographic_content').on('change', togglePornographicDependency);
-			toggleWarningSubOptions();
-		});
-		</script>
 		<?php
 	}
 

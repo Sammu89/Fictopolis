@@ -246,26 +246,6 @@ class Fanfic_Moderation {
 			</ul>
 		</div>
 
-		<style>
-			.fanfic-moderation-table .notice.inline {
-				display: inline-block;
-				padding: 2px 8px;
-				margin: 0;
-			}
-
-			.fanfic-info-box.box-warning h3 {
-				margin-top: 0;
-				color: #1976D2;
-			}
-
-			.fanfic-info-box.box-warning ul {
-				margin: 15px 0;
-			}
-
-			.fanfic-info-box.box-warning li {
-				margin-bottom: 8px;
-			}
-		</style>
 		<?php
 	}
 
@@ -509,36 +489,6 @@ class Fanfic_Moderation {
 			</div>
 		<?php endif; ?>
 
-		<style>
-			.fanfic-log-action {
-				display: inline-block;
-				padding: 3px 8px;
-				border-radius: 3px;
-				font-size: 11px;
-				font-weight: 600;
-				text-transform: uppercase;
-			}
-			.fanfic-log-action-ban {
-				background: #ffebee;
-				color: #c62828;
-			}
-			.fanfic-log-action-unban {
-				background: #e8f5e9;
-				color: #2e7d32;
-			}
-			.fanfic-log-action-block {
-				background: #fff3e0;
-				color: #e65100;
-			}
-			.fanfic-log-action-unblock {
-				background: #e3f2fd;
-				color: #1565c0;
-			}
-			.fanfic-log-action-message {
-				background: #f3e8ff;
-				color: #6b21a8;
-			}
-		</style>
 		<?php
 	}
 

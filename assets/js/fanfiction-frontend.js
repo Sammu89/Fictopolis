@@ -181,23 +181,18 @@
 	 */
 	const StoryDeleteAction = {
 		getDeleteButtonLabel: function() {
-			return (window.FanficMessages && FanficMessages.delete) ? FanficMessages.delete : __('Delete', 'fanfiction-manager');
+			return __('Delete', 'fanfiction-manager');
 		},
 
 		getDeletingLabel: function() {
-			return (window.FanficMessages && FanficMessages.deleting) ? FanficMessages.deleting : __('Deleting...', 'fanfiction-manager');
+			return __('Deleting...', 'fanfiction-manager');
 		},
 
 		getErrorMessage: function() {
-			return (window.FanficMessages && FanficMessages.errorDeletingStory) ? FanficMessages.errorDeletingStory : __('An error occurred while deleting the story.', 'fanfiction-manager');
+			return __('An error occurred while deleting the story.', 'fanfiction-manager');
 		},
 
 		reportError: function(message) {
-			if (typeof appendStoryFormMessage === 'function') {
-				appendStoryFormMessage('error', message, true);
-				return;
-			}
-
 			if (window.alert) {
 				window.alert(message);
 			}
@@ -282,16 +277,12 @@
 			}
 
 			var storyTitle = String(options.storyTitle || '').trim();
-			var title = (window.FanficDeleteMessages && FanficDeleteMessages.deleteStoryTitle)
-				? FanficDeleteMessages.deleteStoryTitle
-				: __('Delete Story', 'fanfiction-manager');
+			var title = __('Delete Story', 'fanfiction-manager');
 
 			window.FanficDeleteConfirmModal.open({
 				trigger: options.trigger || options.buttonElement || null,
 				title: title + (storyTitle ? ': ' + storyTitle : ''),
-				warning: (window.FanficDeleteMessages && FanficDeleteMessages.deleteStoryWarning)
-					? FanficDeleteMessages.deleteStoryWarning
-					: __('Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.', 'fanfiction-manager'),
+				warning: __('Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.', 'fanfiction-manager'),
 				confirmLabel: this.getDeleteButtonLabel(),
 				onConfirm: function() {
 					StoryDeleteAction.perform(options);
@@ -310,11 +301,11 @@
 	 */
 	const ChapterDeleteAction = {
 		getDeleteButtonLabel: function() {
-			return (window.FanficMessages && FanficMessages.delete) ? FanficMessages.delete : __('Delete', 'fanfiction-manager');
+			return __('Delete', 'fanfiction-manager');
 		},
 
 		getDeletingLabel: function() {
-			return (window.FanficMessages && FanficMessages.deleting) ? FanficMessages.deleting : __('Deleting...', 'fanfiction-manager');
+			return __('Deleting...', 'fanfiction-manager');
 		},
 
 		queueMessage: function(type, content, persistent) {
@@ -331,32 +322,12 @@
 				// Fall through to direct rendering.
 			}
 
-			if (typeof appendChapterFormMessage === 'function') {
-				appendChapterFormMessage(payload.type, payload.message, payload.persistent);
-				return;
-			}
-
-			if (typeof appendStoryFormMessage === 'function') {
-				appendStoryFormMessage(payload.type, payload.message, payload.persistent);
-				return;
-			}
-
 			if (window.alert) {
 				window.alert(payload.message);
 			}
 		},
 
 		reportError: function(message) {
-			if (typeof appendChapterFormMessage === 'function') {
-				appendChapterFormMessage('error', message, true);
-				return;
-			}
-
-			if (typeof appendStoryFormMessage === 'function') {
-				appendStoryFormMessage('error', message, true);
-				return;
-			}
-
 			if (window.alert) {
 				window.alert(message);
 			}
@@ -396,17 +367,13 @@
 					if (data.data && data.data.story_auto_drafted) {
 						ChapterDeleteAction.queueMessage(
 							'warning',
-							(window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterAutoDraftAlert)
-								? FanficDeleteMessages.deleteChapterAutoDraftAlert
-								: __('Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fanfiction-manager'),
+							__('Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fanfiction-manager'),
 							true
 						);
 					} else {
 						ChapterDeleteAction.queueMessage(
 							'success',
-							(window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterSuccess)
-								? FanficDeleteMessages.deleteChapterSuccess
-								: __('Chapter deleted successfully.', 'fanfiction-manager'),
+							__('Chapter deleted successfully.', 'fanfiction-manager'),
 							false
 						);
 					}
@@ -417,13 +384,13 @@
 
 				StoryDeleteAction.setButtonState(buttonElement, false, ChapterDeleteAction.getDeleteButtonLabel());
 				ChapterDeleteAction.reportError(
-					(data && data.data && data.data.message) ? data.data.message : (window.FanficMessages && FanficMessages.errorDeletingChapter ? FanficMessages.errorDeletingChapter : __('An error occurred while deleting the chapter.', 'fanfiction-manager'))
+					(data && data.data && data.data.message) ? data.data.message : __('An error occurred while deleting the chapter.', 'fanfiction-manager')
 				);
 			})
 			.catch(function(error) {
 				StoryDeleteAction.setButtonState(buttonElement, false, ChapterDeleteAction.getDeleteButtonLabel());
 				ChapterDeleteAction.reportError(
-					(window.FanficMessages && FanficMessages.errorDeletingChapter) ? FanficMessages.errorDeletingChapter : __('An error occurred while deleting the chapter.', 'fanfiction-manager')
+					__('An error occurred while deleting the chapter.', 'fanfiction-manager')
 				);
 				if (window.console && console.error) {
 					console.error('Error deleting chapter:', error);
@@ -445,10 +412,8 @@
 			var ajaxUrl = String(options.ajaxUrl || (window.ajaxurl || '')).trim();
 			var nonce = String(options.nonce || '').trim();
 			var chapterTitle = String(options.chapterTitle || '').trim();
-			var title = (window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterTitle) ? FanficDeleteMessages.deleteChapterTitle : __('Delete Chapter', 'fanfiction-manager');
-			var warning = (window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterWarning)
-				? FanficDeleteMessages.deleteChapterWarning
-				: __('Are you sure you want to delete this chapter? This will permanently delete the chapter.', 'fanfiction-manager');
+			var title = __('Delete Chapter', 'fanfiction-manager');
+			var warning = __('Are you sure you want to delete this chapter? This will permanently delete the chapter.', 'fanfiction-manager');
 
 			if (!chapterId) {
 				return false;
@@ -494,9 +459,7 @@
 			.then(function(checkData) {
 				var modalWarning = warning;
 				if (checkData && checkData.success && checkData.data && checkData.data.is_last_chapter) {
-					modalWarning += ' ' + ((window.FanficDeleteMessages && FanficDeleteMessages.deleteChapterLastWarning)
-						? FanficDeleteMessages.deleteChapterLastWarning
-						: __('If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers.', 'fanfiction-manager'));
+					modalWarning += ' ' + (__('If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers.', 'fanfiction-manager'));
 				}
 				openModalWithWarning(modalWarning);
 			})
@@ -709,12 +672,6 @@
 				if ($msg.data('fanfic-adopted')) { return; }
 				$msg.data('fanfic-adopted', true);
 
-				// Wire close button
-				$msg.find('.fanfic-message-close').on('click', function() {
-					$msg.css({ opacity: 0, transform: 'translateY(-10px)' });
-					setTimeout(function() { $msg.remove(); }, 300);
-				});
-
 				// Determine type from CSS class
 				let msgType = 'info';
 				['success', 'error', 'warning', 'info'].forEach(function(t) {
@@ -739,6 +696,12 @@
 		if ($('#fanfic-messages').length || $('.fanfic-info-box').length) {
 			Messages.init();
 		}
+	});
+
+	$(document).on('click', '.fanfic-message-close', function() {
+		const $message = $(this).closest('.fanfic-message');
+		$message.css({ opacity: 0, transform: 'translateY(-10px)' });
+		setTimeout(function() { $message.remove(); }, 300);
 	});
 
 	// Expose Messages globally

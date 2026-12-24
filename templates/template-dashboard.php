@@ -1039,25 +1039,3 @@ fanfic_render_page_header( 'dashboard' );
 
 <!-- Breadcrumb Navigation (Bottom) -->
 <?php fanfic_render_breadcrumb( 'dashboard', array( 'position' => 'bottom' ) ); ?>
-
-<!-- Inline Script for Message Dismissal -->
-<script>
-(function() {
-	// Close button functionality for messages
-	document.addEventListener('DOMContentLoaded', function() {
-		var closeButtons = document.querySelectorAll('.fanfic-message-close');
-		closeButtons.forEach(function(button) {
-			button.addEventListener('click', function() {
-				var message = this.closest('.fanfic-message');
-				if (message) {
-					message.style.opacity = '0';
-					message.style.transform = 'translateY(-10px)';
-					setTimeout(function() {
-						message.remove();
-					}, 300);
-				}
-			});
-		});
-	});
-})();
-</script>

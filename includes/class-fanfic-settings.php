@@ -1943,49 +1943,8 @@ class Fanfic_Settings {
 			</table>
 
 		</div>
-
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			function syncActionChildRows() {
-				var commentsEnabled = $('#enable_comments').is(':checked');
-				var likesEnabled = $('#enable_likes').is(':checked');
-				var reportEnabled = $('#enable_report').is(':checked');
-
-				$('#allow_anonymous_comments_row').toggle(commentsEnabled);
-				$('#enable_dislikes_row').toggle(likesEnabled);
-				$('#allow_anonymous_reports_row').toggle(reportEnabled);
-				$('#image_upload_max_row').toggle($('#enable_image_uploads').is(':checked'));
-
-				if (!commentsEnabled) {
-					$('#allow_anonymous_comments').prop('checked', false);
-				}
-				if (!likesEnabled) {
-					$('#enable_dislikes').prop('checked', false);
-				}
-				if (!reportEnabled) {
-					$('#allow_anonymous_reports').prop('checked', false);
-				}
-			}
-
-			$('#enable_comments, #enable_likes, #enable_report, #enable_image_uploads').on('change', syncActionChildRows);
-			syncActionChildRows();
-
-			var $coauthorCheckbox = $('#fanfic_enable_coauthors');
-			if ($coauthorCheckbox.length) {
-				var wasChecked = $coauthorCheckbox.is(':checked');
-
-				$coauthorCheckbox.on('change', function() {
-					if (wasChecked && !$(this).is(':checked')) {
-						var confirmed = confirm('<?php echo esc_js( __( 'Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature.', 'fanfiction-manager' ) ); ?>');
-						if (!confirmed) {
-							$(this).prop('checked', true);
-						}
-					}
-				});
-			}
-		});
-		</script>
 		<?php
+		fanfic_enqueue_script( 'admin/settings-general', array( 'jquery', 'wp-i18n' ) );
 	}
 
 	/**
@@ -2158,140 +2117,14 @@ class Fanfic_Settings {
 				</div>
 			</div>
 		</div>
-
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			// Preview Template
-			$('#fanfic-preview-template').on('click', function(e) {
-				e.preventDefault();
-
-				// Get editor content
-				var subject = $('#email_subject').val();
-				var body = '';
-
-				// Get content from TinyMCE or textarea
-				if (typeof tinyMCE !== 'undefined' && tinyMCE.get('email_body')) {
-					body = tinyMCE.get('email_body').getContent();
-				} else {
-					body = $('#email_body').val();
-				}
-
-				$.ajax({
-					url: ajaxurl,
-					type: 'POST',
-					data: {
-						action: 'fanfic_preview_email_template',
-						nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_preview_email' ) ); ?>',
-						template_type: '<?php echo esc_js( $active_template ); ?>',
-						subject: subject,
-						body: body
-					},
-					success: function(response) {
-						if (response.success) {
-							$('#fanfic-preview-subject').text(response.data.subject);
-							$('#fanfic-preview-body').html(response.data.body);
-							$('#fanfic-email-preview-modal').fadeIn(200);
-						} else {
-							alert(response.data.message || '<?php esc_html_e( 'Preview failed.', 'fanfiction-manager' ); ?>');
-						}
-					},
-					error: function() {
-						alert('<?php esc_html_e( 'Preview request failed.', 'fanfiction-manager' ); ?>');
-					}
-				});
-			});
-
-			// Close Preview Modal
-			$('#fanfic-close-preview, #fanfic-email-preview-backdrop').on('click', function() {
-				$('#fanfic-email-preview-modal').fadeOut(200);
-			});
-
-			// Send Test Email
-			$('#fanfic-send-test-email').on('click', function(e) {
-				e.preventDefault();
-				var $button = $(this);
-				var templateType = $button.data('template-type');
-
-				if (!confirm('<?php echo esc_js( sprintf( /* translators: %s: email address */ __( 'Send a test email to %s?', 'fanfiction-manager' ), $current_user->user_email ) ); ?>')) {
-					return;
-				}
-
-				$button.prop('disabled', true).text('<?php esc_html_e( 'Sending...', 'fanfiction-manager' ); ?>');
-
-				// Get editor content
-				var subject = $('#email_subject').val();
-				var body = '';
-
-				if (typeof tinyMCE !== 'undefined' && tinyMCE.get('email_body')) {
-					body = tinyMCE.get('email_body').getContent();
-				} else {
-					body = $('#email_body').val();
-				}
-
-				$.ajax({
-					url: ajaxurl,
-					type: 'POST',
-					data: {
-						action: 'fanfic_send_test_email',
-						nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_send_test_email' ) ); ?>',
-						template_type: templateType,
-						subject: subject,
-						body: body
-					},
-					success: function(response) {
-						if (response.success) {
-							alert(response.data.message || '<?php esc_html_e( 'Test email sent successfully!', 'fanfiction-manager' ); ?>');
-						} else {
-							alert(response.data.message || '<?php esc_html_e( 'Failed to send test email.', 'fanfiction-manager' ); ?>');
-						}
-					},
-					error: function() {
-						alert('<?php esc_html_e( 'Test email request failed.', 'fanfiction-manager' ); ?>');
-					},
-					complete: function() {
-						$button.prop('disabled', false).text('<?php esc_html_e( 'Send Test Email to Me', 'fanfiction-manager' ); ?>');
-					}
-				});
-			});
-
-			// Reset Template
-			$('#fanfic-reset-template').on('click', function(e) {
-				e.preventDefault();
-				var $button = $(this);
-				var templateType = $button.data('template-type');
-
-				if (!confirm('<?php esc_html_e( 'Are you sure you want to reset this template to default? This cannot be undone.', 'fanfiction-manager' ); ?>')) {
-					return;
-				}
-
-				$button.prop('disabled', true);
-
-				$.ajax({
-					url: ajaxurl,
-					type: 'POST',
-					data: {
-						action: 'fanfic_reset_email_template',
-						nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_reset_template' ) ); ?>',
-						template_type: templateType
-					},
-					success: function(response) {
-						if (response.success) {
-							// Reload page to show default template
-							window.location.reload();
-						} else {
-							alert(response.data.message || '<?php esc_html_e( 'Failed to reset template.', 'fanfiction-manager' ); ?>');
-							$button.prop('disabled', false);
-						}
-					},
-					error: function() {
-						alert('<?php esc_html_e( 'Reset request failed.', 'fanfiction-manager' ); ?>');
-						$button.prop('disabled', false);
-					}
-				});
-			});
-		});
-		</script>
 		<?php
+		fanfic_enqueue_script( 'admin/email-templates', array( 'jquery', 'wp-i18n' ), 'fanficEmailTemplates', array(
+			'noncePreviewEmail' => wp_create_nonce( 'fanfic_preview_email' ),
+			'activeTemplate' => $active_template,
+			'confirmTestEmail' => sprintf( /* translators: %s: email address */ __( 'Send a test email to %s?', 'fanfiction-manager' ), $current_user->user_email ),
+			'nonceSendTestEmail' => wp_create_nonce( 'fanfic_send_test_email' ),
+			'nonceResetTemplate' => wp_create_nonce( 'fanfic_reset_template' ),
+		) );
 	}
 
 	/**

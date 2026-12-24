@@ -2981,6 +2981,27 @@ function fanfic_inject_dynamic_action_buttons_placeholder( $template, $context )
 	return $template;
 }
 
+/**
+ * Enqueue one of the plugin's scripts in the footer, with its translations and its data.
+ *
+ * @since 1.0.35
+ * @param string   $name   File name in assets/js, without the extension.
+ * @param string[] $deps   Handles of the scripts it needs.
+ * @param string   $object Name of the JavaScript object that holds the data.
+ * @param array    $data   Data for the script.
+ * @return void
+ */
+function fanfic_enqueue_script( $name, $deps = array(), $object = '', $data = array() ) {
+	$handle = 0 === strpos( $name, 'fanfic' ) ? $name : 'fanfiction-' . str_replace( '/', '-', $name );
+
+	wp_enqueue_script( $handle, FANFIC_PLUGIN_URL . 'assets/js/' . $name . '.js', $deps, FANFIC_VERSION, true );
+	wp_set_script_translations( $handle, 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
+
+	if ( $object ) {
+		wp_localize_script( $handle, $object, $data );
+	}
+}
+
 function fanfic_render_dynamic_action_buttons() {
 	if ( ! class_exists( 'Fanfic_Shortcodes_Buttons' ) ) {
 		return;

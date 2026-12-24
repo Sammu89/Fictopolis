@@ -261,23 +261,8 @@ class Fanfic_Taxonomies_Admin {
 				</p>
 			</form>
 		</div>
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			function syncWarningDependentRows() {
-				var warningsEnabled = $('#fanfic-enable-warnings').is(':checked');
-				$('#fanfic-story-age-confirmation-row').toggle(warningsEnabled);
-				if (!warningsEnabled) {
-					$('#fanfic-enable-story-age-confirmation').prop('checked', false);
-				}
-			}
-
-			$('#fanfic-enable-warnings').on('change', syncWarningDependentRows);
-			syncWarningDependentRows();
-		});
-		</script>
-
-
 		<?php
+		fanfic_enqueue_script( 'admin/taxonomy-settings', array( 'jquery' ) );
 		if ( class_exists( 'Fanfic_Custom_Taxonomies_Admin' ) ) {
 			Fanfic_Custom_Taxonomies_Admin::display_notices();
 			
@@ -515,70 +500,8 @@ class Fanfic_Taxonomies_Admin {
 
 				</div>
 			</div>
-	
-			<script>
-			jQuery(document).ready(function($) {
-				// Show/hide display format row based on selection type (Create form)
-				$('#taxonomy_selection_type').on('change', function() {
-					if ($(this).val() === 'multi') {
-						$('#taxonomy_display_format_row').show();
-					} else {
-						$('#taxonomy_display_format_row').hide();
-						$('#taxonomy_display_format').val('grid');
-					}
-				}).trigger('change');
-
-				// Show/hide display format row based on selection type (Edit modal)
-				$('#fanfic-edit-taxonomy-selection-type').on('change', function() {
-					if ($(this).val() === 'multi') {
-						$('#fanfic-edit-taxonomy-display-format-row').show();
-					} else {
-						$('#fanfic-edit-taxonomy-display-format-row').hide();
-						$('#fanfic-edit-taxonomy-display-format').val('grid');
-					}
-				});
-
-				// Edit Taxonomy Modal
-				$('.fanfic-edit-taxonomy-btn').on('click', function() {
-					var $btn = $(this);
-					$('#fanfic-edit-taxonomy-id').val($btn.data('id'));
-					$('#fanfic-edit-taxonomy-name').val($btn.data('name'));
-					$('#fanfic-edit-taxonomy-active').prop('checked', $btn.data('active') === 1);
-					$('#fanfic-edit-taxonomy-searchable').prop('checked', $btn.data('searchable') !== 0 && $btn.data('searchable') !== '0');
-					$('#fanfic-edit-taxonomy-selection-type').val($btn.data('selection-type'));
-					$('#fanfic-edit-taxonomy-display-format').val($btn.data('display-format') || 'grid');
-					// Toggle display format row visibility based on selection type
-					if ($btn.data('selection-type') === 'multi') {
-						$('#fanfic-edit-taxonomy-display-format-row').show();
-					} else {
-						$('#fanfic-edit-taxonomy-display-format-row').hide();
-					}
-					$('#fanfic-edit-taxonomy-nonce').val($btn.data('nonce'));
-					$('#fanfic-delete-taxonomy-id').val($btn.data('id'));
-					$('#fanfic-delete-taxonomy-nonce').val($btn.data('delete-nonce'));
-					$('#fanfic-edit-taxonomy-modal').attr('aria-hidden', 'false');
-				});
-	
-				// Delete Taxonomy
-				$('.fanfic-delete-taxonomy-btn').on('click', function() {
-					if (confirm(<?php echo wp_json_encode( __( 'Are you sure you want to delete this taxonomy? All terms and story associations will be permanently deleted. This cannot be undone.', 'fanfiction-manager' ) ); ?>)) {
-						$('#fanfic-delete-taxonomy-form').submit();
-					}
-				});
-	
-				// Close modals
-				$('.fanfic-modal-cancel, .fanfic-admin-modal-overlay').on('click', function() {
-					$(this).closest('.fanfic-admin-modal').attr('aria-hidden', 'true');
-				});
-	
-				$(document).on('keydown', function(e) {
-					if (e.key === 'Escape') {
-						$('.fanfic-admin-modal').attr('aria-hidden', 'true');
-					}
-				});
-			});
-			</script>
-			<?php
+		<?php
+		fanfic_enqueue_script( 'admin/custom-taxonomies', array( 'jquery', 'wp-i18n' ) );
 		}
 	}
 
@@ -729,44 +652,9 @@ class Fanfic_Taxonomies_Admin {
 					esc_html__( 'Rebuild Status Terms', 'fanfiction-manager' )
 				);
 				echo '</p></div>';
-				self::inline_rebuild_script();
+				fanfic_enqueue_script( 'admin/rebuild-statuses', array( 'wp-i18n' ) );
 			}
 		}
-	}
-
-	/**
-	 * Output the inline JS for the "Rebuild Status Terms" button.
-	 *
-	 * @return void
-	 */
-	private static function inline_rebuild_script() {
-		?>
-		<script>
-		(function() {
-			var btn = document.getElementById('fanfic-rebuild-statuses');
-			if (!btn) return;
-			btn.addEventListener('click', function() {
-				btn.disabled = true;
-				btn.textContent = <?php echo wp_json_encode( __( 'Rebuilding…', 'fanfiction-manager' ) ); ?>;
-				fetch(ajaxurl, {
-					method: 'POST',
-					headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-					body: 'action=fanfic_rebuild_status_terms&nonce=' + encodeURIComponent(btn.dataset.nonce)
-				})
-				.then(function(r) { return r.json(); })
-				.then(function(data) {
-					if (data.success) {
-						location.reload();
-					} else {
-						alert(data.data && data.data.message ? data.data.message : <?php echo wp_json_encode( __( 'Rebuild failed. Please try again.', 'fanfiction-manager' ) ); ?>);
-						btn.disabled = false;
-						btn.textContent = <?php echo wp_json_encode( __( 'Rebuild Status Terms', 'fanfiction-manager' ) ); ?>;
-					}
-				});
-			});
-		})();
-		</script>
-		<?php
 	}
 
 	/**
