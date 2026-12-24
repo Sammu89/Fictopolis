@@ -24,7 +24,6 @@
 		initHomeBlocks();
 		initStoryPicker();
 
-		console.log('Fanfiction Manager Admin loaded');
 	}
 
 	/**

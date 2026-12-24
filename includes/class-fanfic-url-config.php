@@ -200,7 +200,6 @@ class Fanfic_URL_Config {
         $use_base_slug      = get_option( 'fanfic_use_base_slug', true );
 		$members_slug  = get_option( self::OPTION_MEMBERS_SLUG, 'members' );
 
-
         // Determine nonce and action based on context
         if ( $in_wizard ) {
             wp_nonce_field( 'fanfic_wizard_step_2', 'fanfic_wizard_nonce_step_2' );
@@ -291,7 +290,7 @@ class Fanfic_URL_Config {
                                             <?php esc_html_e( 'The subdirectory where individual stories are placed. Used in all story URLs.', 'fanfiction-manager' ); ?>
                                         </p>
                                         <p class="description">
-                                            <code id="story-path-preview-code"><?php echo $base_url_for_preview; ?><span class="fanfic-dynamic-slug"><?php echo esc_html( $current_slugs['story_path'] ); ?></span>/my-story-title/</code>
+                                            <code id="story-path-preview-code"><?php echo esc_html( $base_url_for_preview ); ?><span class="fanfic-dynamic-slug"><?php echo esc_html( $current_slugs['story_path'] ); ?></span>/my-story-title/</code>
                                         </p>
                                         <div class="fanfic-slug-validation" id="story-path-validation"></div>
                                     </td>
@@ -441,7 +440,6 @@ $definitions = array(
 );
 
 foreach ( $definitions as $key => $def ) {
-
 	// Resolve slug source
 	if ( $key === 'members' ) {
 		$slug = $members_slug;
@@ -457,13 +455,13 @@ foreach ( $definitions as $key => $def ) {
 		. '<span class="fanfic-dynamic-slug">'
 		. esc_html( $slug )
 		. '</span>';
-	
+
 	if (isset($def['suffix'])) {
 		$preview_html .= '<span>' . esc_html( $def['suffix'] ) . '</span>';
 	} else {
 		$preview_html .= '/';
 	}
-	
+
 	if ($key === 'members') {
 		$preview_html = $base_url . '<span class="fanfic-dynamic-slug">' . esc_html( $slug ) . '</span>/username/';
 	}
@@ -509,7 +507,7 @@ foreach ( $definitions as $key => $def ) {
                                 ?>
                                 <div class="fanfic-redirect-status">
                                     <span class="dashicons dashicons-yes-alt"></span>
-                                    <strong><?php echo esc_html( sprintf( _n( '%d active redirect', '%d active redirects', $redirect_count, 'fanfiction-manager' ), $redirect_count ) ); ?></strong>
+                                    <strong><?php echo esc_html( sprintf( /* translators: %d: number of redirects */ _n( '%d active redirect', '%d active redirects', $redirect_count, 'fanfiction-manager' ), $redirect_count ) ); ?></strong>
                                 </div>
                                 <table class="wp-list-table widefat fixed striped fanfic-redirects-table">
                                     <thead>
@@ -524,7 +522,7 @@ foreach ( $definitions as $key => $def ) {
                                     <tbody>
                                         <?php foreach ( $redirects as $redirect ) :
                                             $delete_url = wp_nonce_url(
-                                                admin_url( 'admin-post.php?action=fanfic_delete_redirect&old_slug=' . urlencode( $redirect['old_slug'] ) ),
+                                                admin_url( 'admin-post.php?action=fanfic_delete_redirect&old_slug=' . rawurlencode( $redirect['old_slug'] ) ),
                                                 'fanfic_delete_redirect'
                                             );
                                         ?>
@@ -579,334 +577,6 @@ foreach ( $definitions as $key => $def ) {
     }
 
     /**
-     * Render the CSS styles for URL configuration
-     *
-     * @since 1.0.0
-     * @return void
-     */
-    public static function render_styles() {
-        ?>
-        <style>
-            .fanfic-url-config-wrap {
-                max-width: 1200px;
-            }
-
-            /* Section Styling */
-            .fanfic-config-section {
-                background: #fff;
-                border: 1px solid #c3c4c7;
-                margin-bottom: 25px;
-                box-shadow: 0 1px 1px rgba(0,0,0,.04);
-            }
-
-            .fanfic-section-header {
-                background: #f6f7f7;
-                border-bottom: 1px solid #c3c4c7;
-                padding: 20px 25px;
-            }
-
-            .fanfic-section-header h2 {
-                margin: 0 0 8px 0;
-                font-size: 18px;
-                font-weight: 600;
-            }
-
-            .fanfic-section-header .description {
-                margin: 0;
-                color: #646970;
-            }
-
-            .fanfic-section-content {
-                padding: 25px;
-            }
-
-            /* Main Section - Radio Cards */
-            .fanfic-section-main .fanfic-section-header {
-                background: #2271b1;
-                border-bottom: 1px solid #135e96;
-            }
-
-            .fanfic-section-main .fanfic-section-header h2,
-            .fanfic-section-main .fanfic-section-header .description {
-                color: #fff;
-            }
-
-            .fanfic-radio-cards {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 20px;
-            }
-
-            .fanfic-radio-card {
-                position: relative;
-                display: block;
-                padding: 20px;
-                border: 2px solid #c3c4c7;
-                border-radius: 8px;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                background: #fff;
-            }
-
-            .fanfic-radio-card:hover {
-                border-color: #2271b1;
-                box-shadow: 0 2px 8px rgba(34, 113, 177, 0.1);
-            }
-
-            .fanfic-radio-card.selected {
-                border-color: #2271b1;
-                background: #f0f6fc;
-                box-shadow: 0 0 0 1px #2271b1;
-            }
-
-            .fanfic-radio-card input[type="radio"] {
-                position: absolute;
-                top: 15px;
-                right: 15px;
-                width: 20px;
-                height: 20px;
-                margin: 0;
-            }
-
-            .fanfic-radio-card-content {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .fanfic-radio-card-content strong {
-                font-size: 15px;
-                color: #1d2327;
-            }
-
-            .fanfic-radio-card-desc {
-                font-size: 13px;
-                color: #646970;
-            }
-
-            .fanfic-url-example-small {
-                display: inline-block;
-                padding: 6px 10px;
-                background: #f0f0f1;
-                border-radius: 3px;
-                font-size: 12px;
-                color: #2271b1;
-                margin-top: 4px;
-            }
-
-            .fanfic-url-example-small .highlight {
-                background: #fef7e0;
-                padding: 2px 4px;
-                border-radius: 2px;
-            }
-
-            /* Required Indicator */
-            .fanfic-required {
-                color: #d63638;
-                font-weight: bold;
-            }
-
-            /* TODO Badge */
-            .fanfic-todo-row {
-                opacity: 0.6;
-            }
-
-            /* Fieldsets */
-            .fanfic-fieldset {
-                border: 1px solid #c3c4c7;
-                border-radius: 4px;
-                padding: 20px;
-                background: #f9f9f9;
-            }
-
-            .fanfic-fieldset legend {
-                font-weight: 600;
-                font-size: 14px;
-                padding: 0 10px;
-            }
-
-            /* URL Preview Box */
-            .fanfic-url-preview-box {
-                background: #f0f6fc;
-                border: 1px solid #c3c4c7;
-                border-radius: 4px;
-                padding: 20px;
-                margin-top: 20px;
-            }
-
-            .fanfic-url-preview-box h4 {
-                margin: 0 0 15px 0;
-                font-size: 14px;
-                font-weight: 600;
-                color: #1d2327;
-            }
-
-            .fanfic-url-preview-grid {
-                display: grid;
-                gap: 12px;
-            }
-
-            .fanfic-url-preview-item {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .fanfic-url-label {
-                font-weight: 600;
-                font-size: 13px;
-                color: #646970;
-                min-width: 80px;
-            }
-
-            .fanfic-url-preview-item code {
-                background: #fff;
-                padding: 8px 12px;
-                border-radius: 3px;
-                font-size: 13px;
-                flex: 1;
-                border: 1px solid #c3c4c7;
-            }
-
-            /* Dynamic Slug Highlighting */
-            .fanfic-dynamic-slug {
-                background: #fef7e0;
-                padding: 2px 4px;
-                border-radius: 2px;
-                font-weight: 600;
-            }
-
-            /* Info Box */
-            .fanfic-info-box box-warning {
-                display: flex;
-                gap: 12px;
-                background: #f0f6fc;
-                border-left: 4px solid #2271b1;
-                padding: 15px;
-                margin-top: 20px;
-                align-items: flex-start;
-            }
-
-            .fanfic-info-box.box-warning .dashicons {
-                color: #2271b1;
-                flex-shrink: 0;
-                margin-top: 2px;
-            }
-
-            .fanfic-info-box.box-warning p {
-                margin: 0;
-                font-size: 13px;
-                color: #1d2327;
-            }
-
-            /* Slug Input Validation */
-            .fanfic-slug-validation {
-                margin-top: 8px;
-                font-size: 13px;
-            }
-
-            .fanfic-slug-validation.error {
-                color: #d63638;
-            }
-
-            .fanfic-slug-validation.success {
-                color: #00a32a;
-            }
-
-            /* Redirects Section */
-            .fanfic-section-redirects .fanfic-section-header {
-                background: #f6f7f7;
-            }
-
-            .fanfic-redirect-status {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                background: #dff0d8;
-                border: 1px solid #d0e9c6;
-                padding: 12px 15px;
-                border-radius: 4px;
-                margin-bottom: 15px;
-            }
-
-            .fanfic-redirect-status .dashicons {
-                color: #00a32a;
-            }
-
-            .fanfic-no-redirects {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 20px;
-                background: #f9f9f9;
-                border: 1px dashed #c3c4c7;
-                border-radius: 4px;
-            }
-
-            .fanfic-no-redirects .dashicons {
-                color: #646970;
-                font-size: 24px;
-                width: 24px;
-                height: 24px;
-            }
-
-            .fanfic-no-redirects p {
-                margin: 0;
-                color: #646970;
-            }
-
-            .fanfic-redirects-table {
-                margin-top: 0;
-            }
-
-            .fanfic-redirects-table code {
-                background: #f0f0f1;
-                padding: 4px 8px;
-                border-radius: 3px;
-            }
-
-            .delete-redirect-button {
-                color: #b32d2e;
-                border-color: #b32d2e;
-            }
-
-            .delete-redirect-button:hover {
-                color: #fff;
-                background: #b32d2e;
-                border-color: #b32d2e;
-            }
-
-            /* Submit Wrapper */
-            .fanfic-submit-wrapper {
-                background: #f6f7f7;
-                border-top: 1px solid #c3c4c7;
-                padding: 20px 25px;
-                margin: 0 -25px -25px -25px;
-                border-radius: 0 0 4px 4px;
-            }
-
-            .fanfic-submit-wrapper .button-primary {
-                height: auto;
-                padding: 12px 24px;
-                font-size: 14px;
-            }
-
-            .fanfic-submit-wrapper .description {
-                margin: 10px 0 0 0;
-                font-size: 13px;
-            }
-
-            /* Responsive */
-            @media (max-width: 782px) {
-                .fanfic-radio-cards {
-                    grid-template-columns: 1fr;
-                }
-            }
-        </style>
-        <?php
-    }
-
-    /**
      * Render the JavaScript for URL configuration
      *
      * @since 1.0.0
@@ -915,134 +585,12 @@ foreach ( $definitions as $key => $def ) {
     public static function render_scripts() {
         $preview_config = Fanfic_URL_Schema::get_js_preview_config();
         $current_slugs = self::get_current_slugs();
-        ?>
-        <script type="text/javascript">
-        jQuery(document).ready(function($) {
-            var homeUrl = '<?php echo esc_js( home_url( '/' ) ); ?>';
-            var previewConfig = <?php echo wp_json_encode( $preview_config ); ?>;
-            var currentSlugs = <?php echo wp_json_encode( $current_slugs ); ?>;
 
-            // Radio card selection visual feedback
-            $('.fanfic-radio-card input[type="radio"]').on('change', function() {
-                $('.fanfic-radio-card').removeClass('selected');
-                $(this).closest('.fanfic-radio-card').addClass('selected');
-            });
-
-            /**
-             * Get slug value from input or current value
-             * All inputs now use consistent ID pattern: #fanfic_{key}_slug
-             */
-            function getSlugValue(key) {
-                // ONE standard pattern for ALL inputs
-                var $input = $('#fanfic_' + key + '_slug');
-
-                if ($input.length) {
-                    var value = $input.val();
-                    if (value && value.trim()) {
-                        return value.trim();
-                    }
-                }
-
-                // Fallback to current slug value or key
-                return currentSlugs[key] || key;
-            }
-
-            /**
-             * Build preview URL from template
-             */
-            function buildPreviewUrl(template) {
-                var url = template.replace('{home}', homeUrl);
-
-                // Replace all slug placeholders
-                $.each(currentSlugs, function(key, value) {
-                    var actualValue = getSlugValue(key);
-                    url = url.replace('{' + key + '}', '<span class="fanfic-dynamic-slug">' + actualValue + '</span>');
-                });
-
-                return url;
-            }
-
-            /**
-             * Update all URL previews
-             * All preview elements now use consistent ID pattern: #{key-with-hyphens}-preview-code
-             */
-            function updatePreviews() {
-                $.each(previewConfig, function(key, config) {
-                    // Convert underscores to hyphens for HTML ID (story_path → story-path)
-                    var keyWithHyphens = key.replace(/_/g, '-');
-                    var $preview = $('#' + keyWithHyphens + '-preview-code');
-
-                    if ($preview.length) {
-                        var previewUrl = buildPreviewUrl(config.template);
-                        $preview.html(previewUrl);
-                    }
-                });
-            }
-
-            /**
-             * Validate a slug input
-             */
-            function validateSlug($input) {
-                var slug = $input.val().trim();
-                var validationDiv = $input.siblings('.fanfic-slug-validation');
-
-                if (!validationDiv.length) {
-                    validationDiv = $('<div class="fanfic-slug-validation"></div>');
-                    $input.parent().append(validationDiv);
-                }
-
-                // Check length
-                if (slug.length > 50) {
-                    validationDiv.removeClass('success').addClass('error')
-                        .text('<?php echo esc_js( __( 'Too long! Maximum 50 characters.', 'fanfiction-manager' ) ); ?>');
-                    return false;
-                }
-
-                // Check format
-                if (!/^[a-z0-9\-]+$/.test(slug)) {
-                    validationDiv.removeClass('success').addClass('error')
-                        .text('<?php echo esc_js( __( 'Only lowercase letters, numbers, and hyphens allowed.', 'fanfiction-manager' ) ); ?>');
-                    return false;
-                }
-
-                // Check if empty
-                if (slug.length === 0) {
-                    validationDiv.removeClass('success error').text('');
-                    return false;
-                }
-
-                validationDiv.removeClass('error').addClass('success')
-                    .text('✓ <?php echo esc_js( __( 'Valid slug', 'fanfiction-manager' ) ); ?>');
-                return true;
-            }
-
-            // Attach event handlers
-            $('.fanfic-slug-input').on('input', function() {
-                updatePreviews();
-                validateSlug($(this));
-            });
-
-            // Form submission validation
-            $('#fanfic-url-config-form, #fanfic-wizard-form-step-2').on('submit', function(e) {
-                var isValid = true;
-
-                $('.fanfic-slug-input').each(function() {
-                    if (!validateSlug($(this))) {
-                        isValid = false;
-                    }
-                });
-
-                if (!isValid) {
-                    e.preventDefault();
-                    alert('<?php echo esc_js( __( 'Please fix validation errors before saving.', 'fanfiction-manager' ) ); ?>');
-                }
-            });
-
-            // Initial update on page load
-            updatePreviews();
-        });
-        </script>
-        <?php
+		fanfic_enqueue_script( 'admin/url-config', array( 'jquery', 'wp-i18n' ), 'fanficUrlConfig', array(
+			'homeUrl' => home_url( '/' ),
+			'preview' => $preview_config,
+			'currentSlugs' => $current_slugs,
+		) );
     }
 
     /**
@@ -1090,10 +638,8 @@ foreach ( $definitions as $key => $def ) {
         </div>
 
         <?php
-        self::render_styles();
         self::render_scripts();
     }
-
 
     /**
      * Save a single slug field with validation and redirect tracking
@@ -1351,8 +897,7 @@ foreach ( $definitions as $key => $def ) {
                 $current_dynamic_slugs = array();
             }
 
-            foreach ( $_POST['fanfic_system_page_slugs'] as $key => $slug ) {
-                $slug = sanitize_title( wp_unslash( $slug ) );
+            foreach ( array_map( 'sanitize_title', wp_unslash( (array) $_POST['fanfic_system_page_slugs'] ) ) as $key => $slug ) {
                 if ( ! empty( $slug ) ) {
                     // Track redirect if changed
                     if ( isset( $old_slugs[ $key ] ) && $old_slugs[ $key ] !== $slug && class_exists( 'Fanfic_Slug_Tracker' ) ) {
@@ -1644,138 +1189,6 @@ foreach ( $definitions as $key => $def ) {
         }
     }
 
-    public static function save_wizard_url_settings() {
-        // This function is called via AJAX from the wizard.
-        // Nonce is verified in the AJAX handler in the wizard class.
-
-        // Save base slug choice.
-        // Must store as int 0/1, not bool. WordPress update_option compares the
-        // incoming value to get_option() (which returns false when the option does
-        // not yet exist) with ===.  Saving boolean false on a fresh install would
-        // match that default and silently skip the write; the option would never
-        // be created, causing get_option( …, true ) to always return the default.
-        $use_base_slug = false;
-        if ( isset( $_POST['fanfic_use_base_slug'] ) ) {
-            $use_base_slug = '1' === $_POST['fanfic_use_base_slug'];
-            update_option( 'fanfic_use_base_slug', $use_base_slug ? 1 : 0 );
-        }
-
-        // --- The rest of this is the validation logic from the original wizard save function ---
-
-        // 1. Validate and save base slug
-        if ( isset( $_POST['fanfic_base_slug'] ) ) {
-            $base_slug = sanitize_title( wp_unslash( $_POST['fanfic_base_slug'] ) );
-            if ( $use_base_slug ) {
-                // Only require base slug if the mode is enabled.
-                if ( empty( $base_slug ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Base Slug cannot be empty when it is enabled.', 'fanfiction-manager' ) ) );
-                }
-                $validation = Fanfic_URL_Schema::validate_slug( $base_slug, array( 'base' ) );
-
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Base Slug: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_base_slug', $base_slug );
-            }
-        }
-
-        // 2. Validate and save story path
-        if ( isset( $_POST['fanfic_story_path'] ) ) {
-            $story_path = sanitize_title( wp_unslash( $_POST['fanfic_story_path'] ) );
-            $validation = Fanfic_URL_Schema::validate_slug( $story_path, array( 'story_path' ) );
-
-            if ( is_wp_error( $validation ) ) {
-                wp_send_json_error( array( 'message' => __( 'Story Path: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-            }
-            update_option( 'fanfic_story_path', $story_path );
-        }
-
-        // 3. Save chapter slugs (prologue, chapter, epilogue)
-        $chapter_slugs = array();
-        $chapter_fields = array( 'prologue', 'chapter', 'epilogue' );
-
-        foreach ( $chapter_fields as $chapter_type ) {
-            $field_name = 'fanfic_' . $chapter_type . '_slug';
-            if ( isset( $_POST[ $field_name ] ) ) {
-                $slug = sanitize_title( wp_unslash( $_POST[ $field_name ] ) );
-                if ( ! empty( $slug ) ) {
-                    $validation = Fanfic_URL_Schema::validate_slug( $slug, array( $chapter_type ) );
-                    if ( is_wp_error( $validation ) ) {
-                        wp_send_json_error( array( 'message' => ucfirst( $chapter_type ) . ': ' . $validation->get_error_message() ) );
-                    }
-                    $chapter_slugs[ $chapter_type ] = $slug;
-                }
-            }
-        }
-
-        if ( ! empty( $chapter_slugs ) ) {
-            update_option( 'fanfic_chapter_slugs', $chapter_slugs );
-        }
-
-        // 4. Save system page slugs (login, register, password-reset, search, error, maintenance)
-        if ( isset( $_POST['fanfic_system_page_slugs'] ) && is_array( $_POST['fanfic_system_page_slugs'] ) ) {
-            $system_slugs = array();
-            foreach ( $_POST['fanfic_system_page_slugs'] as $key => $slug ) {
-                $slug = sanitize_title( wp_unslash( $slug ) );
-                if ( ! empty( $slug ) ) {
-                    $validation = Fanfic_URL_Schema::validate_slug( $slug, array( $key ) );
-                    if ( is_wp_error( $validation ) ) {
-                        wp_send_json_error( array( 'message' => ucfirst( str_replace( '-', ' ', $key ) ) . ': ' . $validation->get_error_message() ) );
-                    }
-                    $system_slugs[ $key ] = $slug;
-                }
-            }
-            if ( ! empty( $system_slugs ) ) {
-                update_option( 'fanfic_system_page_slugs', $system_slugs );
-            }
-        }
-
-        // 5. Save dynamic page slugs (dashboard, members) to individual options
-        if ( isset( $_POST['fanfic_dashboard_slug'] ) ) {
-            $dashboard_slug = sanitize_title( wp_unslash( $_POST['fanfic_dashboard_slug'] ) );
-            if ( ! empty( $dashboard_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $dashboard_slug, array( 'dashboard' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Dashboard: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_dashboard_slug', $dashboard_slug );
-            }
-        }
-
-        if ( isset( $_POST['fanfic_members_slug'] ) ) {
-            $members_slug = sanitize_title( wp_unslash( $_POST['fanfic_members_slug'] ) );
-            if ( ! empty( $members_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $members_slug, array( 'members' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Members: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_members_slug', $members_slug );
-            }
-        }
-
-        if ( isset( $_POST['fanfic_series_slug'] ) ) {
-            $series_slug = sanitize_title( wp_unslash( $_POST['fanfic_series_slug'] ) );
-            if ( ! empty( $series_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $series_slug, array( 'series' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Series: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_series_slug', $series_slug );
-            }
-        }
-
-        if ( isset( $_POST['fanfic_collections_slug'] ) ) {
-            $collections_slug = sanitize_title( wp_unslash( $_POST['fanfic_collections_slug'] ) );
-            if ( ! empty( $collections_slug ) ) {
-                $validation = Fanfic_URL_Schema::validate_slug( $collections_slug, array( 'collection' ) );
-                if ( is_wp_error( $validation ) ) {
-                    wp_send_json_error( array( 'message' => __( 'Collections: ', 'fanfiction-manager' ) . $validation->get_error_message() ) );
-                }
-                update_option( 'fanfic_collections_slug', $collections_slug );
-            }
-        }
-    }
-
     public static function render_url_mode_selection( $in_wizard = false ) {
         $use_base_slug = get_option( 'fanfic_use_base_slug', true );
         ?>
@@ -1938,55 +1351,8 @@ foreach ( $definitions as $key => $def ) {
 				</div>
 			</div>
 		</div>
-
-        <script type="text/javascript">
-        jQuery(document).ready(function($) {
-            function toggleHomepageSource() {
-                var mode = $('input[name="fanfic_main_page_mode"]:checked').val();
-                $('#fanfic-homepage-source-wrapper').toggle( mode === 'custom_homepage' );
-                // Disable the select when not in custom mode so its value isn't submitted
-                $('#fanfic_homepage_source_select').prop('disabled', mode !== 'custom_homepage');
-            }
-            $('input[name="fanfic_main_page_mode"]').on('change', toggleHomepageSource);
-            toggleHomepageSource();
-        });
-        </script>
-        <?php
-    }
-
-    /**
-     * Save homepage settings from POST data (called from wizard).
-     *
-     * @since 1.0.0
-     */
-    public static function save_homepage_settings() {
-        if ( isset( $_POST['fanfic_main_page_mode'] ) ) {
-            $main_page_mode = sanitize_text_field( wp_unslash( $_POST['fanfic_main_page_mode'] ) );
-            if ( in_array( $main_page_mode, array( 'stories_homepage', 'custom_homepage' ), true ) ) {
-                update_option( 'fanfic_main_page_mode', $main_page_mode );
-            }
-        }
-
-        // Only save the source if custom homepage mode is active
-        if ( isset( $_POST['fanfic_main_page_mode'] ) && 'custom_homepage' === $_POST['fanfic_main_page_mode'] ) {
-            if ( isset( $_POST['fanfic_homepage_source_select'] ) ) {
-                $source = sanitize_text_field( wp_unslash( $_POST['fanfic_homepage_source_select'] ) );
-                if ( 'fanfiction_page' === $source ) {
-                    update_option( 'fanfic_homepage_source', 'fanfiction_page' );
-                    update_option( 'fanfic_homepage_source_id', 0 );
-                } elseif ( 'wordpress_archive' === $source ) {
-                    update_option( 'fanfic_homepage_source', 'wordpress_archive' );
-                    update_option( 'fanfic_homepage_source_id', 0 );
-                } elseif ( preg_match( '/^page:(\d+)$/', $source, $matches ) ) {
-                    $post_id   = (int) $matches[1];
-                    $post      = get_post( $post_id );
-                    if ( $post && 'publish' === $post->post_status && 'page' === $post->post_type ) {
-                        update_option( 'fanfic_homepage_source', 'existing_page' );
-                        update_option( 'fanfic_homepage_source_id', $post_id );
-                    }
-                }
-            }
-        }
+		<?php
+		fanfic_enqueue_script( 'admin/homepage-source', array( 'jquery' ) );
     }
 
     /**
@@ -2011,6 +1377,7 @@ foreach ( $definitions as $key => $def ) {
         $previous_content = Fanfic_Templates::get_main_page_content();
 
         // Save main page mode
+        $main_page_mode = '';
         if ( isset( $_POST['fanfic_main_page_mode'] ) ) {
             $main_page_mode = sanitize_text_field( wp_unslash( $_POST['fanfic_main_page_mode'] ) );
             if ( in_array( $main_page_mode, array( 'stories_homepage', 'custom_homepage' ), true ) ) {

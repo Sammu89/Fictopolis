@@ -62,7 +62,6 @@ class Fanfic_Search_Index {
 		add_action( 'fanfic_custom_taxonomy_deleted', array( __CLASS__, 'on_custom_taxonomy_deleted' ), 10, 2 );
 		add_action( 'fanfic_custom_term_updated', array( __CLASS__, 'on_custom_term_updated' ), 10, 2 );
 		add_action( 'fanfic_custom_term_deleted', array( __CLASS__, 'on_custom_term_deleted' ), 10, 3 );
-
 	}
 
 	/**
@@ -1696,90 +1695,6 @@ class Fanfic_Search_Index {
 	}
 
 	/**
-	 * Rebuild index for all stories
-	 *
-	 * Use sparingly - this is resource-intensive.
-	 *
-	 * @since 1.2.0
-	 * @param int $batch_size Number of stories to process per batch (default: 50).
-	 * @param int $offset     Offset for batching (default: 0).
-	 * @return array Status with 'processed' count and 'total' count
-	 */
-	public static function rebuild_all( $batch_size = 50, $offset = 0 ) {
-		if ( ! self::table_ready() ) {
-			return array(
-				'success'   => false,
-				'message'   => 'Search index table not ready',
-				'processed' => 0,
-				'total'     => 0,
-			);
-		}
-
-		// Get total count
-		$total = wp_count_posts( 'fanfiction_story' );
-		$total_count = $total->publish + $total->draft + $total->private + $total->pending;
-
-		// Get batch of stories
-		$stories = get_posts(
-			array(
-				'post_type'      => 'fanfiction_story',
-				'posts_per_page' => $batch_size,
-				'offset'         => $offset,
-				'post_status'    => 'any',
-				'fields'         => 'ids',
-				'orderby'        => 'ID',
-				'order'          => 'ASC',
-			)
-		);
-
-		$processed = 0;
-
-		if ( ! empty( $stories ) ) {
-			foreach ( $stories as $story_id ) {
-				self::update_index( $story_id );
-				$processed++;
-			}
-		}
-
-		return array(
-			'success'   => true,
-			'processed' => $processed,
-			'total'     => $total_count,
-			'offset'    => $offset,
-			'remaining' => max( 0, $total_count - ( $offset + $processed ) ),
-		);
-	}
-
-	/**
-	 * Get index statistics
-	 *
-	 * @since 1.2.0
-	 * @return array Statistics
-	 */
-	public static function get_stats() {
-		if ( ! self::table_ready() ) {
-			return array(
-				'indexed_stories' => 0,
-				'total_stories'   => 0,
-			);
-		}
-
-		global $wpdb;
-		$table = $wpdb->prefix . 'fanfic_story_search_index';
-
-		$indexed_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
-
-		$total = wp_count_posts( 'fanfiction_story' );
-		$total_count = $total->publish + $total->draft + $total->private + $total->pending;
-
-		return array(
-			'indexed_stories' => $indexed_count,
-			'total_stories'   => $total_count,
-			'coverage'        => $total_count > 0 ? round( ( $indexed_count / $total_count ) * 100, 2 ) : 0,
-		);
-	}
-
-	/**
 	 * Hook: On post update, before save_post.
 	 *
 	 * Only significant changes (10%+) to the text update the chapter timestamp.
@@ -1807,7 +1722,6 @@ class Fanfic_Search_Index {
 			do_action( 'fanfic_chapter_content_updated', $post_id );
 		}
 	}
-
 
 	/**
 	 * Check if content changed by 10% or more

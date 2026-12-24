@@ -40,18 +40,7 @@ All jobs below now use:
   - Deletes the ones that nothing on the site uses. Other images are never touched
   - Timeboxed batches with continuation to reduce long runtime risk
 
-### 3) Expired Transient Cleanup
-- Hook: `fanfic_cleanup_transients`
-- Continuation hook: `fanfic_cleanup_transients_continue`
-- Class: `Fanfic_Cache_Admin`
-- File: `includes/admin/class-fanfic-cache-admin.php`
-- Frequency: daily
-- Start offset: `+30 min` from `cron_hour`
-- What it does:
-  - Removes expired plugin transients
-  - Logs cleanup stats in options for admin visibility
-
-### 4) Old Notifications Cleanup
+### 3) Old Notifications Cleanup
 - Hook: `fanfic_cleanup_old_notifications`
 - Continuation hook: `fanfic_cleanup_old_notifications_continue`
 - Class: `Fanfic_Notifications`
@@ -62,7 +51,7 @@ All jobs below now use:
   - Deletes notifications older than 90 days from `fanfic_notifications` in bounded batches
   - Writes cleanup log message when deletions occur
 
-### 5) Ratings/Likes Anonymization
+### 4) Ratings/Likes Anonymization
 - Hook: `fanfic_anonymize_old_data`
 - Continuation hook: `fanfic_anonymize_old_data_continue`
 - Class: `Fanfic_Cron_Cleanup`
@@ -73,7 +62,7 @@ All jobs below now use:
   - Clears `identifier_hash` for anonymous ratings/likes older than 30 days in resumable batches
   - Invalidates related chapter/story rating-like caches
 
-### 6) Story Status Inactivity Automation
+### 5) Story Status Inactivity Automation
 - Hook: `fanfic_auto_transition_story_statuses`
 - Continuation hook: `fanfic_auto_transition_story_statuses_continue`
 - Class: `Fanfic_Story_Status_Automation`
@@ -105,4 +94,4 @@ Continuation events are scheduled approximately every 1 minute while work remain
 
 ## Notes
 - WP-Cron runs when traffic hits the site. If the site has low traffic, tasks may run later than exact hour.
-- The "Run Cron Tasks Now" button triggers `fanfic_daily_maintenance` as a manual trigger path; it is separate from daily scheduled hooks above.
+- The "Run Cron Tasks Now" button runs each of the tasks above once, without changing the daily schedule.

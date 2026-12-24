@@ -46,7 +46,7 @@ class Fanfic_Languages_Admin {
 	 */
 	public static function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		self::display_notices();
@@ -170,7 +170,7 @@ class Fanfic_Languages_Admin {
 								<tr data-id="<?php echo esc_attr( $language['id'] ); ?>">
 									<th scope="row" class="check-column">
 										<label class="screen-reader-text" for="cb-select-<?php echo esc_attr( $language['id'] ); ?>">
-											<?php echo esc_html( sprintf( __( 'Select %s', 'fanfiction-manager' ), $language['name'] ) ); ?>
+											<?php echo esc_html( sprintf( /* translators: %s: taxonomy or term name */ __( 'Select %s', 'fanfiction-manager' ), $language['name'] ) ); ?>
 										</label>
 										<input id="cb-select-<?php echo esc_attr( $language['id'] ); ?>" type="checkbox" name="language_ids[]" value="<?php echo esc_attr( $language['id'] ); ?>">
 									</th>
@@ -198,6 +198,7 @@ class Fanfic_Languages_Admin {
 											data-native="<?php echo esc_attr( $language['native_name'] ); ?>"
 											data-slug="<?php echo esc_attr( $language['slug'] ); ?>"
 											data-active="<?php echo $is_active ? '1' : '0'; ?>"
+											data-delete-nonce="<?php echo esc_attr( $delete_nonce ); ?>"
 											data-nonce="<?php echo esc_attr( $edit_nonce ); ?>">
 											<?php esc_html_e( 'Edit', 'fanfiction-manager' ); ?>
 										</button>
@@ -311,59 +312,8 @@ class Fanfic_Languages_Admin {
 			</div>
 
 		</div>
-
-		<script>
-		jQuery(document).ready(function($) {
-			// Add Language Modal
-			$('#fanfic-add-language-btn').on('click', function() {
-				$('#fanfic-add-language-modal').attr('aria-hidden', 'false');
-			});
-
-			// Edit Language Modal
-			$('.fanfic-edit-language-btn').on('click', function() {
-				var $btn = $(this);
-				$('#fanfic-edit-language-id').val($btn.data('id'));
-				$('#fanfic-edit-language-name').val($btn.data('name'));
-				$('#fanfic-edit-language-native').val($btn.data('native'));
-				$('#fanfic-edit-language-slug').val($btn.data('slug'));
-				$('#fanfic-edit-language-active').prop('checked', $btn.data('active') === 1);
-				$('#fanfic-edit-language-nonce').val($btn.data('nonce'));
-				$('#fanfic-delete-language-id').val($btn.data('id'));
-				$('#fanfic-delete-language-nonce').val(<?php echo wp_json_encode( wp_create_nonce( 'fanfic_delete_language_' ) ); ?> + $btn.data('id'));
-				$('#fanfic-edit-language-modal').attr('aria-hidden', 'false');
-			});
-
-			// Delete Language
-			$('.fanfic-delete-language-btn').on('click', function() {
-				if (confirm(<?php echo wp_json_encode( __( 'Are you sure you want to delete this language? Stories using this language will lose their language assignment.', 'fanfiction-manager' ) ); ?>)) {
-					$('#fanfic-delete-language-form').submit();
-				}
-			});
-
-			// Close modals
-			$('.fanfic-modal-cancel, .fanfic-admin-modal-overlay').on('click', function() {
-				$(this).closest('.fanfic-admin-modal').attr('aria-hidden', 'true');
-			});
-
-			// Close on escape
-			$(document).on('keydown', function(e) {
-				if (e.key === 'Escape') {
-					$('.fanfic-admin-modal').attr('aria-hidden', 'true');
-				}
-			});
-
-			// Bulk action confirmation
-			$('#fanfic-languages-form').on('submit', function(e) {
-				var action = $('select[name="bulk_action"]').val();
-				if (action === 'delete') {
-					if (!confirm(<?php echo wp_json_encode( __( 'Are you sure you want to delete the selected languages?', 'fanfiction-manager' ) ); ?>)) {
-						e.preventDefault();
-					}
-				}
-			});
-		});
-		</script>
 		<?php
+		fanfic_enqueue_script( 'admin/languages', array( 'jquery', 'wp-i18n' ) );
 	}
 
 	/**
@@ -708,11 +658,11 @@ class Fanfic_Languages_Admin {
 	 */
 	private static function check_admin_nonce( $action, $field ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! isset( $_POST[ $field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), $action ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 	}
 

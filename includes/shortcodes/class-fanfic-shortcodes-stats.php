@@ -794,27 +794,6 @@ class Fanfic_Shortcodes_Stats {
 	}
 
 	/**
-	 * Render most followed stories (direct call helper)
-	 *
-	 * Helper method for direct template calls without shortcode processing overhead.
-	 *
-	 * @since 1.0.0
-	 * @param array $args Arguments array.
-	 * @return string HTML output.
-	 */
-	public static function render_most_followed( $args = array() ) {
-		$defaults = array(
-			'limit'         => 5,
-			'timeframe'     => 'week',
-			'min_follows' => 1,
-		);
-		$args = wp_parse_args( $args, $defaults );
-
-		// Call the existing shortcode method directly
-		return self::most_followed_stories( $args );
-	}
-
-	/**
 	 * Get date threshold for timeframe filtering
 	 *
 	 * @since 1.0.0
@@ -826,11 +805,11 @@ class Fanfic_Shortcodes_Stats {
 
 		switch ( $timeframe ) {
 			case 'week':
-				return date( 'Y-m-d H:i:s', strtotime( '-7 days' ) );
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-7 days' ) );
 			case 'month':
-				return date( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
 			case 'year':
-				return date( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
 			case 'all-time':
 			default:
 				return false;
@@ -904,6 +883,7 @@ class Fanfic_Shortcodes_Stats {
 			$count,
 			esc_attr( Fanfic_Shortcodes::format_number( $count ) ),
 			sprintf(
+				/* translators: %d: number of likes */
 				esc_html( _n( '%d like', '%d likes', $count, 'fanfiction-manager' ) ),
 				esc_html( Fanfic_Shortcodes::format_engagement_number( $count ) )
 			)

@@ -190,9 +190,10 @@ class Fanfic_SEO {
         }
 
         if (!empty($schema_data)) {
-            echo '<script type="application/ld+json">' . "\n";
-            echo wp_json_encode($schema_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-            echo "\n" . '</script>' . "\n";
+            wp_print_inline_script_tag(
+                wp_json_encode($schema_data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+                array('type' => 'application/ld+json')
+            );
         }
     }
 
@@ -1006,99 +1007,6 @@ class Fanfic_SEO {
         $post = get_post($post_id);
         if ($post && $post->post_type === 'fanfiction_chapter' && $post->post_parent) {
             self::clear_seo_cache($post->post_parent);
-        }
-    }
-
-    /**
-     * Get breadcrumb schema
-     *
-     * Generates breadcrumb structured data for stories and chapters.
-     *
-     * @since 1.0.0
-     * @param WP_Post $post The post object.
-     * @return array|null Breadcrumb schema array or null.
-     */
-    public static function get_breadcrumb_schema($post) {
-        if (!$post || !in_array($post->post_type, array('fanfiction_story', 'fanfiction_chapter'), true)) {
-            return null;
-        }
-
-        $breadcrumbs = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => array(),
-        );
-
-        $position = 1;
-
-        // Home
-        $breadcrumbs['itemListElement'][] = array(
-            '@type' => 'ListItem',
-            'position' => $position++,
-            'name' => __('Home', 'fanfiction-manager'),
-            'item' => home_url('/'),
-        );
-
-        // Stories archive
-        $archive_url = function_exists( 'fanfic_get_story_archive_url' ) ? fanfic_get_story_archive_url() : get_post_type_archive_link('fanfiction_story');
-        if ($archive_url) {
-            $breadcrumbs['itemListElement'][] = array(
-                '@type' => 'ListItem',
-                'position' => $position++,
-                'name' => __('Stories', 'fanfiction-manager'),
-                'item' => $archive_url,
-            );
-        }
-
-        // Parent story (for chapters)
-        if ($post->post_type === 'fanfiction_chapter' && $post->post_parent) {
-            $parent = get_post($post->post_parent);
-            if ($parent) {
-                $breadcrumbs['itemListElement'][] = array(
-                    '@type' => 'ListItem',
-                    'position' => $position++,
-                    'name' => get_the_title($parent),
-                    'item' => get_permalink($parent),
-                );
-            }
-        }
-
-        // Current page
-        $breadcrumbs['itemListElement'][] = array(
-            '@type' => 'ListItem',
-            'position' => $position,
-            'name' => get_the_title($post),
-            'item' => get_permalink($post),
-        );
-
-        return $breadcrumbs;
-    }
-
-    /**
-     * Output breadcrumb structured data
-     *
-     * Outputs breadcrumb schema for stories and chapters.
-     *
-     * @since 1.0.0
-     * @return void
-     */
-    public static function output_breadcrumb_schema() {
-        if (!is_singular(array('fanfiction_story', 'fanfiction_chapter'))) {
-            return;
-        }
-
-        global $post;
-
-        if (!$post) {
-            return;
-        }
-
-        $breadcrumb_schema = self::get_breadcrumb_schema($post);
-
-        if ($breadcrumb_schema) {
-            echo '<script type="application/ld+json">' . "\n";
-            echo wp_json_encode($breadcrumb_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-            echo "\n" . '</script>' . "\n";
         }
     }
 }

@@ -348,25 +348,14 @@ class Fanfic_Roles_Caps {
 		if ( 'publish_post' === $cap && ! empty( $args[0] ) ) {
 			$post = get_post( $args[0] );
 
-			error_log( '=== CAPABILITY MAP: publish_post ===' );
-			error_log( 'Post ID: ' . $args[0] );
-			error_log( 'Post exists: ' . ( $post ? 'YES' : 'NO' ) );
-			if ( $post ) {
-				error_log( 'Post type: ' . $post->post_type );
-			}
-
 			// Only handle fanfiction post types
 			if ( $post && in_array( $post->post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
 				// Map to appropriate publish capability
 				if ( 'fanfiction_story' === $post->post_type ) {
-					error_log( 'Mapping to: publish_fanfiction_stories' );
 					return array( 'publish_fanfiction_stories' );
 				} elseif ( 'fanfiction_chapter' === $post->post_type ) {
-					error_log( 'Mapping to: publish_fanfiction_chapters' );
 					return array( 'publish_fanfiction_chapters' );
 				}
-			} else {
-				error_log( 'Not a fanfiction post type - no mapping' );
 			}
 		}
 
@@ -474,35 +463,26 @@ class Fanfic_Roles_Caps {
 			// If post doesn't exist or isn't a fanfiction story, require the "others" capability
 			// This allows moderators/admins to access, but prevents authors from accessing invalid stories
 			if ( ! $post || 'fanfiction_story' !== $post->post_type ) {
-				error_log( 'Post invalid or wrong type - requiring "others" capability' );
 				if ( 'edit_fanfiction_story' === $cap ) {
-					error_log( 'Returning: edit_others_fanfiction_stories' );
 					return array( 'edit_others_fanfiction_stories' );
 				} elseif ( 'delete_fanfiction_story' === $cap ) {
-					error_log( 'Returning: delete_others_fanfiction_stories' );
 					return array( 'delete_others_fanfiction_stories' );
 				}
 			}
 
 			// Check if user can edit/delete others' stories
 			if ( 'edit_fanfiction_story' === $cap ) {
-				error_log( 'Checking authorship: user ' . $user_id . ' vs post_author ' . $post->post_author );
 				if ( (int) $user_id === (int) $post->post_author ) {
-					error_log( 'User IS author - Returning: edit_fanfiction_stories' );
 					$caps = array( 'edit_fanfiction_stories' );
 				} elseif ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() && Fanfic_Coauthors::is_coauthor( $post->ID, $user_id ) ) {
-					error_log( 'User IS accepted co-author - Returning: edit_fanfiction_stories' );
 					$caps = array( 'edit_fanfiction_stories' );
 				} else {
-					error_log( 'User is NOT author - Returning: edit_others_fanfiction_stories' );
 					$caps = array( 'edit_others_fanfiction_stories' );
 				}
 			} elseif ( 'delete_fanfiction_story' === $cap ) {
 				if ( (int) $user_id === (int) $post->post_author ) {
-					error_log( 'User IS author - Returning: delete_fanfiction_stories' );
 					$caps = array( 'delete_fanfiction_stories' );
 				} else {
-					error_log( 'User is NOT author - Returning: delete_others_fanfiction_stories' );
 					$caps = array( 'delete_others_fanfiction_stories' );
 				}
 			}

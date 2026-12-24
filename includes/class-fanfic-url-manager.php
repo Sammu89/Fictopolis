@@ -929,7 +929,7 @@ class Fanfic_URL_Manager {
 	 * @since 1.0.27
 	 * @return bool
 	 */
-	private function is_plugin_page() {
+	public function is_plugin_page() {
 		$page_ids = array_filter( array_map( 'absint', (array) get_option( 'fanfic_system_page_ids', array() ) ) );
 
 		return get_query_var( 'fanfic_page' )
@@ -1073,16 +1073,6 @@ class Fanfic_URL_Manager {
 	// ========================================================================
 
 	/**
-	 * Get slug value by key
-	 *
-	 * @param string $key Slug key (base, story_path, chapters, secondary, dynamic, system).
-	 * @return string|array Slug value.
-	 */
-	public function get_slug( $key ) {
-		return isset( $this->slugs[ $key ] ) ? $this->slugs[ $key ] : '';
-	}
-
-	/**
 	 * Get base slug
 	 *
 	 * @return string Base slug.
@@ -1098,33 +1088,6 @@ class Fanfic_URL_Manager {
 	 */
 	public function get_story_path() {
 		return $this->slugs['story_path'];
-	}
-
-	/**
-	 * Get chapter type slugs
-	 *
-	 * @return array Chapter slugs (chapter, prologue, epilogue).
-	 */
-	public function get_chapter_slugs() {
-		return $this->slugs['chapters'];
-	}
-
-	/**
-	 * Get dynamic page slugs
-	 *
-	 * @return array Dynamic page slugs.
-	 */
-	public function get_dynamic_slugs() {
-		return $this->slugs['dynamic'];
-	}
-
-	/**
-	 * Get all slugs
-	 *
-	 * @return array All slug data.
-	 */
-	public function get_all_slugs() {
-		return $this->slugs;
 	}
 
 	/**
@@ -1144,6 +1107,7 @@ class Fanfic_URL_Manager {
 		if ( strlen( $slug ) > self::MAX_SLUG_LENGTH ) {
 			return new WP_Error(
 				'slug_too_long',
+				/* translators: %d: maximum number of characters */
 				sprintf( __( 'Slug cannot exceed %d characters.', 'fanfiction-manager' ), self::MAX_SLUG_LENGTH )
 			);
 		}
@@ -1191,16 +1155,6 @@ class Fanfic_URL_Manager {
 		return sanitize_title( $slug );
 	}
 
-	/**
-	 * Check if a page is a dynamic page
-	 *
-	 * @param string $page_key Page key.
-	 * @return bool Whether page is dynamic.
-	 */
-	public function is_dynamic_page( $page_key ) {
-		return isset( $this->slugs['dynamic'][ $page_key ] );
-	}
-
 	// ========================================================================
 	// REDIRECTS & CACHE
 	// ========================================================================
@@ -1216,7 +1170,7 @@ class Fanfic_URL_Manager {
 		}
 
 		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$request_uri = trim( parse_url( $request_uri, PHP_URL_PATH ), '/' );
+		$request_uri = trim( wp_parse_url( $request_uri, PHP_URL_PATH ), '/' );
 
 		foreach ( $previous_slugs as $old_slug => $new_slug ) {
 			if ( 0 === strpos( $request_uri, $old_slug . '/' ) ) {
@@ -1233,13 +1187,6 @@ class Fanfic_URL_Manager {
 	 */
 	public function flush_cache() {
 		$this->slugs = $this->load_all_slugs();
-	}
-
-	/**
-	 * Flush rewrite rules
-	 */
-	public function flush_rules() {
-		flush_rewrite_rules();
 	}
 
 	// ========================================================================

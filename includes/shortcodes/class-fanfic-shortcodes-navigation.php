@@ -193,6 +193,7 @@ class Fanfic_Shortcodes_Navigation {
 		} elseif ( 'epilogue' === $chapter_type ) {
 			return __( 'Epilogue', 'fanfiction-manager' );
 		} else {
+			/* translators: %s: chapter number */
 			return sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $chapter_number );
 		}
 	}

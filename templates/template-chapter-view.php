@@ -210,6 +210,7 @@ add_action( 'fanfic_page_alerts', function( $context ) use ( $chapter_post, $is_
 				? $chapter_status_labels[ $chapter_post->post_status ]
 				: ( $chapter_status_obj && ! empty( $chapter_status_obj->label ) ? $chapter_status_obj->label : $chapter_post->post_status );
 			$warning_parts[] = sprintf(
+				/* translators: %s: visibility status */
 				esc_html__( 'this chapter is %s', 'fanfiction-manager' ),
 				esc_html( $chapter_status_label )
 			);
@@ -229,6 +230,7 @@ add_action( 'fanfic_page_alerts', function( $context ) use ( $chapter_post, $is_
 				? $story_status_labels[ $parent_story->post_status ]
 				: ( $story_status_obj && ! empty( $story_status_obj->label ) ? $story_status_obj->label : $parent_story->post_status );
 			$warning_parts[] = sprintf(
+				/* translators: %s: visibility status */
 				esc_html__( 'the parent story is %s', 'fanfiction-manager' ),
 				esc_html( $story_status_label )
 			);
@@ -236,6 +238,7 @@ add_action( 'fanfic_page_alerts', function( $context ) use ( $chapter_post, $is_
 
 		if ( ! empty( $warning_parts ) ) {
 			$text = sprintf(
+				/* translators: %s: reasons why it is hidden */
 				esc_html__( 'This chapter is not visible to the public because %s.', 'fanfiction-manager' ),
 				esc_html( implode( esc_html__( ' and ', 'fanfiction-manager' ), $warning_parts ) )
 			);
@@ -245,7 +248,7 @@ add_action( 'fanfic_page_alerts', function( $context ) use ( $chapter_post, $is_
 			?>
 			<div class="fanfic-message fanfic-message-warning fanfic-draft-warning" role="status" aria-live="polite">
 				<span class="fanfic-message-icon" aria-hidden="true">&#9888;</span>
-				<span class="fanfic-message-content"><?php echo $text; ?></span>
+				<span class="fanfic-message-content"><?php echo esc_html( $text ); ?></span>
 			</div>
 			<?php
 		}
@@ -265,6 +268,4 @@ fanfic_render_moderation_controls( 'view-chapter', array(
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fanfic_get_dynamic_action_buttons_markup();
 $rendered_template = str_replace( '[fanfiction-action-buttons]', $action_buttons_markup, $rendered_template );
-echo function_exists( 'fanfic_wrap_story_age_confirmation_gate' )
-	? fanfic_wrap_story_age_confirmation_gate( $rendered_template, $parent_story_id, 'chapter' )
-	: $rendered_template;
+echo fanfic_wrap_story_age_confirmation_gate( $rendered_template, $parent_story_id, 'chapter' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

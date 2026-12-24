@@ -257,32 +257,17 @@ class Fanfic_Admin {
 	}
 
 	/**
-	 * Add target="_blank" to external admin menu links
+	 * Open the submenu links that leave the admin area in a new tab.
 	 *
-	 * Uses JavaScript to add target="_blank" to submenu links that start with "My "
-	 * since WordPress doesn't natively support this for admin menu items.
+	 * WordPress has no option for this in its menu functions.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	public static function add_external_link_target_blank() {
-		// Only run on admin pages
-		if ( ! is_admin() ) {
-			return;
-		}
-		?>
-<script type="text/javascript">
-jQuery(document).ready(function($) {
-	$('#toplevel_page_fanfiction-manager .wp-submenu a').each(function() {
-		var linkText = $(this).text().trim();
-		if (linkText.indexOf('My ') === 0) {
-			$(this).attr('target', '_blank');
-			$(this).attr('rel', 'noopener noreferrer');
-		}
-	});
-});
-</script>
-<?php
+		wp_print_inline_script_tag(
+			"document.querySelectorAll( '#toplevel_page_fanfiction-manager .wp-submenu a' ).forEach( function( link ) { if ( -1 === link.href.indexOf( '/wp-admin/' ) ) { link.target = '_blank'; link.rel = 'noopener noreferrer'; } } );"
+		);
 	}
 
 	/**
@@ -316,6 +301,10 @@ jQuery(document).ready(function($) {
 			$admin_css_version,
 			'all'
 		);
+
+		if ( strpos( $hook, 'fanfiction-settings' ) !== false ) {
+			wp_enqueue_style( 'fanfic-url-config', FANFIC_PLUGIN_URL . 'assets/css/fanfic-url-config.css', array(), FANFIC_VERSION );
+		}
 
 		// Enqueue admin JavaScript
 		$script_deps = array( 'jquery' );
@@ -416,7 +405,7 @@ jQuery(document).ready(function($) {
 	public static function render_stories_page() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Create instance of list table
@@ -454,7 +443,7 @@ jQuery(document).ready(function($) {
 	public static function render_settings_page() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current tab with validation
@@ -535,7 +524,7 @@ jQuery(document).ready(function($) {
 	public static function render_layout_page() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current tab with validation
@@ -886,31 +875,6 @@ jQuery(document).ready(function($) {
 	public static function render_taxonomies_page() {
 		// Delegate to the Taxonomies admin class
 		Fanfic_Taxonomies_Admin::render();
-	}
-
-	/**
-	 * Render Fandoms page
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_fandoms_page() {
-		if ( class_exists( 'Fanfic_Fandoms_Admin' ) ) {
-			Fanfic_Fandoms_Admin::render();
-		}
-	}
-
-	/**
-	 * Render URL Name Rules page
-	 *
-	 * Displays the interface to configure URL slugs and rewrite rules.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_url_rules_page() {
-		// Delegate to the URL configuration class
-		Fanfic_URL_Config::render();
 	}
 
 	/**

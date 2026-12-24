@@ -116,6 +116,9 @@ class Fanfic_Shortcodes_Story {
 			return fanfic_get_auto_cover_html( get_the_title( $story_id ) );
 		}
 
+		wp_enqueue_style( 'fanfic-glightbox' );
+		wp_enqueue_script( 'fanfic-glightbox' );
+
 		return sprintf(
 			'<a href="%1$s" class="fanfic-lightbox-trigger" data-type="image"><img src="%1$s" class="%2$s" alt="%3$s" loading="lazy" /></a>',
 			esc_url( $image_url ),
@@ -690,6 +693,7 @@ class Fanfic_Shortcodes_Story {
 		return sprintf(
 			'<span class="story-status story-status-%s" role="status" aria-label="%s">%s</span>',
 			esc_attr( $status_slug ),
+			/* translators: %s: story status */
 			esc_attr( sprintf( __( 'Story status: %s', 'fanfiction-manager' ), $status->name ) ),
 			esc_html( $status->name )
 		);
@@ -1176,6 +1180,7 @@ class Fanfic_Shortcodes_Story {
 		$highest_age_class = function_exists( 'fanfic_get_age_badge_class' ) ? fanfic_get_age_badge_class( $highest_age ) : 'is-age-18-plus';
 		$age_modifier_class = function_exists( 'fanfic_get_badge_age_modifier_class' ) ? fanfic_get_badge_age_modifier_class( $highest_age_class ) : 'is-age-18-plus';
 		$age_class = 'fanfic-badge fanfic-badge--age ' . $age_modifier_class;
+		/* translators: %s: age rating */
 		$output .= '<span class="' . esc_attr( $age_class ) . '" aria-label="' . esc_attr( sprintf( __( 'Age rating: %s', 'fanfiction-manager' ), $highest_age_label ) ) . '">' . esc_html( $highest_age_label ) . '</span>';
 
 		$output .= '</span>';

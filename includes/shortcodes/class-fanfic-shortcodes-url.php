@@ -243,20 +243,22 @@ class Fanfic_Shortcodes_URL {
 	/**
 	 * Edit Story URL shortcode
 	 *
-	 * [url-edit-story]
+	 * [url-edit-story story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
 	 * @return string Edit story page URL.
 	 */
 	public static function url_edit_story( $atts ) {
-		$url = fanfic_get_edit_story_url();
+		$atts = shortcode_atts(
+			array(
+				'story_id' => get_the_ID(),
+			),
+			$atts,
+			'url-edit-story'
+		);
 
-		if ( empty( $url ) ) {
-			$url = home_url( '/fanfiction/edit-story/' );
-		}
-
-		return esc_url( $url );
+		return esc_url( fanfic_get_edit_story_url( $atts['story_id'] ) );
 	}
 
 	/**

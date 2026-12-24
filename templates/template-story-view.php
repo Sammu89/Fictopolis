@@ -179,6 +179,4 @@ fanfic_render_moderation_controls( 'view-story', array( 'story_id' => get_the_ID
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fanfic_get_dynamic_action_buttons_markup();
 $rendered_template = str_replace( '[fanfiction-action-buttons]', $action_buttons_markup, $rendered_template );
-echo function_exists( 'fanfic_wrap_story_age_confirmation_gate' )
-	? fanfic_wrap_story_age_confirmation_gate( $rendered_template, get_the_ID(), 'story' )
-	: $rendered_template;
+echo fanfic_wrap_story_age_confirmation_gate( $rendered_template, get_the_ID(), 'story' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

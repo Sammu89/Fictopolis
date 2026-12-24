@@ -133,7 +133,6 @@ class Fanfic_URL_Schema {
                 'group'            => 'chapters',
             ),
 
-
             // ========================================
             // SYSTEM PAGE SLUGS
             // ========================================
@@ -210,20 +209,6 @@ class Fanfic_URL_Schema {
                 'group'            => 'system',
             ),
         );
-    }
-
-    /**
-     * Get slugs by type
-     *
-     * @since 1.0.0
-     * @param string $type The type of slugs to retrieve (primary, chapter, secondary, dynamic, system).
-     * @return array Filtered slug configuration
-     */
-    public static function get_slugs_by_type( $type ) {
-        $all_slugs = self::get_slug_config();
-        return array_filter( $all_slugs, function( $config ) use ( $type ) {
-            return isset( $config['type'] ) && $config['type'] === $type;
-        } );
     }
 
     /**
@@ -313,30 +298,6 @@ class Fanfic_URL_Schema {
         }
 
         return $current_slugs;
-    }
-
-    /**
-     * Build preview URL from template
-     *
-     * Replaces template placeholders with actual slug values.
-     *
-     * @since 1.0.0
-     * @param string $template The preview template string.
-     * @param array  $slug_values Current slug values.
-     * @return string The rendered preview URL
-     */
-    public static function build_preview_url( $template, $slug_values ) {
-        $url = $template;
-
-        // Replace {home} with home URL
-        $url = str_replace( '{home}', home_url( '/' ), $url );
-
-        // Replace all other placeholders with slug values
-        foreach ( $slug_values as $key => $value ) {
-            $url = str_replace( '{' . $key . '}', $value, $url );
-        }
-
-        return $url;
     }
 
     /**
@@ -439,5 +400,4 @@ class Fanfic_URL_Schema {
         $slugs = array_filter( $slugs ); // Remove empty values
         return count( $slugs ) !== count( array_unique( $slugs ) );
     }
-
 }

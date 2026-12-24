@@ -92,3 +92,15 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] Turn on "Search in Chapter Text" in the settings. After some minutes, "Chapters ready to search" shows all the chapters.
 - [ ] Search for a rare word from the middle of a chapter. The story appears.
+
+## Story and chapter forms
+
+- [ ] In the story form, hide a chapter, make it visible again and delete it. The buttons show the right texts, and the messages appear above the form.
+- [ ] In the chapter form, delete a chapter. A window asks for confirmation, and the story form opens with a message.
+- [ ] Edit your own comment within 30 minutes. The field shows the text of the comment, and the new text stays after a reload.
+
+## Plugin directory
+
+- [ ] Install the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin on a test site and run it on Fanfiction Manager. It shows no errors.
+- [ ] Confirm that the sample pictures in `assets/img` can be shared under the GPL.
+- [ ] Put your WordPress.org user name in the `Contributors` line of `readme.txt`.

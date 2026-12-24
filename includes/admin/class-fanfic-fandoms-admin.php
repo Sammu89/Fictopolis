@@ -34,7 +34,6 @@ class Fanfic_Fandoms_Admin {
 		add_action( 'admin_post_fanfic_add_category', array( __CLASS__, 'handle_add_category' ) );
 		add_action( 'admin_post_fanfic_bulk_add_fandoms', array( __CLASS__, 'handle_bulk_add_fandoms' ) );
 		add_action( 'admin_post_fanfic_update_fandom', array( __CLASS__, 'handle_update_fandom' ) );
-		add_action( 'admin_post_fanfic_toggle_fandom', array( __CLASS__, 'handle_toggle_fandom' ) );
 		add_action( 'admin_post_fanfic_delete_fandom', array( __CLASS__, 'handle_delete_fandom' ) );
 		add_action( 'admin_post_fanfic_bulk_fandoms', array( __CLASS__, 'handle_bulk_fandoms' ) );
 		add_action( 'admin_post_fanfic_bulk_move_fandoms', array( __CLASS__, 'handle_bulk_move_fandoms' ) );
@@ -52,7 +51,7 @@ class Fanfic_Fandoms_Admin {
 	 */
 	public static function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		self::display_notices();
@@ -464,37 +463,6 @@ class Fanfic_Fandoms_Admin {
 		self::redirect_with_message( 'success', 'fandom_updated' );
 	}
 
-	/**
-	 * Handle toggle fandom status
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_toggle_fandom() {
-		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( $_POST['fandom_id'] ) : 0;
-		self::check_admin_nonce( 'fanfic_toggle_fandom_' . $fandom_id, 'fanfic_toggle_fandom_nonce' );
-
-		if ( ! $fandom_id ) {
-			self::redirect_with_message( 'error', 'missing_fields' );
-		}
-
-		global $wpdb;
-		$table = self::get_fandoms_table();
-		$current = $wpdb->get_var(
-			$wpdb->prepare( "SELECT is_active FROM {$table} WHERE id = %d", $fandom_id )
-		);
-		$new_value = (int) ( (int) $current === 1 ? 0 : 1 );
-
-		$wpdb->update(
-			$table,
-			array( 'is_active' => $new_value ),
-			array( 'id' => $fandom_id ),
-			array( '%d' ),
-			array( '%d' )
-		);
-
-		self::redirect_with_message( 'success', 'fandom_updated' );
-	}
 
 	/**
 	 * Handle delete fandom
@@ -1015,74 +983,6 @@ class Fanfic_Fandoms_Admin {
 	}
 
 	/**
-	 * Fetch fandoms
-	 *
-	 * @since 1.0.0
-	 * @param string $search Search query.
-	 * @param string $category Category slug.
-	 * @param int    $per_page Items per page.
-	 * @param int    $paged Current page.
-	 * @return array
-	 */
-	private static function get_fandoms( $search, $category, $per_page, $paged ) {
-		global $wpdb;
-		$table = self::get_fandoms_table();
-		$where = array( '1=1' );
-		$args = array();
-
-		if ( '' !== $category ) {
-			$where[] = 'category = %s';
-			$args[] = $category;
-		}
-
-		if ( '' !== $search ) {
-			$where[] = 'name LIKE %s';
-			$args[] = $wpdb->esc_like( $search ) . '%';
-		}
-
-		$offset = ( $paged - 1 ) * $per_page;
-		$args[] = $per_page;
-		$args[] = $offset;
-
-		$sql = "SELECT id, name, slug, category, is_active
-			FROM {$table}
-			WHERE " . implode( ' AND ', $where ) . '
-			ORDER BY name ASC
-			LIMIT %d OFFSET %d';
-
-		return $wpdb->get_results( $wpdb->prepare( $sql, $args ), ARRAY_A );
-	}
-
-	/**
-	 * Count fandoms
-	 *
-	 * @since 1.0.0
-	 * @param string $search Search query.
-	 * @param string $category Category slug.
-	 * @return int
-	 */
-	private static function count_fandoms( $search, $category ) {
-		global $wpdb;
-		$table = self::get_fandoms_table();
-		$where = array( '1=1' );
-		$args = array();
-
-		if ( '' !== $category ) {
-			$where[] = 'category = %s';
-			$args[] = $category;
-		}
-
-		if ( '' !== $search ) {
-			$where[] = 'name LIKE %s';
-			$args[] = $wpdb->esc_like( $search ) . '%';
-		}
-
-		$sql = "SELECT COUNT(*) FROM {$table} WHERE " . implode( ' AND ', $where );
-
-		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $args ) );
-	}
-
-	/**
 	 * Check admin nonce and permissions
 	 *
 	 * @since 1.0.0
@@ -1092,11 +992,11 @@ class Fanfic_Fandoms_Admin {
 	 */
 	private static function check_admin_nonce( $action, $field ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! isset( $_POST[ $field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), $action ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 	}
 

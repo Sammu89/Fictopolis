@@ -306,29 +306,6 @@ class Fanfic_Templates {
 	}
 
 	/**
-	 * Load a template part
-	 *
-	 * Loads a specific template file with variables.
-	 *
-	 * @since 1.0.0
-	 * @param string $slug The template slug.
-	 * @param array  $args Variables to pass to the template.
-	 * @return void
-	 */
-	public static function get_template_part( $slug, $args = array() ) {
-		$template = self::locate_template( "template-{$slug}.php" );
-
-		if ( $template ) {
-			// Extract args to make them available in the template
-			if ( ! empty( $args ) ) {
-				extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
-			}
-
-			include $template;
-		}
-	}
-
-	/**
 	 * Get page ID by template slug
 	 *
 	 * Retrieves the WordPress page ID for a system page.
@@ -458,7 +435,7 @@ class Fanfic_Templates {
 					<?php esc_html_e( 'Please run the setup wizard to configure and activate the plugin. ', 'fanfiction-manager' ); ?>
 					<a href="<?php echo esc_url( $wizard_url ); ?>" class="button button-primary">
 						<?php esc_html_e( 'Run Setup Wizard', 'fanfiction-manager' ); ?>
-					</a>	
+					</a>
 				</p>
 			</div>
 			<?php
@@ -778,7 +755,7 @@ class Fanfic_Templates {
 
 		if ( $updated && ! is_wp_error( $updated ) ) {
 			$redirect_args['shortcode_fixed'] = '1';
-			$redirect_args['fixed_page'] = urlencode( $page->post_title );
+			$redirect_args['fixed_page'] = rawurlencode( $page->post_title );
 		} else {
 			$redirect_args['shortcode_fix_error'] = '1';
 		}
@@ -801,21 +778,10 @@ class Fanfic_Templates {
 		// Bypass slug reservation filter during system page creation
 		self::$creating_system_pages = true;
 
-		// Increase memory limit temporarily for page creation
-		$original_memory_limit = ini_get( 'memory_limit' );
-		if ( (int) $original_memory_limit < 512 ) {
-			@ini_set( 'memory_limit', '512M' );
-		}
+		wp_raise_memory_limit( 'admin' );
 
 		// Clear any existing caches before starting
 		wp_cache_flush();
-
-		// Log memory at start
-		error_log( sprintf(
-			'Fanfic Templates: Starting page creation | mem=%dMB peak=%dMB',
-			(int) round( memory_get_usage( true ) / 1048576 ),
-			(int) round( memory_get_peak_usage( true ) / 1048576 )
-		) );
 
 		$page_ids = get_option( 'fanfic_system_page_ids', array() );
 
@@ -875,12 +841,6 @@ class Fanfic_Templates {
 
 			// Cleanup memory after main page creation
 			self::cleanup_memory_during_page_creation();
-
-			error_log( sprintf(
-				'Fanfic Templates: Main page created | mem=%dMB peak=%dMB',
-				(int) round( memory_get_usage( true ) / 1048576 ),
-				(int) round( memory_get_peak_usage( true ) / 1048576 )
-			) );
 		}
 
 		// Define all system pages with custom slugs
@@ -966,22 +926,8 @@ class Fanfic_Templates {
 			// Cleanup memory after every 3 pages
 			if ( $page_count % 3 === 0 ) {
 				self::cleanup_memory_during_page_creation();
-
-				error_log( sprintf(
-					'Fanfic Templates: Created %d pages | mem=%dMB peak=%dMB',
-					$page_count,
-					(int) round( memory_get_usage( true ) / 1048576 ),
-					(int) round( memory_get_peak_usage( true ) / 1048576 )
-				) );
 			}
 		}
-
-		// Log after all pages created
-		error_log( sprintf(
-			'Fanfic Templates: All pages created, saving page IDs | mem=%dMB peak=%dMB',
-			(int) round( memory_get_usage( true ) / 1048576 ),
-			(int) round( memory_get_peak_usage( true ) / 1048576 )
-		) );
 
 		// Save dynamic page slugs separately
 		if ( ! empty( $dynamic_slugs ) ) {
@@ -991,29 +937,12 @@ class Fanfic_Templates {
 		// Save page IDs
 		update_option( 'fanfic_system_page_ids', $page_ids );
 
-		error_log( sprintf(
-			'Fanfic Templates: Page IDs saved | mem=%dMB peak=%dMB',
-			(int) round( memory_get_usage( true ) / 1048576 ),
-			(int) round( memory_get_peak_usage( true ) / 1048576 )
-		) );
-
 		// Sync homepage settings using helper
 		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
 			Fanfic_Homepage_State::sync_homepage_settings();
 		}
 
-		// Flush rewrite rules
-		error_log( sprintf(
-			'Fanfic Templates: Flushing rewrite rules | mem=%dMB peak=%dMB',
-			(int) round( memory_get_usage( true ) / 1048576 ),
-			(int) round( memory_get_peak_usage( true ) / 1048576 )
-		) );
 		flush_rewrite_rules();
-		error_log( sprintf(
-			'Fanfic Templates: Rewrite rules flushed | mem=%dMB peak=%dMB',
-			(int) round( memory_get_usage( true ) / 1048576 ),
-			(int) round( memory_get_peak_usage( true ) / 1048576 )
-		) );
 
 		// Validate only physical WordPress pages (not dynamic pages)
 		// Main page should ALWAYS exist now
@@ -1043,10 +972,6 @@ class Fanfic_Templates {
 		// Validate dynamic page slugs are saved
 		$saved_dynamic_slugs = Fanfic_URL_Manager::get_instance()->get_slugs();
 		foreach ( $dynamic_pages as $dynamic_page ) {
-			if ( empty( $saved_dynamic_slugs[ $dynamic_page ] ) ) {
-				// This shouldn't happen, but log it
-				error_log( "Missing dynamic page slug for: {$dynamic_page}" );
-			}
 		}
 
 		// Build result array
@@ -1107,19 +1032,8 @@ class Fanfic_Templates {
 		// Final cleanup
 		self::cleanup_memory_during_page_creation();
 
-		// Restore original memory limit
-		if ( isset( $original_memory_limit ) ) {
-			@ini_set( 'memory_limit', $original_memory_limit );
-		}
-
 		// Re-enable slug reservation filter
 		self::$creating_system_pages = false;
-
-		error_log( sprintf(
-			'Fanfic Templates: Page creation complete | mem=%dMB peak=%dMB',
-			(int) round( memory_get_usage( true ) / 1048576 ),
-			(int) round( memory_get_peak_usage( true ) / 1048576 )
-		) );
 
 		return array(
 			'success'  => $success,
@@ -1323,7 +1237,6 @@ class Fanfic_Templates {
 	 * @return int|WP_Error Menu ID on success, WP_Error on failure.
 	 */
 	public static function create_fanfiction_menu( $page_ids ) {
-		error_log( sprintf( 'Fanfic Templates: Starting menu creation | mem=%dMB peak=%dMB', (int) round( memory_get_usage( true ) / 1048576 ), (int) round( memory_get_peak_usage( true ) / 1048576 ) ) );
 		$menu_name = 'Fanfiction Automatic Menu';
 		$menu_id = null;
 
@@ -1331,49 +1244,32 @@ class Fanfic_Templates {
 		$existing_menu = wp_get_nav_menu_object( $menu_name );
 
 		if ( $existing_menu ) {
-			error_log( 'Fanfic Templates: Found existing menu. Clearing items instead of deleting menu.' );
 			$menu_id = $existing_menu->term_id;
 
 			// Get all items from the menu
 			$menu_items = wp_get_nav_menu_items( $menu_id );
 			$item_count = is_array( $menu_items ) ? count( $menu_items ) : 0;
-			error_log( sprintf( 'Fanfic Templates: Menu has %d items to clear | mem=%dMB', $item_count, (int) round( memory_get_usage( true ) / 1048576 ) ) );
 
 			if ( ! empty( $menu_items ) ) {
 				$deleted = 0;
 				foreach ( (array) $menu_items as $menu_item ) {
 					wp_delete_post( $menu_item->ID, true );
 					$deleted++;
-					// Log every 10 items to track progress
-					if ( $deleted % 10 === 0 ) {
-						error_log( sprintf( 'Fanfic Templates: Deleted %d/%d menu items | mem=%dMB', $deleted, $item_count, (int) round( memory_get_usage( true ) / 1048576 ) ) );
-					}
 				}
-				error_log( sprintf( 'Fanfic Templates: Cleared all %d items from existing menu. | mem=%dMB', $deleted, (int) round( memory_get_usage( true ) / 1048576 ) ) );
 			}
 		} else {
-			// Create new menu if it doesn't exist.
-			error_log( 'Fanfic Templates: Menu not found. Creating new menu...' );
 			$menu_id = wp_create_nav_menu( $menu_name );
-			error_log( 'Fanfic Templates: New menu created with ID: ' . ( is_wp_error( $menu_id ) ? $menu_id->get_error_message() : $menu_id ) );
 		}
 
-
 		if ( is_wp_error( $menu_id ) || ! $menu_id ) {
-			error_log( 'Fanfic Templates: Failed to create or find menu. Aborting menu creation.' );
 			return $menu_id;
 		}
 
-		// Get URL Manager instance for dynamic URLs
-		error_log( sprintf( 'Fanfic Templates: Getting URL Manager | mem=%dMB', (int) round( memory_get_usage( true ) / 1048576 ) ) );
 		$url_manager = Fanfic_URL_Manager::get_instance();
-		error_log( sprintf( 'Fanfic Templates: URL Manager ready | mem=%dMB', (int) round( memory_get_usage( true ) / 1048576 ) ) );
 
 		// Menu item position counter
 		$position = 0;
 
-		// 1. HOME (always visible)
-		error_log( 'Fanfic Templates: Adding menu item 1 - Home' );
 		wp_update_nav_menu_item( $menu_id, 0, array(
 			'menu-item-title'   => __( 'Home', 'fanfiction-manager' ),
 			'menu-item-url'     => home_url( '/' ),
@@ -1381,12 +1277,8 @@ class Fanfic_Templates {
 			'menu-item-position' => ++$position,
 			'menu-item-classes' => 'fanfic-menu-home',
 		) );
-		error_log( sprintf( 'Fanfic Templates: Added Home | mem=%dMB', (int) round( memory_get_usage( true ) / 1048576 ) ) );
 
-		// 2. DASHBOARD (logged in only)
-		error_log( 'Fanfic Templates: Getting dashboard URL' );
 		$dashboard_url = $url_manager->get_page_url( 'dashboard' );
-		error_log( sprintf( 'Fanfic Templates: Dashboard URL: %s | mem=%dMB', $dashboard_url ?: '(empty)', (int) round( memory_get_usage( true ) / 1048576 ) ) );
 		if ( ! empty( $dashboard_url ) ) {
 			wp_update_nav_menu_item( $menu_id, 0, array(
 				'menu-item-title'   => __( 'Dashboard', 'fanfiction-manager' ),
@@ -1444,7 +1336,6 @@ class Fanfic_Templates {
 			'menu-item-classes' => 'fanfic-menu-logout menu-item-logged-in',
 		) );
 
-		error_log( sprintf( 'Fanfic Templates: Menu creation complete | mem=%dMB peak=%dMB', (int) round( memory_get_usage( true ) / 1048576 ), (int) round( memory_get_peak_usage( true ) / 1048576 ) ) );
 		return $menu_id;
 	}
 
@@ -1537,11 +1428,6 @@ class Fanfic_Templates {
 				// Perform update if needed
 				if ( $needs_update ) {
 					wp_update_post( $update_data );
-					error_log( "[Fanfic Pages] Updated page '{$key}': title='{$title}', slug='{$post_name}', ID={$page_ids[$key]}, parent={$parent_id}" );
-				} else {
-					if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-						error_log( "[Fanfic Pages] Page '{$key}' already exists (no update needed): ID={$page_ids[$key]}" );
-					}
 				}
 
 				// Page exists (or was updated), add to existing array
@@ -1583,9 +1469,6 @@ class Fanfic_Templates {
 			return false;
 		}
 
-		// Log successful creation
-		error_log( "[Fanfic Pages] Created page '{$key}': title='{$title}', slug='{$post_name}', ID={$page_id}, parent={$parent_id}" );
-
 		// Assign wrapper template identifier for compatibility with existing page metadata.
 		update_post_meta( $page_id, '_wp_page_template', self::get_template_identifier() );
 
@@ -1598,27 +1481,6 @@ class Fanfic_Templates {
 		clean_post_cache( $page_id );
 
 		return $page_id;
-	}
-
-	/**
-	 * Load template content
-	 *
-	 * Loads the content from a template file.
-	 *
-	 * @since 1.0.0
-	 * @param string $template_name The template name.
-	 * @return string Template content.
-	 */
-	private static function load_template_content( $template_name ) {
-		$template_path = FANFIC_PLUGIN_DIR . 'templates/template-' . $template_name . '.php';
-
-		if ( file_exists( $template_path ) ) {
-			ob_start();
-			include $template_path;
-			return ob_get_clean();
-		}
-
-		return '';
 	}
 
 	/**

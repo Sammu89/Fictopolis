@@ -21,11 +21,9 @@
         enforceMatchAllFilters: function() {
             var taxonomies = window.fanficSearchBar && window.fanficSearchBar.singleSelectTaxonomies ? window.fanficSearchBar.singleSelectTaxonomies : ['status', 'age', 'language'];
 
-            console.log('Match All: Enforcing single-select for taxonomies:', taxonomies);
 
             var self = this;
             taxonomies.forEach(function(taxName) {
-                console.log('Processing taxonomy:', taxName);
                 self.enforceSingleSelectForTaxonomy(taxName);
             });
 
@@ -59,24 +57,19 @@
          */
         enforceSingleSelectForTaxonomy: function(taxName) {
             var checkboxes = this.getCheckboxesForTaxonomy(taxName);
-            console.log('Checkboxes found for ' + taxName + ':', checkboxes.length);
 
             if (checkboxes.length === 0) {
-                console.log('No checkboxes found for ' + taxName);
                 return;
             }
 
             var checked = checkboxes.filter(':checked');
-            console.log('Checked for ' + taxName + ':', checked.length);
 
             if (checked.length <= 1) {
-                console.log(taxName + ' already single or empty');
                 return; // Already single or empty
             }
 
             // Keep only the last checked one
             var lastCheckedElement = checked.last()[0]; // Get DOM element
-            console.log('Unchecking all but last for ' + taxName);
 
             // Uncheck all except the last one
             checkboxes.each(function() {
@@ -737,7 +730,6 @@
          * Remove a specific value from a taxonomy
          */
         removeValueFromTaxonomy: function(taxonomy, valueText) {
-            var self = this;
             var customTaxonomies = window.fanficSearchBar && Array.isArray(window.fanficSearchBar.customTaxonomies) ? window.fanficSearchBar.customTaxonomies : [];
             var customTaxonomy = null;
 
@@ -995,7 +987,6 @@
             var normalizedFullBrowserLang = this.normalizeFullLanguageCode(browserLang || 'en');
             var preferredLangOrder = this.buildPreferredLanguageOrder(normalizedFullBrowserLang);
 
-            console.log('Browser Language:', browserLang, 'Preferred Language Order:', preferredLangOrder);
 
             var $languageCheckboxes = $('.multi-select input[name="language[]"]');
             if (!$languageCheckboxes.length) {
@@ -1046,9 +1037,7 @@
 
                 // Detach all labels and prepend prioritized ones, then append others
                 $languageSelectOptions.empty().append(prioritizedLabels).append(otherLabels);
-                console.log('Language filter reordered. Prioritized:', prioritizedLabels.map(function(label){ return $(label).text().trim(); }));
             } else {
-                console.log('No matching prioritized languages found in the filter for browser language ' + browserLang);
             }
         }
     };
@@ -1068,7 +1057,6 @@
 
         var $advancedSearchToggle = $('.fanfic-advanced-search-toggle');
         var $advancedSearchAccordion = $('#fanfic-advanced-search-panel');
-        var $advancedSearchFilters = $('.fanfic-advanced-search-filters');
         var $toggleIcon = $advancedSearchToggle.find('.dashicons');
         var $clearFiltersButton = $('#fanfic-clear-filters-button');
         var $searchInput = $('#fanfic-search-input');
@@ -1272,8 +1260,6 @@
         }
         initializeLiveFilteringState();
 
-        // Get single-select taxonomy list from PHP localization
-        var singleSelectTaxonomies = window.fanficSearchBar && window.fanficSearchBar.singleSelectTaxonomies ? window.fanficSearchBar.singleSelectTaxonomies : ['status', 'age', 'language'];
         var advancedSearchStateKey = 'fanficAdvancedSearchExpanded';
 
         function getAdvancedSearchExpandedState() {

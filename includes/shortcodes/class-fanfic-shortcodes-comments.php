@@ -201,6 +201,7 @@ class Fanfic_Shortcodes_Comments {
 			array(
 				'post_id'                => $post_id,
 				'title_reply'            => __( 'Leave a Comment', 'fanfiction-manager' ),
+				/* translators: %s: comment author name */
 				'title_reply_to'         => __( 'Reply to %s', 'fanfiction-manager' ),
 				'cancel_reply_link'      => __( 'Cancel Reply', 'fanfiction-manager' ),
 				'label_submit'           => __( 'Post Comment', 'fanfiction-manager' ),
@@ -429,7 +430,7 @@ class Fanfic_Shortcodes_Comments {
 						<?php
 						printf(
 							/* translators: %s: Login URL */
-							__( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ),
+							wp_kses_post( __( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ) ),
 							esc_url( wp_login_url( get_permalink( $story_id ) ) )
 						);
 						?>
@@ -452,6 +453,7 @@ class Fanfic_Shortcodes_Comments {
 						array(
 							'post_id'              => $story_id,
 							'title_reply'          => __( 'Leave a Comment on this Story', 'fanfiction-manager' ),
+							/* translators: %s: comment author name */
 							'title_reply_to'       => __( 'Reply to %s', 'fanfiction-manager' ),
 							'cancel_reply_link'    => __( 'Cancel Reply', 'fanfiction-manager' ),
 							'label_submit'         => __( 'Post Comment', 'fanfiction-manager' ),
@@ -569,7 +571,7 @@ class Fanfic_Shortcodes_Comments {
 						<?php
 						printf(
 							/* translators: %s: Login URL */
-							__( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ),
+							wp_kses_post( __( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ) ),
 							esc_url( wp_login_url( get_permalink( $chapter_id ) ) )
 						);
 						?>
@@ -592,6 +594,7 @@ class Fanfic_Shortcodes_Comments {
 						array(
 							'post_id'              => $chapter_id,
 							'title_reply'          => __( 'Leave a Comment on this Chapter', 'fanfiction-manager' ),
+							/* translators: %s: comment author name */
 							'title_reply_to'       => __( 'Reply to %s', 'fanfiction-manager' ),
 							'cancel_reply_link'    => __( 'Cancel Reply', 'fanfiction-manager' ),
 							'label_submit'         => __( 'Post Comment', 'fanfiction-manager' ),

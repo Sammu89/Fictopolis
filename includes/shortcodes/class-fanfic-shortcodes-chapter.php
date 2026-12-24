@@ -72,6 +72,9 @@ class Fanfic_Shortcodes_Chapter {
 			return ''; // No image found
 		}
 
+		wp_enqueue_style( 'fanfic-glightbox' );
+		wp_enqueue_script( 'fanfic-glightbox' );
+
 		return sprintf(
 			'<a href="%1$s" class="fanfic-lightbox-trigger" data-type="image"><img src="%1$s" class="%2$s" alt="%3$s" loading="lazy" /></a>',
 			esc_url( $image_url ),
@@ -200,6 +203,7 @@ class Fanfic_Shortcodes_Chapter {
 				$status_badge = sprintf(
 					'<span class="fanfic-botaozinho status status-%1$s" role="status" aria-label="%2$s"><strong>%3$s</strong></span>',
 					esc_attr( $status_slug ),
+					/* translators: %s: story status */
 					esc_attr( sprintf( __( 'Story status: %s', 'fanfiction-manager' ), $status->name ) ),
 					esc_html( $status->name )
 				);
@@ -276,6 +280,7 @@ class Fanfic_Shortcodes_Chapter {
 			} elseif ( 'epilogue' === $chapter_type ) {
 				return $badges . esc_html__( 'Epilogue', 'fanfiction-manager' );
 			} else {
+				/* translators: %s: chapter number */
 				return $badges . esc_html( sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $chapter_number ) );
 			}
 		}
@@ -410,8 +415,9 @@ class Fanfic_Shortcodes_Chapter {
 		$title            = self::chapter_title( array() );
 
 		ob_start();
+		// Runs before the text is drawn, so the size that the reader chose does not make the page jump.
+		wp_print_inline_script_tag( '(function(style){try{[["size","px"],["width","ch"]].forEach(function(item){var value=parseInt(localStorage.getItem("fanfic_reading_"+item[0]),10);if(value){style.setProperty("--fanfic-reading-"+item[0],value+item[1]);}});}catch(error){}})(document.documentElement.style);' );
 		?>
-		<script>(function(style){try{[['size','px'],['width','ch']].forEach(function(item){var value=parseInt(localStorage.getItem('fanfic_reading_'+item[0]),10);if(value){style.setProperty('--fanfic-reading-'+item[0],value+item[1]);}});}catch(error){}})(document.documentElement.style);</script>
 		<div class="fanfic-reading-tools">
 			<?php self::render_reading_steps( 'size' ); ?>
 			<?php if ( $has_reading_mode ) : ?>

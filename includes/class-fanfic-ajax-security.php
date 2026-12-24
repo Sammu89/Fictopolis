@@ -94,8 +94,6 @@ class Fanfic_AJAX_Security {
 	 * @return void
 	 */
 	public static function execute_ajax_action( $action, $require_login = null ) {
-		$start_time = microtime( true );
-
 		// Check if handler is registered
 		if ( ! isset( self::$handlers[ $action ] ) ) {
 			self::send_error_response(
@@ -181,13 +179,6 @@ class Fanfic_AJAX_Security {
 		try {
 			$result = call_user_func( $handler['callback'] );
 
-			// Log performance
-			$elapsed = microtime( true ) - $start_time;
-
-			if ( $options['log_requests'] ) {
-				self::log_ajax_request( $action, $elapsed, true );
-			}
-
 			// If callback didn't send response, send success
 			if ( ! empty( $result ) ) {
 				self::send_success_response( $result );
@@ -267,102 +258,18 @@ class Fanfic_AJAX_Security {
 				);
 			}
 
-			$data[ $key ] = $_POST[ $key ];
+			$data[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below.
 		}
 
 		// Get optional keys
 		foreach ( $optional_keys as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
-				$data[ $key ] = $_POST[ $key ];
+				$data[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below.
 			}
 		}
 
 		// Sanitize all data
 		return Fanfic_Security::sanitize_ajax_post_data( $data );
-	}
-
-	/**
-	 * Log AJAX request
-	 *
-	 * @since 1.0.15
-	 * @param string $action  Action name.
-	 * @param float  $elapsed Execution time in seconds.
-	 * @param bool   $success Whether request succeeded.
-	 * @return void
-	 */
-	private static function log_ajax_request( $action, $elapsed, $success ) {
-		// Only log slow requests (> 1 second)
-		if ( $elapsed < 1.0 ) {
-			return;
-		}
-
-		$log = get_option( self::REQUEST_LOG_OPTION, array() );
-
-		$entry = array(
-			'action'    => $action,
-			'elapsed'   => round( $elapsed, 4 ),
-			'success'   => $success,
-			'timestamp' => current_time( 'mysql' ),
-			'user_id'   => get_current_user_id(),
-			'ip'        => Fanfic_Rate_Limit::get_ip_address(),
-		);
-
-		array_unshift( $log, $entry );
-
-		// Keep only last 50 entries
-		if ( count( $log ) > 50 ) {
-			$log = array_slice( $log, 0, 50 );
-		}
-
-		update_option( self::REQUEST_LOG_OPTION, $log, false );
-	}
-
-	/**
-	 * Get AJAX request log
-	 *
-	 * @since 1.0.15
-	 * @param int $limit Maximum entries to return.
-	 * @return array Request log.
-	 */
-	public static function get_request_log( $limit = 50 ) {
-		$log = get_option( self::REQUEST_LOG_OPTION, array() );
-
-		if ( $limit > 0 && count( $log ) > $limit ) {
-			return array_slice( $log, 0, $limit );
-		}
-
-		return $log;
-	}
-
-	/**
-	 * Clear AJAX request log
-	 *
-	 * @since 1.0.15
-	 * @return bool True on success.
-	 */
-	public static function clear_request_log() {
-		return delete_option( self::REQUEST_LOG_OPTION );
-	}
-
-	/**
-	 * Get registered handlers
-	 *
-	 * @since 1.0.15
-	 * @return array Registered handlers.
-	 */
-	public static function get_registered_handlers() {
-		return self::$handlers;
-	}
-
-	/**
-	 * Check if handler is registered
-	 *
-	 * @since 1.0.15
-	 * @param string $action Action name.
-	 * @return bool True if registered.
-	 */
-	public static function is_handler_registered( $action ) {
-		return isset( self::$handlers[ $action ] );
 	}
 
 	/**

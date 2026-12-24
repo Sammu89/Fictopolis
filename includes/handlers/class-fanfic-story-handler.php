@@ -39,7 +39,7 @@ class Fanfic_Story_Handler {
 	 */
 	private static function get_story_image_input( &$errors ) {
 		// Get image URL from text input first
-		$image_url = isset( $_POST['fanfic_story_image'] ) ? esc_url_raw( trim( $_POST['fanfic_story_image'] ) ) : '';
+		$image_url = isset( $_POST['fanfic_story_image'] ) ? esc_url_raw( wp_unslash( $_POST['fanfic_story_image'] ) ) : '';
 		$attachment_id = 0;
 
 		// Then, check for a file upload, which takes precedence
@@ -341,7 +341,7 @@ class Fanfic_Story_Handler {
 	 */
 	public static function handle_unified_story_form() {
 		// Check if this is a story form submission
-		if ( 'POST' !== $_SERVER['REQUEST_METHOD'] || ! isset( $_POST['fanfic_story_nonce'] ) ) {
+		if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['fanfic_story_nonce'] ) ) {
 			return;
 		}
 		$is_ajax = wp_doing_ajax();
@@ -371,7 +371,7 @@ class Fanfic_Story_Handler {
 
 		// Verify nonce
 		$nonce_action = 'fanfic_story_form_action' . ( $is_edit_mode ? '_' . $story_id : '' );
-		if ( ! wp_verify_nonce( $_POST['fanfic_story_nonce'], $nonce_action ) ) {
+		if ( ! wp_verify_nonce( sanitize_key( $_POST['fanfic_story_nonce'] ), $nonce_action ) ) {
 			if ( $is_ajax ) {
 				wp_send_json_error( array(
 					'message' => __( 'Security check failed.', 'fanfiction-manager' ),
@@ -396,23 +396,23 @@ class Fanfic_Story_Handler {
 		}
 
 		// Get and sanitize form data
-		$title = isset( $_POST['fanfic_story_title'] ) ? sanitize_text_field( $_POST['fanfic_story_title'] ) : '';
-		$introduction = isset( $_POST['fanfic_story_introduction'] ) ? wp_kses_post( $_POST['fanfic_story_introduction'] ) : '';
+		$title = isset( $_POST['fanfic_story_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_story_title'] ) ) : '';
+		$introduction = isset( $_POST['fanfic_story_introduction'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_story_introduction'] ) ) : '';
 		$genres = isset( $_POST['fanfic_story_genres'] ) ? array_map( 'absint', (array) $_POST['fanfic_story_genres'] ) : array();
 		$status = isset( $_POST['fanfic_story_status'] ) ? absint( $_POST['fanfic_story_status'] ) : 0;
 		$fandom_ids = isset( $_POST['fanfic_story_fandoms'] ) ? array_map( 'absint', (array) $_POST['fanfic_story_fandoms'] ) : array();
 		$coauthor_ids = isset( $_POST['fanfic_story_coauthors'] ) ? array_map( 'absint', (array) $_POST['fanfic_story_coauthors'] ) : array();
 		$is_original_work = isset( $_POST['fanfic_is_original_work'] ) && '1' === $_POST['fanfic_is_original_work'];
 		list( $image_url, $image_attachment_id ) = self::get_story_image_input( $errors );
-		$form_action = isset( $_POST['fanfic_form_action'] ) ? sanitize_text_field( $_POST['fanfic_form_action'] ) : 'save_draft';
+		$form_action = isset( $_POST['fanfic_form_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_form_action'] ) ) : 'save_draft';
 		$comments_enabled = isset( $_POST['fanfic_comments_enabled'] ) ? '1' : '0';
 
 		// Get warnings and tags (Phase 4.1)
 		$enable_warnings = class_exists( 'Fanfic_Settings' ) ? Fanfic_Settings::get_setting( 'enable_warnings', true ) : true;
 		$enable_tags     = class_exists( 'Fanfic_Settings' ) ? Fanfic_Settings::get_setting( 'enable_tags', true ) : true;
 		$warning_ids = $enable_warnings && isset( $_POST['fanfic_story_warnings'] ) ? array_map( 'absint', (array) $_POST['fanfic_story_warnings'] ) : array();
-		$visible_tags_raw = $enable_tags && isset( $_POST['fanfic_visible_tags'] ) ? sanitize_text_field( $_POST['fanfic_visible_tags'] ) : '';
-		$invisible_tags_raw = $enable_tags && isset( $_POST['fanfic_invisible_tags'] ) ? sanitize_text_field( $_POST['fanfic_invisible_tags'] ) : '';
+		$visible_tags_raw = $enable_tags && isset( $_POST['fanfic_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_visible_tags'] ) ) : '';
+		$invisible_tags_raw = $enable_tags && isset( $_POST['fanfic_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_invisible_tags'] ) ) : '';
 
 		// Get language (Phase 4.x)
 		$language_id = isset( $_POST['fanfic_story_language'] ) ? absint( $_POST['fanfic_story_language'] ) : 0;
@@ -518,9 +518,9 @@ class Fanfic_Story_Handler {
 			// Create story as draft
 			$insert_data = array(
 				'post_type'    => 'fanfiction_story',
-				'post_title'   => $title,
+				'post_title'   => wp_slash( $title ),
 				'post_name'    => $unique_slug,
-				'post_excerpt' => $introduction,
+				'post_excerpt' => wp_slash( $introduction ),
 				'post_status'  => 'draft',
 				'post_author'  => $current_user->ID,
 			);
@@ -609,7 +609,7 @@ class Fanfic_Story_Handler {
 			$notes_content  = isset( $_POST['fanfic_author_notes'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_author_notes'] ) ) : '';
 			update_post_meta( $new_story_id, '_fanfic_author_notes_enabled', $notes_enabled );
 			update_post_meta( $new_story_id, '_fanfic_author_notes_position', $notes_position );
-			update_post_meta( $new_story_id, '_fanfic_author_notes', $notes_content );
+			update_post_meta( $new_story_id, '_fanfic_author_notes', wp_slash( $notes_content ) );
 			update_post_meta( $new_story_id, '_fanfic_comments_enabled', $comments_enabled );
 
 			// Licence.
@@ -674,7 +674,7 @@ class Fanfic_Story_Handler {
 			$current_publish_date = isset( $story->post_date ) ? substr( (string) $story->post_date, 0, 10 ) : '';
 			$new_publish_date = is_array( $publish_date_data ) ? substr( (string) $publish_date_data['local'], 0, 10 ) : $current_publish_date;
 			$publish_date_changed = is_array( $publish_date_data ) && $new_publish_date !== $current_publish_date;
-			$content_unchanged = ( (string) $story->post_title === wp_unslash( $title ) ) && ( (string) $story->post_excerpt === str_replace( "\r\n", "\n", wp_unslash( $introduction ) ) );
+			$content_unchanged = ( (string) $story->post_title === $title ) && ( (string) $story->post_excerpt === str_replace( "\r\n", "\n", $introduction ) );
 			$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
 			$is_forward_publish_date_change = false;
 			if ( is_array( $publish_date_data ) ) {
@@ -716,17 +716,10 @@ class Fanfic_Story_Handler {
 			}
 			// For 'update' and 'add_chapter' actions, keep current status
 
-			// Update story with the new data
-			error_log( '=== STORY HANDLER UPDATE START ===' );
-			error_log( 'Story ID: ' . $story_id );
-			error_log( 'Introduction length: ' . strlen( $introduction ) );
-			error_log( 'Introduction: ' . substr( $introduction, 0, 50 ) );
-			error_log( 'Form action: ' . $form_action );
-
 			$update_data = array(
 				'ID'           => $story_id,
-				'post_title'   => $title,
-				'post_excerpt' => $introduction,
+				'post_title'   => wp_slash( $title ),
+				'post_excerpt' => wp_slash( $introduction ),
 				'post_status'  => $post_status,
 				'edit_date'    => true,
 			);
@@ -736,8 +729,6 @@ class Fanfic_Story_Handler {
 			}
 
 			$result = wp_update_post( $update_data, true ); // true = return WP_Error on failure
-
-			error_log( 'wp_update_post result: ' . ( is_wp_error( $result ) ? $result->get_error_message() : $result ) );
 
 			if ( is_wp_error( $result ) ) {
 				$errors[] = $result->get_error_message();
@@ -774,9 +765,6 @@ class Fanfic_Story_Handler {
 
 			// Verify the save
 			$verify = get_post( $story_id );
-			error_log( 'Verified post_excerpt length after update: ' . strlen( $verify->post_excerpt ) );
-			error_log( 'Verified post_excerpt: ' . substr( $verify->post_excerpt, 0, 50 ) );
-			error_log( '=== STORY HANDLER UPDATE END ===' );
 
 			// Update genres before validating, because a visible story needs one
 			wp_set_post_terms( $story_id, $genres, 'fanfiction_genre' );
@@ -881,7 +869,7 @@ class Fanfic_Story_Handler {
 			$notes_content  = isset( $_POST['fanfic_author_notes'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_author_notes'] ) ) : '';
 			update_post_meta( $story_id, '_fanfic_author_notes_enabled', $notes_enabled );
 			update_post_meta( $story_id, '_fanfic_author_notes_position', $notes_position );
-			update_post_meta( $story_id, '_fanfic_author_notes', $notes_content );
+			update_post_meta( $story_id, '_fanfic_author_notes', wp_slash( $notes_content ) );
 			update_post_meta( $story_id, '_fanfic_comments_enabled', $comments_enabled );
 
 			// Licence.
@@ -1005,7 +993,6 @@ class Fanfic_Story_Handler {
 			$url = home_url( "/{$base_slug}/{$page_path}/" );
 		}
 
-		error_log( "Warning: Page '{$page_slug}' not found, using fallback URL: {$url}" );
 		return $url;
 	}
 
@@ -1023,7 +1010,7 @@ class Fanfic_Story_Handler {
 		$story_id = isset( $_POST['fanfic_story_id'] ) ? absint( $_POST['fanfic_story_id'] ) : 0;
 
 		// Verify nonce
-		if ( ! isset( $_POST['fanfic_delete_story_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_delete_story_nonce'], 'fanfic_delete_story_' . $story_id ) ) {
+		if ( ! isset( $_POST['fanfic_delete_story_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_delete_story_nonce'] ), 'fanfic_delete_story_' . $story_id ) ) {
 			return;
 		}
 
@@ -1082,7 +1069,7 @@ class Fanfic_Story_Handler {
 	 */
 	public static function ajax_publish_story() {
 		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fanfic_publish_story' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_publish_story' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 
@@ -1145,23 +1132,4 @@ class Fanfic_Story_Handler {
 			'story_id' => $story_id
 		) );
 	}
-
-	/**
-	 * Check if a story has chapters
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id Story ID
-	 * @return bool True if story has chapters, false otherwise
-	 */
-	public static function story_has_chapters( $story_id ) {
-		$chapter_count = get_posts( array(
-			'post_type'      => 'fanfiction_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-		) );
-		return ! empty( $chapter_count );
-	}
-
 }

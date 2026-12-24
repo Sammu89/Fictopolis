@@ -111,39 +111,12 @@ class Fanfic_Author_Demotion {
 		$cron_hour = Fanfic_Settings::get_setting( 'cron_hour', 3 );
 
 		// Calculate next run time
-		$next_run = self::calculate_next_run_time( $cron_hour, self::CRON_OFFSET_MINUTES );
+		$next_run = Fanfic_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
 
 		// Schedule the event
 		return wp_schedule_event( $next_run, 'daily', self::CRON_HOOK );
 	}
 
-	/**
-	 * Calculate next cron execution time based on hour setting
-	 *
-	 * @since 1.0.0
-	 * @param int $hour Hour of day (0-23).
-	 * @return int Unix timestamp of next execution.
-	 */
-	private static function calculate_next_run_time( $hour, $offset_minutes = 0 ) {
-		$hour = absint( $hour );
-		$hour = min( 23, max( 0, $hour ) ); // Ensure 0-23 range
-		$offset_minutes = max( 0, absint( $offset_minutes ) );
-
-		// Get current time
-		$current_time = current_time( 'timestamp' );
-		$current_hour = (int) date( 'G', $current_time );
-
-		// Calculate today's run time
-		$today_run = strtotime( date( 'Y-m-d', $current_time ) . ' ' . sprintf( '%02d:00:00', $hour ) );
-		$today_run = strtotime( '+' . $offset_minutes . ' minutes', $today_run );
-
-		// If today's run time has passed, schedule for tomorrow
-		if ( $current_time >= $today_run ) {
-			return strtotime( '+1 day', $today_run );
-		}
-
-		return $today_run;
-	}
 
 	/**
 	 * Re-schedule cron when settings change
@@ -171,19 +144,6 @@ class Fanfic_Author_Demotion {
 			// Schedule new event with updated hour
 			self::schedule_cron();
 		}
-	}
-
-	/**
-	 * Run automatic author demotion (called by WP-Cron)
-	 *
-	 * Processes up to BATCH_SIZE authors per run. Authors with 0 published stories
-	 * are demoted to 'fanfiction_reader' (subscriber) role.
-	 *
-	 * @since 1.0.0
-	 * @return array Array with 'processed' and 'demoted' counts.
-	 */
-	public static function run_demotion() {
-		return self::start_demotion_run();
 	}
 
 	/**
@@ -369,17 +329,6 @@ class Fanfic_Author_Demotion {
 		if ( ! $user ) {
 			return;
 		}
-
-		// Log to PHP error log (optional, can be disabled)
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log(
-				sprintf(
-					'[Fanfiction Manager] Auto-demoted author #%d (%s) to Reader role (0 published stories)',
-					$user_id,
-					$user->user_login
-				)
-			);
-		}
 	}
 
 	/**
@@ -421,20 +370,6 @@ class Fanfic_Author_Demotion {
 			'total_demoted' => count( $demoted_users ),
 			'candidates'    => $candidates,
 		);
-	}
-
-	/**
-	 * Clear auto-demotion metadata for a user
-	 *
-	 * Useful when user is manually promoted back to author.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID.
-	 * @return void
-	 */
-	public static function clear_demotion_metadata( $user_id ) {
-		delete_user_meta( $user_id, '_fanfic_auto_demoted' );
-		delete_user_meta( $user_id, '_fanfic_auto_demoted_at' );
 	}
 
 	/**

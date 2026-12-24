@@ -432,48 +432,6 @@ class Fanfic_Email_Subscriptions {
 	}
 
 	/**
-	 * Get subscriptions
-	 *
-	 * @since 1.0.0
-	 * @param string $email             Email address (optional).
-	 * @param int    $target_id         Target ID (optional).
-	 * @param string $subscription_type Subscription type (optional).
-	 * @return array Array of subscription objects.
-	 */
-	public static function get_subscriptions( $email = null, $target_id = null, $subscription_type = null ) {
-		global $wpdb;
-
-		$table_name = $wpdb->prefix . 'fanfic_email_subscriptions';
-		$sql = "SELECT * FROM {$table_name} WHERE 1=1";
-		$params = array();
-
-		if ( $email ) {
-			$sql .= ' AND email = %s';
-			$params[] = sanitize_email( $email );
-		}
-
-		if ( $target_id ) {
-			$sql .= ' AND target_id = %d';
-			$params[] = absint( $target_id );
-		}
-
-		if ( $subscription_type ) {
-			$sql .= ' AND subscription_type = %s';
-			$params[] = sanitize_text_field( $subscription_type );
-		}
-
-		$sql .= ' ORDER BY created_at DESC';
-
-		if ( ! empty( $params ) ) {
-			$sql = $wpdb->prepare( $sql, $params );
-		}
-
-		$subscriptions = $wpdb->get_results( $sql );
-
-		return $subscriptions ? $subscriptions : array();
-	}
-
-	/**
 	 * Get single subscription
 	 *
 	 * @since 1.0.0
@@ -542,45 +500,45 @@ class Fanfic_Email_Subscriptions {
 			return;
 		}
 
-		$action = sanitize_text_field( $_GET['action'] );
+		$action = sanitize_text_field( wp_unslash( $_GET['action'] ) );
 
 		// Handle global unsubscribe
 		if ( 'unsubscribe_all' === $action ) {
 			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) ) {
-				wp_die( __( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
+				wp_die( esc_html__( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
 			}
 
-			$email = sanitize_email( $_GET['email'] );
-			$token = sanitize_text_field( $_GET['token'] );
+			$email = sanitize_email( wp_unslash( $_GET['email'] ) );
+			$token = sanitize_text_field( wp_unslash( $_GET['token'] ) );
 
 			$result = self::unsubscribe_all( $email, $token );
 
 			if ( is_wp_error( $result ) ) {
-				wp_die( $result->get_error_message() );
+				wp_die( esc_html( $result->get_error_message() ) );
 			}
 
 			wp_die( sprintf(
 				/* translators: %d: number of subscriptions */
-				__( 'Successfully unsubscribed from %d subscription(s).', 'fanfiction-manager' ),
-				$result
+				esc_html__( 'Successfully unsubscribed from %d subscription(s).', 'fanfiction-manager' ),
+				absint( $result )
 			) );
 		}
 
 		// Handle single unsubscribe
 		if ( 'unsubscribe' === $action ) {
 			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) || ! isset( $_GET['target_id'] ) || ! isset( $_GET['type'] ) ) {
-				wp_die( __( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
+				wp_die( esc_html__( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
 			}
 
-			$email     = sanitize_email( $_GET['email'] );
-			$token     = sanitize_text_field( $_GET['token'] );
+			$email     = sanitize_email( wp_unslash( $_GET['email'] ) );
+			$token     = sanitize_text_field( wp_unslash( $_GET['token'] ) );
 			$target_id = absint( $_GET['target_id'] );
-			$type      = sanitize_text_field( $_GET['type'] );
+			$type      = sanitize_text_field( wp_unslash( $_GET['type'] ) );
 
 			$result = self::unsubscribe( $email, $target_id, $type, $token );
 
 			if ( is_wp_error( $result ) ) {
-				wp_die( $result->get_error_message() );
+				wp_die( esc_html( $result->get_error_message() ) );
 			}
 
 			// Build a descriptive confirmation message.
@@ -602,8 +560,7 @@ class Fanfic_Email_Subscriptions {
 				$message = __( 'You have been successfully unsubscribed from email updates.', 'fanfiction-manager' );
 			}
 
-			wp_die( $message );
+			wp_die( esc_html( $message ) );
 		}
 	}
-
 }

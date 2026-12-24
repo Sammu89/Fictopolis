@@ -71,6 +71,14 @@ class Fanfic_Slug_Tracker {
     public static function add_redirect( $old_slug, $new_slug ) {
         $redirects = get_option( 'fanfic_slug_redirects', array() );
 
+        // The new slug is a real address again, and older slugs go straight to it.
+        unset( $redirects[ $new_slug ] );
+        foreach ( $redirects as $slug => $data ) {
+            if ( $data['new_slug'] === $old_slug ) {
+                $redirects[ $slug ]['new_slug'] = $new_slug;
+            }
+        }
+
         $redirects[ $old_slug ] = array(
             'new_slug'  => $new_slug,
             'timestamp' => time(),
@@ -89,15 +97,6 @@ class Fanfic_Slug_Tracker {
         if ( $old_slug !== $new_slug ) {
             self::add_redirect( $old_slug, $new_slug );
         }
-    }
-
-    /**
-     * Get all active redirects
-     *
-     * @return array Redirect mappings
-     */
-    public static function get_redirects() {
-        return get_option( 'fanfic_slug_redirects', array() );
     }
 
     /**
@@ -138,12 +137,5 @@ class Fanfic_Slug_Tracker {
         update_option( 'fanfic_slug_redirects', $redirects );
 
         return true;
-    }
-
-    /**
-     * Clear all redirects (admin function)
-     */
-    public static function clear_all_redirects() {
-        delete_option( 'fanfic_slug_redirects' );
     }
 }

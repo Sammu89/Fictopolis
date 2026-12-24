@@ -55,7 +55,7 @@ class Fanfic_Comments {
 		add_action( 'wp_ajax_fanfic_delete_comment', array( __CLASS__, 'ajax_delete_comment' ) );
 
 		// Enqueue comment scripts
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_comment_scripts' ) );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_comment_scripts' ), 20 ); // After the script is registered.
 
 		// Customize comment form defaults
 		add_filter( 'comment_form_defaults', array( __CLASS__, 'customize_comment_form' ) );
@@ -265,7 +265,7 @@ class Fanfic_Comments {
 			$remaining_minutes = max( 0, self::GRACE_PERIOD_MINUTES - floor( $elapsed_minutes ) );
 
 			// Build action buttons
-			$actions = '<div class="fanfic-comment-actions" data-comment-id="' . esc_attr( $comment->comment_ID ) . '">';
+			$actions = '<div class="fanfic-comment-actions" data-comment-id="' . esc_attr( $comment->comment_ID ) . '" data-comment-text="' . _wp_specialchars( $comment->comment_content, ENT_QUOTES, false, true ) . '">';
 
 			// Edit button
 			$actions .= '<button class="fanfic-comment-edit-button" data-comment-id="' . esc_attr( $comment->comment_ID ) . '" aria-label="' . esc_attr__( 'Edit comment', 'fanfiction-manager' ) . '">';
@@ -327,7 +327,7 @@ class Fanfic_Comments {
 
 		// Get comment
 		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
+		if ( ! $comment || ! in_array( get_post_type( (int) $comment->comment_post_ID ), array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Comment not found.', 'fanfiction-manager' ) ) );
 		}
 
@@ -355,7 +355,7 @@ class Fanfic_Comments {
 		$result = wp_update_comment(
 			array(
 				'comment_ID'      => $comment_id,
-				'comment_content' => $new_content,
+				'comment_content' => wp_slash( $new_content ),
 			)
 		);
 
@@ -400,7 +400,7 @@ class Fanfic_Comments {
 
 		// Get comment
 		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
+		if ( ! $comment || ! in_array( get_post_type( (int) $comment->comment_post_ID ), array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Comment not found.', 'fanfiction-manager' ) ) );
 		}
 
@@ -488,6 +488,7 @@ class Fanfic_Comments {
 		}
 
 		$defaults['title_reply']          = __( 'Leave a Comment', 'fanfiction-manager' );
+		/* translators: %s: comment author name */
 		$defaults['title_reply_to']       = __( 'Reply to %s', 'fanfiction-manager' );
 		$defaults['cancel_reply_link']    = __( 'Cancel Reply', 'fanfiction-manager' );
 		$defaults['label_submit']         = __( 'Post Comment', 'fanfiction-manager' );
@@ -526,43 +527,6 @@ class Fanfic_Comments {
 		$post_type = $comment ? get_post_type( $comment->comment_post_ID ) : '';
 
 		return in_array( $post_type, array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ? false : $notify;
-	}
-
-
-	/**
-	 * Check if user can edit comment (within grace period or moderator)
-	 *
-	 * @since 1.0.0
-	 * @param int $comment_id Comment ID.
-	 * @param int $user_id    User ID to check.
-	 * @return bool Whether user can edit.
-	 */
-	public static function can_edit_comment( $comment_id, $user_id ) {
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			return false;
-		}
-
-		if ( self::is_user_banned( $user_id ) ) {
-			return false;
-		}
-
-		// Check if moderator
-		$user = get_userdata( $user_id );
-		if ( $user && ( $user->has_cap( 'moderate_fanfiction' ) || $user->has_cap( 'manage_options' ) ) ) {
-			return true;
-		}
-
-		// Check if owner within grace period
-		if ( absint( $comment->user_id ) === absint( $user_id ) ) {
-			$comment_time = strtotime( $comment->comment_date_gmt );
-			$current_time = current_time( 'timestamp', true );
-			$elapsed_minutes = ( $current_time - $comment_time ) / 60;
-
-			return ( $elapsed_minutes <= self::GRACE_PERIOD_MINUTES );
-		}
-
-		return false;
 	}
 
 	/**
@@ -664,26 +628,5 @@ class Fanfic_Comments {
 		}
 
 		return $commentdata;
-	}
-
-	/**
-	 * Get remaining grace period in minutes
-	 *
-	 * @since 1.0.0
-	 * @param int $comment_id Comment ID.
-	 * @return int Remaining minutes (0 if expired).
-	 */
-	public static function get_remaining_grace_period( $comment_id ) {
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			return 0;
-		}
-
-		$comment_time = strtotime( $comment->comment_date_gmt );
-		$current_time = current_time( 'timestamp', true );
-		$elapsed_minutes = ( $current_time - $comment_time ) / 60;
-		$remaining = self::GRACE_PERIOD_MINUTES - $elapsed_minutes;
-
-		return max( 0, floor( $remaining ) );
 	}
 }

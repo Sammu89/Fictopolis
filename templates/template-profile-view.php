@@ -121,4 +121,4 @@ $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fanfic_get_dynamic_action_buttons_markup();
 $rendered_template = str_replace( '[fanfiction-action-buttons]', $action_buttons_markup, $rendered_template );
 $rendered_template = str_replace( '[content-actions]', $action_buttons_markup, $rendered_template );
-echo $rendered_template;
+echo $rendered_template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

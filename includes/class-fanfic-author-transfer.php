@@ -196,7 +196,7 @@ class Fanfic_Author_Transfer {
 				<form method="post" action="<?php echo esc_url( add_query_arg( self::ACTION, 'export', $url ) ); ?>" class="fanfic-form-field">
 					<?php wp_nonce_field( self::NONCE, 'fanfic_transfer_nonce', false ); ?>
 					<button type="submit" class="fanfic-button">
-						<?php echo fanfic_get_button_content_markup( __( 'Export My Stories', 'fanfiction-manager' ), 'dashicons-download' ); ?>
+						<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Export My Stories', 'fanfiction-manager' ), 'dashicons-download' ) ); ?>
 					</button>
 				</form>
 			<?php endif; ?>
@@ -213,7 +213,7 @@ class Fanfic_Author_Transfer {
 						?>
 					</p>
 					<button type="submit" class="fanfic-button secondary">
-						<?php echo fanfic_get_button_content_markup( __( 'Import Stories', 'fanfiction-manager' ), 'dashicons-upload' ); ?>
+						<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Import Stories', 'fanfiction-manager' ), 'dashicons-upload' ) ); ?>
 					</button>
 				</form>
 			<?php endif; ?>

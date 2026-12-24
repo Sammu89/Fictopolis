@@ -843,17 +843,23 @@ class Fanfic_Shortcodes_Buttons {
 			'follow' => array(
 				'inactive' => 'chapter' === $context
 					? __( 'Bookmark this chapter', 'fanfiction-manager' )
+					/* translators: %s: content type */
 					: sprintf( __( 'Follow this %s', 'fanfiction-manager' ), $object_type ),
 				'active'   => 'chapter' === $context
 					? __( 'Remove bookmark from this chapter', 'fanfiction-manager' )
+					/* translators: %s: content type */
 					: sprintf( __( 'Remove follow from this %s', 'fanfiction-manager' ), $object_type ),
 			),
 			'like' => array(
+				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Like this %s', 'fanfiction-manager' ), $object_type ),
+				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Unlike this %s', 'fanfiction-manager' ), $object_type ),
 			),
 			'dislike' => array(
+				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Dislike this %s', 'fanfiction-manager' ), $object_type ),
+				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Remove dislike from this %s', 'fanfiction-manager' ), $object_type ),
 			),
 			'mark-read' => array(
@@ -861,15 +867,21 @@ class Fanfic_Shortcodes_Buttons {
 				'active'   => __( 'Chapter marked as read', 'fanfiction-manager' ),
 			),
 			'share' => array(
+				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Share this %s', 'fanfiction-manager' ), $object_type ),
+				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Share this %s', 'fanfiction-manager' ), $object_type ),
 			),
 			'report' => array(
+				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Report this %s', 'fanfiction-manager' ), $object_type ),
+				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Report this %s', 'fanfiction-manager' ), $object_type ),
 			),
 			'edit' => array(
+				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Edit this %s', 'fanfiction-manager' ), $object_type ),
+				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Edit this %s', 'fanfiction-manager' ), $object_type ),
 			),
 		);
@@ -1001,6 +1013,7 @@ class Fanfic_Shortcodes_Buttons {
 
 		// Render as link (not button) since it navigates to a different page
 		// Uses same structure and classes as other action buttons for visual consistency
+		/* translators: %s: content type */
 		$output = '<a href="' . esc_url( $edit_url ) . '" class="fanfic-button fanfic-edit-button" aria-label="' . esc_attr( sprintf( __( 'Edit this %s', 'fanfiction-manager' ), $aria_object ) ) . '" role="button">';
 		$output .= function_exists( 'fanfic_get_button_content_markup' )
 			? fanfic_get_button_content_markup( $label, 'dashicons-edit' )
@@ -1042,6 +1055,7 @@ class Fanfic_Shortcodes_Buttons {
 			return '';
 		}
 
+		/* translators: %s: content type */
 		return self::render_report_trigger( $content_id, $report_type, sprintf( __( 'Report this %s', 'fanfiction-manager' ), self::get_object_label( $context ) ) );
 	}
 

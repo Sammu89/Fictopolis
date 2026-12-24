@@ -222,7 +222,6 @@
 		$button.prop('disabled', true);
 		$button.html('<span class="spinner is-active" style="float: none; margin: 0 8px 0 0;"></span>' + fanficWizard.strings.completing);
 
-		console.log('Wizard completion AJAX request (attempt ' + (self._retryCount + 1) + ')');
 
 		$.ajax({
 			url: fanficWizard.ajax_url,
@@ -233,18 +232,14 @@
 				nonce: fanficWizard.nonce
 			},
 			success: function(response) {
-				console.log('AJAX response received:', response);
 
 				if (response.success) {
-					console.log('Wizard completed successfully, redirecting to:', response.data.redirect_url);
 					window.location.href = response.data.redirect_url;
 				} else {
-					console.error('Wizard completion failed:', response.data);
 
 					// Auto-retry once on failure
 					if (self._retryCount < 1) {
 						self._retryCount++;
-						console.log('Auto-retrying in 1 second...');
 						setTimeout(function() { self._doComplete(); }, 1000);
 						return;
 					}
@@ -266,18 +261,10 @@
 				}
 			},
 			error: function(jqXHR, textStatus, errorThrown) {
-				console.error('AJAX request failed:', {
-					status: jqXHR.status,
-					statusText: jqXHR.statusText,
-					textStatus: textStatus,
-					errorThrown: errorThrown,
-					responseText: jqXHR.responseText
-				});
 
 				// Auto-retry once on failure
 				if (self._retryCount < 1) {
 					self._retryCount++;
-					console.log('Auto-retrying in 1 second...');
 					setTimeout(function() { self._doComplete(); }, 1000);
 					return;
 				}
@@ -563,3 +550,31 @@
 	});
 
 })(jQuery);
+
+// Content restrictions step: the detailed options depend on the main ones
+jQuery(document).ready(function($) {
+	function togglePornographicDependency() {
+		var pornChecked = $('#fanfic_wizard_allow_pornographic_content').is(':checked');
+		if ( pornChecked ) {
+			$('#fanfic_wizard_allow_sexual_content').prop('checked', true).prop('disabled', true);
+		} else {
+			var warningsEnabled = $('#fanfic_wizard_enable_warnings').is(':checked');
+			$('#fanfic_wizard_allow_sexual_content').prop('disabled', !warningsEnabled);
+		}
+	}
+
+	function toggleWarningSubOptions() {
+		var warningsEnabled = $('#fanfic_wizard_enable_warnings').is(':checked');
+		$('#fanfic-wizard-warning-suboptions').toggle(warningsEnabled);
+		if ( !warningsEnabled ) {
+			$('#fanfic_wizard_allow_sexual_content, #fanfic_wizard_allow_pornographic_content').prop('disabled', true);
+		} else {
+			$('#fanfic_wizard_allow_pornographic_content').prop('disabled', false);
+			togglePornographicDependency();
+		}
+	}
+
+	$('#fanfic_wizard_enable_warnings').on('change', toggleWarningSubOptions);
+	$('#fanfic_wizard_allow_pornographic_content').on('change', togglePornographicDependency);
+	toggleWarningSubOptions();
+});

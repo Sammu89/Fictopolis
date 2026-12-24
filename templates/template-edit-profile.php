@@ -101,7 +101,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						name="display_name"
 						class="fanfic-input"
 						required
-						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( $_POST['display_name'] ) : esc_attr( $display_name ); ?>"
+						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $display_name ); ?>"
 					/>
 				</div>
 
@@ -114,7 +114,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						name="user_email"
 						class="fanfic-input"
 						required
-						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( $_POST['user_email'] ) : esc_attr( $user_email ); ?>"
+						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['user_email'] ) ) ) : esc_attr( $user_email ); ?>"
 					/>
 				</div>
 
@@ -126,7 +126,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						id="user_url"
 						name="user_url"
 						class="fanfic-input"
-						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( $_POST['user_url'] ) : esc_attr( $user_url ); ?>"
+						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['user_url'] ) ) ) : esc_attr( $user_url ); ?>"
 					/>
 				</div>
 
@@ -139,7 +139,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						class="fanfic-textarea"
 						rows="6"
 						maxlength="5000"
-					><?php echo isset( $_POST['description'] ) ? esc_textarea( $_POST['description'] ) : esc_textarea( $bio ); ?></textarea>
+					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $bio ); ?></textarea>
 					<p class="fanfic-field-description">
 						<span class="char-count"><?php echo esc_html( strlen( $bio ) ); ?></span> / 5000
 						<?php esc_html_e( 'characters', 'fanfiction-manager' ); ?>
@@ -217,7 +217,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						id="fanfic_avatar_url"
 						name="fanfic_avatar_url"
 						class="fanfic-input"
-						value="<?php echo isset( $_POST['fanfic_avatar_url'] ) ? esc_attr( $_POST['fanfic_avatar_url'] ) : esc_attr( $avatar_url ); ?>"
+						value="<?php echo isset( $_POST['fanfic_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fanfic_avatar_url'] ) ) ) : esc_attr( $avatar_url ); ?>"
 						placeholder="<?php esc_attr_e( 'Image URL', 'fanfiction-manager' ); ?>"
 						aria-label="<?php esc_attr_e( 'Avatar image URL', 'fanfiction-manager' ); ?>"
 					>
@@ -242,7 +242,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 			</div>
 		</form>
 		<!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
-		<?php echo $fanfic_profile_messages_markup; ?>
+		<?php echo $fanfic_profile_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 	</div>
 </section>
 
@@ -250,74 +250,8 @@ $fanfic_profile_messages_markup = ob_get_clean();
 	<p><a href="<?php echo esc_url( fanfic_get_dashboard_url() ); ?>"><?php esc_html_e( 'Back to Dashboard', 'fanfiction-manager' ); ?></a></p>
 </nav>
 
-<?php if ( $image_upload_enabled ) : ?>
-<script>
-(function () {
-	'use strict';
-
-	var fileInput   = document.getElementById( 'fanfic_avatar_file' );
-	var urlInput    = document.getElementById( 'fanfic_avatar_url' );
-	var dropzone    = document.getElementById( 'fanfic_avatar_dropzone' );
-	var placeholder = document.getElementById( 'fanfic-avatar-placeholder' );
-	var preview     = document.getElementById( 'fanfic-avatar-preview' );
-	var previewImg  = document.getElementById( 'fanfic-avatar-preview-img' );
-	var removeBtn   = document.getElementById( 'fanfic-avatar-remove-btn' );
-
-	if ( ! fileInput || ! dropzone ) { return; }
-
-	function showPreview( src ) {
-		previewImg.src            = src;
-		preview.style.display     = 'block';
-		placeholder.style.display = 'none';
-	}
-
-	function clearAvatar() {
-		fileInput.value           = '';
-		urlInput.value            = '';
-		previewImg.src            = '';
-		preview.style.display     = 'none';
-		placeholder.style.display = '';
-	}
-
-	/* File chosen via file picker → preview with FileReader */
-	fileInput.addEventListener( 'change', function () {
-		var file = this.files[0];
-		if ( ! file ) { return; }
-		var reader = new FileReader();
-		reader.onload = function ( e ) { showPreview( e.target.result ); };
-		reader.readAsDataURL( file );
-	} );
-
-	/* Remove button: stop the click from bubbling to the <label> (would re-open picker) */
-	removeBtn.addEventListener( 'click', function ( e ) {
-		e.preventDefault();
-		e.stopPropagation();
-		clearAvatar();
-	} );
-
-	/* Drag-and-drop */
-	dropzone.addEventListener( 'dragover', function ( e ) {
-		e.preventDefault();
-		this.classList.add( 'fanfic-dropzone-dragover' );
-	} );
-	dropzone.addEventListener( 'dragleave', function () {
-		this.classList.remove( 'fanfic-dropzone-dragover' );
-	} );
-	dropzone.addEventListener( 'drop', function ( e ) {
-		e.preventDefault();
-		this.classList.remove( 'fanfic-dropzone-dragover' );
-		var files = e.dataTransfer.files;
-		if ( ! files.length || ! files[0].type.match( 'image.*' ) ) { return; }
-		try {
-			var dt = new DataTransfer();
-			dt.items.add( files[0] );
-			fileInput.files = dt.files;
-			fileInput.dispatchEvent( new Event( 'change' ) );
-		} catch ( _ ) {
-			/* DataTransfer not supported – show preview from object URL only */
-			showPreview( URL.createObjectURL( files[0] ) );
-		}
-	} );
-}());
-</script>
-<?php endif; ?>
+<?php
+if ( $image_upload_enabled ) {
+	fanfic_enqueue_script( 'fanfiction-edit-profile' );
+}
+?>

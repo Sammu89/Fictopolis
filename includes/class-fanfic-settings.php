@@ -64,11 +64,6 @@ class Fanfic_Settings {
 		add_action( 'wp_ajax_fanfic_preview_email_template', array( __CLASS__, 'ajax_preview_email_template' ) );
 		add_action( 'wp_ajax_fanfic_send_test_email', array( __CLASS__, 'ajax_send_test_email' ) );
 		add_action( 'wp_ajax_fanfic_reset_email_template', array( __CLASS__, 'ajax_reset_email_template' ) );
-
-		// AJAX handlers for cache management
-		add_action( 'wp_ajax_fanfic_clear_all_cache', array( __CLASS__, 'ajax_clear_all_cache' ) );
-		add_action( 'wp_ajax_fanfic_cleanup_expired_cache', array( __CLASS__, 'ajax_cleanup_expired_cache' ) );
-		add_action( 'wp_ajax_fanfic_get_cache_stats', array( __CLASS__, 'ajax_get_cache_stats' ) );
 	}
 
 	/**
@@ -454,10 +449,10 @@ class Fanfic_Settings {
 			$date_limit = '';
 			switch ( $period ) {
 				case '30-days':
-					$date_limit = date( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+					$date_limit = gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
 					break;
 				case '1-year':
-					$date_limit = date( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
+					$date_limit = gmdate( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
 					break;
 			}
 
@@ -502,7 +497,7 @@ class Fanfic_Settings {
 	public static function render_system_status_box() {
 		// Handle cache clear request
 		if ( isset( $_GET['fanfic_clear_cache'] ) && $_GET['fanfic_clear_cache'] === '1' &&
-		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'fanfic_clear_cache' ) ) {
+		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'fanfic_clear_cache' ) ) {
 			if ( class_exists( 'Fanfic_Templates' ) ) {
 				Fanfic_Templates::clear_theme_cache();
 				echo '<div class="notice notice-success is-dismissible"><p><strong>Theme cache cleared!</strong> Please refresh this page to see updated template status.</p></div>';
@@ -511,12 +506,13 @@ class Fanfic_Settings {
 
 		// Handle fix system pages request
 		if ( isset( $_GET['fanfic_fix_pages'] ) && $_GET['fanfic_fix_pages'] === '1' &&
-		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'fanfic_fix_pages' ) ) {
+		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'fanfic_fix_pages' ) ) {
 			$fixed_count = self::fix_system_pages_templates();
 			if ( $fixed_count > 0 ) {
-				echo '<div class="notice notice-success is-dismissible"><p><strong>' . sprintf( __( '%d pages updated!', 'fanfiction-manager' ), $fixed_count ) . '</strong> ' . __( 'System pages now have the correct template assigned.', 'fanfiction-manager' ) . '</p></div>';
+				/* translators: %d: number of pages */
+				echo '<div class="notice notice-success is-dismissible"><p><strong>' . sprintf( esc_html__( '%d pages updated!', 'fanfiction-manager' ), absint( $fixed_count ) ) . '</strong> ' . esc_html__( 'System pages now have the correct template assigned.', 'fanfiction-manager' ) . '</p></div>';
 			} else {
-				echo '<div class="notice notice-info is-dismissible"><p>' . __( 'No pages needed updating.', 'fanfiction-manager' ) . '</p></div>';
+				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'No pages needed updating.', 'fanfiction-manager' ) . '</p></div>';
 			}
 		}
 
@@ -1946,55 +1942,9 @@ class Fanfic_Settings {
 				</tbody>
 			</table>
 
-			<?php
-			if ( class_exists( 'Fanfic_Debug_Generator' ) ) {
-				Fanfic_Debug_Generator::render_debug_section();
-			}
-			?>
 		</div>
-
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			function syncActionChildRows() {
-				var commentsEnabled = $('#enable_comments').is(':checked');
-				var likesEnabled = $('#enable_likes').is(':checked');
-				var reportEnabled = $('#enable_report').is(':checked');
-
-				$('#allow_anonymous_comments_row').toggle(commentsEnabled);
-				$('#enable_dislikes_row').toggle(likesEnabled);
-				$('#allow_anonymous_reports_row').toggle(reportEnabled);
-				$('#image_upload_max_row').toggle($('#enable_image_uploads').is(':checked'));
-
-				if (!commentsEnabled) {
-					$('#allow_anonymous_comments').prop('checked', false);
-				}
-				if (!likesEnabled) {
-					$('#enable_dislikes').prop('checked', false);
-				}
-				if (!reportEnabled) {
-					$('#allow_anonymous_reports').prop('checked', false);
-				}
-			}
-
-			$('#enable_comments, #enable_likes, #enable_report, #enable_image_uploads').on('change', syncActionChildRows);
-			syncActionChildRows();
-
-			var $coauthorCheckbox = $('#fanfic_enable_coauthors');
-			if ($coauthorCheckbox.length) {
-				var wasChecked = $coauthorCheckbox.is(':checked');
-
-				$coauthorCheckbox.on('change', function() {
-					if (wasChecked && !$(this).is(':checked')) {
-						var confirmed = confirm('<?php echo esc_js( __( 'Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature.', 'fanfiction-manager' ) ); ?>');
-						if (!confirmed) {
-							$(this).prop('checked', true);
-						}
-					}
-				});
-			}
-		});
-		</script>
 		<?php
+		fanfic_enqueue_script( 'admin/settings-general', array( 'jquery', 'wp-i18n' ) );
 	}
 
 	/**
@@ -2006,7 +1956,7 @@ class Fanfic_Settings {
 	public static function render_email_templates_tab() {
 		// Check capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current active template type
@@ -2167,140 +2117,14 @@ class Fanfic_Settings {
 				</div>
 			</div>
 		</div>
-
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			// Preview Template
-			$('#fanfic-preview-template').on('click', function(e) {
-				e.preventDefault();
-
-				// Get editor content
-				var subject = $('#email_subject').val();
-				var body = '';
-
-				// Get content from TinyMCE or textarea
-				if (typeof tinyMCE !== 'undefined' && tinyMCE.get('email_body')) {
-					body = tinyMCE.get('email_body').getContent();
-				} else {
-					body = $('#email_body').val();
-				}
-
-				$.ajax({
-					url: ajaxurl,
-					type: 'POST',
-					data: {
-						action: 'fanfic_preview_email_template',
-						nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_preview_email' ) ); ?>',
-						template_type: '<?php echo esc_js( $active_template ); ?>',
-						subject: subject,
-						body: body
-					},
-					success: function(response) {
-						if (response.success) {
-							$('#fanfic-preview-subject').text(response.data.subject);
-							$('#fanfic-preview-body').html(response.data.body);
-							$('#fanfic-email-preview-modal').fadeIn(200);
-						} else {
-							alert(response.data.message || '<?php esc_html_e( 'Preview failed.', 'fanfiction-manager' ); ?>');
-						}
-					},
-					error: function() {
-						alert('<?php esc_html_e( 'Preview request failed.', 'fanfiction-manager' ); ?>');
-					}
-				});
-			});
-
-			// Close Preview Modal
-			$('#fanfic-close-preview, #fanfic-email-preview-backdrop').on('click', function() {
-				$('#fanfic-email-preview-modal').fadeOut(200);
-			});
-
-			// Send Test Email
-			$('#fanfic-send-test-email').on('click', function(e) {
-				e.preventDefault();
-				var $button = $(this);
-				var templateType = $button.data('template-type');
-
-				if (!confirm('<?php echo esc_js( sprintf( __( 'Send a test email to %s?', 'fanfiction-manager' ), $current_user->user_email ) ); ?>')) {
-					return;
-				}
-
-				$button.prop('disabled', true).text('<?php esc_html_e( 'Sending...', 'fanfiction-manager' ); ?>');
-
-				// Get editor content
-				var subject = $('#email_subject').val();
-				var body = '';
-
-				if (typeof tinyMCE !== 'undefined' && tinyMCE.get('email_body')) {
-					body = tinyMCE.get('email_body').getContent();
-				} else {
-					body = $('#email_body').val();
-				}
-
-				$.ajax({
-					url: ajaxurl,
-					type: 'POST',
-					data: {
-						action: 'fanfic_send_test_email',
-						nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_send_test_email' ) ); ?>',
-						template_type: templateType,
-						subject: subject,
-						body: body
-					},
-					success: function(response) {
-						if (response.success) {
-							alert(response.data.message || '<?php esc_html_e( 'Test email sent successfully!', 'fanfiction-manager' ); ?>');
-						} else {
-							alert(response.data.message || '<?php esc_html_e( 'Failed to send test email.', 'fanfiction-manager' ); ?>');
-						}
-					},
-					error: function() {
-						alert('<?php esc_html_e( 'Test email request failed.', 'fanfiction-manager' ); ?>');
-					},
-					complete: function() {
-						$button.prop('disabled', false).text('<?php esc_html_e( 'Send Test Email to Me', 'fanfiction-manager' ); ?>');
-					}
-				});
-			});
-
-			// Reset Template
-			$('#fanfic-reset-template').on('click', function(e) {
-				e.preventDefault();
-				var $button = $(this);
-				var templateType = $button.data('template-type');
-
-				if (!confirm('<?php esc_html_e( 'Are you sure you want to reset this template to default? This cannot be undone.', 'fanfiction-manager' ); ?>')) {
-					return;
-				}
-
-				$button.prop('disabled', true);
-
-				$.ajax({
-					url: ajaxurl,
-					type: 'POST',
-					data: {
-						action: 'fanfic_reset_email_template',
-						nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_reset_template' ) ); ?>',
-						template_type: templateType
-					},
-					success: function(response) {
-						if (response.success) {
-							// Reload page to show default template
-							window.location.reload();
-						} else {
-							alert(response.data.message || '<?php esc_html_e( 'Failed to reset template.', 'fanfiction-manager' ); ?>');
-							$button.prop('disabled', false);
-						}
-					},
-					error: function() {
-						alert('<?php esc_html_e( 'Reset request failed.', 'fanfiction-manager' ); ?>');
-						$button.prop('disabled', false);
-					}
-				});
-			});
-		});
-		</script>
 		<?php
+		fanfic_enqueue_script( 'admin/email-templates', array( 'jquery', 'wp-i18n' ), 'fanficEmailTemplates', array(
+			'noncePreviewEmail' => wp_create_nonce( 'fanfic_preview_email' ),
+			'activeTemplate' => $active_template,
+			'confirmTestEmail' => sprintf( /* translators: %s: email address */ __( 'Send a test email to %s?', 'fanfiction-manager' ), $current_user->user_email ),
+			'nonceSendTestEmail' => wp_create_nonce( 'fanfic_send_test_email' ),
+			'nonceResetTemplate' => wp_create_nonce( 'fanfic_reset_template' ),
+		) );
 	}
 
 	/**
@@ -2565,13 +2389,13 @@ class Fanfic_Settings {
 	public static function save_general_settings() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_general_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_general_settings_nonce'] ) ), 'fanfic_general_settings_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		$old_settings = get_option( self::OPTION_NAME, self::get_default_settings() );
@@ -2704,13 +2528,13 @@ class Fanfic_Settings {
 	public static function save_layout_settings() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_layout_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_layout_settings_nonce'] ) ), 'fanfic_save_layout_settings_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Handle the appearance: colour, background, font and corners
@@ -2802,13 +2626,13 @@ class Fanfic_Settings {
 	public static function save_email_templates() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_email_templates_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_email_templates_nonce'] ) ), 'fanfic_email_templates_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Get template type
@@ -2816,7 +2640,7 @@ class Fanfic_Settings {
 		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 
 		if ( ! in_array( $template_type, $allowed_types, true ) ) {
-			wp_die( __( 'Invalid template type.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Invalid template type.', 'fanfiction-manager' ) );
 		}
 
 		// Get and sanitize subject and body
@@ -2850,13 +2674,13 @@ class Fanfic_Settings {
 	public static function save_custom_css() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_custom_css_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_custom_css_nonce'] ) ), 'fanfic_custom_css_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Get and sanitize CSS
@@ -2888,13 +2712,13 @@ class Fanfic_Settings {
 	public static function save_page_templates() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_page_templates_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_page_templates_nonce'] ) ), 'fanfic_page_templates_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Get and sanitize templates - allow HTML but escape unsafe tags
@@ -2922,6 +2746,21 @@ class Fanfic_Settings {
 	}
 
 	/**
+	 * Get the next time a daily task runs, at the hour of the settings.
+	 *
+	 * @since 2.8.0
+	 * @param int $cron_hour      Hour in the time zone of the site (0-23).
+	 * @param int $offset_minutes Minutes after the hour.
+	 * @return int Timestamp.
+	 */
+	public static function get_next_daily_run( $cron_hour, $offset_minutes = 0 ) {
+		$now  = current_datetime();
+		$time = $now->setTime( min( 23, max( 0, (int) $cron_hour ) ), max( 0, (int) $offset_minutes ) );
+
+		return ( $time > $now ? $time : $time->modify( '+1 day' ) )->getTimestamp();
+	}
+
+	/**
 	 * Run Cron Now handler
 	 *
 	 * @since 1.0.0
@@ -2930,17 +2769,30 @@ class Fanfic_Settings {
 	public static function run_cron_now() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_run_cron_now_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_run_cron_now_nonce'] ) ), 'fanfic_run_cron_now_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
-		// Schedule single event to run immediately
-		wp_schedule_single_event( time(), 'fanfic_daily_maintenance' );
+		// Run each daily task once, now.
+		$hooks = array(
+			Fanfic_Author_Demotion::CRON_HOOK,
+			Fanfic_Story_Status_Automation::CRON_HOOK,
+			Fanfic_Media_Cleanup::CRON_HOOK,
+			Fanfic_Cron_Cleanup::CLEANUP_HOOK,
+			'fanfic_cleanup_old_notifications',
+			'fanfic_cleanup_expired_redirects',
+		);
+		if ( 'manual' !== self::get_setting( 'featured_mode', 'manual' ) ) {
+			$hooks[] = Fanfic_Featured_Stories::CRON_HOOK;
+		}
+		foreach ( $hooks as $hook ) {
+			wp_schedule_single_event( time(), $hook );
+		}
 
 		// Spawn cron to run the event
 		spawn_cron();
@@ -2959,7 +2811,6 @@ class Fanfic_Settings {
 		exit;
 	}
 
-
 	/**
 	 * Display admin notices
 	 *
@@ -2967,11 +2818,6 @@ class Fanfic_Settings {
 	 * @return void
 	 */
 	public static function display_admin_notices() {
-		// Debug generator notices
-		if ( class_exists( 'Fanfic_Debug_Generator' ) ) {
-			Fanfic_Debug_Generator::display_notices();
-		}
-
 		// Success message for settings updated
 		if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) {
 			?>
@@ -3024,24 +2870,6 @@ class Fanfic_Settings {
 			?>
 			<div class="notice error-message is-dismissible">
 				<p><?php esc_html_e( 'Author demotion failed. Class not found.', 'fanfiction-manager' ); ?></p>
-			</div>
-			<?php
-		}
-
-		// Success message for cache cleaned
-		if ( isset( $_GET['cache_cleaned'] ) && 'true' === $_GET['cache_cleaned'] ) {
-			$cleaned_count = isset( $_GET['cleaned_count'] ) ? absint( $_GET['cleaned_count'] ) : 0;
-			?>
-			<div class="notice notice-success is-dismissible">
-				<p>
-					<?php
-					printf(
-						/* translators: %s: number of items cleaned */
-						esc_html__( 'Successfully cleaned up %s expired cache items.', 'fanfiction-manager' ),
-						esc_html( number_format_i18n( $cleaned_count ) )
-					);
-					?>
-				</p>
 			</div>
 			<?php
 		}
@@ -3116,16 +2944,6 @@ class Fanfic_Settings {
 				<?php
 			}
 		}
-	}
-
-	/**
-	 * Get custom CSS
-	 *
-	 * @since 1.0.0
-	 * @return string Custom CSS content
-	 */
-	public static function get_custom_css() {
-		return get_option( self::CSS_OPTION_NAME, '' );
 	}
 
 	/**
@@ -3432,243 +3250,8 @@ class Fanfic_Settings {
 		exit;
 	}
 
-	/**
-	 * Render Cache Management tab
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_cache_management_tab() {
-		?>
-		<div class="fanfiction-settings-tab fanfiction-cache-tab">
-			<h2><?php esc_html_e( 'Cache Management', 'fanfiction-manager' ); ?></h2>
-			<p><?php esc_html_e( 'Manage transient caches to improve plugin performance. Transient caches are automatically invalidated when content changes.', 'fanfiction-manager' ); ?></p>
 
-			<table class="form-table">
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Clear All Caches', 'fanfiction-manager' ); ?></th>
-					<td>
-						<button type="button" class="button button-primary" id="ffm-clear-all-cache">
-							<?php esc_html_e( 'Clear All Transients', 'fanfiction-manager' ); ?>
-						</button>
-						<p class="description">
-							<?php esc_html_e( 'Clears all cached data. Use this if you see stale data after making changes.', 'fanfiction-manager' ); ?>
-						</p>
-						<div id="ffm-cache-result" class="notice" style="display: none; margin-top: 10px;"></div>
-					</td>
-				</tr>
 
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Clean Up Expired Transients', 'fanfiction-manager' ); ?></th>
-					<td>
-						<button type="button" class="button" id="ffm-cleanup-expired">
-							<?php esc_html_e( 'Clean Up Expired', 'fanfiction-manager' ); ?>
-						</button>
-						<p class="description">
-							<?php esc_html_e( 'Removes expired transients from the database. Runs automatically daily via cron.', 'fanfiction-manager' ); ?>
-						</p>
-						<div id="ffm-cleanup-result" class="notice" style="display: none; margin-top: 10px;"></div>
-					</td>
-				</tr>
-
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Cache Statistics', 'fanfiction-manager' ); ?></th>
-					<td>
-						<button type="button" class="button" id="ffm-cache-stats">
-							<?php esc_html_e( 'Get Cache Stats', 'fanfiction-manager' ); ?>
-						</button>
-						<p class="description">
-							<?php esc_html_e( 'View information about transients stored in the database.', 'fanfiction-manager' ); ?>
-						</p>
-						<div id="ffm-stats-result" class="notice" style="display: none; margin-top: 10px;"></div>
-					</td>
-				</tr>
-			</table>
-		</div>
-
-		<script>
-		jQuery(document).ready(function($) {
-			// Clear all caches
-			$('#ffm-clear-all-cache').on('click', function() {
-				var $button = $(this);
-				var $result = $('#ffm-cache-result');
-
-				$button.prop('disabled', true).text('<?php esc_js( _e( 'Clearing...', 'fanfiction-manager' ) ); ?>');
-				$result.hide();
-
-				$.post(ajaxurl, {
-					action: 'fanfic_clear_all_cache',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_cache_action' ) ); ?>'
-				}, function(response) {
-					$button.prop('disabled', false).text('<?php esc_js( _e( 'Clear All Transients', 'fanfiction-manager' ) ); ?>');
-
-					if (response.success) {
-						$result.removeClass('error-message').addClass('notice-success');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					} else {
-						$result.removeClass('notice-success').addClass('error-message');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					}
-				});
-			});
-
-			// Clean up expired transients
-			$('#ffm-cleanup-expired').on('click', function() {
-				var $button = $(this);
-				var $result = $('#ffm-cleanup-result');
-
-				$button.prop('disabled', true).text('<?php esc_js( _e( 'Cleaning...', 'fanfiction-manager' ) ); ?>');
-				$result.hide();
-
-				$.post(ajaxurl, {
-					action: 'fanfic_cleanup_expired_cache',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_cache_action' ) ); ?>'
-				}, function(response) {
-					$button.prop('disabled', false).text('<?php esc_js( _e( 'Clean Up Expired', 'fanfiction-manager' ) ); ?>');
-
-					if (response.success) {
-						$result.removeClass('error-message').addClass('notice-success');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					} else {
-						$result.removeClass('notice-success').addClass('error-message');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					}
-				});
-			});
-
-			// Get cache statistics
-			$('#ffm-cache-stats').on('click', function() {
-				var $button = $(this);
-				var $result = $('#ffm-stats-result');
-
-				$button.prop('disabled', true).text('<?php esc_js( _e( 'Loading...', 'fanfiction-manager' ) ); ?>');
-				$result.hide();
-
-				$.post(ajaxurl, {
-					action: 'fanfic_get_cache_stats',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_cache_action' ) ); ?>'
-				}, function(response) {
-					$button.prop('disabled', false).text('<?php esc_js( _e( 'Get Cache Stats', 'fanfiction-manager' ) ); ?>');
-
-					if (response.success) {
-						var stats = response.data.stats;
-						var html = '<p><strong><?php esc_js( _e( 'Cache Statistics', 'fanfiction-manager' ) ); ?></strong></p>';
-						html += '<ul>';
-						html += '<li><?php esc_js( _e( 'Total Transients:', 'fanfiction-manager' ) ); ?> ' + stats.total_transients + '</li>';
-						html += '<li><?php esc_js( _e( 'Database Size:', 'fanfiction-manager' ) ); ?> ' + stats.db_size + '</li>';
-						html += '</ul>';
-
-						$result.removeClass('error-message').addClass('notice-info');
-						$result.html(html).show();
-					} else {
-						$result.removeClass('notice-info').addClass('error-message');
-						$result.html('<p>' + response.data.message + '</p>').show();
-					}
-				});
-			});
-		});
-		</script>
-		<?php
-	}
-
-	/**
-	 * AJAX handler for clearing all caches
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_clear_all_cache() {
-		check_ajax_referer( 'fanfic_cache_action', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
-
-		if ( class_exists( 'Fanfic_Cache' ) ) {
-			$deleted = Fanfic_Cache::clear_all();
-			wp_send_json_success( array(
-				'message' => sprintf(
-					__( 'Successfully cleared %d transients.', 'fanfiction-manager' ),
-					$deleted
-				)
-			) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Cache class not found.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX handler for cleaning up expired transients
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_cleanup_expired_cache() {
-		check_ajax_referer( 'fanfic_cache_action', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
-
-		if ( class_exists( 'Fanfic_Cache' ) ) {
-			$deleted = Fanfic_Cache::cleanup_expired();
-			wp_send_json_success( array(
-				'message' => sprintf(
-					__( 'Successfully cleaned up %d expired transients.', 'fanfiction-manager' ),
-					$deleted
-				)
-			) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Cache class not found.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX handler for getting cache statistics
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_get_cache_stats() {
-		check_ajax_referer( 'fanfic_cache_action', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
-
-		global $wpdb;
-
-		// Count total transients
-		$total_transients = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$wpdb->esc_like( '_transient_ffm_' ) . '%'
-			)
-		);
-
-		// Get database size (approximate)
-		$db_size_bytes = 0;
-		$results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT SUM(LENGTH(option_value)) as total_size FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$wpdb->esc_like( '_transient_ffm_' ) . '%'
-			)
-		);
-
-		if ( ! empty( $results ) && isset( $results[0]->total_size ) ) {
-			$db_size_bytes = (int) $results[0]->total_size;
-		}
-
-		// Format size
-		$db_size = size_format( $db_size_bytes, 2 );
-
-		wp_send_json_success( array(
-			'stats' => array(
-				'total_transients' => $total_transients,
-				'db_size'          => $db_size,
-			)
-		) );
-	}
 
 	/**
 	 * Run Author Demotion Now handler
@@ -3681,13 +3264,13 @@ class Fanfic_Settings {
 	public static function run_demotion_now() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_run_demotion_now_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_run_demotion_now_nonce'] ) ), 'fanfic_run_demotion_now_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Run manual demotion (no batch limit)
@@ -3740,7 +3323,8 @@ class Fanfic_Settings {
 			$loop++;
 			$post_ids = get_posts( array(
 				'post_type'              => $post_type,
-				'post_status'            => 'any',
+				// 'any' leaves out the trash and the automatic drafts.
+				'post_status'            => array_keys( get_post_stati() ),
 				'fields'                 => 'ids',
 				'posts_per_page'         => 50, // Reduced from 200 to 50 for memory efficiency.
 				'orderby'                => 'ID',
@@ -3762,10 +3346,6 @@ class Fanfic_Settings {
 			// Clean up memory after each batch.
 			self::cleanup_memory();
 
-			// Log progress every 10 batches.
-			if ( 0 === $loop % 10 ) {
-				self::log_delete_data_progress( sprintf( '%s: %d posts deleted', $post_type, $total_deleted ) );
-			}
 		} while ( $loop < $max_loops );
 	}
 
@@ -3859,31 +3439,6 @@ class Fanfic_Settings {
 	}
 
 	/**
-	 * Log delete-data progress with memory usage for debugging.
-	 *
-	 * @since 1.0.0
-	 * @param string $step Progress step label.
-	 * @return void
-	 */
-	private static function log_delete_data_progress( $step ) {
-		if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-			error_log(
-				sprintf(
-					'Fanfic Delete Data: %s | mem=%dMB peak=%dMB',
-					$step,
-					(int) round( memory_get_usage( true ) / 1048576 ),
-					(int) round( memory_get_peak_usage( true ) / 1048576 )
-				)
-			);
-		}
-	}
-
-	/**
-	 * Handle delete data request
-	 *
-	 * @since 1.0.0
-	 */
-	/**
 	 * Handle homepage settings sync request
 	 *
 	 * Synchronizes WordPress front page settings with plugin homepage configuration.
@@ -3898,16 +3453,13 @@ class Fanfic_Settings {
 			: '';
 
 		if ( ! wp_verify_nonce( $nonce, 'fanfic_sync_homepage_settings_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Check capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
-
-		// Log sync attempt
-		error_log( '[Fanfic Homepage] Manual sync requested by admin' );
 
 		// Perform sync using homepage state helper
 		if ( class_exists( 'Fanfic_Homepage_State' ) ) {
@@ -3960,52 +3512,33 @@ class Fanfic_Settings {
 			: '';
 
 		if ( ! wp_verify_nonce( $nonce, 'fanfic_delete_data_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
-		// Temporarily increase memory limit for deletion.
-		$original_memory_limit = ini_get( 'memory_limit' );
-		if ( (int) $original_memory_limit < 512 ) {
-			@ini_set( 'memory_limit', '512M' );
-		}
+		wp_raise_memory_limit( 'admin' );
 
 		// Disable timeout.
 		@set_time_limit( 0 );
 
-		self::log_delete_data_progress( 'start' );
-
-		// Delete all fanfiction content posts first so cleanup hooks can run while tables still exist.
-		self::log_delete_data_progress( 'deleting_chapters_start' );
+		// Posts go first, so that the cleanup hooks run while the tables still exist.
 		self::delete_posts_by_type( 'fanfiction_chapter' );
-		self::log_delete_data_progress( 'chapters_deleted' );
 
-		self::log_delete_data_progress( 'deleting_stories_start' );
 		self::delete_posts_by_type( 'fanfiction_story' );
-		self::log_delete_data_progress( 'stories_deleted' );
 
-		self::log_delete_data_progress( 'deleting_series_start' );
 		self::delete_posts_by_type( 'fanfiction_series' );
-		self::log_delete_data_progress( 'series_deleted' );
 
-		self::log_delete_data_progress( 'deleting_collections_start' );
 		self::delete_posts_by_type( 'fanfic_collection' );
-		self::log_delete_data_progress( 'collections_deleted' );
 
-		// Delete system pages by their saved IDs.
-		self::log_delete_data_progress( 'deleting_system_pages' );
 		$system_page_ids = get_option( 'fanfic_system_page_ids', array() );
 		foreach ( (array) $system_page_ids as $page_id ) {
 			wp_delete_post( absint( $page_id ), true );
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'system_pages_deleted' );
 
-		// Explicitly delete the navigation menu and its items.
-		self::log_delete_data_progress( 'deleting_nav_menu' );
 		$menu_name = 'Fanfiction Automatic Menu';
 		$menu = wp_get_nav_menu_object( $menu_name );
 
@@ -4022,12 +3555,9 @@ class Fanfic_Settings {
 			wp_delete_nav_menu( $menu->term_id );
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'nav_menu_deleted' );
 
 		global $wpdb;
 
-		// Drop all plugin tables directly by prefix to guarantee full cleanup.
-		self::log_delete_data_progress( 'dropping_tables' );
 		$table_pattern = $wpdb->esc_like( $wpdb->prefix . 'fanfic_' ) . '%';
 		$fanfic_tables = $wpdb->get_col(
 			$wpdb->prepare(
@@ -4046,10 +3576,7 @@ class Fanfic_Settings {
 			}
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'tables_dropped' );
 
-		// Remove terms from built-in plugin taxonomies so wizard rerun starts from an empty state.
-		self::log_delete_data_progress( 'deleting_builtin_taxonomy_terms' );
 		$builtin_taxonomies = array(
 			'fanfiction_genre',
 			'fanfiction_status',
@@ -4112,10 +3639,7 @@ class Fanfic_Settings {
 			}
 		}
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'builtin_taxonomy_terms_deleted' );
 
-		// Delete all options and transients with "fanfic" in the name in one query (memory-safe).
-		self::log_delete_data_progress( 'deleting_options' );
 		$options_like           = $wpdb->esc_like( 'fanfic' ) . '%';
 		$transient_like         = $wpdb->esc_like( '_transient_fanfic' ) . '%';
 		$transient_timeout_like = $wpdb->esc_like( '_transient_timeout_fanfic' ) . '%';
@@ -4128,18 +3652,10 @@ class Fanfic_Settings {
 			)
 		);
 		self::cleanup_memory();
-		self::log_delete_data_progress( 'options_deleted' );
 
 		// Keep classification creation/seeding deferred until wizard step 1 explicitly runs.
 		// This prevents background admin requests from triggering heavy rebuilds right after deletion.
 		set_transient( 'fanfic_skip_classification', true, HOUR_IN_SECONDS * 12 );
-		// Enable short-lived post-delete diagnostics to trace any subsequent fatals.
-		set_transient( 'fanfic_post_delete_debug', true, HOUR_IN_SECONDS );
-
-		// Restore original memory limit if it completes.
-		@ini_set( 'memory_limit', $original_memory_limit );
-
-		self::log_delete_data_progress( 'completed' );
 
 		// Redirect to the wizard
 		wp_safe_redirect( admin_url( 'admin.php?page=fanfic-setup-wizard' ) );

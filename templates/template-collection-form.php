@@ -39,7 +39,7 @@ $form_url   = Fanfic_URL_Manager::get_instance()->get_edit_url( 'collection', $c
 	<header class="fanfic-story-title-row">
 		<h1 class="fanfic-title"><?php esc_html_e( 'Edit Collection', 'fanfiction-manager' ); ?></h1>
 		<a href="<?php the_permalink(); ?>" class="fanfic-button small secondary">
-			<?php echo fanfic_get_button_content_markup( __( 'View Collection', 'fanfiction-manager' ), 'dashicons-visibility' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'View Collection', 'fanfiction-manager' ), 'dashicons-visibility' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 	</header>
 
@@ -125,7 +125,7 @@ $form_url   = Fanfic_URL_Manager::get_instance()->get_edit_url( 'collection', $c
 
 			<div class="fanfic-form-field">
 				<label for="fanfic_collection_description"><?php esc_html_e( 'Description', 'fanfiction-manager' ); ?></label>
-				<textarea id="fanfic_collection_description" name="fanfic_collection_description" class="fanfic-textarea" rows="5"><?php echo esc_textarea( get_post_field( 'post_content', $collection_id ) ); ?></textarea>
+				<textarea id="fanfic_collection_description" name="fanfic_collection_description" class="fanfic-textarea" rows="5"><?php echo esc_html( get_post_field( 'post_content', $collection_id ) ); ?></textarea>
 			</div>
 
 			<div class="fanfic-form-field fanfic-checkbox-field">

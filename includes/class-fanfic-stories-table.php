@@ -33,7 +33,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 	 * @var array|null
 	 */
 	protected $potential_authors = null;
-	
+
 	/**
 	 * Constructor
 	 *
@@ -499,7 +499,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 
 		// Handle sorting
 		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) ) : 'last_updated';
-		$order = isset( $_REQUEST['order'] ) && 'asc' === strtolower( $_REQUEST['order'] ) ? 'ASC' : 'DESC';
+		$order = isset( $_REQUEST['order'] ) && 'asc' === sanitize_key( $_REQUEST['order'] ) ? 'ASC' : 'DESC';
 
 		// Map sortable columns to WP_Query parameters
 		switch ( $orderby ) {
@@ -640,86 +640,6 @@ class Fanfic_Stories_Table extends WP_List_Table {
 	}
 
 	/**
-	 * Display author filter dropdown
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	private function author_filter_dropdown() {
-		$current_author = isset( $_REQUEST['author_filter'] ) ? absint( $_REQUEST['author_filter'] ) : 'all';
-
-		// Get all authors with published stories
-		// Use capability parameter instead of deprecated 'who' parameter
-		$authors = get_users( array(
-			'capability' => array( 'edit_posts', 'publish_fanfiction_stories' ),
-			'capability__compare' => 'ANY',
-			'orderby' => 'display_name',
-			'order'   => 'ASC',
-		) );
-
-		?>
-		<select name="author_filter" id="author-filter">
-			<option value="all" <?php selected( $current_author, 'all' ); ?>><?php esc_html_e( 'All Authors', 'fanfiction-manager' ); ?></option>
-			<?php foreach ( $authors as $author ) : ?>
-				<option value="<?php echo esc_attr( $author->ID ); ?>" <?php selected( $current_author, $author->ID ); ?>>
-					<?php echo esc_html( $author->display_name ); ?>
-				</option>
-			<?php endforeach; ?>
-		</select>
-		<?php
-	}
-
-	/**
-	 * Display status filter dropdown
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	private function status_filter_dropdown() {
-		$current_status = isset( $_REQUEST['status_filter'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['status_filter'] ) ) : 'all';
-
-		// Get all status terms
-		$statuses = get_terms( array(
-			'taxonomy'   => 'fanfiction_status',
-			'hide_empty' => false,
-		) );
-
-		?>
-		<select name="status_filter" id="status-filter">
-			<option value="all" <?php selected( $current_status, 'all' ); ?>><?php esc_html_e( 'All Statuses', 'fanfiction-manager' ); ?></option>
-			<?php
-			if ( ! empty( $statuses ) && ! is_wp_error( $statuses ) ) {
-				foreach ( $statuses as $status ) {
-					?>
-					<option value="<?php echo esc_attr( $status->slug ); ?>" <?php selected( $current_status, $status->slug ); ?>>
-						<?php echo esc_html( $status->name ); ?>
-					</option>
-					<?php
-				}
-			}
-			?>
-		</select>
-		<?php
-	}
-
-	/**
-	 * Display publication status filter dropdown
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	private function publication_filter_dropdown() {
-		$current_filter = isset( $_REQUEST['publication_filter'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['publication_filter'] ) ) : 'include_drafts';
-
-		?>
-		<select name="publication_filter" id="publication-filter">
-			<option value="published_only" <?php selected( $current_filter, 'published_only' ); ?>><?php esc_html_e( 'Visible Only', 'fanfiction-manager' ); ?></option>
-			<option value="include_drafts" <?php selected( $current_filter, 'include_drafts' ); ?>><?php esc_html_e( 'All (Visible & Hidden)', 'fanfiction-manager' ); ?></option>
-		</select>
-		<?php
-	}
-
-	/**
 	 * Display genre bulk action dropdown (hidden, shown via JS)
 	 *
 	 * @since 1.0.0
@@ -763,7 +683,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 			<div class="fanfic-admin-modal-content">
 				<h2><?php esc_html_e( 'Change Story Author', 'fanfiction-manager' ); ?></h2>
 				<p class="fanfic-modal-warning"><?php esc_html_e( 'Warning: Changing the author will remove the original author\'s access to edit this story.', 'fanfiction-manager' ); ?></p>
-				
+
 				<div class="fanfic-admin-modal-form">
 					<label for="fanfic-author-search-input"><?php esc_html_e( 'Search for an author:', 'fanfiction-manager' ); ?></label>
 					<input type="text" id="fanfic-author-search-input" placeholder="<?php esc_attr_e( 'Type to search...', 'fanfiction-manager' ); ?>" style="width: 100%; margin-bottom: 10px;">
@@ -804,7 +724,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 			<div class="fanfic-admin-modal-overlay"></div>
 			<div class="fanfic-admin-modal-content">
 				<h2><?php esc_html_e( 'Change Genre for Stories', 'fanfiction-manager' ); ?></h2>
-				
+
 				<div class="fanfic-admin-modal-form">
 					<label for="fanfic-genre-select"><?php esc_html_e( 'Select one or more genres:', 'fanfiction-manager' ); ?></label>
 					<select id="fanfic-genre-select" style="width: 100%;" multiple size="6">
@@ -931,325 +851,12 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		                <?php endforeach; ?>
 		            </select>
 		        </div>
-		        <script type="text/javascript">
-		            jQuery(document).ready(function($) {
-		
-		                function run_bulk_action(action, $button) {
-		                    var checked_ids = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-
-		                    if (checked_ids.length === 0) {
-		                        alert('<?php esc_html_e( 'Please select at least one story.', 'fanfiction-manager' ); ?>');
-		                        return;
-		                    }
-
-		                    if (action === 'delete') {
-		                        if (!confirm('<?php esc_html_e( 'Are you sure you want to delete the selected stories? This action cannot be undone.', 'fanfiction-manager' ); ?>')) {
-		                            return;
-		                        }
-		                    }
-
-		                    // Block action now uses modal, skip confirm
-		                    if (action === 'block') {
-		                        return; // Handled by modal workflow
-		                    }
-
-		                    if (action === 'unblock') {
-		                        if (!confirm('<?php esc_html_e( 'Unblock selected stories? Authors will regain access.', 'fanfiction-manager' ); ?>')) {
-		                            return;
-		                        }
-		                    }
-		
-		                    var $form = $button ? $button.closest('form') : $(document).closest('form');
-		                    $form.find('#bulk-action-selector-top, #bulk-action-selector-bottom').val(action);
-		                    $form.find('#doaction, #doaction2').first().trigger('click');
-		                }
-
-		                $('.bulk-publish').on('click', function(e) { e.preventDefault(); run_bulk_action('publish', $(this)); });
-		                $('.bulk-set-draft').on('click', function(e) { e.preventDefault(); run_bulk_action('set_draft', $(this)); });
-		                $('.bulk-feature').on('click', function(e) { e.preventDefault(); run_bulk_action('feature', $(this)); });
-		                $('.bulk-unblock').on('click', function(e) { e.preventDefault(); run_bulk_action('unblock', $(this)); });
-		                $('.bulk-delete').on('click', function(e) { e.preventDefault(); run_bulk_action('delete', $(this)); });
-
-		                // Handle "Block" bulk action - show modal for reason selection
-		                var $blockButton = null;
-		                $('.bulk-block').on('click', function(e) {
-		                    e.preventDefault();
-		                    var checked_ids = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-
-		                    if (checked_ids.length === 0) {
-		                        alert('<?php esc_html_e( 'Please select at least one story to block.', 'fanfiction-manager' ); ?>');
-		                        return;
-		                    }
-
-		                    $blockButton = $(this);
-		                    $('#fanfic-block-reason-select').val('');
-		                    $('#fanfic-block-reason-modal').fadeIn(200);
-		                    $('body').addClass('fanfic-admin-modal-open');
-		                });
-
-		                // Confirm block with reason
-		                $('#fanfic-confirm-block').on('click', function() {
-		                    var reason = $('#fanfic-block-reason-select').val();
-		                    if (!reason) {
-		                        $('#fanfic-block-reason-modal .fanfic-admin-modal-message')
-		                            .html('<span style="color: red;"><?php esc_html_e( 'Please select a reason for blocking.', 'fanfiction-manager' ); ?></span>');
-		                        return;
-		                    }
-
-		                    // Store the reason in hidden field
-		                    $('#fanfic-block-reason-value').val(reason);
-
-		                    // Close modal
-		                    $('#fanfic-block-reason-modal').fadeOut(200);
-		                    $('body').removeClass('fanfic-admin-modal-open');
-
-		                    // Run the block action
-		                    var $form = $blockButton ? $blockButton.closest('form') : $(document).closest('form');
-		                    $form.find('#bulk-action-selector-top, #bulk-action-selector-bottom').val('block');
-		                    $form.find('#doaction, #doaction2').first().trigger('click');
-		                });
-		
-		                // Handle "Change Author" bulk action
-		                $('.bulk-change-author').on('click', function(e) {
-		                    e.preventDefault();
-		                    var checked_ids = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-		
-		                    if (checked_ids.length === 0) {
-		                        alert('<?php esc_html_e( 'Please select at least one story to change the author.', 'fanfiction-manager' ); ?>');
-		                        return;
-		                    }
-		                    
-		                    $('#fanfic-change-author-modal').fadeIn(200);
-		                    $('body').addClass('fanfic-admin-modal-open');
-		                });
-		                
-		                // Handle "Change Genre" bulk action
-		                $('.bulk-apply-genre').on('click', function(e) {
-		                    e.preventDefault();
-		                    var checked_ids = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-		
-		                    if (checked_ids.length === 0) {
-		                        alert('<?php esc_html_e( 'Please select at least one story to apply a genre to.', 'fanfiction-manager' ); ?>');
-		                        return;
-		                    }
-		                    
-		                    $('#fanfic-apply-genre-modal').fadeIn(200);
-		                    $('body').addClass('fanfic-admin-modal-open');
-		                });
-		
-		                // Handle "Change Status" bulk action
-		                $('.bulk-change-status').on('click', function(e) {
-		                    e.preventDefault();
-		                    var checked_ids = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-		
-		                    if (checked_ids.length === 0) {
-		                        alert('<?php esc_html_e( 'Please select at least one story to change the status of.', 'fanfiction-manager' ); ?>');
-		                        return;
-		                    }
-		                    
-		                    $('#fanfic-change-status-modal').fadeIn(200);
-		                    $('body').addClass('fanfic-admin-modal-open');
-		                });
-		
-		                // Close modals
-		                $(document).on('click', '.fanfic-admin-modal-cancel, .fanfic-admin-modal-overlay', function(e) {
-		                    if (e.target !== this) return;
-		                    e.preventDefault();
-		                    $(this).closest('.fanfic-admin-modal').fadeOut(200);
-		                    $('body').removeClass('fanfic-admin-modal-open');
-		                });
-		
-		                // Search/filter authors in modal (suggestions)
-		                var $authorInput = $('#fanfic-author-search-input');
-		                var $authorSuggestions = $('.fanfic-author-suggestions');
-		                var $authorSelect = $('#fanfic-new-author-select');
-
-		                function renderAuthorSuggestions(query) {
-		                    var q = query.toLowerCase();
-		                    $authorSuggestions.empty();
-
-		                    if (q.length < 2) {
-		                        $authorSuggestions.hide();
-		                        return;
-		                    }
-
-		                    var matches = $authorSelect.find('option[value!=""]').filter(function() {
-		                        var name = $(this).data('name') || '';
-		                        return name.indexOf(q) !== -1;
-		                    });
-
-		                    if (!matches.length) {
-		                        $authorSuggestions.hide();
-		                        return;
-		                    }
-
-		                    matches.each(function() {
-		                        var $option = $(this);
-		                        var $btn = $('<button type="button" class="fanfic-author-suggestion"></button>');
-		                        $btn.text($option.text());
-		                        $btn.attr('data-id', $option.val());
-		                        $authorSuggestions.append($btn);
-		                    });
-
-		                    $authorSuggestions.show();
-		                }
-
-		                $authorInput.on('input', function() {
-		                    renderAuthorSuggestions($(this).val().trim());
-		                });
-
-		                $authorSuggestions.on('click', '.fanfic-author-suggestion', function() {
-		                    var id = $(this).attr('data-id');
-		                    $authorSelect.val(id);
-		                    $authorSuggestions.hide().empty();
-		                });
-
-		                $authorInput.on('blur', function() {
-		                    setTimeout(function() {
-		                        $authorSuggestions.hide().empty();
-		                    }, 150);
-		                });
-		
-		                // Handle the confirmation click in the author modal
-		                $('#fanfic-confirm-author-change').on('click', function(e) {
-		                    e.preventDefault();
-		                    var $button = $(this);
-		                    var $message = $('#fanfic-change-author-modal .fanfic-admin-modal-message');
-		                    var newAuthorId = $('#fanfic-new-author-select').val();
-		                    var storyIds = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-		
-		                    if (!newAuthorId) {
-		                        $message.html('<p class="error"><?php esc_html_e( 'Please select a new author.', 'fanfiction-manager' ); ?></p>');
-		                        return;
-		                    }
-		
-		                    $button.prop('disabled', true);
-		                    $message.html('<p class="info"><?php esc_html_e( 'Saving...', 'fanfiction-manager' ); ?></p>');
-		
-		                    $.ajax({
-		                        url: ajaxurl,
-		                        type: 'POST',
-		                        data: {
-		                            action: 'fanfic_bulk_change_author',
-		                            story_ids: storyIds,
-		                            new_author_id: newAuthorId,
-		                            nonce: '<?php echo wp_create_nonce( 'fanfic_bulk_change_author' ); ?>'
-		                        },
-		                        success: function(response) {
-		                            if (response.success) {
-		                                $message.html('<p class="success">' + response.data.message + '</p>');
-		                                setTimeout(function() { location.reload(); }, 1000);
-		                            } else {
-		                                $message.html('<p class="error">' + response.data.message + '</p>');
-		                                $button.prop('disabled', false);
-		                            }
-		                        },
-		                        error: function() {
-		                            $message.html('<p class="error"><?php esc_html_e( 'An unexpected error occurred. Please try again.', 'fanfiction-manager' ); ?></p>');
-		                            $button.prop('disabled', false);
-		                        }
-		                    });
-		                });
-		
-		                // Handle the confirmation click in the genre modal
-		                $('#fanfic-confirm-apply-genre').on('click', function(e) {
-		                    e.preventDefault();
-		                    var $button = $(this);
-		                    var $message = $('#fanfic-apply-genre-modal .fanfic-admin-modal-message');
-		                    var genreIds = $('#fanfic-genre-select').val() || [];
-		                    var storyIds = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-		
-		                    if (!genreIds.length) {
-		                        $message.html('<p class="error"><?php esc_html_e( 'Please select at least one genre.', 'fanfiction-manager' ); ?></p>');
-		                        return;
-		                    }
-		
-		                    $button.prop('disabled', true);
-		                    $message.html('<p class="info"><?php esc_html_e( 'Changing genre...', 'fanfiction-manager' ); ?></p>');
-		
-		                    $.ajax({
-		                        url: ajaxurl,
-		                        type: 'POST',
-		                        data: {
-		                            action: 'fanfic_bulk_apply_genre',
-		                            story_ids: storyIds,
-		                            genre_ids: genreIds,
-		                            nonce: '<?php echo wp_create_nonce( 'fanfic_bulk_apply_genre' ); ?>'
-		                        },
-		                        success: function(response) {
-		                            if (response.success) {
-		                                $message.html('<p class="success">' + response.data.message + '</p>');
-		                                setTimeout(function() { location.reload(); }, 1000);
-		                            } else {
-		                                $message.html('<p class="error">' + response.data.message + '</p>');
-		                                $button.prop('disabled', false);
-		                            }
-		                        },
-		                        error: function() {
-		                            $message.html('<p class="error"><?php esc_html_e( 'An unexpected error occurred. Please try again.', 'fanfiction-manager' ); ?></p>');
-		                            $button.prop('disabled', false);
-		                        }
-		                    });
-		                });
-		
-		                // Handle the confirmation click in the status modal
-		                $('#fanfic-confirm-change-status').on('click', function(e) {
-		                    e.preventDefault();
-		                    var $button = $(this);
-		                    var $message = $('#fanfic-change-status-modal .fanfic-admin-modal-message');
-		                    var statusId = $('#fanfic-status-select').val();
-		                    var storyIds = $('input[name="story[]"]:checked').map(function() {
-		                        return $(this).val();
-		                    }).get();
-		
-		                    if (!statusId) {
-		                        $message.html('<p class="error"><?php esc_html_e( 'Please select a status.', 'fanfiction-manager' ); ?></p>');
-		                        return;
-		                    }
-		
-		                    $button.prop('disabled', true);
-		                    $message.html('<p class="info"><?php esc_html_e( 'Changing status...', 'fanfiction-manager' ); ?></p>');
-		
-		                    $.ajax({
-		                        url: ajaxurl,
-		                        type: 'POST',
-		                        data: {
-		                            action: 'fanfic_bulk_change_status',
-		                            story_ids: storyIds,
-		                            status_id: statusId,
-		                            nonce: '<?php echo wp_create_nonce( 'fanfic_bulk_change_status' ); ?>'
-		                        },
-		                        success: function(response) {
-		                            if (response.success) {
-		                                $message.html('<p class="success">' + response.data.message + '</p>');
-		                                setTimeout(function() { location.reload(); }, 1000);
-		                            } else {
-		                                $message.html('<p class="error">' + response.data.message + '</p>');
-		                                $button.prop('disabled', false);
-		                            }
-		                        },
-		                        error: function() {
-		                            $message.html('<p class="error"><?php esc_html_e( 'An unexpected error occurred. Please try again.', 'fanfiction-manager' ); ?></p>');
-		                            $button.prop('disabled', false);
-		                        }
-		                    });
-		                });
-		            });
-		        </script>		<?php
+		<?php
+		fanfic_enqueue_script( 'admin/stories', array( 'jquery', 'wp-i18n' ), 'fanficStoriesAdmin', array(
+			'nonceBulkChangeAuthor' => wp_create_nonce( 'fanfic_bulk_change_author' ),
+			'nonceBulkApplyGenre' => wp_create_nonce( 'fanfic_bulk_apply_genre' ),
+			'nonceBulkChangeStatus' => wp_create_nonce( 'fanfic_bulk_change_status' ),
+		) );
 	}
 
 	/**
@@ -1271,13 +878,13 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( $_REQUEST['_wpnonce'] ), 'fanfic_story_action' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ), 'fanfic_story_action' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
 		}
 
 		// Delete story and all chapters
@@ -1309,13 +916,13 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( $_REQUEST['_wpnonce'] ), 'bulk-stories' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ), 'bulk-stories' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
 		}
 
 		$story_ids = array_map( 'absint', wp_unslash( $_REQUEST['story'] ) );
@@ -1510,6 +1117,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 
 		// No redirect is needed as the page will reload and show the notices.
 	}
+
 	/**
 	 * Delete a story and all its chapters
 	 *

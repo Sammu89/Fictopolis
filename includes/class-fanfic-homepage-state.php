@@ -48,8 +48,6 @@ class Fanfic_Homepage_State {
             'stories_page_id'    => isset( $page_ids['stories'] ) ? (int) $page_ids['stories'] : 0,
         );
 
-        self::log_debug( 'Current state retrieved', $state );
-
         return $state;
     }
 
@@ -65,7 +63,6 @@ class Fanfic_Homepage_State {
     public static function resolve_wp_front_page_target( $state ) {
         // If use_base_slug=1, WP homepage is independent
         if ( $state['use_base_slug'] == 1 ) {
-            self::log_debug( 'use_base_slug=1, WP homepage independent' );
             return null;
         }
 
@@ -78,30 +75,24 @@ class Fanfic_Homepage_State {
                 'show_on_front' => 'page',
                 'page_on_front' => $state['stories_page_id'],
             );
-            self::log_debug( "main_page_mode='stories_homepage', setting page_on_front to stories_page_id {$state['stories_page_id']}" );
         } elseif ( 'existing_page' === $state['homepage_source'] && $state['homepage_source_id'] > 0 ) {
             // Existing page as homepage
             $target = array(
                 'show_on_front' => 'page',
                 'page_on_front' => $state['homepage_source_id'],
             );
-            self::log_debug( "homepage_source='existing_page', setting page_on_front to homepage_source_id {$state['homepage_source_id']}" );
         } elseif ( 'wordpress_archive' === $state['homepage_source'] ) {
             // WordPress posts archive as homepage
             $target = array(
                 'show_on_front' => 'posts',
                 'page_on_front' => 0,
             );
-            self::log_debug( "homepage_source='wordpress_archive', setting show_on_front to 'posts'" );
         } elseif ( 'fanfiction_page' === $state['homepage_source'] && $state['main_page_id'] > 0 ) {
             // Fanfiction main page as homepage
             $target = array(
                 'show_on_front' => 'page',
                 'page_on_front' => $state['main_page_id'],
             );
-            self::log_debug( "homepage_source='fanfiction_page', setting page_on_front to main_page_id {$state['main_page_id']}" );
-        } else {
-            self::log_debug( "No matching condition for target resolution, main_page_mode='{$state['main_page_mode']}', homepage_source='{$state['homepage_source']}'" );
         }
 
         return $target;
@@ -115,14 +106,11 @@ class Fanfic_Homepage_State {
      */
     public static function apply_wp_front_page_target( $target ) {
         if ( $target === null ) {
-            self::log_debug( 'Target is null, not applying' );
             return false;
         }
 
         $show_on_front = isset( $target['show_on_front'] ) ? $target['show_on_front'] : '';
         $page_on_front = isset( $target['page_on_front'] ) ? (int) $target['page_on_front'] : 0;
-
-        self::log_debug( "Applying WP front page settings: show_on_front={$show_on_front}, page_on_front={$page_on_front}", null, true );
 
         update_option( 'show_on_front', $show_on_front );
         update_option( 'page_on_front', $page_on_front );
@@ -145,7 +133,6 @@ class Fanfic_Homepage_State {
 
         // If target is null (use_base_slug=1), always considered in sync
         if ( $target === null ) {
-            self::log_debug( 'Target is null (independent mode), considered in sync' );
             return true;
         }
 
@@ -161,16 +148,6 @@ class Fanfic_Homepage_State {
             $current_page_on_front === $expected_page_on_front
         );
 
-        if ( $in_sync ) {
-            self::log_debug( 'WP front page settings are in sync' );
-        } else {
-            self::log_debug(
-                "WP front page settings OUT OF SYNC: current(show_on_front={$current_show_on_front}, page_on_front={$current_page_on_front}) vs expected(show_on_front={$expected_show_on_front}, page_on_front={$expected_page_on_front})",
-                null,
-                true
-            );
-        }
-
         return $in_sync;
     }
 
@@ -180,57 +157,23 @@ class Fanfic_Homepage_State {
      * @return bool True if sync was performed or not needed, false on error
      */
     public static function sync_homepage_settings() {
-        self::log_debug( '=== Starting homepage sync ===', null, true );
 
         $state = self::get_current_state();
         $target = self::resolve_wp_front_page_target( $state );
 
         // If target is null (independent mode), nothing to sync
         if ( $target === null ) {
-            self::log_debug( 'Independent mode, no sync needed', null, true );
             return true;
         }
 
         // Check if already in sync
         if ( self::is_wp_front_page_in_sync( $state ) ) {
-            self::log_debug( 'Already in sync, no action needed', null, true );
             return true;
         }
 
         // Apply target
         $result = self::apply_wp_front_page_target( $target );
 
-        if ( $result ) {
-            self::log_debug( '=== Homepage sync completed successfully ===', $target, true );
-        } else {
-            self::log_debug( '=== Homepage sync failed ===', null, true );
-        }
-
         return $result;
-    }
-
-    /**
-     * Log debug message with [Fanfic Homepage] prefix.
-     *
-     * Always logs critical path messages.
-     * Logs detailed messages only when WP_DEBUG is enabled.
-     *
-     * @param string $message Debug message
-     * @param mixed  $data    Optional data to log
-     * @param bool   $critical Whether this is a critical path message (always log)
-     */
-    private static function log_debug( $message, $data = null, $critical = false ) {
-        // Critical messages are always logged
-        $should_log = $critical || ( defined( 'WP_DEBUG' ) && WP_DEBUG );
-
-        if ( $should_log ) {
-            $log_message = '[Fanfic Homepage] ' . $message;
-
-            if ( $data !== null ) {
-                $log_message .= ' | Data: ' . wp_json_encode( $data );
-            }
-
-            error_log( $log_message );
-        }
     }
 }

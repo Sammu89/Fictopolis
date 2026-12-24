@@ -189,6 +189,9 @@ class Fanfic_Shortcodes_Author {
 			return $avatar_html;
 		}
 
+		wp_enqueue_style( 'fanfic-glightbox' );
+		wp_enqueue_script( 'fanfic-glightbox' );
+
 		return sprintf(
 			'<a href="%1$s" class="fanfic-lightbox-trigger" data-type="image">%2$s</a>',
 			esc_url( $avatar_url ),
@@ -769,7 +772,7 @@ class Fanfic_Shortcodes_Author {
 		);
 
 		// Use caching for the query
-		$cache_key = Fanfic_Cache::get_key( 'user', 'featured_stories', $author_id, md5( serialize( $query_args ) ) );
+		$cache_key = Fanfic_Cache::get_key( 'user', 'featured_stories', $author_id, md5( wp_json_encode( $query_args ) ) );
 		$stories = Fanfic_Cache::get(
 			$cache_key,
 			function() use ( $query_args ) {
@@ -846,7 +849,7 @@ class Fanfic_Shortcodes_Author {
 		}
 
 		// Use caching for the query
-		$cache_key = Fanfic_Cache::get_key( 'user', 'story_list', $author_id, md5( serialize( $query_args ) ) );
+		$cache_key = Fanfic_Cache::get_key( 'user', 'story_list', $author_id, md5( wp_json_encode( $query_args ) ) );
 		$stories = Fanfic_Cache::get(
 			$cache_key,
 			function() use ( $query_args ) {

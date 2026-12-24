@@ -178,6 +178,3 @@ This list contains every shortcode tag registered in the plugin.
 | [user-story-list] | Shows logged-in author's own stories with status/chapter count and edit actions. |
 | [user-notification-settings] | Shows notification preferences form (email/in-app/frequency). |
 | [notification-bell-icon] | Shows notification bell with unread badge and recent notifications dropdown. |
-| [user-ban] | Shows moderation form button to ban a target user (permission and hierarchy restricted). |
-| [user-moderator] | Shows admin-only form button to promote a user to moderator. |
-| [user-demoderator] | Shows admin-only form button to demote a moderator to author. |

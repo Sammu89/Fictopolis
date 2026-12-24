@@ -140,33 +140,6 @@ class Fanfic_Rate_Limit {
 	}
 
 	/**
-	 * Get remaining requests for identifier
-	 *
-	 * @since 1.0.15
-	 * @param string $identifier User ID or IP address.
-	 * @param string $action     Action name.
-	 * @param int    $limit      Optional. Override default limit.
-	 * @return int Remaining requests (0 if exceeded).
-	 */
-	public static function get_remaining_requests( $identifier, $action, $limit = null ) {
-		// Get limits
-		$limits = self::get_action_limits( $action );
-		$max_limit = ( null !== $limit ) ? absint( $limit ) : $limits['limit'];
-
-		// Get current counter
-		$transient_key = self::get_transient_key( $identifier, $action );
-		$counter = get_transient( $transient_key );
-
-		if ( false === $counter ) {
-			return $max_limit;
-		}
-
-		$remaining = $max_limit - absint( $counter );
-
-		return max( 0, $remaining );
-	}
-
-	/**
 	 * Get wait time until rate limit resets
 	 *
 	 * @since 1.0.15
@@ -193,19 +166,6 @@ class Fanfic_Rate_Limit {
 		$wait_time = absint( $timeout ) - time();
 
 		return max( 0, $wait_time );
-	}
-
-	/**
-	 * Reset rate limit for identifier
-	 *
-	 * @since 1.0.15
-	 * @param string $identifier User ID or IP address.
-	 * @param string $action     Action name.
-	 * @return bool True on success.
-	 */
-	public static function reset_limit( $identifier, $action ) {
-		$transient_key = self::get_transient_key( $identifier, $action );
-		return delete_transient( $transient_key );
 	}
 
 	/**
@@ -341,7 +301,7 @@ class Fanfic_Rate_Limit {
 			'count'      => $count,
 			'timestamp'  => current_time( 'mysql' ),
 			'ip'         => self::get_ip_address(),
-			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ) : '',
+			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
 		);
 
 		array_unshift( $log, $entry );
@@ -517,66 +477,5 @@ class Fanfic_Rate_Limit {
 		$voters[] = $voter;
 		set_transient( $key, $voters, DAY_IN_SECONDS );
 		return true;
-	}
-
-	/**
-	 * Update rate limits
-	 *
-	 * @since 1.0.15
-	 * @param array $limits Rate limits configuration.
-	 * @return bool True on success.
-	 */
-	public static function update_limits( $limits ) {
-		// Validate limits
-		foreach ( $limits as $action => $config ) {
-			if ( ! isset( $config['limit'], $config['window'] ) ) {
-				return false;
-			}
-
-			$limits[ $action ] = array(
-				'limit'  => absint( $config['limit'] ),
-				'window' => absint( $config['window'] ),
-			);
-		}
-
-		return update_option( 'fanfic_rate_limits', $limits );
-	}
-
-	/**
-	 * Get all rate limits
-	 *
-	 * @since 1.0.15
-	 * @return array Rate limits.
-	 */
-	public static function get_all_limits() {
-		$custom_limits = get_option( 'fanfic_rate_limits', array() );
-		return wp_parse_args( $custom_limits, self::$default_limits );
-	}
-
-	/**
-	 * Get suspicious activity log
-	 *
-	 * @since 1.0.15
-	 * @param int $limit Maximum entries to return.
-	 * @return array Suspicious activity log.
-	 */
-	public static function get_suspicious_activity_log( $limit = 50 ) {
-		$log = get_option( 'fanfic_suspicious_activity', array() );
-
-		if ( $limit > 0 && count( $log ) > $limit ) {
-			return array_slice( $log, 0, $limit );
-		}
-
-		return $log;
-	}
-
-	/**
-	 * Clear suspicious activity log
-	 *
-	 * @since 1.0.15
-	 * @return bool True on success.
-	 */
-	public static function clear_suspicious_activity_log() {
-		return delete_option( 'fanfic_suspicious_activity' );
 	}
 }

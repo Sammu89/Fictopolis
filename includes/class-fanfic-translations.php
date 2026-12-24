@@ -861,50 +861,6 @@ class Fanfic_Translations {
 	// BATCH PRELOADING (performance for search results)
 	// =========================================================================
 
-	/**
-	 * Preload translation group data for multiple story IDs
-	 *
-	 * Call this before rendering a list of story cards to avoid N+1 queries.
-	 *
-	 * @since 1.5.0
-	 * @param int[] $story_ids Array of story IDs.
-	 * @return void
-	 */
-	public static function preload_groups( $story_ids ) {
-		if ( ! self::table_ready() || empty( $story_ids ) ) {
-			return;
-		}
-
-		$story_ids = array_map( 'absint', array_filter( (array) $story_ids ) );
-		if ( empty( $story_ids ) ) {
-			return;
-		}
-
-		global $wpdb;
-		$table = self::get_translations_table();
-		$placeholders = implode( ',', array_fill( 0, count( $story_ids ), '%d' ) );
-
-		$results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT story_id, group_id FROM {$table} WHERE story_id IN ({$placeholders})",
-				$story_ids
-			),
-			ARRAY_A
-		);
-
-		// Store in preload cache
-		foreach ( $story_ids as $sid ) {
-			self::$preloaded[ $sid ] = array( 'group_id' => null );
-		}
-		if ( is_array( $results ) ) {
-			foreach ( $results as $row ) {
-				self::$preloaded[ (int) $row['story_id'] ] = array(
-					'group_id' => absint( $row['group_id'] ),
-				);
-			}
-		}
-	}
-
 	// =========================================================================
 	// HELPERS
 	// =========================================================================

@@ -42,7 +42,6 @@ class Fanfic_Author_Dashboard {
 		add_action( 'wp_ajax_fanfic_story_delete', array( $this, 'handle_delete_story' ) );
 
 		// AJAX handlers for chapter operations
-		add_action( 'wp_ajax_fanfic_chapter_delete', array( $this, 'handle_delete_chapter' ) );
 		add_action( 'wp_ajax_fanfic_chapters_reorder', array( $this, 'handle_reorder_chapters' ) );
 
 		// Hook to automatically promote reader to author on first published story
@@ -120,22 +119,14 @@ class Fanfic_Author_Dashboard {
 			)
 		);
 
-		// Debug logging
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Story Delete: Starting deletion for story ID ' . $story_id );
-			error_log( 'Story Delete: Found ' . count( $chapters ) . ' chapters to delete' );
-		}
-
 		// Delete chapters with error checking
 		$chapter_errors = array();
 		foreach ( $chapters as $chapter_id ) {
 			$chapter_result = wp_delete_post( $chapter_id, true );
 			if ( ! $chapter_result || is_wp_error( $chapter_result ) ) {
 				$error_message = is_wp_error( $chapter_result ) ? $chapter_result->get_error_message() : 'Unknown error';
+				/* translators: 1: chapter ID, 2: error message */
 				$chapter_errors[] = sprintf( __( 'Failed to delete chapter %1$d: %2$s', 'fanfiction-manager' ), $chapter_id, $error_message );
-				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-					error_log( 'Story Delete: Failed to delete chapter ' . $chapter_id . ': ' . $error_message );
-				}
 			}
 		}
 
@@ -150,21 +141,14 @@ class Fanfic_Author_Dashboard {
 			);
 		}
 
-		// Delete the story permanently
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Story Delete: Deleting story post ' . $story_id );
-		}
-
 		$result = wp_delete_post( $story_id, true );
 
 		// Check for errors
 		if ( ! $result || is_wp_error( $result ) ) {
 			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Story Delete: Failed to delete story ' . $story_id . ': ' . $error_message );
-			}
 			wp_send_json_error(
 				array(
+					/* translators: %s: error message */
 					'message' => sprintf( __( 'Failed to delete story: %s', 'fanfiction-manager' ), $error_message ),
 				),
 				500
@@ -174,19 +158,12 @@ class Fanfic_Author_Dashboard {
 		// Verify the post was actually deleted
 		$verify = get_post( $story_id );
 		if ( $verify && 'trash' !== $verify->post_status ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Story Delete: Story still exists after delete attempt. Status: ' . $verify->post_status );
-			}
 			wp_send_json_error(
 				array(
 					'message' => __( 'Delete operation completed but story still exists in database.', 'fanfiction-manager' ),
 				),
 				500
 			);
-		}
-
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Story Delete: Successfully deleted story ' . $story_id );
 		}
 
 		// Prepare success response
@@ -200,128 +177,6 @@ class Fanfic_Author_Dashboard {
 		wp_send_json_success( $response );
 	}
 
-	/**
-	 * Handle chapter deletion.
-	 *
-	 * Permanently deletes a chapter.
-	 *
-	 * @since 1.0.0
-	 */
-	public function handle_delete_chapter() {
-		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fanfic_delete_chapter' ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Security verification failed. Please refresh the page and try again.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
-
-		// Check user capability
-		if ( ! current_user_can( 'delete_fanfiction_chapters' ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'You do not have permission to delete chapters.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
-
-		// Get chapter ID
-		$chapter_id = isset( $_POST['chapter_id'] ) ? absint( $_POST['chapter_id'] ) : 0;
-		if ( ! $chapter_id ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Chapter ID is required.', 'fanfiction-manager' ),
-				),
-				400
-			);
-		}
-
-		// Verify chapter exists
-		$chapter = get_post( $chapter_id );
-		if ( ! $chapter || $chapter->post_type !== 'fanfiction_chapter' ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Chapter not found.', 'fanfiction-manager' ),
-				),
-				404
-			);
-		}
-
-		$story_id = $chapter->post_parent;
-
-		// Verify story exists and user has permission
-		$story = get_post( $story_id );
-		if ( ! $story ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Parent story not found.', 'fanfiction-manager' ),
-				),
-				404
-			);
-		}
-
-		if ( ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'You do not have permission to delete chapters for this story.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
-
-		// Debug logging
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter Delete: Starting deletion for chapter ID ' . $chapter_id . ' (Story ID: ' . $story_id . ')' );
-		}
-
-		// Delete the chapter permanently
-		$result = wp_delete_post( $chapter_id, true );
-
-		// Check for errors
-		if ( ! $result || is_wp_error( $result ) ) {
-			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete: Failed to delete chapter ' . $chapter_id . ': ' . $error_message );
-			}
-			wp_send_json_error(
-				array(
-					'message' => sprintf( __( 'Failed to delete chapter: %s', 'fanfiction-manager' ), $error_message ),
-				),
-				500
-			);
-		}
-
-		// Verify the post was actually deleted
-		$verify = get_post( $chapter_id );
-		if ( $verify && 'trash' !== $verify->post_status ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete: Chapter still exists after delete attempt. Status: ' . $verify->post_status );
-			}
-			wp_send_json_error(
-				array(
-					'message' => __( 'Delete operation completed but chapter still exists in database.', 'fanfiction-manager' ),
-				),
-				500
-			);
-		}
-
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter Delete: Successfully deleted chapter ' . $chapter_id );
-		}
-
-		// Prepare success response
-		$response = array(
-			'message' => __( 'Chapter deleted successfully.', 'fanfiction-manager' ),
-			'data'    => array(
-				'redirect_url' => fanfic_get_edit_story_url( $story_id ),
-			),
-		);
-
-		wp_send_json_success( $response );
-	}
 
 	/**
 	 * Handle chapter reordering.
@@ -365,128 +220,6 @@ class Fanfic_Author_Dashboard {
 			array(
 				'message' => __( 'Chapters reordered successfully.', 'fanfiction-manager' ),
 			)
-		);
-	}
-
-	/**
-	 * Validate story data.
-	 *
-	 * Checks story title, introduction, genres, and status against validation rules.
-	 *
-	 * @since 1.0.0
-	 * @param array $data Story data to validate.
-	 * @return array Array with 'valid' boolean and 'errors' array.
-	 */
-	public function validate_story_data( $data ) {
-		$errors = array();
-
-		// Validate title
-		if ( empty( $data['title'] ) ) {
-			$errors['title'] = __( 'Story title is required.', 'fanfiction-manager' );
-		} elseif ( mb_strlen( $data['title'] ) < 3 ) {
-			$errors['title'] = __( 'Story title must be at least 3 characters long.', 'fanfiction-manager' );
-		} elseif ( mb_strlen( $data['title'] ) > 200 ) {
-			$errors['title'] = __( 'Story title must not exceed 200 characters.', 'fanfiction-manager' );
-		}
-
-		// Validate introduction
-		if ( empty( $data['intro'] ) ) {
-			$errors['intro'] = __( 'Story introduction is required.', 'fanfiction-manager' );
-		} elseif ( mb_strlen( $data['intro'] ) < 10 ) {
-			$errors['intro'] = __( 'Story introduction must be at least 10 characters long.', 'fanfiction-manager' );
-		} elseif ( mb_strlen( $data['intro'] ) > 5000 ) {
-			$errors['intro'] = __( 'Story introduction must not exceed 5000 characters.', 'fanfiction-manager' );
-		}
-
-		// Validate genres
-		if ( empty( $data['genres'] ) ) {
-			$errors['genres'] = __( 'At least one genre is required.', 'fanfiction-manager' );
-		} else {
-			// Verify all genres exist
-			foreach ( $data['genres'] as $genre_id ) {
-				$term = get_term( $genre_id, 'fanfiction_genre' );
-				if ( ! $term || is_wp_error( $term ) ) {
-					$errors['genres'] = __( 'One or more selected genres are invalid.', 'fanfiction-manager' );
-					break;
-				}
-			}
-		}
-
-		// Validate status
-		if ( empty( $data['status'] ) ) {
-			$errors['status'] = __( 'Story status is required.', 'fanfiction-manager' );
-		} else {
-			// Verify status exists
-			$term = get_term( $data['status'], 'fanfiction_status' );
-			if ( ! $term || is_wp_error( $term ) ) {
-				$errors['status'] = __( 'Selected status is invalid.', 'fanfiction-manager' );
-			}
-		}
-
-		return array(
-			'valid'  => empty( $errors ),
-			'errors' => $errors,
-		);
-	}
-
-	/**
-	 * Get author statistics.
-	 *
-	 * Returns total stories, chapters, views, and recent activity for a user.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID to get statistics for.
-	 * @return array Array of statistics.
-	 */
-	public function get_author_stats( $user_id ) {
-		// Get total stories
-		$stories = get_posts(
-			array(
-				'author'         => $user_id,
-				'post_type'      => 'fanfiction_story',
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			)
-		);
-		$total_stories = count( $stories );
-
-		// Get total chapters across all stories
-		$total_chapters = 0;
-		$total_views = 0;
-		foreach ( $stories as $story_id ) {
-			$chapters = get_children(
-				array(
-					'post_parent'    => $story_id,
-					'post_type'      => 'fanfiction_chapter',
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				)
-			);
-			$total_chapters += count( $chapters );
-
-			// Get total views from unified interactions index.
-			$total_views += class_exists( 'Fanfic_Interactions' ) ? Fanfic_Interactions::get_story_views( $story_id ) : 0;
-		}
-
-		// Get recent activity (last 5 published chapters)
-		$recent_activity = get_posts(
-			array(
-				'author'         => $user_id,
-				'post_type'      => 'fanfiction_chapter',
-				'post_status'    => 'publish',
-				'posts_per_page' => 5,
-				'orderby'        => 'date',
-				'order'          => 'DESC',
-			)
-		);
-
-		return array(
-			'total_stories'   => $total_stories,
-			'total_chapters'  => $total_chapters,
-			'total_views'     => $total_views,
-			'recent_activity' => $recent_activity,
 		);
 	}
 
@@ -582,5 +315,4 @@ class Fanfic_Author_Dashboard {
 			}
 		}
 	}
-
 }

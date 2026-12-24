@@ -40,9 +40,7 @@ class Fanfic_Taxonomies_Admin {
 	 */
 	public static function init() {
 		// Handle form submissions
-		add_action( 'admin_post_fanfic_save_fandom_settings', array( __CLASS__, 'save_fandom_settings' ) );
 		add_action( 'admin_post_fanfic_save_taxonomy_settings', array( __CLASS__, 'save_taxonomy_settings' ) );
-		add_action( 'admin_post_fanfic_save_language_settings', array( __CLASS__, 'save_language_settings' ) );
 
 		// Status taxonomy protection
 		add_action( 'admin_init', array( __CLASS__, 'block_required_status_term_deletion' ) );
@@ -60,7 +58,7 @@ class Fanfic_Taxonomies_Admin {
 	public static function render() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current tab with validation
@@ -263,23 +261,8 @@ class Fanfic_Taxonomies_Admin {
 				</p>
 			</form>
 		</div>
-		<script type="text/javascript">
-		jQuery(document).ready(function($) {
-			function syncWarningDependentRows() {
-				var warningsEnabled = $('#fanfic-enable-warnings').is(':checked');
-				$('#fanfic-story-age-confirmation-row').toggle(warningsEnabled);
-				if (!warningsEnabled) {
-					$('#fanfic-enable-story-age-confirmation').prop('checked', false);
-				}
-			}
-
-			$('#fanfic-enable-warnings').on('change', syncWarningDependentRows);
-			syncWarningDependentRows();
-		});
-		</script>
-
-
 		<?php
+		fanfic_enqueue_script( 'admin/taxonomy-settings', array( 'jquery' ) );
 		if ( class_exists( 'Fanfic_Custom_Taxonomies_Admin' ) ) {
 			Fanfic_Custom_Taxonomies_Admin::display_notices();
 			
@@ -419,8 +402,8 @@ class Fanfic_Taxonomies_Admin {
 											printf(
 												/* translators: 1: term count, 2: story count */
 												esc_html__( '%1$d terms, %2$d stories', 'fanfiction-manager' ),
-												$stats['term_count'],
-												$stats['story_count']
+												absint( $stats['term_count'] ),
+												absint( $stats['story_count'] )
 											);
 											?>
 										</td>
@@ -517,70 +500,8 @@ class Fanfic_Taxonomies_Admin {
 
 				</div>
 			</div>
-	
-			<script>
-			jQuery(document).ready(function($) {
-				// Show/hide display format row based on selection type (Create form)
-				$('#taxonomy_selection_type').on('change', function() {
-					if ($(this).val() === 'multi') {
-						$('#taxonomy_display_format_row').show();
-					} else {
-						$('#taxonomy_display_format_row').hide();
-						$('#taxonomy_display_format').val('grid');
-					}
-				}).trigger('change');
-
-				// Show/hide display format row based on selection type (Edit modal)
-				$('#fanfic-edit-taxonomy-selection-type').on('change', function() {
-					if ($(this).val() === 'multi') {
-						$('#fanfic-edit-taxonomy-display-format-row').show();
-					} else {
-						$('#fanfic-edit-taxonomy-display-format-row').hide();
-						$('#fanfic-edit-taxonomy-display-format').val('grid');
-					}
-				});
-
-				// Edit Taxonomy Modal
-				$('.fanfic-edit-taxonomy-btn').on('click', function() {
-					var $btn = $(this);
-					$('#fanfic-edit-taxonomy-id').val($btn.data('id'));
-					$('#fanfic-edit-taxonomy-name').val($btn.data('name'));
-					$('#fanfic-edit-taxonomy-active').prop('checked', $btn.data('active') === 1);
-					$('#fanfic-edit-taxonomy-searchable').prop('checked', $btn.data('searchable') !== 0 && $btn.data('searchable') !== '0');
-					$('#fanfic-edit-taxonomy-selection-type').val($btn.data('selection-type'));
-					$('#fanfic-edit-taxonomy-display-format').val($btn.data('display-format') || 'grid');
-					// Toggle display format row visibility based on selection type
-					if ($btn.data('selection-type') === 'multi') {
-						$('#fanfic-edit-taxonomy-display-format-row').show();
-					} else {
-						$('#fanfic-edit-taxonomy-display-format-row').hide();
-					}
-					$('#fanfic-edit-taxonomy-nonce').val($btn.data('nonce'));
-					$('#fanfic-delete-taxonomy-id').val($btn.data('id'));
-					$('#fanfic-delete-taxonomy-nonce').val($btn.data('delete-nonce'));
-					$('#fanfic-edit-taxonomy-modal').attr('aria-hidden', 'false');
-				});
-	
-				// Delete Taxonomy
-				$('.fanfic-delete-taxonomy-btn').on('click', function() {
-					if (confirm(<?php echo wp_json_encode( __( 'Are you sure you want to delete this taxonomy? All terms and story associations will be permanently deleted. This cannot be undone.', 'fanfiction-manager' ) ); ?>)) {
-						$('#fanfic-delete-taxonomy-form').submit();
-					}
-				});
-	
-				// Close modals
-				$('.fanfic-modal-cancel, .fanfic-admin-modal-overlay').on('click', function() {
-					$(this).closest('.fanfic-admin-modal').attr('aria-hidden', 'true');
-				});
-	
-				$(document).on('keydown', function(e) {
-					if (e.key === 'Escape') {
-						$('.fanfic-admin-modal').attr('aria-hidden', 'true');
-					}
-				});
-			});
-			</script>
-			<?php
+		<?php
+		fanfic_enqueue_script( 'admin/custom-taxonomies', array( 'jquery', 'wp-i18n' ) );
 		}
 	}
 
@@ -635,12 +556,6 @@ class Fanfic_Taxonomies_Admin {
 		<?php
 	}
 
-	/**
-	 * Render Status tab content
-	 *
-	 * @since 1.2.0
-	 * @return void
-	 */
 	/**
 	 * Block deletion of the four required status terms via admin_init.
 	 *
@@ -728,7 +643,7 @@ class Fanfic_Taxonomies_Admin {
 				printf(
 					/* translators: %s: comma-separated list of missing status slugs */
 					esc_html__( 'The following required status terms are missing and must be restored: %s.', 'fanfiction-manager' ),
-					'<strong>' . $missing_names . '</strong>'
+					'<strong>' . esc_html( $missing_names ) . '</strong>'
 				);
 				echo '</p><p>';
 				printf(
@@ -737,44 +652,9 @@ class Fanfic_Taxonomies_Admin {
 					esc_html__( 'Rebuild Status Terms', 'fanfiction-manager' )
 				);
 				echo '</p></div>';
-				self::inline_rebuild_script();
+				fanfic_enqueue_script( 'admin/rebuild-statuses', array( 'wp-i18n' ) );
 			}
 		}
-	}
-
-	/**
-	 * Output the inline JS for the "Rebuild Status Terms" button.
-	 *
-	 * @return void
-	 */
-	private static function inline_rebuild_script() {
-		?>
-		<script>
-		(function() {
-			var btn = document.getElementById('fanfic-rebuild-statuses');
-			if (!btn) return;
-			btn.addEventListener('click', function() {
-				btn.disabled = true;
-				btn.textContent = <?php echo wp_json_encode( __( 'Rebuilding…', 'fanfiction-manager' ) ); ?>;
-				fetch(ajaxurl, {
-					method: 'POST',
-					headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-					body: 'action=fanfic_rebuild_status_terms&nonce=' + encodeURIComponent(btn.dataset.nonce)
-				})
-				.then(function(r) { return r.json(); })
-				.then(function(data) {
-					if (data.success) {
-						location.reload();
-					} else {
-						alert(data.data && data.data.message ? data.data.message : <?php echo wp_json_encode( __( 'Rebuild failed. Please try again.', 'fanfiction-manager' ) ); ?>);
-						btn.disabled = false;
-						btn.textContent = <?php echo wp_json_encode( __( 'Rebuild Status Terms', 'fanfiction-manager' ) ); ?>;
-					}
-				});
-			});
-		})();
-		</script>
-		<?php
 	}
 
 	/**
@@ -787,7 +667,7 @@ class Fanfic_Taxonomies_Admin {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'fanfiction-manager' ) ) );
 		}
 
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fanfic_rebuild_status_terms' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_rebuild_status_terms' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 
@@ -978,37 +858,6 @@ class Fanfic_Taxonomies_Admin {
 		}
 	}
 
-	/**
-	 * Save fandom classification settings
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function save_fandom_settings() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		if ( ! isset( $_POST['fanfic_save_fandom_settings_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_save_fandom_settings_nonce'] ) ), 'fanfic_save_fandom_settings' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		$enabled = isset( $_POST['enable_fandom_classification'] ) && '1' === $_POST['enable_fandom_classification'];
-		Fanfic_Settings::update_setting( 'enable_fandom_classification', $enabled );
-
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fanfiction-taxonomies',
-					'tab'     => 'general',
-					'success' => 'fandom_settings_saved',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-		exit;
-	}
 
 	/**
 	 * Save taxonomy feature settings
@@ -1018,12 +867,12 @@ class Fanfic_Taxonomies_Admin {
 	 */
 	public static function save_taxonomy_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! isset( $_POST['fanfic_save_taxonomy_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_save_taxonomy_settings_nonce'] ) ), 'fanfic_save_taxonomy_settings' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Save fandom classification setting

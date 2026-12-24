@@ -93,7 +93,6 @@ class Fanfic_Media_Cleanup {
 	public static function init() {
 		add_action( self::CRON_HOOK, array( __CLASS__, 'start_cleanup_run' ) );
 		add_action( self::CONTINUATION_HOOK, array( __CLASS__, 'run_cleanup_batch' ) );
-		add_action( 'fanfic_daily_maintenance', array( __CLASS__, 'start_cleanup_run' ) );
 		add_action( 'update_option_fanfic_settings', array( __CLASS__, 'reschedule_on_settings_change' ), 10, 2 );
 
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
@@ -109,7 +108,7 @@ class Fanfic_Media_Cleanup {
 	 */
 	public static function schedule_cron() {
 		$cron_hour = Fanfic_Settings::get_setting( 'cron_hour', 3 );
-		$next_run = self::calculate_next_run_time( $cron_hour, self::CRON_OFFSET_MINUTES );
+		$next_run = Fanfic_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
 		return wp_schedule_event( $next_run, 'daily', self::CRON_HOOK );
 	}
 
@@ -144,37 +143,6 @@ class Fanfic_Media_Cleanup {
 		self::schedule_cron();
 	}
 
-	/**
-	 * Calculate next run time based on the cron hour setting.
-	 *
-	 * @since 2.0.0
-	 * @param int $cron_hour Hour (0-23).
-	 * @return int Timestamp for next run.
-	 */
-	private static function calculate_next_run_time( $cron_hour, $offset_minutes = 0 ) {
-		$cron_hour = min( 23, max( 0, absint( $cron_hour ) ) );
-		$offset_minutes = max( 0, absint( $offset_minutes ) );
-		$current_time = current_time( 'timestamp' );
-		$today = date_i18n( 'Y-m-d', $current_time );
-		$scheduled_time = strtotime( sprintf( '%s %02d:00:00', $today, $cron_hour ) );
-		$scheduled_time = strtotime( '+' . $offset_minutes . ' minutes', $scheduled_time );
-
-		if ( $scheduled_time <= $current_time ) {
-			$scheduled_time = strtotime( '+1 day', $scheduled_time );
-		}
-
-		return $scheduled_time;
-	}
-
-	/**
-	 * Delete the uploaded images that nothing uses.
-	 *
-	 * @since 2.0.0
-	 * @return void
-	 */
-	public static function cleanup_orphaned_media() {
-		return self::start_cleanup_run();
-	}
 
 	/**
 	 * Start a new cleanup cycle.
@@ -263,10 +231,6 @@ class Fanfic_Media_Cleanup {
 		}
 
 		self::release_lock();
-
-		if ( $result['deleted'] > 0 ) {
-			error_log( sprintf( 'Fanfic Cleanup: Deleted %d unreferenced image attachments.', $result['deleted'] ) );
-		}
 
 		return $result;
 	}

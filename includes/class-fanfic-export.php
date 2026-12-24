@@ -182,7 +182,7 @@ class Fanfic_Export {
 		header( 'Content-Length: ' . filesize( $path ) );
 		header( 'X-Content-Type-Options: nosniff' );
 		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		unlink( $path );
+		wp_delete_file( $path );
 		exit;
 	}
 

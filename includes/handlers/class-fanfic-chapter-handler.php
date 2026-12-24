@@ -191,7 +191,6 @@ class Fanfic_Chapter_Handler {
 		// Register form submission handlers
 		add_action( 'template_redirect', array( __CLASS__, 'handle_create_chapter_submission' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'handle_edit_chapter_submission' ) );
-		add_action( 'template_redirect', array( __CLASS__, 'handle_delete_chapter' ) );
 
 		// Register AJAX handlers for logged-in users
 		add_action( 'wp_ajax_fanfic_create_chapter', array( __CLASS__, 'handle_create_chapter_submission' ) );
@@ -222,7 +221,7 @@ class Fanfic_Chapter_Handler {
 		$story_id = isset( $_POST['fanfic_story_id'] ) ? absint( $_POST['fanfic_story_id'] ) : 0;
 
 		// Verify nonce
-		if ( ! isset( $_POST['fanfic_create_chapter_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_create_chapter_nonce'], 'fanfic_create_chapter_action_' . $story_id ) ) {
+		if ( ! isset( $_POST['fanfic_create_chapter_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_create_chapter_nonce'] ), 'fanfic_create_chapter_action_' . $story_id ) ) {
 			if ( $is_ajax ) {
 				wp_send_json_error( array(
 					'message' => __( 'Security check failed.', 'fanfiction-manager' ),
@@ -271,12 +270,11 @@ class Fanfic_Chapter_Handler {
 		$errors = array();
 
 		// Get and sanitize form data
-		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( $_POST['fanfic_chapter_action'] ) : 'publish';
+		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_action'] ) ) : 'publish';
 		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
-		error_log( 'Create chapter - Action: ' . $chapter_action . ', Status: ' . $chapter_status );
 		$chapter_type = self::get_submitted_chapter_type();
-		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( $_POST['fanfic_chapter_title'] ) : '';
-		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( $_POST['fanfic_chapter_content'] ) : '';
+		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_title'] ) ) : '';
+		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_chapter_content'] ) ) : '';
 		$publish_date_raw = isset( $_POST['fanfic_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_publish_date'] ) ) : '';
 		$publish_date_data = null;
 		if ( '' !== $publish_date_raw && self::user_can_edit_publish_date( get_current_user_id() ) ) {
@@ -328,7 +326,7 @@ class Fanfic_Chapter_Handler {
 				) );
 			}
 			set_transient( 'fanfic_chapter_errors_' . $current_user->ID, $errors, 60 );
-			wp_redirect( wp_get_referer() );
+			wp_safe_redirect( wp_get_referer() );
 			exit;
 		}
 
@@ -336,8 +334,8 @@ class Fanfic_Chapter_Handler {
 		$initial_status = ( 'publish' === $chapter_status ) ? 'draft' : $chapter_status;
 		$insert_data = array(
 			'post_type'    => 'fanfiction_chapter',
-			'post_title'   => $title,
-			'post_content' => $content,
+			'post_title'   => wp_slash( $title ),
+			'post_content' => wp_slash( $content ),
 			'post_status'  => $initial_status,
 			'post_author'  => $current_user->ID,
 			'post_parent'  => $story_id,
@@ -349,10 +347,6 @@ class Fanfic_Chapter_Handler {
 
 		$chapter_id = wp_insert_post( $insert_data );
 
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter created with ID: ' . $chapter_id . ', Initial Status: ' . $initial_status );
-		}
-
 		if ( is_wp_error( $chapter_id ) ) {
 			$errors[] = $chapter_id->get_error_message();
 			if ( $is_ajax ) {
@@ -362,7 +356,7 @@ class Fanfic_Chapter_Handler {
 				) );
 			}
 			set_transient( 'fanfic_chapter_errors_' . $current_user->ID, $errors, 60 );
-			wp_redirect( wp_get_referer() );
+			wp_safe_redirect( wp_get_referer() );
 			exit;
 		}
 
@@ -376,7 +370,7 @@ class Fanfic_Chapter_Handler {
 		$notes_content  = isset( $_POST['fanfic_author_notes'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_author_notes'] ) ) : '';
 		update_post_meta( $chapter_id, '_fanfic_author_notes_enabled', $notes_enabled );
 		update_post_meta( $chapter_id, '_fanfic_author_notes_position', $notes_position );
-		update_post_meta( $chapter_id, '_fanfic_author_notes', $notes_content );
+		update_post_meta( $chapter_id, '_fanfic_author_notes', wp_slash( $notes_content ) );
 		$chapter_comments_enabled = isset( $_POST['fanfic_chapter_comments_enabled'] ) && '1' === $_POST['fanfic_chapter_comments_enabled'] ? '1' : '0';
 		update_post_meta( $chapter_id, '_fanfic_chapter_comments_enabled', $chapter_comments_enabled );
 
@@ -399,7 +393,7 @@ class Fanfic_Chapter_Handler {
 				// Redirect to chapter edit page
 				$chapter_url = get_permalink( $chapter_id );
 				$edit_url = add_query_arg( 'action', 'edit', $chapter_url );
-				wp_redirect( $edit_url );
+				wp_safe_redirect( $edit_url );
 				exit;
 			}
 
@@ -408,10 +402,6 @@ class Fanfic_Chapter_Handler {
 				'ID'          => $chapter_id,
 				'post_status' => 'publish',
 			) );
-
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter ' . $chapter_id . ' published after validation' );
-			}
 
 			// WordPress schedules a chapter with a future date instead of publishing it.
 			$chapter_status = get_post_status( $chapter_id );
@@ -423,17 +413,13 @@ class Fanfic_Chapter_Handler {
 			}
 		}
 
-		// Check if this is the first published chapter and story is a draft
-		error_log( 'Checking for first published chapter. Chapter status: ' . $chapter_status . ', Story status: ' . $story->post_status . ', Chapter type: ' . $chapter_type );
 		$is_first_published_chapter = false;
 			if ( 'publish' === $chapter_status && 'draft' === $story->post_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
 				// Count published children (excluding the one we just created)
 				$published_chapters = Fanfic_Validation::get_published_story_children( $story_id, $chapter_id );
-			error_log( 'Other published chapters count: ' . count( $published_chapters ) );
 
 			// If there are no other published chapters, this is the first
 			if ( empty( $published_chapters ) ) {
-				error_log( 'This is the FIRST published chapter! Will show prompt.' );
 				$is_first_published_chapter = true;
 			}
 		}
@@ -471,7 +457,7 @@ class Fanfic_Chapter_Handler {
 			) );
 		} else {
 			// Regular form submission - redirect
-			wp_redirect( $edit_url );
+			wp_safe_redirect( $edit_url );
 			exit;
 		}
 	}
@@ -511,7 +497,7 @@ class Fanfic_Chapter_Handler {
 		$chapter_id = isset( $_POST['fanfic_chapter_id'] ) ? absint( $_POST['fanfic_chapter_id'] ) : 0;
 
 		// Verify nonce
-		if ( ! isset( $_POST['fanfic_edit_chapter_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_edit_chapter_nonce'], 'fanfic_edit_chapter_action_' . $chapter_id ) ) {
+		if ( ! isset( $_POST['fanfic_edit_chapter_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_edit_chapter_nonce'] ), 'fanfic_edit_chapter_action_' . $chapter_id ) ) {
 			if ( $is_ajax ) {
 				wp_send_json_error( array(
 					'message' => __( 'Security check failed.', 'fanfiction-manager' ),
@@ -561,14 +547,14 @@ class Fanfic_Chapter_Handler {
 		$errors = array();
 
 		// Get and sanitize form data
-		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( $_POST['fanfic_chapter_action'] ) : 'publish';
+		$chapter_action = isset( $_POST['fanfic_chapter_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_action'] ) ) : 'publish';
 		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
 		if ( 'update' === $chapter_action ) {
 			$chapter_status = $chapter->post_status;
 		}
 		$chapter_type = self::get_submitted_chapter_type();
-		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( $_POST['fanfic_chapter_title'] ) : '';
-		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( $_POST['fanfic_chapter_content'] ) : '';
+		$title = isset( $_POST['fanfic_chapter_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_title'] ) ) : '';
+		$content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_chapter_content'] ) ) : '';
 		$publish_date_raw = isset( $_POST['fanfic_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_chapter_publish_date'] ) ) : '';
 		$publish_date_data = null;
 		if ( '' !== $publish_date_raw && self::user_can_edit_publish_date( get_current_user_id() ) ) {
@@ -584,7 +570,7 @@ class Fanfic_Chapter_Handler {
 		$story_id = $chapter->post_parent;
 		$existing_content_updated_date = (string) get_post_meta( $story_id, '_fanfic_content_updated_date', true );
 		$publish_date_changed = is_array( $publish_date_data );
-		$new_content = self::normalize_line_breaks( wp_unslash( $content ) );
+		$new_content = self::normalize_line_breaks( $content );
 		$content_unchanged = self::normalize_line_breaks( $chapter->post_content ) === $new_content;
 		$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
 		$is_forward_publish_date_change = false;
@@ -668,7 +654,7 @@ class Fanfic_Chapter_Handler {
 				) );
 			}
 			set_transient( 'fanfic_chapter_errors_' . $current_user->ID, $errors, 60 );
-			wp_redirect( wp_get_referer() );
+			wp_safe_redirect( wp_get_referer() );
 			exit;
 		}
 
@@ -679,8 +665,8 @@ class Fanfic_Chapter_Handler {
 		$update_status = ( 'publish' === $chapter_status && 'publish' !== $old_status ) ? 'draft' : $chapter_status;
 		$update_data = array(
 			'ID'           => $chapter_id,
-			'post_title'   => $title,
-			'post_content' => $content,
+			'post_title'   => wp_slash( $title ),
+			'post_content' => wp_slash( $content ),
 			'post_status'  => $update_status,
 			'edit_date'    => true,
 		);
@@ -700,7 +686,7 @@ class Fanfic_Chapter_Handler {
 				) );
 			}
 			set_transient( 'fanfic_chapter_errors_' . $current_user->ID, $errors, 60 );
-			wp_redirect( wp_get_referer() );
+			wp_safe_redirect( wp_get_referer() );
 			exit;
 		}
 
@@ -714,7 +700,7 @@ class Fanfic_Chapter_Handler {
 		$notes_content  = isset( $_POST['fanfic_author_notes'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_author_notes'] ) ) : '';
 		update_post_meta( $chapter_id, '_fanfic_author_notes_enabled', $notes_enabled );
 		update_post_meta( $chapter_id, '_fanfic_author_notes_position', $notes_position );
-		update_post_meta( $chapter_id, '_fanfic_author_notes', $notes_content );
+		update_post_meta( $chapter_id, '_fanfic_author_notes', wp_slash( $notes_content ) );
 		$chapter_comments_enabled = isset( $_POST['fanfic_chapter_comments_enabled'] ) && '1' === $_POST['fanfic_chapter_comments_enabled'] ? '1' : '0';
 		update_post_meta( $chapter_id, '_fanfic_chapter_comments_enabled', $chapter_comments_enabled );
 
@@ -737,7 +723,7 @@ class Fanfic_Chapter_Handler {
 				// Redirect back with validation error
 				$chapter_url = get_permalink( $chapter_id );
 				$edit_url = add_query_arg( 'action', 'edit', $chapter_url );
-				wp_redirect( $edit_url );
+				wp_safe_redirect( $edit_url );
 				exit;
 			}
 
@@ -746,10 +732,6 @@ class Fanfic_Chapter_Handler {
 				'ID'          => $chapter_id,
 				'post_status' => 'publish',
 			) );
-
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter ' . $chapter_id . ' published after validation' );
-			}
 		}
 
 		// WordPress decides between scheduled and visible by the date.
@@ -782,7 +764,6 @@ class Fanfic_Chapter_Handler {
 						'post_status' => 'draft',
 					) );
 					$was_story_auto_drafted = true;
-					error_log( 'Auto-drafted story ' . $story_id . ' because last published child was drafted' );
 				}
 			}
 
@@ -826,56 +807,10 @@ class Fanfic_Chapter_Handler {
 			) );
 		}
 
-		wp_redirect( wp_get_referer() );
+		wp_safe_redirect( wp_get_referer() );
 		exit;
 	}
 
-	/**
-	 * Handle delete chapter action
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_delete_chapter() {
-		if ( ! isset( $_POST['fanfic_delete_chapter_submit'] ) ) {
-			return;
-		}
-
-		$chapter_id = isset( $_POST['fanfic_chapter_id'] ) ? absint( $_POST['fanfic_chapter_id'] ) : 0;
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_delete_chapter_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_delete_chapter_nonce'], 'fanfic_delete_chapter_' . $chapter_id ) ) {
-			return;
-		}
-
-		// Check if user is logged in
-		if ( ! is_user_logged_in() ) {
-			return;
-		}
-
-		$current_user = wp_get_current_user();
-		$chapter = get_post( $chapter_id );
-		$story_id = $chapter ? (int) $chapter->post_parent : 0;
-
-		// Check permissions
-		if ( ! $chapter || 'fanfiction_chapter' !== $chapter->post_type || $story_id <= 0 || ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
-			return;
-		}
-
-		// Get page URL helper - need to access Story Handler
-		require_once plugin_dir_path( __FILE__ ) . 'class-fanfic-story-handler.php';
-
-		// Delete the chapter
-		wp_delete_post( $chapter_id, true );
-
-		// Add success message
-		Fanfic_Flash_Messages::add_message( 'success', __( 'Chapter deleted successfully.', 'fanfiction-manager' ) );
-
-		// Redirect to manage stories
-		$redirect_url = Fanfic_Story_Handler::get_page_url_with_fallback( 'manage-stories' );
-		wp_redirect( $redirect_url );
-		exit;
-	}
 
 	/**
 	 * AJAX handler for deleting a chapter
@@ -885,7 +820,7 @@ class Fanfic_Chapter_Handler {
 	 */
 	public static function ajax_delete_chapter() {
 		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fanfic_delete_chapter' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_delete_chapter' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 
@@ -919,11 +854,6 @@ class Fanfic_Chapter_Handler {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this chapter.', 'fanfiction-manager' ) ) );
 		}
 
-		// Debug logging
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter Delete AJAX: Starting deletion for chapter ID ' . $chapter_id . ' (Story ID: ' . $story->ID . ')' );
-		}
-
 		// Get chapter type
 		$chapter_type = get_post_meta( $chapter_id, '_fanfic_chapter_type', true );
 
@@ -939,10 +869,6 @@ class Fanfic_Chapter_Handler {
 				'ID'          => $story->ID,
 				'post_status' => 'draft',
 			) );
-
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete AJAX: Auto-drafted story ' . $story->ID . ' because last published child was deleted' );
-			}
 		}
 
 		// Delete the chapter
@@ -951,10 +877,8 @@ class Fanfic_Chapter_Handler {
 		// Check for errors
 		if ( ! $result || is_wp_error( $result ) ) {
 			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete AJAX: Failed to delete chapter ' . $chapter_id . ': ' . $error_message );
-			}
 			wp_send_json_error( array(
+				/* translators: %s: error message */
 				'message' => sprintf( __( 'Failed to delete chapter: %s', 'fanfiction-manager' ), $error_message )
 			) );
 		}
@@ -962,16 +886,9 @@ class Fanfic_Chapter_Handler {
 		// Verify the post was actually deleted
 		$verify = get_post( $chapter_id );
 		if ( $verify && 'trash' !== $verify->post_status ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Chapter Delete AJAX: Chapter still exists after delete attempt. Status: ' . $verify->post_status );
-			}
 			wp_send_json_error( array(
 				'message' => __( 'Delete operation completed but chapter still exists in database.', 'fanfiction-manager' )
 			) );
-		}
-
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'Chapter Delete AJAX: Successfully deleted chapter ' . $chapter_id );
 		}
 
 		wp_send_json_success( array(
@@ -989,7 +906,7 @@ class Fanfic_Chapter_Handler {
 	 */
 	public static function ajax_check_last_chapter() {
 		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! ( wp_verify_nonce( $_POST['nonce'], 'fanfic_delete_chapter' ) || wp_verify_nonce( $_POST['nonce'], 'fanfic_check_last_chapter' ) ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! ( wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_delete_chapter' ) || wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_check_last_chapter' ) ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 
@@ -1004,6 +921,10 @@ class Fanfic_Chapter_Handler {
 			wp_send_json_error( array( 'message' => __( 'Chapter not found.', 'fanfiction-manager' ) ) );
 		}
 
+		if ( ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this chapter.', 'fanfiction-manager' ) ) );
+		}
+
 		// Use centralized function to check if removing this chapter will auto-draft the story
 		$will_auto_draft = Fanfic_Validation::will_story_auto_draft_if_chapter_removed( $chapter_id );
 
@@ -1011,50 +932,6 @@ class Fanfic_Chapter_Handler {
 			'is_last_chapter' => $will_auto_draft,
 			'chapter_type'    => get_post_meta( $chapter_id, '_fanfic_chapter_type', true ),
 		) );
-	}
-
-	/**
-	 * Get available chapter numbers for a story
-	 *
-	 * @since 1.0.0
-	 * @param int $story_id Story ID.
-	 * @param int $exclude_chapter_id Optional. Chapter ID to exclude (for editing).
-	 * @return array Available chapter numbers.
-	 */
-	private static function get_available_chapter_numbers( $story_id, $exclude_chapter_id = 0 ) {
-		// Get existing chapters
-		$args = array(
-			'post_type'      => 'fanfiction_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-		);
-
-		if ( $exclude_chapter_id ) {
-			$args['post__not_in'] = array( $exclude_chapter_id );
-		}
-
-		$chapters = get_posts( $args );
-
-		// Get used chapter numbers
-		$used_numbers = array();
-		foreach ( $chapters as $chapter_id ) {
-			$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
-			if ( $chapter_number ) {
-				$used_numbers[] = absint( $chapter_number );
-			}
-		}
-
-		// Generate available numbers (1-100)
-		$available_numbers = array();
-		for ( $i = 1; $i <= 100; $i++ ) {
-			if ( ! in_array( $i, $used_numbers ) || ( $exclude_chapter_id && get_post_meta( $exclude_chapter_id, '_fanfic_chapter_number', true ) == $i ) ) {
-				$available_numbers[] = $i;
-			}
-		}
-
-		return $available_numbers;
 	}
 
 	/**
@@ -1300,5 +1177,4 @@ class Fanfic_Chapter_Handler {
 			Fanfic_Search_Index::update_index( $story_id );
 		}
 	}
-
 }

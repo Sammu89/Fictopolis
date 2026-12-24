@@ -100,7 +100,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		if ( 'pending' === $status && in_array( $context['target_type'], array( 'story', 'chapter' ), true ) ) {
 			echo '<tr id="fanfic-report-panel-row-' . esc_attr( $report_id ) . '" class="fanfic-report-detail-row" data-report-id="' . esc_attr( $report_id ) . '" style="display:none;">';
 			echo '<td colspan="' . esc_attr( count( $this->get_columns() ) ) . '">';
-			echo $this->render_block_panel( $item );
+			echo $this->render_block_panel( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 			echo '</td>';
 			echo '</tr>';
 		}
@@ -187,7 +187,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 
 		// Sorting
 		$filters['orderby'] = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : 'date';
-		$filters['order'] = isset( $_GET['order'] ) && 'asc' === strtolower( $_GET['order'] ) ? 'ASC' : 'DESC';
+		$filters['order'] = isset( $_GET['order'] ) && 'asc' === sanitize_key( $_GET['order'] ) ? 'ASC' : 'DESC';
 
 		return $filters;
 	}
@@ -330,6 +330,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$context['target_type']   = 'story';
 			$context['title']         = $post ? $post->post_title : __( '(Deleted story)', 'fanfiction-manager' );
 			$context['title']         = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fanfiction-manager' );
+			/* translators: %s: story title */
 			$context['display_title'] = sprintf( __( 'Story: %s', 'fanfiction-manager' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
 			$context['edit_url']      = $post ? get_edit_post_link( $target_id ) : '';
@@ -342,6 +343,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$context['target_type']   = 'chapter';
 			$context['title']         = $post ? $post->post_title : __( '(Deleted chapter)', 'fanfiction-manager' );
 			$context['title']         = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fanfiction-manager' );
+			/* translators: %s: chapter title */
 			$context['display_title'] = sprintf( __( 'Chapter: %s', 'fanfiction-manager' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
 			$context['edit_url']      = $post ? get_edit_post_link( $target_id ) : '';
@@ -353,6 +355,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$post                     = get_post( $target_id );
 			$context['target_type']   = 'collection';
 			$context['title']         = $post ? $post->post_title : __( '(Deleted collection)', 'fanfiction-manager' );
+			/* translators: %s: collection title */
 			$context['display_title'] = sprintf( __( 'Collection: %s', 'fanfiction-manager' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
 			$context['edit_url']      = $post ? Fanfic_URL_Manager::get_instance()->get_edit_url( 'collection', $target_id ) : '';
@@ -363,6 +366,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		$comment                   = get_comment( $target_id );
 		$context['target_type']    = 'comment';
 		$context['title']          = __( '(Deleted context)', 'fanfiction-manager' );
+		/* translators: %s: title of the commented content */
 		$context['display_title']  = sprintf( __( 'Comment on: %s', 'fanfiction-manager' ), $context['title'] );
 		$context['url']           = $comment ? get_comment_link( $target_id ) : '';
 		$context['edit_url']       = $comment ? get_edit_comment_link( $target_id ) : '';
@@ -372,6 +376,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$post = get_post( $comment->comment_post_ID );
 			$context['title'] = $post ? $post->post_title : __( '(Deleted context)', 'fanfiction-manager' );
 			$context['title'] = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fanfiction-manager' );
+			/* translators: %s: title of the commented content */
 			$context['display_title'] = sprintf( __( 'Comment on: %s', 'fanfiction-manager' ), $context['title'] );
 		}
 
@@ -554,6 +559,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			} else {
 				$output = sprintf(
 					'<span>%s</span>',
+					/* translators: %d: user ID */
 					esc_html( sprintf( __( 'User #%d', 'fanfiction-manager' ), $reporter_id ) )
 				);
 			}
@@ -616,7 +622,9 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		$moderator       = $moderator_id ? get_userdata( $moderator_id ) : false;
 		$moderator_name  = $moderator && ! empty( $moderator->display_name ) ? $moderator->display_name : __( 'Unknown moderator', 'fanfiction-manager' );
 		$summary_formats = array(
+			/* translators: %s: moderator name */
 			'blocked'   => __( 'Blocked by %s', 'fanfiction-manager' ),
+			/* translators: %s: moderator name */
 			'dismissed' => __( 'Dismissed by %s', 'fanfiction-manager' ),
 		);
 
@@ -742,6 +750,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			esc_attr( $formatted_date ),
 			esc_attr( $formatted_time ),
 			esc_html( $formatted_date ),
+			/* translators: %s: time difference, such as "2 hours" */
 			esc_html( sprintf( __( '%s ago', 'fanfiction-manager' ), $time_diff ) )
 		);
 	}
@@ -889,190 +898,6 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		";
 
 		return $wpdb->get_results( $query, ARRAY_A );
-	}
-
-	/**
-	 * Process single row actions
-	 *
-	 * Handles resolve, dismiss, and delete actions for individual reports.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	private function process_single_actions() {
-		// Check if action is set
-		if ( empty( $_GET['action'] ) ) {
-			return;
-		}
-
-		$action = sanitize_text_field( wp_unslash( $_GET['action'] ) );
-		$report_id = isset( $_GET['report_id'] ) ? absint( $_GET['report_id'] ) : 0;
-
-		if ( ! $report_id ) {
-			return;
-		}
-
-		// Verify capabilities
-		if ( ! current_user_can( 'moderate_fanfiction' ) && ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		// Handle different actions
-		switch ( $action ) {
-			case 'dismiss_report':
-				// Verify nonce
-				if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'dismiss_report_' . $report_id ) ) {
-					wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-				}
-				$this->dismiss_report( $report_id );
-				break;
-
-			case 'delete_report':
-				// Verify nonce
-				if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'delete_report_' . $report_id ) ) {
-					wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-				}
-				$this->delete_report( $report_id );
-				break;
-		}
-	}
-
-	/**
-	 * Process bulk actions
-	 *
-	 * Handles bulk dismiss and delete actions.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	private function process_bulk_actions() {
-		$action = $this->current_action();
-
-		if ( ! $action ) {
-			return;
-		}
-
-		// Verify capabilities
-		if ( ! current_user_can( 'moderate_fanfiction' ) && ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		// Get selected reports
-		$report_ids = isset( $_REQUEST['reports'] ) ? array_map( 'absint', (array) $_REQUEST['reports'] ) : array();
-
-		if ( empty( $report_ids ) ) {
-			return;
-		}
-
-		// Verify nonce
-		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'bulk-reports' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Process bulk actions
-		switch ( $action ) {
-			case 'bulk_dismiss':
-				foreach ( $report_ids as $report_id ) {
-					$this->dismiss_report( $report_id, true );
-				}
-				$this->add_admin_notice( 'success', sprintf(
-					/* translators: %d: Number of reports dismissed */
-					_n( '%d report dismissed.', '%d reports dismissed.', count( $report_ids ), 'fanfiction-manager' ),
-					count( $report_ids )
-				) );
-				break;
-
-			case 'bulk_delete':
-				foreach ( $report_ids as $report_id ) {
-					$this->delete_report( $report_id, true );
-				}
-				$this->add_admin_notice( 'success', sprintf(
-					/* translators: %d: Number of reports deleted */
-					_n( '%d report deleted.', '%d reports deleted.', count( $report_ids ), 'fanfiction-manager' ),
-					count( $report_ids )
-				) );
-				break;
-		}
-
-		// Redirect to remove action from URL
-		if ( $action ) {
-			wp_safe_redirect( remove_query_arg( array( 'action', 'action2', 'reports', '_wpnonce', '_wp_http_referer' ) ) );
-			exit;
-		}
-	}
-
-	/**
-	 * Dismiss a report
-	 *
-	 * Changes report status to 'dismissed'.
-	 *
-	 * @since 1.0.0
-	 * @param int  $report_id Report ID.
-	 * @param bool $bulk_action Whether this is a bulk action.
-	 * @return void
-	 */
-	private function dismiss_report( $report_id, $bulk_action = false ) {
-		global $wpdb;
-		$reports_table = $wpdb->prefix . 'fanfic_reports';
-		$current_user_id = get_current_user_id();
-
-		$result = $wpdb->update(
-			$reports_table,
-			array(
-				'status'       => 'dismissed',
-				'moderator_id' => $current_user_id,
-				'updated_at'   => current_time( 'mysql' ),
-			),
-			array( 'id' => $report_id ),
-			array( '%s', '%d', '%s' ),
-			array( '%d' )
-		);
-
-		if ( ! $bulk_action ) {
-			if ( false !== $result ) {
-				$this->add_admin_notice( 'success', __( 'Report dismissed successfully.', 'fanfiction-manager' ) );
-			} else {
-				$this->add_admin_notice( 'error', __( 'Failed to dismiss report.', 'fanfiction-manager' ) );
-			}
-
-			// Redirect to remove action from URL
-			wp_safe_redirect( remove_query_arg( array( 'action', 'report_id', '_wpnonce' ) ) );
-			exit;
-		}
-	}
-
-	/**
-	 * Delete a report
-	 *
-	 * Permanently removes the report from the database.
-	 * NOTE: This deletes the report entry, NOT the reported content.
-	 *
-	 * @since 1.0.0
-	 * @param int  $report_id Report ID.
-	 * @param bool $bulk_action Whether this is a bulk action.
-	 * @return void
-	 */
-	private function delete_report( $report_id, $bulk_action = false ) {
-		global $wpdb;
-		$reports_table = $wpdb->prefix . 'fanfic_reports';
-
-		$result = $wpdb->delete(
-			$reports_table,
-			array( 'id' => $report_id ),
-			array( '%d' )
-		);
-
-		if ( ! $bulk_action ) {
-			if ( false !== $result && $result > 0 ) {
-				$this->add_admin_notice( 'success', __( 'Report deleted successfully.', 'fanfiction-manager' ) );
-			} else {
-				$this->add_admin_notice( 'error', __( 'Failed to delete report.', 'fanfiction-manager' ) );
-			}
-
-			// Redirect to remove action from URL
-			wp_safe_redirect( remove_query_arg( array( 'action', 'report_id', '_wpnonce' ) ) );
-			exit;
-		}
 	}
 
 	/**
@@ -1252,14 +1077,18 @@ class Fanfic_Moderation_Ajax {
 
 	private static function build_log_reason( $report, $block_reason = '', $internal_note = '', $author_message = '' ) {
 		$parts = array();
+		/* translators: %s: report reason */
 		$parts[] = sprintf( __( 'Report: %s.', 'fanfiction-manager' ), (string) $report['reason'] );
 		if ( '' !== $block_reason ) {
+			/* translators: %s: block reason */
 			$parts[] = sprintf( __( 'Block: %s.', 'fanfiction-manager' ), function_exists( 'fanfic_get_block_reason_label' ) ? fanfic_get_block_reason_label( $block_reason ) : $block_reason );
 		}
 		if ( '' !== $internal_note ) {
+			/* translators: %s: note text */
 			$parts[] = sprintf( __( 'Internal note: %s', 'fanfiction-manager' ), $internal_note );
 		}
 		if ( '' !== $author_message ) {
+			/* translators: %s: message text */
 			$parts[] = sprintf( __( 'Author message: %s', 'fanfiction-manager' ), $author_message );
 		}
 		return implode( ' ', $parts );
@@ -1314,6 +1143,7 @@ class Fanfic_Moderation_Ajax {
 			fanfic_set_restriction_reply_message( $context['target_type'], $context['target_id'], $author_message );
 		}
 		if ( $author_message && $context['author_id'] > 0 && class_exists( 'Fanfic_Notifications' ) ) {
+			/* translators: 1: content type, 2: content title, 3: moderator message */
 			Fanfic_Notifications::create_notification( $context['author_id'], Fanfic_Notifications::TYPE_MOD_CONTENT_BLOCKED, sprintf( __( 'Your %1$s "%2$s" has been blocked. Moderator message: %3$s', 'fanfiction-manager' ), $context['target_type'], $context['title'], $author_message ), array(), true );
 		}
 		$notes = self::build_log_reason( $report, $normalized_reason, $internal_note, $author_message );
@@ -1384,7 +1214,9 @@ class Fanfic_Moderation_Ajax {
 		}
 
 		$reason = $user_id
+			/* translators: %d: user ID */
 			? sprintf( __( 'Reporter user ID: %d', 'fanfiction-manager' ), $user_id )
+			/* translators: %s: IP address */
 			: sprintf( __( 'Reporter IP: %s', 'fanfiction-manager' ), $ip_address );
 		if ( class_exists( 'Fanfic_Moderation_Log' ) ) {
 			Fanfic_Moderation_Log::insert( $moderator_id, 'reporter_blacklisted', 'user', $user_id, $reason );
@@ -1416,6 +1248,7 @@ class Fanfic_Moderation_Ajax {
 				'message_sender_blacklisted',
 				'user',
 				$user_id,
+				/* translators: %d: user ID */
 				sprintf( __( 'Message sender user ID: %d', 'fanfiction-manager' ), $user_id )
 			);
 		}
@@ -1453,7 +1286,9 @@ class Fanfic_Moderation_Ajax {
 			? __( 'Reporter removed from blacklist.', 'fanfiction-manager' )
 			: __( 'Author removed from blacklist.', 'fanfiction-manager' );
 		$reason     = $user_id
+			/* translators: %d: user ID */
 			? sprintf( __( 'User ID: %d', 'fanfiction-manager' ), $user_id )
+			/* translators: %s: IP address */
 			: sprintf( __( 'IP: %s', 'fanfiction-manager' ), $ip_address );
 
 		if ( class_exists( 'Fanfic_Moderation_Log' ) ) {

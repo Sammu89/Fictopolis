@@ -21,62 +21,50 @@ class Fanfic_Redirects {
     }
 
     /**
-     * Handle 301 redirects for old slugs
+     * Redirect a page that does not exist to its new address.
      */
     public static function handle_redirects() {
+        if ( ! is_404() ) {
+            return;
+        }
+
+        $new_url = self::get_new_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );
+        if ( $new_url ) {
+            wp_safe_redirect( $new_url, 301 );
+            exit;
+        }
+    }
+
+    /**
+     * Get the current address of a URL that has old slugs.
+     *
+     * @param string $request_uri Path and query of the request.
+     * @return string New URL, or an empty string when no slug changed.
+     */
+    public static function get_new_url( $request_uri ) {
         $redirects = get_option( 'fanfic_slug_redirects', array() );
+        $home_path = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+        $path      = trim( (string) wp_parse_url( $request_uri, PHP_URL_PATH ), '/' );
 
-        if ( empty( $redirects ) ) {
-            return;
+        // The site can be in a subdirectory.
+        if ( '' !== $home_path && 0 === strpos( $path . '/', $home_path . '/' ) ) {
+            $path = trim( substr( $path, strlen( $home_path ) ), '/' );
         }
 
-        // Get current URL path
-        $current_url = $_SERVER['REQUEST_URI'];
-        $parsed_url = parse_url( $current_url );
-        $path = isset( $parsed_url['path'] ) ? trim( $parsed_url['path'], '/' ) : '';
-
-        if ( empty( $path ) ) {
-            return;
-        }
-
-        // Split path into segments
-        $path_segments = explode( '/', $path );
-
-        // Check each segment for old slugs
-        $redirect_needed = false;
-        $new_segments = $path_segments;
-
-        foreach ( $redirects as $old_slug => $data ) {
-            $new_slug = isset( $data['new_slug'] ) ? $data['new_slug'] : $data;
-
-            // Handle both array format (with timestamp) and simple string format
-            if ( is_array( $new_slug ) && isset( $data['new_slug'] ) ) {
-                $new_slug = $data['new_slug'];
-            }
-
-            foreach ( $path_segments as $index => $segment ) {
-                if ( $segment === $old_slug ) {
-                    $new_segments[ $index ] = $new_slug;
-                    $redirect_needed = true;
-                }
+        $segments = explode( '/', $path );
+        foreach ( $segments as $index => $segment ) {
+            if ( isset( $redirects[ $segment ]['new_slug'] ) ) {
+                $segments[ $index ] = $redirects[ $segment ]['new_slug'];
             }
         }
 
-        if ( ! $redirect_needed ) {
-            return;
+        $new_path = implode( '/', $segments );
+        if ( $new_path === $path ) {
+            return '';
         }
 
-        // Build new URL
-        $new_path = '/' . implode( '/', $new_segments );
-
-        // Preserve query string
-        if ( isset( $parsed_url['query'] ) ) {
-            $new_path .= '?' . $parsed_url['query'];
-        }
-
-        // Perform 301 redirect
-        wp_redirect( home_url( $new_path ), 301 );
-        exit;
+        $query = (string) wp_parse_url( $request_uri, PHP_URL_QUERY );
+        return home_url( user_trailingslashit( '/' . $new_path ) ) . ( '' === $query ? '' : '?' . $query );
     }
 
     /**
@@ -101,12 +89,12 @@ class Fanfic_Redirects {
         foreach ( $redirects as $old_slug => $data ) {
             $new_slug = isset( $data['new_slug'] ) ? $data['new_slug'] : $data;
             $timestamp = isset( $data['timestamp'] ) ? $data['timestamp'] : 0;
-            $expires = $timestamp ? date( 'Y-m-d', strtotime( '+3 months', $timestamp ) ) : 'Unknown';
+            $expires = $timestamp ? wp_date( 'Y-m-d', strtotime( '+3 months', $timestamp ) ) : 'Unknown';
 
             $info[] = array(
                 'old_slug' => $old_slug,
                 'new_slug' => $new_slug,
-                'created'  => $timestamp ? date( 'Y-m-d H:i:s', $timestamp ) : 'Unknown',
+                'created'  => $timestamp ? wp_date( 'Y-m-d H:i:s', $timestamp ) : 'Unknown',
                 'expires'  => $expires,
             );
         }

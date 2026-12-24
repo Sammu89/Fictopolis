@@ -464,38 +464,6 @@ class Fanfic_Notifications {
 	}
 
 	/**
-	 * Delete all user notifications
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id User ID.
-	 * @return bool True on success, false on failure.
-	 */
-	public static function delete_all_notifications( $user_id ) {
-		global $wpdb;
-
-		$user_id = absint( $user_id );
-		if ( ! $user_id ) {
-			return false;
-		}
-
-		$table_name = $wpdb->prefix . 'fanfic_notifications';
-
-		$result = $wpdb->delete(
-			$table_name,
-			array( 'user_id' => $user_id ),
-			array( '%d' )
-		);
-
-		if ( false !== $result ) {
-			// Fire action hook
-			do_action( 'fanfic_all_notifications_deleted', $user_id );
-			return true;
-		}
-
-		return false;
-	}
-
-	/**
 	 * Delete all notifications for a user except invites.
 	 *
 	 * Used by the "Clear all" dashboard action. Preserves co-author and
@@ -575,10 +543,6 @@ class Fanfic_Notifications {
 
 		self::release_cleanup_lock();
 
-		if ( $total_deleted > 0 ) {
-			error_log( sprintf( 'Fanfiction Manager: Pruned %d notifications (table exceeded %d row limit)', $total_deleted, self::CLEANUP_MAX_ROWS ) );
-		}
-
 		return $total_deleted;
 	}
 
@@ -620,7 +584,7 @@ class Fanfic_Notifications {
 		$cron_hour = min( 23, max( 0, $cron_hour ) );
 
 		// Calculate next run time
-		$next_run = self::calculate_next_run_time( $cron_hour, self::CLEANUP_CRON_OFFSET_MINUTES );
+		$next_run = Fanfic_Settings::get_next_daily_run( $cron_hour, self::CLEANUP_CRON_OFFSET_MINUTES );
 
 		// Schedule event
 		wp_schedule_event( $next_run, 'daily', 'fanfic_cleanup_old_notifications' );
@@ -657,29 +621,6 @@ class Fanfic_Notifications {
 		self::schedule_cleanup_cron();
 	}
 
-	/**
-	 * Calculate next run time based on cron hour and offset.
-	 *
-	 * @since 2.0.0
-	 * @param int $cron_hour Hour (0-23).
-	 * @param int $offset_minutes Offset in minutes.
-	 * @return int Timestamp.
-	 */
-	private static function calculate_next_run_time( $cron_hour, $offset_minutes = 0 ) {
-		$cron_hour = min( 23, max( 0, absint( $cron_hour ) ) );
-		$offset_minutes = max( 0, absint( $offset_minutes ) );
-
-		$current_time = current_time( 'timestamp' );
-		$today = date_i18n( 'Y-m-d', $current_time );
-		$scheduled_time = strtotime( sprintf( '%s %02d:00:00', $today, $cron_hour ) );
-		$scheduled_time = strtotime( '+' . $offset_minutes . ' minutes', $scheduled_time );
-
-		if ( $scheduled_time <= $current_time ) {
-			$scheduled_time = strtotime( '+1 day', $scheduled_time );
-		}
-
-		return $scheduled_time;
-	}
 
 	/**
 	 * Schedule continuation worker.
@@ -785,12 +726,15 @@ class Fanfic_Notifications {
 			return __( 'Just now', 'fanfiction-manager' );
 		} elseif ( $time_diff < 3600 ) {
 			$minutes = floor( $time_diff / 60 );
+			/* translators: %d: number of minutes */
 			return sprintf( _n( '%d minute ago', '%d minutes ago', $minutes, 'fanfiction-manager' ), $minutes );
 		} elseif ( $time_diff < 86400 ) {
 			$hours = floor( $time_diff / 3600 );
+			/* translators: %d: number of hours */
 			return sprintf( _n( '%d hour ago', '%d hours ago', $hours, 'fanfiction-manager' ), $hours );
 		} elseif ( $time_diff < 604800 ) {
 			$days = floor( $time_diff / 86400 );
+			/* translators: %d: number of days */
 			return sprintf( _n( '%d day ago', '%d days ago', $days, 'fanfiction-manager' ), $days );
 		} else {
 			return date_i18n( get_option( 'date_format' ), strtotime( $timestamp ) );

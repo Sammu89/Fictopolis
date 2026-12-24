@@ -51,13 +51,9 @@ class Fanfic_Shortcodes_Author_Forms {
 		require_once plugin_dir_path( __FILE__ ) . '../handlers/class-fanfic-chapter-handler.php';
 		require_once plugin_dir_path( __FILE__ ) . '../handlers/class-fanfic-profile-handler.php';
 
-		// Load helper classes
-		require_once plugin_dir_path( __FILE__ ) . '../helpers/class-fanfic-form-helpers.php';
-
 		// Register all handlers
 		Fanfic_Story_Handler::register();
 		Fanfic_Chapter_Handler::register();
 		Fanfic_Profile_Handler::register();
 	}
-
 }
