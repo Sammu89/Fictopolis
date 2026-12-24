@@ -22,9 +22,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - stories/ID.json: a story with its chapters.
  * - images/: the images that are on this site.
  * - relations.json: series and translations, and collections in a content file.
- * - lists.json and users.json: only in a content file, which the owner of the site makes.
+ * - lists.json, users.json, users-2.json and so on: only in a content file, which the owner of the site makes.
  *
  * Passwords, IP addresses, reports and moderation data are never written.
+ *
+ * Small servers stop long requests, so an export can take several. What is done is
+ * saved every few seconds, in a file next to the ZIP file.
  *
  * @since 1.0.0
  */
@@ -38,7 +41,7 @@ class Fictop_Export {
 	/**
 	 * Version of the file format. A site refuses files with a later version.
 	 */
-	const FORMAT_VERSION = 1;
+	const FORMAT_VERSION = 2;
 
 	/**
 	 * File with all data of the stories, for the owner of the site.
@@ -51,9 +54,14 @@ class Fictop_Export {
 	const KIND_AUTHOR = 'author';
 
 	/**
-	 * Stories written before the ZIP file goes to the disk, to save memory.
+	 * Accounts in each users file.
 	 */
-	const STORIES_PER_WRITE = 50;
+	const USERS_PER_FILE = 200;
+
+	/**
+	 * Seconds of work that are lost when the server stops a request.
+	 */
+	const SAVE_INTERVAL = 2;
 
 	/**
 	 * Post meta with yes or no, by its name in the file.
@@ -67,7 +75,7 @@ class Fictop_Export {
 	/**
 	 * ZIP file being written.
 	 *
-	 * @var ZipArchive
+	 * @var Fictop_Zip_Writer
 	 */
 	private $zip;
 
@@ -86,11 +94,43 @@ class Fictop_Export {
 	private $kind;
 
 	/**
-	 * Images already written: paths in the ZIP file by path on the disk.
+	 * Author whose stories are exported, 0 in a content file.
 	 *
-	 * @var array<string,string>
+	 * @var int
 	 */
-	private $images = array();
+	private $author_id = 0;
+
+	/**
+	 * Time of this request.
+	 *
+	 * @var Fictop_Transfer_Clock
+	 */
+	private $clock;
+
+	/**
+	 * Stories to export.
+	 *
+	 * @var array<int>
+	 */
+	private $story_ids;
+
+	/**
+	 * How many stories, and files with accounts, are done.
+	 *
+	 * @var array{stories:int,relations:bool,users:int}
+	 */
+	private $done = array(
+		'stories'   => 0,
+		'relations' => false,
+		'users'     => 0,
+	);
+
+	/**
+	 * Time when the progress was saved.
+	 *
+	 * @var float
+	 */
+	private $saved_at;
 
 	/**
 	 * IDs of the exported accounts, as keys.
@@ -107,7 +147,7 @@ class Fictop_Export {
 	private $with_readers = false;
 
 	/**
-	 * Export stories with all their data
+	 * Export stories with all their data, in one request
 	 *
 	 * @since 2.15.0
 	 * @param string     $path         Path of the file to write.
@@ -116,19 +156,14 @@ class Fictop_Export {
 	 * @return true|WP_Error
 	 */
 	public static function export_content( $path, $story_ids = array(), $with_readers = false ) {
-		$export = new self( $path, self::KIND_CONTENT );
-		$all    = empty( $story_ids );
+		$started = self::start_content( $path, $story_ids, $with_readers );
+		$result  = is_wp_error( $started ) ? $started : self::advance( $path );
 
-		$export->with_readers = $with_readers;
-
-		return $export->write(
-			self::get_story_ids( $all ? array() : array( 'post__in' => array_map( 'absint', $story_ids ) ) ),
-			$all
-		);
+		return is_wp_error( $result ) ? $result : true;
 	}
 
 	/**
-	 * Export the stories of an author, without data of other people
+	 * Export the stories of an author, without data of other people, in one request
 	 *
 	 * @since 2.15.0
 	 * @param string $path    Path of the file to write.
@@ -136,9 +171,110 @@ class Fictop_Export {
 	 * @return true|WP_Error
 	 */
 	public static function export_author( $path, $user_id ) {
+		$started = self::start_author( $path, $user_id );
+		$result  = is_wp_error( $started ) ? $started : self::advance( $path );
+
+		return is_wp_error( $result ) ? $result : true;
+	}
+
+	/**
+	 * Prepare the export of stories with all their data. Then advance() writes the file.
+	 *
+	 * @since 1.0.49
+	 * @param string     $path         Path of the file to write.
+	 * @param array<int> $story_ids    Stories, empty for all.
+	 * @param bool       $with_readers Whether to export the accounts of readers.
+	 * @return true|WP_Error
+	 */
+	public static function start_content( $path, $story_ids = array(), $with_readers = false ) {
+		$export = new self( $path, self::KIND_CONTENT );
+		$all    = empty( $story_ids );
+
+		$export->with_readers = $with_readers;
+		$export->story_ids    = self::get_story_ids( $all ? array() : array( 'post__in' => array_map( 'absint', $story_ids ) ) );
+		if ( $with_readers && $all ) {
+			$export->user_ids = array_fill_keys( array_map( 'intval', get_users( array( 'fields' => 'ID' ) ) ), true );
+		}
+		// Before the stories, because their comments and votes refer to these accounts.
+		$export->add_author_ids( $export->story_ids );
+
+		return $export->start();
+	}
+
+	/**
+	 * Prepare the export of the stories of an author. Then advance() writes the file.
+	 *
+	 * @since 1.0.49
+	 * @param string $path    Path of the file to write.
+	 * @param int    $user_id Author.
+	 * @return true|WP_Error
+	 */
+	public static function start_author( $path, $user_id ) {
 		$export = new self( $path, self::KIND_AUTHOR );
 
-		return $export->write( self::get_story_ids( array( 'author' => absint( $user_id ) ) ), false );
+		$export->author_id = absint( $user_id );
+		$export->story_ids = self::get_story_ids( array( 'author' => $export->author_id ) );
+
+		return $export->start();
+	}
+
+	/**
+	 * Write the file, or as much of it as there is time for
+	 *
+	 * @since 1.0.49
+	 * @param string     $path    Path given when the export was prepared.
+	 * @param float|null $seconds Seconds of work, null to finish the file.
+	 * @return array{finished:bool,done:int,total:int}|WP_Error
+	 */
+	public static function advance( $path, $seconds = null ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions -- A file of this class.
+		$state = json_decode( (string) file_get_contents( $path . '.state' ), true );
+		if ( ! is_array( $state ) ) {
+			return self::get_write_error();
+		}
+
+		$export = new self( $path, $state['kind'] );
+
+		$export->clock        = new Fictop_Transfer_Clock( $seconds );
+		$export->author_id    = $state['author_id'];
+		$export->story_ids    = $state['story_ids'];
+		$export->user_ids     = array_fill_keys( $state['user_ids'], true );
+		$export->with_readers = $state['with_readers'];
+		$export->done         = $state['done'];
+
+		wp_raise_memory_limit( 'admin' );
+		$finished = false;
+		try {
+			$export->zip = new Fictop_Zip_Writer( $path, $state['zip'] );
+			$export->write();
+			$finished = true;
+		} catch ( Fictop_Transfer_Pause $pause ) {
+			unset( $pause );
+		} catch ( RuntimeException $error ) {
+			self::delete_progress( $path );
+			return self::get_write_error();
+		}
+		if ( $finished ) {
+			self::delete_progress( $path );
+		}
+
+		return array(
+			'finished' => $finished,
+			'done'     => $export->done['stories'],
+			'total'    => count( $export->story_ids ),
+		);
+	}
+
+	/**
+	 * Delete the files that only an unfinished export needs
+	 *
+	 * @since 1.0.49
+	 * @param string $path Path of the ZIP file.
+	 * @return void
+	 */
+	private static function delete_progress( $path ) {
+		wp_delete_file( $path . '.state' );
+		wp_delete_file( $path . '.list' );
 	}
 
 	/**
@@ -228,58 +364,138 @@ class Fictop_Export {
 	}
 
 	/**
-	 * Write the file
+	 * Save what to export
 	 *
-	 * @since 2.15.0
-	 * @param array<int> $story_ids Stories.
-	 * @param bool       $all       Whether these are all the stories of the site.
+	 * @since 1.0.49
 	 * @return true|WP_Error
 	 */
-	private function write( $story_ids, $all ) {
-		if ( ! class_exists( 'ZipArchive' ) ) {
-			return new WP_Error( 'no_zip', __( 'This server cannot make ZIP files. Ask your host to turn on the PHP extension "zip".', 'fictopolis' ) );
-		}
-		if ( empty( $story_ids ) ) {
+	private function start() {
+		if ( empty( $this->story_ids ) ) {
 			return new WP_Error( 'no_stories', __( 'There are no stories to export.', 'fictopolis' ) );
 		}
 
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors -- Some hosts do not allow it.
-		@set_time_limit( 0 );
-		wp_raise_memory_limit( 'admin' );
+		try {
+			$this->zip = new Fictop_Zip_Writer( $this->path );
+			$this->save();
+		} catch ( RuntimeException $error ) {
+			self::delete_progress( $this->path );
+			return self::get_write_error();
+		}
 
-		$this->zip = new ZipArchive();
-		if ( true !== $this->zip->open( $this->path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
-			return $this->get_write_error();
+		return true;
+	}
+
+	/**
+	 * Save the progress, so that another request can continue from here
+	 *
+	 * @since 1.0.49
+	 * @return void
+	 * @throws RuntimeException When the file cannot be written.
+	 */
+	private function save() {
+		$state = wp_json_encode(
+			array(
+				'kind'         => $this->kind,
+				'author_id'    => $this->author_id,
+				'story_ids'    => $this->story_ids,
+				'user_ids'     => array_keys( $this->user_ids ),
+				'with_readers' => $this->with_readers,
+				'done'         => $this->done,
+				'zip'          => $this->zip->save(),
+			)
+		);
+		// Under another name first, because the server may stop in the middle.
+		$path = $this->path . '.state';
+		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- The result is checked.
+		if ( @file_put_contents( $path . '.new', $state ) !== strlen( $state ) || ! @rename( $path . '.new', $path ) ) {
+			wp_delete_file( $path . '.new' );
+			throw new RuntimeException( 'write_error' );
+		}
+		$this->saved_at = microtime( true );
+	}
+
+	/**
+	 * Save the progress when the last time was a while ago
+	 *
+	 * @since 1.0.49
+	 * @return void
+	 */
+	private function save_sometimes() {
+		if ( microtime( true ) - $this->saved_at >= self::SAVE_INTERVAL ) {
+			$this->save();
+		}
+	}
+
+	/**
+	 * Write what is missing in the file
+	 *
+	 * @since 2.15.0
+	 * @return void
+	 * @throws Fictop_Transfer_Pause When there is no time for everything.
+	 */
+	private function write() {
+		$this->saved_at = microtime( true );
+		try {
+			$this->write_entries();
+		} catch ( Fictop_Transfer_Pause $pause ) {
+			$this->save();
+			throw $pause;
+		}
+		$this->zip->finish();
+	}
+
+	/**
+	 * Write the entries that are missing in the file
+	 *
+	 * @since 1.0.49
+	 * @return void
+	 */
+	private function write_entries() {
+		$total = count( $this->story_ids );
+		if ( ! $this->zip->has( 'manifest.json' ) ) {
+			$this->add_json( 'manifest.json', self::get_manifest( $this->kind ) + array( 'stories' => $total ) );
+		}
+
+		while ( $this->done['stories'] < $total ) {
+			$story_id = $this->story_ids[ $this->done['stories'] ];
+			// It may be deleted while the export runs.
+			$story = get_post( $story_id );
+			if ( $story ) {
+				$data = $this->get_story( $story );
+				$this->clock->next();
+				$this->add_json( 'stories/' . $story_id . '.json', $data );
+			}
+			$this->done['stories']++;
+			$this->save_sometimes();
+			if ( 0 === $this->done['stories'] % 50 ) {
+				wp_cache_flush_runtime();
+			}
 		}
 
 		$is_content = self::KIND_CONTENT === $this->kind;
-		if ( $is_content && $this->with_readers && $all ) {
-			$this->user_ids = array_fill_keys( array_map( 'intval', get_users( array( 'fields' => 'ID' ) ) ), true );
-		}
-		if ( $is_content ) {
-			// Before the stories, because their comments and votes refer to these accounts.
-			$this->add_author_ids( $story_ids );
+		if ( ! $this->done['relations'] ) {
+			$relations = $this->get_relations( $this->story_ids );
+			$lists     = $is_content ? Fictop_Settings_Transfer::get_lists( $this->story_ids ) : null;
+			$this->clock->next();
+			$this->add_json( 'relations.json', $relations );
+			if ( $is_content ) {
+				$this->add_json( 'lists.json', $lists );
+			}
+			$this->done['relations'] = true;
+			$this->save_sometimes();
 		}
 
-		$this->add_json( 'manifest.json', self::get_manifest( $this->kind ) + array( 'stories' => count( $story_ids ) ) );
-
-		foreach ( array_chunk( $story_ids, self::STORIES_PER_WRITE ) as $chunk ) {
-			foreach ( $chunk as $story_id ) {
-				$this->add_json( 'stories/' . $story_id . '.json', $this->get_story( $story_id ) );
-			}
-			if ( ! $this->zip->close() || true !== $this->zip->open( $this->path ) ) {
-				return $this->get_write_error();
-			}
+		// The last, because comments and collections add accounts.
+		$groups = $is_content ? array_chunk( array_keys( $this->user_ids ), self::USERS_PER_FILE ) : array();
+		while ( $this->done['users'] < count( $groups ) ) {
+			$number = $this->done['users'] + 1;
+			$users  = $this->get_users( $groups[ $number - 1 ] );
+			$this->clock->next();
+			$this->add_json( 1 === $number ? 'users.json' : "users-{$number}.json", $users );
+			$this->done['users'] = $number;
+			$this->save_sometimes();
 			wp_cache_flush_runtime();
 		}
-
-		$this->add_json( 'relations.json', $this->get_relations( $story_ids ) );
-		if ( $is_content ) {
-			$this->add_json( 'lists.json', Fictop_Settings_Transfer::get_lists( $story_ids ) );
-			$this->add_json( 'users.json', $this->get_users() );
-		}
-
-		return $this->zip->close() ? true : $this->get_write_error();
 	}
 
 	/**
@@ -288,7 +504,7 @@ class Fictop_Export {
 	 * @since 2.15.0
 	 * @return WP_Error
 	 */
-	private function get_write_error() {
+	private static function get_write_error() {
 		return new WP_Error( 'write_error', __( 'The file could not be written. Check the free disk space of the server.', 'fictopolis' ) );
 	}
 
@@ -301,20 +517,20 @@ class Fictop_Export {
 	 * @return void
 	 */
 	private function add_json( $name, $data ) {
-		$this->zip->addFromString( $name, wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
+		$this->zip->add_text( $name, wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
 	}
 
 	/**
 	 * Get a story with its chapters
 	 *
 	 * @since 2.15.0
-	 * @param int $story_id Story ID.
+	 * @param WP_Post $story Story.
 	 * @return array
 	 */
-	private function get_story( $story_id ) {
-		$story  = get_post( $story_id );
-		$images = array();
-		$cover  = (string) get_post_meta( $story_id, '_fictop_featured_image', true );
+	private function get_story( $story ) {
+		$story_id = $story->ID;
+		$images   = array();
+		$cover    = (string) get_post_meta( $story_id, '_fictop_featured_image', true );
 		if ( '' === $cover && has_post_thumbnail( $story_id ) ) {
 			$cover = (string) wp_get_attachment_url( get_post_thumbnail_id( $story_id ) );
 		}
@@ -607,16 +823,17 @@ class Fictop_Export {
 	}
 
 	/**
-	 * Get the exported accounts
+	 * Get some of the exported accounts
 	 *
 	 * @since 2.15.0
+	 * @param array<int> $user_ids Accounts.
 	 * @return array
 	 */
-	private function get_users() {
+	private function get_users( $user_ids ) {
 		global $wpdb;
 
 		$data = array();
-		foreach ( array_keys( $this->user_ids ) as $user_id ) {
+		foreach ( $user_ids as $user_id ) {
 			$user = get_userdata( $user_id );
 			if ( ! $user ) {
 				continue;
@@ -662,7 +879,6 @@ class Fictop_Export {
 
 		$is_content = self::KIND_CONTENT === $this->kind;
 		$exported   = array_fill_keys( array_map( 'intval', $story_ids ), true );
-		$author_id  = $is_content ? 0 : (int) get_post_field( 'post_author', $story_ids[0] );
 
 		$groups = array();
 		foreach ( $wpdb->get_results( "SELECT group_id, story_id FROM {$wpdb->prefix}fictop_story_translations ORDER BY id" ) as $row ) {
@@ -672,7 +888,7 @@ class Fictop_Export {
 		}
 
 		return array(
-			'series'       => $this->get_story_lists( Fictop_Series::class, Fictop_Series::STATUS_ACCEPTED, $exported, $author_id ),
+			'series'       => $this->get_story_lists( Fictop_Series::class, Fictop_Series::STATUS_ACCEPTED, $exported, $this->author_id ),
 			'collections'  => $is_content ? $this->get_story_lists( Fictop_Collections::class, Fictop_Collections::STATUS_LISTED, $exported, 0 ) : array(),
 			'translations' => array_values(
 				array_filter(
@@ -788,15 +1004,16 @@ class Fictop_Export {
 			return;
 		}
 
-		if ( ! isset( $this->images[ $file ] ) ) {
-			$name = 'images/' . md5( $file ) . '.' . strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
-			if ( ! $this->zip->addFile( $file, $name ) ) {
+		$name = 'images/' . md5( $file ) . '.' . strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
+		if ( ! $this->zip->has( $name ) ) {
+			$this->clock->next();
+			if ( ! $this->zip->add_file( $name, $file ) ) {
 				return;
 			}
-			$this->images[ $file ] = $name;
+			$this->save_sometimes();
 		}
 
-		$images[ $url ] = $this->images[ $file ];
+		$images[ $url ] = $name;
 	}
 
 	/**

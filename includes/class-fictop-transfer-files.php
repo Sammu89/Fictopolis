@@ -2,8 +2,8 @@
 /**
  * Transfer Files Class
  *
- * Splits large exports into parts, and receives files that are larger than the
- * server accepts in one request.
+ * Runs exports and imports in several short requests, splits large exports into
+ * parts, and receives files that are larger than the server accepts in one request.
  *
  * @package Fictopolis
  * @since 1.0.48
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Transfer_Files {
 
 	/**
-	 * AJAX action that receives a file.
+	 * AJAX action of the script that exports and imports.
 	 */
 	const UPLOAD_ACTION = 'fictop_transfer_upload';
 
@@ -49,7 +49,7 @@ class Fictop_Transfer_Files {
 	const HEADER_BYTES = 512;
 
 	/**
-	 * Most parts of an export, because each one is a download.
+	 * Most parts of an export, because each one is a download. With more, the parts are larger.
 	 */
 	const MAX_PARTS = 200;
 
@@ -57,6 +57,16 @@ class Fictop_Transfer_Files {
 	 * Most bytes to send in one request, even when the server accepts more.
 	 */
 	const MAX_CHUNK_BYTES = 4 * MB_IN_BYTES;
+
+	/**
+	 * Size of the parts that the form proposes, in MB. Smaller exports have a single file.
+	 */
+	const DEFAULT_PART_SIZE = 100;
+
+	/**
+	 * Least seconds of work in one request, after the server stopped some.
+	 */
+	const MIN_SECONDS = 1;
 
 	/**
 	 * Largest file that an author can import.
@@ -67,6 +77,11 @@ class Fictop_Transfer_Files {
 	 * Start of the transient with the export of a user that waits for its downloads.
 	 */
 	const EXPORT_TRANSIENT = 'fictop_export_parts_';
+
+	/**
+	 * Start of the transient with the export of a user that is not finished.
+	 */
+	const EXPORT_JOB_TRANSIENT = 'fictop_export_job_';
 
 	/**
 	 * Start of the transient with the file that a user is sending.
@@ -90,6 +105,8 @@ class Fictop_Transfer_Files {
 			array(
 				// A large file needs many requests. Authors have a limit of files instead.
 				'rate_limit' => false,
+				// Suspended authors can export. Each step checks who can do it.
+				'capability' => null,
 			)
 		);
 	}
@@ -166,34 +183,221 @@ class Fictop_Transfer_Files {
 			Fictop_Export::send_file( $path, $name );
 		}
 
-		$slice = $part_bytes - self::HEADER_BYTES;
-		$total = (int) ceil( $bytes / $slice );
-		if ( $total > self::MAX_PARTS ) {
-			wp_delete_file( $path );
-			/* translators: 1: number of files, 2: largest number of files */
-			return new WP_Error( 'too_many_parts', sprintf( __( 'With this size the export would have %1$d files, and the limit is %2$d. Choose a larger size.', 'fictopolis' ), $total, self::MAX_PARTS ) );
-		}
-
-		$user_id = get_current_user_id();
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions -- The result is checked.
-		if ( ! @rename( $path, self::get_folder( $user_id ) . 'export-' . $kind ) ) {
+		if ( ! @rename( $path, self::get_export_path( $kind ) ) ) {
 			wp_delete_file( $path );
 			return self::get_write_error();
 		}
+		self::offer_export( $name, $kind, $part_bytes );
+
+		return true;
+	}
+
+	/**
+	 * Get the path of the export of the current user
+	 *
+	 * @since 1.0.49
+	 * @param string $kind Kind of file.
+	 * @return string
+	 */
+	private static function get_export_path( $kind ) {
+		return self::get_folder( get_current_user_id() ) . 'export-' . $kind;
+	}
+
+	/**
+	 * Keep a finished export for a day, to be downloaded
+	 *
+	 * @since 1.0.49
+	 * @param string $name       Name for the person who downloads it.
+	 * @param string $kind       Kind of file.
+	 * @param int    $part_bytes Largest size of each part, 0 for a single file.
+	 * @return void
+	 */
+	private static function offer_export( $name, $kind, $part_bytes ) {
+		$path = self::get_export_path( $kind );
+		clearstatcache( true, $path );
+		$bytes = filesize( $path );
+		$slice = $part_bytes && $bytes > $part_bytes ? max( $part_bytes - self::HEADER_BYTES, (int) ceil( $bytes / self::MAX_PARTS ) ) : $bytes;
 
 		set_transient(
-			self::EXPORT_TRANSIENT . $kind . '_' . $user_id,
+			self::EXPORT_TRANSIENT . $kind . '_' . get_current_user_id(),
 			array(
 				'set'   => bin2hex( random_bytes( 8 ) ),
 				'name'  => preg_replace( '/\.zip$/', '', $name ),
 				'bytes' => $bytes,
 				'slice' => $slice,
-				'parts' => $total,
+				'parts' => (int) ceil( $bytes / $slice ),
+			),
+			DAY_IN_SECONDS
+		);
+	}
+
+	/**
+	 * Whether the current user can export a kind of file
+	 *
+	 * @since 1.0.49
+	 * @param string $kind Kind of file.
+	 * @return bool
+	 */
+	private static function can_export( $kind ) {
+		return Fictop_Export::KIND_AUTHOR === $kind ? is_user_logged_in() : Fictop_Export::KIND_CONTENT === $kind && current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Prepare an export that takes several requests
+	 *
+	 * @since 1.0.49
+	 * @param string $kind       Kind of file.
+	 * @param int    $part_bytes Largest size of each part, 0 for a single file.
+	 * @return array|WP_Error Token.
+	 */
+	public static function start_export( $kind, $part_bytes = 0 ) {
+		$user_id = get_current_user_id();
+		if ( ! self::can_export( $kind ) ) {
+			return self::get_permission_error();
+		}
+
+		$is_author = Fictop_Export::KIND_AUTHOR === $kind;
+		$allowed   = $is_author ? Fictop_Author_Transfer::count_attempt( 'export', $user_id ) : true;
+		if ( is_wp_error( $allowed ) ) {
+			return $allowed;
+		}
+
+		// The last export makes room for this one.
+		$path = self::get_export_path( $kind );
+		delete_transient( self::EXPORT_TRANSIENT . $kind . '_' . $user_id );
+		array_map( 'wp_delete_file', (array) glob( $path . '*' ) );
+
+		$started = $is_author ? Fictop_Export::start_author( $path, $user_id ) : Fictop_Export_Import_Admin::start_content_export( $path );
+		if ( is_wp_error( $started ) ) {
+			return $started;
+		}
+
+		$token = bin2hex( random_bytes( 16 ) );
+		set_transient(
+			self::EXPORT_JOB_TRANSIENT . $kind . '_' . $user_id,
+			array(
+				'token'      => $token,
+				'name'       => Fictop_Export::get_file_name( $is_author ? 'stories' : 'content', 'zip' ),
+				'part_bytes' => $part_bytes,
 			),
 			DAY_IN_SECONDS
 		);
 
-		return true;
+		return array( 'token' => $token );
+	}
+
+	/**
+	 * Write the next stories of an export, for as long as one request can take
+	 *
+	 * @since 1.0.49
+	 * @param string $kind  Kind of file.
+	 * @param string $token Token of the export.
+	 * @return array|WP_Error Whether it finished, and how many stories are done.
+	 */
+	public static function continue_export( $kind, $token ) {
+		if ( ! self::can_export( $kind ) ) {
+			return self::get_permission_error();
+		}
+
+		$path = self::get_export_path( $kind );
+
+		return self::run_alone(
+			$path,
+			function () use ( $kind, $token, $path ) {
+				$key = self::EXPORT_JOB_TRANSIENT . $kind . '_' . get_current_user_id();
+				$job = get_transient( $key );
+				if ( ! is_array( $job ) || ! hash_equals( $job['token'], $token ) ) {
+					return new WP_Error( 'expired', __( 'The server no longer has this export, or you started another one. Export again.', 'fictopolis' ) );
+				}
+				if ( ! empty( $job['finished'] ) ) {
+					return $job['result'];
+				}
+
+				$result = self::run_for_a_while(
+					$key,
+					$job,
+					function ( $seconds ) use ( $path ) {
+						return Fictop_Export::advance( $path, $seconds );
+					}
+				);
+				if ( is_wp_error( $result ) ) {
+					// What was written may be what fills the disk.
+					wp_delete_file( $path );
+				} elseif ( $result['finished'] ) {
+					self::offer_export( $job['name'], $kind, $job['part_bytes'] );
+					// The browser asks again when this answer is lost.
+					$job['finished'] = true;
+					$job['result']   = $result;
+					set_transient( $key, $job, DAY_IN_SECONDS );
+				}
+
+				return $result;
+			}
+		);
+	}
+
+	/**
+	 * Do something that only one request can do at a time
+	 *
+	 * The browser repeats a request that the web server stopped, while PHP may still
+	 * work on the first one.
+	 *
+	 * @since 1.0.49
+	 * @param string   $path     File that the work changes.
+	 * @param callable $callback Work.
+	 * @return array|WP_Error Result of the work.
+	 */
+	private static function run_alone( $path, $callback ) {
+		// phpcs:disable WordPress.WP.AlternativeFunctions
+		$lock = fopen( $path . '.lock', 'c' );
+		if ( ! $lock ) {
+			return self::get_write_error();
+		}
+		if ( ! flock( $lock, LOCK_EX | LOCK_NB ) ) {
+			fclose( $lock );
+			return array(
+				'finished' => false,
+				'busy'     => true,
+			);
+		}
+
+		$result = $callback();
+		fclose( $lock );
+		// phpcs:enable
+
+		return $result;
+	}
+
+	/**
+	 * Do as much work as one request can take
+	 *
+	 * Nobody can ask a server when it stops a request. So the time is halved before the
+	 * work, and restored after it: when the server stops the work, the next request is shorter.
+	 *
+	 * @since 1.0.49
+	 * @param string   $key      Transient with the job.
+	 * @param array    $job      Job.
+	 * @param callable $callback Work. Gets the seconds.
+	 * @return array|WP_Error Result of the work.
+	 */
+	private static function run_for_a_while( $key, $job, $callback ) {
+		$seconds = min( isset( $job['seconds'] ) ? $job['seconds'] : PHP_INT_MAX, Fictop_Transfer_Clock::get_seconds() );
+		set_transient( $key, array( 'seconds' => max( self::MIN_SECONDS, $seconds / 2 ) ) + $job, DAY_IN_SECONDS );
+		$result = $callback( $seconds );
+		set_transient( $key, array( 'seconds' => $seconds ) + $job, DAY_IN_SECONDS );
+
+		return $result;
+	}
+
+	/**
+	 * Get the error for someone who cannot do this
+	 *
+	 * @since 1.0.49
+	 * @return WP_Error
+	 */
+	private static function get_permission_error() {
+		return new WP_Error( 'permission', __( 'You do not have permission to perform this action.', 'fictopolis' ) );
 	}
 
 	/**
@@ -209,7 +413,7 @@ class Fictop_Transfer_Files {
 			return null;
 		}
 
-		$export['path'] = self::get_folder( get_current_user_id() ) . 'export-' . $kind;
+		$export['path'] = self::get_export_path( $kind );
 
 		return is_file( $export['path'] ) && filesize( $export['path'] ) === $export['bytes'] ? $export : null;
 	}
@@ -238,8 +442,8 @@ class Fictop_Transfer_Files {
 	/**
 	 * Send a part to the browser
 	 *
-	 * This is not an AJAX action because suspended authors, who can export, cannot
-	 * open anything of the admin area.
+	 * This is not an AJAX action, because the browser opens the address as a page when
+	 * there is an error.
 	 *
 	 * @since 1.0.48
 	 * @return void
@@ -263,15 +467,15 @@ class Fictop_Transfer_Files {
 			wp_die( esc_html__( 'This file is no longer available. Export again to get new files.', 'fictopolis' ), '', array( 'response' => 404 ) );
 		}
 
-		$header = self::get_part_header( $export, $part );
-		$left   = json_decode( $header, true )['size'];
+		$is_single = 1 === $export['parts'];
+		$header    = $is_single ? '' : self::get_part_header( $export, $part );
+		$left      = min( $export['slice'], $export['bytes'] - ( $part - 1 ) * $export['slice'] );
 		while ( ob_get_level() ) {
 			ob_end_clean();
 		}
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors -- Some hosts do not allow it.
-		@set_time_limit( 0 );
+		Fictop_Transfer_Clock::remove_limit();
 		nocache_headers();
-		header( 'Content-Type: application/octet-stream' );
+		header( 'Content-Type: ' . ( $is_single ? 'application/zip' : 'application/octet-stream' ) );
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( self::get_part_name( $export, $part ) ) . '"' );
 		header( 'Content-Length: ' . ( strlen( $header ) + $left ) );
 		header( 'X-Content-Type-Options: nosniff' );
@@ -289,7 +493,7 @@ class Fictop_Transfer_Files {
 	}
 
 	/**
-	 * Get the name of a part, which sorts in the right order
+	 * Get the name of a part, which sorts in the right order, or of a single file
 	 *
 	 * @since 1.0.48
 	 * @param array $export Export.
@@ -297,6 +501,10 @@ class Fictop_Transfer_Files {
 	 * @return string
 	 */
 	private static function get_part_name( $export, $part ) {
+		if ( 1 === $export['parts'] ) {
+			return $export['name'] . '.zip';
+		}
+
 		return sprintf( '%1$s-%2$s-of-%3$d.part', $export['name'], str_pad( $part, strlen( $export['parts'] ), '0', STR_PAD_LEFT ), $export['parts'] );
 	}
 
@@ -312,9 +520,9 @@ class Fictop_Transfer_Files {
 		?>
 		<p class="fictop-part-size">
 			<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Largest size of each file, in MB (optional)', 'fictopolis' ); ?></label>
-			<input type="number" id="<?php echo esc_attr( $id ); ?>" name="part_size" min="1" step="1" class="<?php echo esc_attr( $class ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help">
+			<input type="number" id="<?php echo esc_attr( $id ); ?>" name="part_size" min="1" step="1" value="<?php echo absint( self::DEFAULT_PART_SIZE ); ?>" class="<?php echo esc_attr( $class ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help">
 		</p>
-		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger export is split into several files of this size. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
+		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
 		<?php
 	}
 
@@ -339,8 +547,12 @@ class Fictop_Transfer_Files {
 				echo esc_html( sprintf( _n( 'Your export is ready, in %d file.', 'Your export is ready, in %d files.', $export['parts'], 'fictopolis' ), $export['parts'] ) );
 				?>
 			</strong></p>
-			<p class="description"><?php esc_html_e( 'Download them all within a day. To import them, choose them all at the same time.', 'fictopolis' ); ?></p>
-			<p><button type="button" class="<?php echo esc_attr( $button_class ); ?>" data-fictop-download-all hidden><?php esc_html_e( 'Download all files', 'fictopolis' ); ?></button></p>
+			<?php if ( $export['parts'] > 1 ) : ?>
+				<p class="description"><?php esc_html_e( 'Download them all within a day. To import them, choose them all at the same time.', 'fictopolis' ); ?></p>
+				<p><button type="button" class="<?php echo esc_attr( $button_class ); ?>" data-fictop-download-all hidden><?php esc_html_e( 'Download all files', 'fictopolis' ); ?></button></p>
+			<?php else : ?>
+				<p class="description"><?php esc_html_e( 'Download it within a day.', 'fictopolis' ); ?></p>
+			<?php endif; ?>
 			<ol>
 				<?php for ( $part = 1; $part <= $export['parts']; $part++ ) : ?>
 					<?php
@@ -372,7 +584,7 @@ class Fictop_Transfer_Files {
 	}
 
 	/**
-	 * Load the script that sends the files
+	 * Load the script that exports and imports
 	 *
 	 * @since 1.0.48
 	 * @return void
@@ -393,7 +605,7 @@ class Fictop_Transfer_Files {
 	}
 
 	/**
-	 * Handle a request of the script that sends the files
+	 * Handle a request of the script that exports and imports
 	 *
 	 * @since 1.0.48
 	 * @return void
@@ -402,8 +614,12 @@ class Fictop_Transfer_Files {
 		// phpcs:disable WordPress.Security.NonceVerification -- Checked by Fictop_AJAX_Security.
 		$step  = isset( $_POST['step'] ) ? sanitize_key( wp_unslash( $_POST['step'] ) ) : '';
 		$token = isset( $_POST['token'] ) ? sanitize_key( wp_unslash( $_POST['token'] ) ) : '';
-		if ( 'start' === $step ) {
-			$kind = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( $_POST['kind'] ) ) : '';
+		$kind  = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( $_POST['kind'] ) ) : '';
+		if ( 'start_export' === $step ) {
+			$result = self::start_export( $kind, self::get_requested_part_bytes() );
+		} elseif ( 'export' === $step ) {
+			$result = self::continue_export( $kind, $token );
+		} elseif ( 'start' === $step ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- JSON, checked by start().
 			$files  = isset( $_POST['files'] ) ? json_decode( wp_unslash( $_POST['files'] ), true ) : null;
 			$result = self::start( $kind, is_array( $files ) ? $files : array() );
@@ -440,7 +656,7 @@ class Fictop_Transfer_Files {
 	public static function start( $kind, $files ) {
 		$user_id = get_current_user_id();
 		if ( ! self::can_import( $kind ) ) {
-			return new WP_Error( 'permission', __( 'You do not have permission to perform this action.', 'fictopolis' ) );
+			return self::get_permission_error();
 		}
 
 		$plan = self::get_plan( $files );
@@ -461,6 +677,10 @@ class Fictop_Transfer_Files {
 
 		// One file for each user, so nobody can fill the disk with files that stopped halfway.
 		array_map( 'wp_delete_file', (array) glob( self::get_folder( $user_id ) . 'upload-*' ) );
+		if ( ! self::has_space( $plan['bytes'], Fictop_Settings_Transfer::KIND !== $kind ) ) {
+			/* translators: %s: size, for example 512 MB */
+			return new WP_Error( 'no_space', sprintf( __( 'The server does not have enough free disk space for this import, which needs about %s. Free some space and try again.', 'fictopolis' ), size_format( 2 * $plan['bytes'] ) ) );
+		}
 		$token = bin2hex( random_bytes( 16 ) );
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions -- The result is checked.
 		if ( ! @touch( self::get_upload_path( $token ) ) ) {
@@ -486,6 +706,39 @@ class Fictop_Transfer_Files {
 			'bytes' => $plan['bytes'],
 			'files' => $plan['files'],
 		);
+	}
+
+	/**
+	 * Whether a file fits on the disk, and its images too
+	 *
+	 * @since 1.0.49
+	 * @param int  $bytes       Size of the file.
+	 * @param bool $with_images Whether the images are copied to the uploads folder.
+	 * @return bool True also when the server does not tell the free space.
+	 */
+	private static function has_space( $bytes, $with_images ) {
+		$folder  = self::get_folder( get_current_user_id() );
+		$uploads = wp_get_upload_dir()['basedir'];
+		$get     = function ( $path ) {
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors -- Some hosts do not allow it.
+			$free = function_exists( 'disk_free_space' ) && is_dir( $path ) ? @disk_free_space( $path ) : false;
+
+			/**
+			 * Filters the free disk space of a folder.
+			 *
+			 * @since 1.0.49
+			 * @param float|false $free Bytes, false when the server does not tell.
+			 * @param string      $path Folder.
+			 */
+			$free = apply_filters( 'fictop_free_disk_space', $free, $path );
+
+			return false === $free ? INF : $free;
+		};
+		if ( ! $with_images || ! is_dir( $uploads ) || ! is_dir( $folder ) ) {
+			return $get( $folder ) >= $bytes;
+		}
+
+		return stat( $folder )['dev'] === stat( $uploads )['dev'] ? $get( $folder ) >= 2 * $bytes : min( $get( $folder ), $get( $uploads ) ) >= $bytes;
 	}
 
 	/**
@@ -612,7 +865,7 @@ class Fictop_Transfer_Files {
 		}
 
 		// Something may have changed since the upload started, such as a suspension.
-		return self::can_import( $upload['kind'] ) ? $upload : new WP_Error( 'permission', __( 'You do not have permission to perform this action.', 'fictopolis' ) );
+		return self::can_import( $upload['kind'] ) ? $upload : self::get_permission_error();
 	}
 
 	/**
@@ -662,7 +915,7 @@ class Fictop_Transfer_Files {
 	 * @since 1.0.48
 	 * @param string $token   Token of the upload.
 	 * @param bool   $dry_run Whether to only count what would be imported.
-	 * @return array|WP_Error Whether it finished, and how many stories arrived.
+	 * @return array|WP_Error Whether it finished, and how many stories are done.
 	 */
 	public static function import( $token, $dry_run = false ) {
 		$upload = self::get_upload( $token );
@@ -670,27 +923,15 @@ class Fictop_Transfer_Files {
 			return $upload;
 		}
 
-		// The browser repeats a request that the web server stopped, while PHP may still work on the first one.
-		// phpcs:disable WordPress.WP.AlternativeFunctions
-		$path = self::get_upload_path( $token );
-		$lock = fopen( $path . '.lock', 'c' );
-		if ( ! $lock ) {
-			return self::get_write_error();
-		}
-		if ( ! flock( $lock, LOCK_EX | LOCK_NB ) ) {
-			fclose( $lock );
-			return array(
-				'finished' => false,
-				'busy'     => true,
-			);
-		}
-
-		$result = self::import_received( $path, $dry_run );
-		fclose( $lock );
-		// phpcs:enable
+		$path   = self::get_upload_path( $token );
+		$result = self::run_alone(
+			$path,
+			function () use ( $path, $dry_run ) {
+				return self::import_received( $path, $dry_run );
+			}
+		);
 		if ( is_wp_error( $result ) || $result['finished'] ) {
-			wp_delete_file( $path );
-			wp_delete_file( $path . '.lock' );
+			array_map( 'wp_delete_file', array( $path, $path . '.log', $path . '.lock' ) );
 		}
 
 		return $result;
@@ -707,11 +948,8 @@ class Fictop_Transfer_Files {
 	private static function import_received( $path, $dry_run ) {
 		$key    = self::UPLOAD_TRANSIENT . get_current_user_id();
 		$upload = get_transient( $key );
-		if ( ! empty( $upload['finished'] ) ) {
-			return array(
-				'finished' => true,
-				'stories'  => $upload['report']['stories'],
-			);
+		if ( ! empty( $upload['result'] ) ) {
+			return $upload['result'];
 		}
 
 		clearstatcache( true, $path );
@@ -724,51 +962,41 @@ class Fictop_Transfer_Files {
 			$report = Fictop_Export_Import_Admin::import_settings_file( $path );
 			$report = is_wp_error( $report ) ? $report : array(
 				'stories'   => 0,
+				'total'     => 0,
 				'remaining' => 0,
 			);
 		} else {
-			$report = $is_author ? Fictop_Import::import_author( $path, get_current_user_id() ) : Fictop_Import::import_content( $path, $dry_run );
-			if ( ! is_wp_error( $report ) ) {
-				$is_stuck = ! array_sum( wp_array_slice_assoc( $report, array( 'stories', 'chapters', 'comments', 'users' ) ) );
-				$report   = isset( $upload['report'] ) ? self::add_reports( $upload['report'], $report ) : $report;
-			}
+			$report = self::run_for_a_while(
+				$key,
+				$upload,
+				function ( $seconds ) use ( $path, $is_author, $dry_run ) {
+					return $is_author
+						? Fictop_Import::import_author( $path, get_current_user_id(), $path . '.log', $seconds )
+						: Fictop_Import::import_content( $path, $dry_run, $path . '.log', $seconds );
+				}
+			);
 		}
 		if ( is_wp_error( $report ) ) {
 			return $report;
 		}
 
-		$upload['report']   = $report;
-		$upload['finished'] = ! $report['remaining'] || $is_stuck;
-		if ( $upload['finished'] && $is_author ) {
-			Fictop_Author_Transfer::add_report( $report );
-		} elseif ( $upload['finished'] && Fictop_Export::KIND_CONTENT === $upload['kind'] ) {
-			Fictop_Export_Import_Admin::save_content_result( $report, $dry_run );
-		}
-		set_transient( $key, $upload, DAY_IN_SECONDS );
-
-		return array(
-			'finished' => $upload['finished'],
-			'stories'  => $report['stories'],
+		$result = array(
+			'finished' => ! $report['remaining'],
+			'done'     => max( 0, $report['total'] - $report['remaining'] ),
+			'total'    => $report['total'],
 		);
-	}
-
-	/**
-	 * Join the reports of two requests that import the same file
-	 *
-	 * @since 1.0.48
-	 * @param array $first  Report of the first request.
-	 * @param array $second Report of the second one.
-	 * @return array
-	 */
-	private static function add_reports( $first, $second ) {
-		foreach ( array( 'stories', 'chapters', 'comments', 'users', 'failed_images' ) as $key ) {
-			$second[ $key ] += $first[ $key ];
+		if ( $result['finished'] ) {
+			if ( $is_author ) {
+				Fictop_Author_Transfer::add_report( $report );
+			} elseif ( Fictop_Export::KIND_CONTENT === $upload['kind'] ) {
+				Fictop_Export_Import_Admin::save_content_result( $report, $dry_run );
+			}
+			// The browser asks again when this answer is lost.
+			$upload['result'] = $result;
+			set_transient( $key, $upload, DAY_IN_SECONDS );
 		}
-		// The second request also skips what the first one imported.
-		$second['skipped']  = max( 0, $second['skipped'] - $first['stories'] );
-		$second['messages'] = array_values( array_unique( array_merge( $first['messages'], $second['messages'] ) ) );
 
-		return $second;
+		return $result;
 	}
 
 	/**

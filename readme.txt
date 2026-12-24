@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.48
+Stable tag: 1.0.49
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,14 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.49 =
+* Large exports work on small servers. The file is made in many short requests, with a progress bar, instead of a single long one.
+* An import adapts to the time that the server gives to each request, and continues inside a story, so a story with many images or chapters no longer stops it.
+* An import checks the free disk space before it sends the file.
+* An image that is too large for the memory of the server is left out, and the rest of the import continues.
+* Exports are split into files of 100 MB, unless you choose another size.
+* Imports with many chapters or accounts are much faster.
 
 = 1.0.48 =
 * An export can be split into several files of a size you choose, in the settings and in the dashboard of each author.
