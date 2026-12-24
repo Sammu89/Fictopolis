@@ -64,9 +64,9 @@ Its scripts and styles load only on its own pages, and on the pages where you pl
 
 = Google reCAPTCHA =
 
-The plugin can use Google reCAPTCHA to stop automated registrations and reports. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
+The plugin can use Google reCAPTCHA to stop automated registrations, reports and comments of visitors. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
 
-When it is on, the registration form and the report form load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
+When it is on, the registration form, the report form and the comment form for visitors load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
 
 This service is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
