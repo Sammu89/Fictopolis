@@ -3645,16 +3645,14 @@ function fanfic_sanitize_tag( $tag ) {
 	}
 
 	// Convert to lowercase
-	$tag = strtolower( $tag );
+	$tag = wp_check_invalid_utf8( $tag );
+	$tag = function_exists( 'mb_strtolower' ) ? mb_strtolower( $tag, 'UTF-8' ) : strtolower( $tag );
 
-	// Trim whitespace
-	$tag = trim( $tag );
-
-	// Remove special characters, allow only alphanumeric, spaces, and hyphens
-	$tag = preg_replace( '/[^a-z0-9\s\-]/', '', $tag );
+	// Remove special characters, allow only letters and numbers of any language, spaces, and hyphens
+	$tag = preg_replace( '/[^\p{L}\p{M}\p{N}\s\-]/u', '', $tag );
 
 	// Replace multiple spaces/hyphens with single space
-	$tag = preg_replace( '/[\s\-]+/', ' ', $tag );
+	$tag = preg_replace( '/[\s\-]+/u', ' ', $tag );
 
 	// Trim again after replacements
 	$tag = trim( $tag );

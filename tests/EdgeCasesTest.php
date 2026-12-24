@@ -307,4 +307,12 @@ class EdgeCasesTest extends Fanfic_Test_Case {
 			$this->assertFalse( $this->send_new_chapter( $story_id, array( 'fanfic_chapter_publish_date' => $date ) )['success'], $date );
 		}
 	}
+
+	public function test_tags_keep_the_letters_of_any_language() {
+		$story_id = $this->create_story( $this->create_user( 'tagger', 'fanfiction_author' ) );
+		fanfic_save_visible_tags( $story_id, 'Mistério, CORAÇÃO de leão, mistério!, Тайна, 秘密, <b>slow-burn</b>' );
+
+		$this->assertSame( array( 'mistério', 'coração de leão', 'тайна', '秘密' ), array_slice( fanfic_get_visible_tags( $story_id ), 0, 4 ) );
+		$this->assertSame( '', fanfic_sanitize_tag( "\xC3\x28" ) );
+	}
 }

@@ -3653,7 +3653,9 @@
 		},
 
 		/**
-		 * Apply authoritative server stats to all count elements on the page
+		 * Apply authoritative server stats of a chapter to its count elements on the page
+		 *
+		 * The totals of the story are left alone, because they are not in these stats.
 		 *
 		 * @param {object} stats Server stats object {views, likes, dislikes, rating_avg, rating_count}
 		 */
@@ -3663,7 +3665,7 @@
 			}
 
 			if (stats.views !== undefined) {
-				$('.fanfic-view-count').each(function() {
+				$('.fanfic-view-count[data-chapter-id]').each(function() {
 					var $el = $(this);
 					var count = parseInt(stats.views, 10);
 					fanficSetMetricCountDisplay($el, count, fanficFormatViewCountText(count));
@@ -3712,14 +3714,13 @@
 			if (stats.rating_avg !== undefined && stats.rating_count !== undefined) {
 				var avg = parseFloat(stats.rating_avg) || 0;
 				var rCount = parseInt(stats.rating_count, 10) || 0;
-				$('.fanfic-rating-widget, .fanfic-story-rating-display, .fanfic-story-rating').each(function() {
+				$('.fanfic-rating-widget').each(function() {
 					var $c = $(this);
 					$c.data('avg', avg);
 					$c.data('count', rCount);
 					$c.find('.fanfic-rating-average').text(avg.toFixed(1));
 					var $countEl = $c.find('.fanfic-rating-count');
-					if ($c.hasClass('fanfic-story-rating-display')) { $countEl.text('(' + rCount + ')'); }
-					else if (rCount === 0) { $countEl.text(__('(No ratings yet)', 'fanfiction-manager')); }
+					if (rCount === 0) { $countEl.text(__('(No ratings yet)', 'fanfiction-manager')); }
 					else {
 					/* translators: %d: number of ratings */
 					$countEl.text(sprintf(_n('(%d rating)', '(%d ratings)', rCount, 'fanfiction-manager'), rCount));
