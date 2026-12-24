@@ -1024,15 +1024,6 @@ class Fanfic_Import {
 			return array();
 		}
 
-		// The daily cleanup deletes the images of a user that are not a cover, a chapter image or an avatar.
-		$owned = array( self::get_text( $data, 'cover' ), self::get_text( $data, 'avatar' ) );
-		foreach ( self::get_array( $data, 'chapters' ) as $chapter ) {
-			// A co-author can write a chapter, and the image would not belong to them.
-			if ( self::get_int( $chapter, 'author' ) === self::get_int( $data, 'author' ) ) {
-				$owned[] = self::get_text( $chapter, 'image' );
-			}
-		}
-
 		$urls = array();
 		foreach ( self::get_array( $data, 'images' ) as $url => $name ) {
 			$url = (string) $url;
@@ -1043,7 +1034,7 @@ class Fanfic_Import {
 			$key = $author_id . '|' . $url;
 			if ( ! array_key_exists( $key, $this->images ) ) {
 				$is_allowed           = $this->is_content() || count( $this->images ) < self::MAX_AUTHOR_IMAGES;
-				$this->images[ $key ] = $is_allowed ? $this->import_image( $name, in_array( $url, $owned, true ) ? $author_id : 0 ) : false;
+				$this->images[ $key ] = $is_allowed ? $this->import_image( $name, $author_id ) : false;
 			}
 			if ( $this->images[ $key ] ) {
 				$urls[ $url ] = $this->images[ $key ]['url'];
@@ -1060,7 +1051,7 @@ class Fanfic_Import {
 	 *
 	 * @since 2.15.0
 	 * @param string $name     Path in the ZIP file.
-	 * @param int    $owner_id Owner, 0 for none.
+	 * @param int    $owner_id Owner.
 	 * @return array{url:string,attachment_id:int}|false
 	 */
 	private function import_image( $name, $owner_id ) {
