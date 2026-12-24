@@ -114,6 +114,6 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 ## Plugin directory
 
-- [ ] Install the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin on a test site and run it on Fanfiction Manager. It shows no errors.
+- [ ] Install the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin on a test site and run it on Fictopolis. It shows no errors.
 - [ ] Confirm that the sample pictures in `assets/img` can be shared under the GPL.
 - [ ] Put your WordPress.org user name in the `Contributors` line of `readme.txt`.

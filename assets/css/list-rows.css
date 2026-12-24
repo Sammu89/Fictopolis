@@ -1,8 +1,8 @@
 /* Story lists in rows: the text runs around the cover. The media attribute of the link says on which screens. */
 
-.fanfic-stories-page .fanfic-story-grid,
-.fanfic-followed-stories-grid,
-.fanfic-list-stories {
+.fictop-stories-page .fictop-story-grid,
+.fictop-followed-stories-grid,
+.fictop-list-stories {
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0;
 }

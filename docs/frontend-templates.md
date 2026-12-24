@@ -2,11 +2,11 @@
 
 ## Wizard
 When the user activates the plugin, a wizard runs. It:
-1. Asks the default slug for the plugin page slug (`/fanfic/` by default).
+1. Asks the default slug for the plugin page slug (`/fictop/` by default).
 2. Asks user if they want to change the name of several paths (ex: /plugin_base_name/dashboard_custom_name/ , /plugin_base_name/member_custom_name/, /plugin_base_name/search_custom_name/ etc (user can chose to rename dashboard, member, search to other slugs).
-5. Prompts user to choose moderators or other Admins, if he says yes, prompts a list of all WordPress users to implement either Fanfic_Admin or Fanfic_Mod (Small text that explains differences between moderator and admin).
+5. Prompts user to choose moderators or other Admins, if he says yes, prompts a list of all WordPress users to implement either Fictop_Admin or Fictop_Mod (Small text that explains differences between moderator and admin).
 6. Creates the system pages and plugin pages with user definitions, and outputs a fail or success message, then redirects to the plugin page.
-7. On activation, check `get_option('fanfic_wizard_completed')`. If not set, run full wizard. Always verify required pages by stored IDs; create missing ones without overwriting existing (update content only if defaults changed via plugin update).
+7. On activation, check `get_option('fictop_wizard_completed')`. If not set, run full wizard. Always verify required pages by stored IDs; create missing ones without overwriting existing (update content only if defaults changed via plugin update).
 
 ## Template System Overview
 The plugin uses a hybrid template system combining static WordPress pages with shortcodes and dynamic query-parameter-based editing for maximum flexibility and maintainability.
@@ -25,15 +25,15 @@ These pages exist as real WordPress pages in `wp_posts` table:
 
 - **Login Page** (`/plugin_base_name/login/`)
   - Custom login form with username/email and password fields, password recovery link, CSRF protection
-  - Shortcode: `[fanfic-login-form]`
+  - Shortcode: `[fictop-login-form]`
 
 - **Register Page** (`/plugin_base_name/register/`)
   - Registration form with username, email and optional profile fields (display name, bio). It uses the registration of WordPress (`register_new_user()`), which emails a link to choose the password. With the Google reCAPTCHA keys set, the form asks for reCAPTCHA. The `register_form` and `registration_errors` hooks of WordPress work, so other captcha plugins do too
-  - Shortcode: `[fanfic-register-form]`
+  - Shortcode: `[fictop-register-form]`
 
 - **Password Reset Page** (`/plugin_base_name/password-reset/`)
   - Custom password recovery interface (not WordPress default)
-  - Shortcode: `[fanfic-password-reset-form]`
+  - Shortcode: `[fictop-password-reset-form]`
 
 - **Story Archive** (`/plugin_base_name/`)
   - Searchable, filterable list of all public stories with sorting options
@@ -54,7 +54,7 @@ These pages exist as real WordPress pages in `wp_posts` table:
 
 - **Error Page** (`/plugin_base_name/error_custom_name/`)
   - Shown in place of a story, chapter or member that does not exist, with status 404
-  - Shortcode: `[fanfic-error-message]`
+  - Shortcode: `[fictop-error-message]`
 
 - **Members Page** (`/plugin_base_name/members/`)
   - User profile directory or specific user profile display
@@ -69,7 +69,7 @@ These do NOT exist as separate WordPress pages. They use `?action=edit` on exist
   - Triggered by: `?action=edit` query parameter on story URL
   - Permission Check: Only story author, moderators, or admins can access
   - Pre-filled with existing story metadata (title, summary, genres, status, cover image, etc.)
-  - Helper function: `fanfic_get_story_edit_url($story_id)`
+  - Helper function: `fictop_get_story_edit_url($story_id)`
 
 - **Edit Chapter Mode**
   - URL Pattern: `/plugin_base_name/view-chapter/?action=edit&chapter_id={id}` or `/plugin_base_name/{story-slug}/chapter-{number}/?action=edit`
@@ -77,7 +77,7 @@ These do NOT exist as separate WordPress pages. They use `?action=edit` on exist
   - Triggered by: `?action=edit` query parameter on chapter URL
   - Permission Check: Only chapter author, moderators, or admins can access
   - Pre-filled with existing chapter content (title, content editor, chapter notes, etc.)
-  - Helper function: `fanfic_get_chapter_edit_url($chapter_id)`
+  - Helper function: `fictop_get_chapter_edit_url($chapter_id)`
 
 - **Edit Profile Mode**
   - URL Pattern: `/plugin_base_name/members/{username}/?action=edit`
@@ -85,27 +85,27 @@ These do NOT exist as separate WordPress pages. They use `?action=edit` on exist
   - Triggered by: `?action=edit` query parameter on profile URL
   - Permission Check: Only profile owner or admins can access
   - Pre-filled with user data (display name, bio, avatar, social links, email preferences, etc.)
-  - Helper function: `fanfic_get_profile_edit_url($user_id)`
+  - Helper function: `fictop_get_profile_edit_url($user_id)`
 
 ### **Helper Functions for Edit Mode**
 The following helper functions are available in `includes/functions.php`:
 
 ```php
 // Check if current page is in edit mode
-fanfic_is_edit_mode() // Returns true if ?action=edit or ?edit is present
+fictop_is_edit_mode() // Returns true if ?action=edit or ?edit is present
 
 // Get edit URLs
-fanfic_get_story_edit_url($story_id)     // Returns story edit URL
-fanfic_get_chapter_edit_url($chapter_id) // Returns chapter edit URL
-fanfic_get_profile_edit_url($user_id)    // Returns profile edit URL
+fictop_get_story_edit_url($story_id)     // Returns story edit URL
+fictop_get_chapter_edit_url($chapter_id) // Returns chapter edit URL
+fictop_get_profile_edit_url($user_id)    // Returns profile edit URL
 
 // Check edit permissions
-fanfic_current_user_can_edit($content_type, $content_id) // $content_type: 'story', 'chapter', or 'profile'
+fictop_current_user_can_edit($content_type, $content_id) // $content_type: 'story', 'chapter', or 'profile'
 ```
 
 ## Page Templates Settings
 
-The plugin provides a **Page Templates** settings tab (`Settings > Fanfiction > Page Templates`) where administrators can customize the templates used to display stories, chapters, and user profiles.
+The plugin provides a **Page Templates** settings tab (`Settings > Fictopolis > Page Templates`) where administrators can customize the templates used to display stories, chapters, and user profiles.
 
 ### **Templates Available**
 
@@ -115,12 +115,12 @@ The plugin provides a **Page Templates** settings tab (`Settings > Fanfiction > 
 
 ### **How It Works**
 
-- The story and chapter pages use a ready-made layout, chosen in **Layout > General** and stored in the option `fanfic_layouts` (see `Fanfic_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
+- The story and chapter pages use a ready-made layout, chosen in **Layout > General** and stored in the option `fictop_layouts` (see `Fictop_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
 - A template that the administrator changed is the **Custom** layout of that page. Choosing a ready-made layout does not delete it.
 - Changed templates are stored as HTML with shortcodes in WordPress options:
-  - `fanfic_shortcode_story_view`
-  - `fanfic_shortcode_chapter_view`
-  - `fanfic_profile_view_template`
+  - `fictop_shortcode_story_view`
+  - `fictop_shortcode_chapter_view`
+  - `fictop_profile_view_template`
 
 - The templates are loaded by the single post templates:
   - `templates/template-story-view.php` - Loads story template
@@ -133,7 +133,7 @@ The plugin provides a **Page Templates** settings tab (`Settings > Fanfiction > 
 ### **Available Shortcodes**
 
 **Story Template:**
-- `[fanfic-story-title]` `[story-author-link]` `[story-intro]` `[story-genres]` `[story-status]`
+- `[fictop-story-title]` `[story-author-link]` `[story-intro]` `[story-genres]` `[story-status]`
 - `[story-word-count-estimate]` `[story-chapters]` `[story-views]` `[story-rating-form]`
 - `[story-actions]` `[edit-story-button]` `[chapters-list]` `[story-chapters-dropdown]`
 - `[story-featured-image]` `[story-comments]`
@@ -166,8 +166,8 @@ The plugin provides a **Page Templates** settings tab (`Settings > Fanfiction > 
 
 Stories and chapters use WordPress custom post types that behave like hierarchical pages:
 
-- **Story**: `post_type = fanfiction_story`, hierarchical = true, post_parent = main page ID, Parent = Main Plugin Page
-- **Chapter**: `post_type = fanfiction_chapter`, hierarchical = true, post_parent = story ID, Parent = Specific Story
+- **Story**: `post_type = fictopolis_story`, hierarchical = true, post_parent = main page ID, Parent = Main Plugin Page
+- **Chapter**: `post_type = fictopolis_chapter`, hierarchical = true, post_parent = story ID, Parent = Specific Story
 
 **Important**: Stories and chapters URLs are generated automatically by WordPress based on the custom post type configuration. They do NOT use the View Story/View Chapter static pages. The static pages are only used as fallback templates or for testing purposes.
 

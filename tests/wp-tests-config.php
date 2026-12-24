@@ -7,7 +7,7 @@
 
 define( 'ABSPATH', dirname( __DIR__ ) . '/vendor/roots/wordpress-no-content/' );
 
-define( 'DB_NAME', getenv( 'WP_TESTS_DB_NAME' ) ?: 'fanfiction_tests' );
+define( 'DB_NAME', getenv( 'WP_TESTS_DB_NAME' ) ?: 'fictopolis_tests' );
 define( 'DB_USER', getenv( 'WP_TESTS_DB_USER' ) ?: 'root' );
 define( 'DB_PASSWORD', getenv( 'WP_TESTS_DB_PASSWORD' ) ?: '' );
 define( 'DB_HOST', getenv( 'WP_TESTS_DB_HOST' ) ?: '127.0.0.1' );

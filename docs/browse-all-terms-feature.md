@@ -86,8 +86,8 @@ This is particularly useful for fandoms because:
 ## Supported Taxonomies
 
 ### Built-in Taxonomies
-- ✅ **genre** (fanfiction_genre) - WordPress taxonomy
-- ✅ **status** (fanfiction_status) - WordPress taxonomy
+- ✅ **genre** (fictopolis_genre) - WordPress taxonomy
+- ✅ **status** (fictopolis_status) - WordPress taxonomy
 - ✅ **fandom** - Light taxonomy (stored in postmeta)
 - ✅ **language** - Light taxonomy (stored in postmeta)
 - ✅ **warning** - Warnings system
@@ -98,7 +98,7 @@ This is particularly useful for fandoms because:
 
 ## Why Not Use the Search Index?
 
-Your `wp_fanfic_story_search_index` table is optimized for **keyword/text searching**, not taxonomy counting:
+Your `wp_fictop_story_search_index` table is optimized for **keyword/text searching**, not taxonomy counting:
 
 | Feature | Search Index | Browse All Terms |
 |---------|-------------|------------------|
@@ -127,20 +127,20 @@ Taxonomy Tables:
 ## Technical Details
 
 ### Functions Added
-1. `fanfic_is_browse_all_terms_mode()` - Detects if in "browse all" mode
-2. `fanfic_get_browse_all_taxonomy()` - Gets the taxonomy being browsed
-3. `fanfic_get_taxonomy_terms_with_counts()` - Gets terms with story counts
-4. `fanfic_get_light_taxonomy_terms_with_counts()` - Handles light taxonomies
-5. `fanfic_get_warning_story_count()` - Gets warning story count
-6. `fanfic_get_custom_taxonomy_term_count()` - Gets custom taxonomy term count
+1. `fictop_is_browse_all_terms_mode()` - Detects if in "browse all" mode
+2. `fictop_get_browse_all_taxonomy()` - Gets the taxonomy being browsed
+3. `fictop_get_taxonomy_terms_with_counts()` - Gets terms with story counts
+4. `fictop_get_light_taxonomy_terms_with_counts()` - Handles light taxonomies
+5. `fictop_get_warning_story_count()` - Gets warning story count
+6. `fictop_get_custom_taxonomy_term_count()` - Gets custom taxonomy term count
 
 ### Files Modified
 - `includes/functions.php` - Added helper functions
-- `includes/shortcodes/class-fanfic-shortcodes-search.php` - Updated browse shortcode
-- `assets/css/fanfiction-frontend.css` - Added taxonomy directory styles
+- `includes/shortcodes/class-fictop-shortcodes-search.php` - Updated browse shortcode
+- `assets/css/fictopolis-frontend.css` - Added taxonomy directory styles
 
 ### Performance & Caching
-- **Cached**: Results are cached for 1 hour using your existing Fanfic_Cache system
+- **Cached**: Results are cached for 1 hour using your existing Fictop_Cache system
 - **Optimized queries**:
   - WordPress taxonomies use `hide_empty => true` (built-in indexes)
   - Light taxonomies use `COUNT(DISTINCT post_id)` with GROUP BY
@@ -153,8 +153,8 @@ Taxonomy Tables:
 
 ### Shortcodes
 The feature works automatically with:
-- `[fanfic-story-archive]` - Main browse shortcode
-- `[fanfic-search-bar]` - Search bar updates page title/description
+- `[fictop-story-archive]` - Main browse shortcode
+- `[fictop-search-bar]` - Search bar updates page title/description
 
 ### Templates
 Also works with:
@@ -164,9 +164,9 @@ Also works with:
 You can add links to your site navigation:
 ```php
 <ul>
-  <li><a href="<?php echo fanfic_get_page_url('search'); ?>?genre=all">Browse Genres</a></li>
-  <li><a href="<?php echo fanfic_get_page_url('search'); ?>?fandom=all">Browse Fandoms</a></li>
-  <li><a href="<?php echo fanfic_get_page_url('search'); ?>?status=all">Browse Status</a></li>
+  <li><a href="<?php echo fictop_get_page_url('search'); ?>?genre=all">Browse Genres</a></li>
+  <li><a href="<?php echo fictop_get_page_url('search'); ?>?fandom=all">Browse Fandoms</a></li>
+  <li><a href="<?php echo fictop_get_page_url('search'); ?>?status=all">Browse Status</a></li>
 </ul>
 ```
 
@@ -177,26 +177,26 @@ All styles use CSS custom properties and can be overridden in your theme:
 
 ```css
 /* Change directory grid columns */
-.fanfic-taxonomy-directory {
+.fictop-taxonomy-directory {
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 }
 
 /* Change item colors */
-.fanfic-taxonomy-directory-item {
+.fictop-taxonomy-directory-item {
   background: #f9f9f9;
   border-color: #ddd;
 }
 
 /* Change hover effects */
-.fanfic-taxonomy-directory-item:hover {
+.fictop-taxonomy-directory-item:hover {
   transform: scale(1.02);
 }
 ```
 
 ### Filters
 Future: Add filters to customize term display:
-- `fanfic_browse_all_terms` - Modify terms array
-- `fanfic_browse_all_term_display` - Customize term HTML
+- `fictop_browse_all_terms` - Modify terms array
+- `fictop_browse_all_term_display` - Customize term HTML
 
 ## Benefits
 

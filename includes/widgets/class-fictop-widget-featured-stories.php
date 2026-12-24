@@ -1,0 +1,241 @@
+<?php
+/**
+ * Featured Stories Widget
+ *
+ * Displays a list of featured stories.
+ *
+ * @package Fictopolis
+ * @since 1.0.0
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Fictop_Widget_Featured_Stories
+ *
+ * Widget for displaying featured stories with caching.
+ *
+ * @since 1.0.0
+ */
+class Fictop_Widget_Featured_Stories extends WP_Widget {
+
+	/**
+	 * Constructor
+	 *
+	 * Registers the widget with WordPress.
+	 *
+	 * @since 1.0.0
+	 */
+	public function __construct() {
+		parent::__construct(
+			'fictop_widget_featured_stories',
+			__( 'Featured Fanfiction Stories', 'fictopolis' ),
+			array(
+				'description' => __( 'Display featured fanfiction stories', 'fictopolis' ),
+				'classname'   => 'fictop-widget fictop-widget--featured',
+			)
+		);
+	}
+
+	/**
+	 * Display widget output
+	 *
+	 * @since 1.0.0
+	 * @param array $args     Widget arguments.
+	 * @param array $instance Widget instance settings.
+	 * @return void
+	 */
+	public function widget( $args, $instance ) {
+		// Get settings with defaults
+		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Featured Stories', 'fictopolis' );
+		$count = ! empty( $instance['count'] ) ? absint( $instance['count'] ) : 5;
+		$show_author = isset( $instance['show_author'] ) ? (bool) $instance['show_author'] : true;
+		$show_date = isset( $instance['show_date'] ) ? (bool) $instance['show_date'] : true;
+
+		// Sanitize count
+		$count = Fictop_Widgets::sanitize_count( $count, 5, 20, 5 );
+
+		// Query featured stories via centralized method.
+		$stories = Fictop_Featured_Stories::get_featured_stories( $count );
+
+		// Output widget
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme.
+
+		if ( ! empty( $title ) ) {
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme.
+		}
+
+		if ( ! empty( $stories ) ) {
+			echo '<ul class="fictop-widget-list">';
+
+			foreach ( $stories as $story ) {
+				$this->render_story_item( $story, $show_author, $show_date );
+			}
+
+			echo '</ul>';
+		} else {
+			Fictop_Widgets::render_empty_state( __( 'No featured stories configured.', 'fictopolis' ) );
+		}
+
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme.
+	}
+
+	/**
+	 * Render individual story item
+	 *
+	 * @since 1.0.0
+	 * @param WP_Post $story       Story post object.
+	 * @param bool    $show_author Whether to show author.
+	 * @param bool    $show_date   Whether to show date.
+	 * @return void
+	 */
+	private function render_story_item( $story, $show_author, $show_date ) {
+		// The list is cached, so a story may have been blocked since.
+		if ( ! fictop_is_story_publicly_visible( $story->ID ) ) {
+			return;
+		}
+
+		echo '<li class="fictop-widget-item">';
+
+		// Story title and link
+		printf(
+			'<a href="%s" class="fictop-widget-link">%s</a>',
+			esc_url( get_permalink( $story->ID ) ),
+			esc_html( get_the_title( $story->ID ) )
+		);
+
+		// Meta information
+		if ( $show_author || $show_date ) {
+			echo '<div class="fictop-widget-meta">';
+
+			if ( $show_author ) {
+				$author = get_userdata( $story->post_author );
+				if ( $author ) {
+					printf(
+						'<span class="fictop-widget-author">%s %s</span>',
+						/* translators: %s: author name */
+						esc_html__( 'by', 'fictopolis' ),
+						esc_html( $author->display_name )
+					);
+				}
+			}
+
+			if ( $show_date ) {
+				printf(
+					'<span class="fictop-widget-date">%s</span>',
+					esc_html( Fictop_Widgets::get_formatted_date( $story->post_date ) )
+				);
+			}
+
+			echo '</div>';
+		}
+
+		echo '</li>';
+	}
+
+	/**
+	 * Display widget settings form
+	 *
+	 * @since 1.0.0
+	 * @param array $instance Widget instance settings.
+	 * @return void
+	 */
+	public function form( $instance ) {
+		// Default values
+		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Featured Stories', 'fictopolis' );
+		$count = ! empty( $instance['count'] ) ? absint( $instance['count'] ) : 5;
+		$show_author = isset( $instance['show_author'] ) ? (bool) $instance['show_author'] : true;
+		$show_date = isset( $instance['show_date'] ) ? (bool) $instance['show_date'] : true;
+		?>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>">
+				<?php esc_html_e( 'Title:', 'fictopolis' ); ?>
+			</label>
+			<input
+				type="text"
+				class="widefat"
+				id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"
+				name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>"
+				value="<?php echo esc_attr( $title ); ?>"
+			>
+		</p>
+
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'count' ) ); ?>">
+				<?php esc_html_e( 'Number of stories to show:', 'fictopolis' ); ?>
+			</label>
+			<input
+				type="number"
+				class="tiny-text"
+				id="<?php echo esc_attr( $this->get_field_id( 'count' ) ); ?>"
+				name="<?php echo esc_attr( $this->get_field_name( 'count' ) ); ?>"
+				value="<?php echo esc_attr( $count ); ?>"
+				min="5"
+				max="20"
+				step="1"
+			>
+			<span class="description"><?php esc_html_e( '(5-20)', 'fictopolis' ); ?></span>
+		</p>
+
+		<p>
+			<input
+				type="checkbox"
+				class="checkbox"
+				id="<?php echo esc_attr( $this->get_field_id( 'show_author' ) ); ?>"
+				name="<?php echo esc_attr( $this->get_field_name( 'show_author' ) ); ?>"
+				<?php checked( $show_author ); ?>
+			>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'show_author' ) ); ?>">
+				<?php esc_html_e( 'Show author name', 'fictopolis' ); ?>
+			</label>
+		</p>
+
+		<p>
+			<input
+				type="checkbox"
+				class="checkbox"
+				id="<?php echo esc_attr( $this->get_field_id( 'show_date' ) ); ?>"
+				name="<?php echo esc_attr( $this->get_field_name( 'show_date' ) ); ?>"
+				<?php checked( $show_date ); ?>
+			>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'show_date' ) ); ?>">
+				<?php esc_html_e( 'Show publish date', 'fictopolis' ); ?>
+			</label>
+		</p>
+
+		<p class="description">
+			<?php esc_html_e( 'Note: Featured stories are determined by the featured mode configured in the plugin settings (manual, automatic, or both).', 'fictopolis' ); ?>
+		</p>
+		<?php
+	}
+
+	/**
+	 * Update widget settings
+	 *
+	 * @since 1.0.0
+	 * @param array $new_instance New settings.
+	 * @param array $old_instance Old settings.
+	 * @return array Updated settings.
+	 */
+	public function update( $new_instance, $old_instance ) {
+		$instance = array();
+
+		// Sanitize inputs
+		$instance['title'] = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
+		$instance['count'] = ! empty( $new_instance['count'] ) ? absint( $new_instance['count'] ) : 5;
+		$instance['show_author'] = isset( $new_instance['show_author'] ) ? 1 : 0;
+		$instance['show_date'] = isset( $new_instance['show_date'] ) ? 1 : 0;
+
+		// Sanitize count range
+		$instance['count'] = Fictop_Widgets::sanitize_count( $instance['count'], 5, 20, 5 );
+
+		// Clear cache on update
+		delete_transient( "fictop_widget_featured_stories_{$instance['count']}" );
+		delete_transient( "fictop_widget_featured_stories_{$old_instance['count']}" );
+
+		return $instance;
+	}
+}

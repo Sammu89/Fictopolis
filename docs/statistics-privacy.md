@@ -1,6 +1,6 @@
 # Privacy policy of the usage statistics
 
-This policy is about the statistics that a site with the Fanfiction Manager plugin can send to the author of the plugin. It is not about the data that each site keeps on its own members and readers. The owner of each site answers for that.
+This policy is about the statistics that a site with the Fictopolis plugin can send to the author of the plugin. It is not about the data that each site keeps on its own members and readers. The owner of each site answers for that.
 
 **Who receives the data:** Samuel Leça, author of the plugin, on a server of the author at sammu.freeboxos.fr.
 
@@ -30,10 +30,10 @@ The legal basis is the consent of the administrator who ticks the box. Each repo
 
 ## How to stop and erase
 
-Untick the box in Fanfiction > Settings > General. The reports stop, and the site asks the server to erase the ones it has. If the server does not answer, the site tries again once a day, up to 7 times in total. The same happens if you use "Delete Data" in the plugin.
+Untick the box in Fictopolis > Settings > General. The reports stop, and the site asks the server to erase the ones it has. If the server does not answer, the site tries again once a day, up to 7 times in total. The same happens if you use "Delete Data" in the plugin.
 
 If you delete the plugin without unticking the box, the reports stop but the old ones stay until they are 24 months old.
 
 ## Your rights and contact
 
-You can ask to see, correct or erase the data about your site, or ask a question, at <https://github.com/Sammu89/fanfiction/issues>. That page is public, so do not write personal data there. You can also complain to the data protection authority of your country.
+You can ask to see, correct or erase the data about your site, or ask a question, at <https://github.com/Sammu89/Fictopolis/issues>. That page is public, so do not write personal data there. You can also complain to the data protection authority of your country.

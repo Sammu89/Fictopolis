@@ -34,12 +34,12 @@ Still not fully table-driven:
 - Featured image is still read through WordPress thumbnail APIs.
 - Author display name/profile URL still depends on user/post URL helpers.
 - Language human label is not persisted in search index (slug is mapped at runtime).
-- `sort=updated` is still not guaranteed to use `fanfic_story_search_index.updated_date` ordering.
+- `sort=updated` is still not guaranteed to use `fictop_story_search_index.updated_date` ordering.
 - Listing still initializes from `WP_Query` posts, not a pure search-table row set.
 
 ## What Must Be Added to Search Tables
 
-## 1) `fanfic_story_search_index` new columns
+## 1) `fictop_story_search_index` new columns
 Add columns required so card rendering does not need posts/meta/users/languages tables:
 
 - `featured_image_url` `varchar(1000)` default `''`
@@ -76,7 +76,7 @@ Requirement: “Also available in …” must come from same search table data.
 Two valid approaches:
 
 1. **On-page group preload (current direction)**
-- One batched query by `translation_group_id` from `fanfic_story_search_index`.
+- One batched query by `translation_group_id` from `fictop_story_search_index`.
 - Build links from indexed story slug/language fields.
 - No external table lookups.
 
@@ -90,9 +90,9 @@ Either approach is compliant as long as data source is search tables only.
 ## 4) Sorting must be index-backed
 To be fully table-driven, sort logic should not rely on WP post fields for listing order:
 
-- `updated` => `fanfic_story_search_index.updated_date DESC`
-- `created` => `fanfic_story_search_index.published_date DESC`
-- `alphabetical` => `fanfic_story_search_index.story_title ASC`
+- `updated` => `fictop_story_search_index.updated_date DESC`
+- `created` => `fictop_story_search_index.published_date DESC`
+- `alphabetical` => `fictop_story_search_index.story_title ASC`
 
 Implementation note:
 - Either run ID selection directly from search tables and pass ordered IDs to renderer,
@@ -107,7 +107,7 @@ Card renderer must handle missing values without fallback queries:
 - No coauthors: render author only.
 
 ## Indexer Changes Required
-Update `Fanfic_Search_Index::update_index()` data payload to populate new columns:
+Update `Fictop_Search_Index::update_index()` data payload to populate new columns:
 
 - Featured image URL/alt
 - Author display name/profile URL

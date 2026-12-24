@@ -2,7 +2,7 @@
 /**
  * WordPress Posts Archive Template for Fanfiction main page.
  *
- * @package FanfictionManager
+ * @package Fictopolis
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,25 +20,25 @@ $query = new WP_Query(
 	)
 );
 ?>
-<div class="fanfic-wp-post-archive">
-	<header class="fanfic-wp-post-archive-header">
-		<h1><?php esc_html_e( 'Latest Posts', 'fanfiction-manager' ); ?></h1>
+<div class="fictop-wp-post-archive">
+	<header class="fictop-wp-post-archive-header">
+		<h1><?php esc_html_e( 'Latest Posts', 'fictopolis' ); ?></h1>
 	</header>
 
 	<?php if ( $query->have_posts() ) : ?>
-		<div class="fanfic-wp-post-list">
+		<div class="fictop-wp-post-list">
 			<?php
 			while ( $query->have_posts() ) :
 				$query->the_post();
 				?>
-				<article id="post-<?php the_ID(); ?>" <?php post_class( 'fanfic-wp-post-item' ); ?>>
-					<h2 class="fanfic-wp-post-title">
+				<article id="post-<?php the_ID(); ?>" <?php post_class( 'fictop-wp-post-item' ); ?>>
+					<h2 class="fictop-wp-post-title">
 						<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 					</h2>
-					<p class="fanfic-wp-post-meta">
+					<p class="fictop-wp-post-meta">
 						<?php echo esc_html( get_the_date() ); ?>
 					</p>
-					<div class="fanfic-wp-post-excerpt">
+					<div class="fictop-wp-post-excerpt">
 						<?php the_excerpt(); ?>
 					</div>
 				</article>
@@ -55,12 +55,12 @@ $query = new WP_Query(
 		);
 		if ( $pagination ) :
 			?>
-			<nav class="fanfic-wp-post-pagination" aria-label="<?php esc_attr_e( 'Posts pagination', 'fanfiction-manager' ); ?>">
+			<nav class="fictop-wp-post-pagination" aria-label="<?php esc_attr_e( 'Posts pagination', 'fictopolis' ); ?>">
 				<?php echo wp_kses_post( $pagination ); ?>
 			</nav>
 		<?php endif; ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'No posts found.', 'fanfiction-manager' ); ?></p>
+		<p><?php esc_html_e( 'No posts found.', 'fictopolis' ); ?></p>
 	<?php endif; ?>
 </div>
 <?php

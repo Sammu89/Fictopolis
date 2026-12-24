@@ -12,12 +12,12 @@ Goal: an agent or developer can understand:
 - why there are two search tables (and why that scales better).
 
 This guide is based on the current code paths in:
-- `includes/class-fanfic-database-setup.php`
-- `includes/class-fanfic-search-index.php`
+- `includes/class-fictop-database-setup.php`
+- `includes/class-fictop-search-index.php`
 - `includes/functions.php`
-- `includes/class-fanfic-fandoms.php`
-- `includes/class-fanfic-languages.php`
-- `includes/class-fanfic-custom-taxonomies.php`
+- `includes/class-fictop-fandoms.php`
+- `includes/class-fictop-languages.php`
+- `includes/class-fictop-custom-taxonomies.php`
 
 Current DB schema version: `1.5.2`.
 
@@ -27,7 +27,7 @@ Current DB schema version: `1.5.2`.
 
 The search system uses two runtime tables:
 
-1. `wp_fanfic_story_search_index`
+1. `wp_fictop_story_search_index`
 - One row per story.
 - Stores full-text/search-card metadata.
 - Optimized for:
@@ -35,7 +35,7 @@ The search system uses two runtime tables:
   - card rendering data preload,
   - published-story gating for search/browse.
 
-2. `wp_fanfic_story_filter_map`
+2. `wp_fictop_story_filter_map`
 - Many rows per story (one per facet value).
 - Stores normalized filter facets as key-value rows.
 - Optimized for:
@@ -51,7 +51,7 @@ Think of it as:
 
 ## Table Definitions
 
-## `wp_fanfic_story_search_index`
+## `wp_fictop_story_search_index`
 
 One row per story (`PRIMARY KEY (story_id)`), includes:
 - search text: `indexed_text` (FULLTEXT),
@@ -73,7 +73,7 @@ Important indexes:
 - `idx_translation_group (translation_group_id)`
 - `idx_age_rating (age_rating)`
 
-## `wp_fanfic_story_filter_map`
+## `wp_fictop_story_filter_map`
 
 Row format:
 - `story_id`
@@ -108,7 +108,7 @@ Search/browse execution should use search tables, not canonical relation joins a
 
 ## Central sync function
 
-`Fanfic_Search_Index::update_index($story_id)` is the core sync entrypoint.
+`Fictop_Search_Index::update_index($story_id)` is the core sync entrypoint.
 
 It does:
 1. Rebuild the `search_index` row for the story.
@@ -133,7 +133,7 @@ Facets generated:
 
 ## Delete behavior
 
-`Fanfic_Search_Index::delete_index($story_id)` removes:
+`Fictop_Search_Index::delete_index($story_id)` removes:
 - story row from `search_index`
 - all rows for story from `filter_map`
 
@@ -141,18 +141,18 @@ Facets generated:
 
 ## Sync Triggers (Write Paths)
 
-Main hooks in `Fanfic_Search_Index::init()`:
-- `save_post_fanfiction_story` -> `on_story_save` -> `update_index`
-- `save_post_fanfiction_chapter` -> parent story `update_index`
+Main hooks in `Fictop_Search_Index::init()`:
+- `save_post_fictopolis_story` -> `on_story_save` -> `update_index`
+- `save_post_fictopolis_chapter` -> parent story `update_index`
 - `before_delete_post` -> `delete_index` (story), parent reindex (chapter)
 - `profile_update` -> reindex all stories by that author (if display name changed)
-- `fanfic_tags_updated` -> reindex story
-- `fanfic_translations_updated` -> reindex changed story + affected group stories
+- `fictop_tags_updated` -> reindex story
+- `fictop_translations_updated` -> reindex changed story + affected group stories
 
 Additional explicit sync-safe saves:
-- `Fanfic_Fandoms::save_story_fandoms()` calls `Fanfic_Search_Index::update_index()`
-- `Fanfic_Languages::save_story_language()` calls `Fanfic_Search_Index::update_index()`
-- `Fanfic_Custom_Taxonomies::save_story_terms()` calls `Fanfic_Search_Index::update_index()`
+- `Fictop_Fandoms::save_story_fandoms()` calls `Fictop_Search_Index::update_index()`
+- `Fictop_Languages::save_story_language()` calls `Fictop_Search_Index::update_index()`
+- `Fictop_Custom_Taxonomies::save_story_terms()` calls `Fictop_Search_Index::update_index()`
 - Warnings age sync path already calls search-index update.
 
 Why these extra calls exist:
@@ -164,24 +164,24 @@ Why these extra calls exist:
 ## Search Request Pipeline
 
 Entry function:
-- `fanfic_build_stories_query_args($params, $paged, $per_page)`
+- `fictop_build_stories_query_args($params, $paged, $per_page)`
 
 Pipeline:
 
 1. Start from published stories query skeleton.
 
 2. If user typed text search:
-- call `Fanfic_Search_Index::search(keyword, limit)` (FULLTEXT in `search_index`)
+- call `Fictop_Search_Index::search(keyword, limit)` (FULLTEXT in `search_index`)
 - get candidate IDs ranked by relevance.
 
 3. Apply facet filters using `filter_map`:
-- helper: `fanfic_get_story_ids_by_filter_map_facet(facet_type, values, require_all_values)`
+- helper: `fictop_get_story_ids_by_filter_map_facet(facet_type, values, require_all_values)`
 - each filter returns published story IDs by joining:
   - `filter_map m`
   - `search_index idx` with `idx.story_status = 'publish'`
 
 4. Intersect candidate sets:
-- helper: `fanfic_intersect_story_id_sets(current, incoming)`
+- helper: `fictop_intersect_story_id_sets(current, incoming)`
 - used for:
   - include warnings
   - genre
@@ -241,7 +241,7 @@ Implementation detail:
 ## Filter Count Pipeline (Search Form Counts)
 
 Global counts function:
-- `fanfic_get_search_filter_option_counts()`
+- `fictop_get_search_filter_option_counts()`
 
 Now reads from `filter_map` (+ publish gating via `search_index`) for:
 - statuses
@@ -253,11 +253,11 @@ Now reads from `filter_map` (+ publish gating via `search_index`) for:
 - custom taxonomy terms (`facet_type LIKE 'custom:%'`)
 
 Helpers:
-- `fanfic_get_filter_map_counts_by_facet($facet_type)`
-- `fanfic_get_custom_taxonomy_term_count(...)` now resolves taxonomy slug and reads `custom:{slug}` counts.
+- `fictop_get_filter_map_counts_by_facet($facet_type)`
+- `fictop_get_custom_taxonomy_term_count(...)` now resolves taxonomy slug and reads `custom:{slug}` counts.
 
 Cache:
-- global counts cache key: `global_filter_counts` (via `Fanfic_Cache`)
+- global counts cache key: `global_filter_counts` (via `Fictop_Cache`)
 - invalidated on reindex (`update_index`).
 
 ---
@@ -265,10 +265,10 @@ Cache:
 ## Story Card Rendering Path
 
 Card metadata preload:
-- `fanfic_preload_story_card_index_data($story_ids)` reads from `search_index`.
+- `fictop_preload_story_card_index_data($story_ids)` reads from `search_index`.
 
 Per-card accessor:
-- `fanfic_get_story_card_index_data($story_id)` returns:
+- `fictop_get_story_card_index_data($story_id)` returns:
   - `language_slug`
   - `translation_group_id`
   - `translation_count`
@@ -360,7 +360,7 @@ This is why it scales better, especially on shared hosting:
 
 - Canonical data still matters; search tables are denormalized runtime copies.
 - If search output ever looks stale, run a full search index rebuild so both tables are regenerated story-by-story.
-- Keep using `Fanfic_Search_Index::update_index($story_id)` after any future write path that changes searchable/filterable story data.
+- Keep using `Fictop_Search_Index::update_index($story_id)` after any future write path that changes searchable/filterable story data.
 
 ---
 
@@ -371,6 +371,6 @@ When changing search/filter behavior, verify:
 - `filter_map` has facet rows for all filter dimensions.
 - `update_index()` still calls `sync_filter_map()`.
 - all write paths that change facets trigger `update_index()`.
-- `fanfic_build_stories_query_args()` keeps using map helpers for facets.
-- `fanfic_get_search_filter_option_counts()` reflects the same facet logic.
+- `fictop_build_stories_query_args()` keeps using map helpers for facets.
+- `fictop_get_search_filter_option_counts()` reflects the same facet logic.
 - caches invalidated where needed (`global_filter_counts` minimum).

@@ -1,4 +1,4 @@
-=== Fanfiction Manager ===
+=== Fictopolis – Fanfiction Archive ===
 Contributors: sammu89
 Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Turn a WordPress site into a fanfiction archive, where authors publish stories a
 
 == Description ==
 
-Fanfiction Manager adds stories, chapters, member profiles and reader tools to a WordPress site. Authors write, edit and publish from the pages of the site. Administrators and moderators keep their tools in the WordPress admin area.
+Fictopolis adds stories, chapters, member profiles and reader tools to a WordPress site. Authors write, edit and publish from the pages of the site. Administrators and moderators keep their tools in the WordPress admin area.
 
 = For authors =
 
@@ -50,11 +50,11 @@ The plugin needs a permalink structure other than "Plain". It shows a notice wit
 
 = Does it work with my theme? =
 
-The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fanfiction > Layout.
+The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fictopolis > Layout.
 
 = What happens to the stories if I delete the plugin? =
 
-They stay in the database. To erase them, use the option to delete all the data in Fanfiction > Settings before you delete the plugin.
+They stay in the database. To erase them, use the option to delete all the data in Fictopolis > Settings before you delete the plugin.
 
 = Does it slow down the rest of the site? =
 
@@ -72,11 +72,11 @@ This service is provided by Google: [terms of service](https://policies.google.c
 
 = Usage statistics =
 
-An administrator can choose to send statistics about the site to the author of the plugin, Samuel Leça, to show whether the plugin is useful and where it has problems. This is off by default. It works only after an administrator ticks the box in the setup wizard or in Fanfiction > Settings > General.
+An administrator can choose to send statistics about the site to the author of the plugin, Samuel Leça, to show whether the plugin is useful and where it has problems. This is off by default. It works only after an administrator ticks the box in the setup wizard or in Fictopolis > Settings > General.
 
 When it is on, the site sends these data once a week, and also within about an hour of a fatal error of the plugin: its address, the versions of the plugin, WordPress and PHP, the features of the plugin that are on, the total number of published stories, chapters, authors, views, likes and comments, the fatal errors of the plugin (type, file, line, version and number of times, without the message), and a random key that lets the site erase its reports. It never sends the text of stories, nor data about authors or readers. When an administrator unticks the box, the reports stop and the site asks the server to erase the ones it has.
 
-The data goes to sammu.freeboxos.fr. This service is provided by the author of the plugin: [privacy policy](https://github.com/Sammu89/fanfiction/blob/main/docs/statistics-privacy.md).
+The data goes to sammu.freeboxos.fr. This service is provided by the author of the plugin: [privacy policy](https://github.com/Sammu89/Fictopolis/blob/main/docs/statistics-privacy.md).
 
 == Privacy ==
 

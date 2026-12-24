@@ -6,10 +6,10 @@
 class AppearanceTest extends WP_UnitTestCase {
 
 	public function test_unknown_choices_become_the_defaults() {
-		$this->assertSame( Fanfic_Appearance::DEFAULTS, Fanfic_Appearance::sanitize( 'broken' ) );
+		$this->assertSame( Fictop_Appearance::DEFAULTS, Fictop_Appearance::sanitize( 'broken' ) );
 		$this->assertSame(
-			Fanfic_Appearance::DEFAULTS,
-			Fanfic_Appearance::sanitize(
+			Fictop_Appearance::DEFAULTS,
+			Fictop_Appearance::sanitize(
 				array(
 					'color'      => 'red;}body{display:none',
 					'background' => 'nope',
@@ -22,7 +22,7 @@ class AppearanceTest extends WP_UnitTestCase {
 
 	public function test_saved_choices_reach_the_css() {
 		update_option(
-			Fanfic_Appearance::OPTION_NAME,
+			Fictop_Appearance::OPTION_NAME,
 			array(
 				'color'      => '#2B4C9B',
 				'background' => 'paper',
@@ -30,33 +30,33 @@ class AppearanceTest extends WP_UnitTestCase {
 				'corners'    => 'straight',
 			)
 		);
-		$css = Fanfic_Appearance::get_css();
+		$css = Fictop_Appearance::get_css();
 
-		$this->assertStringContainsString( '--fanfic-accent:#2b4c9b;', $css );
+		$this->assertStringContainsString( '--fictop-accent:#2b4c9b;', $css );
 		$this->assertStringContainsString( 'background-color:#f6f1e7', $css );
 		$this->assertStringContainsString( 'newsreader-latin-wght-normal.woff2', $css );
-		$this->assertStringContainsString( '--fanfic-radius:0px;', $css );
+		$this->assertStringContainsString( '--fictop-radius:0px;', $css );
 	}
 
 	public function test_theme_choices_load_no_font_and_paint_no_background() {
 		update_option(
-			Fanfic_Appearance::OPTION_NAME,
+			Fictop_Appearance::OPTION_NAME,
 			array(
 				'background' => 'theme',
 				'font'       => 'theme',
 			)
 		);
-		$css = Fanfic_Appearance::get_css();
+		$css = Fictop_Appearance::get_css();
 
 		$this->assertStringNotContainsString( '@font-face', $css );
 		$this->assertStringNotContainsString( 'background-color', $css );
 	}
 
 	public function test_every_font_file_exists() {
-		foreach ( Fanfic_Appearance::get_fonts() as $font ) {
+		foreach ( Fictop_Appearance::get_fonts() as $font ) {
 			foreach ( $font['files'] as $file ) {
-				$this->assertFileExists( FANFIC_PLUGIN_DIR . "assets/fonts/{$file}-latin-wght-normal.woff2" );
-				$this->assertFileExists( FANFIC_PLUGIN_DIR . "assets/fonts/{$file}-latin-ext-wght-normal.woff2" );
+				$this->assertFileExists( FICTOP_PLUGIN_DIR . "assets/fonts/{$file}-latin-wght-normal.woff2" );
+				$this->assertFileExists( FICTOP_PLUGIN_DIR . "assets/fonts/{$file}-latin-ext-wght-normal.woff2" );
 			}
 		}
 	}
@@ -65,8 +65,8 @@ class AppearanceTest extends WP_UnitTestCase {
 	 * @dataProvider colors
 	 */
 	public function test_text_can_be_read_with_any_colour( $color ) {
-		$this->assertGreaterThanOrEqual( 4, Fanfic_Appearance::get_contrast( Fanfic_Appearance::get_text_on( $color ), $color ) );
-		$this->assertGreaterThanOrEqual( 4.5, Fanfic_Appearance::get_contrast( Fanfic_Appearance::darken_until_readable( $color, '#ffffff' ), '#ffffff' ) );
+		$this->assertGreaterThanOrEqual( 4, Fictop_Appearance::get_contrast( Fictop_Appearance::get_text_on( $color ), $color ) );
+		$this->assertGreaterThanOrEqual( 4.5, Fictop_Appearance::get_contrast( Fictop_Appearance::darken_until_readable( $color, '#ffffff' ), '#ffffff' ) );
 	}
 
 	public function colors() {

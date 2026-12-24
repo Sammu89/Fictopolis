@@ -18,8 +18,8 @@ Requirements referenced:
 Requirement source: `Implementation/General.md`
 
 Current:
-- Uses custom file input + AJAX upload (`assets/js/fanfiction-image-upload.js`).
-- Upload processing via `fanfic_handle_image_upload()` and `Fanfic_AJAX_Handlers::ajax_image_upload()`.
+- Uses custom file input + AJAX upload (`assets/js/fictopolis-image-upload.js`).
+- Upload processing via `fictop_handle_image_upload()` and `Fictop_AJAX_Handlers::ajax_image_upload()`.
 - Implemented in:
   - `templates/template-story-form.php`
   - `templates/template-chapter-form.php`
@@ -35,7 +35,7 @@ Risks:
 
 
 ------------------------------------------------------------
-2) Persistent Message Header (fanfic-info-box)
+2) Persistent Message Header (fictop-info-box)
 ------------------------------------------------------------
 Requirement source: `Implementation/General.md`
 
@@ -48,7 +48,7 @@ Current:
   - `templates/template-edit-profile.php`
 
 Gap:
-- Must add a persistent header `fanfic-info-box` container to display system messages consistently.
+- Must add a persistent header `fictop-info-box` container to display system messages consistently.
 
 
 ------------------------------------------------------------
@@ -57,12 +57,12 @@ Gap:
 Requirement source: `Implementation/Ban System.md`
 
 Current:
-- User ban uses role `fanfiction_banned_user` (admin + AJAX in `includes/class-fanfic-users-admin.php`).
-- User ban triggers story block in `Fanfic_Core::handle_user_banned()`.
-- Manual block/unblock in `includes/class-fanfic-stories-table.php` sets `_fanfic_story_blocked`.
-- Blocked content hidden in public queries via `Fanfic_Core::hide_banned_users_content()`.
-- Blocked story access denies authors (`Fanfic_Core::handle_blocked_story_access()`).
-- Block message is generic (`fanfic_get_blocked_story_message()`).
+- User ban uses role `fictopolis_banned_user` (admin + AJAX in `includes/class-fictop-users-admin.php`).
+- User ban triggers story block in `Fictop_Core::handle_user_banned()`.
+- Manual block/unblock in `includes/class-fictop-stories-table.php` sets `_fictop_story_blocked`.
+- Blocked content hidden in public queries via `Fictop_Core::hide_banned_users_content()`.
+- Blocked story access denies authors (`Fictop_Core::handle_blocked_story_access()`).
+- Block message is generic (`fictop_get_blocked_story_message()`).
 
 Gaps:
 - Story block reason must be selectable from a dropdown and stored with timestamp.
@@ -79,8 +79,8 @@ Gaps:
 Requirement source: `Implementation/AdminStories.md`
 
 Current:
-- `Fanfic_Stories_Table` supports row actions (edit/view/delete) and bulk actions.
-- Bulk publish validates with `Fanfic_Validation::can_publish_story()` and shows a combined notice.
+- `Fictop_Stories_Table` supports row actions (edit/view/delete) and bulk actions.
+- Bulk publish validates with `Fictop_Validation::can_publish_story()` and shows a combined notice.
 - Granular control exists; no change required on that point.
 
 Gap:
@@ -189,12 +189,12 @@ Gaps:
 ------------------------------------------------------------
 Key Code Touchpoints (non-exhaustive)
 ------------------------------------------------------------
-- URL + wizard: `includes/class-fanfic-url-config.php`, `includes/class-fanfic-url-manager.php`, `includes/class-fanfic-wizard.php`, `includes/class-fanfic-templates.php`
+- URL + wizard: `includes/class-fictop-url-config.php`, `includes/class-fictop-url-manager.php`, `includes/class-fictop-wizard.php`, `includes/class-fictop-templates.php`
 - Search/browse: `templates/template-search-page.php`, `templates/template-story-archive.php`
-- Fandoms pattern (mirror for warnings): `includes/class-fanfic-fandoms.php`, `includes/admin/class-fanfic-fandoms-admin.php`
-- Story form: `templates/template-story-form.php`, handler `includes/handlers/class-fanfic-story-handler.php`
-- Chapter form: `templates/template-chapter-form.php`, handler `includes/handlers/class-fanfic-chapter-handler.php`
-- Profile edit: `templates/template-edit-profile.php`, handler `includes/handlers/class-fanfic-profile-handler.php`
-- Bans/blocks: `includes/class-fanfic-core.php`, `includes/class-fanfic-stories-table.php`, `includes/class-fanfic-users-admin.php`
-- Moderation: `includes/class-fanfic-moderation.php`, `includes/class-fanfic-moderation-table.php`
-- Admin menu: `includes/class-fanfic-admin.php`, `includes/class-fanfic-settings.php`, `includes/class-fanfic-taxonomies-admin.php`
+- Fandoms pattern (mirror for warnings): `includes/class-fictop-fandoms.php`, `includes/admin/class-fictop-fandoms-admin.php`
+- Story form: `templates/template-story-form.php`, handler `includes/handlers/class-fictop-story-handler.php`
+- Chapter form: `templates/template-chapter-form.php`, handler `includes/handlers/class-fictop-chapter-handler.php`
+- Profile edit: `templates/template-edit-profile.php`, handler `includes/handlers/class-fictop-profile-handler.php`
+- Bans/blocks: `includes/class-fictop-core.php`, `includes/class-fictop-stories-table.php`, `includes/class-fictop-users-admin.php`
+- Moderation: `includes/class-fictop-moderation.php`, `includes/class-fictop-moderation-table.php`
+- Admin menu: `includes/class-fictop-admin.php`, `includes/class-fictop-settings.php`, `includes/class-fictop-taxonomies-admin.php`

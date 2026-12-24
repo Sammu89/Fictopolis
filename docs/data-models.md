@@ -49,8 +49,8 @@ Changing a chapter number reorders all subsequent `menu_order` values automatica
 ## Custom Post Types (CPTs)
 - Stories: `post_type = 'story'`, hierarchical = true (post_parent = main plugin page ID).
 - Chapters: `post_type = 'chapter'`, hierarchical = true (post_parent = story ID).
-- Series: `post_type = 'fanfiction_series'`. Their stories and order are in the table `fanfic_series_stories`.
-- Collections: `post_type = 'fanfic_collection'`. A private collection has the status `private`. Their stories and order are in the table `fanfic_collection_stories`.
+- Series: `post_type = 'fictopolis_series'`. Their stories and order are in the table `fictop_series_stories`.
+- Collections: `post_type = 'fictop_collection'`. A private collection has the status `private`. Their stories and order are in the table `fictop_collection_stories`.
 
 URLs generated like `/plugin_base_name/my-story/chapter-1/`.
 
@@ -63,19 +63,19 @@ URLs generated like `/plugin_base_name/my-story/chapter-1/`.
 **Custom Taxonomies (Admin-created):**
 - Created via form at the bottom of the Taxonomies Management Page.
 - Form fields: Taxonomy Name (max 50 chars), Taxonomy Slug (max 50 chars).
-- On creation, the plugin automatically generates shortcodes (e.g., `[fanfic-custom-taxo-fandom]` and `[fanfic-custom-taxo-fandom-title]` for labels/titles).
+- On creation, the plugin automatically generates shortcodes (e.g., `[fictop-custom-taxo-fandom]` and `[fictop-custom-taxo-fandom-title]` for labels/titles).
 - Hierarchical (like categories), affecting UI (checkboxes) and queries.
 - Limited to 10 to prevent performance issues.
 - Slug must be unique and cannot match built-in taxonomies (“genre”, “status”) or existing custom taxonomies. If duplicate, error: “Taxonomy slug already exists.” If limit reached, error: “Maximum 10 custom taxonomies allowed.”
-- Slugs sanitized to prevent conflicts; prefixed with "fanfic-" for shortcodes.
+- Slugs sanitized to prevent conflicts; prefixed with "fictop-" for shortcodes.
 - When changed/deleted/created, apply bulk cache invalidation (see performance-optimization.md).
 
 ## Custom Tables
-Use a shared prefix like `wp_fanfic_` for all (e.g., `wp_fanfic_ratings`, `wp_fanfic_follows`, `wp_fanfic_follows`, `wp_fanfic_notifications`, `wp_fanfic_reports`).
+Use a shared prefix like `wp_fictop_` for all (e.g., `wp_fictop_ratings`, `wp_fictop_follows`, `wp_fictop_follows`, `wp_fictop_notifications`, `wp_fictop_reports`).
 - Make it uniform across all custom tables.
 
 ## Multisite Compatibility
 The plugin supports WordPress Multisite with strict data isolation. Each site has independent stories, chapters, taxonomies, and system pages. Custom post types (`story`, `chapter`) and taxonomies (`genre`, `status`, custom) are registered per-site, stored in site-specific tables (e.g., `wp_2_posts` for Site 2). Activation hooks (e.g., page creation, taxonomy setup) run for each blog using `switch_to_blog()`. User roles are managed per-site, allowing different roles across sites for the same user.
 
 ## Plugin Deactivation
-On plugin deactivation, all data (stories, chapters in `wp_posts`, system pages in `wp_posts`, custom tables like `wp_fanfic_ratings`) is preserved by default. A warning notice/modal prompts admins: “Do you want to delete all plugin content (stories, chapters, pages)? This cannot be undone.” If confirmed, stories, chapters, and system pages are moved to the trash (`wp_trash_post()`), and custom tables are dropped. The warning is shown only to users with `delete_posts` capability.
+On plugin deactivation, all data (stories, chapters in `wp_posts`, system pages in `wp_posts`, custom tables like `wp_fictop_ratings`) is preserved by default. A warning notice/modal prompts admins: “Do you want to delete all plugin content (stories, chapters, pages)? This cannot be undone.” If confirmed, stories, chapters, and system pages are moved to the trash (`wp_trash_post()`), and custom tables are dropped. The warning is shown only to users with `delete_posts` capability.

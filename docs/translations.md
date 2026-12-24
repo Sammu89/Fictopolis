@@ -1,6 +1,6 @@
 # Translations
 
-- Source language: English. Text domain: `fanfiction-manager`.
+- Source language: English. Text domain: `fictopolis`.
 - PHP text uses the WordPress functions (`__()`, `esc_html__()`, `_n()`).
 - JavaScript text uses `wp.i18n`. Each script that has text calls `wp_set_script_translations()` right after `wp_enqueue_script()`.
 - Use `sprintf()` with a translators comment instead of joining pieces of a sentence.
@@ -10,16 +10,16 @@
 Run these from the plugin root, with [WP-CLI](https://wp-cli.org/):
 
 ```bash
-wp i18n make-pot . languages/fanfiction-manager.pot --domain=fanfiction-manager --exclude=node_modules,vendor,tests,scripts,docs,Implementation,database --skip-audit --headers='{"Report-Msgid-Bugs-To":"https://github.com/Sammu89/fanfiction/issues"}'
+wp i18n make-pot . languages/fictopolis.pot --domain=fictopolis --exclude=node_modules,vendor,tests,scripts,docs,Implementation,database --skip-audit --headers='{"Report-Msgid-Bugs-To":"https://github.com/Sammu89/Fictopolis/issues"}'
 ```
 
 Bring the new texts into the existing translations (European Portuguese and French), then translate the empty ones in the `.po` files:
 
 ```bash
-wp i18n update-po languages/fanfiction-manager.pot languages
+wp i18n update-po languages/fictopolis.pot languages
 ```
 
-Save each new translation as `languages/fanfiction-manager-<locale>.po`, for example `fanfiction-manager-de_DE.po`. Compile after every change:
+Save each new translation as `languages/fictopolis-<locale>.po`, for example `fictopolis-de_DE.po`. Compile after every change:
 
 ```bash
 wp i18n make-mo languages

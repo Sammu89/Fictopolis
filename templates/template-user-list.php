@@ -9,7 +9,7 @@
  *
  * Uses optimized WP_User_Query for performance
  *
- * @package Fanfiction_Manager
+ * @package Fictopolis
  * @since 2.0.0
  */
 
@@ -18,18 +18,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 
-<div class="fanfic-template-wrapper">
+<div class="fictop-template-wrapper">
 	<!-- Breadcrumb Navigation -->
-	<?php fanfic_render_breadcrumb( 'members' ); ?>
+	<?php fictop_render_breadcrumb( 'members' ); ?>
 
 	<!-- Page Header -->
-	<header class="fanfic-page-header" id="fanfic-main-content">
-		<h1 class="fanfic-title  fanfic-page-title"><?php esc_html_e( 'Authors Directory', 'fanfiction-manager' ); ?></h1>
-		<p class="fanfic-page-description"><?php esc_html_e( 'Browse all authors and discover their stories', 'fanfiction-manager' ); ?></p>
+	<header class="fictop-page-header" id="fictop-main-content">
+		<h1 class="fictop-title  fictop-page-title"><?php esc_html_e( 'Authors Directory', 'fictopolis' ); ?></h1>
+		<p class="fictop-page-description"><?php esc_html_e( 'Browse all authors and discover their stories', 'fictopolis' ); ?></p>
 	</header>
 
 	<!-- Authors List -->
-	<section class="fanfic-content-section fanfic-members-directory" aria-labelledby="fanfic-main-content">
+	<section class="fictop-content-section fictop-members-directory" aria-labelledby="fictop-main-content">
 		<?php
 		// Get current page for pagination
 		$paged = ( get_query_var( 'paged' ) ) ? absint( get_query_var( 'paged' ) ) : 1;
@@ -38,9 +38,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$load_more_key = 'members-directory';
 		$args = array(
 			'role__in' => array(
-				'fanfiction_author',
-				'fanfiction_moderator',
-				'fanfiction_admin',
+				'fictopolis_author',
+				'fictopolis_moderator',
+				'fictopolis_admin',
 				'administrator', // WordPress admins
 			),
 			'orderby'  => 'display_name',
@@ -56,52 +56,52 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		if ( ! empty( $authors ) ) :
 			?>
-			<div class="fanfic-load-more-region" data-fanfic-load-more-region data-fanfic-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
-			<div class="fanfic-members-grid" data-fanfic-load-more-list>
+			<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
+			<div class="fictop-members-grid" data-fictop-load-more-list>
 				<?php
 				foreach ( $authors as $author ) :
 					// Get user object with roles (fields parameter above doesn't include roles)
 					$user_obj = get_userdata( $author->ID );
 
 					// Get published story count (optimized query)
-					$story_count = count_user_posts( $author->ID, 'fanfiction_story', true );
+					$story_count = count_user_posts( $author->ID, 'fictopolis_story', true );
 
 					// Determine special role
 					$special_role = '';
 					if ( in_array( 'administrator', (array) $user_obj->roles, true ) ) {
-						$special_role = __( 'Admin', 'fanfiction-manager' );
-					} elseif ( in_array( 'fanfiction_admin', (array) $user_obj->roles, true ) ) {
-						$special_role = __( 'Admin', 'fanfiction-manager' );
-					} elseif ( in_array( 'fanfiction_moderator', (array) $user_obj->roles, true ) ) {
-						$special_role = __( 'Moderator', 'fanfiction-manager' );
+						$special_role = __( 'Admin', 'fictopolis' );
+					} elseif ( in_array( 'fictopolis_admin', (array) $user_obj->roles, true ) ) {
+						$special_role = __( 'Admin', 'fictopolis' );
+					} elseif ( in_array( 'fictopolis_moderator', (array) $user_obj->roles, true ) ) {
+						$special_role = __( 'Moderator', 'fictopolis' );
 					}
 
 					// Get profile URL
-					$url_manager = Fanfic_URL_Manager::get_instance();
+					$url_manager = Fictop_URL_Manager::get_instance();
 					$profile_url = $url_manager->get_page_url( 'members', array( 'member_name' => $author->user_login ) );
 					?>
-					<div class="fanfic-member-card">
-						<div class="fanfic-member-avatar">
+					<div class="fictop-member-card">
+						<div class="fictop-member-avatar">
 							<a href="<?php echo esc_url( $profile_url ); ?>" aria-hidden="true" tabindex="-1">
 								<?php echo get_avatar( $author->ID, 80, '', $author->display_name ); ?>
 							</a>
 						</div>
-						<div class="fanfic-member-info">
-							<h2 class="fanfic-member-name">
+						<div class="fictop-member-info">
+							<h2 class="fictop-member-name">
 								<a href="<?php echo esc_url( $profile_url ); ?>">
 									<?php echo esc_html( $author->display_name ); ?>
 								</a>
 								<?php if ( $special_role ) : ?>
-									<span class="fanfic-badge is-info fanfic-role-<?php echo esc_attr( strtolower( $special_role ) ); ?>" data-badge-type="status" data-badge-scope="user-role">
+									<span class="fictop-badge is-info fictop-role-<?php echo esc_attr( strtolower( $special_role ) ); ?>" data-badge-type="status" data-badge-scope="user-role">
 										<?php echo esc_html( $special_role ); ?>
 									</span>
 								<?php endif; ?>
 							</h2>
-							<p class="fanfic-member-stats">
+							<p class="fictop-member-stats">
 								<?php
 								printf(
 									/* translators: %d: number of stories */
-									esc_html( _n( '%d visible story', '%d visible stories', $story_count, 'fanfiction-manager' ) ),
+									esc_html( _n( '%d visible story', '%d visible stories', $story_count, 'fictopolis' ) ),
 									absint( $story_count )
 								);
 								?>
@@ -118,7 +118,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			if ( $total_pages > 1 ) :
 				?>
-				<nav class="fanfic-pagination" role="navigation" aria-label="<?php esc_attr_e( 'Authors pagination', 'fanfiction-manager' ); ?>" data-fanfic-load-more-pagination data-fanfic-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
+				<nav class="fictop-pagination" role="navigation" aria-label="<?php esc_attr_e( 'Authors pagination', 'fictopolis' ); ?>" data-fictop-load-more-pagination data-fictop-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
 					<?php
 					echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 						array(
@@ -126,8 +126,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 							'format'    => 'page/%#%/',
 							'current'   => $paged,
 							'total'     => $total_pages,
-							'prev_text' => __( '&laquo; Previous', 'fanfiction-manager' ),
-							'next_text' => __( 'Next &raquo;', 'fanfiction-manager' ),
+							'prev_text' => __( '&laquo; Previous', 'fictopolis' ),
+							'next_text' => __( 'Next &raquo;', 'fictopolis' ),
 							'mid_size'  => 2,
 							'end_size'  => 1,
 						)
@@ -141,9 +141,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php
 		else :
 			?>
-			<div class="fanfic-empty-state" role="status">
+			<div class="fictop-empty-state" role="status">
 				<span class="dashicons dashicons-groups" aria-hidden="true"></span>
-				<p><?php esc_html_e( 'No authors found.', 'fanfiction-manager' ); ?></p>
+				<p><?php esc_html_e( 'No authors found.', 'fictopolis' ); ?></p>
 			</div>
 			<?php
 		endif;
@@ -151,5 +151,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</section>
 
 	<!-- Breadcrumb Navigation (Bottom) -->
-	<?php fanfic_render_breadcrumb( 'members', array( 'position' => 'bottom' ) ); ?>
+	<?php fictop_render_breadcrumb( 'members', array( 'position' => 'bottom' ) ); ?>
 </div>

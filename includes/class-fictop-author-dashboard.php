@@ -1,0 +1,318 @@
+<?php
+/**
+ * Author Dashboard Class
+ *
+ * Manages author dashboard deletion, chapter ordering, and author promotion.
+ *
+ * @package Fictopolis
+ * @since 1.0.0
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Fictop_Author_Dashboard
+ *
+ * Handles the remaining author dashboard operations after consolidating
+ * create and edit flows into the dedicated handler classes.
+ *
+ * @since 1.0.0
+ */
+class Fictop_Author_Dashboard {
+
+	/**
+	 * Initialize the class and register hooks.
+	 *
+	 * @since 1.0.0
+	 */
+	public static function init() {
+		$instance = new self();
+		$instance->register_hooks();
+	}
+
+	/**
+	 * Register action and filter hooks.
+	 *
+	 * @since 1.0.0
+	 */
+	public function register_hooks() {
+		add_action( 'wp_ajax_fictop_story_delete', array( $this, 'handle_delete_story' ) );
+
+		// AJAX handlers for chapter operations
+		add_action( 'wp_ajax_fictop_chapters_reorder', array( $this, 'handle_reorder_chapters' ) );
+
+		// Hook to automatically promote reader to author on first published story
+		add_action( 'fictop_story_validated', array( $this, 'maybe_promote_to_author' ), 10, 2 );
+	}
+
+	/**
+	 * Handle story deletion.
+	 *
+	 * Permanently deletes a story and all its chapters.
+	 *
+	 * @since 1.0.0
+	 */
+	public function handle_delete_story() {
+		// Verify nonce
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fictop_delete_story' ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Security verification failed. Please refresh the page and try again.', 'fictopolis' ),
+				),
+				403
+			);
+		}
+
+		// Check user capability
+		if ( ! current_user_can( 'delete_fictopolis_stories' ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'You do not have permission to delete stories.', 'fictopolis' ),
+				),
+				403
+			);
+		}
+
+		// Get story ID
+		$story_id = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0;
+		if ( ! $story_id ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Story ID is required.', 'fictopolis' ),
+				),
+				400
+			);
+		}
+
+		// Verify story exists
+		$story = get_post( $story_id );
+		if ( ! $story || $story->post_type !== 'fictopolis_story' ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Story not found.', 'fictopolis' ),
+				),
+				404
+			);
+		}
+
+		// Owners and moderators only; blocked stories can only be deleted by moderators
+		if ( ! current_user_can( 'delete_post', $story_id ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'You do not have permission to delete this story.', 'fictopolis' ),
+				),
+				403
+			);
+		}
+
+		// Delete all chapters first
+		$chapters = get_children(
+			array(
+				'post_parent'    => $story_id,
+				'post_type'      => 'fictopolis_chapter',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+
+		// Delete chapters with error checking
+		$chapter_errors = array();
+		foreach ( $chapters as $chapter_id ) {
+			$chapter_result = wp_delete_post( $chapter_id, true );
+			if ( ! $chapter_result || is_wp_error( $chapter_result ) ) {
+				$error_message = is_wp_error( $chapter_result ) ? $chapter_result->get_error_message() : 'Unknown error';
+				/* translators: 1: chapter ID, 2: error message */
+				$chapter_errors[] = sprintf( __( 'Failed to delete chapter %1$d: %2$s', 'fictopolis' ), $chapter_id, $error_message );
+			}
+		}
+
+		// If any chapters failed to delete, report error
+		if ( ! empty( $chapter_errors ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Failed to delete some chapters.', 'fictopolis' ),
+					'errors'  => $chapter_errors,
+				),
+				500
+			);
+		}
+
+		$result = wp_delete_post( $story_id, true );
+
+		// Check for errors
+		if ( ! $result || is_wp_error( $result ) ) {
+			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fictopolis' );
+			wp_send_json_error(
+				array(
+					/* translators: %s: error message */
+					'message' => sprintf( __( 'Failed to delete story: %s', 'fictopolis' ), $error_message ),
+				),
+				500
+			);
+		}
+
+		// Verify the post was actually deleted
+		$verify = get_post( $story_id );
+		if ( $verify && 'trash' !== $verify->post_status ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Delete operation completed but story still exists in database.', 'fictopolis' ),
+				),
+				500
+			);
+		}
+
+		// Prepare success response
+		$response = array(
+			'message' => __( 'Story and all chapters deleted successfully.', 'fictopolis' ),
+			'data'    => array(
+				'redirect_url' => fictop_get_dashboard_url(),
+			),
+		);
+
+		wp_send_json_success( $response );
+	}
+
+
+	/**
+	 * Handle chapter reordering.
+	 *
+	 * @since 1.0.0
+	 */
+	public function handle_reorder_chapters() {
+		// Verify nonce
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fictop_reorder_chapters' ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'Security verification failed. Please refresh the page and try again.', 'fictopolis' ),
+				),
+				403
+			);
+		}
+
+		$story_id    = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0;
+		$chapter_ids = isset( $_POST['chapter_order'] ) && is_array( $_POST['chapter_order'] ) ? array_map( 'absint', wp_unslash( $_POST['chapter_order'] ) ) : array();
+
+		// Accepted co-authors can manage chapters as well.
+		if ( 'fictopolis_story' !== get_post_type( $story_id ) || ! current_user_can( 'edit_fictopolis_story', $story_id ) || ! fictop_current_user_can_edit( 'story', $story_id ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'You do not have permission to reorder chapters for this story.', 'fictopolis' ),
+				),
+				403
+			);
+		}
+
+		if ( ! self::reorder_chapters( $story_id, $chapter_ids ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'The chapters of this story have changed. Please refresh the page and try again.', 'fictopolis' ),
+				),
+				409
+			);
+		}
+
+		wp_send_json_success(
+			array(
+				'message' => __( 'Chapters reordered successfully.', 'fictopolis' ),
+			)
+		);
+	}
+
+	/**
+	 * Reorder chapters for a story.
+	 *
+	 * The chapters share out the numbers they already have, so a gap in the
+	 * numbering stays where it is. The prologue and the epilogue have a fixed place.
+	 *
+	 * @since 1.0.0
+	 * @param int   $story_id    Story ID.
+	 * @param int[] $chapter_ids IDs of all the regular chapters, in the desired order.
+	 * @return bool False if the IDs are not exactly the regular chapters of the story.
+	 */
+	public static function reorder_chapters( $story_id, $chapter_ids ) {
+		$numbers = array();
+		$posts   = get_posts(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'future' ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $posts as $chapter_id ) {
+			if ( ! in_array( get_post_meta( $chapter_id, '_fictop_chapter_type', true ), array( 'prologue', 'epilogue' ), true ) ) {
+				$numbers[ $chapter_id ] = absint( get_post_meta( $chapter_id, '_fictop_chapter_number', true ) );
+			}
+		}
+
+		if ( ! $numbers || count( $chapter_ids ) !== count( $numbers ) || array_diff( array_keys( $numbers ), $chapter_ids ) ) {
+			return false;
+		}
+
+		sort( $numbers );
+		$previous = 0;
+		foreach ( array_values( $chapter_ids ) as $index => $chapter_id ) {
+			// Hidden chapters may repeat a number or have none.
+			$previous = max( $previous + 1, $numbers[ $index ] );
+			update_post_meta( $chapter_id, '_fictop_chapter_number', $previous );
+		}
+
+		Fictop_Cache::invalidate_story( $story_id );
+
+		return true;
+	}
+
+	/**
+	 * Maybe promote user to author role.
+	 *
+	 * Automatically promotes a user to Fictop_Author role when they publish
+	 * their first validated story.
+	 *
+	 * @since 1.0.0
+	 * @param int  $story_id Story ID.
+	 * @param bool $is_valid Whether the story is valid.
+	 */
+	public function maybe_promote_to_author( $story_id, $is_valid ) {
+		if ( ! $is_valid ) {
+			return;
+		}
+
+		$story = get_post( $story_id );
+		if ( ! $story || $story->post_status !== 'publish' ) {
+			return;
+		}
+
+		$user_id = absint( $story->post_author );
+		$user = get_user_by( 'id', $user_id );
+
+		if ( ! $user ) {
+			return;
+		}
+
+		// Check if user is currently a reader
+		if ( in_array( 'fictopolis_reader', (array) $user->roles, true ) ) {
+			// Check if they have any other published stories
+			$published_stories = get_posts(
+				array(
+					'author'         => $user_id,
+					'post_type'      => 'fictopolis_story',
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				)
+			);
+
+			// If this is their first published story, promote to author
+			if ( count( $published_stories ) === 1 ) {
+				$user->remove_role( 'fictopolis_reader' );
+				$user->add_role( 'fictopolis_author' );
+			}
+		}
+	}
+}

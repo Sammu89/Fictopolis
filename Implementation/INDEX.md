@@ -70,8 +70,8 @@ Final manual QA pass across browse/search, authoring, admin UI, and media upload
 **Files to Review:**
 - `templates/template-story-archive.php`
 - `includes/functions.php`
-- `includes/class-fanfic-ajax-handlers.php`
-- `assets/js/fanfiction-browse.js`
+- `includes/class-fictop-ajax-handlers.php`
+- `assets/js/fictopolis-browse.js`
 
 ---
 
@@ -168,10 +168,10 @@ Phase 0 (Decision Lock)
 **Progress:** 6/6 decisions made
 
 **Final Decisions:**
-- [x] Search index storage: Custom table (`fanfic_story_search_index`)
-- [x] Warnings storage: Custom tables (`fanfic_warnings` + `fanfic_story_warnings`)
-- [x] Tags storage: Post meta (`_fanfic_visible_tags` + `_fanfic_invisible_tags`)
-- [x] Moderation log storage: Custom table (`fanfic_moderation_log`)
+- [x] Search index storage: Custom table (`fictop_story_search_index`)
+- [x] Warnings storage: Custom tables (`fictop_warnings` + `fictop_story_warnings`)
+- [x] Tags storage: Post meta (`_fictop_visible_tags` + `_fictop_invisible_tags`)
+- [x] Moderation log storage: Custom table (`fictop_moderation_log`)
 - [x] Author access to blocked stories: View allowed, edit/delete disabled
 - [x] Rule-change auto-draft notification: UI only (persistent info-box)
 - [x] Document all decisions in `Master Implementation Plan.md`
@@ -192,20 +192,20 @@ Phase 0 (Decision Lock)
 
 #### 1.1 Database Tables ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-database-setup.php`
+- `includes/class-fictop-database-setup.php`
 
 **Tasks:**
-- [x] Add `fanfic_warnings` table (id, slug, name, min_age enum, description, is_sexual, is_pornographic, enabled)
-- [x] Add `fanfic_story_warnings` relation table (story_id, warning_id)
-- [x] Add `fanfic_story_search_index` table (story_id, indexed_text longtext, updated_at, FULLTEXT index)
-- [x] Add `fanfic_moderation_log` table (id, actor_id, action, target_type, target_id, reason, created_at)
+- [x] Add `fictop_warnings` table (id, slug, name, min_age enum, description, is_sexual, is_pornographic, enabled)
+- [x] Add `fictop_story_warnings` relation table (story_id, warning_id)
+- [x] Add `fictop_story_search_index` table (story_id, indexed_text longtext, updated_at, FULLTEXT index)
+- [x] Add `fictop_moderation_log` table (id, actor_id, action, target_type, target_id, reason, created_at)
 - [x] Add appropriate indexes to all tables (slug, enabled, min_age, story_id, warning_id, FULLTEXT, etc.)
 - [x] Updated DB version from 1.1.0 to 1.2.0
 - [x] Updated all helper methods (drop_tables, truncate_tables, optimize_tables, repair_tables, get_table_info, tables_exist)
 
 #### 1.2 Settings Defaults ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-settings.php`
+- `includes/class-fictop-settings.php`
 
 **Tasks:**
 - [x] Add default: `allow_sexual_content` (true)
@@ -215,21 +215,21 @@ Phase 0 (Decision Lock)
 
 #### 1.3 Seed Data ✅ COMPLETED
 **Files Created/Modified:**
-- `includes/class-fanfic-warnings.php` (NEW FILE - 600+ lines)
-- `includes/class-fanfic-core.php` (integrated warnings class)
+- `includes/class-fictop-warnings.php` (NEW FILE - 600+ lines)
+- `includes/class-fictop-core.php` (integrated warnings class)
 
 **Tasks:**
 - [x] Create seed data for default warnings (18 predefined warnings)
 - [x] Hook seeding to init (run once via maybe_seed_warnings)
-- [x] Created full Fanfic_Warnings class with CRUD operations
+- [x] Created full Fictop_Warnings class with CRUD operations
 - [x] Added methods: get_all, get_by_id, get_by_slug, get_story_warnings, save_story_warnings
 - [x] Added calculate_derived_age method for age rating calculation
 - [x] Added get_available_warnings (respects content restrictions)
 - [x] Added cleanup_story_relations hook for post deletion
-- [x] Integrated into core plugin (require + init in class-fanfic-core.php)
+- [x] Integrated into core plugin (require + init in class-fictop-core.php)
 
 **Verification Checklist:**
-- [x] All 4 tables exist in database (fanfic_warnings, fanfic_story_warnings, fanfic_story_search_index, fanfic_moderation_log)
+- [x] All 4 tables exist in database (fictop_warnings, fictop_story_warnings, fictop_story_search_index, fictop_moderation_log)
 - [x] Indexes are created correctly (PRIMARY, UNIQUE, FULLTEXT, composite keys)
 - [x] Default warnings class ready to insert 18 warnings on first init
 - [x] Settings defaults added (allow_sexual_content: true, allow_pornographic_content: false)
@@ -249,7 +249,7 @@ Phase 0 (Decision Lock)
 
 #### 2.1 Warnings Core ✅ COMPLETED
 **Files Created:**
-- `includes/class-fanfic-warnings.php` (created in Phase 1.3)
+- `includes/class-fictop-warnings.php` (created in Phase 1.3)
 
 **Tasks:**
 - [x] CRUD functions for warnings (create_warning, update_warning, get_all, get_by_id, get_by_slug)
@@ -265,26 +265,26 @@ Phase 0 (Decision Lock)
 - `includes/functions.php`
 
 **Tasks:**
-- [x] Define meta keys: `_fanfic_visible_tags` and `_fanfic_invisible_tags` (as constants)
-- [x] Sanitization function (fanfic_sanitize_tag - lowercase, trim, remove special chars)
-- [x] Normalization function (fanfic_normalize_tags - dedupe, limits)
-- [x] Enforce limits (5 visible via FANFIC_MAX_VISIBLE_TAGS, 10 invisible via FANFIC_MAX_INVISIBLE_TAGS)
-- [x] Get/set helper functions (fanfic_get_visible_tags, fanfic_save_visible_tags, fanfic_get_invisible_tags, fanfic_save_invisible_tags, fanfic_save_all_tags)
-- [x] Render function for display (fanfic_render_visible_tags)
-- [x] Search indexing helper (fanfic_get_tags_for_indexing)
-- [x] Integrated with search index (fires fanfic_tags_updated action)
+- [x] Define meta keys: `_fictop_visible_tags` and `_fictop_invisible_tags` (as constants)
+- [x] Sanitization function (fictop_sanitize_tag - lowercase, trim, remove special chars)
+- [x] Normalization function (fictop_normalize_tags - dedupe, limits)
+- [x] Enforce limits (5 visible via FICTOP_MAX_VISIBLE_TAGS, 10 invisible via FICTOP_MAX_INVISIBLE_TAGS)
+- [x] Get/set helper functions (fictop_get_visible_tags, fictop_save_visible_tags, fictop_get_invisible_tags, fictop_save_invisible_tags, fictop_save_all_tags)
+- [x] Render function for display (fictop_render_visible_tags)
+- [x] Search indexing helper (fictop_get_tags_for_indexing)
+- [x] Integrated with search index (fires fictop_tags_updated action)
 
 #### 2.3 Search Index Core ✅ COMPLETED
 **Files Created/Modified:**
-- `includes/class-fanfic-search-index.php` (NEW - 400+ lines)
-- `includes/class-fanfic-core.php` (integrated)
+- `includes/class-fictop-search-index.php` (NEW - 400+ lines)
+- `includes/class-fictop-core.php` (integrated)
 - `includes/functions.php` (tags integration)
 
 **Tasks:**
 - [x] Build indexed text from: title, intro, author name, chapter titles, visible tags, invisible tags (build_index_text)
 - [x] Hook to story save/update (on_story_save)
 - [x] Hook to chapter add/edit/delete (on_chapter_save, on_chapter_delete)
-- [x] Hook to tag updates (on_tags_updated via fanfic_tags_updated action)
+- [x] Hook to tag updates (on_tags_updated via fictop_tags_updated action)
 - [x] Hook to author profile updates (on_author_profile_update - updates all stories when display_name changes)
 - [x] Create batch rebuild routine (rebuild_all with batching support)
 - [x] FULLTEXT search implementation (search method using MATCH...AGAINST)
@@ -293,25 +293,25 @@ Phase 0 (Decision Lock)
 
 #### 2.4 Ban/Block Enhancements ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-core.php`
+- `includes/class-fictop-core.php`
 - `includes/functions.php`
 
 **Tasks:**
-- [x] Add meta fields: `_fanfic_block_type`, `_fanfic_block_reason`, `_fanfic_blocked_timestamp`
+- [x] Add meta fields: `_fictop_block_type`, `_fictop_block_reason`, `_fictop_blocked_timestamp`
 - [x] Updated handle_user_banned to use new metadata structure
 - [x] Updated handle_user_unbanned to clean up new metadata
 - [x] Implement "view allowed, edit/delete disabled" for authors (handle_blocked_story_access updated)
-- [x] Create "rule change" auto-draft path (fanfic_autodraft_for_rule_change function)
-- [x] Auto-draft metadata: `_fanfic_autodraft_rule_change`, `_fanfic_autodraft_reason`, `_fanfic_autodraft_timestamp`
-- [x] Update block message function to show specific reasons (fanfic_get_blocked_story_message with story_id parameter)
+- [x] Create "rule change" auto-draft path (fictop_autodraft_for_rule_change function)
+- [x] Auto-draft metadata: `_fictop_autodraft_rule_change`, `_fictop_autodraft_reason`, `_fictop_autodraft_timestamp`
+- [x] Update block message function to show specific reasons (fictop_get_blocked_story_message with story_id parameter)
 - [x] Differentiate ban-block vs manual-block vs rule-change in messages
-- [x] Helper functions: fanfic_block_story, fanfic_unblock_story, fanfic_is_story_blocked, fanfic_get_block_info
-- [x] Rule change helpers: fanfic_autodraft_for_rule_change, fanfic_is_autodrafted_for_rule, fanfic_get_autodraft_info, fanfic_clear_autodraft_flag
+- [x] Helper functions: fictop_block_story, fictop_unblock_story, fictop_is_story_blocked, fictop_get_block_info
+- [x] Rule change helpers: fictop_autodraft_for_rule_change, fictop_is_autodrafted_for_rule, fictop_get_autodraft_info, fictop_clear_autodraft_flag
 
 #### 2.5 Moderation Logging ✅ COMPLETED
 **Files Created/Modified:**
-- `includes/class-fanfic-moderation-log.php` (NEW - 400+ lines)
-- `includes/class-fanfic-core.php` (integrated)
+- `includes/class-fictop-moderation-log.php` (NEW - 400+ lines)
+- `includes/class-fictop-core.php` (integrated)
 
 **Tasks:**
 - [x] Create log insert helper function (insert method with full validation)
@@ -328,9 +328,9 @@ Phase 0 (Decision Lock)
 - [x] Search index updates when story/chapter/tag/author changes (hooks in place)
 - [x] Warnings saved correctly and derived age calculates properly (full implementation from Phase 1)
 - [x] Tags saved with limits enforced (5 visible, 10 invisible enforced in normalization)
-- [x] Block reasons stored and retrievable (fanfic_get_block_info returns type, reason, timestamp)
+- [x] Block reasons stored and retrievable (fictop_get_block_info returns type, reason, timestamp)
 - [x] Moderation log entries created for all actions (hooks for ban, unban, block, unblock)
-- [x] Hooks fire actions: fanfic_user_banned, fanfic_user_unbanned, fanfic_story_blocked, fanfic_story_unblocked
+- [x] Hooks fire actions: fictop_user_banned, fictop_user_unbanned, fictop_story_blocked, fictop_story_unblocked
 - [x] Update this INDEX.md: Phase 2 status to ✅ COMPLETED
 - [x] Update "What to Do Next" to Phase 3 (Admin UI) or Phase 4 (Frontend)
 
@@ -345,9 +345,9 @@ Phase 0 (Decision Lock)
 
 #### 3.1 Admin Menu Refactor ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-admin.php`
-- `includes/class-fanfic-settings.php`
-- `includes/class-fanfic-taxonomies-admin.php`
+- `includes/class-fictop-admin.php`
+- `includes/class-fictop-settings.php`
+- `includes/class-fictop-taxonomies-admin.php`
 
 **Tasks:**
 - [x] Rename "Stories" to "Story list"
@@ -371,10 +371,10 @@ Phase 0 (Decision Lock)
 
 #### 3.2 Warnings Admin UI ✅ COMPLETED
 **Files Created:**
-- `includes/admin/class-fanfic-warnings-admin.php` (NEW FILE - 600+ lines)
+- `includes/admin/class-fictop-warnings-admin.php` (NEW FILE - 600+ lines)
 
 **Files Modified:**
-- `includes/class-fanfic-core.php` (integrated warnings admin class)
+- `includes/class-fictop-core.php` (integrated warnings admin class)
 
 **Tasks:**
 - [x] Create warnings admin page (mirror fandoms pattern)
@@ -388,19 +388,19 @@ Phase 0 (Decision Lock)
 
 #### 3.3 Story List Notices ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-stories-table.php`
+- `includes/class-fictop-stories-table.php`
 
 **Tasks:**
 - [x] Added block reason dropdown/modal for bulk block actions
 - [x] Display block reason in Publication Status column
 - [x] Created get_block_reason_labels() with 12 predefined reasons
 - [x] Added render_block_reason_modal() with reason selection
-- [x] Fire fanfic_story_blocked hook for moderation log
-- [x] Fire fanfic_story_unblocked hook for moderation log
+- [x] Fire fictop_story_blocked hook for moderation log
+- [x] Fire fictop_story_unblocked hook for moderation log
 
 #### 3.4 Moderation Log Tab ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-moderation.php`
+- `includes/class-fictop-moderation.php`
 
 **Tasks:**
 - [x] Created tabbed interface (Queue, Log)
@@ -431,10 +431,10 @@ Phase 0 (Decision Lock)
 #### 4.1 Story Form
 **Files Modified:**
 - `templates/template-story-form.php`
-- `includes/handlers/class-fanfic-story-handler.php`
+- `includes/handlers/class-fictop-story-handler.php`
 
 **Tasks:**
-- [x] Add persistent `fanfic-info-box` header container (always present)
+- [x] Add persistent `fictop-info-box` header container (always present)
 - [x] Add warnings selector (enabled warnings only, multi-select with age badges)
 - [x] Add visible tags input (max 5, comma-separated)
 - [x] Add invisible tags input (max 10, comma-separated)
@@ -446,7 +446,7 @@ Phase 0 (Decision Lock)
 - `templates/template-chapter-form.php`
 
 **Tasks:**
-- [x] Add persistent `fanfic-info-box` header container
+- [x] Add persistent `fictop-info-box` header container
 - [x] Display block reason if chapter/story is blocked
 - [x] Show different message for ban-block vs manual-block (12 reason codes)
 
@@ -455,14 +455,14 @@ Phase 0 (Decision Lock)
 - `templates/template-edit-profile.php`
 
 **Tasks:**
-- [x] Add persistent `fanfic-info-box` header container
+- [x] Add persistent `fictop-info-box` header container
 - [x] Display user story stats in header
 
 #### 4.4 Story View + Archive
 **Files Modified:**
 - `templates/template-story-view.php`
 - `templates/template-story-archive.php`
-- `includes/shortcodes/class-fanfic-shortcodes-story.php`
+- `includes/shortcodes/class-fictop-shortcodes-story.php`
 
 **Tasks:**
 - [x] Render visible tags on story view page (via [story-visible-tags] shortcode)
@@ -493,7 +493,7 @@ Phase 0 (Decision Lock)
 
 #### 5.1 Replace Search Implementation
 **Files Modified:**
-- `includes/class-fanfic-search-index.php`
+- `includes/class-fictop-search-index.php`
 - `includes/functions.php`
 
 **Tasks:**
@@ -514,8 +514,8 @@ Phase 0 (Decision Lock)
 
 #### 5.3 AJAX Enhancement (Optional)
 **Files Created/Modified:**
-- `includes/class-fanfic-ajax-handlers.php`
-- `assets/js/fanfiction-browse.js` (NEW)
+- `includes/class-fictop-ajax-handlers.php`
+- `assets/js/fictopolis-browse.js` (NEW)
 
 **Tasks:**
 - [x] Create AJAX endpoint returning filtered results
@@ -551,18 +551,18 @@ Phase 0 (Decision Lock)
 
 #### 6.1 Wizard Updates ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-wizard.php`
+- `includes/class-fictop-wizard.php`
 
 **Tasks:**
 - [x] Add base slug toggle option (on/off)
 - [x] Add explanatory card about base slug vs root
 - [x] Update step validation
-- [x] Save choice to `fanfic_use_base_slug` option
+- [x] Save choice to `fictop_use_base_slug` option
 
 #### 6.2 System Page Creation ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-url-config.php`
-- `includes/class-fanfic-templates.php`
+- `includes/class-fictop-url-config.php`
+- `includes/class-fictop-templates.php`
 
 **Tasks:**
 - [x] Implement Scenario 1: Base slug + custom homepage
@@ -571,11 +571,11 @@ Phase 0 (Decision Lock)
 - [x] Implement Scenario 4: No base slug + stories as homepage (set WP homepage to posts)
 - [x] Detect slug conflicts, append `-ff` when needed
 - [x] Set WP homepage settings for scenarios 3 & 4
-- [x] Store scenario mode in `fanfic_homepage_mode` option
+- [x] Store scenario mode in `fictop_homepage_mode` option
 
 #### 6.3 Admin Warnings ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-templates.php`
+- `includes/class-fictop-templates.php`
 
 **Tasks:**
 - [x] Detect if WP homepage changed externally
@@ -586,7 +586,7 @@ Phase 0 (Decision Lock)
 
 #### 6.4 Switch Mode Support ✅ COMPLETED
 **Files Modified:**
-- `includes/class-fanfic-url-config.php`
+- `includes/class-fictop-url-config.php`
 
 **Tasks:**
 - [x] Allow switching between base slug and no base slug modes
@@ -615,9 +615,9 @@ Phase 0 (Decision Lock)
 
 #### 7.1 Shared Helper ✅ COMPLETED
 **Files Created/Modified:**
-- `assets/js/fanfiction-image-upload.js` (completely rewritten with wp.media integration)
-- `assets/css/fanfiction-frontend.css` (added dropzone styles)
-- `includes/class-fanfic-core.php` (updated script enqueuing with wp-media dependencies)
+- `assets/js/fictopolis-image-upload.js` (completely rewritten with wp.media integration)
+- `assets/css/fictopolis-frontend.css` (added dropzone styles)
+- `includes/class-fictop-core.php` (updated script enqueuing with wp-media dependencies)
 
 **Tasks:**
 - [x] Create reusable JS helper using WP media modal
@@ -625,8 +625,8 @@ Phase 0 (Decision Lock)
 - [x] Handle upload via WP media library
 - [x] Populate URL field after selection
 - [x] Remove old custom AJAX upload code
-- [x] Added FanficMediaUploader class with full API
-- [x] Auto-initialization for elements with `.fanfic-image-dropzone` class
+- [x] Added FictopMediaUploader class with full API
+- [x] Auto-initialization for elements with `.fictop-image-dropzone` class
 - [x] Preview functionality with remove button
 - [x] Drag-and-drop support
 - [x] Error handling and visual feedback
@@ -695,16 +695,16 @@ Phase 0 (Decision Lock)
   - Rule-change notifications via UI only
 - **Phase 1 (Schema + Migrations) COMPLETED:**
   - Phase 1.1: Added 4 new database tables
-    - fanfic_warnings (id, slug, name, min_age enum, description, is_sexual, is_pornographic, enabled)
-    - fanfic_story_warnings (relation table with composite indexes)
-    - fanfic_story_search_index (with FULLTEXT index for performance)
-    - fanfic_moderation_log (actor, action, target_type, target_id, reason, created_at)
+    - fictop_warnings (id, slug, name, min_age enum, description, is_sexual, is_pornographic, enabled)
+    - fictop_story_warnings (relation table with composite indexes)
+    - fictop_story_search_index (with FULLTEXT index for performance)
+    - fictop_moderation_log (actor, action, target_type, target_id, reason, created_at)
   - Phase 1.2: Added settings defaults
     - allow_sexual_content: true (default enabled)
     - allow_pornographic_content: false (default disabled)
     - Added sanitization for all boolean settings
   - Phase 1.3: Created warnings system
-    - New file: class-fanfic-warnings.php (600+ lines)
+    - New file: class-fictop-warnings.php (600+ lines)
     - 18 predefined warnings ready to seed on first init
     - Full CRUD operations, age calculation, content restriction filtering
     - Integrated into core plugin initialization
@@ -716,7 +716,7 @@ Phase 0 (Decision Lock)
   - Phase 2.3: Search index system with FULLTEXT, automatic indexing on save/update
   - Phase 2.4: Ban/block enhancements with reasons, timestamps, types, author view permissions
   - Phase 2.5: Moderation logging with full audit trail
-  - Created 3 new classes: Fanfic_Search_Index, Fanfic_Moderation_Log (Fanfic_Warnings from Phase 1)
+  - Created 3 new classes: Fictop_Search_Index, Fictop_Moderation_Log (Fictop_Warnings from Phase 1)
   - Added 20+ tag helper functions
   - Added 10+ block/ban helper functions
   - All hooks integrated into core plugin
@@ -747,7 +747,7 @@ Phase 0 (Decision Lock)
   - Mode switcher with warnings about SEO impact
   - Conflict resolution with `-ff` suffix
 - **Phase 7 (Media Upload UX) COMPLETED:**
-  - Completely rewrote `fanfiction-image-upload.js` to use WordPress Media Library
+  - Completely rewrote `fictopolis-image-upload.js` to use WordPress Media Library
   - Replaced custom AJAX uploads with wp.media modal integration
   - Added dropzone UI with click and drag-and-drop support
   - Updated all three templates (story, chapter, profile) with dropzone
@@ -764,17 +764,17 @@ Phase 0 (Decision Lock)
 
 ### Key Files by Function
 **Database Layer:**
-- `includes/class-fanfic-database-setup.php` - Schema definitions
+- `includes/class-fictop-database-setup.php` - Schema definitions
 
 **Core Logic:**
-- `includes/class-fanfic-core.php` - Main plugin class
-- `includes/class-fanfic-validation.php` - Validation rules
+- `includes/class-fictop-core.php` - Main plugin class
+- `includes/class-fictop-validation.php` - Validation rules
 - `includes/functions.php` - Helper functions
 
 **Admin Interface:**
-- `includes/class-fanfic-admin.php` - Admin menu structure
-- `includes/class-fanfic-settings.php` - Settings pages
-- `includes/class-fanfic-stories-table.php` - Story list table
+- `includes/class-fictop-admin.php` - Admin menu structure
+- `includes/class-fictop-settings.php` - Settings pages
+- `includes/class-fictop-stories-table.php` - Story list table
 
 **Frontend Templates:**
 - `templates/template-story-form.php` - Story create/edit
@@ -784,13 +784,13 @@ Phase 0 (Decision Lock)
 - `templates/template-search-page.php` - Search interface
 
 **Handlers:**
-- `includes/handlers/class-fanfic-story-handler.php` - Story CRUD
-- `includes/handlers/class-fanfic-chapter-handler.php` - Chapter CRUD
-- `includes/handlers/class-fanfic-profile-handler.php` - Profile updates
+- `includes/handlers/class-fictop-story-handler.php` - Story CRUD
+- `includes/handlers/class-fictop-chapter-handler.php` - Chapter CRUD
+- `includes/handlers/class-fictop-profile-handler.php` - Profile updates
 
 ### Pattern References
 **To Mirror for New Features:**
-- Fandoms system: `includes/class-fanfic-fandoms.php` + `includes/admin/class-fanfic-fandoms-admin.php`
+- Fandoms system: `includes/class-fictop-fandoms.php` + `includes/admin/class-fictop-fandoms-admin.php`
 
 ---
 

@@ -1,4 +1,4 @@
-# Fanfiction Manager Plugin - Executive Overview
+# Fictopolis Plugin - Executive Overview
 
 ## Core Purpose
 Enable independent fanfiction communities to operate on WordPress without relying on external platforms, while maintaining full data ownership and customization control.
@@ -51,7 +51,7 @@ Enable independent fanfiction communities to operate on WordPress without relyin
 - [Shortcodes](backend/shortcodes.md)
 
 ## Summary
-This architecture specification provides a comprehensive blueprint for implementing the Fanfiction Manager plugin. It covers all core functionality, user roles, content management, moderation, performance, and accessibility considerations.
+This architecture specification provides a comprehensive blueprint for implementing the Fictopolis plugin. It covers all core functionality, user roles, content management, moderation, performance, and accessibility considerations.
 
 Key Design Principles Applied:
 - Separation of Concerns: Frontend author experience separate from WordPress admin.

@@ -46,40 +46,40 @@ Applies a restriction to the whole user account.
 
 | Meta key | Type | Description |
 |---|---|---|
-| `_fanfic_story_blocked` | `1` / empty | Whether the story is blocked |
-| `_fanfic_block_type` | string | Block category code (e.g. `content_violation`) |
-| `_fanfic_block_reason` | string | Reason code |
-| `_fanfic_block_reason_text` | string | Human-readable reason shown to author |
-| `_fanfic_blocked_timestamp` | int | Unix timestamp of block time |
-| `_fanfic_block_snapshot` | JSON | Snapshot of story state at block time (see Snapshot) |
-| `_fanfic_re_review_requested` | `1` / empty | Whether author has an active re-review request pending |
+| `_fictop_story_blocked` | `1` / empty | Whether the story is blocked |
+| `_fictop_block_type` | string | Block category code (e.g. `content_violation`) |
+| `_fictop_block_reason` | string | Reason code |
+| `_fictop_block_reason_text` | string | Human-readable reason shown to author |
+| `_fictop_blocked_timestamp` | int | Unix timestamp of block time |
+| `_fictop_block_snapshot` | JSON | Snapshot of story state at block time (see Snapshot) |
+| `_fictop_re_review_requested` | `1` / empty | Whether author has an active re-review request pending |
 
 ### Chapter block state
 
 | Meta key | Type | Description |
 |---|---|---|
-| `_fanfic_chapter_blocked` | `1` / empty | Whether the chapter is blocked |
-| `_fanfic_block_type` | string | Block category code |
-| `_fanfic_block_reason` | string | Reason code |
-| `_fanfic_block_reason_text` | string | Human-readable reason |
-| `_fanfic_blocked_timestamp` | int | Unix timestamp of block time |
+| `_fictop_chapter_blocked` | `1` / empty | Whether the chapter is blocked |
+| `_fictop_block_type` | string | Block category code |
+| `_fictop_block_reason` | string | Reason code |
+| `_fictop_block_reason_text` | string | Human-readable reason |
+| `_fictop_blocked_timestamp` | int | Unix timestamp of block time |
 
 ### Account suspension state
 
 | User meta key | Type | Description |
 |---|---|---|
-| `fanfic_banned` | `1` / empty | Whether the user is suspended |
-| `fanfic_banned_by` | int | Moderator user ID who suspended |
-| `fanfic_banned_at` | int | Unix timestamp |
-| `fanfic_suspension_reason` | string | Reason code |
-| `fanfic_suspension_reason_text` | string | Human-readable reason shown to author |
-| `fanfic_original_role` | string | Role to restore on unsuspend |
+| `fictop_banned` | `1` / empty | Whether the user is suspended |
+| `fictop_banned_by` | int | Moderator user ID who suspended |
+| `fictop_banned_at` | int | Unix timestamp |
+| `fictop_suspension_reason` | string | Reason code |
+| `fictop_suspension_reason_text` | string | Human-readable reason shown to author |
+| `fictop_original_role` | string | Role to restore on unsuspend |
 
 ---
 
 ## Block Snapshot
 
-When a story is blocked, the system captures a JSON snapshot of the story's full state and stores it in `_fanfic_block_snapshot`. This snapshot becomes the authoritative "before correction" baseline used in the moderator compare view.
+When a story is blocked, the system captures a JSON snapshot of the story's full state and stores it in `_fictop_block_snapshot`. This snapshot becomes the authoritative "before correction" baseline used in the moderator compare view.
 
 ### Why the snapshot is necessary
 
@@ -101,23 +101,23 @@ WordPress revisions capture the first saved state after a blocked edit — not t
 
 ### Snapshot lifecycle
 
-- **Created**: in `fanfic_apply_post_block()` via `fanfic_create_block_snapshot()`, for stories only
-- **Deleted**: in `fanfic_remove_post_block()` together with `_fanfic_re_review_requested`
+- **Created**: in `fictop_apply_post_block()` via `fictop_create_block_snapshot()`, for stories only
+- **Deleted**: in `fictop_remove_post_block()` together with `_fictop_re_review_requested`
 
-**Key files**: `includes/functions.php` — `fanfic_apply_post_block()`, `fanfic_create_block_snapshot()`, `fanfic_remove_post_block()`
+**Key files**: `includes/functions.php` — `fictop_apply_post_block()`, `fictop_create_block_snapshot()`, `fictop_remove_post_block()`
 
 ---
 
 ## Revision Strategy
 
-Both `fanfiction_story` and `fanfiction_chapter` post types declare `revisions` support. However, the `wp_revisions_to_keep` filter controls when revisions are actually retained:
+Both `fictopolis_story` and `fictopolis_chapter` post types declare `revisions` support. However, the `wp_revisions_to_keep` filter controls when revisions are actually retained:
 
 - Returns `25` when: the story is blocked, the chapter is blocked, or the chapter belongs to a blocked story.
 - Returns `0` for all other story and chapter saves.
 
 This keeps native WordPress revision history available for blocked correction edits without accumulating revision noise for normal publishing activity.
 
-**Key file**: `includes/functions.php` — `fanfic_filter_revisions_to_keep()`, registered in `includes/class-fanfic-core.php`
+**Key file**: `includes/functions.php` — `fictop_filter_revisions_to_keep()`, registered in `includes/class-fictop-core.php`
 
 ---
 
@@ -125,7 +125,7 @@ This keeps native WordPress revision history available for blocked correction ed
 
 When a story is blocked, the owner (and only the owner) is allowed to open the story and chapter edit forms and save changes. The blocked state keeps content non-public regardless of those saves. Banned users cannot access this flow.
 
-### Permission gate: `fanfic_current_user_can_edit()`
+### Permission gate: `fictop_current_user_can_edit()`
 
 **File**: `includes/functions.php`
 
@@ -149,15 +149,15 @@ Same pattern:
 
 ### Story handler: enforcing status on save
 
-**File**: `includes/handlers/class-fanfic-story-handler.php`
+**File**: `includes/handlers/class-fictop-story-handler.php`
 
-Calls `fanfic_current_user_can_edit('story', $story_id, 'blocked_edit')`. When a non-moderator saves a blocked story, the handler forces the post status to remain at its current value — blocked content cannot be made visible through the owner edit form.
+Calls `fictop_current_user_can_edit('story', $story_id, 'blocked_edit')`. When a non-moderator saves a blocked story, the handler forces the post status to remain at its current value — blocked content cannot be made visible through the owner edit form.
 
 ### Chapter handler: enforcing status on save
 
-**File**: `includes/handlers/class-fanfic-chapter-handler.php`
+**File**: `includes/handlers/class-fictop-chapter-handler.php`
 
-Calls `fanfic_current_user_can_edit('chapter', $chapter_id, 'blocked_edit')`. Tracks `$is_blocked_edit` flag. When a non-moderator saves a blocked chapter, the status is preserved. Calls `fanfic_refresh_re_review_message()` on blocked saves.
+Calls `fictop_current_user_can_edit('chapter', $chapter_id, 'blocked_edit')`. Tracks `$is_blocked_edit` flag. When a non-moderator saves a blocked chapter, the status is preserved. Calls `fictop_refresh_re_review_message()` on blocked saves.
 
 ---
 
@@ -168,25 +168,25 @@ Once the author has corrected their blocked story, they can submit it for re-rev
 ### Flow
 
 1. Author clicks "Submit for Re-review" on the blocked story edit form.
-2. Frontend JS sends an AJAX request to `fanfic_submit_re_review`.
+2. Frontend JS sends an AJAX request to `fictop_submit_re_review`.
 3. The endpoint verifies the user owns the blocked story.
-4. It checks that no active unread re-review message already exists (`Fanfic_Moderation_Messages::has_active_message()`).
-5. It calls `fanfic_build_change_summary($post_id)` to produce a human-readable diff of snapshot vs current state.
-6. It creates a moderation message via `Fanfic_Moderation_Messages::create_message()`, prefixed with `[Re-review Request]`.
-7. It sets `_fanfic_re_review_requested = 1` on the story.
+4. It checks that no active unread re-review message already exists (`Fictop_Moderation_Messages::has_active_message()`).
+5. It calls `fictop_build_change_summary($post_id)` to produce a human-readable diff of snapshot vs current state.
+6. It creates a moderation message via `Fictop_Moderation_Messages::create_message()`, prefixed with `[Re-review Request]`.
+7. It sets `_fictop_re_review_requested = 1` on the story.
 8. Frontend swaps the submit button for an "Awaiting Re-review" badge.
 
 ### Change summary
 
-**Function**: `fanfic_build_change_summary($post_id)` — `includes/functions.php`
+**Function**: `fictop_build_change_summary($post_id)` — `includes/functions.php`
 
-Compares `_fanfic_block_snapshot` against the current story state field by field, using `fanfic_get_block_comparison_rows()`. Returns a human-readable string such as: "Title changed. Genres: added Romance, removed Horror. Cover image changed."
+Compares `_fictop_block_snapshot` against the current story state field by field, using `fictop_get_block_comparison_rows()`. Returns a human-readable string such as: "Title changed. Genres: added Romance, removed Horror. Cover image changed."
 
 ### Duplicate prevention
 
-`has_active_message()` prevents multiple simultaneous re-review requests for the same story. After a moderator ignores or deletes the message, `_fanfic_re_review_requested` is cleared, allowing the author to resubmit.
+`has_active_message()` prevents multiple simultaneous re-review requests for the same story. After a moderator ignores or deletes the message, `_fictop_re_review_requested` is cleared, allowing the author to resubmit.
 
-**Key files**: `includes/class-fanfic-ajax-handlers.php` — `ajax_submit_re_review()`, `assets/js/fanfiction-interactions.js`
+**Key files**: `includes/class-fictop-ajax-handlers.php` — `ajax_submit_re_review()`, `assets/js/fictopolis-interactions.js`
 
 ---
 
@@ -194,7 +194,7 @@ Compares `_fanfic_block_snapshot` against the current story state field by field
 
 The messaging system handles authenticated appeals from blocked or suspended authors through an open thread (chat) per restricted target. It is entirely separate from the public reports queue.
 
-### Database table: `wp_fanfic_moderation_messages` (thread header)
+### Database table: `wp_fictop_moderation_messages` (thread header)
 
 | Column | Type | Description |
 |---|---|---|
@@ -213,21 +213,21 @@ The messaging system handles authenticated appeals from blocked or suspended aut
 | `last_message_at` | datetime | Last public chat activity timestamp |
 | `updated_at` | datetime | Last update timestamp |
 
-### Database table: `wp_fanfic_moderation_message_entries` (chat messages)
+### Database table: `wp_fictop_moderation_message_entries` (chat messages)
 
 | Column | Type | Description |
 |---|---|---|
 | `id` | int | Primary key |
-| `message_id` | int | Parent thread ID (`wp_fanfic_moderation_messages.id`) |
+| `message_id` | int | Parent thread ID (`wp_fictop_moderation_messages.id`) |
 | `sender_id` | int | Sender user ID |
 | `sender_role` | varchar(20) | `author`, `moderator`, or `system` |
 | `message` | text | Entry body (max 1000 chars) |
 | `is_internal` | tinyint(1) | Internal-only flag (currently `0` for public chat entries) |
 | `created_at` | datetime | Entry timestamp |
 
-### Message service: `Fanfic_Moderation_Messages`
+### Message service: `Fictop_Moderation_Messages`
 
-**File**: `includes/class-fanfic-moderation-messages.php`
+**File**: `includes/class-fictop-moderation-messages.php`
 
 Static methods:
 
@@ -252,7 +252,7 @@ Static methods:
 
 ### Author message submission
 
-**AJAX action**: `fanfic_send_moderation_message`
+**AJAX action**: `fictop_send_moderation_message`
 
 Rules:
 - Requires nonce and logged-in user.
@@ -264,7 +264,7 @@ Rules:
 
 ### Thread load endpoint
 
-**AJAX action**: `fanfic_get_moderation_thread`
+**AJAX action**: `fictop_get_moderation_thread`
 
 Supports both contexts:
 - **Author side**: load active thread by `target_type` + `target_id`.
@@ -274,19 +274,19 @@ The response includes thread status, permissions (`can_send`), unread flags for 
 
 ### Moderator thread reply endpoint
 
-**AJAX action**: `fanfic_send_moderation_reply`
+**AJAX action**: `fictop_send_moderation_reply`
 
 Rules:
-- Requires nonce, login, and `moderate_fanfiction` capability.
+- Requires nonce, login, and `moderate_fictopolis` capability.
 - Thread must exist and still be open (`status = unread`).
 - Reply must be 1..1000 chars.
 - Appends a `moderator` entry, updates unread flags, stores latest reply preview, and creates `TYPE_MOD_MESSAGE_REPLY` notification for the author.
 
-**File**: `includes/class-fanfic-ajax-handlers.php`
+**File**: `includes/class-fictop-ajax-handlers.php`
 
 ### Canonical restriction context
 
-**Function**: `fanfic_get_restriction_context($target_type, $target_id)` — `includes/functions.php`
+**Function**: `fictop_get_restriction_context($target_type, $target_id)` — `includes/functions.php`
 
 Returns a unified array for any target type:
 
@@ -307,7 +307,7 @@ This is used by templates to populate author-facing banners consistently across 
 
 ### Author-facing banners
 
-All restriction surfaces render through `fanfic_render_restriction_banner()`, which uses the restriction context to show:
+All restriction surfaces render through `fictop_render_restriction_banner()`, which uses the restriction context to show:
 - Restriction title and type
 - Human-readable reason text
 - Timestamp
@@ -323,28 +323,28 @@ Surfaces covered: story view, chapter view, story edit form, chapter edit form, 
 
 The moderation page at `wp-admin` has four tabs: Reports, Author Messages, Log, and Blocks.
 
-### Messages table: `Fanfic_Messages_Table`
+### Messages table: `Fictop_Messages_Table`
 
-**File**: `includes/class-fanfic-messages-table.php`
+**File**: `includes/class-fictop-messages-table.php`
 
 Extends `WP_List_Table`. Columns: date, title, author, view message, review submitted, actions.
 
-`View message` opens a modal that loads the full conversation via `fanfic_get_moderation_thread`. In that modal, moderators can send live replies through `fanfic_send_moderation_reply`.
+`View message` opens a modal that loads the full conversation via `fictop_get_moderation_thread`. In that modal, moderators can send live replies through `fictop_send_moderation_reply`.
 
 ### Moderator actions
 
 Status-changing actions (Unblock, Ignore, Delete) flow through a single consolidated AJAX endpoint:
 
-**AJAX action**: `fanfic_mod_message_action`
-**Handler**: `ajax_mod_message_action()` — `includes/class-fanfic-ajax-handlers.php`
+**AJAX action**: `fictop_mod_message_action`
+**Handler**: `ajax_mod_message_action()` — `includes/class-fictop-ajax-handlers.php`
 
-Requires `moderate_fanfiction` capability and nonce. Supported actions:
+Requires `moderate_fictopolis` capability and nonce. Supported actions:
 
 | Action | Effect |
 |---|---|
 | `unblock` | Calls the canonical unblock/unsuspend path for the target story, chapter, or user. Stores optional moderator note. |
-| `ignore` | Marks message as ignored. For story targets, clears `_fanfic_re_review_requested` so author can resubmit. |
-| `delete` | Marks message as deleted. For story targets, clears `_fanfic_re_review_requested`. |
+| `ignore` | Marks message as ignored. For story targets, clears `_fictop_re_review_requested` so author can resubmit. |
+| `delete` | Marks message as deleted. For story targets, clears `_fictop_re_review_requested`. |
 
 Ignore/Delete actions write message-specific moderation log entries (`message_ignored`, `message_deleted`). Unblock uses the canonical unblock path for story/chapter/user.
 
@@ -356,10 +356,10 @@ When a re-review message exists and the blocked story has a snapshot, the modera
 
 ### Compare endpoint
 
-**AJAX action**: `fanfic_get_block_comparison`
-**Handler**: `ajax_get_block_comparison()` — `includes/class-fanfic-ajax-handlers.php`
+**AJAX action**: `fictop_get_block_comparison`
+**Handler**: `ajax_get_block_comparison()` — `includes/class-fictop-ajax-handlers.php`
 
-Requires `moderate_fanfiction` capability. Loads the stored `_fanfic_block_snapshot`, reads the current story state, and returns an HTML comparison table.
+Requires `moderate_fictopolis` capability. Loads the stored `_fictop_block_snapshot`, reads the current story state, and returns an HTML comparison table.
 
 ### Comparison rendering
 
@@ -373,15 +373,15 @@ The snapshot comparison is canonical for taxonomy, image, and meta field changes
 
 ### Admin JS
 
-**File**: `assets/js/fanfiction-admin.js`
+**File**: `assets/js/fictopolis-admin.js`
 
-Clicking `.fanfic-msg-review-changes` sends a request to `fanfic_get_block_comparison`, appends the returned HTML into the expanded message row, and toggles it on subsequent clicks.
+Clicking `.fictop-msg-review-changes` sends a request to `fictop_get_block_comparison`, appends the returned HTML into the expanded message row, and toggles it on subsequent clicks.
 
 ### Admin CSS
 
-**File**: `assets/css/fanfiction-admin.css`
+**File**: `assets/css/fictopolis-admin.css`
 
-Relevant selectors: `.fanfic-block-comparison`, `.fanfic-comparison-table`, `.snapshot-value`, `.current-value`, `.comparison-row.unchanged`, `.fanfic-diff-added`, `.fanfic-diff-removed`.
+Relevant selectors: `.fictop-block-comparison`, `.fictop-comparison-table`, `.snapshot-value`, `.current-value`, `.comparison-row.unchanged`, `.fictop-diff-added`, `.fictop-diff-removed`.
 
 ---
 
@@ -419,11 +419,11 @@ Relevant selectors: `.fanfic-block-comparison`, `.fanfic-comparison-table`, `.sn
 
 ## Moderation Log
 
-The log table (`wp_fanfic_moderation_log`) uses `target_type varchar(50)` to support `user`, `story`, and `chapter` targets equally.
+The log table (`wp_fictop_moderation_log`) uses `target_type varchar(50)` to support `user`, `story`, and `chapter` targets equally.
 
 Message ignore/delete actions write dedicated entries, while unblock actions use the normal unblock/suspension paths. Log rows record moderator ID, action type, target type, target ID, and optional reason/note.
 
-**File**: `includes/class-fanfic-moderation-log.php`
+**File**: `includes/class-fictop-moderation-log.php`
 
 ---
 
@@ -431,22 +431,22 @@ Message ignore/delete actions write dedicated entries, while unblock actions use
 
 | File | Role |
 |---|---|
-| `includes/functions.php` | `fanfic_apply_post_block()`, `fanfic_remove_post_block()`, `fanfic_create_block_snapshot()`, `fanfic_build_change_summary()`, `fanfic_current_user_can_edit()`, `fanfic_filter_revisions_to_keep()`, `fanfic_get_restriction_context()` |
-| `includes/class-fanfic-post-types.php` | Declares `revisions` support on both post types |
-| `includes/class-fanfic-core.php` | Registers `wp_revisions_to_keep` filter |
-| `includes/class-fanfic-moderation-messages.php` | Thread + entries service (chat CRUD + unread flags) |
-| `includes/class-fanfic-messages-table.php` | Admin messages list table |
-| `includes/class-fanfic-moderation.php` | Moderation page with Messages tab |
-| `includes/class-fanfic-ajax-handlers.php` | `fanfic_submit_re_review`, `fanfic_send_moderation_message`, `fanfic_get_moderation_thread`, `fanfic_send_moderation_reply`, `fanfic_get_block_comparison`, `fanfic_mod_message_action` |
-| `includes/class-fanfic-database-setup.php` | `wp_fanfic_moderation_messages` + `wp_fanfic_moderation_message_entries` schema |
-| `includes/class-fanfic-users-admin.php` | Suspension reason capture and storage |
-| `includes/handlers/class-fanfic-story-handler.php` | Blocked edit save path for stories |
-| `includes/handlers/class-fanfic-chapter-handler.php` | Blocked edit save path for chapters |
+| `includes/functions.php` | `fictop_apply_post_block()`, `fictop_remove_post_block()`, `fictop_create_block_snapshot()`, `fictop_build_change_summary()`, `fictop_current_user_can_edit()`, `fictop_filter_revisions_to_keep()`, `fictop_get_restriction_context()` |
+| `includes/class-fictop-post-types.php` | Declares `revisions` support on both post types |
+| `includes/class-fictop-core.php` | Registers `wp_revisions_to_keep` filter |
+| `includes/class-fictop-moderation-messages.php` | Thread + entries service (chat CRUD + unread flags) |
+| `includes/class-fictop-messages-table.php` | Admin messages list table |
+| `includes/class-fictop-moderation.php` | Moderation page with Messages tab |
+| `includes/class-fictop-ajax-handlers.php` | `fictop_submit_re_review`, `fictop_send_moderation_message`, `fictop_get_moderation_thread`, `fictop_send_moderation_reply`, `fictop_get_block_comparison`, `fictop_mod_message_action` |
+| `includes/class-fictop-database-setup.php` | `wp_fictop_moderation_messages` + `wp_fictop_moderation_message_entries` schema |
+| `includes/class-fictop-users-admin.php` | Suspension reason capture and storage |
+| `includes/handlers/class-fictop-story-handler.php` | Blocked edit save path for stories |
+| `includes/handlers/class-fictop-chapter-handler.php` | Blocked edit save path for chapters |
 | `templates/template-story-form.php` | Owner edit gate + re-review button |
 | `templates/template-chapter-form.php` | Owner edit gate for chapters |
-| `assets/js/fanfiction-interactions.js` | Author moderation chat modal (load thread + send message) |
-| `assets/js/fanfiction-admin.js` | Moderator thread modal, send reply, and comparison toggle |
-| `assets/css/fanfiction-admin.css` | Comparison table styles |
+| `assets/js/fictopolis-interactions.js` | Author moderation chat modal (load thread + send message) |
+| `assets/js/fictopolis-admin.js` | Moderator thread modal, send reply, and comparison toggle |
+| `assets/css/fictopolis-admin.css` | Comparison table styles |
 
 ---
 

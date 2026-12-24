@@ -6,24 +6,24 @@ O que guarda e durante quanto tempo está em [`docs/statistics-privacy.md`](../d
 
 ## Instalar
 
-1. Copie esta pasta para o servidor, por exemplo para `/var/www/fanfiction-statistics`.
+1. Copie esta pasta para o servidor, por exemplo para `/var/www/fictopolis-statistics`.
 2. Crie a base de dados, com `sudo mariadb`:
 
    ```sql
-   CREATE DATABASE fanfiction_statistics CHARACTER SET utf8mb4;
-   CREATE USER 'fanfiction_statistics'@'localhost' IDENTIFIED BY 'uma palavra-passe longa';
-   GRANT SELECT, INSERT, UPDATE, DELETE ON fanfiction_statistics.* TO 'fanfiction_statistics'@'localhost';
+   CREATE DATABASE fictopolis_statistics CHARACTER SET utf8mb4;
+   CREATE USER 'fictopolis_statistics'@'localhost' IDENTIFIED BY 'uma palavra-passe longa';
+   GRANT SELECT, INSERT, UPDATE, DELETE ON fictopolis_statistics.* TO 'fictopolis_statistics'@'localhost';
    ```
 
-3. Crie as tabelas: `sudo mariadb fanfiction_statistics < schema.sql`
+3. Crie as tabelas: `sudo mariadb fictopolis_statistics < schema.sql`
 4. Copie `config.sample.php` para `config.php` e preencha-o. Dê-lhe permissões para só o PHP o ler: `chown root:www-data config.php && chmod 640 config.php`
 5. Ligue o endereço `/plugins/receiver/` à pasta **`public`**, dentro do site HTTPS que já existe. Não copie a pasta toda para dentro do site: a pasta de cima tem as palavras-passe.
 
    **Apache**, dentro do `<VirtualHost *:443>`:
 
    ```apache
-   Alias /plugins/receiver /var/www/fanfiction-statistics/public
-   <Directory /var/www/fanfiction-statistics/public>
+   Alias /plugins/receiver /var/www/fictopolis-statistics/public
+   <Directory /var/www/fictopolis-statistics/public>
        Require all granted
        DirectoryIndex index.php
        CGIPassAuth On
@@ -36,7 +36,7 @@ O que guarda e durante quanto tempo está em [`docs/statistics-privacy.md`](../d
 
    ```nginx
    location ^~ /plugins/receiver/ {
-       alias /var/www/fanfiction-statistics/public/;
+       alias /var/www/fictopolis-statistics/public/;
        index index.php;
        location ~ \.php$ {
            include fastcgi_params;
@@ -53,7 +53,7 @@ O que guarda e durante quanto tempo está em [`docs/statistics-privacy.md`](../d
 - `curl -i https://sammu.freeboxos.fr/plugins/receiver/` deve responder `405`. Se responder `404`, o endereço não está ligado à pasta.
 - `https://sammu.freeboxos.fr/plugins/receiver/panel.php` deve pedir a palavra-passe (o nome de utilizador pode ser qualquer um).
 
-O endereço está em `ENDPOINT`, em `includes/class-fanfic-usage-statistics.php`, e acaba em `/`. Se o mudar, os sites só passam a usar o novo quando atualizarem o plugin.
+O endereço está em `ENDPOINT`, em `includes/class-fictop-usage-statistics.php`, e acaba em `/`. Se o mudar, os sites só passam a usar o novo quando atualizarem o plugin.
 
 ## A saber
 

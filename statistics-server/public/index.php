@@ -1,6 +1,6 @@
 <?php
 /**
- * Receives the usage statistics of the Fanfiction Manager plugin.
+ * Receives the usage statistics of the Fictopolis plugin.
  *
  * What it stores and for how long must match docs/statistics-privacy.md.
  */
@@ -127,7 +127,7 @@ try {
 	$db->exec( 'DELETE FROM sites WHERE NOT EXISTS (SELECT 1 FROM reports WHERE site_id = sites.id)' );
 	$db->commit();
 } catch ( PDOException $e ) {
-	error_log( 'Fanfiction statistics: ' . $e->getMessage() );
+	error_log( 'Fictopolis statistics: ' . $e->getMessage() );
 	answer( 500, 'Not saved' );
 }
 

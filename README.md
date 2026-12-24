@@ -1,10 +1,10 @@
-# Fanfiction Manager (WP Fanfic Plugin)
+# Fictopolis – Fanfiction Archive
 
 Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à publicação de fanfiction, com uma interface pensada para autores e leitores no *frontend*.
 
 ## Funcionalidades
 
-- Histórias e capítulos como tipos de conteúdo próprios (`fanfiction_story`, `fanfiction_chapter`), com taxonomias (por exemplo género e estado) e taxonomias personalizadas.
+- Histórias e capítulos como tipos de conteúdo próprios (`fictopolis_story`, `fictopolis_chapter`), com taxonomias (por exemplo género e estado) e taxonomias personalizadas.
 - Painel do autor no *frontend*, formulários de história e de capítulo, edição de perfil e páginas de membros.
 - Coautores, seguidores, avaliações, contagem de visualizações e progresso de leitura.
 - Pesquisa com filtros (fandoms, idiomas, estado), com tabelas de índice de pesquisa. A pesquisa no texto dos capítulos é opcional.
@@ -22,13 +22,13 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 ## Instalação
 
-1. Copie a pasta do repositório para `wp-content/plugins/` (por exemplo `wp-content/plugins/fanfiction-manager/`).
-2. No painel de administração do WordPress, active **Fanfiction Manager** em *Plugins*.
+1. Copie a pasta do repositório para `wp-content/plugins/` (por exemplo `wp-content/plugins/fictopolis/`).
+2. No painel de administração do WordPress, active **Fictopolis** em *Plugins*.
 3. Siga o assistente de configuração inicial (página inicial, URLs, funções de utilizador, taxonomias).
 
 ## Estrutura das pastas
 
-- `fanfiction-manager.php`: ficheiro principal do plugin (cabeçalho WordPress).
+- `fictopolis.php`: ficheiro principal do plugin (cabeçalho WordPress).
 - `includes/`: classes PHP do plugin; subpastas `admin/`, `handlers/`, `shortcodes/`, `widgets/`, `helpers/` e `cache/`.
 - `templates/`: modelos de página e de correio eletrónico.
 - `assets/`: CSS, JavaScript e imagens.
@@ -47,10 +47,10 @@ Em desenvolvimento ativo. Versão do plugin: 1.0.44. O repositório inclui fiche
 O `readme.txt` é o texto da página do plugin no diretório. O pacote sem os ficheiros de desenvolvimento faz-se com o Git, e o que fica de fora está em `.gitattributes`:
 
 ```bash
-git archive --prefix=fanfiction-manager/ -o fanfiction-manager.zip HEAD
+git archive --prefix=fictopolis/ -o fictopolis.zip HEAD
 ```
 
-A cada versão, mude o número em `fanfiction-manager.php` (duas vezes) e em `readme.txt` (`Stable tag` e `Changelog`).
+A cada versão, mude o número em `fictopolis.php` (duas vezes) e em `readme.txt` (`Stable tag` e `Changelog`).
 
 ## Licença
 

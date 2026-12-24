@@ -12,7 +12,7 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 ## Core Shortcode Categories
 
 **Story Information Shortcodes** display static story metadata:
-- `[fanfic-story-title]` - The story's title (includes edit buttons on story/chapter views).
+- `[fictop-story-title]` - The story's title (includes edit buttons on story/chapter views).
 - `[story-author-link]` - Author name linked to their profile.
 - `[story-intro]` - Story introduction/description (excerpt field, plain text only).
 - `[story-featured-image]` - Featured image URL (or placeholder if none provided).
@@ -28,13 +28,13 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 **Taxonomy Shortcodes** display categorization:
 - `[story-genres]` - Built-in genre taxonomy.
 - `[story-status]` - Built-in status taxonomy.
-- `[fanfic-custom-taxo-{slug}]` - Dynamically generated for each custom taxonomy (e.g., `[fanfic-custom-taxo-fandom]`).
-- `[fanfic-custom-taxo-{slug}-title]` - Displays the custom taxonomy's label (auto-generated per taxonomy, e.g., for "Fandom", `[fanfic-custom-taxo-fandom-title]`).
+- `[fictop-custom-taxo-{slug}]` - Dynamically generated for each custom taxonomy (e.g., `[fictop-custom-taxo-fandom]`).
+- `[fictop-custom-taxo-{slug}-title]` - Displays the custom taxonomy's label (auto-generated per taxonomy, e.g., for "Fandom", `[fictop-custom-taxo-fandom-title]`).
 
 **Interactive Shortcodes** provide user interaction capabilities:
 - `[story-rating-form]` - 1-5 star rating interface for the story (displays mean of chapter ratings).
 - `[chapter-rating-form]` - 1-5 star rating for individual chapters.
-- `[fanfiction-action-buttons]` - Action buttons for the current story, chapter or author profile: follow or bookmark, like, mark as read, share, report, edit.
+- `[fictopolis-action-buttons]` - Action buttons for the current story, chapter or author profile: follow or bookmark, like, mark as read, share, report, edit.
 
 **Navigation Shortcodes** provide reading navigation:
 - `[chapters-nav]` - Previous/Next chapter buttons plus dropdown chapter selector.

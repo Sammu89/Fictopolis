@@ -2,17 +2,17 @@
 /**
  * RSS feeds show only what everybody can read, and are valid XML.
  */
-class FeedsTest extends Fanfic_Test_Case {
+class FeedsTest extends Fictop_Test_Case {
 
 	private $author_id;
 
 	public function set_up() {
 		parent::set_up();
-		$this->author_id = $this->create_user( 'author', 'fanfiction_author' );
+		$this->author_id = $this->create_user( 'author', 'fictopolis_author' );
 	}
 
 	private function read( $story_id = 0 ) {
-		$xml = simplexml_load_string( Fanfic_Feeds::get_xml( $story_id ) );
+		$xml = simplexml_load_string( Fictop_Feeds::get_xml( $story_id ) );
 		$this->assertNotFalse( $xml, 'Valid XML' );
 
 		return $xml->channel;
@@ -33,7 +33,7 @@ class FeedsTest extends Fanfic_Test_Case {
 		wp_update_post( array( 'ID' => $chapter, 'post_content' => "<p>It&nbsp;is &eacute; \x08&amp;</p>" ) );
 		$this->create_chapter( $story_id, 2, 'draft' );
 		$blocked = $this->create_chapter( $story_id, 3 );
-		update_post_meta( $blocked, '_fanfic_chapter_blocked', 1 );
+		update_post_meta( $blocked, '_fictop_chapter_blocked', 1 );
 		$this->create_chapter( $this->create_story( $this->author_id, 'Hidden', 'draft' ) );
 		$other = $this->create_story( $this->author_id, 'Other' );
 		$this->create_chapter( $other );
@@ -55,26 +55,26 @@ class FeedsTest extends Fanfic_Test_Case {
 
 		global $wpdb;
 		$wpdb->insert(
-			$wpdb->prefix . 'fanfic_warnings',
+			$wpdb->prefix . 'fictop_warnings',
 			array(
 				'slug'    => 'test-adults',
 				'name'    => 'Adults',
 				'min_age' => 18,
 			)
 		);
-		Fanfic_Warnings::save_story_warnings( $story_id, array( $wpdb->insert_id ) );
-		Fanfic_Settings::update_setting( 'enable_story_age_confirmation', true );
+		Fictop_Warnings::save_story_warnings( $story_id, array( $wpdb->insert_id ) );
+		Fictop_Settings::update_setting( 'enable_story_age_confirmation', true );
 		$this->assertSame( 'Introduction', (string) $this->read( $story_id )->item[0]->description );
 	}
 
 	public function test_story_page_links_to_its_feed() {
 		$story_id = $this->create_story( $this->author_id );
-		$GLOBALS['wp_query'] = new WP_Query( array( 'post_type' => 'fanfiction_story', 'p' => $story_id ) );
+		$GLOBALS['wp_query'] = new WP_Query( array( 'post_type' => 'fictopolis_story', 'p' => $story_id ) );
 		the_post();
 
-		$this->assertStringContainsString( esc_url( Fanfic_Feeds::get_url( $story_id ) ), Fanfic_Shortcodes_Buttons::action_buttons( array() ) );
+		$this->assertStringContainsString( esc_url( Fictop_Feeds::get_url( $story_id ) ), Fictop_Shortcodes_Buttons::action_buttons( array() ) );
 
-		Fanfic_Settings::update_setting( 'enable_feeds', false );
-		$this->assertStringNotContainsString( 'fanfic-button-rss', Fanfic_Shortcodes_Buttons::action_buttons( array() ) );
+		Fictop_Settings::update_setting( 'enable_feeds', false );
+		$this->assertStringNotContainsString( 'fictop-button-rss', Fictop_Shortcodes_Buttons::action_buttons( array() ) );
 	}
 }

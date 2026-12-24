@@ -19,17 +19,17 @@ A reusable, generic pill component system for displaying grouped filter values t
 
 ### HTML Structure
 ```html
-<ul class="fanfic-pills-container">
-  <li class="fanfic-pill" data-taxonomy="genre">
-    <span class="fanfic-pill-label">Genre:</span>
-    <ul class="fanfic-pill-values">
-      <li class="fanfic-pill-value" data-value="Adventure">
-        <span class="fanfic-pill-value-text">Adventure</span>
-        <button class="fanfic-pill-value-remove">&times;</button>
+<ul class="fictop-pills-container">
+  <li class="fictop-pill" data-taxonomy="genre">
+    <span class="fictop-pill-label">Genre:</span>
+    <ul class="fictop-pill-values">
+      <li class="fictop-pill-value" data-value="Adventure">
+        <span class="fictop-pill-value-text">Adventure</span>
+        <button class="fictop-pill-value-remove">&times;</button>
       </li>
-      <li class="fanfic-pill-value" data-value="Comedy">
-        <span class="fanfic-pill-value-text">Comedy</span>
-        <button class="fanfic-pill-value-remove">&times;</button>
+      <li class="fictop-pill-value" data-value="Comedy">
+        <span class="fictop-pill-value-text">Comedy</span>
+        <button class="fictop-pill-value-remove">&times;</button>
       </li>
     </ul>
   </li>
@@ -41,28 +41,28 @@ A reusable, generic pill component system for displaying grouped filter values t
 ## CSS Classes (Generic & Reusable)
 
 ### Container Level
-- `.fanfic-pills-container` - Main flexbox container for all pills
+- `.fictop-pills-container` - Main flexbox container for all pills
   - Handles wrapping, spacing, alignment
   - Reusable across the entire site
 
 ### Pill Level
-- `.fanfic-pill` - Individual pill (one per taxonomy)
+- `.fictop-pill` - Individual pill (one per taxonomy)
   - Contains label and values
   - Light blue background by default
-  - Animated appearance with `fanfic-pill-appear`
+  - Animated appearance with `fictop-pill-appear`
 
 ### Label & Values
-- `.fanfic-pill-label` - Taxonomy name (e.g., "Genre:")
+- `.fictop-pill-label` - Taxonomy name (e.g., "Genre:")
   - Bold, right-aligned in the pill
-- `.fanfic-pill-values` - List of values in the pill
+- `.fictop-pill-values` - List of values in the pill
   - Flex layout, handles wrapping
-- `.fanfic-pill-value` - Single value with remove button
+- `.fictop-pill-value` - Single value with remove button
   - Darker blue background
-  - Animated appearance with `fanfic-pill-value-appear`
+  - Animated appearance with `fictop-pill-value-appear`
   - Inline-flex for compact display
 
 ### Remove Button
-- `.fanfic-pill-value-remove` - X button
+- `.fictop-pill-value-remove` - X button
   - White text, transparent background
   - Hover and focus states
   - Cursor pointer
@@ -72,7 +72,7 @@ A reusable, generic pill component system for displaying grouped filter values t
 
 ## File Structure
 
-### CSS (`assets/css/fanfic-pills.css`)
+### CSS (`assets/css/fictop-pills.css`)
 - Generic, reusable pill styling
 - NO search-specific classes
 - Includes:
@@ -82,7 +82,7 @@ A reusable, generic pill component system for displaying grouped filter values t
   - Dark mode support
   - Accessibility features
 
-### JavaScript (`assets/js/fanfic-search-bar-frontend.js`)
+### JavaScript (`assets/js/fictop-search-bar-frontend.js`)
 - `PillsManager` object handles all pill logic
 - Configuration:
   ```javascript
@@ -152,13 +152,13 @@ Pills appear in this fixed order:
 
 **1. Container HTML:**
 ```html
-<div data-fanfic-active-filters></div>
+<div data-fictop-active-filters></div>
 ```
 
 **2. Enqueue CSS & JS:**
 ```php
-wp_enqueue_style('fanfic-pills', ...);
-wp_enqueue_script('fanfic-search-bar-frontend', ...);
+wp_enqueue_style('fictop-pills', ...);
+wp_enqueue_script('fictop-search-bar-frontend', ...);
 ```
 
 **3. Initialize:**
@@ -178,7 +178,7 @@ PillsManager.taxonomyOrder = [
 ```
 
 **Change CSS Styling:**
-Modify `fanfic-pills.css`:
+Modify `fictop-pills.css`:
 - Colors: Change `background-color`, `border-color`, `color`
 - Spacing: Adjust `gap`, `padding`, `margin`
 - Fonts: Modify `font-size`, `font-weight`
@@ -188,10 +188,10 @@ Modify `fanfic-pills.css`:
 Use CSS specificity to style differently per page/section:
 ```css
 /* Default styles */
-.fanfic-pill { background-color: #e3f2fd; }
+.fictop-pill { background-color: #e3f2fd; }
 
 /* Different styling on follows page */
-.follows-page .fanfic-pill { background-color: #fff3e0; }
+.follows-page .fictop-pill { background-color: #fff3e0; }
 ```
 
 ---
@@ -234,8 +234,8 @@ PillsManager.removeValueFromTaxonomy('genres', 'Action');
 ## Integration Points
 
 ### Search Bar (Current)
-- Pills container: `[data-fanfic-active-filters]`
-- Form selector: `.fanfic-browse-form`
+- Pills container: `[data-fictop-active-filters]`
+- Form selector: `.fictop-browse-form`
 - Works with all filter types
 
 ### Future Uses
@@ -281,25 +281,25 @@ PillsManager.removeValueFromTaxonomy('genres', 'Action');
 
 ### Default (Light Blue)
 ```css
-.fanfic-pill { background-color: #e3f2fd; border: 1px solid #90caf9; }
-.fanfic-pill-value { background-color: #64b5f6; }
+.fictop-pill { background-color: #e3f2fd; border: 1px solid #90caf9; }
+.fictop-pill-value { background-color: #64b5f6; }
 ```
 
 ### Alternative: Orange (Warnings)
 ```css
-.fanfic-pill[data-taxonomy="warnings_exclude"] {
+.fictop-pill[data-taxonomy="warnings_exclude"] {
     background-color: #ffe0b2;
     border-color: #ffcc80;
     color: #e65100;
 }
-.fanfic-pill[data-taxonomy="warnings_exclude"] .fanfic-pill-value {
+.fictop-pill[data-taxonomy="warnings_exclude"] .fictop-pill-value {
     background-color: #ffb74d;
 }
 ```
 
 ### Alternative: Green (Success)
 ```css
-.follows-page .fanfic-pill {
+.follows-page .fictop-pill {
     background-color: #c8e6c9;
     border-color: #81c784;
     color: #2e7d32;
@@ -312,22 +312,22 @@ PillsManager.removeValueFromTaxonomy('genres', 'Action');
 
 ### Disable Pill Click Removal
 ```javascript
-$(containerSelector).off('click', '.fanfic-pill-value-remove');
+$(containerSelector).off('click', '.fictop-pill-value-remove');
 ```
 
 ### Add Animation on Pill Add
-Already included! CSS handles it with `fanfic-pill-appear` keyframe.
+Already included! CSS handles it with `fictop-pill-appear` keyframe.
 
 ### Make Pills Static (Read-Only)
 ```css
-.fanfic-pill-value-remove { display: none; }
+.fictop-pill-value-remove { display: none; }
 ```
 
 ### Custom Pill Colors Per Taxonomy
 ```css
-.fanfic-pill[data-taxonomy="genre"] { background-color: #e8f5e9; }
-.fanfic-pill[data-taxonomy="language"] { background-color: #e1f5fe; }
-.fanfic-pill[data-taxonomy="status"] { background-color: #f3e5f5; }
+.fictop-pill[data-taxonomy="genre"] { background-color: #e8f5e9; }
+.fictop-pill[data-taxonomy="language"] { background-color: #e1f5fe; }
+.fictop-pill[data-taxonomy="status"] { background-color: #f3e5f5; }
 ```
 
 ---

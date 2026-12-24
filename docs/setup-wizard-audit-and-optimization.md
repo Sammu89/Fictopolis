@@ -1,7 +1,7 @@
-# Fanfiction Manager Setup Wizard Audit and Optimization Plan
+# Fictopolis Setup Wizard Audit and Optimization Plan
 
 Date: 2026-02-06
-Repository: `wp-content/plugins/fanfiction`
+Repository: `wp-content/plugins/fictopolis`
 Auditor: Codex (GPT-5)
 
 ## 1. Goal and Scope
@@ -44,30 +44,30 @@ Result: homepage settings can appear to "not stick", be flagged as externally ch
 
 ### 3.1 Main Files Involved
 
-- `fanfiction-manager.php`
-- `includes/class-fanfic-core.php`
-- `includes/class-fanfic-wizard.php`
-- `includes/class-fanfic-url-config.php`
-- `includes/class-fanfic-templates.php`
-- `includes/class-fanfic-url-manager.php`
-- `includes/class-fanfic-url-schema.php`
-- `includes/class-fanfic-settings.php`
-- `assets/js/fanfic-wizard.js`
+- `fictopolis.php`
+- `includes/class-fictop-core.php`
+- `includes/class-fictop-wizard.php`
+- `includes/class-fictop-url-config.php`
+- `includes/class-fictop-templates.php`
+- `includes/class-fictop-url-manager.php`
+- `includes/class-fictop-url-schema.php`
+- `includes/class-fictop-settings.php`
+- `assets/js/fictop-wizard.js`
 
 ### 3.2 Primary Domain Concepts
 
-- Wizard completion state: `fanfic_wizard_completed`
-- URL mode: `fanfic_use_base_slug` (1/0)
+- Wizard completion state: `fictop_wizard_completed`
+- URL mode: `fictop_use_base_slug` (1/0)
 - Homepage intent:
-  - `fanfic_main_page_mode` (`stories_homepage` or `custom_homepage`)
-  - `fanfic_homepage_source` (`fanfiction_page`, `wordpress_archive`, `existing_page`)
-  - `fanfic_homepage_source_id`
+  - `fictop_main_page_mode` (`stories_homepage` or `custom_homepage`)
+  - `fictop_homepage_source` (`fictopolis_page`, `wordpress_archive`, `existing_page`)
+  - `fictop_homepage_source_id`
 - WP homepage runtime:
   - `show_on_front` (`posts` or `page`)
   - `page_on_front` (page ID or 0)
 - System page records:
-  - `fanfic_system_page_ids`
-  - `fanfic_system_page_slugs`
+  - `fictop_system_page_ids`
+  - `fictop_system_page_slugs`
 
 ## 4. Trigger Paths and Lifecycle
 
@@ -75,19 +75,19 @@ Result: homepage settings can appear to "not stick", be flagged as externally ch
 
 Entry:
 
-- `fanfiction-manager.php:45` registers activation hook to `Fanfic_Core::activate()`.
-- Activation implementation in `includes/class-fanfic-core.php:1297`.
+- `fictopolis.php:45` registers activation hook to `Fictop_Core::activate()`.
+- Activation implementation in `includes/class-fictop-core.php:1297`.
 
 Activation side effects:
 
 - Verifies permalink requirement and templates.
 - Loads required classes for activation tasks.
-- Creates DB tables via `Fanfic_Database_Setup::init(false)` (classification deferred).
-- Sets transient `fanfic_skip_classification` (300s).
+- Creates DB tables via `Fictop_Database_Setup::init(false)` (classification deferred).
+- Sets transient `fictop_skip_classification` (300s).
 - Registers post types/taxonomies, creates roles, flushes rewrites.
 - Sets options:
-  - `fanfic_activated=true`
-  - `fanfic_version`
+  - `fictop_activated=true`
+  - `fictop_version`
 - Schedules cron jobs.
 
 Notably:
@@ -97,36 +97,36 @@ Notably:
 
 ### 4.2 Wizard Entry after Activation
 
-Wizard menu and handlers are initialized in admin through `Fanfic_Wizard::get_instance()` (`includes/class-fanfic-core.php:190`).
+Wizard menu and handlers are initialized in admin through `Fictop_Wizard::get_instance()` (`includes/class-fictop-core.php:190`).
 
 Prompt behavior:
 
-- `includes/class-fanfic-templates.php:355` displays a warning notice with "Run Setup Wizard" when `fanfic_wizard_completed` is false.
-- `check_wizard_redirect()` exists (`includes/class-fanfic-wizard.php:229`) but currently contains no redirect behavior beyond guard clauses.
+- `includes/class-fictop-templates.php:355` displays a warning notice with "Run Setup Wizard" when `fictop_wizard_completed` is false.
+- `check_wizard_redirect()` exists (`includes/class-fictop-wizard.php:229`) but currently contains no redirect behavior beyond guard clauses.
 
 ### 4.3 Re-run Wizard
 
 Entry points:
 
-- Settings tab button: `includes/class-fanfic-settings.php:1462`
-- Wizard choice screen "Run Wizard Again": `force=true` link (`includes/class-fanfic-wizard.php:495`)
+- Settings tab button: `includes/class-fictop-settings.php:1462`
+- Wizard choice screen "Run Wizard Again": `force=true` link (`includes/class-fictop-wizard.php:495`)
 
 Behavior:
 
-- Wizard page checks `fanfic_wizard_completed` + `all_pages_exist`.
-- If completed and healthy and not `force=true`, renders a choice screen instead of immediate step 1 (`includes/class-fanfic-wizard.php:405`).
+- Wizard page checks `fictop_wizard_completed` + `all_pages_exist`.
+- If completed and healthy and not `force=true`, renders a choice screen instead of immediate step 1 (`includes/class-fictop-wizard.php:405`).
 
 ### 4.4 Delete Data then Reinitialize
 
 Entry:
 
-- Settings action `admin_post_fanfic_delete_data` (`includes/class-fanfic-settings.php:66`).
-- Handler `handle_delete_data()` (`includes/class-fanfic-settings.php:3181`).
+- Settings action `admin_post_fictop_delete_data` (`includes/class-fictop-settings.php:66`).
+- Handler `handle_delete_data()` (`includes/class-fictop-settings.php:3181`).
 
 Behavior:
 
-- Deletes fanfiction content posts, system pages, menu, plugin tables, and options matching `fanfic%`.
-- Redirects to wizard page: `admin.php?page=fanfic-setup-wizard` (`includes/class-fanfic-settings.php:3296`).
+- Deletes fanfiction content posts, system pages, menu, plugin tables, and options matching `fictop%`.
+- Redirects to wizard page: `admin.php?page=fictop-setup-wizard` (`includes/class-fictop-settings.php:3296`).
 
 Effect:
 
@@ -134,11 +134,11 @@ Effect:
 
 ## 5. Wizard Runtime: Step-by-Step Side Effects
 
-Wizard has 5 steps (`includes/class-fanfic-wizard.php:46`, step definition around line 84).
+Wizard has 5 steps (`includes/class-fictop-wizard.php:46`, step definition around line 84).
 
 Front-end controller:
 
-- `assets/js/fanfic-wizard.js`
+- `assets/js/fictop-wizard.js`
 - Next button saves step through AJAX and navigates.
 - Step 1 first calls classification-table creation endpoint, then saves step data.
 
@@ -146,22 +146,22 @@ Front-end controller:
 
 Render:
 
-- `Fanfic_URL_Config::render_homepage_settings(true)` (`includes/class-fanfic-wizard.php:550`).
+- `Fictop_URL_Config::render_homepage_settings(true)` (`includes/class-fictop-wizard.php:550`).
 
 On Next:
 
-1. Creates classification tables + seeds data via `fanfic_wizard_create_tables`:
-   - `includes/class-fanfic-wizard.php:866`
+1. Creates classification tables + seeds data via `fictop_wizard_create_tables`:
+   - `includes/class-fictop-wizard.php:866`
 2. Saves homepage selection via `save_homepage_settings()`:
-   - `includes/class-fanfic-wizard.php:968`
-   - `includes/class-fanfic-url-config.php:1774`
+   - `includes/class-fictop-wizard.php:968`
+   - `includes/class-fictop-url-config.php:1774`
 
 Writes:
 
-- `fanfic_main_page_mode`
+- `fictop_main_page_mode`
 - If custom homepage selected:
-  - `fanfic_homepage_source`
-  - `fanfic_homepage_source_id`
+  - `fictop_homepage_source`
+  - `fictop_homepage_source_id`
 
 No direct writes yet to:
 
@@ -174,22 +174,22 @@ Those are applied later at page creation/commit time.
 
 Render:
 
-- URL mode radios + slug fields (`includes/class-fanfic-wizard.php:580-583`, `includes/class-fanfic-url-config.php:1591`, `183+`).
+- URL mode radios + slug fields (`includes/class-fictop-wizard.php:580-583`, `includes/class-fictop-url-config.php:1591`, `183+`).
 
 On Next:
 
-- Saves via `save_wizard_url_settings()` (`includes/class-fanfic-wizard.php:982-985`, `includes/class-fanfic-url-config.php:1544`).
+- Saves via `save_wizard_url_settings()` (`includes/class-fictop-wizard.php:982-985`, `includes/class-fictop-url-config.php:1544`).
 
 Actually persisted in wizard path:
 
-- `fanfic_use_base_slug` (stored as int 1/0)
-- `fanfic_base_slug` (when mode is enabled)
-- `fanfic_story_path`
+- `fictop_use_base_slug` (stored as int 1/0)
+- `fictop_base_slug` (when mode is enabled)
+- `fictop_story_path`
 
 Not persisted in wizard path despite being shown in step 2 UI:
 
-- Chapter slugs (`fanfic_chapter_slugs`)
-- Most system page slugs (`fanfic_system_page_slugs`)
+- Chapter slugs (`fictop_chapter_slugs`)
+- Most system page slugs (`fictop_system_page_slugs`)
 - Dynamic slugs in coherent way
 
 This mismatch is a UX/data consistency issue.
@@ -199,8 +199,8 @@ This mismatch is a UX/data consistency issue.
 On Next:
 
 - Stores temporary arrays:
-  - `fanfic_wizard_moderators`
-  - `fanfic_wizard_admins`
+  - `fictop_wizard_moderators`
+  - `fictop_wizard_admins`
 
 Later consumed at completion for capability/role assignment.
 
@@ -209,9 +209,9 @@ Later consumed at completion for capability/role assignment.
 On Next:
 
 - Stores default term arrays for genre/status in temp options:
-  - `fanfic_wizard_genre_terms`
-  - `fanfic_wizard_status_terms`
-- Writes settings toggles through `Fanfic_Settings::update_setting(...)`:
+  - `fictop_wizard_genre_terms`
+  - `fictop_wizard_status_terms`
+- Writes settings toggles through `Fictop_Settings::update_setting(...)`:
   - fandom classification
   - warnings
   - language classification
@@ -221,17 +221,17 @@ On Next:
 
 On Complete button:
 
-- AJAX `fanfic_wizard_complete`, once for each stage of `Fanfic_Wizard::get_completion_stages()`. The browser shows the message of the stage while it runs, and short requests avoid the time limits of slow servers (WordPress Playground gives up after 25 seconds).
+- AJAX `fictop_wizard_complete`, once for each stage of `Fictop_Wizard::get_completion_stages()`. The browser shows the message of the stage while it runs, and short requests avoid the time limits of slow servers (WordPress Playground gives up after 25 seconds).
 
 Stages, in order:
 
 1. `settings`: write the draft to the options.
 2. `classification`: create and fill the tables of fandoms, warnings and languages.
-3. `pages`: create or update system pages via `Fanfic_Templates::create_system_pages($base_slug)` and sync the homepage.
+3. `pages`: create or update system pages via `Fictop_Templates::create_system_pages($base_slug)` and sync the homepage.
 4. `terms`: create genres and statuses.
 5. `roles`: assign user roles from temp options.
 6. `samples`: create sample stories, only if requested. It runs once, even if the request is repeated.
-7. `finish`: flush rewrite rules, validate the setup, set `fanfic_wizard_completed=true` and delete the temporary data.
+7. `finish`: flush rewrite rules, validate the setup, set `fictop_wizard_completed=true` and delete the temporary data.
 
 Critical fact:
 
@@ -243,28 +243,28 @@ Critical fact:
 
 Homepage writes occur in multiple places:
 
-1. `Fanfic_Templates::create_system_pages()` (`includes/class-fanfic-templates.php:704+`)
+1. `Fictop_Templates::create_system_pages()` (`includes/class-fictop-templates.php:704+`)
    - Scenario 3 branch writes `show_on_front=posts`.
-   - Scenario 4 branch writes based on `fanfic_homepage_source`.
-   - Writes `fanfic_homepage_mode` as scenario marker.
+   - Scenario 4 branch writes based on `fictop_homepage_source`.
+   - Writes `fictop_homepage_mode` as scenario marker.
 
-2. `Fanfic_URL_Config::save_homepage()` (`includes/class-fanfic-url-config.php:1811+`)
+2. `Fictop_URL_Config::save_homepage()` (`includes/class-fictop-url-config.php:1811+`)
    - Settings page action for homepage form.
-   - Writes `fanfic_main_page_mode`, and if no base slug, writes `show_on_front`, `page_on_front`, `fanfic_homepage_mode`, and source options.
+   - Writes `fictop_main_page_mode`, and if no base slug, writes `show_on_front`, `page_on_front`, `fictop_homepage_mode`, and source options.
 
-3. `Fanfic_Templates::fix_homepage_settings()` (`includes/class-fanfic-templates.php:1246+`)
+3. `Fictop_Templates::fix_homepage_settings()` (`includes/class-fictop-templates.php:1246+`)
    - "Fix Now" action.
    - Writes homepage values based on scenario assumptions.
 
 ### 6.2 Where Homepage Is Validated
 
-`Fanfic_Templates::check_homepage_settings()` (`includes/class-fanfic-templates.php:1132+`) checks for external changes by evaluating:
+`Fictop_Templates::check_homepage_settings()` (`includes/class-fictop-templates.php:1132+`) checks for external changes by evaluating:
 
-- `fanfic_homepage_mode`
+- `fictop_homepage_mode`
 - `show_on_front`
 - `page_on_front`
 
-and setting transient `fanfic_homepage_changed`.
+and setting transient `fictop_homepage_changed`.
 
 ### 6.3 Scenario Model Used
 
@@ -279,8 +279,8 @@ But current implementation overloads `scenario_4` to include cases that are not 
 
 Evidence:
 
-- Checker for scenario 4 expects `show_on_front=page` and `page_on_front=main page ID` (`includes/class-fanfic-templates.php:1163-1168`).
-- Fix action for scenario 4 forces `page_on_front` to plugin main page (`includes/class-fanfic-templates.php:1263-1268`).
+- Checker for scenario 4 expects `show_on_front=page` and `page_on_front=main page ID` (`includes/class-fictop-templates.php:1163-1168`).
+- Fix action for scenario 4 forces `page_on_front` to plugin main page (`includes/class-fictop-templates.php:1263-1268`).
 
 Problem:
 
@@ -296,7 +296,7 @@ Impact:
 
 Evidence:
 
-- `save_homepage()` sets `fanfic_homepage_mode='scenario_4'` for `wordpress_archive` source (`includes/class-fanfic-url-config.php:1856-1862`).
+- `save_homepage()` sets `fictop_homepage_mode='scenario_4'` for `wordpress_archive` source (`includes/class-fictop-url-config.php:1856-1862`).
 
 Problem:
 
@@ -312,8 +312,8 @@ Impact:
 
 Evidence:
 
-- Page creation sets scenario 3 to `show_on_front=posts` (`includes/class-fanfic-templates.php:772-776`).
-- Archive query adjustment in core relies on `is_page(main)` for stories-homepage mode (`includes/class-fanfic-core.php:603-613`).
+- Page creation sets scenario 3 to `show_on_front=posts` (`includes/class-fictop-templates.php:772-776`).
+- Archive query adjustment in core relies on `is_page(main)` for stories-homepage mode (`includes/class-fictop-core.php:603-613`).
 
 Problem:
 
@@ -328,8 +328,8 @@ Impact:
 
 Evidence:
 
-- `save_wizard_url_settings()` only saves mode, base slug, story path (`includes/class-fanfic-url-config.php:1544-1588`).
-- Step 2 renders many additional slug controls (`includes/class-fanfic-url-config.php:183+`, especially sections around lines 291+ and 351+).
+- `save_wizard_url_settings()` only saves mode, base slug, story path (`includes/class-fictop-url-config.php:1544-1588`).
+- Step 2 renders many additional slug controls (`includes/class-fictop-url-config.php:183+`, especially sections around lines 291+ and 351+).
 
 Impact:
 
@@ -340,12 +340,12 @@ Impact:
 
 Evidence:
 
-- `render_form_fields()` assigns `$page_slugs = get_option('fanfic_system_page_ids', array())` (`includes/class-fanfic-url-config.php:185`).
-- Later uses `$page_slugs[$key]` as a slug value (`includes/class-fanfic-url-config.php:413-414`).
+- `render_form_fields()` assigns `$page_slugs = get_option('fictop_system_page_ids', array())` (`includes/class-fictop-url-config.php:185`).
+- Later uses `$page_slugs[$key]` as a slug value (`includes/class-fictop-url-config.php:413-414`).
 
 Problem:
 
-`fanfic_system_page_ids` contains numeric IDs, not slugs.
+`fictop_system_page_ids` contains numeric IDs, not slugs.
 
 Impact:
 
@@ -356,8 +356,8 @@ Impact:
 
 Evidence:
 
-- URL manager loads dynamic slugs from `fanfic_dashboard_slug` and `fanfic_members_slug` (`includes/class-fanfic-url-manager.php:122-124`).
-- `update_slugs()` writes to `fanfic_dynamic_page_slugs` (`includes/class-fanfic-url-manager.php:1094-1096`), which is not read by loader.
+- URL manager loads dynamic slugs from `fictop_dashboard_slug` and `fictop_members_slug` (`includes/class-fictop-url-manager.php:122-124`).
+- `update_slugs()` writes to `fictop_dynamic_page_slugs` (`includes/class-fictop-url-manager.php:1094-1096`), which is not read by loader.
 
 Impact:
 
@@ -367,8 +367,8 @@ Impact:
 
 Evidence:
 
-- URL config definition uses `password_reset` (`includes/class-fanfic-url-config.php:394`).
-- URL schema and templates use `password-reset` (`includes/class-fanfic-url-schema.php:138`, `includes/class-fanfic-templates.php:846-849`).
+- URL config definition uses `password_reset` (`includes/class-fictop-url-config.php:394`).
+- URL schema and templates use `password-reset` (`includes/class-fictop-url-schema.php:138`, `includes/class-fictop-templates.php:846-849`).
 
 Impact:
 
@@ -379,8 +379,8 @@ Impact:
 
 Evidence:
 
-- `check_wizard_redirect()` has no redirect action logic (`includes/class-fanfic-wizard.php:229-245`).
-- Setup prompt provided through notices (`includes/class-fanfic-templates.php:355+`).
+- `check_wizard_redirect()` has no redirect action logic (`includes/class-fictop-wizard.php:229-245`).
+- Setup prompt provided through notices (`includes/class-fictop-templates.php:355+`).
 
 Risk:
 
@@ -421,7 +421,7 @@ Implement one normalized homepage state object, for example:
 [
   'use_base_slug' => 0|1,
   'main_page_mode' => 'stories_homepage'|'custom_homepage',
-  'homepage_source' => 'fanfiction_page'|'wordpress_archive'|'existing_page',
+  'homepage_source' => 'fictopolis_page'|'wordpress_archive'|'existing_page',
   'homepage_source_id' => int,
   'main_page_id' => int,
 ]
@@ -467,19 +467,19 @@ Deprecate coarse mode markers for logic.
 
 Keep backward-compatible migration by deriving expected behavior from explicit options:
 
-- `fanfic_use_base_slug`
-- `fanfic_main_page_mode`
-- `fanfic_homepage_source`
-- `fanfic_homepage_source_id`
+- `fictop_use_base_slug`
+- `fictop_main_page_mode`
+- `fictop_homepage_source`
+- `fictop_homepage_source_id`
 
 ### 9.5 Strict Option Contracts
 
 Normalize keys and storage:
 
 - Use `password-reset` consistently.
-- System page slugs must come from `fanfic_system_page_slugs` only.
+- System page slugs must come from `fictop_system_page_slugs` only.
 - Dynamic slugs: choose one storage strategy and use it everywhere.
-  - Preferred: individual options (`fanfic_dashboard_slug`, `fanfic_members_slug`) for consistency with loader.
+  - Preferred: individual options (`fictop_dashboard_slug`, `fictop_members_slug`) for consistency with loader.
 
 ### 9.6 Wizard UI/Data Alignment
 
@@ -501,7 +501,7 @@ On forced rerun:
 
 ### Phase 1: Stabilize Homepage Logic
 
-1. Create `Fanfic_Homepage_State` helper with:
+1. Create `Fictop_Homepage_State` helper with:
    - `get_current_state()`
    - `resolve_wp_front_page_target($state)`
    - `apply_wp_front_page_target($target)`
@@ -522,13 +522,13 @@ On forced rerun:
 
 ### Phase 3: Option Key and Storage Fixes
 
-1. Fix `render_form_fields()` to read `fanfic_system_page_slugs` for slug values.
+1. Fix `render_form_fields()` to read `fictop_system_page_slugs` for slug values.
 2. Normalize `password_reset` key to `password-reset` with migration shim.
 3. Unify dynamic slug update/read path.
 
 ### Phase 4: Wizard Draft and Commit
 
-1. Introduce `fanfic_wizard_draft` option (single array).
+1. Introduce `fictop_wizard_draft` option (single array).
 2. Each step writes into draft only.
 3. Complete action validates draft and applies all changes atomically in order.
 4. Cleanup draft on success or explicit cancel/reset.
@@ -546,25 +546,25 @@ On forced rerun:
 
 ### 11.1 Persisted Configuration
 
-- `fanfic_use_base_slug` (int)
-- `fanfic_base_slug` (string)
-- `fanfic_story_path` (string)
-- `fanfic_chapter_slugs` (array)
-- `fanfic_system_page_slugs` (array)
-- `fanfic_dashboard_slug` (string)
-- `fanfic_members_slug` (string)
-- `fanfic_main_page_mode` (string)
-- `fanfic_homepage_source` (string)
-- `fanfic_homepage_source_id` (int)
-- `fanfic_system_page_ids` (array)
+- `fictop_use_base_slug` (int)
+- `fictop_base_slug` (string)
+- `fictop_story_path` (string)
+- `fictop_chapter_slugs` (array)
+- `fictop_system_page_slugs` (array)
+- `fictop_dashboard_slug` (string)
+- `fictop_members_slug` (string)
+- `fictop_main_page_mode` (string)
+- `fictop_homepage_source` (string)
+- `fictop_homepage_source_id` (int)
+- `fictop_system_page_ids` (array)
 
 ### 11.2 Deprecated/Transitional
 
-- `fanfic_homepage_mode` (`scenario_3/4`) should become legacy/read-only fallback during migration only.
+- `fictop_homepage_mode` (`scenario_3/4`) should become legacy/read-only fallback during migration only.
 
 ### 11.3 Wizard Temporary
 
-- Replace multiple temporary keys with one `fanfic_wizard_draft` object.
+- Replace multiple temporary keys with one `fictop_wizard_draft` object.
 
 ## 12. Validation and Test Matrix
 
@@ -617,7 +617,7 @@ Verify:
 
 On plugin upgrade introducing the fix:
 
-1. Detect legacy state where `fanfic_homepage_mode` exists.
+1. Detect legacy state where `fictop_homepage_mode` exists.
 2. Derive canonical homepage intent from explicit options; if missing, infer safely:
    - If `show_on_front=posts`: source likely `wordpress_archive` or stories mode.
    - If `show_on_front=page`: map to `existing_page` if `page_on_front` is not plugin main.
@@ -636,20 +636,20 @@ When implementing from this report:
 
 ## 15. Quick Reference: Important Evidence Pointers
 
-- Activation hook: `fanfiction-manager.php:45`
-- Activation logic: `includes/class-fanfic-core.php:1297`
-- Wizard save/complete handlers: `includes/class-fanfic-wizard.php:910`, `includes/class-fanfic-wizard.php:1075`
-- Step 1 save homepage intent: `includes/class-fanfic-url-config.php:1774`
-- Step 2 save subset only: `includes/class-fanfic-url-config.php:1544`
-- Page creation + homepage writes: `includes/class-fanfic-templates.php:704`
-- Homepage checker: `includes/class-fanfic-templates.php:1132`
-- Homepage fixer: `includes/class-fanfic-templates.php:1246`
-- URL settings homepage saver: `includes/class-fanfic-url-config.php:1811`
-- System slug render source bug: `includes/class-fanfic-url-config.php:185`, `includes/class-fanfic-url-config.php:413`
-- Dynamic slug update/read mismatch: `includes/class-fanfic-url-manager.php:122`, `includes/class-fanfic-url-manager.php:1095`
+- Activation hook: `fictopolis.php:45`
+- Activation logic: `includes/class-fictop-core.php:1297`
+- Wizard save/complete handlers: `includes/class-fictop-wizard.php:910`, `includes/class-fictop-wizard.php:1075`
+- Step 1 save homepage intent: `includes/class-fictop-url-config.php:1774`
+- Step 2 save subset only: `includes/class-fictop-url-config.php:1544`
+- Page creation + homepage writes: `includes/class-fictop-templates.php:704`
+- Homepage checker: `includes/class-fictop-templates.php:1132`
+- Homepage fixer: `includes/class-fictop-templates.php:1246`
+- URL settings homepage saver: `includes/class-fictop-url-config.php:1811`
+- System slug render source bug: `includes/class-fictop-url-config.php:185`, `includes/class-fictop-url-config.php:413`
+- Dynamic slug update/read mismatch: `includes/class-fictop-url-manager.php:122`, `includes/class-fictop-url-manager.php:1095`
 - Password reset key mismatch:
-  - `includes/class-fanfic-url-config.php:394`
-  - `includes/class-fanfic-url-schema.php:138`
+  - `includes/class-fictop-url-config.php:394`
+  - `includes/class-fictop-url-schema.php:138`
 
 ## 16. Final Recommendation
 
@@ -682,7 +682,7 @@ This section records the explicit product requirement confirmed by the site owne
 
 Step 5 must display a complete synthesis of what will be deployed, including at minimum:
 
-- URL mode (`fanfic_use_base_slug`) and base slug value
+- URL mode (`fictop_use_base_slug`) and base slug value
 - homepage mode/source selection
 - resulting expected WP homepage target (`show_on_front` and `page_on_front` expectation)
 - system page creation/update summary
@@ -694,7 +694,7 @@ User must explicitly confirm at step 5 before final deployment/commit is execute
 
 ### 17.3 Final Verification Gates (hard checks before marking complete)
 
-Before setting `fanfic_wizard_completed=true`, code must verify:
+Before setting `fictop_wizard_completed=true`, code must verify:
 
 1. Base slug mode/value are truly persisted and match selected config.
 2. Homepage settings are truly applied and match expected resolved target.

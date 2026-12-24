@@ -1,0 +1,223 @@
+<?php
+/**
+ * Author Transfer Class
+ *
+ * Lets authors take their stories from one site to another.
+ *
+ * @package Fictopolis
+ * @since 2.15.0
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Fictop_Author_Transfer
+ *
+ * The section of the dashboard where authors export and import their stories.
+ *
+ * @since 2.15.0
+ */
+class Fictop_Author_Transfer {
+
+	/**
+	 * Query variable that says what a request does.
+	 */
+	const ACTION = 'fictop_transfer';
+
+	/**
+	 * Nonce action.
+	 */
+	const NONCE = 'fictop_author_transfer';
+
+	/**
+	 * How many files an author can export or import in an hour.
+	 */
+	const HOURLY_LIMIT = 10;
+
+	/**
+	 * Most messages about an import to show.
+	 */
+	const MAX_MESSAGES = 30;
+
+	/**
+	 * Register hooks
+	 *
+	 * @since 2.15.0
+	 * @return void
+	 */
+	public static function init() {
+		add_action( 'template_redirect', array( __CLASS__, 'handle_request' ), 4 );
+	}
+
+	/**
+	 * Whether a user can import stories
+	 *
+	 * Suspended authors can only export.
+	 *
+	 * @since 2.15.0
+	 * @param int $user_id User ID.
+	 * @return bool
+	 */
+	public static function can_import( $user_id ) {
+		return $user_id && user_can( $user_id, 'edit_fictopolis_stories' ) && ! fictop_is_user_suspended( $user_id );
+	}
+
+	/**
+	 * Handle the forms of the dashboard
+	 *
+	 * @since 2.15.0
+	 * @return void
+	 */
+	public static function handle_request() {
+		// phpcs:ignore WordPress.Security.NonceVerification -- Checked below.
+		$action = isset( $_GET[ self::ACTION ] ) ? sanitize_key( wp_unslash( $_GET[ self::ACTION ] ) ) : '';
+		if ( ! in_array( $action, array( 'export', 'import' ), true ) || ! is_user_logged_in() || ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+			return;
+		}
+
+		$user_id = get_current_user_id();
+		$result  = self::check_request( $action, $user_id );
+		if ( ! is_wp_error( $result ) ) {
+			$result = 'export' === $action ? self::export( $user_id ) : self::import( $user_id );
+		}
+
+		if ( is_wp_error( $result ) ) {
+			Fictop_Flash_Messages::add_message( 'error', $result->get_error_message() );
+		} else {
+			self::add_report( $result );
+		}
+
+		wp_safe_redirect( fictop_get_dashboard_url() );
+		exit;
+	}
+
+	/**
+	 * Check whether a request is allowed
+	 *
+	 * @since 2.15.0
+	 * @param string $action  "export" or "import".
+	 * @param int    $user_id User ID.
+	 * @return true|WP_Error
+	 */
+	private static function check_request( $action, $user_id ) {
+		if ( Fictop_Import::is_upload_too_large() ) {
+			return Fictop_Import::get_too_large_error();
+		}
+		if ( ! isset( $_POST['fictop_transfer_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_transfer_nonce'] ) ), self::NONCE ) ) {
+			return new WP_Error( 'nonce', __( 'Security check failed. Please try again.', 'fictopolis' ) );
+		}
+		if ( 'import' === $action && ! self::can_import( $user_id ) ) {
+			return new WP_Error( 'permission', __( 'You do not have permission to import stories.', 'fictopolis' ) );
+		}
+
+		$key = 'author_' . $action;
+		if ( Fictop_Rate_Limit::is_rate_limited( $user_id, $key, self::HOURLY_LIMIT, HOUR_IN_SECONDS ) ) {
+			return new WP_Error( 'rate_limit', __( 'You did this too many times. Please try again in an hour.', 'fictopolis' ) );
+		}
+		Fictop_Rate_Limit::increment_counter( $user_id, $key, HOUR_IN_SECONDS );
+
+		return true;
+	}
+
+	/**
+	 * Send the file with the stories of an author
+	 *
+	 * @since 2.15.0
+	 * @param int $user_id User ID.
+	 * @return WP_Error Only when it fails. Otherwise the request ends here.
+	 */
+	private static function export( $user_id ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		$path   = wp_tempnam( 'fictop-export' );
+		$result = Fictop_Export::export_author( $path, $user_id );
+		if ( is_wp_error( $result ) ) {
+			wp_delete_file( $path );
+			return $result;
+		}
+
+		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'stories', 'zip' ) );
+	}
+
+	/**
+	 * Import the uploaded file
+	 *
+	 * @since 2.15.0
+	 * @param int $user_id User ID.
+	 * @return array|WP_Error Report.
+	 */
+	private static function import( $user_id ) {
+		// phpcs:ignore WordPress.Security -- The nonce is checked before, and the file when it is read.
+		$path = Fictop_Import::validate_uploaded_file( isset( $_FILES['fictop_transfer_file'] ) ? $_FILES['fictop_transfer_file'] : null, 'zip' );
+
+		return is_wp_error( $path ) ? $path : Fictop_Import::import_author( $path, $user_id );
+	}
+
+	/**
+	 * Tell the author what was imported
+	 *
+	 * @since 2.15.0
+	 * @param array $report Report.
+	 * @return void
+	 */
+	private static function add_report( $report ) {
+		Fictop_Flash_Messages::add_message( $report['stories'] ? 'success' : 'info', implode( ' ', Fictop_Import::get_summary( $report ) ) );
+		if ( $report['stories'] ) {
+			Fictop_Flash_Messages::add_message( 'info', __( 'The imported stories are hidden. Check them and make them visible when you want.', 'fictopolis' ) );
+		}
+		foreach ( array_slice( $report['messages'], 0, self::MAX_MESSAGES ) as $message ) {
+			Fictop_Flash_Messages::add_message( 'warning', $message );
+		}
+	}
+
+	/**
+	 * Render the section of the dashboard
+	 *
+	 * @since 2.15.0
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public static function render_section( $user_id ) {
+		$url         = fictop_get_dashboard_url();
+		$has_stories = (bool) Fictop_Export::get_story_ids(
+			array(
+				'author'         => $user_id,
+				'posts_per_page' => 1,
+			)
+		);
+		?>
+		<section class="fictop-dashboard-transfer" id="my-files" aria-labelledby="transfer-heading">
+			<h2 id="transfer-heading"><?php esc_html_e( 'Take your stories with you', 'fictopolis' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Save your stories in a file, with their chapters, images, genres, warnings and age rating. You can import the file in your account on another site that uses this plugin. Views, votes and comments stay here.', 'fictopolis' ); ?></p>
+
+			<?php if ( $has_stories ) : ?>
+				<form method="post" action="<?php echo esc_url( add_query_arg( self::ACTION, 'export', $url ) ); ?>" class="fictop-form-field">
+					<?php wp_nonce_field( self::NONCE, 'fictop_transfer_nonce', false ); ?>
+					<button type="submit" class="fictop-button">
+						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Export My Stories', 'fictopolis' ), 'dashicons-download' ) ); ?>
+					</button>
+				</form>
+			<?php endif; ?>
+
+			<?php if ( self::can_import( $user_id ) ) : ?>
+				<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( add_query_arg( self::ACTION, 'import', $url ) ); ?>" class="fictop-form-field">
+					<?php wp_nonce_field( self::NONCE, 'fictop_transfer_nonce', false ); ?>
+					<label for="fictop_transfer_file"><?php esc_html_e( 'File exported from another site', 'fictopolis' ); ?></label>
+					<input type="file" id="fictop_transfer_file" name="fictop_transfer_file" class="fictop-input" accept=".zip" aria-describedby="fictop_transfer_help" required>
+					<p class="description" id="fictop_transfer_help">
+						<?php
+						/* translators: %s: size, for example 64 MB */
+						echo esc_html( sprintf( __( 'ZIP file, up to %s. The stories arrive hidden, so you can check them first.', 'fictopolis' ), size_format( wp_max_upload_size() ) ) );
+						?>
+					</p>
+					<button type="submit" class="fictop-button secondary">
+						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Import Stories', 'fictopolis' ), 'dashicons-upload' ) ); ?>
+					</button>
+				</form>
+			<?php endif; ?>
+		</section>
+		<?php
+	}
+}

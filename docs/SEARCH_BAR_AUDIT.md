@@ -9,29 +9,29 @@ The search bar is a comprehensive filtering system that allows users to browse s
 ## Current Architecture
 
 ### 1. Shortcode Output Layer
-**File:** `includes/shortcodes/class-fanfic-shortcodes-search.php`
+**File:** `includes/shortcodes/class-fictop-shortcodes-search.php`
 
-#### Main Shortcode: `[fanfic-search-bar]`
+#### Main Shortcode: `[fictop-search-bar]`
 Renders the complete search interface with 3 sections:
 
 **Section 1: Header & Title**
 ```html
-<header class="fanfic-archive-header">
+<header class="fictop-archive-header">
   <h1>Browse Stories</h1>
   <p>Description</p>
 </header>
 ```
 
 **Section 2: Basic Search Row** (Always visible)
-- Text input: `#fanfic-search-input` (name="search")
-- Status dropdown: `#fanfic-status-filter` (name="status")
-- Sort dropdown: `#fanfic-sort-filter` (name="sort"), default label `Popularity`
-- Clear filters button: `#fanfic-clear-filters-button`
+- Text input: `#fictop-search-input` (name="search")
+- Status dropdown: `#fictop-status-filter` (name="status")
+- Sort dropdown: `#fictop-sort-filter` (name="sort"), default label `Popularity`
+- Clear filters button: `#fictop-clear-filters-button`
 - Search submit button
 
 **Section 3: Advanced Filters** (Hidden by default, toggle to expand)
 ```html
-<div class="fanfic-advanced-search-filters" style="display: none;">
+<div class="fictop-advanced-search-filters" style="display: none;">
 ```
 Contains:
 - Match ALL filters toggle (smart mode)
@@ -44,17 +44,17 @@ Contains:
 
 **Section 4: Active Filters Display** (Below form)
 ```html
-<div data-fanfic-active-filters>
-  <div class="fanfic-active-filters">
+<div data-fictop-active-filters>
+  <div class="fictop-active-filters">
     <!-- Pills showing current filters with remove buttons -->
     <!-- "Clear All Filters" link at right -->
   </div>
 </div>
 ```
 
-#### Secondary Shortcode: `[fanfic-story-archive]`
+#### Secondary Shortcode: `[fictop-story-archive]`
 Renders the story results grid:
-- Query built via `fanfic_build_stories_query_args()`
+- Query built via `fictop_build_stories_query_args()`
 - Story cards displayed in grid
 - Pagination with custom URL building
 - "No results" message if empty
@@ -63,11 +63,11 @@ Renders the story results grid:
 
 #### Getting Current Filters
 ```
-fanfic_get_stories_context()
+fictop_get_stories_context()
   ├─ Gets base URL (page permalink)
-  ├─ Calls fanfic_get_stories_params() → normalizes $_GET params
+  ├─ Calls fictop_get_stories_params() → normalizes $_GET params
   ├─ Gets all taxonomies (genres, statuses, etc.)
-  ├─ Calls fanfic_build_active_filters() → generates pill display
+  ├─ Calls fictop_build_active_filters() → generates pill display
   └─ Returns context array to template
 ```
 
@@ -78,11 +78,11 @@ Current form submits to itself with query string:
 ```
 
 ### 3. JavaScript Handling
-**File:** `assets/js/fanfic-search-bar-frontend.js`
+**File:** `assets/js/fictop-search-bar-frontend.js`
 
 #### Current Features:
 1. **Advanced search toggle**
-   - Expands/collapses `.fanfic-advanced-search-filters`
+   - Expands/collapses `.fictop-advanced-search-filters`
    - Updates `aria-expanded` attribute
    - Animates icon (plus/minus)
 
@@ -115,13 +115,13 @@ Current form submits to itself with query string:
 
 ### 4. Backend Search Engine
 
-#### Query Building: `fanfic_build_stories_query_args()`
+#### Query Building: `fictop_build_stories_query_args()`
 Processes normalized params and builds WP_Query args with multiple data sources:
 
 **Text Search** (via search index):
 ```php
-if ( !empty( $params['search'] ) && class_exists( 'Fanfic_Search_Index' ) ) {
-  $search_ids = Fanfic_Search_Index::search( $params['search'], $limit );
+if ( !empty( $params['search'] ) && class_exists( 'Fictop_Search_Index' ) ) {
+  $search_ids = Fictop_Search_Index::search( $params['search'], $limit );
 }
 ```
 - Full-text search across: title, intro, author name, chapter titles, visible/invisible tags, genres, status
@@ -129,17 +129,17 @@ if ( !empty( $params['search'] ) && class_exists( 'Fanfic_Search_Index' ) ) {
 **Taxonomy Filters** (via get_terms):
 ```php
 $args['tax_query'] = array(
-  'genre'  => fanfiction_genre,
-  'status' => fanfiction_status,
+  'genre'  => fictopolis_genre,
+  'status' => fictopolis_status,
   ...
 )
 ```
 
 **Custom Table Filters**:
-- Fandoms (via `Fanfic_Fandoms::get_story_ids_by_fandom_slugs()`)
-- Languages (via `Fanfic_Languages::get_story_ids_by_language_slugs()`)
-- Warnings (via `fanfic_get_story_ids_with_warnings()`)
-- Custom taxonomies (via `Fanfic_Custom_Taxonomies::get_story_ids_by_term_slugs()`)
+- Fandoms (via `Fictop_Fandoms::get_story_ids_by_fandom_slugs()`)
+- Languages (via `Fictop_Languages::get_story_ids_by_language_slugs()`)
+- Warnings (via `fictop_get_story_ids_with_warnings()`)
+- Custom taxonomies (via `Fictop_Custom_Taxonomies::get_story_ids_by_term_slugs()`)
 
 **Special Logic**:
 - Age rating → excluded warnings list (PG = exclude adult warnings)
@@ -147,7 +147,7 @@ $args['tax_query'] = array(
 - Match ALL filters (AND vs OR logic)
 - Intelligent intersection of `post__in` arrays
 
-#### Search Index Class: `Fanfic_Search_Index`
+#### Search Index Class: `Fictop_Search_Index`
 Pre-indexed searchable text for stories:
 - Story title, intro
 - Author display name
@@ -188,16 +188,16 @@ Maintains index on:
 The plugin has a built-in AJAX search handler ready to use:
 
 ```php
-// Registered in class-fanfic-ajax-handlers.php
-Fanfic_AJAX_Security::register_ajax_handler(
-  'fanfic_search',
+// Registered in class-fictop-ajax-handlers.php
+Fictop_AJAX_Security::register_ajax_handler(
+  'fictop_search',
   array( __CLASS__, 'ajax_stories_search' ),
   false, // Allow anonymous
   array( 'rate_limit' => true )
 );
 ```
 
-**Endpoint:** `/wp-admin/admin-ajax.php?action=fanfic_search`
+**Endpoint:** `/wp-admin/admin-ajax.php?action=fictop_search`
 
 **Input Parameters Accepted:**
 - `search`, `s` (text search)
@@ -253,17 +253,17 @@ Fanfic_AJAX_Security::register_ajax_handler(
 
 ## Files to Modify
 
-1. **`assets/js/fanfic-search-bar-frontend.js`**
+1. **`assets/js/fictop-search-bar-frontend.js`**
    - Add AJAX event listeners to all filters
    - Auto-submit via AJAX on change
    - Update results in-place
    - Update URL with `history.pushState()`
 
-2. **`includes/shortcodes/class-fanfic-shortcodes-search.php`**
+2. **`includes/shortcodes/class-fictop-shortcodes-search.php`**
    - Reorganize filter layout (if moving advanced filters)
    - Add result container with proper IDs
 
-3. **`assets/css/fanfic-search-bar.css`**
+3. **`assets/css/fictop-search-bar.css`**
    - Add loading state styles
    - Adjust filter visibility/layout
 
@@ -299,4 +299,4 @@ AJAX approach:
 **Optimization Needed:**
 - Debounce filter changes (500ms)
 - Cache search results (transients)
-- Rate limit AJAX requests (already implemented via `Fanfic_AJAX_Security`)
+- Rate limit AJAX requests (already implemented via `Fictop_AJAX_Security`)

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This is the canonical instruction file for the Fanfiction Manager plugin. `GEMINI.md`, `CODEX.md`, and any similar duplicates should be treated as secondary references and kept in sync with this file.
+This is the canonical instruction file for the Fictopolis plugin. `GEMINI.md`, `CODEX.md`, and any similar duplicates should be treated as secondary references and kept in sync with this file.
 
 The current state of the work and what is pending are in `RETOMAR.md` (in Portuguese). Read it before starting, and update it when something there changes.
 
@@ -17,7 +17,7 @@ The current state of the work and what is pending are in `RETOMAR.md` (in Portug
 10. Use the local auth file for browser login automation and never commit it to git.
 
 ## Project Overview
-Fanfiction Manager is a WordPress plugin that turns WordPress into a fanfiction publishing platform with custom post types, taxonomies, shortcodes, templates, AJAX-driven frontend/admin flows, user-role tooling, caching, and moderation features.
+Fictopolis is a WordPress plugin that turns WordPress into a fanfiction publishing platform with custom post types, taxonomies, shortcodes, templates, AJAX-driven frontend/admin flows, user-role tooling, caching, and moderation features.
 
 Tech stack:
 - PHP + WordPress APIs
@@ -35,7 +35,7 @@ Use this order when preparing the repository for browser or helper work:
 6. If no MCP browser session is available on first launch, ask the user for the local wp-admin URL, login path, and username, then prompt for the password in the terminal each run instead of assuming it or caching it blindly.
 
 ## Directory Structure
-- `fanfiction-manager.php` - main plugin entry point
+- `fictopolis.php` - main plugin entry point
 - `includes/` - core classes and bootstrap logic
 - `includes/admin/` - admin UI and settings screens
 - `includes/handlers/` - story, chapter, and profile request handlers
@@ -60,7 +60,7 @@ Use this order when preparing the repository for browser or helper work:
 - Use `$wpdb->prepare()` for SQL.
 - AJAX handlers should verify a nonce and capability before doing work.
 - Standard AJAX response shape is `array( 'success' => bool, 'data' => mixed, 'message' => string )`.
-- Cache through transients prefixed with `fanfic_`; invalidate through cache hooks.
+- Cache through transients prefixed with `fictop_`; invalidate through cache hooks.
 - JS should follow the existing admin-ajax pattern in `assets/js`.
 
 ## Implementation Policy
@@ -92,99 +92,99 @@ Before writing code:
 - Do not introduce new CSS, JS, or PHP until reuse has been ruled out.
 
 ## Entry Points and Boot
-- Plugin header and constants: `fanfiction-manager.php`
-- Main bootstrap class: `includes/class-fanfic-core.php`
-- Activation and deactivation: `Fanfic_Core::activate()` / `Fanfic_Core::deactivate()`
-- Core singleton boot: `Fanfic_Core::get_instance()`
+- Plugin header and constants: `fictopolis.php`
+- Main bootstrap class: `includes/class-fictop-core.php`
+- Activation and deactivation: `Fictop_Core::activate()` / `Fictop_Core::deactivate()`
+- Core singleton boot: `Fictop_Core::get_instance()`
 
 ## Core Initialization Flow
-- Core dependency loading: `includes/class-fanfic-core.php`
-- Post types: `includes/class-fanfic-post-types.php`
-- Taxonomies: `includes/class-fanfic-taxonomies.php` and `includes/class-fanfic-custom-taxonomies.php`
-- URL and routing system: `includes/class-fanfic-url-manager.php`
-- Templates and page wrappers: `includes/class-fanfic-templates.php`, `templates/fanfiction-page-template.php`
-- Shortcodes: `includes/class-fanfic-shortcodes.php` and `includes/shortcodes/*`
-- Settings and URL configuration: `includes/class-fanfic-settings.php`, `includes/class-fanfic-url-config.php`, `includes/class-fanfic-url-schema.php`
+- Core dependency loading: `includes/class-fictop-core.php`
+- Post types: `includes/class-fictop-post-types.php`
+- Taxonomies: `includes/class-fictop-taxonomies.php` and `includes/class-fictop-custom-taxonomies.php`
+- URL and routing system: `includes/class-fictop-url-manager.php`
+- Templates and page wrappers: `includes/class-fictop-templates.php`, `templates/fictopolis-page-template.php`
+- Shortcodes: `includes/class-fictop-shortcodes.php` and `includes/shortcodes/*`
+- Settings and URL configuration: `includes/class-fictop-settings.php`, `includes/class-fictop-url-config.php`, `includes/class-fictop-url-schema.php`
 
 ## URL and Rewrite System
-- Base slug option: `fanfic_base_slug`
-- Story path option: `fanfic_story_path`
-- Dynamic page slugs: `fanfic_dashboard_slug`, `fanfic_search_slug`, `fanfic_members_slug`
-- Chapter slugs: `fanfic_chapter_slugs`
-- Rewrite registration: `Fanfic_URL_Manager::register_rewrite_rules()`
-- Query vars include: `fanfic_page`, `member_name`, `fanfiction_story`, `fanfiction_chapter`, `chapter_number`, `chapter_type`
-- URL validation and flush logic live in `includes/class-fanfic-url-schema.php` and `includes/class-fanfic-url-config.php`
+- Base slug option: `fictop_base_slug`
+- Story path option: `fictop_story_path`
+- Dynamic page slugs: `fictop_dashboard_slug`, `fictop_search_slug`, `fictop_members_slug`
+- Chapter slugs: `fictop_chapter_slugs`
+- Rewrite registration: `Fictop_URL_Manager::register_rewrite_rules()`
+- Query vars include: `fictop_page`, `member_name`, `fictopolis_story`, `fictopolis_chapter`, `chapter_number`, `chapter_type`
+- URL validation and flush logic live in `includes/class-fictop-url-schema.php` and `includes/class-fictop-url-config.php`
 
 ## Dynamic Pages
 - Dynamic pages are virtual and do not require `wp_posts` rows.
-- Route detection and query-var setup: `Fanfic_URL_Manager::setup_virtual_pages()`
-- Virtual page post injection: `Fanfic_URL_Manager::create_virtual_page_post()`
-- Content injection: `Fanfic_URL_Manager::inject_virtual_page_content()`
-- Page config map: `Fanfic_URL_Manager::get_virtual_page_config()`
+- Route detection and query-var setup: `Fictop_URL_Manager::setup_virtual_pages()`
+- Virtual page post injection: `Fictop_URL_Manager::create_virtual_page_post()`
+- Content injection: `Fictop_URL_Manager::inject_virtual_page_content()`
+- Page config map: `Fictop_URL_Manager::get_virtual_page_config()`
 
 ## Members and Profile Flow
-- Members URLs resolve through `fanfic_page=members` and `member_name={username}`
-- `Fanfic_URL_Manager::setup_virtual_pages()` converts this to `member_profile` when a member name is present
+- Members URLs resolve through `fictop_page=members` and `member_name={username}`
+- `Fictop_URL_Manager::setup_virtual_pages()` converts this to `member_profile` when a member name is present
 - Profile template: `templates/template-profile-view.php`
 - Profile template logic uses `get_query_var('member_name')` and `get_user_by('login', $member_name)`
-- Admin-configured profile template option: `fanfic_shortcode_profile_view`
+- Admin-configured profile template option: `fictop_shortcode_profile_view`
 
 ## Template Loading
-- Theme integration wrapper: `templates/fanfiction-page-template.php`
+- Theme integration wrapper: `templates/fictopolis-page-template.php`
 - Fanfiction content templates: `templates/template-*.php`
-- CPT and main-page routing: `Fanfic_Templates::template_loader()`
-- Dynamic pages bypass the template loader and are injected by `Fanfic_URL_Manager`
+- CPT and main-page routing: `Fictop_Templates::template_loader()`
+- Dynamic pages bypass the template loader and are injected by `Fictop_URL_Manager`
 
 ## Profile View Template System
-- Default profile template generator: `fanfic_get_default_profile_view_template()` in `templates/template-profile-view.php`
-- Admin edits are stored in `fanfic_shortcode_profile_view`
+- Default profile template generator: `fictop_get_default_profile_view_template()` in `templates/template-profile-view.php`
+- Admin edits are stored in `fictop_shortcode_profile_view`
 - Rendering flow swaps shortcode placeholders for `user_id` and renders via `do_shortcode()`
 
 ## Admin Settings and URL Config
-- Settings framework: `includes/class-fanfic-settings.php`
-- URL settings UI and save flow: `includes/class-fanfic-url-config.php`
-- URL schema and validation: `includes/class-fanfic-url-schema.php`
-- System page IDs: `fanfic_system_page_ids`
-- System page slugs: `fanfic_system_page_slugs`
+- Settings framework: `includes/class-fictop-settings.php`
+- URL settings UI and save flow: `includes/class-fictop-url-config.php`
+- URL schema and validation: `includes/class-fictop-url-schema.php`
+- System page IDs: `fictop_system_page_ids`
+- System page slugs: `fictop_system_page_slugs`
 
 ## Data Model
-- CPTs: `fanfiction_story`, `fanfiction_chapter`
-- Database setup: `includes/class-fanfic-database-setup.php`
+- CPTs: `fictopolis_story`, `fictopolis_chapter`
+- Database setup: `includes/class-fictop-database-setup.php`
 - Core tables include ratings, follows, notifications, reports, likes, reading progress, read lists, and subscriptions
-- Cache classes: `includes/class-fanfic-cache.php`, `includes/class-fanfic-cache-manager.php`, `includes/cache/*`
+- Cache classes: `includes/class-fictop-cache.php`, `includes/class-fictop-cache-manager.php`, `includes/cache/*`
 
 ## Frontend Assets
-- Frontend CSS: `assets/css/fanfiction-frontend.css`
-- Frontend JS: `assets/js/fanfiction-frontend.js`, `assets/js/fanfiction-interactions.js`
-- Admin CSS: `assets/css/fanfiction-admin.css`
-- Admin JS: `assets/js/fanfiction-admin.js`
+- Frontend CSS: `assets/css/fictopolis-frontend.css`
+- Frontend JS: `assets/js/fictopolis-frontend.js`, `assets/js/fictopolis-interactions.js`
+- Admin CSS: `assets/css/fictopolis-admin.css`
+- Admin JS: `assets/js/fictopolis-admin.js`
 
 ## Modal Rules
-- Before creating a new modal, inspect the existing modal patterns in `templates/modal-warnings.php`, `includes/class-fanfic-core.php`, `includes/shortcodes/class-fanfic-shortcodes-buttons.php`, `templates/template-story-form.php`, and `templates/template-chapter-form.php`.
-- Reuse the standard structure: `.fanfic-modal`, `.fanfic-modal-overlay`, `.fanfic-modal-content`, `.fanfic-modal-body`, `.fanfic-modal-actions`, and `.fanfic-modal-close`.
+- Before creating a new modal, inspect the existing modal patterns in `templates/modal-warnings.php`, `includes/class-fictop-core.php`, `includes/shortcodes/class-fictop-shortcodes-buttons.php`, `templates/template-story-form.php`, and `templates/template-chapter-form.php`.
+- Reuse the standard structure: `.fictop-modal`, `.fictop-modal-overlay`, `.fictop-modal-content`, `.fictop-modal-body`, `.fictop-modal-actions`, and `.fictop-modal-close`.
 - Render shared modals once per page and toggle them from buttons or JS helpers; do not duplicate modal markup inside loops unless there is no reusable option.
-- Prefer centralizing modal behavior in `assets/js/fanfiction-frontend.js` when the same modal is used on multiple frontend templates; templates should usually only render markup and localized copy.
+- Prefer centralizing modal behavior in `assets/js/fictopolis-frontend.js` when the same modal is used on multiple frontend templates; templates should usually only render markup and localized copy.
 - Use fixed full-screen positioning for modal containers, lock page scroll with a dedicated `body` class while a modal is open, and restore scroll on close.
 - Include accessibility basics by default: `role="dialog"`, `aria-modal="true"`, `aria-hidden`, `aria-labelledby`, Escape-to-close, overlay-to-close, and focus restoration to the trigger button.
 - For destructive actions, use a confirmation modal with explicit title, warning text, cancel button, and confirm button, and keep the copy in a dedicated message namespace so it does not collide with the frontend notification system.
 - Keep the modal layout plain and consistent unless a page already has an established modal variant that must be preserved.
 
 ## Shortcodes
-- Core registry: `includes/class-fanfic-shortcodes.php`
+- Core registry: `includes/class-fictop-shortcodes.php`
 - Key shortcode groups:
-  - `includes/shortcodes/class-fanfic-shortcodes-author.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-author-forms.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-url.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-utility.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-story.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-search.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-forms.php`
-  - `includes/shortcodes/class-fanfic-shortcodes-buttons.php`
+  - `includes/shortcodes/class-fictop-shortcodes-author.php`
+  - `includes/shortcodes/class-fictop-shortcodes-author-forms.php`
+  - `includes/shortcodes/class-fictop-shortcodes-url.php`
+  - `includes/shortcodes/class-fictop-shortcodes-utility.php`
+  - `includes/shortcodes/class-fictop-shortcodes-story.php`
+  - `includes/shortcodes/class-fictop-shortcodes-search.php`
+  - `includes/shortcodes/class-fictop-shortcodes-forms.php`
+  - `includes/shortcodes/class-fictop-shortcodes-buttons.php`
 
 ## Debug and Diagnostics
-- Activation and template checks: `Fanfic_Core::verify_template_files()`
-- Template registration status: `Fanfic_Settings::render_system_status_box()`
-- Rewrite flush and URL slug management: `Fanfic_URL_Config::flush_all_rewrite_rules()`
+- Activation and template checks: `Fictop_Core::verify_template_files()`
+- Template registration status: `Fictop_Settings::render_system_status_box()`
+- Rewrite flush and URL slug management: `Fictop_URL_Config::flush_all_rewrite_rules()`
 - Debug logging should be checked in `wp-content/debug.log` when `WP_DEBUG` is enabled
 - For localhost/browser debugging, confirm the exact URL with the user before navigating.
 - Keep the browser visible during live debugging rather than running headless only.

@@ -19,9 +19,9 @@ On the moderation part of my plugin. On backend, on reports and author messages,
 
 ---
 
-## 1. Database: New `wp_fanfic_blacklist` Table
+## 1. Database: New `wp_fictop_blacklist` Table
 
-**File**: `includes/class-fanfic-database-setup.php`
+**File**: `includes/class-fictop-database-setup.php`
 
 - Add `get_blacklist_table_sql()` method with schema:
   - `id` BIGINT PK AUTO_INCREMENT
@@ -35,11 +35,11 @@ On the moderation part of my plugin. On backend, on reports and author messages,
 - Call in `create_tables()`
 - Bump `DB_VERSION` to `'2.4.0'`
 
-## 2. New Utility Class: `Fanfic_Blacklist`
+## 2. New Utility Class: `Fictop_Blacklist`
 
-**New file**: `includes/class-fanfic-blacklist.php`
+**New file**: `includes/class-fictop-blacklist.php`
 
-Static CRUD class (follows `Fanfic_Moderation_Messages` pattern):
+Static CRUD class (follows `Fictop_Moderation_Messages` pattern):
 
 - `is_reporter_blacklisted( $user_id )` — check by user_id
 - `is_reporter_blacklisted_by_ip( $ip )` — check by IP
@@ -51,94 +51,94 @@ Static CRUD class (follows `Fanfic_Moderation_Messages` pattern):
 
 ## 3. Core Loader
 
-**File**: `includes/class-fanfic-core.php`
+**File**: `includes/class-fictop-core.php`
 
-- Add `require_once` for `class-fanfic-blacklist.php` (alongside `class-fanfic-moderation-messages.php`, ~line 258, loaded always — needed for frontend checks)
-- Add `require_once` for `class-fanfic-blocks-table.php` (alongside other table classes, ~line 284, admin-only block)
+- Add `require_once` for `class-fictop-blacklist.php` (alongside `class-fictop-moderation-messages.php`, ~line 258, loaded always — needed for frontend checks)
+- Add `require_once` for `class-fictop-blocks-table.php` (alongside other table classes, ~line 284, admin-only block)
 
 ## 4. Reports Table: "Blacklist" Button
 
-**File**: `includes/class-fanfic-moderation-table.php`
+**File**: `includes/class-fictop-moderation-table.php`
 
 Modify `column_reported_by()` (~line 543):
-- After rendering reporter name/IP, check `Fanfic_Blacklist::is_reporter_blacklisted()` or `is_reporter_blacklisted_by_ip()`
+- After rendering reporter name/IP, check `Fictop_Blacklist::is_reporter_blacklisted()` or `is_reporter_blacklisted_by_ip()`
 - If already blacklisted: append a red "Blacklisted" badge
-- If not: append a `<button class="button button-small fanfic-blacklist-reporter" data-user-id="X" data-ip="Y">Blacklist</button>`
+- If not: append a `<button class="button button-small fictop-blacklist-reporter" data-user-id="X" data-ip="Y">Blacklist</button>`
 - For "Guest" reporters (no ID, no IP): no button (nothing to blacklist)
 
 ## 5. Author Messages Table: "Blacklist" Button
 
-**File**: `includes/class-fanfic-messages-table.php`
+**File**: `includes/class-fictop-messages-table.php`
 
 Modify `column_author()` (~line 276):
-- After rendering author name link, check `Fanfic_Blacklist::is_message_sender_blacklisted()`
+- After rendering author name link, check `Fictop_Blacklist::is_message_sender_blacklisted()`
 - If already blacklisted: append "Blacklisted" badge
-- If not: append `<button class="button button-small fanfic-blacklist-message-sender" data-user-id="X">Blacklist</button>`
+- If not: append `<button class="button button-small fictop-blacklist-message-sender" data-user-id="X">Blacklist</button>`
 
 ## 6. New "Blocks" Tab in Moderation Page
 
-**File**: `includes/class-fanfic-moderation.php`
+**File**: `includes/class-fictop-moderation.php`
 
 - Add `'blocks'` to `$allowed_tabs` array (line 92)
 - Add tab link in `<nav>` (after Log tab, ~line 119)
 - Add `case 'blocks': self::render_blocks_tab(); break;` in switch (~line 125)
 - New `render_blocks_tab()` method with 5 sub-tabs using `<ul class="subsubsub">`:
-  1. **Blacklisted Reporters** (default) — from `wp_fanfic_blacklist` where `type='report'`
-  2. **Blacklisted Authors** — from `wp_fanfic_blacklist` where `type='message'`
-  3. **Blocked Stories** — posts with `_fanfic_story_blocked = '1'`
-  4. **Blocked Chapters** — posts with `_fanfic_chapter_blocked = '1'`
-  5. **Blocked Comments** — comments with `fanfic_moderation_action` meta indicating block
+  1. **Blacklisted Reporters** (default) — from `wp_fictop_blacklist` where `type='report'`
+  2. **Blacklisted Authors** — from `wp_fictop_blacklist` where `type='message'`
+  3. **Blocked Stories** — posts with `_fictop_story_blocked = '1'`
+  4. **Blocked Chapters** — posts with `_fictop_chapter_blocked = '1'`
+  5. **Blocked Comments** — comments with `fictop_moderation_action` meta indicating block
 
-**New file**: `includes/class-fanfic-blocks-table.php`
+**New file**: `includes/class-fictop-blocks-table.php`
 
-Single `Fanfic_Blocks_Table extends WP_List_Table` with `$block_type` constructor parameter:
+Single `Fictop_Blocks_Table extends WP_List_Table` with `$block_type` constructor parameter:
 
 | Sub-tab | Columns | Data Source |
 |---------|---------|-------------|
-| reporters | Target (name/IP), Blacklisted by (mod name), Date, Actions (Unblacklist) | `wp_fanfic_blacklist` |
-| authors | Author (name), Blacklisted by (mod name), Date, Actions (Unblacklist) | `wp_fanfic_blacklist` |
+| reporters | Target (name/IP), Blacklisted by (mod name), Date, Actions (Unblacklist) | `wp_fictop_blacklist` |
+| authors | Author (name), Blacklisted by (mod name), Date, Actions (Unblacklist) | `wp_fictop_blacklist` |
 | stories | Story title (linked), Author, Block reason, Blocked by, Date, Actions (Unblock) | WP_Query meta query |
 | chapters | Chapter title + parent story, Author, Block reason, Blocked by, Date, Actions (Unblock) | WP_Query meta query |
 | comments | Comment excerpt, On (story/chapter title), Moderated by, Date, Actions (Unblock) | WP_Comment_Query |
 
 ## 7. AJAX Handlers
 
-**File**: `includes/class-fanfic-moderation-table.php` (in `Fanfic_Moderation_Ajax`)
+**File**: `includes/class-fictop-moderation-table.php` (in `Fictop_Moderation_Ajax`)
 
 Add to `init()`:
-- `wp_ajax_fanfic_blacklist_reporter` → `ajax_blacklist_reporter()`
-- `wp_ajax_fanfic_blacklist_message_sender` → `ajax_blacklist_message_sender()`
-- `wp_ajax_fanfic_remove_blacklist` → `ajax_remove_blacklist()`
-- `wp_ajax_fanfic_unblock_content` → `ajax_unblock_content()`
+- `wp_ajax_fictop_blacklist_reporter` → `ajax_blacklist_reporter()`
+- `wp_ajax_fictop_blacklist_message_sender` → `ajax_blacklist_message_sender()`
+- `wp_ajax_fictop_remove_blacklist` → `ajax_remove_blacklist()`
+- `wp_ajax_fictop_unblock_content` → `ajax_unblock_content()`
 
 All handlers:
-- Verify nonce (`fanfic_moderation_action`) + capability (`moderate_fanfiction` or `manage_options`)
-- Call `Fanfic_Blacklist` methods
-- Log to `wp_fanfic_moderation_log` with new action types: `reporter_blacklisted`, `message_sender_blacklisted`, `reporter_unblacklisted`, `message_sender_unblacklisted`
-- `ajax_unblock_content()` calls existing `fanfic_remove_post_block()` for stories/chapters, `wp_set_comment_status()` for comments
+- Verify nonce (`fictop_moderation_action`) + capability (`moderate_fictopolis` or `manage_options`)
+- Call `Fictop_Blacklist` methods
+- Log to `wp_fictop_moderation_log` with new action types: `reporter_blacklisted`, `message_sender_blacklisted`, `reporter_unblacklisted`, `message_sender_unblacklisted`
+- `ajax_unblock_content()` calls existing `fictop_remove_post_block()` for stories/chapters, `wp_set_comment_status()` for comments
 
 ## 8. Frontend Enforcement
 
 ### 8a. Block report submissions from blacklisted users/IPs
 
-**File**: `includes/class-fanfic-ajax-handlers.php`
+**File**: `includes/class-fictop-ajax-handlers.php`
 
 In `ajax_report_content()` (~line 1553, after reporter_id/ip determined):
-- If logged in: check `Fanfic_Blacklist::is_reporter_blacklisted( $reporter_id )`
-- If anonymous: check `Fanfic_Blacklist::is_reporter_blacklisted_by_ip( $reporter_ip )`
+- If logged in: check `Fictop_Blacklist::is_reporter_blacklisted( $reporter_id )`
+- If anonymous: check `Fictop_Blacklist::is_reporter_blacklisted_by_ip( $reporter_ip )`
 - If blacklisted: return generic error "You are unable to submit reports at this time." (don't reveal blacklist)
 
 ### 8b. Block message submissions from blacklisted authors
 
-**File**: `includes/class-fanfic-ajax-handlers.php`
+**File**: `includes/class-fictop-ajax-handlers.php`
 
 In `ajax_send_moderation_message()` (~line 1791, after user_id set):
-- Check `Fanfic_Blacklist::is_message_sender_blacklisted( $current_user_id )`
+- Check `Fictop_Blacklist::is_message_sender_blacklisted( $current_user_id )`
 - If blacklisted: return generic error "You are unable to send messages at this time."
 
 ### 8c. Disable report button for blacklisted users
 
-**File**: `includes/shortcodes/class-fanfic-shortcodes-buttons.php`
+**File**: `includes/shortcodes/class-fictop-shortcodes-buttons.php`
 
 In `render_report_trigger()` (~line 1028):
 - Check blacklist status (by user_id if logged in, by IP if anonymous)
@@ -148,31 +148,31 @@ In `render_report_trigger()` (~line 1028):
 
 **File**: `includes/functions.php`
 
-In `fanfic_render_restriction_banner()` (~line 5362) and the suspension notice in `class-fanfic-core.php` (~line 1214):
-- Check `Fanfic_Blacklist::is_message_sender_blacklisted()`
+In `fictop_render_restriction_banner()` (~line 5362) and the suspension notice in `class-fictop-core.php` (~line 1214):
+- Check `Fictop_Blacklist::is_message_sender_blacklisted()`
 - If blacklisted: render button as disabled or hidden
 
 ## 9. Admin JavaScript
 
-**File**: `assets/js/fanfiction-admin.js`
+**File**: `assets/js/fictopolis-admin.js`
 
 New `initBlacklistActions()` function (called from document.ready):
-- `.fanfic-blacklist-reporter` click → `confirm()` popup → AJAX `fanfic_blacklist_reporter` → reload on success
-- `.fanfic-blacklist-message-sender` click → `confirm()` popup → AJAX `fanfic_blacklist_message_sender` → reload on success
-- `.fanfic-unblacklist` click → `confirm()` popup → AJAX `fanfic_remove_blacklist` → reload on success
-- `.fanfic-unblock-content` click → `confirm()` popup → AJAX `fanfic_unblock_content` → reload on success
+- `.fictop-blacklist-reporter` click → `confirm()` popup → AJAX `fictop_blacklist_reporter` → reload on success
+- `.fictop-blacklist-message-sender` click → `confirm()` popup → AJAX `fictop_blacklist_message_sender` → reload on success
+- `.fictop-unblacklist` click → `confirm()` popup → AJAX `fictop_remove_blacklist` → reload on success
+- `.fictop-unblock-content` click → `confirm()` popup → AJAX `fictop_unblock_content` → reload on success
 
 ## 10. Admin CSS
 
-**File**: `assets/css/fanfiction-admin.css`
+**File**: `assets/css/fictopolis-admin.css`
 
-- `.fanfic-blacklist-badge` — red badge styling (background: #ffebee, color: #c62828)
-- `.fanfic-blacklist-reporter`, `.fanfic-blacklist-message-sender` — small margin-left for spacing
+- `.fictop-blacklist-badge` — red badge styling (background: #ffebee, color: #c62828)
+- `.fictop-blacklist-reporter`, `.fictop-blacklist-message-sender` — small margin-left for spacing
 - Blocks tab sub-tab styles (reuse existing `subsubsub` pattern)
 
 ## 11. Localized Strings
 
-**File**: `includes/class-fanfic-admin.php`
+**File**: `includes/class-fictop-admin.php`
 
 Add to `$localize_data['strings']` (~line 367):
 - `blacklistReporterConfirm`, `blacklistMessageSenderConfirm`
@@ -181,7 +181,7 @@ Add to `$localize_data['strings']` (~line 367):
 
 ## 12. Moderation Log Integration
 
-**File**: `includes/class-fanfic-moderation.php`
+**File**: `includes/class-fictop-moderation.php`
 
 - Add new action types to `$action_badges` in `render_log_tab()`
 - Add `'blacklist'` option to the log action filter dropdown
@@ -191,23 +191,23 @@ Add to `$localize_data['strings']` (~line 367):
 
 ## Implementation Order
 
-1. Database schema + migration (`class-fanfic-database-setup.php`)
-2. `Fanfic_Blacklist` utility class (new file)
-3. Core loader update (`class-fanfic-core.php`)
-4. Reports table — Blacklist button (`class-fanfic-moderation-table.php`)
-5. Messages table — Blacklist button (`class-fanfic-messages-table.php`)
-6. AJAX handlers for blacklist/unblacklist (`class-fanfic-moderation-table.php`)
-7. Blocks tab + sub-tabs (`class-fanfic-moderation.php`)
-8. Blocks table class (new file `class-fanfic-blocks-table.php`)
-9. Frontend enforcement — AJAX checks (`class-fanfic-ajax-handlers.php`)
-10. Frontend enforcement — button disabling (`class-fanfic-shortcodes-buttons.php`, `functions.php`, `class-fanfic-core.php`)
-11. Admin JS (`fanfiction-admin.js`)
-12. Admin CSS (`fanfiction-admin.css`)
-13. Localized strings + log integration (`class-fanfic-admin.php`, `class-fanfic-moderation.php`)
+1. Database schema + migration (`class-fictop-database-setup.php`)
+2. `Fictop_Blacklist` utility class (new file)
+3. Core loader update (`class-fictop-core.php`)
+4. Reports table — Blacklist button (`class-fictop-moderation-table.php`)
+5. Messages table — Blacklist button (`class-fictop-messages-table.php`)
+6. AJAX handlers for blacklist/unblacklist (`class-fictop-moderation-table.php`)
+7. Blocks tab + sub-tabs (`class-fictop-moderation.php`)
+8. Blocks table class (new file `class-fictop-blocks-table.php`)
+9. Frontend enforcement — AJAX checks (`class-fictop-ajax-handlers.php`)
+10. Frontend enforcement — button disabling (`class-fictop-shortcodes-buttons.php`, `functions.php`, `class-fictop-core.php`)
+11. Admin JS (`fictopolis-admin.js`)
+12. Admin CSS (`fictopolis-admin.css`)
+13. Localized strings + log integration (`class-fictop-admin.php`, `class-fictop-moderation.php`)
 
 ## Verification
 
-1. **DB**: Deactivate + reactivate plugin → verify `wp_fanfic_blacklist` table created
+1. **DB**: Deactivate + reactivate plugin → verify `wp_fictop_blacklist` table created
 2. **Reports table**: Visit Moderation → Reports → verify "Blacklist" button next to reporter names/IPs
 3. **Messages table**: Visit Moderation → Author Messages → verify "Blacklist" button next to author names
 4. **Blacklist action**: Click Blacklist → confirm → verify badge appears, button disappears

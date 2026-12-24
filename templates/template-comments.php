@@ -4,7 +4,7 @@
  *
  * Custom comment template with 4-level threaded display and accessibility features.
  *
- * @package FanfictionManager
+ * @package Fictopolis
  * @subpackage Templates
  * @since 1.0.0
  */
@@ -15,20 +15,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 
-<div id="comments" class="fanfic-comments-section" role="region" aria-label="<?php esc_attr_e( 'Comments', 'fanfiction-manager' ); ?>">
+<div id="comments" class="fictop-comments-section" role="region" aria-label="<?php esc_attr_e( 'Comments', 'fictopolis' ); ?>">
 	<?php if ( have_comments() ) : ?>
-		<h2 class="fanfic-comments-title">
+		<h2 class="fictop-comments-title">
 			<?php
 			$comments_number = get_comments_number();
 			printf(
 				/* translators: %s: Number of comments */
-				esc_html( _n( '%s Comment', '%s Comments', $comments_number, 'fanfiction-manager' ) ),
+				esc_html( _n( '%s Comment', '%s Comments', $comments_number, 'fictopolis' ) ),
 				esc_html( number_format_i18n( $comments_number ) )
 			);
 			?>
 		</h2>
 
-		<ol class="fanfic-comment-list">
+		<ol class="fictop-comment-list">
 			<?php
 			wp_list_comments(
 				array(
@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'short_ping'  => true,
 					'avatar_size' => 64,
 					'max_depth'   => 4,
-					'callback'    => 'fanfic_custom_comment_template',
+					'callback'    => 'fictop_custom_comment_template',
 				)
 			);
 			?>
@@ -46,12 +46,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		// Comment pagination
 		if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) :
 			?>
-			<nav class="fanfic-comment-navigation" role="navigation" aria-label="<?php esc_attr_e( 'Comment navigation', 'fanfiction-manager' ); ?>">
+			<nav class="fictop-comment-navigation" role="navigation" aria-label="<?php esc_attr_e( 'Comment navigation', 'fictopolis' ); ?>">
 				<div class="nav-previous">
-					<?php previous_comments_link( __( '&larr; Older Comments', 'fanfiction-manager' ) ); ?>
+					<?php previous_comments_link( __( '&larr; Older Comments', 'fictopolis' ) ); ?>
 				</div>
 				<div class="nav-next">
-					<?php next_comments_link( __( 'Newer Comments &rarr;', 'fanfiction-manager' ) ); ?>
+					<?php next_comments_link( __( 'Newer Comments &rarr;', 'fictopolis' ) ); ?>
 				</div>
 			</nav>
 		<?php endif; ?>
@@ -60,39 +60,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<?php
 	$is_banned_commenter = false;
-	if ( fanfic_effective_is_user_logged_in() ) {
+	if ( fictop_effective_is_user_logged_in() ) {
 		$current_user = wp_get_current_user();
-		$is_banned_commenter = in_array( 'fanfiction_banned_user', fanfic_get_effective_user_roles( $current_user->ID ), true );
+		$is_banned_commenter = in_array( 'fictopolis_banned_user', fictop_get_effective_user_roles( $current_user->ID ), true );
 	}
 
 	// Display comment form
 	if ( comments_open() ) :
 		if ( $is_banned_commenter ) :
 			?>
-			<p class="fanfic-no-comments">
-				<?php esc_html_e( 'Your account is suspended. You cannot post comments.', 'fanfiction-manager' ); ?>
+			<p class="fictop-no-comments">
+				<?php esc_html_e( 'Your account is suspended. You cannot post comments.', 'fictopolis' ); ?>
 			</p>
 			<?php
-		elseif ( fanfic_is_frontend_preview_mode( 'guest' ) ) :
+		elseif ( fictop_is_frontend_preview_mode( 'guest' ) ) :
 			?>
-			<p class="fanfic-no-comments" role="status">
-				<?php esc_html_e( 'Guest preview hides the interactive comment form.', 'fanfiction-manager' ); ?>
+			<p class="fictop-no-comments" role="status">
+				<?php esc_html_e( 'Guest preview hides the interactive comment form.', 'fictopolis' ); ?>
 			</p>
 			<?php
 		else :
 			comment_form();
 		endif;
-	elseif ( is_singular( array( 'fanfiction_story', 'fanfiction_chapter' ) ) ) :
+	elseif ( is_singular( array( 'fictopolis_story', 'fictopolis_chapter' ) ) ) :
 		?>
-		<p class="fanfic-no-comments">
-			<?php esc_html_e( 'Comments are closed for this content.', 'fanfiction-manager' ); ?>
+		<p class="fictop-no-comments">
+			<?php esc_html_e( 'Comments are closed for this content.', 'fictopolis' ); ?>
 		</p>
 	<?php endif; ?>
 
 </div>
 
 <?php
-if ( class_exists( 'Fanfic_Shortcodes_Buttons' ) ) {
-	echo Fanfic_Shortcodes_Buttons::render_report_modal(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+if ( class_exists( 'Fictop_Shortcodes_Buttons' ) ) {
+	echo Fictop_Shortcodes_Buttons::render_report_modal(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 ?>

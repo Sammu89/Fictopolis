@@ -16,11 +16,11 @@ The plugin currently has **two separate systems**: Follow (localStorage + intera
 
 ## Phase 1: Database Changes
 
-**File: `includes/class-fanfic-database-setup.php`**
+**File: `includes/class-fictop-database-setup.php`**
 
-- Change `verified tinyint(1) NOT NULL DEFAULT 0` → `DEFAULT 1` in `wp_fanfic_email_subscriptions` table
+- Change `verified tinyint(1) NOT NULL DEFAULT 0` → `DEFAULT 1` in `wp_fictop_email_subscriptions` table
 - Bump `DB_VERSION` to `'1.8.0'`
-- Add migration: `UPDATE wp_fanfic_email_subscriptions SET verified = 1 WHERE verified = 0`
+- Add migration: `UPDATE wp_fictop_email_subscriptions SET verified = 1 WHERE verified = 0`
 
 No new tables needed.
 
@@ -28,10 +28,10 @@ No new tables needed.
 
 ## Phase 2: PHP Backend — Follow Auto-Parent
 
-**File: `includes/class-fanfic-interactions.php`**
-- Add `upsert_follow($post_id, $user_id, $anonymous_uuid)` — idempotent insert (doesn't remove if exists). Uses existing `upsert_interaction()` with `interaction_type = 'follow'`. Fires `do_action('fanfic_follow_added')` only on new insert.
+**File: `includes/class-fictop-interactions.php`**
+- Add `upsert_follow($post_id, $user_id, $anonymous_uuid)` — idempotent insert (doesn't remove if exists). Uses existing `upsert_interaction()` with `interaction_type = 'follow'`. Fires `do_action('fictop_follow_added')` only on new insert.
 
-**File: `includes/class-fanfic-follows.php`**
+**File: `includes/class-fictop-follows.php`**
 - Add `auto_follow_parent_story($user_id, $chapter_id, $anonymous_uuid)` — checks if chapter's parent story is already followed, if not, calls `upsert_follow()` on the story
 - Modify `toggle_follow()` — after a successful follow (not unfollow) of a chapter, call `auto_follow_parent_story()`
 - Clear caches for both chapter and parent story
@@ -40,7 +40,7 @@ No new tables needed.
 
 ## Phase 3: PHP Backend — Email Subscription Simplification
 
-**File: `includes/class-fanfic-email-subscriptions.php`**
+**File: `includes/class-fictop-email-subscriptions.php`**
 - Simplify `subscribe()`: remove verification email logic, set `verified = 1` on insert, return success immediately
 - Remove `verify_subscription()` method
 - Remove `send_verification_email()` method
@@ -51,35 +51,35 @@ No new tables needed.
 
 ## Phase 4: PHP Backend — Notification Triggers
 
-**File: `includes/class-fanfic-email-queue.php`**
-- Modify `handle_chapter_publish()` to also query logged-in story followers from `wp_fanfic_interactions` and send emails to those with email prefs enabled (deduplicating against email subscribers)
+**File: `includes/class-fictop-email-queue.php`**
+- Modify `handle_chapter_publish()` to also query logged-in story followers from `wp_fictop_interactions` and send emails to those with email prefs enabled (deduplicating against email subscribers)
 - Add `handle_chapter_update()` — for publish→publish transitions where content changed. Notifies:
   - Chapter bookmarkers (users who followed that specific chapter)
   - Story followers (for all chapter updates)
 - Add `handle_story_status_change()` — notifies story followers when status changes to "finished" or to "ongoing"
 
-**File: `includes/class-fanfic-notifications.php`**
+**File: `includes/class-fictop-notifications.php`**
 - Add constants: `TYPE_CHAPTER_UPDATE`, `TYPE_STORY_STATUS_CHANGE`
 - Add `create_chapter_update_notification()` — for chapter content updates
 - Add `create_story_status_notification()` — for story status changes
 
-**File: `includes/class-fanfic-notification-preferences.php`**
-- Add new preference keys: `fanfic_email_chapter_update`, `fanfic_email_story_status`, `fanfic_inapp_chapter_update`, `fanfic_inapp_story_status` (all default ON)
+**File: `includes/class-fictop-notification-preferences.php`**
+- Add new preference keys: `fictop_email_chapter_update`, `fictop_email_story_status`, `fictop_inapp_chapter_update`, `fictop_inapp_story_status` (all default ON)
 
 ---
 
 ## Phase 5: PHP Backend — AJAX Handlers
 
-**File: `includes/class-fanfic-ajax-handlers.php`**
+**File: `includes/class-fictop-ajax-handlers.php`**
 - Modify `ajax_toggle_follow()`: accept optional `email` param. After successful follow, if email provided + valid, call `subscribe_from_follow()`. Return `email_subscribed: true/false` in response.
 - Remove `ajax_subscribe_email()` handler
-- Remove `fanfic_subscribe_email` AJAX registration from `init()`
+- Remove `fictop_subscribe_email` AJAX registration from `init()`
 
 ---
 
 ## Phase 6: PHP Backend — Subscribe Button Removal
 
-**File: `includes/shortcodes/class-fanfic-shortcodes-buttons.php`**
+**File: `includes/shortcodes/class-fictop-shortcodes-buttons.php`**
 - Remove `'subscribe'` from action arrays in `get_context_actions()` (lines 130, 134)
 - Remove `enable_subscribe` setting check (lines 122, 149-151)
 - Remove `render_subscribe_button()` method
@@ -93,43 +93,43 @@ No new tables needed.
   - Email input (pre-filled from localStorage via JS)
   - Buttons: "Follow Only" | "Follow & Subscribe"
 
-**File: `includes/class-fanfic-settings.php`**
+**File: `includes/class-fictop-settings.php`**
 - Remove `enable_subscribe` from defaults, sanitization, and admin UI
 
 ---
 
 ## Phase 7: Frontend JavaScript
 
-**File: `assets/js/fanfiction-interactions.js`**
+**File: `assets/js/fictopolis-interactions.js`**
 
 ### Follow button click handler (`initFollowButtons()`)
 - For **logged-out** users following (not unfollowing): Update localStorage + UI optimistically, then **show modal** instead of immediately sending AJAX
-  - Modal "Follow Only": send AJAX `fanfic_toggle_follow` without email
-  - Modal "Follow & Subscribe": validate email, store in `localStorage('fanfic_user_email')`, send AJAX with email param
+  - Modal "Follow Only": send AJAX `fictop_toggle_follow` without email
+  - Modal "Follow & Subscribe": validate email, store in `localStorage('fictop_user_email')`, send AJAX with email param
 - For **logged-in** users: same as current (immediate AJAX, no modal)
 
 ### Chapter auto-follow story in localStorage
-- When following a chapter, also set `FanficLocalStore.setFollow(storyId, 0, true)` for the parent story
+- When following a chapter, also set `FictopLocalStore.setFollow(storyId, 0, true)` for the parent story
 - Update any story-level follow button on the page
 - Update any "Following" badge on the page for that story
 
 ### Modal handlers
 - Add modal open/close handlers for the follow-email modal
-- Pre-fill email from `localStorage.getItem('fanfic_user_email')`
+- Pre-fill email from `localStorage.getItem('fictop_user_email')`
 
 ### Badge system (zero DB queries — pure localStorage)
-- Extend `applyUiFromLocal()` in `FanficUnifiedInteractions` to also show/hide badges:
+- Extend `applyUiFromLocal()` in `FictopUnifiedInteractions` to also show/hide badges:
   ```javascript
   // On page load, for every story card and chapter element:
-  $('.fanfic-badge-following[data-badge-story-id]').each(function() {
+  $('.fictop-badge-following[data-badge-story-id]').each(function() {
       var storyId = $(this).data('badge-story-id');
-      var entry = FanficLocalStore.getChapter(storyId, 0);
+      var entry = FictopLocalStore.getChapter(storyId, 0);
       $(this).toggle(!!(entry && entry.follow));
   });
-  $('.fanfic-badge-bookmarked[data-badge-story-id][data-badge-chapter-id]').each(function() {
+  $('.fictop-badge-bookmarked[data-badge-story-id][data-badge-chapter-id]').each(function() {
       var storyId = $(this).data('badge-story-id');
       var chapterId = $(this).data('badge-chapter-id');
-      var entry = FanficLocalStore.getChapter(storyId, chapterId);
+      var entry = FictopLocalStore.getChapter(storyId, chapterId);
       $(this).toggle(!!(entry && entry.follow));
   });
   ```
@@ -142,26 +142,26 @@ No new tables needed.
 
 ## Phase 8: CSS Changes
 
-**File: `assets/css/fanfiction-frontend.css`**
+**File: `assets/css/fictopolis-frontend.css`**
 
 ### Remove
-- `.fanfic-button-subscribe`, `.fanfic-button-subscribed` styles
-- `.fanfic-subscribe-button`, `.fanfic-subscribe-modal`, `.fanfic-subscribe-message` styles
+- `.fictop-button-subscribe`, `.fictop-button-subscribed` styles
+- `.fictop-subscribe-button`, `.fictop-subscribe-modal`, `.fictop-subscribe-message` styles
 
 ### Add
-- `.fanfic-follow-email-modal` styles (reuse existing modal pattern)
-- `.fanfic-badge-following` — small green badge, hidden by default (`display:none`), shown by JS
-- `.fanfic-badge-bookmarked` — small blue/info badge, hidden by default, shown by JS
-- Badge positioning within `.fanfic-story-card-header` and chapter navigation
+- `.fictop-follow-email-modal` styles (reuse existing modal pattern)
+- `.fictop-badge-following` — small green badge, hidden by default (`display:none`), shown by JS
+- `.fictop-badge-bookmarked` — small blue/info badge, hidden by default, shown by JS
+- Badge positioning within `.fictop-story-card-header` and chapter navigation
 
 ---
 
 ## Phase 9: Template & Badge Placeholder Changes
 
-**File: `includes/functions.php` — `fanfic_get_story_card_html()`**
+**File: `includes/functions.php` — `fictop_get_story_card_html()`**
 - Add hidden badge placeholder in story card header:
   ```html
-  <span class="fanfic-badge fanfic-badge-following"
+  <span class="fictop-badge fictop-badge-following"
         data-badge-story-id="{story_id}" style="display:none;">Following</span>
   ```
 - Badge rendered for ALL users (PHP doesn't check localStorage). JS shows/hides it on DOM ready.
@@ -169,7 +169,7 @@ No new tables needed.
 **File: `templates/template-chapter-view.php`**
 - Add hidden "Bookmarked" badge in chapter header:
   ```html
-  <span class="fanfic-badge fanfic-badge-bookmarked"
+  <span class="fictop-badge fictop-badge-bookmarked"
         data-badge-story-id="{story_id}" data-badge-chapter-id="{chapter_id}"
         style="display:none;">Bookmarked</span>
   ```
@@ -188,7 +188,7 @@ No new tables needed.
 
 ## Phase 10: Cleanup & Verification
 
-- Grep entire codebase for stale references: `enable_subscribe`, `verify_subscription`, `send_verification_email`, `fanfic_subscribe_email`, `subscribe-modal`, `fanfic-button-subscribe`
+- Grep entire codebase for stale references: `enable_subscribe`, `verify_subscription`, `send_verification_email`, `fictop_subscribe_email`, `subscribe-modal`, `fictop-button-subscribe`
 - Verify cache invalidation covers auto-follow of parent story
 - Ensure email deduplication (logged-in user email vs email subscription table)
 
@@ -213,7 +213,7 @@ No new tables needed.
 
 ## Badge System — How It Works (Zero DB Queries)
 
-**Storage**: localStorage key `fanfic_interactions` already stores all follow states:
+**Storage**: localStorage key `fictop_interactions` already stores all follow states:
 - `story_X_chapter_0` with `follow: true` = story followed → "Following" badge
 - `story_X_chapter_Y` with `follow: true` = chapter bookmarked → "Bookmarked" badge
 

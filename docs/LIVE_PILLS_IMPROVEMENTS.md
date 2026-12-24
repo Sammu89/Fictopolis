@@ -4,11 +4,11 @@
 
 ### 1. **Removed Old Active Filters Code** 🧹
 **Files Modified:**
-- `includes/shortcodes/class-fanfic-shortcodes-search.php`
+- `includes/shortcodes/class-fictop-shortcodes-search.php`
 
 **Removed:**
 - Old HTML rendering of active filters pills (lines 409-427)
-- Backend `fanfic_build_active_filters()` function call
+- Backend `fictop_build_active_filters()` function call
 - Error logging code (debug statements)
 - `active_filters` from context array
 
@@ -22,7 +22,7 @@
 ### 2. **Made Taxonomy System Dynamic & Future-Proof** 🚀
 
 **File Modified:**
-- `assets/js/fanfic-search-bar-frontend.js`
+- `assets/js/fictop-search-bar-frontend.js`
 
 **Changes:**
 ```javascript
@@ -30,8 +30,8 @@
 standardTaxonomies: ['genre', 'language', 'status', 'sort', 'age', 'search', 'warnings_mode', 'warnings_slugs', 'match_all_filters'],
 
 // NEW: Custom selectors for dynamically added taxonomies
-document.querySelectorAll('.fanfic-browse-form [name$="[]"]').forEach(...)  // Multi-select
-$('.fanfic-browse-form select[name$="-filter"]').each(...)  // Single-select
+document.querySelectorAll('.fictop-browse-form [name$="[]"]').forEach(...)  // Multi-select
+$('.fictop-browse-form select[name$="-filter"]').each(...)  // Single-select
 ```
 
 **How It Works:**
@@ -64,7 +64,7 @@ Pills auto-generate for selected characters
 ### 3. **Fixed Warnings Conflict Issue** ⚠️
 
 **File Modified:**
-- `assets/js/fanfic-search-bar-frontend.js`
+- `assets/js/fictop-search-bar-frontend.js`
 
 **The Problem:**
 ```
@@ -156,7 +156,7 @@ The system uses **two strategies** to find custom taxonomies:
 
 **1. Multi-Select Custom Taxonomies:**
 ```javascript
-document.querySelectorAll('.fanfic-browse-form [name$="[]"]')
+document.querySelectorAll('.fictop-browse-form [name$="[]"]')
 ```
 - Finds ANY input ending in `[]`
 - Examples: `characters[]`, `pairings[]`, `tropes[]`
@@ -164,7 +164,7 @@ document.querySelectorAll('.fanfic-browse-form [name$="[]"]')
 
 **2. Single-Select Custom Taxonomies:**
 ```javascript
-$('.fanfic-browse-form select[name$="-filter"]')
+$('.fictop-browse-form select[name$="-filter"]')
 ```
 - Finds ANY select ending in `-filter`
 - Excludes known filters (status-filter, age-filter, sort-filter)
@@ -227,9 +227,9 @@ The system is **completely backward-compatible** and **forward-compatible**.
 
 | File | Changes | Reason |
 |------|---------|--------|
-| `class-fanfic-shortcodes-search.php` | Removed old HTML + context | Clean up unused code |
-| `fanfic-search-bar-frontend.js` | Enhanced taxonomy detection + warnings conflict prevention | Make system more robust and user-friendly |
-| `fanfic-search-bar.css` | (No changes) | CSS already supports new system |
+| `class-fictop-shortcodes-search.php` | Removed old HTML + context | Clean up unused code |
+| `fictop-search-bar-frontend.js` | Enhanced taxonomy detection + warnings conflict prevention | Make system more robust and user-friendly |
+| `fictop-search-bar.css` | (No changes) | CSS already supports new system |
 
 ---
 

@@ -30,7 +30,7 @@ enable_fandom_classification (bool)
 ```
 
 **Location**
-Admin → Fanfic Settings → Taxonomies
+Admin → Fictopolis Settings → Taxonomies
 
 Also activated by default on Wizard (on same page were user choses genre and status)
 
@@ -49,7 +49,7 @@ If **enabled**:
 * Editor UI enabled
 * Fandom catalogue admin enabled
 * Search endpoint registered
-* Fandom tab appears under Admin → Fanfic Settings → Taxonomies
+* Fandom tab appears under Admin → Fictopolis Settings → Taxonomies
 
 Everything is gated early. No “just in case” loading.
 
@@ -62,7 +62,7 @@ Everything is gated early. No “just in case” loading.
 **Table**
 
 ```
-{$wpdb->prefix}fanfic_fandoms
+{$wpdb->prefix}fictop_fandoms
 ```
 
 **Purpose**
@@ -112,7 +112,7 @@ No app-level normalization needed.
 **Table**
 
 ```
-{$wpdb->prefix}fanfic_story_fandoms
+{$wpdb->prefix}fictop_story_fandoms
 ```
 
 | Column    | Type                     | Notes      |
@@ -135,7 +135,7 @@ No ordering, no metadata, no fluff.
 **Meta key**
 
 ```
-_fanfic_is_original_work
+_fictop_is_original_work
 ```
 
 **Values**
@@ -145,7 +145,7 @@ _fanfic_is_original_work
 
 **Rules**
 
-* If `_fanfic_is_original_work = 1`:
+* If `_fictop_is_original_work = 1`:
 
   * the story **must have zero fandom relations**
 * Original Work is **not** a fandom row
@@ -164,7 +164,7 @@ Why this is good:
 ## 4. Admin UX — Fandom Catalogue
 
 **Menu**
-Admin → Fanfic → Taxonomu - Fandoms
+Admin → Fictopolis → Taxonomu - Fandoms
 Inside the page they are divided by their categories
 ### Capabilities
 
@@ -193,7 +193,7 @@ Admins can:
 Displayed only when:
 
 * fandom classification enabled
-* correct CPT (e.g. `fanfic_story`)
+* correct CPT (e.g. `fictop_story`)
 * user can edit the post
 * Appears below genre and status, user can select several fandoms up to 5 via search box
 
@@ -232,7 +232,7 @@ No “Original Work” appears here. Ever.
 **Route**
 
 ```
-/wp-json/fanfic/v1/fandoms/search
+/wp-json/fictopolis/v1/fandoms/search
 ```
 
 ### Parameters
@@ -256,7 +256,7 @@ No “Original Work” appears here. Ever.
 
 ```sql
 SELECT id, name
-FROM wp_fanfic_fandoms
+FROM wp_fictop_fandoms
 WHERE is_active = 1
   AND name LIKE CONCAT(%s, '%%')
 LIMIT %d
@@ -272,7 +272,7 @@ Only if:
 
 ```sql
 SELECT id, name
-FROM wp_fanfic_fandoms
+FROM wp_fictop_fandoms
 WHERE is_active = 1
   AND MATCH(name) AGAINST (%s IN NATURAL LANGUAGE MODE)
 LIMIT remaining
@@ -313,7 +313,7 @@ Only run on save if:
 
 ### Inputs
 
-* `_fanfic_is_original_work` (checkbox)
+* `_fictop_is_original_work` (checkbox)
 * `fandom_ids[]` (array of ints)
 
 ---
@@ -322,7 +322,7 @@ Only run on save if:
 
 #### Case 1 — Original Work checked
 
-* Save post meta `_fanfic_is_original_work = 1`
+* Save post meta `_fictop_is_original_work = 1`
 * **Delete all fandom relations** for the story
 * Ignore `fandom_ids`
 
@@ -332,7 +332,7 @@ One query. Done.
 
 #### Case 2 — Original Work unchecked
 
-* Delete `_fanfic_is_original_work` meta
+* Delete `_fictop_is_original_work` meta
 * Validate `fandom_ids`:
 
   * integers
@@ -361,7 +361,7 @@ No diff gymnastics unless profiling proves otherwise.
 ### Determine Original Work
 
 ```php
-$is_original = get_post_meta($post_id, '_fanfic_is_original_work', true);
+$is_original = get_post_meta($post_id, '_fictop_is_original_work', true);
 ```
 
 If true:
@@ -377,8 +377,8 @@ Only if not original:
 
 ```sql
 SELECT f.id, f.name, f.slug
-FROM wp_fanfic_fandoms f
-JOIN wp_fanfic_story_fandoms sf
+FROM wp_fictop_fandoms f
+JOIN wp_fictop_story_fandoms sf
   ON sf.fandom_id = f.id
 WHERE sf.story_id = ?
   AND f.is_active = 1

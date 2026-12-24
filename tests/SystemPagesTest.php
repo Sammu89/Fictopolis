@@ -3,7 +3,7 @@
  * The maintenance mode and the error page.
  */
 
-class SystemPagesTest extends Fanfic_Test_Case {
+class SystemPagesTest extends Fictop_Test_Case {
 
 	private $page_ids = array();
 
@@ -13,7 +13,7 @@ class SystemPagesTest extends Fanfic_Test_Case {
 		foreach ( array( 'login', 'stories', 'error', 'maintenance' ) as $key ) {
 			$this->page_ids[ $key ] = self::factory()->post->create( array( 'post_type' => 'page', 'post_name' => $key ) );
 		}
-		update_option( 'fanfic_system_page_ids', $this->page_ids );
+		update_option( 'fictop_system_page_ids', $this->page_ids );
 	}
 
 	public function tear_down() {
@@ -22,9 +22,9 @@ class SystemPagesTest extends Fanfic_Test_Case {
 	}
 
 	private function set_maintenance( $enabled ) {
-		$settings                     = get_option( Fanfic_Settings::OPTION_NAME, array() );
+		$settings                     = get_option( Fictop_Settings::OPTION_NAME, array() );
 		$settings['maintenance_mode'] = $enabled;
-		update_option( Fanfic_Settings::OPTION_NAME, $settings );
+		update_option( Fictop_Settings::OPTION_NAME, $settings );
 	}
 
 	/**
@@ -32,8 +32,8 @@ class SystemPagesTest extends Fanfic_Test_Case {
 	 */
 	private function visit( $url ) {
 		@$this->go_to( $url ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@Fanfic_System_Pages::show_maintenance(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@Fanfic_System_Pages::show_not_found(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		@Fictop_System_Pages::show_maintenance(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		@Fictop_System_Pages::show_not_found(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 	}
 
 	public function test_maintenance_closes_the_pages_of_the_plugin() {
@@ -44,7 +44,7 @@ class SystemPagesTest extends Fanfic_Test_Case {
 		$this->visit( get_permalink( $this->page_ids['stories'] ) );
 		$this->assertTrue( is_page( $this->page_ids['maintenance'] ) );
 
-		$this->visit( home_url( '/?p=' . $story_id . '&post_type=fanfiction_story' ) );
+		$this->visit( home_url( '/?p=' . $story_id . '&post_type=fictopolis_story' ) );
 		$this->assertTrue( is_page( $this->page_ids['maintenance'] ) );
 	}
 
@@ -73,10 +73,10 @@ class SystemPagesTest extends Fanfic_Test_Case {
 	}
 
 	public function test_a_missing_story_shows_the_error_page() {
-		$this->visit( home_url( '/?fanfiction_story=missing' ) );
+		$this->visit( home_url( '/?fictopolis_story=missing' ) );
 
 		$this->assertTrue( is_page( $this->page_ids['error'] ) );
-		$this->assertSame( 'invalid_story', get_query_var( 'fanfic_error' ) );
+		$this->assertSame( 'invalid_story', get_query_var( 'fictop_error' ) );
 	}
 
 	public function test_a_missing_page_of_the_site_keeps_the_page_of_the_theme() {
@@ -88,14 +88,14 @@ class SystemPagesTest extends Fanfic_Test_Case {
 	public function test_the_error_page_offers_a_search_and_other_stories() {
 		$story_id = $this->create_story( $this->create_user( 'author' ) );
 		$this->create_chapter( $story_id );
-		set_query_var( 'fanfic_error', 'invalid_story' );
+		set_query_var( 'fictop_error', 'invalid_story' );
 
 		ob_start();
-		include FANFIC_PLUGIN_DIR . 'templates/template-error.php';
+		include FICTOP_PLUGIN_DIR . 'templates/template-error.php';
 		$html = ob_get_clean();
 
 		$this->assertStringContainsString( 'We could not find this story', $html );
-		$this->assertStringContainsString( 'fanfic-auto-cover', $html );
+		$this->assertStringContainsString( 'fictop-auto-cover', $html );
 		$this->assertStringContainsString( 'name="q"', $html );
 	}
 }

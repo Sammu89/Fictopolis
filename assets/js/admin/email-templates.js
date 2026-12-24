@@ -2,7 +2,7 @@ jQuery(document).ready(function($) {
 	const { __ } = wp.i18n;
 
 	// Preview Template
-	$('#fanfic-preview-template').on('click', function(e) {
+	$('#fictop-preview-template').on('click', function(e) {
 		e.preventDefault();
 
 		// Get editor content
@@ -20,43 +20,43 @@ jQuery(document).ready(function($) {
 			url: ajaxurl,
 			type: 'POST',
 			data: {
-				action: 'fanfic_preview_email_template',
-				nonce: fanficEmailTemplates.noncePreviewEmail,
-				template_type: fanficEmailTemplates.activeTemplate,
+				action: 'fictop_preview_email_template',
+				nonce: fictopEmailTemplates.noncePreviewEmail,
+				template_type: fictopEmailTemplates.activeTemplate,
 				subject: subject,
 				body: body
 			},
 			success: function(response) {
 				if (response.success) {
-					$('#fanfic-preview-subject').text(response.data.subject);
-					$('#fanfic-preview-body').html(response.data.body);
-					$('#fanfic-email-preview-modal').fadeIn(200);
+					$('#fictop-preview-subject').text(response.data.subject);
+					$('#fictop-preview-body').html(response.data.body);
+					$('#fictop-email-preview-modal').fadeIn(200);
 				} else {
-					alert(response.data.message || __('Preview failed.', 'fanfiction-manager'));
+					alert(response.data.message || __('Preview failed.', 'fictopolis'));
 				}
 			},
 			error: function() {
-				alert(__('Preview request failed.', 'fanfiction-manager'));
+				alert(__('Preview request failed.', 'fictopolis'));
 			}
 		});
 	});
 
 	// Close Preview Modal
-	$('#fanfic-close-preview, #fanfic-email-preview-backdrop').on('click', function() {
-		$('#fanfic-email-preview-modal').fadeOut(200);
+	$('#fictop-close-preview, #fictop-email-preview-backdrop').on('click', function() {
+		$('#fictop-email-preview-modal').fadeOut(200);
 	});
 
 	// Send Test Email
-	$('#fanfic-send-test-email').on('click', function(e) {
+	$('#fictop-send-test-email').on('click', function(e) {
 		e.preventDefault();
 		var $button = $(this);
 		var templateType = $button.data('template-type');
 
-		if (!confirm(fanficEmailTemplates.confirmTestEmail)) {
+		if (!confirm(fictopEmailTemplates.confirmTestEmail)) {
 			return;
 		}
 
-		$button.prop('disabled', true).text(__('Sending...', 'fanfiction-manager'));
+		$button.prop('disabled', true).text(__('Sending...', 'fictopolis'));
 
 		// Get editor content
 		var subject = $('#email_subject').val();
@@ -72,35 +72,35 @@ jQuery(document).ready(function($) {
 			url: ajaxurl,
 			type: 'POST',
 			data: {
-				action: 'fanfic_send_test_email',
-				nonce: fanficEmailTemplates.nonceSendTestEmail,
+				action: 'fictop_send_test_email',
+				nonce: fictopEmailTemplates.nonceSendTestEmail,
 				template_type: templateType,
 				subject: subject,
 				body: body
 			},
 			success: function(response) {
 				if (response.success) {
-					alert(response.data.message || __('Test email sent successfully!', 'fanfiction-manager'));
+					alert(response.data.message || __('Test email sent successfully!', 'fictopolis'));
 				} else {
-					alert(response.data.message || __('Failed to send test email.', 'fanfiction-manager'));
+					alert(response.data.message || __('Failed to send test email.', 'fictopolis'));
 				}
 			},
 			error: function() {
-				alert(__('Test email request failed.', 'fanfiction-manager'));
+				alert(__('Test email request failed.', 'fictopolis'));
 			},
 			complete: function() {
-				$button.prop('disabled', false).text(__('Send Test Email to Me', 'fanfiction-manager'));
+				$button.prop('disabled', false).text(__('Send Test Email to Me', 'fictopolis'));
 			}
 		});
 	});
 
 	// Reset Template
-	$('#fanfic-reset-template').on('click', function(e) {
+	$('#fictop-reset-template').on('click', function(e) {
 		e.preventDefault();
 		var $button = $(this);
 		var templateType = $button.data('template-type');
 
-		if (!confirm(__('Are you sure you want to reset this template to default? This cannot be undone.', 'fanfiction-manager'))) {
+		if (!confirm(__('Are you sure you want to reset this template to default? This cannot be undone.', 'fictopolis'))) {
 			return;
 		}
 
@@ -110,8 +110,8 @@ jQuery(document).ready(function($) {
 			url: ajaxurl,
 			type: 'POST',
 			data: {
-				action: 'fanfic_reset_email_template',
-				nonce: fanficEmailTemplates.nonceResetTemplate,
+				action: 'fictop_reset_email_template',
+				nonce: fictopEmailTemplates.nonceResetTemplate,
 				template_type: templateType
 			},
 			success: function(response) {
@@ -119,12 +119,12 @@ jQuery(document).ready(function($) {
 					// Reload page to show default template
 					window.location.reload();
 				} else {
-					alert(response.data.message || __('Failed to reset template.', 'fanfiction-manager'));
+					alert(response.data.message || __('Failed to reset template.', 'fictopolis'));
 					$button.prop('disabled', false);
 				}
 			},
 			error: function() {
-				alert(__('Reset request failed.', 'fanfiction-manager'));
+				alert(__('Reset request failed.', 'fictopolis'));
 				$button.prop('disabled', false);
 			}
 		});

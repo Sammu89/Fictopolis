@@ -2,9 +2,9 @@
 /**
  * Error Page Template
  *
- * Displays the message of the error that Fanfic_System_Pages found.
+ * Displays the message of the error that Fictop_System_Pages found.
  *
- * @package FanfictionManager
+ * @package Fictopolis
  * @subpackage Templates
  * @since 1.0.0
  */
@@ -16,26 +16,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $messages = array(
 	'invalid_story'   => array(
-		__( 'We could not find this story', 'fanfiction-manager' ),
-		__( 'The author may have removed it, or the address may have changed.', 'fanfiction-manager' ),
+		__( 'We could not find this story', 'fictopolis' ),
+		__( 'The author may have removed it, or the address may have changed.', 'fictopolis' ),
 	),
 	'invalid_chapter' => array(
-		__( 'We could not find this chapter', 'fanfiction-manager' ),
-		__( 'The author may have removed it, or it may have a new number.', 'fanfiction-manager' ),
+		__( 'We could not find this chapter', 'fictopolis' ),
+		__( 'The author may have removed it, or it may have a new number.', 'fictopolis' ),
 	),
 	'invalid_user'    => array(
-		__( 'We could not find this member', 'fanfiction-manager' ),
-		__( 'The account may have been closed, or the name may have changed.', 'fanfiction-manager' ),
+		__( 'We could not find this member', 'fictopolis' ),
+		__( 'The account may have been closed, or the name may have changed.', 'fictopolis' ),
 	),
 );
 
-$error = get_query_var( 'fanfic_error' );
+$error = get_query_var( 'fictop_error' );
 list( $message_title, $message_text ) = isset( $messages[ $error ] ) ? $messages[ $error ] : array(
-	__( 'There is nothing to read here', 'fanfiction-manager' ),
-	__( 'This address does not lead to a story. Try a search instead.', 'fanfiction-manager' ),
+	__( 'There is nothing to read here', 'fictopolis' ),
+	__( 'This address does not lead to a story. Try a search instead.', 'fictopolis' ),
 );
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the methods.
-echo Fanfic_System_Pages::get_message_html( 'missing', $message_title, $message_text, Fanfic_Home::render_search() );
-echo Fanfic_Home::render_updated_row();
+echo Fictop_System_Pages::get_message_html( 'missing', $message_title, $message_text, Fictop_Home::render_search() );
+echo Fictop_Home::render_updated_row();
 // phpcs:enable

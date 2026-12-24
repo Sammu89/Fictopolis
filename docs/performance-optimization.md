@@ -16,13 +16,13 @@ Create on plugin activation for optimal query performance:
 - `(post_status, post_type)` - For public listings.
 
 **On view index tables:**
-- `wp_fanfic_chapter_search_index`: `(story_id)`, `(views_week)`, `(views_month)`.
-- `wp_fanfic_story_search_index`: `(view_count)`, `(views_week)`, `(views_month)`.
+- `wp_fictop_chapter_search_index`: `(story_id)`, `(views_week)`, `(views_month)`.
+- `wp_fictop_story_search_index`: `(view_count)`, `(views_week)`, `(views_month)`.
 
 **On custom tables:**
-- `wp_fanfic_follows`: `(user_id)`, `(story_id)`.
-- `wp_fanfic_follows`: `(user_id)`, `(author_id)`.
-- `wp_fanfic_ratings`: `(chapter_id)`, `(user_id, user_ip)`.
+- `wp_fictop_follows`: `(user_id)`, `(story_id)`.
+- `wp_fictop_follows`: `(user_id)`, `(author_id)`.
+- `wp_fictop_ratings`: `(chapter_id)`, `(user_id, user_ip)`.
 
 ## Query Optimization Strategies
 **N+1 Problem Prevention:**

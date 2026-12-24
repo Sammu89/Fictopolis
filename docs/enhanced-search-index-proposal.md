@@ -1,7 +1,7 @@
 # Enhanced Search Index Proposal
 
 ## Overview
-Enhance the existing `wp_fanfic_story_search_index` table to serve as the **single source of truth** for all search and browse operations, eliminating the need for complex multi-table joins.
+Enhance the existing `wp_fictop_story_search_index` table to serve as the **single source of truth** for all search and browse operations, eliminating the need for complex multi-table joins.
 
 ## Problem Statement
 
@@ -21,13 +21,13 @@ Enhance the existing `wp_fanfic_story_search_index` table to serve as the **sing
 
 ### Proposed Architecture:
 **Single Query Path:**
-1. Query `wp_fanfic_story_search_index` (all data pre-aggregated)
+1. Query `wp_fictop_story_search_index` (all data pre-aggregated)
 2. Return results
 
 ## Enhanced Table Structure
 
 ```sql
-CREATE TABLE wp_fanfic_story_search_index (
+CREATE TABLE wp_fictop_story_search_index (
     -- === Core Identification === --
     story_id bigint(20) UNSIGNED NOT NULL,
     author_id bigint(20) UNSIGNED NOT NULL,
@@ -93,8 +93,8 @@ CREATE TABLE wp_fanfic_story_search_index (
 SELECT meta_value, COUNT(DISTINCT post_id) as count
 FROM wp_postmeta pm
 INNER JOIN wp_posts p ON pm.post_id = p.ID
-WHERE pm.meta_key = '_fanfic_fandom'
-  AND p.post_type = 'fanfiction_story'
+WHERE pm.meta_key = '_fictop_fandom'
+  AND p.post_type = 'fictopolis_story'
   AND p.post_status = 'publish'
 GROUP BY meta_value;
 
@@ -102,7 +102,7 @@ GROUP BY meta_value;
 SELECT
     SUBSTRING_INDEX(SUBSTRING_INDEX(fandom_slugs, ',', numbers.n), ',', -1) as fandom,
     COUNT(*) as story_count
-FROM wp_fanfic_story_search_index
+FROM wp_fictop_story_search_index
 CROSS JOIN (
     SELECT 1 n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5
 ) numbers
@@ -118,14 +118,14 @@ ORDER BY story_count DESC;
 SELECT p.*
 FROM wp_posts p
 INNER JOIN wp_postmeta pm ON p.ID = pm.post_id
-WHERE p.post_type = 'fanfiction_story'
+WHERE p.post_type = 'fictopolis_story'
   AND p.post_status = 'publish'
-  AND pm.meta_key = '_fanfic_fandom'
+  AND pm.meta_key = '_fictop_fandom'
   AND pm.meta_value = 'harry-potter';
 
 -- Enhanced search index approach
 SELECT story_id, story_title, story_summary, author_id, chapter_count, word_count
-FROM wp_fanfic_story_search_index
+FROM wp_fictop_story_search_index
 WHERE story_status = 'publish'
   AND FIND_IN_SET('harry-potter', REPLACE(fandom_slugs, ',', ',')) > 0;
 ```
@@ -135,9 +135,9 @@ WHERE story_status = 'publish'
 -- Current approach: Multiple joins, very complex
 SELECT DISTINCT p.*
 FROM wp_posts p
-INNER JOIN wp_postmeta pm1 ON p.ID = pm1.post_id AND pm1.meta_key = '_fanfic_fandom'
-INNER JOIN wp_postmeta pm2 ON p.ID = pm2.post_id AND pm2.meta_key = '_fanfic_language'
-WHERE p.post_type = 'fanfiction_story'
+INNER JOIN wp_postmeta pm1 ON p.ID = pm1.post_id AND pm1.meta_key = '_fictop_fandom'
+INNER JOIN wp_postmeta pm2 ON p.ID = pm2.post_id AND pm2.meta_key = '_fictop_language'
+WHERE p.post_type = 'fictopolis_story'
   AND p.post_status = 'publish'
   AND pm1.meta_value = 'harry-potter'
   AND pm2.meta_value = 'en'
@@ -145,7 +145,7 @@ WHERE p.post_type = 'fanfiction_story'
 
 -- Enhanced search index approach
 SELECT story_id, story_title, story_summary, author_id, chapter_count
-FROM wp_fanfic_story_search_index
+FROM wp_fictop_story_search_index
 WHERE story_status = 'publish'
   AND FIND_IN_SET('harry-potter', REPLACE(fandom_slugs, ',', ',')) > 0
   AND language_slug = 'en'
@@ -157,7 +157,7 @@ WHERE story_status = 'publish'
 -- Enhanced search index (single query!)
 SELECT story_id, story_title, story_summary, author_id, chapter_count,
        MATCH(indexed_text) AGAINST('magic wizard school' IN NATURAL LANGUAGE MODE) as relevance
-FROM wp_fanfic_story_search_index
+FROM wp_fictop_story_search_index
 WHERE story_status = 'publish'
   AND MATCH(indexed_text) AGAINST('magic wizard school' IN NATURAL LANGUAGE MODE)
   AND FIND_IN_SET('harry-potter', REPLACE(fandom_slugs, ',', ',')) > 0
@@ -207,7 +207,7 @@ public static function update_index( $story_id ) {
     // Insert or update
     global $wpdb;
     $wpdb->replace(
-        $wpdb->prefix . 'fanfic_story_search_index',
+        $wpdb->prefix . 'fictop_story_search_index',
         $data
     );
 }
@@ -233,13 +233,13 @@ public static function update_index( $story_id ) {
 // Display results from search index
 $results = $wpdb->get_results("
     SELECT story_id, story_title, story_summary, genre_names
-    FROM wp_fanfic_story_search_index
+    FROM wp_fictop_story_search_index
     WHERE FIND_IN_SET('harry-potter', fandom_slugs) > 0
 ");
 
 // Filter by genre (WordPress native)
-$genre_term = get_term_by('slug', 'fantasy', 'fanfiction_genre');
-$story_ids_with_fantasy = get_objects_in_term($genre_term->term_id, 'fanfiction_genre');
+$genre_term = get_term_by('slug', 'fantasy', 'fictopolis_genre');
+$story_ids_with_fantasy = get_objects_in_term($genre_term->term_id, 'fictopolis_genre');
 ```
 
 ## Performance Benefits
@@ -266,20 +266,20 @@ All queries: <5ms (from cache)
 ## Migration Plan
 
 ### Phase 1: Add New Columns
-- Alter existing `wp_fanfic_story_search_index` table
+- Alter existing `wp_fictop_story_search_index` table
 - Add structured columns
 - Keep `indexed_text` for backward compatibility
 
 ### Phase 2: Update Indexing Logic
-- Modify `Fanfic_Search_Index::build_index_text()` to also populate new columns
+- Modify `Fictop_Search_Index::build_index_text()` to also populate new columns
 - Test on staging
 
 ### Phase 3: Rebuild Index
-- Run `Fanfic_Search_Index::rebuild_all()` to populate new columns
+- Run `Fictop_Search_Index::rebuild_all()` to populate new columns
 - Batch process to avoid timeouts
 
 ### Phase 4: Update Query Functions
-- Modify `fanfic_get_taxonomy_terms_with_counts()` to use new structure
+- Modify `fictop_get_taxonomy_terms_with_counts()` to use new structure
 - Update browse query builders
 - Add fallback to old method if index not ready
 
