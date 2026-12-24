@@ -6,7 +6,9 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] In Settings, fill in the two Google reCAPTCHA keys. The box appears in the registration page and on the registration screen of WordPress.
 - [ ] Register without solving reCAPTCHA. A message asks for it and no account is created.
-- [ ] Register with a real address. The email arrives, not in the spam folder, and its link lets you choose a password.
+- [ ] Register with a real address. The email arrives, not in the spam folder, and its link opens a page of the site that lets you choose a password.
+- [ ] With that account, open `/wp-admin/`. The dashboard of the site opens, and the WordPress toolbar never shows.
+- [ ] Change the password in Edit Profile, log out with the button in the dashboard and log in again.
 - [ ] Log in with that password on the login page of the site.
 
 ## Look

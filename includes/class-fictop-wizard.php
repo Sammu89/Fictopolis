@@ -518,6 +518,15 @@ class Fictop_Wizard {
 				<h3><label for="fictop_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fictopolis' ); ?></label></h3>
 				<?php Fictop_Menu::render_menu_select( isset( $draft['step_1']['menu_id'] ) ? $draft['step_1']['menu_id'] : 0 ); ?>
 			<?php endif; ?>
+			<?php if ( ! is_multisite() ) : ?>
+				<?php $draft = get_option( 'fictop_wizard_draft', array() ); ?>
+				<h3><?php esc_html_e( 'Accounts', 'fictopolis' ); ?></h3>
+				<label>
+					<input type="checkbox" name="fictop_users_can_register" value="1" <?php checked( isset( $draft['step_1']['users_can_register'] ) ? $draft['step_1']['users_can_register'] : true ); ?>>
+					<?php esc_html_e( 'Let visitors create an account', 'fictopolis' ); ?>
+				</label>
+				<p class="description"><?php esc_html_e( 'Readers need an account to follow stories, and authors to publish. This is the "Membership" option in the general settings of WordPress.', 'fictopolis' ); ?></p>
+			<?php endif; ?>
 			<?php if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) : ?>
 				<h3><?php esc_html_e( 'Usage statistics', 'fictopolis' ); ?></h3>
 				<?php
@@ -912,6 +921,12 @@ class Fictop_Wizard {
 							</td>
 						</tr>
 					<?php endif; ?>
+					<?php if ( isset( $step_1['users_can_register'] ) ) : ?>
+						<tr>
+							<td><?php esc_html_e( 'Let visitors create an account', 'fictopolis' ); ?></td>
+							<td><?php echo $step_1['users_can_register'] ? esc_html__( 'Yes', 'fictopolis' ) : esc_html__( 'No', 'fictopolis' ); ?></td>
+						</tr>
+					<?php endif; ?>
 					<?php if ( isset( $step_1['usage_statistics'] ) ) : ?>
 						<tr>
 							<td><?php esc_html_e( 'Usage statistics', 'fictopolis' ); ?></td>
@@ -1264,6 +1279,10 @@ class Fictop_Wizard {
 		// Menu that receives the Fanfiction submenu
 		if ( ! empty( $_POST['fictop_menu_id'] ) ) {
 			$step_data['menu_id'] = absint( $_POST['fictop_menu_id'] );
+		}
+
+		if ( ! is_multisite() ) {
+			$step_data['users_can_register'] = ! empty( $_POST['fictop_users_can_register'] );
 		}
 
 		if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) {
@@ -1814,6 +1833,10 @@ class Fictop_Wizard {
 
 			if ( isset( $step_1['homepage_source_id'] ) ) {
 				update_option( 'fictop_homepage_source_id', $step_1['homepage_source_id'] );
+			}
+
+			if ( isset( $step_1['users_can_register'] ) ) {
+				update_option( 'users_can_register', $step_1['users_can_register'] ? 1 : 0 );
 			}
 
 			if ( isset( $step_1['usage_statistics'] ) ) {

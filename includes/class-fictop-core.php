@@ -155,6 +155,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-home.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-display.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-system-pages.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-account-pages.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-layouts.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-auto-cover.php';
 
@@ -214,6 +215,7 @@ class Fictop_Core {
 		Fictop_Templates::init();
 		Fictop_Menu::init();
 		Fictop_System_Pages::init();
+		Fictop_Account_Pages::init();
 
 		// Initialize shortcodes
 		Fictop_Shortcodes::init();
@@ -450,12 +452,17 @@ class Fictop_Core {
 	/**
 	 * Block banned users from accessing the admin dashboard
 	 *
-	 * Redirects banned users to the frontend with a notice.
+	 * Redirects banned users to the frontend with a notice. This also stops their AJAX
+	 * requests, except the ones that show their notices and their messages with moderators.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	public function block_banned_users_from_admin() {
+		if ( wp_doing_ajax() && isset( $_REQUEST['action'] ) && in_array( $_REQUEST['action'], Fictop_Security::SUSPENDED_USER_ACTIONS, true ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Each action checks its nonce.
+			return;
+		}
+
 		$current_user = wp_get_current_user();
 
 		// They can still export their stories, and that request checks what they may do.

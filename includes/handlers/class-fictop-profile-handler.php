@@ -138,6 +138,22 @@ class Fictop_Profile_Handler {
 			$errors[] = __( 'Biographical info must be less than 5000 characters.', 'fictopolis' );
 		}
 
+		// Change the password only when a new one was typed.
+		// Not unslashed, because WordPress also saves and checks passwords with the slashes.
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput
+		$new_password = isset( $_POST['fictop_new_password'] ) ? (string) $_POST['fictop_new_password'] : '';
+		if ( '' !== $new_password ) {
+			$current_password = isset( $_POST['fictop_current_password'] ) ? trim( (string) $_POST['fictop_current_password'] ) : '';
+			$repeated         = isset( $_POST['fictop_new_password_repeat'] ) ? (string) $_POST['fictop_new_password_repeat'] : '';
+			$password_error   = wp_check_password( $current_password, $current_user->user_pass, $current_user->ID )
+				? Fictop_Account_Pages::get_password_error( $new_password, $repeated )
+				: __( 'The current password is not correct.', 'fictopolis' );
+			if ( '' !== $password_error ) {
+				$errors[] = $password_error;
+			}
+		}
+		// phpcs:enable
+
 		// If errors, store and redirect back
 		if ( ! empty( $errors ) ) {
 			set_transient( 'fictop_profile_errors_' . $current_user->ID, $errors, 60 );
@@ -167,7 +183,11 @@ class Fictop_Profile_Handler {
 		);
 
 		// Update user profile
-		$updated = wp_update_user( wp_slash( $user_data ) );
+		$user_data = wp_slash( $user_data );
+		if ( '' !== $new_password ) {
+			$user_data['user_pass'] = $new_password;
+		}
+		$updated = wp_update_user( $user_data );
 
 		if ( is_wp_error( $updated ) ) {
 			$errors[] = $updated->get_error_message();

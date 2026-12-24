@@ -2,6 +2,10 @@
 
 The plugin defines distinct user roles, each with specific capabilities. Roles build progressively (e.g., higher roles inherit lower ones).
 
+## Access to the WordPress admin
+
+Only moderators and administrators use the WordPress admin. Readers, authors, suspended users and subscribers do everything on the pages of the site, and go to their dashboard if they open `wp-admin`. A user who also has another role, such as editor, keeps the admin. See `includes/class-fictop-account-pages.php`.
+
 ## Roles
 
 **Normal, Non-Logged-In User**

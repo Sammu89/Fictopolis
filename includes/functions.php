@@ -1777,7 +1777,9 @@ function fictop_get_current_url() {
 	if ( empty( $request_uri ) ) {
 		return home_url( '/' );
 	}
-	return home_url( $request_uri );
+
+	// The address of the request already has the folder of the site, when there is one.
+	return preg_replace( '~^(https?://[^/?#]+).*$~s', '$1', home_url( '/' ) ) . $request_uri;
 }
 
 /**

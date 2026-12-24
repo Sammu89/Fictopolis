@@ -114,6 +114,9 @@ fictop_render_page_header( 'view-profile', array(
 	'user_id'  => $user_id,
 	'username' => $user->display_name,
 ) );
+if ( get_current_user_id() === $user_id ) {
+	Fictop_Flash_Messages::render_messages();
+}
 fictop_render_moderation_controls( 'view-profile', array( 'user_id' => $user_id ) );
 
 // Process shortcodes in the template

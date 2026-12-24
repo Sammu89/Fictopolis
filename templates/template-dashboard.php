@@ -124,6 +124,9 @@ fictop_render_page_header( 'dashboard' );
 						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Edit Profile', 'fictopolis' ), 'dashicons-edit' ) ); ?>
 					</a>
 				<?php endif; ?>
+				<a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>" class="fictop-button secondary">
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Log Out', 'fictopolis' ), 'dashicons-exit' ) ); ?>
+				</a>
 			</div>
 		</div>
 	</div>

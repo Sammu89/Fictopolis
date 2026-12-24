@@ -29,6 +29,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Security {
 
 	/**
+	 * AJAX actions that a suspended user keeps: their notices and their messages with moderators
+	 *
+	 * @since 1.0.50
+	 */
+	const SUSPENDED_USER_ACTIONS = array(
+		'fictop_send_moderation_message',
+		'fictop_get_moderation_thread',
+		'fictop_get_notifications',
+		'fictop_get_unread_count',
+		'fictop_delete_notification',
+		'fictop_mark_notification_read',
+		'fictop_mark_all_notifications_read',
+		'fictop_clear_all_notifications',
+	);
+
+	/**
 	 * Security log option name
 	 *
 	 * @var string
@@ -145,9 +161,10 @@ class Fictop_Security {
 	 * @since 1.0.15
 	 * @param int    $user_id User ID to check.
 	 * @param string $action  Action type: 'read', 'rate', 'like', 'follow', 'comment', 'subscribe'.
+	 * @param bool   $allow_suspended Optional. Whether a suspended user can do it. Default false.
 	 * @return true|WP_Error True on success, WP_Error on failure.
 	 */
-	public static function verify_capabilities( $user_id, $action ) {
+	public static function verify_capabilities( $user_id, $action, $allow_suspended = false ) {
 		$user_id = absint( $user_id );
 
 		if ( ! $user_id ) {
@@ -161,7 +178,7 @@ class Fictop_Security {
 		}
 
 		// Check if user is banned
-		$is_banned = self::is_user_banned( $user_id );
+		$is_banned = ! $allow_suspended && self::is_user_banned( $user_id );
 		if ( $is_banned ) {
 			self::log_security_event( 'banned_user_attempt', array(
 				'user_id' => $user_id,
@@ -171,7 +188,7 @@ class Fictop_Security {
 		}
 
 		// Check if user is suspended
-		$is_suspended = self::is_user_suspended( $user_id );
+		$is_suspended = ! $allow_suspended && self::is_user_suspended( $user_id );
 		if ( $is_suspended ) {
 			self::log_security_event( 'suspended_user_attempt', array(
 				'user_id' => $user_id,
