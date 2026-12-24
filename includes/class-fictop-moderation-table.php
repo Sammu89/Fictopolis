@@ -151,19 +151,16 @@ class Fictop_Moderation_Table extends WP_List_Table {
 	private function get_filters() {
 		$filters = array();
 
-		// Status filter
-		if ( isset( $_GET['status'] ) && 'all' !== $_GET['status'] ) {
-			$status = sanitize_text_field( wp_unslash( $_GET['status'] ) );
-			$allowed_statuses = array( 'pending', 'blocked', 'dismissed' );
-			if ( in_array( $status, $allowed_statuses, true ) ) {
-				$filters['status'] = $status;
-			}
+		// Status filter. The queue opens on the pending reports.
+		$status = isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : 'pending';
+		if ( 'all' !== $status ) {
+			$filters['status'] = in_array( $status, array( 'blocked', 'dismissed' ), true ) ? $status : 'pending';
 		}
 
 		// Post type filter
 		if ( ! empty( $_GET['post_type_filter'] ) ) {
 			$post_type = sanitize_text_field( wp_unslash( $_GET['post_type_filter'] ) );
-			$allowed_types = array( 'fictopolis_story', 'fictopolis_chapter', 'comment' );
+			$allowed_types = array( 'fictopolis_story', 'fictopolis_chapter', Fictop_Collections::POST_TYPE, 'comment' );
 			if ( in_array( $post_type, $allowed_types, true ) ) {
 				$filters['post_type'] = $post_type;
 			}
@@ -333,7 +330,7 @@ class Fictop_Moderation_Table extends WP_List_Table {
 			/* translators: %s: story title */
 			$context['display_title'] = sprintf( __( 'Story: %s', 'fictopolis' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']      = $post ? get_edit_post_link( $target_id ) : '';
+			$context['edit_url']      = $context['url'];
 			$context['author_id']     = $post ? absint( $post->post_author ) : 0;
 			return $context;
 		}
@@ -346,7 +343,7 @@ class Fictop_Moderation_Table extends WP_List_Table {
 			/* translators: %s: chapter title */
 			$context['display_title'] = sprintf( __( 'Chapter: %s', 'fictopolis' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']      = $post ? get_edit_post_link( $target_id ) : '';
+			$context['edit_url']      = $context['url'];
 			$context['author_id']     = $post ? absint( $post->post_author ) : 0;
 			return $context;
 		}
@@ -369,7 +366,7 @@ class Fictop_Moderation_Table extends WP_List_Table {
 		/* translators: %s: title of the commented content */
 		$context['display_title']  = sprintf( __( 'Comment on: %s', 'fictopolis' ), $context['title'] );
 		$context['url']           = $comment ? get_comment_link( $target_id ) : '';
-		$context['edit_url']       = $comment ? get_edit_comment_link( $target_id ) : '';
+		$context['edit_url']       = $context['url'];
 		$context['author_id']      = $comment ? absint( $comment->user_id ) : 0;
 
 		if ( $comment ) {
@@ -384,25 +381,10 @@ class Fictop_Moderation_Table extends WP_List_Table {
 	}
 
 	public static function get_default_block_reason( $report_reason ) {
-		$reason = strtolower( trim( wp_strip_all_tags( (string) $report_reason ) ) );
+		// The report stores the label in the language of the reporter.
+		$reason = array_search( trim( (string) $report_reason ), fictop_get_report_reason_labels(), true );
 
-		if ( false !== strpos( $reason, 'spam' ) ) {
-			return 'spam';
-		}
-		if ( false !== strpos( $reason, 'harassment' ) || false !== strpos( $reason, 'bully' ) ) {
-			return 'harassment';
-		}
-		if ( false !== strpos( $reason, 'inappropriate' ) ) {
-			return 'inappropriate';
-		}
-		if ( false !== strpos( $reason, 'copyright' ) ) {
-			return 'copyright';
-		}
-		if ( false !== strpos( $reason, 'other' ) ) {
-			return 'other';
-		}
-
-		return 'other';
+		return false === $reason ? 'other' : $reason;
 	}
 
 	public static function get_block_reason_options() {
@@ -553,7 +535,7 @@ class Fictop_Moderation_Table extends WP_List_Table {
 			if ( $user ) {
 				$output = sprintf(
 					'<a href="%s">%s</a>',
-					esc_url( get_edit_user_link( $reporter_id ) ),
+					esc_url( fictop_get_user_profile_url( $user ) ),
 					esc_html( $user->display_name )
 				);
 			} else {
@@ -1347,12 +1329,14 @@ class Fictop_Moderation_Ajax {
 			$message = __( 'Chapter unblocked successfully.', 'fictopolis' );
 		} else {
 			$comment = get_comment( $target_id );
-			if ( ! $comment ) {
+			// Other spam of the site is not a moderation block.
+			if ( ! $comment || 'spam' !== get_comment_meta( $target_id, 'fictop_moderation_action', true ) ) {
 				wp_send_json_error( array( 'message' => __( 'Comment not found.', 'fictopolis' ) ) );
 			}
 
 			wp_set_comment_status( $target_id, 'approve' );
 			delete_comment_meta( $target_id, 'fictop_moderation_action' );
+			Fictop_Moderation_Log::insert( $moderator_id, 'comment_unblocked', 'comment', $target_id );
 			$message = __( 'Comment unblocked successfully.', 'fictopolis' );
 		}
 

@@ -1,0 +1,257 @@
+<?php
+/**
+ * What moderators can and cannot do.
+ */
+
+class ModerationTest extends Fictop_Test_Case {
+
+	private $moderator;
+	private $author;
+
+	public static function set_up_before_class() {
+		parent::set_up_before_class();
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+		foreach ( array( 'admin', 'stories-table', 'moderation', 'moderation-table', 'blocks-table', 'messages-table', 'users-admin' ) as $file ) {
+			require_once FICTOP_INCLUDES_DIR . "class-fictop-$file.php";
+		}
+	}
+
+	public function set_up() {
+		parent::set_up();
+		$this->moderator = $this->create_user( 'moderator', 'fictopolis_moderator' );
+		$this->author    = $this->create_user( 'author', 'fictopolis_author' );
+		wp_set_current_user( $this->moderator );
+	}
+
+	public function tear_down() {
+		$_POST    = array();
+		$_GET     = array();
+		$_REQUEST = array();
+		unset( $GLOBALS['pagenow'] );
+		parent::tear_down();
+	}
+
+	/**
+	 * Call an AJAX handler and get its answer.
+	 */
+	private function ajax( $callback, $data ) {
+		$_POST    = $data;
+		$_REQUEST = $data;
+		$stop     = static function () {
+			return static function () {
+				throw new WPDieException( 'stop' );
+			};
+		};
+		add_filter( 'wp_doing_ajax', '__return_true' );
+		add_filter( 'wp_die_ajax_handler', $stop );
+		ob_start();
+		try {
+			call_user_func( $callback );
+		} catch ( WPDieException $e ) {
+			unset( $e );
+		}
+		$answer = json_decode( ob_get_clean(), true );
+		remove_filter( 'wp_doing_ajax', '__return_true' );
+		remove_filter( 'wp_die_ajax_handler', $stop );
+
+		return $answer;
+	}
+
+	private function user_action( $action, $user_id, $data = array() ) {
+		return $this->ajax(
+			array( 'Fictop_Users_Admin', "ajax_{$action}_user" ),
+			$data + array(
+				'user_id' => $user_id,
+				'nonce'   => wp_create_nonce( ( 'promote_global' === $action ? 'fictop_promote_' : 'fictop_user_action_' ) . $user_id ),
+			)
+		);
+	}
+
+	private function get_log_actions() {
+		return wp_list_pluck( Fictop_Moderation_Log::get_logs(), 'action' );
+	}
+
+	public function test_moderators_manage_stories_but_not_the_site() {
+		$page_id  = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$story_id = $this->create_story( $this->author );
+
+		$this->assertTrue( current_user_can( 'edit_post', $story_id ) );
+		$this->assertTrue( current_user_can( 'edit_post', $this->create_chapter( $story_id ) ) );
+		$this->assertTrue( current_user_can( 'moderate_fictopolis' ) );
+		foreach ( array( 'edit_posts', 'edit_others_posts', 'edit_pages', 'upload_files', 'unfiltered_html', 'moderate_comments', 'manage_categories', 'manage_fictopolis_settings', 'manage_options' ) as $capability ) {
+			$this->assertFalse( current_user_can( $capability ), $capability );
+		}
+		$this->assertFalse( current_user_can( 'edit_post', $page_id ) );
+		$this->assertTrue( get_role( 'fictopolis_admin' )->has_cap( 'edit_others_posts' ), 'Administrators of the plugin keep theirs.' );
+	}
+
+	public function test_update_changes_the_roles_of_an_existing_site() {
+		get_role( 'fictopolis_moderator' )->add_cap( 'edit_others_posts' );
+		$chosen = get_userdata( $this->create_user( 'chosen' ) );
+		$chosen->add_cap( 'manage_fictopolis' );
+		$chosen->add_cap( 'moderate_fictopolis' );
+
+		update_option( Fictop_Database_Setup::VERSION_OPTION, '2.17.0' );
+		$migrate = new ReflectionMethod( Fictop_Database_Setup::class, 'maybe_run_migrations' );
+		$migrate->setAccessible( true );
+		$migrate->invoke( null );
+
+		$this->assertFalse( get_role( 'fictopolis_moderator' )->has_cap( 'edit_others_posts' ) );
+		$this->assertTrue( get_role( 'fictopolis_moderator' )->has_cap( 'moderate_fictopolis' ) );
+		$this->assertSame( array( 'subscriber', 'fictopolis_admin' ), array_values( get_userdata( $chosen->ID )->roles ) );
+		$this->assertArrayNotHasKey( 'moderate_fictopolis', get_userdata( $chosen->ID )->caps );
+		$this->assertSame( array( 'fictopolis_author' ), get_userdata( $this->author )->roles );
+	}
+
+	public function test_moderators_cannot_appoint_moderators() {
+		$user_id = $this->create_user( 'reader' );
+
+		$this->assertFalse( $this->user_action( 'promote_global', $user_id, array( 'target_role' => 'fictopolis_moderator' ) )['success'] );
+		$this->assertFalse( $this->user_action( 'promote', $user_id, array( 'target_role' => 'fictopolis_moderator' ) )['success'] );
+		$this->assertSame( array( 'subscriber' ), get_userdata( $user_id )->roles );
+
+		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
+		$this->assertTrue( $this->user_action( 'promote_global', $user_id, array( 'target_role' => 'fictopolis_moderator' ) )['success'] );
+	}
+
+	public function test_moderators_cannot_suspend_their_equals() {
+		foreach ( array( 'fictopolis_moderator', 'fictopolis_admin', 'administrator', 'editor' ) as $role ) {
+			$user_id = $this->create_user( "target-$role", $role );
+			$this->assertFalse( $this->user_action( 'ban', $user_id )['success'], $role );
+			$this->assertSame( array( $role ), get_userdata( $user_id )->roles );
+		}
+	}
+
+	public function test_suspension_keeps_the_other_roles_and_the_earlier_blocks() {
+		get_userdata( $this->author )->add_role( 'contributor' );
+		$story_id   = $this->create_story( $this->author );
+		$blocked_id = $this->create_story( $this->author, 'Blocked' );
+		$this->create_chapter( $story_id );
+		$this->set_status( $story_id, 'publish' );
+		fictop_block_story( $blocked_id, 'spam', $this->moderator );
+
+		$this->assertTrue( $this->user_action( 'ban', $this->author, array( 'suspension_reason' => 'tos_violation' ) )['success'] );
+		$this->assertSame( array( 'fictopolis_banned_user' ), get_userdata( $this->author )->roles );
+		$this->assertTrue( fictop_is_story_blocked( $story_id ) );
+
+		$this->assertTrue( $this->user_action( 'unban', $this->author )['success'] );
+		$this->assertEqualSets( array( 'contributor', 'fictopolis_author' ), get_userdata( $this->author )->roles );
+		$this->assertFalse( fictop_is_story_blocked( $story_id ) );
+		$this->assertTrue( fictop_is_story_blocked( $blocked_id ) );
+		$this->assertSame( '', get_user_meta( $this->author, 'fictop_suspension_reason', true ) );
+	}
+
+	public function test_ticket_does_not_reinstate_someone_of_equal_rank() {
+		$other = $this->create_user( 'other', 'fictopolis_moderator' );
+		foreach ( array( $other => false, $this->author => true ) as $user_id => $allowed ) {
+			wp_set_current_user( $this->create_user( "boss$user_id", 'fictopolis_admin' ) );
+			$this->user_action( 'ban', $user_id );
+			Fictop_Moderation_Messages::create_message( $user_id, 'user', $user_id, 'Please' );
+			$message = Fictop_Moderation_Messages::get_active_message( $user_id, 'user', $user_id );
+
+			wp_set_current_user( $this->moderator );
+			$answer = $this->ajax( array( 'Fictop_AJAX_Handlers', 'ajax_mod_message_action' ), array( 'message_id' => $message['id'], 'action_type' => 'unblock' ) );
+
+			$this->assertSame( $allowed, $answer['success'] );
+			$this->assertSame( ! $allowed, in_array( 'fictopolis_banned_user', get_userdata( $user_id )->roles, true ) );
+			$this->assertSame( $allowed ? 'resolved' : 'unread', Fictop_Moderation_Messages::get_message( $message['id'] )['status'] );
+		}
+	}
+
+	public function test_story_list_only_changes_stories() {
+		$page_id  = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$story_id = $this->create_story( $this->author, 'Gone' );
+		$_REQUEST = array(
+			'story'    => array( $page_id, $story_id ),
+			'_wpnonce' => wp_create_nonce( 'bulk-stories' ),
+		);
+		$process  = new ReflectionMethod( Fictop_Stories_Table::class, 'process_bulk_action' );
+		$process->setAccessible( true );
+
+		foreach ( array( 'set_draft', 'delete' ) as $action ) {
+			$_REQUEST['action'] = $action;
+			$process->invoke( new Fictop_Stories_Table( array( 'screen' => 'stories' ) ) );
+			$this->assertSame( 'publish', get_post_status( $page_id ) );
+		}
+
+		$this->assertNull( get_post( $story_id ) );
+		$this->assertSame( 'Gone (author)', Fictop_Moderation_Log::get_logs( array( 'action' => 'story_deleted' ) )[0]['reason'] );
+	}
+
+	public function test_new_author_also_receives_the_chapters() {
+		$story_id   = $this->create_story( $this->author );
+		$chapter_id = $this->create_chapter( $story_id );
+		$new_author = $this->create_user( 'heir', 'fictopolis_author' );
+
+		$this->ajax(
+			array( 'Fictop_AJAX_Handlers', 'ajax_bulk_change_author' ),
+			array(
+				'nonce'         => wp_create_nonce( 'fictop_bulk_change_author' ),
+				'story_ids'     => array( $story_id ),
+				'new_author_id' => $new_author,
+			)
+		);
+
+		$this->assertTrue( user_can( $new_author, 'edit_post', $chapter_id ) );
+		$this->assertFalse( user_can( $this->author, 'edit_post', $story_id ) );
+		$this->assertFalse( user_can( $this->author, 'edit_post', $chapter_id ) );
+		$this->assertContains( 'author_changed', $this->get_log_actions() );
+	}
+
+	public function test_only_comments_that_moderation_blocked_can_be_unblocked() {
+		$chapter_id = $this->create_chapter( $this->create_story( $this->author ) );
+		$spam       = self::factory()->comment->create( array( 'comment_post_ID' => $chapter_id, 'comment_approved' => 'spam' ) );
+		$blocked    = self::factory()->comment->create( array( 'comment_post_ID' => $chapter_id, 'comment_approved' => 'spam' ) );
+		update_comment_meta( $blocked, 'fictop_moderation_action', 'spam' );
+
+		foreach ( array( $spam => 'spam', $blocked => 'approved' ) as $comment_id => $status ) {
+			$this->ajax(
+				array( 'Fictop_Moderation_Ajax', 'ajax_unblock_content' ),
+				array(
+					'nonce'       => wp_create_nonce( 'fictop_moderation_action' ),
+					'target_type' => 'comment',
+					'target_id'   => $comment_id,
+				)
+			);
+			$this->assertSame( $status, wp_get_comment_status( $comment_id ) );
+		}
+		$this->assertContains( 'comment_unblocked', $this->get_log_actions() );
+	}
+
+	public function test_moderators_can_send_the_forms_of_the_site() {
+		$redirects = 0;
+		add_filter(
+			'wp_redirect',
+			static function () use ( &$redirects ) {
+				++$redirects;
+				throw new WPDieException( 'redirect' );
+			}
+		);
+
+		foreach ( array( 'admin-post.php' => 0, 'users.php' => 1 ) as $file => $expected ) {
+			$GLOBALS['pagenow'] = $file;
+			$redirects          = 0;
+			try {
+				Fictop_Admin::restrict_fictop_staff_admin_pages();
+			} catch ( WPDieException $e ) {
+				unset( $e );
+			}
+			$this->assertSame( $expected, $redirects, $file );
+		}
+	}
+
+	public function test_block_reason_follows_the_report_in_any_language() {
+		add_filter(
+			'gettext_fictopolis',
+			static function ( $translation, $text ) {
+				return 'Rating / Warning Mismatch' === $text ? 'Classificação errada' : $translation;
+			},
+			10,
+			2
+		);
+
+		$this->assertSame( 'rating_mismatch', Fictop_Moderation_Table::get_default_block_reason( 'Classificação errada' ) );
+		$this->assertSame( 'harassment', Fictop_Moderation_Table::get_default_block_reason( 'Harassment or Bullying' ) );
+		$this->assertSame( 'other', Fictop_Moderation_Table::get_default_block_reason( 'Something else' ) );
+	}
+}

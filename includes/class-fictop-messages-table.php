@@ -182,9 +182,6 @@ class Fictop_Messages_Table extends WP_List_Table {
 			'orderby' => $orderby,
 			'order'   => $order,
 		);
-		if ( 'unread' === $status_filter ) {
-			$filter_args['unread_for_moderator'] = 1;
-		}
 
 		$total = Fictop_Moderation_Messages::count_messages( $filter_args );
 
@@ -324,7 +321,7 @@ class Fictop_Messages_Table extends WP_List_Table {
 	/**
 	 * Renders the author column.
 	 *
-	 * Displays the author's display name linked to the WordPress user-edit screen.
+	 * Displays the author's display name linked to the profile.
 	 *
 	 * @since 2.3.0
 	 *
@@ -339,14 +336,9 @@ class Fictop_Messages_Table extends WP_List_Table {
 			return '<em>' . esc_html__( '(Deleted User)', 'fictopolis' ) . '</em>';
 		}
 
-		$edit_url = add_query_arg(
-			array( 'user_id' => $author_id ),
-			admin_url( 'user-edit.php' )
-		);
-
 		$output = sprintf(
 			'<a href="%s">%s</a>',
-			esc_url( $edit_url ),
+			esc_url( fictop_get_user_profile_url( $user ) ),
 			esc_html( $user->display_name )
 		);
 
@@ -385,10 +377,7 @@ class Fictop_Messages_Table extends WP_List_Table {
 
 			$context['prefix']      = __( 'Direct message:', 'fictopolis' );
 			$context['title']       = $user ? $user->display_name : __( '(Deleted User)', 'fictopolis' );
-			$context['edit_url']    = $user ? add_query_arg(
-				array( 'user_id' => $user_id ),
-				admin_url( 'user-edit.php' )
-			) : '';
+			$context['edit_url']    = $user ? fictop_get_user_profile_url( $user ) : '';
 			$context['show_badge']  = true;
 			$context['badge_label'] = __( 'Profile chat', 'fictopolis' );
 			$context['badge_class'] = 'fictop-badge is-info';
@@ -401,7 +390,7 @@ class Fictop_Messages_Table extends WP_List_Table {
 			$context['prefix']       = 'story' === $target_type ? __( 'Story:', 'fictopolis' ) : __( 'Chapter:', 'fictopolis' );
 			$context['title']        = $post && '' !== $post->post_title ? $post->post_title : __( '(No Title)', 'fictopolis' );
 			$context['url']          = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']     = $post ? get_edit_post_link( $target_id ) : '';
+			$context['edit_url']     = $post ? get_permalink( $target_id ) : '';
 			$context['is_restricted'] = ( 'story' === $target_type )
 				? fictop_is_story_blocked( $target_id )
 				: fictop_is_chapter_blocked( $target_id );
@@ -416,10 +405,7 @@ class Fictop_Messages_Table extends WP_List_Table {
 
 			$context['prefix']    = __( 'User:', 'fictopolis' );
 			$context['title']     = $user ? $user->display_name : __( '(Deleted User)', 'fictopolis' );
-			$context['edit_url']  = $user ? add_query_arg(
-				array( 'user_id' => $target_id ),
-				admin_url( 'user-edit.php' )
-			) : '';
+			$context['edit_url']  = $user ? fictop_get_user_profile_url( $user ) : '';
 			$context['is_restricted'] = ( '1' === get_user_meta( $target_id, 'fictop_banned', true ) );
 			$context['badge_label']   = __( 'Suspended', 'fictopolis' );
 			$context['badge_class']   = 'fictop-badge is-danger';
@@ -543,7 +529,8 @@ class Fictop_Messages_Table extends WP_List_Table {
 			}
 		}
 
-		if ( $is_restricted && ! in_array( $status, array( 'resolved', 'deleted' ), true ) ) {
+		$can_unblock = $is_restricted && ( 'user' !== $target_type || Fictop_Roles_Caps::can_current_user_change_target_status( get_userdata( $target_id ) ) );
+		if ( $can_unblock && ! in_array( $status, array( 'resolved', 'deleted' ), true ) ) {
 			$actions[] = sprintf(
 				'<button type="button" class="button button-primary fictop-msg-action-unblock" data-message-id="%d" data-target-type="%s" data-target-id="%d">%s</button>',
 				$message_id,

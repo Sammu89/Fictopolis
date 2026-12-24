@@ -2865,7 +2865,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 				$should_render_message_modal = true;
 			}
 
-			if ( $target_user_id !== $current_user_id ) {
+			if ( Fictop_Roles_Caps::can_current_user_change_target_status( $target_user ) ) {
 				$is_target_banned = in_array( 'fictopolis_banned_user', (array) $target_user->roles, true );
 				$block_label      = esc_html__( 'Block User', 'fictopolis' );
 				$unblock_label    = esc_html__( 'Unblock User', 'fictopolis' );

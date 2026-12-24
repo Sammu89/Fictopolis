@@ -872,6 +872,7 @@ class Fictop_Chapter_Handler {
 		}
 
 		// Delete the chapter
+		Fictop_Moderation_Log::log_content_deleted( $chapter_id );
 		$result = wp_delete_post( $chapter_id, true );
 
 		// Check for errors

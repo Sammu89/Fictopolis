@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.49**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.51**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.51, moderadores:** o papel de moderador perdeu as permissões de editor do WordPress (páginas, artigos, média, categorias). Já não nomeia moderadores, não suspende editores do site e não levanta a suspensão de outro moderador ou administrador através de um ticket. Os botões de bloquear e destacar nas páginas do site, que não faziam nada para os moderadores, funcionam. As ações de apagar e de mudar o autor ficam no registo. Os sites que já existem mudam sozinhos (`Fictop_Database_Setup`, 2.18.0). Os testes estão em `tests/ModerationTest.php`.
 - **1.0.49, servidores pequenos:** a exportação e a importação fazem-se em muitos pedidos curtos, com barra de progresso. Se o servidor parar um pedido, o seguinte continua no mesmo ponto e dura menos tempo. O ZIP é escrito por `includes/class-fictop-zip-writer.php`, e o tempo de cada pedido está em `includes/class-fictop-transfer-clock.php`. Um site com uma versão anterior não importa os ficheiros exportados por esta.
 - **1.0.48, exportação em partes:** a exportação pode dividir-se em ficheiros de um tamanho escolhido, nas definições e no painel de cada autor. A importação aceita ficheiros maiores do que o limite do servidor e junta as partes (`includes/class-fictop-transfer-files.php`). São precisas todas as partes para importar.
 - **1.0.47, reativação:** o RSS, a página de membros e o painel continuam a abrir depois de desativar e voltar a ativar o plugin.

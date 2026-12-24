@@ -295,6 +295,26 @@ class Fictop_Moderation_Log {
 		return $count;
 	}
 
+	/**
+	 * Log that the current user deletes a story or chapter of someone else.
+	 *
+	 * Call it before the deletion. The entry keeps the title, because the post no longer exists later.
+	 *
+	 * @since 1.0.51
+	 * @param int $post_id Story or chapter ID.
+	 * @return void
+	 */
+	public static function log_content_deleted( $post_id ) {
+		if ( ! current_user_can( 'moderate_fictopolis' ) || fictop_current_user_is_content_owner( $post_id ) ) {
+			return;
+		}
+
+		$type   = 'fictopolis_chapter' === get_post_type( $post_id ) ? 'chapter' : 'story';
+		$author = get_userdata( (int) get_post_field( 'post_author', $post_id ) );
+		$title  = get_post_field( 'post_title', $post_id );
+		self::insert( get_current_user_id(), $type . '_deleted', $type, $post_id, $author ? $title . ' (' . $author->display_name . ')' : $title );
+	}
+
 	// ========================================================================
 	// Hook Handlers
 	// ========================================================================

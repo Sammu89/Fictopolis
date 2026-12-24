@@ -55,7 +55,7 @@ class Fictop_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.17.0';
+	const DB_VERSION = '2.18.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1248,6 +1248,25 @@ class Fictop_Database_Setup {
 		// v2.17.0: Ready-made layouts.
 		if ( version_compare( $current_version, '2.17.0', '<' ) ) {
 			self::keep_changed_templates();
+		}
+
+		// v2.18.0: Moderators no longer have the capabilities of WordPress editors.
+		if ( version_compare( $current_version, '2.18.0', '<' ) ) {
+			remove_role( 'fictopolis_moderator' );
+			Fictop_Roles_Caps::create_roles();
+
+			// The setup wizard gave these capabilities to the chosen administrators instead of the role.
+			foreach ( get_users( array( 'capability' => 'manage_fictopolis' ) ) as $user ) {
+				// WordPress 5.8 ignores the capability argument and returns everyone.
+				if ( empty( $user->caps['manage_fictopolis'] ) ) {
+					continue;
+				}
+				$user->remove_cap( 'manage_fictopolis' );
+				$user->remove_cap( 'moderate_fictopolis' );
+				if ( ! in_array( 'fictopolis_banned_user', $user->roles, true ) ) {
+					$user->add_role( 'fictopolis_admin' );
+				}
+			}
 		}
 	}
 

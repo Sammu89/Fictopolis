@@ -1327,7 +1327,7 @@ class Fictop_Core {
 			)
 		);
 
-		if ( $target_user_id !== get_current_user_id() ) {
+		if ( Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			$is_banned = in_array( 'fictopolis_banned_user', (array) $user->roles, true );
 			$wp_admin_bar->add_node(
 				array(
@@ -1778,7 +1778,7 @@ class Fictop_Core {
 				data-open-label="<?php echo esc_attr( __( 'Open Conversation', 'fictopolis' ) ); ?>">
 				<?php esc_html_e( 'Message User', 'fictopolis' ); ?>
 			</button>
-			<?php if ( $target_user_id !== get_current_user_id() ) : ?>
+			<?php if ( Fictop_Roles_Caps::can_current_user_change_target_status( $profile_user ) ) : ?>
 				<?php $is_target_banned = in_array( 'fictopolis_banned_user', (array) $profile_user->roles, true ); ?>
 				<button
 					type="button"

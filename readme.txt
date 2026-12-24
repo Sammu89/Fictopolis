@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.49
+Stable tag: 1.0.51
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,17 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.51 =
+* Moderators manage the stories, comments and users of the archive only. They no longer have the rights of a WordPress editor over pages, posts, media and categories. Existing sites change by themselves.
+* Only administrators can appoint moderators. Moderators can no longer suspend the editors of the site, or lift the suspension of another moderator or an administrator.
+* The buttons to block, unblock and feature on the pages of the site work for moderators. They did nothing before.
+* The list of reports opens on the pending ones, and its filters and suggested block reason work in every language.
+* Conversations with authors stay in the list until a moderator closes them.
+* The moderation log also shows deleted stories and chapters, changes of author, unblocked comments and closed chats.
+* The links in the moderation screens open the pages of the site instead of screens that moderators cannot use.
+* A suspended user gets all previous roles back. A story that changes author takes its chapters with it.
+* Authors can search fandoms and original stories in the story form.
 
 = 1.0.49 =
 * Large exports work on small servers. The file is made in many short requests, with a progress bar, instead of a single long one.

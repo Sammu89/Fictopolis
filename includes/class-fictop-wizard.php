@@ -1955,9 +1955,7 @@ class Fictop_Wizard {
 		foreach ( $admins as $user_id ) {
 			$user = get_user_by( 'id', $user_id );
 			if ( $user ) {
-				// Add fanfiction capabilities to their existing role
-				$user->add_cap( 'manage_fictopolis' );
-				$user->add_cap( 'moderate_fictopolis' );
+				$user->add_role( 'fictopolis_admin' );
 			}
 		}
 	}

@@ -873,7 +873,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 
 		$story_id = isset( $_REQUEST['story_id'] ) ? absint( $_REQUEST['story_id'] ) : 0;
 
-		if ( ! $story_id ) {
+		if ( 'fictopolis_story' !== get_post_type( $story_id ) ) {
 			return;
 		}
 
@@ -925,7 +925,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fictopolis' ) );
 		}
 
-		$story_ids = array_map( 'absint', wp_unslash( $_REQUEST['story'] ) );
+		$story_ids = array_filter(
+			array_map( 'absint', wp_unslash( $_REQUEST['story'] ) ),
+			static function( $story_id ) {
+				return 'fictopolis_story' === get_post_type( $story_id );
+			}
+		);
 
 		switch ( $action ) {
 			case 'delete':
@@ -1129,6 +1134,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		global $wpdb;
 
 		$story_id = absint( $story_id );
+		Fictop_Moderation_Log::log_content_deleted( $story_id );
 
 		// Get all chapters
 		$chapters = get_posts( array(
