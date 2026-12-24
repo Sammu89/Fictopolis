@@ -1,13 +1,13 @@
 <?php
 /**
- * Receives the usage statistics of the Fictopolis plugin.
+ * Receives the usage statistics of the plugins of the author.
  *
- * What it stores and for how long must match docs/statistics-privacy.md.
+ * What it stores and for how long must match docs/statistics-privacy.md, and the policy of each other plugin.
  */
 
 const MAX_BYTES      = 16384;
 const MONTHS_TO_KEEP = 24;
-const TOTALS         = array( 'stories', 'chapters', 'authors', 'views', 'likes', 'comments' );
+const MAX_TOTALS     = 30;
 
 /**
  * Answer and stop.
@@ -56,6 +56,7 @@ if ( strlen( $body ) > MAX_BYTES ) {
 $data     = json_decode( $body, true );
 $action   = read_text( $data, 'action', '/^(report|erase)$/D' );
 $key_hash = hash( 'sha256', read_text( $data, 'key', '/^[A-Za-z0-9]{40}$/D' ) );
+$plugin   = read_text( $data, 'plugin', '/^[a-z0-9-]{1,60}$/D' );
 $url      = read_text( $data, 'site', '#^https?://[^\s<>"\']{1,240}$#D' );
 
 if ( 'report' === $action ) {
@@ -74,9 +75,18 @@ if ( 'report' === $action ) {
 	}
 	$row['features'] = implode( ',', $features );
 
-	foreach ( TOTALS as $name ) {
-		$row[ $name ] = read_number( isset( $data['totals'] ) ? $data['totals'] : null, $name );
+	// Each plugin counts different things, so the names come in the report.
+	$totals = isset( $data['totals'] ) ? $data['totals'] : null;
+	if ( ! is_array( $totals ) || count( $totals ) > MAX_TOTALS ) {
+		answer( 400, 'Invalid totals' );
 	}
+	foreach ( array_keys( $totals ) as $name ) {
+		if ( ! preg_match( '/^[a-z][a-z0-9_]{0,39}$/D', $name ) ) {
+			answer( 400, 'Invalid totals' );
+		}
+		read_number( $totals, $name );
+	}
+	$row['totals'] = json_encode( (object) $totals );
 
 	$errors = isset( $data['errors'] ) ? $data['errors'] : null;
 	if ( ! is_array( $errors ) || count( $errors ) > 20 ) {
@@ -101,12 +111,12 @@ try {
 
 	if ( 'erase' === $action ) {
 		// The reports go with the site. A site that is not there needs nothing else.
-		$db->prepare( 'DELETE FROM sites WHERE key_hash = ? AND url = ?' )->execute( array( $key_hash, $url ) );
+		$db->prepare( 'DELETE FROM sites WHERE key_hash = ? AND plugin = ? AND url = ?' )->execute( array( $key_hash, $plugin, $url ) );
 		answer( 200, 'Erased' );
 	}
 
 	$db->beginTransaction();
-	$db->prepare( 'INSERT INTO sites (url, key_hash, first_report) VALUES (?, ?, UTC_DATE()) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)' )->execute( array( $url, $key_hash ) );
+	$db->prepare( 'INSERT INTO sites (plugin, url, key_hash, first_report) VALUES (?, ?, ?, UTC_DATE()) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)' )->execute( array( $plugin, $url, $key_hash ) );
 
 	$site_id = (int) $db->lastInsertId();
 	$row     = array( 'site_id' => $site_id ) + $row;
@@ -127,7 +137,7 @@ try {
 	$db->exec( 'DELETE FROM sites WHERE NOT EXISTS (SELECT 1 FROM reports WHERE site_id = sites.id)' );
 	$db->commit();
 } catch ( PDOException $e ) {
-	error_log( 'Fictopolis statistics: ' . $e->getMessage() );
+	error_log( 'Plugin statistics: ' . $e->getMessage() );
 	answer( 500, 'Not saved' );
 }
 

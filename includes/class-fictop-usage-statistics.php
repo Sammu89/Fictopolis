@@ -32,6 +32,11 @@ class Fictop_Usage_Statistics {
 	const ENDPOINT = 'https://sammu.freeboxos.fr/plugins/receiver/';
 
 	/**
+	 * Name of this plugin in the reports. The same server receives those of other plugins.
+	 */
+	const PLUGIN = 'fictopolis';
+
+	/**
 	 * Privacy policy of the reports.
 	 */
 	const POLICY_URL = 'https://github.com/Sammu89/Fictopolis/blob/main/docs/statistics-privacy.md';
@@ -236,7 +241,7 @@ class Fictop_Usage_Statistics {
 	public static function send_report() {
 		if ( self::is_allowed() ) {
 			$consent = get_option( self::OPTION_NAME );
-			if ( self::post( array( 'action' => 'report', 'key' => $consent['key'] ) + self::get_report() ) ) {
+			if ( self::post( array( 'action' => 'report', 'plugin' => self::PLUGIN, 'key' => $consent['key'] ) + self::get_report() ) ) {
 				delete_option( self::ERRORS_OPTION );
 			}
 		}
@@ -255,6 +260,7 @@ class Fictop_Usage_Statistics {
 		$sent = self::post(
 			array(
 				'action' => 'erase',
+				'plugin' => self::PLUGIN,
 				'key'    => $key,
 				'site'   => $site,
 			)

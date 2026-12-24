@@ -9,7 +9,7 @@ This policy is about the statistics that a site with the Fictopolis plugin can s
 ## What a report has
 
 - The address of the site.
-- The versions of the plugin, WordPress and PHP.
+- The name of the plugin, and the versions of the plugin, WordPress and PHP.
 - The features of the plugin that are on.
 - The total number of published stories, chapters, authors, views, likes and comments.
 - The fatal errors that happened in the files of the plugin: type, file, line, version of the plugin and how many times. The message of the error is left out, because it could have personal data.

@@ -67,7 +67,8 @@ class UsageStatisticsTest extends Fictop_Test_Case {
 
 		$this->assertCount( 1, $this->sent );
 		$report = $this->sent[0];
-		$this->assertSame( array( 'action', 'key', 'site', 'versions', 'features', 'errors', 'totals' ), array_keys( $report ) );
+		$this->assertSame( array( 'action', 'plugin', 'key', 'site', 'versions', 'features', 'errors', 'totals' ), array_keys( $report ) );
+		$this->assertSame( 'fictopolis', $report['plugin'] );
 		$this->assertSame( home_url( '/' ), $report['site'] );
 		$this->assertContains( 'likes', $report['features'] );
 		$this->assertSame(
@@ -132,6 +133,7 @@ class UsageStatisticsTest extends Fictop_Test_Case {
 		$this->status = 500;
 		do_action( Fictop_Usage_Statistics::ERASE_HOOK, home_url( '/' ), $key, 1 );
 		$this->assertSame( 'erase', $this->sent[0]['action'] );
+		$this->assertSame( 'fictopolis', $this->sent[0]['plugin'] );
 		$this->assertSame( $key, $this->sent[0]['key'] );
 		$this->assertNotFalse( wp_next_scheduled( Fictop_Usage_Statistics::ERASE_HOOK, array( home_url( '/' ), $key, 2 ) ), 'A failed request is tried again.' );
 
