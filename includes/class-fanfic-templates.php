@@ -75,15 +75,17 @@ class Fanfic_Templates {
 		global $fanfic_content_template;
 		global $fanfic_load_template;
 
-		// Check if this is the error page - use template-error.php instead of shortcode
+		// The error and maintenance pages have no content of their own
 		$page_ids = get_option( 'fanfic_system_page_ids', array() );
-		if ( is_page() && isset( $page_ids['error'] ) && is_page( $page_ids['error'] ) ) {
-			$fanfic_content_template = 'template-error.php';
-		}
+		foreach ( array( 'error', 'maintenance' ) as $page_key ) {
+			if ( ! empty( $page_ids[ $page_key ] ) && is_page( $page_ids[ $page_key ] ) ) {
+				$fanfic_content_template = 'template-' . $page_key . '.php';
 
-		// Check if this is the maintenance page - use template-maintenance.php instead of shortcode
-		if ( is_page() && isset( $page_ids['maintenance'] ) && is_page( $page_ids['maintenance'] ) ) {
-			$fanfic_content_template = 'template-maintenance.php';
+				$custom_template = self::locate_template( self::TEMPLATE_FILE );
+				if ( $custom_template ) {
+					return $custom_template;
+				}
+			}
 		}
 
 		// Check for action-based templates on stories and chapters
@@ -174,6 +176,9 @@ class Fanfic_Templates {
 					break;
 				case 'dashboard':
 					$fanfic_content_template = 'template-dashboard.php';
+					break;
+				case 'members':
+					$fanfic_content_template = 'template-user-list.php';
 					break;
 				// Add other cases as needed
 			}

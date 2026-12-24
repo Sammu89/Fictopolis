@@ -598,7 +598,7 @@ class Fanfic_Admin {
 				<tbody>
 					<tr>
 						<th scope="row">
-							<label for="fanfic_appearance_color"><?php esc_html_e( 'Main colour', 'fanfiction-manager' ); ?></label>
+							<label for="fanfic_appearance_color"><?php esc_html_e( 'Main color', 'fanfiction-manager' ); ?></label>
 						</th>
 						<td>
 							<input type="color" id="fanfic_appearance_color" name="fanfic_appearance[color]" value="<?php echo esc_attr( $appearance['color'] ); ?>">
@@ -647,7 +647,7 @@ class Fanfic_Admin {
 
 			<!-- Layouts -->
 			<h2 id="fanfic-layouts"><?php esc_html_e( 'Layouts', 'fanfiction-manager' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Choose how each page looks. The colours, the font and the information that you choose apply to all the layouts.', 'fanfiction-manager' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts.', 'fanfiction-manager' ); ?></p>
 			<table class="form-table" role="presentation">
 				<tbody>
 					<?php foreach ( Fanfic_Layouts::get_pages() as $page_key => $layout_page ) : ?>

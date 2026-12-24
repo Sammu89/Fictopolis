@@ -21,17 +21,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Check if user is effectively logged in for fanfiction rendering.
 if ( ! fanfic_effective_is_user_logged_in() ) {
-	?>
-	<div class="fanfic-message fanfic-message-error" role="alert" aria-live="assertive">
-		<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span>
-		<span class="fanfic-message-content">
-			<?php esc_html_e( 'You must be logged in to view this page.', 'fanfiction-manager' ); ?>
-			<a href="<?php echo esc_url( wp_login_url( fanfic_get_current_url() ) ); ?>" class="fanfic-button">
-				<?php esc_html_e( 'Log In', 'fanfiction-manager' ); ?>
-			</a>
-		</span>
-	</div>
-	<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
+	echo Fanfic_System_Pages::get_message_html(
+		'private',
+		__( 'Log in to continue', 'fanfiction-manager' ),
+		__( 'Your dashboard has your stories, your notifications and what you are reading.', 'fanfiction-manager' ),
+		'<div class="fanfic-buttons"><a href="' . esc_url( wp_login_url( fanfic_get_current_url() ) ) . '" class="fanfic-button">' . esc_html__( 'Log In', 'fanfiction-manager' ) . '</a></div>'
+	);
 	return;
 }
 

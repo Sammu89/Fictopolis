@@ -518,14 +518,13 @@ class Fanfic_Wizard {
 				<h3><label for="fanfic_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fanfiction-manager' ); ?></label></h3>
 				<?php Fanfic_Menu::render_menu_select( isset( $draft['step_1']['menu_id'] ) ? $draft['step_1']['menu_id'] : 0 ); ?>
 			<?php endif; ?>
-			<!-- Statistical Data Notice -->
-			<div class="notice notice-info inline" style="margin: 20px 0;">
-				<p>
-					<strong><?php esc_html_e( 'Anonymous Usage Statistics:', 'fanfiction-manager' ); ?></strong>
-					<?php esc_html_e( 'This plugin collects anonymous statistical data to help improve and maintain the plugin. This includes basic usage metrics such as plugin version, WordPress version, and feature usage. No personal or sensitive information is collected.', 'fanfiction-manager' ); ?>
-				</p>
-			</div>
-			<p style="margin-top: 20px;"><strong><?php esc_html_e( 'By clicking "Next", you accept the collection of anonymous usage statistics and agree to proceed with the setup process.', 'fanfiction-manager' ); ?></strong></p>
+			<?php if ( '' !== Fanfic_Usage_Statistics::get_endpoint() ) : ?>
+				<h3><?php esc_html_e( 'Usage statistics', 'fanfiction-manager' ); ?></h3>
+				<?php
+				$draft = get_option( 'fanfic_wizard_draft', array() );
+				Fanfic_Usage_Statistics::render_consent( isset( $draft['step_1']['usage_statistics'] ) ? $draft['step_1']['usage_statistics'] : Fanfic_Usage_Statistics::is_allowed() );
+				?>
+			<?php endif; ?>
 		</form>
 		<?php
 	}
@@ -913,6 +912,12 @@ class Fanfic_Wizard {
 							</td>
 						</tr>
 					<?php endif; ?>
+					<?php if ( isset( $step_1['usage_statistics'] ) ) : ?>
+						<tr>
+							<td><?php esc_html_e( 'Usage statistics', 'fanfiction-manager' ); ?></td>
+							<td><?php echo $step_1['usage_statistics'] ? esc_html__( 'Yes', 'fanfiction-manager' ) : esc_html__( 'No', 'fanfiction-manager' ); ?></td>
+						</tr>
+					<?php endif; ?>
 					<?php if ( ! $use_base_slug ) : ?>
 						<tr>
 							<td><?php esc_html_e( 'Expected WordPress Settings', 'fanfiction-manager' ); ?></td>
@@ -1259,6 +1264,10 @@ class Fanfic_Wizard {
 		// Menu that receives the Fanfiction submenu
 		if ( ! empty( $_POST['fanfic_menu_id'] ) ) {
 			$step_data['menu_id'] = absint( $_POST['fanfic_menu_id'] );
+		}
+
+		if ( '' !== Fanfic_Usage_Statistics::get_endpoint() ) {
+			$step_data['usage_statistics'] = ! empty( $_POST[ Fanfic_Usage_Statistics::FIELD ] );
 		}
 
 		// Save to draft
@@ -1805,6 +1814,10 @@ class Fanfic_Wizard {
 
 			if ( isset( $step_1['homepage_source_id'] ) ) {
 				update_option( 'fanfic_homepage_source_id', $step_1['homepage_source_id'] );
+			}
+
+			if ( isset( $step_1['usage_statistics'] ) ) {
+				Fanfic_Usage_Statistics::set_allowed( $step_1['usage_statistics'] );
 			}
 		}
 

@@ -59,14 +59,14 @@ Moderators have access to detailed analytics (top stories, trending authors, com
 Configures core plugin behavior:
 - Featured stories [radio box] with "Manual" or "Automatic". Featured stories can be set to 'Manual' (mods/admins select stories) or 'Automatic' (based on criteria like mean rating ≥ X after ≥ X votes, and or ≥ X comments). Maximum X featured stories at a time. A 'Featured' badge is displayed on story cards via [story-is-featured].
 - If automatic feature is ON, there is no possibility of having a mod or admin feat a custom story. If a featured story is tagged manually and then admin chooses to go automatic, the story loses their featured tag.
-- Maintenance mode (if activated, every fanfic-related page will redirect to Maintenance page template).
+- Maintenance mode (if activated, every fanfic-related page shows the Maintenance page, except to administrators; the login page stays open).
 - Transient cleanup settings: option to manually clear all fanfiction transients.
 - Define hour of wp_cron tasks (explain to user that sync tasks occur once per day, and user should choose an hour of least traffic not to overload the server).
 - A “Run Cron Now” button allows admins to manually trigger the daily WP-Cron tasks (e.g., author demotion, view count sync) if cron is disabled or delayed on the hosting environment. The button is in the Settings > General tab, protected by a nonce, and logs the manual run timestamp in wp_options (fanfic_last_cron_run).
 
 ### Layout > General Tab
 Appearance of every plugin page, stored in the `fanfic_appearance` option (see `Fanfic_Appearance`):
-- Main colour: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
+- Main color: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
 - Background: white, light grey, paper, a light shade of the main colour, or the background of the theme.
 - Fonts: four pairs served from the plugin (no request to other sites), or the font of the theme.
 - Corners: straight, soft or round.

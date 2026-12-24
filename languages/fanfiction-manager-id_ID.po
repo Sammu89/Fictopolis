@@ -2,9 +2,9 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fanfiction Manager 1.0.40\n"
+"Project-Id-Version: Fanfiction Manager 1.0.44\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/fanfiction/issues\n"
-"POT-Creation-Date: 2026-12-24T11:55:34+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:58:33+00:00\n"
 "PO-Revision-Date: 2026-12-24T12:00:00+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -60,7 +60,7 @@ msgstr "Permintaan gagal."
 msgid "Clear All Caches"
 msgstr "Hapus semua cache"
 
-#: includes/admin/class-fanfic-cache-admin.php:135 includes/class-fanfic-core.php:2105 includes/shortcodes/class-fanfic-shortcodes-search.php:893 templates/template-dashboard.php:881 templates/template-dashboard.php:985 templates/template-dashboard.php:1004 templates/template-dashboard.php:1033
+#: includes/admin/class-fanfic-cache-admin.php:135 includes/class-fanfic-core.php:2112 includes/shortcodes/class-fanfic-shortcodes-search.php:893 templates/template-dashboard.php:877 templates/template-dashboard.php:981 templates/template-dashboard.php:1000 templates/template-dashboard.php:1029
 msgid "Loading..."
 msgstr "Memuat..."
 
@@ -68,7 +68,7 @@ msgstr "Memuat..."
 msgid "Failed to load statistics."
 msgstr "Statistik tidak dapat dimuat."
 
-#: includes/admin/class-fanfic-cache-admin.php:208 includes/admin/class-fanfic-custom-taxonomies-admin.php:92 includes/admin/class-fanfic-docs-admin.php:52 includes/admin/class-fanfic-export-import-admin.php:59 includes/admin/class-fanfic-export-import-admin.php:202 includes/admin/class-fanfic-fandoms-admin.php:54 includes/admin/class-fanfic-fandoms-admin.php:995 includes/admin/class-fanfic-languages-admin.php:49 includes/admin/class-fanfic-languages-admin.php:661 includes/admin/class-fanfic-warnings-admin.php:51 includes/admin/class-fanfic-warnings-admin.php:688 includes/admin/class-fanfic-warnings-admin.php:832 includes/class-fanfic-admin.php:408 includes/class-fanfic-admin.php:446 includes/class-fanfic-admin.php:527 includes/class-fanfic-menu.php:388 includes/class-fanfic-moderation.php:83 includes/class-fanfic-settings.php:1959 includes/class-fanfic-settings.php:2343 includes/class-fanfic-settings.php:2482 includes/class-fanfic-settings.php:2585 includes/class-fanfic-settings.php:2633 includes/class-fanfic-settings.php:2671 includes/class-fanfic-settings.php:2728 includes/class-fanfic-settings.php:3208 includes/class-fanfic-settings.php:3233 includes/class-fanfic-settings.php:3427 includes/class-fanfic-settings.php:3485 includes/class-fanfic-taxonomies-admin.php:61 includes/class-fanfic-taxonomies-admin.php:870 includes/class-fanfic-url-config.php:607 includes/class-fanfic-url-config.php:749 includes/class-fanfic-url-config.php:997 includes/class-fanfic-url-config.php:1116 includes/class-fanfic-url-config.php:1372 includes/class-fanfic-users-admin.php:917
+#: includes/admin/class-fanfic-cache-admin.php:208 includes/admin/class-fanfic-custom-taxonomies-admin.php:92 includes/admin/class-fanfic-docs-admin.php:52 includes/admin/class-fanfic-export-import-admin.php:59 includes/admin/class-fanfic-export-import-admin.php:202 includes/admin/class-fanfic-fandoms-admin.php:54 includes/admin/class-fanfic-fandoms-admin.php:995 includes/admin/class-fanfic-languages-admin.php:49 includes/admin/class-fanfic-languages-admin.php:661 includes/admin/class-fanfic-warnings-admin.php:51 includes/admin/class-fanfic-warnings-admin.php:688 includes/admin/class-fanfic-warnings-admin.php:832 includes/class-fanfic-admin.php:408 includes/class-fanfic-admin.php:446 includes/class-fanfic-admin.php:527 includes/class-fanfic-menu.php:388 includes/class-fanfic-moderation.php:83 includes/class-fanfic-settings.php:1967 includes/class-fanfic-settings.php:2351 includes/class-fanfic-settings.php:2494 includes/class-fanfic-settings.php:2597 includes/class-fanfic-settings.php:2645 includes/class-fanfic-settings.php:2683 includes/class-fanfic-settings.php:2740 includes/class-fanfic-settings.php:3220 includes/class-fanfic-settings.php:3245 includes/class-fanfic-settings.php:3439 includes/class-fanfic-settings.php:3497 includes/class-fanfic-taxonomies-admin.php:61 includes/class-fanfic-taxonomies-admin.php:870 includes/class-fanfic-url-config.php:607 includes/class-fanfic-url-config.php:749 includes/class-fanfic-url-config.php:997 includes/class-fanfic-url-config.php:1116 includes/class-fanfic-url-config.php:1372 includes/class-fanfic-users-admin.php:917
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Anda tidak memiliki izin yang cukup untuk mengakses halaman ini."
 
@@ -124,11 +124,11 @@ msgstr "Tidak aktif (hanya basis data)"
 msgid "Cache Version:"
 msgstr "Versi cache:"
 
-#: includes/admin/class-fanfic-cache-admin.php:319 includes/admin/class-fanfic-cache-admin.php:355 includes/admin/class-fanfic-custom-taxonomies-admin.php:823 includes/admin/class-fanfic-fandoms-admin.php:999 includes/admin/class-fanfic-languages-admin.php:665 includes/admin/class-fanfic-warnings-admin.php:693 includes/admin/class-fanfic-warnings-admin.php:836 includes/class-fanfic-ajax-handlers.php:336 includes/class-fanfic-ajax-handlers.php:440 includes/class-fanfic-ajax-handlers.php:517 includes/class-fanfic-auto-draft-warning.php:46 includes/class-fanfic-auto-draft-warning.php:117 includes/class-fanfic-comments.php:308 includes/class-fanfic-comments.php:382 includes/class-fanfic-core.php:2394 includes/class-fanfic-core.php:2444 includes/class-fanfic-database-setup.php:1008 includes/class-fanfic-moderation-table.php:1053 includes/class-fanfic-settings.php:77 includes/class-fanfic-settings.php:2349 includes/class-fanfic-settings.php:2488 includes/class-fanfic-settings.php:2591 includes/class-fanfic-settings.php:2639 includes/class-fanfic-settings.php:2677 includes/class-fanfic-settings.php:2734 includes/class-fanfic-settings.php:2924 includes/class-fanfic-settings.php:2976 includes/class-fanfic-settings.php:3046 includes/class-fanfic-settings.php:3239 includes/class-fanfic-settings.php:3422 includes/class-fanfic-settings.php:3481 includes/class-fanfic-stories-table.php:882 includes/class-fanfic-stories-table.php:920 includes/class-fanfic-taxonomies-admin.php:671 includes/class-fanfic-taxonomies-admin.php:875 includes/class-fanfic-templates.php:491 includes/class-fanfic-templates.php:711 includes/class-fanfic-templates.php:1204 includes/class-fanfic-url-config.php:755 includes/class-fanfic-url-config.php:1009 includes/class-fanfic-url-config.php:1122 includes/class-fanfic-url-config.php:1378 includes/class-fanfic-users-admin.php:1118 includes/class-fanfic-users-admin.php:1187 includes/class-fanfic-users-admin.php:1242 includes/class-fanfic-users-admin.php:1320 includes/class-fanfic-users-admin.php:1404 includes/class-fanfic-users-admin.php:1484 includes/class-fanfic-wizard.php:1163 includes/class-fanfic-wizard.php:1501 includes/handlers/class-fanfic-chapter-handler.php:227 includes/handlers/class-fanfic-chapter-handler.php:228 includes/handlers/class-fanfic-chapter-handler.php:503 includes/handlers/class-fanfic-chapter-handler.php:504 includes/handlers/class-fanfic-chapter-handler.php:824 includes/handlers/class-fanfic-chapter-handler.php:910 includes/handlers/class-fanfic-story-handler.php:377 includes/handlers/class-fanfic-story-handler.php:378 includes/handlers/class-fanfic-story-handler.php:381 includes/handlers/class-fanfic-story-handler.php:1073
+#: includes/admin/class-fanfic-cache-admin.php:319 includes/admin/class-fanfic-cache-admin.php:355 includes/admin/class-fanfic-custom-taxonomies-admin.php:823 includes/admin/class-fanfic-fandoms-admin.php:999 includes/admin/class-fanfic-languages-admin.php:665 includes/admin/class-fanfic-warnings-admin.php:693 includes/admin/class-fanfic-warnings-admin.php:836 includes/class-fanfic-ajax-handlers.php:336 includes/class-fanfic-ajax-handlers.php:440 includes/class-fanfic-ajax-handlers.php:517 includes/class-fanfic-auto-draft-warning.php:46 includes/class-fanfic-auto-draft-warning.php:117 includes/class-fanfic-comments.php:308 includes/class-fanfic-comments.php:382 includes/class-fanfic-core.php:2401 includes/class-fanfic-core.php:2451 includes/class-fanfic-database-setup.php:1008 includes/class-fanfic-moderation-table.php:1053 includes/class-fanfic-settings.php:77 includes/class-fanfic-settings.php:2357 includes/class-fanfic-settings.php:2500 includes/class-fanfic-settings.php:2603 includes/class-fanfic-settings.php:2651 includes/class-fanfic-settings.php:2689 includes/class-fanfic-settings.php:2746 includes/class-fanfic-settings.php:2936 includes/class-fanfic-settings.php:2988 includes/class-fanfic-settings.php:3058 includes/class-fanfic-settings.php:3251 includes/class-fanfic-settings.php:3434 includes/class-fanfic-settings.php:3493 includes/class-fanfic-stories-table.php:882 includes/class-fanfic-stories-table.php:920 includes/class-fanfic-taxonomies-admin.php:671 includes/class-fanfic-taxonomies-admin.php:875 includes/class-fanfic-templates.php:496 includes/class-fanfic-templates.php:716 includes/class-fanfic-templates.php:1209 includes/class-fanfic-url-config.php:755 includes/class-fanfic-url-config.php:1009 includes/class-fanfic-url-config.php:1122 includes/class-fanfic-url-config.php:1378 includes/class-fanfic-users-admin.php:1118 includes/class-fanfic-users-admin.php:1187 includes/class-fanfic-users-admin.php:1242 includes/class-fanfic-users-admin.php:1320 includes/class-fanfic-users-admin.php:1404 includes/class-fanfic-users-admin.php:1484 includes/class-fanfic-wizard.php:1168 includes/class-fanfic-wizard.php:1510 includes/handlers/class-fanfic-chapter-handler.php:227 includes/handlers/class-fanfic-chapter-handler.php:228 includes/handlers/class-fanfic-chapter-handler.php:503 includes/handlers/class-fanfic-chapter-handler.php:504 includes/handlers/class-fanfic-chapter-handler.php:824 includes/handlers/class-fanfic-chapter-handler.php:910 includes/handlers/class-fanfic-story-handler.php:377 includes/handlers/class-fanfic-story-handler.php:378 includes/handlers/class-fanfic-story-handler.php:381 includes/handlers/class-fanfic-story-handler.php:1073
 msgid "Security check failed."
 msgstr "Pemeriksaan keamanan gagal."
 
-#: includes/admin/class-fanfic-cache-admin.php:324 includes/admin/class-fanfic-cache-admin.php:360 includes/admin/class-fanfic-docs-admin.php:139 includes/class-fanfic-settings.php:2929 includes/class-fanfic-settings.php:2981 includes/class-fanfic-settings.php:3051
+#: includes/admin/class-fanfic-cache-admin.php:324 includes/admin/class-fanfic-cache-admin.php:360 includes/admin/class-fanfic-docs-admin.php:139 includes/class-fanfic-settings.php:2941 includes/class-fanfic-settings.php:2993 includes/class-fanfic-settings.php:3063
 msgid "Insufficient permissions."
 msgstr "Izin tidak cukup."
 
@@ -196,7 +196,7 @@ msgstr "Aktifkan"
 msgid "Deactivate"
 msgstr "Nonaktifkan"
 
-#: includes/admin/class-fanfic-custom-taxonomies-admin.php:196 includes/admin/class-fanfic-custom-taxonomies-admin.php:387 includes/admin/class-fanfic-fandoms-admin.php:95 includes/admin/class-fanfic-fandoms-admin.php:277 includes/admin/class-fanfic-languages-admin.php:137 includes/admin/class-fanfic-languages-admin.php:301 includes/admin/class-fanfic-warnings-admin.php:175 includes/admin/class-fanfic-warnings-admin.php:398 includes/class-fanfic-admin.php:331 includes/class-fanfic-comments.php:277 includes/class-fanfic-messages-table.php:568 includes/class-fanfic-stories-table.php:106 includes/class-fanfic-stories-table.php:183 includes/class-fanfic-stories-table.php:624 includes/class-fanfic-url-config.php:538 includes/functions.php:2513 includes/functions.php:2599 includes/shortcodes/class-fanfic-shortcodes-user.php:410 includes/shortcodes/class-fanfic-shortcodes-user.php:412 templates/modal-warnings.php:70 templates/template-chapter-form.php:782 templates/template-dashboard.php:549 templates/template-dashboard.php:586 templates/template-story-form.php:1233 templates/template-story-form.php:1544 templates/template-story-form.php:1563 assets/js/fanfiction-form-modals.js:22 assets/js/fanfiction-frontend.js:149 assets/js/fanfiction-frontend.js:184 assets/js/fanfiction-frontend.js:304
+#: includes/admin/class-fanfic-custom-taxonomies-admin.php:196 includes/admin/class-fanfic-custom-taxonomies-admin.php:387 includes/admin/class-fanfic-fandoms-admin.php:95 includes/admin/class-fanfic-fandoms-admin.php:277 includes/admin/class-fanfic-languages-admin.php:137 includes/admin/class-fanfic-languages-admin.php:301 includes/admin/class-fanfic-warnings-admin.php:175 includes/admin/class-fanfic-warnings-admin.php:398 includes/class-fanfic-admin.php:331 includes/class-fanfic-comments.php:277 includes/class-fanfic-messages-table.php:568 includes/class-fanfic-stories-table.php:106 includes/class-fanfic-stories-table.php:183 includes/class-fanfic-stories-table.php:624 includes/class-fanfic-url-config.php:538 includes/functions.php:2513 includes/functions.php:2599 includes/shortcodes/class-fanfic-shortcodes-user.php:410 includes/shortcodes/class-fanfic-shortcodes-user.php:412 templates/modal-warnings.php:70 templates/template-chapter-form.php:782 templates/template-dashboard.php:545 templates/template-dashboard.php:582 templates/template-story-form.php:1233 templates/template-story-form.php:1544 templates/template-story-form.php:1563 assets/js/fanfiction-form-modals.js:22 assets/js/fanfiction-frontend.js:149 assets/js/fanfiction-frontend.js:184 assets/js/fanfiction-frontend.js:304
 msgid "Delete"
 msgstr "Hapus"
 
@@ -216,11 +216,11 @@ msgstr "Nama"
 msgid "Slug"
 msgstr "Slug"
 
-#: includes/admin/class-fanfic-custom-taxonomies-admin.php:211 includes/admin/class-fanfic-custom-taxonomies-admin.php:242 includes/admin/class-fanfic-languages-admin.php:153 includes/admin/class-fanfic-languages-admin.php:187 includes/admin/class-fanfic-languages-admin.php:227 includes/admin/class-fanfic-warnings-admin.php:192 includes/class-fanfic-display.php:70 includes/class-fanfic-privacy.php:204 includes/class-fanfic-settings.php:850 includes/class-fanfic-stories-table.php:70 includes/class-fanfic-taxonomies-admin.php:107 includes/class-fanfic-taxonomies-admin.php:361 includes/class-fanfic-taxonomies.php:229 includes/class-fanfic-taxonomies.php:230 includes/shortcodes/class-fanfic-shortcodes-search.php:421 templates/template-dashboard.php:331 templates/template-dashboard.php:474 templates/template-series-form.php:57 templates/template-story-form.php:633 assets/js/fanfic-search-bar-frontend.js:387
+#: includes/admin/class-fanfic-custom-taxonomies-admin.php:211 includes/admin/class-fanfic-custom-taxonomies-admin.php:242 includes/admin/class-fanfic-languages-admin.php:153 includes/admin/class-fanfic-languages-admin.php:187 includes/admin/class-fanfic-languages-admin.php:227 includes/admin/class-fanfic-warnings-admin.php:192 includes/class-fanfic-display.php:70 includes/class-fanfic-privacy.php:204 includes/class-fanfic-settings.php:850 includes/class-fanfic-stories-table.php:70 includes/class-fanfic-taxonomies-admin.php:107 includes/class-fanfic-taxonomies-admin.php:361 includes/class-fanfic-taxonomies.php:229 includes/class-fanfic-taxonomies.php:230 includes/shortcodes/class-fanfic-shortcodes-search.php:421 templates/template-dashboard.php:327 templates/template-dashboard.php:470 templates/template-series-form.php:57 templates/template-story-form.php:633 assets/js/fanfic-search-bar-frontend.js:387
 msgid "Status"
 msgstr "Status"
 
-#: includes/admin/class-fanfic-custom-taxonomies-admin.php:212 includes/admin/class-fanfic-custom-taxonomies-admin.php:249 includes/admin/class-fanfic-languages-admin.php:154 includes/admin/class-fanfic-languages-admin.php:194 includes/admin/class-fanfic-languages-admin.php:228 includes/admin/class-fanfic-warnings-admin.php:193 includes/class-fanfic-blocks-table.php:152 includes/class-fanfic-blocks-table.php:161 includes/class-fanfic-blocks-table.php:171 includes/class-fanfic-blocks-table.php:181 includes/class-fanfic-messages-table.php:125 includes/class-fanfic-taxonomies-admin.php:362 includes/class-fanfic-url-config.php:519 includes/class-fanfic-users-admin.php:63 includes/class-fanfic-users-admin.php:350 includes/class-fanfic-users-admin.php:1054 templates/template-collection-form.php:55 templates/template-dashboard.php:333 templates/template-dashboard.php:478 templates/template-dashboard.php:644 templates/template-dashboard.php:683 templates/template-dashboard.php:722 templates/template-series-form.php:58 templates/template-story-form.php:1436 templates/template-story-form.php:1500
+#: includes/admin/class-fanfic-custom-taxonomies-admin.php:212 includes/admin/class-fanfic-custom-taxonomies-admin.php:249 includes/admin/class-fanfic-languages-admin.php:154 includes/admin/class-fanfic-languages-admin.php:194 includes/admin/class-fanfic-languages-admin.php:228 includes/admin/class-fanfic-warnings-admin.php:193 includes/class-fanfic-blocks-table.php:152 includes/class-fanfic-blocks-table.php:161 includes/class-fanfic-blocks-table.php:171 includes/class-fanfic-blocks-table.php:181 includes/class-fanfic-messages-table.php:125 includes/class-fanfic-taxonomies-admin.php:362 includes/class-fanfic-url-config.php:519 includes/class-fanfic-users-admin.php:63 includes/class-fanfic-users-admin.php:350 includes/class-fanfic-users-admin.php:1054 templates/template-collection-form.php:55 templates/template-dashboard.php:329 templates/template-dashboard.php:474 templates/template-dashboard.php:640 templates/template-dashboard.php:679 templates/template-dashboard.php:718 templates/template-series-form.php:58 templates/template-story-form.php:1436 templates/template-story-form.php:1500
 msgid "Actions"
 msgstr "Tindakan"
 
@@ -238,7 +238,7 @@ msgstr "Pilih %s"
 msgid "Show more details"
 msgstr "Tampilkan detail lainnya"
 
-#: includes/admin/class-fanfic-custom-taxonomies-admin.php:257 includes/admin/class-fanfic-languages-admin.php:203 includes/admin/class-fanfic-warnings-admin.php:269 includes/class-fanfic-comments.php:272 includes/class-fanfic-stories-table.php:162 includes/class-fanfic-taxonomies-admin.php:430 includes/functions.php:3249 includes/functions.php:3293 includes/functions.php:3407 includes/functions.php:3423 includes/shortcodes/class-fanfic-shortcodes-buttons.php:763 includes/shortcodes/class-fanfic-shortcodes-buttons.php:764 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1011 includes/shortcodes/class-fanfic-shortcodes-user.php:530 templates/template-collection-view.php:45 templates/template-dashboard.php:543 templates/template-dashboard.php:575 templates/template-dashboard.php:655 templates/template-dashboard.php:734 templates/template-series-view.php:41 templates/template-story-form.php:1504 templates/template-story-form.php:1548
+#: includes/admin/class-fanfic-custom-taxonomies-admin.php:257 includes/admin/class-fanfic-languages-admin.php:203 includes/admin/class-fanfic-warnings-admin.php:269 includes/class-fanfic-comments.php:272 includes/class-fanfic-stories-table.php:162 includes/class-fanfic-taxonomies-admin.php:430 includes/functions.php:3249 includes/functions.php:3293 includes/functions.php:3407 includes/functions.php:3423 includes/shortcodes/class-fanfic-shortcodes-buttons.php:763 includes/shortcodes/class-fanfic-shortcodes-buttons.php:764 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1011 includes/shortcodes/class-fanfic-shortcodes-user.php:530 templates/template-collection-view.php:45 templates/template-dashboard.php:539 templates/template-dashboard.php:571 templates/template-dashboard.php:651 templates/template-dashboard.php:730 templates/template-series-view.php:41 templates/template-story-form.php:1504 templates/template-story-form.php:1548
 msgid "Edit"
 msgstr "Sunting"
 
@@ -254,7 +254,7 @@ msgstr "Nama istilah (dipisahkan koma)"
 msgid "Add one or more terms separated by commas."
 msgstr "Tambahkan satu atau beberapa istilah, dipisahkan koma."
 
-#: includes/admin/class-fanfic-custom-taxonomies-admin.php:294 includes/admin/class-fanfic-custom-taxonomies-admin.php:350 includes/admin/class-fanfic-custom-taxonomies-admin.php:388 includes/admin/class-fanfic-fandoms-admin.php:178 includes/admin/class-fanfic-fandoms-admin.php:197 includes/admin/class-fanfic-fandoms-admin.php:217 includes/admin/class-fanfic-fandoms-admin.php:241 includes/admin/class-fanfic-fandoms-admin.php:280 includes/admin/class-fanfic-languages-admin.php:261 includes/admin/class-fanfic-languages-admin.php:302 includes/admin/class-fanfic-warnings-admin.php:342 includes/admin/class-fanfic-warnings-admin.php:402 includes/class-fanfic-admin.php:359 includes/class-fanfic-comments.php:460 includes/class-fanfic-core.php:1663 includes/class-fanfic-core.php:1713 includes/class-fanfic-messages-table.php:312 includes/class-fanfic-moderation-table.php:729 includes/class-fanfic-stories-table.php:707 includes/class-fanfic-stories-table.php:743 includes/class-fanfic-stories-table.php:780 includes/class-fanfic-stories-table.php:816 includes/class-fanfic-taxonomies-admin.php:491 includes/functions.php:6394 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1260 templates/modal-warnings.php:67 templates/template-edit-profile.php:240 templates/template-story-form.php:1186 templates/template-story-form.php:1426
+#: includes/admin/class-fanfic-custom-taxonomies-admin.php:294 includes/admin/class-fanfic-custom-taxonomies-admin.php:350 includes/admin/class-fanfic-custom-taxonomies-admin.php:388 includes/admin/class-fanfic-fandoms-admin.php:178 includes/admin/class-fanfic-fandoms-admin.php:197 includes/admin/class-fanfic-fandoms-admin.php:217 includes/admin/class-fanfic-fandoms-admin.php:241 includes/admin/class-fanfic-fandoms-admin.php:280 includes/admin/class-fanfic-languages-admin.php:261 includes/admin/class-fanfic-languages-admin.php:302 includes/admin/class-fanfic-warnings-admin.php:342 includes/admin/class-fanfic-warnings-admin.php:402 includes/class-fanfic-admin.php:359 includes/class-fanfic-comments.php:460 includes/class-fanfic-core.php:1667 includes/class-fanfic-core.php:1717 includes/class-fanfic-messages-table.php:312 includes/class-fanfic-moderation-table.php:729 includes/class-fanfic-stories-table.php:707 includes/class-fanfic-stories-table.php:743 includes/class-fanfic-stories-table.php:780 includes/class-fanfic-stories-table.php:816 includes/class-fanfic-taxonomies-admin.php:491 includes/functions.php:6394 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1260 templates/modal-warnings.php:67 templates/template-edit-profile.php:240 templates/template-story-form.php:1186 templates/template-story-form.php:1426
 msgid "Cancel"
 msgstr "Batal"
 
@@ -471,7 +471,7 @@ msgid "Adds the stories of a content file. Stories that are already here are not
 msgstr "Menambahkan cerita dari berkas konten. Cerita yang sudah ada di sini tidak diduplikasi atau diubah."
 
 #: includes/admin/class-fanfic-export-import-admin.php:231
-msgid "Authors are recognised by their email address. An account is created for those who do not have one, and nobody gets an email."
+msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
 msgstr "Penulis dikenali dari alamat email. Akun dibuat untuk yang belum punya, dan tidak ada yang menerima email."
 
 #: includes/admin/class-fanfic-export-import-admin.php:233
@@ -548,7 +548,7 @@ msgstr "Pilih yang ditampilkan"
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: includes/admin/class-fanfic-export-import-admin.php:383 includes/class-fanfic-ajax-handlers.php:2259 includes/class-fanfic-core.php:2042 includes/class-fanfic-stories-table.php:322 includes/handlers/class-fanfic-story-handler.php:635 includes/handlers/class-fanfic-story-handler.php:906 includes/shortcodes/class-fanfic-shortcodes-user.php:497 includes/shortcodes/class-fanfic-shortcodes-utility.php:270 includes/shortcodes/class-fanfic-shortcodes-utility.php:308 templates/template-chapter-form.php:441 templates/template-chapter-view.php:177 templates/template-chapter-view.php:197 templates/template-dashboard.php:492 templates/template-series-form.php:127 templates/template-story-form.php:408 templates/template-story-form.php:1467 assets/js/fanfiction-chapter-form.js:449
+#: includes/admin/class-fanfic-export-import-admin.php:383 includes/class-fanfic-ajax-handlers.php:2259 includes/class-fanfic-core.php:2049 includes/class-fanfic-stories-table.php:322 includes/handlers/class-fanfic-story-handler.php:635 includes/handlers/class-fanfic-story-handler.php:906 includes/shortcodes/class-fanfic-shortcodes-user.php:497 includes/shortcodes/class-fanfic-shortcodes-utility.php:270 includes/shortcodes/class-fanfic-shortcodes-utility.php:308 templates/template-chapter-form.php:441 templates/template-chapter-view.php:167 templates/template-chapter-view.php:187 templates/template-dashboard.php:488 templates/template-series-form.php:127 templates/template-story-form.php:408 templates/template-story-form.php:1467 assets/js/fanfiction-chapter-form.js:449
 msgid "Hidden"
 msgstr "Tersembunyi"
 
@@ -557,7 +557,7 @@ msgid "Fandom tables are missing. Please re-activate the plugin to create databa
 msgstr "Tabel fandom tidak ada. Aktifkan ulang plugin untuk membuat tabel di basis data."
 
 #: includes/admin/class-fanfic-fandoms-admin.php:78
-msgid "Manage your fandom catalogue with category cards, drag-and-drop, and bulk actions."
+msgid "Manage your fandom catalog with category cards, drag-and-drop, and bulk actions."
 msgstr "Kelola katalog fandom dengan kartu kategori, seret dan lepas, serta tindakan massal."
 
 #: includes/admin/class-fanfic-fandoms-admin.php:83
@@ -692,7 +692,7 @@ msgstr "Tidak ada fandom yang diimpor (berkas tidak ada atau sudah pernah diimpo
 msgid "Language tables are missing. Please re-activate the plugin to create database tables."
 msgstr "Tabel bahasa tidak ada. Aktifkan ulang plugin untuk membuat tabel di basis data."
 
-#: includes/admin/class-fanfic-languages-admin.php:73 includes/class-fanfic-taxonomies-admin.php:121 includes/class-fanfic-taxonomies-admin.php:787 includes/class-fanfic-wizard.php:771 includes/functions.php:5268
+#: includes/admin/class-fanfic-languages-admin.php:73 includes/class-fanfic-taxonomies-admin.php:121 includes/class-fanfic-taxonomies-admin.php:787 includes/class-fanfic-wizard.php:770 includes/functions.php:5268
 msgid "Languages"
 msgstr "Bahasa"
 
@@ -808,11 +808,11 @@ msgstr "Semua usia"
 msgid "All Status"
 msgstr "Semua status"
 
-#: includes/admin/class-fanfic-warnings-admin.php:149 includes/admin/class-fanfic-warnings-admin.php:262 includes/admin/class-fanfic-warnings-admin.php:392 includes/class-fanfic-settings.php:609 includes/class-fanfic-wizard.php:742 includes/class-fanfic-wizard.php:754 includes/class-fanfic-wizard.php:776 includes/class-fanfic-wizard.php:968 includes/class-fanfic-wizard.php:998 includes/class-fanfic-wizard.php:1008 includes/class-fanfic-wizard.php:1018 includes/class-fanfic-wizard.php:1029 includes/class-fanfic-wizard.php:1039 includes/class-fanfic-wizard.php:1049
+#: includes/admin/class-fanfic-warnings-admin.php:149 includes/admin/class-fanfic-warnings-admin.php:262 includes/admin/class-fanfic-warnings-admin.php:392 includes/class-fanfic-settings.php:609 includes/class-fanfic-wizard.php:741 includes/class-fanfic-wizard.php:753 includes/class-fanfic-wizard.php:775 includes/class-fanfic-wizard.php:973 includes/class-fanfic-wizard.php:1003 includes/class-fanfic-wizard.php:1013 includes/class-fanfic-wizard.php:1023 includes/class-fanfic-wizard.php:1034 includes/class-fanfic-wizard.php:1044 includes/class-fanfic-wizard.php:1054
 msgid "Enabled"
 msgstr "Diaktifkan"
 
-#: includes/admin/class-fanfic-warnings-admin.php:150 includes/admin/class-fanfic-warnings-admin.php:264 includes/class-fanfic-settings.php:614 includes/class-fanfic-wizard.php:999 includes/class-fanfic-wizard.php:1009 includes/class-fanfic-wizard.php:1019 includes/class-fanfic-wizard.php:1030 includes/class-fanfic-wizard.php:1040 includes/class-fanfic-wizard.php:1050
+#: includes/admin/class-fanfic-warnings-admin.php:150 includes/admin/class-fanfic-warnings-admin.php:264 includes/class-fanfic-settings.php:614 includes/class-fanfic-wizard.php:1004 includes/class-fanfic-wizard.php:1014 includes/class-fanfic-wizard.php:1024 includes/class-fanfic-wizard.php:1035 includes/class-fanfic-wizard.php:1045 includes/class-fanfic-wizard.php:1055
 msgid "Disabled"
 msgstr "Dinonaktifkan"
 
@@ -872,7 +872,7 @@ msgstr "Dibatasi (disembunyikan dari penulis karena pengaturan situs)"
 msgid "Minimum Age"
 msgstr "Usia minimum"
 
-#: includes/admin/class-fanfic-warnings-admin.php:322 includes/admin/class-fanfic-warnings-admin.php:371 includes/class-fanfic-privacy.php:216 includes/class-fanfic-settings.php:2057 templates/template-collection-form.php:127 templates/template-series-form.php:158
+#: includes/admin/class-fanfic-warnings-admin.php:322 includes/admin/class-fanfic-warnings-admin.php:371 includes/class-fanfic-privacy.php:216 includes/class-fanfic-settings.php:2065 templates/template-collection-form.php:127 templates/template-series-form.php:158
 msgid "Description"
 msgstr "Deskripsi"
 
@@ -888,7 +888,7 @@ msgstr "Berisi konten pornografi"
 msgid "Edit Warning"
 msgstr "Sunting peringatan"
 
-#: includes/class-fanfic-admin.php:86 includes/class-fanfic-admin.php:87 includes/class-fanfic-core.php:950 includes/class-fanfic-menu.php:157 includes/class-fanfic-post-types.php:56 includes/class-fanfic-templates.php:829 includes/class-fanfic-templates.php:1006
+#: includes/class-fanfic-admin.php:86 includes/class-fanfic-admin.php:87 includes/class-fanfic-core.php:954 includes/class-fanfic-menu.php:157 includes/class-fanfic-post-types.php:56 includes/class-fanfic-templates.php:834 includes/class-fanfic-templates.php:1011
 msgid "Fanfiction"
 msgstr "Fanfiction"
 
@@ -940,11 +940,11 @@ msgstr "Hapus pesan moderasi ini?"
 msgid "Action completed successfully."
 msgstr "Tindakan selesai."
 
-#: includes/class-fanfic-admin.php:328 includes/class-fanfic-ajax-handlers.php:1970 includes/class-fanfic-core.php:1993 includes/class-fanfic-wizard.php:289 assets/js/fanfiction-frontend.js:1359 assets/js/fanfiction-frontend.js:1397
+#: includes/class-fanfic-admin.php:328 includes/class-fanfic-ajax-handlers.php:1970 includes/class-fanfic-core.php:2000 includes/class-fanfic-wizard.php:289 assets/js/fanfiction-frontend.js:1359 assets/js/fanfiction-frontend.js:1397
 msgid "An error occurred. Please try again."
 msgstr "Terjadi kesalahan. Silakan coba lagi."
 
-#: includes/class-fanfic-admin.php:329 includes/class-fanfic-admin.php:346 includes/class-fanfic-blocks-table.php:724 includes/class-fanfic-blocks-table.php:738 includes/class-fanfic-core.php:2039 includes/class-fanfic-messages-table.php:552 includes/class-fanfic-moderation.php:302 includes/class-fanfic-stories-table.php:111 includes/class-fanfic-stories-table.php:620 templates/template-story-form.php:1524
+#: includes/class-fanfic-admin.php:329 includes/class-fanfic-admin.php:346 includes/class-fanfic-blocks-table.php:724 includes/class-fanfic-blocks-table.php:738 includes/class-fanfic-core.php:2046 includes/class-fanfic-messages-table.php:552 includes/class-fanfic-moderation.php:302 includes/class-fanfic-stories-table.php:111 includes/class-fanfic-stories-table.php:620 templates/template-story-form.php:1524
 msgid "Unblock"
 msgstr "Buka blokir"
 
@@ -972,7 +972,7 @@ msgstr "Pesan penulis"
 msgid "Message"
 msgstr "Pesan"
 
-#: includes/class-fanfic-admin.php:337 includes/class-fanfic-core.php:2015
+#: includes/class-fanfic-admin.php:337 includes/class-fanfic-core.php:2022
 msgid "Loading conversation..."
 msgstr "Memuat percakapan..."
 
@@ -1008,11 +1008,11 @@ msgstr "Sebelum melanjutkan, tambahkan catatan moderasi untuk:"
 msgid "Confirm"
 msgstr "Konfirmasi"
 
-#: includes/class-fanfic-admin.php:348 includes/class-fanfic-ajax-handlers.php:2543 includes/class-fanfic-moderation.php:524 templates/template-dashboard.php:366
+#: includes/class-fanfic-admin.php:348 includes/class-fanfic-ajax-handlers.php:2543 includes/class-fanfic-moderation.php:524 templates/template-dashboard.php:362
 msgid "Ignored"
 msgstr "Diabaikan"
 
-#: includes/class-fanfic-admin.php:349 includes/class-fanfic-ajax-handlers.php:2544 includes/class-fanfic-moderation.php:525 templates/template-dashboard.php:367
+#: includes/class-fanfic-admin.php:349 includes/class-fanfic-ajax-handlers.php:2544 includes/class-fanfic-moderation.php:525 templates/template-dashboard.php:363
 msgid "Resolved"
 msgstr "Terselesaikan"
 
@@ -1064,7 +1064,7 @@ msgstr "Laporan ini tidak menyertakan pesan."
 msgid "Loading message..."
 msgstr "Memuat pesan..."
 
-#: includes/class-fanfic-admin.php:364 includes/class-fanfic-core.php:2036 includes/class-fanfic-core.php:2049
+#: includes/class-fanfic-admin.php:364 includes/class-fanfic-core.php:2043 includes/class-fanfic-core.php:2056
 msgid "Blocking..."
 msgstr "Memblokir..."
 
@@ -1148,15 +1148,15 @@ msgstr "Impor / Ekspor"
 msgid "Logs"
 msgstr "Log"
 
-#: includes/class-fanfic-admin.php:547 includes/class-fanfic-settings.php:2186
+#: includes/class-fanfic-admin.php:547 includes/class-fanfic-settings.php:2194
 msgid "Page Templates"
 msgstr "Templat halaman"
 
-#: includes/class-fanfic-admin.php:550 includes/class-fanfic-settings.php:1979
+#: includes/class-fanfic-admin.php:550 includes/class-fanfic-settings.php:1987
 msgid "Email Templates"
 msgstr "Templat email"
 
-#: includes/class-fanfic-admin.php:553 includes/class-fanfic-settings.php:2140
+#: includes/class-fanfic-admin.php:553 includes/class-fanfic-settings.php:2148
 msgid "Custom CSS"
 msgstr "CSS khusus"
 
@@ -1165,7 +1165,7 @@ msgid "Appearance"
 msgstr "Tampilan"
 
 #: includes/class-fanfic-admin.php:601
-msgid "Main colour"
+msgid "Main color"
 msgstr "Warna utama"
 
 #: includes/class-fanfic-admin.php:605
@@ -1193,7 +1193,7 @@ msgid "Layouts"
 msgstr "Tata letak"
 
 #: includes/class-fanfic-admin.php:650
-msgid "Choose how each page looks. The colours, the font and the information that you choose apply to all the layouts."
+msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
 msgstr "Pilih tampilan setiap halaman. Warna, huruf, dan informasi yang Anda pilih berlaku untuk semua tata letak."
 
 #: includes/class-fanfic-admin.php:658
@@ -1256,7 +1256,7 @@ msgstr "Kosongkan untuk memakai teks bawaan."
 msgid "Menu"
 msgstr "Menu"
 
-#: includes/class-fanfic-admin.php:759 includes/class-fanfic-wizard.php:518 includes/class-fanfic-wizard.php:953
+#: includes/class-fanfic-admin.php:759 includes/class-fanfic-wizard.php:518 includes/class-fanfic-wizard.php:958
 msgid "Add Fanfiction to a menu"
 msgstr "Tambahkan Fanfiction ke menu"
 
@@ -1368,7 +1368,7 @@ msgstr[1] "%d pesan belum dibaca"
 msgid "%1$s and %2$s"
 msgstr "%1$s dan %2$s"
 
-#: includes/class-fanfic-admin.php:1033 includes/class-fanfic-core.php:2764 includes/class-fanfic-core.php:2777 includes/class-fanfic-database-setup.php:969 includes/class-fanfic-database-setup.php:985 includes/class-fanfic-templates.php:433 includes/class-fanfic-templates.php:457 includes/class-fanfic-templates.php:648 includes/class-fanfic-templates.php:1169 includes/class-fanfic-templates.php:1553
+#: includes/class-fanfic-admin.php:1033 includes/class-fanfic-core.php:2808 includes/class-fanfic-core.php:2821 includes/class-fanfic-database-setup.php:969 includes/class-fanfic-database-setup.php:985 includes/class-fanfic-templates.php:438 includes/class-fanfic-templates.php:462 includes/class-fanfic-templates.php:653 includes/class-fanfic-templates.php:1174 includes/class-fanfic-templates.php:1558
 msgid "Fanfiction Manager:"
 msgstr "Fanfiction Manager:"
 
@@ -1464,7 +1464,7 @@ msgstr "Gambar diunggah."
 msgid "Invalid chapter."
 msgstr "Bab tidak valid."
 
-#: includes/class-fanfic-ajax-handlers.php:672 includes/class-fanfic-ajax-handlers.php:680 includes/class-fanfic-ajax-handlers.php:2247 includes/class-fanfic-auto-draft-warning.php:64 includes/class-fanfic-auto-draft-warning.php:135 includes/class-fanfic-core.php:2403 includes/class-fanfic-moderation-table.php:1332 includes/handlers/class-fanfic-chapter-handler.php:843 includes/handlers/class-fanfic-chapter-handler.php:921 templates/template-chapter-form.php:179
+#: includes/class-fanfic-ajax-handlers.php:672 includes/class-fanfic-ajax-handlers.php:680 includes/class-fanfic-ajax-handlers.php:2247 includes/class-fanfic-auto-draft-warning.php:64 includes/class-fanfic-auto-draft-warning.php:135 includes/class-fanfic-core.php:2410 includes/class-fanfic-moderation-table.php:1332 includes/handlers/class-fanfic-chapter-handler.php:843 includes/handlers/class-fanfic-chapter-handler.php:921 templates/template-chapter-form.php:179
 msgid "Chapter not found."
 msgstr "Bab tidak ditemukan."
 
@@ -1590,7 +1590,7 @@ msgstr "Konten tidak ditemukan."
 msgid "You are unable to submit reports at this time."
 msgstr "Saat ini Anda tidak dapat mengirim laporan."
 
-#: includes/class-fanfic-ajax-handlers.php:1514 includes/class-fanfic-core.php:1998
+#: includes/class-fanfic-ajax-handlers.php:1514 includes/class-fanfic-core.php:2005
 msgid "Anonymous reports are disabled. Please log in to report content."
 msgstr "Laporan anonim dinonaktifkan. Masuk untuk melaporkan konten."
 
@@ -1602,11 +1602,11 @@ msgstr "reCAPTCHA belum dikonfigurasi. Hubungi administrator situs."
 msgid "Failed to submit report. Please try again."
 msgstr "Laporan tidak dapat dikirim. Silakan coba lagi."
 
-#: includes/class-fanfic-ajax-handlers.php:1599 includes/class-fanfic-core.php:2001
+#: includes/class-fanfic-ajax-handlers.php:1599 includes/class-fanfic-core.php:2008
 msgid "You have already reported this version of the content. You can report it again after it receives a qualifying update."
 msgstr "Anda sudah melaporkan versi konten ini. Anda dapat melaporkannya lagi setelah ada pembaruan berarti."
 
-#: includes/class-fanfic-ajax-handlers.php:1635 includes/class-fanfic-core.php:2004
+#: includes/class-fanfic-ajax-handlers.php:1635 includes/class-fanfic-core.php:2011
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "Laporan terkirim. Terima kasih telah membantu menjaga keamanan komunitas kita."
 
@@ -1622,7 +1622,7 @@ msgstr "Lainnya"
 msgid "Invalid story ID."
 msgstr "ID cerita tidak valid."
 
-#: includes/class-fanfic-ajax-handlers.php:1668 includes/class-fanfic-author-dashboard.php:95 includes/class-fanfic-coauthors.php:147 includes/class-fanfic-collections.php:388 includes/class-fanfic-core.php:2453 includes/class-fanfic-feeds.php:152 includes/class-fanfic-moderation-table.php:1313 includes/class-fanfic-series.php:376 includes/handlers/class-fanfic-story-handler.php:1091 templates/template-chapter-form.php:207 templates/template-story-form.php:70
+#: includes/class-fanfic-ajax-handlers.php:1668 includes/class-fanfic-author-dashboard.php:95 includes/class-fanfic-coauthors.php:147 includes/class-fanfic-collections.php:388 includes/class-fanfic-core.php:2460 includes/class-fanfic-feeds.php:152 includes/class-fanfic-moderation-table.php:1313 includes/class-fanfic-series.php:376 includes/handlers/class-fanfic-story-handler.php:1091 templates/template-chapter-form.php:207 templates/template-story-form.php:70
 msgid "Story not found."
 msgstr "Cerita tidak ditemukan."
 
@@ -1638,7 +1638,7 @@ msgstr "Sistem"
 msgid "Author"
 msgstr "Penulis"
 
-#: includes/class-fanfic-ajax-handlers.php:1741 includes/class-fanfic-moderation.php:327 includes/class-fanfic-privacy.php:243 includes/class-fanfic-users-admin.php:194 includes/class-fanfic-users-admin.php:690 includes/class-fanfic-users-admin.php:1076 includes/class-fanfic-users-admin.php:1382 includes/class-fanfic-wizard.php:617 templates/template-user-list.php:78 assets/js/admin/users.js:177
+#: includes/class-fanfic-ajax-handlers.php:1741 includes/class-fanfic-moderation.php:327 includes/class-fanfic-privacy.php:243 includes/class-fanfic-users-admin.php:194 includes/class-fanfic-users-admin.php:690 includes/class-fanfic-users-admin.php:1076 includes/class-fanfic-users-admin.php:1382 includes/class-fanfic-wizard.php:616 templates/template-user-list.php:76 assets/js/admin/users.js:177
 msgid "Moderator"
 msgstr "Moderator"
 
@@ -1682,7 +1682,7 @@ msgstr "Saat ini Anda tidak dapat mengirim pesan."
 msgid "The moderation team has closed the chat for this item."
 msgstr "Tim moderasi telah menutup percakapan tentang item ini."
 
-#: includes/class-fanfic-ajax-handlers.php:1966 includes/class-fanfic-core.php:2013 includes/class-fanfic-moderation-messages.php:229 includes/class-fanfic-moderation-messages.php:308 includes/class-fanfic-moderation-messages.php:418 includes/class-fanfic-moderation-messages.php:527
+#: includes/class-fanfic-ajax-handlers.php:1966 includes/class-fanfic-core.php:2020 includes/class-fanfic-moderation-messages.php:229 includes/class-fanfic-moderation-messages.php:308 includes/class-fanfic-moderation-messages.php:418 includes/class-fanfic-moderation-messages.php:527
 msgid "Message must be between 1 and 1000 characters."
 msgstr "Pesan harus berisi 1 sampai 1000 karakter."
 
@@ -1708,7 +1708,7 @@ msgstr "Item ini sudah tidak dibatasi."
 msgid "Moderation sent you a direct message: %s"
 msgstr "Moderasi mengirimi Anda pesan langsung: %s"
 
-#: includes/class-fanfic-ajax-handlers.php:2035 includes/class-fanfic-core.php:2009
+#: includes/class-fanfic-ajax-handlers.php:2035 includes/class-fanfic-core.php:2016
 msgid "Message sent successfully."
 msgstr "Pesan terkirim."
 
@@ -1724,7 +1724,7 @@ msgstr "Pratinjau gambar sampul"
 msgid "Open image"
 msgstr "Buka gambar"
 
-#: includes/class-fanfic-ajax-handlers.php:2068 includes/class-fanfic-settings.php:3197 includes/class-fanfic-stories-table.php:360 includes/class-fanfic-wizard.php:1085 includes/class-fanfic-wizard.php:1104
+#: includes/class-fanfic-ajax-handlers.php:2068 includes/class-fanfic-settings.php:3209 includes/class-fanfic-stories-table.php:360 includes/class-fanfic-wizard.php:1090 includes/class-fanfic-wizard.php:1109
 msgid "None"
 msgstr "Tidak ada"
 
@@ -1786,11 +1786,11 @@ msgstr "Versi pemblokiran cerita ini tidak ditemukan."
 msgid "No saved modifications were detected yet."
 msgstr "Belum ada perubahan tersimpan yang terdeteksi."
 
-#: includes/class-fanfic-ajax-handlers.php:2238 includes/class-fanfic-ajax-handlers.php:2320 includes/class-fanfic-ajax-handlers.php:2576 includes/class-fanfic-ajax-handlers.php:2657 includes/class-fanfic-core.php:2398 includes/class-fanfic-core.php:2448 includes/class-fanfic-permalinks-check.php:186 includes/class-fanfic-security.php:192 includes/class-fanfic-stories-table.php:887 includes/class-fanfic-stories-table.php:925 includes/class-fanfic-users-admin.php:1123 includes/class-fanfic-users-admin.php:1192 includes/class-fanfic-users-admin.php:1247 includes/class-fanfic-users-admin.php:1332 includes/class-fanfic-users-admin.php:1409 includes/class-fanfic-users-admin.php:1489 includes/class-fanfic-wizard.php:1168 includes/class-fanfic-wizard.php:1506
+#: includes/class-fanfic-ajax-handlers.php:2238 includes/class-fanfic-ajax-handlers.php:2320 includes/class-fanfic-ajax-handlers.php:2576 includes/class-fanfic-ajax-handlers.php:2657 includes/class-fanfic-core.php:2405 includes/class-fanfic-core.php:2455 includes/class-fanfic-permalinks-check.php:186 includes/class-fanfic-security.php:192 includes/class-fanfic-stories-table.php:887 includes/class-fanfic-stories-table.php:925 includes/class-fanfic-users-admin.php:1123 includes/class-fanfic-users-admin.php:1192 includes/class-fanfic-users-admin.php:1247 includes/class-fanfic-users-admin.php:1332 includes/class-fanfic-users-admin.php:1409 includes/class-fanfic-users-admin.php:1489 includes/class-fanfic-wizard.php:1173 includes/class-fanfic-wizard.php:1515
 msgid "You do not have permission to perform this action."
 msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini."
 
-#: includes/class-fanfic-ajax-handlers.php:2259 includes/class-fanfic-core.php:2041 includes/class-fanfic-stories-table.php:319 includes/handlers/class-fanfic-story-handler.php:906 includes/shortcodes/class-fanfic-shortcodes-user.php:497 includes/shortcodes/class-fanfic-shortcodes-utility.php:269 includes/shortcodes/class-fanfic-shortcodes-utility.php:307 templates/template-chapter-form.php:441 templates/template-chapter-view.php:176 templates/template-chapter-view.php:196 templates/template-story-form.php:408 templates/template-story-form.php:1466 assets/js/fanfiction-chapter-form.js:441
+#: includes/class-fanfic-ajax-handlers.php:2259 includes/class-fanfic-core.php:2048 includes/class-fanfic-stories-table.php:319 includes/handlers/class-fanfic-story-handler.php:906 includes/shortcodes/class-fanfic-shortcodes-user.php:497 includes/shortcodes/class-fanfic-shortcodes-utility.php:269 includes/shortcodes/class-fanfic-shortcodes-utility.php:307 templates/template-chapter-form.php:441 templates/template-chapter-view.php:166 templates/template-chapter-view.php:186 templates/template-story-form.php:408 templates/template-story-form.php:1466 assets/js/fanfiction-chapter-form.js:441
 msgid "Visible"
 msgstr "Terlihat"
 
@@ -1802,11 +1802,11 @@ msgstr "Terjadwal"
 msgid "Chapter unblocked successfully."
 msgstr "Blokir bab dibuka."
 
-#: includes/class-fanfic-ajax-handlers.php:2274 includes/class-fanfic-core.php:2033
+#: includes/class-fanfic-ajax-handlers.php:2274 includes/class-fanfic-core.php:2040
 msgid "Please choose a block reason."
 msgstr "Pilih alasan pemblokiran."
 
-#: includes/class-fanfic-ajax-handlers.php:2279 includes/class-fanfic-core.php:2411 includes/class-fanfic-core.php:2461
+#: includes/class-fanfic-ajax-handlers.php:2279 includes/class-fanfic-core.php:2418 includes/class-fanfic-core.php:2468
 msgid "Invalid block reason."
 msgstr "Alasan pemblokiran tidak valid."
 
@@ -1818,7 +1818,7 @@ msgstr "Detail tambahan pemblokiran maksimal 500 karakter."
 msgid "Chapter blocked successfully."
 msgstr "Bab diblokir."
 
-#: includes/class-fanfic-ajax-handlers.php:2299 includes/class-fanfic-core.php:2040 includes/class-fanfic-messages-table.php:408 includes/class-fanfic-moderation-table.php:308 includes/class-fanfic-moderation-table.php:772 includes/class-fanfic-stories-table.php:311 templates/template-chapter-form.php:438 templates/template-dashboard.php:498 templates/template-dashboard.php:509 templates/template-story-form.php:404 templates/template-story-form.php:1471
+#: includes/class-fanfic-ajax-handlers.php:2299 includes/class-fanfic-core.php:2047 includes/class-fanfic-messages-table.php:408 includes/class-fanfic-moderation-table.php:308 includes/class-fanfic-moderation-table.php:772 includes/class-fanfic-stories-table.php:311 templates/template-chapter-form.php:438 templates/template-dashboard.php:494 templates/template-dashboard.php:505 templates/template-story-form.php:404 templates/template-story-form.php:1471
 msgid "Blocked"
 msgstr "Diblokir"
 
@@ -1904,7 +1904,7 @@ msgstr "Seorang moderator menjawab tentang penangguhan akun Anda: %s"
 msgid "Unread"
 msgstr "Belum dibaca"
 
-#: includes/class-fanfic-ajax-handlers.php:2545 templates/template-dashboard.php:368 assets/js/fanfiction-admin.js:257
+#: includes/class-fanfic-ajax-handlers.php:2545 templates/template-dashboard.php:364 assets/js/fanfiction-admin.js:257
 msgid "Deleted"
 msgstr "Dihapus"
 
@@ -1975,7 +1975,7 @@ msgid "Paper"
 msgstr "Kertas"
 
 #: includes/class-fanfic-appearance.php:84
-msgid "Light shade of the main colour"
+msgid "Light shade of the main color"
 msgstr "Warna muda dari warna utama"
 
 #: includes/class-fanfic-appearance.php:85
@@ -2200,7 +2200,7 @@ msgstr "Target ini sudah ada di daftar hitam."
 msgid "Failed to add blacklist entry."
 msgstr "Tidak dapat menambahkan ke daftar hitam."
 
-#: includes/class-fanfic-blocks-table.php:56 includes/class-fanfic-core.php:2038 includes/class-fanfic-moderation-table.php:651 includes/class-fanfic-moderation-table.php:666 includes/class-fanfic-moderation.php:301 includes/class-fanfic-stories-table.php:110 includes/class-fanfic-stories-table.php:619 templates/template-story-form.php:1540
+#: includes/class-fanfic-blocks-table.php:56 includes/class-fanfic-core.php:2045 includes/class-fanfic-moderation-table.php:651 includes/class-fanfic-moderation-table.php:666 includes/class-fanfic-moderation.php:301 includes/class-fanfic-stories-table.php:110 includes/class-fanfic-stories-table.php:619 templates/template-story-form.php:1540
 msgid "Block"
 msgstr "Blokir"
 
@@ -2216,7 +2216,7 @@ msgstr "Target"
 msgid "Blacklisted By"
 msgstr "Dimasukkan ke daftar hitam oleh"
 
-#: includes/class-fanfic-blocks-table.php:151 includes/class-fanfic-blocks-table.php:160 includes/class-fanfic-blocks-table.php:170 includes/class-fanfic-blocks-table.php:180 includes/class-fanfic-display.php:83 includes/class-fanfic-messages-table.php:120 includes/class-fanfic-moderation.php:326 includes/class-fanfic-privacy.php:150 includes/class-fanfic-privacy.php:170 includes/class-fanfic-privacy.php:182 includes/class-fanfic-privacy.php:193 includes/class-fanfic-privacy.php:205 includes/class-fanfic-privacy.php:219 includes/class-fanfic-privacy.php:233 includes/class-fanfic-privacy.php:245 includes/class-fanfic-privacy.php:257 includes/class-fanfic-privacy.php:299 includes/class-fanfic-settings.php:3121 includes/class-fanfic-settings.php:3138
+#: includes/class-fanfic-blocks-table.php:151 includes/class-fanfic-blocks-table.php:160 includes/class-fanfic-blocks-table.php:170 includes/class-fanfic-blocks-table.php:180 includes/class-fanfic-display.php:83 includes/class-fanfic-messages-table.php:120 includes/class-fanfic-moderation.php:326 includes/class-fanfic-privacy.php:150 includes/class-fanfic-privacy.php:170 includes/class-fanfic-privacy.php:182 includes/class-fanfic-privacy.php:193 includes/class-fanfic-privacy.php:205 includes/class-fanfic-privacy.php:219 includes/class-fanfic-privacy.php:233 includes/class-fanfic-privacy.php:245 includes/class-fanfic-privacy.php:257 includes/class-fanfic-privacy.php:299 includes/class-fanfic-settings.php:3133 includes/class-fanfic-settings.php:3150
 msgid "Date"
 msgstr "Tanggal"
 
@@ -2233,7 +2233,7 @@ msgstr "Di"
 msgid "Moderated By"
 msgstr "Dimoderasi oleh"
 
-#: includes/class-fanfic-blocks-table.php:176 includes/class-fanfic-messages-table.php:121 includes/class-fanfic-moderation-table.php:63 includes/class-fanfic-privacy.php:215 includes/functions.php:1386 templates/template-collection-form.php:122 templates/template-dashboard.php:473 templates/template-dashboard.php:642 templates/template-dashboard.php:719 templates/template-series-form.php:153 templates/template-story-form.php:1433 templates/template-story-form.php:1486 assets/js/fanfiction-admin.js:264 assets/js/fanfiction-admin.js:1070
+#: includes/class-fanfic-blocks-table.php:176 includes/class-fanfic-messages-table.php:121 includes/class-fanfic-moderation-table.php:63 includes/class-fanfic-privacy.php:215 includes/functions.php:1386 templates/template-collection-form.php:122 templates/template-dashboard.php:469 templates/template-dashboard.php:638 templates/template-dashboard.php:715 templates/template-series-form.php:153 templates/template-story-form.php:1433 templates/template-story-form.php:1486 assets/js/fanfiction-admin.js:264 assets/js/fanfiction-admin.js:1070
 msgid "Title"
 msgstr "Judul"
 
@@ -2293,7 +2293,7 @@ msgstr "Pengguna #%d"
 msgid "Guest"
 msgstr "Tamu"
 
-#: includes/class-fanfic-blocks-table.php:523 includes/class-fanfic-blocks-table.php:611 includes/class-fanfic-blocks-table.php:637 includes/class-fanfic-messages-table.php:373 includes/class-fanfic-moderation-table.php:321 includes/class-fanfic-moderation-table.php:322 includes/class-fanfic-moderation-table.php:508 templates/template-dashboard.php:355
+#: includes/class-fanfic-blocks-table.php:523 includes/class-fanfic-blocks-table.php:611 includes/class-fanfic-blocks-table.php:637 includes/class-fanfic-messages-table.php:373 includes/class-fanfic-moderation-table.php:321 includes/class-fanfic-moderation-table.php:322 includes/class-fanfic-moderation-table.php:508 templates/template-dashboard.php:351
 msgid "(Deleted)"
 msgstr "(Dihapus)"
 
@@ -2513,7 +2513,7 @@ msgstr "Cerita tidak dapat ditambahkan."
 msgid "Title of the new collection"
 msgstr "Judul koleksi baru"
 
-#: includes/class-fanfic-collections.php:482 includes/class-fanfic-privacy.php:217 templates/template-dashboard.php:730
+#: includes/class-fanfic-collections.php:482 includes/class-fanfic-privacy.php:217 templates/template-dashboard.php:726
 msgid "Private"
 msgstr "Pribadi"
 
@@ -2689,401 +2689,401 @@ msgstr "Komentar tamu tidak tersedia karena reCAPTCHA belum dikonfigurasi."
 msgid "Verification Failed"
 msgstr "Verifikasi gagal"
 
-#: includes/class-fanfic-core.php:606
+#: includes/class-fanfic-core.php:610
 msgid "Your account has been suspended. You can still read stories, but making stories and chapters visible and using interactions are disabled."
 msgstr "Akun Anda telah ditangguhkan. Anda masih dapat membaca cerita, tetapi tidak dapat menampilkan cerita dan bab atau berinteraksi."
 
-#: includes/class-fanfic-core.php:667
+#: includes/class-fanfic-core.php:671
 msgid "Your account suspension has been lifted. You can now make stories and chapters visible and interact again."
 msgstr "Penangguhan akun Anda telah dicabut. Anda kini dapat menampilkan cerita dan bab serta berinteraksi lagi."
 
-#: includes/class-fanfic-core.php:954
+#: includes/class-fanfic-core.php:958
 msgid "Switch fanfiction frontend preview mode"
 msgstr "Ubah mode pratinjau situs"
 
-#: includes/class-fanfic-core.php:963
+#: includes/class-fanfic-core.php:967
 msgid "See as"
 msgstr "Lihat sebagai"
 
-#: includes/class-fanfic-core.php:972
+#: includes/class-fanfic-core.php:976
 msgid "(Current)"
 msgstr "(Saat ini)"
 
-#: includes/class-fanfic-core.php:1059 includes/class-fanfic-core.php:1186 includes/class-fanfic-post-types.php:61 includes/functions.php:2647 includes/functions.php:2653 includes/functions.php:2755 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1015 includes/shortcodes/class-fanfic-shortcodes-utility.php:89
+#: includes/class-fanfic-core.php:1063 includes/class-fanfic-core.php:1190 includes/class-fanfic-post-types.php:61 includes/functions.php:2647 includes/functions.php:2653 includes/functions.php:2755 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1015 includes/shortcodes/class-fanfic-shortcodes-utility.php:89
 msgid "Edit Story"
 msgstr "Sunting cerita"
 
-#: includes/class-fanfic-core.php:1070 assets/js/fanfiction-frontend.js:280
+#: includes/class-fanfic-core.php:1074 assets/js/fanfiction-frontend.js:280
 msgid "Delete Story"
 msgstr "Hapus cerita"
 
-#: includes/class-fanfic-core.php:1092 includes/class-fanfic-core.php:1213
+#: includes/class-fanfic-core.php:1096 includes/class-fanfic-core.php:1217
 msgid "Unfeature Story"
 msgstr "Batalkan unggulan cerita"
 
-#: includes/class-fanfic-core.php:1093 includes/class-fanfic-core.php:1214
+#: includes/class-fanfic-core.php:1097 includes/class-fanfic-core.php:1218
 msgid "Feature Story"
 msgstr "Jadikan cerita unggulan"
 
-#: includes/class-fanfic-core.php:1115 includes/functions.php:2470
+#: includes/class-fanfic-core.php:1119 includes/functions.php:2470
 msgid "Unblock Story"
 msgstr "Buka blokir cerita"
 
-#: includes/class-fanfic-core.php:1115 includes/class-fanfic-core.php:1684 includes/class-fanfic-core.php:1691 includes/functions.php:2477 assets/js/fanfiction-admin-bar.js:92 assets/js/fanfiction-admin-bar.js:102
+#: includes/class-fanfic-core.php:1119 includes/class-fanfic-core.php:1688 includes/class-fanfic-core.php:1695 includes/functions.php:2477 assets/js/fanfiction-admin-bar.js:92 assets/js/fanfiction-admin-bar.js:102
 msgid "Block Story"
 msgstr "Blokir cerita"
 
-#: includes/class-fanfic-core.php:1146 includes/class-fanfic-core.php:1670 includes/class-fanfic-stories-table.php:114 includes/class-fanfic-stories-table.php:621
+#: includes/class-fanfic-core.php:1150 includes/class-fanfic-core.php:1674 includes/class-fanfic-stories-table.php:114 includes/class-fanfic-stories-table.php:621
 msgid "Change Author"
 msgstr "Ganti penulis"
 
-#: includes/class-fanfic-core.php:1175 includes/class-fanfic-post-types.php:127 includes/functions.php:2740 includes/functions.php:2746 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1018 includes/shortcodes/class-fanfic-shortcodes-utility.php:136
+#: includes/class-fanfic-core.php:1179 includes/class-fanfic-post-types.php:127 includes/functions.php:2740 includes/functions.php:2746 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1018 includes/shortcodes/class-fanfic-shortcodes-utility.php:136
 msgid "Edit Chapter"
 msgstr "Sunting bab"
 
-#: includes/class-fanfic-core.php:1202 includes/class-fanfic-core.php:1741 includes/functions.php:2702 includes/functions.php:2795
+#: includes/class-fanfic-core.php:1206 includes/class-fanfic-core.php:1745 includes/functions.php:2702 includes/functions.php:2795
 msgid "Message Author"
 msgstr "Kirim pesan ke penulis"
 
-#: includes/class-fanfic-core.php:1237 includes/functions.php:2547
+#: includes/class-fanfic-core.php:1241 includes/functions.php:2547
 msgid "Unblock Chapter"
 msgstr "Buka blokir bab"
 
-#: includes/class-fanfic-core.php:1237 includes/class-fanfic-core.php:1684 includes/class-fanfic-core.php:1691 includes/functions.php:2554 templates/template-story-form.php:1536 templates/template-story-form.php:1538 assets/js/fanfiction-admin-bar.js:92 assets/js/fanfiction-admin-bar.js:102
+#: includes/class-fanfic-core.php:1241 includes/class-fanfic-core.php:1688 includes/class-fanfic-core.php:1695 includes/functions.php:2554 templates/template-story-form.php:1536 templates/template-story-form.php:1538 assets/js/fanfiction-admin-bar.js:92 assets/js/fanfiction-admin-bar.js:102
 msgid "Block Chapter"
 msgstr "Blokir bab"
 
-#: includes/class-fanfic-core.php:1265 includes/class-fanfic-core.php:1650 includes/class-fanfic-stories-table.php:684
+#: includes/class-fanfic-core.php:1269 includes/class-fanfic-core.php:1654 includes/class-fanfic-stories-table.php:684
 msgid "Change Story Author"
 msgstr "Ganti penulis cerita"
 
-#: includes/class-fanfic-core.php:1294 includes/class-fanfic-menu.php:111 includes/functions.php:2829 includes/functions.php:3313 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1021 includes/shortcodes/class-fanfic-shortcodes-utility.php:238 templates/template-dashboard.php:128 templates/template-dashboard.php:204 templates/template-edit-profile.php:88
+#: includes/class-fanfic-core.php:1298 includes/class-fanfic-menu.php:111 includes/functions.php:2829 includes/functions.php:3313 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1021 includes/shortcodes/class-fanfic-shortcodes-utility.php:238 templates/template-dashboard.php:124 templates/template-dashboard.php:200 templates/template-edit-profile.php:88
 msgid "Edit Profile"
 msgstr "Sunting profil"
 
-#: includes/class-fanfic-core.php:1308 includes/class-fanfic-core.php:1765 includes/functions.php:2863
+#: includes/class-fanfic-core.php:1312 includes/class-fanfic-core.php:1769 includes/functions.php:2863
 msgid "Message User"
 msgstr "Kirim pesan ke pengguna"
 
-#: includes/class-fanfic-core.php:1322 includes/class-fanfic-core.php:1777 includes/class-fanfic-core.php:1779 includes/class-fanfic-core.php:2044 includes/functions.php:2871 includes/functions.php:2882
+#: includes/class-fanfic-core.php:1326 includes/class-fanfic-core.php:1781 includes/class-fanfic-core.php:1783 includes/class-fanfic-core.php:2051 includes/functions.php:2871 includes/functions.php:2882
 msgid "Unblock User"
 msgstr "Buka blokir pengguna"
 
-#: includes/class-fanfic-core.php:1322 includes/class-fanfic-core.php:1776 includes/class-fanfic-core.php:1779 includes/class-fanfic-core.php:2043 includes/functions.php:2870 includes/functions.php:2882
+#: includes/class-fanfic-core.php:1326 includes/class-fanfic-core.php:1780 includes/class-fanfic-core.php:1783 includes/class-fanfic-core.php:2050 includes/functions.php:2870 includes/functions.php:2882
 msgid "Block User"
 msgstr "Blokir pengguna"
 
-#: includes/class-fanfic-core.php:1340
+#: includes/class-fanfic-core.php:1344
 msgid "You are not allowed to change the preview mode."
 msgstr "Anda tidak dapat mengubah mode pratinjau."
 
-#: includes/class-fanfic-core.php:1363
+#: includes/class-fanfic-core.php:1367
 msgid "You are not allowed to feature stories."
 msgstr "Anda tidak dapat menjadikan cerita unggulan."
 
-#: includes/class-fanfic-core.php:1370 includes/class-fanfic-core.php:1400 includes/class-fanfic-core.php:2256
+#: includes/class-fanfic-core.php:1374 includes/class-fanfic-core.php:1404 includes/class-fanfic-core.php:2263
 msgid "Invalid story."
 msgstr "Cerita tidak valid."
 
-#: includes/class-fanfic-core.php:1393
+#: includes/class-fanfic-core.php:1397
 msgid "You are not allowed to block stories."
 msgstr "Anda tidak dapat memblokir cerita."
 
-#: includes/class-fanfic-core.php:1545 includes/functions.php:6024
+#: includes/class-fanfic-core.php:1549 includes/functions.php:6024
 msgid "Your account has been suspended."
 msgstr "Akun Anda telah ditangguhkan."
 
-#: includes/class-fanfic-core.php:1560
+#: includes/class-fanfic-core.php:1564
 msgid "You can view your content but cannot create or edit stories."
 msgstr "Anda dapat melihat konten Anda, tetapi tidak dapat membuat atau menyunting cerita."
 
-#: includes/class-fanfic-core.php:1569 includes/functions.php:6511 templates/template-dashboard.php:558
+#: includes/class-fanfic-core.php:1573 includes/functions.php:6511 templates/template-dashboard.php:554
 msgid "Messaging Unavailable"
 msgstr "Pesan tidak tersedia"
 
-#: includes/class-fanfic-core.php:1580 includes/class-fanfic-core.php:1582 includes/class-fanfic-core.php:2010 includes/functions.php:6521 includes/functions.php:6523 templates/template-dashboard.php:348 templates/template-dashboard.php:567 templates/template-dashboard.php:569
+#: includes/class-fanfic-core.php:1584 includes/class-fanfic-core.php:1586 includes/class-fanfic-core.php:2017 includes/functions.php:6521 includes/functions.php:6523 templates/template-dashboard.php:344 templates/template-dashboard.php:563 templates/template-dashboard.php:565
 msgid "Open Moderation Chat"
 msgstr "Buka percakapan dengan moderasi"
 
-#: includes/class-fanfic-core.php:1582 includes/functions.php:6523
+#: includes/class-fanfic-core.php:1586 includes/functions.php:6523
 msgid "Message Moderation"
 msgstr "Hubungi moderasi"
 
-#: includes/class-fanfic-core.php:1651
+#: includes/class-fanfic-core.php:1655
 msgid "Changing the author removes the original author edit ownership for this story."
 msgstr "Jika penulis diganti, penulis asli tidak dapat lagi menyunting cerita ini."
 
-#: includes/class-fanfic-core.php:1652
+#: includes/class-fanfic-core.php:1656
 msgid "Select the new author"
 msgstr "Pilih penulis baru"
 
-#: includes/class-fanfic-core.php:1654 includes/class-fanfic-stories-table.php:694
+#: includes/class-fanfic-core.php:1658 includes/class-fanfic-stories-table.php:694
 msgid "-- Select Author --"
 msgstr "-- Pilih penulis --"
 
-#: includes/class-fanfic-core.php:1686 assets/js/fanfiction-admin-bar.js:98
+#: includes/class-fanfic-core.php:1690 assets/js/fanfiction-admin-bar.js:98
 msgid "Choose a reason and optional details for the author before blocking this story."
 msgstr "Pilih alasan dan, jika mau, detail untuk penulis sebelum memblokir cerita ini."
 
-#: includes/class-fanfic-core.php:1687 templates/template-story-form.php:1537 assets/js/fanfiction-admin-bar.js:97
+#: includes/class-fanfic-core.php:1691 templates/template-story-form.php:1537 assets/js/fanfiction-admin-bar.js:97
 msgid "Choose a reason and optional details for the author before blocking this chapter."
 msgstr "Pilih alasan dan, jika mau, detail untuk penulis sebelum memblokir bab ini."
 
-#: includes/class-fanfic-core.php:1702 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1242
+#: includes/class-fanfic-core.php:1706 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1242
 msgid "Select a reason:"
 msgstr "Pilih alasan:"
 
-#: includes/class-fanfic-core.php:1710
+#: includes/class-fanfic-core.php:1714
 msgid "Optional details for the author:"
 msgstr "Detail opsional untuk penulis:"
 
-#: includes/class-fanfic-core.php:1711
+#: includes/class-fanfic-core.php:1715
 msgid "Add a short explanation for the author."
 msgstr "Tulis penjelasan singkat untuk penulis."
 
-#: includes/class-fanfic-core.php:1740 includes/class-fanfic-core.php:1764 includes/class-fanfic-core.php:2011 includes/functions.php:2687 includes/functions.php:2780 includes/functions.php:2848 templates/template-dashboard.php:351
+#: includes/class-fanfic-core.php:1744 includes/class-fanfic-core.php:1768 includes/class-fanfic-core.php:2018 includes/functions.php:2687 includes/functions.php:2780 includes/functions.php:2848 templates/template-dashboard.php:347
 msgid "Open Conversation"
 msgstr "Buka percakapan"
 
-#: includes/class-fanfic-core.php:1985
+#: includes/class-fanfic-core.php:1992
 msgid "Rating submitted!"
 msgstr "Penilaian terkirim!"
 
-#: includes/class-fanfic-core.php:1986
+#: includes/class-fanfic-core.php:1993
 msgid "Rating updated!"
 msgstr "Penilaian diperbarui!"
 
-#: includes/class-fanfic-core.php:1992
+#: includes/class-fanfic-core.php:1999
 msgid "Subscription successful!"
 msgstr "Langganan berhasil!"
 
-#: includes/class-fanfic-core.php:1994
+#: includes/class-fanfic-core.php:2001
 msgid "Too many requests. Please wait a moment."
 msgstr "Terlalu banyak permintaan. Tunggu sebentar."
 
-#: includes/class-fanfic-core.php:1995
+#: includes/class-fanfic-core.php:2002
 msgid "You must be logged in to do that."
 msgstr "Anda harus masuk untuk melakukannya."
 
-#: includes/class-fanfic-core.php:1996
+#: includes/class-fanfic-core.php:2003
 msgid "Copied link."
 msgstr "Tautan disalin."
 
-#: includes/class-fanfic-core.php:1997
+#: includes/class-fanfic-core.php:2004
 msgid "Copy this link:"
 msgstr "Salin tautan ini:"
 
-#: includes/class-fanfic-core.php:1999
+#: includes/class-fanfic-core.php:2006
 msgid "Please choose a report reason."
 msgstr "Pilih alasan laporan."
 
-#: includes/class-fanfic-core.php:2000
+#: includes/class-fanfic-core.php:2007
 msgid "Please add details when selecting Other."
 msgstr "Berikan detail tambahan jika memilih “Lainnya”."
 
-#: includes/class-fanfic-core.php:2002
+#: includes/class-fanfic-core.php:2009
 msgid "Reported"
 msgstr "Dilaporkan"
 
-#: includes/class-fanfic-core.php:2003 includes/class-fanfic-moderation-table.php:49 includes/shortcodes/class-fanfic-shortcodes-buttons.php:759 includes/shortcodes/class-fanfic-shortcodes-buttons.php:760 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1160 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1161
+#: includes/class-fanfic-core.php:2010 includes/class-fanfic-moderation-table.php:49 includes/shortcodes/class-fanfic-shortcodes-buttons.php:759 includes/shortcodes/class-fanfic-shortcodes-buttons.php:760 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1160 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1161
 msgid "Report"
 msgstr "Laporkan"
 
-#: includes/class-fanfic-core.php:2005
+#: includes/class-fanfic-core.php:2012
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "reCAPTCHA tidak dapat dimuat. Segarkan halaman lalu coba lagi."
 
-#: includes/class-fanfic-core.php:2006
+#: includes/class-fanfic-core.php:2013
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "Selesaikan verifikasi reCAPTCHA lalu coba lagi."
 
-#: includes/class-fanfic-core.php:2007 includes/class-fanfic-featured-stories.php:508 includes/class-fanfic-featured-stories.php:512 includes/class-fanfic-stories-table.php:109 includes/class-fanfic-stories-table.php:617
+#: includes/class-fanfic-core.php:2014 includes/class-fanfic-featured-stories.php:508 includes/class-fanfic-featured-stories.php:512 includes/class-fanfic-stories-table.php:109 includes/class-fanfic-stories-table.php:617
 msgid "Feature"
 msgstr "Jadikan unggulan"
 
-#: includes/class-fanfic-core.php:2008
+#: includes/class-fanfic-core.php:2015
 msgid "Unfeature"
 msgstr "Batalkan unggulan"
 
-#: includes/class-fanfic-core.php:2012 includes/class-fanfic-moderation-messages.php:343
+#: includes/class-fanfic-core.php:2019 includes/class-fanfic-moderation-messages.php:343
 msgid "Failed to send message. Please try again."
 msgstr "Pesan tidak dapat dikirim. Silakan coba lagi."
 
-#: includes/class-fanfic-core.php:2014
+#: includes/class-fanfic-core.php:2021
 msgid "Please enter a message before sending."
 msgstr "Tulis pesan sebelum mengirim."
 
-#: includes/class-fanfic-core.php:2016
+#: includes/class-fanfic-core.php:2023
 msgid "No messages yet. Send the first message to moderation."
 msgstr "Belum ada pesan. Kirim pesan pertama ke moderasi."
 
-#: includes/class-fanfic-core.php:2017
+#: includes/class-fanfic-core.php:2024
 msgid "No messages yet in this conversation."
 msgstr "Belum ada pesan dalam percakapan ini."
 
-#: includes/class-fanfic-core.php:2018
+#: includes/class-fanfic-core.php:2025
 msgid "New moderator reply"
 msgstr "Balasan baru dari moderator"
 
-#: includes/class-fanfic-core.php:2019
+#: includes/class-fanfic-core.php:2026
 msgid "This conversation is closed."
 msgstr "Percakapan ini ditutup."
 
-#: includes/class-fanfic-core.php:2020
+#: includes/class-fanfic-core.php:2027
 msgid "Moderation has not started this conversation yet."
 msgstr "Moderasi belum memulai percakapan ini."
 
-#: includes/class-fanfic-core.php:2021
+#: includes/class-fanfic-core.php:2028
 msgid "Preview mode: this account is not actually banned."
 msgstr "Mode pratinjau: akun ini tidak benar-benar ditangguhkan."
 
-#: includes/class-fanfic-core.php:2022 includes/functions.php:6372
+#: includes/class-fanfic-core.php:2029 includes/functions.php:6372
 msgid "Moderation Chat"
 msgstr "Percakapan dengan moderasi"
 
-#: includes/class-fanfic-core.php:2023
+#: includes/class-fanfic-core.php:2030
 msgid "Direct Moderation Message"
 msgstr "Pesan langsung dari moderasi"
 
-#: includes/class-fanfic-core.php:2024
+#: includes/class-fanfic-core.php:2031
 msgid "Use this chat to discuss a restriction with moderators."
 msgstr "Gunakan percakapan ini untuk berbicara dengan moderator tentang pembatasan."
 
-#: includes/class-fanfic-core.php:2025
+#: includes/class-fanfic-core.php:2032
 msgid "Use this chat to reply to a moderator-initiated conversation."
 msgstr "Gunakan percakapan ini untuk membalas pesan dari moderasi."
 
-#: includes/class-fanfic-core.php:2026
+#: includes/class-fanfic-core.php:2033
 msgid "Use this chat to send direct messages to this user."
 msgstr "Gunakan percakapan ini untuk mengirim pesan langsung ke pengguna ini."
 
-#: includes/class-fanfic-core.php:2027 includes/class-fanfic-core.php:2028 includes/functions.php:6382
+#: includes/class-fanfic-core.php:2034 includes/class-fanfic-core.php:2035 includes/functions.php:6382
 msgid "Send message:"
 msgstr "Kirim pesan:"
 
-#: includes/class-fanfic-core.php:2029
+#: includes/class-fanfic-core.php:2036
 msgid "Write your message to moderation..."
 msgstr "Tulis pesan Anda untuk moderasi..."
 
-#: includes/class-fanfic-core.php:2030 includes/functions.php:6388
+#: includes/class-fanfic-core.php:2037 includes/functions.php:6388
 msgid "Write your message..."
 msgstr "Tulis pesan Anda..."
 
-#: includes/class-fanfic-core.php:2031 includes/class-fanfic-core.php:2032 includes/functions.php:6397
+#: includes/class-fanfic-core.php:2038 includes/class-fanfic-core.php:2039 includes/functions.php:6397
 msgid "Send Message"
 msgstr "Kirim pesan"
 
-#: includes/class-fanfic-core.php:2034
+#: includes/class-fanfic-core.php:2041
 msgid "Block this chapter? Authors will be limited to view-only access."
 msgstr "Blokir bab ini? Penulis hanya dapat melihatnya, tanpa menyunting."
 
-#: includes/class-fanfic-core.php:2035
+#: includes/class-fanfic-core.php:2042
 msgid "Unblock this chapter?"
 msgstr "Buka blokir bab ini?"
 
-#: includes/class-fanfic-core.php:2037 includes/class-fanfic-core.php:2050
+#: includes/class-fanfic-core.php:2044 includes/class-fanfic-core.php:2057
 msgid "Unblocking..."
 msgstr "Membuka blokir..."
 
 #. translators: %s: user display name
-#: includes/class-fanfic-core.php:2046
+#: includes/class-fanfic-core.php:2053
 #, php-format
 msgid "Block %s?"
 msgstr "Blokir %s?"
 
 #. translators: %s: user display name
-#: includes/class-fanfic-core.php:2048
+#: includes/class-fanfic-core.php:2055
 #, php-format
 msgid "Unblock %s?"
 msgstr "Buka blokir %s?"
 
-#: includes/class-fanfic-core.php:2081 templates/template-dashboard.php:957
+#: includes/class-fanfic-core.php:2088 templates/template-dashboard.php:953
 msgid "No recent activity"
 msgstr "Tidak ada aktivitas terbaru"
 
-#: includes/class-fanfic-core.php:2082 templates/template-dashboard.php:865
+#: includes/class-fanfic-core.php:2089 templates/template-dashboard.php:861
 msgid "Show more"
 msgstr "Tampilkan lebih banyak"
 
-#: includes/class-fanfic-core.php:2083 includes/shortcodes/class-fanfic-shortcodes-search.php:765 templates/template-dashboard.php:869
+#: includes/class-fanfic-core.php:2090 includes/shortcodes/class-fanfic-shortcodes-search.php:765 templates/template-dashboard.php:865
 msgid "Clear all"
 msgstr "Bersihkan semua"
 
-#: includes/class-fanfic-core.php:2084 includes/class-fanfic-moderation-table.php:673 templates/template-dashboard.php:851 assets/js/fanfiction-frontend.js:2151
+#: includes/class-fanfic-core.php:2091 includes/class-fanfic-moderation-table.php:673 templates/template-dashboard.php:847 assets/js/fanfiction-frontend.js:2151
 msgid "Dismiss"
 msgstr "Tutup"
 
-#: includes/class-fanfic-core.php:2104
+#: includes/class-fanfic-core.php:2111
 msgid "Load more..."
 msgstr "Muat lebih banyak..."
 
 #. translators: %s: maximum size, e.g. "1 MB"
-#: includes/class-fanfic-core.php:2149
+#: includes/class-fanfic-core.php:2156
 #, php-format
 msgid "The image exceeds the maximum size of %s."
 msgstr "Gambar melebihi ukuran maksimum %s."
 
-#: includes/class-fanfic-core.php:2155 templates/template-series-form.php:163
+#: includes/class-fanfic-core.php:2162 templates/template-series-form.php:163
 msgid "Cover image"
 msgstr "Gambar sampul"
 
-#: includes/class-fanfic-core.php:2156
+#: includes/class-fanfic-core.php:2163
 msgid "Uploading..."
 msgstr "Mengunggah..."
 
-#: includes/class-fanfic-core.php:2157
+#: includes/class-fanfic-core.php:2164
 msgid "The upload failed. Please try again."
 msgstr "Unggahan gagal. Silakan coba lagi."
 
-#: includes/class-fanfic-core.php:2158
+#: includes/class-fanfic-core.php:2165
 msgid "Please choose an image file."
 msgstr "Pilih berkas gambar."
 
-#: includes/class-fanfic-core.php:2182 includes/class-fanfic-core.php:2207 includes/functions.php:3875 includes/shortcodes/class-fanfic-shortcodes-search.php:632
+#: includes/class-fanfic-core.php:2189 includes/class-fanfic-core.php:2214 includes/functions.php:3875 includes/shortcodes/class-fanfic-shortcodes-search.php:632
 msgid "Remove fandom"
 msgstr "Hapus fandom"
 
-#: includes/class-fanfic-core.php:2206 templates/template-story-form.php:767
+#: includes/class-fanfic-core.php:2213 templates/template-story-form.php:767
 msgid "Remove translation link"
 msgstr "Hapus tautan terjemahan"
 
-#: includes/class-fanfic-core.php:2232 templates/template-story-form.php:812
+#: includes/class-fanfic-core.php:2239 templates/template-story-form.php:812
 msgid "Remove co-author"
 msgstr "Hapus penulis bersama"
 
-#: includes/class-fanfic-core.php:2233 includes/class-fanfic-moderation-table.php:307 includes/class-fanfic-moderation-table.php:771 templates/template-story-form.php:810 templates/template-story-form.php:1468
+#: includes/class-fanfic-core.php:2240 includes/class-fanfic-moderation-table.php:307 includes/class-fanfic-moderation-table.php:771 templates/template-story-form.php:810 templates/template-story-form.php:1468
 msgid "Pending"
 msgstr "Tertunda"
 
-#: includes/class-fanfic-core.php:2255
+#: includes/class-fanfic-core.php:2262
 msgid "Failed to process invitation response."
 msgstr "Balasan undangan tidak dapat diproses."
 
-#: includes/class-fanfic-core.php:2415 includes/class-fanfic-core.php:2465
+#: includes/class-fanfic-core.php:2422 includes/class-fanfic-core.php:2472
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "Detail tambahan pemblokiran maksimal 1000 karakter."
 
-#: includes/class-fanfic-core.php:2720
+#: includes/class-fanfic-core.php:2764
 msgid "Main page template"
 msgstr "Templat halaman utama"
 
-#: includes/class-fanfic-core.php:2721
+#: includes/class-fanfic-core.php:2765
 msgid "Single story template"
 msgstr "Templat cerita"
 
-#: includes/class-fanfic-core.php:2722
+#: includes/class-fanfic-core.php:2766
 msgid "Single chapter template"
 msgstr "Templat bab"
 
-#: includes/class-fanfic-core.php:2765
+#: includes/class-fanfic-core.php:2809
 msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
 msgstr "Folder “templates” plugin tidak ada atau tidak dapat dibaca. Pasang ulang plugin untuk memulihkannya."
 
-#: includes/class-fanfic-core.php:2777
+#: includes/class-fanfic-core.php:2821
 msgid "Some template files are missing:"
 msgstr "Beberapa berkas templat tidak ada:"
 
-#: includes/class-fanfic-core.php:2783
+#: includes/class-fanfic-core.php:2827
 msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
 msgstr "Beberapa halaman mungkin tidak berfungsi dengan baik sampai berkasnya kembali. Pasang ulang plugin untuk memulihkannya."
 
@@ -3139,7 +3139,7 @@ msgstr "Ada data yang hilang di basis data. Klik tombol untuk membangunnya kemba
 msgid "Rebuild classification tables"
 msgstr "Bangun ulang tabel klasifikasi"
 
-#: includes/class-fanfic-database-setup.php:1013 includes/class-fanfic-templates.php:496 includes/class-fanfic-templates.php:716 includes/class-fanfic-templates.php:1209
+#: includes/class-fanfic-database-setup.php:1013 includes/class-fanfic-templates.php:501 includes/class-fanfic-templates.php:721 includes/class-fanfic-templates.php:1214
 msgid "You do not have sufficient permissions to perform this action."
 msgstr "Anda tidak memiliki izin yang cukup untuk melakukan tindakan ini."
 
@@ -3179,15 +3179,15 @@ msgstr "Bergabunglah dengan komunitas kami"
 msgid "Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers."
 msgstr "Jadilah bagian dari komunitas kreatif kami! Bagikan cerita Anda, terima tanggapan pembaca, dan kenali penulis lain."
 
-#: includes/class-fanfic-database-setup.php:1292 includes/class-fanfic-home.php:424
+#: includes/class-fanfic-database-setup.php:1292 includes/class-fanfic-home.php:441
 msgid "Create Account"
 msgstr "Buat akun"
 
-#: includes/class-fanfic-database-setup.php:1342 includes/class-fanfic-display.php:80 includes/class-fanfic-display.php:95 includes/class-fanfic-stories-table.php:72 includes/shortcodes/class-fanfic-shortcodes-navigation.php:278 includes/shortcodes/class-fanfic-shortcodes-search.php:717 templates/template-dashboard.php:476 templates/template-story-view.php:61
+#: includes/class-fanfic-database-setup.php:1342 includes/class-fanfic-display.php:80 includes/class-fanfic-display.php:95 includes/class-fanfic-stories-table.php:72 includes/shortcodes/class-fanfic-shortcodes-navigation.php:278 includes/shortcodes/class-fanfic-shortcodes-search.php:717 templates/template-dashboard.php:472 templates/template-story-view.php:61
 msgid "Views"
 msgstr "Dilihat"
 
-#: includes/class-fanfic-database-setup.php:1342 includes/class-fanfic-moderation-table.php:847 includes/class-fanfic-moderation.php:311 includes/class-fanfic-post-types.php:120 includes/class-fanfic-post-types.php:122 includes/class-fanfic-settings.php:1070 includes/functions.php:1389 templates/template-dashboard.php:475 templates/template-story-form.php:1382 templates/template-story-view.php:59 templates/template-story-view.php:71
+#: includes/class-fanfic-database-setup.php:1342 includes/class-fanfic-moderation-table.php:847 includes/class-fanfic-moderation.php:311 includes/class-fanfic-post-types.php:120 includes/class-fanfic-post-types.php:122 includes/class-fanfic-settings.php:1070 includes/functions.php:1389 templates/template-dashboard.php:471 templates/template-story-form.php:1382 templates/template-story-view.php:59 templates/template-story-view.php:71
 msgid "Chapters"
 msgstr "Bab"
 
@@ -3389,7 +3389,7 @@ msgstr "Kembali ke situs"
 msgid "Failed to unsubscribe. Please try again."
 msgstr "Langganan tidak dapat dibatalkan. Silakan coba lagi."
 
-#: includes/class-fanfic-email-subscriptions.php:395 includes/class-fanfic-input-validation.php:63 includes/shortcodes/class-fanfic-shortcodes-forms.php:643
+#: includes/class-fanfic-email-subscriptions.php:395 includes/class-fanfic-input-validation.php:63 includes/shortcodes/class-fanfic-shortcodes-forms.php:646
 msgid "Invalid email address."
 msgstr "Alamat email tidak valid."
 
@@ -3601,7 +3601,7 @@ msgstr "Tidak ada cerita untuk diekspor."
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr "Berkas tidak dapat ditulis. Periksa ruang disk yang tersisa di server."
 
-#: includes/class-fanfic-fandoms.php:318 includes/class-fanfic-moderation-stamps.php:367 includes/class-fanfic-moderation-stamps.php:460 includes/class-fanfic-moderation.php:343 includes/class-fanfic-redirects.php:92 includes/class-fanfic-redirects.php:97 includes/class-fanfic-settings.php:1156 includes/class-fanfic-settings.php:1166 includes/class-fanfic-stories-table.php:287 includes/class-fanfic-wizard.php:901 includes/fanfic-story-card.php:1217 includes/shortcodes/class-fanfic-shortcodes-story.php:705 templates/template-dashboard.php:490
+#: includes/class-fanfic-fandoms.php:318 includes/class-fanfic-moderation-stamps.php:367 includes/class-fanfic-moderation-stamps.php:460 includes/class-fanfic-moderation.php:343 includes/class-fanfic-redirects.php:92 includes/class-fanfic-redirects.php:97 includes/class-fanfic-settings.php:1156 includes/class-fanfic-settings.php:1166 includes/class-fanfic-stories-table.php:287 includes/class-fanfic-wizard.php:900 includes/fanfic-story-card.php:1217 includes/shortcodes/class-fanfic-shortcodes-story.php:705 templates/template-dashboard.php:486
 msgid "Unknown"
 msgstr "Tidak dikenal"
 
@@ -3633,7 +3633,7 @@ msgstr "%1$s: bab baru di %2$s"
 msgid "New chapters on %s"
 msgstr "Bab baru di %s"
 
-#: includes/class-fanfic-flash-messages.php:83 templates/template-chapter-form.php:386 templates/template-chapter-form.php:406 templates/template-dashboard.php:86 templates/template-edit-profile.php:50 templates/template-edit-profile.php:68 templates/template-story-form.php:157 templates/template-story-form.php:166 templates/template-story-form.php:184 templates/template-story-form.php:204 assets/js/fanfiction-frontend.js:584
+#: includes/class-fanfic-flash-messages.php:83 templates/template-chapter-form.php:386 templates/template-chapter-form.php:406 templates/template-dashboard.php:82 templates/template-edit-profile.php:50 templates/template-edit-profile.php:68 templates/template-story-form.php:157 templates/template-story-form.php:166 templates/template-story-form.php:184 templates/template-story-form.php:204 assets/js/fanfiction-frontend.js:584
 msgid "Dismiss message"
 msgstr "Tutup pesan"
 
@@ -3720,7 +3720,7 @@ msgstr "Bab berikutnya dari cerita yang terakhir dibaca. Hanya untuk pembaca yan
 msgid "A search box that opens the results in the list of stories."
 msgstr "Kotak pencarian yang membuka hasil di daftar cerita."
 
-#: includes/class-fanfic-home.php:63 includes/class-fanfic-home.php:343
+#: includes/class-fanfic-home.php:63 includes/class-fanfic-home.php:343 includes/class-fanfic-home.php:360
 msgid "Recently updated"
 msgstr "Baru diperbarui"
 
@@ -3728,7 +3728,7 @@ msgstr "Baru diperbarui"
 msgid "The 8 stories updated last."
 msgstr "8 cerita yang terakhir diperbarui."
 
-#: includes/class-fanfic-home.php:67 includes/class-fanfic-home.php:369
+#: includes/class-fanfic-home.php:67 includes/class-fanfic-home.php:386
 msgid "Most followed"
 msgstr "Paling banyak diikuti"
 
@@ -3736,7 +3736,7 @@ msgstr "Paling banyak diikuti"
 msgid "The 10 stories with the most followers, in a row."
 msgstr "10 cerita dengan pengikut terbanyak, dalam satu baris."
 
-#: includes/class-fanfic-home.php:71 includes/class-fanfic-home.php:399
+#: includes/class-fanfic-home.php:71 includes/class-fanfic-home.php:416
 msgid "Popular fandoms"
 msgstr "Fandom populer"
 
@@ -3785,18 +3785,18 @@ msgid "Search titles, tags, authors..."
 msgstr "Cari judul, tag, penulis..."
 
 #. translators: %s: number of followers
-#: includes/class-fanfic-home.php:359
+#: includes/class-fanfic-home.php:376
 #, php-format
 msgid "%s follower"
 msgid_plural "%s followers"
 msgstr[0] "%s pengikut"
 msgstr[1] "%s pengikut"
 
-#: includes/class-fanfic-home.php:426 includes/shortcodes/class-fanfic-shortcodes-forms.php:137 includes/shortcodes/class-fanfic-shortcodes-user.php:721 templates/template-chapter-form.php:137 templates/template-dashboard.php:30 templates/template-story-form.php:27
+#: includes/class-fanfic-home.php:443 includes/shortcodes/class-fanfic-shortcodes-forms.php:137 includes/shortcodes/class-fanfic-shortcodes-forms.php:175 includes/shortcodes/class-fanfic-shortcodes-user.php:721 templates/template-chapter-form.php:137 templates/template-dashboard.php:29 templates/template-story-form.php:27
 msgid "Log In"
 msgstr "Masuk"
 
-#: includes/class-fanfic-home.php:459 includes/shortcodes/class-fanfic-shortcodes-story.php:588
+#: includes/class-fanfic-home.php:476 includes/shortcodes/class-fanfic-shortcodes-story.php:588
 msgid "See all"
 msgstr "Lihat semua"
 
@@ -4087,11 +4087,11 @@ msgid "Light"
 msgstr "Terang"
 
 #: includes/class-fanfic-layouts.php:78
-msgid "A small cover next to the title, without a coloured band."
+msgid "A small cover next to the title, without a colored band."
 msgstr "Sampul kecil di samping judul, tanpa pita warna."
 
 #: includes/class-fanfic-layouts.php:87
-msgid "Centred"
+msgid "Centered"
 msgstr "Tengah"
 
 #: includes/class-fanfic-layouts.php:88
@@ -4214,7 +4214,7 @@ msgctxt "menu item"
 msgid "Most popular"
 msgstr "Paling populer"
 
-#: includes/class-fanfic-menu.php:96 includes/class-fanfic-templates.php:873 includes/class-fanfic-url-manager.php:1059 includes/functions.php:3431 includes/functions.php:3451
+#: includes/class-fanfic-menu.php:96 includes/class-fanfic-templates.php:878 includes/class-fanfic-url-manager.php:1059 includes/functions.php:3431 includes/functions.php:3451
 msgid "Members"
 msgstr "Anggota"
 
@@ -4223,7 +4223,7 @@ msgctxt "menu item"
 msgid "Write a story"
 msgstr "Tulis cerita"
 
-#: includes/class-fanfic-menu.php:102 includes/class-fanfic-templates.php:868 includes/class-fanfic-url-config.php:409 includes/class-fanfic-url-manager.php:1055 includes/class-fanfic-url-schema.php:175 includes/functions.php:2671 includes/functions.php:2764 includes/functions.php:3225 includes/functions.php:3233 includes/functions.php:3264 includes/functions.php:3308 includes/functions.php:3399 includes/functions.php:3415
+#: includes/class-fanfic-menu.php:102 includes/class-fanfic-templates.php:873 includes/class-fanfic-url-config.php:409 includes/class-fanfic-url-manager.php:1055 includes/class-fanfic-url-schema.php:175 includes/functions.php:2671 includes/functions.php:2764 includes/functions.php:3225 includes/functions.php:3233 includes/functions.php:3264 includes/functions.php:3308 includes/functions.php:3399 includes/functions.php:3415
 msgid "Dashboard"
 msgstr "Dasbor"
 
@@ -4250,7 +4250,7 @@ msgstr "Daftar"
 msgid "This menu does not exist or already has the Fanfiction items."
 msgstr "Menu ini tidak ada atau sudah memiliki item Fanfiction."
 
-#: includes/class-fanfic-menu.php:371 includes/class-fanfic-wizard.php:954
+#: includes/class-fanfic-menu.php:371 includes/class-fanfic-wizard.php:959
 msgid "Do not change my menus"
 msgstr "Jangan ubah menu saya"
 
@@ -4310,11 +4310,11 @@ msgstr "Pengguna:"
 msgid "Suspended"
 msgstr "Ditangguhkan"
 
-#: includes/class-fanfic-messages-table.php:480 includes/class-fanfic-privacy.php:217 includes/class-fanfic-privacy.php:283 includes/class-fanfic-wizard.php:1059 includes/functions.php:1441 includes/functions.php:1442 templates/template-story-form.php:537 templates/template-story-form.php:548 templates/template-story-form.php:560
+#: includes/class-fanfic-messages-table.php:480 includes/class-fanfic-privacy.php:217 includes/class-fanfic-privacy.php:283 includes/class-fanfic-wizard.php:918 includes/class-fanfic-wizard.php:1064 includes/functions.php:1441 includes/functions.php:1442 templates/template-story-form.php:537 templates/template-story-form.php:548 templates/template-story-form.php:560
 msgid "Yes"
 msgstr "Ya"
 
-#: includes/class-fanfic-messages-table.php:481 includes/class-fanfic-privacy.php:217 includes/class-fanfic-wizard.php:1060 includes/functions.php:1441 includes/functions.php:1442 templates/template-story-form.php:538 templates/template-story-form.php:549 templates/template-story-form.php:559
+#: includes/class-fanfic-messages-table.php:481 includes/class-fanfic-privacy.php:217 includes/class-fanfic-wizard.php:918 includes/class-fanfic-wizard.php:1065 includes/functions.php:1441 includes/functions.php:1442 templates/template-story-form.php:538 templates/template-story-form.php:549 templates/template-story-form.php:559
 msgid "No"
 msgstr "Tidak"
 
@@ -4521,13 +4521,13 @@ msgstr "Komentar di:"
 msgid "Collection:"
 msgstr "Koleksi:"
 
-#: includes/class-fanfic-moderation-table.php:527 includes/class-fanfic-post-types.php:55 includes/class-fanfic-post-types.php:57 includes/class-fanfic-privacy.php:180 includes/class-fanfic-privacy.php:203 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1135 includes/shortcodes/class-fanfic-shortcodes-stats.php:674 templates/template-collection-form.php:54 templates/template-dashboard.php:354 templates/template-dashboard.php:681 templates/template-series-form.php:56
+#: includes/class-fanfic-moderation-table.php:527 includes/class-fanfic-post-types.php:55 includes/class-fanfic-post-types.php:57 includes/class-fanfic-privacy.php:180 includes/class-fanfic-privacy.php:203 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1135 includes/shortcodes/class-fanfic-shortcodes-stats.php:674 templates/template-collection-form.php:54 templates/template-dashboard.php:350 templates/template-dashboard.php:677 templates/template-series-form.php:56
 msgid "Story"
 msgid_plural "Stories"
 msgstr[0] "Cerita"
 msgstr[1] "Cerita"
 
-#: includes/class-fanfic-moderation-table.php:530 includes/class-fanfic-post-types.php:121 includes/class-fanfic-post-types.php:123 includes/class-fanfic-url-config.php:359 includes/class-fanfic-url-schema.php:117 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1135 includes/shortcodes/class-fanfic-shortcodes-navigation.php:276 includes/shortcodes/class-fanfic-shortcodes-stats.php:679 templates/template-chapter-form.php:491 templates/template-dashboard.php:354
+#: includes/class-fanfic-moderation-table.php:530 includes/class-fanfic-post-types.php:121 includes/class-fanfic-post-types.php:123 includes/class-fanfic-url-config.php:359 includes/class-fanfic-url-schema.php:117 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1135 includes/shortcodes/class-fanfic-shortcodes-navigation.php:276 includes/shortcodes/class-fanfic-shortcodes-stats.php:679 templates/template-chapter-form.php:491 templates/template-dashboard.php:350
 msgid "Chapter"
 msgid_plural "Chapters"
 msgstr[0] "Bab"
@@ -4581,7 +4581,7 @@ msgstr "Konfirmasi pemblokiran"
 msgid "All types"
 msgstr "Semua jenis"
 
-#: includes/class-fanfic-moderation-table.php:844 includes/class-fanfic-moderation.php:310 includes/class-fanfic-post-types.php:54 includes/class-fanfic-privacy.php:218 includes/class-fanfic-settings.php:1065 includes/class-fanfic-templates.php:863 includes/functions.php:3321 includes/functions.php:3341 includes/functions.php:3375 includes/functions.php:3387 includes/functions.php:3459 templates/template-collection-form.php:47 templates/template-collection-view.php:74 templates/template-dashboard.php:643 templates/template-dashboard.php:720 templates/template-profile-view.php:55
+#: includes/class-fanfic-moderation-table.php:844 includes/class-fanfic-moderation.php:310 includes/class-fanfic-post-types.php:54 includes/class-fanfic-privacy.php:218 includes/class-fanfic-settings.php:1065 includes/class-fanfic-templates.php:868 includes/functions.php:3321 includes/functions.php:3341 includes/functions.php:3375 includes/functions.php:3387 includes/functions.php:3459 templates/template-collection-form.php:47 templates/template-collection-view.php:74 templates/template-dashboard.php:639 templates/template-dashboard.php:716 templates/template-profile-view.php:55
 msgid "Stories"
 msgstr "Cerita"
 
@@ -5189,7 +5189,7 @@ msgstr "Tambah baru"
 msgid "Add New Story"
 msgstr "Tambah cerita baru"
 
-#: includes/class-fanfic-post-types.php:62 templates/template-chapter-form.php:235 templates/template-dashboard.php:237 templates/template-story-form.php:102
+#: includes/class-fanfic-post-types.php:62 templates/template-chapter-form.php:235 templates/template-dashboard.php:233 templates/template-story-form.php:102
 msgid "View Story"
 msgstr "Lihat cerita"
 
@@ -5305,7 +5305,7 @@ msgstr "Daftar bab"
 msgid "Fanfiction story chapters"
 msgstr "Bab cerita fanfiction"
 
-#: includes/class-fanfic-post-types.php:187 templates/template-dashboard.php:682
+#: includes/class-fanfic-post-types.php:187 templates/template-dashboard.php:678
 msgid "Series"
 msgstr "Seri"
 
@@ -5338,7 +5338,7 @@ msgstr "Berlangganan"
 msgid "Follows, likes, ratings and views"
 msgstr "Ikutan, suka, penilaian, dan kunjungan"
 
-#: includes/class-fanfic-privacy.php:167 includes/class-fanfic-settings.php:3121 includes/class-fanfic-taxonomies-admin.php:358
+#: includes/class-fanfic-privacy.php:167 includes/class-fanfic-settings.php:3133 includes/class-fanfic-taxonomies-admin.php:358
 msgid "Type"
 msgstr "Jenis"
 
@@ -5358,7 +5358,7 @@ msgstr "Bab yang dibaca"
 msgid "Chapter Number"
 msgstr "Nomor bab"
 
-#: includes/class-fanfic-privacy.php:187 includes/shortcodes/class-fanfic-shortcodes-user.php:319 includes/shortcodes/class-fanfic-shortcodes-user.php:323 includes/shortcodes/class-fanfic-shortcodes-user.php:804 templates/template-dashboard.php:781
+#: includes/class-fanfic-privacy.php:187 includes/shortcodes/class-fanfic-shortcodes-user.php:319 includes/shortcodes/class-fanfic-shortcodes-user.php:323 includes/shortcodes/class-fanfic-shortcodes-user.php:804 templates/template-dashboard.php:777
 msgid "Notifications"
 msgstr "Notifikasi"
 
@@ -5370,7 +5370,7 @@ msgstr "Undangan penulis bersama"
 msgid "Reports sent"
 msgstr "Laporan yang dikirim"
 
-#: includes/class-fanfic-privacy.php:231 includes/class-fanfic-settings.php:3138 includes/fanfic-story-card.php:1252 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1252
+#: includes/class-fanfic-privacy.php:231 includes/class-fanfic-settings.php:3150 includes/fanfic-story-card.php:1252 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1252
 msgid "Details"
 msgstr "Detail"
 
@@ -5410,11 +5410,11 @@ msgstr "Pengaturan notifikasi"
 msgid "Stories not allowed in collections"
 msgstr "Cerita tidak diizinkan masuk koleksi"
 
-#: includes/class-fanfic-privacy.php:293 includes/class-fanfic-settings.php:3136
+#: includes/class-fanfic-privacy.php:293 includes/class-fanfic-settings.php:3148
 msgid "Security events"
 msgstr "Peristiwa keamanan"
 
-#: includes/class-fanfic-privacy.php:296 includes/class-fanfic-settings.php:3138
+#: includes/class-fanfic-privacy.php:296 includes/class-fanfic-settings.php:3150
 msgid "Event"
 msgstr "Peristiwa"
 
@@ -5470,7 +5470,7 @@ msgstr "Penulis fanfiction"
 msgid "Fanfiction Reader"
 msgstr "Pembaca fanfiction"
 
-#: includes/class-fanfic-roles-caps.php:178 includes/class-fanfic-wizard.php:587
+#: includes/class-fanfic-roles-caps.php:178 includes/class-fanfic-wizard.php:586
 msgid "Fanfiction Moderator"
 msgstr "Moderator fanfiction"
 
@@ -5539,7 +5539,7 @@ msgid "This story has no author who can accept the invitation."
 msgstr "Cerita ini tidak memiliki penulis yang dapat menerima undangan."
 
 #. translators: 1: user name, 2: story title, 3: series title
-#: includes/class-fanfic-series.php:421 templates/template-dashboard.php:271
+#: includes/class-fanfic-series.php:421 templates/template-dashboard.php:267
 #, php-format
 msgid "%1$s is asking to add \"%2$s\" to the series \"%3$s\"."
 msgstr "%1$s ingin menambahkan “%2$s” ke seri “%3$s”."
@@ -5610,7 +5610,7 @@ msgstr "Cerita dikeluarkan dari seri."
 msgid "Series deleted. Its stories were kept."
 msgstr "Seri dihapus. Ceritanya tetap ada."
 
-#: includes/class-fanfic-series.php:730 templates/template-dashboard.php:272
+#: includes/class-fanfic-series.php:730 templates/template-dashboard.php:268
 msgid "Someone"
 msgstr "Seseorang"
 
@@ -5988,7 +5988,7 @@ msgstr "Sinkronkan pengaturan beranda"
 msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
 msgstr "Klik tombol ini untuk menyinkronkan pengaturan beranda WordPress dengan konfigurasi plugin."
 
-#: includes/class-fanfic-settings.php:1343 includes/class-fanfic-settings.php:2905
+#: includes/class-fanfic-settings.php:1343 includes/class-fanfic-settings.php:2917
 msgid "General Settings"
 msgstr "Pengaturan umum"
 
@@ -6230,13 +6230,13 @@ msgstr "Batas cerita unggulan"
 msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
 msgstr "Jumlah maksimum cerita unggulan otomatis. Cerita dengan nilai seri di batas akan disertakan semua. Dalam mode “Keduanya”, pilihan manual tidak dihitung dalam batas ini."
 
-#: includes/class-fanfic-settings.php:1682 templates/template-maintenance.php:36
+#: includes/class-fanfic-settings.php:1682
 msgid "Maintenance Mode"
 msgstr "Mode pemeliharaan"
 
 #: includes/class-fanfic-settings.php:1687
-msgid "Enable maintenance mode (frontend will show a maintenance notice)"
-msgstr "Aktifkan mode pemeliharaan (situs menampilkan pemberitahuan pemeliharaan)"
+msgid "Close the fanfiction pages and show the maintenance page. Administrators can still use them."
+msgstr "Menutup halaman fanfiction dan menampilkan halaman pemeliharaan. Administrator tetap bisa menggunakannya."
 
 #: includes/class-fanfic-settings.php:1695
 msgid "Image Uploads"
@@ -6342,323 +6342,327 @@ msgstr "Aktifkan untuk pengguna yang sudah masuk"
 msgid "Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)"
 msgstr "Wajibkan verifikasi reCAPTCHA juga untuk pengguna yang sudah masuk (disarankan untuk situs yang perlu keamanan tinggi)"
 
-#: includes/class-fanfic-settings.php:1862
+#: includes/class-fanfic-settings.php:1862 includes/class-fanfic-wizard.php:522 includes/class-fanfic-wizard.php:917
+msgid "Usage statistics"
+msgstr "Statistik penggunaan"
+
+#: includes/class-fanfic-settings.php:1870
 msgid "Save General Settings"
 msgstr "Simpan pengaturan umum"
 
-#: includes/class-fanfic-settings.php:1869
+#: includes/class-fanfic-settings.php:1877
 msgid "Maintenance Actions"
 msgstr "Tindakan pemeliharaan"
 
-#: includes/class-fanfic-settings.php:1875
+#: includes/class-fanfic-settings.php:1883
 msgid "Run Cron Now"
 msgstr "Jalankan tugas terjadwal"
 
-#: includes/class-fanfic-settings.php:1881
+#: includes/class-fanfic-settings.php:1889
 msgid "Run Cron Tasks Now"
 msgstr "Jalankan tugas terjadwal sekarang"
 
-#: includes/class-fanfic-settings.php:1883
+#: includes/class-fanfic-settings.php:1891
 msgid "Manually trigger all scheduled maintenance tasks."
 msgstr "Menjalankan semua tugas pemeliharaan terjadwal secara manual."
 
-#: includes/class-fanfic-settings.php:1888 includes/class-fanfic-settings.php:1899
+#: includes/class-fanfic-settings.php:1896 includes/class-fanfic-settings.php:1907
 msgid "Run Author Demotion Now"
 msgstr "Perbarui status penulis sekarang"
 
 #. translators: 1: Number of candidates, 2: Total demoted
-#: includes/class-fanfic-settings.php:1905
+#: includes/class-fanfic-settings.php:1913
 #, php-format
 msgid "Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d"
 msgstr "Penulis dengan 0 cerita terlihat menjadi pembaca. Kandidat saat ini: %1$d. Total perubahan otomatis: %2$d"
 
-#: includes/class-fanfic-settings.php:1918
+#: includes/class-fanfic-settings.php:1926
 msgid "Re-run Setup Wizard"
 msgstr "Jalankan ulang wisaya pengaturan"
 
-#: includes/class-fanfic-settings.php:1922 includes/class-fanfic-templates.php:436
+#: includes/class-fanfic-settings.php:1930 includes/class-fanfic-templates.php:441
 msgid "Run Setup Wizard"
 msgstr "Jalankan wisaya pengaturan"
 
-#: includes/class-fanfic-settings.php:1925
+#: includes/class-fanfic-settings.php:1933
 msgid "Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content."
 msgstr "Menjalankan ulang wisaya awal untuk mengatur kembali pengaturan dasar, jalur, dan peran pengguna. Halaman dan konten yang ada tidak dihapus."
 
-#: includes/class-fanfic-settings.php:1931 includes/class-fanfic-settings.php:1937
+#: includes/class-fanfic-settings.php:1939 includes/class-fanfic-settings.php:1945
 msgid "Delete Data"
 msgstr "Hapus data"
 
-#: includes/class-fanfic-settings.php:1937
+#: includes/class-fanfic-settings.php:1945
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "Yakin ingin menghapus semua data fanfiction? Tindakan ini tidak dapat dibatalkan."
 
-#: includes/class-fanfic-settings.php:1939
+#: includes/class-fanfic-settings.php:1947
 msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fanfic tables/options (except users and roles), then resets the plugin to the setup wizard."
 msgstr "Menghapus semua cerita, bab, halaman buatan plugin, serta tabel dan opsi fanfic (kecuali pengguna dan peran), lalu kembali ke wisaya pengaturan."
 
-#: includes/class-fanfic-settings.php:1980
+#: includes/class-fanfic-settings.php:1988
 msgid "Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages."
 msgstr "Sesuaikan templat email notifikasi. Gunakan variabel yang tersedia (di dalam {{double_braces}}) untuk mempersonalisasi pesan."
 
-#: includes/class-fanfic-settings.php:2003
+#: includes/class-fanfic-settings.php:2011
 msgid "Email Subject"
 msgstr "Subjek email"
 
-#: includes/class-fanfic-settings.php:2012
+#: includes/class-fanfic-settings.php:2020
 msgid "Subject line for this email type. You can use the same variables as in the body."
 msgstr "Subjek untuk jenis email ini. Anda dapat memakai variabel yang sama seperti di isi pesan."
 
-#: includes/class-fanfic-settings.php:2020
+#: includes/class-fanfic-settings.php:2028
 msgid "Email Body (HTML)"
 msgstr "Isi email (HTML)"
 
-#: includes/class-fanfic-settings.php:2040
+#: includes/class-fanfic-settings.php:2048
 msgid "You can use HTML tags and the variables listed below."
 msgstr "Anda dapat memakai tag HTML dan variabel di bawah ini."
 
-#: includes/class-fanfic-settings.php:2048
+#: includes/class-fanfic-settings.php:2056
 msgid "Available Variables"
 msgstr "Variabel yang tersedia"
 
-#: includes/class-fanfic-settings.php:2052
+#: includes/class-fanfic-settings.php:2060
 msgid "Use these variables in both subject and body:"
 msgstr "Gunakan variabel ini di subjek dan isi:"
 
-#: includes/class-fanfic-settings.php:2056
+#: includes/class-fanfic-settings.php:2064
 msgid "Variable"
 msgstr "Variabel"
 
-#: includes/class-fanfic-settings.php:2077
+#: includes/class-fanfic-settings.php:2085
 msgid "Save Template"
 msgstr "Simpan templat"
 
-#: includes/class-fanfic-settings.php:2082
+#: includes/class-fanfic-settings.php:2090
 msgid "Preview Template"
 msgstr "Pratinjau templat"
 
-#: includes/class-fanfic-settings.php:2089 assets/js/admin/email-templates.js:92
+#: includes/class-fanfic-settings.php:2097 assets/js/admin/email-templates.js:92
 msgid "Send Test Email to Me"
 msgstr "Kirimi saya email uji"
 
-#: includes/class-fanfic-settings.php:2097 includes/class-fanfic-settings.php:2228 includes/class-fanfic-settings.php:2262 includes/class-fanfic-settings.php:2296
+#: includes/class-fanfic-settings.php:2105 includes/class-fanfic-settings.php:2236 includes/class-fanfic-settings.php:2270 includes/class-fanfic-settings.php:2304
 msgid "Reset to Default"
 msgstr "Kembalikan ke bawaan"
 
-#: includes/class-fanfic-settings.php:2108
+#: includes/class-fanfic-settings.php:2116
 msgid "Email Preview"
 msgstr "Pratinjau email"
 
-#: includes/class-fanfic-settings.php:2113
+#: includes/class-fanfic-settings.php:2121
 msgid "Subject:"
 msgstr "Subjek:"
 
 #. translators: %s: email address
-#: includes/class-fanfic-settings.php:2124
+#: includes/class-fanfic-settings.php:2132
 #, php-format
 msgid "Send a test email to %s?"
 msgstr "Kirim email uji ke %s?"
 
-#: includes/class-fanfic-settings.php:2141
+#: includes/class-fanfic-settings.php:2149
 msgid "Add custom CSS styles that will be applied only to fanfiction plugin pages."
 msgstr "Tambahkan gaya CSS yang hanya berlaku di halaman plugin fanfiction."
 
-#: includes/class-fanfic-settings.php:2151
+#: includes/class-fanfic-settings.php:2159
 msgid "Custom CSS Code"
 msgstr "Kode CSS khusus"
 
-#: includes/class-fanfic-settings.php:2156
+#: includes/class-fanfic-settings.php:2164
 msgid "Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags."
 msgstr "Masukkan CSS Anda di sini. Hanya berlaku di halaman plugin fanfiction. Jangan sertakan tag <style>."
 
-#: includes/class-fanfic-settings.php:2164
+#: includes/class-fanfic-settings.php:2172
 msgid "Save Custom CSS"
 msgstr "Simpan CSS khusus"
 
-#: includes/class-fanfic-settings.php:2187
+#: includes/class-fanfic-settings.php:2195
 msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
 msgstr "Sesuaikan templat yang menampilkan cerita, bab, dan profil. Susun templat dengan shortcode."
 
-#: includes/class-fanfic-settings.php:2189
+#: includes/class-fanfic-settings.php:2197
 msgid "The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved."
 msgstr "Saat pertama kali Anda mengubah templat cerita atau bab, halaman itu mulai memakai versi Anda. Anda dapat kembali ke tata letak siap pakai kapan saja, dan versi Anda tetap tersimpan."
 
-#: includes/class-fanfic-settings.php:2190
+#: includes/class-fanfic-settings.php:2198
 msgid "Choose a layout"
 msgstr "Pilih tata letak"
 
-#: includes/class-fanfic-settings.php:2202
+#: includes/class-fanfic-settings.php:2210
 msgid "Story View Shortcode Template"
 msgstr "Templat halaman cerita"
 
-#: includes/class-fanfic-settings.php:2220
+#: includes/class-fanfic-settings.php:2228
 msgid "Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:"
 msgstr "Sesuaikan cara setiap cerita ditampilkan. Tata letak dibuat dengan shortcode. Shortcode yang tersedia:"
 
-#: includes/class-fanfic-settings.php:2237
+#: includes/class-fanfic-settings.php:2245
 msgid "Chapter View Shortcode Template"
 msgstr "Templat halaman bab"
 
-#: includes/class-fanfic-settings.php:2255
+#: includes/class-fanfic-settings.php:2263
 msgid "Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:"
 msgstr "Sesuaikan cara setiap bab ditampilkan. Tata letak dibuat dengan shortcode. Shortcode yang tersedia:"
 
-#: includes/class-fanfic-settings.php:2258
+#: includes/class-fanfic-settings.php:2266
 msgid "Note: Chapter content is automatically displayed. Do not add it manually."
 msgstr "Catatan: isi bab ditampilkan otomatis. Jangan menambahkannya secara manual."
 
-#: includes/class-fanfic-settings.php:2271
+#: includes/class-fanfic-settings.php:2279
 msgid "Profile View Shortcode Template"
 msgstr "Templat halaman profil"
 
-#: includes/class-fanfic-settings.php:2289
+#: includes/class-fanfic-settings.php:2297
 msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Use {user_id} placeholder in shortcodes. Available shortcodes:"
 msgstr "Sesuaikan cara profil ditampilkan. Tata letak dibuat dengan shortcode. Gunakan {user_id} di shortcode. Shortcode yang tersedia:"
 
-#: includes/class-fanfic-settings.php:2305
+#: includes/class-fanfic-settings.php:2313
 msgid "Save Page Templates"
 msgstr "Simpan templat halaman"
 
-#: includes/class-fanfic-settings.php:2599 includes/class-fanfic-settings.php:2937 includes/class-fanfic-settings.php:2989 includes/class-fanfic-settings.php:3059
+#: includes/class-fanfic-settings.php:2611 includes/class-fanfic-settings.php:2949 includes/class-fanfic-settings.php:3001 includes/class-fanfic-settings.php:3071
 msgid "Invalid template type."
 msgstr "Jenis templat tidak valid."
 
-#: includes/class-fanfic-settings.php:2781
+#: includes/class-fanfic-settings.php:2793
 msgid "Settings saved successfully."
 msgstr "Pengaturan disimpan."
 
-#: includes/class-fanfic-settings.php:2791
+#: includes/class-fanfic-settings.php:2803
 msgid "Fanfiction is now in the menu."
 msgstr "Fanfiction sudah ada di menu."
 
-#: includes/class-fanfic-settings.php:2791
+#: includes/class-fanfic-settings.php:2803
 msgid "Fanfiction could not be added to the menu."
 msgstr "Fanfiction tidak dapat ditambahkan ke menu."
 
-#: includes/class-fanfic-settings.php:2800
+#: includes/class-fanfic-settings.php:2812
 msgid "Template reset to default."
 msgstr "Templat bawaan dipulihkan."
 
-#: includes/class-fanfic-settings.php:2809
+#: includes/class-fanfic-settings.php:2821
 msgid "Cron tasks have been scheduled to run immediately."
 msgstr "Tugas terjadwal akan segera dijalankan."
 
 #. translators: 1: Number of authors processed, 2: Number of authors demoted
-#: includes/class-fanfic-settings.php:2824
+#: includes/class-fanfic-settings.php:2836
 #, php-format
 msgid "Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role."
 msgstr "Pembaruan penulis selesai. Penulis diperiksa: %1$d. Menjadi pembaca: %2$d."
 
-#: includes/class-fanfic-settings.php:2838
+#: includes/class-fanfic-settings.php:2850
 msgid "Author demotion failed. Class not found."
 msgstr "Pembaruan penulis gagal. Kelas tidak ditemukan."
 
-#: includes/class-fanfic-settings.php:2847
+#: includes/class-fanfic-settings.php:2859
 msgid "Homepage settings synchronized successfully."
 msgstr "Pengaturan beranda disinkronkan."
 
-#: includes/class-fanfic-settings.php:2856
+#: includes/class-fanfic-settings.php:2868
 msgid "Failed to synchronize homepage settings. Please check the error log for details."
 msgstr "Pengaturan beranda tidak dapat disinkronkan. Lihat log kesalahan untuk detailnya."
 
 #. translators: %s: page title
-#: includes/class-fanfic-settings.php:2871
+#: includes/class-fanfic-settings.php:2883
 #, php-format
 msgid "Page \"%s\" has been restored to default content with required shortcodes."
 msgstr "Isi bawaan halaman “%s” telah dipulihkan, beserta shortcode wajibnya."
 
-#: includes/class-fanfic-settings.php:2875
+#: includes/class-fanfic-settings.php:2887
 msgid "Page has been restored to default content with required shortcodes."
 msgstr "Isi bawaan halaman telah dipulihkan, beserta shortcode wajibnya."
 
-#: includes/class-fanfic-settings.php:2887
+#: includes/class-fanfic-settings.php:2899
 msgid "Failed to restore page content. Please try again or contact support."
 msgstr "Isi halaman tidak dapat dipulihkan. Coba lagi atau hubungi dukungan."
 
 #. translators: %s: URL to settings page
-#: includes/class-fanfic-settings.php:2904
+#: includes/class-fanfic-settings.php:2916
 #, php-format
 msgid "Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s."
 msgstr "Google reCAPTCHA belum dikonfigurasi. Laporan anonim dinonaktifkan sampai kunci ditambahkan di %s."
 
 #. translators: %s: email address
-#: includes/class-fanfic-settings.php:3023
+#: includes/class-fanfic-settings.php:3035
 #, php-format
 msgid "Test email sent successfully to %s!"
 msgstr "Email uji terkirim ke %s!"
 
-#: includes/class-fanfic-settings.php:3031
+#: includes/class-fanfic-settings.php:3043
 msgid "Failed to send test email. Please check your email configuration."
 msgstr "Email uji tidak dapat dikirim. Periksa konfigurasi email."
 
-#: includes/class-fanfic-settings.php:3068
+#: includes/class-fanfic-settings.php:3080
 msgid "Template reset to default successfully."
 msgstr "Templat bawaan dipulihkan."
 
-#: includes/class-fanfic-settings.php:3074 assets/js/admin/email-templates.js:122
+#: includes/class-fanfic-settings.php:3086 assets/js/admin/email-templates.js:122
 msgid "Failed to reset template."
 msgstr "Templat tidak dapat dipulihkan."
 
-#: includes/class-fanfic-settings.php:3090
+#: includes/class-fanfic-settings.php:3102
 msgid "Reader Name"
 msgstr "Nama pembaca"
 
-#: includes/class-fanfic-settings.php:3097
+#: includes/class-fanfic-settings.php:3109
 msgid "Author Name"
 msgstr "Nama penulis"
 
-#: includes/class-fanfic-settings.php:3098
+#: includes/class-fanfic-settings.php:3110
 msgid "Sample Story Title"
 msgstr "Contoh judul"
 
-#: includes/class-fanfic-settings.php:3100 includes/class-fanfic-taxonomies.php:121
+#: includes/class-fanfic-settings.php:3112 includes/class-fanfic-taxonomies.php:121
 msgid "Finished"
 msgstr "Tamat"
 
-#: includes/class-fanfic-settings.php:3101
+#: includes/class-fanfic-settings.php:3113
 msgid "Chapter 5: The Adventure Begins"
 msgstr "Bab 5: Petualangan dimulai"
 
-#: includes/class-fanfic-settings.php:3103
+#: includes/class-fanfic-settings.php:3115
 msgid "This is a great chapter! I cannot wait to see what happens next."
 msgstr "Bab yang luar biasa! Tidak sabar menunggu kelanjutannya."
 
-#: includes/class-fanfic-settings.php:3119
+#: includes/class-fanfic-settings.php:3131
 msgid "Emails"
 msgstr "Email"
 
-#: includes/class-fanfic-settings.php:3120
+#: includes/class-fanfic-settings.php:3132
 msgid "No emails were sent yet."
 msgstr "Belum ada email yang dikirim."
 
-#: includes/class-fanfic-settings.php:3121 includes/class-fanfic-settings.php:3138 includes/class-fanfic-wizard.php:615
+#: includes/class-fanfic-settings.php:3133 includes/class-fanfic-settings.php:3150 includes/class-fanfic-wizard.php:614
 msgid "User"
 msgstr "Pengguna"
 
-#: includes/class-fanfic-settings.php:3121
+#: includes/class-fanfic-settings.php:3133
 msgid "Result"
 msgstr "Hasil"
 
-#: includes/class-fanfic-settings.php:3129
+#: includes/class-fanfic-settings.php:3141
 msgid "Sent"
 msgstr "Terkirim"
 
-#: includes/class-fanfic-settings.php:3129
+#: includes/class-fanfic-settings.php:3141
 msgid "Failed"
 msgstr "Gagal"
 
-#: includes/class-fanfic-settings.php:3137
+#: includes/class-fanfic-settings.php:3149
 msgid "No security events were recorded."
 msgstr "Tidak ada peristiwa keamanan yang tercatat."
 
-#: includes/class-fanfic-settings.php:3154
+#: includes/class-fanfic-settings.php:3166
 msgid "Logs cleared."
 msgstr "Log dibersihkan."
 
-#: includes/class-fanfic-settings.php:3157
+#: includes/class-fanfic-settings.php:3169
 msgid "The newest 100 entries of each log."
 msgstr "100 entri terbaru dari setiap log."
 
-#: includes/class-fanfic-settings.php:3181
+#: includes/class-fanfic-settings.php:3193
 msgid "Clear Logs"
 msgstr "Bersihkan log"
 
@@ -6670,7 +6674,7 @@ msgstr "Judul cerita"
 msgid "Chapter Count"
 msgstr "Jumlah bab"
 
-#: includes/class-fanfic-stories-table.php:71 templates/template-dashboard.php:721 templates/template-story-form.php:1434 templates/template-story-form.php:1489
+#: includes/class-fanfic-stories-table.php:71 templates/template-dashboard.php:717 templates/template-story-form.php:1434 templates/template-story-form.php:1489
 msgid "Visibility"
 msgstr "Visibilitas"
 
@@ -6920,7 +6924,7 @@ msgstr "Tanyakan jika rating usia sama dengan atau di atas"
 msgid "Example: set this to 16 to require confirmation for 16+ and 18+ stories."
 msgstr "Contoh: dengan 16, konfirmasi diminta untuk cerita 16+ dan 18+."
 
-#: includes/class-fanfic-taxonomies-admin.php:237 includes/class-fanfic-wizard.php:737 includes/class-fanfic-wizard.php:994
+#: includes/class-fanfic-taxonomies-admin.php:237 includes/class-fanfic-wizard.php:736 includes/class-fanfic-wizard.php:999
 msgid "Fandom Classification"
 msgstr "Klasifikasi fandom"
 
@@ -6940,7 +6944,7 @@ msgstr "Aktifkan pilihan bahasa"
 msgid "Enable the language system for stories. Authors can select the language their story is written in."
 msgstr "Aktifkan sistem bahasa cerita. Penulis dapat memilih bahasa yang dipakai dalam cerita."
 
-#: includes/class-fanfic-taxonomies-admin.php:260 includes/shortcodes/class-fanfic-shortcodes-user.php:641 templates/template-dashboard.php:946
+#: includes/class-fanfic-taxonomies-admin.php:260 includes/shortcodes/class-fanfic-shortcodes-user.php:641 templates/template-dashboard.php:942
 msgid "Save Settings"
 msgstr "Simpan pengaturan"
 
@@ -7518,24 +7522,24 @@ msgstr "Navigasi daftar status"
 msgid "Publication status of fanfiction stories"
 msgstr "Status penerbitan cerita"
 
-#: includes/class-fanfic-templates.php:434
+#: includes/class-fanfic-templates.php:439
 msgid "Please run the setup wizard to configure and activate the plugin."
 msgstr "Jalankan wisaya pengaturan untuk mengatur dan mengaktifkan plugin."
 
 #. translators: %d: number of missing pages
-#: includes/class-fanfic-templates.php:461
+#: includes/class-fanfic-templates.php:466
 #, php-format
 msgid "%d system page is missing or has been deleted."
 msgid_plural "%d system pages are missing or have been deleted."
 msgstr[0] "%d halaman sistem tidak ada atau telah dihapus."
 msgstr[1] "%d halaman sistem tidak ada atau telah dihapus."
 
-#: includes/class-fanfic-templates.php:473
+#: includes/class-fanfic-templates.php:478
 msgid "Rebuild Missing Pages"
 msgstr "Bangun ulang halaman yang hilang"
 
 #. translators: %d: number of pages with missing shortcodes
-#: includes/class-fanfic-templates.php:653
+#: includes/class-fanfic-templates.php:658
 #, php-format
 msgid "%d system page is missing required shortcodes."
 msgid_plural "%d system pages are missing required shortcodes."
@@ -7543,110 +7547,110 @@ msgstr[0] "Shortcode wajib tidak ada di %d halaman sistem."
 msgstr[1] "Shortcode wajib tidak ada di %d halaman sistem."
 
 #. translators: %s: comma-separated list of missing shortcode names
-#: includes/class-fanfic-templates.php:670
+#: includes/class-fanfic-templates.php:675
 #, php-format
 msgid "missing: [%s]"
 msgstr "tidak ada: [%s]"
 
-#: includes/class-fanfic-templates.php:678
+#: includes/class-fanfic-templates.php:683
 msgid "Restore Default Content"
 msgstr "Pulihkan isi bawaan"
 
-#: includes/class-fanfic-templates.php:681
+#: includes/class-fanfic-templates.php:686
 msgid "Edit Page"
 msgstr "Sunting halaman"
 
-#: includes/class-fanfic-templates.php:687
+#: includes/class-fanfic-templates.php:692
 msgid "Note: You can customize page content, but required shortcodes must be present for the page to function properly."
 msgstr "Catatan: Anda dapat menyesuaikan isi halaman, tetapi shortcode wajib harus ada agar halaman berfungsi."
 
-#: includes/class-fanfic-templates.php:706
+#: includes/class-fanfic-templates.php:711
 msgid "Invalid page specified."
 msgstr "Halaman tidak valid."
 
-#: includes/class-fanfic-templates.php:722 includes/class-fanfic-templates.php:729
+#: includes/class-fanfic-templates.php:727 includes/class-fanfic-templates.php:734
 msgid "Page not found."
 msgstr "Halaman tidak ditemukan."
 
-#: includes/class-fanfic-templates.php:736
+#: includes/class-fanfic-templates.php:741
 msgid "No default content available for this page."
 msgstr "Tidak ada isi bawaan untuk halaman ini."
 
-#: includes/class-fanfic-templates.php:848 includes/class-fanfic-url-config.php:421 includes/functions.php:3475 templates/template-edit-profile.php:21
+#: includes/class-fanfic-templates.php:853 includes/class-fanfic-url-config.php:421 includes/functions.php:3475 templates/template-edit-profile.php:21
 msgid "Login"
 msgstr "Masuk"
 
-#: includes/class-fanfic-templates.php:853 includes/class-fanfic-url-config.php:425 includes/functions.php:3483 includes/shortcodes/class-fanfic-shortcodes-forms.php:260 includes/shortcodes/class-fanfic-shortcodes-user.php:724
+#: includes/class-fanfic-templates.php:858 includes/class-fanfic-url-config.php:425 includes/functions.php:3483 includes/shortcodes/class-fanfic-shortcodes-forms.php:263 includes/shortcodes/class-fanfic-shortcodes-user.php:724
 msgid "Register"
 msgstr "Buat akun"
 
-#: includes/class-fanfic-templates.php:858 includes/class-fanfic-url-config.php:429 includes/class-fanfic-url-schema.php:162 includes/functions.php:3491
+#: includes/class-fanfic-templates.php:863 includes/class-fanfic-url-config.php:429 includes/class-fanfic-url-schema.php:162 includes/functions.php:3491
 msgid "Password Reset"
 msgstr "Atur ulang kata sandi"
 
-#: includes/class-fanfic-templates.php:878 includes/functions.php:3499 templates/template-error.php:38 assets/js/fanfiction-admin.js:1306
+#: includes/class-fanfic-templates.php:883 includes/functions.php:3499 assets/js/fanfiction-admin.js:1306
 msgid "Error"
 msgstr "Kesalahan"
 
-#: includes/class-fanfic-templates.php:883 includes/functions.php:3507
+#: includes/class-fanfic-templates.php:888 includes/functions.php:3507
 msgid "Maintenance"
 msgstr "Pemeliharaan"
 
 #. translators: %d: number of pages created
-#: includes/class-fanfic-templates.php:989
+#: includes/class-fanfic-templates.php:994
 #, php-format
 msgid "Successfully created %d system page."
 msgid_plural "Successfully created %d system pages."
 msgstr[0] "%d halaman sistem dibuat."
 msgstr[1] "%d halaman sistem dibuat."
 
-#: includes/class-fanfic-templates.php:998
+#: includes/class-fanfic-templates.php:1003
 msgid "All system pages already exist."
 msgstr "Semua halaman sistem sudah ada."
 
-#: includes/class-fanfic-templates.php:1014
+#: includes/class-fanfic-templates.php:1019
 msgid "Page validation failed - page does not exist or is not visible."
 msgstr "Validasi halaman gagal: halaman tidak ada atau tidak terlihat."
 
 #. translators: %d: number of pages that failed
-#: includes/class-fanfic-templates.php:1021
+#: includes/class-fanfic-templates.php:1026
 #, php-format
 msgid "Failed to create %d system page."
 msgid_plural "Failed to create %d system pages."
 msgstr[0] "%d halaman sistem tidak dapat dibuat."
 msgstr[1] "%d halaman sistem tidak dapat dibuat."
 
-#: includes/class-fanfic-templates.php:1172
+#: includes/class-fanfic-templates.php:1177
 msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with stories as the homepage."
 msgstr "Pengaturan beranda WordPress telah diubah. Plugin diatur ke mode “URL akar utama” dengan cerita sebagai beranda."
 
-#: includes/class-fanfic-templates.php:1174
+#: includes/class-fanfic-templates.php:1179
 msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with a custom homepage."
 msgstr "Pengaturan beranda WordPress telah diubah. Plugin diatur ke mode “URL akar utama” dengan beranda khusus."
 
-#: includes/class-fanfic-templates.php:1176
+#: includes/class-fanfic-templates.php:1181
 msgid "Your WordPress homepage settings have been changed and may affect the plugin functionality."
 msgstr "Pengaturan beranda WordPress telah diubah dan dapat memengaruhi cara kerja plugin."
 
-#: includes/class-fanfic-templates.php:1181
+#: includes/class-fanfic-templates.php:1186
 msgid "This can break your fanfiction site URLs. Click \"Fix Now\" to restore the correct settings, or switch to \"Base Slug\" mode in the plugin settings to avoid this issue."
 msgstr "Ini dapat merusak URL situs. Klik “Perbaiki sekarang” untuk memulihkan pengaturan yang benar, atau beralih ke mode “Slug dasar” di pengaturan plugin untuk menghindari masalah ini."
 
-#: includes/class-fanfic-templates.php:1185
+#: includes/class-fanfic-templates.php:1190
 msgid "Fix Now"
 msgstr "Perbaiki sekarang"
 
-#: includes/class-fanfic-templates.php:1188 includes/class-fanfic-wizard.php:459 includes/class-fanfic-wizard.php:1134
+#: includes/class-fanfic-templates.php:1193 includes/class-fanfic-wizard.php:459 includes/class-fanfic-wizard.php:1139
 msgid "Go to Settings"
 msgstr "Buka pengaturan"
 
 #. translators: 1: original slug, 2: modified slug
-#: includes/class-fanfic-templates.php:1557
+#: includes/class-fanfic-templates.php:1562
 #, php-format
 msgid "The page slug \"%1$s\" is reserved by the Fanfiction Manager plugin. Your page has been created with the slug \"%2$s\" instead."
 msgstr "Slug halaman “%1$s” dicadangkan oleh plugin Fanfiction Manager. Halaman Anda dibuat dengan slug “%2$s”."
 
-#: includes/class-fanfic-templates.php:1564
+#: includes/class-fanfic-templates.php:1569
 msgid "To use custom slugs without conflicts, enable \"Base Slug\" mode in the plugin URL settings."
 msgstr "Untuk memakai slug pilihan Anda tanpa konflik, aktifkan mode “Slug dasar” di pengaturan URL plugin."
 
@@ -7698,7 +7702,7 @@ msgstr "URL utama"
 msgid "These are the main URL slugs that define your site structure. They appear in all story and archive URLs."
 msgstr "Ini adalah slug utama yang menentukan struktur situs. Slug ini muncul di semua URL cerita dan arsip."
 
-#: includes/class-fanfic-url-config.php:238 includes/class-fanfic-url-config.php:768 includes/class-fanfic-url-schema.php:58 includes/class-fanfic-wizard.php:973
+#: includes/class-fanfic-url-config.php:238 includes/class-fanfic-url-config.php:768 includes/class-fanfic-url-schema.php:58 includes/class-fanfic-wizard.php:978
 msgid "Base Slug"
 msgstr "Slug dasar"
 
@@ -7906,7 +7910,7 @@ msgstr "Pengalihan tidak dapat dihapus."
 msgid "URL mode switched successfully to \"%s\". All pages have been rebuilt."
 msgstr "Mode URL diubah menjadi “%s”. Semua halaman dibangun ulang."
 
-#: includes/class-fanfic-url-config.php:1146 includes/class-fanfic-wizard.php:965
+#: includes/class-fanfic-url-config.php:1146 includes/class-fanfic-wizard.php:970
 msgid "Base Slug Mode"
 msgstr "Mode slug dasar"
 
@@ -8122,15 +8126,35 @@ msgstr "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung."
 msgid "This slug conflicts with the existing %s slug."
 msgstr "Slug ini bentrok dengan slug %s yang sudah ada."
 
-#: includes/class-fanfic-users-admin.php:56 includes/class-fanfic-users-admin.php:1050 includes/shortcodes/class-fanfic-shortcodes-forms.php:188
+#: includes/class-fanfic-usage-statistics.php:327
+msgid "Send statistics about how the plugin works"
+msgstr "Kirim statistik tentang cara kerja plugin"
+
+#: includes/class-fanfic-usage-statistics.php:329
+msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
+msgstr "Statistik ini menunjukkan kepada pembuat plugin bagaimana plugin digunakan dan apakah ada masalah, serta membantu menyempurnakannya."
+
+#: includes/class-fanfic-usage-statistics.php:330
+msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
+msgstr "Mengirim kesalahan fatal plugin (jenis, file, baris, dan versi), alamat situs, versi plugin, WordPress, dan PHP, fitur yang aktif, serta jumlah total cerita, bab, penulis, tayangan, suka, dan komentar."
+
+#: includes/class-fanfic-usage-statistics.php:332
+msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
+msgstr "Tidak mengirim teks cerita, nama, email, kata sandi, atau aktivitas penulis dan pembaca."
+
+#: includes/class-fanfic-usage-statistics.php:333
+msgid "Privacy policy"
+msgstr "Kebijakan privasi"
+
+#: includes/class-fanfic-users-admin.php:56 includes/class-fanfic-users-admin.php:1050 includes/shortcodes/class-fanfic-shortcodes-forms.php:191
 msgid "Username"
 msgstr "Nama pengguna"
 
-#: includes/class-fanfic-users-admin.php:57 includes/class-fanfic-users-admin.php:1051 includes/shortcodes/class-fanfic-shortcodes-forms.php:224 templates/template-edit-profile.php:97
+#: includes/class-fanfic-users-admin.php:57 includes/class-fanfic-users-admin.php:1051 includes/shortcodes/class-fanfic-shortcodes-forms.php:227 templates/template-edit-profile.php:97
 msgid "Display Name"
 msgstr "Nama tampilan"
 
-#: includes/class-fanfic-users-admin.php:58 includes/class-fanfic-users-admin.php:1052 includes/shortcodes/class-fanfic-shortcodes-forms.php:206
+#: includes/class-fanfic-users-admin.php:58 includes/class-fanfic-users-admin.php:1052 includes/shortcodes/class-fanfic-shortcodes-forms.php:209
 msgid "Email"
 msgstr "Email"
 
@@ -8162,7 +8186,7 @@ msgstr "Cabut penangguhan pengguna yang dipilih"
 msgid "Remove Fanfic Roles"
 msgstr "Hapus peran fanfiction"
 
-#: includes/class-fanfic-users-admin.php:193 includes/class-fanfic-wizard.php:616
+#: includes/class-fanfic-users-admin.php:193 includes/class-fanfic-wizard.php:615
 msgid "Administrator"
 msgstr "Administrator"
 
@@ -8202,7 +8226,7 @@ msgstr "Jadikan moderator"
 msgid "All Roles"
 msgstr "Semua peran"
 
-#: includes/class-fanfic-users-admin.php:691 includes/class-fanfic-users-admin.php:1079 includes/class-fanfic-users-admin.php:1382 templates/template-user-list.php:74 templates/template-user-list.php:76 assets/js/admin/users.js:177
+#: includes/class-fanfic-users-admin.php:691 includes/class-fanfic-users-admin.php:1079 includes/class-fanfic-users-admin.php:1382 templates/template-user-list.php:72 templates/template-user-list.php:74 assets/js/admin/users.js:177
 msgid "Admin"
 msgstr "Administrator"
 
@@ -8254,7 +8278,7 @@ msgstr "Kelola pengguna fanfiction: penulis, pembaca, dan moderator. Anda dapat 
 msgid "Search Users"
 msgstr "Cari pengguna"
 
-#: includes/class-fanfic-users-admin.php:963 includes/class-fanfic-wizard.php:98 includes/class-fanfic-wizard.php:1068
+#: includes/class-fanfic-users-admin.php:963 includes/class-fanfic-wizard.php:98 includes/class-fanfic-wizard.php:1073
 msgid "User Roles"
 msgstr "Peran pengguna"
 
@@ -8672,7 +8696,7 @@ msgstr "Selamat datang di Fanfiction Manager!"
 msgid "This wizard will help you set up your fanfiction platform in just a few steps."
 msgstr "Wisaya ini membantu Anda menyiapkan platform fanfiction dalam beberapa langkah."
 
-#: includes/class-fanfic-wizard.php:93 includes/class-fanfic-wizard.php:961
+#: includes/class-fanfic-wizard.php:93 includes/class-fanfic-wizard.php:966
 msgid "URL Settings"
 msgstr "Pengaturan URL"
 
@@ -8684,7 +8708,7 @@ msgstr "Atur URL dan jalur plugin"
 msgid "Assign moderators and administrators"
 msgstr "Tetapkan moderator dan administrator"
 
-#: includes/class-fanfic-wizard.php:103 includes/class-fanfic-wizard.php:703
+#: includes/class-fanfic-wizard.php:103 includes/class-fanfic-wizard.php:702
 msgid "Taxonomy and Classification"
 msgstr "Taksonomi dan klasifikasi"
 
@@ -8712,7 +8736,7 @@ msgstr "Menyimpan..."
 msgid "Completing setup..."
 msgstr "Menyelesaikan pengaturan..."
 
-#: includes/class-fanfic-wizard.php:292 includes/class-fanfic-wizard.php:1205 includes/shortcodes/class-fanfic-shortcodes-user.php:582 templates/template-dashboard.php:892
+#: includes/class-fanfic-wizard.php:292 includes/class-fanfic-wizard.php:1210 includes/shortcodes/class-fanfic-shortcodes-user.php:582 templates/template-dashboard.php:888
 msgid "Settings saved successfully!"
 msgstr "Pengaturan disimpan!"
 
@@ -8752,351 +8776,339 @@ msgstr "Menjalankan ulang wisaya tidak disarankan. Jika Anda mengubah pengaturan
 msgid "Run Wizard Again"
 msgstr "Jalankan ulang wisaya"
 
-#: includes/class-fanfic-wizard.php:524
-msgid "Anonymous Usage Statistics:"
-msgstr "Statistik penggunaan anonim:"
-
-#: includes/class-fanfic-wizard.php:525
-msgid "This plugin collects anonymous statistical data to help improve and maintain the plugin. This includes basic usage metrics such as plugin version, WordPress version, and feature usage. No personal or sensitive information is collected."
-msgstr "Plugin ini mengumpulkan data statistik anonim untuk membantu meningkatkan dan merawatnya. Ini mencakup data penggunaan dasar seperti versi plugin, versi WordPress, dan fitur yang dipakai. Data pribadi atau sensitif tidak dikumpulkan."
-
-#: includes/class-fanfic-wizard.php:528
-msgid "By clicking \"Next\", you accept the collection of anonymous usage statistics and agree to proceed with the setup process."
-msgstr "Dengan mengeklik “Berikutnya”, Anda menyetujui pengumpulan statistik penggunaan anonim dan melanjutkan pengaturan."
-
-#: includes/class-fanfic-wizard.php:582
+#: includes/class-fanfic-wizard.php:581
 msgid "Assign User Roles"
 msgstr "Tetapkan peran pengguna"
 
-#: includes/class-fanfic-wizard.php:583
+#: includes/class-fanfic-wizard.php:582
 msgid "You can assign existing WordPress users to fanfiction-specific roles:"
 msgstr "Anda dapat memberikan peran khusus fanfiction kepada pengguna WordPress yang ada:"
 
-#: includes/class-fanfic-wizard.php:589
+#: includes/class-fanfic-wizard.php:588
 msgid "Can moderate all content (approve, reject, delete)"
 msgstr "Dapat memoderasi semua konten (menyetujui, menolak, menghapus)"
 
-#: includes/class-fanfic-wizard.php:590
+#: includes/class-fanfic-wizard.php:589
 msgid "Can manage reports and user suspensions"
 msgstr "Dapat mengelola laporan dan penangguhan pengguna"
 
-#: includes/class-fanfic-wizard.php:591
+#: includes/class-fanfic-wizard.php:590
 msgid "Has access to moderation queue"
 msgstr "Memiliki akses ke antrean moderasi"
 
-#: includes/class-fanfic-wizard.php:592
+#: includes/class-fanfic-wizard.php:591
 msgid "Cannot change plugin settings"
 msgstr "Tidak dapat mengubah pengaturan plugin"
 
-#: includes/class-fanfic-wizard.php:597
+#: includes/class-fanfic-wizard.php:596
 msgid "Fanfiction Administrator"
 msgstr "Administrator fanfiction"
 
-#: includes/class-fanfic-wizard.php:599
+#: includes/class-fanfic-wizard.php:598
 msgid "Has all moderator capabilities"
 msgstr "Memiliki semua kemampuan moderator"
 
-#: includes/class-fanfic-wizard.php:600
+#: includes/class-fanfic-wizard.php:599
 msgid "Can configure plugin settings"
 msgstr "Dapat mengatur pengaturan plugin"
 
-#: includes/class-fanfic-wizard.php:601
+#: includes/class-fanfic-wizard.php:600
 msgid "Can manage taxonomies and URL rules"
 msgstr "Dapat mengelola taksonomi dan aturan URL"
 
-#: includes/class-fanfic-wizard.php:602
+#: includes/class-fanfic-wizard.php:601
 msgid "Full access to all plugin features"
 msgstr "Akses penuh ke semua fitur plugin"
 
-#: includes/class-fanfic-wizard.php:609
+#: includes/class-fanfic-wizard.php:608
 msgid "No other users found. You can assign roles later from the Users page."
 msgstr "Tidak ada pengguna lain. Anda dapat menetapkan peran nanti di halaman “Pengguna”."
 
-#: includes/class-fanfic-wizard.php:642
+#: includes/class-fanfic-wizard.php:641
 msgid "Assign as administrator"
 msgstr "Tetapkan sebagai administrator"
 
-#: includes/class-fanfic-wizard.php:657
+#: includes/class-fanfic-wizard.php:656
 msgid "Assign as moderator"
 msgstr "Tetapkan sebagai moderator"
 
-#: includes/class-fanfic-wizard.php:665
+#: includes/class-fanfic-wizard.php:664
 msgid "Choose at most one role per user. Leave both unchecked to skip that user."
 msgstr "Pilih paling banyak satu peran per pengguna. Biarkan keduanya kosong agar pengguna itu tidak berubah."
 
-#: includes/class-fanfic-wizard.php:704
+#: includes/class-fanfic-wizard.php:703
 msgid "Select the options that will help you organize your stories."
 msgstr "Pilih opsi yang akan membantu Anda mengatur cerita."
 
-#: includes/class-fanfic-wizard.php:705
+#: includes/class-fanfic-wizard.php:704
 msgid "You can individually manage each term later in the Taxonomy menu."
 msgstr "Anda dapat mengelola setiap istilah nanti di menu “Taksonomi”."
 
-#: includes/class-fanfic-wizard.php:711
+#: includes/class-fanfic-wizard.php:710
 msgid "Genre Terms"
 msgstr "Genre"
 
-#: includes/class-fanfic-wizard.php:716 includes/class-fanfic-wizard.php:729
+#: includes/class-fanfic-wizard.php:715 includes/class-fanfic-wizard.php:728
 msgid "Enabled (mandatory)"
 msgstr "Diaktifkan (wajib)"
 
-#: includes/class-fanfic-wizard.php:718
+#: includes/class-fanfic-wizard.php:717
 msgid "Classifies stories by genre, such as Romance, Adventure, Drama, etc."
 msgstr "Mengelompokkan cerita menurut genre, seperti romansa, petualangan, drama, dll."
 
-#: includes/class-fanfic-wizard.php:724
+#: includes/class-fanfic-wizard.php:723
 msgid "Status Terms"
 msgstr "Status"
 
-#: includes/class-fanfic-wizard.php:731
+#: includes/class-fanfic-wizard.php:730
 msgid "Lets users know if the story is ongoing, finished, on hiatus, etc."
 msgstr "Memberi tahu pengguna apakah cerita sedang berjalan, tamat, hiatus, dll."
 
-#: includes/class-fanfic-wizard.php:744
+#: includes/class-fanfic-wizard.php:743
 msgid "Lets users choose from several pre-filled fandoms to classify their story."
 msgstr "Memungkinkan pengguna memilih dari berbagai fandom yang sudah tersedia untuk mengelompokkan ceritanya."
 
-#: includes/class-fanfic-wizard.php:749 includes/class-fanfic-wizard.php:1004
+#: includes/class-fanfic-wizard.php:748 includes/class-fanfic-wizard.php:1009
 msgid "Warnings/Age System"
 msgstr "Sistem peringatan dan usia"
 
-#: includes/class-fanfic-wizard.php:756
+#: includes/class-fanfic-wizard.php:755
 msgid "Lets users choose warnings for story content, enabling the auto age-rating system."
 msgstr "Memungkinkan pengguna memilih peringatan konten, yang otomatis menentukan rating usia."
 
-#: includes/class-fanfic-wizard.php:760
+#: includes/class-fanfic-wizard.php:759
 msgid "Allow sexual content"
 msgstr "Izinkan konten seksual"
 
-#: includes/class-fanfic-wizard.php:764
+#: includes/class-fanfic-wizard.php:763
 msgid "Allow pornographic content"
 msgstr "Izinkan konten pornografi"
 
-#: includes/class-fanfic-wizard.php:778
+#: includes/class-fanfic-wizard.php:777
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."
 msgstr "Memungkinkan pengguna memilih bahasa cerita dan menautkan versi cerita yang sama dalam bahasa berbeda."
 
-#: includes/class-fanfic-wizard.php:783 includes/class-fanfic-wizard.php:1025
+#: includes/class-fanfic-wizard.php:782 includes/class-fanfic-wizard.php:1030
 msgid "Co-author Functionality"
 msgstr "Penulis bersama"
 
-#: includes/class-fanfic-wizard.php:788
+#: includes/class-fanfic-wizard.php:787
 msgid "Enable co-author functionality"
 msgstr "Aktifkan fitur penulis bersama"
 
-#: includes/class-fanfic-wizard.php:790
+#: includes/class-fanfic-wizard.php:789
 msgid "Allow authors to invite co-authors to collaborate on stories."
 msgstr "Izinkan penulis mengundang penulis bersama untuk menggarap cerita."
 
-#: includes/class-fanfic-wizard.php:795 includes/class-fanfic-wizard.php:1035
+#: includes/class-fanfic-wizard.php:794 includes/class-fanfic-wizard.php:1040
 msgid "Licence System"
 msgstr "Sistem lisensi"
 
-#: includes/class-fanfic-wizard.php:800
+#: includes/class-fanfic-wizard.php:799
 msgid "Enable licence selection"
 msgstr "Aktifkan pilihan lisensi"
 
-#: includes/class-fanfic-wizard.php:802
+#: includes/class-fanfic-wizard.php:801
 msgid "Lets authors set a licence (All Rights Reserved, Creative Commons, or Public Domain) for their stories."
 msgstr "Memungkinkan penulis menetapkan lisensi untuk ceritanya (hak cipta dilindungi, Creative Commons, atau domain publik)."
 
-#: includes/class-fanfic-wizard.php:807 includes/class-fanfic-wizard.php:1045
+#: includes/class-fanfic-wizard.php:806 includes/class-fanfic-wizard.php:1050
 msgid "Dislikes"
 msgstr "Tidak suka"
 
-#: includes/class-fanfic-wizard.php:812
+#: includes/class-fanfic-wizard.php:811
 msgid "Enable dislike interactions"
 msgstr "Aktifkan “tidak suka”"
 
-#: includes/class-fanfic-wizard.php:814
+#: includes/class-fanfic-wizard.php:813
 msgid "Adds a dislike action for chapters. Likes and dislikes are mutually exclusive."
 msgstr "Menambahkan opsi “tidak suka” pada bab. Tidak bisa menyukai dan tidak menyukai sekaligus."
 
-#: includes/class-fanfic-wizard.php:819 includes/class-fanfic-wizard.php:1055
+#: includes/class-fanfic-wizard.php:818 includes/class-fanfic-wizard.php:1060
 msgid "Sample Stories"
 msgstr "Contoh cerita"
 
-#: includes/class-fanfic-wizard.php:824
+#: includes/class-fanfic-wizard.php:823
 msgid "Create sample stories for testing"
 msgstr "Buat contoh cerita untuk pengujian"
 
-#: includes/class-fanfic-wizard.php:858
+#: includes/class-fanfic-wizard.php:857
 msgid "Please review your configuration carefully before proceeding."
 msgstr "Periksa konfigurasi dengan cermat sebelum melanjutkan."
 
-#: includes/class-fanfic-wizard.php:870
+#: includes/class-fanfic-wizard.php:869
 msgid "Homepage Settings"
 msgstr "Pengaturan beranda"
 
-#: includes/class-fanfic-wizard.php:874
+#: includes/class-fanfic-wizard.php:873
 msgid "Main Page Mode"
 msgstr "Mode halaman utama"
 
-#: includes/class-fanfic-wizard.php:879
+#: includes/class-fanfic-wizard.php:878
 msgid "Stories as Homepage"
 msgstr "Cerita sebagai beranda"
 
-#: includes/class-fanfic-wizard.php:881
+#: includes/class-fanfic-wizard.php:880
 msgid "Custom Homepage"
 msgstr "Beranda khusus"
 
-#: includes/class-fanfic-wizard.php:888
+#: includes/class-fanfic-wizard.php:887
 msgid "Homepage Source"
 msgstr "Sumber beranda"
 
-#: includes/class-fanfic-wizard.php:894
+#: includes/class-fanfic-wizard.php:893
 msgid "Fanfiction Custom Page"
 msgstr "Halaman fanfiction khusus"
 
 #. translators: %s: page title
-#: includes/class-fanfic-wizard.php:901
+#: includes/class-fanfic-wizard.php:900
 #, php-format
 msgid "Existing Page: %s"
 msgstr "Halaman yang ada: %s"
 
-#: includes/class-fanfic-wizard.php:903
+#: includes/class-fanfic-wizard.php:902
 msgid "Existing Page (Not Selected)"
 msgstr "Halaman yang ada (belum dipilih)"
 
-#: includes/class-fanfic-wizard.php:907
+#: includes/class-fanfic-wizard.php:906
 msgid "WordPress Posts Archive"
 msgstr "Arsip pos WordPress"
 
-#: includes/class-fanfic-wizard.php:918
+#: includes/class-fanfic-wizard.php:923
 msgid "Expected WordPress Settings"
 msgstr "Pengaturan WordPress yang diharapkan"
 
-#: includes/class-fanfic-wizard.php:940
+#: includes/class-fanfic-wizard.php:945
 msgid "Not applicable (Base Slug Mode enabled)"
 msgstr "Tidak berlaku (mode slug dasar aktif)"
 
-#: includes/class-fanfic-wizard.php:943
+#: includes/class-fanfic-wizard.php:948
 msgid "Unable to resolve (Homepage State class not loaded)"
 msgstr "Tidak dapat ditentukan (kelas Homepage State tidak dimuat)"
 
-#: includes/class-fanfic-wizard.php:968
+#: includes/class-fanfic-wizard.php:973
 msgid "Disabled (Root URL Mode)"
 msgstr "Dinonaktifkan (mode URL akar)"
 
-#: includes/class-fanfic-wizard.php:976
+#: includes/class-fanfic-wizard.php:981
 msgid "N/A (Root URL Mode)"
 msgstr "T/A (mode URL akar)"
 
-#: includes/class-fanfic-wizard.php:983
+#: includes/class-fanfic-wizard.php:988
 msgid "Story Path"
 msgstr "Jalur cerita"
 
-#: includes/class-fanfic-wizard.php:990
+#: includes/class-fanfic-wizard.php:995
 msgid "Feature Toggles"
 msgstr "Fitur"
 
-#: includes/class-fanfic-wizard.php:1014
+#: includes/class-fanfic-wizard.php:1019
 msgid "Language Classification"
 msgstr "Klasifikasi bahasa"
 
-#: includes/class-fanfic-wizard.php:1072
+#: includes/class-fanfic-wizard.php:1077
 msgid "Moderators"
 msgstr "Moderator"
 
-#: includes/class-fanfic-wizard.php:1091
+#: includes/class-fanfic-wizard.php:1096
 msgid "Administrators"
 msgstr "Administrator"
 
-#: includes/class-fanfic-wizard.php:1130
+#: includes/class-fanfic-wizard.php:1135
 msgid "Setup Already Completed!"
 msgstr "Pengaturan sudah selesai!"
 
-#: includes/class-fanfic-wizard.php:1131
+#: includes/class-fanfic-wizard.php:1136
 msgid "The wizard has already been completed for this installation."
 msgstr "Wisaya sudah selesai di instalasi ini."
 
-#: includes/class-fanfic-wizard.php:1143
+#: includes/class-fanfic-wizard.php:1148
 msgid "Ready to Complete Setup"
 msgstr "Siap menyelesaikan pengaturan"
 
-#: includes/class-fanfic-wizard.php:1175 includes/class-fanfic-wizard.php:1523
+#: includes/class-fanfic-wizard.php:1180 includes/class-fanfic-wizard.php:1532
 msgid "Invalid step."
 msgstr "Langkah tidak valid."
 
-#: includes/class-fanfic-wizard.php:1454
+#: includes/class-fanfic-wizard.php:1463
 msgid "Saving your choices..."
 msgstr "Menyimpan pilihan Anda..."
 
-#: includes/class-fanfic-wizard.php:1458
+#: includes/class-fanfic-wizard.php:1467
 msgid "Preparing fandoms, warnings and languages..."
 msgstr "Menyiapkan fandom, peringatan, dan bahasa..."
 
-#: includes/class-fanfic-wizard.php:1462
+#: includes/class-fanfic-wizard.php:1471
 msgid "Creating the pages of your site..."
 msgstr "Membuat halaman situs Anda..."
 
-#: includes/class-fanfic-wizard.php:1466
+#: includes/class-fanfic-wizard.php:1475
 msgid "Adding genres and story statuses..."
 msgstr "Menambahkan genre dan status cerita..."
 
-#: includes/class-fanfic-wizard.php:1470
+#: includes/class-fanfic-wizard.php:1479
 msgid "Giving moderators and administrators their roles..."
 msgstr "Menetapkan peran moderator dan administrator..."
 
-#: includes/class-fanfic-wizard.php:1477
+#: includes/class-fanfic-wizard.php:1486
 msgid "Writing the sample stories..."
 msgstr "Menulis contoh cerita..."
 
-#: includes/class-fanfic-wizard.php:1483
+#: includes/class-fanfic-wizard.php:1492
 msgid "Checking that everything is in place..."
 msgstr "Memeriksa apakah semuanya sudah siap..."
 
-#: includes/class-fanfic-wizard.php:1515
+#: includes/class-fanfic-wizard.php:1524
 msgid "Setup already completed. Redirecting..."
 msgstr "Pengaturan sudah selesai. Mengalihkan..."
 
 #. translators: %s: error message
-#: includes/class-fanfic-wizard.php:1564
+#: includes/class-fanfic-wizard.php:1573
 #, php-format
 msgid "Wizard completion failed: %s"
 msgstr "Wisaya gagal: %s"
 
-#: includes/class-fanfic-wizard.php:1568
+#: includes/class-fanfic-wizard.php:1577
 msgid "Check the WordPress debug log for more details."
 msgstr "Lihat log debug WordPress untuk detailnya."
 
-#: includes/class-fanfic-wizard.php:1587
+#: includes/class-fanfic-wizard.php:1596
 msgid "Failed to prepare classification data."
 msgstr "Data klasifikasi tidak dapat disiapkan."
 
 #. translators: 1: page title, 2: error message
-#: includes/class-fanfic-wizard.php:1617
+#: includes/class-fanfic-wizard.php:1626
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
 #. translators: 1: expected slug, 2: current slug
-#: includes/class-fanfic-wizard.php:1677
+#: includes/class-fanfic-wizard.php:1686
 #, php-format
 msgid "Base slug mismatch: expected \"%1$s\", got \"%2$s\""
 msgstr "Slug dasar tidak cocok: diharapkan “%1$s”, didapat “%2$s”"
 
-#: includes/class-fanfic-wizard.php:1690
+#: includes/class-fanfic-wizard.php:1699
 msgid "Homepage settings do not match expected configuration"
 msgstr "Pengaturan beranda tidak sesuai dengan konfigurasi yang diharapkan"
 
-#: includes/class-fanfic-wizard.php:1696
+#: includes/class-fanfic-wizard.php:1705
 msgid "Some required pages are missing or not visible"
 msgstr "Beberapa halaman wajib tidak ada atau tidak terlihat"
 
-#: includes/class-fanfic-wizard.php:1702
+#: includes/class-fanfic-wizard.php:1711
 msgid "Setup verification failed. Please review the configuration."
 msgstr "Pemeriksaan konfigurasi gagal. Periksa kembali konfigurasinya."
 
-#: includes/class-fanfic-wizard.php:1726
+#: includes/class-fanfic-wizard.php:1735
 msgid "Setup completed successfully! Redirecting..."
 msgstr "Pengaturan selesai! Mengalihkan..."
 
-#: includes/class-fanfic-wizard.php:1740
+#: includes/class-fanfic-wizard.php:1749
 msgid "Database setup class is unavailable."
 msgstr "Kelas konfigurasi basis data tidak tersedia."
 
-#: includes/class-fanfic-wizard.php:1766
+#: includes/class-fanfic-wizard.php:1775
 msgid "Classification tables are still missing after creation attempt."
 msgstr "Tabel klasifikasi masih ada yang hilang setelah upaya pembuatan."
 
@@ -9124,7 +9136,7 @@ msgstr "Spanyol (Amerika Latin)"
 msgid "Posted"
 msgstr "Diterbitkan"
 
-#: includes/fanfic-story-card.php:835 includes/shortcodes/class-fanfic-shortcodes-navigation.php:292 includes/shortcodes/class-fanfic-shortcodes-search.php:714 templates/template-dashboard.php:332 templates/template-dashboard.php:477 templates/template-story-view.php:82
+#: includes/fanfic-story-card.php:835 includes/shortcodes/class-fanfic-shortcodes-navigation.php:292 includes/shortcodes/class-fanfic-shortcodes-search.php:714 templates/template-dashboard.php:328 templates/template-dashboard.php:473 templates/template-story-view.php:82
 msgid "Updated"
 msgstr "Pembaruan"
 
@@ -9410,11 +9422,11 @@ msgstr "Hapus cerita"
 msgid "Delete chapter"
 msgstr "Hapus bab"
 
-#: includes/functions.php:2662 includes/functions.php:3299 includes/shortcodes/class-fanfic-shortcodes-utility.php:182 templates/template-dashboard.php:546 templates/template-dashboard.php:578 templates/template-story-form.php:1180 templates/template-story-form.php:1385
+#: includes/functions.php:2662 includes/functions.php:3299 includes/shortcodes/class-fanfic-shortcodes-utility.php:182 templates/template-dashboard.php:542 templates/template-dashboard.php:574 templates/template-story-form.php:1180 templates/template-story-form.php:1385
 msgid "Add Chapter"
 msgstr "Tambah bab"
 
-#: includes/functions.php:2692 includes/functions.php:2785 includes/functions.php:2853 templates/template-dashboard.php:554
+#: includes/functions.php:2692 includes/functions.php:2785 includes/functions.php:2853 templates/template-dashboard.php:550
 msgid "Chat Closed"
 msgstr "Percakapan ditutup"
 
@@ -10072,7 +10084,7 @@ msgstr "Ingin menerima pembaruan lewat email?"
 msgid "Get notified when new chapters become visible for this story."
 msgstr "Dapatkan pemberitahuan saat ada bab baru di cerita ini."
 
-#: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1193 includes/shortcodes/class-fanfic-shortcodes-forms.php:300 templates/template-edit-profile.php:110
+#: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1193 includes/shortcodes/class-fanfic-shortcodes-forms.php:303 templates/template-edit-profile.php:110
 msgid "Email Address"
 msgstr "Alamat email"
 
@@ -10246,7 +10258,7 @@ msgstr "Pratinjau sebagai pengunjung menyembunyikan formulir komentar."
 msgid "Leave a Comment on this Story"
 msgstr "Tulis komentar di cerita ini"
 
-#: includes/shortcodes/class-fanfic-shortcodes-comments.php:460 includes/shortcodes/class-fanfic-shortcodes-comments.php:601 includes/shortcodes/class-fanfic-shortcodes-forms.php:90 includes/shortcodes/class-fanfic-shortcodes-forms.php:107 includes/shortcodes/class-fanfic-shortcodes-forms.php:189 includes/shortcodes/class-fanfic-shortcodes-forms.php:207 includes/shortcodes/class-fanfic-shortcodes-forms.php:301
+#: includes/shortcodes/class-fanfic-shortcodes-comments.php:460 includes/shortcodes/class-fanfic-shortcodes-comments.php:601 includes/shortcodes/class-fanfic-shortcodes-forms.php:90 includes/shortcodes/class-fanfic-shortcodes-forms.php:107 includes/shortcodes/class-fanfic-shortcodes-forms.php:192 includes/shortcodes/class-fanfic-shortcodes-forms.php:210 includes/shortcodes/class-fanfic-shortcodes-forms.php:304
 msgid "required"
 msgstr "wajib"
 
@@ -10302,7 +10314,7 @@ msgstr "%s komentar bab"
 msgid "You are already logged in."
 msgstr "Anda sudah masuk."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:81 includes/shortcodes/class-fanfic-shortcodes-forms.php:179 includes/shortcodes/class-fanfic-shortcodes-forms.php:292 templates/template-chapter-form.php:369 templates/template-story-form.php:147 assets/js/fanfiction-form-modals.js:44
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:81 includes/shortcodes/class-fanfic-shortcodes-forms.php:182 includes/shortcodes/class-fanfic-shortcodes-forms.php:295 templates/template-chapter-form.php:369 templates/template-story-form.php:147 assets/js/fanfiction-form-modals.js:44
 msgid "System Messages"
 msgstr "Pesan sistem"
 
@@ -10330,87 +10342,91 @@ msgstr "Buat akun"
 msgid "You are already registered and logged in."
 msgstr "Anda sudah punya akun dan sudah masuk."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:172
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:174
 msgid "User registration is currently disabled."
 msgstr "Pendaftaran pengguna sedang dinonaktifkan."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:201
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:175 templates/template-chapter-view.php:108
+msgid "Back to Stories"
+msgstr "Kembali ke cerita"
+
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:204
 msgid "Username cannot be changed later."
 msgstr "Nama pengguna tidak dapat diubah nanti."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:219
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:222
 msgid "We will send a link to this address so that you can choose your password."
 msgstr "Kami akan mengirim tautan ke alamat ini agar Anda dapat memilih kata sandi."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:234
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:237
 msgid "If left empty, your username will be used."
 msgstr "Jika dikosongkan, nama pengguna yang dipakai."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:239
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:242
 msgid "Bio (Optional)"
 msgstr "Biografi (opsional)"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:248
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:251
 msgid "Plain text only, max 3000 characters."
 msgstr "Hanya teks biasa, maksimal 3000 karakter."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:265
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:268
 msgid "Already have an account? Log in"
 msgstr "Sudah punya akun? Masuk"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:285
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:288
 msgid "You are already logged in. If you need to change your password, please use your profile settings."
 msgstr "Anda sudah masuk. Jika perlu mengganti kata sandi, gunakan pengaturan profil."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:313
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:316
 msgid "Enter your email address and we will send you instructions to reset your password."
 msgstr "Masukkan alamat email Anda. Kami akan mengirim petunjuk untuk mengatur ulang kata sandi."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:320
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:323
 msgid "Reset Password"
 msgstr "Atur ulang kata sandi"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:359
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:362
 msgid "Story rating"
 msgstr "Penilaian cerita"
 
 #. translators: %s: number of ratings
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:367 includes/shortcodes/class-fanfic-shortcodes-forms.php:415
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:370 includes/shortcodes/class-fanfic-shortcodes-forms.php:418
 #, php-format
 msgid "(%s rating)"
 msgid_plural "(%s ratings)"
 msgstr[0] "(%s penilaian)"
 msgstr[1] "(%s penilaian)"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:411 assets/js/fanfiction-interactions.js:2283 assets/js/fanfiction-interactions.js:3648 assets/js/fanfiction-interactions.js:3724
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:414 assets/js/fanfiction-interactions.js:2283 assets/js/fanfiction-interactions.js:3648 assets/js/fanfiction-interactions.js:3724
 msgid "(No ratings yet)"
 msgstr "(Belum ada penilaian)"
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:466
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:469
 msgid "Please enter your username and password."
 msgstr "Masukkan nama pengguna dan kata sandi."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:480
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:483
 msgid "Login failed. Please check your username and password."
 msgstr "Tidak dapat masuk. Periksa nama pengguna dan kata sandi."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:535
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:538
 msgid "Bio must be less than 3000 characters."
 msgstr "Biografi harus kurang dari 3000 karakter."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:607
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:610
 msgid "Your account was created, but the site could not send you the email to choose your password. Try \"Lost your password?\" on this page later, or contact the site administrator."
 msgstr "Akun Anda sudah dibuat, tetapi situs tidak dapat mengirim email untuk memilih kata sandi. Coba lagi nanti lewat “Lupa kata sandi?” di halaman ini atau hubungi administrator situs."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:609
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:612
 msgid "Almost done! Open the link we sent to your email address to choose your password. If you do not see the email, look in the spam folder."
 msgstr "Hampir selesai! Buka tautan yang kami kirim ke email Anda untuk memilih kata sandi. Jika emailnya tidak terlihat, periksa folder spam."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:638
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:641
 msgid "Please enter your email address."
 msgstr "Masukkan alamat email Anda."
 
-#: includes/shortcodes/class-fanfic-shortcodes-forms.php:652 includes/shortcodes/class-fanfic-shortcodes-forms.php:665
+#: includes/shortcodes/class-fanfic-shortcodes-forms.php:655 includes/shortcodes/class-fanfic-shortcodes-forms.php:668
 msgid "Password reset instructions have been sent to your email address."
 msgstr "Kami telah mengirim petunjuk mengatur ulang kata sandi ke alamat email Anda."
 
@@ -10570,11 +10586,11 @@ msgstr[1] "%d cerita ditemukan"
 msgid "Stories pagination"
 msgstr "Penomoran halaman cerita"
 
-#: includes/shortcodes/class-fanfic-shortcodes-search.php:872 includes/shortcodes/class-fanfic-shortcodes-user.php:684 templates/template-dashboard.php:606 templates/template-user-list.php:131
+#: includes/shortcodes/class-fanfic-shortcodes-search.php:872 includes/shortcodes/class-fanfic-shortcodes-user.php:684 templates/template-dashboard.php:602 templates/template-user-list.php:129
 msgid "&laquo; Previous"
 msgstr "&laquo; Sebelumnya"
 
-#: includes/shortcodes/class-fanfic-shortcodes-search.php:873 includes/shortcodes/class-fanfic-shortcodes-user.php:699 templates/template-dashboard.php:607 templates/template-user-list.php:132
+#: includes/shortcodes/class-fanfic-shortcodes-search.php:873 includes/shortcodes/class-fanfic-shortcodes-user.php:699 templates/template-dashboard.php:603 templates/template-user-list.php:130
 msgid "Next &raquo;"
 msgstr "Berikutnya &raquo;"
 
@@ -10776,7 +10792,7 @@ msgstr "oleh %s"
 msgid "Take your story out of this collection? Its owner cannot add it again."
 msgstr "Keluarkan cerita Anda dari koleksi ini? Pemilik koleksi tidak dapat menambahkannya lagi."
 
-#: includes/shortcodes/class-fanfic-shortcodes-story.php:641 templates/template-dashboard.php:695
+#: includes/shortcodes/class-fanfic-shortcodes-story.php:641 templates/template-dashboard.php:691
 msgid "Withdraw Story"
 msgstr "Keluarkan cerita"
 
@@ -10916,39 +10932,39 @@ msgstr "%1$s &middot; %2$d bab"
 msgid "Please log in to manage notification settings."
 msgstr "Masuk untuk mengelola pengaturan notifikasi."
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:578 templates/template-dashboard.php:888
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:578 templates/template-dashboard.php:884
 msgid "Notification Settings"
 msgstr "Pengaturan notifikasi"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:588 templates/template-dashboard.php:899
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:588 templates/template-dashboard.php:895
 msgid "Email Notifications"
 msgstr "Notifikasi email"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:593 templates/template-dashboard.php:903
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:593 templates/template-dashboard.php:899
 msgid "Followed stories: new chapters and status changes"
 msgstr "Cerita yang saya ikuti: bab baru dan perubahan status"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:599 templates/template-dashboard.php:907
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:599 templates/template-dashboard.php:903
 msgid "Followed chapters: chapter content updates"
 msgstr "Bab yang saya ikuti: pembaruan konten"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:605 templates/template-dashboard.php:911
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:605 templates/template-dashboard.php:907
 msgid "Followed authors: new stories and chapter updates"
 msgstr "Penulis yang saya ikuti: cerita baru dan pembaruan bab"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:611 includes/shortcodes/class-fanfic-shortcodes-user.php:628 templates/template-dashboard.php:921 templates/template-dashboard.php:933
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:611 includes/shortcodes/class-fanfic-shortcodes-user.php:628 templates/template-dashboard.php:917 templates/template-dashboard.php:929
 msgid "New comments on my stories and replies to my comments"
 msgstr "Komentar baru di cerita saya dan balasan atas komentar saya"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:617 templates/template-dashboard.php:925
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:617 templates/template-dashboard.php:921
 msgid "Dashboard Notifications"
 msgstr "Notifikasi di dasbor"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:622 templates/template-dashboard.php:929
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:622 templates/template-dashboard.php:925
 msgid "New chapter updates"
 msgstr "Bab baru"
 
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:634 templates/template-dashboard.php:937
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:634 templates/template-dashboard.php:933
 msgid "Story update notifications"
 msgstr "Pembaruan cerita"
 
@@ -10960,7 +10976,7 @@ msgstr "Halaman %1$d dari %2$d"
 
 #. translators: %d: unread notification count
 #. translators: %d: number of notifications
-#: includes/shortcodes/class-fanfic-shortcodes-user.php:813 templates/template-dashboard.php:783 assets/js/fanfiction-frontend.js:2203
+#: includes/shortcodes/class-fanfic-shortcodes-user.php:813 templates/template-dashboard.php:779 assets/js/fanfiction-frontend.js:2203
 #, js-format, php-format
 msgid "%d unread notification"
 msgid_plural "%d unread notifications"
@@ -11060,7 +11076,7 @@ msgstr "Cerita terbaru"
 msgid "by"
 msgstr "oleh"
 
-#: templates/fanfiction-page-template.php:206
+#: templates/fanfiction-page-template.php:215
 msgid "Pages:"
 msgstr "Halaman:"
 
@@ -11100,7 +11116,7 @@ msgstr "Anda harus masuk untuk mengelola bab."
 msgid "Your account is suspended. You can view your stories and chapters, but you cannot create or edit chapters."
 msgstr "Akun Anda ditangguhkan. Anda dapat melihat cerita dan bab Anda, tetapi tidak dapat membuat atau menyunting bab."
 
-#: templates/template-chapter-form.php:153 templates/template-chapter-form.php:221 templates/template-chapter-form.php:234 templates/template-chapter-view.php:159 templates/template-edit-profile.php:250 templates/template-story-form.php:43 templates/template-story-form.php:72 templates/template-story-form.php:88 templates/template-story-form.php:101 templates/template-story-form.php:1370 templates/template-story-view.php:146
+#: templates/template-chapter-form.php:153 templates/template-chapter-form.php:221 templates/template-chapter-form.php:234 templates/template-chapter-view.php:149 templates/template-edit-profile.php:250 templates/template-story-form.php:43 templates/template-story-form.php:72 templates/template-story-form.php:88 templates/template-story-form.php:101 templates/template-story-form.php:1370 templates/template-story-view.php:146
 msgid "Back to Dashboard"
 msgstr "Kembali ke dasbor"
 
@@ -11112,7 +11128,7 @@ msgstr "Konteks tidak valid untuk formulir bab."
 msgid "You do not have permission to manage chapters for this story."
 msgstr "Anda tidak memiliki izin untuk mengelola bab cerita ini."
 
-#: templates/template-chapter-form.php:248 templates/template-chapter-form.php:736 templates/template-chapter-form.php:777 templates/template-chapter-view.php:168
+#: templates/template-chapter-form.php:248 templates/template-chapter-form.php:736 templates/template-chapter-form.php:777 templates/template-chapter-view.php:158
 msgid "Back to Story"
 msgstr "Kembali ke cerita"
 
@@ -11265,41 +11281,37 @@ msgstr "Diterbitkan pada"
 msgid "Did you like this chapter?"
 msgstr "Suka bab ini?"
 
-#: templates/template-chapter-view.php:109
-msgid "Access Denied"
-msgstr "Akses ditolak"
+#: templates/template-chapter-view.php:106
+msgid "This chapter is not public"
+msgstr "Bab ini tidak dipublikasikan"
 
-#: templates/template-chapter-view.php:110
+#: templates/template-chapter-view.php:107
 msgid "This chapter is part of a story that is not currently visible to the public."
 msgstr "Bab ini bagian dari cerita yang tidak terlihat oleh publik."
 
-#: templates/template-chapter-view.php:113
-msgid "Back to Stories"
-msgstr "Kembali ke cerita"
-
 #. translators: %s: visibility status
-#: templates/template-chapter-view.php:185
+#: templates/template-chapter-view.php:175
 #, php-format
 msgid "this chapter is %s"
 msgstr "status bab ini: %s"
 
-#: templates/template-chapter-view.php:191
+#: templates/template-chapter-view.php:181
 msgid "this chapter is blocked"
 msgstr "bab ini diblokir"
 
 #. translators: %s: visibility status
-#: templates/template-chapter-view.php:205
+#: templates/template-chapter-view.php:195
 #, php-format
 msgid "the parent story is %s"
 msgstr "status ceritanya: %s"
 
 #. translators: %s: reasons why it is hidden
-#: templates/template-chapter-view.php:213
+#: templates/template-chapter-view.php:203
 #, php-format
 msgid "This chapter is not visible to the public because %s."
 msgstr "Bab ini tidak terlihat oleh publik karena %s."
 
-#: templates/template-chapter-view.php:214
+#: templates/template-chapter-view.php:204
 msgid " and "
 msgstr " dan "
 
@@ -11407,234 +11419,238 @@ msgstr "&larr; Komentar lama"
 msgid "Newer Comments &rarr;"
 msgstr "Komentar baru &rarr;"
 
-#: templates/template-dashboard.php:28
-msgid "You must be logged in to view this page."
-msgstr "Anda harus masuk untuk melihat halaman ini."
+#: templates/template-dashboard.php:27
+msgid "Log in to continue"
+msgstr "Masuk untuk melanjutkan"
 
-#: templates/template-dashboard.php:58
+#: templates/template-dashboard.php:28
+msgid "Your dashboard has your stories, your notifications and what you are reading."
+msgstr "Dasbor Anda berisi cerita, notifikasi, dan bacaan Anda."
+
+#: templates/template-dashboard.php:54
 msgid "Access Denied: You do not have permission to view the author dashboard."
 msgstr "Akses ditolak: Anda tidak memiliki izin untuk melihat dasbor penulis."
 
 #. translators: %s: User display name
-#: templates/template-dashboard.php:104
+#: templates/template-dashboard.php:100
 #, php-format
 msgid "Welcome back, %s!"
 msgstr "Selamat datang kembali, %s!"
 
 #. translators: %s: registration date
-#: templates/template-dashboard.php:113
+#: templates/template-dashboard.php:109
 #, php-format
 msgid "Joined %s"
 msgstr "Anggota sejak %s"
 
-#: templates/template-dashboard.php:123
+#: templates/template-dashboard.php:119
 msgid "View Profile"
 msgstr "Lihat profil"
 
-#: templates/template-dashboard.php:138
+#: templates/template-dashboard.php:134
 msgid "Your Statistics"
 msgstr "Statistik Anda"
 
-#: templates/template-dashboard.php:147
+#: templates/template-dashboard.php:143
 msgid "Total Stories"
 msgstr "Jumlah cerita"
 
-#: templates/template-dashboard.php:158
+#: templates/template-dashboard.php:154
 msgid "Total Chapters"
 msgstr "Jumlah bab"
 
-#: templates/template-dashboard.php:169
+#: templates/template-dashboard.php:165
 msgid "Total Views"
 msgstr "Total dilihat"
 
-#: templates/template-dashboard.php:181 templates/template-dashboard.php:964
+#: templates/template-dashboard.php:177 templates/template-dashboard.php:960
 msgid "Followed Stories"
 msgstr "Cerita yang saya ikuti"
 
-#: templates/template-dashboard.php:190
+#: templates/template-dashboard.php:186
 msgid "Quick Actions"
 msgstr "Tindakan cepat"
 
 #. translators: %s: story title
-#: templates/template-dashboard.php:195 templates/template-story-form.php:398
+#: templates/template-dashboard.php:191 templates/template-story-form.php:398
 msgid "Create New Story"
 msgstr "Buat cerita baru"
 
-#: templates/template-dashboard.php:200
+#: templates/template-dashboard.php:196
 msgid "View My Stories"
 msgstr "Lihat cerita saya"
 
-#: templates/template-dashboard.php:214
+#: templates/template-dashboard.php:210
 msgid "Pending Co-Author Invitations"
 msgstr "Undangan penulis bersama yang tertunda"
 
 #. translators: 1: inviter display name, 2: story title with link.
-#: templates/template-dashboard.php:231
+#: templates/template-dashboard.php:227
 #, php-format
 msgid "%1$s invited you to co-author %2$s."
 msgstr "%1$s mengundang Anda menjadi penulis bersama %2$s."
 
-#: templates/template-dashboard.php:242 templates/template-dashboard.php:285
+#: templates/template-dashboard.php:238 templates/template-dashboard.php:281
 msgid "Accept"
 msgstr "Terima"
 
-#: templates/template-dashboard.php:245 templates/template-dashboard.php:286
+#: templates/template-dashboard.php:241 templates/template-dashboard.php:282
 msgid "Refuse"
 msgstr "Tolak"
 
-#: templates/template-dashboard.php:248 templates/template-dashboard.php:287
+#: templates/template-dashboard.php:244 templates/template-dashboard.php:283
 msgid "Refuse & Block"
 msgstr "Tolak dan blokir"
 
-#: templates/template-dashboard.php:259
+#: templates/template-dashboard.php:255
 msgid "Pending Series Invitations"
 msgstr "Undangan seri yang tertunda"
 
-#: templates/template-dashboard.php:279 templates/template-series-form.php:43
+#: templates/template-dashboard.php:275 templates/template-series-form.php:43
 msgid "View Series"
 msgstr "Lihat seri"
 
-#: templates/template-dashboard.php:316
+#: templates/template-dashboard.php:312
 msgid "Moderation Messages"
 msgstr "Pesan dari moderasi"
 
 #. translators: %d: number of conversations
-#: templates/template-dashboard.php:318
+#: templates/template-dashboard.php:314
 #, php-format
 msgid "%d unread conversation"
 msgid_plural "%d unread conversations"
 msgstr[0] "%d percakapan belum dibaca"
 msgstr[1] "%d percakapan belum dibaca"
 
-#: templates/template-dashboard.php:329
+#: templates/template-dashboard.php:325
 msgid "Context"
 msgstr "Konteks"
 
-#: templates/template-dashboard.php:330
+#: templates/template-dashboard.php:326
 msgid "Latest message"
 msgstr "Pesan terakhir"
 
-#: templates/template-dashboard.php:347
+#: templates/template-dashboard.php:343
 msgid "Moderation conversation"
 msgstr "Percakapan dengan moderasi"
 
-#: templates/template-dashboard.php:350
+#: templates/template-dashboard.php:346
 msgid "Direct message from moderation"
 msgstr "Pesan langsung dari moderasi"
 
-#: templates/template-dashboard.php:358
+#: templates/template-dashboard.php:354
 msgid "Account suspension"
 msgstr "Penangguhan akun"
 
-#: templates/template-dashboard.php:365
+#: templates/template-dashboard.php:361
 msgid "Open"
 msgstr "Terbuka"
 
-#: templates/template-dashboard.php:378
+#: templates/template-dashboard.php:374
 msgid "New"
 msgstr "Baru"
 
-#: templates/template-dashboard.php:396
+#: templates/template-dashboard.php:392
 msgid "View Messages"
 msgstr "Lihat pesan"
 
-#: templates/template-dashboard.php:405
+#: templates/template-dashboard.php:401
 msgid "No moderation conversations yet."
 msgstr "Belum ada percakapan dengan moderasi."
 
-#: templates/template-dashboard.php:411
+#: templates/template-dashboard.php:407
 msgid "Your Stories"
 msgstr "Cerita Anda"
 
-#: templates/template-dashboard.php:506
+#: templates/template-dashboard.php:502
 msgid "Co-author"
 msgstr "Penulis bersama"
 
-#: templates/template-dashboard.php:524
+#: templates/template-dashboard.php:520
 msgid "Suspended (read-only)"
 msgstr "Ditangguhkan (hanya baca)"
 
-#: templates/template-dashboard.php:581
+#: templates/template-dashboard.php:577
 msgid "Are you sure you want to delete this story and all its chapters? This action cannot be undone."
 msgstr "Yakin ingin menghapus cerita ini beserta semua babnya? Tindakan ini tidak dapat dibatalkan."
 
-#: templates/template-dashboard.php:615
+#: templates/template-dashboard.php:611
 msgid "You have not created any stories yet."
 msgstr "Anda belum membuat cerita."
 
-#: templates/template-dashboard.php:618
+#: templates/template-dashboard.php:614
 msgid "Create Your First Story"
 msgstr "Buat cerita pertama"
 
-#: templates/template-dashboard.php:634
+#: templates/template-dashboard.php:630
 msgid "Your Series"
 msgstr "Seri Anda"
 
-#: templates/template-dashboard.php:635
+#: templates/template-dashboard.php:631
 msgid "Different stories that are read in order. For the universe, use the fandom."
 msgstr "Cerita berbeda yang dibaca berurutan. Untuk semestanya, gunakan fandom."
 
-#: templates/template-dashboard.php:669
+#: templates/template-dashboard.php:665
 msgid "Title of the new series"
 msgstr "Judul seri baru"
 
-#: templates/template-dashboard.php:671
+#: templates/template-dashboard.php:667
 msgid "Create Series"
 msgstr "Buat seri"
 
-#: templates/template-dashboard.php:676
+#: templates/template-dashboard.php:672
 msgid "Your stories in series of other people"
 msgstr "Cerita Anda di seri orang lain"
 
-#: templates/template-dashboard.php:711
+#: templates/template-dashboard.php:707
 msgid "Your Collections"
 msgstr "Koleksi Anda"
 
-#: templates/template-dashboard.php:712
+#: templates/template-dashboard.php:708
 msgid "Lists of stories you like, by any author."
 msgstr "Daftar cerita yang Anda sukai, dari penulis mana pun."
 
-#: templates/template-dashboard.php:730
+#: templates/template-dashboard.php:726
 msgid "Public"
 msgstr "Publik"
 
-#: templates/template-dashboard.php:750
+#: templates/template-dashboard.php:746
 msgid "Create Collection"
 msgstr "Buat koleksi"
 
-#: templates/template-dashboard.php:769
+#: templates/template-dashboard.php:765
 msgid "Dashboard Sidebar"
 msgstr "Bilah samping dasbor"
 
-#: templates/template-dashboard.php:850 assets/js/fanfiction-frontend.js:2150
+#: templates/template-dashboard.php:846 assets/js/fanfiction-frontend.js:2150
 msgid "Dismiss notification"
 msgstr "Tutup notifikasi"
 
-#: templates/template-dashboard.php:875 assets/js/fanfiction-frontend.js:2234
+#: templates/template-dashboard.php:871 assets/js/fanfiction-frontend.js:2234
 msgid "No notifications"
 msgstr "Tidak ada notifikasi"
 
-#: templates/template-dashboard.php:916
+#: templates/template-dashboard.php:912
 msgid "Followed series: new stories"
 msgstr "Seri yang saya ikuti: cerita baru"
 
-#: templates/template-dashboard.php:941
+#: templates/template-dashboard.php:937
 msgid "New stories in followed series"
 msgstr "Cerita baru di seri yang saya ikuti"
 
-#: templates/template-dashboard.php:954
+#: templates/template-dashboard.php:950
 msgid "Recent Activity"
 msgstr "Aktivitas terbaru"
 
-#: templates/template-dashboard.php:981 templates/template-dashboard.php:1000 templates/template-dashboard.php:1029
+#: templates/template-dashboard.php:977 templates/template-dashboard.php:996 templates/template-dashboard.php:1025
 msgid "Show More"
 msgstr "Tampilkan lebih banyak"
 
-#: templates/template-dashboard.php:993
+#: templates/template-dashboard.php:989
 msgid "Followed Series"
 msgstr "Seri yang saya ikuti"
 
-#: templates/template-dashboard.php:1012
+#: templates/template-dashboard.php:1008
 msgid "Bookmarked Chapters"
 msgstr "Bab dengan penanda"
 
@@ -11714,49 +11730,57 @@ msgstr "Perbarui profil"
 msgid "Profile navigation"
 msgstr "Navigasi profil"
 
-#: templates/template-error.php:25
-msgid "Something went wrong. Please try again."
-msgstr "Ada yang tidak beres. Silakan coba lagi."
+#: templates/template-error.php:19
+msgid "We could not find this story"
+msgstr "Cerita ini tidak ditemukan"
 
-#: templates/template-error.php:42
-msgid "Go to Main Page"
-msgstr "Buka halaman utama"
+#: templates/template-error.php:20
+msgid "The author may have removed it, or the address may have changed."
+msgstr "Mungkin penulis telah menghapusnya atau alamatnya berubah."
 
-#: templates/template-maintenance.php:32 templates/template-user-list.php:22
-msgid "Skip to main content"
-msgstr "Langsung ke konten utama"
+#: templates/template-error.php:23
+msgid "We could not find this chapter"
+msgstr "Bab ini tidak ditemukan"
 
-#: templates/template-maintenance.php:44
-msgid "Site Maintenance"
-msgstr "Situs dalam pemeliharaan"
+#: templates/template-error.php:24
+msgid "The author may have removed it, or it may have a new number."
+msgstr "Mungkin penulis telah menghapusnya atau nomornya berubah."
 
-#: templates/template-maintenance.php:45
-msgid "We are currently performing scheduled maintenance to improve your experience."
-msgstr "Kami sedang melakukan pemeliharaan terjadwal untuk meningkatkan pengalaman Anda."
+#: templates/template-error.php:27
+msgid "We could not find this member"
+msgstr "Anggota ini tidak ditemukan"
 
-#: templates/template-maintenance.php:49
-msgid "Reason:"
-msgstr "Alasan:"
+#: templates/template-error.php:28
+msgid "The account may have been closed, or the name may have changed."
+msgstr "Mungkin akunnya telah ditutup atau namanya berubah."
 
-#: templates/template-maintenance.php:56
-msgid "Estimated completion:"
-msgstr "Perkiraan selesai:"
+#: templates/template-error.php:34
+msgid "There is nothing to read here"
+msgstr "Tidak ada yang bisa dibaca di sini"
 
-#: templates/template-maintenance.php:63
-msgid "If you have urgent questions, please contact:"
-msgstr "Jika ada pertanyaan mendesak, hubungi:"
+#: templates/template-error.php:35
+msgid "This address does not lead to a story. Try a search instead."
+msgstr "Alamat ini tidak mengarah ke cerita mana pun. Coba cari saja."
 
-#: templates/template-maintenance.php:70
+#: templates/template-maintenance.php:20
+msgid "Maintenance mode is on. Visitors and members see this page instead of the fanfiction pages. Turn it off in the general settings."
+msgstr "Mode pemeliharaan aktif. Pengunjung dan anggota melihat halaman ini sebagai pengganti halaman fanfiction. Nonaktifkan di pengaturan umum."
+
+#: templates/template-maintenance.php:21
+msgid "Maintenance mode is off. Only administrators can see this page."
+msgstr "Mode pemeliharaan nonaktif. Hanya administrator yang bisa melihat halaman ini."
+
+#: templates/template-maintenance.php:22
 msgid "Admin Notice:"
 msgstr "Pemberitahuan untuk administrator:"
 
-#: templates/template-maintenance.php:71
-msgid "Maintenance mode is currently active. Regular users cannot access the site. Turn off maintenance mode in Settings > General."
-msgstr "Mode pemeliharaan aktif. Pengguna biasa tidak dapat mengakses situs. Nonaktifkan di Pengaturan > Umum."
+#: templates/template-maintenance.php:28
+msgid "We will be back soon"
+msgstr "Kami akan segera kembali"
 
-#: templates/template-maintenance.php:77
-msgid "We are currently performing scheduled maintenance. Please check back soon."
-msgstr "Kami sedang melakukan pemeliharaan terjadwal. Silakan kembali sebentar lagi."
+#: templates/template-maintenance.php:29
+msgid "The archive is closed for maintenance. The stories are safe and will be here when we open again."
+msgstr "Arsip ditutup untuk pemeliharaan. Cerita tetap aman dan akan ada di sini saat kami buka lagi."
 
 #: templates/template-profile-view.php:38
 msgid "Joined:"
@@ -12250,27 +12274,27 @@ msgstr "Info cerita"
 msgid "This story is hidden from the public."
 msgstr "Cerita ini disembunyikan dari publik."
 
-#: templates/template-user-list.php:29
+#: templates/template-user-list.php:27
 msgid "Authors Directory"
 msgstr "Direktori penulis"
 
-#: templates/template-user-list.php:30
+#: templates/template-user-list.php:28
 msgid "Browse all authors and discover their stories"
 msgstr "Jelajahi semua penulis dan temukan ceritanya"
 
 #. translators: %d: number of stories
-#: templates/template-user-list.php:106
+#: templates/template-user-list.php:104
 #, php-format
 msgid "%d visible story"
 msgid_plural "%d visible stories"
 msgstr[0] "%d cerita terlihat"
 msgstr[1] "%d cerita terlihat"
 
-#: templates/template-user-list.php:123
+#: templates/template-user-list.php:121
 msgid "Authors pagination"
 msgstr "Penomoran halaman penulis"
 
-#: templates/template-user-list.php:148
+#: templates/template-user-list.php:146
 msgid "No authors found."
 msgstr "Penulis tidak ditemukan."
 

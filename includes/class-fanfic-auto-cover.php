@@ -48,9 +48,23 @@ class Fanfic_Auto_Cover {
 	 * @return string
 	 */
 	public static function get_html( $story_id, $title ) {
-		$seed                                   = crc32( 'fanfic-cover-' . absint( $story_id ) );
-		list( $back, $ink, $color, $highlight ) = self::PALETTES[ $seed % count( self::PALETTES ) ];
-		$drawing                                = self::DRAWINGS[ intdiv( $seed, 16 ) % count( self::DRAWINGS ) ];
+		$seed = crc32( 'fanfic-cover-' . absint( $story_id ) );
+
+		return self::draw( $seed, $seed % count( self::PALETTES ), self::DRAWINGS[ intdiv( $seed, 16 ) % count( self::DRAWINGS ) ], $title );
+	}
+
+	/**
+	 * Draw a cover.
+	 *
+	 * @since 1.0.43
+	 * @param int    $seed    Number that chooses the sizes in the drawing.
+	 * @param int    $palette Position in PALETTES.
+	 * @param string $drawing One of DRAWINGS.
+	 * @param string $title   Title on the cover.
+	 * @return string
+	 */
+	public static function draw( $seed, $palette, $drawing, $title ) {
+		list( $back, $ink, $color, $highlight ) = self::PALETTES[ $palette ];
 		$numbers                                = array();
 		foreach ( str_split( md5( (string) $seed ), 2 ) as $pair ) {
 			$numbers[] = hexdec( $pair );

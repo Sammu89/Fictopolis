@@ -100,23 +100,13 @@ if ( $chapter_post && 'fanfiction_chapter' === $chapter_post->post_type ) {
 		// If story is hidden, check if user has permission to view restricted content.
 		if ( $story && 'publish' !== $story->post_status ) {
 			if ( ! fanfic_current_user_can_view_post( $chapter_post->ID ) ) {
-				// Show access denied message
-				?>
-				<div class="fanfic-content-wrapper fanfic-fullpage-message">
-					<div class="fanfic-message fanfic-message-error fanfic-message-fullpage" role="alert" aria-live="assertive">
-						<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span>
-						<span class="fanfic-message-content">
-							<strong class="fanfic-message-title"><?php esc_html_e( 'Access Denied', 'fanfiction-manager' ); ?></strong>
-							<span class="fanfic-message-text"><?php esc_html_e( 'This chapter is part of a story that is not currently visible to the public.', 'fanfiction-manager' ); ?></span>
-							<span class="fanfic-message-actions">
-								<a href="<?php echo esc_url( home_url( '/fanfiction/' ) ); ?>" class="fanfic-button">
-									<?php esc_html_e( 'Back to Stories', 'fanfiction-manager' ); ?>
-								</a>
-							</span>
-						</span>
-					</div>
-				</div>
-				<?php
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
+				echo Fanfic_System_Pages::get_message_html(
+					'private',
+					__( 'This chapter is not public', 'fanfiction-manager' ),
+					__( 'This chapter is part of a story that is not currently visible to the public.', 'fanfiction-manager' ),
+					'<div class="fanfic-buttons"><a href="' . esc_url( fanfic_get_story_archive_url() ) . '" class="fanfic-button">' . esc_html__( 'Back to Stories', 'fanfiction-manager' ) . '</a></div>'
+				);
 				return;
 			}
 		}

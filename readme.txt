@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.40
+Stable tag: 1.0.44
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,11 +62,21 @@ Its scripts and styles load only on its own pages, and on the pages where you pl
 
 == External services ==
 
+= Google reCAPTCHA =
+
 The plugin can use Google reCAPTCHA to stop automated registrations and reports. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
 
 When it is on, the registration form and the report form load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
 
 This service is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+
+= Usage statistics =
+
+An administrator can choose to send statistics about the site to the author of the plugin, Samuel Leça, to show whether the plugin is useful and where it has problems. This is off by default. It works only after an administrator ticks the box in the setup wizard or in Fanfiction > Settings > General.
+
+When it is on, the site sends these data once a week, and also within about an hour of a fatal error of the plugin: its address, the versions of the plugin, WordPress and PHP, the features of the plugin that are on, the total number of published stories, chapters, authors, views, likes and comments, the fatal errors of the plugin (type, file, line, version and number of times, without the message), and a random key that lets the site erase its reports. It never sends the text of stories, nor data about authors or readers. When an administrator unticks the box, the reports stop and the site asks the server to erase the ones it has.
+
+The data goes to sammu.freeboxos.fr. This service is provided by the author of the plugin: [privacy policy](https://github.com/Sammu89/fanfiction/blob/main/docs/statistics-privacy.md).
 
 == Privacy ==
 
@@ -78,6 +88,26 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.44 =
+* The setup wizard no longer says that continuing accepts statistics. The plugin never sent any.
+* An optional box, off by default, can let the site send usage statistics and fatal errors of the plugin to its author.
+
+= 1.0.43 =
+* New look for the error and maintenance pages, with a drawn cover in the style of the plugin. The error page also has a search box and the stories updated last.
+* The messages for visitors who need to log in, for closed registrations and for chapters that are not public have the same look.
+
+= 1.0.42 =
+* The maintenance mode now closes the fanfiction pages. Before, the setting did nothing. Administrators keep their access and the login page stays open.
+* The error and maintenance pages are no longer empty in block themes.
+* A story, chapter or member that does not exist shows the error page of the plugin, with a link to the main page.
+* In classic themes, the login, registration and password pages have a title, and the content width of the settings also applies.
+* The buttons of the story cards no longer take the look of the buttons of the theme.
+* The registration page keeps the message that registrations are closed.
+* Smaller corrections to the layouts on phones and in several themes.
+
+= 1.0.41 =
+* The plugin can be activated on a new site again. Versions 1.0.39 and 1.0.40 stopped with a critical error.
 
 = 1.0.40 =
 * The Fanfiction menu has a new order, with the submenus Browse and Dashboard, and a link to register.

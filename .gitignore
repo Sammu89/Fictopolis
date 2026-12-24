@@ -22,3 +22,6 @@ codex-chrome-fanfiction-remote/
 # Tests
 vendor/
 .phpunit.result.cache
+
+# Password of the statistics server
+statistics-server/config.php

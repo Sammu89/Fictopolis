@@ -102,6 +102,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-interactions.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cron-cleanup.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-privacy.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-usage-statistics.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-media-cleanup.php';
 
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-follows.php';
@@ -150,6 +151,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-home.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-display.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-system-pages.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-layouts.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-auto-cover.php';
 
@@ -208,6 +210,7 @@ class Fanfic_Core {
 		// Initialize template system
 		Fanfic_Templates::init();
 		Fanfic_Menu::init();
+		Fanfic_System_Pages::init();
 
 		// Initialize shortcodes
 		Fanfic_Shortcodes::init();
@@ -272,6 +275,7 @@ class Fanfic_Core {
 		Fanfic_Cron_Cleanup::init();
 		Fanfic_Media_Cleanup::init();
 		Fanfic_Privacy::init();
+		Fanfic_Usage_Statistics::init();
 
 		// Initialize co-author system
 		Fanfic_Coauthors::init();
@@ -1924,6 +1928,9 @@ class Fanfic_Core {
 			// In block themes the blocks of a page get the width of the theme, one by one
 			$custom_css .= ".fanfic-page .is-layout-constrained > [class*='fanfic-']:not(.fanfic-modal) { max-width: {$value}{$unit}; }";
 
+			// Classic themes limit each element of the content instead
+			$custom_css .= '#fanfiction-wrapper .entry-content > * { max-width: none; }';
+
 			wp_add_inline_style( 'fanfiction-frontend', $custom_css );
 		}
 	}
@@ -2564,13 +2571,14 @@ class Fanfic_Core {
 	 * Load plugin text domain for translations
 	 */
 	public function load_textdomain() {
+		add_filter( 'load_textdomain_mofile', array( __CLASS__, 'use_similar_translation' ) );
+		add_filter( 'load_script_translation_file', array( __CLASS__, 'use_similar_translation' ) );
+
 		load_plugin_textdomain(
 			'fanfiction-manager',
 			false,
 			dirname( plugin_basename( FANFIC_PLUGIN_FILE ) ) . '/languages/'
 		);
-		add_filter( 'load_textdomain_mofile', array( __CLASS__, 'use_similar_translation' ) );
-		add_filter( 'load_script_translation_file', array( __CLASS__, 'use_similar_translation' ) );
 	}
 
 	/**
@@ -2578,7 +2586,7 @@ class Fanfic_Core {
 	 *
 	 * WordPress shows English in Spanish (Mexico) when only Spanish (Spain) exists.
 	 *
-	 * @since 1.0.41
+	 * @since 1.0.45
 	 * @param string|false $file Path of a .mo or .json translation file.
 	 * @return string|false
 	 */
@@ -2625,6 +2633,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-roles-caps.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-templates.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-layouts.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-database-setup.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-fandoms.php';
@@ -2681,6 +2690,8 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-media-cleanup.php';
 		Fanfic_Media_Cleanup::schedule_cron();
 		Fanfic_Story_Status_Automation::schedule_cron();
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-usage-statistics.php';
+		Fanfic_Usage_Statistics::schedule_cron();
 
 		// Clean up legacy/duplicate cron hooks from older versions.
 		wp_clear_scheduled_hook( 'fanfic_daily_user_role_check' );
@@ -2711,6 +2722,8 @@ class Fanfic_Core {
 		Fanfic_Media_Cleanup::unschedule_cron();
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-status-automation.php';
 		Fanfic_Story_Status_Automation::unschedule_cron();
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-usage-statistics.php';
+		Fanfic_Usage_Statistics::unschedule_cron();
 		// Unschedule old cron jobs from previous versions (pre-v2.0)
 		wp_clear_scheduled_hook( 'fanfic_daily_sync_anonymous_likes' );
 		wp_unschedule_hook( 'fanfic_build_chapter_text_index' );
