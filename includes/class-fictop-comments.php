@@ -67,6 +67,7 @@ class Fictop_Comments {
 		add_filter( 'preprocess_comment', array( __CLASS__, 'block_banned_user_comment_submission' ) );
 		add_filter( 'preprocess_comment', array( __CLASS__, 'block_comment_on_hidden_content' ) );
 		add_filter( 'preprocess_comment', array( __CLASS__, 'validate_guest_comment_recaptcha' ) );
+		add_filter( 'preprocess_comment', array( __CLASS__, 'publish_first_comment' ) );
 	}
 
 	/**
@@ -588,6 +589,27 @@ class Fictop_Comments {
 				esc_html__( 'Commenting Disabled', 'fictopolis' ),
 				array( 'response' => 403 )
 			);
+		}
+
+		return $commentdata;
+	}
+
+	/**
+	 * Show the first comment of someone at once, as the comment form says.
+	 *
+	 * WordPress holds it by default until an administrator approves it. Manual approval of
+	 * every comment, the limit of links and the list of words to hold still work.
+	 *
+	 * @since 1.0.54
+	 * @param array $commentdata Raw comment payload.
+	 * @return array
+	 */
+	public static function publish_first_comment( $commentdata ) {
+		$post_id = isset( $commentdata['comment_post_ID'] ) ? absint( $commentdata['comment_post_ID'] ) : 0;
+		if ( self::is_fictopolis_comment_post( $post_id ) ) {
+			add_filter( 'pre_option_comment_previously_approved', '__return_zero' );
+		} else {
+			remove_filter( 'pre_option_comment_previously_approved', '__return_zero' );
 		}
 
 		return $commentdata;

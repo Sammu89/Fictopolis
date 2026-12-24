@@ -90,6 +90,9 @@ The plugin stores what members write and what readers do on the site, such as fo
 == Changelog ==
 
 = 1.0.54 =
+* The buttons of a chapter keep working after it is marked as read by itself. A script stopped with an error.
+* A prologue or chapter without a title has a name in the browser tab.
+* The first comment of a reader shows at once. WordPress held it for approval, without telling the reader.
 * The plugin now needs WordPress 6.1 or later. Before, it could stop with an error on older versions, when exporting or when choosing a menu.
 * No errors left in Plugin Check, the tool that WordPress.org uses to review plugins.
 
