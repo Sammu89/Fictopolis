@@ -189,6 +189,9 @@ class Fanfic_Shortcodes_Author {
 			return $avatar_html;
 		}
 
+		wp_enqueue_style( 'fanfic-glightbox' );
+		wp_enqueue_script( 'fanfic-glightbox' );
+
 		return sprintf(
 			'<a href="%1$s" class="fanfic-lightbox-trigger" data-type="image">%2$s</a>',
 			esc_url( $avatar_url ),

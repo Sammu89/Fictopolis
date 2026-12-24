@@ -929,7 +929,7 @@ class Fanfic_URL_Manager {
 	 * @since 1.0.27
 	 * @return bool
 	 */
-	private function is_plugin_page() {
+	public function is_plugin_page() {
 		$page_ids = array_filter( array_map( 'absint', (array) get_option( 'fanfic_system_page_ids', array() ) ) );
 
 		return get_query_var( 'fanfic_page' )

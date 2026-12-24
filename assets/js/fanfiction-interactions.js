@@ -611,7 +611,6 @@
 			const self = this;
 			const $controls = $button.closest('.fanfic-chapter-block-controls');
 			const chapterId = parseInt($controls.data('chapter-id') || $button.data('chapter-id'), 10) || 0;
-			const chapterTitle = String($button.data('chapter-title') || '').trim();
 			const $reasonSelect = $controls.find('.fanfic-block-reason-select').first();
 			const $reasonText = $controls.find('.fanfic-block-reason-text').first();
 			const blockReason = String($reasonSelect.val() || '').trim();
@@ -1645,8 +1644,6 @@
 	 * Initialize login-required buttons (show balloon on hover)
 	 */
 	initLoginRequiredButtons: function() {
-		const self = this;
-
 		// Show balloon on mouseenter for disabled buttons with login message
 		$(document).on('mouseenter', '.fanfic-button.requires-login', function() {
 			const $button = $(this);
@@ -2390,29 +2387,6 @@
 				return parsed && typeof parsed === 'object' ? parsed : {};
 			} catch (e) {
 				return {};
-			}
-		},
-
-		getAnonymousUuid: function() {
-			const key = 'fanfic_anonymous_uuid';
-			try {
-				let existing = window.localStorage.getItem(key);
-				if (existing && typeof existing === 'string') {
-					existing = existing.trim();
-				}
-				if (existing) {
-					return existing;
-				}
-				let generated = '';
-				if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-					generated = window.crypto.randomUUID();
-				} else {
-					generated = 'anon-' + Date.now() + '-' + Math.random().toString(16).slice(2) + '-' + Math.random().toString(16).slice(2);
-				}
-				window.localStorage.setItem(key, generated);
-				return generated;
-			} catch (e) {
-				return '';
 			}
 		},
 

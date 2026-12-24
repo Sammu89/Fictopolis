@@ -55,7 +55,7 @@ class Fanfic_Comments {
 		add_action( 'wp_ajax_fanfic_delete_comment', array( __CLASS__, 'ajax_delete_comment' ) );
 
 		// Enqueue comment scripts
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_comment_scripts' ) );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_comment_scripts' ), 20 ); // After the script is registered.
 
 		// Customize comment form defaults
 		add_filter( 'comment_form_defaults', array( __CLASS__, 'customize_comment_form' ) );
@@ -265,7 +265,7 @@ class Fanfic_Comments {
 			$remaining_minutes = max( 0, self::GRACE_PERIOD_MINUTES - floor( $elapsed_minutes ) );
 
 			// Build action buttons
-			$actions = '<div class="fanfic-comment-actions" data-comment-id="' . esc_attr( $comment->comment_ID ) . '">';
+			$actions = '<div class="fanfic-comment-actions" data-comment-id="' . esc_attr( $comment->comment_ID ) . '" data-comment-text="' . _wp_specialchars( $comment->comment_content, ENT_QUOTES, false, true ) . '">';
 
 			// Edit button
 			$actions .= '<button class="fanfic-comment-edit-button" data-comment-id="' . esc_attr( $comment->comment_ID ) . '" aria-label="' . esc_attr__( 'Edit comment', 'fanfiction-manager' ) . '">';
@@ -327,7 +327,7 @@ class Fanfic_Comments {
 
 		// Get comment
 		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
+		if ( ! $comment || ! in_array( get_post_type( (int) $comment->comment_post_ID ), array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Comment not found.', 'fanfiction-manager' ) ) );
 		}
 
@@ -400,7 +400,7 @@ class Fanfic_Comments {
 
 		// Get comment
 		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
+		if ( ! $comment || ! in_array( get_post_type( (int) $comment->comment_post_ID ), array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Comment not found.', 'fanfiction-manager' ) ) );
 		}
 

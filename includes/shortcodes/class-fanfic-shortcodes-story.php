@@ -116,6 +116,9 @@ class Fanfic_Shortcodes_Story {
 			return fanfic_get_auto_cover_html( get_the_title( $story_id ) );
 		}
 
+		wp_enqueue_style( 'fanfic-glightbox' );
+		wp_enqueue_script( 'fanfic-glightbox' );
+
 		return sprintf(
 			'<a href="%1$s" class="fanfic-lightbox-trigger" data-type="image"><img src="%1$s" class="%2$s" alt="%3$s" loading="lazy" /></a>',
 			esc_url( $image_url ),

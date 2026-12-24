@@ -730,7 +730,6 @@
          * Remove a specific value from a taxonomy
          */
         removeValueFromTaxonomy: function(taxonomy, valueText) {
-            var self = this;
             var customTaxonomies = window.fanficSearchBar && Array.isArray(window.fanficSearchBar.customTaxonomies) ? window.fanficSearchBar.customTaxonomies : [];
             var customTaxonomy = null;
 
@@ -1058,7 +1057,6 @@
 
         var $advancedSearchToggle = $('.fanfic-advanced-search-toggle');
         var $advancedSearchAccordion = $('#fanfic-advanced-search-panel');
-        var $advancedSearchFilters = $('.fanfic-advanced-search-filters');
         var $toggleIcon = $advancedSearchToggle.find('.dashicons');
         var $clearFiltersButton = $('#fanfic-clear-filters-button');
         var $searchInput = $('#fanfic-search-input');
@@ -1262,8 +1260,6 @@
         }
         initializeLiveFilteringState();
 
-        // Get single-select taxonomy list from PHP localization
-        var singleSelectTaxonomies = window.fanficSearchBar && window.fanficSearchBar.singleSelectTaxonomies ? window.fanficSearchBar.singleSelectTaxonomies : ['status', 'age', 'language'];
         var advancedSearchStateKey = 'fanficAdvancedSearchExpanded';
 
         function getAdvancedSearchExpandedState() {

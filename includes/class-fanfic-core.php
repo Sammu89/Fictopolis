@@ -369,6 +369,7 @@ class Fanfic_Core {
 
 		// Enqueue frontend styles and scripts
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
+		add_filter( 'pre_do_shortcode_tag', array( $this, 'enqueue_shortcode_assets' ), 10, 2 );
 	}
 
 	/**
@@ -2086,41 +2087,106 @@ class Fanfic_Core {
 	}
 
 	/**
-	 * Enqueue frontend styles and scripts
+	 * Load the assets only on the pages that use them
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	public function enqueue_frontend_assets() {
-		// Only enqueue on frontend
-		if ( is_admin() ) {
+		if ( $this->needs_frontend_assets() ) {
+			$this->enqueue_frontend_styles();
+			$this->enqueue_frontend_scripts();
 			return;
 		}
 
-		// Enqueue frontend CSS
-		wp_enqueue_style( 'dashicons' );
+		foreach ( array( 'fanfic_widget_recent_stories', 'fanfic_widget_featured_stories', 'fanfic_widget_most_followed' ) as $widget ) {
+			if ( is_active_widget( false, false, $widget ) ) {
+				$this->enqueue_frontend_styles();
+				return;
+			}
+		}
+	}
 
-		$css_file    = FANFIC_PLUGIN_DIR . 'assets/css/fanfiction-frontend.css';
-		$css_version = file_exists( $css_file ) ? (string) filemtime( $css_file ) : FANFIC_VERSION;
+	/**
+	 * Tell if this page shows something of the plugin
+	 *
+	 * @since 1.0.35
+	 * @return bool
+	 */
+	private function needs_frontend_assets() {
+		if ( Fanfic_URL_Manager::get_instance()->is_plugin_page() ) {
+			return true;
+		}
+
+		// Moderators can message and block an author from the admin bar.
+		if ( is_author() && ( current_user_can( 'moderate_fanfiction' ) || current_user_can( 'manage_options' ) ) ) {
+			return true;
+		}
+
+		// A banned user sees a notice on every page.
+		if ( fanfic_effective_is_user_logged_in() && in_array( 'fanfiction_banned_user', fanfic_get_effective_user_roles( get_current_user_id() ), true ) ) {
+			return true;
+		}
+
+		foreach ( $GLOBALS['wp_query']->posts as $post ) {
+			if ( $post instanceof WP_Post && preg_match_all( '/' . get_shortcode_regex() . '/', $post->post_content, $matches ) && array_filter( $matches[2], array( __CLASS__, 'is_own_shortcode' ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Load the assets for a shortcode outside of the main content, such as in a template
+	 *
+	 * @since 1.0.35
+	 * @param false|string $output Output that replaces the shortcode.
+	 * @param string       $tag    Shortcode name.
+	 * @return false|string
+	 */
+	public function enqueue_shortcode_assets( $output, $tag ) {
+		if ( ! is_admin() && ! is_feed() && did_action( 'wp' ) && self::is_own_shortcode( $tag ) ) {
+			$this->enqueue_frontend_styles();
+			$this->enqueue_frontend_scripts();
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Tell if a shortcode belongs to the plugin
+	 *
+	 * @since 1.0.35
+	 * @param string $tag Shortcode name.
+	 * @return bool
+	 */
+	private static function is_own_shortcode( $tag ) {
+		global $shortcode_tags;
+
+		$callback = isset( $shortcode_tags[ $tag ] ) ? $shortcode_tags[ $tag ] : null;
+		return is_array( $callback ) && is_string( $callback[0] ) && 0 === strpos( $callback[0], 'Fanfic_' );
+	}
+
+	/**
+	 * Enqueue frontend styles
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	private function enqueue_frontend_styles() {
+		if ( wp_style_is( 'fanfiction-frontend' ) ) {
+			return;
+		}
+
+		wp_enqueue_style( 'dashicons' );
 		wp_enqueue_style(
 			'fanfiction-frontend',
 			FANFIC_PLUGIN_URL . 'assets/css/fanfiction-frontend.css',
 			array(),
-			$css_version,
-			'all'
+			(string) filemtime( FANFIC_PLUGIN_DIR . 'assets/css/fanfiction-frontend.css' )
 		);
 		wp_add_inline_style( 'fanfiction-frontend', Fanfic_Appearance::get_css() );
-
-		$glightbox_css_file = FANFIC_PLUGIN_DIR . 'assets/css/glightbox.min.css';
-		if ( file_exists( $glightbox_css_file ) ) {
-			wp_enqueue_style(
-				'fanfic-glightbox',
-				FANFIC_PLUGIN_URL . 'assets/css/glightbox.min.css',
-				array(),
-				(string) filemtime( $glightbox_css_file ),
-				'all'
-			);
-		}
 
 		// Add inline styles for custom width settings
 		$page_width = get_option( 'fanfic_page_width', '1200px' );
@@ -2155,193 +2221,171 @@ class Fanfic_Core {
 
 			wp_add_inline_style( 'fanfiction-frontend', $custom_css );
 		}
+	}
 
-		// Enqueue frontend JS (if exists)
-		$js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfiction-frontend.js';
-		if ( file_exists( $js_file ) ) {
-			$js_version = (string) filemtime( $js_file );
-			wp_enqueue_script(
-				'fanfiction-frontend',
-				FANFIC_PLUGIN_URL . 'assets/js/fanfiction-frontend.js',
-				array( 'jquery' ),
-				$js_version,
-				true
-			);
-			wp_set_script_translations( 'fanfiction-frontend', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
-
-			// Localize script with AJAX URL and nonce
-			wp_localize_script(
-				'fanfiction-frontend',
-				'fanficAjax',
-				array(
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce'   => wp_create_nonce( 'fanfic_ajax_nonce' ),
-				)
-			);
+	/**
+	 * Enqueue frontend scripts
+	 *
+	 * @since 1.0.35
+	 * @return void
+	 */
+	private function enqueue_frontend_scripts() {
+		if ( wp_script_is( 'fanfiction-frontend' ) ) {
+			return;
 		}
 
-		$glightbox_js_file = FANFIC_PLUGIN_DIR . 'assets/js/glightbox.min.js';
-		if ( file_exists( $glightbox_js_file ) ) {
-			wp_enqueue_script(
-				'fanfic-glightbox',
-				FANFIC_PLUGIN_URL . 'assets/js/glightbox.min.js',
-				array(),
-				(string) filemtime( $glightbox_js_file ),
-				true
-			);
+		wp_enqueue_script(
+			'fanfiction-frontend',
+			FANFIC_PLUGIN_URL . 'assets/js/fanfiction-frontend.js',
+			array( 'jquery', 'wp-i18n' ),
+			(string) filemtime( FANFIC_PLUGIN_DIR . 'assets/js/fanfiction-frontend.js' ),
+			true
+		);
+		wp_set_script_translations( 'fanfiction-frontend', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
-			wp_add_inline_script(
-				'fanfic-glightbox',
-				"(function(){if(typeof GLightbox!=='function'){return;}document.addEventListener('DOMContentLoaded',function(){GLightbox({selector:'.fanfic-lightbox-trigger',touchNavigation:true,loop:false});});})();",
-				'after'
-			);
-		}
+		// The shortcodes that print an image to enlarge enqueue these.
+		wp_register_style( 'fanfic-glightbox', FANFIC_PLUGIN_URL . 'assets/css/glightbox.min.css', array(), FANFIC_VERSION );
+		wp_register_script( 'fanfic-glightbox', FANFIC_PLUGIN_URL . 'assets/js/glightbox.min.js', array(), FANFIC_VERSION, true );
+		wp_add_inline_script( 'fanfic-glightbox', "document.addEventListener('DOMContentLoaded',function(){GLightbox({selector:'.fanfic-lightbox-trigger',touchNavigation:true,loop:false});});" );
 
 		// Enqueue unified interactions JS (Phase 5)
-		$interactions_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfiction-interactions.js';
-		if ( file_exists( $interactions_js_file ) ) {
-			$interactions_js_version = (string) filemtime( $interactions_js_file );
-			$read_tracking_config = $this->get_read_tracking_config();
-			$allow_anonymous_reports = (bool) Fanfic_Settings::get_setting( 'allow_anonymous_reports', false );
-			$report_recaptcha_site_key = get_option( 'fanfic_recaptcha_site_key', '' );
-			wp_enqueue_script(
-				'fanfiction-interactions',
-				FANFIC_PLUGIN_URL . 'assets/js/fanfiction-interactions.js',
-				array( 'jquery', 'fanfiction-frontend' ),
-				$interactions_js_version,
-				true
-			);
-			wp_set_script_translations( 'fanfiction-interactions', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
+		$interactions_js_version = (string) filemtime( FANFIC_PLUGIN_DIR . 'assets/js/fanfiction-interactions.js' );
+		$read_tracking_config = $this->get_read_tracking_config();
+		$allow_anonymous_reports = (bool) Fanfic_Settings::get_setting( 'allow_anonymous_reports', false );
+		$report_recaptcha_site_key = get_option( 'fanfic_recaptcha_site_key', '' );
+		wp_enqueue_script(
+			'fanfiction-interactions',
+			FANFIC_PLUGIN_URL . 'assets/js/fanfiction-interactions.js',
+			array( 'jquery', 'fanfiction-frontend' ),
+			$interactions_js_version,
+			true
+		);
+		wp_set_script_translations( 'fanfiction-interactions', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
-			// Localize script with unified nonce name (same as frontend and likes/rating)
-			wp_localize_script(
-				'fanfiction-interactions',
-				'fanficAjax',
-				array(
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce'   => wp_create_nonce( 'fanfic_ajax_nonce' ),
-					'isLoggedIn' => fanfic_effective_is_user_logged_in(),
-					'allowAnonymousReports' => $allow_anonymous_reports,
-					'reportRecaptchaSiteKey' => $report_recaptcha_site_key,
-					'needsSync'  => fanfic_effective_is_user_logged_in() ? (bool) get_transient( 'fanfic_needs_sync_' . fanfic_get_effective_current_user_id() ) : false,
-					'enableDislikes' => (bool) Fanfic_Settings::get_setting( 'enable_dislikes', false ),
-				'canFeatureStories' => Fanfic_Featured_Stories::can_user_feature(),
-					'readTracking' => $read_tracking_config,
-					'strings' => array(
-						'ratingSubmitted'   => __( 'Rating submitted!', 'fanfiction-manager' ),
-						'ratingUpdated'     => __( 'Rating updated!', 'fanfiction-manager' ),
-						'liked'             => '', // No balloon - button text change is enough
-						'unliked'           => '', // No balloon - button text change is enough
-						'followAdded'     => '', // No balloon - button text change is enough
-						'followRemoved'   => '', // No balloon - button text change is enough
-						'markedRead'        => '', // No balloon - button text change is enough
-						'subscribed'        => __( 'Subscription successful!', 'fanfiction-manager' ),
-						'error'             => __( 'An error occurred. Please try again.', 'fanfiction-manager' ),
-						'rateLimited'       => __( 'Too many requests. Please wait a moment.', 'fanfiction-manager' ),
-						'loginRequired'     => __( 'You must be logged in to do that.', 'fanfiction-manager' ),
-					'copiedLink'        => __( 'Copied link.', 'fanfiction-manager' ),
-					'copyThisLinkPrompt' => __( 'Copy this link:', 'fanfiction-manager' ),
-					'anonymousReportsDisabled' => __( 'Anonymous reports are disabled. Please log in to report content.', 'fanfiction-manager' ),
-					'reportReasonRequired' => __( 'Please choose a report reason.', 'fanfiction-manager' ),
-					'reportDetailsRequired' => __( 'Please add details when selecting Other.', 'fanfiction-manager' ),
-						'reportAlreadySubmitted' => __( 'You have already reported this version of the content. You can report it again after it receives a qualifying update.', 'fanfiction-manager' ),
-						'reportedState'     => __( 'Reported', 'fanfiction-manager' ),
-						'reportLabel'       => __( 'Report', 'fanfiction-manager' ),
-						'reportSubmitted'   => __( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fanfiction-manager' ),
-						'recaptchaLoadFailed' => __( 'Could not load reCAPTCHA. Please refresh and try again.', 'fanfiction-manager' ),
-						'recaptchaRequired'  => __( 'Please complete the reCAPTCHA verification and try again.', 'fanfiction-manager' ),
-						'featureStory'       => __( 'Feature', 'fanfiction-manager' ),
-						'unfeatureStory'     => __( 'Unfeature', 'fanfiction-manager' ),
-						'modMessageSent'     => __( 'Message sent successfully.', 'fanfiction-manager' ),
-						'modMessageOpenState'=> __( 'Open Moderation Chat', 'fanfiction-manager' ),
-						'modMessageOpenStateDirect' => __( 'Open Conversation', 'fanfiction-manager' ),
-						'modMessageError'    => __( 'Failed to send message. Please try again.', 'fanfiction-manager' ),
-						'modMessageTooLong'  => __( 'Message must be between 1 and 1000 characters.', 'fanfiction-manager' ),
-						'modMessageEmpty'    => __( 'Please enter a message before sending.', 'fanfiction-manager' ),
-						'modThreadLoading'   => __( 'Loading conversation...', 'fanfiction-manager' ),
-						'modThreadEmpty'     => __( 'No messages yet. Send the first message to moderation.', 'fanfiction-manager' ),
-						'modThreadEmptyDirect' => __( 'No messages yet in this conversation.', 'fanfiction-manager' ),
-						'modThreadUnread'    => __( 'New moderator reply', 'fanfiction-manager' ),
-						'modThreadClosed'    => __( 'This conversation is closed.', 'fanfiction-manager' ),
-						'modThreadNotStarted' => __( 'Moderation has not started this conversation yet.', 'fanfiction-manager' ),
-						'modThreadPreviewBanned' => __( 'Preview mode: this account is not actually banned.', 'fanfiction-manager' ),
-						'modModalTitleRestriction' => __( 'Moderation Chat', 'fanfiction-manager' ),
-						'modModalTitleDirect' => __( 'Direct Moderation Message', 'fanfiction-manager' ),
-						'modModalDescriptionRestriction' => __( 'Use this chat to discuss a restriction with moderators.', 'fanfiction-manager' ),
-						'modModalDescriptionDirectAuthor' => __( 'Use this chat to reply to a moderator-initiated conversation.', 'fanfiction-manager' ),
-						'modModalDescriptionDirectModerator' => __( 'Use this chat to send direct messages to this user.', 'fanfiction-manager' ),
-						'modModalSendLabelRestriction' => __( 'Send message:', 'fanfiction-manager' ),
-						'modModalSendLabelDirect' => __( 'Send message:', 'fanfiction-manager' ),
-						'modModalPlaceholderRestriction' => __( 'Write your message to moderation...', 'fanfiction-manager' ),
-						'modModalPlaceholderDirect' => __( 'Write your message...', 'fanfiction-manager' ),
-						'modModalSubmitRestriction' => __( 'Send Message', 'fanfiction-manager' ),
-						'modModalSubmitDirect' => __( 'Send Message', 'fanfiction-manager' ),
-						'chapterBlockReasonRequired' => __( 'Please choose a block reason.', 'fanfiction-manager' ),
-						'chapterBlockConfirm' => __( 'Block this chapter? Authors will be limited to view-only access.', 'fanfiction-manager' ),
-						'chapterUnblockConfirm' => __( 'Unblock this chapter?', 'fanfiction-manager' ),
-						'chapterBlocking'    => __( 'Blocking...', 'fanfiction-manager' ),
-						'chapterUnblocking'  => __( 'Unblocking...', 'fanfiction-manager' ),
-						'chapterBlock'       => __( 'Block', 'fanfiction-manager' ),
-						'chapterUnblock'     => __( 'Unblock', 'fanfiction-manager' ),
-						'chapterBlocked'     => __( 'Blocked', 'fanfiction-manager' ),
-						'chapterVisible'     => __( 'Visible', 'fanfiction-manager' ),
-						'chapterHidden'      => __( 'Hidden', 'fanfiction-manager' ),
-						'profileBlockUser'   => __( 'Block User', 'fanfiction-manager' ),
-						'profileUnblockUser' => __( 'Unblock User', 'fanfiction-manager' ),
-						'profileBanConfirm'  => __( 'Block %s?', 'fanfiction-manager' ),
-						'profileUnbanConfirm' => __( 'Unblock %s?', 'fanfiction-manager' ),
-						'profileBlocking'    => __( 'Blocking...', 'fanfiction-manager' ),
-						'profileUnblocking'  => __( 'Unblocking...', 'fanfiction-manager' ),
-					),
-				)
-			);
-		}
+		// Localize script with unified nonce name (same as frontend and likes/rating)
+		wp_localize_script(
+			'fanfiction-interactions',
+			'fanficAjax',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'fanfic_ajax_nonce' ),
+				'isLoggedIn' => fanfic_effective_is_user_logged_in(),
+				'allowAnonymousReports' => $allow_anonymous_reports,
+				'reportRecaptchaSiteKey' => $report_recaptcha_site_key,
+				'needsSync'  => fanfic_effective_is_user_logged_in() ? (bool) get_transient( 'fanfic_needs_sync_' . fanfic_get_effective_current_user_id() ) : false,
+				'enableDislikes' => (bool) Fanfic_Settings::get_setting( 'enable_dislikes', false ),
+			'canFeatureStories' => Fanfic_Featured_Stories::can_user_feature(),
+				'readTracking' => $read_tracking_config,
+				'strings' => array(
+					'ratingSubmitted'   => __( 'Rating submitted!', 'fanfiction-manager' ),
+					'ratingUpdated'     => __( 'Rating updated!', 'fanfiction-manager' ),
+					'liked'             => '', // No balloon - button text change is enough
+					'unliked'           => '', // No balloon - button text change is enough
+					'followAdded'     => '', // No balloon - button text change is enough
+					'followRemoved'   => '', // No balloon - button text change is enough
+					'markedRead'        => '', // No balloon - button text change is enough
+					'subscribed'        => __( 'Subscription successful!', 'fanfiction-manager' ),
+					'error'             => __( 'An error occurred. Please try again.', 'fanfiction-manager' ),
+					'rateLimited'       => __( 'Too many requests. Please wait a moment.', 'fanfiction-manager' ),
+					'loginRequired'     => __( 'You must be logged in to do that.', 'fanfiction-manager' ),
+				'copiedLink'        => __( 'Copied link.', 'fanfiction-manager' ),
+				'copyThisLinkPrompt' => __( 'Copy this link:', 'fanfiction-manager' ),
+				'anonymousReportsDisabled' => __( 'Anonymous reports are disabled. Please log in to report content.', 'fanfiction-manager' ),
+				'reportReasonRequired' => __( 'Please choose a report reason.', 'fanfiction-manager' ),
+				'reportDetailsRequired' => __( 'Please add details when selecting Other.', 'fanfiction-manager' ),
+					'reportAlreadySubmitted' => __( 'You have already reported this version of the content. You can report it again after it receives a qualifying update.', 'fanfiction-manager' ),
+					'reportedState'     => __( 'Reported', 'fanfiction-manager' ),
+					'reportLabel'       => __( 'Report', 'fanfiction-manager' ),
+					'reportSubmitted'   => __( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fanfiction-manager' ),
+					'recaptchaLoadFailed' => __( 'Could not load reCAPTCHA. Please refresh and try again.', 'fanfiction-manager' ),
+					'recaptchaRequired'  => __( 'Please complete the reCAPTCHA verification and try again.', 'fanfiction-manager' ),
+					'featureStory'       => __( 'Feature', 'fanfiction-manager' ),
+					'unfeatureStory'     => __( 'Unfeature', 'fanfiction-manager' ),
+					'modMessageSent'     => __( 'Message sent successfully.', 'fanfiction-manager' ),
+					'modMessageOpenState'=> __( 'Open Moderation Chat', 'fanfiction-manager' ),
+					'modMessageOpenStateDirect' => __( 'Open Conversation', 'fanfiction-manager' ),
+					'modMessageError'    => __( 'Failed to send message. Please try again.', 'fanfiction-manager' ),
+					'modMessageTooLong'  => __( 'Message must be between 1 and 1000 characters.', 'fanfiction-manager' ),
+					'modMessageEmpty'    => __( 'Please enter a message before sending.', 'fanfiction-manager' ),
+					'modThreadLoading'   => __( 'Loading conversation...', 'fanfiction-manager' ),
+					'modThreadEmpty'     => __( 'No messages yet. Send the first message to moderation.', 'fanfiction-manager' ),
+					'modThreadEmptyDirect' => __( 'No messages yet in this conversation.', 'fanfiction-manager' ),
+					'modThreadUnread'    => __( 'New moderator reply', 'fanfiction-manager' ),
+					'modThreadClosed'    => __( 'This conversation is closed.', 'fanfiction-manager' ),
+					'modThreadNotStarted' => __( 'Moderation has not started this conversation yet.', 'fanfiction-manager' ),
+					'modThreadPreviewBanned' => __( 'Preview mode: this account is not actually banned.', 'fanfiction-manager' ),
+					'modModalTitleRestriction' => __( 'Moderation Chat', 'fanfiction-manager' ),
+					'modModalTitleDirect' => __( 'Direct Moderation Message', 'fanfiction-manager' ),
+					'modModalDescriptionRestriction' => __( 'Use this chat to discuss a restriction with moderators.', 'fanfiction-manager' ),
+					'modModalDescriptionDirectAuthor' => __( 'Use this chat to reply to a moderator-initiated conversation.', 'fanfiction-manager' ),
+					'modModalDescriptionDirectModerator' => __( 'Use this chat to send direct messages to this user.', 'fanfiction-manager' ),
+					'modModalSendLabelRestriction' => __( 'Send message:', 'fanfiction-manager' ),
+					'modModalSendLabelDirect' => __( 'Send message:', 'fanfiction-manager' ),
+					'modModalPlaceholderRestriction' => __( 'Write your message to moderation...', 'fanfiction-manager' ),
+					'modModalPlaceholderDirect' => __( 'Write your message...', 'fanfiction-manager' ),
+					'modModalSubmitRestriction' => __( 'Send Message', 'fanfiction-manager' ),
+					'modModalSubmitDirect' => __( 'Send Message', 'fanfiction-manager' ),
+					'chapterBlockReasonRequired' => __( 'Please choose a block reason.', 'fanfiction-manager' ),
+					'chapterBlockConfirm' => __( 'Block this chapter? Authors will be limited to view-only access.', 'fanfiction-manager' ),
+					'chapterUnblockConfirm' => __( 'Unblock this chapter?', 'fanfiction-manager' ),
+					'chapterBlocking'    => __( 'Blocking...', 'fanfiction-manager' ),
+					'chapterUnblocking'  => __( 'Unblocking...', 'fanfiction-manager' ),
+					'chapterBlock'       => __( 'Block', 'fanfiction-manager' ),
+					'chapterUnblock'     => __( 'Unblock', 'fanfiction-manager' ),
+					'chapterBlocked'     => __( 'Blocked', 'fanfiction-manager' ),
+					'chapterVisible'     => __( 'Visible', 'fanfiction-manager' ),
+					'chapterHidden'      => __( 'Hidden', 'fanfiction-manager' ),
+					'profileBlockUser'   => __( 'Block User', 'fanfiction-manager' ),
+					'profileUnblockUser' => __( 'Unblock User', 'fanfiction-manager' ),
+					'profileBanConfirm'  => __( 'Block %s?', 'fanfiction-manager' ),
+					'profileUnbanConfirm' => __( 'Unblock %s?', 'fanfiction-manager' ),
+					'profileBlocking'    => __( 'Blocking...', 'fanfiction-manager' ),
+					'profileUnblocking'  => __( 'Unblocking...', 'fanfiction-manager' ),
+				),
+			)
+		);
 
 		// Recent Activity tracker (localStorage-based, no server storage)
-		$activity_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfic-recent-activity.js';
-		if ( file_exists( $activity_js_file ) ) {
-			global $wp_locale;
-			$activity_js_version = (string) filemtime( $activity_js_file );
-			wp_enqueue_script(
-				'fanfic-recent-activity',
-				FANFIC_PLUGIN_URL . 'assets/js/fanfic-recent-activity.js',
-				array( 'fanfiction-interactions' ),
-				$activity_js_version,
-				true
-			);
-			wp_set_script_translations( 'fanfic-recent-activity', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
+		global $wp_locale;
+		$activity_js_version = (string) filemtime( FANFIC_PLUGIN_DIR . 'assets/js/fanfic-recent-activity.js' );
+		wp_enqueue_script(
+			'fanfic-recent-activity',
+			FANFIC_PLUGIN_URL . 'assets/js/fanfic-recent-activity.js',
+			array( 'fanfiction-interactions' ),
+			$activity_js_version,
+			true
+		);
+		wp_set_script_translations( 'fanfic-recent-activity', 'fanfiction-manager', FANFIC_PLUGIN_DIR . 'languages' );
 
-			wp_localize_script(
-				'fanfic-recent-activity',
-				'fanficActivity',
-				array(
-					'dateFormat' => get_option( 'date_format', 'F j, Y' ),
-					'timeFormat' => str_replace( ':s', '', get_option( 'time_format', 'H:i' ) ),
-					'locale'     => array(
-						'months'      => array_values( $wp_locale->month ),
-						'monthsShort' => array_values( $wp_locale->month_abbrev ),
-						'days'        => array_values( $wp_locale->weekday ),
-						'daysShort'   => array_values( $wp_locale->weekday_abbrev ),
-						'meridiem'    => $wp_locale->meridiem,
-					),
-					'strings'    => array(
-						'emptyMessage' => __( 'No recent activity', 'fanfiction-manager' ),
-						'showMore'     => __( 'Show more', 'fanfiction-manager' ),
-						'clearAll'     => __( 'Clear all', 'fanfiction-manager' ),
-						'dismiss'      => __( 'Dismiss', 'fanfiction-manager' ),
-					),
-				)
-			);
-		}
+		wp_localize_script(
+			'fanfic-recent-activity',
+			'fanficActivity',
+			array(
+				'dateFormat' => get_option( 'date_format', 'F j, Y' ),
+				'timeFormat' => str_replace( ':s', '', get_option( 'time_format', 'H:i' ) ),
+				'locale'     => array(
+					'months'      => array_values( $wp_locale->month ),
+					'monthsShort' => array_values( $wp_locale->month_abbrev ),
+					'days'        => array_values( $wp_locale->weekday ),
+					'daysShort'   => array_values( $wp_locale->weekday_abbrev ),
+					'meridiem'    => $wp_locale->meridiem,
+				),
+				'strings'    => array(
+					'emptyMessage' => __( 'No recent activity', 'fanfiction-manager' ),
+					'showMore'     => __( 'Show more', 'fanfiction-manager' ),
+					'clearAll'     => __( 'Clear all', 'fanfiction-manager' ),
+					'dismiss'      => __( 'Dismiss', 'fanfiction-manager' ),
+				),
+			)
+		);
 
-		$load_more_js_file = FANFIC_PLUGIN_DIR . 'assets/js/fanfic-load-more.js';
 		$is_fanfic_frontend_page = (bool) get_query_var( 'fanfic_page' ) || is_post_type_archive( 'fanfiction_story' );
-		if ( $is_fanfic_frontend_page && file_exists( $load_more_js_file ) ) {
+		if ( $is_fanfic_frontend_page ) {
 			wp_enqueue_script(
 				'fanfic-load-more',
 				FANFIC_PLUGIN_URL . 'assets/js/fanfic-load-more.js',
 				array( 'jquery' ),
-				(string) filemtime( $load_more_js_file ),
+				(string) filemtime( FANFIC_PLUGIN_DIR . 'assets/js/fanfic-load-more.js' ),
 				true
 			);
 
