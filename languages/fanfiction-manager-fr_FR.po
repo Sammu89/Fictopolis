@@ -2,9 +2,9 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fanfiction Manager 1.0.44\n"
+"Project-Id-Version: Fanfiction Manager 1.0.45\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24T14:58:33+00:00\n"
+"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
 "PO-Revision-Date: 2026-12-24T11:55:36+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1368,7 +1368,7 @@ msgstr[1] "%d messages non lus"
 msgid "%1$s and %2$s"
 msgstr "%1$s et %2$s"
 
-#: includes/class-fanfic-admin.php:1033 includes/class-fanfic-core.php:2808 includes/class-fanfic-core.php:2821 includes/class-fanfic-database-setup.php:969 includes/class-fanfic-database-setup.php:985 includes/class-fanfic-templates.php:438 includes/class-fanfic-templates.php:462 includes/class-fanfic-templates.php:653 includes/class-fanfic-templates.php:1174 includes/class-fanfic-templates.php:1558
+#: includes/class-fanfic-admin.php:1033 includes/class-fanfic-core.php:2813 includes/class-fanfic-core.php:2826 includes/class-fanfic-database-setup.php:969 includes/class-fanfic-database-setup.php:985 includes/class-fanfic-templates.php:438 includes/class-fanfic-templates.php:462 includes/class-fanfic-templates.php:653 includes/class-fanfic-templates.php:1174 includes/class-fanfic-templates.php:1558
 msgid "Fanfiction Manager:"
 msgstr "Fanfiction Manager :"
 
@@ -3063,27 +3063,27 @@ msgstr "Impossible de traiter la réponse à l’invitation."
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "Les détails supplémentaires du blocage ne doivent pas dépasser 1000 caractères."
 
-#: includes/class-fanfic-core.php:2764
+#: includes/class-fanfic-core.php:2769
 msgid "Main page template"
 msgstr "Modèle de la page principale"
 
-#: includes/class-fanfic-core.php:2765
+#: includes/class-fanfic-core.php:2770
 msgid "Single story template"
 msgstr "Modèle d’histoire"
 
-#: includes/class-fanfic-core.php:2766
+#: includes/class-fanfic-core.php:2771
 msgid "Single chapter template"
 msgstr "Modèle de chapitre"
 
-#: includes/class-fanfic-core.php:2809
+#: includes/class-fanfic-core.php:2814
 msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
 msgstr "Le dossier « templates » de l’extension est absent ou illisible. Réinstallez l’extension pour le rétablir."
 
-#: includes/class-fanfic-core.php:2821
+#: includes/class-fanfic-core.php:2826
 msgid "Some template files are missing:"
 msgstr "Certains fichiers de modèles sont absents :"
 
-#: includes/class-fanfic-core.php:2827
+#: includes/class-fanfic-core.php:2832
 msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
 msgstr "Certaines pages peuvent mal fonctionner tant que ces fichiers manquent. Réinstallez l’extension pour les rétablir."
 
@@ -3231,7 +3231,7 @@ msgstr "Vaut aussi pour les histoires des profils, des séries, des collections 
 msgid "Cover"
 msgstr "Couverture"
 
-#: includes/class-fanfic-display.php:67 includes/class-fanfic-display.php:102 includes/class-fanfic-taxonomies-admin.php:116 includes/class-fanfic-taxonomies-admin.php:765 includes/fanfic-story-card.php:1118 includes/functions.php:1392 includes/functions.php:3817 includes/functions.php:5264 includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:117
+#: includes/class-fanfic-display.php:67 includes/class-fanfic-display.php:102 includes/class-fanfic-taxonomies-admin.php:116 includes/class-fanfic-taxonomies-admin.php:765 includes/fanfic-story-card.php:1121 includes/functions.php:1392 includes/functions.php:3817 includes/functions.php:5264 includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:117
 msgid "Fandoms"
 msgstr "Fandoms"
 
@@ -3255,15 +3255,15 @@ msgstr "Note moyenne"
 msgid "Summary"
 msgstr "Résumé"
 
-#: includes/class-fanfic-display.php:74 includes/class-fanfic-display.php:92 includes/class-fanfic-taxonomies-admin.php:104 includes/class-fanfic-taxonomies-admin.php:527 includes/class-fanfic-taxonomies.php:171 includes/class-fanfic-taxonomies.php:173 includes/fanfic-story-card.php:1181 includes/functions.php:1390 includes/functions.php:5254 includes/shortcodes/class-fanfic-shortcodes-search.php:442 templates/template-story-form.php:602
+#: includes/class-fanfic-display.php:74 includes/class-fanfic-display.php:92 includes/class-fanfic-taxonomies-admin.php:104 includes/class-fanfic-taxonomies-admin.php:527 includes/class-fanfic-taxonomies.php:171 includes/class-fanfic-taxonomies.php:173 includes/fanfic-story-card.php:1184 includes/functions.php:1390 includes/functions.php:5254 includes/shortcodes/class-fanfic-shortcodes-search.php:442 templates/template-story-form.php:602
 msgid "Genres"
 msgstr "Genres"
 
-#: includes/class-fanfic-display.php:75 includes/class-fanfic-display.php:101 includes/class-fanfic-taxonomies-admin.php:111 includes/fanfic-story-card.php:1211 includes/functions.php:1393 includes/functions.php:5283 includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:86
+#: includes/class-fanfic-display.php:75 includes/class-fanfic-display.php:101 includes/class-fanfic-taxonomies-admin.php:111 includes/fanfic-story-card.php:1214 includes/functions.php:1393 includes/functions.php:5283 includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr "Avertissements"
 
-#: includes/class-fanfic-display.php:76 includes/class-fanfic-display.php:105 includes/fanfic-story-card.php:1203
+#: includes/class-fanfic-display.php:76 includes/class-fanfic-display.php:105 includes/fanfic-story-card.php:1206
 msgid "Tags"
 msgstr "Étiquettes"
 
@@ -3271,11 +3271,11 @@ msgstr "Étiquettes"
 msgid "Custom taxonomies"
 msgstr "Taxonomies personnalisées"
 
-#: includes/class-fanfic-display.php:78 includes/class-fanfic-display.php:93 includes/class-fanfic-taxonomies-admin.php:247 includes/fanfic-story-card.php:1221 includes/fanfic-story-card.php:1222 includes/functions.php:1394 includes/shortcodes/class-fanfic-shortcodes-search.php:470 includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:140 templates/template-story-form.php:736 assets/js/fanfic-search-bar-frontend.js:389
+#: includes/class-fanfic-display.php:78 includes/class-fanfic-display.php:93 includes/class-fanfic-taxonomies-admin.php:247 includes/fanfic-story-card.php:1224 includes/fanfic-story-card.php:1225 includes/functions.php:1394 includes/shortcodes/class-fanfic-shortcodes-search.php:470 includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:140 templates/template-story-form.php:736 assets/js/fanfic-search-bar-frontend.js:389
 msgid "Language"
 msgstr "Langue"
 
-#: includes/class-fanfic-display.php:79 includes/class-fanfic-display.php:94 includes/class-fanfic-display.php:116 includes/fanfic-story-card.php:1227 includes/shortcodes/class-fanfic-shortcodes-story.php:491
+#: includes/class-fanfic-display.php:79 includes/class-fanfic-display.php:94 includes/class-fanfic-display.php:116 includes/fanfic-story-card.php:1230 includes/shortcodes/class-fanfic-shortcodes-story.php:491
 msgid "Translations"
 msgstr "Traductions"
 
@@ -3601,7 +3601,7 @@ msgstr "Il n’y a aucune histoire à exporter."
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr "Impossible d’écrire le fichier. Vérifiez l’espace disque libre du serveur."
 
-#: includes/class-fanfic-fandoms.php:318 includes/class-fanfic-moderation-stamps.php:367 includes/class-fanfic-moderation-stamps.php:460 includes/class-fanfic-moderation.php:343 includes/class-fanfic-redirects.php:92 includes/class-fanfic-redirects.php:97 includes/class-fanfic-settings.php:1156 includes/class-fanfic-settings.php:1166 includes/class-fanfic-stories-table.php:287 includes/class-fanfic-wizard.php:900 includes/fanfic-story-card.php:1217 includes/shortcodes/class-fanfic-shortcodes-story.php:705 templates/template-dashboard.php:486
+#: includes/class-fanfic-fandoms.php:318 includes/class-fanfic-moderation-stamps.php:367 includes/class-fanfic-moderation-stamps.php:460 includes/class-fanfic-moderation.php:343 includes/class-fanfic-redirects.php:92 includes/class-fanfic-redirects.php:97 includes/class-fanfic-settings.php:1156 includes/class-fanfic-settings.php:1166 includes/class-fanfic-stories-table.php:287 includes/class-fanfic-wizard.php:900 includes/fanfic-story-card.php:1220 includes/shortcodes/class-fanfic-shortcodes-story.php:705 templates/template-dashboard.php:486
 msgid "Unknown"
 msgstr "Inconnu"
 
@@ -3752,7 +3752,7 @@ msgstr "Bienvenue et création de compte"
 msgid "Only for visitors who are not logged in."
 msgstr "Uniquement pour les visiteurs non connectés."
 
-#: includes/class-fanfic-home.php:191 includes/fanfic-story-card.php:1261
+#: includes/class-fanfic-home.php:191 includes/fanfic-story-card.php:1264
 msgid "See the story"
 msgstr "Voir l’histoire"
 
@@ -5370,7 +5370,7 @@ msgstr "Invitations de coauteur"
 msgid "Reports sent"
 msgstr "Signalements envoyés"
 
-#: includes/class-fanfic-privacy.php:231 includes/class-fanfic-settings.php:3150 includes/fanfic-story-card.php:1252 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1252
+#: includes/class-fanfic-privacy.php:231 includes/class-fanfic-settings.php:3150 includes/fanfic-story-card.php:1255 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1252
 msgid "Details"
 msgstr "Détails"
 
@@ -9141,62 +9141,62 @@ msgid "Updated"
 msgstr "Mise à jour"
 
 #. translators: %s: word count
-#: includes/fanfic-story-card.php:851
+#: includes/fanfic-story-card.php:854
 #, php-format
 msgid "Word count: %s"
 msgstr "Nombre de mots : %s"
 
 #. translators: %s: view count
-#: includes/fanfic-story-card.php:856
+#: includes/fanfic-story-card.php:859
 #, php-format
 msgid "Views: %s"
 msgstr "Vues : %s"
 
 #. translators: %s: like count
-#: includes/fanfic-story-card.php:861
+#: includes/fanfic-story-card.php:864
 #, php-format
 msgid "Likes: %s"
 msgstr "J’aime : %s"
 
 #. translators: %s: follow count
-#: includes/fanfic-story-card.php:866
+#: includes/fanfic-story-card.php:869
 #, php-format
 msgid "Follows: %s"
 msgstr "Abonnés : %s"
 
 #. translators: %s: average rating
-#: includes/fanfic-story-card.php:871
+#: includes/fanfic-story-card.php:874
 #, php-format
 msgid "Rating: %s"
 msgstr "Note : %s"
 
 #. translators: %s: age rating
-#: includes/fanfic-story-card.php:1014 includes/shortcodes/class-fanfic-shortcodes-story.php:1202
+#: includes/fanfic-story-card.php:1017 includes/shortcodes/class-fanfic-shortcodes-story.php:1202
 #, php-format
 msgid "Age rating: %s"
 msgstr "Classification par âge : %s"
 
-#: includes/fanfic-story-card.php:1118 assets/js/fanfic-search-bar-frontend.js:391
+#: includes/fanfic-story-card.php:1121 assets/js/fanfic-search-bar-frontend.js:391
 msgid "Fandom"
 msgstr "Fandom"
 
-#: includes/fanfic-story-card.php:1126 includes/fanfic-story-card.php:1128 includes/shortcodes/class-fanfic-shortcodes-chapter.php:124 includes/shortcodes/class-fanfic-shortcodes-chapter.php:125
+#: includes/fanfic-story-card.php:1129 includes/fanfic-story-card.php:1131 includes/shortcodes/class-fanfic-shortcodes-chapter.php:124 includes/shortcodes/class-fanfic-shortcodes-chapter.php:125
 msgid "Following"
 msgstr "Suivi"
 
-#: includes/fanfic-story-card.php:1144 includes/shortcodes/class-fanfic-shortcodes-buttons.php:832 assets/js/fanfic-recent-activity.js:385
+#: includes/fanfic-story-card.php:1147 includes/shortcodes/class-fanfic-shortcodes-buttons.php:832 assets/js/fanfic-recent-activity.js:385
 msgid "chapter"
 msgid_plural "chapters"
 msgstr[0] "chapitre"
 msgstr[1] "chapitres"
 
 #. translators: %s: number of words
-#: includes/fanfic-story-card.php:1147
+#: includes/fanfic-story-card.php:1150
 #, php-format
 msgid "%s words"
 msgstr "%s mots"
 
-#: includes/fanfic-story-card.php:1259 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1187 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1236 templates/modal-warnings.php:61 assets/js/fanfiction-admin.js:274 assets/js/fanfiction-admin.js:1075 assets/js/fanfiction-admin.js:1309
+#: includes/fanfic-story-card.php:1262 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1187 includes/shortcodes/class-fanfic-shortcodes-buttons.php:1236 templates/modal-warnings.php:61 assets/js/fanfiction-admin.js:274 assets/js/fanfiction-admin.js:1075 assets/js/fanfiction-admin.js:1309
 msgid "Close"
 msgstr "Fermer"
 

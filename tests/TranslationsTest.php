@@ -107,4 +107,13 @@ class TranslationsTest extends Fanfic_Test_Case {
 		$this->assertSame( 6, fanfic_count_words( '彼女は帰った。' ) );
 		$this->assertSame( 5, fanfic_count_words( '她回家了，OK' ) );
 	}
+
+	public function test_the_color_of_a_status_does_not_depend_on_its_name() {
+		wp_insert_term( '休載中', 'fanfiction_status', array( 'slug' => 'paused-test' ) );
+		$story_id = $this->create_story( $this->create_user( 'author' ) );
+		wp_set_object_terms( $story_id, 'paused-test', 'fanfiction_status' );
+		Fanfic_Search_Index::update_index( $story_id );
+
+		$this->assertStringContainsString( 'fanfic-status status-paused-test"', fanfic_get_story_card_html( $story_id ) );
+	}
 }

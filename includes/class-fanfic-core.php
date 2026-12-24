@@ -42,7 +42,7 @@ class Fanfic_Core {
 	private function __construct() {
 		$this->load_dependencies();
 		// Load text domain immediately before any hooks (WordPress 6.7+ compatibility)
-		$this->load_textdomain();
+		self::load_textdomain();
 		$this->init_hooks();
 	}
 
@@ -2570,7 +2570,7 @@ class Fanfic_Core {
 	/**
 	 * Load plugin text domain for translations
 	 */
-	public function load_textdomain() {
+	public static function load_textdomain() {
 		add_filter( 'load_textdomain_mofile', array( __CLASS__, 'use_similar_translation' ) );
 		add_filter( 'load_script_translation_file', array( __CLASS__, 'use_similar_translation' ) );
 
@@ -2627,7 +2627,11 @@ class Fanfic_Core {
 		// Verify template files exist
 		self::verify_template_files();
 
+		// The default genres and pages are created in the language of the site
+		self::load_textdomain();
+
 		// Load all required classes for activation
+		require_once FANFIC_INCLUDES_DIR . 'functions.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-post-types.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-taxonomies.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-roles-caps.php';
