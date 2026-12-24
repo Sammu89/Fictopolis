@@ -40,7 +40,9 @@ For a site where only its owner publishes. It is chosen in the first step of the
 - Can view and edit any story or chapter on the platform (with edit stamps showing who modified what).
 - Can access the moderation queue to review, approve, or delete reported content (WordPress backend).
 - Can suspend or unsuspend users (by changing their role to Fictop_Banned_Users) via the user profile with "Ban user" link.
-- Can view author profiles and manage platform user list.
+- Can view author profiles and manage platform user list. Cannot appoint moderators, or suspend or reinstate someone of equal or higher rank. Editors of the WordPress site rank like moderators.
+- Can block, hide and feature stories, and change their genre and status. Cannot delete the stories and chapters of other people, or change the author of a story.
+- Has no rights over the pages, posts, media and categories of the WordPress site.
 - Inherits all Fictop_Author and Fictop_Reader permissions.
 
 **Fictop_Admin**
@@ -50,6 +52,7 @@ For a site where only its owner publishes. It is chosen in the first step of the
 - Can manage URL slugs and rewrite rules.
 - Can add custom CSS for the plugin.
 - Can access all moderation functions.
+- Can permanently delete any story or chapter and change the author of a story. Both go to the moderation log.
 - Inherits all Fictop_Mod permissions.
 - WordPress admins are automatically Fictop_Admin, but the inverse might not be true.
 

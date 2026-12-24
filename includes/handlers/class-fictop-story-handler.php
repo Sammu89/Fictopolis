@@ -1038,6 +1038,8 @@ class Fictop_Story_Handler {
 			return;
 		}
 
+		Fictop_Moderation_Log::log_content_deleted( $story_id );
+
 		// Delete all chapters first
 		$chapters = get_posts( array(
 			'post_type'      => 'fictopolis_chapter',

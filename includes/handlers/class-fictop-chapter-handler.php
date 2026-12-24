@@ -850,7 +850,7 @@ class Fictop_Chapter_Handler {
 		}
 
 		// Check permissions - accepted co-authors can manage chapters as well.
-		if ( ! fictop_current_user_can_edit( 'chapter', $chapter_id ) ) {
+		if ( ! fictop_current_user_can_delete_chapter( $chapter_id ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this chapter.', 'fictopolis' ) ) );
 		}
 
@@ -872,6 +872,7 @@ class Fictop_Chapter_Handler {
 		}
 
 		// Delete the chapter
+		Fictop_Moderation_Log::log_content_deleted( $chapter_id );
 		$result = wp_delete_post( $chapter_id, true );
 
 		// Check for errors

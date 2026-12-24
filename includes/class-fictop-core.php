@@ -1162,18 +1162,20 @@ class Fictop_Core {
 			)
 		);
 
-		$wp_admin_bar->add_node(
-			array(
-				'parent' => 'fictop-frontend-preview',
-				'id'     => 'fictop-story-action-change-author',
-				'title'  => esc_html__( 'Change Author', 'fictopolis' ),
-				'position' => 23,
-				'href'   => '#',
-				'meta'   => array(
-					'class' => 'fictop-admin-bar-change-author-trigger',
-				),
-			)
-		);
+		if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+			$wp_admin_bar->add_node(
+				array(
+					'parent' => 'fictop-frontend-preview',
+					'id'     => 'fictop-story-action-change-author',
+					'title'  => esc_html__( 'Change Author', 'fictopolis' ),
+					'position' => 23,
+					'href'   => '#',
+					'meta'   => array(
+						'class' => 'fictop-admin-bar-change-author-trigger',
+					),
+				)
+			);
+		}
 		}
 
 	/**
@@ -1281,18 +1283,20 @@ class Fictop_Core {
 				)
 			);
 
-			$wp_admin_bar->add_node(
-				array(
-					'parent' => 'fictop-frontend-preview',
-					'id'     => 'fictop-chapter-action-change-author',
-					'title'  => esc_html__( 'Change Story Author', 'fictopolis' ),
-					'position' => 22,
-					'href'   => '#',
-					'meta'   => array(
-						'class' => 'fictop-admin-bar-change-author-trigger',
-					),
-				)
-			);
+			if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+				$wp_admin_bar->add_node(
+					array(
+						'parent' => 'fictop-frontend-preview',
+						'id'     => 'fictop-chapter-action-change-author',
+						'title'  => esc_html__( 'Change Story Author', 'fictopolis' ),
+						'position' => 22,
+						'href'   => '#',
+						'meta'   => array(
+							'class' => 'fictop-admin-bar-change-author-trigger',
+						),
+					)
+				);
+			}
 		}
 
 	/**
@@ -1336,7 +1340,7 @@ class Fictop_Core {
 			)
 		);
 
-		if ( $target_user_id !== get_current_user_id() ) {
+		if ( Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			$is_banned = in_array( 'fictopolis_banned_user', (array) $user->roles, true );
 			$wp_admin_bar->add_node(
 				array(
@@ -1652,7 +1656,7 @@ class Fictop_Core {
 			$story_id = absint( $post_object->post_parent );
 		}
 
-		if ( $story_id > 0 && 'fictopolis_story' === get_post_type( $story_id ) ) {
+		if ( current_user_can( 'manage_fictopolis_settings' ) && $story_id > 0 && 'fictopolis_story' === get_post_type( $story_id ) ) {
 			$authors = get_users(
 				array(
 					'role__in' => array(
@@ -1787,7 +1791,7 @@ class Fictop_Core {
 				data-open-label="<?php echo esc_attr( __( 'Open Conversation', 'fictopolis' ) ); ?>">
 				<?php esc_html_e( 'Message User', 'fictopolis' ); ?>
 			</button>
-			<?php if ( $target_user_id !== get_current_user_id() ) : ?>
+			<?php if ( Fictop_Roles_Caps::can_current_user_change_target_status( $profile_user ) ) : ?>
 				<?php $is_target_banned = in_array( 'fictopolis_banned_user', (array) $profile_user->roles, true ); ?>
 				<button
 					type="button"

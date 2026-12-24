@@ -95,19 +95,19 @@ class Fictop_Roles_Caps {
 		);
 
 		// Create Fanfiction Moderator role
+		// Moderators manage stories and users of the plugin, not the posts, pages and media of the site.
+		// They block or hide the stories of others. Only administrators delete them.
 		$moderator_caps = array_merge(
-			$editor_caps,
+			$author_base_caps,
 			array(
 				'edit_fictopolis_stories'          => true,
 				'edit_others_fictopolis_stories'   => true,
 				'publish_fictopolis_stories'       => true,
 				'delete_fictopolis_stories'        => true,
-				'delete_others_fictopolis_stories' => true,
 				'edit_fictopolis_chapters'         => true,
 				'edit_others_fictopolis_chapters'  => true,
 				'publish_fictopolis_chapters'      => true,
 				'delete_fictopolis_chapters'       => true,
-				'delete_others_fictopolis_chapters'=> true,
 				'moderate_fictopolis'              => true,
 			)
 		);
@@ -121,8 +121,11 @@ class Fictop_Roles_Caps {
 		// Create Fanfiction Admin role
 		// Admin role has full control over plugin settings and inherits all moderator permissions
 		$admin_caps = array_merge(
+			$editor_caps,
 			$moderator_caps,
 			array(
+				'delete_others_fictopolis_stories'  => true,
+				'delete_others_fictopolis_chapters' => true,
 				'manage_fictopolis_settings'    => true,
 				'manage_fictopolis_taxonomies'  => true,
 				'manage_fictopolis_url_config'  => true,
@@ -152,6 +155,130 @@ class Fictop_Roles_Caps {
 		// NOTE: WordPress administrators do NOT get fanfiction capabilities added to their role.
 		// Instead, they inherit all permissions automatically via the cascade system in map_meta_cap().
 		// This uses the hierarchy: WordPress Admin >> Fanfiction Admin > Fanfiction Moderator > Fanfiction Author > Fanfiction Reader
+	}
+
+	/**
+	 * Check if a role of WordPress or of another plugin manages the content of the site.
+	 *
+	 * @since 1.0.51
+	 * @param string $role Role slug.
+	 * @return bool
+	 */
+	public static function is_site_staff_role( $role ) {
+		$role_object = 0 === strpos( $role, 'fictopolis_' ) ? null : get_role( $role );
+
+		return $role_object && $role_object->has_cap( 'edit_others_posts' );
+	}
+
+	/**
+	 * Get hierarchy rank for a role.
+	 *
+	 * @since 1.0.0
+	 * @param string $role Role slug.
+	 * @return int
+	 */
+	private static function get_role_rank( $role ) {
+		$ranks = array(
+			'administrator'        => 300,
+			'fictopolis_admin'     => 200,
+			'fictopolis_moderator' => 100,
+			'fictopolis_author'    => 20,
+			'fictopolis_reader'    => 10,
+			'fictopolis_banned_user' => 0,
+		);
+
+		if ( isset( $ranks[ $role ] ) ) {
+			return (int) $ranks[ $role ];
+		}
+
+		// Editors of the site rank like moderators, so moderators cannot suspend them.
+		return self::is_site_staff_role( $role ) ? 100 : -1;
+	}
+
+	/**
+	 * Get highest ranked role from a role list.
+	 *
+	 * @since 1.0.0
+	 * @param array $roles Role slugs.
+	 * @return string
+	 */
+	public static function get_highest_ranked_role( $roles ) {
+		if ( ! is_array( $roles ) || empty( $roles ) ) {
+			return '';
+		}
+
+		$highest_role = '';
+		$highest_rank = -1;
+
+		foreach ( $roles as $role ) {
+			$rank = self::get_role_rank( $role );
+			if ( $rank > $highest_rank ) {
+				$highest_rank = $rank;
+				$highest_role = $role;
+			}
+		}
+
+		if ( '' === $highest_role && ! empty( $roles[0] ) ) {
+			return sanitize_key( $roles[0] );
+		}
+
+		return $highest_role;
+	}
+
+	/**
+	 * Get effective hierarchy rank for a user.
+	 *
+	 * For banned users, original role is considered so rank checks are still enforced.
+	 *
+	 * @since 1.0.0
+	 * @param WP_User $user User object.
+	 * @return int
+	 */
+	private static function get_user_effective_rank( $user ) {
+		if ( ! ( $user instanceof WP_User ) ) {
+			return -1;
+		}
+
+		$highest_role = self::get_highest_ranked_role( (array) $user->roles );
+		$rank = self::get_role_rank( $highest_role );
+
+		if ( in_array( 'fictopolis_banned_user', (array) $user->roles, true ) ) {
+			$original_role = get_user_meta( $user->ID, 'fictop_original_role', true );
+			if ( is_array( $original_role ) ) {
+				$original_role = self::get_highest_ranked_role( $original_role );
+			}
+
+			if ( is_string( $original_role ) && '' !== $original_role ) {
+				$rank = max( $rank, self::get_role_rank( $original_role ) );
+			}
+		}
+
+		return $rank;
+	}
+
+	/**
+	 * Check if current user can change target user's status.
+	 *
+	 * @since 1.0.0
+	 * @param WP_User $target_user Target user.
+	 * @return bool
+	 */
+	public static function can_current_user_change_target_status( $target_user ) {
+		if ( ! ( $target_user instanceof WP_User ) ) {
+			return false;
+		}
+
+		$current_user = wp_get_current_user();
+		if ( ! ( $current_user instanceof WP_User ) ) {
+			return false;
+		}
+
+		// Banned users cannot perform moderation/admin actions, regardless of past role.
+		if ( in_array( 'fictopolis_banned_user', (array) $current_user->roles, true ) ) {
+			return false;
+		}
+
+		return self::get_user_effective_rank( $current_user ) > self::get_user_effective_rank( $target_user );
 	}
 
 	/**
@@ -297,11 +424,11 @@ class Fictop_Roles_Caps {
 			}
 		}
 
-		// Blocked content is moderation evidence: only moderators may delete it.
+		// Blocked content is moderation evidence: only administrators may delete it.
 		if ( in_array( $cap, array( 'delete_post', 'delete_fictopolis_story', 'delete_fictopolis_chapter' ), true ) && ! empty( $args[0] ) ) {
 			$post = get_post( $args[0] );
 			if ( $post && ( fictop_is_post_blocked( $post->ID ) || ( 'fictopolis_chapter' === $post->post_type && fictop_is_story_blocked( (int) $post->post_parent ) ) ) ) {
-				return array( 'moderate_fictopolis' );
+				return array( 'delete_others_fictopolis_stories' );
 			}
 		}
 

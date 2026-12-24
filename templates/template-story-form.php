@@ -1540,9 +1540,11 @@ if ( $is_edit_mode ) {
 												<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Block', 'fictopolis' ), 'dashicons-lock' ) ); ?>
 											</button>
 										<?php endif; ?>
-										<button type="button" class="fictop-button small danger fictop-delete-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" aria-label="<?php esc_attr_e( 'Delete chapter', 'fictopolis' ); ?>">
-											<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
-										</button>
+										<?php if ( fictop_current_user_can_delete_chapter( $chapter_id ) ) : ?>
+											<button type="button" class="fictop-button small danger fictop-delete-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" aria-label="<?php esc_attr_e( 'Delete chapter', 'fictopolis' ); ?>">
+												<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
+											</button>
+										<?php endif; ?>
 									<?php elseif ( ! $is_chapter_blocked ) : ?>
 										<a href="<?php echo esc_url( fictop_get_edit_chapter_url( $chapter_id ) ); ?>" class="fictop-button small fictop-edit-button" aria-label="<?php esc_attr_e( 'Edit chapter', 'fictopolis' ); ?>">
 											<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Edit', 'fictopolis' ), 'dashicons-edit' ) ); ?>

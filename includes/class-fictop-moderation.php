@@ -46,6 +46,7 @@ class Fictop_Moderation {
 				return array(
 					'unblock',
 					'chapter_unblock',
+					'comment_unblocked',
 				);
 			case 'message':
 				return array(
@@ -228,6 +229,7 @@ class Fictop_Moderation {
 			<form method="get">
 				<input type="hidden" name="page" value="fictopolis-moderation" />
 				<input type="hidden" name="tab" value="queue" />
+				<input type="hidden" name="status" value="<?php echo esc_attr( $status_filter ); ?>" />
 				<?php
 				$moderation_table->display();
 				?>
@@ -309,6 +311,7 @@ class Fictop_Moderation {
 					<option value="user" <?php selected( $target_filter, 'user' ); ?>><?php esc_html_e( 'Users', 'fictopolis' ); ?></option>
 					<option value="story" <?php selected( $target_filter, 'story' ); ?>><?php esc_html_e( 'Stories', 'fictopolis' ); ?></option>
 					<option value="chapter" <?php selected( $target_filter, 'chapter' ); ?>><?php esc_html_e( 'Chapters', 'fictopolis' ); ?></option>
+					<option value="collection" <?php selected( $target_filter, 'collection' ); ?>><?php esc_html_e( 'Collections', 'fictopolis' ); ?></option>
 					<option value="comment" <?php selected( $target_filter, 'comment' ); ?>><?php esc_html_e( 'Comments', 'fictopolis' ); ?></option>
 				</select>
 
@@ -349,19 +352,19 @@ class Fictop_Moderation {
 							$target_user = get_userdata( $log['target_id'] );
 							$target_name = $target_user ? $target_user->display_name : __( 'Unknown User', 'fictopolis' );
 							if ( $target_user ) {
-								$target_link = admin_url( 'user-edit.php?user_id=' . $log['target_id'] );
+								$target_link = fictop_get_user_profile_url( $target_user );
 							}
 						} elseif ( 'story' === $log['target_type'] ) {
 							$story = get_post( $log['target_id'] );
 							$target_name = $story ? $story->post_title : __( 'Unknown Story', 'fictopolis' );
 							if ( $story ) {
-								$target_link = get_edit_post_link( $log['target_id'] );
+								$target_link = fictop_get_edit_story_url( $story->ID );
 							}
 						} elseif ( 'chapter' === $log['target_type'] ) {
 							$chapter = get_post( $log['target_id'] );
 							$target_name = $chapter ? $chapter->post_title : __( 'Unknown Chapter', 'fictopolis' );
 							if ( $chapter ) {
-								$target_link = get_edit_post_link( $log['target_id'] );
+								$target_link = fictop_get_edit_chapter_url( $chapter->ID );
 							}
 						} elseif ( 'collection' === $log['target_type'] ) {
 							$collection = get_post( $log['target_id'] );
@@ -375,7 +378,7 @@ class Fictop_Moderation {
 							if ( $comment ) {
 								$post = get_post( $comment->comment_post_ID );
 								$target_name = $post ? $post->post_title : __( 'Unknown Comment Context', 'fictopolis' );
-								$target_link = get_edit_comment_link( $log['target_id'] );
+								$target_link = get_comment_link( $comment );
 							}
 						}
 
@@ -400,6 +403,12 @@ class Fictop_Moderation {
 							'report_deleted'       => array( 'label' => __( 'Report Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'message_ignored'      => array( 'label' => __( 'Message Ignored', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'message_deleted'      => array( 'label' => __( 'Message Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
+							'comment_unblocked'    => array( 'label' => __( 'Unblock', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
+							'chat_closed'          => array( 'label' => __( 'End Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
+							'chat_opened'          => array( 'label' => __( 'Enable Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
+							'author_changed'       => array( 'label' => __( 'Change Author', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
+							'story_deleted'        => array( 'label' => __( 'Delete Story', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
+							'chapter_deleted'      => array( 'label' => __( 'Delete Chapter', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
 						);
 						$badge = isset( $action_badges[ $log['action'] ] ) ? $action_badges[ $log['action'] ] : array( 'label' => ucfirst( str_replace( '_', ' ', $log['action'] ) ), 'class' => '' );
 						?>
@@ -505,9 +514,6 @@ class Fictop_Moderation {
 		}
 
 		$counts = Fictop_Moderation_Messages::get_status_counts();
-		if ( method_exists( 'Fictop_Moderation_Messages', 'count_needing_moderator' ) ) {
-			$counts['unread'] = Fictop_Moderation_Messages::count_needing_moderator();
-		}
 
 		// Get current sub-tab
 		$allowed_sub = array( 'unread', 'ignored', 'resolved', 'all' );
@@ -520,7 +526,7 @@ class Fictop_Moderation {
 		<ul class="subsubsub">
 			<?php
 			$sub_tabs = array(
-				'unread'   => __( 'Unread', 'fictopolis' ),
+				'unread'   => __( 'Pending', 'fictopolis' ),
 				'ignored'  => __( 'Ignored', 'fictopolis' ),
 				'resolved' => __( 'Resolved', 'fictopolis' ),
 				'all'      => __( 'All', 'fictopolis' ),

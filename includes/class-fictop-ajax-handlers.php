@@ -212,7 +212,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'edit_others_posts',
+				'capability' => 'manage_fictopolis_settings', // Only administrators change the author,
 			)
 		);
 
@@ -223,7 +223,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'edit_others_posts',
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -234,7 +234,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'edit_others_posts',
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -385,6 +385,26 @@ class Fictop_AJAX_Handlers {
 					$result->get_error_message()
 				);
 			} else {
+				// The previous author must not keep the right to edit the chapters.
+				$chapter_ids = get_posts(
+					array(
+						'post_type'      => 'fictopolis_chapter',
+						'post_parent'    => $story_id,
+						'author'         => $original_author_id,
+						'post_status'    => 'any',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
+				foreach ( $chapter_ids as $chapter_id ) {
+					wp_update_post(
+						array(
+							'ID'          => $chapter_id,
+							'post_author' => $new_author_id,
+						)
+					);
+				}
+
 				// Add to audit log
 				$log_entry = array(
 					'timestamp'      => current_time( 'timestamp', true ),
@@ -393,6 +413,15 @@ class Fictop_AJAX_Handlers {
 					'new_author_id'  => $new_author_id,
 				);
 				add_post_meta( $story_id, '_fictop_author_change_log', $log_entry );
+
+				$original_author = get_userdata( $original_author_id );
+				Fictop_Moderation_Log::insert(
+					$moderator_id,
+					'author_changed',
+					'story',
+					$story_id,
+					( $original_author ? $original_author->display_name : '#' . $original_author_id ) . ' → ' . $new_author->display_name
+				);
 				$updated_count++;
 			}
 		}
@@ -468,6 +497,10 @@ class Fictop_AJAX_Handlers {
 
 		$updated_count = 0;
 		foreach ( $story_ids as $story_id ) {
+			if ( 'fictopolis_story' !== get_post_type( $story_id ) ) {
+				continue;
+			}
+
 			// true for append
 			wp_set_post_terms( $story_id, $genre_ids, 'fictopolis_genre', true );
 			if ( class_exists( 'Fictop_Translations' ) && Fictop_Translations::is_enabled() ) {
@@ -532,6 +565,10 @@ class Fictop_AJAX_Handlers {
 
 		$updated_count = 0;
 		foreach ( $story_ids as $story_id ) {
+			if ( 'fictopolis_story' !== get_post_type( $story_id ) ) {
+				continue;
+			}
+
 			// false for append, to overwrite existing status
 			wp_set_post_terms( $story_id, $status_id, 'fictopolis_status', false );
 			if ( class_exists( 'Fictop_Search_Index' ) && method_exists( 'Fictop_Search_Index', 'update_index' ) ) {
@@ -2381,21 +2418,11 @@ class Fictop_AJAX_Handlers {
 						fictop_unblock_chapter( $target_id, $mod_id );
 					}
 				} elseif ( 'user' === $target_type ) {
-					// Reverse the ban.
 					$user = get_userdata( $target_id );
-					if ( $user ) {
-						$original_role = get_user_meta( $target_id, 'fictop_original_role', true );
-						$user->set_role( $original_role ?: 'fictopolis_author' );
-						delete_user_meta( $target_id, 'fictop_banned' );
-						delete_user_meta( $target_id, 'fictop_banned_by' );
-						delete_user_meta( $target_id, 'fictop_banned_at' );
-						delete_user_meta( $target_id, 'fictop_original_role' );
-						delete_user_meta( $target_id, 'fictop_suspension_reason' );
-						delete_user_meta( $target_id, 'fictop_suspension_reason_text' );
-						update_user_meta( $target_id, 'fictop_unbanned_by', $mod_id );
-						update_user_meta( $target_id, 'fictop_unbanned_at', current_time( 'mysql' ) );
-						do_action( 'fictop_user_unbanned', $target_id, $mod_id );
+					if ( ! $user || ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
+						wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 					}
+					Fictop_Users_Admin::unban_user( $user );
 				}
 				Fictop_Moderation_Messages::update_status( $message_id, 'resolved', $mod_id, $internal_note, $author_reply );
 				if ( function_exists( 'fictop_clear_restriction_reply_message' ) ) {

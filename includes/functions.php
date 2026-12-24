@@ -2570,6 +2570,28 @@ function fictop_get_chapter_block_controls_markup( $chapter_id ) {
 }
 
 /**
+ * Check whether the current user can delete a chapter.
+ *
+ * The author and co-authors of the story delete its chapters. Moderators, who can edit any chapter, cannot.
+ *
+ * @since 1.0.51
+ * @param int $chapter_id Chapter ID.
+ * @return bool
+ */
+function fictop_current_user_can_delete_chapter( $chapter_id ) {
+	if ( ! fictop_current_user_can_edit( 'chapter', $chapter_id ) ) {
+		return false;
+	}
+	if ( fictop_current_user_has_preview_cap( 'delete_fictopolis_chapter', $chapter_id ) ) {
+		return true;
+	}
+
+	return ! fictop_is_chapter_blocked( $chapter_id )
+		&& ! fictop_is_story_blocked( (int) wp_get_post_parent_id( $chapter_id ) )
+		&& fictop_current_user_is_content_owner( $chapter_id );
+}
+
+/**
  * Build chapter delete control markup.
  *
  * @since 2.6.0
@@ -2875,7 +2897,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 				$should_render_message_modal = true;
 			}
 
-			if ( $target_user_id !== $current_user_id ) {
+			if ( Fictop_Roles_Caps::can_current_user_change_target_status( $target_user ) ) {
 				$is_target_banned = in_array( 'fictopolis_banned_user', (array) $target_user->roles, true );
 				$block_label      = esc_html__( 'Block User', 'fictopolis' );
 				$unblock_label    = esc_html__( 'Unblock User', 'fictopolis' );

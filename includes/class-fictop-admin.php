@@ -59,6 +59,11 @@ class Fictop_Admin {
 			return false;
 		}
 
+		// Editors of the site keep their own screens when they also moderate stories.
+		if ( array_filter( $roles, array( 'Fictop_Roles_Caps', 'is_site_staff_role' ) ) ) {
+			return false;
+		}
+
 		return in_array( 'fictopolis_moderator', $roles, true ) || in_array( 'fictopolis_admin', $roles, true );
 	}
 
@@ -246,6 +251,11 @@ class Fictop_Admin {
 
 		global $pagenow;
 		$pagenow = is_string( $pagenow ) ? $pagenow : '';
+
+		// Form handlers and the comparison of story revisions check the permissions themselves.
+		if ( in_array( $pagenow, array( 'admin-post.php', 'revision.php' ), true ) ) {
+			return;
+		}
 
 		// Allow the fanfiction admin pages only.
 		if ( 'admin.php' === $pagenow ) {
