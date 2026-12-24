@@ -7871,6 +7871,16 @@ a.fanfic-botaozinho:hover,
 	font-size: 15px;
 }
 
+/* Only the window of the details has room for it */
+.search-story-card .search-story-card-fandoms-label {
+	display: none;
+}
+
+.search-story-card-fandoms-label {
+	color: var(--color-text-muted);
+	font-weight: 400;
+}
+
 /* The rows show these in their own style sheet */
 .search-story-card-byline-fandoms,
 .search-story-card .search-story-card-teaser {
@@ -7989,8 +7999,10 @@ a.fanfic-botaozinho:hover,
 	margin-right: 8px;
 }
 
-.fanfic-story-dialog .fanfic-button {
-	margin-top: 14px;
+.fanfic-story-dialog .fanfic-story-dialog-action {
+	clear: both;
+	margin: 18px 0 0;
+	text-align: center;
 }
 
 .fanfic-page .fanfic-story-dialog-close {

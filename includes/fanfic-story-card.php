@@ -1115,6 +1115,7 @@ function fanfic_get_story_card_html( $story_id ) {
 	?>
 	<?php if ( ! empty( $fandom_items ) && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
 		<p class="search-story-card-fandoms">
+			<span class="search-story-card-fandoms-label"><?php echo esc_html( 1 === count( $fandom_items ) ? __( 'Fandom', 'fanfiction-manager' ) : __( 'Fandoms', 'fanfiction-manager' ) ); ?>:</span>
 			<?php foreach ( $fandom_items as $index => $fandom_item ) : ?>
 				<?php echo $index > 0 ? ', ' : ''; ?><a href="<?php echo esc_url( $fandom_item['url'] ); ?>"><?php echo esc_html( $fandom_item['label'] ); ?></a><?php endforeach; ?>
 		</p>
@@ -1257,7 +1258,7 @@ function fanfic_get_story_card_html( $story_id ) {
 			<div class="fanfic-story-dialog-page">
 				<button type="button" class="fanfic-story-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'fanfiction-manager' ); ?>">&times;</button>
 				<?php echo $cover_html . $head_html . $details; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
-				<a class="fanfic-button" href="<?php echo esc_url( $story_url ); ?>"><?php esc_html_e( 'See the story', 'fanfiction-manager' ); ?></a>
+				<p class="fanfic-story-dialog-action"><a class="fanfic-button" href="<?php echo esc_url( $story_url ); ?>"><?php esc_html_e( 'See the story', 'fanfiction-manager' ); ?></a></p>
 			</div>
 		</dialog>
 	<?php endif; ?>
