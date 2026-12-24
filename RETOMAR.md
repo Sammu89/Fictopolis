@@ -1,18 +1,19 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.45**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.46**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.46, nome novo:** o plugin chama-se *Fictopolis – Fanfiction Archive*, e os nomes internos mudaram todos (`fanfic` passou a `fictop` e `fanfiction` a `fictopolis`). O menu "Fanfiction" que os visitantes veem ficou igual. Um site com a versão antiga não passa os dados para a nova, e os ficheiros exportados pela antiga não se importam: use uma instalação limpa.
 - **1.0.45, traduções:** há nove traduções completas em `languages/` (espanhol, francês, português europeu e do Brasil, indonésio, filipino, japonês, chinês simplificado e russo). O inglês é a língua de origem. Foram feitas por IA: **falta** uma revisão por falantes nativos. `tests/TranslationsTest.php` falha se um texto novo ficar por traduzir. Os passos estão em `docs/translations.md`.
-- **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fanfic-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
-- **1.0.43, aspeto das páginas de sistema:** erro, manutenção, login necessário, registo fechado e capítulo não público usam a mesma mensagem com capa desenhada, feita por `Fanfic_System_Pages::get_message_html()`. A página de erro tem ainda a pesquisa e as últimas histórias atualizadas.
-- **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fanfic-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos). Falta vê-los no tema Ipsum.
+- **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fictop-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
+- **1.0.43, aspeto das páginas de sistema:** erro, manutenção, login necessário, registo fechado e capítulo não público usam a mesma mensagem com capa desenhada, feita por `Fictop_System_Pages::get_message_html()`. A página de erro tem ainda a pesquisa e as últimas histórias atualizadas.
+- **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fictop-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos). Falta vê-los no tema Ipsum.
 - **1.0.41, ativação:** o plugin volta a ativar-se num site novo. As versões 1.0.39 e 1.0.40 paravam com um erro crítico.
-- **1.0.40, menu Fanfiction:** ordem nova, com os submenus Explorar e Painel. Os endereços são calculados quando o menu aparece, em `includes/class-fanfic-menu.php`. Quem já tem um menu pode juntar-lhe o "Fanfiction" no assistente ou em Aspeto > Geral. Um menu automático que já exista não é alterado: para receber o novo, apague o antigo em Aparência > Menus e guarde os endereços nas definições de URL.
-- **1.0.39, layouts:** a página da história, a do capítulo e as listas têm layouts prontos, escolhidos em *Layout*. Estão em `includes/class-fanfic-layouts.php`. As histórias sem capa recebem um desenho próprio, feito por `includes/class-fanfic-auto-cover.php`.
+- **1.0.40, menu Fanfiction:** ordem nova, com os submenus Explorar e Painel. Os endereços são calculados quando o menu aparece, em `includes/class-fictop-menu.php`. Quem já tem um menu pode juntar-lhe o "Fanfiction" no assistente ou em Aspeto > Geral. Um menu automático que já exista não é alterado: para receber o novo, apague o antigo em Aparência > Menus e guarde os endereços nas definições de URL.
+- **1.0.39, layouts:** a página da história, a do capítulo e as listas têm layouts prontos, escolhidos em *Layout*. Estão em `includes/class-fictop-layouts.php`. As histórias sem capa recebem um desenho próprio, feito por `includes/class-fictop-auto-cover.php`.
 - **1.0.37, assistente de configuração:** o setup corre por etapas, cada uma num pedido curto e com a sua frase no ecrã. Os botões para avançar ficam à direita e o resumo perdeu a caixa azul, o título e o cabeçalho. Sem base slug, os endereços das histórias ficam certos.
 - **1.0.36:** as etiquetas guardam os acentos, e a média das estrelas na página da história já não passa a 0.0.
 
@@ -24,7 +25,7 @@ A lista completa está em `readme.txt`, em *Changelog*.
 
 No WordPress Playground, a versão 1.0.35 parava com "An error occurred. Please try again.". A causa mais provável é o Playground desistir de um pedido ao fim de 25 segundos, mas o erro não foi reproduzido. Falta instalar a 1.0.37 num Playground novo, com as histórias de exemplo ligadas, e ver se acaba.
 
-Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em que etapa parou. As etapas estão em `Fanfic_Wizard::get_completion_stages()`, em `includes/class-fanfic-wizard.php`.
+Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em que etapa parou. As etapas estão em `Fictop_Wizard::get_completion_stages()`, em `includes/class-fictop-wizard.php`.
 
 ### 2. Testar à mão
 
@@ -33,6 +34,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 3. Antes de publicar no WordPress.org
 
+- [ ] Logo depois de submeter, mudar o endereço (*slug*) para `fictopolis`. O WordPress.org tira-o do nome e propõe `fictopolis-fanfiction-archive`. Só se pode mudar uma vez, antes de a revisão começar, e tem de ser igual ao *text domain*.
 - [ ] Correr o plugin oficial *Plugin Check*. Ainda não foi corrido.
 - [ ] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Foi um palpite.
 - [ ] Confirmar a origem e a licença das três imagens de exemplo: `assets/img/chapter1.jpg`, `assets/img/prologue.jpg` e `assets/img/storyimg.jpg`. Se não forem livres, têm de ser trocadas.
@@ -47,6 +49,6 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 - **Regras do projeto:** `AGENTS.md`.
 - **Testes automáticos:** `tests/README.md`. O GitHub corre-os em cada *pull request*.
-- **Versão nova:** mude o número em `fanfiction-manager.php` (duas vezes), `readme.txt` e `README.md`.
+- **Versão nova:** mude o número em `fictopolis.php` (duas vezes), `readme.txt` e `README.md`.
 - **Traduções:** depois de mudar textos, siga `docs/translations.md`. Em resumo: atualize o `.pot`, os `.po` e os `.mo` em `languages/` com o WP-CLI (`wp i18n make-pot`, `update-po`, `make-mo`, e `make-json` se mudar textos nos ficheiros JavaScript).
-- **Zip para instalar:** `git archive --prefix=fanfiction-manager/ -o fanfiction-manager.zip HEAD`
+- **Zip para instalar:** `git archive --prefix=fictopolis/ -o fictopolis.zip HEAD`

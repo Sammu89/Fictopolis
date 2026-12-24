@@ -1,7 +1,7 @@
-How to Code the Fanfiction Manager Plugin
+How to Code the Fictopolis Plugin
 This guide explains how to implement the plugin using an AI coding system (e.g., "Cloud Code" with agents). It assumes a multi-agent setup where an orchestrator agent coordinates sub-agents for efficiency, based on best practices from web searches. The main spec is in cloud.md, which summarizes the plugin and points to detailed files. Use it as the entry point to delegate tasks.
 Step 1: Understand the Plugin
-Read cloud.md first. It provides a concise overview and file references. The plugin is a WordPress plugin—code in PHP, using WP APIs (e.g., register_post_type, add_shortcode, wp_cron). Focus on modularity: Each class in includes/ handles one responsibility (e.g., class-fanfic-shortcodes.php for shortcodes).
+Read cloud.md first. It provides a concise overview and file references. The plugin is a WordPress plugin—code in PHP, using WP APIs (e.g., register_post_type, add_shortcode, wp_cron). Focus on modularity: Each class in includes/ handles one responsibility (e.g., class-fictop-shortcodes.php for shortcodes).
 Step 2: Setup Multi-Agent System
 Use cloud.md to create an orchestrator agent that oversees the process. The orchestrator reads cloud.md, assigns tasks to sub-agents based on phases (from implementation-checklist.md), monitors progress, and handles ambiguities.
 
@@ -37,7 +37,7 @@ Tools: Leverage Azure/IBM-like patterns if available; otherwise, simple prompt c
 Step 3: Use Checkpoints
 Implement checkpoints to save states during coding sessions (from searches):
 
-How to Use: Before major changes (e.g., after Phase 1), create a snapshot of code/conversation state. Like git commits or Claude Code checkpoints—e.g., "Checkpoint: Foundation complete, code in fanfiction-manager.php."
+How to Use: Before major changes (e.g., after Phase 1), create a snapshot of code/conversation state. Like git commits or Claude Code checkpoints—e.g., "Checkpoint: Foundation complete, code in fictopolis.php."
 In Sessions: Auto-save before AI edits; resume from checkpoint if interrupted.
 Benefits: Resume failed sessions, fine-tune without restarting.
 

@@ -25,7 +25,7 @@ The search index now includes intelligent "content updated date" tracking that o
 ## How It Works
 
 ### Data Storage
-- **Meta field:** `_fanfic_content_updated_date` stored on story post
+- **Meta field:** `_fictop_content_updated_date` stored on story post
 - **Search index:** `updated_date` column reflects this meta value
 - **New stories:** Automatically set update date on creation
 
@@ -145,11 +145,11 @@ Result: No content changed, no update ✓
 ## Technical Implementation
 
 ### Files Modified:
-- `includes/class-fanfic-search-index.php`
+- `includes/class-fictop-search-index.php`
 
 ### Functions Added:
 ```php
-// Helper methods in Fanfic_Search_Index class:
+// Helper methods in Fictop_Search_Index class:
 private static function get_updated_date( $story_id )
 private static function check_story_content_change( $story_id, $post )
 private static function check_chapter_content_change( $chapter_id, $post, $story_id )
@@ -163,14 +163,14 @@ on_chapter_save() // Added content change detection
 ```
 
 ### Database:
-- **New meta field:** `_fanfic_content_updated_date` (datetime)
+- **New meta field:** `_fictop_content_updated_date` (datetime)
 - Stored on story posts (not chapters)
 - Automatically managed by hooks
 
 ## Migration Notes
 
 ### For Existing Stories:
-- Stories without `_fanfic_content_updated_date` will fallback to `post_modified`
+- Stories without `_fictop_content_updated_date` will fallback to `post_modified`
 - First significant edit after feature deployment will set the meta field
 - No manual migration needed
 
@@ -237,7 +237,7 @@ if ( $old_len < 5000 && $new_len < 5000 ) {  // Change 5000 to adjust threshold
 
 ### Get story's real update date:
 ```php
-$update_date = get_post_meta( $story_id, '_fanfic_content_updated_date', true );
+$update_date = get_post_meta( $story_id, '_fictop_content_updated_date', true );
 if ( ! $update_date ) {
     $post = get_post( $story_id );
     $update_date = $post->post_modified;
@@ -246,12 +246,12 @@ if ( ! $update_date ) {
 
 ### Manually trigger update (if needed):
 ```php
-update_post_meta( $story_id, '_fanfic_content_updated_date', current_time( 'mysql' ) );
+update_post_meta( $story_id, '_fictop_content_updated_date', current_time( 'mysql' ) );
 ```
 
 ### Check if update would be triggered:
 ```php
-$would_update = Fanfic_Search_Index::is_content_significantly_changed( $old, $new );
+$would_update = Fictop_Search_Index::is_content_significantly_changed( $old, $new );
 ```
 
 ## Summary

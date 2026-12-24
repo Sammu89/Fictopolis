@@ -5,7 +5,7 @@
 
 $config = require dirname( __DIR__ ) . '/config.php';
 if ( ! password_verify( isset( $_SERVER['PHP_AUTH_PW'] ) ? $_SERVER['PHP_AUTH_PW'] : '', $config['panel_password'] ) ) {
-	header( 'WWW-Authenticate: Basic realm="Fanfiction Manager", charset="UTF-8"' );
+	header( 'WWW-Authenticate: Basic realm="Fictopolis", charset="UTF-8"' );
 	http_response_code( 401 );
 	exit( 'Palavra-passe necessária.' );
 }
@@ -53,7 +53,7 @@ header( "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'"
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex">
-	<title>Fanfiction Manager: sites</title>
+	<title>Fictopolis: sites</title>
 	<style>
 		body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; color: #1d2327; }
 		div { overflow-x: auto; }
@@ -62,7 +62,7 @@ header( "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'"
 	</style>
 </head>
 <body>
-	<h1>Sites com o Fanfiction Manager: <?php echo count( $rows ); ?></h1>
+	<h1>Sites com o Fictopolis: <?php echo count( $rows ); ?></h1>
 	<p>Só aparecem os sites que aceitaram enviar estatísticas.</p>
 	<div>
 		<table>

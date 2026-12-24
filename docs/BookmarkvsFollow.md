@@ -19,7 +19,7 @@ Key behavioral changes:
 
 ## Phase 1: PHP Button Label Changes
 
-**File: `includes/shortcodes/class-fanfic-shortcodes-buttons.php`**
+**File: `includes/shortcodes/class-fictop-shortcodes-buttons.php`**
 
 ### `get_button_label()` (~line 390)
 - Change the `'follow'` labels to be context-aware:
@@ -46,26 +46,26 @@ Key behavioral changes:
 
 ## Phase 2: PHP — Story Follow Modal (Logged-in, Chapter Context)
 
-**File: `includes/shortcodes/class-fanfic-shortcodes-buttons.php`**
+**File: `includes/shortcodes/class-fictop-shortcodes-buttons.php`**
 
 ### New method: `render_story_follow_modal()`
 - Render once per page (static flag, same pattern as email modal)
 - Only render for **logged-in** users (opposite of email modal)
-- HTML structure (reuse existing `.fanfic-modal` pattern):
+- HTML structure (reuse existing `.fictop-modal` pattern):
 
 ```html
-<div id="fanfic-story-follow-modal" class="fanfic-modal fanfic-story-follow-modal"
+<div id="fictop-story-follow-modal" class="fictop-modal fictop-story-follow-modal"
      role="dialog" aria-hidden="true" style="display:none;">
-  <div class="fanfic-modal-overlay"></div>
-  <div class="fanfic-modal-content">
-    <button type="button" class="fanfic-modal-close" aria-label="Close">&times;</button>
+  <div class="fictop-modal-overlay"></div>
+  <div class="fictop-modal-content">
+    <button type="button" class="fictop-modal-close" aria-label="Close">&times;</button>
     <h2>Would you like to also receive alerts on story updates?</h2>
-    <p class="fanfic-modal-description">You'll be notified when new chapters are published.</p>
+    <p class="fictop-modal-description">You'll be notified when new chapters are published.</p>
     <div class="form-actions">
-      <button type="button" id="fanfic-story-follow-yes-btn" class="fanfic-button">
+      <button type="button" id="fictop-story-follow-yes-btn" class="fictop-button">
         Yes, follow story
       </button>
-      <button type="button" id="fanfic-story-follow-no-btn" class="fanfic-button secondary">
+      <button type="button" id="fictop-story-follow-no-btn" class="fictop-button secondary">
         No, just bookmark
       </button>
     </div>
@@ -80,7 +80,7 @@ Key behavioral changes:
 
 ## Phase 3: JavaScript — Bookmark vs Follow Logic
 
-**File: `assets/js/fanfiction-interactions.js`**
+**File: `assets/js/fictopolis-interactions.js`**
 
 ### `initFollowButtons()` — rewrite click handler
 
@@ -112,9 +112,9 @@ MODE = "follow" (logged-out on any, or logged-in on story):
 ```
 
 ### New: `initStoryFollowModal()` handler
-- Open/close handlers for `#fanfic-story-follow-modal`
+- Open/close handlers for `#fictop-story-follow-modal`
 - "Yes, follow story" button:
-  - `FanficLocalStore.setFollow(storyId, 0, true)`
+  - `FictopLocalStore.setFollow(storyId, 0, true)`
   - Update story-level follow buttons on page
   - Update badges
   - Send AJAX for story follow: `toggleFollow(storyPostId, null, false)`
@@ -136,11 +136,11 @@ MODE = "follow" (logged-out on any, or logged-in on story):
 
 ## Phase 4: CSS
 
-**File: `assets/css/fanfiction-frontend.css`**
+**File: `assets/css/fictopolis-frontend.css`**
 
-- Add `.fanfic-story-follow-modal` styles (reuse `.fanfic-follow-email-modal` pattern)
-- Add `.fanfic-button-bookmarked` class (same style as `.fanfic-button-followed` but can be differentiated later)
-- Ensure `.fanfic-button-bookmark` base style exists (if separate from `.fanfic-button-follow`)
+- Add `.fictop-story-follow-modal` styles (reuse `.fictop-follow-email-modal` pattern)
+- Add `.fictop-button-bookmarked` class (same style as `.fictop-button-followed` but can be differentiated later)
+- Ensure `.fictop-button-bookmark` base style exists (if separate from `.fictop-button-follow`)
 
 ---
 
@@ -167,9 +167,9 @@ MODE = "follow" (logged-out on any, or logged-in on story):
 
 | File | Changes |
 |------|---------|
-| `includes/shortcodes/class-fanfic-shortcodes-buttons.php` | Button labels, data-button-mode, story-follow modal |
-| `assets/js/fanfiction-interactions.js` | Click handler branching, story-follow modal handlers, updateFollowDisplay |
-| `assets/css/fanfiction-frontend.css` | Story-follow modal styles, bookmark button styles |
+| `includes/shortcodes/class-fictop-shortcodes-buttons.php` | Button labels, data-button-mode, story-follow modal |
+| `assets/js/fictopolis-interactions.js` | Click handler branching, story-follow modal handlers, updateFollowDisplay |
+| `assets/css/fictopolis-frontend.css` | Story-follow modal styles, bookmark button styles |
 
 ---
 

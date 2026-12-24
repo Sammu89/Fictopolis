@@ -2,7 +2,7 @@
 
 ## Section 1: Context
 
-The plugin uses a denormalized `fanfic_story_search_index` table to make story card rendering fully table-driven (no per-card DB lookups). A recent implementation extended this table with new columns. This document reviews which decisions are sound and which introduce fragility or unnecessary write amplification.
+The plugin uses a denormalized `fictop_story_search_index` table to make story card rendering fully table-driven (no per-card DB lookups). A recent implementation extended this table with new columns. This document reviews which decisions are sound and which introduce fragility or unnecessary write amplification.
 
 ---
 
@@ -13,7 +13,7 @@ These columns/features are genuinely worth the denormalization cost:
 | Column/Feature | Reason |
 |---|---|
 | `chapter_count`, `word_count` | Require expensive `COUNT()`/`SUM()` aggregations without index |
-| `view_count`, `likes_total`, trending metrics | Require aggregation across `wp_fanfic_ratings` and interaction tables |
+| `view_count`, `likes_total`, trending metrics | Require aggregation across `wp_fictop_ratings` and interaction tables |
 | `genre_names`, `status_name` | Taxonomy term queries per card without index |
 | `warning_names`, `fandom_names` | Same — custom table joins per card |
 | `language_name`, `language_native_name` | JOIN to language table per card without index |
@@ -31,14 +31,14 @@ These columns/features are genuinely worth the denormalization cost:
 
 Three columns store **absolute URLs** instead of stable primitives:
 
-- `author_profile_url` — built from `fanfic_members_slug` option + `user_login`
+- `author_profile_url` — built from `fictop_members_slug` option + `user_login`
 - `coauthor_profile_urls` — same
 - `featured_image_url` — WordPress attachment URL (domain + path)
 
 **Why this is wrong:**
 
 1. **Domain/CDN migration** — all stored image URLs become stale. Every story needs reindexing just to serve images.
-2. **`fanfic_members_slug` change** — all `author_profile_url` / `coauthor_profile_urls` values become wrong, triggering a full reindex of every story in the database.
+2. **`fictop_members_slug` change** — all `author_profile_url` / `coauthor_profile_urls` values become wrong, triggering a full reindex of every story in the database.
 3. **WordPress image regeneration or attachment move** — stored `featured_image_url` becomes a 404.
 4. **Write amplification on slug change** — a single option update causes N×`update_index()` calls (one per story), each doing a full row replace including re-fetching all other data.
 
@@ -81,8 +81,8 @@ Replace the fragile URL columns with stable primitive columns:
 
 With the URL columns removed, the following hooks added in the recent implementation become unnecessary and should be removed:
 
-- `update_option_fanfic_base_slug` → `on_url_slug_changed()` *(no longer needed)*
-- `update_option_fanfic_members_slug` → `on_url_slug_changed()` *(no longer needed)*
+- `update_option_fictop_base_slug` → `on_url_slug_changed()` *(no longer needed)*
+- `update_option_fictop_members_slug` → `on_url_slug_changed()` *(no longer needed)*
 - The `on_url_slug_changed()` method itself *(remove)*
 
 The `on_author_profile_update()` extension for `user_login` change detection **should be kept** — it ensures `author_login` stays current if a login is changed.
@@ -90,8 +90,8 @@ The `on_author_profile_update()` extension for `user_login` change detection **s
 These hooks **should be kept** (they protect other index data):
 
 - `updated_post_meta` / `deleted_post_meta` for `_thumbnail_id` → reindexes `featured_image_id`
-- `edited_fanfiction_genre` / `edited_fanfiction_status` → reindexes term names
-- `fanfic_fandom_updated` / `fanfic_warning_updated` → reindexes display names
+- `edited_fictopolis_genre` / `edited_fictopolis_status` → reindexes term names
+- `fictop_fandom_updated` / `fictop_warning_updated` → reindexes display names
 
 ---
 
@@ -99,7 +99,7 @@ These hooks **should be kept** (they protect other index data):
 
 **Remove these columns:**
 ```sql
-ALTER TABLE wp_fanfic_story_search_index
+ALTER TABLE wp_fictop_story_search_index
   DROP COLUMN author_profile_url,
   DROP COLUMN coauthor_profile_urls,
   DROP COLUMN featured_image_url,
@@ -108,26 +108,26 @@ ALTER TABLE wp_fanfic_story_search_index
 
 **Add these columns:**
 ```sql
-ALTER TABLE wp_fanfic_story_search_index
+ALTER TABLE wp_fictop_story_search_index
   ADD COLUMN author_login varchar(60) DEFAULT '' AFTER author_display_name,
   ADD COLUMN coauthor_logins varchar(1000) DEFAULT '' AFTER coauthor_names,
   ADD COLUMN featured_image_id bigint(20) UNSIGNED DEFAULT 0 AFTER coauthor_logins;
 ```
 
-In `class-fanfic-database-setup.php`: bump `DB_VERSION` to `2.0.0`, update `CREATE TABLE`, add migration.
+In `class-fictop-database-setup.php`: bump `DB_VERSION` to `2.0.0`, update `CREATE TABLE`, add migration.
 
 ---
 
 ## Section 7: Render-Time Changes
 
-In `fanfic_get_story_card_html()` (`includes/functions.php`):
+In `fictop_get_story_card_html()` (`includes/functions.php`):
 
 **Author profile URL** — replace index lookup with:
 ```php
 $author_login       = trim( (string) $card_index_data['author_login'] );
 $author_profile_url = '' !== $author_login
-    ? fanfic_get_page_url( 'members' ) . $author_login . '/'
-    : fanfic_get_user_profile_url( $author_id ); // fallback
+    ? fictop_get_page_url( 'members' ) . $author_login . '/'
+    : fictop_get_user_profile_url( $author_id ); // fallback
 ```
 
 **Coauthor profile URLs** — replace index lookup with:
@@ -135,8 +135,8 @@ $author_profile_url = '' !== $author_login
 $coauthor_login_parts = array_values( array_filter( array_map( 'trim', explode( ',', (string) $card_index_data['coauthor_logins'] ) ) ) );
 // In loop:
 $coauthor_url = '' !== ( $coauthor_login_parts[$i] ?? '' )
-    ? fanfic_get_page_url( 'members' ) . $coauthor_login_parts[$i] . '/'
-    : fanfic_get_user_profile_url( $coauthor_ids[$i] );
+    ? fictop_get_page_url( 'members' ) . $coauthor_login_parts[$i] . '/'
+    : fictop_get_user_profile_url( $coauthor_ids[$i] );
 ```
 
 **Featured image** — replace stored URL with ID-based lookup:
@@ -158,7 +158,7 @@ if ( '' === $featured_image_url ) {
 
 ## Section 8: Index Population Changes
 
-In `class-fanfic-search-index.php`, `update_index()`:
+In `class-fictop-search-index.php`, `update_index()`:
 
 **Remove helpers:**
 - `get_author_profile_url()`
@@ -176,8 +176,8 @@ private static function get_author_login( $story_id ) {
 }
 
 private static function get_coauthor_logins( $story_id ) {
-    if ( ! class_exists( 'Fanfic_Coauthors' ) || ! Fanfic_Coauthors::is_enabled() ) return '';
-    $coauthors = Fanfic_Coauthors::get_story_coauthors( $story_id );
+    if ( ! class_exists( 'Fictop_Coauthors' ) || ! Fictop_Coauthors::is_enabled() ) return '';
+    $coauthors = Fictop_Coauthors::get_story_coauthors( $story_id );
     if ( empty( $coauthors ) ) return '';
     $logins = array();
     foreach ( $coauthors as $coauthor ) {

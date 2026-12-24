@@ -2,7 +2,7 @@
 
 ## Context
 
-Authors whose stories are blocked have no way to fix the problem — the edit form returns early and blocks all access. We need to let authors edit their blocked story (safe because the `_fanfic_story_blocked` meta hides it from public), submit for re-review, and give moderators a before/after comparison to decide whether to unblock.
+Authors whose stories are blocked have no way to fix the problem — the edit form returns early and blocks all access. We need to let authors edit their blocked story (safe because the `_fictop_story_blocked` meta hides it from public), submit for re-review, and give moderators a before/after comparison to decide whether to unblock.
 
 No new DB tables. No shadow copies. Authors edit the real post. A JSON snapshot at block time captures the "before" state. WordPress revisions track title/content diffs, but they must be scoped to blocked-content saves only.
 
@@ -12,14 +12,14 @@ Important implementation note: opening `?action=edit` does not create or control
 
 ## Phase 1: Scoped Revisions for Blocked Content
 
-**File:** `includes/class-fanfic-post-types.php`
-- Line ~102: Add `'revisions'` to `fanfiction_story` supports array
-- Line ~163: Add `'revisions'` to `fanfiction_chapter` supports array
+**File:** `includes/class-fictop-post-types.php`
+- Line ~102: Add `'revisions'` to `fictopolis_story` supports array
+- Line ~163: Add `'revisions'` to `fictopolis_chapter` supports array
 
 **File:** plugin bootstrap / hooks
 
 Add a `wp_revisions_to_keep` filter:
-- Return `0` for normal `fanfiction_story` and `fanfiction_chapter` saves
+- Return `0` for normal `fictopolis_story` and `fictopolis_chapter` saves
 - Return a positive value only when:
   - the story itself is blocked, or
   - the chapter is blocked, or
@@ -38,36 +38,36 @@ Note: the snapshot is still required because the first blocked edit revision is 
 
 **File:** `includes/functions.php`
 
-### 2a. New function `fanfic_create_block_snapshot( $post_id )`
-Insert after `fanfic_remove_post_block()` (~line 510). Captures:
+### 2a. New function `fictop_create_block_snapshot( $post_id )`
+Insert after `fictop_remove_post_block()` (~line 510). Captures:
 - `post_title`, `post_content`
-- `genre_ids` + `genre_names` — via `wp_get_object_terms($id, 'fanfiction_genre')`
-- `status_ids` + `status_names` — via `wp_get_object_terms($id, 'fanfiction_status')`
-- `fandom_ids` + `fandom_labels` — via `Fanfic_Fandoms::get_story_fandom_ids()` / `get_story_fandom_labels()`
-- `warning_ids` + `warning_names` — via `Fanfic_Warnings::get_story_warnings()`
-- `language_id` + `language_label` — via `Fanfic_Languages::get_story_language_id()` / `get_story_language_label()`
-- `licence` — `_fanfic_licence` meta
-- `age_rating` — `_fanfic_age_rating` meta
+- `genre_ids` + `genre_names` — via `wp_get_object_terms($id, 'fictopolis_genre')`
+- `status_ids` + `status_names` — via `wp_get_object_terms($id, 'fictopolis_status')`
+- `fandom_ids` + `fandom_labels` — via `Fictop_Fandoms::get_story_fandom_ids()` / `get_story_fandom_labels()`
+- `warning_ids` + `warning_names` — via `Fictop_Warnings::get_story_warnings()`
+- `language_id` + `language_label` — via `Fictop_Languages::get_story_language_id()` / `get_story_language_label()`
+- `licence` — `_fictop_licence` meta
+- `age_rating` — `_fictop_age_rating` meta
 - `cover_image_id` + `cover_image_url` — `get_post_thumbnail_id()` + `wp_get_attachment_image_url()`
 - `author_notes_enabled`, `author_notes_position`, `author_notes` — respective meta
-- `is_original_work` — `_fanfic_is_original_work` meta
+- `is_original_work` — `_fictop_is_original_work` meta
 - `snapshot_time` — `time()`
 
-Stores as `_fanfic_block_snapshot` post meta (JSON).
+Stores as `_fictop_block_snapshot` post meta (JSON).
 
-### 2b. Call snapshot in `fanfic_apply_post_block()` (~line 439)
-After setting `_fanfic_blocked_timestamp`, call `fanfic_create_block_snapshot( $post_id )` for stories only.
+### 2b. Call snapshot in `fictop_apply_post_block()` (~line 439)
+After setting `_fictop_blocked_timestamp`, call `fictop_create_block_snapshot( $post_id )` for stories only.
 
 This snapshot becomes the authoritative "before block edits" baseline for moderator comparison. Revisions complement it; they do not replace it.
 
-### 2c. Cleanup in `fanfic_remove_post_block()` (~line 500)
-Add `delete_post_meta` for `_fanfic_block_snapshot` and `_fanfic_re_review_requested`.
+### 2c. Cleanup in `fictop_remove_post_block()` (~line 500)
+Add `delete_post_meta` for `_fictop_block_snapshot` and `_fictop_re_review_requested`.
 
 ---
 
 ## Phase 3: Let Authors Edit Blocked Stories
 
-### 3a. Permission function — `fanfic_current_user_can_edit()`
+### 3a. Permission function — `fictop_current_user_can_edit()`
 **File:** `includes/functions.php` (~line 729)
 
 Add optional `$context` parameter. When `$context === 'blocked_edit'` and user is the post author, allow edit even if story/chapter is blocked. Default context keeps current behavior (blocks editing).
@@ -85,41 +85,41 @@ Replace early return with:
 Same pattern — let the chapter's story author edit chapters of their blocked story with a warning banner.
 
 ### 3d. Story handler edit path
-**File:** `includes/handlers/class-fanfic-story-handler.php` (~line 659)
+**File:** `includes/handlers/class-fictop-story-handler.php` (~line 659)
 
-Pass `'blocked_edit'` context to `fanfic_current_user_can_edit()`. When saving a blocked story as a non-moderator, force-keep current post_status (prevent publish/draft toggles).
+Pass `'blocked_edit'` context to `fictop_current_user_can_edit()`. When saving a blocked story as a non-moderator, force-keep current post_status (prevent publish/draft toggles).
 
 ### 3e. Chapter handler edit path
-**File:** `includes/handlers/class-fanfic-chapter-handler.php`
+**File:** `includes/handlers/class-fictop-chapter-handler.php`
 
-Pass `'blocked_edit'` context to `fanfic_current_user_can_edit()` for blocked-story / blocked-chapter edits. When saving as a non-moderator, force-keep the current chapter status.
+Pass `'blocked_edit'` context to `fictop_current_user_can_edit()` for blocked-story / blocked-chapter edits. When saving as a non-moderator, force-keep the current chapter status.
 
 ---
 
 ## Phase 4: "Submit for Re-review" Action
 
-### 4a. Change summary helper — `fanfic_build_change_summary( $post_id )`
+### 4a. Change summary helper — `fictop_build_change_summary( $post_id )`
 **File:** `includes/functions.php`
 
-Compares `_fanfic_block_snapshot` against current state. Returns human-readable string: "Title changed. Genres: added Romance, removed Horror. Cover image changed." etc.
+Compares `_fictop_block_snapshot` against current state. Returns human-readable string: "Title changed. Genres: added Romance, removed Horror. Cover image changed." etc.
 
-### 4b. AJAX endpoint — `fanfic_submit_re_review`
-**File:** `includes/class-fanfic-ajax-handlers.php`
+### 4b. AJAX endpoint — `fictop_submit_re_review`
+**File:** `includes/class-fictop-ajax-handlers.php`
 
 - Validates user owns the blocked story
 - Checks no active moderation message exists
-- Builds change summary via `fanfic_build_change_summary()`
-- Creates moderation message via `Fanfic_Moderation_Messages::create_message()` prefixed with "[Re-review Request]"
-- Sets `_fanfic_re_review_requested = 1` meta
+- Builds change summary via `fictop_build_change_summary()`
+- Creates moderation message via `Fictop_Moderation_Messages::create_message()` prefixed with "[Re-review Request]"
+- Sets `_fictop_re_review_requested = 1` meta
 - Returns success
 
 ### 4c. Frontend JS handler
-**File:** `assets/js/fanfiction-interactions.js`
+**File:** `assets/js/fictopolis-interactions.js`
 
-Click handler for `.fanfic-submit-re-review-btn` — AJAX call, swap button for "Awaiting" badge on success.
+Click handler for `.fictop-submit-re-review-btn` — AJAX call, swap button for "Awaiting" badge on success.
 
 ### 4d. Localized strings
-**File:** `includes/class-fanfic-core.php` (fanficAjax strings)
+**File:** `includes/class-fictop-core.php` (fictopAjax strings)
 
 Add: `reReviewSent`, `reReviewError`
 
@@ -127,8 +127,8 @@ Add: `reReviewSent`, `reReviewError`
 
 ## Phase 5: Moderator Compare View
 
-### 5a. AJAX endpoint — `fanfic_get_block_comparison`
-**File:** `includes/class-fanfic-ajax-handlers.php`
+### 5a. AJAX endpoint — `fictop_get_block_comparison`
+**File:** `includes/class-fictop-ajax-handlers.php`
 
 Admin-only endpoint. Loads snapshot, builds current state, returns HTML comparison table:
 - Each field as a row: field name | old value | new value
@@ -139,37 +139,37 @@ Admin-only endpoint. Loads snapshot, builds current state, returns HTML comparis
 - Revision link is supplemental. Snapshot comparison remains the canonical source for taxonomy/meta/media changes.
 
 ### 5b. "Compare Changes" button in messages table
-**File:** `includes/class-fanfic-messages-table.php` — `single_row()` detail row
+**File:** `includes/class-fictop-messages-table.php` — `single_row()` detail row
 
-Add button when target has `_fanfic_block_snapshot` meta. Sits alongside existing Unblock/Ignore/Delete buttons.
+Add button when target has `_fictop_block_snapshot` meta. Sits alongside existing Unblock/Ignore/Delete buttons.
 
 ### 5c. Admin JS handler
-**File:** `assets/js/fanfiction-admin.js`
+**File:** `assets/js/fictopolis-admin.js`
 
-Click `.fanfic-msg-compare-changes` → AJAX load → append comparison HTML into detail row. Toggle on subsequent clicks.
+Click `.fictop-msg-compare-changes` → AJAX load → append comparison HTML into detail row. Toggle on subsequent clicks.
 
 ---
 
 ## Phase 6: Admin CSS
 
-**File:** `assets/css/fanfiction-admin.css`
+**File:** `assets/css/fictopolis-admin.css`
 
-Comparison table styles: `.fanfic-block-comparison`, `.fanfic-comparison-table`, `.snapshot-value` (red bg), `.current-value` (green bg), `.comparison-row.unchanged`, cover image max-width, `.fanfic-diff-added`, `.fanfic-diff-removed`.
+Comparison table styles: `.fictop-block-comparison`, `.fictop-comparison-table`, `.snapshot-value` (red bg), `.current-value` (green bg), `.comparison-row.unchanged`, cover image max-width, `.fictop-diff-added`, `.fictop-diff-removed`.
 
 ---
 
-## Phase 7: Cleanup of `_fanfic_re_review_requested`
+## Phase 7: Cleanup of `_fictop_re_review_requested`
 
-**File:** `includes/class-fanfic-ajax-handlers.php` — `ajax_mod_message_action()`
+**File:** `includes/class-fictop-ajax-handlers.php` — `ajax_mod_message_action()`
 
-Clear `_fanfic_re_review_requested` meta when moderator ignores or deletes the message (so author can resubmit).
+Clear `_fictop_re_review_requested` meta when moderator ignores or deletes the message (so author can resubmit).
 
 ---
 
 ## Edge Cases
 
 - **Author edits but doesn't submit re-review**: Story stays blocked, edits are saved but invisible. No moderator action needed.
-- **Banned user**: Role is `fanfiction_banned_user`, story handler already rejects at line 387. Banned users cannot edit. Only individually-blocked active authors get the edit flow.
+- **Banned user**: Role is `fictopolis_banned_user`, story handler already rejects at line 387. Banned users cannot edit. Only individually-blocked active authors get the edit flow.
 - **Multiple re-review attempts**: `has_active_message()` prevents duplicates. After moderator resolves/ignores, author can resubmit.
 - **Pre-existing blocked stories (no snapshot)**: "Compare Changes" button only appears when snapshot exists. Old blocked stories use existing workflow.
 - **Revision scope**: normal story/chapter edits should not retain revisions; only blocked stories and their chapters should.
@@ -180,7 +180,7 @@ Clear `_fanfic_re_review_requested` meta when moderator ignores or deletes the m
 
 ## Verification
 
-1. Block a story → confirm `_fanfic_block_snapshot` meta is created with all fields
+1. Block a story → confirm `_fictop_block_snapshot` meta is created with all fields
 2. Edit a normal, unblocked story/chapter → confirm no retained revision is created for plugin content
 3. Author visits edit form for their blocked story → sees warning banner + edit form (not early return)
 4. Author edits title, changes genre, swaps cover image → saves successfully
@@ -189,5 +189,5 @@ Clear `_fanfic_re_review_requested` meta when moderator ignores or deletes the m
 7. Moderator opens Messages tab → sees re-review message → clicks "Compare Changes"
 8. Comparison view shows old vs new for each changed field, unchanged fields grayed
 9. Moderator clicks "Unblock" → story unblocked, snapshot deleted, author notified
-10. Unblock a story → confirm `_fanfic_block_snapshot` and `_fanfic_re_review_requested` meta cleaned up
+10. Unblock a story → confirm `_fictop_block_snapshot` and `_fictop_re_review_requested` meta cleaned up
 11. Banned user tries to edit blocked story → rejected (cannot access form)

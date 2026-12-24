@@ -40,18 +40,18 @@ Phase 1 - Schema + Defaults (Foundation)
 1.1 Database tables
 Owner: Agent A
 Files:
-- `includes/class-fanfic-database-setup.php`
+- `includes/class-fictop-database-setup.php`
 Tasks:
-- Add `fanfic_warnings` table with indexes.
-- Add `fanfic_story_warnings` relation table.
-- Add `fanfic_story_search_index` table.
-- Add `fanfic_moderation_log` table.
+- Add `fictop_warnings` table with indexes.
+- Add `fictop_story_warnings` relation table.
+- Add `fictop_story_search_index` table.
+- Add `fictop_moderation_log` table.
 - Ensure dbDelta definitions include indexes and are deterministic.
 
 1.2 Settings defaults
 Owner: Agent B
 Files:
-- `includes/class-fanfic-settings.php`
+- `includes/class-fictop-settings.php`
 Tasks:
 - Add defaults: allow sexual content (true), allow pornographic (false).
 - Add settings sanitization logic.
@@ -59,8 +59,8 @@ Tasks:
 1.3 Seed data
 Owner: Agent B
 Files:
-- `includes/class-fanfic-core.php`
-- `includes/class-fanfic-warnings.php` (new)
+- `includes/class-fictop-core.php`
+- `includes/class-fictop-warnings.php` (new)
 Tasks:
 - Seed default warnings on activation or init.
 
@@ -75,8 +75,8 @@ Phase 2 - Core Domain Logic
 2.1 Warnings core
 Owner: Agent B
 Files:
-- `includes/class-fanfic-warnings.php` (new)
-- `includes/admin/class-fanfic-warnings-admin.php` (new)
+- `includes/class-fictop-warnings.php` (new)
+- `includes/admin/class-fictop-warnings-admin.php` (new)
 Tasks:
 - CRUD and enabled filtering.
 - Story warnings save/load helpers.
@@ -87,7 +87,7 @@ Tasks:
 Owner: Agent B
 Files:
 - `includes/functions.php`
-- `includes/handlers/class-fanfic-story-handler.php`
+- `includes/handlers/class-fictop-story-handler.php`
 Tasks:
 - Define meta keys for visible/invisible tags.
 - Add sanitization, normalization, limit enforcement.
@@ -96,10 +96,10 @@ Tasks:
 2.3 Search index core
 Owner: Agent B
 Files:
-- `includes/class-fanfic-search-index.php` (new)
-- `includes/class-fanfic-core.php`
-- `includes/handlers/class-fanfic-story-handler.php`
-- `includes/handlers/class-fanfic-chapter-handler.php`
+- `includes/class-fictop-search-index.php` (new)
+- `includes/class-fictop-core.php`
+- `includes/handlers/class-fictop-story-handler.php`
+- `includes/handlers/class-fictop-chapter-handler.php`
 Tasks:
 - Build indexed text from title, intro, author, chapter titles, tags.
 - Hook updates to story/chapter/tag/author changes.
@@ -108,8 +108,8 @@ Tasks:
 2.4 Ban/block enhancements
 Owner: Agent B
 Files:
-- `includes/class-fanfic-core.php`
-- `includes/class-fanfic-stories-table.php`
+- `includes/class-fictop-core.php`
+- `includes/class-fictop-stories-table.php`
 - `includes/functions.php`
 Tasks:
 - Store block reason + timestamp meta.
@@ -119,10 +119,10 @@ Tasks:
 2.5 Moderation log core
 Owner: Agent B
 Files:
-- `includes/class-fanfic-moderation-log.php` (new)
-- `includes/class-fanfic-core.php`
-- `includes/class-fanfic-users-admin.php`
-- `includes/class-fanfic-stories-table.php`
+- `includes/class-fictop-moderation-log.php` (new)
+- `includes/class-fictop-core.php`
+- `includes/class-fictop-users-admin.php`
+- `includes/class-fictop-stories-table.php`
 Tasks:
 - Add log insert helper.
 - Hook into ban/unban and block/unblock actions.
@@ -140,10 +140,10 @@ Phase 3 - Admin UI + Menu Refactor
 3.1 Admin menu refactor
 Owner: Agent C
 Files:
-- `includes/class-fanfic-admin.php`
-- `includes/class-fanfic-settings.php`
-- `includes/class-fanfic-url-config.php`
-- `includes/class-fanfic-taxonomies-admin.php`
+- `includes/class-fictop-admin.php`
+- `includes/class-fictop-settings.php`
+- `includes/class-fictop-url-config.php`
+- `includes/class-fictop-taxonomies-admin.php`
 Tasks:
 - Rename Stories -> Story list.
 - Settings page with tabs (General, URL Name, Stats and Status).
@@ -156,14 +156,14 @@ Tasks:
 3.2 Warnings admin UI
 Owner: Agent C
 Files:
-- `includes/admin/class-fanfic-warnings-admin.php`
+- `includes/admin/class-fictop-warnings-admin.php`
 Tasks:
 - Mirror fandoms admin UI for warnings.
 
 3.3 Story list notices
 Owner: Agent C
 Files:
-- `includes/class-fanfic-stories-table.php`
+- `includes/class-fictop-stories-table.php`
 Tasks:
 - Ensure per-story publish failure notice for row actions.
 - Add block reason modal/dropdown for row and bulk.
@@ -171,8 +171,8 @@ Tasks:
 3.4 Moderation log tab UI
 Owner: Agent C
 Files:
-- `includes/class-fanfic-moderation.php`
-- `includes/class-fanfic-moderation-table.php`
+- `includes/class-fictop-moderation.php`
+- `includes/class-fictop-moderation-table.php`
 Tasks:
 - Add log tab rendering and table.
 
@@ -190,12 +190,12 @@ Phase 4 - Frontend Authoring UI
 Owner: Agent D
 Files:
 - `templates/template-story-form.php`
-- `includes/handlers/class-fanfic-story-handler.php`
+- `includes/handlers/class-fictop-story-handler.php`
 Tasks:
 - Add content rating mode controls.
 - Add warnings selector.
 - Add visible/invisible tag inputs.
-- Add persistent `fanfic-info-box` header region.
+- Add persistent `fictop-info-box` header region.
 
 4.2 Chapter form
 Owner: Agent D
@@ -203,14 +203,14 @@ Files:
 - `templates/template-chapter-form.php`
 Tasks:
 - Add block reason display.
-- Add persistent `fanfic-info-box` header region.
+- Add persistent `fictop-info-box` header region.
 
 4.3 Profile edit
 Owner: Agent D
 Files:
 - `templates/template-edit-profile.php`
 Tasks:
-- Add persistent `fanfic-info-box` header region.
+- Add persistent `fictop-info-box` header region.
 
 4.4 Story view + archive
 Owner: Agent D
@@ -233,8 +233,8 @@ Owner: Agent B + Agent D
 Files:
 - `templates/template-search-page.php`
 - `templates/template-story-archive.php`
-- `includes/class-fanfic-search-index.php`
-- `includes/class-fanfic-core.php`
+- `includes/class-fictop-search-index.php`
+- `includes/class-fictop-core.php`
 Tasks:
 - Replace LIKE queries with index-based search.
 - Parse URL filters and apply pipeline.
@@ -251,10 +251,10 @@ Phase 6 - URL Strategy Change
 ------------------------------------------------------------
 Owner: Agent B + Agent C
 Files:
-- `includes/class-fanfic-wizard.php`
-- `includes/class-fanfic-url-config.php`
-- `includes/class-fanfic-templates.php`
-- `includes/class-fanfic-url-manager.php`
+- `includes/class-fictop-wizard.php`
+- `includes/class-fictop-url-config.php`
+- `includes/class-fictop-templates.php`
+- `includes/class-fictop-url-manager.php`
 Tasks:
 - Add base slug on/off option in wizard.
 - Implement 4 scenarios for page creation.
@@ -272,11 +272,11 @@ Phase 7 - Media Upload UX (wp.media + dropzone)
 ------------------------------------------------------------
 Owner: Agent D
 Files:
-- `assets/js/fanfiction-image-upload.js` (replace with wp.media helper)
+- `assets/js/fictopolis-image-upload.js` (replace with wp.media helper)
 - `templates/template-story-form.php`
 - `templates/template-chapter-form.php`
 - `templates/template-edit-profile.php`
-- `includes/class-fanfic-core.php` (enqueue + localization)
+- `includes/class-fictop-core.php` (enqueue + localization)
 Tasks:
 - Shared helper for dropzone + wp.media.
 - Replace file input UIs.
@@ -349,12 +349,12 @@ Phase 7 Done:
 Sample Acceptance Test Paths
 ------------------------------------------------------------
 Admin:
-- `wp-admin/admin.php?page=fanfiction-manager` (Story list)
-- `wp-admin/admin.php?page=fanfiction-settings&tab=general`
-- `wp-admin/admin.php?page=fanfiction-settings&tab=url`
-- `wp-admin/admin.php?page=fanfiction-layout&tab=page-templates`
-- `wp-admin/admin.php?page=fanfiction-taxonomy&tab=warnings`
-- `wp-admin/admin.php?page=fanfiction-moderation&tab=log`
+- `wp-admin/admin.php?page=fictopolis` (Story list)
+- `wp-admin/admin.php?page=fictopolis-settings&tab=general`
+- `wp-admin/admin.php?page=fictopolis-settings&tab=url`
+- `wp-admin/admin.php?page=fictopolis-layout&tab=page-templates`
+- `wp-admin/admin.php?page=fictopolis-taxonomy&tab=warnings`
+- `wp-admin/admin.php?page=fictopolis-moderation&tab=log`
 
 Frontend:
 - Story archive with filters: `/fanfiction/stories/?genre=romance&status=ongoing`

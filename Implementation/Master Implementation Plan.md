@@ -27,10 +27,10 @@ Purpose: lock decisions that impact schema + UI.
 STATUS: ✅ COMPLETED (2026-01-25)
 
 FINAL DECISIONS:
-1. ✅ Search index storage: Custom table (`fanfic_story_search_index`)
-2. ✅ Warnings storage: Custom tables (`fanfic_warnings` + `fanfic_story_warnings` relation table)
-3. ✅ Tags storage: Post meta (`_fanfic_visible_tags` and `_fanfic_invisible_tags`)
-4. ✅ Moderation log storage: Custom table (`fanfic_moderation_log`)
+1. ✅ Search index storage: Custom table (`fictop_story_search_index`)
+2. ✅ Warnings storage: Custom tables (`fictop_warnings` + `fictop_story_warnings` relation table)
+3. ✅ Tags storage: Post meta (`_fictop_visible_tags` and `_fictop_invisible_tags`)
+4. ✅ Moderation log storage: Custom table (`fictop_moderation_log`)
 5. ✅ Author access to blocked stories: View allowed, edit/delete disabled
 6. ✅ Rule-change auto-draft notification: UI only (persistent info-box)
 
@@ -43,11 +43,11 @@ Phase 1 - Schema + Migrations (Foundation)
 ============================================================
 Requirement refs: `Warnings and age.md`, `Tags.md`, `Browse Page.md`, `Ban System.md`
 
-1.1 Database tables (extend `includes/class-fanfic-database-setup.php`)
-- Add `fanfic_warnings` table (id, name, min_age, description, is_sexual, is_pornographic, enabled).
-- Add `fanfic_story_warnings` relation table (story_id, warning_id).
-- Add `fanfic_story_search_index` table (story_id, indexed_text, updated_at, optional fields for tokens).
-- Add `fanfic_moderation_log` table (id, actor_id, action, target_type, target_id, reason, created_at).
+1.1 Database tables (extend `includes/class-fictop-database-setup.php`)
+- Add `fictop_warnings` table (id, name, min_age, description, is_sexual, is_pornographic, enabled).
+- Add `fictop_story_warnings` relation table (story_id, warning_id).
+- Add `fictop_story_search_index` table (story_id, indexed_text, updated_at, optional fields for tokens).
+- Add `fictop_moderation_log` table (id, actor_id, action, target_type, target_id, reason, created_at).
 
 1.2 Defaults + seeding
 - Seed default warnings on activation/migration (mirror fandoms import pattern).
@@ -67,7 +67,7 @@ Phase 2 - Core Domain Logic (No UI yet)
 Requirement refs: `Warnings and age.md`, `Tags.md`, `Browse Page.md`, `Ban System.md`
 
 2.1 Warnings core
-- Create a `Fanfic_Warnings` class mirroring `Fanfic_Fandoms`.
+- Create a `Fictop_Warnings` class mirroring `Fictop_Fandoms`.
 - CRUD functions, enabled filters, admin helpers.
 - Story relations save + fetch.
 - Derived age calculation logic.
@@ -163,14 +163,14 @@ Requirement refs: `Warnings and age.md`, `Tags.md`, `General.md`, `Ban System.md
 - Add content rating mode controls (PG vs Mature).
 - Add warnings selector (enabled warnings only).
 - Add visible + invisible tag inputs with limits.
-- Add persistent `fanfic-info-box` header container for messages.
+- Add persistent `fictop-info-box` header container for messages.
 
 4.2 Chapter form (`templates/template-chapter-form.php`)
 - Add block reason display.
-- Add persistent `fanfic-info-box` header container.
+- Add persistent `fictop-info-box` header container.
 
 4.3 Profile edit (`templates/template-edit-profile.php`)
-- Add persistent `fanfic-info-box` header container.
+- Add persistent `fictop-info-box` header container.
 
 4.4 Story view + archive cards
 - Render visible tags on story view and archive loops.

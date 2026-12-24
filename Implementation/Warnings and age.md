@@ -1,4 +1,4 @@
-# IMPLEMENTATION PROMPT — FANFICTION WARNINGS & AGE RATING SYSTEM
+# IMPLEMENTATION PROMPT — FICTOPOLIS WARNINGS & AGE RATING SYSTEM
 
 ## Context
 
@@ -29,7 +29,7 @@ No taxonomies. No moderation queues. No recommendation logic.
 
 Add a new admin page:
 
-**Fanfic → Taxonomy → Warnings (TAB)**
+**Fictopolis → Taxonomy → Warnings (TAB)**
 
 This page mirrors the existing **Fandom management UI**.
 
@@ -149,7 +149,7 @@ Custom warnings behave identically to built-in ones.
 
 Add to:
 
-**Fanfic → Settings → General**
+**Fictopolis → Settings → General**
 
 ---
 

@@ -19,7 +19,7 @@ Stories can be blocked individually via the stories listing in admin page, and a
 A edge case, is a block because wp admin changed rules. Imagine that the website allowed stories with sexual content, and they were created with these warnings. Later, when admin decides to change the rules and not allow it, the stories that have those warnings will be set to draft. So they are not blocked, but they will be set to draft and thus being invisible to users. All the normal draft buttons are allowed, so author can change the content of story to comply with the rules. A message motive should also appear saying, story was automatically drafted because no more sexual / pornographic contents are allowed and user can chose to edit story or delete.
 
 
-Moderating actions that leads to block of users will be logged somehow (a table? A transient?) and displayed on the moderator log under the moderation panel of the fanfic plugin.
+Moderating actions that leads to block of users will be logged somehow (a table? A transient?) and displayed on the moderator log under the moderation panel of the fictop plugin.
 
 Example
 

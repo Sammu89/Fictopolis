@@ -1,0 +1,1086 @@
+<?php
+/**
+ * Author Shortcodes Class
+ *
+ * Handles all author-related shortcodes.
+ *
+ * @package Fictopolis
+ * @subpackage Shortcodes
+ * @since 1.0.0
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Fictop_Shortcodes_Author
+ *
+ * Author profile and information shortcodes.
+ *
+ * @since 1.0.0
+ */
+class Fictop_Shortcodes_Author {
+
+	/**
+	 * Register author shortcodes
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public static function register() {
+		add_shortcode( 'author-display-name', array( __CLASS__, 'author_display_name' ) );
+		add_shortcode( 'author-username', array( __CLASS__, 'author_username' ) );
+		add_shortcode( 'author-bio', array( __CLASS__, 'author_bio' ) );
+		add_shortcode( 'author-avatar', array( __CLASS__, 'author_avatar' ) );
+		add_shortcode( 'author-registration-date', array( __CLASS__, 'author_registration_date' ) );
+		add_shortcode( 'author-story-count', array( __CLASS__, 'author_story_count' ) );
+		add_shortcode( 'author-total-chapters', array( __CLASS__, 'author_total_chapters' ) );
+		add_shortcode( 'author-total-words', array( __CLASS__, 'author_total_words' ) );
+		add_shortcode( 'author-total-views', array( __CLASS__, 'author_total_views' ) );
+		add_shortcode( 'author-average-rating', array( __CLASS__, 'author_average_rating' ) );
+		add_shortcode( 'author-story-list', array( __CLASS__, 'author_story_list' ) );
+		add_shortcode( 'author-coauthored-stories', array( __CLASS__, 'author_coauthored_stories' ) );
+		add_shortcode( 'author-stories-grid', array( __CLASS__, 'author_stories_grid' ) );
+		add_shortcode( 'author-completed-stories', array( __CLASS__, 'author_completed_stories' ) );
+		add_shortcode( 'author-ongoing-stories', array( __CLASS__, 'author_ongoing_stories' ) );
+		add_shortcode( 'author-featured-stories', array( __CLASS__, 'author_featured_stories' ) );
+	}
+
+	/**
+	 * Get author ID from context
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return int|false Author ID or false.
+	 */
+	private static function get_author_id( $atts ) {
+		// Check if author_id is provided in attributes
+		if ( isset( $atts['author_id'] ) && absint( $atts['author_id'] ) ) {
+			return absint( $atts['author_id'] );
+		}
+
+		// Check if author_username is provided
+		if ( isset( $atts['author_username'] ) && ! empty( $atts['author_username'] ) ) {
+			$user = get_user_by( 'login', sanitize_text_field( $atts['author_username'] ) );
+			if ( $user ) {
+				return $user->ID;
+			}
+		}
+
+		// Check if we're on an author archive
+		if ( is_author() ) {
+			return get_queried_object_id();
+		}
+
+		// Get author from current story/chapter
+		$story_id = Fictop_Shortcodes::get_current_story_id();
+		if ( $story_id ) {
+			return get_post_field( 'post_author', $story_id );
+		}
+
+		return false;
+	}
+
+	/**
+	 * Author display name shortcode
+	 *
+	 * [author-display-name]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Author display name.
+	 */
+	public static function author_display_name( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		return '<span class="author-display-name">' . esc_html( get_the_author_meta( 'display_name', $author_id ) ) . '</span>';
+	}
+
+	/**
+	 * Author username shortcode
+	 *
+	 * [author-username]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Author username.
+	 */
+	public static function author_username( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		return '<span class="author-username">' . esc_html( get_the_author_meta( 'user_login', $author_id ) ) . '</span>';
+	}
+
+	/**
+	 * Author bio shortcode
+	 *
+	 * [author-bio]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Author biography.
+	 */
+	public static function author_bio( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		$bio = get_the_author_meta( 'description', $author_id );
+
+		if ( empty( $bio ) ) {
+			return '<p class="author-no-bio">' . esc_html__( 'No biography available.', 'fictopolis' ) . '</p>';
+		}
+
+		return '<div class="author-bio" role="region" aria-label="' . esc_attr__( 'Author biography', 'fictopolis' ) . '">' . wp_kses_post( wpautop( $bio ) ) . '</div>';
+	}
+
+	/**
+	 * Author avatar shortcode
+	 *
+	 * [author-avatar]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Avatar HTML.
+	 */
+	public static function author_avatar( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'size'      => 96,
+				'author_id' => 0,
+			),
+			'author-avatar'
+		);
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Add lazy loading attribute for performance optimization
+		$avatar_args = array(
+			'class'   => 'author-avatar',
+			'loading' => 'lazy',
+		);
+
+		$avatar_html = get_avatar( $author_id, $atts['size'], '', '', $avatar_args );
+		$avatar_url  = get_avatar_url(
+			$author_id,
+			array(
+				'size' => 300,
+			)
+		);
+
+		if ( empty( $avatar_url ) ) {
+			return $avatar_html;
+		}
+
+		wp_enqueue_style( 'fictop-glightbox' );
+		wp_enqueue_script( 'fictop-glightbox' );
+
+		return sprintf(
+			'<a href="%1$s" class="fictop-lightbox-trigger" data-type="image">%2$s</a>',
+			esc_url( $avatar_url ),
+			$avatar_html
+		);
+	}
+
+	/**
+	 * Author registration date shortcode
+	 *
+	 * [author-registration-date]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Registration date.
+	 */
+	public static function author_registration_date( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'format'    => get_option( 'date_format' ),
+				'author_id' => 0,
+			),
+			'author-registration-date'
+		);
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		$registered = get_the_author_meta( 'user_registered', $author_id );
+
+		if ( empty( $registered ) ) {
+			return '';
+		}
+
+		$date = mysql2date( $atts['format'], $registered );
+
+		return '<time class="author-registration-date" datetime="' . esc_attr( mysql2date( 'c', $registered ) ) . '">' .
+			esc_html( $date ) .
+			'</time>';
+	}
+
+	/**
+	 * Author story count shortcode
+	 *
+	 * [author-story-count]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Story count.
+	 */
+	public static function author_story_count( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Use cached story count (30 minute cache)
+		$cache_key = Fictop_Cache::get_key( 'user', 'story_count', $author_id );
+		$count = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $author_id ) {
+				return count_user_posts( $author_id, 'fictopolis_story', true );
+			},
+			Fictop_Cache::LONG
+		);
+
+		return '<span class="author-story-count">' . Fictop_Shortcodes::format_number( $count ) . '</span>';
+	}
+
+	/**
+	 * Author total chapters shortcode
+	 *
+	 * [author-total-chapters]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Total chapter count.
+	 */
+	public static function author_total_chapters( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Use cached total chapters (15 minute cache - expensive nested query)
+		$cache_key = Fictop_Cache::get_key( 'user', 'total_chapters', $author_id );
+		$total_chapters = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $author_id ) {
+				// Get all stories by author
+				$stories = get_posts( array(
+					'post_type'      => 'fictopolis_story',
+					'author'         => $author_id,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				$total_chapters = 0;
+
+				foreach ( $stories as $story_id ) {
+					$chapters = get_posts( array(
+						'post_type'      => 'fictopolis_chapter',
+						'post_parent'    => $story_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					) );
+					$total_chapters += count( $chapters );
+				}
+
+				return $total_chapters;
+			},
+			Fictop_Cache::MEDIUM
+		);
+
+		return '<span class="author-total-chapters">' . Fictop_Shortcodes::format_number( $total_chapters ) . '</span>';
+	}
+
+	/**
+	 * Author total words shortcode
+	 *
+	 * [author-total-words]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Total word count.
+	 */
+	public static function author_total_words( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Use cached total words (15 minute cache - EXTREME bottleneck with triple nested loop)
+		$cache_key = Fictop_Cache::get_key( 'user', 'total_words', $author_id );
+		$total_words = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $author_id ) {
+				// Get all stories by author
+				$stories = get_posts( array(
+					'post_type'      => 'fictopolis_story',
+					'author'         => $author_id,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				$total_words = 0;
+
+				foreach ( $stories as $story_id ) {
+					$chapters = get_posts( array(
+						'post_type'      => 'fictopolis_chapter',
+						'post_parent'    => $story_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					) );
+
+					foreach ( $chapters as $chapter_id ) {
+						$content = get_post_field( 'post_content', $chapter_id );
+						$content = wp_strip_all_tags( $content );
+						$word_count = fictop_count_words( $content );
+						$total_words += $word_count;
+					}
+				}
+
+				return $total_words;
+			},
+			Fictop_Cache::MEDIUM
+		);
+
+		return '<span class="author-total-words">' . Fictop_Shortcodes::format_number( $total_words ) . '</span>';
+	}
+
+	/**
+	 * Author total views shortcode
+	 *
+	 * [author-total-views]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Total view count.
+	 */
+	public static function author_total_views( $atts ) {
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Use cached total views (15 minute cache - expensive nested query)
+		$cache_key = Fictop_Cache::get_key( 'user', 'total_views', $author_id );
+		$total_views = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $author_id ) {
+				// Get all stories by author
+				$stories = get_posts( array(
+					'post_type'      => 'fictopolis_story',
+					'author'         => $author_id,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				$total_views = 0;
+
+				foreach ( $stories as $story_id ) {
+					if ( class_exists( 'Fictop_Interactions' ) ) {
+						$total_views += Fictop_Interactions::get_story_views( $story_id );
+					}
+				}
+
+				return $total_views;
+			},
+			Fictop_Cache::MEDIUM
+		);
+
+		return '<span class="author-total-views">' . Fictop_Shortcodes::format_number( $total_views ) . '</span>';
+	}
+
+	/**
+	 * Author average rating shortcode
+	 *
+	 * [author-average-rating author_id="5" author_username="john" display="number"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Average rating.
+	 */
+	public static function author_average_rating( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'display'         => 'number',
+			),
+			'author-average-rating'
+		);
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Use cached average rating (1 hour cache)
+		$cache_key = Fictop_Cache::get_key( 'user', 'average_rating', $author_id );
+		$average_rating = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $author_id ) {
+				global $wpdb;
+
+				// Get all stories by this author
+				$stories = get_posts( array(
+					'post_type'      => 'fictopolis_story',
+					'author'         => $author_id,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				if ( empty( $stories ) ) {
+					return 0;
+				}
+
+				// Get all chapters for these stories
+				$chapters = get_posts( array(
+					'post_type'      => 'fictopolis_chapter',
+					'post_parent__in' => $stories,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				if ( empty( $chapters ) ) {
+					return 0;
+				}
+
+				// Get average rating from unified interactions table
+				$chapter_ids  = array_map( 'absint', $chapters );
+				$placeholders = implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) );
+
+				$average = $wpdb->get_var( $wpdb->prepare(
+					"SELECT AVG(value) FROM {$wpdb->prefix}fictop_interactions
+					WHERE interaction_type = 'rating' AND chapter_id IN ($placeholders)",
+					$chapter_ids
+				) );
+
+				return $average ? floatval( $average ) : 0;
+			},
+			HOUR_IN_SECONDS
+		);
+
+		if ( $average_rating <= 0 ) {
+			return '';
+		}
+
+		// Display as stars or number
+		if ( 'stars' === $atts['display'] ) {
+			$output = '<span class="author-average-rating author-rating-stars">';
+			$full_stars = floor( $average_rating );
+			$half_star = ( $average_rating - $full_stars ) >= 0.5;
+
+			for ( $i = 0; $i < $full_stars; $i++ ) {
+				$output .= '<span class="star star-full">&#9733;</span>';
+			}
+			if ( $half_star ) {
+				$output .= '<span class="star star-half">&#9733;</span>';
+			}
+			for ( $i = ceil( $average_rating ); $i < 5; $i++ ) {
+				$output .= '<span class="star star-empty">&#9734;</span>';
+			}
+			$output .= '</span>';
+			return $output;
+		}
+
+		return '<span class="author-average-rating">' . esc_html( number_format_i18n( $average_rating, 1 ) ) . '</span>';
+	}
+
+	/**
+	 * Author story list shortcode
+	 *
+	 * [author-story-list author_id="5" author_username="john" limit="10" status="ongoing" paginate="true"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Story list HTML.
+	 */
+	public static function author_story_list( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'limit'           => 10,
+				'status'          => '',
+				'paginate'        => 'true',
+			),
+			'author-story-list'
+		);
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		return self::render_story_list( $author_id, $atts, 'list' );
+	}
+
+	/**
+	 * Author co-authored stories shortcode.
+	 *
+	 * [author-coauthored-stories author_id="5" author_username="john" limit="10" paginate="true"]
+	 *
+	 * @since 1.5.3
+	 * @param array $atts Shortcode attributes.
+	 * @return string
+	 */
+	public static function author_coauthored_stories( $atts ) {
+		if ( ! class_exists( 'Fictop_Coauthors' ) || ! Fictop_Coauthors::is_enabled() ) {
+			return '';
+		}
+
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'limit'           => 10,
+				'paginate'        => 'true',
+			),
+			'author-coauthored-stories'
+		);
+
+		$author_id = self::get_author_id( $atts );
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		$coauthored_ids = Fictop_Coauthors::get_user_coauthored_stories( $author_id, 'accepted' );
+		if ( empty( $coauthored_ids ) ) {
+			return '';
+		}
+
+		$paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
+		$query_args = array(
+			'post_type'      => 'fictopolis_story',
+			'post_status'    => 'publish',
+			'post__in'       => array_map( 'absint', $coauthored_ids ),
+			'posts_per_page' => absint( $atts['limit'] ),
+			'paged'          => $paged,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ),
+		);
+
+		$stories = new WP_Query( $query_args );
+		if ( ! $stories->have_posts() ) {
+			wp_reset_postdata();
+			return '';
+		}
+
+		$load_more_key = self::build_load_more_key( 'author-coauthored', $author_id );
+		$output = '<h2>' . esc_html__( 'Co-Authored Stories', 'fictopolis' ) . '</h2>';
+		$output .= '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
+		$preload_ids = wp_list_pluck( $stories->posts, 'ID' );
+		fictop_preload_story_card_index_data( $preload_ids );
+		$output .= '<div class="fictop-archive fictop-stories-page author-coauthored-stories" role="region" aria-label="' . esc_attr__( 'Co-authored stories', 'fictopolis' ) . '">';
+		$output .= '<div class="fictop-story-grid author-stories-list author-coauthored-stories-list" data-fictop-load-more-list>';
+		while ( $stories->have_posts() ) {
+			$stories->the_post();
+			$output .= self::render_story_item( get_the_ID() );
+		}
+		$output .= '</div>';
+		$output .= '</div>';
+
+		if ( 'true' === $atts['paginate'] ) {
+			$output .= self::render_story_pagination( $stories, $load_more_key );
+		}
+
+		$output .= '</div>';
+
+		wp_reset_postdata();
+		return $output;
+	}
+
+	/**
+	 * Author stories grid shortcode
+	 *
+	 * [author-stories-grid author_id="5" author_username="john" limit="10" status="ongoing" paginate="true"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Story grid HTML.
+	 */
+	public static function author_stories_grid( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'limit'           => 10,
+				'status'          => '',
+				'paginate'        => 'true',
+			),
+			'author-stories-grid'
+		);
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		return self::render_story_list( $author_id, $atts, 'grid' );
+	}
+
+	/**
+	 * Author completed stories shortcode
+	 *
+	 * [author-completed-stories author_id="5" author_username="john" limit="10"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Story list HTML.
+	 */
+	public static function author_completed_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'limit'           => 10,
+			),
+			'author-completed-stories'
+		);
+
+		// Force status to 'finished'
+		$atts['status'] = 'finished';
+		$atts['paginate'] = 'true';
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		return self::render_story_list( $author_id, $atts, 'list' );
+	}
+
+	/**
+	 * Author ongoing stories shortcode
+	 *
+	 * [author-ongoing-stories author_id="5" author_username="john" limit="10"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Story list HTML.
+	 */
+	public static function author_ongoing_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'limit'           => 10,
+			),
+			'author-ongoing-stories'
+		);
+
+		// Force status to 'ongoing'
+		$atts['status'] = 'ongoing';
+		$atts['paginate'] = 'true';
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		return self::render_story_list( $author_id, $atts, 'list' );
+	}
+
+	/**
+	 * Author featured stories shortcode
+	 *
+	 * [author-featured-stories author_id="5" author_username="john" limit="10"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Story list HTML.
+	 */
+	public static function author_featured_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'author_id'       => 0,
+				'author_username' => '',
+				'limit'           => 10,
+			),
+			'author-featured-stories'
+		);
+
+		$author_id = self::get_author_id( $atts );
+
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		// Get current page for pagination
+		$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+
+		// Build query args for featured stories
+		$query_args = array(
+			'post_type'      => 'fictopolis_story',
+			'post_status'    => 'publish',
+			'author'         => $author_id,
+			'posts_per_page' => absint( $atts['limit'] ),
+			'paged'          => $paged,
+			'meta_query'     => array(
+				array(
+					'key'     => 'fictop_is_featured',
+					'value'   => '1',
+					'compare' => '=',
+				),
+				fictop_get_unblocked_story_meta_clause(),
+			),
+		);
+
+		// Use caching for the query
+		$cache_key = Fictop_Cache::get_key( 'user', 'featured_stories', $author_id, md5( wp_json_encode( $query_args ) ) );
+		$stories = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $query_args ) {
+				return new WP_Query( $query_args );
+			},
+			HOUR_IN_SECONDS
+		);
+
+		if ( ! $stories->have_posts() ) {
+			return '<div class="author-featured-stories author-no-stories"><p>' . esc_html__( 'No featured stories found.', 'fictopolis' ) . '</p></div>';
+		}
+
+		// Build output
+		$preload_ids = wp_list_pluck( $stories->posts, 'ID' );
+		fictop_preload_story_card_index_data( $preload_ids );
+		$load_more_key = self::build_load_more_key( 'author-featured', $author_id );
+		$output = '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
+		$output .= '<div class="fictop-archive fictop-stories-page author-featured-stories" role="region" aria-label="' . esc_attr__( 'Featured stories', 'fictopolis' ) . '">';
+		$output .= '<div class="fictop-story-grid author-featured-stories-list" data-fictop-load-more-list>';
+
+		while ( $stories->have_posts() ) {
+			$stories->the_post();
+			$story_id = get_the_ID();
+
+			$output .= self::render_story_item( $story_id );
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		// Add pagination
+		$output .= self::render_story_pagination( $stories, $load_more_key );
+		$output .= '</div>';
+
+		wp_reset_postdata();
+
+		return $output;
+	}
+
+	/**
+	 * Helper: Render story list/grid for author
+	 *
+	 * @since 1.0.0
+	 * @param int    $author_id Author ID.
+	 * @param array  $atts Shortcode attributes.
+	 * @param string $display Display type (list or grid).
+	 * @return string Story list HTML.
+	 */
+	private static function render_story_list( $author_id, $atts, $display = 'list' ) {
+		// Get current page for pagination
+		$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+
+		// Build query args
+		$query_args = array(
+			'post_type'      => 'fictopolis_story',
+			'post_status'    => 'publish',
+			'author'         => $author_id,
+			'posts_per_page' => absint( $atts['limit'] ),
+			'paged'          => $paged,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ),
+		);
+
+		// Add status filter if provided
+		if ( ! empty( $atts['status'] ) ) {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'fictopolis_status',
+					'field'    => 'slug',
+					'terms'    => sanitize_text_field( $atts['status'] ),
+				),
+			);
+		}
+
+		// Use caching for the query
+		$cache_key = Fictop_Cache::get_key( 'user', 'story_list', $author_id, md5( wp_json_encode( $query_args ) ) );
+		$stories = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $query_args ) {
+				return new WP_Query( $query_args );
+			},
+			HOUR_IN_SECONDS
+		);
+
+		if ( ! $stories->have_posts() ) {
+			return '<div class="author-story-list author-no-stories"><p>' . esc_html__( 'No stories found.', 'fictopolis' ) . '</p></div>';
+		}
+
+		// Build output
+		$container_class = 'grid' === $display ? 'author-stories-grid' : 'author-story-list';
+		$preload_ids = wp_list_pluck( $stories->posts, 'ID' );
+		fictop_preload_story_card_index_data( $preload_ids );
+		$load_more_key = self::build_load_more_key(
+			'author-stories',
+			$author_id,
+			array(
+				'display' => $display,
+				'status'  => isset( $atts['status'] ) ? (string) $atts['status'] : '',
+			)
+		);
+		$output = '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
+		$output .= '<div class="fictop-archive fictop-stories-page ' . esc_attr( $container_class ) . '-wrapper" role="region" aria-label="' . esc_attr__( 'Author stories', 'fictopolis' ) . '">';
+		$output .= '<div class="fictop-story-grid ' . esc_attr( $container_class ) . '" data-fictop-load-more-list>';
+
+		while ( $stories->have_posts() ) {
+			$stories->the_post();
+			$story_id = get_the_ID();
+
+			$output .= self::render_story_item( $story_id );
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		// Add pagination if enabled
+		if ( 'true' === $atts['paginate'] ) {
+			$output .= self::render_story_pagination( $stories, $load_more_key );
+		}
+
+		$output .= '</div>';
+
+		wp_reset_postdata();
+
+		return $output;
+	}
+
+	/**
+	 * Helper: Render a single story item
+	 *
+	 * @since 1.0.0
+	 * @param int $story_id Story ID.
+	 * @return string Story item HTML.
+	 */
+	private static function render_story_item( $story_id ) {
+		return fictop_get_story_card_html( $story_id );
+	}
+
+	/**
+	 * Helper: Render pagination for story lists
+	 *
+	 * @since 1.0.0
+	 * @param WP_Query $query Query object.
+	 * @return string Pagination HTML.
+	 */
+	private static function render_story_pagination( $query, $load_more_key = '' ) {
+		if ( $query->max_num_pages <= 1 ) {
+			return '';
+		}
+
+		$data_key_attr = '' !== $load_more_key ? ' data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '"' : '';
+		$output = '<nav class="author-story-pagination" role="navigation" aria-label="' . esc_attr__( 'Story pagination', 'fictopolis' ) . '" data-fictop-load-more-pagination' . $data_key_attr . '>';
+
+		$pagination_args = array(
+			'base'      => str_replace( 999999999, '%#%', esc_url( get_pagenum_link( 999999999 ) ) ),
+			'format'    => '?paged=%#%',
+			'current'   => max( 1, get_query_var( 'paged' ) ),
+			'total'     => $query->max_num_pages,
+			'prev_text' => '&laquo; ' . esc_html__( 'Previous', 'fictopolis' ),
+			'next_text' => esc_html__( 'Next', 'fictopolis' ) . ' &raquo;',
+		);
+
+		$output .= paginate_links( $pagination_args );
+
+		$output .= '</nav>';
+
+		return $output;
+	}
+
+	/**
+	 * Build a stable key for progressive load-more regions.
+	 *
+	 * @since 2.0.0
+	 * @param string     $prefix Prefix for the key.
+	 * @param int|string $entity_id Entity identifier.
+	 * @param array      $context Additional context.
+	 * @return string
+	 */
+	private static function build_load_more_key( $prefix, $entity_id, $context = array() ) {
+		$raw = array(
+			'prefix' => (string) $prefix,
+			'id'     => (string) $entity_id,
+			'ctx'    => (array) $context,
+		);
+
+		return sanitize_html_class( $prefix . '-' . substr( md5( wp_json_encode( $raw ) ), 0, 12 ) );
+	}
+
+	/**
+	 * Get current user's story count
+	 *
+	 * @since 1.0.0
+	 * @param int $user_id Optional user ID (defaults to current user).
+	 * @return int Story count.
+	 */
+	public static function get_story_count( $user_id = null ) {
+		if ( ! $user_id ) {
+			$user_id = get_current_user_id();
+		}
+		if ( ! $user_id ) {
+			return 0;
+		}
+
+		// Use cached story count (30 minute cache) - same logic as shortcode
+		$cache_key = Fictop_Cache::get_key( 'user', 'story_count', $user_id );
+		$count = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $user_id ) {
+				return count_user_posts( $user_id, 'fictopolis_story', true );
+			},
+			Fictop_Cache::LONG
+		);
+
+		return (int) $count;
+	}
+
+	/**
+	 * Get current user's total chapters count
+	 *
+	 * @since 1.0.0
+	 * @param int $user_id Optional user ID (defaults to current user).
+	 * @return int Chapter count.
+	 */
+	public static function get_total_chapters( $user_id = null ) {
+		if ( ! $user_id ) {
+			$user_id = get_current_user_id();
+		}
+		if ( ! $user_id ) {
+			return 0;
+		}
+
+		// Use cached total chapters (15 minute cache - expensive nested query) - same logic as shortcode
+		$cache_key = Fictop_Cache::get_key( 'user', 'total_chapters', $user_id );
+		$total_chapters = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $user_id ) {
+				// Get all stories by author
+				$stories = get_posts( array(
+					'post_type'      => 'fictopolis_story',
+					'author'         => $user_id,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				$total_chapters = 0;
+
+				foreach ( $stories as $story_id ) {
+					$chapters = get_posts( array(
+						'post_type'      => 'fictopolis_chapter',
+						'post_parent'    => $story_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					) );
+					$total_chapters += count( $chapters );
+				}
+
+				return $total_chapters;
+			},
+			Fictop_Cache::MEDIUM
+		);
+
+		return (int) $total_chapters;
+	}
+
+	/**
+	 * Get current user's total views count
+	 *
+	 * @since 1.0.0
+	 * @param int $user_id Optional user ID (defaults to current user).
+	 * @return int View count.
+	 */
+	public static function get_total_views( $user_id = null ) {
+		if ( ! $user_id ) {
+			$user_id = get_current_user_id();
+		}
+		if ( ! $user_id ) {
+			return 0;
+		}
+
+		// Use cached total views (15 minute cache - expensive nested query) - same logic as shortcode
+		$cache_key = Fictop_Cache::get_key( 'user', 'total_views', $user_id );
+		$total_views = Fictop_Cache::get(
+			$cache_key,
+			function() use ( $user_id ) {
+				// Get all stories by author
+				$stories = get_posts( array(
+					'post_type'      => 'fictopolis_story',
+					'author'         => $user_id,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				) );
+
+				$total_views = 0;
+
+				foreach ( $stories as $story_id ) {
+					if ( class_exists( 'Fictop_Interactions' ) ) {
+						$total_views += Fictop_Interactions::get_story_views( $story_id );
+					}
+				}
+
+				return $total_views;
+			},
+			Fictop_Cache::MEDIUM
+		);
+
+		return (int) $total_views;
+	}
+}

@@ -2,7 +2,7 @@
 /**
  * Exported content and settings arrive complete on another site, and a changed file cannot do harm.
  */
-class TransferTest extends Fanfic_Test_Case {
+class TransferTest extends Fictop_Test_Case {
 
 	private $author_id;
 	private $reader_id;
@@ -10,8 +10,8 @@ class TransferTest extends Fanfic_Test_Case {
 
 	public function set_up() {
 		parent::set_up();
-		$this->author_id = $this->create_user( 'author', 'fanfiction_author' );
-		$this->reader_id = $this->create_user( 'reader', 'fanfiction_reader' );
+		$this->author_id = $this->create_user( 'author', 'fictopolis_author' );
+		$this->reader_id = $this->create_user( 'reader', 'fictopolis_reader' );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 	}
 
@@ -21,7 +21,7 @@ class TransferTest extends Fanfic_Test_Case {
 	}
 
 	private function get_path() {
-		$path          = wp_tempnam( 'fanfic-transfer' );
+		$path          = wp_tempnam( 'fictop-transfer' );
 		$this->files[] = $path;
 
 		return $path;
@@ -29,9 +29,9 @@ class TransferTest extends Fanfic_Test_Case {
 
 	private function export( $kind, $argument = null, $with_readers = false ) {
 		$path   = $this->get_path();
-		$result = Fanfic_Export::KIND_AUTHOR === $kind
-			? Fanfic_Export::export_author( $path, $argument )
-			: Fanfic_Export::export_content( $path, (array) $argument, $with_readers );
+		$result = Fictop_Export::KIND_AUTHOR === $kind
+			? Fictop_Export::export_author( $path, $argument )
+			: Fictop_Export::export_content( $path, (array) $argument, $with_readers );
 		$this->assertTrue( $result );
 
 		return $path;
@@ -76,7 +76,7 @@ class TransferTest extends Fanfic_Test_Case {
 		$path = $this->get_path();
 		$zip  = new ZipArchive();
 		$zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE );
-		$zip->addFromString( 'manifest.json', wp_json_encode( array( 'site' => 'https://old.example' ) + Fanfic_Export::get_manifest( $kind ) ) );
+		$zip->addFromString( 'manifest.json', wp_json_encode( array( 'site' => 'https://old.example' ) + Fictop_Export::get_manifest( $kind ) ) );
 		$zip->addFromString( 'stories/7.json', wp_json_encode( $story + array( 'id' => 7, 'title' => 'Forged' ) ) );
 		$zip->close();
 
@@ -85,13 +85,13 @@ class TransferTest extends Fanfic_Test_Case {
 
 	private function import_as_author( $path ) {
 		wp_set_current_user( $this->author_id );
-		$report = Fanfic_Import::import_author( $path, $this->author_id );
+		$report = Fictop_Import::import_author( $path, $this->author_id );
 		$this->assertIsArray( $report );
 
 		return $report;
 	}
 
-	private function find( $title, $post_type = 'fanfiction_story' ) {
+	private function find( $title, $post_type = 'fictopolis_story' ) {
 		$posts = get_posts(
 			array(
 				'post_type'        => $post_type,
@@ -109,7 +109,7 @@ class TransferTest extends Fanfic_Test_Case {
 	private function get_chapters( $story_id ) {
 		return get_posts(
 			array(
-				'post_type'        => 'fanfiction_chapter',
+				'post_type'        => 'fictopolis_chapter',
 				'post_parent'      => $story_id,
 				'post_status'      => array( 'publish', 'draft', 'future' ),
 				'posts_per_page'   => -1,
@@ -127,7 +127,7 @@ class TransferTest extends Fanfic_Test_Case {
 		$upload = wp_upload_bits( 'cover.png', null, base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==' ) );
 		$this->files[] = $upload['file'];
 
-		return fanfic_create_image_attachment( $upload, 'cover.png', false, $owner_id );
+		return fictop_create_image_attachment( $upload, 'cover.png', false, $owner_id );
 	}
 
 	/**
@@ -138,16 +138,16 @@ class TransferTest extends Fanfic_Test_Case {
 
 		$image    = $this->create_image( $this->author_id );
 		$story_id = $this->create_story( $this->author_id, wp_slash( 'It\'s a "full" \\ story' ) );
-		update_post_meta( $story_id, '_fanfic_featured_image', $image['url'] );
-		$fandom_id  = Fanfic_Settings_Transfer::find_row( 'fandoms', array( 'slug' => 'transfer-fandom' ) );
+		update_post_meta( $story_id, '_fictop_featured_image', $image['url'] );
+		$fandom_id  = Fictop_Settings_Transfer::find_row( 'fandoms', array( 'slug' => 'transfer-fandom' ) );
 		if ( ! $fandom_id ) {
-			$wpdb->insert( $wpdb->prefix . 'fanfic_fandoms', array( 'slug' => 'transfer-fandom', 'name' => 'Transfer Fandom', 'category' => 'books', 'is_active' => 1 ) );
+			$wpdb->insert( $wpdb->prefix . 'fictop_fandoms', array( 'slug' => 'transfer-fandom', 'name' => 'Transfer Fandom', 'category' => 'books', 'is_active' => 1 ) );
 			$fandom_id = $wpdb->insert_id;
 		}
-		$warning_id = Fanfic_Warnings::create_warning( array( 'slug' => 'transfer-warning', 'name' => 'Transfer Warning', 'min_age' => 16 ) );
-		Fanfic_Fandoms::save_story_fandoms( $story_id, array( $fandom_id ), false );
-		Fanfic_Warnings::save_story_warnings( $story_id, array( $warning_id ) );
-		fanfic_save_all_tags( $story_id, array( 'slow burn' ), array( 'secret' ) );
+		$warning_id = Fictop_Warnings::create_warning( array( 'slug' => 'transfer-warning', 'name' => 'Transfer Warning', 'min_age' => 16 ) );
+		Fictop_Fandoms::save_story_fandoms( $story_id, array( $fandom_id ), false );
+		Fictop_Warnings::save_story_warnings( $story_id, array( $warning_id ) );
+		fictop_save_all_tags( $story_id, array( 'slow burn' ), array( 'secret' ) );
 
 		$first = $this->create_chapter( $story_id, 1 );
 		wp_update_post(
@@ -166,16 +166,16 @@ class TransferTest extends Fanfic_Test_Case {
 
 		$comment = wp_insert_comment( array( 'comment_post_ID' => $first, 'user_id' => $this->reader_id, 'comment_author' => 'Reader', 'comment_author_email' => 'reader@example.org', 'comment_author_IP' => '203.0.113.9', 'comment_content' => 'Great', 'comment_approved' => 1 ) );
 		wp_insert_comment( array( 'comment_post_ID' => $first, 'user_id' => $this->author_id, 'comment_author' => 'author', 'comment_content' => 'Thanks', 'comment_approved' => 1, 'comment_parent' => $comment ) );
-		$wpdb->insert( $wpdb->prefix . 'fanfic_interactions', array( 'user_id' => $this->reader_id, 'chapter_id' => $first, 'interaction_type' => 'rating', 'value' => 4.5, 'created_at' => '2021-01-01 00:00:00', 'updated_at' => '2021-01-01 00:00:00' ) );
-		$wpdb->insert( $wpdb->prefix . 'fanfic_interactions', array( 'user_id' => $this->reader_id, 'chapter_id' => $story_id, 'interaction_type' => 'follow', 'created_at' => '2021-01-01 00:00:00', 'updated_at' => '2021-01-01 00:00:00' ) );
+		$wpdb->insert( $wpdb->prefix . 'fictop_interactions', array( 'user_id' => $this->reader_id, 'chapter_id' => $first, 'interaction_type' => 'rating', 'value' => 4.5, 'created_at' => '2021-01-01 00:00:00', 'updated_at' => '2021-01-01 00:00:00' ) );
+		$wpdb->insert( $wpdb->prefix . 'fictop_interactions', array( 'user_id' => $this->reader_id, 'chapter_id' => $story_id, 'interaction_type' => 'follow', 'created_at' => '2021-01-01 00:00:00', 'updated_at' => '2021-01-01 00:00:00' ) );
 
-		$series_id = Fanfic_Series::create( $this->author_id, 'Transfer series' );
-		Fanfic_Series::add_story( $series_id, $story_id, $this->author_id );
+		$series_id = Fictop_Series::create( $this->author_id, 'Transfer series' );
+		Fictop_Series::add_story( $series_id, $story_id, $this->author_id );
 
-		Fanfic_Search_Index::update_index( $story_id );
+		Fictop_Search_Index::update_index( $story_id );
 		$totals = array( 'likes_total' => 7, 'dislikes_total' => 1, 'rating_sum_total' => 9.5, 'rating_count_total' => 2, 'rating_avg_total' => 4.75 );
-		$wpdb->update( $wpdb->prefix . 'fanfic_story_search_index', $totals + array( 'view_count' => 123, 'follow_count' => 1, 'comment_count' => 2 ), array( 'story_id' => $story_id ) );
-		$wpdb->replace( $wpdb->prefix . 'fanfic_chapter_search_index', $totals + array( 'chapter_id' => $first, 'story_id' => $story_id, 'views_total' => 120 ) );
+		$wpdb->update( $wpdb->prefix . 'fictop_story_search_index', $totals + array( 'view_count' => 123, 'follow_count' => 1, 'comment_count' => 2 ), array( 'story_id' => $story_id ) );
+		$wpdb->replace( $wpdb->prefix . 'fictop_chapter_search_index', $totals + array( 'chapter_id' => $first, 'story_id' => $story_id, 'views_total' => 120 ) );
 		$this->run_notifications();
 
 		return $story_id;
@@ -186,7 +186,7 @@ class TransferTest extends Fanfic_Test_Case {
 			wp_delete_post( $chapter->ID, true );
 		}
 		wp_delete_post( $story_id, true );
-		wp_delete_post( $this->find( 'Transfer series', Fanfic_Series::POST_TYPE )->ID, true );
+		wp_delete_post( $this->find( 'Transfer series', Fictop_Series::POST_TYPE )->ID, true );
 		wp_delete_user( $this->author_id );
 		wp_delete_user( $this->reader_id );
 	}
@@ -194,38 +194,38 @@ class TransferTest extends Fanfic_Test_Case {
 	private function get_index( $story_id ) {
 		global $wpdb;
 
-		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fanfic_story_search_index WHERE story_id = %d", $story_id ) );
+		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_story_search_index WHERE story_id = %d", $story_id ) );
 	}
 
 	public function test_content_arrives_complete() {
 		global $wpdb;
 
 		$old_id = $this->create_full_story();
-		$path   = $this->move_site( $this->export( Fanfic_Export::KIND_CONTENT, null, true ) );
+		$path   = $this->move_site( $this->export( Fictop_Export::KIND_CONTENT, null, true ) );
 		$this->delete_everything( $old_id );
 
-		$preview = Fanfic_Import::import_content( $path, true );
+		$preview = Fictop_Import::import_content( $path, true );
 		$this->assertSame( array( 1, 2, 2 ), array( $preview['stories'], $preview['chapters'], $preview['comments'] ) );
 		$this->assertFalse( email_exists( 'author@example.org' ) );
 
-		$report = Fanfic_Import::import_content( $path );
+		$report = Fictop_Import::import_content( $path );
 		$this->assertSame( array(), $report['messages'] );
 		$this->assertSame( array( 1, 2, 2, 2, 0 ), array( $report['stories'], $report['chapters'], $report['comments'], $report['users'], $report['failed_images'] ) );
 
 		$author = get_user_by( 'email', 'author@example.org' );
 		$reader = get_user_by( 'email', 'reader@example.org' );
-		$this->assertSame( array( 'fanfiction_author' ), $author->roles );
-		$this->assertSame( array( 'fanfiction_reader' ), $reader->roles );
+		$this->assertSame( array( 'fictopolis_author' ), $author->roles );
+		$this->assertSame( array( 'fictopolis_reader' ), $reader->roles );
 
 		$story = $this->find( 'It\'s a "full" \\ story' );
 		$this->assertSame( 'publish', $story->post_status );
 		$this->assertSame( $author->ID, (int) $story->post_author );
 		$this->assertSame( 'Introduction', $story->post_excerpt );
-		$this->assertSame( '16', get_post_meta( $story->ID, '_fanfic_age_rating', true ) );
-		$this->assertSame( array( 'slow burn' ), get_post_meta( $story->ID, FANFIC_META_VISIBLE_TAGS, true ) );
-		$this->assertSame( array( 'Adventure' ), wp_get_post_terms( $story->ID, 'fanfiction_genre', array( 'fields' => 'names' ) ) );
-		$this->assertCount( 1, Fanfic_Fandoms::get_story_fandom_ids( $story->ID ) );
-		$cover = get_post_meta( $story->ID, '_fanfic_featured_image', true );
+		$this->assertSame( '16', get_post_meta( $story->ID, '_fictop_age_rating', true ) );
+		$this->assertSame( array( 'slow burn' ), get_post_meta( $story->ID, FICTOP_META_VISIBLE_TAGS, true ) );
+		$this->assertSame( array( 'Adventure' ), wp_get_post_terms( $story->ID, 'fictopolis_genre', array( 'fields' => 'names' ) ) );
+		$this->assertCount( 1, Fictop_Fandoms::get_story_fandom_ids( $story->ID ) );
+		$cover = get_post_meta( $story->ID, '_fictop_featured_image', true );
 		$this->assertSame( $cover, wp_get_attachment_url( get_post_thumbnail_id( $story->ID ) ) );
 
 		$chapters = $this->get_chapters( $story->ID );
@@ -243,21 +243,21 @@ class TransferTest extends Fanfic_Test_Case {
 		$index = $this->get_index( $story->ID );
 		$this->assertSame( array( 123, 7, 1, 2, 1, 2 ), array_map( 'intval', array( $index->view_count, $index->likes_total, $index->dislikes_total, $index->rating_count_total, $index->follow_count, $index->comment_count ) ) );
 		$this->assertSame( 4.75, (float) $index->rating_avg_total );
-		$this->assertSame( '4.5', (string) (float) $wpdb->get_var( $wpdb->prepare( "SELECT value FROM {$wpdb->prefix}fanfic_interactions WHERE chapter_id = %d AND user_id = %d AND interaction_type = 'rating'", $chapters[0]->ID, $reader->ID ) ) );
+		$this->assertSame( '4.5', (string) (float) $wpdb->get_var( $wpdb->prepare( "SELECT value FROM {$wpdb->prefix}fictop_interactions WHERE chapter_id = %d AND user_id = %d AND interaction_type = 'rating'", $chapters[0]->ID, $reader->ID ) ) );
 
-		$series = $this->find( 'Transfer series', Fanfic_Series::POST_TYPE );
-		$this->assertSame( array( $story->ID ), array_map( 'intval', wp_list_pluck( Fanfic_Series::get_entries( $series->ID ), 'story_id' ) ) );
+		$series = $this->find( 'Transfer series', Fictop_Series::POST_TYPE );
+		$this->assertSame( array( $story->ID ), array_map( 'intval', wp_list_pluck( Fictop_Series::get_entries( $series->ID ), 'story_id' ) ) );
 
 		// Nobody hears about it, and the same file adds nothing.
 		$this->assertSame( array( 'mails' => array(), 'notices' => array() ), $this->run_notifications() );
-		$again = Fanfic_Import::import_content( $path );
+		$again = Fictop_Import::import_content( $path );
 		$this->assertSame( array( 0, 1, 0, 0 ), array( $again['stories'], $again['skipped'], $again['users'], $again['comments'] ) );
-		$this->find( 'Transfer series', Fanfic_Series::POST_TYPE );
+		$this->find( 'Transfer series', Fictop_Series::POST_TYPE );
 	}
 
 	public function test_file_without_readers_has_no_data_of_readers() {
 		$story_id = $this->create_full_story();
-		$path     = $this->export( Fanfic_Export::KIND_CONTENT );
+		$path     = $this->export( Fictop_Export::KIND_CONTENT );
 
 		$this->assertSame( array( 'author@example.org' ), wp_list_pluck( $this->read( $path, 'users.json' ), 'email' ) );
 		$chapter = $this->read( $path, "stories/{$story_id}.json" )['chapters'][0];
@@ -278,19 +278,19 @@ class TransferTest extends Fanfic_Test_Case {
 
 	public function test_content_of_this_site_is_not_repeated() {
 		$story_id = $this->create_full_story();
-		$path     = $this->export( Fanfic_Export::KIND_CONTENT );
-		$this->assertSame( 1, Fanfic_Import::import_content( $path )['skipped'] );
+		$path     = $this->export( Fictop_Export::KIND_CONTENT );
+		$this->assertSame( 1, Fictop_Import::import_content( $path )['skipped'] );
 
 		// After a new installation, another story can have the same ID.
 		wp_update_post( array( 'ID' => $story_id, 'post_title' => 'Another', 'post_date' => '2019-01-01 00:00:00', 'post_date_gmt' => '2019-01-01 00:00:00' ) );
-		$this->assertSame( 1, Fanfic_Import::import_content( $path )['stories'] );
+		$this->assertSame( 1, Fictop_Import::import_content( $path )['stories'] );
 	}
 
 	public function test_only_chosen_stories_are_exported() {
 		$first = $this->create_story( $this->author_id, 'First' );
 		$this->create_story( $this->author_id, 'Second' );
 
-		$path = $this->export( Fanfic_Export::KIND_CONTENT, $first );
+		$path = $this->export( Fictop_Export::KIND_CONTENT, $first );
 		$this->assertSame( 1, $this->read( $path, 'manifest.json' )['stories'] );
 		$this->assertSame( 'First', $this->read( $path, "stories/{$first}.json" )['title'] );
 	}
@@ -299,25 +299,25 @@ class TransferTest extends Fanfic_Test_Case {
 		$first = $this->create_story( $this->author_id, 'First' );
 		$this->create_chapter( $first );
 		$this->create_story( $this->author_id, 'Second' );
-		$path = $this->move_site( $this->export( Fanfic_Export::KIND_CONTENT ) );
+		$path = $this->move_site( $this->export( Fictop_Export::KIND_CONTENT ) );
 
-		add_filter( 'fanfic_import_time_budget', '__return_zero' );
-		$this->assertSame( 2, Fanfic_Import::import_content( $path )['remaining'] );
-		remove_filter( 'fanfic_import_time_budget', '__return_zero' );
+		add_filter( 'fictop_import_time_budget', '__return_zero' );
+		$this->assertSame( 2, Fictop_Import::import_content( $path )['remaining'] );
+		remove_filter( 'fictop_import_time_budget', '__return_zero' );
 
-		$this->assertSame( 2, Fanfic_Import::import_content( $path )['stories'] );
-		$copy = current( get_posts( array( 'post_type' => 'fanfiction_story', 'post_status' => 'any', 'title' => 'First', 'exclude' => array( $first ), 'suppress_filters' => true ) ) );
+		$this->assertSame( 2, Fictop_Import::import_content( $path )['stories'] );
+		$copy = current( get_posts( array( 'post_type' => 'fictopolis_story', 'post_status' => 'any', 'title' => 'First', 'exclude' => array( $first ), 'suppress_filters' => true ) ) );
 
 		// The server stopped in the middle of this one.
-		update_post_meta( $copy->ID, Fanfic_Import::UNFINISHED_META, 1 );
-		$report = Fanfic_Import::import_content( $path );
+		update_post_meta( $copy->ID, Fictop_Import::UNFINISHED_META, 1 );
+		$report = Fictop_Import::import_content( $path );
 		$this->assertSame( array( 1, 1 ), array( $report['stories'], $report['skipped'] ) );
 		$this->assertNull( get_post( $copy->ID ) );
 		$this->assertSame( array(), $this->get_chapters( $copy->ID ) );
 	}
 
 	public function test_import_gives_no_rights_and_changes_no_account() {
-		$path = $this->make_file( Fanfic_Export::KIND_CONTENT, array( 'author' => 1 ) );
+		$path = $this->make_file( Fictop_Export::KIND_CONTENT, array( 'author' => 1 ) );
 		$zip  = new ZipArchive();
 		$zip->open( $path );
 		$zip->addFromString(
@@ -332,18 +332,18 @@ class TransferTest extends Fanfic_Test_Case {
 		);
 		$zip->close();
 
-		$this->assertSame( 2, Fanfic_Import::import_content( $path )['users'] );
+		$this->assertSame( 2, Fictop_Import::import_content( $path )['users'] );
 		$this->assertSame( 'author', get_userdata( $this->author_id )->display_name );
 		$this->assertSame( $this->author_id, (int) $this->find( 'Forged' )->post_author );
 		$new = get_user_by( 'email', 'new@example.org' );
-		$this->assertSame( array( 'author-2', array( 'fanfiction_author' ) ), array( $new->user_login, $new->roles ) );
-		$this->assertTrue( fanfic_is_user_suspended( get_user_by( 'email', 'bad@example.org' )->ID ) );
+		$this->assertSame( array( 'author-2', array( 'fictopolis_author' ) ), array( $new->user_login, $new->roles ) );
+		$this->assertTrue( fictop_is_user_suspended( get_user_by( 'email', 'bad@example.org' )->ID ) );
 		$this->assertSame( array(), $this->mails );
 	}
 
 	public function test_author_takes_stories_to_another_site() {
 		$old_id = $this->create_full_story();
-		$path   = $this->move_site( $this->export( Fanfic_Export::KIND_AUTHOR, $this->author_id ) );
+		$path   = $this->move_site( $this->export( Fictop_Export::KIND_AUTHOR, $this->author_id ) );
 
 		$story = $this->read( $path, "stories/{$old_id}.json" );
 		$this->assertArrayNotHasKey( 'comments', $story );
@@ -351,23 +351,23 @@ class TransferTest extends Fanfic_Test_Case {
 		$this->assertNull( $this->read( $path, 'users.json' ) );
 		$this->delete_everything( $old_id );
 
-		$this->author_id = $this->create_user( 'newname', 'fanfiction_author' );
+		$this->author_id = $this->create_user( 'newname', 'fictopolis_author' );
 		$report          = $this->import_as_author( $path );
 		$this->assertSame( array( 1, 2, array() ), array( $report['stories'], $report['chapters'], $report['messages'] ) );
 
 		$story = $this->find( 'It\'s a "full" \\ story' );
 		$this->assertSame( array( 'draft', $this->author_id ), array( $story->post_status, (int) $story->post_author ) );
-		$this->assertSame( '16', get_post_meta( $story->ID, '_fanfic_age_rating', true ) );
+		$this->assertSame( '16', get_post_meta( $story->ID, '_fictop_age_rating', true ) );
 		$this->assertSame( array( 'publish', 'draft' ), wp_list_pluck( $this->get_chapters( $story->ID ), 'post_status' ) );
-		$this->assertCount( 1, Fanfic_Series::get_entries( $this->find( 'Transfer series', Fanfic_Series::POST_TYPE )->ID ) );
-		$this->assertTrue( Fanfic_Validation::can_publish_story( $story->ID )['can_publish'] );
+		$this->assertCount( 1, Fictop_Series::get_entries( $this->find( 'Transfer series', Fictop_Series::POST_TYPE )->ID ) );
+		$this->assertTrue( Fictop_Validation::can_publish_story( $story->ID )['can_publish'] );
 		$this->assertSame( 1, $this->import_as_author( $path )['skipped'] );
 	}
 
 	public function test_author_learns_what_the_site_does_not_have() {
 		$report = $this->import_as_author(
 			$this->make_file(
-				Fanfic_Export::KIND_AUTHOR,
+				Fictop_Export::KIND_AUTHOR,
 				array(
 					'classification' => array(
 						'genres'   => array( array( 'slug' => 'unknown-genre', 'name' => 'Unknown Genre' ) ),
@@ -381,7 +381,7 @@ class TransferTest extends Fanfic_Test_Case {
 		$this->assertCount( 2, $report['messages'] );
 		$this->assertStringContainsString( '18+', $report['messages'][0] );
 		$this->assertStringContainsString( 'Unknown Genre, Unknown Warning', $report['messages'][1] );
-		$this->assertNull( term_exists( 'unknown-genre', 'fanfiction_genre' ) );
+		$this->assertNull( term_exists( 'unknown-genre', 'fictopolis_genre' ) );
 	}
 
 	public function test_changed_author_file_cannot_do_harm() {
@@ -391,7 +391,7 @@ class TransferTest extends Fanfic_Test_Case {
 		$future = gmdate( 'Y-m-d H:i:s', time() + YEAR_IN_SECONDS );
 		$this->import_as_author(
 			$this->make_file(
-				Fanfic_Export::KIND_AUTHOR,
+				Fictop_Export::KIND_AUTHOR,
 				array(
 					'status'       => 'publish',
 					'author'       => 1,
@@ -419,78 +419,78 @@ class TransferTest extends Fanfic_Test_Case {
 		$this->assertLessThanOrEqual( gmdate( 'Y-m-d H:i:s' ), $story->post_date_gmt );
 		$this->assertStringNotContainsString( '<script', $story->post_excerpt );
 		$this->assertStringContainsString( '<b>end</b>', $story->post_excerpt );
-		$this->assertSame( '', get_post_meta( $story->ID, '_fanfic_featured_image', true ) );
-		$this->assertSame( '', get_post_meta( $story->ID, Fanfic_Featured_Stories::META_IS_FEATURED, true ) );
+		$this->assertSame( '', get_post_meta( $story->ID, '_fictop_featured_image', true ) );
+		$this->assertSame( '', get_post_meta( $story->ID, Fictop_Featured_Stories::META_IS_FEATURED, true ) );
 		$this->assertSame( array( 0, 0 ), array( (int) $this->get_index( $story->ID )->view_count, (int) $this->get_index( $story->ID )->likes_total ) );
 
 		$chapters = $this->get_chapters( $story->ID );
 		$this->assertSame( array( 'draft', 'publish' ), wp_list_pluck( $chapters, 'post_status' ) );
 		$this->assertStringNotContainsString( 'onerror', $chapters[0]->post_content );
-		$this->assertSame( array( '1', '2' ), array( get_post_meta( $chapters[0]->ID, '_fanfic_chapter_number', true ), get_post_meta( $chapters[1]->ID, '_fanfic_chapter_number', true ) ) );
+		$this->assertSame( array( '1', '2' ), array( get_post_meta( $chapters[0]->ID, '_fictop_chapter_number', true ), get_post_meta( $chapters[1]->ID, '_fictop_chapter_number', true ) ) );
 
 		$this->assertSame( 0, (int) get_comments( array( 'count' => true ) ) );
-		$this->assertSame( 0, (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fanfic_interactions" ) );
+		$this->assertSame( 0, (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions" ) );
 		$this->assertSame( $users, count_users()['total_users'] );
 	}
 
 	public function test_wrong_files_are_refused() {
-		$content = $this->make_file( Fanfic_Export::KIND_CONTENT, array() );
-		$author  = $this->make_file( Fanfic_Export::KIND_AUTHOR, array() );
-		$newer   = $this->make_file( Fanfic_Export::KIND_AUTHOR, array() );
+		$content = $this->make_file( Fictop_Export::KIND_CONTENT, array() );
+		$author  = $this->make_file( Fictop_Export::KIND_AUTHOR, array() );
+		$newer   = $this->make_file( Fictop_Export::KIND_AUTHOR, array() );
 		$this->edit(
 			$newer,
 			'manifest.json',
 			function ( $manifest ) {
-				return array( 'version' => Fanfic_Export::FORMAT_VERSION + 1 ) + $manifest;
+				return array( 'version' => Fictop_Export::FORMAT_VERSION + 1 ) + $manifest;
 			}
 		);
 		$text = $this->get_path();
 		file_put_contents( $text, 'Not a ZIP file' );
 
-		$this->assertSame( 'wrong_kind', Fanfic_Import::import_author( $content, $this->author_id )->get_error_code() );
-		$this->assertSame( 'wrong_kind', Fanfic_Import::import_content( $author )->get_error_code() );
-		$this->assertSame( 'newer_version', Fanfic_Import::import_author( $newer, $this->author_id )->get_error_code() );
-		$this->assertSame( 'invalid_file', Fanfic_Import::import_content( $text )->get_error_code() );
-		$this->assertSame( 'invalid_file', Fanfic_Import::read_settings( $text )->get_error_code() );
+		$this->assertSame( 'wrong_kind', Fictop_Import::import_author( $content, $this->author_id )->get_error_code() );
+		$this->assertSame( 'wrong_kind', Fictop_Import::import_content( $author )->get_error_code() );
+		$this->assertSame( 'newer_version', Fictop_Import::import_author( $newer, $this->author_id )->get_error_code() );
+		$this->assertSame( 'invalid_file', Fictop_Import::import_content( $text )->get_error_code() );
+		$this->assertSame( 'invalid_file', Fictop_Import::read_settings( $text )->get_error_code() );
 	}
 
 	public function test_suspended_author_can_only_export() {
-		$this->assertTrue( Fanfic_Author_Transfer::can_import( $this->author_id ) );
-		get_userdata( $this->author_id )->set_role( 'fanfiction_banned_user' );
-		update_user_meta( $this->author_id, 'fanfic_banned', '1' );
-		$this->assertFalse( Fanfic_Author_Transfer::can_import( $this->author_id ) );
-		$this->assertFalse( Fanfic_Author_Transfer::can_import( 0 ) );
+		$this->assertTrue( Fictop_Author_Transfer::can_import( $this->author_id ) );
+		get_userdata( $this->author_id )->set_role( 'fictopolis_banned_user' );
+		update_user_meta( $this->author_id, 'fictop_banned', '1' );
+		$this->assertFalse( Fictop_Author_Transfer::can_import( $this->author_id ) );
+		$this->assertFalse( Fictop_Author_Transfer::can_import( 0 ) );
 	}
 
 	public function test_settings_arrive_without_the_keys_of_the_site() {
-		update_option( Fanfic_Settings::OPTION_NAME, array( 'max_series_per_author' => 7, 'maintenance_mode' => true ) + (array) get_option( Fanfic_Settings::OPTION_NAME, array() ) );
-		update_option( 'fanfic_recaptcha_secret_key', 'top-secret' );
-		update_option( 'fanfic_page_width', '900px' );
-		$warning_id = Fanfic_Warnings::create_warning( array( 'slug' => 'settings-warning', 'name' => 'Settings Warning', 'min_age' => 12 ) );
-		$term       = wp_insert_term( 'Settings Genre', 'fanfiction_genre' );
+		update_option( Fictop_Settings::OPTION_NAME, array( 'max_series_per_author' => 7, 'maintenance_mode' => true ) + (array) get_option( Fictop_Settings::OPTION_NAME, array() ) );
+		update_option( 'fictop_recaptcha_secret_key', 'top-secret' );
+		update_option( 'fictop_page_width', '900px' );
+		$warning_id = Fictop_Warnings::create_warning( array( 'slug' => 'settings-warning', 'name' => 'Settings Warning', 'min_age' => 12 ) );
+		$term       = wp_insert_term( 'Settings Genre', 'fictopolis_genre' );
 
 		$path = $this->get_path();
-		file_put_contents( $path, wp_json_encode( Fanfic_Settings_Transfer::export() ) );
+		file_put_contents( $path, wp_json_encode( Fictop_Settings_Transfer::export() ) );
 		$this->assertStringNotContainsString( 'top-secret', file_get_contents( $path ) );
 
-		update_option( Fanfic_Settings::OPTION_NAME, array( 'max_series_per_author' => 3, 'maintenance_mode' => false ) + get_option( Fanfic_Settings::OPTION_NAME ) );
-		update_option( 'fanfic_page_width', '100%' );
-		wp_delete_term( $term['term_id'], 'fanfiction_genre' );
-		Fanfic_Warnings::update_warning( $warning_id, array( 'slug' => 'settings-warning', 'name' => 'Settings Warning', 'min_age' => 5 ) );
+		update_option( Fictop_Settings::OPTION_NAME, array( 'max_series_per_author' => 3, 'maintenance_mode' => false ) + get_option( Fictop_Settings::OPTION_NAME ) );
+		update_option( 'fictop_page_width', '100%' );
+		wp_delete_term( $term['term_id'], 'fictopolis_genre' );
+		Fictop_Warnings::update_warning( $warning_id, array( 'slug' => 'settings-warning', 'name' => 'Settings Warning', 'min_age' => 5 ) );
 
-		$count = Fanfic_Settings_Transfer::import( Fanfic_Import::read_settings( $path ) );
+		$count = Fictop_Settings_Transfer::import( Fictop_Import::read_settings( $path ) );
 		$this->assertSame( array( 1, 1 ), array( $count['added'], $count['updated'] ) );
-		$this->assertSame( 7, (int) Fanfic_Settings::get_setting( 'max_series_per_author' ) );
-		$this->assertFalse( (bool) Fanfic_Settings::get_setting( 'maintenance_mode' ) );
-		$this->assertSame( '900px', get_option( 'fanfic_page_width' ) );
-		$this->assertNotNull( term_exists( 'settings-genre', 'fanfiction_genre' ) );
-		$this->assertSame( 12, (int) Fanfic_Warnings::get_by_id( $warning_id )['min_age'] );
+		$this->assertSame( 7, (int) Fictop_Settings::get_setting( 'max_series_per_author' ) );
+		$this->assertFalse( (bool) Fictop_Settings::get_setting( 'maintenance_mode' ) );
+		$this->assertSame( '900px', get_option( 'fictop_page_width' ) );
+		$this->assertNotNull( term_exists( 'settings-genre', 'fictopolis_genre' ) );
+		$this->assertSame( 12, (int) Fictop_Warnings::get_by_id( $warning_id )['min_age'] );
 	}
 
 	public function test_saving_a_story_keeps_its_counters() {
 		$story_id = $this->create_full_story();
 		wp_update_post( array( 'ID' => $story_id, 'post_excerpt' => 'New introduction' ) );
-		Fanfic_Search_Index::update_index( $story_id );
+		Fictop_Search_Index::update_index( $story_id );
 
 		$index = $this->get_index( $story_id );
 		$this->assertSame( array( 123, 1, 2 ), array_map( 'intval', array( $index->view_count, $index->follow_count, $index->comment_count ) ) );

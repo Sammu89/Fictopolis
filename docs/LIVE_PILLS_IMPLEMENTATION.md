@@ -77,12 +77,12 @@ activePillsManager.updatePills();
 **2. Change Detection**
 ```javascript
 // Listen to all form inputs
-$(document).on('change', '.fanfic-browse-form input, select', function() {
+$(document).on('change', '.fictop-browse-form input, select', function() {
   activePillsManager.updatePills();
 });
 
 // Also listen to text input with debounce
-$('#fanfic-search-input').on('keyup', function() {
+$('#fictop-search-input').on('keyup', function() {
   // Wait 300ms after user stops typing
   // Then update pills
 });
@@ -120,7 +120,7 @@ $activePillsContainer.html(html);
 
 ## Files Modified
 
-### 1. `assets/js/fanfic-search-bar-frontend.js`
+### 1. `assets/js/fictop-search-bar-frontend.js`
 **Added:**
 - `activePillsManager` object with methods:
   - `getCurrentFilters()` - Collects all form values
@@ -131,7 +131,7 @@ $activePillsContainer.html(html);
 
 **No breaking changes** - All existing functionality preserved.
 
-### 2. `includes/shortcodes/class-fanfic-shortcodes-search.php`
+### 2. `includes/shortcodes/class-fictop-shortcodes-search.php`
 **Changes:**
 - Reorganized filters layout
 - Moved Genres, Age Rating, Languages out of "Advanced" toggle
@@ -227,8 +227,8 @@ Filters that are empty/default don't show pills:
 
 ### Pills Not Appearing
 - Check browser console for JavaScript errors
-- Verify `data-fanfic-active-filters` div exists in HTML
-- Check that `fanficSearchBar.i18n.activeFilters` is localized
+- Verify `data-fictop-active-filters` div exists in HTML
+- Check that `fictopSearchBar.i18n.activeFilters` is localized
 - Clear browser cache and reload
 
 ### Pills Appear But Don't Update
@@ -278,7 +278,7 @@ window.history.pushState({}, '', newUrl);
 
 ## No AJAX Endpoint Removed
 
-As you mentioned, the AJAX endpoint (`fanfic_search` action) was **kept as-is**. It:
+As you mentioned, the AJAX endpoint (`fictop_search` action) was **kept as-is**. It:
 - Doesn't interfere with pill functionality
 - Has zero performance impact when not used
 - Could be useful for future enhancements

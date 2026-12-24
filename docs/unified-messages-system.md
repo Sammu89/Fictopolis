@@ -1,6 +1,6 @@
 # Unified Messages System
 
-This document describes the unified notification/message system used throughout the Fanfiction Manager plugin.
+This document describes the unified notification/message system used throughout the Fictopolis plugin.
 
 ## Overview
 
@@ -13,7 +13,7 @@ The unified messages system provides a consistent way to display notifications, 
 Every page that needs to display dynamic messages should include the messages container:
 
 ```html
-<div id="fanfic-messages" class="fanfic-messages-container" role="region" aria-label="System Messages" aria-live="polite">
+<div id="fictop-messages" class="fictop-messages-container" role="region" aria-label="System Messages" aria-live="polite">
     <!-- Messages are inserted here -->
 </div>
 ```
@@ -23,28 +23,28 @@ The container is empty and invisible by default (uses CSS `:empty` pseudo-select
 ### Individual Message Structure
 
 ```html
-<div class="fanfic-message fanfic-message-{type}" role="status">
-    <span class="fanfic-message-icon" aria-hidden="true">{icon}</span>
-    <span class="fanfic-message-content">{message text}</span>
-    <button class="fanfic-message-close" aria-label="Dismiss message">&times;</button>
+<div class="fictop-message fictop-message-{type}" role="status">
+    <span class="fictop-message-icon" aria-hidden="true">{icon}</span>
+    <span class="fictop-message-content">{message text}</span>
+    <button class="fictop-message-close" aria-label="Dismiss message">&times;</button>
 </div>
 ```
 
 **Components:**
-- `.fanfic-message` - Base class for all messages
-- `.fanfic-message-{type}` - Type modifier (success, error, warning, info)
-- `.fanfic-message-icon` - Icon container (uses HTML entities)
-- `.fanfic-message-content` - Message text container
-- `.fanfic-message-close` - Dismiss button (optional)
+- `.fictop-message` - Base class for all messages
+- `.fictop-message-{type}` - Type modifier (success, error, warning, info)
+- `.fictop-message-icon` - Icon container (uses HTML entities)
+- `.fictop-message-content` - Message text container
+- `.fictop-message-close` - Dismiss button (optional)
 
 ## Message Types
 
 | Type | Class | Icon | Use Case |
 |------|-------|------|----------|
-| Success | `.fanfic-message-success` | &#10003; (checkmark) | Successful operations |
-| Error | `.fanfic-message-error` | &#10007; (X mark) | Errors, access denied |
-| Warning | `.fanfic-message-warning` | &#9888; (warning triangle) | Warnings, draft notices |
-| Info | `.fanfic-message-info` | &#8505; (info symbol) | Informational messages |
+| Success | `.fictop-message-success` | &#10003; (checkmark) | Successful operations |
+| Error | `.fictop-message-error` | &#10007; (X mark) | Errors, access denied |
+| Warning | `.fictop-message-warning` | &#9888; (warning triangle) | Warnings, draft notices |
+| Info | `.fictop-message-info` | &#8505; (info symbol) | Informational messages |
 
 ## CSS Classes Reference
 
@@ -52,55 +52,55 @@ The container is empty and invisible by default (uses CSS `:empty` pseudo-select
 
 | Class | Description |
 |-------|-------------|
-| `.fanfic-messages-container` | Main container, hidden when empty |
-| `#fanfic-messages` | ID selector for the primary messages container |
+| `.fictop-messages-container` | Main container, hidden when empty |
+| `#fictop-messages` | ID selector for the primary messages container |
 
 ### Message Classes
 
 | Class | Description |
 |-------|-------------|
-| `.fanfic-message` | Base message styling |
-| `.fanfic-message-success` | Green success styling |
-| `.fanfic-message-error` | Red error styling |
-| `.fanfic-message-warning` | Orange/amber warning styling |
-| `.fanfic-message-info` | Blue informational styling |
-| `.fanfic-message-entering` | Animation class for fade-in |
-| `.fanfic-message-fullpage` | Centered fullpage variant |
+| `.fictop-message` | Base message styling |
+| `.fictop-message-success` | Green success styling |
+| `.fictop-message-error` | Red error styling |
+| `.fictop-message-warning` | Orange/amber warning styling |
+| `.fictop-message-info` | Blue informational styling |
+| `.fictop-message-entering` | Animation class for fade-in |
+| `.fictop-message-fullpage` | Centered fullpage variant |
 
 ### Content Classes
 
 | Class | Description |
 |-------|-------------|
-| `.fanfic-message-icon` | Icon container |
-| `.fanfic-message-content` | Text content wrapper |
-| `.fanfic-message-close` | Dismiss button |
-| `.fanfic-message-title` | Bold title within content |
-| `.fanfic-message-text` | Body text within content |
-| `.fanfic-message-actions` | Button container |
-| `.fanfic-message-detail` | Additional detail lines |
-| `.fanfic-message-admin-notice` | Admin-only notice styling |
+| `.fictop-message-icon` | Icon container |
+| `.fictop-message-content` | Text content wrapper |
+| `.fictop-message-close` | Dismiss button |
+| `.fictop-message-title` | Bold title within content |
+| `.fictop-message-text` | Body text within content |
+| `.fictop-message-actions` | Button container |
+| `.fictop-message-detail` | Additional detail lines |
+| `.fictop-message-admin-notice` | Admin-only notice styling |
 
 ### Utility Classes
 
 | Class | Description |
 |-------|-------------|
-| `.fanfic-empty-state` | Empty placeholder styling |
-| `.fanfic-fullpage-message` | Container for fullpage messages |
-| `.fanfic-draft-warning` | Draft status warning modifier |
-| `.fanfic-blocked-notice` | Blocked content notice modifier |
+| `.fictop-empty-state` | Empty placeholder styling |
+| `.fictop-fullpage-message` | Container for fullpage messages |
+| `.fictop-draft-warning` | Draft status warning modifier |
+| `.fictop-blocked-notice` | Blocked content notice modifier |
 
 ## JavaScript API
 
-The `FanficMessages` object provides a programmatic interface for managing messages.
+The `FictopMessages` object provides a programmatic interface for managing messages.
 
 ### Methods
 
-#### `FanficMessages.add(type, content, options)`
+#### `FictopMessages.add(type, content, options)`
 
 Add a message to the container.
 
 ```javascript
-FanficMessages.add('success', 'Your story was saved!', {
+FictopMessages.add('success', 'Your story was saved!', {
     autoDismiss: true,
     duration: 5000
 });
@@ -115,54 +115,54 @@ FanficMessages.add('success', 'Your story was saved!', {
 
 **Returns:** Message ID (string)
 
-#### `FanficMessages.success(content, options)`
+#### `FictopMessages.success(content, options)`
 
 Shorthand for success messages.
 
 ```javascript
-FanficMessages.success('Profile updated successfully!');
+FictopMessages.success('Profile updated successfully!');
 ```
 
-#### `FanficMessages.error(content, options)`
+#### `FictopMessages.error(content, options)`
 
 Shorthand for error messages. Errors do not auto-dismiss by default.
 
 ```javascript
-FanficMessages.error('Failed to save changes. Please try again.');
+FictopMessages.error('Failed to save changes. Please try again.');
 ```
 
-#### `FanficMessages.warning(content, options)`
+#### `FictopMessages.warning(content, options)`
 
 Shorthand for warning messages.
 
 ```javascript
-FanficMessages.warning('Your session will expire in 5 minutes.');
+FictopMessages.warning('Your session will expire in 5 minutes.');
 ```
 
-#### `FanficMessages.info(content, options)`
+#### `FictopMessages.info(content, options)`
 
 Shorthand for informational messages.
 
 ```javascript
-FanficMessages.info('Tip: You can drag chapters to reorder them.');
+FictopMessages.info('Tip: You can drag chapters to reorder them.');
 ```
 
-#### `FanficMessages.remove(messageId)`
+#### `FictopMessages.remove(messageId)`
 
 Remove a specific message by ID.
 
 ```javascript
-const id = FanficMessages.success('Saved!');
+const id = FictopMessages.success('Saved!');
 // Later...
-FanficMessages.remove(id);
+FictopMessages.remove(id);
 ```
 
-#### `FanficMessages.clear()`
+#### `FictopMessages.clear()`
 
 Remove all messages from the container.
 
 ```javascript
-FanficMessages.clear();
+FictopMessages.clear();
 ```
 
 ### Example: AJAX Response Handling
@@ -172,13 +172,13 @@ fetch('/api/save-story', { method: 'POST', body: formData })
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            FanficMessages.success(data.message);
+            FictopMessages.success(data.message);
         } else {
-            FanficMessages.error(data.error, { autoDismiss: false });
+            FictopMessages.error(data.error, { autoDismiss: false });
         }
     })
     .catch(() => {
-        FanficMessages.error('Network error. Please try again.');
+        FictopMessages.error('Network error. Please try again.');
     });
 ```
 
@@ -200,17 +200,17 @@ wp_redirect( add_query_arg( 'error', 'Permission denied', $dashboard_url ) );
 
 ```php
 <!-- Unified Messages Container -->
-<div id="fanfic-messages" class="fanfic-messages-container" role="region"
-     aria-label="<?php esc_attr_e( 'System Messages', 'fanfiction-manager' ); ?>"
+<div id="fictop-messages" class="fictop-messages-container" role="region"
+     aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>"
      aria-live="polite">
 <?php if ( isset( $_GET['success'] ) && $_GET['success'] === 'story_created' ) : ?>
-    <div class="fanfic-message fanfic-message-success" role="status">
-        <span class="fanfic-message-icon" aria-hidden="true">&#10003;</span>
-        <span class="fanfic-message-content">
-            <?php esc_html_e( 'Story created successfully!', 'fanfiction-manager' ); ?>
+    <div class="fictop-message fictop-message-success" role="status">
+        <span class="fictop-message-icon" aria-hidden="true">&#10003;</span>
+        <span class="fictop-message-content">
+            <?php esc_html_e( 'Story created successfully!', 'fictopolis' ); ?>
         </span>
-        <button class="fanfic-message-close"
-                aria-label="<?php esc_attr_e( 'Dismiss message', 'fanfiction-manager' ); ?>">
+        <button class="fictop-message-close"
+                aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">
             &times;
         </button>
     </div>
@@ -223,12 +223,12 @@ wp_redirect( add_query_arg( 'error', 'Permission denied', $dashboard_url ) );
 For access denied or error pages that don't use the container:
 
 ```php
-<div class="fanfic-message fanfic-message-error" role="alert" aria-live="assertive">
-    <span class="fanfic-message-icon" aria-hidden="true">&#10007;</span>
-    <span class="fanfic-message-content">
-        <?php esc_html_e( 'You must be logged in.', 'fanfiction-manager' ); ?>
-        <a href="<?php echo esc_url( wp_login_url() ); ?>" class="fanfic-button">
-            <?php esc_html_e( 'Log In', 'fanfiction-manager' ); ?>
+<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
+    <span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
+    <span class="fictop-message-content">
+        <?php esc_html_e( 'You must be logged in.', 'fictopolis' ); ?>
+        <a href="<?php echo esc_url( wp_login_url() ); ?>" class="fictop-button">
+            <?php esc_html_e( 'Log In', 'fictopolis' ); ?>
         </a>
     </span>
 </div>
@@ -239,14 +239,14 @@ For access denied or error pages that don't use the container:
 For error pages, maintenance pages, and access denied screens, use the fullpage variant:
 
 ```php
-<section class="fanfic-content-section fanfic-fullpage-message" role="alert">
-    <div class="fanfic-message fanfic-message-error fanfic-message-fullpage">
-        <span class="fanfic-message-icon" aria-hidden="true">&#9888;</span>
-        <span class="fanfic-message-content">
-            <strong class="fanfic-message-title">Error</strong>
-            <span class="fanfic-message-text">Something went wrong.</span>
-            <span class="fanfic-message-actions">
-                <a href="/" class="fanfic-button">Go Home</a>
+<section class="fictop-content-section fictop-fullpage-message" role="alert">
+    <div class="fictop-message fictop-message-error fictop-message-fullpage">
+        <span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
+        <span class="fictop-message-content">
+            <strong class="fictop-message-title">Error</strong>
+            <span class="fictop-message-text">Something went wrong.</span>
+            <span class="fictop-message-actions">
+                <a href="/" class="fictop-button">Go Home</a>
             </span>
         </span>
     </div>
@@ -272,7 +272,7 @@ The message system follows accessibility best practices:
 Messages use CSS transitions for smooth appearance/removal:
 
 ```css
-@keyframes fanfic-message-fade-in {
+@keyframes fictop-message-fade-in {
     from {
         opacity: 0;
         transform: translateY(-10px);
@@ -283,8 +283,8 @@ Messages use CSS transitions for smooth appearance/removal:
     }
 }
 
-.fanfic-message-entering {
-    animation: fanfic-message-fade-in 0.3s ease forwards;
+.fictop-message-entering {
+    animation: fictop-message-fade-in 0.3s ease forwards;
 }
 ```
 
@@ -302,18 +302,18 @@ The following legacy classes have been replaced:
 
 | Legacy Class | New Class |
 |--------------|-----------|
-| `.fanfic-info-box` | `.fanfic-message` |
-| `.fanfic-error-notice` | `.fanfic-message.fanfic-message-error` |
-| `.box-success` | `.fanfic-message-success` |
-| `.box-error` | `.fanfic-message-error` |
-| `.box-warning` | `.fanfic-message-warning` |
-| `.box-info` | `.fanfic-message-info` |
-| `#fanfic-notice-stack` | `#fanfic-messages` |
-| `.fanfic-floating-notice` | `.fanfic-message` |
-| `.fanfic-notice-close` | `.fanfic-message-close` |
+| `.fictop-info-box` | `.fictop-message` |
+| `.fictop-error-notice` | `.fictop-message.fictop-message-error` |
+| `.box-success` | `.fictop-message-success` |
+| `.box-error` | `.fictop-message-error` |
+| `.box-warning` | `.fictop-message-warning` |
+| `.box-info` | `.fictop-message-info` |
+| `#fictop-notice-stack` | `#fictop-messages` |
+| `.fictop-floating-notice` | `.fictop-message` |
+| `.fictop-notice-close` | `.fictop-message-close` |
 
 ## Files
 
-- **CSS**: `assets/css/fanfiction-frontend.css` (search for "Unified Messages System")
-- **JavaScript**: `assets/js/fanfiction-frontend.js` (FanficMessages module)
+- **CSS**: `assets/css/fictopolis-frontend.css` (search for "Unified Messages System")
+- **JavaScript**: `assets/js/fictopolis-frontend.js` (FictopMessages module)
 - **Templates**: All templates in `templates/` directory use this system

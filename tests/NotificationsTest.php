@@ -2,25 +2,25 @@
 /**
  * Followers hear about new content once, and only about content they can read.
  */
-class NotificationsTest extends Fanfic_Test_Case {
+class NotificationsTest extends Fictop_Test_Case {
 
 	private $author_id;
 	private $follower_id;
 
 	public function set_up() {
 		parent::set_up();
-		$this->author_id   = $this->create_user( 'author', 'fanfiction_author' );
+		$this->author_id   = $this->create_user( 'author', 'fictopolis_author' );
 		$this->follower_id = $this->create_user( 'follower' );
-		Fanfic_Follows::toggle_author_follow( $this->follower_id, $this->author_id );
+		Fictop_Follows::toggle_author_follow( $this->follower_id, $this->author_id );
 		$this->run_notifications();
 	}
 
 	public function test_author_follow_can_be_undone() {
-		$this->assertSame( array( $this->follower_id ), array_map( 'intval', Fanfic_Follows::get_author_follower_user_ids( $this->author_id ) ) );
+		$this->assertSame( array( $this->follower_id ), array_map( 'intval', Fictop_Follows::get_author_follower_user_ids( $this->author_id ) ) );
 
-		Fanfic_Follows::toggle_author_follow( $this->follower_id, $this->author_id );
+		Fictop_Follows::toggle_author_follow( $this->follower_id, $this->author_id );
 
-		$this->assertSame( array(), Fanfic_Follows::get_author_follower_user_ids( $this->author_id ) );
+		$this->assertSame( array(), Fictop_Follows::get_author_follower_user_ids( $this->author_id ) );
 	}
 
 	public function test_new_story_is_announced_once() {
@@ -54,13 +54,13 @@ class NotificationsTest extends Fanfic_Test_Case {
 		$this->run_notifications();
 
 		$this->create_chapter( $story_id, 2 );
-		update_post_meta( $story_id, '_fanfic_story_blocked', 1 );
+		update_post_meta( $story_id, '_fictop_story_blocked', 1 );
 
 		$this->assertSame( array( 'mails' => array(), 'notices' => array() ), $this->run_notifications() );
 	}
 
 	public function test_settings_turn_notifications_off() {
-		update_user_meta( $this->follower_id, 'fanfic_notification_settings', array_fill_keys( array_keys( Fanfic_Notification_Preferences::get_defaults() ), false ) );
+		update_user_meta( $this->follower_id, 'fictop_notification_settings', array_fill_keys( array_keys( Fictop_Notification_Preferences::get_defaults() ), false ) );
 
 		$this->create_chapter( $this->create_story( $this->author_id ) );
 

@@ -1,17 +1,17 @@
 # Interaction System: Views, Likes, Dislikes, Ratings, and Follows
 
-This document describes how interaction writes and ranking counters work in Fanfiction Manager, including immediate anonymous persistence.
+This document describes how interaction writes and ranking counters work in Fictopolis, including immediate anonymous persistence.
 
 ## 1. Core Model
 
 The system has two layers:
 
-- **Per-interaction rows** in `wp_fanfic_interactions`.
-- **Aggregated counters** in `wp_fanfic_chapter_search_index` and `wp_fanfic_story_search_index`.
+- **Per-interaction rows** in `wp_fictop_interactions`.
+- **Aggregated counters** in `wp_fictop_chapter_search_index` and `wp_fictop_story_search_index`.
 
 All ranking/listing features read from aggregate tables. Interaction rows are used for dedupe, identity attribution, and user state.
 
-## 2. Interactions Table (`wp_fanfic_interactions`)
+## 2. Interactions Table (`wp_fictop_interactions`)
 
 Current schema is identity-flexible:
 
@@ -40,7 +40,7 @@ Identity rules:
 
 ### 3.1 Frontend
 
-- Browser keeps a persistent anonymous UUID in `localStorage` (`fanfic_anonymous_uuid`).
+- Browser keeps a persistent anonymous UUID in `localStorage` (`fictop_anonymous_uuid`).
 - Like/dislike/rating AJAX requests send `anonymous_uuid` when user is logged out.
 - Local storage still mirrors chapter interaction state for UI and cross-tab consistency.
 
@@ -64,7 +64,7 @@ Views remain aggregate-first (`record_view`) and are not deduped through anonymo
 
 ## 5. Login Sync and Attribution
 
-`Fanfic_Interactions::sync_on_login($user_id, $local_data, $anonymous_uuid)` performs:
+`Fictop_Interactions::sync_on_login($user_id, $local_data, $anonymous_uuid)` performs:
 
 1. Hash incoming `anonymous_uuid`.
 2. Re-attribute matching anonymous rows to the logged-in `user_id`.
@@ -75,29 +75,29 @@ This avoids replaying all anonymous writes as new inserts and prevents sync-time
 
 ## 6. Public AJAX Actions
 
-`fanfic_record_interaction` is public (nonce + rate limit still enforced), so anonymous users can write likes/dislikes/ratings immediately.
+`fictop_record_interaction` is public (nonce + rate limit still enforced), so anonymous users can write likes/dislikes/ratings immediately.
 
 Security public-action whitelist includes:
 
-- `fanfic_record_interaction`
-- `fanfic_record_view`
-- `fanfic_get_chapter_stats`
-- `fanfic_subscribe_email`
-- `fanfic_verify_subscription`
-- `fanfic_report_content`
-- `fanfic_toggle_follow`
-- `fanfic_search`
+- `fictop_record_interaction`
+- `fictop_record_view`
+- `fictop_get_chapter_stats`
+- `fictop_subscribe_email`
+- `fictop_verify_subscription`
+- `fictop_report_content`
+- `fictop_toggle_follow`
+- `fictop_search`
 
 ## 7. Follows
 
-Follows live in `wp_fanfic_interactions` with `interaction_type = 'follow'`. There is **no separate follows table** — the old `wp_fanfic_follows` table was removed entirely.
+Follows live in `wp_fictop_interactions` with `interaction_type = 'follow'`. There is **no separate follows table** — the old `wp_fictop_follows` table was removed entirely.
 
 ### 7.1 How `chapter_id` Is Used for Follows
 
 For likes/dislikes/ratings, `chapter_id` always stores a chapter post ID. For follows, `chapter_id` stores the **post ID being followed**, which can be either:
 
-- A `fanfiction_story` post ID (story-level follow, localStorage key: `story_N_chapter_0`)
-- A `fanfiction_chapter` post ID (chapter-level follow, localStorage key: `story_N_chapter_M`)
+- A `fictopolis_story` post ID (story-level follow, localStorage key: `story_N_chapter_0`)
+- A `fictopolis_chapter` post ID (chapter-level follow, localStorage key: `story_N_chapter_M`)
 
 The post type is determined at query time via `JOIN wp_posts` to distinguish story follows from chapter follows.
 
@@ -108,14 +108,14 @@ Unlike likes/ratings, follows do **not** update any aggregate counter columns in
 ### 7.3 Frontend Flow (Same Pattern as Likes)
 
 1. User clicks follow button (works for both anonymous and logged-in users).
-2. `FanficLocalStore.toggleFollow(storyId, chapterId)` toggles `entry.follow` in localStorage immediately.
+2. `FictopLocalStore.toggleFollow(storyId, chapterId)` toggles `entry.follow` in localStorage immediately.
 3. UI updates optimistically via `updateFollowDisplay()`.
-4. AJAX request to `fanfic_toggle_follow` with `anonymous_uuid` if not logged in.
+4. AJAX request to `fictop_toggle_follow` with `anonymous_uuid` if not logged in.
 5. On AJAX error: localStorage and UI are reverted via `revertFollowLocal()`.
 
 ### 7.4 Button Data Attributes
 
-Follow buttons carry these attributes (set in `class-fanfic-shortcodes-buttons.php`):
+Follow buttons carry these attributes (set in `class-fictop-shortcodes-buttons.php`):
 
 - `data-post-id` — the actual post ID sent to AJAX (story ID or chapter ID)
 - `data-story-id` — always the parent story ID (used to build localStorage key)
@@ -123,8 +123,8 @@ Follow buttons carry these attributes (set in `class-fanfic-shortcodes-buttons.p
 
 ### 7.5 PHP Class Hierarchy
 
-- **`Fanfic_Interactions`** — low-level methods: `record_follow()`, `remove_follow()`, `has_follow()`. These call `upsert_interaction()` / `delete_interaction()` / `has_interaction()` with `type = 'follow'`. Fire `do_action('fanfic_follow_added')` / `do_action('fanfic_follow_removed')`.
-- **`Fanfic_Follows`** — high-level facade: `toggle_follow()`, `is_followed()`, `get_user_follows()`, `get_follow_count()`, `get_most_followed_stories()`, render methods for dashboard cards. All queries target `wp_fanfic_interactions WHERE interaction_type = 'follow'`.
+- **`Fictop_Interactions`** — low-level methods: `record_follow()`, `remove_follow()`, `has_follow()`. These call `upsert_interaction()` / `delete_interaction()` / `has_interaction()` with `type = 'follow'`. Fire `do_action('fictop_follow_added')` / `do_action('fictop_follow_removed')`.
+- **`Fictop_Follows`** — high-level facade: `toggle_follow()`, `is_followed()`, `get_user_follows()`, `get_follow_count()`, `get_most_followed_stories()`, render methods for dashboard cards. All queries target `wp_fictop_interactions WHERE interaction_type = 'follow'`.
 
 ### 7.6 Login Sync
 
@@ -141,11 +141,11 @@ The dashboard (`template-dashboard.php`) shows two separate follow sections:
 - **"Followed Stories"** — `render_user_follows_dashboard($user_id, 'story', 20, 0)`
 - **"Followed Chapters"** — `render_user_follows_dashboard($user_id, 'chapter', 20, 0)`
 
-Each section has its own "Load More" button with `data-follow-type="story"` or `"chapter"`. The AJAX handler `fanfic_load_user_follows` requires `follow_type` as a required param ('story' or 'chapter', no 'all').
+Each section has its own "Load More" button with `data-follow-type="story"` or `"chapter"`. The AJAX handler `fictop_load_user_follows` requires `follow_type` as a required param ('story' or 'chapter', no 'all').
 
 ## 8. Table Size Control (No Aggregate Decrement for Cleanup)
 
-Cleanup policy is cap-based for anonymous rows in `wp_fanfic_interactions`:
+Cleanup policy is cap-based for anonymous rows in `wp_fictop_interactions`:
 
 - Hard cap: **150,000** anonymous rows (`user_id IS NULL`).
 - Target after trimming: **100,000** rows.

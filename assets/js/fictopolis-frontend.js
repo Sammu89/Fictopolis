@@ -1,0 +1,2726 @@
+/**
+ * Fictopolis - Frontend JavaScript
+ *
+ * Handles dashboard forms, modals, validation, and user interactions.
+ *
+ * @package Fictopolis
+ * @since 1.0.0
+ */
+
+(function($) {
+	'use strict';
+
+	const { __, _n, sprintf } = wp.i18n;
+
+	/**
+	 * Modal Handler
+	 */
+	const Modal = {
+		open: function(modalId) {
+			const $modal = $('#' + modalId);
+			$modal.stop(true, true).css({
+				display: 'flex',
+				opacity: 0
+			}).animate({ opacity: 1 }, 200);
+			$('html, body').css('overflow', 'hidden');
+		},
+
+		close: function(modalId) {
+			const $modal = $('#' + modalId);
+			$modal.stop(true, true).animate({ opacity: 0 }, 200, function() {
+				$(this).css({ display: 'none' });
+			});
+			$('html, body').css('overflow', '');
+		},
+
+		closeAll: function() {
+			let closedAny = false;
+			$('.fictop-modal:visible').each(function() {
+				const $modal = $(this);
+				if ($modal.is('[data-static-modal="true"]')) {
+					return;
+				}
+
+				closedAny = true;
+				$modal.fadeOut(200);
+			});
+
+			if (closedAny) {
+				setTimeout(function() {
+					if ($('.fictop-modal:visible').length === 0) {
+						$('html, body').css('overflow', '');
+					}
+				}, 210);
+			}
+		},
+
+		// Escape key handler for WCAG 2.1 AA keyboard accessibility
+		initEscapeHandler: function() {
+			$(document).on('keydown', function(e) {
+				if (e.key === 'Escape') {
+					Modal.closeAll();
+				}
+			});
+		}
+	};
+
+	// Initialize escape key handler on document ready
+	$(document).ready(function() {
+		Modal.initEscapeHandler();
+	});
+
+	/**
+	 * Delete Confirmation Modal Handler
+	 * Shared by story and chapter edit forms.
+	 */
+	const DeleteConfirmModal = {
+		modalId: 'fictop-delete-confirm-modal',
+		$modal: null,
+		$title: null,
+		$warning: null,
+		$confirm: null,
+		$cancel: null,
+		$close: null,
+		$overlay: null,
+		activeTrigger: null,
+		activeCallback: null,
+		initialized: false,
+
+		init: function() {
+			if (this.initialized) {
+				return;
+			}
+
+			this.$modal = $('#' + this.modalId);
+			if (!this.$modal.length) {
+				return;
+			}
+
+			this.$title = this.$modal.find('#fictop-delete-confirm-modal-title').first();
+			this.$warning = this.$modal.find('.fictop-modal-warning').first();
+			this.$confirm = this.$modal.find('[data-fictop-delete-modal-confirm]').first();
+			this.$cancel = this.$modal.find('[data-fictop-delete-modal-cancel]').first();
+			this.$close = this.$modal.find('.fictop-modal-close').first();
+			this.$overlay = this.$modal.find('.fictop-modal-overlay').first();
+
+			const self = this;
+
+			if (this.$confirm.length) {
+				this.$confirm.on('click', function() {
+					const callback = self.activeCallback;
+					self.close();
+					if (typeof callback === 'function') {
+						callback();
+					}
+				});
+			}
+
+			[this.$cancel, this.$close, this.$overlay].forEach(function($element) {
+				if (!$element || !$element.length) {
+					return;
+				}
+
+				$element.on('click', function(e) {
+					e.preventDefault();
+					self.close();
+				});
+			});
+
+			this.initialized = true;
+		},
+
+		open: function(options) {
+			options = options || {};
+			this.init();
+			if (!this.$modal || !this.$modal.length) {
+				return false;
+			}
+
+			this.activeTrigger = options.trigger || document.activeElement || null;
+			this.activeCallback = typeof options.onConfirm === 'function' ? options.onConfirm : null;
+
+			if (this.$title.length) {
+				this.$title.text(options.title || '');
+			}
+			if (this.$warning.length) {
+				this.$warning.text(options.warning || '');
+			}
+			if (this.$confirm.length) {
+				this.$confirm.text(options.confirmLabel || __('Delete', 'fictopolis'));
+			}
+
+			this.$modal.attr('aria-hidden', 'false');
+			Modal.open(this.modalId);
+			return true;
+		},
+
+		close: function() {
+			if (!this.$modal || !this.$modal.length) {
+				return;
+			}
+
+			Modal.close(this.modalId);
+			this.$modal.attr('aria-hidden', 'true');
+			this.activeCallback = null;
+
+			if (this.activeTrigger && typeof this.activeTrigger.focus === 'function') {
+				this.activeTrigger.focus();
+			}
+			this.activeTrigger = null;
+		}
+	};
+
+	window.FictopDeleteConfirmModal = DeleteConfirmModal;
+	$(document).ready(function() {
+		DeleteConfirmModal.init();
+	});
+
+	/**
+	 * Story Delete Action Handler
+	 * Shared by the story edit form and the frontend admin bar.
+	 */
+	const StoryDeleteAction = {
+		getDeleteButtonLabel: function() {
+			return __('Delete', 'fictopolis');
+		},
+
+		getDeletingLabel: function() {
+			return __('Deleting...', 'fictopolis');
+		},
+
+		getErrorMessage: function() {
+			return __('An error occurred while deleting the story.', 'fictopolis');
+		},
+
+		reportError: function(message) {
+			if (window.alert) {
+				window.alert(message);
+			}
+		},
+
+		setButtonState: function(buttonElement, disabled, label) {
+			if (!buttonElement) {
+				return;
+			}
+
+			if ('A' === buttonElement.tagName) {
+				buttonElement.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+				buttonElement.style.pointerEvents = disabled ? 'none' : '';
+			} else {
+				buttonElement.disabled = !!disabled;
+			}
+
+			if (typeof label === 'string') {
+				buttonElement.textContent = label;
+			}
+		},
+
+		perform: function(options) {
+			options = options || {};
+
+			var buttonElement = options.buttonElement || options.trigger || null;
+			var storyId = parseInt(options.storyId || '0', 10) || 0;
+			var nonce = String(options.nonce || '').trim();
+			var redirectUrl = String(options.redirectUrl || '').trim();
+			var formData;
+
+			if (!storyId || !nonce) {
+				return false;
+			}
+
+			this.setButtonState(buttonElement, true, this.getDeletingLabel());
+
+			formData = new FormData();
+			formData.append('action', 'fictop_story_delete');
+			formData.append('story_id', storyId);
+			formData.append('nonce', nonce);
+
+			fetch(options.ajaxUrl || (window.ajaxurl || ''), {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: formData
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(data) {
+				if (data && data.success) {
+					if (redirectUrl) {
+						window.location.href = redirectUrl;
+					} else {
+						window.location.reload();
+					}
+					return;
+				}
+
+				StoryDeleteAction.setButtonState(buttonElement, false, StoryDeleteAction.getDeleteButtonLabel());
+				StoryDeleteAction.reportError(
+					(data && data.data && data.data.message) ? data.data.message : StoryDeleteAction.getErrorMessage()
+				);
+			})
+			.catch(function(error) {
+				StoryDeleteAction.setButtonState(buttonElement, false, StoryDeleteAction.getDeleteButtonLabel());
+				StoryDeleteAction.reportError(StoryDeleteAction.getErrorMessage());
+				if (window.console && console.error) {
+					console.error('Error deleting story:', error);
+				}
+			});
+
+			return false;
+		},
+
+		openConfirm: function(options) {
+			options = options || {};
+
+			if (!window.FictopDeleteConfirmModal) {
+				return false;
+			}
+
+			var storyTitle = String(options.storyTitle || '').trim();
+			var title = __('Delete Story', 'fictopolis');
+
+			window.FictopDeleteConfirmModal.open({
+				trigger: options.trigger || options.buttonElement || null,
+				title: title + (storyTitle ? ': ' + storyTitle : ''),
+				warning: __('Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.', 'fictopolis'),
+				confirmLabel: this.getDeleteButtonLabel(),
+				onConfirm: function() {
+					StoryDeleteAction.perform(options);
+				}
+			});
+
+			return false;
+		}
+	};
+
+	window.FictopStoryDelete = StoryDeleteAction;
+
+	/**
+	 * Chapter Delete Action Handler
+	 * Shared by chapter edit forms and moderation controls.
+	 */
+	const ChapterDeleteAction = {
+		getDeleteButtonLabel: function() {
+			return __('Delete', 'fictopolis');
+		},
+
+		getDeletingLabel: function() {
+			return __('Deleting...', 'fictopolis');
+		},
+
+		queueMessage: function(type, content, persistent) {
+			const payload = {
+				type: type || 'success',
+				message: content || '',
+				persistent: !!persistent
+			};
+
+			try {
+				window.sessionStorage.setItem('fictop_pending_form_message', JSON.stringify(payload));
+				return;
+			} catch (storageError) {
+				// Fall through to direct rendering.
+			}
+
+			if (window.alert) {
+				window.alert(payload.message);
+			}
+		},
+
+		reportError: function(message) {
+			if (window.alert) {
+				window.alert(message);
+			}
+		},
+
+		perform: function(options) {
+			options = options || {};
+
+			var buttonElement = options.buttonElement || options.trigger || null;
+			var chapterId = parseInt(options.chapterId || '0', 10) || 0;
+			var storyEditUrl = String(options.storyEditUrl || options.redirectUrl || '').trim();
+			var ajaxUrl = String(options.ajaxUrl || (window.ajaxurl || '')).trim();
+			var nonce = String(options.nonce || '').trim();
+			var formData;
+
+			if (!chapterId || !ajaxUrl || !nonce) {
+				return false;
+			}
+
+			StoryDeleteAction.setButtonState(buttonElement, true, this.getDeletingLabel());
+
+			formData = new FormData();
+			formData.append('action', 'fictop_delete_chapter');
+			formData.append('chapter_id', chapterId);
+			formData.append('nonce', nonce);
+
+			fetch(ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: formData
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(data) {
+				if (data && data.success) {
+					if (data.data && data.data.story_auto_drafted) {
+						ChapterDeleteAction.queueMessage(
+							'warning',
+							__('Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fictopolis'),
+							true
+						);
+					} else {
+						ChapterDeleteAction.queueMessage(
+							'success',
+							__('Chapter deleted successfully.', 'fictopolis'),
+							false
+						);
+					}
+
+					window.location.href = storyEditUrl || window.location.href;
+					return;
+				}
+
+				StoryDeleteAction.setButtonState(buttonElement, false, ChapterDeleteAction.getDeleteButtonLabel());
+				ChapterDeleteAction.reportError(
+					(data && data.data && data.data.message) ? data.data.message : __('An error occurred while deleting the chapter.', 'fictopolis')
+				);
+			})
+			.catch(function(error) {
+				StoryDeleteAction.setButtonState(buttonElement, false, ChapterDeleteAction.getDeleteButtonLabel());
+				ChapterDeleteAction.reportError(
+					__('An error occurred while deleting the chapter.', 'fictopolis')
+				);
+				if (window.console && console.error) {
+					console.error('Error deleting chapter:', error);
+				}
+			});
+
+			return false;
+		},
+
+		openConfirm: function(options) {
+			options = options || {};
+
+			if (!window.FictopDeleteConfirmModal) {
+				return false;
+			}
+
+			var chapterId = parseInt(options.chapterId || '0', 10) || 0;
+			var storyEditUrl = String(options.storyEditUrl || options.redirectUrl || '').trim();
+			var ajaxUrl = String(options.ajaxUrl || (window.ajaxurl || '')).trim();
+			var nonce = String(options.nonce || '').trim();
+			var chapterTitle = String(options.chapterTitle || '').trim();
+			var title = __('Delete Chapter', 'fictopolis');
+			var warning = __('Are you sure you want to delete this chapter? This will permanently delete the chapter.', 'fictopolis');
+
+			if (!chapterId) {
+				return false;
+			}
+
+			function openModalWithWarning(extraWarning) {
+				window.FictopDeleteConfirmModal.open({
+					trigger: options.trigger || options.buttonElement || null,
+					title: title + (chapterTitle ? ': ' + chapterTitle : ''),
+					warning: extraWarning || warning,
+					confirmLabel: ChapterDeleteAction.getDeleteButtonLabel(),
+					onConfirm: function() {
+						ChapterDeleteAction.perform({
+							trigger: options.trigger || options.buttonElement || null,
+							buttonElement: options.buttonElement || options.trigger || null,
+							chapterId: chapterId,
+							storyEditUrl: storyEditUrl,
+							ajaxUrl: ajaxUrl,
+							nonce: nonce
+						});
+					}
+				});
+			}
+
+			if (!ajaxUrl || !nonce) {
+				openModalWithWarning(warning);
+				return true;
+			}
+
+			var checkFormData = new FormData();
+			checkFormData.append('action', 'fictop_check_last_chapter');
+			checkFormData.append('chapter_id', chapterId);
+			checkFormData.append('nonce', nonce);
+
+			fetch(ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: checkFormData
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(checkData) {
+				var modalWarning = warning;
+				if (checkData && checkData.success && checkData.data && checkData.data.is_last_chapter) {
+					modalWarning += ' ' + (__('If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers.', 'fictopolis'));
+				}
+				openModalWithWarning(modalWarning);
+			})
+			.catch(function(error) {
+				if (window.console && console.error) {
+					console.error('Error checking last chapter before delete:', error);
+				}
+				openModalWithWarning(warning);
+			});
+
+			return true;
+		}
+	};
+
+	window.FictopChapterDelete = ChapterDeleteAction;
+
+	$(document).on('click', '.fictop-story-delete-trigger', function(e) {
+		e.preventDefault();
+		if (!window.FictopStoryDelete) {
+			return;
+		}
+
+		window.FictopStoryDelete.openConfirm({
+			trigger: this,
+			buttonElement: this,
+			storyId: this.getAttribute('data-story-id'),
+			storyTitle: this.getAttribute('data-story-title'),
+			nonce: this.getAttribute('data-story-delete-nonce'),
+			redirectUrl: this.getAttribute('data-story-redirect-url'),
+			ajaxUrl: this.getAttribute('data-story-ajax-url')
+		});
+	});
+
+	$(document).on('click', '.fictop-chapter-delete-trigger', function(e) {
+		e.preventDefault();
+		if (!window.FictopChapterDelete) {
+			return;
+		}
+
+		window.FictopChapterDelete.openConfirm({
+			trigger: this,
+			buttonElement: this,
+			chapterId: this.getAttribute('data-chapter-id'),
+			chapterTitle: this.getAttribute('data-chapter-title'),
+			storyEditUrl: this.getAttribute('data-story-edit-url'),
+			nonce: this.getAttribute('data-chapter-delete-nonce'),
+			ajaxUrl: this.getAttribute('data-chapter-ajax-url')
+		});
+	});
+
+	/**
+	 * Unified Messages Handler
+	 * Displays all notifications in a single container (#fictop-messages)
+	 * with fade-in/fade-out transitions
+	 */
+	const Messages = {
+		containerId: 'fictop-messages',
+		defaultDuration: 8000, // Auto-dismiss after 8 seconds (0 = no auto-dismiss)
+
+		/**
+		 * Get or create the messages container
+		 */
+		getContainer: function() {
+			let $container = $('#' + this.containerId);
+			if (!$container.length) {
+				// Container doesn't exist, create it and prepend to main content area
+				$container = $('<div>', {
+					id: this.containerId,
+					class: 'fictop-messages-container',
+					role: 'region',
+					'aria-label': __('System messages', 'fictopolis'),
+					'aria-live': 'polite'
+				});
+				// Try to find the best place to insert it
+				const $target = $('.fictop-form-wrapper, .fictop-content-primary, main, .fictop-content').first();
+				if ($target.length) {
+					$target.prepend($container);
+				} else {
+					$('body').prepend($container);
+				}
+			}
+			return $container;
+		},
+
+		/**
+		 * Add a message to the container
+		 * @param {string} type - Message type: 'success', 'error', 'warning', 'info'
+		 * @param {string} content - The message content (can include HTML)
+		 * @param {object} options - Optional settings { duration, dismissible, id }
+		 */
+		add: function(type, content, options) {
+			options = options || {};
+			const duration = typeof options.duration !== 'undefined' ? options.duration : this.defaultDuration;
+			const dismissible = typeof options.dismissible !== 'undefined' ? options.dismissible : true;
+			const messageId = options.id || 'fictop-msg-' + Date.now();
+
+			const $container = this.getContainer();
+
+			// Create message element
+			const $message = $('<div>', {
+				id: messageId,
+				class: 'fictop-message fictop-message-' + type,
+				role: type === 'error' ? 'alert' : 'status'
+			});
+
+			// Add icon
+			const icons = {
+				success: '✓',
+				error: '✕',
+				warning: '⚠',
+				info: 'ℹ'
+			};
+			$message.append($('<span>', { class: 'fictop-message-icon', 'aria-hidden': 'true' }).text(icons[type] || icons.info));
+
+			// Add content
+			$message.append($('<span>', { class: 'fictop-message-content' }).html(content));
+
+			// Add close button if dismissible
+			if (dismissible) {
+				const $closeBtn = $('<button>', {
+					class: 'fictop-message-close',
+					'aria-label': __('Dismiss message', 'fictopolis'),
+					type: 'button'
+				}).html('&times;');
+
+				$closeBtn.on('click', () => {
+					this.remove(messageId);
+				});
+
+				$message.append($closeBtn);
+			}
+
+			// Hide initially for animation
+			$message.css({ opacity: 0, transform: 'translateY(-10px)' });
+
+			// Replace any existing flash message so the container stays single-slot.
+			$container.find('.fictop-message').remove();
+
+			// Add to container
+			$container.append($message);
+
+			// Trigger reflow and animate in
+			$message[0].offsetHeight; // Force reflow
+			$message.css({ opacity: 1, transform: 'translateY(0)' });
+
+			// Auto-dismiss if duration > 0
+			if (duration > 0) {
+				setTimeout(() => {
+					this.remove(messageId);
+				}, duration);
+			}
+
+			return messageId;
+		},
+
+		/**
+		 * Remove a message by ID
+		 */
+		remove: function(messageId) {
+			const $message = $('#' + messageId);
+			if ($message.length) {
+				$message.css({ opacity: 0, transform: 'translateY(-10px)' });
+				setTimeout(() => {
+					$message.remove();
+				}, 300);
+			}
+		},
+
+		/**
+		 * Clear all messages
+		 */
+		clear: function() {
+			const $container = $('#' + this.containerId);
+			$container.find('.fictop-message').each((i, el) => {
+				$(el).css({ opacity: 0, transform: 'translateY(-10px)' });
+			});
+			setTimeout(() => {
+				$container.empty();
+			}, 300);
+		},
+
+		/**
+		 * Shorthand methods
+		 */
+		success: function(content, options) {
+			return this.add('success', content, options);
+		},
+		error: function(content, options) {
+			return this.add('error', content, options);
+		},
+		warning: function(content, options) {
+			return this.add('warning', content, options);
+		},
+		info: function(content, options) {
+			return this.add('info', content, options);
+		},
+
+		/**
+		 * Initialize: Move existing page-load messages into the container
+		 */
+		init: function() {
+			const $container = this.getContainer();
+			const self = this;
+
+			// Adopt .fictop-message elements already rendered by PHP
+			// Wire close buttons and schedule auto-dismiss based on message type
+			const typeDurations = { success: 5000, info: 6000, warning: 8000, error: 8000 };
+			$container.find('.fictop-message').each(function() {
+				const $msg = $(this);
+				if ($msg.data('fictop-adopted')) { return; }
+				$msg.data('fictop-adopted', true);
+
+				// Determine type from CSS class
+				let msgType = 'info';
+				['success', 'error', 'warning', 'info'].forEach(function(t) {
+					if ($msg.hasClass('fictop-message-' + t)) { msgType = t; }
+				});
+
+				// Schedule auto-dismiss
+				const duration = typeof typeDurations[msgType] !== 'undefined' ? typeDurations[msgType] : self.defaultDuration;
+				if (duration > 0) {
+					setTimeout(function() {
+						$msg.css({ opacity: 0, transform: 'translateY(-10px)' });
+						setTimeout(function() { $msg.remove(); }, 300);
+					}, duration);
+				}
+			});
+		}
+	};
+
+	// Initialize Messages on document ready
+	$(document).ready(function() {
+		// Only init if a messages container exists or there are existing messages to move
+		if ($('#fictop-messages').length || $('.fictop-info-box').length) {
+			Messages.init();
+		}
+	});
+
+	$(document).on('click', '.fictop-message-close', function() {
+		const $message = $(this).closest('.fictop-message');
+		$message.css({ opacity: 0, transform: 'translateY(-10px)' });
+		setTimeout(function() { $message.remove(); }, 300);
+	});
+
+	// Expose Messages globally
+	window.FictopMessages = Messages;
+
+	/**
+	 * Notice Handler - Enhanced notification system (legacy, uses Messages when available)
+	 */
+	const Notice = {
+		stackId: 'fictop-notice-stack',
+		ensureStack: function() {
+			let $stack = $('#' + this.stackId);
+			if (!$stack.length) {
+				$stack = $('<div>', { id: this.stackId });
+				$('body').append($stack);
+			}
+			return $stack;
+		},
+		attach: function($notice) {
+			const $stack = this.ensureStack();
+			$notice.addClass('fictop-floating-notice').removeClass('fictop-notice-hide');
+			$notice.show();
+			$stack.append($notice);
+
+			setTimeout(() => {
+				$notice.addClass('fictop-notice-hide');
+				setTimeout(() => {
+					$notice.remove();
+				}, 400);
+			}, 10000);
+		},
+		registerExisting: function() {
+			const selector = [
+				'.fictop-info-box.fictop-success',
+				'.fictop-info-box.fictop-error'
+			].join(',');
+
+			$(selector).each((i, el) => {
+				const $notice = $(el);
+				if ($notice.closest('#' + this.stackId).length) {
+					return;
+				}
+				this.attach($notice);
+			});
+		}
+	};
+
+	/**
+	 * Balloon Notification Handler
+	 * Shows cute cartoon-style balloon notifications above buttons
+	 * without displacing other elements on the page
+	 */
+	const BalloonNotification = {
+		/**
+		 * Show a balloon notification above a button or element
+		 *
+		 * @param {jQuery|HTMLElement|string} element - The element to show the balloon above (jQuery object, DOM element, or selector)
+		 * @param {string} message - The message to display in the balloon
+		 * @param {string} type - The type of notification ('success', 'error', 'warning', 'info') - default is 'info'
+		 * @param {number} duration - How long to show the balloon in milliseconds - default is 3000ms (3 seconds)
+		 */
+		show: function(element, message, type, duration) {
+			// Set defaults
+			type = type || 'info';
+			duration = duration || 3000;
+
+			// Convert element to jQuery if needed
+			let $element;
+			if (typeof element === 'string') {
+				$element = $(element);
+			} else if (element instanceof jQuery) {
+				$element = element;
+			} else {
+				$element = $(element);
+			}
+
+			// Check if element exists
+			if (!$element.length) {
+				console.warn('BalloonNotification: Element not found', element);
+				return;
+			}
+
+			// Remove any existing balloon on this element
+			$element.find('.fictop-balloon-notification').remove();
+
+			// Create balloon element
+			const $balloon = $('<div>')
+				.addClass('fictop-balloon-notification')
+				.addClass(type)
+				.text(message)
+				.attr('role', type === 'error' ? 'alert' : 'status')
+				.attr('aria-live', 'polite');
+
+			// Append to element
+			$element.append($balloon);
+
+			// Keep the balloon inside the screen
+			const box = $balloon[0].getBoundingClientRect();
+			const edge = document.documentElement.clientWidth - 8;
+			if (box.left < 8) {
+				$balloon[0].style.setProperty('--fictop-balloon-shift', (8 - box.left) + 'px');
+			} else if (box.right > edge) {
+				$balloon[0].style.setProperty('--fictop-balloon-shift', (edge - box.right) + 'px');
+			}
+
+			// Set animation duration
+			$balloon.css('animation-duration', (duration / 1000) + 's');
+
+			// Remove balloon after animation completes
+			setTimeout(function() {
+				$balloon.remove();
+			}, duration);
+
+			// Return the balloon element in case caller needs it
+			return $balloon;
+		},
+
+		/**
+		 * Show success balloon
+		 */
+		success: function(element, message, duration) {
+			return this.show(element, message, 'success', duration);
+		},
+
+		/**
+		 * Show error balloon
+		 */
+		error: function(element, message, duration) {
+			return this.show(element, message, 'error', duration);
+		},
+
+		/**
+		 * Show warning balloon
+		 */
+		warning: function(element, message, duration) {
+			return this.show(element, message, 'warning', duration);
+		},
+
+		/**
+		 * Show info balloon
+		 */
+		info: function(element, message, duration) {
+			return this.show(element, message, 'info', duration);
+		}
+	};
+
+	// Expose BalloonNotification to global scope so other scripts can use it
+	window.BalloonNotification = BalloonNotification;
+
+	/**
+	 * Character Counter
+	 */
+	const CharCounter = {
+		init: function() {
+			$('[maxlength]').not('#wpadminbar *').each((i, field) => {
+				const $field = $(field);
+				if ($field.is('[data-skip-char-counter="true"]')) {
+					return;
+				}
+				const maxLength = $field.attr('maxlength');
+				const $counter = $('<div class="fictop-char-counter"><small><span class="current">0</span> / ' + maxLength + ' ' + __('characters', 'fictopolis') + '</small></div>');
+
+				$field.after($counter);
+				this.updateCounter($field, $counter);
+
+				$field.on('input', () => {
+					this.updateCounter($field, $counter);
+				});
+			});
+		},
+
+		updateCounter: function($field, $counter) {
+			const current = $field.val().length;
+			const maxLength = $field.attr('maxlength');
+			$counter.find('.current').text(current);
+
+			// Change color if near limit
+			if (current > maxLength * 0.9) {
+				$counter.addClass('warning');
+			} else {
+				$counter.removeClass('warning');
+			}
+		}
+	};
+
+	/**
+	 * Modal Close Handlers
+	 */
+	const ModalClose = {
+		ensureCloseButtons: function() {
+			$('.fictop-modal').each(function() {
+				const $modal = $(this);
+				const $content = $modal.find('.fictop-modal-content').first();
+				if (!$content.length || $content.children('.fictop-modal-close').length) {
+					return;
+				}
+
+				const allowStaticClose = $modal.is('[data-static-modal="true"]');
+				const $close = $('<button type="button" class="fictop-modal-close">&times;</button>').attr('aria-label', __('Close modal', 'fictopolis'));
+				if (allowStaticClose) {
+					$close.attr('data-allow-static-close', 'true');
+				}
+				$content.prepend($close);
+			});
+		},
+
+		init: function() {
+			this.ensureCloseButtons();
+
+			// Close button
+			$(document).on('click', '.fictop-modal .fictop-modal-close, .fictop-modal .cancel-delete', function() {
+				const $modal = $(this).closest('.fictop-modal');
+				if ($modal.is('[data-static-modal="true"]') && !$(this).is('[data-allow-static-close="true"]')) {
+					return;
+				}
+
+				Modal.close($modal.attr('id'));
+			});
+
+			// Overlay click
+			$(document).on('click', '.fictop-modal-overlay', function() {
+				const $modal = $(this).closest('.fictop-modal');
+				if ($modal.is('[data-static-modal="true"]')) {
+					return;
+				}
+
+				Modal.close($modal.attr('id'));
+			});
+			}
+	};
+
+	/**
+	 * Warning-based age confirmation gate.
+	 */
+	const AgeConfirmationGate = {
+		init: function() {
+			const self = this;
+
+			$('[data-fictop-age-gate]').each(function() {
+				const $gate = $(this);
+				const confirmKey = $gate.data('confirm-key');
+				const modalId = $gate.data('modal-id');
+
+				if (self.hasConfirmation(confirmKey)) {
+					self.unlock($gate);
+					return;
+				}
+
+				self.lock($gate);
+				self.openModal(modalId);
+			});
+
+			$(document).on('click', '[data-fictop-age-confirm="yes"]', function() {
+				const $button = $(this);
+				const confirmKey = $button.data('confirm-key');
+				const modalId = $button.data('modal-id');
+				const targetId = $button.data('target-id');
+				const $gate = $('#' + targetId);
+
+				self.storeConfirmation(confirmKey);
+				if ($gate.length) {
+					self.unlock($gate);
+				}
+				self.closeModal(modalId);
+			});
+		},
+
+		hasConfirmation: function(confirmKey) {
+			if (!confirmKey) {
+				return false;
+			}
+
+			try {
+				return window.sessionStorage.getItem(confirmKey) === '1';
+			} catch (error) {
+				return false;
+			}
+		},
+
+		storeConfirmation: function(confirmKey) {
+			if (!confirmKey) {
+				return;
+			}
+
+			try {
+				window.sessionStorage.setItem(confirmKey, '1');
+			} catch (error) {
+				// Ignore unavailable sessionStorage and allow the current view only.
+			}
+		},
+
+		lock: function($gate) {
+			$gate.addClass('fictop-age-gate-is-locked').attr('aria-hidden', 'true');
+		},
+
+		unlock: function($gate) {
+			$gate.removeClass('fictop-age-gate-is-locked').removeAttr('aria-hidden');
+		},
+
+		openModal: function(modalId) {
+			if (!modalId) {
+				return;
+			}
+
+			if (typeof EnhancedModal !== 'undefined') {
+				EnhancedModal.open(modalId);
+				return;
+			}
+
+			Modal.open(modalId);
+		},
+
+		closeModal: function(modalId) {
+			if (!modalId) {
+				return;
+			}
+
+			if (typeof EnhancedModal !== 'undefined') {
+				EnhancedModal.close(modalId);
+				return;
+			}
+
+			Modal.close(modalId);
+		}
+	};
+
+	/**
+	 * Theme breadcrumb cleanup for plugin pages.
+	 * Hides theme breadcrumbs to avoid duplicate trails and collapses
+	 * empty header wrappers left behind after hiding those breadcrumbs.
+	 */
+	const ThemeBreadcrumbCleanup = {
+		isPluginPage: function() {
+			return $('body').is('.fictop-page, .fictop-story-view, .fictop-chapter-view') || $('nav.fictop-breadcrumb').length > 0;
+		},
+
+		getThemeBreadcrumbNodes: function(root) {
+			const scope = root || document;
+			const selectors = [
+				'nav[aria-label="Breadcrumbs"]',
+				'nav[aria-label="Breadcrumb"]',
+				'nav.site-breadcrumbs'
+			];
+			return scope.querySelectorAll(selectors.join(','));
+		},
+
+		isIgnoredNode: function(node) {
+			if (!node || node.nodeType !== 1) {
+				return false;
+			}
+
+			return /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|BR)$/i.test(node.tagName);
+		},
+
+		hasMeaningfulContent: function(node) {
+			if (!node) {
+				return false;
+			}
+
+			if (node.nodeType === 3) {
+				return node.textContent.trim().length > 0;
+			}
+
+			if (node.nodeType !== 1) {
+				return false;
+			}
+
+			const $el = $(node);
+
+			if (this.isIgnoredNode(node)) {
+				return false;
+			}
+
+			if ($el.is('[data-fictop-hidden-theme-breadcrumb="1"]')) {
+				return false;
+			}
+
+			if ($el.hasClass('fictop-breadcrumb') || $el.find('.fictop-breadcrumb').length) {
+				return true;
+			}
+
+			for (let i = 0; i < node.childNodes.length; i++) {
+				if (this.hasMeaningfulContent(node.childNodes[i])) {
+					return true;
+				}
+			}
+
+			return false;
+		},
+
+		hideAndRemoveThemeBreadcrumbs: function(root) {
+			const nodes = this.getThemeBreadcrumbNodes(root);
+			const collapseCandidates = new Set();
+			const candidateSelectors = [
+				'.page-header-inner',
+				'.page-header',
+				'.background-image-page-header',
+				'.centered-page-header',
+				'.page-header-wrapper'
+			];
+
+			nodes.forEach((node) => {
+				if (!node || !node.parentNode) {
+					return;
+				}
+
+				if (node.classList.contains('fictop-breadcrumb') || node.closest('.fictop-breadcrumb')) {
+					return;
+				}
+
+				node.setAttribute('data-fictop-hidden-theme-breadcrumb', '1');
+				node.style.setProperty('display', 'none', 'important');
+				node.style.setProperty('visibility', 'hidden', 'important');
+
+				candidateSelectors.forEach((selector) => {
+					const parent = node.closest(selector);
+					if (parent) {
+						collapseCandidates.add(parent);
+					}
+				});
+
+				// Remove from DOM to avoid theme CSS forcing it back.
+				node.remove();
+			});
+
+			return collapseCandidates;
+		},
+
+		collapseEmptyHeaderWrappers: function(extraCandidates) {
+			const selectors = '.page-header-inner, .page-header, .background-image-page-header, .centered-page-header, .page-header-wrapper';
+			const candidates = new Set();
+
+			document.querySelectorAll(selectors).forEach((el) => candidates.add(el));
+			if (extraCandidates && extraCandidates.forEach) {
+				extraCandidates.forEach((el) => candidates.add(el));
+			}
+
+			candidates.forEach((el) => {
+				if (!el) {
+					return;
+				}
+
+				if (this.hasMeaningfulContent(el)) {
+					return;
+				}
+
+				el.setAttribute('data-fictop-collapsed-empty-header', '1');
+				el.style.setProperty('display', 'none', 'important');
+			});
+		},
+
+		startObserver: function() {
+			if (this.observer || !document.body) {
+				return;
+			}
+
+			let scheduled = false;
+			const rerun = () => {
+				if (scheduled) {
+					return;
+				}
+				scheduled = true;
+				window.requestAnimationFrame(() => {
+					scheduled = false;
+					this.run();
+				});
+			};
+
+			this.observer = new MutationObserver((mutations) => {
+				for (let i = 0; i < mutations.length; i++) {
+					const mutation = mutations[i];
+					if (mutation.type === 'childList' && (mutation.addedNodes.length || mutation.removedNodes.length)) {
+						rerun();
+						return;
+					}
+				}
+			});
+
+			this.observer.observe(document.body, {
+				childList: true,
+				subtree: true
+			});
+		},
+
+		run: function() {
+			if (!this.isPluginPage()) {
+				return;
+			}
+
+			const candidates = this.hideAndRemoveThemeBreadcrumbs(document);
+			this.collapseEmptyHeaderWrappers(candidates);
+		},
+
+		init: function() {
+			if (!this.isPluginPage()) {
+				return;
+			}
+
+			this.run();
+			this.startObserver();
+			$(window).on('load', () => this.run());
+			setTimeout(() => this.run(), 120);
+		}
+	};
+
+	/**
+	 * Initialize on document ready
+	 */
+	$(document).ready(function() {
+		// Initialize all modules
+		ThemeBreadcrumbCleanup.init();
+		Notice.registerExisting();
+		CharCounter.init();
+		ModalClose.init();
+		ModalClose.ensureCloseButtons();
+	});
+
+	/**
+	 * Comment Edit/Delete Handler
+	 */
+	const CommentHandler = {
+		/**
+		 * Initialize comment handlers
+		 */
+		init: function() {
+			if (typeof fictopComments === 'undefined') {
+				return;
+			}
+
+			this.bindEditButtons();
+			this.bindDeleteButtons();
+			this.initGracePeriodTimers();
+		},
+
+		/**
+		 * Bind edit button clicks
+		 */
+		bindEditButtons: function() {
+			$(document).on('click', '.fictop-comment-edit-button', function(e) {
+				e.preventDefault();
+				const commentId = $(this).data('comment-id');
+				CommentHandler.showEditForm(commentId);
+			});
+		},
+
+		/**
+		 * Bind delete button clicks
+		 */
+		bindDeleteButtons: function() {
+			$(document).on('click', '.fictop-comment-delete-button', function(e) {
+				e.preventDefault();
+				const commentId = $(this).data('comment-id');
+				CommentHandler.deleteComment(commentId);
+			});
+		},
+
+		/**
+		 * Show inline edit form for a comment
+		 */
+		showEditForm: function(commentId) {
+			const $comment = $('#div-comment-' + commentId);
+			const $content = $comment.find('.fictop-comment-content');
+			const currentText = String($content.find('.fictop-comment-actions').attr('data-comment-text') || '');
+
+			// Create edit form
+			const editForm = `
+				<div class="fictop-comment-edit-form">
+					<label for="edit-comment-${commentId}">${fictopComments.editLabel}</label>
+					<textarea id="edit-comment-${commentId}" class="fictop-edit-textarea"></textarea>
+					<div class="fictop-edit-buttons">
+						<button class="fictop-save-button" data-comment-id="${commentId}">${fictopComments.saveLabel}</button>
+						<button class="fictop-cancel-button">${fictopComments.cancelLabel}</button>
+					</div>
+				</div>
+			`;
+
+			// Hide original content and show edit form
+			$content.hide();
+			$content.after(editForm);
+			$('#edit-comment-' + commentId).val(currentText);
+
+			// Hide edit/delete buttons while editing
+			$comment.find('.fictop-comment-actions').hide();
+
+			// Bind save and cancel
+			$comment.find('.fictop-save-button').on('click', function() {
+				const newContent = $('#edit-comment-' + commentId).val();
+				CommentHandler.saveComment(commentId, newContent);
+			});
+
+			$comment.find('.fictop-cancel-button').on('click', function() {
+				CommentHandler.cancelEdit(commentId);
+			});
+		},
+
+		/**
+		 * Cancel editing and restore original view
+		 */
+		cancelEdit: function(commentId) {
+			const $comment = $('#div-comment-' + commentId);
+			$comment.find('.fictop-comment-edit-form').remove();
+			$comment.find('.fictop-comment-content').show();
+			$comment.find('.fictop-comment-actions').show();
+		},
+
+		/**
+		 * Save edited comment via AJAX
+		 */
+		saveComment: function(commentId, newContent) {
+			if (!newContent || newContent.trim() === '') {
+				alert(__('Comment cannot be empty.', 'fictopolis'));
+				return;
+			}
+
+			const $comment = $('#div-comment-' + commentId);
+			const $saveBtn = $comment.find('.fictop-save-button');
+
+			// Disable button and show loading
+			$saveBtn.prop('disabled', true).text(__('Saving...', 'fictopolis'));
+
+			$.ajax({
+				url: fictopComments.ajaxurl,
+				type: 'POST',
+				data: {
+					action: 'fictop_edit_comment',
+					comment_id: commentId,
+					content: newContent,
+					nonce: fictopComments.nonce
+				},
+				success: function(response) {
+					if (response.success) {
+						// Update comment content
+						const $content = $comment.find('.fictop-comment-content');
+						const $actions = $content.find('.fictop-comment-actions').detach().attr('data-comment-text', newContent);
+						$content.empty().append($('<p>').text(newContent), $actions);
+
+						// Add edited indicator if not already present
+						if ($comment.find('.fictop-comment-edited').length === 0) {
+							$comment.find('.fictop-comment-metadata').append(
+								$('<span class="fictop-comment-edited">').text(__('(edited)', 'fictopolis'))
+							);
+						}
+
+						// Remove edit form and restore view
+						CommentHandler.cancelEdit(commentId);
+
+						// Show success message
+						alert(response.data.message || 'Comment updated successfully.');
+					} else {
+						alert(response.data.message || 'Failed to update comment.');
+						$saveBtn.prop('disabled', false).text(fictopComments.saveLabel);
+					}
+				},
+				error: function() {
+					alert(__('An error occurred. Please try again.', 'fictopolis'));
+					$saveBtn.prop('disabled', false).text(fictopComments.saveLabel);
+				}
+			});
+		},
+
+		/**
+		 * Delete comment via AJAX
+		 */
+		deleteComment: function(commentId) {
+			if (!confirm(fictopComments.confirmDelete)) {
+				return;
+			}
+
+			const $comment = $('#comment-' + commentId);
+
+			$.ajax({
+				url: fictopComments.ajaxurl,
+				type: 'POST',
+				data: {
+					action: 'fictop_delete_comment',
+					comment_id: commentId,
+					nonce: fictopComments.nonce
+				},
+				success: function(response) {
+					if (response.success) {
+						// Fade out and remove comment
+						$comment.fadeOut(300, function() {
+							$(this).remove();
+						});
+
+						// Show success message
+						alert(response.data.message || 'Comment deleted successfully.');
+					} else {
+						alert(response.data.message || 'Failed to delete comment.');
+					}
+				},
+				error: function() {
+					alert(__('An error occurred. Please try again.', 'fictopolis'));
+				}
+			});
+		},
+
+		/**
+		 * Initialize grace period countdown timers
+		 */
+		initGracePeriodTimers: function() {
+			const $timers = $('.fictop-comment-timer');
+			
+			if ($timers.length === 0) {
+				return;
+			}
+
+			// Update timers every minute
+			setInterval(function() {
+				$timers.each(function() {
+					const $timer = $(this);
+					let remaining = parseInt($timer.data('remaining'));
+
+					if (remaining > 0) {
+						remaining--;
+						$timer.data('remaining', remaining);
+						
+						if (remaining > 0) {
+							$timer.text(sprintf(
+								/* translators: %d: Remaining minutes */
+								__('(%d min left)', 'fictopolis'),
+								remaining
+							));
+						} else {
+							// Grace period expired - hide edit/delete buttons
+							$timer.closest('.fictop-comment-actions').fadeOut(300, function() {
+								$(this).remove();
+							});
+						}
+					}
+				});
+			}, 60000); // Update every 60 seconds
+		}
+	};
+
+	/**
+	 * Notification Handler
+	 *
+	 * Handles all notification-related AJAX operations.
+	 */
+	const NotificationHandler = {
+		/**
+		 * Initialize notification handlers
+		 */
+		init: function() {
+			this.bindEvents();
+			this.startPolling();
+		},
+
+		/**
+		 * Bind event listeners
+		 */
+		bindEvents: function() {
+			const self = this;
+
+			$(document).on('click', '.fictop-notification-mark-read', function() {
+				const $button = $(this);
+				self.send('fictop_mark_notification_read', $button, function() {
+					const $item = $button.closest('.fictop-notification-item');
+					$item.removeClass('fictop-notification-unread').addClass('fictop-notification-read');
+					$item.find('.fictop-notification-dot').remove();
+					$button.remove();
+				});
+			});
+
+			$(document).on('click', '.fictop-notification-delete', function() {
+				const $button = $(this);
+				self.send('fictop_delete_notification', $button, function() {
+					$button.closest('.fictop-notification-item').fadeOut(300, function() {
+						$(this).remove();
+					});
+				});
+			});
+
+			$(document).on('click', '.fictop-mark-all-read', function() {
+				const $button = $(this);
+				self.send('fictop_mark_all_notifications_read', $button, function() {
+					const $list = $button.closest('.fictop-user-notifications');
+					$list.find('.fictop-notification-item').removeClass('fictop-notification-unread').addClass('fictop-notification-read');
+					$list.find('.fictop-notification-dot, .fictop-notification-mark-read').remove();
+					$button.remove();
+				});
+			});
+
+			// Notification bell click (toggle dropdown)
+			$(document).on('click', '.fictop-notification-bell', function(e) {
+				e.preventDefault();
+				$(this).find('.fictop-notification-dropdown').toggleClass('show');
+			});
+
+			// Close dropdown when clicking outside
+			$(document).on('click', function(e) {
+				if (!$(e.target).closest('.fictop-notification-bell').length) {
+					$('.fictop-notification-dropdown').removeClass('show');
+				}
+			});
+		},
+
+		/**
+		 * Send an action of a button and update the number of unread notifications
+		 */
+		send: function(action, $button, onSuccess) {
+			$button.prop('disabled', true);
+
+			$.post(fictopAjax.ajaxUrl, {
+				action: action,
+				notification_id: $button.data('notification-id'),
+				nonce: fictopAjax.nonce
+			}).done(function(response) {
+				updateNotificationBadge(response.data.data.unread_count);
+				onSuccess();
+			}).fail(function(xhr) {
+				const message = xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message;
+				$button.prop('disabled', false);
+				Messages.error(message || __('Network error. Please try again.', 'fictopolis'));
+			});
+		},
+
+		/**
+		 * Start polling for new notifications
+		 */
+		startPolling: function() {
+			if (!$('.fictop-notification-bell').length) {
+				return;
+			}
+
+			setInterval(function() {
+				if (document.hidden) {
+					return;
+				}
+				$.post(fictopAjax.ajaxUrl, {
+					action: 'fictop_get_unread_count',
+					nonce: fictopAjax.nonce
+				}).done(function(response) {
+					updateNotificationBadge(response.data.data.unread_count);
+				});
+			}, 60000);
+		}
+	};
+
+	/**
+	 * Keyboard Navigation Handler
+	 *
+	 * Provides comprehensive keyboard navigation for WCAG 2.1 AA compliance.
+	 */
+	const KeyboardNavigation = {
+		/**
+		 * Store reference to element that triggered modal/dropdown
+		 */
+		triggerElement: null,
+
+		/**
+		 * Initialize keyboard navigation handlers
+		 */
+		init: function() {
+			this.bindArrowKeyNavigation();
+			this.bindEscapeKeyHandler();
+			this.bindModalTabTrapping();
+			this.initFocusManagement();
+			this.initAriaStateManagement();
+		},
+
+		/**
+		 * Arrow Key Navigation for Chapters
+		 * Left arrow: Previous chapter, Right arrow: Next chapter
+		 */
+		bindArrowKeyNavigation: function() {
+			$(document).on('keydown', function(e) {
+				// The links below exist only on chapter pages. Leave browser shortcuts and open dialogs alone.
+				if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || $('.fictop-modal:visible, .glightbox-open').length) {
+					return;
+				}
+
+				// Don't capture arrow keys in form inputs
+				const activeElement = document.activeElement;
+				const isInputField = activeElement && (
+					activeElement.tagName === 'INPUT' ||
+					activeElement.tagName === 'TEXTAREA' ||
+					activeElement.tagName === 'SELECT' ||
+					activeElement.isContentEditable
+				);
+
+				if (isInputField) {
+					return;
+				}
+
+				// Left arrow: Previous chapter
+				if (e.keyCode === 37 || e.key === 'ArrowLeft') {
+					const $prevButton = $('.chapter-nav-prev').first();
+					if ($prevButton.length > 0 && $prevButton.attr('href')) {
+						e.preventDefault();
+						KeyboardNavigation.announceNavigation(__('Navigating to previous chapter', 'fictopolis'));
+						window.location.href = $prevButton.attr('href');
+					}
+				}
+
+				// Right arrow: Next chapter
+				if (e.keyCode === 39 || e.key === 'ArrowRight') {
+					const $nextButton = $('.chapter-nav-next').first();
+					if ($nextButton.length > 0 && $nextButton.attr('href')) {
+						e.preventDefault();
+						KeyboardNavigation.announceNavigation(__('Navigating to next chapter', 'fictopolis'));
+						window.location.href = $nextButton.attr('href');
+					}
+				}
+			});
+		},
+
+		/**
+		 * Escape Key Handler
+		 * Close modals and dropdowns, restore focus
+		 */
+		bindEscapeKeyHandler: function() {
+			const self = this;
+
+			$(document).on('keydown', function(e) {
+				if (e.keyCode === 27 || e.key === 'Escape') {
+					// Close modals
+					const $visibleModals = $('[role="dialog"]').not('[data-static-modal="true"]').filter(function() {
+						return $(this).is(':visible') ||
+						       $(this).css('display') === 'block' ||
+						       parseFloat($(this).css('opacity')) > 0;
+					});
+
+					if ($visibleModals.length > 0) {
+						e.preventDefault();
+						$visibleModals.each(function() {
+							const modalId = $(this).attr('id');
+							if (modalId) {
+								Modal.close(modalId);
+							} else {
+								$(this).fadeOut(200);
+							}
+						});
+
+						// Restore focus to trigger element
+						if (self.triggerElement) {
+							self.triggerElement.focus();
+							self.triggerElement = null;
+						}
+						return;
+					}
+
+					// Close dropdowns with aria-expanded
+					const $openDropdowns = $('[class*="fictop"][aria-expanded="true"]');
+					if ($openDropdowns.length > 0) {
+						e.preventDefault();
+						$openDropdowns.each(function() {
+							$(this).attr('aria-expanded', 'false');
+							$(this).trigger('click'); // Trigger close behavior
+						});
+
+						// Close notification dropdown specifically
+						$('.fictop-notification-dropdown').removeClass('show');
+
+						// Restore focus to trigger element
+						if (self.triggerElement) {
+							self.triggerElement.focus();
+							self.triggerElement = null;
+						}
+						return;
+					}
+				}
+			});
+		},
+
+		/**
+		 * Tab Trapping in Modals
+		 * Keep focus within modal when open
+		 */
+		bindModalTabTrapping: function() {
+			$(document).on('keydown', '[role="dialog"]', function(e) {
+				// Only trap Tab key
+				if (e.keyCode !== 9 && e.key !== 'Tab') {
+					return;
+				}
+
+				const $modal = $(this);
+
+				// Only trap if modal is visible
+				if (!$modal.is(':visible')) {
+					return;
+				}
+
+				// Get all focusable elements
+				const focusableSelector = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])';
+				const $focusableElements = $modal.find(focusableSelector).filter(':visible');
+
+				if ($focusableElements.length === 0) {
+					return;
+				}
+
+				const firstFocusable = $focusableElements.first()[0];
+				const lastFocusable = $focusableElements.last()[0];
+				const activeElement = document.activeElement;
+
+				// Shift+Tab on first element: go to last
+				if (e.shiftKey && activeElement === firstFocusable) {
+					e.preventDefault();
+					lastFocusable.focus();
+				}
+				// Tab on last element: go to first
+				else if (!e.shiftKey && activeElement === lastFocusable) {
+					e.preventDefault();
+					firstFocusable.focus();
+				}
+			});
+		},
+
+		/**
+		 * Focus Management After AJAX
+		 * Move focus to new content or results
+		 */
+		initFocusManagement: function() {
+			// Override jQuery AJAX complete to handle focus
+			$(document).ajaxComplete(function(event, xhr, settings) {
+				// Find containers that were aria-busy
+				const $busyContainers = $('[aria-busy="true"]');
+				$busyContainers.attr('aria-busy', 'false');
+			});
+		},
+
+		/**
+		 * ARIA State Management
+		 * Update aria attributes with user interactions
+		 */
+		initAriaStateManagement: function() {
+			// Update aria-pressed on toggle buttons
+			$(document).on('click', '.fictop-follow-button', function() {
+				const $button = $(this);
+				const isPressed = $button.attr('aria-pressed') === 'true';
+				$button.attr('aria-pressed', !isPressed);
+			});
+
+			// Set aria-busy on forms during submission
+			$(document).on('submit', 'form', function() {
+				const $form = $(this);
+				$form.attr('aria-busy', 'true');
+				const $submitBtn = $form.find('button[type="submit"]');
+				$submitBtn.attr('aria-busy', 'true');
+			});
+
+			// Update aria-expanded on notification bell
+			$(document).on('click', '.fictop-notification-bell', function() {
+				const $bell = $(this);
+				const $dropdown = $bell.find('.fictop-notification-dropdown');
+				const isOpen = $dropdown.hasClass('show');
+				$bell.attr('aria-expanded', isOpen);
+			});
+		},
+
+		/**
+		 * Announce navigation to screen readers
+		 */
+		announceNavigation: function(message) {
+			this.announce(message, 'polite');
+		},
+
+		/**
+		 * Announce content changes to screen readers
+		 */
+		announceContent: function(message) {
+			this.announce(message, 'assertive');
+		},
+
+		/**
+		 * Create or update aria-live region for announcements
+		 */
+		announce: function(message, priority) {
+			priority = priority || 'polite';
+			let $liveRegion = $('#fictop-aria-live-' + priority);
+
+			// Create live region if it doesn't exist
+			if ($liveRegion.length === 0) {
+				$liveRegion = $('<div>')
+					.attr('id', 'fictop-aria-live-' + priority)
+					.attr('aria-live', priority)
+					.attr('aria-atomic', 'true')
+					.css({
+						position: 'absolute',
+						left: '-10000px',
+						width: '1px',
+						height: '1px',
+						overflow: 'hidden'
+					})
+					.appendTo('body');
+			}
+
+			// Clear and update message
+			$liveRegion.text('');
+			setTimeout(function() {
+				$liveRegion.text(message);
+			}, 100);
+
+			// Clear after announcement
+			setTimeout(function() {
+				$liveRegion.text('');
+			}, 3000);
+		},
+
+		/**
+		 * Focus Restoration Helper
+		 * Call this before opening modals/dropdowns
+		 */
+		storeFocus: function() {
+			this.triggerElement = document.activeElement;
+		},
+
+		/**
+		 * Restore Focus Helper
+		 * Call this after closing modals/dropdowns
+		 */
+		restoreFocus: function() {
+			if (this.triggerElement && typeof this.triggerElement.focus === 'function') {
+				this.triggerElement.focus({ preventScroll: true });
+				this.triggerElement = null;
+			}
+		}
+	};
+
+	/**
+	 * Enhanced Modal Handler with Focus Management
+	 */
+	const EnhancedModal = {
+		/**
+		 * Open modal with focus management
+		 */
+		open: function(modalId) {
+			// Store current focus
+			KeyboardNavigation.storeFocus();
+
+			// Open modal
+			const $modal = $('#' + modalId);
+			$modal.stop(true, true).css({
+				display: 'flex',
+				opacity: 0
+			}).animate({ opacity: 1 }, 200);
+			$('html, body').css('overflow', 'hidden');
+
+			// Set ARIA attributes
+			$modal.attr('aria-hidden', 'false');
+
+			// Move focus to modal
+			setTimeout(function() {
+				// Focus first focusable element or modal itself
+				const focusableSelector = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])';
+				const $firstFocusable = $modal.find(focusableSelector).first();
+
+				if ($firstFocusable.length > 0) {
+					$firstFocusable.focus();
+				} else {
+					$modal.attr('tabindex', '-1').focus();
+				}
+			}, 250);
+
+			// Announce to screen readers
+			const modalTitle = $modal.find('h2, h3, .fictop-modal-title').first().text();
+			if (modalTitle) {
+				KeyboardNavigation.announceContent(sprintf(
+					/* translators: %s: dialog title */
+					__('Dialog opened: %s', 'fictopolis'),
+					modalTitle
+				));
+			}
+		},
+
+		/**
+		 * Close modal with focus restoration
+		 */
+		close: function(modalId) {
+			const $modal = $('#' + modalId);
+			$modal.stop(true, true).animate({ opacity: 0 }, 200, function() {
+				$(this).css({ display: 'none' });
+			});
+			$('html, body').css('overflow', '');
+
+			// Set ARIA attributes
+			$modal.attr('aria-hidden', 'true');
+
+			// Restore focus after modal closes
+			setTimeout(function() {
+				KeyboardNavigation.restoreFocus();
+			}, 250);
+
+			// Announce to screen readers
+			KeyboardNavigation.announceContent(__('Dialog closed', 'fictopolis'));
+		}
+	};
+
+	/**
+	 * Additional Document Ready for new handlers
+	 */
+	$(document).ready(function() {
+		// Initialize comment handler
+		CommentHandler.init();
+
+		// Initialize notification handler
+		NotificationHandler.init();
+
+		// Initialize keyboard navigation
+		KeyboardNavigation.init();
+	});
+
+	// The editor of the forms uses the font of the page.
+	if (typeof tinymce !== 'undefined') {
+		tinymce.on('AddEditor', function(e) {
+			e.editor.on('init', applyEditorFonts);
+		});
+		$(window).on('load', applyEditorFonts);
+	}
+
+	function applyEditorFonts() {
+		const iframes = document.querySelectorAll('.mce-edit-area iframe');
+		const computedFont = window.getComputedStyle(document.body).fontFamily;
+		const computedSize = window.getComputedStyle(document.body).fontSize;
+
+		iframes.forEach((iframe) => {
+			if (iframe.contentDocument && iframe.contentDocument.body) {
+				iframe.contentDocument.body.style.fontFamily = computedFont;
+				iframe.contentDocument.body.style.fontSize = computedSize;
+			}
+		});
+	}
+
+	/**
+	 * ============================================
+	 * NOTIFICATION SYSTEM
+	 * Dashboard notifications with dismiss, show more, and clear all
+	 * ============================================
+	 */
+
+	// The recent activity list reuses these classes, so stay inside the list that comes from the database.
+	const notificationsScope = '.fictop-notifications-container[data-total]';
+
+	/**
+	 * Initialize notification handlers
+	 */
+	function initNotifications() {
+		const notificationsContainer = $(notificationsScope);
+
+		if (!notificationsContainer.length) {
+			return; // Not on dashboard page
+		}
+
+		// Handle dismiss (×) button clicks
+		$(document).on('click', notificationsScope + ' .fictop-notification-dismiss', handleDismissNotification);
+
+		// Handle "Show more" button
+		$(document).on('click', notificationsScope + ' .fictop-notification-show-more', handleShowMoreNotifications);
+
+		// Handle "Clear all" button
+		$(document).on('click', notificationsScope + ' .fictop-notification-clear-all', handleClearAllNotifications);
+	}
+
+	/**
+	 * Handle notification dismiss (× button) — deletes from DB
+	 */
+	function handleDismissNotification(e) {
+		e.preventDefault();
+
+		const button = $(this);
+		const notificationItem = button.closest('.fictop-notification-item');
+		const notificationId = button.data('notification-id');
+
+		button.prop('disabled', true);
+		notificationItem.addClass('dismissing');
+
+		$.ajax({
+			url: fictopAjax.ajaxUrl,
+			type: 'POST',
+			data: {
+				action: 'fictop_delete_notification',
+				notification_id: notificationId,
+				nonce: fictopAjax.nonce
+			},
+			success: function(response) {
+				if (response.success) {
+					setTimeout(function() {
+						notificationItem.remove();
+
+						updateNotificationBadge(response.data.data.unread_count);
+
+						// Update container total count
+						const container = $(notificationsScope);
+						const currentTotal = parseInt(container.data('total'), 10) || 0;
+						if (currentTotal > 0) {
+							container.data('total', currentTotal - 1);
+						}
+
+						// The next batch starts one notification earlier now
+						const showMore = container.find('.fictop-notification-show-more');
+						showMore.data('offset', Math.max(0, (parseInt(showMore.data('offset'), 10) || 0) - 1));
+
+						if ($(notificationsScope + ' .fictop-notifications-list').children().length === 0) {
+							showEmptyNotifications();
+						}
+					}, 300);
+				} else {
+					notificationItem.removeClass('dismissing');
+					button.prop('disabled', false);
+					showNotificationError(
+						(response.data && response.data.message) ? response.data.message : __('Failed to dismiss notification', 'fictopolis')
+					);
+				}
+			},
+			error: function() {
+				notificationItem.removeClass('dismissing');
+				button.prop('disabled', false);
+				showNotificationError(__('Network error. Please try again.', 'fictopolis'));
+			}
+		});
+	}
+
+	/**
+	 * Handle "Show more" — appends next batch of notifications
+	 */
+	function handleShowMoreNotifications(e) {
+		e.preventDefault();
+
+		const button = $(this);
+		const offset = parseInt(button.data('offset'), 10) || 0;
+
+		button.prop('disabled', true);
+		showNotificationsLoading();
+
+		$.ajax({
+			url: fictopAjax.ajaxUrl,
+			type: 'POST',
+			data: {
+				action: 'fictop_get_notifications',
+				offset: offset,
+				nonce: fictopAjax.nonce
+			},
+			success: function(response) {
+				hideNotificationsLoading();
+
+				if (response.success) {
+					appendNotifications(response.data.data.notifications);
+
+					updateNotificationBadge(response.data.data.unread_count);
+
+					if (response.data.data.has_more) {
+						button.data('offset', response.data.data.next_offset);
+						button.prop('disabled', false);
+					} else {
+						button.remove();
+					}
+				} else {
+					button.prop('disabled', false);
+					showNotificationError(__('Failed to load notifications.', 'fictopolis'));
+				}
+			},
+			error: function() {
+				hideNotificationsLoading();
+				button.prop('disabled', false);
+				showNotificationError(__('Network error. Please try again.', 'fictopolis'));
+			}
+		});
+	}
+
+	/**
+	 * Handle "Clear all" — deletes all non-invite notifications from DB
+	 */
+	function handleClearAllNotifications(e) {
+		e.preventDefault();
+
+		const button = $(this);
+		button.prop('disabled', true);
+
+		$.ajax({
+			url: fictopAjax.ajaxUrl,
+			type: 'POST',
+			data: {
+				action: 'fictop_clear_all_notifications',
+				nonce: fictopAjax.nonce
+			},
+			success: function(response) {
+				if (response.success) {
+					// Remove all items that are not co-author invites
+					$(notificationsScope + ' .fictop-notification-item').not('.fictop-notification-coauthor_invite, .fictop-notification-series_invite').addClass('dismissing');
+					setTimeout(function() {
+						$(notificationsScope + ' .fictop-notification-item').not('.fictop-notification-coauthor_invite, .fictop-notification-series_invite').remove();
+
+						updateNotificationBadge(response.data.data.unread_count);
+
+						// Hide "show more" if no more exist
+						$(notificationsScope).data('total', response.data.data.total_count);
+						$(notificationsScope + ' .fictop-notification-show-more').remove();
+
+						if ($(notificationsScope + ' .fictop-notifications-list').children().length === 0) {
+							showEmptyNotifications();
+						}
+
+						button.prop('disabled', false);
+					}, 300);
+				} else {
+					button.prop('disabled', false);
+					showNotificationError(__('Failed to clear notifications.', 'fictopolis'));
+				}
+			},
+			error: function() {
+				button.prop('disabled', false);
+				showNotificationError(__('Network error. Please try again.', 'fictopolis'));
+			}
+		});
+	}
+
+	/**
+	 * Append notifications to the existing list (used by "Show more")
+	 */
+	function appendNotifications(notifications) {
+		if (!notifications.length) return;
+
+		const notificationsList = $(notificationsScope + ' .fictop-notifications-list');
+		let html = '';
+		notifications.forEach(function(notification) {
+			html += buildNotificationHtml(notification);
+		});
+		notificationsList.append(html);
+	}
+
+	/**
+	 * Build HTML for a single notification
+	 */
+	function buildNotificationHtml(notification) {
+		const iconHtml = getNotificationIcon(notification.type);
+		const url = notification.data && notification.data.post_url ? notification.data.post_url : '';
+		const message = escapeHtml(notification.message);
+		const messageHtml = url ? `<a href="${escapeHtml(url)}">${message}</a>` : message;
+
+		return `
+			<div class="fictop-notification-item fictop-notification-${notification.type}" data-notification-id="${notification.id}">
+				<div class="fictop-notification-icon" aria-hidden="true">
+					${iconHtml}
+				</div>
+				<div class="fictop-notification-content">
+					<p class="fictop-notification-message">${messageHtml}</p>
+					<time class="fictop-notification-timestamp" datetime="${notification.created_at}">
+						${notification.relative_time}
+					</time>
+				</div>
+				<div class="fictop-notification-actions">
+					<button type="button"
+						class="fictop-notification-dismiss"
+						data-notification-id="${notification.id}"
+						aria-label="${escapeHtml(__('Dismiss notification', 'fictopolis'))}"
+						title="${escapeHtml(__('Dismiss', 'fictopolis'))}">
+						<span class="dashicons dashicons-no-alt"></span>
+					</button>
+				</div>
+			</div>
+		`;
+	}
+
+	/**
+	 * Get icon HTML for notification type
+	 */
+	function getNotificationIcon(type) {
+		const icons = {
+			'new_comment': 'dashicons-admin-comments',
+			'comment_reply': 'dashicons-admin-comments',
+			'new_chapter': 'dashicons-book-alt',
+			'new_story': 'dashicons-book-alt',
+			'story_update': 'dashicons-book-alt',
+			'coauthor_invite': 'dashicons-groups',
+			'coauthor_accepted': 'dashicons-groups',
+			'coauthor_refused': 'dashicons-groups',
+			'coauthor_removed': 'dashicons-groups',
+			'coauthor_disabled': 'dashicons-groups',
+			'coauthor_enabled': 'dashicons-groups',
+			'series_invite': 'dashicons-list-view',
+			'series_update': 'dashicons-list-view',
+			'series_story': 'dashicons-list-view',
+			'user_banned': 'dashicons-shield',
+			'user_unbanned': 'dashicons-shield'
+		};
+
+		const iconClass = icons[type] || 'dashicons-bell';
+		return `<span class="dashicons ${iconClass}"></span>`;
+	}
+
+	/**
+	 * Update notification badge with new count
+	 */
+	function updateNotificationBadge(count) {
+		const badge = $('[data-badge-type="count"][data-badge-scope="notifications"]');
+		const heading = $('#notifications-heading');
+
+		$('.fictop-notification-bell-badge').text(count).toggle(count > 0);
+		$('[data-badge-scope="user-notifications-unread"]').text(count).toggle(count > 0);
+
+		if (count > 0) {
+			if (badge.length) {
+				badge.text(count);
+			} else {
+				// Create badge if it doesn't exist
+				heading.append(`<span class="fictop-badge fictop-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="${escapeHtml(sprintf(
+					/* translators: %d: number of notifications */
+					_n('%d unread notification', '%d unread notifications', count, 'fictopolis'),
+					count
+				))}">${count}</span>`);
+			}
+		} else {
+			// Remove badge if count is 0
+			badge.remove();
+		}
+	}
+
+	/**
+	 * Show loading state (below existing list, not replacing it)
+	 */
+	function showNotificationsLoading() {
+		$(notificationsScope + ' .fictop-notifications-loading').show();
+	}
+
+	/**
+	 * Hide loading state
+	 */
+	function hideNotificationsLoading() {
+		$(notificationsScope + ' .fictop-notifications-loading').hide();
+	}
+
+	/**
+	 * Show empty notifications state
+	 */
+	function showEmptyNotifications() {
+		$(notificationsScope + ' .fictop-notifications-list').empty();
+		$(notificationsScope + ' .fictop-notifications-footer').hide();
+
+		const emptyHtml = '<div class="fictop-notifications-empty"><p>' + escapeHtml(__('No notifications', 'fictopolis')) + '</p></div>';
+
+		if ($(notificationsScope + ' .fictop-notifications-empty').length === 0) {
+			$(notificationsScope).prepend(emptyHtml);
+		} else {
+			$(notificationsScope + ' .fictop-notifications-empty').show();
+		}
+
+		updateNotificationBadge(0);
+	}
+
+	/**
+	 * Show error message
+	 */
+	function showNotificationError(message) {
+		// You can customize this to show a toast notification or inline error
+		console.error('Notification error:', message);
+
+		// Optional: Show a temporary error message in the UI
+		const errorHtml = `<div class="fictop-notification-error" style="padding: 10px; background: #f8d7da; color: #721c24; border-radius: 4px; margin-bottom: 10px;">${escapeHtml(message)}</div>`;
+		$(notificationsScope).prepend(errorHtml);
+
+		// Auto-remove error after 5 seconds
+		setTimeout(function() {
+			$(notificationsScope + ' .fictop-notification-error').fadeOut(function() {
+				$(this).remove();
+			});
+		}, 5000);
+	}
+
+	/**
+	 * Escape HTML to prevent XSS
+	 */
+	function escapeHtml(text) {
+		const map = {
+			'&': '&amp;',
+			'<': '&lt;',
+			'>': '&gt;',
+			'"': '&quot;',
+			"'": '&#039;'
+		};
+		return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+	}
+
+	// Initialize notifications on document ready
+	$(document).ready(function() {
+		initNotifications();
+	});
+
+	/**
+	 * ============================================
+	 * followS SYSTEM
+	 * User follows display with AJAX pagination
+	 * ============================================
+	 */
+
+	// Initialize follows pagination on document ready
+	$(document).ready(function() {
+		initializeFollowsPagination();
+	});
+
+	function initializeFollowsPagination() {
+		// Find follows container
+		var $followsContainer = $('.fictop-user-follows');
+		if (!$followsContainer.length) {
+			return;
+		}
+
+		// Show "Show More" button only if there are follows
+		if ($('.fictop-follow-item, .fictop-follow-story-card', $followsContainer).length > 0) {
+			var $loadMoreBtn = $('.fictop-load-more-follows', $followsContainer);
+			$loadMoreBtn.show();
+		}
+	}
+
+	// Handle "Show More" button click
+	$(document).on('click', '.fictop-load-more-follows', function(e) {
+		e.preventDefault();
+
+		var $button = $(this);
+		var $container = $button.closest('.fictop-user-follows');
+		var $loadingDiv = $('.fictop-follows-loading', $container);
+		var $followsList = $('.fictop-follows-list', $container);
+
+		// Get current offset from button
+		var offset = parseInt($button.data('offset'), 10) || 0;
+		var followType = $container.data('follow-type') || 'all';
+
+		// Disable button and show loading
+		$button.prop('disabled', true);
+		$loadingDiv.show();
+
+		// AJAX request to load more follows
+		$.ajax({
+			url: fictopAjax.ajaxUrl,
+			type: 'POST',
+			dataType: 'json',
+			data: {
+				action: 'fictop_load_user_follows',
+				offset: offset,
+				follow_type: followType,
+				nonce: fictopAjax.nonce
+			},
+			success: function(response) {
+				if (response.success && response.data.data.html) {
+					// APPEND new follows to list (not replace)
+					$followsList.append(response.data.data.html);
+
+					// Update offset for next load
+					var nextOffset = offset + 20;
+					$button.data('offset', nextOffset);
+
+					// Hide button if no more follows
+					if (!response.data.data.has_more) {
+						$button.hide();
+					}
+				} else {
+					console.error('Failed to load follows:', response.message);
+					showFollowsError(__('Failed to load follows. Please try again.', 'fictopolis'));
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX error:', error);
+				showFollowsError(__('An error occurred while loading follows. Please try again.', 'fictopolis'));
+			},
+			complete: function() {
+				// Hide loading and re-enable button
+				$loadingDiv.hide();
+				$button.prop('disabled', false);
+			}
+		});
+	});
+
+	function showFollowsError(message) {
+		// Create error message div
+		var $error = $('<div class="fictop-error-message">')
+			.text(message)
+			.css({
+				'padding': '8px 12px',
+				'margin': '8px 0',
+				'background': '#f8d7da',
+				'color': '#721c24',
+				'border': '1px solid #f5c6cb',
+				'border-radius': '4px'
+			});
+
+		var $container = $('.fictop-user-follows');
+		$container.append($error);
+
+		// Auto-remove error after 5 seconds
+		setTimeout(function() {
+			$error.fadeOut(300, function() {
+				$(this).remove();
+			});
+		}, 5000);
+	}
+
+	/**
+	 * Story view media layout
+	 * Portrait covers use image-left + vertical stats.
+	 * Square/landscape covers use image-top + horizontal stats.
+	 */
+	function initializeStoryMediaGridLayout() {
+		$('[data-fictop-story-media-grid]').each(function() {
+			var $grid = $(this);
+			var $image = $grid.find('.fictop-story-featured-image img').first();
+
+			function setLayoutFromImage() {
+				var imageElement = $image.get(0);
+				if (!imageElement) {
+					return;
+				}
+
+				var naturalWidth = imageElement.naturalWidth || 0;
+				var naturalHeight = imageElement.naturalHeight || 0;
+				if (!naturalWidth || !naturalHeight) {
+					return;
+				}
+
+				var ratio = naturalWidth / naturalHeight;
+				var isPortrait = ratio < 0.9; // 1:1 and landscape are treated as wide layout.
+
+				$grid.toggleClass('fictop-story-media-grid--portrait', isPortrait);
+				$grid.toggleClass('fictop-story-media-grid--wide', !isPortrait);
+			}
+
+			if (!$image.length) {
+				$grid.removeClass('fictop-story-media-grid--portrait').addClass('fictop-story-media-grid--wide');
+				return;
+			}
+
+			if ($image.get(0).complete) {
+				setLayoutFromImage();
+			} else {
+				$image.one('load', setLayoutFromImage);
+			}
+		});
+	}
+
+	/**
+	 * Reading progress: a thin line at the top that fills as the reader moves through the chapter text.
+	 */
+	const ReadingProgress = {
+		init: function() {
+			const text = document.querySelector('body.fictop-chapter-view .fictop-chapter-content');
+			if (!text) {
+				return;
+			}
+
+			const bar = document.createElement('div');
+			bar.className = 'fictop-reading-progress';
+			bar.setAttribute('aria-hidden', 'true');
+			document.body.append(bar);
+
+			const update = function() {
+				const box = text.getBoundingClientRect();
+				const distance = box.top + window.scrollY + box.height - window.innerHeight;
+				const progress = distance > 0 ? Math.min(1, window.scrollY / distance) : 0;
+				bar.style.transform = 'scaleX(' + progress + ')';
+			};
+			window.addEventListener('scroll', update, { passive: true });
+			new ResizeObserver(update).observe(document.body);
+		}
+	};
+
+	/**
+	 * Text size of the chapters, and text width in the reading mode. The browser remembers both.
+	 */
+	const ReadingText = {
+		steps: {
+			size: { values: [14, 16, 18, 20, 22, 25, 28], initial: 18, unit: 'px' },
+			width: { values: [45, 55, 65, 80, 100], initial: 65, unit: 'ch' }
+		},
+
+		init: function() {
+			const self = this;
+
+			Object.keys(this.steps).forEach(function(property) {
+				const buttons = document.querySelectorAll('[data-fictop-reading-' + property + ']');
+				if (!buttons.length) {
+					return;
+				}
+
+				buttons.forEach(function(button) {
+					button.addEventListener('click', function() {
+						self.change(property, Number(button.getAttribute('data-fictop-reading-' + property)));
+					});
+				});
+				self.updateButtons(property);
+			});
+		},
+
+		// The page applies the saved value before the text shows, so the style is what counts.
+		getIndex: function(property) {
+			const step = this.steps[property];
+			const current = parseInt(document.documentElement.style.getPropertyValue('--fictop-reading-' + property), 10);
+			const index = step.values.indexOf(current);
+
+			return index === -1 ? step.values.indexOf(step.initial) : index;
+		},
+
+		change: function(property, offset) {
+			const step = this.steps[property];
+			const value = step.values[this.getIndex(property) + offset];
+			if (!value) {
+				return;
+			}
+
+			document.documentElement.style.setProperty('--fictop-reading-' + property, value + step.unit);
+			this.updateButtons(property);
+
+			try {
+				window.localStorage.setItem('fictop_reading_' + property, value);
+			} catch (error) {
+				// Without localStorage the choice lasts for the current page only.
+			}
+		},
+
+		updateButtons: function(property) {
+			const index = this.getIndex(property);
+			const last = this.steps[property].values.length - 1;
+
+			// aria-disabled keeps the keyboard focus on the button at the last step.
+			document.querySelectorAll('[data-fictop-reading-' + property + ']').forEach(function(button) {
+				const offset = Number(button.getAttribute('data-fictop-reading-' + property));
+				button.setAttribute('aria-disabled', String(offset < 0 ? index === 0 : index === last));
+			});
+		}
+	};
+
+	/**
+	 * Reading mode: shows only the chapter text, in a dialog above the whole page.
+	 * It stays on from chapter to chapter of the same story until the reader exits.
+	 */
+	const ReadingMode = {
+		storageKey: 'fictop_reading_mode_story',
+
+		init: function() {
+			const self = this;
+
+			this.dialog = document.querySelector('.fictop-reading-mode');
+			if (!this.dialog) {
+				return;
+			}
+			this.text = document.querySelector('.fictop-reading-mode-text');
+			this.openButton = document.querySelector('[data-fictop-reading-mode-open]');
+
+			$(this.openButton).on('click', function() {
+				self.open();
+			});
+			$('[data-fictop-reading-mode-close]').on('click', function() {
+				self.close();
+			});
+			this.dialog.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') {
+					// The page has its own Escape handlers. They must not act on what is behind.
+					e.preventDefault();
+					e.stopPropagation();
+					self.close();
+				}
+			});
+			// The browser can also close the dialog, for example with the back button on Android.
+			this.dialog.addEventListener('cancel', function(e) {
+				e.preventDefault();
+				self.close();
+			});
+
+			if (this.getStoredStory() === this.dialog.dataset.storyId && !this.dialog.closest('.fictop-age-gate-is-locked')) {
+				this.open();
+			}
+		},
+
+		getStoredStory: function() {
+			try {
+				return window.sessionStorage.getItem(this.storageKey);
+			} catch (error) {
+				return null;
+			}
+		},
+
+		open: function() {
+			this.dialog.querySelector('.fictop-reading-mode-title').after(this.text);
+			this.dialog.showModal();
+			this.dialog.scrollTop = 0;
+			document.documentElement.classList.add('fictop-reading-mode-open');
+
+			try {
+				window.sessionStorage.setItem(this.storageKey, this.dialog.dataset.storyId);
+			} catch (error) {
+				// Without sessionStorage the mode works for the current chapter only.
+			}
+		},
+
+		close: function() {
+			const blocks = Array.from(this.text.children);
+			const barBottom = this.dialog.querySelector('.fictop-reading-mode-bar').getBoundingClientRect().bottom;
+			const current = blocks.find(function(block) {
+				return block.getBoundingClientRect().bottom > barBottom;
+			}) || blocks[blocks.length - 1];
+
+			this.dialog.close();
+			this.dialog.before(this.text);
+			document.documentElement.classList.remove('fictop-reading-mode-open');
+			this.openButton.focus({ preventScroll: true });
+
+			// Keep the reader's place in the text.
+			if (blocks.indexOf(current) > 0) {
+				current.scrollIntoView();
+			}
+
+			try {
+				window.sessionStorage.removeItem(this.storageKey);
+			} catch (error) {
+				// Nothing was stored.
+			}
+		}
+	};
+
+	/**
+	 * Featured stories of the home page: arrows and dots. Swiping is plain scrolling.
+	 */
+	function initializeCarousels() {
+		document.querySelectorAll('[data-fictop-carousel]').forEach(function(carousel) {
+			const track = carousel.querySelector('[data-fictop-carousel-track]');
+			const controls = carousel.querySelector('[data-fictop-carousel-controls]');
+			if (!controls) {
+				return;
+			}
+
+			const slides = Array.from(track.children);
+			const dots = Array.from(controls.querySelectorAll('.fictop-home-dots > *'));
+			const getCurrent = function() {
+				const distances = slides.map(function(slide) {
+					return Math.abs(slide.getBoundingClientRect().left - track.getBoundingClientRect().left);
+				});
+				return distances.indexOf(Math.min.apply(null, distances));
+			};
+			const update = function() {
+				const current = getCurrent();
+				dots.forEach(function(dot, index) {
+					dot.classList.toggle('is-current', index === current);
+				});
+				// The links of the slides out of view are not reachable with the keyboard.
+				slides.forEach(function(slide, index) {
+					slide.inert = index !== current;
+				});
+			};
+
+			controls.addEventListener('click', function(event) {
+				const button = event.target.closest('[data-fictop-carousel-step]');
+				if (!button) {
+					return;
+				}
+				const next = slides[(getCurrent() + Number(button.dataset.fictopCarouselStep) + slides.length) % slides.length];
+				track.scrollTo({
+					left: track.scrollLeft + next.getBoundingClientRect().left - track.getBoundingClientRect().left,
+					behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+				});
+			});
+			track.addEventListener('scroll', function() {
+				window.requestAnimationFrame(update);
+			}, { passive: true });
+
+			controls.hidden = false;
+			update();
+		});
+	}
+
+	$(document).ready(function() {
+		initializeStoryMediaGridLayout();
+		initializeCarousels();
+		AgeConfirmationGate.init();
+		ReadingProgress.init();
+		ReadingText.init();
+		ReadingMode.init();
+	});
+
+	// Author's Notes toggle
+	$(document).on('change', '.fictop-author-notes-toggle', function() {
+		var $options = $(this).closest('.fictop-author-notes-field').find('.fictop-author-notes-options');
+		if ($(this).is(':checked')) {
+			$options.show();
+		} else {
+			$options.hide();
+		}
+	});
+
+})(jQuery);
+
+/**
+ * Close the menu of less used actions with a click elsewhere or with Escape.
+ */
+(function() {
+	'use strict';
+
+	function closeMenus(except) {
+		document.querySelectorAll('.fictop-actions-menu[open]').forEach(function(menu) {
+			if (menu !== except) {
+				menu.open = false;
+			}
+		});
+	}
+
+	document.addEventListener('click', function(event) {
+		var menu = event.target.closest('.fictop-actions-menu');
+		// A choice in the menu closes it too.
+		closeMenus(menu && event.target.closest('summary') ? menu : null);
+	});
+
+	document.addEventListener('keydown', function(event) {
+		if ('Escape' === event.key) {
+			closeMenus(null);
+		}
+	});
+})();
+
+/**
+ * Window with the details of a story. The browser closes it with Escape and keeps the focus in it.
+ */
+document.addEventListener('click', function(event) {
+	'use strict';
+
+	var opener = event.target.closest('.search-story-card-open');
+	if (opener) {
+		opener.closest('.search-story-card').nextElementSibling.showModal();
+		return;
+	}
+
+	// A click on the window itself, and not on its content, is a click outside.
+	if (event.target.matches('.fictop-story-dialog') || event.target.closest('.fictop-story-dialog-close')) {
+		event.target.closest('.fictop-story-dialog').close();
+	}
+});

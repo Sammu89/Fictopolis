@@ -4,50 +4,50 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## High-Level Architecture
 
-The Fanfiction Manager is a WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform. It follows a **modular, singleton-pattern architecture** with clear separation of concerns:
+Fictopolis is a WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform. It follows a **modular, singleton-pattern architecture** with clear separation of concerns:
 
 ### Core Layers
 
-1. **Foundation (class-fanfic-core.php)**
+1. **Foundation (class-fictop-core.php)**
    - Single entry point that loads all dependencies via `load_dependencies()`
    - Loads classes in a specific order: database setup → cache → security → features
    - Implements WordPress hooks (`register_activation_hook`, `register_deactivation_hook`)
-   - Main plugin file (`fanfiction-manager.php`) initializes via `Fanfic_Core::get_instance()` on the `init` hook
+   - Main plugin file (`fictopolis.php`) initializes via `Fictop_Core::get_instance()` on the `init` hook
 
-2. **URL & Homepage System (class-fanfic-url-manager.php, class-fanfic-homepage-state.php)**
-   - **Centralized URL management**: `Fanfic_URL_Manager` handles rewrite rules, dynamic pages (dashboard, members), and static pages
-   - **Homepage state management**: `Fanfic_Homepage_State` manages 2 axes of homepage configuration:
+2. **URL & Homepage System (class-fictop-url-manager.php, class-fictop-homepage-state.php)**
+   - **Centralized URL management**: `Fictop_URL_Manager` handles rewrite rules, dynamic pages (dashboard, members), and static pages
+   - **Homepage state management**: `Fictop_Homepage_State` manages 2 axes of homepage configuration:
      - `use_base_slug` (0/1): Whether fanfiction lives at base slug or uses WP native homepage
-     - `homepage_choice`: Which page serves as homepage (stories_archive, fanfiction_page, wordpress_archive, existing_page)
+     - `homepage_choice`: Which page serves as homepage (stories_archive, fictopolis_page, wordpress_archive, existing_page)
      - Result: 8 homepage scenarios with different WP front page settings
    - **Important**: `resolve_wp_front_page_target()` determines WordPress `show_on_front`/`page_on_front` based on state
    - **Critical lesson**: "Stories Archive" homepage uses the **stories page** (`page_ids['stories']`), NOT the main page
 
-3. **Data Model (class-fanfic-post-types.php, class-fanfic-taxonomies.php)**
-   - Custom post types: `fanfiction_story` (stories container), `fanfiction_chapter` (individual chapters)
-   - Core taxonomies: `fanfiction_genre` (hierarchical), `fanfiction_status` (flat)
-   - Custom tables: `wp_fanfic_ratings`, `wp_fanfic_follows`, `wp_fanfic_follows`, `wp_fanfic_notifications`, `wp_fanfic_reports`
-   - Database setup in `class-fanfic-database-setup.php` runs on activation via `activate()` hook
+3. **Data Model (class-fictop-post-types.php, class-fictop-taxonomies.php)**
+   - Custom post types: `fictopolis_story` (stories container), `fictopolis_chapter` (individual chapters)
+   - Core taxonomies: `fictopolis_genre` (hierarchical), `fictopolis_status` (flat)
+   - Custom tables: `wp_fictop_ratings`, `wp_fictop_follows`, `wp_fictop_follows`, `wp_fictop_notifications`, `wp_fictop_reports`
+   - Database setup in `class-fictop-database-setup.php` runs on activation via `activate()` hook
 
-4. **User System (class-fanfic-roles-caps.php)**
-   - Roles: `fanfiction_author` (frontend-only), `fanfiction_moderator` (admin access), enhanced `administrator`
+4. **User System (class-fictop-roles-caps.php)**
+   - Roles: `fictopolis_author` (frontend-only), `fictopolis_moderator` (admin access), enhanced `administrator`
    - Capabilities tied to roles; enforced via `current_user_can()` checks throughout
    - User banning logic preserves content (story/chapter records remain, author marked banned)
 
 5. **Security & Performance**
-   - `class-fanfic-security.php`: Nonce verification, capability checks, input sanitization
-   - `class-fanfic-ajax-security.php`: Unified AJAX security layer
-   - `class-fanfic-rate-limit.php`: Prevents abuse of form submissions
-   - `class-fanfic-cache.php` + `class-fanfic-cache-hooks.php`: Transient-based caching with automatic invalidation
-   - `class-fanfic-performance-monitor.php`: Monitors slow queries/performance issues
+   - `class-fictop-security.php`: Nonce verification, capability checks, input sanitization
+   - `class-fictop-ajax-security.php`: Unified AJAX security layer
+   - `class-fictop-rate-limit.php`: Prevents abuse of form submissions
+   - `class-fictop-cache.php` + `class-fictop-cache-hooks.php`: Transient-based caching with automatic invalidation
+   - `class-fictop-performance-monitor.php`: Monitors slow queries/performance issues
 
 6. **Frontend Features (Shortcodes, Handlers, Templates)**
    - **Shortcodes** (`includes/shortcodes/`): ~13 shortcode classes handling story display, search, comments, forms, etc.
    - **Handlers** (`includes/handlers/`): Request processing for stories, chapters, profiles
-   - **Templates** (`includes/class-fanfic-templates.php`, `templates/`): Theme fallback templates + custom page template
-   - **AJAX handlers** (`class-fanfic-ajax-handlers.php`): Centralized AJAX endpoints with nonce + capability verification
+   - **Templates** (`includes/class-fictop-templates.php`, `templates/`): Theme fallback templates + custom page template
+   - **AJAX handlers** (`class-fictop-ajax-handlers.php`): Centralized AJAX endpoints with nonce + capability verification
 
-7. **Wizard (class-fanfic-wizard.php)**
+7. **Wizard (class-fictop-wizard.php)**
    - 5-step setup flow: homepage choice → URL mode + slugs → user roles → taxonomies → review
    - Completion order: `commit_draft()` → `sync_homepage_settings()` → `create_pages()` → `verify_gates()`
    - State stored as WP options; pages created as physical posts
@@ -70,9 +70,9 @@ The Fanfiction Manager is a WordPress plugin that transforms WordPress into a de
 ## Commonly Used Commands
 
 ### Development Setup
-- **WP CLI location**: `wp-content/plugins/fanfiction/` (you are here)
-- **Activate plugin**: Log into WP admin, go to Plugins, activate "Fanfiction Manager"
-- **Deactivate plugin**: Plugins → Deactivate "Fanfiction Manager"
+- **WP CLI location**: `wp-content/plugins/fictopolis/` (you are here)
+- **Activate plugin**: Log into WP admin, go to Plugins, activate "Fictopolis"
+- **Deactivate plugin**: Plugins → Deactivate "Fictopolis"
 
 ### Build & Testing
 - **npm build** (if applicable): Run from plugin directory if `package.json` and `npm` dependencies exist
@@ -83,22 +83,22 @@ The Fanfiction Manager is a WordPress plugin that transforms WordPress into a de
 - **Check permalinks**: Visit WP Settings → Permalinks to ensure rewrite rules are registered (flush via "Save Changes")
 - **View plugin logs**: Enable `WP_DEBUG` in `wp-config.php` and check `wp-content/debug.log`
 - **Test AJAX**: Browser DevTools Console → Network tab to inspect AJAX requests to `/wp-admin/admin-ajax.php`
-- **Inspect database**: Use phpMyAdmin or `wp db` (WP CLI) to view custom tables (`wp_fanfic_*`)
+- **Inspect database**: Use phpMyAdmin or `wp db` (WP CLI) to view custom tables (`wp_fictop_*`)
 
 ### Common Files to Modify
-- **Add/edit shortcodes**: `includes/shortcodes/class-fanfic-shortcodes-*.php`
-- **Add/edit UI handlers**: `includes/handlers/class-fanfic-*-handler.php`
-- **Modify URL structure**: `class-fanfic-url-manager.php` + `class-fanfic-url-config.php`
-- **Adjust homepage logic**: `class-fanfic-homepage-state.php`
-- **Add caching**: Update `class-fanfic-cache-hooks.php` to invalidate transients on new actions
-- **Modify templates**: `templates/template-*.php` + `class-fanfic-templates.php`
+- **Add/edit shortcodes**: `includes/shortcodes/class-fictop-shortcodes-*.php`
+- **Add/edit UI handlers**: `includes/handlers/class-fictop-*-handler.php`
+- **Modify URL structure**: `class-fictop-url-manager.php` + `class-fictop-url-config.php`
+- **Adjust homepage logic**: `class-fictop-homepage-state.php`
+- **Add caching**: Update `class-fictop-cache-hooks.php` to invalidate transients on new actions
+- **Modify templates**: `templates/template-*.php` + `class-fictop-templates.php`
 
 ## Critical Implementation Notes
 
 ### Homepage System Complexity
 - **8 scenarios** exist based on 2 axes: `use_base_slug` × homepage choice
 - **Never** set `show_on_front = 'posts'` expecting fanfiction stories—that shows WP blog archive
-- **Always** sync WordPress front page settings via `Fanfic_Homepage_State::sync_homepage_settings()` after option changes
+- **Always** sync WordPress front page settings via `Fictop_Homepage_State::sync_homepage_settings()` after option changes
 - The `search` page must exist in **both** creation array AND verification array (Gate 3)
 
 ### Wizard Flow Timing
@@ -109,7 +109,7 @@ The Fanfiction Manager is a WordPress plugin that transforms WordPress into a de
 ### Database Queries
 - Always use `wpdb->prepare()` to prevent SQL injection
 - Use `WP_Query` for post queries; custom SQL only for performance-critical aggregations
-- Custom table queries must handle table prefix via `$wpdb->prefix . 'fanfic_ratings'`
+- Custom table queries must handle table prefix via `$wpdb->prefix . 'fictop_ratings'`
 
 ### Frontend vs Admin Access
 - Authors and readers should **never** access WordPress admin
@@ -117,13 +117,13 @@ The Fanfiction Manager is a WordPress plugin that transforms WordPress into a de
 - Moderators + admins only in WP admin (Moderation Queue, Content Moderation, Taxonomies)
 
 ### Caching Strategy
-- Invalidate transients on post/comment/user changes via hooks in `class-fanfic-cache-hooks.php`
-- Prefix all transients with `fanfic_` to avoid collisions
-- Use `fanfic_get_transient()` wrapper if custom logic needed (check `class-fanfic-cache.php`)
+- Invalidate transients on post/comment/user changes via hooks in `class-fictop-cache-hooks.php`
+- Prefix all transients with `fictop_` to avoid collisions
+- Use `fictop_get_transient()` wrapper if custom logic needed (check `class-fictop-cache.php`)
 
 ### AJAX Security
 - All AJAX calls require nonce verification + capability check
-- Use `class-fanfic-ajax-security.php::verify_request()` for standard verification
+- Use `class-fictop-ajax-security.php::verify_request()` for standard verification
 - Response format: `array( 'success' => bool, 'data' => mixed, 'message' => string )`
 
 ## Documentation Structure
@@ -150,45 +150,45 @@ The Fanfiction Manager is a WordPress plugin that transforms WordPress into a de
 
 ### Debugging Tips
 - **Trace execution**: Add `error_log( 'DEBUG: ' . print_r( $var, true ) );` and check `debug.log`
-- **Test AJAX manually**: Use browser console: `fetch('/wp-admin/admin-ajax.php', { method: 'POST', body: new FormData({ action: 'fanfic_action', nonce: '...' }) })`
+- **Test AJAX manually**: Use browser console: `fetch('/wp-admin/admin-ajax.php', { method: 'POST', body: new FormData({ action: 'fictop_action', nonce: '...' }) })`
 - **Check transient status**: `wp transient list` (WP CLI) or direct DB query
 - **Verify rewrite rules**: Visit Permalinks settings page to flush rules after code changes
-- **Test as different roles**: Create test users with fanfiction_author, fanfiction_moderator roles
+- **Test as different roles**: Create test users with fictopolis_author, fictopolis_moderator roles
 
 ### When Things Break
 - **404 errors on new URLs**: Rewrite rules not flushed. Visit Settings → Permalinks → Save Changes
 - **AJAX returning 0**: Nonce verification failed or action hook not registered. Check `add_action( 'wp_ajax_action_name', ... )`
 - **Pages not created**: `create_pages()` failed. Check error logs; ensure database tables exist
-- **Caching stale data**: Transient not invalidated. Add cache-clearing hook to `class-fanfic-cache-hooks.php`
+- **Caching stale data**: Transient not invalidated. Add cache-clearing hook to `class-fictop-cache-hooks.php`
 - **Permissions denied**: Check role/capabilities via `current_user_can()` debug output
 
 ## File Structure Quick Reference
 
 ```
-fanfiction-manager.php              # Main plugin entry point
+fictopolis.php              # Main plugin entry point
 includes/
-  class-fanfic-core.php            # Core initialization & dependency loader
-  class-fanfic-database-setup.php  # DB table creation (activation hook)
-  class-fanfic-wizard.php          # Setup wizard (5-step flow)
-  class-fanfic-homepage-state.php  # Homepage state management (8 scenarios)
-  class-fanfic-url-manager.php     # URL/rewrite rule management (centralized)
-  class-fanfic-post-types.php      # Register stories/chapters CPTs
-  class-fanfic-taxonomies.php      # Register genres/status taxonomies
-  class-fanfic-roles-caps.php      # Define user roles & capabilities
-  class-fanfic-security.php        # Nonce, sanitization, escaping helpers
-  class-fanfic-ajax-handlers.php   # Unified AJAX endpoints
-  class-fanfic-cache*.php          # Transient caching + invalidation
+  class-fictop-core.php            # Core initialization & dependency loader
+  class-fictop-database-setup.php  # DB table creation (activation hook)
+  class-fictop-wizard.php          # Setup wizard (5-step flow)
+  class-fictop-homepage-state.php  # Homepage state management (8 scenarios)
+  class-fictop-url-manager.php     # URL/rewrite rule management (centralized)
+  class-fictop-post-types.php      # Register stories/chapters CPTs
+  class-fictop-taxonomies.php      # Register genres/status taxonomies
+  class-fictop-roles-caps.php      # Define user roles & capabilities
+  class-fictop-security.php        # Nonce, sanitization, escaping helpers
+  class-fictop-ajax-handlers.php   # Unified AJAX endpoints
+  class-fictop-cache*.php          # Transient caching + invalidation
   handlers/
-    class-fanfic-story-handler.php    # Story request processing
-    class-fanfic-chapter-handler.php  # Chapter request processing
-    class-fanfic-profile-handler.php  # Author profile processing
+    class-fictop-story-handler.php    # Story request processing
+    class-fictop-chapter-handler.php  # Chapter request processing
+    class-fictop-profile-handler.php  # Author profile processing
   shortcodes/
-    class-fanfic-shortcodes-*.php     # Shortcode implementations
+    class-fictop-shortcodes-*.php     # Shortcode implementations
 templates/
   template-*.php                   # Frontend templates
 assets/
-  css/fanfiction-frontend.css      # Frontend styles
-  js/fanfiction-*.js               # Frontend JS
+  css/fictopolis-frontend.css      # Frontend styles
+  js/fictopolis-*.js               # Frontend JS
 docs/
   *.md                             # Detailed specifications
 ```

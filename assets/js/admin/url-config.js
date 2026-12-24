@@ -1,23 +1,23 @@
         jQuery(document).ready(function($) {
             const { __ } = wp.i18n;
 
-            var homeUrl = fanficUrlConfig.homeUrl;
-            var previewConfig = fanficUrlConfig.preview;
-            var currentSlugs = fanficUrlConfig.currentSlugs;
+            var homeUrl = fictopUrlConfig.homeUrl;
+            var previewConfig = fictopUrlConfig.preview;
+            var currentSlugs = fictopUrlConfig.currentSlugs;
 
             // Radio card selection visual feedback
-            $('.fanfic-radio-card input[type="radio"]').on('change', function() {
-                $('.fanfic-radio-card').removeClass('selected');
-                $(this).closest('.fanfic-radio-card').addClass('selected');
+            $('.fictop-radio-card input[type="radio"]').on('change', function() {
+                $('.fictop-radio-card').removeClass('selected');
+                $(this).closest('.fictop-radio-card').addClass('selected');
             });
 
             /**
              * Get slug value from input or current value
-             * All inputs now use consistent ID pattern: #fanfic_{key}_slug
+             * All inputs now use consistent ID pattern: #fictop_{key}_slug
              */
             function getSlugValue(key) {
                 // ONE standard pattern for ALL inputs
-                var $input = $('#fanfic_' + key + '_slug');
+                var $input = $('#fictop_' + key + '_slug');
 
                 if ($input.length) {
                     var value = $input.val();
@@ -39,7 +39,7 @@
                 // Replace all slug placeholders
                 $.each(currentSlugs, function(key, value) {
                     var actualValue = getSlugValue(key);
-                    url = url.replace('{' + key + '}', '<span class="fanfic-dynamic-slug">' + actualValue + '</span>');
+                    url = url.replace('{' + key + '}', '<span class="fictop-dynamic-slug">' + actualValue + '</span>');
                 });
 
                 return url;
@@ -67,24 +67,24 @@
              */
             function validateSlug($input) {
                 var slug = $input.val().trim();
-                var validationDiv = $input.siblings('.fanfic-slug-validation');
+                var validationDiv = $input.siblings('.fictop-slug-validation');
 
                 if (!validationDiv.length) {
-                    validationDiv = $('<div class="fanfic-slug-validation"></div>');
+                    validationDiv = $('<div class="fictop-slug-validation"></div>');
                     $input.parent().append(validationDiv);
                 }
 
                 // Check length
                 if (slug.length > 50) {
                     validationDiv.removeClass('success').addClass('error')
-                        .text(__('Too long! Maximum 50 characters.', 'fanfiction-manager'));
+                        .text(__('Too long! Maximum 50 characters.', 'fictopolis'));
                     return false;
                 }
 
                 // Check format
                 if (!/^[a-z0-9\-]+$/.test(slug)) {
                     validationDiv.removeClass('success').addClass('error')
-                        .text(__('Only lowercase letters, numbers, and hyphens allowed.', 'fanfiction-manager'));
+                        .text(__('Only lowercase letters, numbers, and hyphens allowed.', 'fictopolis'));
                     return false;
                 }
 
@@ -95,21 +95,21 @@
                 }
 
                 validationDiv.removeClass('error').addClass('success')
-                    .text('✓ ' + __('Valid slug', 'fanfiction-manager'));
+                    .text('✓ ' + __('Valid slug', 'fictopolis'));
                 return true;
             }
 
             // Attach event handlers
-            $('.fanfic-slug-input').on('input', function() {
+            $('.fictop-slug-input').on('input', function() {
                 updatePreviews();
                 validateSlug($(this));
             });
 
             // Form submission validation
-            $('#fanfic-url-config-form, #fanfic-wizard-form-step-2').on('submit', function(e) {
+            $('#fictop-url-config-form, #fictop-wizard-form-step-2').on('submit', function(e) {
                 var isValid = true;
 
-                $('.fanfic-slug-input').each(function() {
+                $('.fictop-slug-input').each(function() {
                     if (!validateSlug($(this))) {
                         isValid = false;
                     }
@@ -117,7 +117,7 @@
 
                 if (!isValid) {
                     e.preventDefault();
-                    alert(__('Please fix validation errors before saving.', 'fanfiction-manager'));
+                    alert(__('Please fix validation errors before saving.', 'fictopolis'));
                 }
             });
 

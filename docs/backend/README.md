@@ -26,13 +26,13 @@ This folder contains backend-focused documentation for systems that affect how s
 
 The WordPress admin page at:
 
-`admin.php?page=fanfiction-docs`
+`admin.php?page=fictopolis-docs`
 
 does **not** automatically scan this folder for Markdown files.
 
 It is built from a hardcoded accordion list in:
 
-- `includes/admin/class-fanfic-docs-admin.php`
+- `includes/admin/class-fictop-docs-admin.php`
 
 That means a new `.md` file will not appear in the admin Documentation page unless the PHP configuration for the accordion is also updated.
 
@@ -41,17 +41,17 @@ That means a new `.md` file will not appear in the admin Documentation page unle
 To make a document appear correctly inside the Documentation admin page, do all of the following:
 
 1. Create the Markdown file inside `docs/backend/`.
-2. Add a new accordion item in `Fanfic_Docs_Admin::render_page()`.
-3. Add the matching doc ID and file path in `Fanfic_Docs_Admin::get_docs_map()`.
+2. Add a new accordion item in `Fictop_Docs_Admin::render_page()`.
+3. Add the matching doc ID and file path in `Fictop_Docs_Admin::get_docs_map()`.
 4. Make sure the accordion `id` and the map key are exactly the same.
 
-If any of those steps are missing, the document will exist on disk but will not load inside `admin.php?page=fanfiction-docs`.
+If any of those steps are missing, the document will exist on disk but will not load inside `admin.php?page=fictopolis-docs`.
 
 ## Required PHP Changes
 
 ### 1. Add the accordion entry
 
-Inside `includes/admin/class-fanfic-docs-admin.php`, update the `$accordions` array in `render_page()`.
+Inside `includes/admin/class-fictop-docs-admin.php`, update the `$accordions` array in `render_page()`.
 
 Example:
 
@@ -59,11 +59,11 @@ Example:
 $accordions = array(
 	array(
 		'id'    => 'status-system',
-		'label' => __( 'Status Classification System', 'fanfiction-manager' ),
+		'label' => __( 'Status Classification System', 'fictopolis' ),
 	),
 	array(
 		'id'    => 'translated-stories',
-		'label' => __( 'Translated Stories', 'fanfiction-manager' ),
+		'label' => __( 'Translated Stories', 'fictopolis' ),
 	),
 );
 ```
@@ -76,9 +76,9 @@ Example:
 
 ```php
 self::$docs_map = array(
-	'status-system'     => FANFIC_PLUGIN_DIR . 'docs/backend/status-system.md',
-	'shortcode'         => FANFIC_PLUGIN_DIR . 'docs/backend/shortcodes.md',
-	'translated-stories' => FANFIC_PLUGIN_DIR . 'docs/backend/translated-stories.md',
+	'status-system'     => FICTOP_PLUGIN_DIR . 'docs/backend/status-system.md',
+	'shortcode'         => FICTOP_PLUGIN_DIR . 'docs/backend/shortcodes.md',
+	'translated-stories' => FICTOP_PLUGIN_DIR . 'docs/backend/translated-stories.md',
 );
 ```
 
@@ -86,7 +86,7 @@ The key must match the accordion `id`.
 
 ## Important Notes
 
-- The admin page uses AJAX action `fanfic_fetch_doc` to load content on first accordion expand.
+- The admin page uses AJAX action `fictop_fetch_doc` to load content on first accordion expand.
 - Only documents present in `get_docs_map()` are allowed to load.
 - The system uses a custom Markdown-to-HTML converter, not a full Markdown library.
 - The converter supports headings, paragraphs, lists, blockquotes, code blocks, horizontal rules, tables, bold, italic, and inline code.
@@ -97,6 +97,6 @@ The key must match the accordion `id`.
 When adding a new backend document, treat it as a two-part change:
 
 1. Add the Markdown file.
-2. Register it in `includes/admin/class-fanfic-docs-admin.php`.
+2. Register it in `includes/admin/class-fictop-docs-admin.php`.
 
 Do not assume the admin Documentation page is folder-driven. It is currently whitelist-driven.

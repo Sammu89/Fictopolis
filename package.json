@@ -1,5 +1,5 @@
 {
-  "name": "fanfiction",
+  "name": "fictopolis",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -13,16 +13,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sammu89/fanfiction.git"
+    "url": "git+https://github.com/Sammu89/Fictopolis.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Sammu89/fanfiction/issues"
+    "url": "https://github.com/Sammu89/Fictopolis/issues"
   },
-  "homepage": "https://github.com/Sammu89/fanfiction#readme",
+  "homepage": "https://github.com/Sammu89/Fictopolis#readme",
   "devDependencies": {
     "mysql2": "^3.20.0",
     "php-serialize": "^5.1.3",

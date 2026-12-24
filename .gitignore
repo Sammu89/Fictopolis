@@ -17,7 +17,7 @@ wp-config.php
 .vscode/
 .git/
 .codex/local-auth.json
-codex-chrome-fanfiction-remote/
+codex-chrome-fictopolis-remote/
 
 # Tests
 vendor/

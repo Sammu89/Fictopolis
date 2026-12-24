@@ -3,28 +3,28 @@ UI text localization: Use `__()` for localized defaults. The plugin is translati
 
 
 # File Structure
-fanfiction-manager/
-├── fanfiction-manager.php (50 lines, main plugin entry point)
+fictopolis/
+├── fictopolis.php (50 lines, main plugin entry point)
 │
 ├── includes/ (Core plugin classes)
-│   ├── class-fanfic-core.php (Core initialization, activation/deactivation hooks)
-│   ├── class-fanfic-post-types.php (Register stories/chapters post types)
-│   ├── class-fanfic-taxonomies.php (Register built-in taxonomies, dynamic custom taxonomies)
-│   ├── class-fanfic-roles-caps.php (User roles, capabilities, map_meta_cap)
-│   ├── class-fanfic-shortcodes.php (Shortcode registration and central dispatch)
-│   ├── class-fanfic-templates.php (Template system, page creation/management)
-│   ├── class-fanfic-admin.php (Admin pages, menus, settings)
-│   ├── class-fanfic-frontend.php (Frontend author dashboard, forms)
-│   ├── class-fanfic-notifications.php (Email, cron, notification logic)
-│   ├── class-fanfic-moderation.php (Reports, moderation queue, suspension)
-│   ├── class-fanfic-caching.php (Transients, cache invalidation)
-│   ├── class-fanfic-ratings.php (Ratings database logic)
-│   ├── class-fanfic-comments.php (Comment threading, grace period)
-│   ├── class-fanfic-follows.php (Follow/follow database logic)
-│   ├── class-fanfic-rewrite.php (URL rewriting, slug management)
-│   ├── class-fanfic-validation.php (Story validation, draft transitions)
-│   ├── class-fanfic-security.php (Sanitization, escaping, nonce verification)
-│   ├── class-fanfic-widgets.php (Custom widgets)
+│   ├── class-fictop-core.php (Core initialization, activation/deactivation hooks)
+│   ├── class-fictop-post-types.php (Register stories/chapters post types)
+│   ├── class-fictop-taxonomies.php (Register built-in taxonomies, dynamic custom taxonomies)
+│   ├── class-fictop-roles-caps.php (User roles, capabilities, map_meta_cap)
+│   ├── class-fictop-shortcodes.php (Shortcode registration and central dispatch)
+│   ├── class-fictop-templates.php (Template system, page creation/management)
+│   ├── class-fictop-admin.php (Admin pages, menus, settings)
+│   ├── class-fictop-frontend.php (Frontend author dashboard, forms)
+│   ├── class-fictop-notifications.php (Email, cron, notification logic)
+│   ├── class-fictop-moderation.php (Reports, moderation queue, suspension)
+│   ├── class-fictop-caching.php (Transients, cache invalidation)
+│   ├── class-fictop-ratings.php (Ratings database logic)
+│   ├── class-fictop-comments.php (Comment threading, grace period)
+│   ├── class-fictop-follows.php (Follow/follow database logic)
+│   ├── class-fictop-rewrite.php (URL rewriting, slug management)
+│   ├── class-fictop-validation.php (Story validation, draft transitions)
+│   ├── class-fictop-security.php (Sanitization, escaping, nonce verification)
+│   ├── class-fictop-widgets.php (Custom widgets)
 │   └── functions.php (Helper functions, utilities)
 │
 ├── templates/ (Frontend page templates with shortcodes)
@@ -42,26 +42,26 @@ fanfiction-manager/
 │   └── error.html
 │   ├── template-story-view.php (Fallback template if not overridden by theme)
 │   ├── template-chapter-view.php (Fallback template if not overridden by theme)
-│   ├── archive-fanfiction_story.php (Fallback template if not overridden by theme)
-│   ├── taxonomy-fanfiction_genre.php (Fallback template if not overridden by theme)
-│   └── taxonomy-fanfiction_status.php (Fallback template if not overridden by theme)
+│   ├── archive-fictopolis_story.php (Fallback template if not overridden by theme)
+│   ├── taxonomy-fictopolis_genre.php (Fallback template if not overridden by theme)
+│   └── taxonomy-fictopolis_status.php (Fallback template if not overridden by theme)
 │
 ├── assets/
 │   ├── css/
-│   │   ├── fanfiction-frontend.css (Frontend styling)
-│   │   ├── fanfiction-admin.css (Admin panel styling)
-│   │   └── fanfiction-responsive.css (Mobile/responsive)
+│   │   ├── fictopolis-frontend.css (Frontend styling)
+│   │   ├── fictopolis-admin.css (Admin panel styling)
+│   │   └── fictopolis-responsive.css (Mobile/responsive)
 │   │
 │   ├── js/
-│   │   ├── fanfiction-frontend.js (Frontend interactions, keyboard nav)
-│   │   ├── fanfiction-admin.js (Admin panel interactions)
+│   │   ├── fictopolis-frontend.js (Frontend interactions, keyboard nav)
+│   │   ├── fictopolis-admin.js (Admin panel interactions)
 │   │   ├── ajax-handlers.js (AJAX endpoints)
 │   │   └── lazy-load.js (Lazy loading component)
 │   │
 │   └── images/ (SVG icons, logos)
 │
 ├── languages/
-│   └── fanfiction-manager.pot (Translation strings)
+│   └── fictopolis.pot (Translation strings)
 │
 ├── docs/
 │   ├── overview.md (High-level architecture and documentation entry point)

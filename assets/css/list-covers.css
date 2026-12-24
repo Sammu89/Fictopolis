@@ -1,8 +1,8 @@
 /* Story lists with large covers. The media attribute of the link says on which screens. */
 
-.fanfic-stories-page .fanfic-story-grid,
-.fanfic-followed-stories-grid,
-.fanfic-list-stories {
+.fictop-stories-page .fictop-story-grid,
+.fictop-followed-stories-grid,
+.fictop-list-stories {
 	grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr));
 }
 
@@ -20,26 +20,26 @@
 	font-size: 18px;
 }
 
-.search-story-card:has(.search-story-card-cover) .fanfic-status {
+.search-story-card:has(.search-story-card-cover) .fictop-status {
 	position: absolute;
 	top: 8px;
 	left: 8px;
 	padding: 3px 9px;
 	border-radius: 99px;
 	background: #fff;
-	color: var(--fanfic-ink);
+	color: var(--fictop-ink);
 	font-size: 12px;
 }
 
 /* The status stands where the title of a drawn cover would start */
-.search-story-card .fanfic-auto-cover-title {
+.search-story-card .fictop-auto-cover-title {
 	top: 44px;
 	-webkit-line-clamp: 3;
 }
 
 /* Three lines would reach the drawing */
 @container (max-width: 170px) {
-	.search-story-card .fanfic-auto-cover-title {
+	.search-story-card .fictop-auto-cover-title {
 		-webkit-line-clamp: 2;
 	}
 }

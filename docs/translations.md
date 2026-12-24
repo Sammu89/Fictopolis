@@ -1,10 +1,10 @@
 # Translations
 
-- Source language: English (American spelling). Text domain: `fanfiction-manager`.
+- Source language: English (American spelling). Text domain: `fictopolis`.
 - PHP text uses the WordPress functions (`__()`, `esc_html__()`, `_n()`).
 - JavaScript text uses `wp.i18n`. Each script that has text calls `wp_set_script_translations()` right after `wp_enqueue_script()`.
 - The translations are `es_ES`, `fr_FR`, `pt_PT`, `pt_BR`, `id_ID`, `tl` (Filipino), `ja`, `zh_CN` and `ru_RU`. AI wrote them, so corrections from native speakers are welcome.
-- Other variants of Spanish, French and Portuguese use `es_ES`, `fr_FR` and `pt_PT` (`Fanfic_Core::use_similar_translation()`).
+- Other variants of Spanish, French and Portuguese use `es_ES`, `fr_FR` and `pt_PT` (`Fictop_Core::use_similar_translation()`).
 - Use `sprintf()` with a translators comment instead of joining pieces of a sentence.
 
 ## Update the files
@@ -12,23 +12,23 @@
 Run these from the plugin root, with [WP-CLI](https://wp-cli.org/):
 
 ```bash
-wp i18n make-pot . languages/fanfiction-manager.pot --domain=fanfiction-manager --exclude=node_modules,vendor,tests,scripts,docs,Implementation,database,statistics-server --skip-audit --headers='{"Report-Msgid-Bugs-To":"https://github.com/Sammu89/fanfiction/issues"}'
+wp i18n make-pot . languages/fictopolis.pot --domain=fictopolis --exclude=node_modules,vendor,tests,scripts,docs,Implementation,database,statistics-server --skip-audit --headers='{"Report-Msgid-Bugs-To":"https://github.com/Sammu89/Fictopolis/issues"}'
 ```
 
 Bring the new texts into the existing translations, then translate the empty ones in the `.po` files:
 
 ```bash
-wp i18n update-po languages/fanfiction-manager.pot languages
+wp i18n update-po languages/fictopolis.pot languages
 ```
 
 ## Add a language
 
-1. Copy `languages/fanfiction-manager.pot` to `languages/fanfiction-manager-<locale>.po`. The locale is the one of WordPress, for example `de_DE`.
+1. Copy `languages/fictopolis.pot` to `languages/fictopolis-<locale>.po`. The locale is the one of WordPress, for example `de_DE`.
 2. Open it in [Poedit](https://poedit.net/) or another editor and translate. Keep `%s`, `%1$s`, `{{story_title}}` and the HTML tags.
 3. Compile it with the two commands below.
 4. Add the locale to `LOCALES` in `tests/TranslationsTest.php`. The test checks that no text is missing and that no placeholder was lost.
 
-Save each new translation as `languages/fanfiction-manager-<locale>.po`, for example `fanfiction-manager-de_DE.po`. Compile after every change:
+Save each new translation as `languages/fictopolis-<locale>.po`, for example `fictopolis-de_DE.po`. Compile after every change:
 
 ```bash
 wp i18n make-mo languages

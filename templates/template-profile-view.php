@@ -6,7 +6,7 @@
  * 1. Default content function (for admin settings)
  * 2. PHP logic and rendering (for frontend display)
  *
- * @package Fanfiction_Manager
+ * @package Fictopolis
  * @since 1.0.0
  */
 
@@ -23,40 +23,40 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string Default template HTML
  */
-function fanfic_get_default_profile_view_template() {
+function fictop_get_default_profile_view_template() {
 	ob_start();
 	?>
-<div class="fanfic-profile-single">
-	<header class="fanfic-profile-header">
-		<div class="fanfic-profile-avatar">
+<div class="fictop-profile-single">
+	<header class="fictop-profile-header">
+		<div class="fictop-profile-avatar">
 			[author-avatar]
 		</div>
-		<div class="fanfic-profile-info">
+		<div class="fictop-profile-info">
 			<h1>[author-display-name]</h1>
-			<div class="fanfic-profile-meta">
-				<span class="fanfic-profile-joined">
-					<?php esc_html_e( 'Joined:', 'fanfiction-manager' ); ?> [author-registration-date]
+			<div class="fictop-profile-meta">
+				<span class="fictop-profile-joined">
+					<?php esc_html_e( 'Joined:', 'fictopolis' ); ?> [author-registration-date]
 				</span>
-				<span class="fanfic-profile-stories">
-					<?php esc_html_e( 'Stories:', 'fanfiction-manager' ); ?> [author-story-count]
+				<span class="fictop-profile-stories">
+					<?php esc_html_e( 'Stories:', 'fictopolis' ); ?> [author-story-count]
 				</span>
 			</div>
 		</div>
 	</header>
 
-	<div class="fanfic-profile-bio">
-		<h2><?php esc_html_e( 'About', 'fanfiction-manager' ); ?></h2>
+	<div class="fictop-profile-bio">
+		<h2><?php esc_html_e( 'About', 'fictopolis' ); ?></h2>
 		[author-bio]
 	</div>
 
-	[fanfiction-action-buttons]
+	[fictopolis-action-buttons]
 
-	<div class="fanfic-profile-stories">
-		<h2><?php esc_html_e( 'Stories', 'fanfiction-manager' ); ?></h2>
+	<div class="fictop-profile-stories">
+		<h2><?php esc_html_e( 'Stories', 'fictopolis' ); ?></h2>
 		[author-story-list]
 	</div>
 
-	<div class="fanfic-profile-coauthored-stories">
+	<div class="fictop-profile-coauthored-stories">
 		[author-coauthored-stories]
 	</div>
 </div>
@@ -66,7 +66,7 @@ function fanfic_get_default_profile_view_template() {
 
 // Stop here if we're just loading the function definition (e.g., in admin settings)
 // The rest of this file is the actual template rendering logic
-if ( ! isset( $fanfic_load_template ) || ! $fanfic_load_template ) {
+if ( ! isset( $fictop_load_template ) || ! $fictop_load_template ) {
 	return;
 }
 
@@ -83,19 +83,19 @@ $user = get_user_by( 'login', $member_name );
 
 if ( ! $user ) {
 	?>
-	<div class="fanfic-message fanfic-message-error" role="alert" aria-live="assertive">
-		<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span>
-		<span class="fanfic-message-content"><?php esc_html_e( 'User not found.', 'fanfiction-manager' ); ?></span>
+	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
+		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
+		<span class="fictop-message-content"><?php esc_html_e( 'User not found.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
 	return;
 }
 
 // Load user-customized template from database, or use default
-$template = get_option( 'fanfic_shortcode_profile_view', '' );
+$template = get_option( 'fictop_shortcode_profile_view', '' );
 
 if ( empty( $template ) ) {
-	$template = fanfic_get_default_profile_view_template();
+	$template = fictop_get_default_profile_view_template();
 }
 
 // Replace shortcodes with user_id parameter versions for proper rendering
@@ -108,17 +108,17 @@ $template = str_replace( '[author-story-count]', '[author-story-count author_id=
 $template = str_replace( '[author-bio]', '[author-bio author_id="' . $user_id . '"]', $template );
 $template = str_replace( '[author-story-list]', '[author-story-list author_id="' . $user_id . '"]', $template );
 $template = str_replace( '[author-coauthored-stories]', '[author-coauthored-stories author_id="' . $user_id . '"]', $template );
-$template = fanfic_inject_dynamic_action_buttons_placeholder( $template, 'view-profile' );
+$template = fictop_inject_dynamic_action_buttons_placeholder( $template, 'view-profile' );
 
-fanfic_render_page_header( 'view-profile', array(
+fictop_render_page_header( 'view-profile', array(
 	'user_id'  => $user_id,
 	'username' => $user->display_name,
 ) );
-fanfic_render_moderation_controls( 'view-profile', array( 'user_id' => $user_id ) );
+fictop_render_moderation_controls( 'view-profile', array( 'user_id' => $user_id ) );
 
 // Process shortcodes in the template
 $rendered_template = do_shortcode( $template );
-$action_buttons_markup = fanfic_get_dynamic_action_buttons_markup();
-$rendered_template = str_replace( '[fanfiction-action-buttons]', $action_buttons_markup, $rendered_template );
+$action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
+$rendered_template = str_replace( '[fictopolis-action-buttons]', $action_buttons_markup, $rendered_template );
 $rendered_template = str_replace( '[content-actions]', $action_buttons_markup, $rendered_template );
 echo $rendered_template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

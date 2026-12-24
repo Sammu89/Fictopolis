@@ -94,7 +94,7 @@ function maybeUnserializeOption(value) {
   }
 }
 
-async function readWpFanficOptions(dbConfig) {
+async function readWpFictopOptions(dbConfig) {
   const wpConfig = parseWpConfig();
   const connectionOptions = buildDbConnectionOptions(dbConfig);
   if (!connectionOptions) {
@@ -106,14 +106,14 @@ async function readWpFanficOptions(dbConfig) {
   try {
     const table = `${wpConfig.tablePrefix}options`;
     const names = [
-      'fanfic_use_base_slug',
-      'fanfic_base_slug',
-      'fanfic_story_path',
-      'fanfic_dashboard_slug',
-      'fanfic_members_slug',
-      'fanfic_chapter_slugs',
-      'fanfic_system_page_ids',
-      'fanfic_system_page_slugs',
+      'fictop_use_base_slug',
+      'fictop_base_slug',
+      'fictop_story_path',
+      'fictop_dashboard_slug',
+      'fictop_members_slug',
+      'fictop_chapter_slugs',
+      'fictop_system_page_ids',
+      'fictop_system_page_slugs',
     ];
     const placeholders = names.map(() => '?').join(', ');
     const [rows] = await connection.execute(
@@ -132,7 +132,7 @@ async function readWpFanficOptions(dbConfig) {
   }
 }
 
-async function findFanficStoryRecord(dbConfig, identifier) {
+async function findFictopStoryRecord(dbConfig, identifier) {
   const wpConfig = parseWpConfig();
   const connectionOptions = buildDbConnectionOptions(dbConfig);
   if (!connectionOptions || !identifier) {
@@ -145,8 +145,8 @@ async function findFanficStoryRecord(dbConfig, identifier) {
     const table = `${wpConfig.tablePrefix}posts`;
     const numericId = Number.parseInt(String(identifier), 10);
     const query = Number.isFinite(numericId) && String(numericId) === String(identifier).trim()
-      ? `SELECT ID, post_name, post_title FROM ${table} WHERE ID = ? AND post_type = 'fanfiction_story' LIMIT 1`
-      : `SELECT ID, post_name, post_title FROM ${table} WHERE post_name = ? AND post_type = 'fanfiction_story' LIMIT 1`;
+      ? `SELECT ID, post_name, post_title FROM ${table} WHERE ID = ? AND post_type = 'fictopolis_story' LIMIT 1`
+      : `SELECT ID, post_name, post_title FROM ${table} WHERE post_name = ? AND post_type = 'fictopolis_story' LIMIT 1`;
     const params = Number.isFinite(numericId) && String(numericId) === String(identifier).trim()
       ? [numericId]
       : [String(identifier).trim()];
@@ -157,7 +157,7 @@ async function findFanficStoryRecord(dbConfig, identifier) {
   }
 }
 
-function deriveFanficAccessProfile(userProfile) {
+function deriveFictopAccessProfile(userProfile) {
   const roles = Array.isArray(userProfile?.roles) ? userProfile.roles : [];
   const capabilities = userProfile?.capabilities && typeof userProfile.capabilities === 'object'
     ? userProfile.capabilities
@@ -167,35 +167,35 @@ function deriveFanficAccessProfile(userProfile) {
   const hasCap = (cap) => capabilities[cap] === true || capabilities[cap] === 1 || capabilities[cap] === '1';
 
   const isWordPressAdmin = hasRole('administrator') || hasCap('manage_options');
-  let fanficRole = 'none';
+  let fictopRole = 'none';
 
   if (isWordPressAdmin) {
-    fanficRole = 'wordpress_admin';
-  } else if (hasRole('fanfiction_admin') || hasCap('manage_fanfiction_settings')) {
-    fanficRole = 'fanfiction_admin';
-  } else if (hasRole('fanfiction_moderator') || hasCap('moderate_fanfiction')) {
-    fanficRole = 'fanfiction_moderator';
-  } else if (hasRole('fanfiction_author')) {
-    fanficRole = 'fanfiction_author';
-  } else if (hasRole('fanfiction_reader')) {
-    fanficRole = 'fanfiction_reader';
-  } else if (hasRole('fanfiction_banned_user')) {
-    fanficRole = 'fanfiction_banned_user';
+    fictopRole = 'wordpress_admin';
+  } else if (hasRole('fictopolis_admin') || hasCap('manage_fictopolis_settings')) {
+    fictopRole = 'fictopolis_admin';
+  } else if (hasRole('fictopolis_moderator') || hasCap('moderate_fictopolis')) {
+    fictopRole = 'fictopolis_moderator';
+  } else if (hasRole('fictopolis_author')) {
+    fictopRole = 'fictopolis_author';
+  } else if (hasRole('fictopolis_reader')) {
+    fictopRole = 'fictopolis_reader';
+  } else if (hasRole('fictopolis_banned_user')) {
+    fictopRole = 'fictopolis_banned_user';
   }
 
   return {
     isWordPressAdmin,
-    fanficRole,
-    canModerateFanfiction: isWordPressAdmin || hasCap('moderate_fanfiction'),
-    canManageFanfictionSettings: isWordPressAdmin || hasCap('manage_fanfiction_settings'),
-    canManageFanfictionTaxonomies: isWordPressAdmin || hasCap('manage_fanfiction_taxonomies'),
-    canManageFanfictionUrlConfig: isWordPressAdmin || hasCap('manage_fanfiction_url_config'),
-    canManageFanfictionEmails: isWordPressAdmin || hasCap('manage_fanfiction_emails'),
-    canManageFanfictionCss: isWordPressAdmin || hasCap('manage_fanfiction_css'),
-    canEditOwnFanfictionStories: isWordPressAdmin || hasCap('edit_fanfiction_stories'),
-    canEditOthersFanfictionStories: isWordPressAdmin || hasCap('edit_others_fanfiction_stories'),
-    canEditOwnFanfictionChapters: isWordPressAdmin || hasCap('edit_fanfiction_chapters'),
-    canEditOthersFanfictionChapters: isWordPressAdmin || hasCap('edit_others_fanfiction_chapters'),
+    fictopRole,
+    canModerateFictopolis: isWordPressAdmin || hasCap('moderate_fictopolis'),
+    canManageFictopolisSettings: isWordPressAdmin || hasCap('manage_fictopolis_settings'),
+    canManageFictopolisTaxonomies: isWordPressAdmin || hasCap('manage_fictopolis_taxonomies'),
+    canManageFictopolisUrlConfig: isWordPressAdmin || hasCap('manage_fictopolis_url_config'),
+    canManageFictopolisEmails: isWordPressAdmin || hasCap('manage_fictopolis_emails'),
+    canManageFictopolisCss: isWordPressAdmin || hasCap('manage_fictopolis_css'),
+    canEditOwnFictopolisStories: isWordPressAdmin || hasCap('edit_fictopolis_stories'),
+    canEditOthersFictopolisStories: isWordPressAdmin || hasCap('edit_others_fictopolis_stories'),
+    canEditOwnFictopolisChapters: isWordPressAdmin || hasCap('edit_fictopolis_chapters'),
+    canEditOthersFictopolisChapters: isWordPressAdmin || hasCap('edit_others_fictopolis_chapters'),
   };
 }
 
@@ -224,7 +224,7 @@ async function readUserAccessProfile(dbConfig, username) {
     }
 
     const [metaRows] = await connection.execute(
-      `SELECT meta_key, meta_value FROM ${usermetaTable} WHERE user_id = ? AND meta_key IN (?, 'fanfic_banned', 'fanfic_original_role')`,
+      `SELECT meta_key, meta_value FROM ${usermetaTable} WHERE user_id = ? AND meta_key IN (?, 'fictop_banned', 'fictop_original_role')`,
       [user.ID, capabilityKey]
     );
 
@@ -241,11 +241,11 @@ async function readUserAccessProfile(dbConfig, username) {
       displayName: user.display_name,
       roles,
       capabilities,
-      fanficBanned: meta.fanfic_banned === '1',
-      fanficOriginalRole: meta.fanfic_original_role || '',
+      fictopBanned: meta.fictop_banned === '1',
+      fictopOriginalRole: meta.fictop_original_role || '',
     };
 
-    profile.derived = deriveFanficAccessProfile(profile);
+    profile.derived = deriveFictopAccessProfile(profile);
     return profile;
   } finally {
     await connection.end();
@@ -285,18 +285,18 @@ function sanitizeSlug(input, fallback = '') {
   return value || fallback;
 }
 
-function buildFanficSiteUrl(siteUrl, options = {}) {
-  const useBaseSlug = options.fanfic_use_base_slug !== false && options.fanfic_use_base_slug !== '0';
-  const baseSlug = useBaseSlug ? sanitizeSlug(options.fanfic_base_slug, 'fanfiction') : '';
-  const storyPath = sanitizeSlug(options.fanfic_story_path, 'stories');
+function buildFictopSiteUrl(siteUrl, options = {}) {
+  const useBaseSlug = options.fictop_use_base_slug !== false && options.fictop_use_base_slug !== '0';
+  const baseSlug = useBaseSlug ? sanitizeSlug(options.fictop_base_slug, 'fanfiction') : '';
+  const storyPath = sanitizeSlug(options.fictop_story_path, 'stories');
   const parts = [baseSlug, storyPath].filter(Boolean).join('/');
   return new URL(`${parts}/`, `${siteUrl.replace(/\/+$/, '')}/`).toString();
 }
 
-function buildFanficStoryUrl(siteUrl, options, storySlug) {
-  const useBaseSlug = options.fanfic_use_base_slug !== false && options.fanfic_use_base_slug !== '0';
-  const baseSlug = useBaseSlug ? sanitizeSlug(options.fanfic_base_slug, 'fanfiction') : '';
-  const storyPath = sanitizeSlug(options.fanfic_story_path, 'stories');
+function buildFictopStoryUrl(siteUrl, options, storySlug) {
+  const useBaseSlug = options.fictop_use_base_slug !== false && options.fictop_use_base_slug !== '0';
+  const baseSlug = useBaseSlug ? sanitizeSlug(options.fictop_base_slug, 'fanfiction') : '';
+  const storyPath = sanitizeSlug(options.fictop_story_path, 'stories');
   const slug = sanitizeSlug(storySlug, '');
   if (!slug) {
     return '';
@@ -305,17 +305,17 @@ function buildFanficStoryUrl(siteUrl, options, storySlug) {
   return new URL(`${parts}/`, `${siteUrl.replace(/\/+$/, '')}/`).toString();
 }
 
-const FANFICTION_MENU_SELECTOR = '#toplevel_page_fanfiction-manager';
-const FANFICTION_MENU_LINK_SELECTOR =
-  '#toplevel_page_fanfiction-manager > a, #toplevel_page_fanfiction-manager .wp-submenu a';
+const FICTOPOLIS_MENU_SELECTOR = '#toplevel_page_fictopolis';
+const FICTOPOLIS_MENU_LINK_SELECTOR =
+  '#toplevel_page_fictopolis > a, #toplevel_page_fictopolis .wp-submenu a';
 
-function extractFanficAdminMenuLinksFromDom(root = document) {
-  const menuRoot = root.querySelector(FANFICTION_MENU_SELECTOR);
+function extractFictopAdminMenuLinksFromDom(root = document) {
+  const menuRoot = root.querySelector(FICTOPOLIS_MENU_SELECTOR);
   if (!menuRoot) {
     return null;
   }
 
-  const items = Array.from(menuRoot.querySelectorAll(FANFICTION_MENU_LINK_SELECTOR)).map((anchor) => {
+  const items = Array.from(menuRoot.querySelectorAll(FICTOPOLIS_MENU_LINK_SELECTOR)).map((anchor) => {
     const text = (anchor.textContent || '').replace(/\s+/g, ' ').trim();
     return {
       text,
@@ -326,16 +326,16 @@ function extractFanficAdminMenuLinksFromDom(root = document) {
   });
 
   return {
-    title: (menuRoot.querySelector('.wp-menu-name')?.textContent || 'Fanfiction').trim(),
+    title: (menuRoot.querySelector('.wp-menu-name')?.textContent || 'Fictopolis').trim(),
     items,
   };
 }
 
-async function waitForFanficAdminMenu(page, timeoutMs = 30000) {
-  await page.waitForSelector(FANFICTION_MENU_SELECTOR, { timeout: timeoutMs });
+async function waitForFictopAdminMenu(page, timeoutMs = 30000) {
+  await page.waitForSelector(FICTOPOLIS_MENU_SELECTOR, { timeout: timeoutMs });
   return page.evaluate(() => {
-    const result = window.__fanficExtractAdminMenuLinks
-      ? window.__fanficExtractAdminMenuLinks()
+    const result = window.__fictopExtractAdminMenuLinks
+      ? window.__fictopExtractAdminMenuLinks()
       : null;
     return result;
   });
@@ -568,22 +568,22 @@ async function ensureConfig(rl) {
   }
 
   await ensureDbPort(config, rl);
-  config.fanficOptions = {
-    ...(await readWpFanficOptions(config)),
-    ...config.fanficOptions,
+  config.fictopOptions = {
+    ...(await readWpFictopOptions(config)),
+    ...config.fictopOptions,
   };
   config.userAccessProfile = await readUserAccessProfile(config, config.username);
 
   if (interactive) {
     const storyIdentifier = (await prompt(rl, 'Story identifier (ID or slug, optional)', '')).trim();
     if (storyIdentifier) {
-      const storyRecord = await findFanficStoryRecord(config, storyIdentifier);
+      const storyRecord = await findFictopStoryRecord(config, storyIdentifier);
       if (storyRecord) {
         config.storyTarget = {
           id: Number(storyRecord.ID),
           slug: storyRecord.post_name,
           title: storyRecord.post_title,
-          url: buildFanficStoryUrl(config.siteUrl, config.fanficOptions, storyRecord.post_name),
+          url: buildFictopStoryUrl(config.siteUrl, config.fictopOptions, storyRecord.post_name),
         };
       } else {
         config.storyTarget = null;
@@ -620,7 +620,7 @@ async function ensureRemoteDebugChrome() {
     throw new Error('Chrome/Chromium executable not found.');
   }
 
-  const profileDir = path.join(process.env.TEMP || process.cwd(), 'codex-chrome-fanfiction-remote');
+  const profileDir = path.join(process.env.TEMP || process.cwd(), 'codex-chrome-fictopolis-remote');
   await fs.mkdir(profileDir, { recursive: true });
 
   const child = spawn(
@@ -699,7 +699,7 @@ async function main() {
       dbPort: authConfig.dbPort,
       dbSocket: authConfig.dbSocket,
     };
-    const options = await readWpFanficOptions(dbConfig);
+    const options = await readWpFictopOptions(dbConfig);
     const userAccessProfile = await readUserAccessProfile(dbConfig, 'sammu89').catch(() => null);
     let storyCount = null;
     let firstStory = null;
@@ -708,9 +708,9 @@ async function main() {
       const connection = await mysql.createConnection(connectionOptions);
       const wpConfig = parseWpConfig();
       const table = `${wpConfig.tablePrefix}posts`;
-      const [countRows] = await connection.execute(`SELECT COUNT(*) AS total FROM ${table} WHERE post_type = 'fanfiction_story'`);
+      const [countRows] = await connection.execute(`SELECT COUNT(*) AS total FROM ${table} WHERE post_type = 'fictopolis_story'`);
       storyCount = countRows[0]?.total ?? null;
-      const [rows] = await connection.execute(`SELECT ID, post_name, post_title FROM ${table} WHERE post_type = 'fanfiction_story' ORDER BY ID DESC LIMIT 1`);
+      const [rows] = await connection.execute(`SELECT ID, post_name, post_title FROM ${table} WHERE post_type = 'fictopolis_story' ORDER BY ID DESC LIMIT 1`);
       firstStory = rows[0] || null;
       await connection.end();
     } catch {
@@ -727,7 +727,7 @@ async function main() {
     console.log(JSON.stringify({
       siteUrl: normalizeSiteUrl('http://localhost'),
       wpAdminPath: normalizePath('wp-admin', '/wp-admin'),
-      fanficOptions: options,
+      fictopOptions: options,
       userAccessProfile,
       storyCount,
       firstStory,
@@ -747,9 +747,9 @@ async function main() {
     const page = context.pages()[0] || (await context.newPage());
 
     await page.addInitScript(() => {
-      window.__fanficExtractAdminMenuLinks = () => {
-        const selector = '#toplevel_page_fanfiction-manager';
-        const linkSelector = '#toplevel_page_fanfiction-manager > a, #toplevel_page_fanfiction-manager .wp-submenu a';
+      window.__fictopExtractAdminMenuLinks = () => {
+        const selector = '#toplevel_page_fictopolis';
+        const linkSelector = '#toplevel_page_fictopolis > a, #toplevel_page_fictopolis .wp-submenu a';
         const menuRoot = document.querySelector(selector);
         if (!menuRoot) {
           return null;
@@ -761,7 +761,7 @@ async function main() {
           target: anchor.getAttribute('target') || '',
         }));
         return {
-          title: (menuRoot.querySelector('.wp-menu-name')?.textContent || 'Fanfiction').trim(),
+          title: (menuRoot.querySelector('.wp-menu-name')?.textContent || 'Fictopolis').trim(),
           items,
         };
       };
@@ -771,15 +771,15 @@ async function main() {
     await promptThemeSwitch(rl, page, config);
     await page.goto(new URL(config.wpAdminPath, config.siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     await page.waitForLoadState('networkidle').catch(() => {});
-    const menu = await waitForFanficAdminMenu(page).catch(() => null);
+    const menu = await waitForFictopAdminMenu(page).catch(() => null);
 
     console.log(`Connected to ${cdpUrl}`);
     console.log(`Opened ${new URL(config.wpAdminPath, config.siteUrl).toString()}`);
-    const fanficBaseUrl = buildFanficSiteUrl(config.siteUrl, config.fanficOptions);
-    console.log(`Fanfiction base URL: ${fanficBaseUrl}`);
+    const fictopBaseUrl = buildFictopSiteUrl(config.siteUrl, config.fictopOptions);
+    console.log(`Fanfiction base URL: ${fictopBaseUrl}`);
     if (config.userAccessProfile) {
       console.log(
-        `User access: ${config.userAccessProfile.username} roles=${config.userAccessProfile.roles.join(', ') || '(none)'} fanficRole=${config.userAccessProfile.derived.fanficRole}`
+        `User access: ${config.userAccessProfile.username} roles=${config.userAccessProfile.roles.join(', ') || '(none)'} fictopRole=${config.userAccessProfile.derived.fictopRole}`
       );
     }
     if (config.storyTarget) {
@@ -792,7 +792,7 @@ async function main() {
         `Detected ${menu.title} admin menu: ${menu.items.map((item) => `${item.text} -> ${item.href}`).join(', ')}`
       );
     } else {
-      console.log('Fanfiction admin menu was not detected on the current admin page.');
+      console.log('Fictopolis admin menu was not detected on the current admin page.');
     }
     console.log('The browser remains open because it is a detached Chrome session.');
     if (process.stdin.isTTY) {
@@ -816,11 +816,11 @@ if (isMainModule) {
 }
 
 export {
-  buildFanficSiteUrl,
-  buildFanficStoryUrl,
+  buildFictopSiteUrl,
+  buildFictopStoryUrl,
   ensureConfig,
   ensureDbPort,
-  findFanficStoryRecord,
+  findFictopStoryRecord,
   login,
   maybeUnserializeOption,
   normalizePath,
@@ -829,6 +829,6 @@ export {
   probePort,
   readAuthConfig,
   readUserAccessProfile,
-  readWpFanficOptions,
+  readWpFictopOptions,
   writeAuthConfig,
 };

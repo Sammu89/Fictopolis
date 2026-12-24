@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This document provides the complete user interaction system implementation for the Fanfiction Manager plugin, covering ratings, likes, follows, follows (with optional email subscriptions), reading progress, notifications, and email delivery. It includes **all original audit information** plus **pragmatic optimization recommendations** tailored to medium communities (100-500 DAU) on shared hosting with minimal memory constraints.
+This document provides the complete user interaction system implementation for the Fictopolis plugin, covering ratings, likes, follows, follows (with optional email subscriptions), reading progress, notifications, and email delivery. It includes **all original audit information** plus **pragmatic optimization recommendations** tailored to medium communities (100-500 DAU) on shared hosting with minimal memory constraints.
 
 **Key Principle**: Build for **simplicity and clarity** first, optimize with **batch operations and proper indexing**, avoid **over-caching and unnecessary complexity**.
 
@@ -84,7 +84,7 @@ Unsubscribe all via URL                        → ✅ Complete email unsubscrib
 
 Anonymous users can rate and like chapters using cookies instead of IP tracking:
 - **Cookie Duration**: until user deletes it from the browser
-- **Cookie Names**: `fanfic_rate_{chapter_id}`, `fanfic_like_{chapter_id}`
+- **Cookie Names**: `fictop_rate_{chapter_id}`, `fictop_like_{chapter_id}`
 - **No Database Cleanup Needed**: Cookies expire automatically
 - **Better Privacy**: No IP storage, GDPR compliant
 - **Better UX**: Works properly for users behind same NAT
@@ -94,7 +94,7 @@ Anonymous users can rate and like chapters using cookies instead of IP tracking:
    - **Subscribe**: Anyone (logged-in or anonymous email). Email only, no in-app notification. Unsubscribe via email link or unsubscribe page.
 
 2. **Two-Tier Follow System**:
-   - Single `wp_fanfic_follows` table tracks both story and author follows (distinguish by `follow_type` column: 'story' or 'author')
+   - Single `wp_fictop_follows` table tracks both story and author follows (distinguish by `follow_type` column: 'story' or 'author')
    - Same table for both; reduces complexity vs separate tables
 
 3. **Email Preferences (Follow)**:
@@ -103,9 +103,9 @@ Anonymous users can rate and like chapters using cookies instead of IP tracking:
    - Default: Email disabled (user can opt-in on dashboard)
 
 4. **Email Subscriptions (Subscribe)**:
-   - Stored in `wp_fanfic_email_subscriptions` table (email, story_id/author_id, subscription_type, token for unsubscribe)
+   - Stored in `wp_fictop_email_subscriptions` table (email, story_id/author_id, subscription_type, token for unsubscribe)
    - Unsubscribe links in emails: `domain.com/story/123/?action=unsubscribe&email=user@email.com&token=xyz`
-   - Global unsubscribe: `domain.com/fanfic-home/?action=unsubscribe_all&email=user@email.com&token=xyz`
+   - Global unsubscribe: `domain.com/fictop-home/?action=unsubscribe_all&email=user@email.com&token=xyz`
 
 5. **Creator Notifications on Follow**:
    - When user follows story: Creator gets "User Marcelo is following your story Pocahontas"
@@ -126,7 +126,7 @@ Anonymous users can rate and like chapters using cookies instead of IP tracking:
 
 ### 1. Reading Progress (Mark as Read)
 
-**Current Implementation**: `wp_fanfic_reading_progress` table + `ajax_mark_as_read()` in `class-fanfic-shortcodes-actions.php`
+**Current Implementation**: `wp_fictop_reading_progress` table + `ajax_mark_as_read()` in `class-fictop-shortcodes-actions.php`
 
 **Current Performance Issues**:
 - ❌ **N+1 query problem**: Story view with 50 chapters requires 50+ DB queries to check read status for display
@@ -138,7 +138,7 @@ Anonymous users can rate and like chapters using cookies instead of IP tracking:
 // WRONG WAY (current):
 foreach ($chapters as $chapter) {
     $is_read = $wpdb->get_var($wpdb->prepare(
-        "SELECT 1 FROM wp_fanfic_reading_progress 
+        "SELECT 1 FROM wp_fictop_reading_progress 
          WHERE user_id = %d AND story_id = %d AND chapter_number = %d",
         $user_id, $story_id, $chapter->number
     ));
@@ -147,7 +147,7 @@ foreach ($chapters as $chapter) {
 // RIGHT WAY (optimized):
 // Load ALL at once before loop
 $read_chapters = $wpdb->get_col($wpdb->prepare(
-    "SELECT chapter_number FROM wp_fanfic_reading_progress
+    "SELECT chapter_number FROM wp_fictop_reading_progress
      WHERE user_id = %d AND story_id = %d",
     $user_id, $story_id
 ));
@@ -161,7 +161,7 @@ foreach ($chapters as $chapter) {
 
 ### 2. Follows (Story)
 
-**Current Implementation**: `wp_fanfic_follows` table + `class-fanfic-follows.php`
+**Current Implementation**: `wp_fictop_follows` table + `class-fictop-follows.php`
 
 **Current Strengths**:
 - ✅ Simple schema with proper indexes on (user_id, created_at)
@@ -190,7 +190,7 @@ foreach ($chapters as $chapter) {
 - Author gets notified when someone follows their story
 
 **Implementation Strategy**:
-- Extend existing `wp_fanfic_follows` table with `follow_type` column ('story' or 'author')
+- Extend existing `wp_fictop_follows` table with `follow_type` column ('story' or 'author')
 - Add `email_enabled` column to track per-follow email preference
 - Batch notification creation when chapter published
 - Trigger: `transition_post_status` hook on chapter publish
@@ -210,7 +210,7 @@ foreach ($chapters as $chapter) {
 
 ### 3.1 Ratings Table
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_ratings` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_ratings` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `chapter_id` bigint(20) UNSIGNED NOT NULL,
     `user_id` bigint(20) UNSIGNED DEFAULT NULL, -- NULL for anonymous
@@ -225,7 +225,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_ratings` (
 
 ### 3.2 Likes Table
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_likes` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_likes` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `chapter_id` bigint(20) UNSIGNED NOT NULL,
     `user_id` bigint(20) UNSIGNED DEFAULT NULL, -- NULL for anonymous
@@ -239,7 +239,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_likes` (
 
 ### 3.3 Reading Progress Table
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_reading_progress` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_reading_progress` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `user_id` bigint(20) UNSIGNED NOT NULL,
     `story_id` bigint(20) UNSIGNED NOT NULL,
@@ -254,7 +254,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_reading_progress` (
 
 ### 3.4 Follows Table (Updated)
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_follows` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_follows` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `user_id` bigint(20) UNSIGNED NOT NULL,
     `post_id` bigint(20) UNSIGNED NOT NULL,
@@ -269,7 +269,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_follows` (
 
 ### 3.5 Follows Table (Unified)
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_follows` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_follows` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `user_id` bigint(20) UNSIGNED NOT NULL,
     `target_id` bigint(20) UNSIGNED NOT NULL, -- story_id or author_id
@@ -285,7 +285,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_follows` (
 
 ### 3.6 Email Subscriptions Table
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_email_subscriptions` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_email_subscriptions` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `email` varchar(255) NOT NULL,
     `target_id` bigint(20) UNSIGNED NOT NULL,
@@ -302,7 +302,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_email_subscriptions` (
 
 ### 3.7 Notifications Table
 ```sql
-CREATE TABLE IF NOT EXISTS `wp_fanfic_notifications` (
+CREATE TABLE IF NOT EXISTS `wp_fictop_notifications` (
     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `user_id` bigint(20) UNSIGNED NOT NULL,
     `type` varchar(50) NOT NULL,
@@ -325,7 +325,7 @@ CREATE TABLE IF NOT EXISTS `wp_fanfic_notifications` (
 
 **Core Functionality:**
 ```php
-class Fanfic_Rating_System {
+class Fictop_Rating_System {
     
     /**
      * Submit rating with cookie-based anonymous support
@@ -339,19 +339,19 @@ class Fanfic_Rating_System {
         }
         
         // Check if anonymous ratings allowed
-        if (!$user_id && !get_option('fanfic_allow_anonymous_ratings', true)) {
+        if (!$user_id && !get_option('fictop_allow_anonymous_ratings', true)) {
             return new WP_Error('login_required', 'You must be logged in to rate');
         }
         
         // Check cookie for anonymous users
         if (!$user_id) {
-            $cookie_name = 'fanfic_rate_' . $chapter_id;
+            $cookie_name = 'fictop_rate_' . $chapter_id;
             if (isset($_COOKIE[$cookie_name])) {
                 return new WP_Error('already_rated', 'You have already rated this chapter');
             }
         }
         
-        $table = $wpdb->prefix . 'fanfic_ratings';
+        $table = $wpdb->prefix . 'fictop_ratings';
         
         if ($user_id) {
             // Logged-in user - use REPLACE for upsert
@@ -395,8 +395,8 @@ class Fanfic_Rating_System {
      * Incremental cache update (v2.0 approach)
      */
     private static function update_rating_cache_incrementally($chapter_id, $new_rating) {
-        $cache_key = "fanfic_chapter_{$chapter_id}_ratings";
-        $cache = wp_cache_get($cache_key, 'fanfic');
+        $cache_key = "fictop_chapter_{$chapter_id}_ratings";
+        $cache = wp_cache_get($cache_key, 'fictop');
         
         if (false !== $cache && is_array($cache)) {
             // Update incrementally using math
@@ -407,7 +407,7 @@ class Fanfic_Rating_System {
             $cache['average'] = (($old_total * $old_avg) + $new_rating) / $cache['total_votes'];
             $cache["star_{$new_rating}"]++;
             
-            wp_cache_set($cache_key, $cache, 'fanfic', DAY_IN_SECONDS);
+            wp_cache_set($cache_key, $cache, 'fictop', DAY_IN_SECONDS);
         } else {
             // Rebuild cache from database
             self::rebuild_rating_cache($chapter_id);
@@ -420,7 +420,7 @@ class Fanfic_Rating_System {
 
 **Optimized Chapter Display:**
 ```php
-class Fanfic_Display_Optimizer {
+class Fictop_Display_Optimizer {
     
     /**
      * Load all interaction data for multiple chapters in ONE query
@@ -461,15 +461,15 @@ class Fanfic_Display_Optimizer {
                 SELECT id FROM {$wpdb->posts} 
                 WHERE id IN ($chapter_ids_str)
             ) c
-            LEFT JOIN {$wpdb->prefix}fanfic_ratings r ON r.chapter_id = c.id
-            LEFT JOIN {$wpdb->prefix}fanfic_likes l ON l.chapter_id = c.id
+            LEFT JOIN {$wpdb->prefix}fictop_ratings r ON r.chapter_id = c.id
+            LEFT JOIN {$wpdb->prefix}fictop_likes l ON l.chapter_id = c.id
         ";
         
         if ($user_id) {
             $query .= "
-                LEFT JOIN {$wpdb->prefix}fanfic_ratings r_user 
+                LEFT JOIN {$wpdb->prefix}fictop_ratings r_user 
                     ON r_user.chapter_id = c.id AND r_user.user_id = %d
-                LEFT JOIN {$wpdb->prefix}fanfic_likes l_user 
+                LEFT JOIN {$wpdb->prefix}fictop_likes l_user 
                     ON l_user.chapter_id = c.id AND l_user.user_id = %d
             ";
         }
@@ -498,15 +498,15 @@ class Fanfic_Display_Optimizer {
 
 **Async Email Processing:**
 ```php
-class Fanfic_Email_Queue {
+class Fictop_Email_Queue {
     
     /**
      * Hook into chapter publish event
      */
     public static function init() {
         add_action('transition_post_status', [__CLASS__, 'handle_chapter_publish'], 10, 3);
-        add_action('fanfic_batch_notify_followers', [__CLASS__, 'process_batch_notifications'], 10, 2);
-        add_action('fanfic_send_email_batch', [__CLASS__, 'send_email_batch'], 10, 2);
+        add_action('fictop_batch_notify_followers', [__CLASS__, 'process_batch_notifications'], 10, 2);
+        add_action('fictop_send_email_batch', [__CLASS__, 'send_email_batch'], 10, 2);
     }
     
     /**
@@ -519,7 +519,7 @@ class Fanfic_Email_Queue {
         // Schedule batch notification (don't process immediately!)
         wp_schedule_single_event(
             time() + 10, 
-            'fanfic_batch_notify_followers',
+            'fictop_batch_notify_followers',
             [$post->ID, $post->post_parent]
         );
     }
@@ -536,7 +536,7 @@ class Fanfic_Email_Queue {
         // Get all followers with email enabled (ONE query)
         $followers = $wpdb->get_results($wpdb->prepare("
             SELECT DISTINCT u.ID, u.user_email, u.display_name, f.email_enabled
-            FROM {$wpdb->prefix}fanfic_follows f
+            FROM {$wpdb->prefix}fictop_follows f
             INNER JOIN {$wpdb->users} u ON f.user_id = u.ID
             WHERE (
                 (f.target_id = %d AND f.follow_type = 'story') OR
@@ -546,7 +546,7 @@ class Fanfic_Email_Queue {
         
         // Create in-app notifications for all followers
         foreach ($followers as $follower) {
-            Fanfic_Notifications::create_notification(
+            Fictop_Notifications::create_notification(
                 $follower->ID,
                 'new_chapter',
                 sprintf('New chapter in "%s"', $story->post_title),
@@ -564,7 +564,7 @@ class Fanfic_Email_Queue {
         foreach ($chunks as $i => $chunk) {
             wp_schedule_single_event(
                 time() + ($i * 60), // Space out by 1 minute
-                'fanfic_send_email_batch',
+                'fictop_send_email_batch',
                 [$chunk, $chapter_id]
             );
         }
@@ -576,19 +576,19 @@ class Fanfic_Email_Queue {
 
 **Optimized AJAX Implementation:**
 ```php
-class Fanfic_Ajax {
+class Fictop_Ajax {
     
     public static function init() {
         // Public actions (logged-in and anonymous)
-        add_action('wp_ajax_fanfic_rate_chapter', [__CLASS__, 'ajax_rate_chapter']);
-        add_action('wp_ajax_nopriv_fanfic_rate_chapter', [__CLASS__, 'ajax_rate_chapter']);
-        add_action('wp_ajax_fanfic_like_chapter', [__CLASS__, 'ajax_like_chapter']);
-        add_action('wp_ajax_nopriv_fanfic_like_chapter', [__CLASS__, 'ajax_like_chapter']);
+        add_action('wp_ajax_fictop_rate_chapter', [__CLASS__, 'ajax_rate_chapter']);
+        add_action('wp_ajax_nopriv_fictop_rate_chapter', [__CLASS__, 'ajax_rate_chapter']);
+        add_action('wp_ajax_fictop_like_chapter', [__CLASS__, 'ajax_like_chapter']);
+        add_action('wp_ajax_nopriv_fictop_like_chapter', [__CLASS__, 'ajax_like_chapter']);
         
         // Logged-in only actions
-        add_action('wp_ajax_fanfic_mark_as_read', [__CLASS__, 'ajax_mark_as_read']);
-        add_action('wp_ajax_fanfic_toggle_follow', [__CLASS__, 'ajax_toggle_follow']);
-        add_action('wp_ajax_fanfic_toggle_follow', [__CLASS__, 'ajax_toggle_follow']);
+        add_action('wp_ajax_fictop_mark_as_read', [__CLASS__, 'ajax_mark_as_read']);
+        add_action('wp_ajax_fictop_toggle_follow', [__CLASS__, 'ajax_toggle_follow']);
+        add_action('wp_ajax_fictop_toggle_follow', [__CLASS__, 'ajax_toggle_follow']);
     }
     
     /**
@@ -596,7 +596,7 @@ class Fanfic_Ajax {
      */
     public static function ajax_rate_chapter() {
         // Always verify nonce
-        if (!wp_verify_nonce($_POST['nonce'], 'fanfic_ajax_nonce')) {
+        if (!wp_verify_nonce($_POST['nonce'], 'fictop_ajax_nonce')) {
             wp_die('Security check failed');
         }
         
@@ -604,7 +604,7 @@ class Fanfic_Ajax {
         $rating = intval($_POST['rating']);
         $user_id = get_current_user_id();
         
-        $result = Fanfic_Rating_System::submit_rating(
+        $result = Fictop_Rating_System::submit_rating(
             $chapter_id, 
             $rating, 
             $user_id ?: null
@@ -615,7 +615,7 @@ class Fanfic_Ajax {
         }
         
         // Return updated stats
-        $stats = Fanfic_Database_Operations::get_chapter_stats($chapter_id);
+        $stats = Fictop_Database_Operations::get_chapter_stats($chapter_id);
         wp_send_json_success($stats);
     }
 }
@@ -627,7 +627,7 @@ class Fanfic_Ajax {
 
 ```javascript
 /**
- * Fanfic Interactions JavaScript
+ * Fictop Interactions JavaScript
  */
 (function($) {
     'use strict';
@@ -645,22 +645,22 @@ class Fanfic_Ajax {
      * Rating System
      */
     function initRatings() {
-        $('.fanfic-rating-widget').on('click', '.star', function(e) {
+        $('.fictop-rating-widget').on('click', '.star', function(e) {
             e.preventDefault();
             
             var $this = $(this);
-            var $widget = $this.closest('.fanfic-rating-widget');
+            var $widget = $this.closest('.fictop-rating-widget');
             var rating = $this.data('rating');
             var chapterId = $widget.data('chapter-id');
             
             // Visual feedback
             $widget.addClass('loading');
             
-            $.post(fanfic_ajax.ajax_url, {
-                action: 'fanfic_rate_chapter',
+            $.post(fictop_ajax.ajax_url, {
+                action: 'fictop_rate_chapter',
                 chapter_id: chapterId,
                 rating: rating,
-                nonce: fanfic_ajax.nonce
+                nonce: fictop_ajax.nonce
             })
             .done(function(response) {
                 if (response.success) {
@@ -683,7 +683,7 @@ class Fanfic_Ajax {
      * Like System
      */
     function initLikes() {
-        $('.fanfic-like-button').on('click', function(e) {
+        $('.fictop-like-button').on('click', function(e) {
             e.preventDefault();
             
             var $button = $(this);
@@ -692,10 +692,10 @@ class Fanfic_Ajax {
             // Optimistic UI update
             $button.toggleClass('liked');
             
-            $.post(fanfic_ajax.ajax_url, {
-                action: 'fanfic_like_chapter',
+            $.post(fictop_ajax.ajax_url, {
+                action: 'fictop_like_chapter',
                 chapter_id: chapterId,
-                nonce: fanfic_ajax.nonce
+                nonce: fictop_ajax.nonce
             })
             .done(function(response) {
                 if (response.success) {
@@ -723,18 +723,18 @@ class Fanfic_Ajax {
      * Reading Progress
      */
     function initReadingProgress() {
-        $('.fanfic-chapter').on('click', '.mark-as-read', function(e) {
+        $('.fictop-chapter').on('click', '.mark-as-read', function(e) {
             e.preventDefault();
             
             var $button = $(this);
             var storyId = $button.data('story-id');
             var chapterNumber = $button.data('chapter-number');
             
-            $.post(fanfic_ajax.ajax_url, {
-                action: 'fanfic_mark_as_read',
+            $.post(fictop_ajax.ajax_url, {
+                action: 'fictop_mark_as_read',
                 story_id: storyId,
                 chapter_number: chapterNumber,
-                nonce: fanfic_ajax.nonce
+                nonce: fictop_ajax.nonce
             })
             .done(function(response) {
                 if (response.success) {
@@ -750,8 +750,8 @@ class Fanfic_Ajax {
      */
     function showNotification(message, type) {
         var $notification = $('<div>')
-            .addClass('fanfic-notification')
-            .addClass('fanfic-notification-' + type)
+            .addClass('fictop-notification')
+            .addClass('fictop-notification-' + type)
             .text(message)
             .appendTo('body');
         
@@ -772,26 +772,26 @@ class Fanfic_Ajax {
 ### Daily Cleanup Tasks
 
 ```php
-class Fanfic_Maintenance {
+class Fictop_Maintenance {
     
     /**
      * Initialize maintenance tasks
      */
     public static function init() {
         // Get user-defined cron hour
-        $cron_hour = get_option('fanfic_cron_hour', 3); // Default 3 AM
+        $cron_hour = get_option('fictop_cron_hour', 3); // Default 3 AM
         
         // Schedule daily cleanup at user-defined hour
-        if (!wp_next_scheduled('fanfic_daily_cleanup')) {
+        if (!wp_next_scheduled('fictop_daily_cleanup')) {
             $timestamp = strtotime("today {$cron_hour}:00");
             if ($timestamp < time()) {
                 $timestamp = strtotime("tomorrow {$cron_hour}:00");
             }
-            wp_schedule_event($timestamp, 'daily', 'fanfic_daily_cleanup');
+            wp_schedule_event($timestamp, 'daily', 'fictop_daily_cleanup');
         }
         
         // Hook the cleanup function
-        add_action('fanfic_daily_cleanup', [__CLASS__, 'run_daily_cleanup']);
+        add_action('fictop_daily_cleanup', [__CLASS__, 'run_daily_cleanup']);
     }
     
     /**
@@ -802,28 +802,28 @@ class Fanfic_Maintenance {
         
         // 1. Clean old read notifications (30+ days)
         $wpdb->query("
-            DELETE FROM {$wpdb->prefix}fanfic_notifications 
+            DELETE FROM {$wpdb->prefix}fictop_notifications 
             WHERE is_read = 1 
             AND created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)
         ");
         
         // 2. Remove orphaned follows (user deleted)
         $wpdb->query("
-            DELETE f FROM {$wpdb->prefix}fanfic_follows f
+            DELETE f FROM {$wpdb->prefix}fictop_follows f
             LEFT JOIN {$wpdb->users} u ON f.user_id = u.ID
             WHERE u.ID IS NULL
         ");
         
         // 3. Remove orphaned follows
         $wpdb->query("
-            DELETE b FROM {$wpdb->prefix}fanfic_follows b
+            DELETE b FROM {$wpdb->prefix}fictop_follows b
             LEFT JOIN {$wpdb->users} u ON b.user_id = u.ID
             WHERE u.ID IS NULL
         ");
         
         // 4. Clean unverified email subscriptions (7+ days old)
         $wpdb->query("
-            DELETE FROM {$wpdb->prefix}fanfic_email_subscriptions
+            DELETE FROM {$wpdb->prefix}fictop_email_subscriptions
             WHERE verified = 0 
             AND created_at < DATE_SUB(NOW(), INTERVAL 7 DAY)
         ");
@@ -831,12 +831,12 @@ class Fanfic_Maintenance {
         // 5. Optimize tables (monthly, on the 1st)
         if (date('j') == 1) {
             $tables = [
-                'fanfic_ratings',
-                'fanfic_likes',
-                'fanfic_follows',
-                'fanfic_follows',
-                'fanfic_reading_progress',
-                'fanfic_notifications'
+                'fictop_ratings',
+                'fictop_likes',
+                'fictop_follows',
+                'fictop_follows',
+                'fictop_reading_progress',
+                'fictop_notifications'
             ];
             
             foreach ($tables as $table) {
@@ -846,7 +846,7 @@ class Fanfic_Maintenance {
         
         // Log cleanup completion
         if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('Fanfic daily cleanup completed at ' . current_time('mysql'));
+            error_log('Fictop daily cleanup completed at ' . current_time('mysql'));
         }
     }
 }
@@ -859,7 +859,7 @@ class Fanfic_Maintenance {
 ### Key Metrics to Track
 
 ```php
-class Fanfic_Performance_Monitor {
+class Fictop_Performance_Monitor {
     
     /**
      * Log slow queries for optimization
@@ -874,10 +874,10 @@ class Fanfic_Performance_Monitor {
             ];
             
             // Store in option (limited to last 100)
-            $slow_queries = get_option('fanfic_slow_queries', []);
+            $slow_queries = get_option('fictop_slow_queries', []);
             array_unshift($slow_queries, $log);
             $slow_queries = array_slice($slow_queries, 0, 100);
-            update_option('fanfic_slow_queries', $slow_queries);
+            update_option('fictop_slow_queries', $slow_queries);
         }
     }
     
@@ -890,12 +890,12 @@ class Fanfic_Performance_Monitor {
         return [
             'total_stories' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'story'"),
             'total_chapters' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'chapter'"),
-            'total_ratings' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}fanfic_ratings"),
-            'total_likes' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}fanfic_likes"),
-            'total_follows' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}fanfic_follows"),
+            'total_ratings' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}fictop_ratings"),
+            'total_likes' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}fictop_likes"),
+            'total_follows' => $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}fictop_follows"),
             'active_users_30d' => $wpdb->get_var("
                 SELECT COUNT(DISTINCT user_id) 
-                FROM {$wpdb->prefix}fanfic_reading_progress 
+                FROM {$wpdb->prefix}fictop_reading_progress 
                 WHERE marked_at > DATE_SUB(NOW(), INTERVAL 30 DAY)
             ")
         ];
@@ -911,7 +911,7 @@ class Fanfic_Performance_Monitor {
 
 1. **Always use nonces for AJAX**:
 ```php
-wp_verify_nonce($_POST['nonce'], 'fanfic_ajax_nonce')
+wp_verify_nonce($_POST['nonce'], 'fictop_ajax_nonce')
 ```
 
 2. **Sanitize all inputs**:

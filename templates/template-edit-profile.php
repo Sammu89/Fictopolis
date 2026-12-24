@@ -3,7 +3,7 @@
  * Template: Edit Profile
  * Description: User profile editing form
  *
- * @package Fanfiction_Manager
+ * @package Fictopolis
  * @since 1.0.0
  */
 
@@ -14,11 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! is_user_logged_in() ) {
 	?>
-	<div class="fanfic-message fanfic-message-error" role="alert" aria-live="assertive">
-		<span class="fanfic-message-icon" aria-hidden="true">&#10007;</span>
-		<span class="fanfic-message-content">
-			<?php esc_html_e( 'Please log in to edit your profile.', 'fanfiction-manager' ); ?>
-			<a href="<?php echo esc_url( wp_login_url( fanfic_get_current_url() ) ); ?>" class="fanfic-button"><?php esc_html_e( 'Login', 'fanfiction-manager' ); ?></a>
+	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
+		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
+		<span class="fictop-message-content">
+			<?php esc_html_e( 'Please log in to edit your profile.', 'fictopolis' ); ?>
+			<a href="<?php echo esc_url( wp_login_url( fictop_get_current_url() ) ); ?>" class="fictop-button"><?php esc_html_e( 'Login', 'fictopolis' ); ?></a>
 		</span>
 	</div>
 	<?php
@@ -31,41 +31,41 @@ $display_name = $current_user->display_name;
 $user_email = $current_user->user_email;
 $user_url = $current_user->user_url;
 $bio = $current_user->description;
-$avatar_url = get_user_meta( $current_user->ID, '_fanfic_avatar_url', true );
-$image_upload_settings = function_exists( 'fanfic_get_image_upload_settings' ) ? fanfic_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
+$avatar_url = get_user_meta( $current_user->ID, '_fictop_avatar_url', true );
+$image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
 $image_upload_enabled = ! empty( $image_upload_settings['enabled'] );
 
 ?>
 
-<?php fanfic_render_page_header( 'edit-profile' ); ?>
+<?php fictop_render_page_header( 'edit-profile' ); ?>
 
 <?php
 // Capture status messages to display below the form buttons.
 ob_start();
 // Success message from URL
 if ( isset( $_GET['updated'] ) && 'success' === $_GET['updated'] ) : ?>
-	<div class="fanfic-message fanfic-message-success" role="status">
-		<span class="fanfic-message-icon" aria-hidden="true">✓</span>
-		<span class="fanfic-message-content"><?php esc_html_e( 'Profile updated successfully.', 'fanfiction-manager' ); ?></span>
-		<button class="fanfic-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fanfiction-manager' ); ?>">&times;</button>
+	<div class="fictop-message fictop-message-success" role="status">
+		<span class="fictop-message-icon" aria-hidden="true">✓</span>
+		<span class="fictop-message-content"><?php esc_html_e( 'Profile updated successfully.', 'fictopolis' ); ?></span>
+		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
 	</div>
 <?php endif;
 
 // Validation errors from transient
-$errors = get_transient( 'fanfic_profile_errors_' . $current_user->ID );
+$errors = get_transient( 'fictop_profile_errors_' . $current_user->ID );
 if ( $errors ) {
-	delete_transient( 'fanfic_profile_errors_' . $current_user->ID );
+	delete_transient( 'fictop_profile_errors_' . $current_user->ID );
 	?>
-	<div class="fanfic-message fanfic-message-error" role="alert">
-		<span class="fanfic-message-icon" aria-hidden="true">✕</span>
-		<span class="fanfic-message-content">
+	<div class="fictop-message fictop-message-error" role="alert">
+		<span class="fictop-message-icon" aria-hidden="true">✕</span>
+		<span class="fictop-message-content">
 			<ul>
 				<?php foreach ( $errors as $error ) : ?>
 					<li><?php echo esc_html( $error ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</span>
-		<button class="fanfic-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fanfiction-manager' ); ?>">&times;</button>
+		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
 	</div>
 	<?php
 }
@@ -76,127 +76,127 @@ if ( $errors ) {
  * @since 1.2.0
  * @param WP_User $current_user The current user object.
  */
-do_action( 'fanfic_profile_form_messages', $current_user );
-$fanfic_profile_messages_markup = ob_get_clean();
+do_action( 'fictop_profile_form_messages', $current_user );
+$fictop_profile_messages_markup = ob_get_clean();
 ?>
 
-<p><?php esc_html_e( 'Update your author profile information.', 'fanfiction-manager' ); ?></p>
+<p><?php esc_html_e( 'Update your author profile information.', 'fictopolis' ); ?></p>
 
-<section class="fanfic-content-section" role="region" aria-label="<?php esc_attr_e( 'Profile edit form', 'fanfiction-manager' ); ?>">
-	<div class="fanfic-form-wrapper fanfic-profile-form">
-		<div class="fanfic-form-header">
-			<h2><?php esc_html_e( 'Edit Profile', 'fanfiction-manager' ); ?></h2>
+<section class="fictop-content-section" role="region" aria-label="<?php esc_attr_e( 'Profile edit form', 'fictopolis' ); ?>">
+	<div class="fictop-form-wrapper fictop-profile-form">
+		<div class="fictop-form-header">
+			<h2><?php esc_html_e( 'Edit Profile', 'fictopolis' ); ?></h2>
 		</div>
 
-		<form method="post" class="fanfic-profile-form" id="fanfic-profile-form"<?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
-			<div class="fanfic-form-content">
-				<?php wp_nonce_field( 'fanfic_edit_profile_action', 'fanfic_edit_profile_nonce' ); ?>
+		<form method="post" class="fictop-profile-form" id="fictop-profile-form"<?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
+			<div class="fictop-form-content">
+				<?php wp_nonce_field( 'fictop_edit_profile_action', 'fictop_edit_profile_nonce' ); ?>
 
 				<!-- Display Name -->
-				<div class="fanfic-form-field">
-					<label for="display_name"><?php esc_html_e( 'Display Name', 'fanfiction-manager' ); ?></label>
+				<div class="fictop-form-field">
+					<label for="display_name"><?php esc_html_e( 'Display Name', 'fictopolis' ); ?></label>
 					<input
 						type="text"
 						id="display_name"
 						name="display_name"
-						class="fanfic-input"
+						class="fictop-input"
 						required
 						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $display_name ); ?>"
 					/>
 				</div>
 
 				<!-- Email -->
-				<div class="fanfic-form-field">
-					<label for="user_email"><?php esc_html_e( 'Email Address', 'fanfiction-manager' ); ?></label>
+				<div class="fictop-form-field">
+					<label for="user_email"><?php esc_html_e( 'Email Address', 'fictopolis' ); ?></label>
 					<input
 						type="email"
 						id="user_email"
 						name="user_email"
-						class="fanfic-input"
+						class="fictop-input"
 						required
 						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['user_email'] ) ) ) : esc_attr( $user_email ); ?>"
 					/>
 				</div>
 
 				<!-- Website -->
-				<div class="fanfic-form-field">
-					<label for="user_url"><?php esc_html_e( 'Website', 'fanfiction-manager' ); ?></label>
+				<div class="fictop-form-field">
+					<label for="user_url"><?php esc_html_e( 'Website', 'fictopolis' ); ?></label>
 					<input
 						type="url"
 						id="user_url"
 						name="user_url"
-						class="fanfic-input"
+						class="fictop-input"
 						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['user_url'] ) ) ) : esc_attr( $user_url ); ?>"
 					/>
 				</div>
 
 				<!-- Bio -->
-				<div class="fanfic-form-field">
-					<label for="description"><?php esc_html_e( 'Bio', 'fanfiction-manager' ); ?></label>
+				<div class="fictop-form-field">
+					<label for="description"><?php esc_html_e( 'Bio', 'fictopolis' ); ?></label>
 					<textarea
 						id="description"
 						name="description"
-						class="fanfic-textarea"
+						class="fictop-textarea"
 						rows="6"
 						maxlength="5000"
 					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $bio ); ?></textarea>
-					<p class="fanfic-field-description">
+					<p class="fictop-field-description">
 						<span class="char-count"><?php echo esc_html( strlen( $bio ) ); ?></span> / 5000
-						<?php esc_html_e( 'characters', 'fanfiction-manager' ); ?>
+						<?php esc_html_e( 'characters', 'fictopolis' ); ?>
 					</p>
 				</div>
 
-				<?php if ( Fanfic_Collections::is_enabled() ) : ?>
+				<?php if ( Fictop_Collections::is_enabled() ) : ?>
 				<!-- Collections -->
-				<div class="fanfic-form-field fanfic-checkbox-field">
-					<label for="fanfic_no_collections">
-						<input type="hidden" name="fanfic_collections_choice" value="1">
+				<div class="fictop-form-field fictop-checkbox-field">
+					<label for="fictop_no_collections">
+						<input type="hidden" name="fictop_collections_choice" value="1">
 						<input
 							type="checkbox"
-							id="fanfic_no_collections"
-							name="fanfic_no_collections"
+							id="fictop_no_collections"
+							name="fictop_no_collections"
 							value="1"
-							<?php checked( (bool) get_user_meta( $current_user->ID, Fanfic_Collections::OPT_OUT_META, true ) ); ?>
+							<?php checked( (bool) get_user_meta( $current_user->ID, Fictop_Collections::OPT_OUT_META, true ) ); ?>
 						/>
-						<?php esc_html_e( 'Do not allow my stories in the collections of other people', 'fanfiction-manager' ); ?>
+						<?php esc_html_e( 'Do not allow my stories in the collections of other people', 'fictopolis' ); ?>
 					</label>
-					<p class="description"><?php esc_html_e( 'You can also take a single story out of a collection, on the page of the story.', 'fanfiction-manager' ); ?></p>
+					<p class="description"><?php esc_html_e( 'You can also take a single story out of a collection, on the page of the story.', 'fictopolis' ); ?></p>
 				</div>
 				<?php endif; ?>
 
 				<!-- Avatar Upload -->
-				<div class="fanfic-form-field fanfic-has-dropzone">
-					<label><?php esc_html_e( 'Avatar Image', 'fanfiction-manager' ); ?></label>
+				<div class="fictop-form-field fictop-has-dropzone">
+					<label><?php esc_html_e( 'Avatar Image', 'fictopolis' ); ?></label>
 
 					<?php if ( $image_upload_enabled ) : ?>
 					<!--
-						File-input dropzone: uses <label for="fanfic_avatar_file"> so a plain click
+						File-input dropzone: uses <label for="fictop_avatar_file"> so a plain click
 						opens the native file picker — no wp.media dependency needed on the frontend.
-						data-target is intentionally absent so FanficMediaUploader does NOT auto-init.
+						data-target is intentionally absent so FictopMediaUploader does NOT auto-init.
 					-->
 					<label
-						for="fanfic_avatar_file"
-						id="fanfic_avatar_dropzone"
-						class="fanfic-image-dropzone"
+						for="fictop_avatar_file"
+						id="fictop_avatar_dropzone"
+						class="fictop-image-dropzone"
 						tabindex="0"
-						aria-label="<?php esc_attr_e( 'Click or drag to upload avatar image', 'fanfiction-manager' ); ?>"
+						aria-label="<?php esc_attr_e( 'Click or drag to upload avatar image', 'fictopolis' ); ?>"
 					>
-						<div class="fanfic-dropzone-placeholder" id="fanfic-avatar-placeholder"<?php echo $avatar_url ? ' style="display:none;"' : ''; ?>>
-							<span class="fanfic-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
-							<span class="fanfic-dropzone-placeholder-text"><?php esc_html_e( 'Click to select avatar', 'fanfiction-manager' ); ?></span>
-							<span class="fanfic-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fanfiction-manager' ); ?></span>
+						<div class="fictop-dropzone-placeholder" id="fictop-avatar-placeholder"<?php echo $avatar_url ? ' style="display:none;"' : ''; ?>>
+							<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
+							<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select avatar', 'fictopolis' ); ?></span>
+							<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
 						</div>
-						<div class="fanfic-dropzone-preview" id="fanfic-avatar-preview"<?php echo $avatar_url ? '' : ' style="display:none;"'; ?>>
-							<img src="<?php echo $avatar_url ? esc_url( $avatar_url ) : ''; ?>" alt="" id="fanfic-avatar-preview-img">
-							<button type="button" class="fanfic-dropzone-remove" id="fanfic-avatar-remove-btn" aria-label="<?php esc_attr_e( 'Remove avatar', 'fanfiction-manager' ); ?>">&times;</button>
+						<div class="fictop-dropzone-preview" id="fictop-avatar-preview"<?php echo $avatar_url ? '' : ' style="display:none;"'; ?>>
+							<img src="<?php echo $avatar_url ? esc_url( $avatar_url ) : ''; ?>" alt="" id="fictop-avatar-preview-img">
+							<button type="button" class="fictop-dropzone-remove" id="fictop-avatar-remove-btn" aria-label="<?php esc_attr_e( 'Remove avatar', 'fictopolis' ); ?>">&times;</button>
 						</div>
 					</label>
 
 					<!-- Hidden file input triggered by the label above -->
 					<input
 						type="file"
-						id="fanfic_avatar_file"
-						name="fanfic_avatar_file"
+						id="fictop_avatar_file"
+						name="fictop_avatar_file"
 						accept="image/jpeg,image/png,image/gif,image/webp"
 						style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;"
 						aria-hidden="true"
@@ -204,54 +204,54 @@ $fanfic_profile_messages_markup = ob_get_clean();
 					>
 
 					<!-- Preserves the current avatar URL on save; JS clears it to remove the avatar -->
-					<input type="hidden" id="fanfic_avatar_url" name="fanfic_avatar_url" value="<?php echo esc_attr( $avatar_url ); ?>">
+					<input type="hidden" id="fictop_avatar_url" name="fictop_avatar_url" value="<?php echo esc_attr( $avatar_url ); ?>">
 
 					<p class="description">
-						<?php esc_html_e( 'JPG, PNG, GIF or WebP. Click or drag-and-drop to upload.', 'fanfiction-manager' ); ?>
+						<?php esc_html_e( 'JPG, PNG, GIF or WebP. Click or drag-and-drop to upload.', 'fictopolis' ); ?>
 					</p>
 
 					<?php else : ?>
 					<!-- File uploads disabled: fall back to plain URL input -->
 					<input
 						type="url"
-						id="fanfic_avatar_url"
-						name="fanfic_avatar_url"
-						class="fanfic-input"
-						value="<?php echo isset( $_POST['fanfic_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fanfic_avatar_url'] ) ) ) : esc_attr( $avatar_url ); ?>"
-						placeholder="<?php esc_attr_e( 'Image URL', 'fanfiction-manager' ); ?>"
-						aria-label="<?php esc_attr_e( 'Avatar image URL', 'fanfiction-manager' ); ?>"
+						id="fictop_avatar_url"
+						name="fictop_avatar_url"
+						class="fictop-input"
+						value="<?php echo isset( $_POST['fictop_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_avatar_url'] ) ) ) : esc_attr( $avatar_url ); ?>"
+						placeholder="<?php esc_attr_e( 'Image URL', 'fictopolis' ); ?>"
+						aria-label="<?php esc_attr_e( 'Avatar image URL', 'fictopolis' ); ?>"
 					>
 					<p class="description">
-						<?php esc_html_e( 'Enter a direct URL to your avatar image.', 'fanfiction-manager' ); ?>
+						<?php esc_html_e( 'Enter a direct URL to your avatar image.', 'fictopolis' ); ?>
 					</p>
 					<?php endif; ?>
 				</div>
 			</div>
 
 			<!-- Hidden fields -->
-			<input type="hidden" name="fanfic_edit_profile_submit" value="1" />
+			<input type="hidden" name="fictop_edit_profile_submit" value="1" />
 
 			<!-- Form Actions -->
-			<div class="fanfic-form-actions">
-				<button type="submit" class="fanfic-button">
-					<?php esc_html_e( 'Update Profile', 'fanfiction-manager' ); ?>
+			<div class="fictop-form-actions">
+				<button type="submit" class="fictop-button">
+					<?php esc_html_e( 'Update Profile', 'fictopolis' ); ?>
 				</button>
-				<a href="<?php echo esc_url( fanfic_get_dashboard_url() ); ?>" class="fanfic-button secondary">
-					<?php esc_html_e( 'Cancel', 'fanfiction-manager' ); ?>
+				<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button secondary">
+					<?php esc_html_e( 'Cancel', 'fictopolis' ); ?>
 				</a>
 			</div>
 		</form>
 		<!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
-		<?php echo $fanfic_profile_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+		<?php echo $fictop_profile_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 	</div>
 </section>
 
-<nav aria-label="<?php esc_attr_e( 'Profile navigation', 'fanfiction-manager' ); ?>">
-	<p><a href="<?php echo esc_url( fanfic_get_dashboard_url() ); ?>"><?php esc_html_e( 'Back to Dashboard', 'fanfiction-manager' ); ?></a></p>
+<nav aria-label="<?php esc_attr_e( 'Profile navigation', 'fictopolis' ); ?>">
+	<p><a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>"><?php esc_html_e( 'Back to Dashboard', 'fictopolis' ); ?></a></p>
 </nav>
 
 <?php
 if ( $image_upload_enabled ) {
-	fanfic_enqueue_script( 'fanfiction-edit-profile' );
+	fictop_enqueue_script( 'fictopolis-edit-profile' );
 }
 ?>

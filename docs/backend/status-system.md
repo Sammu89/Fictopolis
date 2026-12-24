@@ -15,7 +15,7 @@ They have a built-in system behavior and trigger automatic rules. Any additional
 
 `on-hiatus` and `abandoned` are assigned automatically based on inactivity.
 
-You can rename slugs under **Fanfiction → Taxonomies → Status**, but the four system statuses cannot be deleted.
+You can rename slugs under **Fictopolis → Taxonomies → Status**, but the four system statuses cannot be deleted.
 
 ---
 
@@ -33,7 +33,7 @@ A story moves from **On Hiatus** to **Abandoned** if it has not received a meani
 
 Both periods are calculated from the **last content update**, not from the date the status was changed.
 
-You can configure these thresholds under **Fanfiction → Settings → General** in the "Inactivity Thresholds" section.
+You can configure these thresholds under **Fictopolis → Settings → General** in the "Inactivity Thresholds" section.
 
 
 ---
@@ -91,7 +91,7 @@ The plugin processes up to **200 stories per run** to avoid performance issues o
 
 If more than 200 stories need to be checked, the system schedules another run 1 minute later and continues until all eligible stories are evaluated.
 
-You can adjust the scheduled run time under **Fanfiction → Settings → General**.
+You can adjust the scheduled run time under **Fictopolis → Settings → General**.
 
 ---
 
@@ -99,4 +99,4 @@ You can adjust the scheduled run time under **Fanfiction → Settings → Genera
 
 `Administrators` and `Moderators` can always set any status on any story, bypassing all restrictions.
 
-The Ongoing restriction only applies to users with the `fanfiction_author` role.
+The Ongoing restriction only applies to users with the `fictopolis_author` role.

@@ -8,12 +8,12 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fanfic-story-title] | Shows the parent story title. On story/chapter pages it can also include the author/date meta and edit/status area. |
-| [fanfic-chapter-title] | Shows the chapter title, or falls back to Prologue/Chapter N/Epilogue when no custom title exists. |
-| [fanfic-chapter-published] | Shows the chapter publish date. |
-| [fanfic-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
-| [fanfic-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
-| [fanfic-chapter-image] | Shows the chapter image if one is set. |
+| [fictop-story-title] | Shows the parent story title. On story/chapter pages it can also include the author/date meta and edit/status area. |
+| [fictop-chapter-title] | Shows the chapter title, or falls back to Prologue/Chapter N/Epilogue when no custom title exists. |
+| [fictop-chapter-published] | Shows the chapter publish date. |
+| [fictop-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
+| [fictop-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
+| [fictop-chapter-image] | Shows the chapter image if one is set. |
 | [chapter-label] | Shows "Chapter 1", "Prologue" or "Epilogue" when the chapter also has a title. |
 | [chapter-length] | Shows the number of words and the reading time of the chapter. |
 | [chapter-translations] | Shows available translated versions of the current chapter (single link or language dropdown). |
@@ -37,7 +37,7 @@ This list contains every shortcode tag registered in the plugin.
 | [story-views] | Shows story total views. |
 | [story-likes] | Shows story total likes. |
 | [story-is-featured] | Shows a Featured badge if the story is flagged as featured. |
-| [fanfic-story-image] | Shows story image from custom story image field (or featured image fallback). |
+| [fictop-story-image] | Shows story image from custom story image field (or featured image fallback). |
 | [story-cover-small] | Shows a small cover that decorates the page, such as the blurred background of the story page. |
 | [story-warnings] | Shows content warnings, optionally including age hints and a None declared state. |
 | [story-visible-tags] | Shows visible story tags as text badges. |
@@ -75,9 +75,9 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fanfic-login-form] | Shows frontend login form (username/email, password, remember me, submit). |
-| [fanfic-register-form] | Shows frontend user registration form with validation messages. |
-| [fanfic-password-reset-form] | Shows password reset request form by email. |
+| [fictop-login-form] | Shows frontend login form (username/email, password, remember me, submit). |
+| [fictop-register-form] | Shows frontend user registration form with validation messages. |
+| [fictop-password-reset-form] | Shows password reset request form by email. |
 | [story-rating-form] | Shows read-only story average rating and rating count. |
 | [chapter-rating-form] | Shows interactive chapter star rating widget and rating totals. |
 
@@ -85,9 +85,9 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fanfic-home] | Shows the blocks of the home page, as chosen in Layout > General: featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
-| [fanfic-search-bar] | Shows the stories search/filter interface (search, taxonomies, status, language, warnings, advanced filters, active filters). |
-| [fanfic-story-archive] | Shows story results grid with pagination, no-results state, and taxonomy directory mode when applicable. |
+| [fictop-home] | Shows the blocks of the home page, as chosen in Layout > General: featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
+| [fictop-search-bar] | Shows the stories search/filter interface (search, taxonomies, status, language, warnings, advanced filters, active filters). |
+| [fictop-story-archive] | Shows story results grid with pagination, no-results state, and taxonomy directory mode when applicable. |
 
 ## Author Profile and Author Story Lists
 
@@ -114,7 +114,7 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fanfiction-action-buttons] | Shows a context-aware action bar (for example follow/bookmark, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
+| [fictopolis-action-buttons] | Shows a context-aware action bar (for example follow/bookmark, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
 
 ## Rankings, Counts, and Leaderboards
 
@@ -131,8 +131,8 @@ This list contains every shortcode tag registered in the plugin.
 | [most-viewed-stories] | Shows leaderboard of most-viewed stories. |
 | [trending-stories] | Shows trending stories list. |
 | [author-stats] | Shows author statistics panel (stories, chapters, total views). |
-| [fanfiction-story-like-count] | Shows story like count text (hidden when zero). |
-| [fanfiction-story-rating] | Shows compact story rating summary or Not rated. |
+| [fictopolis-story-like-count] | Shows story like count text (hidden when zero). |
+| [fictopolis-story-rating] | Shows compact story rating summary or Not rated. |
 
 ## Combined and Dynamic Taxonomy Outputs
 
@@ -166,8 +166,8 @@ This list contains every shortcode tag registered in the plugin.
 | --- | --- |
 | [edit-story-button] | Shows Edit Story button when current user can edit that story. |
 | [edit-chapter-button] | Shows Edit Chapter button when current user can edit that chapter. |
-| [fanfic-story-status] | Shows story publish status badge (Published or Draft). |
-| [fanfic-chapter-status] | Shows chapter publish status badge (Published or Draft). |
+| [fictop-story-status] | Shows story publish status badge (Published or Draft). |
+| [fictop-chapter-status] | Shows chapter publish status badge (Published or Draft). |
 | [edit-author-button] | Shows Edit Profile button when allowed (owner/admin). |
 
 ## User Dashboard and Moderation

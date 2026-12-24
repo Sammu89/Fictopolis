@@ -28,7 +28,7 @@ A series is made by people who write. A collection is made by people who read.
 11. Followers are notified when readers can see the story, and only once for each story in a series.
 12. A series without visible stories has no public page.
 
-Code: `includes/class-fanfic-series.php`, `templates/template-series-view.php` and `templates/template-series-form.php`. Stories and their order are in the table `fanfic_series_stories`.
+Code: `includes/class-fictop-series.php`, `templates/template-series-view.php` and `templates/template-series-form.php`. Stories and their order are in the table `fictop_series_stories`.
 
 ## Collections
 
@@ -46,7 +46,7 @@ Code: `includes/class-fanfic-series.php`, `templates/template-series-view.php` a
 12. A collection without visible stories has no public page.
 13. The owner does not see the title of a story that is hidden at the moment.
 
-Code: `includes/class-fanfic-collections.php`, `templates/template-collection-view.php` and `templates/template-collection-form.php`. Stories and their order are in the table `fanfic_collection_stories`. What series and collections share is in `includes/class-fanfic-story-list.php`.
+Code: `includes/class-fictop-collections.php`, `templates/template-collection-view.php` and `templates/template-collection-form.php`. Stories and their order are in the table `fictop_collection_stories`. What series and collections share is in `includes/class-fictop-story-list.php`.
 
 ## Both
 

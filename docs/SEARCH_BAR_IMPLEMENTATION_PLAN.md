@@ -13,7 +13,7 @@ Transform the search bar from form submission to **AJAX-based live filtering** w
 ## Implementation Steps
 
 ### Step 1: Update JavaScript to Support AJAX
-**File:** `assets/js/fanfic-search-bar-frontend.js`
+**File:** `assets/js/fictop-search-bar-frontend.js`
 
 **Changes:**
 1. Add AJAX search function that reads current form state
@@ -26,23 +26,23 @@ Transform the search bar from form submission to **AJAX-based live filtering** w
 **New Functionality:**
 ```javascript
 // Trigger AJAX search on ANY filter change
-$(document).on('change', '.fanfic-browse-form input, .fanfic-browse-form select', function() {
-  fanficLiveSearch.debounce_and_search();
+$(document).on('change', '.fictop-browse-form input, .fictop-browse-form select', function() {
+  fictopLiveSearch.debounce_and_search();
 });
 
 // Helper: Collect form data
 function get_search_data() {
-  return $('.fanfic-browse-form').serialize();
+  return $('.fictop-browse-form').serialize();
 }
 
-// Helper: AJAX call to fanfic_search action
+// Helper: AJAX call to fictop_search action
 function ajax_search() {
   $.ajax({
     url: ajaxurl,
     type: 'POST',
     data: {
-      action: 'fanfic_search',
-      nonce: fanficSearchBar.nonce,
+      action: 'fictop_search',
+      nonce: fictopSearchBar.nonce,
       ...formData
     },
     success: function(response) {
@@ -54,7 +54,7 @@ function ajax_search() {
 ```
 
 ### Step 2: Reorganize Filter Layout (Optional)
-**File:** `includes/shortcodes/class-fanfic-shortcodes-search.php`
+**File:** `includes/shortcodes/class-fictop-shortcodes-search.php`
 
 **Current Layout:**
 ```
@@ -99,14 +99,14 @@ Pagination
 **Implementation Option:** Keep current layout OR move genres/age/languages outside advanced toggle.
 
 ### Step 3: Update Shortcode to Support AJAX
-**File:** `includes/shortcodes/class-fanfic-shortcodes-search.php`
+**File:** `includes/shortcodes/class-fictop-shortcodes-search.php`
 
 **Add:**
 ```php
 // Localize script with nonce for AJAX
 wp_localize_script(
-  'fanfic-search-bar-frontend',
-  'fanficSearchBar',
+  'fictop-search-bar-frontend',
+  'fictopSearchBar',
   array(
     'baseUrl' => esc_url_raw( $context['base_url'] ),
     'nonce'   => wp_create_nonce( 'wp_rest' ), // or custom nonce
@@ -116,30 +116,30 @@ wp_localize_script(
 ```
 
 ### Step 4: Update CSS for Loading States
-**File:** `assets/css/fanfic-search-bar.css`
+**File:** `assets/css/fictop-search-bar.css`
 
 **Add:**
 ```css
 /* Loading state */
-.fanfic-browse-loading {
+.fictop-browse-loading {
   display: none;
   text-align: center;
   padding: 20px;
   color: #666;
 }
 
-.fanfic-browse-loading.active {
+.fictop-browse-loading.active {
   display: block;
 }
 
 /* Fade out results while loading (optional) */
-.fanfic-stories-results.loading {
+.fictop-stories-results.loading {
   opacity: 0.6;
   pointer-events: none;
 }
 
 /* Skeleton loader (optional, if implementing) */
-.fanfic-story-skeleton {
+.fictop-story-skeleton {
   background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
   background-size: 200% 100%;
   animation: loading 1.5s infinite;
@@ -160,16 +160,16 @@ wp_localize_script(
 (function($) {
   'use strict';
 
-  var fanficLiveSearch = {
+  var fictopLiveSearch = {
     // Configuration
     config: {
       debounceDelay: 500,
       ajaxUrl: window.ajaxurl || '/wp-admin/admin-ajax.php',
-      formSelector: '.fanfic-browse-form',
-      resultsSelector: '[data-fanfic-browse-results]',
-      loadingSelector: '[data-fanfic-browse-loading]',
-      activeFiltersSelector: '[data-fanfic-active-filters]',
-      paginationSelector: '[data-fanfic-browse-pagination]',
+      formSelector: '.fictop-browse-form',
+      resultsSelector: '[data-fictop-browse-results]',
+      loadingSelector: '[data-fictop-browse-loading]',
+      activeFiltersSelector: '[data-fictop-active-filters]',
+      paginationSelector: '[data-fictop-browse-pagination]',
     },
 
     // Debounce timer
@@ -191,7 +191,7 @@ wp_localize_script(
       });
 
       // Search input on Enter key
-      $(self.config.formSelector + ' #fanfic-search-input').on('keypress', function(e) {
+      $(self.config.formSelector + ' #fictop-search-input').on('keypress', function(e) {
         if (e.which === 13) {
           e.preventDefault();
           self.debounce_search();
@@ -199,7 +199,7 @@ wp_localize_script(
       });
 
       // Clear filters button
-      $('#fanfic-clear-filters-button').on('click', function(e) {
+      $('#fictop-clear-filters-button').on('click', function(e) {
         e.preventDefault();
         self.reset_filters();
         self.debounce_search();
@@ -228,9 +228,9 @@ wp_localize_script(
 
       // Gather form data
       var formData = {
-        action: 'fanfic_search',
-        nonce: fanficSearchBar.nonce,
-        base_url: fanficSearchBar.baseUrl,
+        action: 'fictop_search',
+        nonce: fictopSearchBar.nonce,
+        base_url: fictopSearchBar.baseUrl,
         paged: 1, // Reset to page 1 on filter change
       };
 
@@ -362,7 +362,7 @@ wp_localize_script(
       });
 
       // Reset smart toggle
-      $('#fanfic-match-all-filters').prop('checked', false).trigger('change');
+      $('#fictop-match-all-filters').prop('checked', false).trigger('change');
     },
 
     // Get current form data
@@ -397,7 +397,7 @@ wp_localize_script(
 
   // Initialize on document ready
   $(document).ready(function() {
-    fanficLiveSearch.init();
+    fictopLiveSearch.init();
   });
 
 })(jQuery);
@@ -408,17 +408,17 @@ In the shortcode, ensure result containers have correct data attributes:
 
 ```php
 // In stories_story_archive() method, ensure:
-<div class="fanfic-stories-results" data-fanfic-browse-results>
+<div class="fictop-stories-results" data-fictop-browse-results>
   <!-- Results will be replaced here -->
 </div>
 
-<nav class="fanfic-pagination" data-fanfic-browse-pagination>
+<nav class="fictop-pagination" data-fictop-browse-pagination>
   <!-- Pagination will be replaced here -->
 </nav>
 
 <!-- Loading indicator -->
-<div class="fanfic-browse-loading" data-fanfic-browse-loading aria-hidden="true" style="display: none;">
-  <?php esc_html_e( 'Loading...', 'fanfiction-manager' ); ?>
+<div class="fictop-browse-loading" data-fictop-browse-loading aria-hidden="true" style="display: none;">
+  <?php esc_html_e( 'Loading...', 'fictopolis' ); ?>
 </div>
 ```
 
@@ -427,8 +427,8 @@ In shortcode localization, add nonce:
 
 ```php
 wp_localize_script(
-  'fanfic-search-bar-frontend',
-  'fanficSearchBar',
+  'fictop-search-bar-frontend',
+  'fictopSearchBar',
   array(
     'baseUrl'  => esc_url_raw( $context['base_url'] ),
     'ajaxUrl'  => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
@@ -464,7 +464,7 @@ wp_localize_script(
 ### 1. Skeleton Loaders
 Replace loading text with animated skeleton:
 ```php
-<div class="fanfic-story-skeleton">
+<div class="fictop-story-skeleton">
   <!-- Repeat for each skeleton card -->
 </div>
 ```
@@ -472,7 +472,7 @@ Replace loading text with animated skeleton:
 ### 2. Save Filter Preferences
 Store selected filters in localStorage:
 ```javascript
-localStorage.setItem('fanfic_last_filters', JSON.stringify(formData));
+localStorage.setItem('fictop_last_filters', JSON.stringify(formData));
 ```
 
 ### 3. No Results Enhancement

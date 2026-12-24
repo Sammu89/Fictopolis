@@ -12,12 +12,12 @@ require_once $wp_phpunit_dir . '/includes/functions.php';
 tests_add_filter(
 	'muplugins_loaded',
 	function () {
-		require dirname( __DIR__ ) . '/fanfiction-manager.php';
+		require dirname( __DIR__ ) . '/fictopolis.php';
 	}
 );
 
 // Before the first test, because each test undoes its own database changes.
-// WordPress activates a plugin before the plugin loads its classes, so this runs before fanfic_init().
+// WordPress activates a plugin before the plugin loads its classes, so this runs before fictop_init().
 tests_add_filter(
 	'init',
 	function () {
@@ -27,14 +27,14 @@ tests_add_filter(
 				return true;
 			}
 		};
-		Fanfic_Core::activate();
+		Fictop_Core::activate();
 		unset( $GLOBALS['current_screen'] );
 		// The tests have no setup wizard, so the classification tables are created now.
-		delete_transient( 'fanfic_skip_classification' );
+		delete_transient( 'fictop_skip_classification' );
 	},
 	-1
 );
 
 require $wp_phpunit_dir . '/includes/bootstrap.php';
 
-require __DIR__ . '/class-fanfic-test-case.php';
+require __DIR__ . '/class-fictop-test-case.php';

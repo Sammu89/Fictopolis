@@ -1,4 +1,4 @@
-* * Refactor WP Admin Fanfic painel backed. 
+* * Refactor WP Admin Fanfiction painel backed. 
 -- 1. Stories, rename to Story list
 -- 2. Settings with tabs.
 --- Tab General
@@ -12,7 +12,7 @@
 --- Tab Custom CSS (moved from Settings)
 -- 4. Taxonomy with tabs
 --- Tab General that has options "Enable warnings and age classification; Enable fandom; Enable tags;" and  Add Custom Taxonomy
---- Tab Genres (manages Genres taxonomy=fanfiction_genre&post_type=fanfiction_story)
+--- Tab Genres (manages Genres taxonomy=fictopolis_genre&post_type=fictopolis_story)
 -- Tab Status (same logic for genres)
 -- Tab Warnings
 -- Tab Fandoms

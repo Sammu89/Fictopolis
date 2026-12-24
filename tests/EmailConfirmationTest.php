@@ -2,24 +2,24 @@
 /**
  * An address receives updates only after its owner opens the link.
  */
-class EmailConfirmationTest extends Fanfic_Test_Case {
+class EmailConfirmationTest extends Fictop_Test_Case {
 
 	private $story_id;
 
 	public function set_up() {
 		parent::set_up();
-		$this->story_id = $this->create_story( $this->create_user( 'author', 'fanfiction_author' ), 'Tea & "Sugar"' );
+		$this->story_id = $this->create_story( $this->create_user( 'author', 'fictopolis_author' ), 'Tea & "Sugar"' );
 		$this->run_notifications();
 	}
 
 	private function subscribe( $email ) {
-		return Fanfic_Email_Subscriptions::subscribe_from_follow( $email, $this->story_id, 'story' );
+		return Fictop_Email_Subscriptions::subscribe_from_follow( $email, $this->story_id, 'story' );
 	}
 
 	private function is_confirmed( $email ) {
 		global $wpdb;
 
-		return '1' === $wpdb->get_var( $wpdb->prepare( "SELECT verified FROM {$wpdb->prefix}fanfic_email_subscriptions WHERE email = %s", $email ) );
+		return '1' === $wpdb->get_var( $wpdb->prepare( "SELECT verified FROM {$wpdb->prefix}fictop_email_subscriptions WHERE email = %s", $email ) );
 	}
 
 	public function test_a_typed_address_must_confirm() {
@@ -53,11 +53,11 @@ class EmailConfirmationTest extends Fanfic_Test_Case {
 	}
 
 	public function test_requests_to_one_address_have_a_limit() {
-		for ( $i = 0; $i < Fanfic_Email_Subscriptions::MAX_CONFIRMATIONS_PER_DAY + 3; $i++ ) {
+		for ( $i = 0; $i < Fictop_Email_Subscriptions::MAX_CONFIRMATIONS_PER_DAY + 3; $i++ ) {
 			$this->subscribe( 'guest@example.org' );
 		}
 
-		$this->assertCount( Fanfic_Email_Subscriptions::MAX_CONFIRMATIONS_PER_DAY, $this->mails );
+		$this->assertCount( Fictop_Email_Subscriptions::MAX_CONFIRMATIONS_PER_DAY, $this->mails );
 	}
 
 	public function test_forgotten_requests_are_deleted() {
@@ -65,11 +65,11 @@ class EmailConfirmationTest extends Fanfic_Test_Case {
 		$this->subscribe( 'old@example.org' );
 		$this->subscribe( 'confirmed@example.org' );
 		$this->confirm_subscription( 'confirmed@example.org' );
-		$wpdb->query( "UPDATE {$wpdb->prefix}fanfic_email_subscriptions SET created_at = '2020-01-01 00:00:00'" );
+		$wpdb->query( "UPDATE {$wpdb->prefix}fictop_email_subscriptions SET created_at = '2020-01-01 00:00:00'" );
 		$this->subscribe( 'new@example.org' );
 
-		Fanfic_Email_Subscriptions::delete_expired_pending();
+		Fictop_Email_Subscriptions::delete_expired_pending();
 
-		$this->assertSame( array( 'confirmed@example.org', 'new@example.org' ), $wpdb->get_col( "SELECT email FROM {$wpdb->prefix}fanfic_email_subscriptions ORDER BY email" ) );
+		$this->assertSame( array( 'confirmed@example.org', 'new@example.org' ), $wpdb->get_col( "SELECT email FROM {$wpdb->prefix}fictop_email_subscriptions ORDER BY email" ) );
 	}
 }

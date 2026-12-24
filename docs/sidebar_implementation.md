@@ -38,23 +38,23 @@ Optional later:
 - Render with `dynamic_sidebar( $sidebar_id )`.
 
 Example widget area IDs:
-- `fanfiction-sidebar-general`
-- `fanfiction-sidebar-story-view`
-- `fanfiction-sidebar-chapter-view`
-- `fanfiction-sidebar-story-archive`
-- `fanfiction-sidebar-homepage`
+- `fictopolis-sidebar-general`
+- `fictopolis-sidebar-story-view`
+- `fictopolis-sidebar-chapter-view`
+- `fictopolis-sidebar-story-archive`
+- `fictopolis-sidebar-homepage`
 
 ### Block/FSE Themes
 - Use template parts (one per context), example slugs:
-- `fanfic-sidebar-general`
-- `fanfic-sidebar-story-view`
-- `fanfic-sidebar-chapter-view`
-- `fanfic-sidebar-story-archive`
-- `fanfic-sidebar-homepage`
+- `fictop-sidebar-general`
+- `fictop-sidebar-story-view`
+- `fictop-sidebar-chapter-view`
+- `fictop-sidebar-story-archive`
+- `fictop-sidebar-homepage`
 
 Render strategy:
 - Prefer context template part.
-- If missing, fallback to `fanfic-sidebar-general`.
+- If missing, fallback to `fictop-sidebar-general`.
 - If still missing, fallback to classic widget area (if active).
 - If nothing exists, render no sidebar.
 
@@ -76,11 +76,11 @@ Recommended settings screen sections:
 ## Data Model (Options)
 Use options; keep simple and serializable.
 
-- `fanfic_sidebar_enabled` (`'1'|'0'`)
-- `fanfic_sidebar_visibility` (array)
+- `fictop_sidebar_enabled` (`'1'|'0'`)
+- `fictop_sidebar_visibility` (array)
   - keys: context names
   - values: `'1'|'0'`
-- `fanfic_sidebar_mode` (`auto|general_only|disabled`)
+- `fictop_sidebar_mode` (`auto|general_only|disabled`)
 
 Example:
 ```php
@@ -104,7 +104,7 @@ Suggested mapping:
 - Unknown context -> `general`
 
 ## Render Algorithm (MVP)
-1. If `fanfic_sidebar_enabled = 0`, do not render.
+1. If `fictop_sidebar_enabled = 0`, do not render.
 2. Resolve current context key.
 3. If visibility for context is OFF, do not render.
 4. Resolve sidebar source:
@@ -117,15 +117,15 @@ Suggested mapping:
 6. If nothing active, render no sidebar and apply no-sidebar layout class.
 
 ## Layout Rules
-- If sidebar is rendered: add class `fanfiction-with-sidebar`.
-- If not rendered: add class `fanfiction-no-sidebar`.
+- If sidebar is rendered: add class `fictopolis-with-sidebar`.
+- If not rendered: add class `fictopolis-no-sidebar`.
 - Keep existing responsive stack behavior on mobile.
 
 ## Backward Compatibility
-- Existing option: `fanfic_show_sidebar` should map to new system.
-- Existing widget area `fanfiction-sidebar` should be treated as legacy general fallback.
+- Existing option: `fictop_show_sidebar` should map to new system.
+- Existing widget area `fictopolis-sidebar` should be treated as legacy general fallback.
 - Migration rule on first run:
-  - If `fanfic_show_sidebar = 1`, set new system enabled and default visibility ON for all core contexts.
+  - If `fictop_show_sidebar = 1`, set new system enabled and default visibility ON for all core contexts.
   - Preserve old sidebar content as fallback where possible.
 
 ## Installation Defaults
@@ -155,7 +155,7 @@ Recommended defaults after install:
 - Add contextual help links for Widgets / Template Parts.
 
 ### Phase 4: Migration + QA
-- Add migration from legacy `fanfic_show_sidebar`.
+- Add migration from legacy `fictop_show_sidebar`.
 - Test classic theme + FSE theme behavior.
 - Validate no warnings, no broken layout, no fatal errors.
 

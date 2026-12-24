@@ -2,13 +2,13 @@
 /**
  * Optional search in the text of the chapters.
  */
-class ChapterTextSearchTest extends Fanfic_Test_Case {
+class ChapterTextSearchTest extends Fictop_Test_Case {
 
 	private $author_id;
 
 	public function set_up() {
 		parent::set_up();
-		$this->author_id = $this->create_user( 'author', 'fanfiction_author' );
+		$this->author_id = $this->create_user( 'author', 'fictopolis_author' );
 	}
 
 	private function create_text( $story_id, $number, $text, $status = 'publish' ) {
@@ -19,18 +19,18 @@ class ChapterTextSearchTest extends Fanfic_Test_Case {
 	}
 
 	private function turn( $enabled ) {
-		Fanfic_Settings::update_setting( 'enable_chapter_text_search', $enabled );
+		Fictop_Settings::update_setting( 'enable_chapter_text_search', $enabled );
 	}
 
 	private function count_rows() {
-		return Fanfic_Chapter_Text_Index::get_progress()['indexed'];
+		return Fictop_Chapter_Text_Index::get_progress()['indexed'];
 	}
 
 	public function test_nothing_is_stored_by_default() {
 		$this->create_text( $this->create_story( $this->author_id ), 1, 'Text' );
 
 		$this->assertSame( 0, $this->count_rows() );
-		$this->assertFalse( wp_next_scheduled( Fanfic_Chapter_Text_Index::BUILD_HOOK, array( 0 ) ) );
+		$this->assertFalse( wp_next_scheduled( Fictop_Chapter_Text_Index::BUILD_HOOK, array( 0 ) ) );
 	}
 
 	public function test_index_follows_the_chapters() {
@@ -40,12 +40,12 @@ class ChapterTextSearchTest extends Fanfic_Test_Case {
 		$this->create_text( $story_id, 2, 'Hidden text', 'draft' );
 
 		$this->turn( true );
-		$this->assertNotFalse( wp_next_scheduled( Fanfic_Chapter_Text_Index::BUILD_HOOK, array( 0 ) ) );
-		Fanfic_Chapter_Text_Index::build_batch();
-		$this->assertSame( array( 'indexed' => 1, 'total' => 1 ), Fanfic_Chapter_Text_Index::get_progress() );
+		$this->assertNotFalse( wp_next_scheduled( Fictop_Chapter_Text_Index::BUILD_HOOK, array( 0 ) ) );
+		Fictop_Chapter_Text_Index::build_batch();
+		$this->assertSame( array( 'indexed' => 1, 'total' => 1 ), Fictop_Chapter_Text_Index::get_progress() );
 
 		wp_update_post( wp_slash( array( 'ID' => $visible, 'post_content' => "<p>L'été</p><p>caf&eacute;</p>" ) ) );
-		$this->assertSame( 'L été café', $wpdb->get_var( "SELECT content FROM {$wpdb->prefix}fanfic_chapter_text" ) );
+		$this->assertSame( 'L été café', $wpdb->get_var( "SELECT content FROM {$wpdb->prefix}fictop_chapter_text" ) );
 
 		$this->set_status( $visible, 'draft' );
 		$this->assertSame( 0, $this->count_rows() );
@@ -64,19 +64,19 @@ class ChapterTextSearchTest extends Fanfic_Test_Case {
 		$posts[] = $this->create_text( $second, 1, 'A dragon slept.' );
 		$blocked = $this->create_text( $second, 2, 'A secret unicorn.' );
 		$posts[] = $blocked;
-		update_post_meta( $blocked, '_fanfic_chapter_blocked', 1 );
+		update_post_meta( $blocked, '_fictop_chapter_blocked', 1 );
 		// A full-text index only finds saved rows, and tests normally save nothing.
 		self::commit_transaction();
 
 		$found = array();
 		foreach ( array( 'dragon', 'the DRAGON orange', 'unicorn', 'dragon unicorn', 'of', '+-"(*' ) as $search ) {
-			$ids = Fanfic_Chapter_Text_Index::search( $search );
+			$ids = Fictop_Chapter_Text_Index::search( $search );
 			sort( $ids );
 			$found[ $search ] = $ids;
 		}
-		$merged = Fanfic_Search_Index::search( 'orange' );
+		$merged = Fictop_Search_Index::search( 'orange' );
 		$this->turn( false );
-		$off = Fanfic_Search_Index::search( 'orange' );
+		$off = Fictop_Search_Index::search( 'orange' );
 
 		foreach ( $posts as $post_id ) {
 			wp_delete_post( $post_id, true );

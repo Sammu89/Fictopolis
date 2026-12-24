@@ -20,7 +20,7 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
-          MYSQL_DATABASE: fanfiction_tests
+          MYSQL_DATABASE: fictopolis_tests
         ports:
           - 3306:3306
         options: >-

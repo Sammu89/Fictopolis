@@ -2,7 +2,7 @@
 
 ## Context
 
-The plugin currently has three separate, legacy interaction systems: views (server-side dedupe via `template_redirect`), likes (cookie-based, `wp_fanfic_likes` table), and ratings (cookie-based, `wp_fanfic_ratings` table). A prepared but unused `wp_fanfic_interactions` table exists.
+The plugin currently has three separate, legacy interaction systems: views (server-side dedupe via `template_redirect`), likes (cookie-based, `wp_fictop_likes` table), and ratings (cookie-based, `wp_fictop_ratings` table). A prepared but unused `wp_fictop_interactions` table exists.
 
 This plan replaces all three with a **unified localStorage-based system** where:
 - **Logged-out users**: interactions stored ONLY in localStorage
@@ -29,7 +29,7 @@ This plan replaces all three with a **unified localStorage-based system** where:
 ┌─────────────────────────────────────────────────────────┐
 │  LAYER 1: localStorage (browser)                        │
 │                                                         │
-│  Key: 'fanfic_interactions'                             │
+│  Key: 'fictop_interactions'                             │
 │  Value: {                                               │
 │    "story_123_chapter_789": {                           │
 │      "like": true,          // or absent                │
@@ -51,7 +51,7 @@ This plan replaces all three with a **unified localStorage-based system** where:
 │                    │       (all users: views only)       │
 │                    ▼                                     │
 ├─────────────────────────────────────────────────────────┤
-│  LAYER 2: wp_fanfic_interactions (per-user DB)          │
+│  LAYER 2: wp_fictop_interactions (per-user DB)          │
 │                                                         │
 │  One row per user per chapter per interaction type.      │
 │  Source of truth for "what did THIS user do?"            │
@@ -76,8 +76,8 @@ This plan replaces all three with a **unified localStorage-based system** where:
 ├─────────────────────────────────────────────────────────┤
 │  LAYER 3: Search Index Tables (pre-computed totals)     │
 │                                                         │
-│  wp_fanfic_chapter_search_index (one row per chapter)   │
-│  wp_fanfic_story_search_index   (one row per story)     │
+│  wp_fictop_chapter_search_index (one row per chapter)   │
+│  wp_fictop_story_search_index   (one row per story)     │
 │                                                         │
 │  Pre-computed counters:                                  │
 │  ┌─────────────┬──────────┬──────────┬──────────┐      │
@@ -103,22 +103,22 @@ This plan replaces all three with a **unified localStorage-based system** where:
 
 ### How Totals Stay In Sync (Layer 2 → Layer 3)
 
-When a user performs an interaction, the write to `wp_fanfic_interactions` (Layer 2) and the update to the search index (Layer 3) happen **in the same PHP method, atomically**. There is no background job, no delayed sync, no cron.
+When a user performs an interaction, the write to `wp_fictop_interactions` (Layer 2) and the update to the search index (Layer 3) happen **in the same PHP method, atomically**. There is no background job, no delayed sync, no cron.
 
 #### Example: User likes chapter 789 (belongs to story 123)
 
 ```php
 // Step 1: Write individual interaction (Layer 2)
-INSERT INTO wp_fanfic_interactions (user_id, chapter_id, interaction_type)
+INSERT INTO wp_fictop_interactions (user_id, chapter_id, interaction_type)
 VALUES (42, 789, 'like')
 ON DUPLICATE KEY UPDATE updated_at = NOW();
 
 // Step 2: If user had a dislike, remove it (mutual exclusion)
-DELETE FROM wp_fanfic_interactions
+DELETE FROM wp_fictop_interactions
 WHERE user_id = 42 AND chapter_id = 789 AND interaction_type = 'dislike';
 
 // Step 3: Atomically increment CHAPTER search index (Layer 3)
-INSERT INTO wp_fanfic_chapter_search_index
+INSERT INTO wp_fictop_chapter_search_index
     (chapter_id, story_id, likes_total, likes_week, likes_month, likes_week_stamp, likes_month_stamp)
 VALUES (789, 123, 1, 1, 1, 202607, 202602)
 ON DUPLICATE KEY UPDATE
@@ -138,14 +138,14 @@ If the user **removes** a like, the same flow runs with `GREATEST(0, likes_total
 
 ```php
 // Step 1: Write individual interaction (Layer 2)
-INSERT INTO wp_fanfic_interactions (user_id, chapter_id, interaction_type, value)
+INSERT INTO wp_fictop_interactions (user_id, chapter_id, interaction_type, value)
 VALUES (42, 789, 'rating', 3.5)
 ON DUPLICATE KEY UPDATE value = 3.5, updated_at = NOW();
 
 // Step 2: Update chapter search index — all three periods (Layer 3)
 // IMPORTANT: MySQL evaluates SET left-to-right, so after updating sum/count,
 // the avg line sees the ALREADY-UPDATED values. Compute avg LAST from new values.
-UPDATE wp_fanfic_chapter_search_index SET
+UPDATE wp_fictop_chapter_search_index SET
     -- All-time (sum and count update first, avg computed from their new values)
     rating_sum_total   = rating_sum_total + 3.5,
     rating_count_total = rating_count_total + 1,
@@ -218,7 +218,7 @@ TIMELINE:
 1. USER IS LOGGED IN (Device A, user_id = 42)
    ● Likes chapter 789 at timestamp T1
    ● localStorage: { story_123_chapter_789: { like: true, timestamp: T1 } }
-   ● Database:     wp_fanfic_interactions row (user_id=42, chapter_id=789, like) created
+   ● Database:     wp_fictop_interactions row (user_id=42, chapter_id=789, like) created
    ● Search index: likes_total incremented
 
 2. USER LOGS OUT
@@ -234,7 +234,7 @@ TIMELINE:
    ● localStorage: { ..., story_100_chapter_456: { rating: 4.0, timestamp: T3 } }
 
 4. USER LOGS BACK IN (same Device A)
-   ● PHP sets transient: fanfic_needs_sync_{user_id} = true
+   ● PHP sets transient: fictop_needs_sync_{user_id} = true
    ● Next page load: JS detects needsSync flag
    ● JS sends FULL localStorage to server via AJAX
 
@@ -265,7 +265,7 @@ TIMELINE:
 
 SCENARIO: USER LOGS IN ON DEVICE B (empty localStorage)
 
-1. PHP sets transient: fanfic_needs_sync_{user_id} = true
+1. PHP sets transient: fictop_needs_sync_{user_id} = true
 2. JS sends empty localStorage to server
 3. Server fetches all DB rows for this user_id
 4. For each DB entry: no local counterpart → DB WINS
@@ -278,9 +278,9 @@ SCENARIO: USER LOGS IN ON DEVICE B (empty localStorage)
 
 ## Phase 1: Database Schema Updates
 
-**File**: `includes/class-fanfic-database-setup.php`
+**File**: `includes/class-fictop-database-setup.php`
 
-1. Rebuild `wp_fanfic_interactions` table:
+1. Rebuild `wp_fictop_interactions` table:
    - Replace `visitor_hash char(64)` with `user_id bigint(20) UNSIGNED NOT NULL`
    - Replace `target_type enum + target_id` with just `chapter_id bigint(20) UNSIGNED NOT NULL` (chapter-level only, no target_type)
    - New PK: `(user_id, chapter_id, interaction_type)` — 3-column integer PK, maximally compact
@@ -304,15 +304,15 @@ SCENARIO: USER LOGS IN ON DEVICE B (empty localStorage)
 3. Add indexes on story search index: `idx_rating_avg_week (rating_avg_week)`, `idx_rating_avg_month (rating_avg_month)`, `idx_likes_week (likes_week)`, `idx_likes_month (likes_month)`
 4. Bump `DB_VERSION` to `'1.6.0'`
 5. Add `migrate_interactions_schema()` for ALTER TABLE on existing installs
-6. Drop old tables immediately: `wp_fanfic_likes`, `wp_fanfic_ratings`, `wp_fanfic_daily_views` (dev phase, no data to preserve)
+6. Drop old tables immediately: `wp_fictop_likes`, `wp_fictop_ratings`, `wp_fictop_daily_views` (dev phase, no data to preserve)
 
 ---
 
 ## Phase 2: New Unified Server-Side Class
 
-**New file**: `includes/class-fanfic-interactions.php`
+**New file**: `includes/class-fictop-interactions.php`
 
-Singleton class `Fanfic_Interactions` replacing `class-fanfic-like-system.php` + `class-fanfic-rating-system.php` + parts of `class-fanfic-views.php`.
+Singleton class `Fictop_Interactions` replacing `class-fictop-like-system.php` + `class-fictop-rating-system.php` + parts of `class-fictop-views.php`.
 
 ### Write methods (logged-in users only — anonymous users stay in localStorage):
 All write methods take `$user_id` (WP user ID integer), not a hash.
@@ -332,10 +332,10 @@ All write methods take `$user_id` (WP user ID integer), not a hash.
 - `batch_get_chapter_stats($chapter_ids)` → N+1 prevention
 
 ### Query methods (all read from search index — zero JOINs, zero subqueries):
-- `get_story_views($story_id)` — `wp_fanfic_story_search_index.view_count`
-- `get_chapter_views($chapter_id)` — `wp_fanfic_chapter_search_index.views_total`
-- `get_story_likes($story_id)` — `wp_fanfic_story_search_index.likes_total`
-- `get_chapter_likes($chapter_id)` — `wp_fanfic_chapter_search_index.likes_total`
+- `get_story_views($story_id)` — `wp_fictop_story_search_index.view_count`
+- `get_chapter_views($chapter_id)` — `wp_fictop_chapter_search_index.views_total`
+- `get_story_likes($story_id)` — `wp_fictop_story_search_index.likes_total`
+- `get_chapter_likes($chapter_id)` — `wp_fictop_chapter_search_index.likes_total`
 - `get_story_rating($story_id)` — `rating_avg_total`, `rating_count_total` from story search index
 - `get_stars_html($rating, $interactive, $size)` — renders half-star HTML
 - `get_top_rated_stories($limit, $min_ratings, $period)` — `$period` = 'total'|'week'|'month'. Single indexed query on story search index.
@@ -354,12 +354,12 @@ All write methods take `$user_id` (WP user ID integer), not a hash.
 
 ## Phase 3: JavaScript localStorage Architecture
 
-**File**: `assets/js/fanfiction-interactions.js` (complete rewrite)
+**File**: `assets/js/fictopolis-interactions.js` (complete rewrite)
 
-### 3a. `FanficLocalStore` object — localStorage manager
+### 3a. `FictopLocalStore` object — localStorage manager
 
 ```
-Storage key: 'fanfic_interactions'
+Storage key: 'fictop_interactions'
 Entry key format: "story_{storyId}_chapter_{chapterId}"
 Entry structure: { like?, dislike?, rating?, read?, timestamp }
 Entry existence = chapter was viewed
@@ -368,8 +368,8 @@ Entry existence = chapter was viewed
 Methods: `getAll()`, `saveAll(data)`, `makeKey(storyId, chapterId)`, `getChapter()`, `hasViewed()`, `recordView()`, `toggleLike()`, `toggleDislike()`, `setRating()`, `setRead()`, `mergeFromServer()`, `getNewerThanServer()`
 
 ### 3b. View tracking flow (on chapter page load):
-1. Check `FanficLocalStore.hasViewed(storyId, chapterId)`
-2. If NOT viewed → create localStorage entry → fire AJAX `fanfic_record_view` (ALL users, including anonymous — server needs to count total views)
+1. Check `FictopLocalStore.hasViewed(storyId, chapterId)`
+2. If NOT viewed → create localStorage entry → fire AJAX `fictop_record_view` (ALL users, including anonymous — server needs to count total views)
 3. If already viewed → no action
 
 ### 3c. Read tracking flow (automatic, 2-minute active timer):
@@ -379,28 +379,28 @@ Methods: `getAll()`, `saveAll(data)`, `makeKey(storyId, chapterId)`, `getChapter
    - `document.hidden = false` → resume timer from where it left off
 3. When cumulative active time >= 120 seconds AND `!entry.read`:
    - Set `read: true` in localStorage entry, update timestamp
-   - If logged in → fire AJAX `fanfic_record_interaction` with `type: 'read'`
+   - If logged in → fire AJAX `fictop_record_interaction` with `type: 'read'`
 4. If entry already has `read: true` → skip timer entirely, don't even start it
 
 ### 3d. Like/Dislike flow:
 - **All users**: Update localStorage immediately (optimistic UI)
-- **Logged-in only**: Also fire AJAX `fanfic_record_interaction`
+- **Logged-in only**: Also fire AJAX `fictop_record_interaction`
 - **Logged-out**: No AJAX, localStorage only. Changes are synced when user logs back in.
 
 ### 3e. Rating flow:
 - Same pattern as like/dislike. Half-star widget with left/right click zones per star.
 
 ### 3f. Sync-on-login trigger:
-- If `fanficAjax.needsSync` is true, POST full localStorage data to `fanfic_sync_interactions` on page load
-- On response: `FanficLocalStore.mergeFromServer(response.merged)` overwrites localStorage with canonical merged result
+- If `fictopAjax.needsSync` is true, POST full localStorage data to `fictop_sync_interactions` on page load
+- On response: `FictopLocalStore.mergeFromServer(response.merged)` overwrites localStorage with canonical merged result
 
 ### 3g. Cross-tab safety:
 - Listen to `window.addEventListener('storage', ...)` to detect writes from other tabs and refresh local state
 
 ### 3h. UI state on page load:
 - Read from localStorage to set initial button/rating states (no server round-trip needed)
-- Like button: check `entry.like` → add `.fanfic-button-liked` class
-- Dislike button: check `entry.dislike` → add `.fanfic-button-disliked` class
+- Like button: check `entry.like` → add `.fictop-button-liked` class
+- Dislike button: check `entry.dislike` → add `.fictop-button-disliked` class
 - Rating widget: check `entry.rating` → fill stars to that value
 - Read indicator: check `entry.read` → mark as read
 
@@ -408,49 +408,49 @@ Methods: `getAll()`, `saveAll(data)`, `makeKey(storyId, chapterId)`, `getChapter
 
 ## Phase 4: AJAX Endpoint Redesign
 
-**File**: `includes/class-fanfic-ajax-handlers.php`
+**File**: `includes/class-fictop-ajax-handlers.php`
 
 ### Remove old handlers:
-- `fanfic_submit_rating` / `ajax_submit_rating()`
-- `fanfic_toggle_like` / `ajax_toggle_like()`
-- `fanfic_check_rating_eligibility` / `ajax_check_rating_eligibility()`
-- `fanfic_check_like_status` / `ajax_check_like_status()`
+- `fictop_submit_rating` / `ajax_submit_rating()`
+- `fictop_toggle_like` / `ajax_toggle_like()`
+- `fictop_check_rating_eligibility` / `ajax_check_rating_eligibility()`
+- `fictop_check_like_status` / `ajax_check_like_status()`
 
 ### Add new handlers:
 
 | Action | Anonymous? | Rate Limited | Purpose |
 |--------|-----------|-------------|---------|
-| `fanfic_record_interaction` | No (login required) | Yes | Like/dislike/rating/read writes to DB + search index |
-| `fanfic_record_view` | Yes | Yes | View counter increment (all users, since server counts totals) |
-| `fanfic_sync_interactions` | No (login required) | Yes | Bulk sync localStorage <-> DB on login |
-| `fanfic_get_chapter_stats` | Yes | Yes | Get aggregated stats (keep existing, update implementation) |
+| `fictop_record_interaction` | No (login required) | Yes | Like/dislike/rating/read writes to DB + search index |
+| `fictop_record_view` | Yes | Yes | View counter increment (all users, since server counts totals) |
+| `fictop_sync_interactions` | No (login required) | Yes | Bulk sync localStorage <-> DB on login |
+| `fictop_get_chapter_stats` | Yes | Yes | Get aggregated stats (keep existing, update implementation) |
 
 ### Handler implementations:
-- `ajax_record_interaction()`: Gets `$user_id = get_current_user_id()`. Receives `chapter_id`, `type` (like/remove_like/dislike/remove_dislike/rating/remove_rating/read), `value` (for ratings). Routes to `Fanfic_Interactions` methods. Returns updated stats.
-- `ajax_record_view()`: Receives `chapter_id`, `story_id`. Validates chapter exists + published. Skips author self-views (reuse `is_author_related_view()` logic). Increments search index only — no DB row for anonymous users. Calls `Fanfic_Interactions::record_view()`.
-- `ajax_sync_interactions()`: Gets `$user_id = get_current_user_id()`. Receives `local_data` (JSON). Calls `Fanfic_Interactions::sync_on_login($user_id, $local_data)`. Returns merged data for localStorage to adopt.
+- `ajax_record_interaction()`: Gets `$user_id = get_current_user_id()`. Receives `chapter_id`, `type` (like/remove_like/dislike/remove_dislike/rating/remove_rating/read), `value` (for ratings). Routes to `Fictop_Interactions` methods. Returns updated stats.
+- `ajax_record_view()`: Receives `chapter_id`, `story_id`. Validates chapter exists + published. Skips author self-views (reuse `is_author_related_view()` logic). Increments search index only — no DB row for anonymous users. Calls `Fictop_Interactions::record_view()`.
+- `ajax_sync_interactions()`: Gets `$user_id = get_current_user_id()`. Receives `local_data` (JSON). Calls `Fictop_Interactions::sync_on_login($user_id, $local_data)`. Returns merged data for localStorage to adopt.
 
 ---
 
-## Phase 5: Eliminate `Fanfic_Views` Entirely
+## Phase 5: Eliminate `Fictop_Views` Entirely
 
-**File**: `includes/class-fanfic-views.php` → **DELETE**
+**File**: `includes/class-fictop-views.php` → **DELETE**
 
-No legacy facade. All methods move into `Fanfic_Interactions`:
-- `get_story_views($story_id)` → `Fanfic_Interactions::get_story_views()` (reads `wp_fanfic_story_search_index.view_count`)
-- `get_chapter_views($chapter_id)` → `Fanfic_Interactions::get_chapter_views()` (reads chapter search index)
-- `get_most_viewed_stories()` → `Fanfic_Interactions::get_most_viewed_stories()` (query story search index)
-- `get_trending_stories()` → `Fanfic_Interactions::get_trending_stories()` (query story search index)
-- `apply_view_increment()` → private method in `Fanfic_Interactions`
-- `is_author_related_view()` → private method in `Fanfic_Interactions`
+No legacy facade. All methods move into `Fictop_Interactions`:
+- `get_story_views($story_id)` → `Fictop_Interactions::get_story_views()` (reads `wp_fictop_story_search_index.view_count`)
+- `get_chapter_views($chapter_id)` → `Fictop_Interactions::get_chapter_views()` (reads chapter search index)
+- `get_most_viewed_stories()` → `Fictop_Interactions::get_most_viewed_stories()` (query story search index)
+- `get_trending_stories()` → `Fictop_Interactions::get_trending_stories()` (query story search index)
+- `apply_view_increment()` → private method in `Fictop_Interactions`
+- `is_author_related_view()` → private method in `Fictop_Interactions`
 
-**Also delete**: Cron cleanup for `wp_fanfic_daily_views` — table dropped in Phase 1.
+**Also delete**: Cron cleanup for `wp_fictop_daily_views` — table dropped in Phase 1.
 
 ---
 
 ## Phase 6: Search Index Updates
 
-**File**: `includes/class-fanfic-search-index.php`
+**File**: `includes/class-fictop-search-index.php`
 
 1. Add ALL new counter columns to `counter_columns` array (preserved during re-index):
    - `dislikes_total`
@@ -466,12 +466,12 @@ No legacy facade. All methods move into `Fanfic_Interactions`:
 
 ## Phase 7: Settings & Wizard Changes
 
-**File**: `includes/class-fanfic-settings.php`
+**File**: `includes/class-fictop-settings.php`
 1. Add `enable_dislikes` setting (default: `false`)
 2. Add checkbox in settings UI after "Enable Likes" row
-3. Remove `allow_anonymous_likes` and `fanfic_allow_anonymous_ratings` settings (no longer relevant — localStorage handles anonymous interactions)
+3. Remove `allow_anonymous_likes` and `fictop_allow_anonymous_ratings` settings (no longer relevant — localStorage handles anonymous interactions)
 
-**File**: `includes/class-fanfic-wizard.php`
+**File**: `includes/class-fictop-wizard.php`
 1. Add "Enable Dislikes" checkbox to step 4 (taxonomies/features step)
 2. Show dislike setting status in step 5 review
 3. Update `commit_draft()` to persist `enable_dislikes`
@@ -482,25 +482,25 @@ No legacy facade. All methods move into `Fanfic_Interactions`:
 
 ### Shortcode files:
 
-**`includes/shortcodes/class-fanfic-shortcodes-buttons.php`**:
-- Replace `Fanfic_Like_System` calls with `Fanfic_Interactions`
+**`includes/shortcodes/class-fictop-shortcodes-buttons.php`**:
+- Replace `Fictop_Like_System` calls with `Fictop_Interactions`
 - Add conditional dislike button (based on `enable_dislikes` setting)
 - Add `data-story-id` + `data-chapter-id` attributes for JS localStorage keys
 - Remove server-side state checks for like/rating — JS handles initial state from localStorage on page load
 
-**`includes/shortcodes/class-fanfic-shortcodes-stats.php`**:
-- Replace all `Fanfic_Rating_System::get_story_rating()` → `Fanfic_Interactions::get_story_rating()`
-- Replace `get_stars_html()` → `Fanfic_Interactions::get_stars_html()` (half-star support)
-- Replace `get_top_rated_stories()` → `Fanfic_Interactions::get_top_rated_stories($limit, $min, $period)`
+**`includes/shortcodes/class-fictop-shortcodes-stats.php`**:
+- Replace all `Fictop_Rating_System::get_story_rating()` → `Fictop_Interactions::get_story_rating()`
+- Replace `get_stars_html()` → `Fictop_Interactions::get_stars_html()` (half-star support)
+- Replace `get_top_rated_stories()` → `Fictop_Interactions::get_top_rated_stories($limit, $min, $period)`
 - Add period support to top-rated/most-liked shortcodes: `[top-rated-stories period="week"]`
 
-**`includes/shortcodes/class-fanfic-shortcodes-story.php`**: Update view/rating/like display calls
+**`includes/shortcodes/class-fictop-shortcodes-story.php`**: Update view/rating/like display calls
 
-**`includes/cache/story-cache.php`**: Rewrite `ffm_get_story_rating()` to read from `wp_fanfic_story_search_index` instead of `wp_fanfic_ratings`
+**`includes/cache/story-cache.php`**: Rewrite `ffm_get_story_rating()` to read from `wp_fictop_story_search_index` instead of `wp_fictop_ratings`
 
-**`includes/class-fanfic-stories-table.php`** (admin): Replace `Fanfic_Rating_System` references
+**`includes/class-fictop-stories-table.php`** (admin): Replace `Fictop_Rating_System` references
 
-**`includes/class-fanfic-export.php`**: Replace class references
+**`includes/class-fictop-export.php`**: Replace class references
 
 **Half-star rating widget HTML**: 5 stars with left/right halves. CSS `clip-path` or overlapping spans for half-star display. Interactive mode: clicking left half of star N = (N-0.5), right half = N. Display mode: fill percentage based on average.
 
@@ -509,29 +509,29 @@ No legacy facade. All methods move into `Fanfic_Interactions`:
 ## Phase 9: Sync-on-Login Mechanism (Full Detail)
 
 ### Trigger
-1. Hook `wp_login` action in `Fanfic_Interactions::init()`:
+1. Hook `wp_login` action in `Fictop_Interactions::init()`:
    ```php
    add_action( 'wp_login', array( __CLASS__, 'flag_sync_needed' ), 10, 2 );
    ```
-   This sets a short-lived transient: `set_transient( 'fanfic_needs_sync_' . $user_id, true, HOUR_IN_SECONDS )`
+   This sets a short-lived transient: `set_transient( 'fictop_needs_sync_' . $user_id, true, HOUR_IN_SECONDS )`
 
 2. In `enqueue_frontend_assets()`, pass flags to JS:
    ```php
    'isLoggedIn' => is_user_logged_in(),
-   'needsSync'  => (bool) get_transient( 'fanfic_needs_sync_' . get_current_user_id() ),
+   'needsSync'  => (bool) get_transient( 'fictop_needs_sync_' . get_current_user_id() ),
    ```
 
 ### JS Flow (on page load when needsSync = true)
 ```javascript
 if (config.isLoggedIn && config.needsSync) {
-    const localData = FanficLocalStore.getAll();
+    const localData = FictopLocalStore.getAll();
     $.post(config.ajaxUrl, {
-        action: 'fanfic_sync_interactions',
+        action: 'fictop_sync_interactions',
         nonce: config.nonce,
         local_data: JSON.stringify(localData)
     }).done(function(response) {
         if (response.success) {
-            FanficLocalStore.saveAll(response.data.merged);
+            FictopLocalStore.saveAll(response.data.merged);
             // UI refreshes from new localStorage state
         }
     });
@@ -568,26 +568,26 @@ When sync pushes localStorage→DB (e.g., user removed a like while logged out),
 ## Phase 10: Old Code Cleanup
 
 ### Delete files:
-- `includes/class-fanfic-like-system.php`
-- `includes/class-fanfic-rating-system.php`
-- `includes/class-fanfic-views.php`
-- `includes/class-fanfic-visitor-identity.php`
-- `assets/js/fanfiction-likes.js`
-- `assets/js/fanfiction-rating.js`
+- `includes/class-fictop-like-system.php`
+- `includes/class-fictop-rating-system.php`
+- `includes/class-fictop-views.php`
+- `includes/class-fictop-visitor-identity.php`
+- `assets/js/fictopolis-likes.js`
+- `assets/js/fictopolis-rating.js`
 
-### Update `includes/class-fanfic-core.php`:
-- Remove `require_once` for: `class-fanfic-like-system.php`, `class-fanfic-rating-system.php`, `class-fanfic-views.php`, `class-fanfic-visitor-identity.php`
-- Add `require_once` for: `class-fanfic-interactions.php`
-- Remove `Fanfic_Rating_System::init()`, `Fanfic_Like_System::init()`, `Fanfic_Views::init()`
-- Add `Fanfic_Interactions::init()`
+### Update `includes/class-fictop-core.php`:
+- Remove `require_once` for: `class-fictop-like-system.php`, `class-fictop-rating-system.php`, `class-fictop-views.php`, `class-fictop-visitor-identity.php`
+- Add `require_once` for: `class-fictop-interactions.php`
+- Remove `Fictop_Rating_System::init()`, `Fictop_Like_System::init()`, `Fictop_Views::init()`
+- Add `Fictop_Interactions::init()`
 - Update `enqueue_frontend_assets()`: remove old JS enqueues, add `isLoggedIn`/`needsSync` to localized data
 
-### Update `includes/class-fanfic-database-setup.php`:
-- Remove creation SQL for: `wp_fanfic_ratings`, `wp_fanfic_likes`, `wp_fanfic_daily_views`
+### Update `includes/class-fictop-database-setup.php`:
+- Remove creation SQL for: `wp_fictop_ratings`, `wp_fictop_likes`, `wp_fictop_daily_views`
 - Drop all three old tables (no migration needed — dev phase, no data)
-- Rewrite `wp_fanfic_interactions` schema: `user_id` + `chapter_id` PK (no visitor_hash, no target_type)
+- Rewrite `wp_fictop_interactions` schema: `user_id` + `chapter_id` PK (no visitor_hash, no target_type)
 
-### Update `includes/class-fanfic-cache-hooks.php`:
+### Update `includes/class-fictop-cache-hooks.php`:
 - Remove old likes/ratings invalidation hooks
 - Add new hooks for interaction cache invalidation if needed
 
@@ -597,7 +597,7 @@ When sync pushes localStorage→DB (e.g., user removed a like while logged out),
 
 ```
 Phase 1  (DB schema)                  ← no dependencies, safe first
-Phase 2  (Fanfic_Interactions class)  ← depends on 1 (absorbs views, likes, ratings)
+Phase 2  (Fictop_Interactions class)  ← depends on 1 (absorbs views, likes, ratings)
 Phase 7  (Settings/Wizard)            ← independent, parallel with 2
 Phase 6  (Search index preserve-list) ← depends on 2
 Phase 4  (AJAX endpoints)             ← depends on 2
@@ -611,29 +611,29 @@ Phase 5+10 (Delete old files + tables) ← LAST, after testing
 
 ## Files Summary
 
-**New (1)**: `includes/class-fanfic-interactions.php`
+**New (1)**: `includes/class-fictop-interactions.php`
 
-**Delete (6)**: `includes/class-fanfic-like-system.php`, `includes/class-fanfic-rating-system.php`, `includes/class-fanfic-views.php`, `includes/class-fanfic-visitor-identity.php`, `assets/js/fanfiction-likes.js`, `assets/js/fanfiction-rating.js`
+**Delete (6)**: `includes/class-fictop-like-system.php`, `includes/class-fictop-rating-system.php`, `includes/class-fictop-views.php`, `includes/class-fictop-visitor-identity.php`, `assets/js/fictopolis-likes.js`, `assets/js/fictopolis-rating.js`
 
 **Heavy modifications (11)**:
-- `includes/class-fanfic-database-setup.php` — new schema, drop old tables, new columns
-- `includes/class-fanfic-ajax-handlers.php` — replace 4 old handlers with 4 new ones
-- `includes/class-fanfic-core.php` — loading, init_hooks, enqueue_frontend_assets
-- `includes/class-fanfic-search-index.php` — add counter columns to preserve list
-- `assets/js/fanfiction-interactions.js` — complete rewrite with localStorage manager
-- `includes/shortcodes/class-fanfic-shortcodes-buttons.php` — like/dislike buttons
-- `includes/shortcodes/class-fanfic-shortcodes-stats.php` — rating/like displays + period support
-- `includes/class-fanfic-settings.php` — add dislike toggle, remove anonymous toggles
-- `includes/class-fanfic-wizard.php` — add dislike to step 4
+- `includes/class-fictop-database-setup.php` — new schema, drop old tables, new columns
+- `includes/class-fictop-ajax-handlers.php` — replace 4 old handlers with 4 new ones
+- `includes/class-fictop-core.php` — loading, init_hooks, enqueue_frontend_assets
+- `includes/class-fictop-search-index.php` — add counter columns to preserve list
+- `assets/js/fictopolis-interactions.js` — complete rewrite with localStorage manager
+- `includes/shortcodes/class-fictop-shortcodes-buttons.php` — like/dislike buttons
+- `includes/shortcodes/class-fictop-shortcodes-stats.php` — rating/like displays + period support
+- `includes/class-fictop-settings.php` — add dislike toggle, remove anonymous toggles
+- `includes/class-fictop-wizard.php` — add dislike to step 4
 - `includes/cache/story-cache.php` — read from search index
-- `includes/class-fanfic-author-dashboard.php` — update stats methods
+- `includes/class-fictop-author-dashboard.php` — update stats methods
 
 **Light modifications (5)**:
-- `includes/shortcodes/class-fanfic-shortcodes-story.php` — class reference swaps
-- `includes/shortcodes/class-fanfic-shortcodes-forms.php` — class reference swaps
-- `includes/class-fanfic-stories-table.php` — admin column uses new class
-- `includes/class-fanfic-export.php` — class reference swaps
-- `includes/class-fanfic-cache-hooks.php` — remove old invalidation hooks
+- `includes/shortcodes/class-fictop-shortcodes-story.php` — class reference swaps
+- `includes/shortcodes/class-fictop-shortcodes-forms.php` — class reference swaps
+- `includes/class-fictop-stories-table.php` — admin column uses new class
+- `includes/class-fictop-export.php` — class reference swaps
+- `includes/class-fictop-cache-hooks.php` — remove old invalidation hooks
 
 ---
 
@@ -657,7 +657,7 @@ Phase 5+10 (Delete old files + tables) ← LAST, after testing
 
 1. **Chapter page**: Visit a chapter → view count increments once → revisit → no increment. After 2 min active tab → `read: true` in localStorage.
 2. **Like/Dislike (logged-out)**: Click like → localStorage updates, button toggles. Click dislike → like removed, dislike set. Refresh page → state persists from localStorage. No AJAX fired.
-3. **Like/Dislike (logged-in)**: Same as above + AJAX fires, `wp_fanfic_interactions` row created, search index updated.
+3. **Like/Dislike (logged-in)**: Same as above + AJAX fires, `wp_fictop_interactions` row created, search index updated.
 4. **Logout → interact → login**: Like a chapter while logged out → log in → sync fires → DB updated → search index corrected.
 5. **Rating**: Click half-star → localStorage + (if logged-in) AJAX. Change rating → old delta removed, new applied. Remove rating → reverts.
 6. **Sync on new device**: Log in on new browser → sync fires → DB data populates localStorage → UI shows correct state.

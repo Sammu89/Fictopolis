@@ -2,7 +2,7 @@
 
 ## Context
 
-Add collaborative authorship to the Fanfiction Manager WordPress plugin. Authors can invite other users as co-authors on their stories, with an invitation/acceptance flow, granular permissions, and co-author display. The feature is toggleable via settings — when disabled, data is preserved in DB (soft disable) and restored when re-enabled.
+Add collaborative authorship to the Fictopolis WordPress plugin. Authors can invite other users as co-authors on their stories, with an invitation/acceptance flow, granular permissions, and co-author display. The feature is toggleable via settings — when disabled, data is preserved in DB (soft disable) and restored when re-enabled.
 
 ### User Decisions
 - Co-authors displayed alongside author: "by Author1, CoAuthor2, CoAuthor3"
@@ -15,12 +15,12 @@ Add collaborative authorship to the Fanfiction Manager WordPress plugin. Authors
 
 ## 1. Database Table
 
-**File:** `includes/class-fanfic-database-setup.php`
+**File:** `includes/class-fictop-database-setup.php`
 
-Add `wp_fanfic_coauthors` table in `create_tables()` method (after existing tables):
+Add `wp_fictop_coauthors` table in `create_tables()` method (after existing tables):
 
 ```sql
-CREATE TABLE IF NOT EXISTS {$prefix}fanfic_coauthors (
+CREATE TABLE IF NOT EXISTS {$prefix}fictop_coauthors (
     id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     story_id bigint(20) UNSIGNED NOT NULL,
     user_id bigint(20) UNSIGNED NOT NULL,
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS {$prefix}fanfic_coauthors (
 ```
 
 **Additional changes in same file:**
-- Add `$prefix . 'fanfic_coauthors'` to: `tables_exist()`, `drop_tables()`, `get_table_info()`, `optimize_tables()`, `repair_tables()`, `truncate_tables()` arrays
+- Add `$prefix . 'fictop_coauthors'` to: `tables_exist()`, `drop_tables()`, `get_table_info()`, `optimize_tables()`, `repair_tables()`, `truncate_tables()` arrays
 - Add `'total_coauthors'` key to `get_table_stats()`
 - Bump `DB_VERSION` constant
 
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS {$prefix}fanfic_coauthors (
 
 ## 2. Settings Toggle
 
-**File:** `includes/class-fanfic-settings.php`
+**File:** `includes/class-fictop-settings.php`
 
 ### Default setting
 In `get_default_settings()` (~line 169), add:
@@ -63,16 +63,16 @@ In the General Settings tab rendering method (`render_general_settings_tab()`, a
 
 ```html
 <tr>
-    <th scope="row"><?php esc_html_e( 'Co-Authors', 'fanfiction-manager' ); ?></th>
+    <th scope="row"><?php esc_html_e( 'Co-Authors', 'fictopolis' ); ?></th>
     <td>
         <label>
-            <input type="checkbox" name="fanfic_settings[enable_coauthors]" value="1"
-                id="fanfic_enable_coauthors"
+            <input type="checkbox" name="fictop_settings[enable_coauthors]" value="1"
+                id="fictop_enable_coauthors"
                 <?php checked( $settings['enable_coauthors'] ); ?> />
-            <?php esc_html_e( 'Enable co-author functionality', 'fanfiction-manager' ); ?>
+            <?php esc_html_e( 'Enable co-author functionality', 'fictopolis' ); ?>
         </label>
         <p class="description">
-            <?php esc_html_e( 'Allow authors to invite co-authors to collaborate on stories.', 'fanfiction-manager' ); ?>
+            <?php esc_html_e( 'Allow authors to invite co-authors to collaborate on stories.', 'fictopolis' ); ?>
         </p>
     </td>
 </tr>
@@ -83,7 +83,7 @@ In the admin settings page JS (or inline in the settings template), add:
 
 ```javascript
 document.addEventListener('DOMContentLoaded', function() {
-    var checkbox = document.getElementById('fanfic_enable_coauthors');
+    var checkbox = document.getElementById('fictop_enable_coauthors');
     if (!checkbox) return;
 
     var wasChecked = checkbox.checked;
@@ -104,28 +104,28 @@ document.addEventListener('DOMContentLoaded', function() {
 ```
 
 ### Notification dispatch on disable/enable
-In `sanitize_settings()` or via a hook on `update_option_fanfic_settings`, detect when `enable_coauthors` changes:
+In `sanitize_settings()` or via a hook on `update_option_fictop_settings`, detect when `enable_coauthors` changes:
 
 ```php
 $old_settings = get_option( self::OPTION_NAME, self::get_default_settings() );
 $was_enabled = ! empty( $old_settings['enable_coauthors'] );
 $is_enabled  = ! empty( $sanitized['enable_coauthors'] );
 
-if ( $was_enabled && ! $is_enabled && class_exists( 'Fanfic_Coauthors' ) ) {
-    Fanfic_Coauthors::notify_feature_disabled();
+if ( $was_enabled && ! $is_enabled && class_exists( 'Fictop_Coauthors' ) ) {
+    Fictop_Coauthors::notify_feature_disabled();
 }
-if ( ! $was_enabled && $is_enabled && class_exists( 'Fanfic_Coauthors' ) ) {
-    Fanfic_Coauthors::notify_feature_enabled();
+if ( ! $was_enabled && $is_enabled && class_exists( 'Fictop_Coauthors' ) ) {
+    Fictop_Coauthors::notify_feature_enabled();
 }
 ```
 
 ---
 
-## 3. New Class: `class-fanfic-coauthors.php`
+## 3. New Class: `class-fictop-coauthors.php`
 
-**File:** `includes/class-fanfic-coauthors.php` (NEW FILE)
+**File:** `includes/class-fictop-coauthors.php` (NEW FILE)
 
-Static utility class following `Fanfic_Follows` / `Fanfic_Fandoms` patterns.
+Static utility class following `Fictop_Follows` / `Fictop_Fandoms` patterns.
 
 ### Constants
 ```php
@@ -133,16 +133,16 @@ const STATUS_PENDING  = 'pending';
 const STATUS_ACCEPTED = 'accepted';
 const STATUS_REFUSED  = 'refused';
 const MAX_COAUTHORS   = 5;
-const REST_NAMESPACE  = 'fanfic/v1';
+const REST_NAMESPACE  = 'fictopolis/v1';
 ```
 
 ### Feature toggle
 ```php
 public static function is_enabled() {
-    if ( ! class_exists( 'Fanfic_Settings' ) ) {
+    if ( ! class_exists( 'Fictop_Settings' ) ) {
         return false;
     }
-    return (bool) Fanfic_Settings::get_setting( 'enable_coauthors', false );
+    return (bool) Fictop_Settings::get_setting( 'enable_coauthors', false );
 }
 ```
 
@@ -162,23 +162,23 @@ public static function init() {
     add_filter( 'posts_where', array( __CLASS__, 'filter_dashboard_query' ), 10, 2 );
 
     // AJAX handlers for invitation management
-    Fanfic_AJAX_Security::register_ajax_handler(
-        'fanfic_invite_coauthor',
+    Fictop_AJAX_Security::register_ajax_handler(
+        'fictop_invite_coauthor',
         array( __CLASS__, 'ajax_invite_coauthor' ),
         true,
-        array( 'rate_limit' => true, 'capability' => 'edit_fanfiction_stories' )
+        array( 'rate_limit' => true, 'capability' => 'edit_fictopolis_stories' )
     );
-    Fanfic_AJAX_Security::register_ajax_handler(
-        'fanfic_respond_coauthor',
+    Fictop_AJAX_Security::register_ajax_handler(
+        'fictop_respond_coauthor',
         array( __CLASS__, 'ajax_respond_invitation' ),
         true,
         array( 'rate_limit' => true, 'capability' => 'read' )
     );
-    Fanfic_AJAX_Security::register_ajax_handler(
-        'fanfic_remove_coauthor',
+    Fictop_AJAX_Security::register_ajax_handler(
+        'fictop_remove_coauthor',
         array( __CLASS__, 'ajax_remove_coauthor' ),
         true,
-        array( 'rate_limit' => true, 'capability' => 'edit_fanfiction_stories' )
+        array( 'rate_limit' => true, 'capability' => 'edit_fictopolis_stories' )
     );
 }
 ```
@@ -189,7 +189,7 @@ public static function init() {
 - Insert row with `status='pending'`
 - Create `coauthor_invite` notification for invited user
 - Validations:
-  - Story exists and is `fanfiction_story` post type
+  - Story exists and is `fictopolis_story` post type
   - User exists via `get_user_by('ID', $user_id)`
   - Max coauthors not exceeded (count existing non-refused for story)
   - No self-invite (`$user_id !== $invited_by`)
@@ -222,7 +222,7 @@ public static function init() {
 #### `get_story_coauthors( $story_id, $status = 'accepted' )`
 ```php
 global $wpdb;
-$table = $wpdb->prefix . 'fanfic_coauthors';
+$table = $wpdb->prefix . 'fictop_coauthors';
 $rows = $wpdb->get_results( $wpdb->prepare(
     "SELECT c.user_id, u.display_name, u.user_email
      FROM {$table} c
@@ -272,7 +272,7 @@ public static function is_coauthor( $story_id, $user_id ) {
         return self::$coauthor_cache[ $key ];
     }
     global $wpdb;
-    $table = $wpdb->prefix . 'fanfic_coauthors';
+    $table = $wpdb->prefix . 'fictop_coauthors';
     $exists = $wpdb->get_var( $wpdb->prepare(
         "SELECT id FROM {$table} WHERE story_id = %d AND user_id = %d AND status = 'accepted' LIMIT 1",
         absint( $story_id ), absint( $user_id )
@@ -296,10 +296,10 @@ return self::is_original_author( $story_id, $user_id ) || self::is_coauthor( $st
 ```
 
 #### `cleanup_story_coauthors( $story_id )`
-Called on `before_delete_post` hook. Only acts on `fanfiction_story` posts:
+Called on `before_delete_post` hook. Only acts on `fictopolis_story` posts:
 ```php
 $post = get_post( $story_id );
-if ( ! $post || 'fanfiction_story' !== $post->post_type ) {
+if ( ! $post || 'fictopolis_story' !== $post->post_type ) {
     return;
 }
 $wpdb->delete( $table, array( 'story_id' => $story_id ), array( '%d' ) );
@@ -310,16 +310,16 @@ $wpdb->delete( $table, array( 'story_id' => $story_id ), array( '%d' ) );
 #### `notify_feature_disabled()`
 ```php
 global $wpdb;
-$table = $wpdb->prefix . 'fanfic_coauthors';
+$table = $wpdb->prefix . 'fictop_coauthors';
 // Get all unique user IDs affected (both co-authors and inviters)
 $user_ids = $wpdb->get_col(
     "SELECT DISTINCT user_id FROM {$table} WHERE status IN ('pending', 'accepted')
      UNION
      SELECT DISTINCT invited_by FROM {$table} WHERE status IN ('pending', 'accepted')"
 );
-$message = __( 'Co-author functionality has been disabled by the site administrator. Your co-author relationships are preserved and will be restored if the feature is re-enabled.', 'fanfiction-manager' );
+$message = __( 'Co-author functionality has been disabled by the site administrator. Your co-author relationships are preserved and will be restored if the feature is re-enabled.', 'fictopolis' );
 foreach ( $user_ids as $uid ) {
-    Fanfic_Notifications::create_notification( absint( $uid ), 'coauthor_disabled', $message );
+    Fictop_Notifications::create_notification( absint( $uid ), 'coauthor_disabled', $message );
 }
 ```
 
@@ -334,7 +334,7 @@ public static function register_rest_routes() {
         'methods'             => 'GET',
         'callback'            => array( __CLASS__, 'handle_user_search' ),
         'permission_callback' => function() {
-            return is_user_logged_in() && current_user_can( 'edit_fanfiction_stories' );
+            return is_user_logged_in() && current_user_can( 'edit_fictopolis_stories' );
         },
         'args' => array(
             'q'        => array( 'required' => true, 'sanitize_callback' => 'sanitize_text_field' ),
@@ -396,12 +396,12 @@ public static function handle_user_search( $request ) {
 #### `ajax_invite_coauthor()`
 ```php
 public static function ajax_invite_coauthor() {
-    $params = Fanfic_AJAX_Security::get_ajax_parameters(
+    $params = Fictop_AJAX_Security::get_ajax_parameters(
         array( 'story_id', 'user_id' ),
         array()
     );
     if ( is_wp_error( $params ) ) {
-        Fanfic_AJAX_Security::send_error_response( 'invalid_params', $params->get_error_message(), 400 );
+        Fictop_AJAX_Security::send_error_response( 'invalid_params', $params->get_error_message(), 400 );
     }
 
     $story_id = absint( $params['story_id'] );
@@ -410,15 +410,15 @@ public static function ajax_invite_coauthor() {
 
     // Verify caller can manage co-authors
     if ( ! self::can_manage_coauthors( $story_id, $current ) ) {
-        Fanfic_AJAX_Security::send_error_response( 'forbidden', __( 'You cannot manage co-authors for this story.', 'fanfiction-manager' ), 403 );
+        Fictop_AJAX_Security::send_error_response( 'forbidden', __( 'You cannot manage co-authors for this story.', 'fictopolis' ), 403 );
     }
 
     $result = self::invite_coauthor( $story_id, $user_id, $current );
 
     if ( $result['success'] ) {
-        Fanfic_AJAX_Security::send_success_response( $result, __( 'Co-author invitation sent.', 'fanfiction-manager' ) );
+        Fictop_AJAX_Security::send_success_response( $result, __( 'Co-author invitation sent.', 'fictopolis' ) );
     } else {
-        Fanfic_AJAX_Security::send_error_response( 'invite_failed', $result['message'], 400 );
+        Fictop_AJAX_Security::send_error_response( 'invite_failed', $result['message'], 400 );
     }
 }
 ```
@@ -426,12 +426,12 @@ public static function ajax_invite_coauthor() {
 #### `ajax_respond_invitation()`
 ```php
 public static function ajax_respond_invitation() {
-    $params = Fanfic_AJAX_Security::get_ajax_parameters(
+    $params = Fictop_AJAX_Security::get_ajax_parameters(
         array( 'story_id', 'response' ),
         array()
     );
     if ( is_wp_error( $params ) ) {
-        Fanfic_AJAX_Security::send_error_response( 'invalid_params', $params->get_error_message(), 400 );
+        Fictop_AJAX_Security::send_error_response( 'invalid_params', $params->get_error_message(), 400 );
     }
 
     $story_id = absint( $params['story_id'] );
@@ -443,13 +443,13 @@ public static function ajax_respond_invitation() {
     } elseif ( 'refuse' === $response ) {
         $result = self::refuse_invitation( $story_id, $user_id );
     } else {
-        Fanfic_AJAX_Security::send_error_response( 'invalid_response', __( 'Invalid response.', 'fanfiction-manager' ), 400 );
+        Fictop_AJAX_Security::send_error_response( 'invalid_response', __( 'Invalid response.', 'fictopolis' ), 400 );
     }
 
     if ( $result ) {
-        Fanfic_AJAX_Security::send_success_response( array(), __( 'Response recorded.', 'fanfiction-manager' ) );
+        Fictop_AJAX_Security::send_success_response( array(), __( 'Response recorded.', 'fictopolis' ) );
     } else {
-        Fanfic_AJAX_Security::send_error_response( 'response_failed', __( 'Failed to process response.', 'fanfiction-manager' ), 500 );
+        Fictop_AJAX_Security::send_error_response( 'response_failed', __( 'Failed to process response.', 'fictopolis' ), 500 );
     }
 }
 ```
@@ -457,12 +457,12 @@ public static function ajax_respond_invitation() {
 #### `ajax_remove_coauthor()`
 ```php
 public static function ajax_remove_coauthor() {
-    $params = Fanfic_AJAX_Security::get_ajax_parameters(
+    $params = Fictop_AJAX_Security::get_ajax_parameters(
         array( 'story_id', 'user_id' ),
         array()
     );
     if ( is_wp_error( $params ) ) {
-        Fanfic_AJAX_Security::send_error_response( 'invalid_params', $params->get_error_message(), 400 );
+        Fictop_AJAX_Security::send_error_response( 'invalid_params', $params->get_error_message(), 400 );
     }
 
     $story_id = absint( $params['story_id'] );
@@ -470,15 +470,15 @@ public static function ajax_remove_coauthor() {
     $current  = get_current_user_id();
 
     if ( ! self::can_manage_coauthors( $story_id, $current ) ) {
-        Fanfic_AJAX_Security::send_error_response( 'forbidden', __( 'You cannot manage co-authors for this story.', 'fanfiction-manager' ), 403 );
+        Fictop_AJAX_Security::send_error_response( 'forbidden', __( 'You cannot manage co-authors for this story.', 'fictopolis' ), 403 );
     }
 
     $result = self::remove_coauthor( $story_id, $user_id, $current );
 
     if ( $result['success'] ) {
-        Fanfic_AJAX_Security::send_success_response( $result, __( 'Co-author removed.', 'fanfiction-manager' ) );
+        Fictop_AJAX_Security::send_success_response( $result, __( 'Co-author removed.', 'fictopolis' ) );
     } else {
-        Fanfic_AJAX_Security::send_error_response( 'remove_failed', $result['message'], 400 );
+        Fictop_AJAX_Security::send_error_response( 'remove_failed', $result['message'], 400 );
     }
 }
 ```
@@ -486,11 +486,11 @@ public static function ajax_remove_coauthor() {
 ### WP_Query filter for dashboard
 ```php
 public static function filter_dashboard_query( $where, $query ) {
-    if ( ! $query->get( 'fanfic_include_coauthored' ) ) {
+    if ( ! $query->get( 'fictop_include_coauthored' ) ) {
         return $where;
     }
     global $wpdb;
-    $coauthored_ids = $query->get( 'fanfic_include_coauthored' );
+    $coauthored_ids = $query->get( 'fictop_include_coauthored' );
     if ( empty( $coauthored_ids ) ) {
         return $where;
     }
@@ -509,7 +509,7 @@ public static function filter_dashboard_query( $where, $query ) {
 
 ## 4. Notification Types
 
-**File:** `includes/class-fanfic-notifications.php`
+**File:** `includes/class-fictop-notifications.php`
 
 ### Add constants (~line 36, after existing TYPE_ constants):
 ```php
@@ -542,7 +542,7 @@ $valid_types = array(
 );
 ```
 
-### Notification messages (created from `Fanfic_Coauthors` class):
+### Notification messages (created from `Fictop_Coauthors` class):
 - **Invite**: "{UserName} is asking you to co-author '{StoryName}'" -> sent to invited user
 - **Accepted**: "{UserName} accepted your co-author invitation for '{StoryName}'" -> sent to original author
 - **Refused**: "{UserName} refused your co-author invitation for '{StoryName}'" -> sent to original author
@@ -554,42 +554,42 @@ $valid_types = array(
 
 ## 5. Permission System
 
-**File:** `includes/class-fanfic-roles-caps.php` — `map_meta_cap()` method
+**File:** `includes/class-fictop-roles-caps.php` — `map_meta_cap()` method
 
-**IMPORTANT**: All co-author permission checks must be guarded with `Fanfic_Coauthors::is_enabled()`. When feature is disabled, co-authors have no special permissions.
+**IMPORTANT**: All co-author permission checks must be guarded with `Fictop_Coauthors::is_enabled()`. When feature is disabled, co-authors have no special permissions.
 
-### `edit_post` on `fanfiction_story` (~line 308):
+### `edit_post` on `fictopolis_story` (~line 308):
 After checking `post_author`, before falling through to `edit_others`:
 ```php
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled()
-     && Fanfic_Coauthors::is_coauthor( $post->ID, $user_id ) ) {
-    return array( 'edit_fanfiction_stories' );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled()
+     && Fictop_Coauthors::is_coauthor( $post->ID, $user_id ) ) {
+    return array( 'edit_fictopolis_stories' );
 }
 ```
 
-### `edit_post` on `fanfiction_chapter` (same block):
+### `edit_post` on `fictopolis_chapter` (same block):
 Check co-author of parent story:
 ```php
-if ( 'fanfiction_chapter' === $post->post_type ) {
+if ( 'fictopolis_chapter' === $post->post_type ) {
     $parent_story_id = $post->post_parent;
-    if ( $parent_story_id && class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled()
-         && Fanfic_Coauthors::is_coauthor( $parent_story_id, $user_id ) ) {
-        return array( 'edit_fanfiction_chapters' );
+    if ( $parent_story_id && class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled()
+         && Fictop_Coauthors::is_coauthor( $parent_story_id, $user_id ) ) {
+        return array( 'edit_fictopolis_chapters' );
     }
 }
 ```
 
-### `delete_post` on `fanfiction_story`:
-**No change** — co-authors are not `post_author`, so they route to `delete_others_fanfiction_stories` which they don't have. Story deletion stays exclusive to original author.
+### `delete_post` on `fictopolis_story`:
+**No change** — co-authors are not `post_author`, so they route to `delete_others_fictopolis_stories` which they don't have. Story deletion stays exclusive to original author.
 
-### `delete_post` on `fanfiction_chapter`:
+### `delete_post` on `fictopolis_chapter`:
 Co-authors CAN delete chapters. Add co-author check for parent story:
 ```php
-if ( 'fanfiction_chapter' === $post->post_type ) {
+if ( 'fictopolis_chapter' === $post->post_type ) {
     $parent_story_id = $post->post_parent;
-    if ( $parent_story_id && class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled()
-         && Fanfic_Coauthors::is_coauthor( $parent_story_id, $user_id ) ) {
-        return array( 'delete_fanfiction_chapters' );
+    if ( $parent_story_id && class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled()
+         && Fictop_Coauthors::is_coauthor( $parent_story_id, $user_id ) ) {
+        return array( 'delete_fictopolis_chapters' );
     }
 }
 ```
@@ -597,15 +597,15 @@ if ( 'fanfiction_chapter' === $post->post_type ) {
 ### `read_post` on draft stories (~line 381):
 Allow pending co-authors to read (preview):
 ```php
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    if ( Fanfic_Coauthors::is_coauthor( $post->ID, $user_id )
-         || Fanfic_Coauthors::is_pending_coauthor( $post->ID, $user_id ) ) {
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    if ( Fictop_Coauthors::is_coauthor( $post->ID, $user_id )
+         || Fictop_Coauthors::is_pending_coauthor( $post->ID, $user_id ) ) {
         return array( 'read' );
     }
     // Also check for chapters of co-authored stories
-    if ( 'fanfiction_chapter' === $post->post_type && $post->post_parent ) {
-        if ( Fanfic_Coauthors::is_coauthor( $post->post_parent, $user_id )
-             || Fanfic_Coauthors::is_pending_coauthor( $post->post_parent, $user_id ) ) {
+    if ( 'fictopolis_chapter' === $post->post_type && $post->post_parent ) {
+        if ( Fictop_Coauthors::is_coauthor( $post->post_parent, $user_id )
+             || Fictop_Coauthors::is_pending_coauthor( $post->post_parent, $user_id ) ) {
             return array( 'read' );
         }
     }
@@ -616,7 +616,7 @@ if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
 
 ## 6. Chapter Handler
 
-**File:** `includes/handlers/class-fanfic-chapter-handler.php`
+**File:** `includes/handlers/class-fictop-chapter-handler.php`
 
 4 permission checks to update. Each currently checks:
 ```php
@@ -627,8 +627,8 @@ Change to (at lines ~215, ~451, ~748, ~805):
 ```php
 $story->post_author != $current_user->ID
 && ! current_user_can( 'edit_others_posts' )
-&& ! ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled()
-       && Fanfic_Coauthors::is_coauthor( $story_id, $current_user->ID ) )
+&& ! ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled()
+       && Fictop_Coauthors::is_coauthor( $story_id, $current_user->ID ) )
 ```
 
 **Line references:**
@@ -641,7 +641,7 @@ $story->post_author != $current_user->ID
 
 ## 7. Story Handler
 
-**File:** `includes/handlers/class-fanfic-story-handler.php`
+**File:** `includes/handlers/class-fictop-story-handler.php`
 
 ### Edit permission
 Add co-author check alongside post_author check (same pattern as chapter handler).
@@ -652,29 +652,29 @@ Add co-author check alongside post_author check (same pattern as chapter handler
 ### Co-author form processing
 In `handle_unified_story_form()` create flow — after story is created (after `wp_insert_post` succeeds), process co-authors:
 ```php
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled()
-     && ! empty( $_POST['fanfic_story_coauthors'] ) ) {
-    $coauthor_ids = array_map( 'absint', (array) $_POST['fanfic_story_coauthors'] );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled()
+     && ! empty( $_POST['fictop_story_coauthors'] ) ) {
+    $coauthor_ids = array_map( 'absint', (array) $_POST['fictop_story_coauthors'] );
     foreach ( $coauthor_ids as $ca_id ) {
-        Fanfic_Coauthors::invite_coauthor( $story_id, $ca_id, get_current_user_id() );
+        Fictop_Coauthors::invite_coauthor( $story_id, $ca_id, get_current_user_id() );
     }
 }
 ```
 
 In `handle_unified_story_form()` edit flow — diff current vs submitted:
 ```php
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    $submitted_ids = ! empty( $_POST['fanfic_story_coauthors'] )
-        ? array_map( 'absint', (array) $_POST['fanfic_story_coauthors'] )
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    $submitted_ids = ! empty( $_POST['fictop_story_coauthors'] )
+        ? array_map( 'absint', (array) $_POST['fictop_story_coauthors'] )
         : array();
 
-    $current_coauthors = Fanfic_Coauthors::get_all_story_coauthors( $story_id );
+    $current_coauthors = Fictop_Coauthors::get_all_story_coauthors( $story_id );
     $current_ids = wp_list_pluck( $current_coauthors, 'ID' );
 
     // New invitations
     $to_invite = array_diff( $submitted_ids, $current_ids );
     foreach ( $to_invite as $ca_id ) {
-        Fanfic_Coauthors::invite_coauthor( $story_id, $ca_id, get_current_user_id() );
+        Fictop_Coauthors::invite_coauthor( $story_id, $ca_id, get_current_user_id() );
     }
 
     // Removals (but NEVER remove original author)
@@ -682,7 +682,7 @@ if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
     $original_author = (int) get_post_field( 'post_author', $story_id );
     foreach ( $to_remove as $ca_id ) {
         if ( (int) $ca_id !== $original_author ) {
-            Fanfic_Coauthors::remove_coauthor( $story_id, $ca_id, get_current_user_id() );
+            Fictop_Coauthors::remove_coauthor( $story_id, $ca_id, get_current_user_id() );
         }
     }
 }
@@ -697,9 +697,9 @@ if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
 ### PHP data preparation (at top, where edit mode data is loaded):
 ```php
 $current_coauthors = array();
-if ( $is_edit_mode && class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    $accepted = Fanfic_Coauthors::get_story_coauthors( $story_id, 'accepted' );
-    $pending  = Fanfic_Coauthors::get_story_coauthors( $story_id, 'pending' );
+if ( $is_edit_mode && class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    $accepted = Fictop_Coauthors::get_story_coauthors( $story_id, 'accepted' );
+    $pending  = Fictop_Coauthors::get_story_coauthors( $story_id, 'pending' );
     foreach ( $accepted as $ca ) {
         $current_coauthors[] = array( 'id' => $ca->ID, 'display_name' => $ca->display_name, 'status' => 'accepted' );
     }
@@ -710,66 +710,66 @@ if ( $is_edit_mode && class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is
 ```
 
 ### HTML field (after language section, ~line 549):
-Guarded with `<?php if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) : ?>`:
+Guarded with `<?php if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) : ?>`:
 
 ```html
 <!-- Co-Authors -->
-<div class="fanfic-form-field fanfic-coauthors-field" data-max-coauthors="<?php echo esc_attr( Fanfic_Coauthors::MAX_COAUTHORS ); ?>">
-    <label for="fanfic_coauthor_search"><?php esc_html_e( 'Co-Authors', 'fanfiction-manager' ); ?></label>
-    <input type="text" id="fanfic_coauthor_search" class="fanfic-input" autocomplete="off"
-        placeholder="<?php esc_attr_e( 'Search users...', 'fanfiction-manager' ); ?>" />
-    <div class="fanfic-coauthor-results" role="listbox" aria-label="<?php esc_attr_e( 'User search results', 'fanfiction-manager' ); ?>"></div>
-    <div class="fanfic-selected-coauthors" aria-live="polite">
+<div class="fictop-form-field fictop-coauthors-field" data-max-coauthors="<?php echo esc_attr( Fictop_Coauthors::MAX_COAUTHORS ); ?>">
+    <label for="fictop_coauthor_search"><?php esc_html_e( 'Co-Authors', 'fictopolis' ); ?></label>
+    <input type="text" id="fictop_coauthor_search" class="fictop-input" autocomplete="off"
+        placeholder="<?php esc_attr_e( 'Search users...', 'fictopolis' ); ?>" />
+    <div class="fictop-coauthor-results" role="listbox" aria-label="<?php esc_attr_e( 'User search results', 'fictopolis' ); ?>"></div>
+    <div class="fictop-selected-coauthors" aria-live="polite">
         <?php foreach ( $current_coauthors as $coauthor ) : ?>
-            <span class="fanfic-selected-coauthor" data-id="<?php echo esc_attr( $coauthor['id'] ); ?>">
+            <span class="fictop-selected-coauthor" data-id="<?php echo esc_attr( $coauthor['id'] ); ?>">
                 <?php echo get_avatar( $coauthor['id'], 20 ); ?>
                 <?php echo esc_html( $coauthor['display_name'] ); ?>
                 <?php if ( $coauthor['status'] === 'pending' ) : ?>
-                    <span class="fanfic-coauthor-status-badge"><?php esc_html_e( 'Pending', 'fanfiction-manager' ); ?></span>
+                    <span class="fictop-coauthor-status-badge"><?php esc_html_e( 'Pending', 'fictopolis' ); ?></span>
                 <?php endif; ?>
-                <button type="button" class="fanfic-remove-coauthor" aria-label="<?php esc_attr_e( 'Remove co-author', 'fanfiction-manager' ); ?>">&times;</button>
-                <input type="hidden" name="fanfic_story_coauthors[]" value="<?php echo esc_attr( $coauthor['id'] ); ?>">
+                <button type="button" class="fictop-remove-coauthor" aria-label="<?php esc_attr_e( 'Remove co-author', 'fictopolis' ); ?>">&times;</button>
+                <input type="hidden" name="fictop_story_coauthors[]" value="<?php echo esc_attr( $coauthor['id'] ); ?>">
             </span>
         <?php endforeach; ?>
     </div>
-    <p class="description"><?php esc_html_e( 'Invite co-authors to collaborate. They will receive an invitation notification. Search requires at least 2 characters.', 'fanfiction-manager' ); ?></p>
+    <p class="description"><?php esc_html_e( 'Invite co-authors to collaborate. They will receive an invitation notification. Search requires at least 2 characters.', 'fictopolis' ); ?></p>
 </div>
 <?php endif; ?>
 ```
 
 ---
 
-## 9. JavaScript: `fanfiction-coauthors.js`
+## 9. JavaScript: `fictopolis-coauthors.js`
 
-**File:** `assets/js/fanfiction-coauthors.js` (NEW FILE)
+**File:** `assets/js/fictopolis-coauthors.js` (NEW FILE)
 
-Structural clone of `assets/js/fanfiction-fandoms.js`. Key differences:
+Structural clone of `assets/js/fictopolis-fandoms.js`. Key differences:
 
 | Fandoms | Co-Authors |
 |---------|------------|
-| `.fanfic-fandoms-field` | `.fanfic-coauthors-field` |
-| `#fanfic_fandom_search` | `#fanfic_coauthor_search` |
-| `.fanfic-fandom-results` | `.fanfic-coauthor-results` |
-| `.fanfic-selected-fandoms` | `.fanfic-selected-coauthors` |
-| `fanfic_story_fandoms[]` | `fanfic_story_coauthors[]` |
-| `.fanfic-selected-fandom` | `.fanfic-selected-coauthor` |
-| `.fanfic-remove-fandom` | `.fanfic-remove-coauthor` |
-| `fanficFandoms.restUrl` | `fanficCoauthors.restUrl` |
-| `fanficFandoms.restNonce` | `fanficCoauthors.restNonce` |
+| `.fictop-fandoms-field` | `.fictop-coauthors-field` |
+| `#fictop_fandom_search` | `#fictop_coauthor_search` |
+| `.fictop-fandom-results` | `.fictop-coauthor-results` |
+| `.fictop-selected-fandoms` | `.fictop-selected-coauthors` |
+| `fictop_story_fandoms[]` | `fictop_story_coauthors[]` |
+| `.fictop-selected-fandom` | `.fictop-selected-coauthor` |
+| `.fictop-remove-fandom` | `.fictop-remove-coauthor` |
+| `fictopFandoms.restUrl` | `fictopCoauthors.restUrl` |
+| `fictopFandoms.restNonce` | `fictopCoauthors.restNonce` |
 | `data-max-fandoms` | `data-max-coauthors` |
 
 **Additional differences from fandoms.js:**
-- REST URL points to `fanfic/v1/users/search`
+- REST URL points to `fictopolis/v1/users/search`
 - Pass `story_id` as query param: `url + '?q=' + query + '&story_id=' + storyId + '&limit=20'`
-- Search results render with avatar: `<img src="item.avatar_url" class="fanfic-coauthor-avatar" /> <span>item.display_name</span>` (no count)
+- Search results render with avatar: `<img src="item.avatar_url" class="fictop-coauthor-avatar" /> <span>item.display_name</span>` (no count)
 - Selected items include avatar via `get_avatar` (server-rendered for existing, JS-created for new)
 - No "original work" checkbox logic (that's fandom-specific)
 - `data-label` attribute stores `display_name` for selected items
 
 ### Localized data object:
 ```javascript
-fanficCoauthors = {
-    restUrl: '/wp-json/fanfic/v1/users/search',
+fictopCoauthors = {
+    restUrl: '/wp-json/fictopolis/v1/users/search',
     restNonce: 'wp_rest_nonce_value',
     maxCoauthors: 5,
     storyId: 0,  // current story ID in edit mode, 0 for create
@@ -781,25 +781,25 @@ fanficCoauthors = {
 
 ---
 
-## 10. Dashboard JS: `fanfiction-coauthors-dashboard.js`
+## 10. Dashboard JS: `fictopolis-coauthors-dashboard.js`
 
-**File:** `assets/js/fanfiction-coauthors-dashboard.js` (NEW FILE)
+**File:** `assets/js/fictopolis-coauthors-dashboard.js` (NEW FILE)
 
 Handles Accept/Refuse buttons on the dashboard invitation section:
 
 ```javascript
-/* global fanficCoauthorsDashboard */
+/* global fictopCoauthorsDashboard */
 (function() {
     'use strict';
 
     function handleInvitation(storyId, response) {
         var formData = new FormData();
-        formData.append('action', 'fanfic_respond_coauthor');
+        formData.append('action', 'fictop_respond_coauthor');
         formData.append('story_id', storyId);
         formData.append('response', response);
-        formData.append('nonce', fanficCoauthorsDashboard.nonce);
+        formData.append('nonce', fictopCoauthorsDashboard.nonce);
 
-        fetch(fanficCoauthorsDashboard.ajaxUrl, {
+        fetch(fictopCoauthorsDashboard.ajaxUrl, {
             method: 'POST',
             body: formData,
             credentials: 'same-origin'
@@ -807,12 +807,12 @@ Handles Accept/Refuse buttons on the dashboard invitation section:
         .then(function(res) { return res.json(); })
         .then(function(data) {
             if (data.success) {
-                var item = document.querySelector('.fanfic-invitation-item[data-story-id="' + storyId + '"]');
+                var item = document.querySelector('.fictop-invitation-item[data-story-id="' + storyId + '"]');
                 if (item) item.remove();
 
-                var list = document.querySelector('.fanfic-invitations-list');
+                var list = document.querySelector('.fictop-invitations-list');
                 if (list && !list.children.length) {
-                    var section = document.querySelector('.fanfic-dashboard-invitations');
+                    var section = document.querySelector('.fictop-dashboard-invitations');
                     if (section) section.remove();
                 }
             }
@@ -820,58 +820,58 @@ Handles Accept/Refuse buttons on the dashboard invitation section:
     }
 
     document.addEventListener('click', function(e) {
-        if (e.target.classList.contains('fanfic-accept-invitation')) {
+        if (e.target.classList.contains('fictop-accept-invitation')) {
             handleInvitation(e.target.dataset.storyId, 'accept');
         }
-        if (e.target.classList.contains('fanfic-refuse-invitation')) {
+        if (e.target.classList.contains('fictop-refuse-invitation')) {
             handleInvitation(e.target.dataset.storyId, 'refuse');
         }
     });
 })();
 ```
 
-Localized data: `fanficCoauthorsDashboard = { ajaxUrl, nonce }`
+Localized data: `fictopCoauthorsDashboard = { ajaxUrl, nonce }`
 
 ---
 
 ## 11. Script Enqueue
 
-**File:** `includes/class-fanfic-core.php`
+**File:** `includes/class-fictop-core.php`
 
-### Load class in `load_dependencies()` (~line 229, after `class-fanfic-follows.php`):
+### Load class in `load_dependencies()` (~line 229, after `class-fictop-follows.php`):
 ```php
-require_once FANFIC_INCLUDES_DIR . 'class-fanfic-coauthors.php';
+require_once FICTOP_INCLUDES_DIR . 'class-fictop-coauthors.php';
 ```
 
 ### Initialize in `init_hooks()`:
 ```php
-Fanfic_Coauthors::init();
+Fictop_Coauthors::init();
 ```
 
 ### Enqueue story form JS (in `enqueue_frontend_assets()`, after fandoms enqueue block):
 Only on story form pages:
 ```php
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    wp_enqueue_script( 'fanfiction-coauthors', FANFIC_PLUGIN_URL . 'assets/js/fanfiction-coauthors.js', array(), FANFIC_VERSION, true );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    wp_enqueue_script( 'fictopolis-coauthors', FICTOP_PLUGIN_URL . 'assets/js/fictopolis-coauthors.js', array(), FICTOP_VERSION, true );
 
     $story_id = isset( $_GET['story_id'] ) ? absint( $_GET['story_id'] ) : 0;
-    wp_localize_script( 'fanfiction-coauthors', 'fanficCoauthors', array(
-        'restUrl'      => esc_url_raw( rest_url( 'fanfic/v1/users/search' ) ),
+    wp_localize_script( 'fictopolis-coauthors', 'fictopCoauthors', array(
+        'restUrl'      => esc_url_raw( rest_url( 'fictopolis/v1/users/search' ) ),
         'restNonce'    => wp_create_nonce( 'wp_rest' ),
-        'maxCoauthors' => Fanfic_Coauthors::MAX_COAUTHORS,
+        'maxCoauthors' => Fictop_Coauthors::MAX_COAUTHORS,
         'storyId'      => $story_id,
-        'strings'      => array( 'remove' => __( 'Remove co-author', 'fanfiction-manager' ) ),
+        'strings'      => array( 'remove' => __( 'Remove co-author', 'fictopolis' ) ),
     ) );
 }
 ```
 
 ### Enqueue dashboard JS (on dashboard template pages):
 ```php
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    wp_enqueue_script( 'fanfiction-coauthors-dashboard', FANFIC_PLUGIN_URL . 'assets/js/fanfiction-coauthors-dashboard.js', array(), FANFIC_VERSION, true );
-    wp_localize_script( 'fanfiction-coauthors-dashboard', 'fanficCoauthorsDashboard', array(
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    wp_enqueue_script( 'fictopolis-coauthors-dashboard', FICTOP_PLUGIN_URL . 'assets/js/fictopolis-coauthors-dashboard.js', array(), FICTOP_VERSION, true );
+    wp_localize_script( 'fictopolis-coauthors-dashboard', 'fictopCoauthorsDashboard', array(
         'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-        'nonce'   => wp_create_nonce( 'fanfic_ajax_nonce' ),
+        'nonce'   => wp_create_nonce( 'fictop_ajax_nonce' ),
     ) );
 }
 ```
@@ -887,28 +887,28 @@ if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
 ```php
 <?php
 $pending_invitations = array();
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    $pending_invitations = Fanfic_Coauthors::get_pending_invitations( $user_id );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    $pending_invitations = Fictop_Coauthors::get_pending_invitations( $user_id );
 }
 if ( ! empty( $pending_invitations ) ) :
 ?>
-<section class="fanfic-dashboard-invitations" aria-labelledby="invitations-heading">
-    <h2 id="invitations-heading"><?php esc_html_e( 'Co-Author Invitations', 'fanfiction-manager' ); ?></h2>
-    <div class="fanfic-invitations-list">
+<section class="fictop-dashboard-invitations" aria-labelledby="invitations-heading">
+    <h2 id="invitations-heading"><?php esc_html_e( 'Co-Author Invitations', 'fictopolis' ); ?></h2>
+    <div class="fictop-invitations-list">
         <?php foreach ( $pending_invitations as $invitation ) : ?>
-            <div class="fanfic-invitation-item" data-story-id="<?php echo esc_attr( $invitation->story_id ); ?>">
+            <div class="fictop-invitation-item" data-story-id="<?php echo esc_attr( $invitation->story_id ); ?>">
                 <p><?php printf(
                     /* translators: %1$s: inviter name, %2$s: story title link */
-                    esc_html__( '%1$s is asking you to co-author "%2$s"', 'fanfiction-manager' ),
+                    esc_html__( '%1$s is asking you to co-author "%2$s"', 'fictopolis' ),
                     '<strong>' . esc_html( $invitation->inviter_name ) . '</strong>',
                     '<a href="' . esc_url( get_permalink( $invitation->story_id ) ) . '">' . esc_html( $invitation->story_title ) . '</a>'
                 ); ?></p>
-                <div class="fanfic-invitation-actions">
-                    <button type="button" class="fanfic-button fanfic-accept-invitation" data-story-id="<?php echo esc_attr( $invitation->story_id ); ?>">
-                        <?php esc_html_e( 'Accept', 'fanfiction-manager' ); ?>
+                <div class="fictop-invitation-actions">
+                    <button type="button" class="fictop-button fictop-accept-invitation" data-story-id="<?php echo esc_attr( $invitation->story_id ); ?>">
+                        <?php esc_html_e( 'Accept', 'fictopolis' ); ?>
                     </button>
-                    <button type="button" class="fanfic-button danger fanfic-refuse-invitation" data-story-id="<?php echo esc_attr( $invitation->story_id ); ?>">
-                        <?php esc_html_e( 'Refuse', 'fanfiction-manager' ); ?>
+                    <button type="button" class="fictop-button danger fictop-refuse-invitation" data-story-id="<?php echo esc_attr( $invitation->story_id ); ?>">
+                        <?php esc_html_e( 'Refuse', 'fictopolis' ); ?>
                     </button>
                 </div>
             </div>
@@ -924,12 +924,12 @@ Modify the WP_Query (~line 193) to include co-authored stories:
 
 ```php
 $coauthored_ids = array();
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    $coauthored_ids = Fanfic_Coauthors::get_user_coauthored_stories( $user_id, 'accepted' );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    $coauthored_ids = Fictop_Coauthors::get_user_coauthored_stories( $user_id, 'accepted' );
 }
 
 $query_args = array(
-    'post_type'      => 'fanfiction_story',
+    'post_type'      => 'fictopolis_story',
     'post_status'    => array( 'publish', 'draft', 'pending' ),
     'posts_per_page' => $posts_per_page,
     'paged'          => $paged,
@@ -939,7 +939,7 @@ $query_args = array(
 
 if ( ! empty( $coauthored_ids ) ) {
     $query_args['author'] = $user_id;
-    $query_args['fanfic_include_coauthored'] = $coauthored_ids;
+    $query_args['fictop_include_coauthored'] = $coauthored_ids;
 } else {
     $query_args['author'] = $user_id;
 }
@@ -949,9 +949,9 @@ $query = new WP_Query( $query_args );
 
 ### 12c. "Co-author" badge in story row (~line 260, after title):
 ```php
-<?php if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled()
+<?php if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled()
            && (int) get_post_field( 'post_author', $story_id ) !== $user_id ) : ?>
-    <span class="fanfic-badge fanfic-badge-coauthor"><?php esc_html_e( 'Co-author', 'fanfiction-manager' ); ?></span>
+    <span class="fictop-badge fictop-badge-coauthor"><?php esc_html_e( 'Co-author', 'fictopolis' ); ?></span>
 <?php endif; ?>
 ```
 
@@ -967,7 +967,7 @@ Wrap the existing delete form with:
 
 ## 13. Author Profile — Separate Story Lists
 
-**File:** `includes/shortcodes/class-fanfic-shortcodes-author.php`
+**File:** `includes/shortcodes/class-fictop-shortcodes-author.php`
 
 ### New shortcode: `[author-coauthored-stories]`
 Register alongside existing shortcodes (~line 32):
@@ -978,7 +978,7 @@ add_shortcode( 'author-coauthored-stories', array( __CLASS__, 'coauthored_storie
 Implementation:
 ```php
 public static function coauthored_stories( $atts ) {
-    if ( ! class_exists( 'Fanfic_Coauthors' ) || ! Fanfic_Coauthors::is_enabled() ) {
+    if ( ! class_exists( 'Fictop_Coauthors' ) || ! Fictop_Coauthors::is_enabled() ) {
         return '';
     }
 
@@ -994,14 +994,14 @@ public static function coauthored_stories( $atts ) {
         return '';
     }
 
-    $coauthored_ids = Fanfic_Coauthors::get_user_coauthored_stories( $author_id, 'accepted' );
+    $coauthored_ids = Fictop_Coauthors::get_user_coauthored_stories( $author_id, 'accepted' );
     if ( empty( $coauthored_ids ) ) {
         return '';
     }
 
     $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
     $query_args = array(
-        'post_type'      => 'fanfiction_story',
+        'post_type'      => 'fictopolis_story',
         'post_status'    => 'publish',
         'post__in'       => $coauthored_ids,
         'posts_per_page' => absint( $atts['limit'] ),
@@ -1017,7 +1017,7 @@ public static function coauthored_stories( $atts ) {
         return '';
     }
 
-    $output = '<h2>' . esc_html__( 'Co-Authored Stories', 'fanfiction-manager' ) . '</h2>';
+    $output = '<h2>' . esc_html__( 'Co-Authored Stories', 'fictopolis' ) . '</h2>';
     $output .= '<div class="author-stories-list author-coauthored-stories-list">';
 
     while ( $stories->have_posts() ) {
@@ -1039,15 +1039,15 @@ public static function coauthored_stories( $atts ) {
 ### Modify default profile template
 **File:** `templates/template-profile-view.php`
 
-In `fanfic_get_default_profile_view_template()`, add the co-authored stories section after the stories section:
+In `fictop_get_default_profile_view_template()`, add the co-authored stories section after the stories section:
 
 ```html
-<div class="fanfic-profile-stories">
+<div class="fictop-profile-stories">
     <h2>Stories</h2>
     [author-story-list]
 </div>
 
-<div class="fanfic-profile-coauthored-stories">
+<div class="fictop-profile-coauthored-stories">
     [author-coauthored-stories]
 </div>
 ```
@@ -1062,28 +1062,28 @@ The `[author-coauthored-stories]` shortcode renders nothing when disabled or no 
 
 ### 14a. Story view — `[story-author-link]` shortcode
 
-**File:** `includes/shortcodes/class-fanfic-shortcodes-story.php`
+**File:** `includes/shortcodes/class-fictop-shortcodes-story.php`
 
 Modify `story_author_link()` (~line 132):
 
 ```php
 public static function story_author_link( $atts ) {
-    $story_id = Fanfic_Shortcodes::get_current_story_id();
+    $story_id = Fictop_Shortcodes::get_current_story_id();
     if ( ! $story_id ) {
         return '';
     }
 
     $author_id = get_post_field( 'post_author', $story_id );
     $author_name = get_the_author_meta( 'display_name', $author_id );
-    $author_url = fanfic_get_user_profile_url( $author_id );
+    $author_url = fictop_get_user_profile_url( $author_id );
     $links = array();
     $links[] = sprintf( '<a href="%s" class="story-author-link">%s</a>', esc_url( $author_url ), esc_html( $author_name ) );
 
     // Append co-authors when feature is enabled
-    if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-        $coauthors = Fanfic_Coauthors::get_story_coauthors( $story_id, 'accepted' );
+    if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+        $coauthors = Fictop_Coauthors::get_story_coauthors( $story_id, 'accepted' );
         foreach ( $coauthors as $ca ) {
-            $ca_url = fanfic_get_user_profile_url( $ca->ID );
+            $ca_url = fictop_get_user_profile_url( $ca->ID );
             $links[] = sprintf( '<a href="%s" class="story-author-link story-coauthor-link">%s</a>', esc_url( $ca_url ), esc_html( $ca->display_name ) );
         }
     }
@@ -1094,9 +1094,9 @@ public static function story_author_link( $atts ) {
 
 ### 14b. Story card (search results / browse)
 
-**File:** `includes/functions.php` — `fanfic_get_story_card_html()` (~line 2960)
+**File:** `includes/functions.php` — `fictop_get_story_card_html()` (~line 2960)
 
-Co-author data for story cards comes from the **preloaded search index** (see Section 16e) — NOT from per-card DB queries. The `fanfic_preload_story_card_index_data()` function batch-loads `coauthor_ids` and `coauthor_names` for all stories on the page in a single query, then `fanfic_get_story_card_html()` renders them from cache. See Section 16e for the full implementation.
+Co-author data for story cards comes from the **preloaded search index** (see Section 16e) — NOT from per-card DB queries. The `fictop_preload_story_card_index_data()` function batch-loads `coauthor_ids` and `coauthor_names` for all stories on the page in a single query, then `fictop_get_story_card_html()` renders them from cache. See Section 16e for the full implementation.
 
 ### 14c. Chapter attribution
 
@@ -1106,46 +1106,46 @@ Chapters already use `post_author` which is set to `$current_user->ID` during cr
 
 ## 15. CSS
 
-**File:** `assets/css/fanfiction-frontend.css`
+**File:** `assets/css/fictopolis-frontend.css`
 
 ```css
 /* === Co-Author Field (story form) === */
-.fanfic-coauthor-results {
-    /* Mirror .fanfic-fandom-results */
+.fictop-coauthor-results {
+    /* Mirror .fictop-fandom-results */
 }
-.fanfic-coauthor-result {
+.fictop-coauthor-result {
     display: flex;
     align-items: center;
     gap: 0.5em;
     cursor: pointer;
 }
-.fanfic-coauthor-result img {
+.fictop-coauthor-result img {
     border-radius: 50%;
     width: 24px;
     height: 24px;
 }
-.fanfic-selected-coauthor {
-    /* Mirror .fanfic-selected-fandom */
+.fictop-selected-coauthor {
+    /* Mirror .fictop-selected-fandom */
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
 }
-.fanfic-selected-coauthor img {
+.fictop-selected-coauthor img {
     border-radius: 50%;
     width: 20px;
     height: 20px;
 }
-.fanfic-coauthor-status-badge {
+.fictop-coauthor-status-badge {
     font-size: 0.75em;
     opacity: 0.7;
     font-style: italic;
 }
-.fanfic-remove-coauthor {
-    /* Mirror .fanfic-remove-fandom */
+.fictop-remove-coauthor {
+    /* Mirror .fictop-remove-fandom */
 }
 
 /* === Co-Author Badge (dashboard) === */
-.fanfic-badge-coauthor {
+.fictop-badge-coauthor {
     background-color: #2271b1;
     color: #fff;
     font-size: 0.75em;
@@ -1155,24 +1155,24 @@ Chapters already use `post_author` which is set to `$current_user->ID` during cr
 }
 
 /* === Invitation Section (dashboard) === */
-.fanfic-dashboard-invitations {
+.fictop-dashboard-invitations {
     margin-bottom: 2em;
     padding: 1em;
     background: #fff9e5;
     border: 1px solid #ffcc00;
     border-radius: 4px;
 }
-.fanfic-invitation-item {
+.fictop-invitation-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0.75em 0;
     border-bottom: 1px solid #eee;
 }
-.fanfic-invitation-item:last-child {
+.fictop-invitation-item:last-child {
     border-bottom: none;
 }
-.fanfic-invitation-actions {
+.fictop-invitation-actions {
     display: flex;
     gap: 0.5em;
     flex-shrink: 0;
@@ -1183,11 +1183,11 @@ Chapters already use `post_author` which is set to `$current_user->ID` during cr
 
 ## 16. Search Index Integration (CRITICAL)
 
-The `wp_fanfic_story_search_index` table is the **single source of truth** for rendering story cards and executing searches. Co-author data MUST be indexed there.
+The `wp_fictop_story_search_index` table is the **single source of truth** for rendering story cards and executing searches. Co-author data MUST be indexed there.
 
 ### 16a. Schema Change — Search Index Table
 
-**File:** `includes/class-fanfic-database-setup.php` (~line 430, in the search index CREATE TABLE)
+**File:** `includes/class-fictop-database-setup.php` (~line 430, in the search index CREATE TABLE)
 
 Add two columns after `author_id`:
 ```sql
@@ -1200,13 +1200,13 @@ coauthor_names VARCHAR(1000) DEFAULT '',
 
 ### 16b. Index Building — `build_index_text()`
 
-**File:** `includes/class-fanfic-search-index.php` — `build_index_text()` (~line 234)
+**File:** `includes/class-fictop-search-index.php` — `build_index_text()` (~line 234)
 
 After the primary author name is added to `$parts`, append co-author names:
 ```php
 // Add co-author names to indexed text (for FULLTEXT search by co-author name)
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    $coauthors = Fanfic_Coauthors::get_story_coauthors( $story_id, 'accepted' );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    $coauthors = Fictop_Coauthors::get_story_coauthors( $story_id, 'accepted' );
     foreach ( $coauthors as $ca ) {
         $parts[] = $ca->display_name;
     }
@@ -1217,14 +1217,14 @@ This ensures searching for a co-author's name finds the story.
 
 ### 16c. Index Update — `update_index()`
 
-**File:** `includes/class-fanfic-search-index.php` — `update_index()` (~line 667)
+**File:** `includes/class-fictop-search-index.php` — `update_index()` (~line 667)
 
 In the data array built for `$wpdb->replace()`, add:
 ```php
 $coauthor_ids_str   = '';
 $coauthor_names_str = '';
-if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
-    $coauthors = Fanfic_Coauthors::get_story_coauthors( $story_id, 'accepted' );
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
+    $coauthors = Fictop_Coauthors::get_story_coauthors( $story_id, 'accepted' );
     if ( ! empty( $coauthors ) ) {
         $coauthor_ids_str   = implode( ',', wp_list_pluck( $coauthors, 'ID' ) );
         $coauthor_names_str = implode( ', ', wp_list_pluck( $coauthors, 'display_name' ) );
@@ -1238,7 +1238,7 @@ if ( class_exists( 'Fanfic_Coauthors' ) && Fanfic_Coauthors::is_enabled() ) {
 
 ### 16d. Story Card Preloading
 
-**File:** `includes/functions.php` — `fanfic_preload_story_card_index_data()` (~line 2790)
+**File:** `includes/functions.php` — `fictop_preload_story_card_index_data()` (~line 2790)
 
 Add `coauthor_ids` and `coauthor_names` to the SELECT query:
 ```sql
@@ -1254,7 +1254,7 @@ Add to the cached array per story:
 'coauthor_names' => (string) ($row['coauthor_names'] ?? ''),
 ```
 
-Update defaults in `fanfic_get_story_card_index_data()`:
+Update defaults in `fictop_get_story_card_index_data()`:
 ```php
 $defaults = array(
     'language_slug'        => '',
@@ -1268,11 +1268,11 @@ $defaults = array(
 
 ### 16e. Story Card Rendering
 
-**File:** `includes/functions.php` — `fanfic_get_story_card_html()` (~line 2960)
+**File:** `includes/functions.php` — `fictop_get_story_card_html()` (~line 2960)
 
 Use preloaded index data (NOT per-card DB queries):
 ```php
-$card_index_data = fanfic_get_story_card_index_data( $story_id );
+$card_index_data = fictop_get_story_card_index_data( $story_id );
 $coauthor_names = $card_index_data['coauthor_names'];
 $coauthor_ids_str = $card_index_data['coauthor_ids'];
 
@@ -1283,7 +1283,7 @@ if ( ! empty( $coauthor_names ) && ! empty( $coauthor_ids_str ) ) {
     $ca_names = array_map( 'trim', explode( ',', $coauthor_names ) );
     foreach ( $ca_ids as $i => $ca_id ) {
         if ( isset( $ca_names[ $i ] ) ) {
-            $coauthor_html .= ', <a href="' . esc_url( fanfic_get_user_profile_url( $ca_id ) ) . '">'
+            $coauthor_html .= ', <a href="' . esc_url( fictop_get_user_profile_url( $ca_id ) ) . '">'
                 . esc_html( $ca_names[ $i ] ) . '</a>';
         }
     }
@@ -1294,13 +1294,13 @@ Append `$coauthor_html` after the primary author link in the card output. This a
 
 ### 16f. Re-indexing Hooks
 
-**File:** `includes/class-fanfic-coauthors.php` — triggered from data methods
+**File:** `includes/class-fictop-coauthors.php` — triggered from data methods
 
 When co-author status changes, trigger search index update:
 ```php
 // After accept_invitation(), remove_coauthor():
-if ( class_exists( 'Fanfic_Search_Index' ) ) {
-    Fanfic_Search_Index::update_index( $story_id );
+if ( class_exists( 'Fictop_Search_Index' ) ) {
+    Fictop_Search_Index::update_index( $story_id );
 }
 ```
 
@@ -1329,7 +1329,7 @@ public static function on_coauthor_profile_update( $user_id, $old_user_data ) {
     // Re-index all stories where this user is a co-author
     $story_ids = self::get_user_coauthored_stories( $user_id, 'accepted' );
     foreach ( $story_ids as $sid ) {
-        Fanfic_Search_Index::update_index( $sid );
+        Fictop_Search_Index::update_index( $sid );
     }
 }
 ```
@@ -1339,13 +1339,13 @@ public static function on_coauthor_profile_update( $user_id, $old_user_data ) {
 In `notify_feature_disabled()` and `notify_feature_enabled()`, after sending notifications:
 ```php
 global $wpdb;
-$table = $wpdb->prefix . 'fanfic_coauthors';
+$table = $wpdb->prefix . 'fictop_coauthors';
 $story_ids = $wpdb->get_col(
     "SELECT DISTINCT story_id FROM {$table} WHERE status IN ('pending', 'accepted')"
 );
-if ( class_exists( 'Fanfic_Search_Index' ) ) {
+if ( class_exists( 'Fictop_Search_Index' ) ) {
     foreach ( $story_ids as $sid ) {
-        Fanfic_Search_Index::update_index( absint( $sid ) );
+        Fictop_Search_Index::update_index( absint( $sid ) );
     }
 }
 ```
@@ -1355,30 +1355,30 @@ if ( class_exists( 'Fanfic_Search_Index' ) ) {
 ## 17. Performance Considerations
 
 - **Static cache in `is_coauthor()`**: Use `private static $coauthor_cache = array()` to avoid repeated DB queries within a single request. Key: `"$story_id:$user_id"`. Critical because `map_meta_cap` is called frequently.
-- **Story cards use preloaded index data**: Co-author names/IDs come from `fanfic_preload_story_card_index_data()` — zero additional queries per card.
+- **Story cards use preloaded index data**: Co-author names/IDs come from `fictop_preload_story_card_index_data()` — zero additional queries per card.
 - **Dashboard query**: Single `WP_Query` with `OR` clause via `posts_where` filter instead of two separate queries.
 
 ---
 
 ## Implementation Order
 
-1. Database — co-authors table + search index columns (`class-fanfic-database-setup.php`)
-2. Settings toggle (`class-fanfic-settings.php`)
-3. Core class (`class-fanfic-coauthors.php` — new file)
-4. Class loading + init (`class-fanfic-core.php`)
-5. Notification types (`class-fanfic-notifications.php`)
-6. Search index integration (`class-fanfic-search-index.php`)
-7. Permission system (`class-fanfic-roles-caps.php`)
-7. Chapter handler (`class-fanfic-chapter-handler.php`)
-8. Story handler (`class-fanfic-story-handler.php`)
-9. JavaScript — story form autocomplete (`fanfiction-coauthors.js` — new file)
-10. JavaScript — dashboard invitations (`fanfiction-coauthors-dashboard.js` — new file)
+1. Database — co-authors table + search index columns (`class-fictop-database-setup.php`)
+2. Settings toggle (`class-fictop-settings.php`)
+3. Core class (`class-fictop-coauthors.php` — new file)
+4. Class loading + init (`class-fictop-core.php`)
+5. Notification types (`class-fictop-notifications.php`)
+6. Search index integration (`class-fictop-search-index.php`)
+7. Permission system (`class-fictop-roles-caps.php`)
+7. Chapter handler (`class-fictop-chapter-handler.php`)
+8. Story handler (`class-fictop-story-handler.php`)
+9. JavaScript — story form autocomplete (`fictopolis-coauthors.js` — new file)
+10. JavaScript — dashboard invitations (`fictopolis-coauthors-dashboard.js` — new file)
 11. Story form template (`template-story-form.php`)
-12. Script enqueue (`class-fanfic-core.php`)
+12. Script enqueue (`class-fictop-core.php`)
 13. Dashboard template (`template-dashboard.php`)
-14. Author profile shortcode + template (`class-fanfic-shortcodes-author.php`, `template-profile-view.php`)
-15. Display changes — story view shortcode + story card (`class-fanfic-shortcodes-story.php`, `functions.php`)
-16. CSS (`fanfiction-frontend.css`)
+14. Author profile shortcode + template (`class-fictop-shortcodes-author.php`, `template-profile-view.php`)
+15. Display changes — story view shortcode + story card (`class-fictop-shortcodes-story.php`, `functions.php`)
+16. CSS (`fictopolis-frontend.css`)
 
 ---
 
@@ -1387,34 +1387,34 @@ if ( class_exists( 'Fanfic_Search_Index' ) ) {
 ### New Files (3)
 | File | Purpose |
 |------|---------|
-| `includes/class-fanfic-coauthors.php` | Core co-author class with all data methods, REST endpoint, AJAX handlers |
-| `assets/js/fanfiction-coauthors.js` | Autocomplete search for co-author selection in story form |
-| `assets/js/fanfiction-coauthors-dashboard.js` | Accept/Refuse invitation buttons on dashboard |
+| `includes/class-fictop-coauthors.php` | Core co-author class with all data methods, REST endpoint, AJAX handlers |
+| `assets/js/fictopolis-coauthors.js` | Autocomplete search for co-author selection in story form |
+| `assets/js/fictopolis-coauthors-dashboard.js` | Accept/Refuse invitation buttons on dashboard |
 
 ### Modified Files (14)
 | File | Changes |
 |------|---------|
-| `includes/class-fanfic-database-setup.php` | Add `wp_fanfic_coauthors` table + add `coauthor_ids`/`coauthor_names` columns to `wp_fanfic_story_search_index` |
-| `includes/class-fanfic-settings.php` | Add `enable_coauthors` setting, sanitization, UI checkbox, disable warning JS, toggle notification dispatch |
-| `includes/class-fanfic-core.php` | Load class, call init, enqueue JS files |
-| `includes/class-fanfic-notifications.php` | Add 6 type constants to class and `$valid_types` array |
-| `includes/class-fanfic-roles-caps.php` | Extend `map_meta_cap()` for co-author edit/delete/read permissions |
-| `includes/handlers/class-fanfic-chapter-handler.php` | Update 4 permission checks to include co-author check |
-| `includes/handlers/class-fanfic-story-handler.php` | Update edit permission + add co-author form processing in create/edit |
-| `includes/class-fanfic-search-index.php` | Add co-author names to `build_index_text()` + store co-author IDs/names in `update_index()` |
+| `includes/class-fictop-database-setup.php` | Add `wp_fictop_coauthors` table + add `coauthor_ids`/`coauthor_names` columns to `wp_fictop_story_search_index` |
+| `includes/class-fictop-settings.php` | Add `enable_coauthors` setting, sanitization, UI checkbox, disable warning JS, toggle notification dispatch |
+| `includes/class-fictop-core.php` | Load class, call init, enqueue JS files |
+| `includes/class-fictop-notifications.php` | Add 6 type constants to class and `$valid_types` array |
+| `includes/class-fictop-roles-caps.php` | Extend `map_meta_cap()` for co-author edit/delete/read permissions |
+| `includes/handlers/class-fictop-chapter-handler.php` | Update 4 permission checks to include co-author check |
+| `includes/handlers/class-fictop-story-handler.php` | Update edit permission + add co-author form processing in create/edit |
+| `includes/class-fictop-search-index.php` | Add co-author names to `build_index_text()` + store co-author IDs/names in `update_index()` |
 | `templates/template-story-form.php` | Add co-author autocomplete field UI |
 | `templates/template-dashboard.php` | Add invitation section + include co-authored stories in table + badge + hide delete |
-| `includes/shortcodes/class-fanfic-shortcodes-author.php` | Add `[author-coauthored-stories]` shortcode |
-| `includes/shortcodes/class-fanfic-shortcodes-story.php` | Modify `story_author_link()` to include co-authors |
+| `includes/shortcodes/class-fictop-shortcodes-author.php` | Add `[author-coauthored-stories]` shortcode |
+| `includes/shortcodes/class-fictop-shortcodes-story.php` | Modify `story_author_link()` to include co-authors |
 | `includes/functions.php` | Update story card preload + card rendering to use index-cached co-author data |
-| `assets/css/fanfiction-frontend.css` | Co-author field, badge, and invitation styling |
+| `assets/css/fictopolis-frontend.css` | Co-author field, badge, and invitation styling |
 | `templates/template-profile-view.php` | Add `[author-coauthored-stories]` to default template |
 
 ---
 
 ## Verification Checklist
 
-1. Activate plugin -> `wp_fanfic_coauthors` table is created
+1. Activate plugin -> `wp_fictop_coauthors` table is created
 2. Settings -> Enable co-authors toggle -> feature activates
 3. Create story as Author A -> co-author field appears -> search for Author B -> select -> save
 4. Author B's dashboard -> pending invitation appears with Accept/Refuse
