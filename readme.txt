@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.39
+Stable tag: 1.0.40
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,14 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.40 =
+* The Fanfiction menu has a new order, with the submenus Browse and Dashboard, and a link to register.
+* The menu follows the settings and the addresses of the site, and keeps the changes that you make to it.
+* The logout link in the menu no longer asks for confirmation.
+* The menu works the same way in block themes.
+* In the setup wizard and in the layout settings, you can add Fanfiction to a menu that the site already has.
+* The error, maintenance and password pages no longer show in the automatic page lists of the themes.
 
 = 1.0.39 =
 * Ready-made layouts for the story page, the chapter page and the story lists, on computers and on phones. Choose them in Layout. A template that you changed stays as the custom layout.
