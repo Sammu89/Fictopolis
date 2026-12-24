@@ -228,7 +228,6 @@ class Fanfic_Core {
 			Fanfic_Languages_Admin::init();
 			Fanfic_Custom_Taxonomies_Admin::init();
 
-			Fanfic_Moderation::init();
 			Fanfic_Moderation_Stamps::init();
 			Fanfic_Users_Admin::init();
 			Fanfic_Export_Import_Admin::init();
@@ -2221,7 +2220,6 @@ class Fanfic_Core {
 				array(
 					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 					'nonce'   => wp_create_nonce( 'fanfic_ajax_nonce' ),
-					'debug'   => defined( 'WP_DEBUG' ) && WP_DEBUG,
 					'isLoggedIn' => fanfic_effective_is_user_logged_in(),
 					'allowAnonymousReports' => $allow_anonymous_reports,
 					'reportRecaptchaSiteKey' => $report_recaptcha_site_key,

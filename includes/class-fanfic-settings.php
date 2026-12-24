@@ -3605,11 +3605,6 @@ class Fanfic_Settings {
 	}
 
 	/**
-	 * Handle delete data request
-	 *
-	 * @since 1.0.0
-	 */
-	/**
 	 * Handle homepage settings sync request
 	 *
 	 * Synchronizes WordPress front page settings with plugin homepage configuration.

@@ -191,7 +191,6 @@ class Fanfic_Chapter_Handler {
 		// Register form submission handlers
 		add_action( 'template_redirect', array( __CLASS__, 'handle_create_chapter_submission' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'handle_edit_chapter_submission' ) );
-		add_action( 'template_redirect', array( __CLASS__, 'handle_delete_chapter' ) );
 
 		// Register AJAX handlers for logged-in users
 		add_action( 'wp_ajax_fanfic_create_chapter', array( __CLASS__, 'handle_create_chapter_submission' ) );
@@ -812,52 +811,6 @@ class Fanfic_Chapter_Handler {
 		exit;
 	}
 
-	/**
-	 * Handle delete chapter action
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_delete_chapter() {
-		if ( ! isset( $_POST['fanfic_delete_chapter_submit'] ) ) {
-			return;
-		}
-
-		$chapter_id = isset( $_POST['fanfic_chapter_id'] ) ? absint( $_POST['fanfic_chapter_id'] ) : 0;
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_delete_chapter_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_delete_chapter_nonce'] ), 'fanfic_delete_chapter_' . $chapter_id ) ) {
-			return;
-		}
-
-		// Check if user is logged in
-		if ( ! is_user_logged_in() ) {
-			return;
-		}
-
-		$current_user = wp_get_current_user();
-		$chapter = get_post( $chapter_id );
-		$story_id = $chapter ? (int) $chapter->post_parent : 0;
-
-		// Check permissions
-		if ( ! $chapter || 'fanfiction_chapter' !== $chapter->post_type || $story_id <= 0 || ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
-			return;
-		}
-
-		// Get page URL helper - need to access Story Handler
-		require_once plugin_dir_path( __FILE__ ) . 'class-fanfic-story-handler.php';
-
-		// Delete the chapter
-		wp_delete_post( $chapter_id, true );
-
-		// Add success message
-		Fanfic_Flash_Messages::add_message( 'success', __( 'Chapter deleted successfully.', 'fanfiction-manager' ) );
-
-		// Redirect to manage stories
-		$redirect_url = Fanfic_Story_Handler::get_page_url_with_fallback( 'manage-stories' );
-		wp_safe_redirect( $redirect_url );
-		exit;
-	}
 
 	/**
 	 * AJAX handler for deleting a chapter

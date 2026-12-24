@@ -42,7 +42,6 @@ class Fanfic_Author_Dashboard {
 		add_action( 'wp_ajax_fanfic_story_delete', array( $this, 'handle_delete_story' ) );
 
 		// AJAX handlers for chapter operations
-		add_action( 'wp_ajax_fanfic_chapter_delete', array( $this, 'handle_delete_chapter' ) );
 		add_action( 'wp_ajax_fanfic_chapters_reorder', array( $this, 'handle_reorder_chapters' ) );
 
 		// Hook to automatically promote reader to author on first published story
@@ -176,113 +175,6 @@ class Fanfic_Author_Dashboard {
 		wp_send_json_success( $response );
 	}
 
-	/**
-	 * Handle chapter deletion.
-	 *
-	 * Permanently deletes a chapter.
-	 *
-	 * @since 1.0.0
-	 */
-	public function handle_delete_chapter() {
-		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fanfic_delete_chapter' ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Security verification failed. Please refresh the page and try again.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
-
-		// Check user capability
-		if ( ! current_user_can( 'delete_fanfiction_chapters' ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'You do not have permission to delete chapters.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
-
-		// Get chapter ID
-		$chapter_id = isset( $_POST['chapter_id'] ) ? absint( $_POST['chapter_id'] ) : 0;
-		if ( ! $chapter_id ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Chapter ID is required.', 'fanfiction-manager' ),
-				),
-				400
-			);
-		}
-
-		// Verify chapter exists
-		$chapter = get_post( $chapter_id );
-		if ( ! $chapter || $chapter->post_type !== 'fanfiction_chapter' ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Chapter not found.', 'fanfiction-manager' ),
-				),
-				404
-			);
-		}
-
-		$story_id = $chapter->post_parent;
-
-		// Verify story exists and user has permission
-		$story = get_post( $story_id );
-		if ( ! $story ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Parent story not found.', 'fanfiction-manager' ),
-				),
-				404
-			);
-		}
-
-		if ( ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'You do not have permission to delete chapters for this story.', 'fanfiction-manager' ),
-				),
-				403
-			);
-		}
-
-		// Delete the chapter permanently
-		$result = wp_delete_post( $chapter_id, true );
-
-		// Check for errors
-		if ( ! $result || is_wp_error( $result ) ) {
-			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
-			wp_send_json_error(
-				array(
-					'message' => sprintf( __( 'Failed to delete chapter: %s', 'fanfiction-manager' ), $error_message ),
-				),
-				500
-			);
-		}
-
-		// Verify the post was actually deleted
-		$verify = get_post( $chapter_id );
-		if ( $verify && 'trash' !== $verify->post_status ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Delete operation completed but chapter still exists in database.', 'fanfiction-manager' ),
-				),
-				500
-			);
-		}
-
-		// Prepare success response
-		$response = array(
-			'message' => __( 'Chapter deleted successfully.', 'fanfiction-manager' ),
-			'data'    => array(
-				'redirect_url' => fanfic_get_edit_story_url( $story_id ),
-			),
-		);
-
-		wp_send_json_success( $response );
-	}
 
 	/**
 	 * Handle chapter reordering.

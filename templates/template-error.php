@@ -2,7 +2,7 @@
 /**
  * Error Page Template
  *
- * Displays error messages passed via URL parameters or session.
+ * Displays error messages passed for the error code in the URL.
  *
  * @package FanfictionManager
  * @subpackage Templates
@@ -12,6 +12,12 @@
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+// Get the message of the error code in the URL
+$error_message = '';
+if ( isset( $_GET['error'] ) ) {
+	$error_message = fanfic_get_error_message_by_code( sanitize_text_field( wp_unslash( $_GET['error'] ) ) );
 }
 
 // Use generic message if no specific error provided

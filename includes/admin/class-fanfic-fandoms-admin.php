@@ -34,7 +34,6 @@ class Fanfic_Fandoms_Admin {
 		add_action( 'admin_post_fanfic_add_category', array( __CLASS__, 'handle_add_category' ) );
 		add_action( 'admin_post_fanfic_bulk_add_fandoms', array( __CLASS__, 'handle_bulk_add_fandoms' ) );
 		add_action( 'admin_post_fanfic_update_fandom', array( __CLASS__, 'handle_update_fandom' ) );
-		add_action( 'admin_post_fanfic_toggle_fandom', array( __CLASS__, 'handle_toggle_fandom' ) );
 		add_action( 'admin_post_fanfic_delete_fandom', array( __CLASS__, 'handle_delete_fandom' ) );
 		add_action( 'admin_post_fanfic_bulk_fandoms', array( __CLASS__, 'handle_bulk_fandoms' ) );
 		add_action( 'admin_post_fanfic_bulk_move_fandoms', array( __CLASS__, 'handle_bulk_move_fandoms' ) );
@@ -464,37 +463,6 @@ class Fanfic_Fandoms_Admin {
 		self::redirect_with_message( 'success', 'fandom_updated' );
 	}
 
-	/**
-	 * Handle toggle fandom status
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function handle_toggle_fandom() {
-		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( $_POST['fandom_id'] ) : 0;
-		self::check_admin_nonce( 'fanfic_toggle_fandom_' . $fandom_id, 'fanfic_toggle_fandom_nonce' );
-
-		if ( ! $fandom_id ) {
-			self::redirect_with_message( 'error', 'missing_fields' );
-		}
-
-		global $wpdb;
-		$table = self::get_fandoms_table();
-		$current = $wpdb->get_var(
-			$wpdb->prepare( "SELECT is_active FROM {$table} WHERE id = %d", $fandom_id )
-		);
-		$new_value = (int) ( (int) $current === 1 ? 0 : 1 );
-
-		$wpdb->update(
-			$table,
-			array( 'is_active' => $new_value ),
-			array( 'id' => $fandom_id ),
-			array( '%d' ),
-			array( '%d' )
-		);
-
-		self::redirect_with_message( 'success', 'fandom_updated' );
-	}
 
 	/**
 	 * Handle delete fandom

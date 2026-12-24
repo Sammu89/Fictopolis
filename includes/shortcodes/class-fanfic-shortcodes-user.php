@@ -23,19 +23,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Fanfic_Shortcodes_User {
 
-	/**
-	 * Initialize and register AJAX handlers
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function init() {
-		// Register AJAX handlers for notifications
-		add_action( 'wp_ajax_fanfic_mark_notification_read', array( __CLASS__, 'ajax_mark_notification_read' ) );
-		add_action( 'wp_ajax_fanfic_delete_notification', array( __CLASS__, 'ajax_delete_notification' ) );
-		add_action( 'wp_ajax_fanfic_mark_all_notifications_read', array( __CLASS__, 'ajax_mark_all_read' ) );
-		add_action( 'wp_ajax_fanfic_get_unread_count', array( __CLASS__, 'ajax_get_unread_count' ) );
-	}
 
 	/**
 	 * Register user dashboard shortcodes
@@ -785,121 +772,9 @@ class Fanfic_Shortcodes_User {
 		return max( 0, $count );
 	}
 
-	/**
-	 * AJAX: Mark notification as read
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_mark_notification_read() {
-		// Verify user is logged in
-		if ( ! is_user_logged_in() ) {
-			wp_send_json_error( array( 'message' => __( 'You must be logged in.', 'fanfiction-manager' ) ) );
-		}
 
-		// Get notification ID
-		$notification_id = isset( $_POST['notification_id'] ) ? absint( $_POST['notification_id'] ) : 0;
 
-		if ( ! $notification_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid notification ID.', 'fanfiction-manager' ) ) );
-		}
 
-		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fanfic_mark_read_' . $notification_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
-		}
-
-		// Mark as read using Phase 9 class
-		$result = Fanfic_Notifications::mark_as_read( $notification_id, get_current_user_id() );
-
-		if ( $result ) {
-			wp_send_json_success( array( 'message' => __( 'Notification marked as read.', 'fanfiction-manager' ) ) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Failed to mark notification as read.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX: Delete notification
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_delete_notification() {
-		// Verify user is logged in
-		if ( ! is_user_logged_in() ) {
-			wp_send_json_error( array( 'message' => __( 'You must be logged in.', 'fanfiction-manager' ) ) );
-		}
-
-		// Get notification ID
-		$notification_id = isset( $_POST['notification_id'] ) ? absint( $_POST['notification_id'] ) : 0;
-
-		if ( ! $notification_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid notification ID.', 'fanfiction-manager' ) ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fanfic_delete_notification_' . $notification_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
-		}
-
-		// Delete notification using Phase 9 class
-		$result = Fanfic_Notifications::delete_notification( $notification_id, get_current_user_id() );
-
-		if ( $result ) {
-			wp_send_json_success( array( 'message' => __( 'Notification deleted.', 'fanfiction-manager' ) ) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Failed to delete notification.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX: Mark all notifications as read
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_mark_all_read() {
-		// Verify user is logged in
-		if ( ! is_user_logged_in() ) {
-			wp_send_json_error( array( 'message' => __( 'You must be logged in.', 'fanfiction-manager' ) ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fanfic_notifications' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
-		}
-
-		// Mark all as read using Phase 9 class
-		$result = Fanfic_Notifications::mark_all_as_read( get_current_user_id() );
-
-		if ( $result !== false ) {
-			wp_send_json_success( array(
-				'message' => __( 'All notifications marked as read.', 'fanfiction-manager' ),
-				'count'   => $result,
-			) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Failed to mark all notifications as read.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX: Get unread notification count
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_get_unread_count() {
-		// Verify user is logged in
-		if ( ! is_user_logged_in() ) {
-			wp_send_json_error( array( 'message' => __( 'You must be logged in.', 'fanfiction-manager' ) ) );
-		}
-
-		// Get unread count using Phase 9 class
-		$count = Fanfic_Notifications::get_unread_count( get_current_user_id() );
-
-		wp_send_json_success( array( 'count' => $count ) );
-	}
 
 	/**
 	 * Notification bell icon shortcode

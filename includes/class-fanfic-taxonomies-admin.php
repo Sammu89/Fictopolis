@@ -40,9 +40,7 @@ class Fanfic_Taxonomies_Admin {
 	 */
 	public static function init() {
 		// Handle form submissions
-		add_action( 'admin_post_fanfic_save_fandom_settings', array( __CLASS__, 'save_fandom_settings' ) );
 		add_action( 'admin_post_fanfic_save_taxonomy_settings', array( __CLASS__, 'save_taxonomy_settings' ) );
-		add_action( 'admin_post_fanfic_save_language_settings', array( __CLASS__, 'save_language_settings' ) );
 
 		// Status taxonomy protection
 		add_action( 'admin_init', array( __CLASS__, 'block_required_status_term_deletion' ) );
@@ -636,12 +634,6 @@ class Fanfic_Taxonomies_Admin {
 	}
 
 	/**
-	 * Render Status tab content
-	 *
-	 * @since 1.2.0
-	 * @return void
-	 */
-	/**
 	 * Block deletion of the four required status terms via admin_init.
 	 *
 	 * Intercepts the delete action on edit-tags.php before WordPress processes it.
@@ -978,37 +970,6 @@ class Fanfic_Taxonomies_Admin {
 		}
 	}
 
-	/**
-	 * Save fandom classification settings
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function save_fandom_settings() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		if ( ! isset( $_POST['fanfic_save_fandom_settings_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_save_fandom_settings_nonce'] ) ), 'fanfic_save_fandom_settings' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		$enabled = isset( $_POST['enable_fandom_classification'] ) && '1' === $_POST['enable_fandom_classification'];
-		Fanfic_Settings::update_setting( 'enable_fandom_classification', $enabled );
-
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fanfiction-taxonomies',
-					'tab'     => 'general',
-					'success' => 'fandom_settings_saved',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-		exit;
-	}
 
 	/**
 	 * Save taxonomy feature settings

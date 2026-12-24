@@ -66,18 +66,6 @@ class Fanfic_Moderation {
 		}
 	}
 
-	/**
-	 * Initialize the moderation class
-	 *
-	 * Sets up WordPress hooks for moderation functionality.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function init() {
-		add_action( 'admin_post_fanfic_moderate_report', array( __CLASS__, 'moderate_report' ) );
-		add_action( 'admin_post_fanfic_moderate_comment', array( __CLASS__, 'moderate_comment_action' ) );
-	}
 
 	/**
 	 * Render moderation queue page
@@ -669,75 +657,6 @@ class Fanfic_Moderation {
 		<?php
 	}
 
-	/**
-	 * Moderate a report (approve or reject)
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function moderate_report() {
-		global $wpdb;
-
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		// Get report ID and action
-		$report_id = isset( $_POST['report_id'] ) ? absint( $_POST['report_id'] ) : 0;
-		$mod_action = isset( $_POST['mod_action'] ) ? sanitize_text_field( wp_unslash( $_POST['mod_action'] ) ) : '';
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_moderate_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_moderate_nonce'] ) ), 'fanfic_moderate_' . $report_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Validate action
-		if ( ! in_array( $mod_action, array( 'approve', 'reject' ), true ) ) {
-			wp_die( esc_html__( 'Invalid moderation action.', 'fanfiction-manager' ) );
-		}
-
-		// Update report status (using standardized status values)
-		$reports_table = $wpdb->prefix . 'fanfic_reports';
-		$new_status = 'approve' === $mod_action ? 'blocked' : 'dismissed';
-		$current_user_id = get_current_user_id();
-
-		$result = $wpdb->update(
-			$reports_table,
-			array(
-				'status'       => $new_status,
-				'moderator_id' => $current_user_id,
-				'updated_at'   => current_time( 'mysql' ),
-			),
-			array( 'id' => $report_id ),
-			array( '%s', '%d', '%s' ),
-			array( '%d' )
-		);
-
-		if ( false === $result ) {
-			wp_safe_redirect(
-				add_query_arg(
-					array(
-						'page'  => 'fanfiction-moderation',
-						'error' => 'update_failed',
-					),
-					admin_url( 'admin.php' )
-				)
-			);
-		} else {
-			wp_safe_redirect(
-				add_query_arg(
-					array(
-						'page'    => 'fanfiction-moderation',
-						'success' => $new_status,
-					),
-					admin_url( 'admin.php' )
-				)
-			);
-		}
-		exit;
-	}
 
 	/**
 	 * Display admin notices
@@ -785,93 +704,4 @@ class Fanfic_Moderation {
 		}
 	}
 
-	/**
-	 * Moderate comment action (approve, reject, delete, edit)
-	 *
-	 * Handles moderator actions on reported comments.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function moderate_comment_action() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
-		}
-
-		// Get comment ID and action
-		$comment_id = isset( $_POST['comment_id'] ) ? absint( $_POST['comment_id'] ) : 0;
-		$mod_action = isset( $_POST['mod_action'] ) ? sanitize_text_field( wp_unslash( $_POST['mod_action'] ) ) : '';
-
-		// Verify nonce
-		if ( ! isset( $_POST['fanfic_moderate_comment_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_moderate_comment_nonce'] ) ), 'fanfic_moderate_comment_' . $comment_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
-		}
-
-		// Validate action
-		$allowed_actions = array( 'approve', 'reject', 'delete', 'spam' );
-		if ( ! in_array( $mod_action, $allowed_actions, true ) ) {
-			wp_die( esc_html__( 'Invalid moderation action.', 'fanfiction-manager' ) );
-		}
-
-		// Get comment
-		$comment = get_comment( $comment_id );
-		if ( ! $comment ) {
-			wp_safe_redirect(
-				add_query_arg(
-					array(
-						'page'  => 'fanfiction-moderation',
-						'error' => 'comment_not_found',
-					),
-					admin_url( 'admin.php' )
-				)
-			);
-			exit;
-		}
-
-		$success_code = '';
-
-		// Perform action
-		switch ( $mod_action ) {
-			case 'approve':
-				wp_set_comment_status( $comment_id, 'approve' );
-				$success_code = 'comment_approved';
-				break;
-
-			case 'reject':
-				wp_set_comment_status( $comment_id, 'hold' );
-				$success_code = 'comment_rejected';
-				break;
-
-			case 'spam':
-				wp_spam_comment( $comment_id );
-				$success_code = 'comment_spam';
-				break;
-
-			case 'delete':
-				wp_delete_comment( $comment_id, true );
-				$success_code = 'comment_deleted';
-				break;
-		}
-
-		// Add moderator stamp
-		if ( 'delete' !== $mod_action ) {
-			update_comment_meta( $comment_id, 'fanfic_moderated_at', current_time( 'mysql' ) );
-			update_comment_meta( $comment_id, 'fanfic_moderated_by', get_current_user_id() );
-			update_comment_meta( $comment_id, 'fanfic_moderation_action', $mod_action );
-		}
-
-		// Redirect back to moderation queue
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fanfiction-moderation',
-					'success' => $success_code,
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-		exit;
-	}
 }

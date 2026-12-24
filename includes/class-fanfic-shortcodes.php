@@ -126,7 +126,6 @@ class Fanfic_Shortcodes {
 		}
 
 		if ( class_exists( 'Fanfic_Shortcodes_User' ) ) {
-			Fanfic_Shortcodes_User::init();
 			Fanfic_Shortcodes_User::register();
 		}
 

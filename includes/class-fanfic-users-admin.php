@@ -1169,7 +1169,6 @@ class Fanfic_Users_Admin {
 			var targetRole = $(this).data('role');
 			var roleLabel = (targetRole === 'fanfiction_admin') ? 'Admin' : 'Moderator';
 
-			console.log('Promote button clicked', { userId: userId, nonce: nonce, targetRole: targetRole });
 
 			if (!confirm('<?php echo esc_js( __( 'Are you sure you want to promote this user to ', 'fanfiction-manager' ) ); ?>' + roleLabel + '?')) {
 				return;
@@ -1185,7 +1184,6 @@ class Fanfic_Users_Admin {
 					nonce: nonce
 				},
 				success: function(response) {
-					console.log('AJAX success response:', response);
 					if (response.success) {
 						alert(response.data.message || '<?php echo esc_js( __( 'User promoted successfully!', 'fanfiction-manager' ) ); ?>');
 						location.reload();
@@ -1194,7 +1192,6 @@ class Fanfic_Users_Admin {
 					}
 				},
 				error: function(jqXHR, textStatus, errorThrown) {
-					console.error('AJAX error:', { textStatus: textStatus, errorThrown: errorThrown, response: jqXHR.responseText });
 					alert('<?php echo esc_js( __( 'An error occurred while promoting the user.', 'fanfiction-manager' ) ); ?>');
 				}
 			});

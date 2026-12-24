@@ -790,9 +790,7 @@ if ( $is_edit_mode ) {
 	<?php if ( $is_edit_mode ) : ?>
 	<script>
 	(function() {
-		console.log('Chapter form script IIFE executed');
 		document.addEventListener('DOMContentLoaded', function() {
-			console.log('DOMContentLoaded fired in chapter form');
 
 			// Close button functionality for messages
 			var closeButtons = document.querySelectorAll('.fanfic-message-close');
@@ -874,7 +872,6 @@ if ( $is_edit_mode ) {
 
 			// Delete chapter confirmation with modal
 			var deleteChapterButton = document.getElementById('delete-chapter-button');
-			console.log('Delete button search result:', deleteChapterButton);
 
 			function performChapterDelete(buttonElement, chapterId) {
 				buttonElement.disabled = true;
@@ -914,27 +911,18 @@ if ( $is_edit_mode ) {
 					buttonElement.textContent = FanficMessages.delete;
 					appendChapterFormMessage('error', FanficMessages.errorDeletingChapter + '\n\n<?php echo esc_js( __( 'Check browser console for details.', 'fanfiction-manager' ) ); ?>', true);
 					console.error('Error deleting chapter:', error);
-					console.error('Full error details:', {
-						error: error,
-						message: error.message,
-						stack: error.stack
-					});
 				});
 			}
 
 			if (deleteChapterButton) {
-				console.log('Delete button found! Attaching click handler');
 			} else {
-				console.warn('Delete button NOT found on page!');
 			}
 
 			if (deleteChapterButton) {
 				deleteChapterButton.addEventListener('click', function() {
-					console.log('Delete button CLICKED!');
 					var chapterId = this.getAttribute('data-chapter-id');
 					var chapterTitle = this.getAttribute('data-chapter-title') || '';
 					var buttonElement = this;
-					console.log('Chapter ID:', chapterId);
 
 					var checkFormData = new FormData();
 					checkFormData.append('action', 'fanfic_check_last_chapter');
@@ -972,11 +960,6 @@ if ( $is_edit_mode ) {
 					})
 					.catch(function(error) {
 						console.error('Error checking last chapter:', error);
-						console.error('Full error details:', {
-							error: error,
-							message: error.message,
-							stack: error.stack
-						});
 
 						if (window.FanficDeleteConfirmModal) {
 							window.FanficDeleteConfirmModal.open({

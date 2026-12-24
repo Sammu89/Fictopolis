@@ -135,7 +135,6 @@
 		config: {
 			ajaxUrl: fanficAjax.ajaxUrl || '/wp-admin/admin-ajax.php',
 			nonce: fanficAjax.nonce || '',
-			debug: fanficAjax.debug || false,
 			isLoggedIn: !!fanficAjax.isLoggedIn,
 			allowAnonymousReports: !!fanficAjax.allowAnonymousReports,
 			reportRecaptchaSiteKey: fanficAjax.reportRecaptchaSiteKey || ''
@@ -172,8 +171,6 @@
 		 * Initialize all interaction handlers
 		 */
 		init: function() {
-			this.log('Initializing Fanfic Interactions');
-
 			// Rating widgets
 			this.initRatingWidgets();
 
@@ -197,8 +194,6 @@
 			this.initReportButtons();
 			// Login-required buttons
 			this.initLoginRequiredButtons();
-
-			this.log('Fanfic Interactions initialized');
 		},
 
 		initModerationMessage: function() {
@@ -877,8 +872,6 @@
 					return;
 				}
 
-				self.log('Rating clicked:', { chapterId, rating });
-
 				// Get old user rating for optimistic average calculation
 				const oldRating = parseFloat($widget.attr('data-user-rating')) || 0;
 
@@ -949,8 +942,6 @@
 				if ($button.hasClass('loading')) {
 					return;
 				}
-
-				self.log('Follow button clicked:', { postId, storyId, chapterId, followType, isLoggedIn });
 
 				// Toggle in localStorage immediately
 				const entry = FanficLocalStore.toggleFollow(storyId, chapterId);
@@ -1221,8 +1212,6 @@
 					$button.hasClass('is-markredd') ||
 					$button.hasClass('read');
 
-				self.log('Mark as read clicked:', { storyId, chapterNumber, isCurrentlyRead });
-
 				// Optimistic UI update (toggle)
 				self.updateReadDisplay($button, !isCurrentlyRead, { animate: true });
 
@@ -1275,12 +1264,9 @@
 					return;
 				}
 
-				self.log('Share button clicked:', { url, title, hasText: !!text });
-
 				if (typeof navigator.share === 'function') {
 					const compatibleShareData = self.getCompatibleShareData(shareData);
 					if (!compatibleShareData) {
-						self.log('No compatible share payload, falling back to copy');
 						self.copyToClipboard(url, $button);
 						return;
 					}
@@ -1353,21 +1339,17 @@
 				const looksLikeNoOp = !dialogSignal && elapsedMs < 120;
 
 				if (looksLikeNoOp) {
-					self.log('Share resolved without UI signal, falling back to copy');
 					self.copyToClipboard(fallbackUrl, $button);
 					return;
 				}
 
-				self.log('Share successful via Web Share API');
 				// Don't show success message for native share - the OS handles it
 			}).catch(function(err) {
 				cleanup();
 
 				if (self.isShareCanceled(err)) {
-					self.log('Share canceled by user');
 					return;
 				}
-				self.log('Share failed, falling back to copy:', err);
 				self.copyToClipboard(fallbackUrl, $button);
 			});
 		},
@@ -1429,10 +1411,8 @@
 
 			if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
 				navigator.clipboard.writeText(url).then(function() {
-					self.log('Link copied to clipboard API');
 					self.showSuccess($button, self.strings.copiedLink || 'Copied link.');
 				}).catch(function(err) {
-					self.log('Clipboard API copy failed, trying legacy copy:', err);
 					self.showPromptCopy(url, $button);
 				});
 				return;
@@ -1464,12 +1444,8 @@
 				copied = document.execCommand('copy');
 				if (copied) {
 					this.showSuccess($button, this.strings.copiedLink || 'Copied link.');
-					this.log('Link copied via execCommand');
-				} else {
-					this.log('execCommand copy returned false');
 				}
 			} catch (err) {
-				this.log('execCommand copy failed:', err);
 			}
 
 			if (!copied) {
@@ -1500,7 +1476,6 @@
 				return;
 			}
 
-			self.log('Report button clicked:', { contentId, reportType });
 			if (!contentId || !reportType) {
 				self.showError($button, self.strings.error);
 				return;
@@ -1723,8 +1698,6 @@
 				type: 'POST',
 				data: payload,
 				success: function(response) {
-					self.log('Rating response:', response);
-
 					if (response.success) {
 						// Update stats from server
 						if (response.data && response.data.data && response.data.data.stats) {
@@ -1742,7 +1715,6 @@
 					}
 				},
 				error: function(xhr) {
-					self.log('Rating error:', xhr);
 					self.handleAjaxError(xhr, $widget);
 				},
 				complete: function() {
@@ -1780,8 +1752,6 @@
 				type: 'POST',
 				data: payload,
 				success: function(response) {
-					self.log('Follow response:', response);
-
 					if (response.success) {
 						const isFollowed = response.data.data.is_followed;
 						self.updateFollowDisplay($button, isFollowed);
@@ -1806,7 +1776,6 @@
 					}
 				},
 				error: function(xhr) {
-					self.log('Follow error:', xhr);
 					// Revert optimistic update + localStorage
 					self.revertFollowLocal($button, wasFollowed);
 					self.handleAjaxError(xhr, $button);
@@ -1843,13 +1812,11 @@
 
 			// Anonymous readers are local-only for read/unread state.
 			if (!this.config.isLoggedIn) {
-				self.log('Mark as read kept local for anonymous user');
 				return;
 			}
 
 			// Keep offline behavior local-first with no rollback.
 			if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-				self.log('Mark as read skipped server sync while offline');
 				return;
 			}
 
@@ -1867,8 +1834,6 @@
 				type: 'POST',
 				data: payload,
 				success: function(response) {
-					self.log('Mark as read response:', response);
-
 					if (response.success) {
 						// Keep local desired state; server response for this endpoint does not carry read boolean.
 						const isRead = desiredReadState;
@@ -1882,11 +1847,9 @@
 						}
 					} else {
 						// Do not revert local state; treat server sync as best-effort.
-						self.log('Mark as read sync failed, local state kept:', response);
 					}
 				},
 				error: function(xhr) {
-					self.log('Mark as read error:', xhr);
 					// Do not revert local state on network/server failure.
 				},
 				complete: function() {
@@ -2032,8 +1995,6 @@
 				anonymous_uuid: anonymousUuid
 			},
 			success: function(response) {
-				self.log('Report response:', response);
-
 				if (response.success) {
 					if ($button && $button.length) {
 						FanficReportStore.markReported(
@@ -2056,7 +2017,6 @@
 				}
 			},
 			error: function(xhr) {
-				self.log('Report error:', xhr);
 				let message = self.strings.error;
 				if (xhr && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
 					message = xhr.responseJSON.data.message;
@@ -2383,10 +2343,8 @@
 	showNotification: function($element, message, type) {
 		// Use BalloonNotification if available (from fanfiction-frontend.js)
 		if (typeof window.BalloonNotification !== 'undefined') {
-			this.log('Using BalloonNotification for:', message);
 			window.BalloonNotification.show($element, message, type, Math.max(3000, message.length * 60));
 		} else {
-			this.log('BalloonNotification not available, using fallback for:', message);
 			// Fallback: Create inline notification (old behavior)
 			// Remove existing notifications
 			$element.find('.fanfic-notification').remove();
@@ -2415,15 +2373,6 @@
 		validateEmail: function(email) {
 			const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 			return regex.test(email);
-		},
-
-		/**
-		 * Log to console (if debug enabled)
-		 */
-		log: function() {
-			if (this.config.debug) {
-				console.log('[FanficInteractions]', ...arguments);
-			}
 		}
 	};
 
@@ -2803,7 +2752,6 @@
 			this.config = {
 				ajaxUrl: fanficAjax.ajaxUrl || '/wp-admin/admin-ajax.php',
 				nonce: fanficAjax.nonce || '',
-				debug: !!fanficAjax.debug,
 				isLoggedIn: !!fanficAjax.isLoggedIn,
 				needsSync: !!fanficAjax.needsSync,
 				enableDislikes: !!fanficAjax.enableDislikes,
@@ -2818,14 +2766,8 @@
 			this.activeReadSeconds = 0;
 			this.readTimer = null;
 			this.anonymousUuid = FanficLocalStore.getAnonymousUuid();
-			this.debugRead('Unified interactions init', {
-				context: this.context,
-				isLoggedIn: this.config.isLoggedIn,
-				readTiming: this.readTiming
-			});
 
 			if (!this.context) {
-				this.debugRead('No chapter context detected; read tracking will not start');
 				return;
 			}
 
@@ -2840,7 +2782,6 @@
 
 		detectChapterContext: function() {
 			const $allNodes = $('[data-story-id][data-chapter-id]');
-			this.debugRead('Detecting chapter context', { nodesFound: $allNodes.length });
 			const $chapterNode = $allNodes.filter(function() {
 				const storyId = parseInt($(this).data('story-id'), 10);
 				const chapterId = parseInt($(this).data('chapter-id'), 10);
@@ -2848,14 +2789,11 @@
 			}).first();
 			const $node = $chapterNode.length ? $chapterNode : $allNodes.first();
 			if (!$node.length) {
-				this.debugRead('No [data-story-id][data-chapter-id] nodes found');
 				return null;
 			}
 			const storyId = parseInt($node.data('story-id'), 10);
 			const chapterId = parseInt($node.data('chapter-id'), 10);
-			this.debugRead('Candidate chapter context', { storyId, chapterId });
 			if (!storyId || !chapterId) {
-				this.debugRead('Invalid chapter context candidate', { storyId, chapterId });
 				return null;
 			}
 			return { storyId, chapterId };
@@ -2960,66 +2898,41 @@
 
 		initReadTracking: function() {
 			if (!this.context) {
-				this.debugRead('Read tracking skipped: no context');
 				return;
 			}
 			const entry = FanficLocalStore.getChapter(this.context.storyId, this.context.chapterId) || {};
 			if (entry.read_auto_suppressed) {
-				this.debugRead('Read tracking disabled by manual unread override', {
-					storyId: this.context.storyId,
-					chapterId: this.context.chapterId
-				});
 				return;
 			}
-			this.debugRead('Read tracking initial state', {
-				storyId: this.context.storyId,
-				chapterId: this.context.chapterId,
-				alreadyRead: !!entry.read
-			});
 			if (entry.read) {
-				this.debugRead('Read tracking skipped: chapter already read in local storage');
 				return;
 			}
 			const readTiming = this.readTiming || this.getReadTimingConfig();
 			const thresholdSeconds = Math.max(1, parseInt(readTiming.thresholdSeconds, 10) || 120);
-			this.debugRead('Read tracking timer configuration', readTiming);
 			const self = this;
 			this.readTimer = window.setInterval(function() {
 				if (document.hidden) {
 					const now = Date.now();
 					if (!self._readDebugLastHiddenLogAt || (now - self._readDebugLastHiddenLogAt) >= 5000) {
-						self.debugRead('Timer paused: tab hidden', { activeReadSeconds: self.activeReadSeconds });
 						self._readDebugLastHiddenLogAt = now;
 					}
 					return;
 				}
 				self.activeReadSeconds += 1;
 				if (self.activeReadSeconds === 1 || self.activeReadSeconds % 10 === 0 || self.activeReadSeconds >= Math.max(1, thresholdSeconds - 5)) {
-					self.debugRead('Active read timer tick', { activeReadSeconds: self.activeReadSeconds });
 				}
 				if (self.activeReadSeconds < thresholdSeconds) {
 					return;
 				}
-				self.debugRead('Read threshold reached; applying read state', {
-					activeReadSeconds: self.activeReadSeconds,
-					thresholdSeconds: thresholdSeconds,
-					chapterWordCount: readTiming.chapterWordCount,
-					estimatedReadSeconds: readTiming.estimatedReadSeconds,
-					storyId: self.context.storyId,
-					chapterId: self.context.chapterId
-				});
 				window.clearInterval(self.readTimer);
 				self.readTimer = null;
 				FanficLocalStore.setRead(self.context.storyId, self.context.chapterId, true);
 				FanficLocalStore.setReadAutoSuppressed(self.context.storyId, self.context.chapterId, false);
-				self.debugRead('Local read state saved', FanficLocalStore.getChapter(self.context.storyId, self.context.chapterId) || {});
 				self.applyUiFromLocal({ animateRead: true });
 				if (self.config.isLoggedIn) {
-					self.debugRead('Posting read interaction to server');
 					self.postInteraction('read');
 				}
 			}, 1000);
-			this.debugRead('Read timer started');
 		},
 
 		bindLikeDislike: function() {
@@ -3050,7 +2963,6 @@
 					try {
 						self.playLikeConfetti($clickedButton);
 					} catch (err) {
-						self.log('Like confetti effect failed:', err);
 					}
 				}
 
@@ -3110,7 +3022,6 @@
 					try {
 						self.playDislikeGloom($clickedButton);
 					} catch (err) {
-						self.log('Dislike gloom effect failed:', err);
 					}
 				}
 
@@ -3845,7 +3756,6 @@
 
 		applyUiFromLocal: function(options) {
 			if (!this.context) {
-				this.debugRead('applyUiFromLocal skipped: no context');
 				return;
 			}
 			const settings = options || {};
@@ -3856,17 +3766,11 @@
 			const entry = FanficLocalStore.getChapter(storyId, chapterId) || {};
 			const hasLocalRead = Object.prototype.hasOwnProperty.call(entry, 'read');
 			const hasLocalReadSuppressed = !!entry.read_auto_suppressed;
-			this.debugRead('Applying UI from local state', {
-				storyId,
-				chapterId,
-				entryRead: !!entry.read
-			});
 
 			$('.fanfic-like-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fanfic-button-like[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').toggleClass('fanfic-button-liked', !!entry.like);
 			$('.fanfic-dislike-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fanfic-button-dislike[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').toggleClass('fanfic-button-disliked', !!entry.dislike);
 
 			const $readButtons = $('.fanfic-mark-read-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fanfic-button-mark-read[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]');
-			this.debugRead('Read button sync target count', { count: $readButtons.length });
 			$readButtons.each(function(index) {
 				const $btn = $(this);
 				const wasRead = $btn.hasClass('fanfic-button-marked-read') ||
@@ -3906,10 +3810,6 @@
 				}
 
 				if (index === 0) {
-					self.debugRead('Read button after sync', {
-						className: $btn.attr('class'),
-						label: $btn.find('.read-text').text()
-					});
 				}
 			});
 			const effectiveReadState = (hasLocalRead ? !!entry.read : (!hasLocalReadSuppressed && $readButtons.first().hasClass('fanfic-button-marked-read')));
@@ -3940,25 +3840,6 @@
 
 			// Update badges
 			FanficInteractions.updateBadges();
-		},
-
-		isReadDebugEnabled: function() {
-			if (this.config && this.config.debug) {
-				return true;
-			}
-			try {
-				if (window.localStorage.getItem('fanfic_read_debug') === '1') {
-					return true;
-				}
-			} catch (e) {}
-			return /(?:\?|&)fanfic_read_debug=1(?:&|$)/.test(window.location.search || '');
-		},
-
-		debugRead: function() {
-			if (!this.isReadDebugEnabled()) {
-				return;
-			}
-			console.log('[FanficReadDebug]', ...arguments);
 		}
 	};
 

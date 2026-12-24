@@ -129,7 +129,6 @@ class Fanfic_Security {
 	 */
 	private static function is_public_action( $action ) {
 		$public_actions = array(
-			'fanfic_search',
 			'fanfic_get_chapter_stats',
 			'fanfic_record_interaction',
 			'fanfic_record_view',

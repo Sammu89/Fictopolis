@@ -13,102 +13,6 @@
 	const { __, _n, sprintf } = wp.i18n;
 
 	/**
-	 * Form Validation Handler
-	 */
-	const FormValidator = {
-		/**
-		 * Validate a form field
-		 */
-		validateField: function(field) {
-			const $field = $(field);
-			const type = $field.attr('type');
-			const value = $field.val().trim();
-			const isRequired = $field.prop('required');
-			const minLength = $field.attr('minlength');
-			const maxLength = $field.attr('maxlength');
-			const pattern = $field.attr('pattern');
-
-			let isValid = true;
-			let errorMessage = '';
-
-			// Check if required
-			if (isRequired && !value) {
-				isValid = false;
-				errorMessage = __('This field is required.', 'fanfiction-manager');
-			}
-
-			// Check min length
-			if (isValid && minLength && value && value.length < parseInt(minLength)) {
-				isValid = false;
-				errorMessage = sprintf(
-					/* translators: %s: number of characters */
-					__('Minimum %s characters required.', 'fanfiction-manager'),
-					minLength
-				);
-			}
-
-			// Check max length
-			if (isValid && maxLength && value.length > parseInt(maxLength)) {
-				isValid = false;
-				errorMessage = sprintf(
-					/* translators: %s: number of characters */
-					__('Maximum %s characters allowed.', 'fanfiction-manager'),
-					maxLength
-				);
-			}
-
-			// Check pattern (email, URL, etc.)
-			if (isValid && pattern && value) {
-				const regex = new RegExp('^' + pattern + '$');
-				if (!regex.test(value)) {
-					isValid = false;
-					errorMessage = __('Invalid format.', 'fanfiction-manager');
-				}
-			}
-
-			// Update field state
-			this.updateFieldState($field, isValid, errorMessage);
-			return isValid;
-		},
-
-		/**
-		 * Update field visual state
-		 */
-		updateFieldState: function($field, isValid, errorMessage) {
-			const $fieldWrapper = $field.closest('.fanfic-form-field');
-			const $errorMsg = $fieldWrapper.find('.fanfic-form-error');
-
-			if (isValid) {
-				$fieldWrapper.removeClass('fanfic-error');
-				$errorMsg.remove();
-			} else {
-				$fieldWrapper.addClass('fanfic-error');
-				if ($errorMsg.length === 0) {
-					$field.after('<span class="fanfic-form-error">' + errorMessage + '</span>');
-				} else {
-					$errorMsg.text(errorMessage);
-				}
-			}
-		},
-
-		/**
-		 * Validate entire form
-		 */
-		validateForm: function(form) {
-			const $form = $(form);
-			let isValid = true;
-
-			$form.find('input[required], textarea[required], select[required]').each((i, field) => {
-				if (!this.validateField(field)) {
-					isValid = false;
-				}
-			});
-
-			return isValid;
-		}
-	};
-
-	/**
 	 * Modal Handler
 	 */
 	const Modal = {
@@ -667,7 +571,7 @@
 					'aria-live': 'polite'
 				});
 				// Try to find the best place to insert it
-				const $target = $('.fanfic-author-form-wrapper, .fanfic-form-wrapper, .fanfic-content-primary, main, .fanfic-content').first();
+				const $target = $('.fanfic-form-wrapper, .fanfic-content-primary, main, .fanfic-content').first();
 				if ($target.length) {
 					$target.prepend($container);
 				} else {
@@ -832,7 +736,7 @@
 	// Initialize Messages on document ready
 	$(document).ready(function() {
 		// Only init if a messages container exists or there are existing messages to move
-		if ($('#fanfic-messages').length || $('.fanfic-info-box, .fanfic-error-notice, .fanfic-validation-error-notice').length) {
+		if ($('#fanfic-messages').length || $('.fanfic-info-box').length) {
 			Messages.init();
 		}
 	});
@@ -868,12 +772,8 @@
 		},
 		registerExisting: function() {
 			const selector = [
-				'.fanfic-info-box.box-success',
-				'.fanfic-error-notice[role="alert"]',
-				'.fanfic-validation-error-notice[role="alert"]',
 				'.fanfic-info-box.fanfic-success',
-				'.fanfic-info-box.fanfic-error',
-				'.fanfic-ajax-notice'
+				'.fanfic-info-box.fanfic-error'
 			].join(',');
 
 			$(selector).each((i, el) => {
@@ -883,43 +783,6 @@
 				}
 				this.attach($notice);
 			});
-		},
-		show: function(type, message) {
-			// Remove any existing notices
-			$('.fanfic-ajax-notice').remove();
-
-			// Determine icon based on type
-			const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-			const noticeClass = 'fanfic-ajax-notice fanfic-notice-' + type;
-
-			// Create notice element with enhanced styling
-			const $notice = $('<div>')
-				.addClass(noticeClass)
-				.attr('role', type === 'error' ? 'alert' : 'status')
-				.html('<span class="fanfic-notice-icon">' + icon + '</span><span class="fanfic-notice-message">' + message + '</span>')
-				.hide();
-
-			// Add close button
-			const $closeBtn = $('<button class="fanfic-notice-close">&times;</button>').attr('aria-label', __('Close notice', 'fanfiction-manager'));
-			$closeBtn.on('click', function() {
-				$notice.fadeOut(200, function() { $(this).remove(); });
-			});
-			$notice.append($closeBtn);
-
-			if (type === 'success' || type === 'error') {
-				this.attach($notice);
-			} else {
-				// Insert at top of form or page for non-popup notices
-				const $target = $('.fanfic-author-form-wrapper, main, .fanfic-content, body').first();
-				$notice.prependTo($target).slideDown(300);
-			}
-		},
-
-		dismiss: function(noticeSelector) {
-			$(noticeSelector).addClass('fanfic-notice-hide');
-			setTimeout(() => {
-				$(noticeSelector).remove();
-			}, 400);
 		}
 	};
 
@@ -1062,32 +925,6 @@
 	};
 
 	/**
-	 * Delete Confirmation
-	 */
-	const DeleteConfirm = {
-		init: function() {
-			$(document).on('click', '[data-delete-confirm]', (e) => {
-				e.preventDefault();
-				const $button = $(e.currentTarget);
-				const itemName = $button.data('delete-confirm');
-				const itemId = $button.data('delete-id');
-				const itemType = $button.data('delete-type') || 'item';
-
-				if (confirm(sprintf(
-					/* translators: %s: item name */
-					__('Are you sure you want to delete "%s"? This action cannot be undone.', 'fanfiction-manager'),
-					itemName
-				))) {
-					const url = new URL(window.location.href);
-					url.searchParams.set('action', 'delete_' + itemType);
-					url.searchParams.set(itemType + '_id', itemId);
-					window.location.href = url.toString();
-				}
-			});
-		}
-	};
-
-	/**
 	 * Modal Close Handlers
 	 */
 	const ModalClose = {
@@ -1130,16 +967,7 @@
 
 				Modal.close($modal.attr('id'));
 			});
-
-		// Notice close
-		$(document).on('click', '.fanfic-notice-close', function() {
-			const $notice = $(this).closest('.fanfic-info-box, .fanfic-error-notice, .fanfic-validation-error-notice, .fanfic-info-box, .fanfic-ajax-notice');
-			$notice.addClass('fanfic-notice-hide');
-			setTimeout(() => {
-				$notice.remove();
-			}, 400);
-		});
-	}
+			}
 	};
 
 	/**
@@ -1234,45 +1062,6 @@
 			}
 
 			Modal.close(modalId);
-		}
-	};
-
-	/**
-	 * Rating Handler
-	 */
-	const RatingHandler = {
-		init: function() {
-			$(document).on('click', '.fanfic-rating-star', function(e) {
-				e.preventDefault();
-				const $star = $(this);
-				const rating = $star.data('rating');
-				const chapterId = $star.closest('[data-chapter-id]').data('chapter-id');
-
-				RatingHandler.submitRating(chapterId, rating);
-			});
-		},
-
-		submitRating: function(chapterId, rating) {
-			$.ajax({
-				url: ajaxurl,
-				type: 'POST',
-				data: {
-					action: 'fanfic_submit_chapter_rating',
-					chapter_id: chapterId,
-					rating: rating,
-					nonce: $('[name="fanfic_nonce"]').val()
-				},
-				success: (response) => {
-					if (response.success) {
-						Notice.show('success', __('Rating submitted!', 'fanfiction-manager'));
-					} else {
-						Notice.show('error', response.data?.message || __('Failed to submit rating.', 'fanfiction-manager'));
-					}
-				},
-				error: () => {
-					Notice.show('error', __('An error occurred.', 'fanfiction-manager'));
-				}
-			});
 		}
 	};
 
@@ -1460,19 +1249,11 @@
 	 */
 	$(document).ready(function() {
 		// Initialize all modules
-		FormValidator;
-		Modal;
-		Notice;
 		ThemeBreadcrumbCleanup.init();
 		Notice.registerExisting();
 		CharCounter.init();
-		DeleteConfirm.init();
 		ModalClose.init();
 		ModalClose.ensureCloseButtons();
-		RatingHandler.init();
-
-		// Custom event logging
-		console.log('Fanfiction Manager Frontend loaded');
 	});
 
 	/**
@@ -1526,7 +1307,7 @@
 			const editForm = `
 				<div class="fanfic-comment-edit-form">
 					<label for="edit-comment-${commentId}">${fanficComments.editLabel}</label>
-					<textarea id="edit-comment-${commentId}" class="fanfic-edit-textarea">${currentText}</textarea>
+					<textarea id="edit-comment-${commentId}" class="fanfic-edit-textarea"></textarea>
 					<div class="fanfic-edit-buttons">
 						<button class="fanfic-save-button" data-comment-id="${commentId}">${fanficComments.saveLabel}</button>
 						<button class="fanfic-cancel-button">${fanficComments.cancelLabel}</button>
@@ -1537,6 +1318,7 @@
 			// Hide original content and show edit form
 			$content.hide();
 			$content.after(editForm);
+			$('#edit-comment-' + commentId).val(currentText);
 
 			// Hide edit/delete buttons while editing
 			$comment.find('.fanfic-comment-actions').hide();
@@ -1589,7 +1371,7 @@
 				success: function(response) {
 					if (response.success) {
 						// Update comment content
-						$comment.find('.fanfic-comment-content').html('<p>' + newContent + '</p>');
+						$comment.find('.fanfic-comment-content').empty().append($('<p>').text(newContent));
 						
 						// Add edited indicator if not already present
 						if ($comment.find('.fanfic-comment-edited').length === 0) {
@@ -1710,33 +1492,33 @@
 		bindEvents: function() {
 			const self = this;
 
-			// Mark single notification as read
-			$(document).on('click', '.fanfic-mark-read', function(e) {
-				e.preventDefault();
+			$(document).on('click', '.fanfic-notification-mark-read', function() {
 				const $button = $(this);
-				const notificationId = $button.data('notification-id');
-				const nonce = $button.data('nonce');
-				self.markAsRead(notificationId, nonce, $button);
+				self.send('fanfic_mark_notification_read', $button, function() {
+					const $item = $button.closest('.fanfic-notification-item');
+					$item.removeClass('fanfic-notification-unread').addClass('fanfic-notification-read');
+					$item.find('.fanfic-notification-dot').remove();
+					$button.remove();
+				});
 			});
 
-			// Delete single notification
-			$(document).on('click', '.fanfic-delete-notification', function(e) {
-				e.preventDefault();
+			$(document).on('click', '.fanfic-notification-delete', function() {
 				const $button = $(this);
-				const notificationId = $button.data('notification-id');
-				const nonce = $button.data('nonce');
-
-				if (confirm(__('Are you sure you want to delete this notification?', 'fanfiction-manager'))) {
-					self.deleteNotification(notificationId, nonce, $button);
-				}
+				self.send('fanfic_delete_notification', $button, function() {
+					$button.closest('.fanfic-notification-item').fadeOut(300, function() {
+						$(this).remove();
+					});
+				});
 			});
 
-			// Mark all notifications as read
-			$(document).on('click', '.fanfic-mark-all-read', function(e) {
-				e.preventDefault();
+			$(document).on('click', '.fanfic-mark-all-read', function() {
 				const $button = $(this);
-				const nonce = $button.data('nonce');
-				self.markAllAsRead(nonce, $button);
+				self.send('fanfic_mark_all_notifications_read', $button, function() {
+					const $list = $button.closest('.fanfic-user-notifications');
+					$list.find('.fanfic-notification-item').removeClass('fanfic-notification-unread').addClass('fanfic-notification-read');
+					$list.find('.fanfic-notification-dot, .fanfic-notification-mark-read').remove();
+					$button.remove();
+				});
 			});
 
 			// Notification bell click (toggle dropdown)
@@ -1751,170 +1533,25 @@
 					$('.fanfic-notification-dropdown').removeClass('show');
 				}
 			});
-
-			// Save notification settings
-			$(document).on('click', '.fanfic-notification-save-button', function(e) {
-				e.preventDefault();
-				const $form = $(this).closest('form');
-				self.saveSettings($form);
-			});
 		},
 
 		/**
-		 * Mark notification as read
+		 * Send an action of a button and update the number of unread notifications
 		 */
-		markAsRead: function(notificationId, nonce, $button) {
-			const self = this;
-			const $item = $button.closest('.fanfic-notification-item');
+		send: function(action, $button, onSuccess) {
+			$button.prop('disabled', true);
 
-			$.ajax({
-				url: fanficData.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'fanfic_mark_notification_read',
-					notification_id: notificationId,
-					nonce: nonce
-				},
-				beforeSend: function() {
-					$button.prop('disabled', true);
-				},
-				success: function(response) {
-					if (response.success) {
-						// Update UI
-						$item.removeClass('fanfic-notification-unread');
-						$item.find('.fanfic-notification-dot').fadeOut();
-						$button.fadeOut();
-
-						// Update badge count
-						self.updateBadgeCount();
-
-						// Show success message
-						self.showMessage(__('Marked as read', 'fanfiction-manager'), 'success');
-					} else {
-						self.showMessage(response.data.message || 'Failed to mark as read', 'error');
-						$button.prop('disabled', false);
-					}
-				},
-				error: function() {
-					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
-					$button.prop('disabled', false);
-				}
-			});
-		},
-
-		/**
-		 * Delete notification
-		 */
-		deleteNotification: function(notificationId, nonce, $button) {
-			const self = this;
-			const $item = $button.closest('.fanfic-notification-item');
-
-			$.ajax({
-				url: fanficData.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'fanfic_delete_notification',
-					notification_id: notificationId,
-					nonce: nonce
-				},
-				beforeSend: function() {
-					$button.prop('disabled', true);
-				},
-				success: function(response) {
-					if (response.success) {
-						// Animate and remove
-						$item.fadeOut(300, function() {
-							$(this).remove();
-
-							// Check if list is empty
-							if ($('.fanfic-notification-item').length === 0) {
-								$('.fanfic-notifications-list').html(
-									'<div class="fanfic-empty-state"><p>No notifications yet.</p></div>'
-								);
-								$('.fanfic-mark-all-read').fadeOut();
-							}
-						});
-
-						// Update badge count
-						self.updateBadgeCount();
-
-						// Show success message
-						self.showMessage(__('Notification deleted', 'fanfiction-manager'), 'success');
-					} else {
-						self.showMessage(response.data.message || 'Failed to delete notification', 'error');
-						$button.prop('disabled', false);
-					}
-				},
-				error: function() {
-					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
-					$button.prop('disabled', false);
-				}
-			});
-		},
-
-		/**
-		 * Mark all notifications as read
-		 */
-		markAllAsRead: function(nonce, $button) {
-			const self = this;
-
-			$.ajax({
-				url: fanficData.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'fanfic_mark_all_notifications_read',
-					nonce: nonce
-				},
-				beforeSend: function() {
-					$button.prop('disabled', true).text(__('Processing...', 'fanfiction-manager'));
-				},
-				success: function(response) {
-					if (response.success) {
-						// Update all notification items
-						$('.fanfic-notification-item').removeClass('fanfic-notification-unread');
-						$('.fanfic-notification-dot').fadeOut();
-						$('.fanfic-mark-read').fadeOut();
-						$button.fadeOut();
-
-						// Update badge count
-						self.updateBadgeCount();
-
-						// Show success message
-						self.showMessage(__('All notifications marked as read', 'fanfiction-manager'), 'success');
-					} else {
-						self.showMessage(response.data.message || 'Failed to mark all as read', 'error');
-						$button.prop('disabled', false).text(__('Mark All as Read', 'fanfiction-manager'));
-					}
-				},
-				error: function() {
-					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
-					$button.prop('disabled', false).text(__('Mark All as Read', 'fanfiction-manager'));
-				}
-			});
-		},
-
-		/**
-		 * Update unread count badge
-		 */
-		updateBadgeCount: function() {
-			$.ajax({
-				url: fanficData.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'fanfic_get_unread_count'
-				},
-				success: function(response) {
-					if (response.success && response.data.count !== undefined) {
-						const count = parseInt(response.data.count);
-						const $badge = $('.fanfic-notification-bell-badge');
-
-						if (count > 0) {
-							$badge.text(count).show();
-						} else {
-							$badge.hide();
-						}
-					}
-				}
+			$.post(fanficData.ajaxUrl, {
+				action: action,
+				notification_id: $button.data('notification-id'),
+				nonce: fanficData.nonce
+			}).done(function(response) {
+				updateNotificationBadge(response.data.data.unread_count);
+				onSuccess();
+			}).fail(function(xhr) {
+				const message = xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message;
+				$button.prop('disabled', false);
+				Messages.error(message || __('Network error. Please try again.', 'fanfiction-manager'));
 			});
 		},
 
@@ -1922,69 +1559,21 @@
 		 * Start polling for new notifications
 		 */
 		startPolling: function() {
-			const self = this;
-
-			// Only poll if user is logged in and on a page with notifications
-			if ($('.fanfic-notification-bell').length > 0 || $('.fanfic-user-notifications').length > 0) {
-				// Poll every 60 seconds
-				setInterval(function() {
-					self.updateBadgeCount();
-				}, 60000);
+			if (!$('.fanfic-notification-bell').length) {
+				return;
 			}
-		},
 
-		/**
-		 * Save notification settings
-		 */
-		saveSettings: function($form) {
-			const self = this;
-			const $button = $form.find('.fanfic-notification-save-button');
-			const formData = $form.serialize();
-
-			$.ajax({
-				url: fanficData.ajaxUrl,
-				type: 'POST',
-				data: formData + '&action=fanfic_save_notification_settings',
-				beforeSend: function() {
-					$button.prop('disabled', true).text(__('Saving...', 'fanfiction-manager'));
-				},
-				success: function(response) {
-					if (response.success) {
-						self.showMessage(__('Settings saved successfully', 'fanfiction-manager'), 'success');
-						$button.prop('disabled', false).text(__('Save Settings', 'fanfiction-manager'));
-					} else {
-						self.showMessage(response.data.message || 'Failed to save settings', 'error');
-						$button.prop('disabled', false).text(__('Save Settings', 'fanfiction-manager'));
-					}
-				},
-				error: function() {
-					self.showMessage(__('Network error. Please try again.', 'fanfiction-manager'), 'error');
-					$button.prop('disabled', false).text(__('Save Settings', 'fanfiction-manager'));
+			setInterval(function() {
+				if (document.hidden) {
+					return;
 				}
-			});
-		},
-
-		/**
-		 * Show message to user
-		 */
-		showMessage: function(message, type) {
-			// Create message element
-			const $message = $('<div class="fanfic-info-box fanfic-' + type + '">' + message + '</div>');
-
-			// Prepend to notification container or body
-			const $container = $('.fanfic-user-notifications, .fanfic-notification-settings').first();
-			if ($container.length) {
-				$container.prepend($message);
-			} else {
-				$('body').prepend($message);
-			}
-
-			// Auto-remove after 5 seconds
-			setTimeout(function() {
-				$message.fadeOut(300, function() {
-					$(this).remove();
+				$.post(fanficData.ajaxUrl, {
+					action: 'fanfic_get_unread_count',
+					nonce: fanficData.nonce
+				}).done(function(response) {
+					updateNotificationBadge(response.data.data.unread_count);
 				});
-			}, 5000);
+			}, 60000);
 		}
 	};
 
@@ -2066,7 +1655,7 @@
 			$(document).on('keydown', function(e) {
 				if (e.keyCode === 27 || e.key === 'Escape') {
 					// Close modals
-					const $visibleModals = $('[role="dialog"]').filter(function() {
+					const $visibleModals = $('[role="dialog"]').not('[data-static-modal="true"]').filter(function() {
 						return $(this).is(':visible') ||
 						       $(this).css('display') === 'block' ||
 						       parseFloat($(this).css('opacity')) > 0;
@@ -2092,7 +1681,7 @@
 					}
 
 					// Close dropdowns with aria-expanded
-					const $openDropdowns = $('[aria-expanded="true"]');
+					const $openDropdowns = $('[class*="fanfic"][aria-expanded="true"]');
 					if ($openDropdowns.length > 0) {
 						e.preventDefault();
 						$openDropdowns.each(function() {
@@ -2171,37 +1760,6 @@
 				// Find containers that were aria-busy
 				const $busyContainers = $('[aria-busy="true"]');
 				$busyContainers.attr('aria-busy', 'false');
-
-				// Check if new content was added
-				const $newContent = $('.fanfic-ajax-content, [data-ajax-loaded="true"]').filter(function() {
-					return $(this).data('justLoaded') === true;
-				});
-
-				if ($newContent.length > 0) {
-					// Announce via aria-live region
-					self.announceContent(__('Content loaded', 'fanfiction-manager'));
-
-					// Focus first focusable element in new content
-					const focusableSelector = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])';
-					const $firstFocusable = $newContent.find(focusableSelector).first();
-
-					if ($firstFocusable.length > 0) {
-						setTimeout(function() {
-							$firstFocusable.focus({ preventScroll: true });
-						}, 100);
-					}
-
-					// Clear the justLoaded flag
-					$newContent.data('justLoaded', false);
-				}
-
-				// Focus result summary if available
-				const $resultSummary = $('.fanfic-result-summary, .fanfic-ajax-message').last();
-				if ($resultSummary.length > 0 && $resultSummary.is(':visible')) {
-					setTimeout(function() {
-						$resultSummary.attr('tabindex', '-1').focus({ preventScroll: true });
-					}, 100);
-				}
 			});
 		},
 
@@ -2210,15 +1768,8 @@
 		 * Update aria attributes with user interactions
 		 */
 		initAriaStateManagement: function() {
-			// Update aria-expanded on dropdown toggles
-			$(document).on('click', '[data-toggle="dropdown"], .fanfic-dropdown-toggle', function() {
-				const $toggle = $(this);
-				const isExpanded = $toggle.attr('aria-expanded') === 'true';
-				$toggle.attr('aria-expanded', !isExpanded);
-			});
-
 			// Update aria-pressed on toggle buttons
-			$(document).on('click', '[data-toggle-button], .fanfic-follow-button', function() {
+			$(document).on('click', '.fanfic-follow-button', function() {
 				const $button = $(this);
 				const isPressed = $button.attr('aria-pressed') === 'true';
 				$button.attr('aria-pressed', !isPressed);
@@ -2232,24 +1783,12 @@
 				$submitBtn.attr('aria-busy', 'true');
 			});
 
-			// Set aria-busy on AJAX buttons
-			$(document).on('click', '[data-ajax-action], .fanfic-ajax-button', function() {
-				const $button = $(this);
-				$button.attr('aria-busy', 'true');
-			});
-
 			// Update aria-expanded on notification bell
 			$(document).on('click', '.fanfic-notification-bell', function() {
 				const $bell = $(this);
 				const $dropdown = $bell.find('.fanfic-notification-dropdown');
 				const isOpen = $dropdown.hasClass('show');
 				$bell.attr('aria-expanded', isOpen);
-			});
-
-			// Store trigger element for focus restoration
-			const self = this;
-			$(document).on('click', '[data-opens-modal], [data-opens-dropdown]', function() {
-				self.triggerElement = this;
 			});
 		},
 
@@ -2403,38 +1942,18 @@
 
 		// Initialize keyboard navigation
 		KeyboardNavigation.init();
-
-		console.log('Fanfiction Manager: Keyboard navigation initialized');
 	});
 
-	// TinyMCE Editor - Apply parent font to iframe
-	document.addEventListener('tinymce-editor-init', function(e) {
-		applyEditorFonts();
-	});
-
-	// Use TinyMCE's native API if available
+	// The editor of the forms uses the font of the page.
 	if (typeof tinymce !== 'undefined') {
 		tinymce.on('AddEditor', function(e) {
-			e.editor.on('init', function() {
-				applyEditorFonts();
-			});
+			e.editor.on('init', applyEditorFonts);
 		});
+		$(window).on('load', applyEditorFonts);
 	}
 
-	// Fallback - check for iframes periodically
-	setTimeout(function checkAndApplyFonts() {
-		const iframes = document.body.querySelectorAll('iframe');
-		if (iframes.length > 0) {
-			applyEditorFonts();
-		}
-		if (iframes.length === 0) {
-			setTimeout(checkAndApplyFonts, 500);
-		}
-	}, 100);
-
-	// Apply parent page fonts to all iframes
 	function applyEditorFonts() {
-		const iframes = document.body.querySelectorAll('iframe');
+		const iframes = document.querySelectorAll('.mce-edit-area iframe');
 		const computedFont = window.getComputedStyle(document.body).fontFamily;
 		const computedSize = window.getComputedStyle(document.body).fontSize;
 
@@ -2499,9 +2018,7 @@
 					setTimeout(function() {
 						notificationItem.remove();
 
-						if (response.data && typeof response.data.unread_count !== 'undefined') {
-							updateNotificationBadge(response.data.unread_count);
-						}
+						updateNotificationBadge(response.data.data.unread_count);
 
 						// Update container total count
 						const container = $('.fanfic-notifications-container');
@@ -2553,15 +2070,13 @@
 			success: function(response) {
 				hideNotificationsLoading();
 
-				if (response.success && response.data && response.data.notifications) {
-					appendNotifications(response.data.notifications);
+				if (response.success) {
+					appendNotifications(response.data.data.notifications);
 
-					if (typeof response.data.unread_count !== 'undefined') {
-						updateNotificationBadge(response.data.unread_count);
-					}
+					updateNotificationBadge(response.data.data.unread_count);
 
-					if (response.data.has_more) {
-						button.data('offset', response.data.next_offset);
+					if (response.data.data.has_more) {
+						button.data('offset', response.data.data.next_offset);
 						button.prop('disabled', false);
 					} else {
 						button.remove();
@@ -2602,15 +2117,11 @@
 					setTimeout(function() {
 						$('.fanfic-notification-item').not('.fanfic-notification-coauthor_invite, .fanfic-notification-series_invite').remove();
 
-						if (response.data && typeof response.data.unread_count !== 'undefined') {
-							updateNotificationBadge(response.data.unread_count);
-						}
+						updateNotificationBadge(response.data.data.unread_count);
 
 						// Hide "show more" if no more exist
-						if (response.data && typeof response.data.total_count !== 'undefined') {
-							$('.fanfic-notifications-container').data('total', response.data.total_count);
-							$('.fanfic-notification-show-more').remove();
-						}
+						$('.fanfic-notifications-container').data('total', response.data.data.total_count);
+						$('.fanfic-notification-show-more').remove();
 
 						if ($('.fanfic-notifications-list').children().length === 0) {
 							showEmptyNotifications();
@@ -2729,6 +2240,9 @@
 	function updateNotificationBadge(count) {
 		const badge = $('[data-badge-type="count"][data-badge-scope="notifications"]');
 		const heading = $('#notifications-heading');
+
+		$('.fanfic-notification-bell-badge').text(count).toggle(count > 0);
+		$('[data-badge-scope="user-notifications-unread"]').text(count).toggle(count > 0);
 
 		if (count > 0) {
 			if (badge.length) {
@@ -2893,9 +2407,9 @@
 				nonce: fanficData.nonce
 			},
 			success: function(response) {
-				if (response.success && response.data.html) {
+				if (response.success && response.data.data.html) {
 					// APPEND new follows to list (not replace)
-					$followsList.append(response.data.html);
+					$followsList.append(response.data.data.html);
 					stripDashboardStoryCardDates($followsList);
 
 					// Update offset for next load
@@ -2903,7 +2417,7 @@
 					$button.data('offset', nextOffset);
 
 					// Hide button if no more follows
-					if (!response.data.has_more) {
+					if (!response.data.data.has_more) {
 						$button.hide();
 					}
 				} else {
