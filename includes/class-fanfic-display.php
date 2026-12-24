@@ -29,6 +29,7 @@ class Fanfic_Display {
 	const TEMPLATE_PARTS = array(
 		'story'   => array(
 			'cover'        => array( 'fanfic-story-featured-image', 'fanfic-story-image' ),
+			'age'          => array( '', 'story-age-badge' ),
 			'genres'       => array( 'fanfic-story-meta-details-left', 'story-genres-pills' ),
 			'language'     => array( '', 'story-language' ),
 			'translations' => array( '', 'story-translations' ),
@@ -86,6 +87,7 @@ class Fanfic_Display {
 				'description' => __( 'Views, words, likes and rating also leave the list of chapters. The title, the author, the dates, the status, the summary and the chapters always show.', 'fanfiction-manager' ),
 				'items'       => array(
 					'cover'        => __( 'Cover', 'fanfiction-manager' ),
+					'age'          => __( 'Age rating', 'fanfiction-manager' ),
 					'genres'       => __( 'Genres', 'fanfiction-manager' ),
 					'language'     => __( 'Language', 'fanfiction-manager' ),
 					'translations' => __( 'Translations', 'fanfiction-manager' ),

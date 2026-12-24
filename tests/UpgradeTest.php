@@ -46,7 +46,7 @@ class UpgradeTest extends WP_UnitTestCase {
 		$this->assertSame( Fanfic_Database_Setup::DB_VERSION, get_option( Fanfic_Database_Setup::VERSION_OPTION ) );
 		$this->assertSame( "{$wpdb->prefix}fanfic_series_stories", $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}fanfic_series_stories'" ) );
 		$this->assertStringContainsString( "'series'", $wpdb->get_row( "SHOW COLUMNS FROM {$wpdb->prefix}fanfic_email_subscriptions LIKE 'subscription_type'" )->Type );
-		$this->assertSame( "<header>\n\t[fanfic-story-title with-badge]\n\t[story-series]\n\t<p>Mine</p>\n</header>", $updated );
+		$this->assertSame( "<header>\n\t[fanfic-story-title with-badge]\n\t[story-age-badge]\n\t[story-series]\n\t<p>Mine</p>\n</header>", $updated );
 		$this->assertSame( $updated, $updated_twice );
 		$this->assertFalse( $never_saved );
 		$this->assertFalse( $rules );

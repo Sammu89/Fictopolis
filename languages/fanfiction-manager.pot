@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T23:44:55+00:00\n"
-"Project-Id-Version: Fanfiction Manager 1.0.32\n"
+"POT-Creation-Date: 2026-12-24T00:53:33+00:00\n"
+"Project-Id-Version: Fanfiction Manager 1.0.34\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/fanfiction/issues\n"
 "X-Domain: fanfiction-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -435,8 +435,8 @@ msgstr ""
 #: includes/class-fanfic-stories-table.php:183
 #: includes/class-fanfic-stories-table.php:624
 #: includes/class-fanfic-url-config.php:540
-#: includes/functions.php:2962
-#: includes/functions.php:3048
+#: includes/functions.php:2964
+#: includes/functions.php:3050
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:426
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:428
 #: templates/modal-warnings.php:231
@@ -502,7 +502,7 @@ msgstr ""
 #: includes/admin/class-fanfic-languages-admin.php:187
 #: includes/admin/class-fanfic-languages-admin.php:226
 #: includes/admin/class-fanfic-warnings-admin.php:192
-#: includes/class-fanfic-display.php:68
+#: includes/class-fanfic-display.php:69
 #: includes/class-fanfic-privacy.php:204
 #: includes/class-fanfic-settings.php:854
 #: includes/class-fanfic-stories-table.php:70
@@ -569,10 +569,10 @@ msgstr ""
 #: includes/class-fanfic-comments.php:272
 #: includes/class-fanfic-stories-table.php:162
 #: includes/class-fanfic-taxonomies-admin.php:447
-#: includes/functions.php:3676
-#: includes/functions.php:3720
-#: includes/functions.php:3834
-#: includes/functions.php:3850
+#: includes/functions.php:3678
+#: includes/functions.php:3722
+#: includes/functions.php:3836
+#: includes/functions.php:3852
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:750
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:751
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:988
@@ -624,7 +624,7 @@ msgstr ""
 #: includes/class-fanfic-stories-table.php:860
 #: includes/class-fanfic-stories-table.php:896
 #: includes/class-fanfic-taxonomies-admin.php:508
-#: includes/functions.php:7381
+#: includes/functions.php:7383
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:1235
 #: templates/modal-warnings.php:228
 #: templates/template-edit-profile.php:240
@@ -1012,7 +1012,7 @@ msgid "Search fandoms"
 msgstr ""
 
 #: includes/admin/class-fanfic-fandoms-admin.php:85
-#: includes/functions.php:4308
+#: includes/functions.php:4310
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:294
 #: templates/template-story-form.php:703
 msgid "Search fandoms..."
@@ -1154,7 +1154,7 @@ msgstr ""
 #: includes/class-fanfic-taxonomies-admin.php:123
 #: includes/class-fanfic-taxonomies-admin.php:907
 #: includes/class-fanfic-wizard.php:826
-#: includes/functions.php:6215
+#: includes/functions.php:6217
 msgid "Languages"
 msgstr ""
 
@@ -1422,7 +1422,7 @@ msgstr ""
 
 #: includes/class-fanfic-admin.php:98
 #: includes/class-fanfic-admin.php:99
-#: includes/class-fanfic-display.php:61
+#: includes/class-fanfic-display.php:62
 msgid "Story list"
 msgstr ""
 
@@ -2235,7 +2235,7 @@ msgstr ""
 
 #: includes/class-fanfic-ajax-handlers.php:1779
 #: includes/functions.php:115
-#: includes/functions.php:6928
+#: includes/functions.php:6930
 #: assets/js/fanfiction-interactions.js:1987
 msgid "Other"
 msgstr ""
@@ -2735,7 +2735,7 @@ msgstr ""
 #: includes/class-fanfic-author-dashboard.php:64
 #: includes/class-fanfic-author-dashboard.php:215
 #: includes/class-fanfic-author-dashboard.php:336
-#: includes/functions.php:2667
+#: includes/functions.php:2669
 msgid "Security verification failed. Please refresh the page and try again."
 msgstr ""
 
@@ -3034,7 +3034,7 @@ msgstr ""
 #: includes/class-fanfic-blocks-table.php:160
 #: includes/class-fanfic-blocks-table.php:170
 #: includes/class-fanfic-blocks-table.php:180
-#: includes/class-fanfic-display.php:81
+#: includes/class-fanfic-display.php:82
 #: includes/class-fanfic-messages-table.php:120
 #: includes/class-fanfic-moderation.php:357
 #: includes/class-fanfic-privacy.php:150
@@ -3641,9 +3641,9 @@ msgstr ""
 #: includes/class-fanfic-core.php:1241
 #: includes/class-fanfic-core.php:1368
 #: includes/class-fanfic-post-types.php:61
-#: includes/functions.php:3096
-#: includes/functions.php:3102
-#: includes/functions.php:3204
+#: includes/functions.php:3098
+#: includes/functions.php:3104
+#: includes/functions.php:3206
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:992
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:89
 msgid "Edit Story"
@@ -3666,7 +3666,7 @@ msgid "Feature Story"
 msgstr ""
 
 #: includes/class-fanfic-core.php:1297
-#: includes/functions.php:2919
+#: includes/functions.php:2921
 msgid "Unblock Story"
 msgstr ""
 
@@ -3675,7 +3675,7 @@ msgstr ""
 #: includes/class-fanfic-core.php:1873
 #: includes/class-fanfic-core.php:2057
 #: includes/class-fanfic-core.php:2067
-#: includes/functions.php:2926
+#: includes/functions.php:2928
 msgid "Block Story"
 msgstr ""
 
@@ -3688,8 +3688,8 @@ msgstr ""
 
 #: includes/class-fanfic-core.php:1357
 #: includes/class-fanfic-post-types.php:127
-#: includes/functions.php:3189
-#: includes/functions.php:3195
+#: includes/functions.php:3191
+#: includes/functions.php:3197
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:995
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:136
 msgid "Edit Chapter"
@@ -3697,13 +3697,13 @@ msgstr ""
 
 #: includes/class-fanfic-core.php:1384
 #: includes/class-fanfic-core.php:1923
-#: includes/functions.php:3151
-#: includes/functions.php:3244
+#: includes/functions.php:3153
+#: includes/functions.php:3246
 msgid "Message Author"
 msgstr ""
 
 #: includes/class-fanfic-core.php:1419
-#: includes/functions.php:2996
+#: includes/functions.php:2998
 msgid "Unblock Chapter"
 msgstr ""
 
@@ -3712,7 +3712,7 @@ msgstr ""
 #: includes/class-fanfic-core.php:1873
 #: includes/class-fanfic-core.php:2057
 #: includes/class-fanfic-core.php:2067
-#: includes/functions.php:3003
+#: includes/functions.php:3005
 #: templates/template-story-form.php:1550
 #: templates/template-story-form.php:1552
 msgid "Block Chapter"
@@ -3725,8 +3725,8 @@ msgid "Change Story Author"
 msgstr ""
 
 #: includes/class-fanfic-core.php:1476
-#: includes/functions.php:3278
-#: includes/functions.php:3740
+#: includes/functions.php:3280
+#: includes/functions.php:3742
 #: includes/shortcodes/class-fanfic-shortcodes-buttons.php:998
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:238
 #: templates/template-dashboard.php:128
@@ -3737,7 +3737,7 @@ msgstr ""
 
 #: includes/class-fanfic-core.php:1490
 #: includes/class-fanfic-core.php:1947
-#: includes/functions.php:3312
+#: includes/functions.php:3314
 msgid "Message User"
 msgstr ""
 
@@ -3745,8 +3745,8 @@ msgstr ""
 #: includes/class-fanfic-core.php:1959
 #: includes/class-fanfic-core.php:1961
 #: includes/class-fanfic-core.php:2478
-#: includes/functions.php:3320
-#: includes/functions.php:3331
+#: includes/functions.php:3322
+#: includes/functions.php:3333
 msgid "Unblock User"
 msgstr ""
 
@@ -3754,8 +3754,8 @@ msgstr ""
 #: includes/class-fanfic-core.php:1958
 #: includes/class-fanfic-core.php:1961
 #: includes/class-fanfic-core.php:2477
-#: includes/functions.php:3319
-#: includes/functions.php:3331
+#: includes/functions.php:3321
+#: includes/functions.php:3333
 msgid "Block User"
 msgstr ""
 
@@ -3778,7 +3778,7 @@ msgid "You are not allowed to block stories."
 msgstr ""
 
 #: includes/class-fanfic-core.php:1727
-#: includes/functions.php:7018
+#: includes/functions.php:7020
 msgid "Your account has been suspended."
 msgstr ""
 
@@ -3787,7 +3787,7 @@ msgid "You can view your content but cannot create or edit stories."
 msgstr ""
 
 #: includes/class-fanfic-core.php:1751
-#: includes/functions.php:7498
+#: includes/functions.php:7500
 #: templates/template-dashboard.php:558
 msgid "Messaging Unavailable"
 msgstr ""
@@ -3795,8 +3795,8 @@ msgstr ""
 #: includes/class-fanfic-core.php:1762
 #: includes/class-fanfic-core.php:1764
 #: includes/class-fanfic-core.php:2444
-#: includes/functions.php:7508
 #: includes/functions.php:7510
+#: includes/functions.php:7512
 #: templates/template-dashboard.php:348
 #: templates/template-dashboard.php:567
 #: templates/template-dashboard.php:569
@@ -3804,7 +3804,7 @@ msgid "Open Moderation Chat"
 msgstr ""
 
 #: includes/class-fanfic-core.php:1764
-#: includes/functions.php:7510
+#: includes/functions.php:7512
 msgid "Message Moderation"
 msgstr ""
 
@@ -3848,9 +3848,9 @@ msgstr ""
 #: includes/class-fanfic-core.php:1922
 #: includes/class-fanfic-core.php:1946
 #: includes/class-fanfic-core.php:2445
-#: includes/functions.php:3136
-#: includes/functions.php:3229
-#: includes/functions.php:3297
+#: includes/functions.php:3138
+#: includes/functions.php:3231
+#: includes/functions.php:3299
 #: templates/template-dashboard.php:351
 msgid "Open Conversation"
 msgstr ""
@@ -3972,7 +3972,7 @@ msgid "Preview mode: this account is not actually banned."
 msgstr ""
 
 #: includes/class-fanfic-core.php:2456
-#: includes/functions.php:7359
+#: includes/functions.php:7361
 msgid "Moderation Chat"
 msgstr ""
 
@@ -3994,7 +3994,7 @@ msgstr ""
 
 #: includes/class-fanfic-core.php:2461
 #: includes/class-fanfic-core.php:2462
-#: includes/functions.php:7369
+#: includes/functions.php:7371
 msgid "Send message:"
 msgstr ""
 
@@ -4003,13 +4003,13 @@ msgid "Write your message to moderation..."
 msgstr ""
 
 #: includes/class-fanfic-core.php:2464
-#: includes/functions.php:7375
+#: includes/functions.php:7377
 msgid "Write your message..."
 msgstr ""
 
 #: includes/class-fanfic-core.php:2465
 #: includes/class-fanfic-core.php:2466
-#: includes/functions.php:7384
+#: includes/functions.php:7386
 msgid "Send Message"
 msgstr ""
 
@@ -4088,7 +4088,7 @@ msgstr ""
 
 #: includes/class-fanfic-core.php:2619
 #: includes/class-fanfic-core.php:2644
-#: includes/functions.php:4364
+#: includes/functions.php:4366
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:631
 msgid "Remove fandom"
 msgstr ""
@@ -4199,47 +4199,47 @@ msgstr ""
 msgid "Classification tables are still missing after the rebuild attempt."
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1289
+#: includes/class-fanfic-database-setup.php:1294
 #: includes/class-fanfic-home.php:135
 msgid "Welcome to the Fanfiction Archive"
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1290
+#: includes/class-fanfic-database-setup.php:1295
 msgid "Discover amazing stories written by talented authors in our community."
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1291
+#: includes/class-fanfic-database-setup.php:1296
 msgid "Browse Stories"
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1292
+#: includes/class-fanfic-database-setup.php:1297
 msgid "Explore our collection of fanfiction stories across multiple genres and fandoms. Find your next favorite read!"
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1293
+#: includes/class-fanfic-database-setup.php:1298
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:882
 msgid "View All Stories"
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1294
+#: includes/class-fanfic-database-setup.php:1299
 msgid "Join Our Community"
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1295
+#: includes/class-fanfic-database-setup.php:1300
 #: includes/class-fanfic-home.php:136
 msgid "Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers."
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1296
+#: includes/class-fanfic-database-setup.php:1301
 #: includes/class-fanfic-home.php:424
 msgid "Create Account"
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1376
+#: includes/class-fanfic-database-setup.php:1381
 msgid "Failed to create reports table."
 msgstr ""
 
-#: includes/class-fanfic-database-setup.php:1402
+#: includes/class-fanfic-database-setup.php:1407
 msgid "Failed to create blacklist table."
 msgstr ""
 
@@ -4281,89 +4281,90 @@ msgstr ""
 msgid "Debug generation failed: "
 msgstr ""
 
-#: includes/class-fanfic-display.php:62
+#: includes/class-fanfic-display.php:63
 msgid "Also for the stories in profiles, series, collections and the home page. The title and the author always show."
 msgstr ""
 
-#: includes/class-fanfic-display.php:64
-#: includes/class-fanfic-display.php:88
-#: includes/class-fanfic-display.php:110
+#: includes/class-fanfic-display.php:65
+#: includes/class-fanfic-display.php:89
+#: includes/class-fanfic-display.php:112
 msgid "Cover"
 msgstr ""
 
-#: includes/class-fanfic-display.php:65
-#: includes/class-fanfic-display.php:99
+#: includes/class-fanfic-display.php:66
+#: includes/class-fanfic-display.php:101
 #: includes/class-fanfic-taxonomies-admin.php:118
 #: includes/class-fanfic-taxonomies-admin.php:885
 #: includes/functions.php:1460
-#: includes/functions.php:4306
-#: includes/functions.php:6211
+#: includes/functions.php:4308
+#: includes/functions.php:6213
 #: includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:115
 msgid "Fandoms"
 msgstr ""
 
-#: includes/class-fanfic-display.php:66
-#: includes/class-fanfic-display.php:93
+#: includes/class-fanfic-display.php:67
+#: includes/class-fanfic-display.php:95
 msgid "Number of chapters"
 msgstr ""
 
-#: includes/class-fanfic-display.php:67
-#: includes/class-fanfic-display.php:94
+#: includes/class-fanfic-display.php:68
+#: includes/class-fanfic-display.php:96
 msgid "Number of words"
 msgstr ""
 
-#: includes/class-fanfic-display.php:69
+#: includes/class-fanfic-display.php:70
+#: includes/class-fanfic-display.php:90
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:497
 msgid "Age rating"
 msgstr ""
 
-#: includes/class-fanfic-display.php:70
-#: includes/class-fanfic-display.php:97
+#: includes/class-fanfic-display.php:71
+#: includes/class-fanfic-display.php:99
 msgid "Average rating"
 msgstr ""
 
-#: includes/class-fanfic-display.php:71
+#: includes/class-fanfic-display.php:72
 #: includes/shortcodes/class-fanfic-shortcodes-story.php:206
 msgid "Summary"
 msgstr ""
 
-#: includes/class-fanfic-display.php:72
-#: includes/class-fanfic-display.php:89
+#: includes/class-fanfic-display.php:73
+#: includes/class-fanfic-display.php:91
 #: includes/class-fanfic-taxonomies-admin.php:106
 #: includes/class-fanfic-taxonomies-admin.php:606
 #: includes/class-fanfic-taxonomies.php:129
 #: includes/class-fanfic-taxonomies.php:131
 #: includes/fanfic-story-card.php:1184
 #: includes/functions.php:1458
-#: includes/functions.php:6201
+#: includes/functions.php:6203
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:441
 #: templates/template-story-form.php:623
 msgid "Genres"
 msgstr ""
 
-#: includes/class-fanfic-display.php:73
-#: includes/class-fanfic-display.php:98
+#: includes/class-fanfic-display.php:74
+#: includes/class-fanfic-display.php:100
 #: includes/class-fanfic-taxonomies-admin.php:113
 #: includes/fanfic-story-card.php:1190
 #: includes/functions.php:1461
-#: includes/functions.php:6230
+#: includes/functions.php:6232
 #: includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:84
 msgid "Warnings"
 msgstr ""
 
-#: includes/class-fanfic-display.php:74
-#: includes/class-fanfic-display.php:102
+#: includes/class-fanfic-display.php:75
+#: includes/class-fanfic-display.php:104
 #: includes/fanfic-story-card.php:1196
 msgid "Tags"
 msgstr ""
 
-#: includes/class-fanfic-display.php:75
-#: includes/class-fanfic-display.php:100
+#: includes/class-fanfic-display.php:76
+#: includes/class-fanfic-display.php:102
 msgid "Custom taxonomies"
 msgstr ""
 
-#: includes/class-fanfic-display.php:76
-#: includes/class-fanfic-display.php:90
+#: includes/class-fanfic-display.php:77
+#: includes/class-fanfic-display.php:92
 #: includes/class-fanfic-taxonomies-admin.php:249
 #: includes/fanfic-story-card.php:1219
 #: includes/functions.php:1462
@@ -4374,81 +4375,81 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: includes/class-fanfic-display.php:77
-#: includes/class-fanfic-display.php:91
-#: includes/class-fanfic-display.php:113
+#: includes/class-fanfic-display.php:78
+#: includes/class-fanfic-display.php:93
+#: includes/class-fanfic-display.php:115
 msgid "Translations"
 msgstr ""
 
-#: includes/class-fanfic-display.php:78
-#: includes/class-fanfic-display.php:92
+#: includes/class-fanfic-display.php:79
+#: includes/class-fanfic-display.php:94
 #: includes/class-fanfic-stories-table.php:72
 #: includes/fanfic-story-card.php:1250
-#: includes/functions.php:6125
+#: includes/functions.php:6127
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:275
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:716
 #: templates/template-dashboard.php:476
-#: templates/template-story-view.php:54
+#: templates/template-story-view.php:55
 msgid "Views"
 msgstr ""
 
-#: includes/class-fanfic-display.php:79
-#: includes/class-fanfic-display.php:95
+#: includes/class-fanfic-display.php:80
+#: includes/class-fanfic-display.php:97
 #: includes/fanfic-story-card.php:1256
-#: includes/functions.php:6123
+#: includes/functions.php:6125
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:284
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:714
-#: templates/template-story-view.php:70
+#: templates/template-story-view.php:71
 msgid "Likes"
 msgstr ""
 
-#: includes/class-fanfic-display.php:80
-#: includes/class-fanfic-display.php:96
+#: includes/class-fanfic-display.php:81
+#: includes/class-fanfic-display.php:98
 #: includes/fanfic-story-card.php:1262
-#: includes/functions.php:6127
+#: includes/functions.php:6129
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:719
-#: templates/template-story-view.php:75
+#: templates/template-story-view.php:76
 msgid "Followers"
 msgstr ""
 
-#: includes/class-fanfic-display.php:85
+#: includes/class-fanfic-display.php:86
 msgid "Story page"
 msgstr ""
 
-#: includes/class-fanfic-display.php:86
+#: includes/class-fanfic-display.php:87
 msgid "Views, words, likes and rating also leave the list of chapters. The title, the author, the dates, the status, the summary and the chapters always show."
 msgstr ""
 
-#: includes/class-fanfic-display.php:101
+#: includes/class-fanfic-display.php:103
 #: includes/functions.php:1463
 #: includes/shortcodes/class-fanfic-shortcodes-taxonomy.php:207
 #: templates/template-story-form.php:526
 msgid "Licence"
 msgstr ""
 
-#: includes/class-fanfic-display.php:103
+#: includes/class-fanfic-display.php:105
 msgid "More from this author"
 msgstr ""
 
-#: includes/class-fanfic-display.php:107
+#: includes/class-fanfic-display.php:109
 msgid "Chapter page"
 msgstr ""
 
-#: includes/class-fanfic-display.php:108
+#: includes/class-fanfic-display.php:110
 msgid "The titles, the author, the text and the links to other chapters always show."
 msgstr ""
 
-#: includes/class-fanfic-display.php:111
-#: includes/functions.php:6122
+#: includes/class-fanfic-display.php:113
+#: includes/functions.php:6124
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:718
 msgid "Publication date"
 msgstr ""
 
-#: includes/class-fanfic-display.php:112
+#: includes/class-fanfic-display.php:114
 msgid "Date of the last update"
 msgstr ""
 
-#: includes/class-fanfic-display.php:114
+#: includes/class-fanfic-display.php:116
 msgid "Rate and like the chapter"
 msgstr ""
 
@@ -4862,9 +4863,9 @@ msgstr ""
 #. translators: %s: chapter date
 #: includes/class-fanfic-follows.php:883
 #: includes/functions.php:55
-#: includes/functions.php:6969
-#: includes/functions.php:7028
-#: includes/functions.php:7313
+#: includes/functions.php:6971
+#: includes/functions.php:7030
+#: includes/functions.php:7315
 #, php-format
 msgid "on %s"
 msgstr ""
@@ -4872,7 +4873,7 @@ msgstr ""
 #: includes/class-fanfic-follows.php:964
 #: includes/class-fanfic-url-config.php:348
 #: includes/class-fanfic-url-schema.php:106
-#: includes/functions.php:2563
+#: includes/functions.php:2565
 #: includes/shortcodes/class-fanfic-shortcodes-chapter.php:275
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:192
 #: templates/template-chapter-form.php:488
@@ -4883,7 +4884,7 @@ msgstr ""
 #: includes/class-fanfic-follows.php:966
 #: includes/class-fanfic-url-config.php:372
 #: includes/class-fanfic-url-schema.php:128
-#: includes/functions.php:2565
+#: includes/functions.php:2567
 #: includes/shortcodes/class-fanfic-shortcodes-chapter.php:277
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:194
 #: templates/template-chapter-form.php:513
@@ -4893,7 +4894,7 @@ msgstr ""
 
 #. translators: %s: chapter number
 #: includes/class-fanfic-follows.php:968
-#: includes/functions.php:2568
+#: includes/functions.php:2570
 #: includes/shortcodes/class-fanfic-shortcodes-chapter.php:279
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:196
 #: templates/template-story-form.php:1467
@@ -5895,11 +5896,11 @@ msgstr ""
 #: includes/class-fanfic-seo.php:1048
 #: includes/class-fanfic-settings.php:1069
 #: includes/class-fanfic-templates.php:904
-#: includes/functions.php:3748
-#: includes/functions.php:3768
-#: includes/functions.php:3802
-#: includes/functions.php:3814
-#: includes/functions.php:3886
+#: includes/functions.php:3750
+#: includes/functions.php:3770
+#: includes/functions.php:3804
+#: includes/functions.php:3816
+#: includes/functions.php:3888
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:643
@@ -5916,8 +5917,8 @@ msgstr ""
 #: includes/functions.php:1457
 #: templates/template-dashboard.php:475
 #: templates/template-story-form.php:1397
-#: templates/template-story-view.php:59
-#: templates/template-story-view.php:96
+#: templates/template-story-view.php:60
+#: templates/template-story-view.php:97
 msgid "Chapters"
 msgstr ""
 
@@ -5929,13 +5930,13 @@ msgstr ""
 
 #: includes/class-fanfic-moderation-table.php:844
 #: includes/class-fanfic-moderation.php:343
-#: includes/functions.php:6124
+#: includes/functions.php:6126
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:287
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:715
 #: templates/template-chapter-view.php:92
 #: templates/template-comments.php:18
 #: templates/template-story-form.php:1158
-#: templates/template-story-view.php:106
+#: templates/template-story-view.php:107
 msgid "Comments"
 msgstr ""
 
@@ -6427,7 +6428,7 @@ msgid "Story Status Change"
 msgstr ""
 
 #: includes/class-fanfic-notifications.php:762
-#: includes/functions.php:7472
+#: includes/functions.php:7474
 msgid "Account Suspended"
 msgstr ""
 
@@ -6734,7 +6735,7 @@ msgid "Content"
 msgstr ""
 
 #: includes/class-fanfic-privacy.php:169
-#: includes/functions.php:6126
+#: includes/functions.php:6128
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:281
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:717
 #: assets/js/fanfic-search-bar-frontend.js:434
@@ -6911,14 +6912,14 @@ msgid "Invalid user or post ID."
 msgstr ""
 
 #: includes/class-fanfic-security.php:471
-#: includes/functions.php:2660
+#: includes/functions.php:2662
 msgid "You must be logged in to access this page."
 msgstr ""
 
 #: includes/class-fanfic-seo.php:1038
 #: includes/class-fanfic-templates.php:1378
-#: includes/functions.php:3643
-#: includes/functions.php:3958
+#: includes/functions.php:3645
+#: includes/functions.php:3960
 msgid "Home"
 msgstr ""
 
@@ -9027,14 +9028,14 @@ msgstr ""
 #: includes/class-fanfic-templates.php:889
 #: includes/class-fanfic-templates.php:1429
 #: includes/class-fanfic-url-config.php:422
-#: includes/functions.php:3902
+#: includes/functions.php:3904
 #: templates/template-edit-profile.php:21
 msgid "Login"
 msgstr ""
 
 #: includes/class-fanfic-templates.php:894
 #: includes/class-fanfic-url-config.php:426
-#: includes/functions.php:3910
+#: includes/functions.php:3912
 #: includes/shortcodes/class-fanfic-shortcodes-forms.php:295
 #: includes/shortcodes/class-fanfic-shortcodes-user.php:740
 msgid "Register"
@@ -9043,7 +9044,7 @@ msgstr ""
 #: includes/class-fanfic-templates.php:899
 #: includes/class-fanfic-url-config.php:430
 #: includes/class-fanfic-url-schema.php:163
-#: includes/functions.php:3918
+#: includes/functions.php:3920
 msgid "Password Reset"
 msgstr ""
 
@@ -9052,33 +9053,33 @@ msgstr ""
 #: includes/class-fanfic-url-config.php:410
 #: includes/class-fanfic-url-manager.php:1055
 #: includes/class-fanfic-url-schema.php:176
-#: includes/functions.php:3120
-#: includes/functions.php:3213
-#: includes/functions.php:3652
-#: includes/functions.php:3660
-#: includes/functions.php:3691
-#: includes/functions.php:3735
-#: includes/functions.php:3826
-#: includes/functions.php:3842
+#: includes/functions.php:3122
+#: includes/functions.php:3215
+#: includes/functions.php:3654
+#: includes/functions.php:3662
+#: includes/functions.php:3693
+#: includes/functions.php:3737
+#: includes/functions.php:3828
+#: includes/functions.php:3844
 msgid "Dashboard"
 msgstr ""
 
 #: includes/class-fanfic-templates.php:914
 #: includes/class-fanfic-templates.php:1416
 #: includes/class-fanfic-url-manager.php:1059
-#: includes/functions.php:3858
-#: includes/functions.php:3878
+#: includes/functions.php:3860
+#: includes/functions.php:3880
 msgid "Members"
 msgstr ""
 
 #: includes/class-fanfic-templates.php:919
-#: includes/functions.php:3926
+#: includes/functions.php:3928
 #: templates/template-error.php:51
 msgid "Error"
 msgstr ""
 
 #: includes/class-fanfic-templates.php:924
-#: includes/functions.php:3934
+#: includes/functions.php:3936
 msgid "Maintenance"
 msgstr ""
 
@@ -10705,7 +10706,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/fanfic-story-card.php:1268
-#: includes/functions.php:6120
+#: includes/functions.php:6122
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:289
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:713
 #: templates/template-dashboard.php:332
@@ -10815,7 +10816,7 @@ msgid "Introduction"
 msgstr ""
 
 #: includes/functions.php:1459
-#: includes/functions.php:6206
+#: includes/functions.php:6208
 msgid "Statuses"
 msgstr ""
 
@@ -10926,78 +10927,78 @@ msgstr ""
 msgid "Invalid image type for %s. Allowed types: JPG, PNG, GIF, WEBP."
 msgstr ""
 
-#: includes/functions.php:2657
+#: includes/functions.php:2659
 msgid "The requested story could not be found."
 msgstr ""
 
-#: includes/functions.php:2658
+#: includes/functions.php:2660
 msgid "The requested chapter could not be found."
 msgstr ""
 
-#: includes/functions.php:2659
+#: includes/functions.php:2661
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/functions.php:2661
+#: includes/functions.php:2663
 msgid "The requested user profile could not be found."
 msgstr ""
 
-#: includes/functions.php:2662
+#: includes/functions.php:2664
 msgid "The submitted data failed validation. Please check your input and try again."
 msgstr ""
 
-#: includes/functions.php:2663
+#: includes/functions.php:2665
 msgid "Failed to save your changes. Please try again."
 msgstr ""
 
-#: includes/functions.php:2664
+#: includes/functions.php:2666
 msgid "Failed to delete the item. Please try again."
 msgstr ""
 
-#: includes/functions.php:2665
+#: includes/functions.php:2667
 msgid "Your account has been suspended. Please contact the site administrator for more information."
 msgstr ""
 
-#: includes/functions.php:2666
+#: includes/functions.php:2668
 msgid "Your account has been banned. If you believe this is an error, please contact the site administrator."
 msgstr ""
 
-#: includes/functions.php:2668
+#: includes/functions.php:2670
 msgid "Your session has expired. Please log in again."
 msgstr ""
 
-#: includes/functions.php:2669
+#: includes/functions.php:2671
 msgid "A database error occurred. Please try again later or contact the site administrator."
 msgstr ""
 
-#: includes/functions.php:2670
+#: includes/functions.php:2672
 msgid "File upload failed. Please check the file size and format, then try again."
 msgstr ""
 
-#: includes/functions.php:2671
+#: includes/functions.php:2673
 msgid "Invalid request. Please check your input and try again."
 msgstr ""
 
-#: includes/functions.php:2672
+#: includes/functions.php:2674
 msgid "You have exceeded the rate limit. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/functions.php:2673
+#: includes/functions.php:2675
 msgid "The site is currently under maintenance. Please try again later."
 msgstr ""
 
-#: includes/functions.php:2961
+#: includes/functions.php:2963
 msgid "Delete story"
 msgstr ""
 
-#: includes/functions.php:3047
+#: includes/functions.php:3049
 #: templates/template-story-form.php:1557
 #: templates/template-story-form.php:1576
 msgid "Delete chapter"
 msgstr ""
 
-#: includes/functions.php:3111
-#: includes/functions.php:3726
+#: includes/functions.php:3113
+#: includes/functions.php:3728
 #: includes/shortcodes/class-fanfic-shortcodes-utility.php:182
 #: templates/template-dashboard.php:546
 #: templates/template-dashboard.php:578
@@ -11006,315 +11007,315 @@ msgstr ""
 msgid "Add Chapter"
 msgstr ""
 
-#: includes/functions.php:3141
-#: includes/functions.php:3234
-#: includes/functions.php:3302
+#: includes/functions.php:3143
+#: includes/functions.php:3236
+#: includes/functions.php:3304
 #: templates/template-dashboard.php:554
 msgid "Chat Closed"
 msgstr ""
 
-#: includes/functions.php:3341
-#: includes/functions.php:3342
+#: includes/functions.php:3343
+#: includes/functions.php:3344
 msgid "Content actions"
 msgstr ""
 
-#: includes/functions.php:3443
-#: includes/functions.php:3444
+#: includes/functions.php:3445
+#: includes/functions.php:3446
 msgid "Page actions"
 msgstr ""
 
-#: includes/functions.php:3465
+#: includes/functions.php:3467
 #: templates/template-comments.php:115
 #, php-format
 msgid "Comment by %s"
 msgstr ""
 
-#: includes/functions.php:3499
+#: includes/functions.php:3501
 #: templates/template-comments.php:153
 msgid "says:"
 msgstr ""
 
-#: includes/functions.php:3507
+#: includes/functions.php:3509
 #: templates/template-comments.php:162
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: includes/functions.php:3520
+#: includes/functions.php:3522
 #: templates/template-comments.php:176
 msgid "(edited)"
 msgstr ""
 
-#: includes/functions.php:3526
+#: includes/functions.php:3528
 #: templates/template-comments.php:185
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: includes/functions.php:3567
+#: includes/functions.php:3569
 #: templates/template-comments.php:228
 msgid "Report this comment"
 msgstr ""
 
-#: includes/functions.php:3682
+#: includes/functions.php:3684
 msgid "Create Story"
 msgstr ""
 
-#: includes/functions.php:3894
+#: includes/functions.php:3896
 msgid "Browse"
 msgstr ""
 
-#: includes/functions.php:3952
+#: includes/functions.php:3954
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:475
 msgid "Breadcrumb"
 msgstr ""
 
-#: includes/functions.php:4002
+#: includes/functions.php:4004
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/functions.php:4008
+#: includes/functions.php:4010
 msgid "Theme detection cache cleared successfully!"
 msgstr ""
 
-#: includes/functions.php:4307
+#: includes/functions.php:4309
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:293
 #: templates/template-story-form.php:702
 msgid "Select Fandoms"
 msgstr ""
 
-#: includes/functions.php:4309
+#: includes/functions.php:4311
 msgid "Fandom search results"
 msgstr ""
 
-#: includes/functions.php:4989
+#: includes/functions.php:4991
 msgid "This story"
 msgstr ""
 
-#: includes/functions.php:5008
+#: includes/functions.php:5010
 msgid "Age Confirmation Required"
 msgstr ""
 
 #. translators: 1: story title, 2: warning-derived age rating
-#: includes/functions.php:5014
+#: includes/functions.php:5016
 #, php-format
 msgid "\"%1$s\" is marked %2$s."
 msgstr ""
 
 #. translators: %d: minimum reader age
-#: includes/functions.php:5024
+#: includes/functions.php:5026
 #, php-format
 msgid "Please confirm that you are at least %d years old to continue reading."
 msgstr ""
 
 #. translators: %d: minimum reader age
-#: includes/functions.php:5042
+#: includes/functions.php:5044
 #, php-format
 msgid "I am %d or older"
 msgstr ""
 
-#: includes/functions.php:5048
+#: includes/functions.php:5050
 msgid "Leave this page"
 msgstr ""
 
-#: includes/functions.php:6010
+#: includes/functions.php:6012
 #, php-format
 msgid "Search: \"%s\""
 msgstr ""
 
-#: includes/functions.php:6020
+#: includes/functions.php:6022
 #, php-format
 msgid "Genre: %s"
 msgstr ""
 
-#: includes/functions.php:6031
+#: includes/functions.php:6033
 #, php-format
 msgid "Status: %s"
 msgstr ""
 
-#: includes/functions.php:6040
+#: includes/functions.php:6042
 #, php-format
 msgid "Fandom: %s"
 msgstr ""
 
-#: includes/functions.php:6051
+#: includes/functions.php:6053
 #, php-format
 msgid "Language: %s"
 msgstr ""
 
-#: includes/functions.php:6073
+#: includes/functions.php:6075
 #: assets/js/fanfic-search-bar-frontend.js:400
 msgid "Excluding"
 msgstr ""
 
-#: includes/functions.php:6085
+#: includes/functions.php:6087
 #: assets/js/fanfic-search-bar-frontend.js:399
 msgid "Including"
 msgstr ""
 
-#: includes/functions.php:6102
+#: includes/functions.php:6104
 #, php-format
 msgid "Age: %s"
 msgstr ""
 
-#: includes/functions.php:6110
+#: includes/functions.php:6112
 #, php-format
 msgid "Rating: %s+"
 msgstr ""
 
-#: includes/functions.php:6119
+#: includes/functions.php:6121
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:711
 msgid "Popularity"
 msgstr ""
 
-#: includes/functions.php:6121
+#: includes/functions.php:6123
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:712
 msgid "A-Z"
 msgstr ""
 
-#: includes/functions.php:6130
+#: includes/functions.php:6132
 #, php-format
 msgid "Sort: %s"
 msgstr ""
 
-#: includes/functions.php:6137
+#: includes/functions.php:6139
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:727
 msgid "Ascending"
 msgstr ""
 
-#: includes/functions.php:6138
+#: includes/functions.php:6140
 #: includes/shortcodes/class-fanfic-shortcodes-search.php:726
 msgid "Descending"
 msgstr ""
 
-#: includes/functions.php:6141
+#: includes/functions.php:6143
 #, php-format
 msgid "Order: %s"
 msgstr ""
 
-#: includes/functions.php:6923
+#: includes/functions.php:6925
 msgid "Terms of Service Violation"
 msgstr ""
 
-#: includes/functions.php:6924
+#: includes/functions.php:6926
 msgid "Harassment / Bullying"
 msgstr ""
 
-#: includes/functions.php:6925
+#: includes/functions.php:6927
 msgid "Spam / Advertising"
 msgstr ""
 
-#: includes/functions.php:6926
+#: includes/functions.php:6928
 msgid "Ban Evasion"
 msgstr ""
 
-#: includes/functions.php:6927
+#: includes/functions.php:6929
 msgid "Inappropriate Conduct"
 msgstr ""
 
-#: includes/functions.php:6953
-#: includes/functions.php:6958
+#: includes/functions.php:6955
+#: includes/functions.php:6960
 msgid "This chapter has been blocked by a moderator."
 msgstr ""
 
-#: includes/functions.php:6977
+#: includes/functions.php:6979
 #, php-format
 msgid "This chapter was blocked%s because the author's account has been suspended."
 msgstr ""
 
-#: includes/functions.php:6984
+#: includes/functions.php:6986
 #, php-format
 msgid "This chapter was automatically blocked%s because site content rules have changed. %s"
 msgstr ""
 
-#: includes/functions.php:6993
+#: includes/functions.php:6995
 #, php-format
 msgid "Your chapter was blocked%s because: %s"
 msgstr ""
 
-#: includes/functions.php:7003
+#: includes/functions.php:7005
 #, php-format
 msgid "This chapter was blocked%s. If you believe this is a mistake, please contact the site administrator."
 msgstr ""
 
-#: includes/functions.php:7036
+#: includes/functions.php:7038
 #, php-format
 msgid "Your account was suspended%s for: %s"
 msgstr ""
 
-#: includes/functions.php:7048
+#: includes/functions.php:7050
 #, php-format
 msgid "Your account was suspended%s. Reason: %s"
 msgstr ""
 
-#: includes/functions.php:7055
+#: includes/functions.php:7057
 #, php-format
 msgid "Your account was suspended%s."
 msgstr ""
 
-#: includes/functions.php:7265
+#: includes/functions.php:7267
 msgid "Story blocked"
 msgstr ""
 
-#: includes/functions.php:7265
+#: includes/functions.php:7267
 msgid "Chapter blocked"
 msgstr ""
 
-#: includes/functions.php:7291
+#: includes/functions.php:7293
 msgid "Account suspended"
 msgstr ""
 
-#: includes/functions.php:7317
+#: includes/functions.php:7319
 #, php-format
 msgid "by %s."
 msgstr ""
 
-#: includes/functions.php:7332
+#: includes/functions.php:7334
 #, php-format
 msgid "Reason: %s"
 msgstr ""
 
-#: includes/functions.php:7360
+#: includes/functions.php:7362
 msgid "Use this chat to communicate with the moderation team."
 msgstr ""
 
-#: includes/functions.php:7448
+#: includes/functions.php:7450
 msgid "Story Blocked"
 msgstr ""
 
-#: includes/functions.php:7450
+#: includes/functions.php:7452
 msgid "Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr ""
 
-#: includes/functions.php:7452
+#: includes/functions.php:7454
 msgid "This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr ""
 
-#: includes/functions.php:7454
+#: includes/functions.php:7456
 msgid "You can still view your story, but editing and visibility changes are disabled until the block is lifted."
 msgstr ""
 
-#: includes/functions.php:7456
-#: includes/functions.php:7467
+#: includes/functions.php:7458
+#: includes/functions.php:7469
 msgid "Moderation can access your latest saved version. Send a moderation message to prompt review."
 msgstr ""
 
-#: includes/functions.php:7461
+#: includes/functions.php:7463
 msgid "Chapter Blocked"
 msgstr ""
 
-#: includes/functions.php:7463
+#: includes/functions.php:7465
 msgid "This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr ""
 
-#: includes/functions.php:7465
+#: includes/functions.php:7467
 msgid "You can still view this chapter, but editing and visibility actions are disabled until the block is lifted."
 msgstr ""
 
-#: includes/functions.php:7473
+#: includes/functions.php:7475
 msgid "You can view your content but cannot create or edit stories while suspended."
 msgstr ""
 
-#: includes/functions.php:7476
+#: includes/functions.php:7478
 msgid "Restricted"
 msgstr ""
 
@@ -12136,7 +12137,7 @@ msgid "No chapters available."
 msgstr ""
 
 #: includes/shortcodes/class-fanfic-shortcodes-navigation.php:278
-#: templates/template-story-view.php:64
+#: templates/template-story-view.php:65
 msgid "Words"
 msgstr ""
 
@@ -13056,7 +13057,7 @@ msgstr ""
 #: templates/template-story-form.php:88
 #: templates/template-story-form.php:101
 #: templates/template-story-form.php:1385
-#: templates/template-story-view.php:160
+#: templates/template-story-view.php:161
 msgid "Back to Dashboard"
 msgstr ""
 
@@ -14313,11 +14314,11 @@ msgstr ""
 msgid "An unexpected error occurred while saving the story."
 msgstr ""
 
-#: templates/template-story-view.php:50
+#: templates/template-story-view.php:51
 msgid "Story statistics"
 msgstr ""
 
-#: templates/template-story-view.php:167
+#: templates/template-story-view.php:168
 msgid "This story is hidden from the public."
 msgstr ""
 

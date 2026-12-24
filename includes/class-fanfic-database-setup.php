@@ -55,7 +55,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.14.0';
+	const DB_VERSION = '2.15.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1252,6 +1252,11 @@ class Fanfic_Database_Setup {
 		// v2.14.0: RSS feeds. WordPress builds the rules again on the next visit.
 		if ( version_compare( $current_version, '2.14.0', '<' ) ) {
 			delete_option( 'rewrite_rules' );
+		}
+
+		// v2.15.0: Age rating on the story page.
+		if ( version_compare( $current_version, '2.15.0', '<' ) ) {
+			self::add_to_story_template( '[story-age-badge]', 'fanfic-story-title' );
 		}
 	}
 
