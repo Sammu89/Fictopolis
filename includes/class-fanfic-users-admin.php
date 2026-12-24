@@ -950,7 +950,7 @@ class Fanfic_Users_Admin {
 					?>
 
 					<form method="get" action="">
-						<input type="hidden" name="page" value="<?php echo esc_attr( $_REQUEST['page'] ); ?>" />
+						<input type="hidden" name="page" value="<?php echo esc_attr( isset( $_REQUEST['page'] ) ? sanitize_key( wp_unslash( $_REQUEST['page'] ) ) : '' ); ?>" />
 						<input type="hidden" name="tab" value="fanfiction-users" />
 						<?php
 						$table->search_box( __( 'Search Users', 'fanfiction-manager' ), 'user' );
@@ -1586,6 +1586,7 @@ class Fanfic_Users_Admin {
 
 		// Generate success message with role name
 		$role_label = ( 'fanfiction_admin' === $target_role ) ? 'Admin' : 'Moderator';
+		/* translators: %s: role name */
 		$message = sprintf( __( 'User promoted to %s successfully.', 'fanfiction-manager' ), $role_label );
 
 		wp_send_json_success( array( 'message' => $message ) );

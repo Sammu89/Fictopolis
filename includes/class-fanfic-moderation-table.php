@@ -330,6 +330,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$context['target_type']   = 'story';
 			$context['title']         = $post ? $post->post_title : __( '(Deleted story)', 'fanfiction-manager' );
 			$context['title']         = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fanfiction-manager' );
+			/* translators: %s: story title */
 			$context['display_title'] = sprintf( __( 'Story: %s', 'fanfiction-manager' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
 			$context['edit_url']      = $post ? get_edit_post_link( $target_id ) : '';
@@ -342,6 +343,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$context['target_type']   = 'chapter';
 			$context['title']         = $post ? $post->post_title : __( '(Deleted chapter)', 'fanfiction-manager' );
 			$context['title']         = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fanfiction-manager' );
+			/* translators: %s: chapter title */
 			$context['display_title'] = sprintf( __( 'Chapter: %s', 'fanfiction-manager' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
 			$context['edit_url']      = $post ? get_edit_post_link( $target_id ) : '';
@@ -353,6 +355,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$post                     = get_post( $target_id );
 			$context['target_type']   = 'collection';
 			$context['title']         = $post ? $post->post_title : __( '(Deleted collection)', 'fanfiction-manager' );
+			/* translators: %s: collection title */
 			$context['display_title'] = sprintf( __( 'Collection: %s', 'fanfiction-manager' ), $context['title'] );
 			$context['url']           = $post ? get_permalink( $target_id ) : '';
 			$context['edit_url']      = $post ? Fanfic_URL_Manager::get_instance()->get_edit_url( 'collection', $target_id ) : '';
@@ -363,6 +366,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		$comment                   = get_comment( $target_id );
 		$context['target_type']    = 'comment';
 		$context['title']          = __( '(Deleted context)', 'fanfiction-manager' );
+		/* translators: %s: title of the commented content */
 		$context['display_title']  = sprintf( __( 'Comment on: %s', 'fanfiction-manager' ), $context['title'] );
 		$context['url']           = $comment ? get_comment_link( $target_id ) : '';
 		$context['edit_url']       = $comment ? get_edit_comment_link( $target_id ) : '';
@@ -372,6 +376,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			$post = get_post( $comment->comment_post_ID );
 			$context['title'] = $post ? $post->post_title : __( '(Deleted context)', 'fanfiction-manager' );
 			$context['title'] = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fanfiction-manager' );
+			/* translators: %s: title of the commented content */
 			$context['display_title'] = sprintf( __( 'Comment on: %s', 'fanfiction-manager' ), $context['title'] );
 		}
 
@@ -554,6 +559,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			} else {
 				$output = sprintf(
 					'<span>%s</span>',
+					/* translators: %d: user ID */
 					esc_html( sprintf( __( 'User #%d', 'fanfiction-manager' ), $reporter_id ) )
 				);
 			}
@@ -616,7 +622,9 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		$moderator       = $moderator_id ? get_userdata( $moderator_id ) : false;
 		$moderator_name  = $moderator && ! empty( $moderator->display_name ) ? $moderator->display_name : __( 'Unknown moderator', 'fanfiction-manager' );
 		$summary_formats = array(
+			/* translators: %s: moderator name */
 			'blocked'   => __( 'Blocked by %s', 'fanfiction-manager' ),
+			/* translators: %s: moderator name */
 			'dismissed' => __( 'Dismissed by %s', 'fanfiction-manager' ),
 		);
 
@@ -742,6 +750,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 			esc_attr( $formatted_date ),
 			esc_attr( $formatted_time ),
 			esc_html( $formatted_date ),
+			/* translators: %s: time difference, such as "2 hours" */
 			esc_html( sprintf( __( '%s ago', 'fanfiction-manager' ), $time_diff ) )
 		);
 	}
@@ -1068,14 +1077,18 @@ class Fanfic_Moderation_Ajax {
 
 	private static function build_log_reason( $report, $block_reason = '', $internal_note = '', $author_message = '' ) {
 		$parts = array();
+		/* translators: %s: report reason */
 		$parts[] = sprintf( __( 'Report: %s.', 'fanfiction-manager' ), (string) $report['reason'] );
 		if ( '' !== $block_reason ) {
+			/* translators: %s: block reason */
 			$parts[] = sprintf( __( 'Block: %s.', 'fanfiction-manager' ), function_exists( 'fanfic_get_block_reason_label' ) ? fanfic_get_block_reason_label( $block_reason ) : $block_reason );
 		}
 		if ( '' !== $internal_note ) {
+			/* translators: %s: note text */
 			$parts[] = sprintf( __( 'Internal note: %s', 'fanfiction-manager' ), $internal_note );
 		}
 		if ( '' !== $author_message ) {
+			/* translators: %s: message text */
 			$parts[] = sprintf( __( 'Author message: %s', 'fanfiction-manager' ), $author_message );
 		}
 		return implode( ' ', $parts );
@@ -1130,6 +1143,7 @@ class Fanfic_Moderation_Ajax {
 			fanfic_set_restriction_reply_message( $context['target_type'], $context['target_id'], $author_message );
 		}
 		if ( $author_message && $context['author_id'] > 0 && class_exists( 'Fanfic_Notifications' ) ) {
+			/* translators: 1: content type, 2: content title, 3: moderator message */
 			Fanfic_Notifications::create_notification( $context['author_id'], Fanfic_Notifications::TYPE_MOD_CONTENT_BLOCKED, sprintf( __( 'Your %1$s "%2$s" has been blocked. Moderator message: %3$s', 'fanfiction-manager' ), $context['target_type'], $context['title'], $author_message ), array(), true );
 		}
 		$notes = self::build_log_reason( $report, $normalized_reason, $internal_note, $author_message );
@@ -1200,7 +1214,9 @@ class Fanfic_Moderation_Ajax {
 		}
 
 		$reason = $user_id
+			/* translators: %d: user ID */
 			? sprintf( __( 'Reporter user ID: %d', 'fanfiction-manager' ), $user_id )
+			/* translators: %s: IP address */
 			: sprintf( __( 'Reporter IP: %s', 'fanfiction-manager' ), $ip_address );
 		if ( class_exists( 'Fanfic_Moderation_Log' ) ) {
 			Fanfic_Moderation_Log::insert( $moderator_id, 'reporter_blacklisted', 'user', $user_id, $reason );
@@ -1232,6 +1248,7 @@ class Fanfic_Moderation_Ajax {
 				'message_sender_blacklisted',
 				'user',
 				$user_id,
+				/* translators: %d: user ID */
 				sprintf( __( 'Message sender user ID: %d', 'fanfiction-manager' ), $user_id )
 			);
 		}
@@ -1269,7 +1286,9 @@ class Fanfic_Moderation_Ajax {
 			? __( 'Reporter removed from blacklist.', 'fanfiction-manager' )
 			: __( 'Author removed from blacklist.', 'fanfiction-manager' );
 		$reason     = $user_id
+			/* translators: %d: user ID */
 			? sprintf( __( 'User ID: %d', 'fanfiction-manager' ), $user_id )
+			/* translators: %s: IP address */
 			: sprintf( __( 'IP: %s', 'fanfiction-manager' ), $ip_address );
 
 		if ( class_exists( 'Fanfic_Moderation_Log' ) ) {

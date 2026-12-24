@@ -125,6 +125,7 @@ class Fanfic_Author_Dashboard {
 			$chapter_result = wp_delete_post( $chapter_id, true );
 			if ( ! $chapter_result || is_wp_error( $chapter_result ) ) {
 				$error_message = is_wp_error( $chapter_result ) ? $chapter_result->get_error_message() : 'Unknown error';
+				/* translators: 1: chapter ID, 2: error message */
 				$chapter_errors[] = sprintf( __( 'Failed to delete chapter %1$d: %2$s', 'fanfiction-manager' ), $chapter_id, $error_message );
 			}
 		}
@@ -147,6 +148,7 @@ class Fanfic_Author_Dashboard {
 			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
 			wp_send_json_error(
 				array(
+					/* translators: %s: error message */
 					'message' => sprintf( __( 'Failed to delete story: %s', 'fanfiction-manager' ), $error_message ),
 				),
 				500

@@ -507,7 +507,7 @@ foreach ( $definitions as $key => $def ) {
                                 ?>
                                 <div class="fanfic-redirect-status">
                                     <span class="dashicons dashicons-yes-alt"></span>
-                                    <strong><?php echo esc_html( sprintf( _n( '%d active redirect', '%d active redirects', $redirect_count, 'fanfiction-manager' ), $redirect_count ) ); ?></strong>
+                                    <strong><?php echo esc_html( sprintf( /* translators: %d: number of redirects */ _n( '%d active redirect', '%d active redirects', $redirect_count, 'fanfiction-manager' ), $redirect_count ) ); ?></strong>
                                 </div>
                                 <table class="wp-list-table widefat fixed striped fanfic-redirects-table">
                                     <thead>
@@ -522,7 +522,7 @@ foreach ( $definitions as $key => $def ) {
                                     <tbody>
                                         <?php foreach ( $redirects as $redirect ) :
                                             $delete_url = wp_nonce_url(
-                                                admin_url( 'admin-post.php?action=fanfic_delete_redirect&old_slug=' . urlencode( $redirect['old_slug'] ) ),
+                                                admin_url( 'admin-post.php?action=fanfic_delete_redirect&old_slug=' . rawurlencode( $redirect['old_slug'] ) ),
                                                 'fanfic_delete_redirect'
                                             );
                                         ?>
@@ -1348,8 +1348,7 @@ foreach ( $definitions as $key => $def ) {
                 $current_dynamic_slugs = array();
             }
 
-            foreach ( $_POST['fanfic_system_page_slugs'] as $key => $slug ) {
-                $slug = sanitize_title( wp_unslash( $slug ) );
+            foreach ( array_map( 'sanitize_title', wp_unslash( (array) $_POST['fanfic_system_page_slugs'] ) ) as $key => $slug ) {
                 if ( ! empty( $slug ) ) {
                     // Track redirect if changed
                     if ( isset( $old_slugs[ $key ] ) && $old_slugs[ $key ] !== $slug && class_exists( 'Fanfic_Slug_Tracker' ) ) {

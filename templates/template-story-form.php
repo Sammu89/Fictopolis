@@ -395,7 +395,7 @@ if ( $is_edit_mode ) {
 			<!-- Story Form -->
 			<div class="fanfic-form-wrapper fanfic-story-form-<?php echo esc_attr( $form_mode ); ?>">
 				<div class="fanfic-form-header">
-					<h2><?php echo $is_edit_mode ? sprintf( esc_html__( 'Edit Story: "%s"', 'fanfiction-manager' ), esc_html( $story->post_title ) ) : esc_html__( 'Create New Story', 'fanfiction-manager' ); ?></h2>
+					<h2><?php echo $is_edit_mode ? sprintf( /* translators: %s: story title */ esc_html__( 'Edit Story: "%s"', 'fanfiction-manager' ), esc_html( $story->post_title ) ) : esc_html__( 'Create New Story', 'fanfiction-manager' ); ?></h2>
 					<?php if ( $is_edit_mode ) : ?>
 						<?php
 						$post_status = get_post_status( $story_id );
@@ -917,10 +917,10 @@ if ( $is_edit_mode ) {
 													type="text"
 													class="fanfic-input fanfic-pill-input fanfic-custom-search-input"
 													autocomplete="off"
-													placeholder="<?php printf( esc_attr__( 'Search %s...', 'fanfiction-manager' ), esc_attr( strtolower( $custom_taxonomy['name'] ) ) ); ?>"
+													placeholder="<?php printf( /* translators: %s: taxonomy name */ esc_attr__( 'Search %s...', 'fanfiction-manager' ), esc_attr( strtolower( $custom_taxonomy['name'] ) ) ); ?>"
 												/>
 											</div>
-											<div class="fanfic-custom-search-results" role="listbox" aria-label="<?php printf( esc_attr__( '%s search results', 'fanfiction-manager' ), esc_attr( $custom_taxonomy['name'] ) ); ?>"></div>
+											<div class="fanfic-custom-search-results" role="listbox" aria-label="<?php printf( /* translators: %s: taxonomy name */ esc_attr__( '%s search results', 'fanfiction-manager' ), esc_attr( $custom_taxonomy['name'] ) ); ?>"></div>
 											<p class="description"><?php esc_html_e( 'Type at least 2 characters to search.', 'fanfiction-manager' ); ?></p>
 										</div>
 									<?php else : ?>
@@ -1126,7 +1126,7 @@ if ( $is_edit_mode ) {
 						}
 						if ( isset( $_POST['fanfic_comments_enabled'] ) ) {
 							$comments_enabled = '1';
-						} elseif ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
+						} elseif ( ! empty( $_POST ) ) {
 							$comments_enabled = '0';
 						}
 						$global_comments = class_exists( 'Fanfic_Settings' ) ? Fanfic_Settings::get_setting( 'enable_comments', true ) : true;
@@ -1443,6 +1443,7 @@ if ( $is_edit_mode ) {
 						} elseif ( 'epilogue' === $chapter_type ) {
 							$display_number = __( 'Epilogue', 'fanfiction-manager' );
 						} else {
+							/* translators: %s: chapter number */
 							$display_number = sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $stored_chapter_number );
 						}
 
@@ -1471,8 +1472,8 @@ if ( $is_edit_mode ) {
 								<strong class="fanfic-chapter-label"><?php echo esc_html( $display_number ); ?></strong>
 								<?php if ( $is_movable ) : ?>
 									<span class="fanfic-chapter-move-buttons">
-										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="-1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" up', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Up', 'fanfiction-manager' ); ?>"><?php echo wp_kses_post( fanfic_get_button_icon_markup( 'dashicons-arrow-up-alt2' ) ); ?></button>
-										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" down', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Down', 'fanfiction-manager' ); ?>"><?php echo wp_kses_post( fanfic_get_button_icon_markup( 'dashicons-arrow-down-alt2' ) ); ?></button>
+										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="-1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: chapter title */ __( 'Move "%s" up', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Up', 'fanfiction-manager' ); ?>"><?php echo wp_kses_post( fanfic_get_button_icon_markup( 'dashicons-arrow-up-alt2' ) ); ?></button>
+										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: chapter title */ __( 'Move "%s" down', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Down', 'fanfiction-manager' ); ?>"><?php echo wp_kses_post( fanfic_get_button_icon_markup( 'dashicons-arrow-down-alt2' ) ); ?></button>
 									</span>
 								<?php endif; ?>
 							</td>

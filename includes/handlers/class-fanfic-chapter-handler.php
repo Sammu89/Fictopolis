@@ -878,6 +878,7 @@ class Fanfic_Chapter_Handler {
 		if ( ! $result || is_wp_error( $result ) ) {
 			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fanfiction-manager' );
 			wp_send_json_error( array(
+				/* translators: %s: error message */
 				'message' => sprintf( __( 'Failed to delete chapter: %s', 'fanfiction-manager' ), $error_message )
 			) );
 		}
@@ -918,6 +919,10 @@ class Fanfic_Chapter_Handler {
 		$chapter = get_post( $chapter_id );
 		if ( ! $chapter || 'fanfiction_chapter' !== $chapter->post_type ) {
 			wp_send_json_error( array( 'message' => __( 'Chapter not found.', 'fanfiction-manager' ) ) );
+		}
+
+		if ( ! fanfic_current_user_can_edit( 'chapter', $chapter_id ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this chapter.', 'fanfiction-manager' ) ) );
 		}
 
 		// Use centralized function to check if removing this chapter will auto-draft the story

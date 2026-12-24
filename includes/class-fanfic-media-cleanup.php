@@ -232,10 +232,6 @@ class Fanfic_Media_Cleanup {
 
 		self::release_lock();
 
-		if ( $result['deleted'] > 0 ) {
-			error_log( sprintf( 'Fanfic Cleanup: Deleted %d unreferenced image attachments.', $result['deleted'] ) );
-		}
-
 		return $result;
 	}
 

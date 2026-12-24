@@ -1567,7 +1567,9 @@ class Fanfic_Interactions {
 			if ( $interactive ) {
 				$left_value  = $i - 0.5;
 				$right_value = $i;
+				/* translators: %s: number of stars */
 				$html .= '<button type="button" class="fanfic-star-hit fanfic-star-hit-left" data-value="' . esc_attr( $left_value ) . '" aria-label="' . esc_attr( sprintf( __( 'Rate %s stars', 'fanfiction-manager' ), $left_value ) ) . '"></button>';
+				/* translators: %s: number of stars */
 				$html .= '<button type="button" class="fanfic-star-hit fanfic-star-hit-right" data-value="' . esc_attr( $right_value ) . '" aria-label="' . esc_attr( sprintf( __( 'Rate %s stars', 'fanfiction-manager' ), $right_value ) ) . '"></button>';
 			}
 			$html .= '</span>';

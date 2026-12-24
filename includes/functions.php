@@ -43,6 +43,7 @@ function fanfic_get_blocked_story_message( $story_id = 0 ) {
 	$timestamp_text = '';
 	if ( $blocked_at ) {
 		$timestamp_text = ' ' . sprintf(
+			/* translators: %s: date */
 			__( 'on %s', 'fanfiction-manager' ),
 			date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $blocked_at )
 		);
@@ -52,6 +53,7 @@ function fanfic_get_blocked_story_message( $story_id = 0 ) {
 	switch ( $block_type ) {
 		case 'ban':
 			$message = sprintf(
+				/* translators: %s: " on" and the date, or empty */
 				__( 'This story was blocked%s because the author\'s account has been suspended.', 'fanfiction-manager' ),
 				$timestamp_text
 			);
@@ -59,7 +61,8 @@ function fanfic_get_blocked_story_message( $story_id = 0 ) {
 
 		case 'rule':
 			$message = sprintf(
-				__( 'This story was automatically set to hidden%s because site content rules have changed. %s', 'fanfiction-manager' ),
+				/* translators: 1: " on" and the date, or empty, 2: rule that changed */
+				__( 'This story was automatically set to hidden%1$s because site content rules have changed. %2$s', 'fanfiction-manager' ),
 				$timestamp_text,
 				$block_reason ? $block_reason : ''
 			);
@@ -69,7 +72,8 @@ function fanfic_get_blocked_story_message( $story_id = 0 ) {
 		default:
 			if ( $block_reason ) {
 				$message = sprintf(
-					__( 'Your story was blocked%s because: %s', 'fanfiction-manager' ),
+					/* translators: 1: " on" and the date, or empty, 2: block reason */
+					__( 'Your story was blocked%1$s because: %2$s', 'fanfiction-manager' ),
 					$timestamp_text,
 					fanfic_get_block_reason_label( $block_reason )
 				);
@@ -78,6 +82,7 @@ function fanfic_get_blocked_story_message( $story_id = 0 ) {
 				}
 			} else {
 				$message = sprintf(
+					/* translators: %s: " on" and the date, or empty */
 					__( 'This story was blocked%s. If you believe this is a mistake, please contact the site administrator.', 'fanfiction-manager' ),
 					$timestamp_text
 				);
@@ -3008,7 +3013,7 @@ function fanfic_render_dynamic_action_buttons() {
 function fanfic_custom_comment_template( $comment, $args, $depth ) {
 	$tag = ( 'div' === $args['style'] ) ? 'div' : 'li';
 	?>
-	<<?php echo esc_html( $tag ); ?> id="comment-<?php comment_ID(); ?>" <?php comment_class( empty( $args['has_children'] ) ? '' : 'parent', $comment ); ?> role="article" aria-label="<?php echo esc_attr( sprintf( __( 'Comment by %s', 'fanfiction-manager' ), get_comment_author() ) ); ?>">
+	<<?php echo esc_html( $tag ); ?> id="comment-<?php comment_ID(); ?>" <?php comment_class( empty( $args['has_children'] ) ? '' : 'parent', $comment ); ?> role="article" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: comment author name */ __( 'Comment by %s', 'fanfiction-manager' ), get_comment_author() ) ); ?>">
 		<article id="div-comment-<?php comment_ID(); ?>" class="fanfic-comment-body">
 			<footer class="fanfic-comment-meta">
 				<div class="fanfic-comment-author vcard">
@@ -3050,6 +3055,7 @@ function fanfic_custom_comment_template( $comment, $args, $depth ) {
 						<time datetime="<?php comment_time( 'c' ); ?>" itemprop="datePublished">
 							<?php
 							printf(
+								/* translators: 1: comment date, 2: comment time */
 								esc_html__( '%1$s at %2$s', 'fanfiction-manager' ),
 								esc_html( get_comment_date( '', $comment ) ),
 								esc_html( get_comment_time() )
@@ -5942,6 +5948,7 @@ function fanfic_get_blocked_chapter_message( $chapter_id = 0 ) {
 	$timestamp_text = '';
 	if ( $blocked_at ) {
 		$timestamp_text = ' ' . sprintf(
+			/* translators: %s: date */
 			__( 'on %s', 'fanfiction-manager' ),
 			date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $blocked_at )
 		);
@@ -5950,6 +5957,7 @@ function fanfic_get_blocked_chapter_message( $chapter_id = 0 ) {
 	switch ( $block_type ) {
 		case 'ban':
 			return sprintf(
+				/* translators: %s: " on" and the date, or empty */
 				__( 'This chapter was blocked%s because the author\'s account has been suspended.', 'fanfiction-manager' ),
 				$timestamp_text
 			);
@@ -5957,7 +5965,8 @@ function fanfic_get_blocked_chapter_message( $chapter_id = 0 ) {
 		case 'rule':
 			$rule_reason = is_string( $block_reason ) ? sanitize_text_field( $block_reason ) : '';
 			return sprintf(
-				__( 'This chapter was automatically blocked%s because site content rules have changed. %s', 'fanfiction-manager' ),
+				/* translators: 1: " on" and the date, or empty, 2: rule that changed */
+				__( 'This chapter was automatically blocked%1$s because site content rules have changed. %2$s', 'fanfiction-manager' ),
 				$timestamp_text,
 				$rule_reason
 			);
@@ -5966,7 +5975,8 @@ function fanfic_get_blocked_chapter_message( $chapter_id = 0 ) {
 		default:
 			if ( $block_reason ) {
 				$message = sprintf(
-					__( 'Your chapter was blocked%s because: %s', 'fanfiction-manager' ),
+					/* translators: 1: " on" and the date, or empty, 2: block reason */
+					__( 'Your chapter was blocked%1$s because: %2$s', 'fanfiction-manager' ),
 					$timestamp_text,
 					fanfic_get_block_reason_label( $block_reason )
 				);
@@ -5976,6 +5986,7 @@ function fanfic_get_blocked_chapter_message( $chapter_id = 0 ) {
 				return $message;
 			}
 			return sprintf(
+				/* translators: %s: " on" and the date, or empty */
 				__( 'This chapter was blocked%s. If you believe this is a mistake, please contact the site administrator.', 'fanfiction-manager' ),
 				$timestamp_text
 			);
@@ -6001,6 +6012,7 @@ function fanfic_get_suspension_message( $user_id = 0 ) {
 	$timestamp_text = '';
 	if ( $banned_at ) {
 		$timestamp_text = ' ' . sprintf(
+			/* translators: %s: date */
 			__( 'on %s', 'fanfiction-manager' ),
 			date_i18n( get_option( 'date_format' ), strtotime( $banned_at ) )
 		);
@@ -6009,7 +6021,8 @@ function fanfic_get_suspension_message( $user_id = 0 ) {
 	if ( $reason && 'other' !== $reason ) {
 		$label = fanfic_get_suspension_reason_label( $reason );
 		$msg   = sprintf(
-			__( 'Your account was suspended%s for: %s', 'fanfiction-manager' ),
+			/* translators: 1: " on" and the date, or empty, 2: reason */
+			__( 'Your account was suspended%1$s for: %2$s', 'fanfiction-manager' ),
 			$timestamp_text,
 			$label
 		);
@@ -6021,13 +6034,15 @@ function fanfic_get_suspension_message( $user_id = 0 ) {
 
 	if ( $reason_text ) {
 		return sprintf(
-			__( 'Your account was suspended%s. Reason: %s', 'fanfiction-manager' ),
+			/* translators: 1: " on" and the date, or empty, 2: reason */
+			__( 'Your account was suspended%1$s. Reason: %2$s', 'fanfiction-manager' ),
 			$timestamp_text,
 			sanitize_text_field( $reason_text )
 		);
 	}
 
 	return sprintf(
+		/* translators: %s: " on" and the date, or empty */
 		__( 'Your account was suspended%s.', 'fanfiction-manager' ),
 		$timestamp_text
 	);
@@ -6286,10 +6301,12 @@ function fanfic_get_admin_restriction_summary( $target_type, $target_id ) {
 		$formatted_timestamp = is_numeric( $timestamp )
 			? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $timestamp )
 			: date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( (string) $timestamp ) );
+		/* translators: %s: date */
 		$parts[] = sprintf( __( 'on %s', 'fanfiction-manager' ), $formatted_timestamp );
 	}
 
 	if ( $moderator_name ) {
+		/* translators: %s: moderator name */
 		$parts[] = sprintf( __( 'by %s.', 'fanfiction-manager' ), $moderator_name );
 	} else {
 		$parts[] = '.';
@@ -6305,6 +6322,7 @@ function fanfic_get_admin_restriction_summary( $target_type, $target_id ) {
 	}
 
 	if ( $reason_label ) {
+		/* translators: %s: block reason */
 		$summary .= ' ' . sprintf( __( 'Reason: %s', 'fanfiction-manager' ), $reason_label );
 	}
 

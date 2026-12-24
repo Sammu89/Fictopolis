@@ -203,6 +203,7 @@ class Fanfic_Shortcodes_Chapter {
 				$status_badge = sprintf(
 					'<span class="fanfic-botaozinho status status-%1$s" role="status" aria-label="%2$s"><strong>%3$s</strong></span>',
 					esc_attr( $status_slug ),
+					/* translators: %s: story status */
 					esc_attr( sprintf( __( 'Story status: %s', 'fanfiction-manager' ), $status->name ) ),
 					esc_html( $status->name )
 				);
@@ -279,6 +280,7 @@ class Fanfic_Shortcodes_Chapter {
 			} elseif ( 'epilogue' === $chapter_type ) {
 				return $badges . esc_html__( 'Epilogue', 'fanfiction-manager' );
 			} else {
+				/* translators: %s: chapter number */
 				return $badges . esc_html( sprintf( __( 'Chapter %s', 'fanfiction-manager' ), $chapter_number ) );
 			}
 		}

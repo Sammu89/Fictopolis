@@ -1031,6 +1031,7 @@ function fanfic_get_story_card_html( $story_id ) {
 			$age_badge = sprintf(
 				'<span class="fanfic-badge fanfic-badge--age %1$s" aria-label="%2$s">%3$s</span>',
 				esc_attr( $highest_age_modifier ),
+				/* translators: %s: age rating */
 				esc_attr( sprintf( __( 'Age rating: %s', 'fanfiction-manager' ), $highest_age_label ) ),
 				esc_html( $highest_age_label )
 			);
@@ -1156,7 +1157,7 @@ function fanfic_get_story_card_html( $story_id ) {
 						<span><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fanfiction-manager' ) ); ?></span>
 					<?php endif; ?>
 					<?php if ( $shows_words ) : ?>
-						<span title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
+						<span title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
 					<?php endif; ?>
 				</p>
 			<?php endif; ?>
@@ -1237,6 +1238,7 @@ function fanfic_get_story_card_html( $story_id ) {
 									echo fanfic_story_card_build_links( $translation_links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 								} else {
 									printf(
+										/* translators: %d: number of translations */
 										esc_html( _n( '%d translation', '%d translations', $translation_count, 'fanfiction-manager' ) ),
 										absint( $translation_count )
 									);

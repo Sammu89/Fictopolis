@@ -488,6 +488,7 @@ class Fanfic_Comments {
 		}
 
 		$defaults['title_reply']          = __( 'Leave a Comment', 'fanfiction-manager' );
+		/* translators: %s: comment author name */
 		$defaults['title_reply_to']       = __( 'Reply to %s', 'fanfiction-manager' );
 		$defaults['cancel_reply_link']    = __( 'Cancel Reply', 'fanfiction-manager' );
 		$defaults['label_submit']         = __( 'Post Comment', 'fanfiction-manager' );

@@ -386,6 +386,7 @@ class Fanfic_Shortcodes_Search {
 		return self::render_search_multiselect_filter(
 			array(
 				'label'       => $custom_taxonomy['name'],
+				/* translators: %s: taxonomy or term name */
 				'placeholder' => sprintf( __( 'Select %s', 'fanfiction-manager' ), $custom_taxonomy['name'] ),
 				'input_name'  => $custom_taxonomy['slug'] . '[]',
 				'options'     => $options,

@@ -337,6 +337,7 @@ if ( is_array( $errors ) ) {
 // Get page title and description
 $story_title = $story->post_title;
 $page_title = $is_edit_mode
+	/* translators: %s: chapter title */
 	? sprintf( __( 'Edit Chapter: %s', 'fanfiction-manager' ), get_the_title( $chapter_id ) )
 	: __( 'Create Chapter', 'fanfiction-manager' );
 
@@ -423,7 +424,7 @@ if ( $is_edit_mode ) {
 	<h2 id="form-heading"><?php echo esc_html( $is_edit_mode ? __( 'Chapter Details', 'fanfiction-manager' ) : __( 'New Chapter', 'fanfiction-manager' ) ); ?></h2>
 
 	<!-- Chapter Form -->
-	<div class="fanfic-form-wrapper fanfic-chapter-form-<?php echo $is_edit_mode ? 'edit' : 'create'; ?>" data-available-chapter-numbers="<?php echo esc_attr( json_encode( $available_numbers ) ); ?>">
+	<div class="fanfic-form-wrapper fanfic-chapter-form-<?php echo $is_edit_mode ? 'edit' : 'create'; ?>" data-available-chapter-numbers="<?php echo esc_attr( wp_json_encode( $available_numbers ) ); ?>">
 		<?php if ( $is_edit_mode ) : ?>
 			<div class="fanfic-form-header">
 				<?php
@@ -600,7 +601,7 @@ if ( $is_edit_mode ) {
 				<div class="fanfic-form-field">
 					<label><?php esc_html_e( 'Chapter Content', 'fanfiction-manager' ); ?></label>
 					<?php
-					$editor_content = isset( $_POST['fanfic_chapter_content'] ) ? $_POST['fanfic_chapter_content'] : ( $is_edit_mode ? $chapter->post_content : '' );
+					$editor_content = isset( $_POST['fanfic_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_chapter_content'] ) ) : ( $is_edit_mode ? $chapter->post_content : '' );
 					$editor_settings = array(
 						'textarea_name' => 'fanfic_chapter_content',
 						'media_buttons' => false,
@@ -676,7 +677,7 @@ if ( $is_edit_mode ) {
 				}
 				if ( isset( $_POST['fanfic_chapter_comments_enabled'] ) ) {
 					$chapter_comments = '1';
-				} elseif ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
+				} elseif ( ! empty( $_POST ) ) {
 					$chapter_comments = '0';
 				}
 				$global_comments = class_exists( 'Fanfic_Settings' ) ? Fanfic_Settings::get_setting( 'enable_comments', true ) : true;

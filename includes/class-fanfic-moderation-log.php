@@ -204,14 +204,10 @@ class Fanfic_Moderation_Log {
 		$prepare_args[] = (int) $args['limit'];
 		$prepare_args[] = (int) $args['offset'];
 
-		if ( ! empty( $prepare_args ) ) {
-			$query = $wpdb->prepare(
-				"SELECT * FROM {$table} {$where} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d",
-				$prepare_args
-			);
-		} else {
-			$query = "SELECT * FROM {$table} {$where} ORDER BY {$orderby} {$order} LIMIT 50 OFFSET 0";
-		}
+		$query = $wpdb->prepare(
+			"SELECT * FROM {$table} {$where} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d",
+			$prepare_args
+		);
 
 		$results = $wpdb->get_results( $query, ARRAY_A );
 

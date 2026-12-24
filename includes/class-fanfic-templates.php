@@ -755,7 +755,7 @@ class Fanfic_Templates {
 
 		if ( $updated && ! is_wp_error( $updated ) ) {
 			$redirect_args['shortcode_fixed'] = '1';
-			$redirect_args['fixed_page'] = urlencode( $page->post_title );
+			$redirect_args['fixed_page'] = rawurlencode( $page->post_title );
 		} else {
 			$redirect_args['shortcode_fix_error'] = '1';
 		}
@@ -778,11 +778,7 @@ class Fanfic_Templates {
 		// Bypass slug reservation filter during system page creation
 		self::$creating_system_pages = true;
 
-		// Increase memory limit temporarily for page creation
-		$original_memory_limit = ini_get( 'memory_limit' );
-		if ( (int) $original_memory_limit < 512 ) {
-			@ini_set( 'memory_limit', '512M' );
-		}
+		wp_raise_memory_limit( 'admin' );
 
 		// Clear any existing caches before starting
 		wp_cache_flush();
@@ -1035,11 +1031,6 @@ class Fanfic_Templates {
 
 		// Final cleanup
 		self::cleanup_memory_during_page_creation();
-
-		// Restore original memory limit
-		if ( isset( $original_memory_limit ) ) {
-			@ini_set( 'memory_limit', $original_memory_limit );
-		}
 
 		// Re-enable slug reservation filter
 		self::$creating_system_pages = false;

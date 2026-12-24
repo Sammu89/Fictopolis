@@ -267,9 +267,13 @@ class Fanfic_Cache {
 		);
 		$wpdb->query( $timeout_sql );
 
-		// If using object cache, clear it too
+		// With a persistent object cache, transients live there and not in the options table.
 		if ( self::is_object_cache_active() ) {
-			wp_cache_flush();
+			if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) {
+				wp_cache_flush_group( 'transient' );
+			} else {
+				wp_cache_flush();
+			}
 		}
 
 		return intval( $count );
@@ -381,20 +385,7 @@ class Fanfic_Cache {
 	 * @return int Number of caches cleared.
 	 */
 	public static function invalidate_lists() {
-		$prefixes = array(
-			'list_',      // General lists
-			'archive_',   // Archive pages
-			'search_',    // Search results
-			'trending_',  // Trending stories
-			'featured_',  // Featured stories
-			'recent_',    // Recent updates
-			'top_',       // Top rated/viewed
-		);
-
-		$total = 0;
-		foreach ( $prefixes as $prefix ) {
-			$total += self::delete_by_prefix( $prefix );
-		}
+		$total = self::delete_by_prefix( self::BASE_PREFIX . 'search_' );
 
 		/**
 		 * Fires after list caches are invalidated
@@ -407,8 +398,6 @@ class Fanfic_Cache {
 
 		return $total;
 	}
-
-
 
 	/**
 	 * Clear all plugin transients

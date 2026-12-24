@@ -228,7 +228,7 @@ class Fanfic_Custom_Taxonomies_Admin {
 								<tr data-id="<?php echo esc_attr( $term['id'] ); ?>">
 									<th scope="row" class="check-column">
 										<label class="screen-reader-text" for="cb-select-<?php echo esc_attr( $term['id'] ); ?>">
-											<?php echo esc_html( sprintf( __( 'Select %s', 'fanfiction-manager' ), $term['name'] ) ); ?>
+											<?php echo esc_html( sprintf( /* translators: %s: taxonomy or term name */ __( 'Select %s', 'fanfiction-manager' ), $term['name'] ) ); ?>
 										</label>
 										<input id="cb-select-<?php echo esc_attr( $term['id'] ); ?>" type="checkbox" name="term_ids[]" value="<?php echo esc_attr( $term['id'] ); ?>">
 									</th>

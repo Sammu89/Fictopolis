@@ -381,6 +381,7 @@ class Fanfic_Moderation_Stamps {
 			if ( ! empty( $stamp['data'] ) ) {
 				if ( isset( $stamp['data']['previous_status'] ) && isset( $stamp['data']['new_status'] ) ) {
 					echo '<div class="fanfic-stamp-details" style="margin-top: 4px; font-size: 11px;">';
+					/* translators: 1: previous status, 2: new status */
 					echo esc_html( sprintf( __( 'Status changed: %1$s → %2$s', 'fanfiction-manager' ), $stamp['data']['previous_status'], $stamp['data']['new_status'] ) );
 					echo '</div>';
 				}
@@ -469,6 +470,7 @@ class Fanfic_Moderation_Stamps {
 		echo '<div style="font-size: 12px;">';
 		echo '<strong style="color: #d63638;">' . esc_html( $action_label ) . '</strong><br>';
 		echo '<span style="color: #2271b1;">' . esc_html( $moderator_name ) . '</span><br>';
+		/* translators: %s: time difference, such as "2 hours" */
 		echo '<span style="color: #646970;">' . esc_html( sprintf( __( '%s ago', 'fanfiction-manager' ), $time_diff ) ) . '</span>';
 		echo '</div>';
 	}

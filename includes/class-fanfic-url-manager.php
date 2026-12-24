@@ -1107,6 +1107,7 @@ class Fanfic_URL_Manager {
 		if ( strlen( $slug ) > self::MAX_SLUG_LENGTH ) {
 			return new WP_Error(
 				'slug_too_long',
+				/* translators: %d: maximum number of characters */
 				sprintf( __( 'Slug cannot exceed %d characters.', 'fanfiction-manager' ), self::MAX_SLUG_LENGTH )
 			);
 		}

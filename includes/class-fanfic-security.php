@@ -96,7 +96,7 @@ class Fanfic_Security {
 		}
 
 		// Verify nonce
-		$nonce = isset( $_POST[ $nonce_field ] ) ? sanitize_text_field( $_POST[ $nonce_field ] ) : '';
+		$nonce = isset( $_POST[ $nonce_field ] ) ? sanitize_key( wp_unslash( $_POST[ $nonce_field ] ) ) : '';
 
 		// Try verifying against action-specific nonce first, then fall back to unified nonce
 		$nonce_valid = wp_verify_nonce( $nonce, $action ) || wp_verify_nonce( $nonce, 'fanfic_ajax_nonce' );
@@ -425,7 +425,7 @@ class Fanfic_Security {
 		) );
 
 		if ( $redirect ) {
-			$login_url = wp_login_url( home_url( $_SERVER['REQUEST_URI'] ?? '' ) );
+			$login_url = wp_login_url( isset( $_SERVER['REQUEST_URI'] ) ? home_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) : '' );
 			wp_safe_redirect( $login_url );
 			exit;
 		}

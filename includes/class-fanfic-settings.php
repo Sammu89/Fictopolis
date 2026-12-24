@@ -509,6 +509,7 @@ class Fanfic_Settings {
 		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'fanfic_fix_pages' ) ) {
 			$fixed_count = self::fix_system_pages_templates();
 			if ( $fixed_count > 0 ) {
+				/* translators: %d: number of pages */
 				echo '<div class="notice notice-success is-dismissible"><p><strong>' . sprintf( esc_html__( '%d pages updated!', 'fanfiction-manager' ), absint( $fixed_count ) ) . '</strong> ' . esc_html__( 'System pages now have the correct template assigned.', 'fanfiction-manager' ) . '</p></div>';
 			} else {
 				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'No pages needed updating.', 'fanfiction-manager' ) . '</p></div>';
@@ -2211,7 +2212,7 @@ class Fanfic_Settings {
 				var $button = $(this);
 				var templateType = $button.data('template-type');
 
-				if (!confirm('<?php echo esc_js( sprintf( __( 'Send a test email to %s?', 'fanfiction-manager' ), $current_user->user_email ) ); ?>')) {
+				if (!confirm('<?php echo esc_js( sprintf( /* translators: %s: email address */ __( 'Send a test email to %s?', 'fanfiction-manager' ), $current_user->user_email ) ); ?>')) {
 					return;
 				}
 
@@ -3685,11 +3686,7 @@ class Fanfic_Settings {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
-		// Temporarily increase memory limit for deletion.
-		$original_memory_limit = ini_get( 'memory_limit' );
-		if ( (int) $original_memory_limit < 512 ) {
-			@ini_set( 'memory_limit', '512M' );
-		}
+		wp_raise_memory_limit( 'admin' );
 
 		// Disable timeout.
 		@set_time_limit( 0 );
@@ -3826,9 +3823,6 @@ class Fanfic_Settings {
 		// Keep classification creation/seeding deferred until wizard step 1 explicitly runs.
 		// This prevents background admin requests from triggering heavy rebuilds right after deletion.
 		set_transient( 'fanfic_skip_classification', true, HOUR_IN_SECONDS * 12 );
-
-		// Restore original memory limit if it completes.
-		@ini_set( 'memory_limit', $original_memory_limit );
 
 		// Redirect to the wizard
 		wp_safe_redirect( admin_url( 'admin.php?page=fanfic-setup-wizard' ) );

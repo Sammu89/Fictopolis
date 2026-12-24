@@ -484,6 +484,7 @@ class Fanfic_Blocks_Table extends WP_List_Table {
 
 			return $this->render_user_label(
 				$user_id,
+				/* translators: %d: user ID */
 				sprintf( __( 'Author #%d', 'fanfiction-manager' ), $user_id )
 			);
 		}
@@ -491,6 +492,7 @@ class Fanfic_Blocks_Table extends WP_List_Table {
 		if ( $user_id ) {
 			$output = $this->render_user_label(
 				$user_id,
+				/* translators: %d: user ID */
 				sprintf( __( 'User #%d', 'fanfiction-manager' ), $user_id )
 			);
 			if ( '' !== $ip_address ) {
@@ -532,6 +534,7 @@ class Fanfic_Blocks_Table extends WP_List_Table {
 			if ( '' === $story_title ) {
 				$story_title = __( '(No Story Title)', 'fanfiction-manager' );
 			}
+			/* translators: %s: story title */
 			$out .= '<br><small>' . esc_html( sprintf( __( 'Story: %s', 'fanfiction-manager' ), $story_title ) ) . '</small>';
 		}
 

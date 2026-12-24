@@ -170,7 +170,7 @@ class Fanfic_Languages_Admin {
 								<tr data-id="<?php echo esc_attr( $language['id'] ); ?>">
 									<th scope="row" class="check-column">
 										<label class="screen-reader-text" for="cb-select-<?php echo esc_attr( $language['id'] ); ?>">
-											<?php echo esc_html( sprintf( __( 'Select %s', 'fanfiction-manager' ), $language['name'] ) ); ?>
+											<?php echo esc_html( sprintf( /* translators: %s: taxonomy or term name */ __( 'Select %s', 'fanfiction-manager' ), $language['name'] ) ); ?>
 										</label>
 										<input id="cb-select-<?php echo esc_attr( $language['id'] ); ?>" type="checkbox" name="language_ids[]" value="<?php echo esc_attr( $language['id'] ); ?>">
 									</th>

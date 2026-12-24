@@ -925,6 +925,7 @@ class Fanfic_Wizard {
 										$page_id = isset( $step_1['homepage_source_id'] ) ? $step_1['homepage_source_id'] : 0;
 										if ( $page_id > 0 ) {
 											$page = get_post( $page_id );
+											/* translators: %s: page title */
 											printf( esc_html__( 'Existing Page: %s', 'fanfiction-manager' ), $page ? esc_html( $page->post_title ) : esc_html__( 'Unknown', 'fanfiction-manager' ) );
 										} else {
 											esc_html_e( 'Existing Page (Not Selected)', 'fanfiction-manager' );
@@ -1569,7 +1570,8 @@ class Fanfic_Wizard {
 			if ( $expected_base_slug !== $actual_base_slug ) {
 				$gates_passed = false;
 				$gate_errors[] = sprintf(
-					__( 'Base slug mismatch: expected "%s", got "%s"', 'fanfiction-manager' ),
+					/* translators: 1: expected slug, 2: current slug */
+					__( 'Base slug mismatch: expected "%1$s", got "%2$s"', 'fanfiction-manager' ),
 					$expected_base_slug,
 					$actual_base_slug
 				);
@@ -2210,9 +2212,9 @@ class Fanfic_Wizard {
 		$random_warnings_2 = array();
 		if ( ! empty( $warnings_available ) ) {
 			shuffle( $warnings_available );
-			$random_warnings_1 = array_slice( $warnings_available, 0, rand( 1, min( 2, count( $warnings_available ) ) ) );
+			$random_warnings_1 = array_slice( $warnings_available, 0, wp_rand( 1, min( 2, count( $warnings_available ) ) ) );
 			shuffle( $warnings_available );
-			$random_warnings_2 = array_slice( $warnings_available, 0, rand( 1, min( 2, count( $warnings_available ) ) ) );
+			$random_warnings_2 = array_slice( $warnings_available, 0, wp_rand( 1, min( 2, count( $warnings_available ) ) ) );
 		}
 
 		// Story language selection: strict assignment (no fallback chain).

@@ -1336,12 +1336,12 @@ class Fanfic_Core {
 			wp_die( esc_html__( 'You are not allowed to change the preview mode.', 'fanfiction-manager' ), 403 );
 		}
 
-		$mode = isset( $_GET['mode'] ) ? fanfic_sanitize_frontend_preview_mode( wp_unslash( $_GET['mode'] ) ) : 'admin';
+		$mode = isset( $_GET['mode'] ) ? fanfic_sanitize_frontend_preview_mode( sanitize_key( wp_unslash( $_GET['mode'] ) ) ) : 'admin';
 		check_admin_referer( 'fanfic_set_frontend_preview_mode_' . $mode );
 
 		update_user_meta( get_current_user_id(), 'fanfic_frontend_preview_mode', $mode );
 
-		$redirect = isset( $_GET['redirect'] ) ? rawurldecode( wp_unslash( $_GET['redirect'] ) ) : home_url( '/' );
+		$redirect = isset( $_GET['redirect'] ) ? esc_url_raw( rawurldecode( wp_unslash( $_GET['redirect'] ) ) ) : home_url( '/' );
 		$redirect = wp_validate_redirect( $redirect, home_url( '/' ) );
 
 		wp_safe_redirect( $redirect );
@@ -1370,7 +1370,7 @@ class Fanfic_Core {
 			Fanfic_Featured_Stories::toggle_featured( $story_id );
 		}
 
-		$redirect = isset( $_GET['redirect'] ) ? rawurldecode( wp_unslash( $_GET['redirect'] ) ) : get_permalink( $story_id );
+		$redirect = isset( $_GET['redirect'] ) ? esc_url_raw( rawurldecode( wp_unslash( $_GET['redirect'] ) ) ) : get_permalink( $story_id );
 		$redirect = wp_validate_redirect( $redirect, get_permalink( $story_id ) );
 		wp_safe_redirect( $redirect );
 		exit;
@@ -1402,7 +1402,7 @@ class Fanfic_Core {
 			fanfic_block_story( $story_id, 'other', get_current_user_id() );
 		}
 
-		$redirect = isset( $_GET['redirect'] ) ? rawurldecode( wp_unslash( $_GET['redirect'] ) ) : get_permalink( $story_id );
+		$redirect = isset( $_GET['redirect'] ) ? esc_url_raw( rawurldecode( wp_unslash( $_GET['redirect'] ) ) ) : get_permalink( $story_id );
 		$redirect = wp_validate_redirect( $redirect, get_permalink( $story_id ) );
 		wp_safe_redirect( $redirect );
 		exit;
@@ -2337,7 +2337,9 @@ class Fanfic_Core {
 					'chapterHidden'      => __( 'Hidden', 'fanfiction-manager' ),
 					'profileBlockUser'   => __( 'Block User', 'fanfiction-manager' ),
 					'profileUnblockUser' => __( 'Unblock User', 'fanfiction-manager' ),
+					/* translators: %s: user display name */
 					'profileBanConfirm'  => __( 'Block %s?', 'fanfiction-manager' ),
+					/* translators: %s: user display name */
 					'profileUnbanConfirm' => __( 'Unblock %s?', 'fanfiction-manager' ),
 					'profileBlocking'    => __( 'Blocking...', 'fanfiction-manager' ),
 					'profileUnblocking'  => __( 'Unblocking...', 'fanfiction-manager' ),
@@ -2837,7 +2839,7 @@ class Fanfic_Core {
 		}
 
 		$target = add_query_arg( $args, $stories_url );
-		$current_request_uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+		$current_request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$current_url = '' !== $current_request_uri ? home_url( $current_request_uri ) : home_url( '/' );
 
 		$current_path = untrailingslashit( (string) wp_parse_url( $current_url, PHP_URL_PATH ) );

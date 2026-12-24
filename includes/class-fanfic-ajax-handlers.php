@@ -2004,6 +2004,7 @@ class Fanfic_AJAX_Handlers {
 			&& class_exists( 'Fanfic_Notifications' )
 		) {
 			$notification_message = sprintf(
+				/* translators: %s: message text */
 				__( 'Moderation sent you a direct message: %s', 'fanfiction-manager' ),
 				$message
 			);
@@ -2400,11 +2401,13 @@ class Fanfic_AJAX_Handlers {
 						: '';
 					$notification_msg = $title
 						? sprintf(
+							/* translators: 1: content type, 2: content title, 3: moderator reply, or empty */
 							__( 'Your %1$s "%2$s" has been unblocked.%3$s', 'fanfiction-manager' ),
 							$target_type,
 							$title,
 							$reply_suffix
 						)
+						/* translators: %s: moderator reply, or empty */
 						: sprintf( __( 'Your account has been unsuspended.%s', 'fanfiction-manager' ), $reply_suffix );
 					Fanfic_Notifications::create_notification(
 						$author_id,
@@ -2442,6 +2445,7 @@ class Fanfic_AJAX_Handlers {
 						: '';
 					$notification_msg = $title
 						? sprintf(
+							/* translators: 1: content title, 2: moderator reply, or empty */
 							__( 'Your message regarding "%1$s" has been reviewed. The restriction remains in place.%2$s', 'fanfiction-manager' ),
 							$title,
 							$reply_suffix
@@ -2449,10 +2453,12 @@ class Fanfic_AJAX_Handlers {
 						: (
 							'direct_profile' === $thread_context
 								? sprintf(
+									/* translators: %s: moderator reply, or empty */
 									__( 'Your direct conversation with moderation has been closed.%s', 'fanfiction-manager' ),
 									$reply_suffix
 								)
 								: sprintf(
+									/* translators: %s: moderator reply, or empty */
 									__( 'Your message regarding your account suspension has been reviewed. The restriction remains in place.%s', 'fanfiction-manager' ),
 									$reply_suffix
 								)
@@ -2484,6 +2490,7 @@ class Fanfic_AJAX_Handlers {
 					$title = 'user' === $target_type ? '' : get_the_title( $target_id );
 					$notification_msg = $title
 						? sprintf(
+							/* translators: 1: content title, 2: message text */
 							__( 'A moderator replied regarding "%1$s": %2$s', 'fanfiction-manager' ),
 							$title,
 							$author_reply
@@ -2491,10 +2498,12 @@ class Fanfic_AJAX_Handlers {
 						: (
 							'direct_profile' === $thread_context
 								? sprintf(
+									/* translators: %s: message text */
 									__( 'A moderator replied in your direct conversation: %s', 'fanfiction-manager' ),
 									$author_reply
 								)
 								: sprintf(
+									/* translators: %s: message text */
 									__( 'A moderator replied regarding your account suspension: %s', 'fanfiction-manager' ),
 									$author_reply
 								)
@@ -2585,6 +2594,7 @@ class Fanfic_AJAX_Handlers {
 			$title = 'user' === $target_type ? '' : get_the_title( $target_id );
 			$notification_msg = $title
 				? sprintf(
+					/* translators: 1: content title, 2: message text */
 					__( 'Moderator replied regarding "%1$s": %2$s', 'fanfiction-manager' ),
 					$title,
 					$reply
@@ -2592,10 +2602,12 @@ class Fanfic_AJAX_Handlers {
 				: (
 					'direct_profile' === $thread_context
 						? sprintf(
+							/* translators: %s: message text */
 							__( 'Moderator replied in your direct conversation: %s', 'fanfiction-manager' ),
 							$reply
 						)
 						: sprintf(
+							/* translators: %s: message text */
 							__( 'Moderator replied regarding your account suspension: %s', 'fanfiction-manager' ),
 							$reply
 						)

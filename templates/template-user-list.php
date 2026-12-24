@@ -102,6 +102,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<p class="fanfic-member-stats">
 								<?php
 								printf(
+									/* translators: %d: number of stories */
 									esc_html( _n( '%d visible story', '%d visible stories', $story_count, 'fanfiction-manager' ) ),
 									absint( $story_count )
 								);

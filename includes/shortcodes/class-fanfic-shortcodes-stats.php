@@ -883,6 +883,7 @@ class Fanfic_Shortcodes_Stats {
 			$count,
 			esc_attr( Fanfic_Shortcodes::format_number( $count ) ),
 			sprintf(
+				/* translators: %d: number of likes */
 				esc_html( _n( '%d like', '%d likes', $count, 'fanfiction-manager' ) ),
 				esc_html( Fanfic_Shortcodes::format_engagement_number( $count ) )
 			)

@@ -726,12 +726,15 @@ class Fanfic_Notifications {
 			return __( 'Just now', 'fanfiction-manager' );
 		} elseif ( $time_diff < 3600 ) {
 			$minutes = floor( $time_diff / 60 );
+			/* translators: %d: number of minutes */
 			return sprintf( _n( '%d minute ago', '%d minutes ago', $minutes, 'fanfiction-manager' ), $minutes );
 		} elseif ( $time_diff < 86400 ) {
 			$hours = floor( $time_diff / 3600 );
+			/* translators: %d: number of hours */
 			return sprintf( _n( '%d hour ago', '%d hours ago', $hours, 'fanfiction-manager' ), $hours );
 		} elseif ( $time_diff < 604800 ) {
 			$days = floor( $time_diff / 86400 );
+			/* translators: %d: number of days */
 			return sprintf( _n( '%d day ago', '%d days ago', $days, 'fanfiction-manager' ), $days );
 		} else {
 			return date_i18n( get_option( 'date_format' ), strtotime( $timestamp ) );

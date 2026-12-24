@@ -315,7 +315,7 @@ fanfic_render_page_header( 'dashboard' );
 			<h2 id="moderation-messages-heading">
 				<?php esc_html_e( 'Moderation Messages', 'fanfiction-manager' ); ?>
 				<?php if ( $dashboard_unread_threads > 0 ) : ?>
-					<span class="fanfic-badge fanfic-badge--count" data-badge-type="count" data-badge-scope="moderation-messages-unread" aria-label="<?php echo esc_attr( sprintf( _n( '%d unread conversation', '%d unread conversations', $dashboard_unread_threads, 'fanfiction-manager' ), $dashboard_unread_threads ) ); ?>">
+					<span class="fanfic-badge fanfic-badge--count" data-badge-type="count" data-badge-scope="moderation-messages-unread" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number of conversations */ _n( '%d unread conversation', '%d unread conversations', $dashboard_unread_threads, 'fanfiction-manager' ), $dashboard_unread_threads ) ); ?>">
 						<?php echo esc_html( $dashboard_unread_threads ); ?>
 					</span>
 				<?php endif; ?>
@@ -780,7 +780,7 @@ fanfic_render_page_header( 'dashboard' );
 			<h3 id="notifications-heading">
 				<?php esc_html_e( 'Notifications', 'fanfiction-manager' ); ?>
 				<?php if ( $notif_unread > 0 ) : ?>
-					<span class="fanfic-badge fanfic-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="<?php echo esc_attr( sprintf( _n( '%d unread notification', '%d unread notifications', $notif_unread, 'fanfiction-manager' ), $notif_unread ) ); ?>">
+					<span class="fanfic-badge fanfic-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number of notifications */ _n( '%d unread notification', '%d unread notifications', $notif_unread, 'fanfiction-manager' ), $notif_unread ) ); ?>">
 						<?php echo esc_html( $notif_unread ); ?>
 					</span>
 				<?php endif; ?>
