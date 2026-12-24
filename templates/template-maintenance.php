@@ -22,10 +22,11 @@ if ( Fictop_System_Pages::can_skip_maintenance() ) {
 	$notice = '<p class="fictop-system-message-notice"><strong>' . esc_html__( 'Admin Notice:', 'fictopolis' ) . '</strong> ' . esc_html( $notice ) . '</p>';
 }
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above and by the method.
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above and by the method.
 echo Fictop_System_Pages::get_message_html(
 	'closed',
 	__( 'We will be back soon', 'fictopolis' ),
 	__( 'The archive is closed for maintenance. The stories are safe and will be here when we open again.', 'fictopolis' ),
 	$notice
 );
+// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped

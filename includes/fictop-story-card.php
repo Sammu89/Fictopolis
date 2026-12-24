@@ -1,4 +1,9 @@
-<?php /**
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
  * Preload search-index metadata needed by story cards.
  *
  * This keeps story card rendering lightweight by avoiding per-card translation
@@ -218,6 +223,7 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		$translation_select_sql = implode( ', ', $translation_select_columns );
 
 		$group_placeholders = implode( ',', array_fill( 0, count( $missing_group_ids ), '%d' ) );
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$translation_rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT {$translation_select_sql}

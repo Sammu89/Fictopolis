@@ -603,7 +603,9 @@ class Fictop_Coauthors {
 		}
 
 		// Read the current status before deleting so we know what kind of notification to send.
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$row = $wpdb->get_row( $wpdb->prepare(
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			'SELECT status FROM ' . self::get_table_name() . ' WHERE story_id = %d AND user_id = %d',
 			$story_id,
 			$user_id
@@ -1115,8 +1117,10 @@ class Fictop_Coauthors {
 			}
 
 			if ( self::table_ready() ) {
+				// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 				$existing = $wpdb->get_col(
 					$wpdb->prepare(
+						// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 						'SELECT user_id FROM ' . self::get_table_name() . ' WHERE story_id = %d',
 						$story_id
 					)

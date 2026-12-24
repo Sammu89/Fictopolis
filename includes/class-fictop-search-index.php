@@ -1013,6 +1013,7 @@ class Fictop_Search_Index {
 		$available_counter_columns = array_values( array_intersect( $counter_columns, (array) $existing_columns ) );
 		if ( ! empty( $available_counter_columns ) ) {
 			$counter_select = implode( ', ', $available_counter_columns );
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$existing_counter_row = $wpdb->get_row(
 				$wpdb->prepare(
 					"SELECT {$counter_select} FROM {$table} WHERE story_id = %d",

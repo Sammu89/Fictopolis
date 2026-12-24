@@ -18,7 +18,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 ## Requisitos
 
-- WordPress 5.8 ou superior
+- WordPress 6.1 ou superior
 - PHP 7.4 ou superior
 
 ## Instalação
@@ -41,7 +41,7 @@ Plugin de WordPress que transforma um site WordPress numa plataforma dedicada à
 
 Para retomar o trabalho, comece por `RETOMAR.md`.
 
-Em desenvolvimento ativo. Versão do plugin: 1.0.53. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
+Em desenvolvimento ativo. Versão do plugin: 1.0.54. O repositório inclui ficheiros de trabalho (`AGENTS.md`, `CLAUDE.md`) usados no desenvolvimento assistido por IA. Os testes automáticos (PHPUnit) correm no GitHub em cada *pull request*; ver `tests/README.md`. Os testes a fazer à mão estão em `docs/human-tests.md`.
 
 ## Pacote para o WordPress.org
 

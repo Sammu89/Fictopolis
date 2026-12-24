@@ -1,10 +1,10 @@
 === Fictopolis – Fanfiction Archive ===
 Contributors: sammu89
 Tags: fanfiction, stories, writing, community, archive
-Requires at least: 5.8
+Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.53
+Stable tag: 1.0.54
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.54 =
+* The plugin now needs WordPress 6.1 or later. Before, it could stop with an error on older versions, when exporting or when choosing a menu.
+* No errors left in Plugin Check, the tool that WordPress.org uses to review plugins.
 
 = 1.0.53 =
 * 42 shortcodes that repeated others, only printed an address or did not work were removed. The 73 that remain are listed in Documentation.

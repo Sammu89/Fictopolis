@@ -209,6 +209,7 @@ class Fictop_Moderation_Log {
 			$prepare_args
 		);
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$results = $wpdb->get_results( $query, ARRAY_A );
 
 		return is_array( $results ) ? $results : array();
@@ -287,6 +288,7 @@ class Fictop_Moderation_Log {
 
 		if ( ! empty( $prepare_args ) ) {
 			$query = $wpdb->prepare( "SELECT COUNT(*) FROM {$table} {$where}", $prepare_args );
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$count = (int) $wpdb->get_var( $query );
 		} else {
 			$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );

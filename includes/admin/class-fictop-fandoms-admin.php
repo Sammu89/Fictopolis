@@ -893,6 +893,7 @@ class Fictop_Fandoms_Admin {
 		$sql = "SELECT id, name, slug, category, is_active
 			FROM {$table}
 			ORDER BY category ASC, name ASC";
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		return $wpdb->get_results( $sql, ARRAY_A );
 	}
 
@@ -912,6 +913,7 @@ class Fictop_Fandoms_Admin {
 			WHERE name LIKE %s
 			ORDER BY name ASC
 			LIMIT 200";
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		return $wpdb->get_results( $wpdb->prepare( $sql, $like ), ARRAY_A );
 	}
 

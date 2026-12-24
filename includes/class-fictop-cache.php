@@ -246,26 +246,29 @@ class Fictop_Cache {
 		$pattern = $wpdb->esc_like( '_transient_' . $prefix ) . '%';
 
 		// Count deleted transients for return value
-		$count_sql = $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
-			$pattern
+		$count = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$pattern
+			)
 		);
-		$count = $wpdb->get_var( $count_sql );
 
 		// Delete matching transients
-		$delete_sql = $wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-			$pattern
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$pattern
+			)
 		);
-		$wpdb->query( $delete_sql );
 
 		// Also delete timeout entries
 		$timeout_pattern = $wpdb->esc_like( '_transient_timeout_' . $prefix ) . '%';
-		$timeout_sql = $wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-			$timeout_pattern
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$timeout_pattern
+			)
 		);
-		$wpdb->query( $timeout_sql );
 
 		// With a persistent object cache, transients live there and not in the options table.
 		if ( self::is_object_cache_active() ) {
@@ -465,22 +468,24 @@ class Fictop_Cache {
 		global $wpdb;
 
 		// Count total transients
-		$total_sql = $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
-			$wpdb->esc_like( '_transient_' . self::BASE_PREFIX ) . '%'
+		$total = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$wpdb->esc_like( '_transient_' . self::BASE_PREFIX ) . '%'
+			)
 		);
-		$total = $wpdb->get_var( $total_sql );
 
 		// Count expired transients
-		$expired_sql = $wpdb->prepare(
-			"SELECT COUNT(*)
-			FROM {$wpdb->options}
-			WHERE option_name LIKE %s
-			AND option_value < %d",
-			$wpdb->esc_like( '_transient_timeout_' . self::BASE_PREFIX ) . '%',
-			time()
+		$expired = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*)
+				FROM {$wpdb->options}
+				WHERE option_name LIKE %s
+				AND option_value < %d",
+				$wpdb->esc_like( '_transient_timeout_' . self::BASE_PREFIX ) . '%',
+				time()
+			)
 		);
-		$expired = $wpdb->get_var( $expired_sql );
 
 		return array(
 			'total_transients'   => intval( $total ),

@@ -244,6 +244,7 @@ class Fictop_Notifications {
 			$params[] = absint( $offset );
 		}
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$notifications = $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 
 		return $notifications ? $notifications : array();
@@ -711,6 +712,7 @@ class Fictop_Notifications {
 
 		// Execute multi-row INSERT
 		$sql = "INSERT INTO {$table_name} (user_id, type, message, data, is_read, created_at) VALUES " . implode( ', ', $placeholders );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$result = $wpdb->query( $wpdb->prepare( $sql, $values ) );
 
 		// Fire action hook

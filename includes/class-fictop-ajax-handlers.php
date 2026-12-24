@@ -1489,7 +1489,9 @@ class Fictop_AJAX_Handlers {
 				$duplicate_values[] = $reporter_ip;
 			}
 
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$duplicate = $wpdb->get_var(
+				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 				$wpdb->prepare( $duplicate_sql, $duplicate_values )
 			);
 		}

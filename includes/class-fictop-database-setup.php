@@ -1257,7 +1257,7 @@ class Fictop_Database_Setup {
 
 			// The setup wizard gave these capabilities to the chosen administrators instead of the role.
 			foreach ( get_users( array( 'capability' => 'manage_fictopolis' ) ) as $user ) {
-				// WordPress 5.8 ignores the capability argument and returns everyone.
+				// Users who have it through a role do not need a change.
 				if ( empty( $user->caps['manage_fictopolis'] ) ) {
 					continue;
 				}

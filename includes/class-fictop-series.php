@@ -448,7 +448,9 @@ class Fictop_Series extends Fictop_Story_List {
 			'story_id'  => $story_id,
 			'status'    => self::STATUS_PENDING,
 		);
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$inviter_id = (int) $wpdb->get_var(
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->prepare( 'SELECT invited_by FROM ' . self::get_table_name() . ' WHERE series_id = %d AND story_id = %d', $series_id, $story_id )
 		);
 

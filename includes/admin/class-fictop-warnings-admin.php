@@ -476,9 +476,11 @@ class Fictop_Warnings_Admin {
 		$sql = "SELECT * FROM {$table} WHERE " . implode( ' AND ', $where ) . ' ORDER BY name ASC';
 
 		if ( ! empty( $args ) ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$sql = $wpdb->prepare( $sql, $args );
 		}
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$warnings = $wpdb->get_results( $sql, ARRAY_A );
 		if ( empty( $warnings ) || ! class_exists( 'Fictop_Warnings' ) ) {
 			return is_array( $warnings ) ? $warnings : array();

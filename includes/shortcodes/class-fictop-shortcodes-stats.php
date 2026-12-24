@@ -349,6 +349,7 @@ class Fictop_Shortcodes_Stats {
 				absint( $atts['limit'] )
 			);
 
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$stories = $wpdb->get_results( $query );
 
 			// Cache for 1 hour

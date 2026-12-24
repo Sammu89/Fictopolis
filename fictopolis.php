@@ -3,12 +3,12 @@
  * Plugin Name: Fictopolis – Fanfiction Archive
  * Plugin URI: https://github.com/Sammu89/Fictopolis
  * Description: A comprehensive WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform with frontend-only interface for authors and readers.
- * Version: 1.0.53
+ * Version: 1.0.54
  * Author: Samuel Leça
  * Author URI: https://github.com/Sammu89
  * Text Domain: fictopolis
  * Domain Path: /languages
- * Requires at least: 5.8
+ * Requires at least: 6.1
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'FICTOP_VERSION', '1.0.53' );
+define( 'FICTOP_VERSION', '1.0.54' );
 define( 'FICTOP_PLUGIN_FILE', __FILE__ );
 define( 'FICTOP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FICTOP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

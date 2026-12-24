@@ -728,7 +728,6 @@ class Fictop_Import {
 			'fields'           => 'ids',
 			'meta_key'         => self::SOURCE_META,
 			'meta_value'       => $this->get_source( $source_id ),
-			'suppress_filters' => true,
 		);
 		if ( ! $this->is_content() ) {
 			$args['author'] = $this->user_id;
@@ -809,7 +808,6 @@ class Fictop_Import {
 				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
 				'posts_per_page'   => -1,
 				'fields'           => 'ids',
-				'suppress_filters' => true,
 			)
 		);
 	}

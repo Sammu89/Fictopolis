@@ -448,12 +448,14 @@ class Fictop_Settings {
 			}
 		}
 
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- The conditions are fixed, and the date goes through prepare().
 		$stats['active_readers'] = (int) $wpdb->get_var(
 			'SELECT COUNT(DISTINCT u.ID)
 			FROM ' . $wpdb->users . ' u
 			INNER JOIN ' . $wpdb->usermeta . ' um ON um.user_id = u.ID
 			WHERE ' . implode( ' AND ', $reader_where )
 		);
+		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
 
 		// Pending Reports (unreviewed reports count)
 		$reports_table = $wpdb->prefix . 'fictop_reports';
@@ -3329,7 +3331,6 @@ class Fictop_Settings {
 				'orderby'                => 'ID',
 				'order'                  => 'ASC',
 				'no_found_rows'          => true,
-				'suppress_filters'       => true,
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
 			) );
@@ -3594,6 +3595,7 @@ class Fictop_Settings {
 			$in_clause = "'" . implode( "','", array_map( 'esc_sql', $taxonomies ) ) . "'";
 
 			// Remove taxonomy relationships first.
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query(
 				"DELETE tr
 				FROM {$wpdb->term_relationships} tr
@@ -3604,6 +3606,7 @@ class Fictop_Settings {
 
 			// Remove term meta for terms used only by plugin taxonomies.
 			if ( ! empty( $wpdb->termmeta ) ) {
+				// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 				$wpdb->query(
 					"DELETE tm
 					FROM {$wpdb->termmeta} tm
@@ -3618,6 +3621,7 @@ class Fictop_Settings {
 			}
 
 			// Remove terms used only by plugin taxonomies.
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query(
 				"DELETE t
 				FROM {$wpdb->terms} t
@@ -3631,6 +3635,7 @@ class Fictop_Settings {
 			);
 
 			// Remove taxonomy rows for plugin taxonomies.
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query(
 				"DELETE FROM {$wpdb->term_taxonomy}
 				WHERE taxonomy IN ({$in_clause})"
