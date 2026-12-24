@@ -449,10 +449,10 @@ class Fanfic_Settings {
 			$date_limit = '';
 			switch ( $period ) {
 				case '30-days':
-					$date_limit = date( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+					$date_limit = gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
 					break;
 				case '1-year':
-					$date_limit = date( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
+					$date_limit = gmdate( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
 					break;
 			}
 
@@ -497,7 +497,7 @@ class Fanfic_Settings {
 	public static function render_system_status_box() {
 		// Handle cache clear request
 		if ( isset( $_GET['fanfic_clear_cache'] ) && $_GET['fanfic_clear_cache'] === '1' &&
-		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'fanfic_clear_cache' ) ) {
+		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'fanfic_clear_cache' ) ) {
 			if ( class_exists( 'Fanfic_Templates' ) ) {
 				Fanfic_Templates::clear_theme_cache();
 				echo '<div class="notice notice-success is-dismissible"><p><strong>Theme cache cleared!</strong> Please refresh this page to see updated template status.</p></div>';
@@ -506,12 +506,12 @@ class Fanfic_Settings {
 
 		// Handle fix system pages request
 		if ( isset( $_GET['fanfic_fix_pages'] ) && $_GET['fanfic_fix_pages'] === '1' &&
-		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'fanfic_fix_pages' ) ) {
+		     isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'fanfic_fix_pages' ) ) {
 			$fixed_count = self::fix_system_pages_templates();
 			if ( $fixed_count > 0 ) {
-				echo '<div class="notice notice-success is-dismissible"><p><strong>' . sprintf( __( '%d pages updated!', 'fanfiction-manager' ), $fixed_count ) . '</strong> ' . __( 'System pages now have the correct template assigned.', 'fanfiction-manager' ) . '</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p><strong>' . sprintf( esc_html__( '%d pages updated!', 'fanfiction-manager' ), absint( $fixed_count ) ) . '</strong> ' . esc_html__( 'System pages now have the correct template assigned.', 'fanfiction-manager' ) . '</p></div>';
 			} else {
-				echo '<div class="notice notice-info is-dismissible"><p>' . __( 'No pages needed updating.', 'fanfiction-manager' ) . '</p></div>';
+				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'No pages needed updating.', 'fanfiction-manager' ) . '</p></div>';
 			}
 		}
 
@@ -1996,7 +1996,7 @@ class Fanfic_Settings {
 	public static function render_email_templates_tab() {
 		// Check capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current active template type
@@ -2555,13 +2555,13 @@ class Fanfic_Settings {
 	public static function save_general_settings() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_general_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_general_settings_nonce'] ) ), 'fanfic_general_settings_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		$old_settings = get_option( self::OPTION_NAME, self::get_default_settings() );
@@ -2694,13 +2694,13 @@ class Fanfic_Settings {
 	public static function save_layout_settings() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_layout_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_layout_settings_nonce'] ) ), 'fanfic_save_layout_settings_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Handle the appearance: colour, background, font and corners
@@ -2792,13 +2792,13 @@ class Fanfic_Settings {
 	public static function save_email_templates() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_email_templates_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_email_templates_nonce'] ) ), 'fanfic_email_templates_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Get template type
@@ -2806,7 +2806,7 @@ class Fanfic_Settings {
 		$allowed_types = array_keys( Fanfic_Email_Templates::get_types() );
 
 		if ( ! in_array( $template_type, $allowed_types, true ) ) {
-			wp_die( __( 'Invalid template type.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Invalid template type.', 'fanfiction-manager' ) );
 		}
 
 		// Get and sanitize subject and body
@@ -2840,13 +2840,13 @@ class Fanfic_Settings {
 	public static function save_custom_css() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_custom_css_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_custom_css_nonce'] ) ), 'fanfic_custom_css_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Get and sanitize CSS
@@ -2878,13 +2878,13 @@ class Fanfic_Settings {
 	public static function save_page_templates() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_page_templates_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_page_templates_nonce'] ) ), 'fanfic_page_templates_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Get and sanitize templates - allow HTML but escape unsafe tags
@@ -2935,13 +2935,13 @@ class Fanfic_Settings {
 	public static function run_cron_now() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_run_cron_now_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_run_cron_now_nonce'] ) ), 'fanfic_run_cron_now_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Run each daily task once, now.
@@ -3430,13 +3430,13 @@ class Fanfic_Settings {
 	public static function run_demotion_now() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_run_demotion_now_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_run_demotion_now_nonce'] ) ), 'fanfic_run_demotion_now_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Run manual demotion (no batch limit)
@@ -3624,12 +3624,12 @@ class Fanfic_Settings {
 			: '';
 
 		if ( ! wp_verify_nonce( $nonce, 'fanfic_sync_homepage_settings_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Check capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Perform sync using homepage state helper
@@ -3683,11 +3683,11 @@ class Fanfic_Settings {
 			: '';
 
 		if ( ! wp_verify_nonce( $nonce, 'fanfic_delete_data_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Temporarily increase memory limit for deletion.

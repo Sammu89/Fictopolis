@@ -92,7 +92,7 @@ class Fanfic_Moderation {
 	public static function render() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current main tab
@@ -473,7 +473,7 @@ class Fanfic_Moderation {
 						printf(
 							/* translators: %s: Number of items */
 							esc_html( _n( '%s item', '%s items', $total_logs, 'fanfiction-manager' ) ),
-							number_format_i18n( $total_logs )
+							esc_html( number_format_i18n( $total_logs ) )
 						);
 						?>
 					</span>
@@ -594,7 +594,7 @@ class Fanfic_Moderation {
 			<li>
 				<a href="?page=fanfiction-moderation&tab=messages&sub=<?php echo esc_attr( $key ); ?>"
 				   <?php echo $key === $sub_tab ? 'class="current"' : ''; ?>>
-					<?php printf( '%s (%d)', esc_html( $label ), $count ); ?>
+					<?php printf( '%s (%d)', esc_html( $label ), absint( $count ) ); ?>
 				</a><?php echo $key !== $last_key ? ' |' : ''; ?>
 			</li>
 			<?php endforeach; ?>
@@ -680,7 +680,7 @@ class Fanfic_Moderation {
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get report ID and action
@@ -690,12 +690,12 @@ class Fanfic_Moderation {
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_moderate_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_moderate_nonce'] ) ), 'fanfic_moderate_' . $report_id ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Validate action
 		if ( ! in_array( $mod_action, array( 'approve', 'reject' ), true ) ) {
-			wp_die( __( 'Invalid moderation action.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Invalid moderation action.', 'fanfiction-manager' ) );
 		}
 
 		// Update report status (using standardized status values)
@@ -796,7 +796,7 @@ class Fanfic_Moderation {
 	public static function moderate_comment_action() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get comment ID and action
@@ -806,13 +806,13 @@ class Fanfic_Moderation {
 		// Verify nonce
 		if ( ! isset( $_POST['fanfic_moderate_comment_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_moderate_comment_nonce'] ) ), 'fanfic_moderate_comment_' . $comment_id ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Validate action
 		$allowed_actions = array( 'approve', 'reject', 'delete', 'spam' );
 		if ( ! in_array( $mod_action, $allowed_actions, true ) ) {
-			wp_die( __( 'Invalid moderation action.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Invalid moderation action.', 'fanfiction-manager' ) );
 		}
 
 		// Get comment

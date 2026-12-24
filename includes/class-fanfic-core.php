@@ -326,7 +326,6 @@ class Fanfic_Core {
 		Fanfic_Feeds::init();
 		Fanfic_Moderation_Log::init();
 		Fanfic_Author_Transfer::init();
-		Fanfic_Flash_Messages::init();
 
 		// Register widgets
 		add_action( 'widgets_init', array( 'Fanfic_Widgets', 'register_widgets' ) );

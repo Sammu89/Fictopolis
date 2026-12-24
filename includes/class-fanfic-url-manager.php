@@ -1169,7 +1169,7 @@ class Fanfic_URL_Manager {
 		}
 
 		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$request_uri = trim( parse_url( $request_uri, PHP_URL_PATH ), '/' );
+		$request_uri = trim( wp_parse_url( $request_uri, PHP_URL_PATH ), '/' );
 
 		foreach ( $previous_slugs as $old_slug => $new_slug ) {
 			if ( 0 === strpos( $request_uri, $old_slug . '/' ) ) {

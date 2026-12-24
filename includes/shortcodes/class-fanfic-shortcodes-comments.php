@@ -429,7 +429,7 @@ class Fanfic_Shortcodes_Comments {
 						<?php
 						printf(
 							/* translators: %s: Login URL */
-							__( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ),
+							wp_kses_post( __( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ) ),
 							esc_url( wp_login_url( get_permalink( $story_id ) ) )
 						);
 						?>
@@ -569,7 +569,7 @@ class Fanfic_Shortcodes_Comments {
 						<?php
 						printf(
 							/* translators: %s: Login URL */
-							__( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ),
+							wp_kses_post( __( 'You must be <a href="%s">logged in</a> to post a comment.', 'fanfiction-manager' ) ),
 							esc_url( wp_login_url( get_permalink( $chapter_id ) ) )
 						);
 						?>

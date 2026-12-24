@@ -179,7 +179,7 @@ class Fanfic_Permalinks_Check {
 
         // Verify nonce
         if (!isset($_GET['fanfic_permalinks_nonce']) ||
-            !wp_verify_nonce($_GET['fanfic_permalinks_nonce'], 'fanfic_fix_permalinks')) {
+            !wp_verify_nonce( sanitize_key( $_GET['fanfic_permalinks_nonce'] ), 'fanfic_fix_permalinks')) {
             wp_die( esc_html__( 'Security check failed. Please try again.', 'fanfiction-manager' ) );
         }
 
@@ -195,7 +195,7 @@ class Fanfic_Permalinks_Check {
         flush_rewrite_rules();
 
         // Redirect back to admin with success message
-        wp_redirect(add_query_arg(
+        wp_safe_redirect( add_query_arg(
             array('fanfic_permalinks_fixed' => '1'),
             admin_url('index.php')
         ));

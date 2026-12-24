@@ -121,7 +121,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				?>
 				<nav class="fanfic-pagination" role="navigation" aria-label="<?php esc_attr_e( 'Authors pagination', 'fanfiction-manager' ); ?>" data-fanfic-load-more-pagination data-fanfic-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
 					<?php
-					echo paginate_links(
+					echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 						array(
 							'base'      => get_pagenum_link( 1 ) . '%_%',
 							'format'    => 'page/%#%/',

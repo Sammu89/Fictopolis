@@ -301,7 +301,7 @@ class Fanfic_Rate_Limit {
 			'count'      => $count,
 			'timestamp'  => current_time( 'mysql' ),
 			'ip'         => self::get_ip_address(),
-			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ) : '',
+			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
 		);
 
 		array_unshift( $log, $entry );

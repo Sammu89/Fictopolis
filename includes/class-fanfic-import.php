@@ -1081,7 +1081,7 @@ class Fanfic_Import {
 		);
 		if ( isset( $upload['error'] ) ) {
 			if ( file_exists( $path ) ) {
-				unlink( $path );
+				wp_delete_file( $path );
 			}
 			return false;
 		}

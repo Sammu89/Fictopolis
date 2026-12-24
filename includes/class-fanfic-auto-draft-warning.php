@@ -42,7 +42,7 @@ class Fanfic_Auto_Draft_Warning {
 	 */
 	public static function ajax_hide_chapter() {
 		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fanfic_hide_chapter' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_hide_chapter' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 
@@ -113,7 +113,7 @@ class Fanfic_Auto_Draft_Warning {
 	 */
 	public static function ajax_publish_chapter() {
 		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fanfic_publish_chapter' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_publish_chapter' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 

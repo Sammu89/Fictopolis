@@ -14,25 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Get error message from URL parameter (error code)
-$error_message = '';
-if ( isset( $_GET['error'] ) ) {
-	$error_code = sanitize_text_field( wp_unslash( $_GET['error'] ) );
-	$error_message = fanfic_get_error_message_by_code( $error_code );
-}
-
-// Get error message from URL parameter (custom message)
-if ( empty( $error_message ) && isset( $_GET['error_message'] ) ) {
-	$error_message = sanitize_text_field( wp_unslash( $_GET['error_message'] ) );
-}
-
-// Check for session error (if WordPress sessions are available)
-if ( empty( $error_message ) && isset( $_SESSION['fanfic_error'] ) ) {
-	$error_message = sanitize_text_field( $_SESSION['fanfic_error'] );
-	// Clear session error after displaying
-	unset( $_SESSION['fanfic_error'] );
-}
-
 // Use generic message if no specific error provided
 if ( empty( $error_message ) ) {
 	$error_message = __( 'Something went wrong. Please try again.', 'fanfiction-manager' );

@@ -499,7 +499,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 
 		// Handle sorting
 		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) ) : 'last_updated';
-		$order = isset( $_REQUEST['order'] ) && 'asc' === strtolower( $_REQUEST['order'] ) ? 'ASC' : 'DESC';
+		$order = isset( $_REQUEST['order'] ) && 'asc' === sanitize_key( $_REQUEST['order'] ) ? 'ASC' : 'DESC';
 
 		// Map sortable columns to WP_Query parameters
 		switch ( $orderby ) {
@@ -1064,7 +1064,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		                            action: 'fanfic_bulk_change_author',
 		                            story_ids: storyIds,
 		                            new_author_id: newAuthorId,
-		                            nonce: '<?php echo wp_create_nonce( 'fanfic_bulk_change_author' ); ?>'
+		                            nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_bulk_change_author' ) ); ?>'
 		                        },
 		                        success: function(response) {
 		                            if (response.success) {
@@ -1107,7 +1107,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		                            action: 'fanfic_bulk_apply_genre',
 		                            story_ids: storyIds,
 		                            genre_ids: genreIds,
-		                            nonce: '<?php echo wp_create_nonce( 'fanfic_bulk_apply_genre' ); ?>'
+		                            nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_bulk_apply_genre' ) ); ?>'
 		                        },
 		                        success: function(response) {
 		                            if (response.success) {
@@ -1150,7 +1150,7 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		                            action: 'fanfic_bulk_change_status',
 		                            story_ids: storyIds,
 		                            status_id: statusId,
-		                            nonce: '<?php echo wp_create_nonce( 'fanfic_bulk_change_status' ); ?>'
+		                            nonce: '<?php echo esc_js( wp_create_nonce( 'fanfic_bulk_change_status' ) ); ?>'
 		                        },
 		                        success: function(response) {
 		                            if (response.success) {
@@ -1190,13 +1190,13 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( $_REQUEST['_wpnonce'] ), 'fanfic_story_action' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ), 'fanfic_story_action' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
 		}
 
 		// Delete story and all chapters
@@ -1228,13 +1228,13 @@ class Fanfic_Stories_Table extends WP_List_Table {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( $_REQUEST['_wpnonce'] ), 'bulk-stories' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+		if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ), 'bulk-stories' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fanfiction' ) ) {
-			wp_die( __( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fanfiction-manager' ) );
 		}
 
 		$story_ids = array_map( 'absint', wp_unslash( $_REQUEST['story'] ) );

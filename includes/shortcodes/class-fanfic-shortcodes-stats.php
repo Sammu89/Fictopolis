@@ -805,11 +805,11 @@ class Fanfic_Shortcodes_Stats {
 
 		switch ( $timeframe ) {
 			case 'week':
-				return date( 'Y-m-d H:i:s', strtotime( '-7 days' ) );
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-7 days' ) );
 			case 'month':
-				return date( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
 			case 'year':
-				return date( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
 			case 'all-time':
 			default:
 				return false;

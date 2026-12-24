@@ -1099,7 +1099,7 @@ class Fanfic_Wizard {
 										$mod_names[] = esc_html( $user->display_name );
 									}
 								}
-								echo implode( ', ', $mod_names );
+								echo esc_html( implode( ', ', $mod_names ) );
 							} else {
 								esc_html_e( 'None', 'fanfiction-manager' );
 							}
@@ -1118,7 +1118,7 @@ class Fanfic_Wizard {
 										$admin_names[] = esc_html( $user->display_name );
 									}
 								}
-								echo implode( ', ', $admin_names );
+								echo esc_html( implode( ', ', $admin_names ) );
 							} else {
 								esc_html_e( 'None', 'fanfiction-manager' );
 							}
@@ -1957,7 +1957,7 @@ class Fanfic_Wizard {
 		}
 
 		shuffle( $pool );
-		$visible_count = rand( 1, min( 5, count( $pool ) ) );
+		$visible_count = wp_rand( 1, min( 5, count( $pool ) ) );
 		$visible_tags  = array_slice( $pool, 0, $visible_count );
 		$remaining     = array_slice( $pool, $visible_count );
 
@@ -1966,7 +1966,7 @@ class Fanfic_Wizard {
 		}
 
 		shuffle( $remaining );
-		$invisible_count = rand( 1, min( 5, count( $remaining ) ) );
+		$invisible_count = wp_rand( 1, min( 5, count( $remaining ) ) );
 		$invisible_tags  = array_slice( $remaining, 0, $invisible_count );
 
 		return array(

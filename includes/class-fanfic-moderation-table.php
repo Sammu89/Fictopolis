@@ -100,7 +100,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 		if ( 'pending' === $status && in_array( $context['target_type'], array( 'story', 'chapter' ), true ) ) {
 			echo '<tr id="fanfic-report-panel-row-' . esc_attr( $report_id ) . '" class="fanfic-report-detail-row" data-report-id="' . esc_attr( $report_id ) . '" style="display:none;">';
 			echo '<td colspan="' . esc_attr( count( $this->get_columns() ) ) . '">';
-			echo $this->render_block_panel( $item );
+			echo $this->render_block_panel( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 			echo '</td>';
 			echo '</tr>';
 		}
@@ -187,7 +187,7 @@ class Fanfic_Moderation_Table extends WP_List_Table {
 
 		// Sorting
 		$filters['orderby'] = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : 'date';
-		$filters['order'] = isset( $_GET['order'] ) && 'asc' === strtolower( $_GET['order'] ) ? 'ASC' : 'DESC';
+		$filters['order'] = isset( $_GET['order'] ) && 'asc' === sanitize_key( $_GET['order'] ) ? 'ASC' : 'DESC';
 
 		return $filters;
 	}

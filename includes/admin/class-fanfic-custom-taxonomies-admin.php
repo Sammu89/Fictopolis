@@ -89,7 +89,7 @@ class Fanfic_Custom_Taxonomies_Admin {
 	 */
 	public static function render_terms_page( $taxonomy_slug ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		$taxonomy = Fanfic_Custom_Taxonomies::get_taxonomy_by_slug( $taxonomy_slug );
@@ -892,11 +892,11 @@ class Fanfic_Custom_Taxonomies_Admin {
 	 */
 	private static function check_admin_nonce( $action, $field ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! isset( $_POST[ $field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), $action ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 	}
 

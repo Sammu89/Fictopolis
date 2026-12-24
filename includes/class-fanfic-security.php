@@ -347,8 +347,8 @@ class Fanfic_Security {
 			'timestamp'  => current_time( 'mysql' ),
 			'user_id'    => get_current_user_id(),
 			'ip'         => Fanfic_Rate_Limit::get_ip_address(),
-			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ) : '',
-			'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( $_SERVER['REQUEST_URI'] ) : '',
+			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
+			'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
 		);
 
 		// Add to beginning of array
@@ -422,7 +422,7 @@ class Fanfic_Security {
 		}
 
 		self::log_security_event( 'login_required', array(
-			'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( $_SERVER['REQUEST_URI'] ) : '',
+			'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
 		) );
 
 		if ( $redirect ) {

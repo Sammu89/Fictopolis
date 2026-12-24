@@ -146,29 +146,8 @@ fanfic_render_page_header( 'edit-story', array(
 <!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
 <div id="fanfic-messages" class="fanfic-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fanfiction-manager' ); ?>" aria-live="polite">
 <?php
-// Display flash messages from previous request.
-$flash_messages = class_exists( 'Fanfic_Flash_Messages' ) ? Fanfic_Flash_Messages::get_messages() : array();
-if ( ! empty( $flash_messages ) ) {
-	foreach ( $flash_messages as $msg ) {
-		$type = isset( $msg['type'] ) ? sanitize_key( $msg['type'] ) : 'info';
-		$message = isset( $msg['message'] ) ? (string) $msg['message'] : '';
-		if ( '' === $message ) {
-			continue;
-		}
-
-		$icon = ( 'success' === $type || 'info' === $type ) ? '&#10003;' : ( 'warning' === $type ? '&#9888;' : '&#10007;' );
-		$role = ( 'error' === $type ) ? 'alert' : 'status';
-
-		printf(
-			"<div class='fanfic-message fanfic-message-%1\$s' role='%2\$s'><span class='fanfic-message-icon' aria-hidden='true'>%3\$s</span><span class='fanfic-message-content'>%4\$s</span><button class='fanfic-message-close' aria-label='%5\$s'>&times;</button></div>",
-			esc_attr( $type ),
-			esc_attr( $role ),
-			$icon,
-			esc_html( $message ),
-			esc_attr__( 'Dismiss message', 'fanfiction-manager' )
-		);
-	}
-}
+// Messages from the previous request.
+Fanfic_Flash_Messages::render_messages();
 
 // Success message from URL
 if ( isset( $_GET['success'] ) && $_GET['success'] === 'true' ) : ?>
@@ -436,7 +415,7 @@ if ( $is_edit_mode ) {
 					<?php endif; ?>
 				</div>
 
-				<form method="post" class="fanfic-story-form" id="fanfic-story-form" novalidate <?php echo $data_attrs; ?><?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
+				<form method="post" class="fanfic-story-form" id="fanfic-story-form" novalidate <?php echo $data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?><?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
 					<?php wp_nonce_field( 'fanfic_story_form_action' . ( $is_edit_mode ? '_' . $story_id : '' ), 'fanfic_story_nonce' ); ?>
 					<?php
 					$notes_enabled  = $is_edit_mode ? get_post_meta( $story_id, '_fanfic_author_notes_enabled', true ) : '0';
@@ -465,7 +444,7 @@ if ( $is_edit_mode ) {
 								class="fanfic-input"
 								maxlength="200"
 								required
-								value="<?php echo isset( $_POST['fanfic_story_title'] ) ? esc_attr( $_POST['fanfic_story_title'] ) : ( $is_edit_mode ? esc_attr( $story->post_title ) : '' ); ?>"
+								value="<?php echo isset( $_POST['fanfic_story_title'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fanfic_story_title'] ) ) ) : ( $is_edit_mode ? esc_attr( $story->post_title ) : '' ); ?>"
 							/>
 						</div>
 
@@ -479,7 +458,7 @@ if ( $is_edit_mode ) {
 								rows="8"
 								maxlength="10000"
 								required
-							><?php echo isset( $_POST['fanfic_story_introduction'] ) ? esc_textarea( $_POST['fanfic_story_introduction'] ) : ( $is_edit_mode ? esc_textarea( $story->post_excerpt ) : '' ); ?></textarea>
+							><?php echo isset( $_POST['fanfic_story_introduction'] ) ? esc_textarea( wp_kses_post( wp_unslash( $_POST['fanfic_story_introduction'] ) ) ) : ( $is_edit_mode ? esc_textarea( $story->post_excerpt ) : '' ); ?></textarea>
 						</div>
 
 						<!-- Author's Notes -->
@@ -694,7 +673,7 @@ if ( $is_edit_mode ) {
 
 							<!-- Fandoms -->
 							<?php
-							echo fanfic_render_fandom_multiselect_field(
+							echo fanfic_render_fandom_multiselect_field( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 								array(
 									'wrapper_class'       => 'fanfic-form-field fanfic-fandoms-field',
 									'input_id'            => 'fanfic_fandom_search',
@@ -759,7 +738,7 @@ if ( $is_edit_mode ) {
 										}
 										?>
 										<option value="<?php echo esc_attr( $lang['id'] ); ?>" <?php selected( $current_language_id, $lang['id'] ); ?>>
-											<?php echo $lang_label; ?>
+											<?php echo esc_html( $lang_label ); ?>
 										</option>
 									<?php endforeach; ?>
 								</select>
@@ -1027,7 +1006,7 @@ if ( $is_edit_mode ) {
 						if ( $enable_tags && $is_edit_mode && function_exists( 'fanfic_get_visible_tags' ) ) {
 							$current_visible_tags = fanfic_get_visible_tags( $story_id );
 						}
-						$visible_tags_value = isset( $_POST['fanfic_visible_tags'] ) ? sanitize_text_field( $_POST['fanfic_visible_tags'] ) : implode( ', ', $current_visible_tags );
+						$visible_tags_value = isset( $_POST['fanfic_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_visible_tags'] ) ) : implode( ', ', $current_visible_tags );
 						?>
 						<?php if ( $enable_tags ) : ?>
 							<div class="fanfic-form-field">
@@ -1054,7 +1033,7 @@ if ( $is_edit_mode ) {
 									printf(
 										/* translators: %d: Maximum number of visible tags */
 										esc_html__( 'Add up to %d tags to further help classify your story. Press Enter or comma to add each tag.', 'fanfiction-manager' ),
-										defined( 'FANFIC_MAX_VISIBLE_TAGS' ) ? FANFIC_MAX_VISIBLE_TAGS : 5
+										absint( FANFIC_MAX_VISIBLE_TAGS )
 									);
 									?>
 								</p>
@@ -1067,7 +1046,7 @@ if ( $is_edit_mode ) {
 						if ( $enable_tags && $is_edit_mode && function_exists( 'fanfic_get_invisible_tags' ) ) {
 							$current_invisible_tags = fanfic_get_invisible_tags( $story_id );
 						}
-						$invisible_tags_value = isset( $_POST['fanfic_invisible_tags'] ) ? sanitize_text_field( $_POST['fanfic_invisible_tags'] ) : implode( ', ', $current_invisible_tags );
+						$invisible_tags_value = isset( $_POST['fanfic_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fanfic_invisible_tags'] ) ) : implode( ', ', $current_invisible_tags );
 						?>
 						<?php if ( $enable_tags ) : ?>
 							<div class="fanfic-form-field">
@@ -1094,7 +1073,7 @@ if ( $is_edit_mode ) {
 									printf(
 										/* translators: %d: Maximum number of invisible tags */
 										esc_html__( 'Add up to %d search tags. These will not be visible, but they will help your story appear in search results when someone looks for them. Press Enter or a comma to add each tag.', 'fanfiction-manager' ),
-										defined( 'FANFIC_MAX_INVISIBLE_TAGS' ) ? FANFIC_MAX_INVISIBLE_TAGS : 10
+										absint( FANFIC_MAX_INVISIBLE_TAGS )
 									);
 									?>
 								</p>
@@ -1130,7 +1109,7 @@ if ( $is_edit_mode ) {
 								id="fanfic_story_image"
 								name="fanfic_story_image"
 								class="fanfic-input"
-								value="<?php echo isset( $_POST['fanfic_story_image'] ) ? esc_attr( $_POST['fanfic_story_image'] ) : ( $is_edit_mode ? esc_attr( $featured_image ) : '' ); ?>"
+								value="<?php echo isset( $_POST['fanfic_story_image'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fanfic_story_image'] ) ) ) : ( $is_edit_mode ? esc_attr( $featured_image ) : '' ); ?>"
 								placeholder="<?php esc_attr_e( 'Image URL will appear here', 'fanfiction-manager' ); ?>"
 								aria-label="<?php esc_attr_e( 'Story cover image URL', 'fanfiction-manager' ); ?>"
 							/>
@@ -1192,13 +1171,13 @@ if ( $is_edit_mode ) {
 						<?php if ( ! $is_edit_mode ) : ?>
 							<!-- CREATE MODE -->
 							<button type="submit" name="fanfic_form_action" value="add_chapter" class="fanfic-button">
-								<?php echo fanfic_get_button_content_markup( __( 'Add Chapter', 'fanfiction-manager' ), 'dashicons-plus-alt' ); ?>
+								<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Add Chapter', 'fanfiction-manager' ), 'dashicons-plus-alt' ) ); ?>
 							</button>
 							<button type="submit" name="fanfic_form_action" value="save_draft" class="fanfic-button secondary">
-								<?php echo fanfic_get_button_content_markup( __( 'Save as Hidden', 'fanfiction-manager' ), 'dashicons-hidden' ); ?>
+								<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Save as Hidden', 'fanfiction-manager' ), 'dashicons-hidden' ) ); ?>
 							</button>
 							<a href="<?php echo esc_url( fanfic_get_dashboard_url() ); ?>" class="fanfic-button secondary">
-								<?php echo fanfic_get_button_content_markup( __( 'Cancel', 'fanfiction-manager' ), 'dashicons-no-alt' ); ?>
+								<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Cancel', 'fanfiction-manager' ), 'dashicons-no-alt' ) ); ?>
 							</a>
 						<?php else : ?>
 							<!-- EDIT MODE -->
@@ -1216,36 +1195,36 @@ if ( $is_edit_mode ) {
 
 							<!-- Update: saves changes only, disabled until form is dirty -->
 							<button type="submit" name="fanfic_form_action" value="update" class="fanfic-button" id="update-button" disabled>
-								<?php echo fanfic_get_button_content_markup( __( 'Update', 'fanfiction-manager' ), 'dashicons-yes-alt' ); ?>
+								<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Update', 'fanfiction-manager' ), 'dashicons-yes-alt' ) ); ?>
 							</button>
 
 							<!-- Visibility toggle -->
 							<?php if ( $is_published ) : ?>
 								<button type="submit" name="fanfic_form_action" value="save_draft" class="fanfic-button secondary" id="hide-story-button">
-									<?php echo fanfic_get_button_content_markup( __( 'Hide Story', 'fanfiction-manager' ), 'dashicons-hidden' ); ?>
+									<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Hide Story', 'fanfiction-manager' ), 'dashicons-hidden' ) ); ?>
 								</button>
 							<?php else : ?>
 								<button type="submit" name="fanfic_form_action" value="publish" class="fanfic-button secondary" id="make-visible-button">
-									<?php echo fanfic_get_button_content_markup( __( 'Make Visible', 'fanfiction-manager' ), 'dashicons-visibility' ); ?>
+									<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Make Visible', 'fanfiction-manager' ), 'dashicons-visibility' ) ); ?>
 								</button>
 							<?php endif; ?>
 
 							<!-- View link: only when story is visible -->
 							<?php if ( $is_published ) : ?>
 								<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>" class="fanfic-button secondary" target="_blank" rel="noopener noreferrer" data-fanfic-story-view="1">
-									<?php echo fanfic_get_button_content_markup( __( 'View', 'fanfiction-manager' ), 'dashicons-external' ); ?>
+									<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'View', 'fanfiction-manager' ), 'dashicons-external' ) ); ?>
 								</a>
 							<?php endif; ?>
 
 							<!-- Cancel: always present -->
 							<button type="button" class="fanfic-button secondary" id="story-back-button">
-								<?php echo fanfic_get_button_content_markup( __( 'Reset', 'fanfiction-manager' ), 'dashicons-update' ); ?>
+								<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Reset', 'fanfiction-manager' ), 'dashicons-update' ) ); ?>
 							</button>
 
 							<!-- Delete: if user has permission -->
 							<?php if ( current_user_can( 'delete_fanfiction_story', $story_id ) ) : ?>
 								<button type="button" id="delete-story-button" class="fanfic-button danger" data-story-id="<?php echo absint( $story_id ); ?>" data-story-title="<?php echo esc_attr( $story_title ); ?>">
-									<?php echo fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ); ?>
+									<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ) ); ?>
 								</button>
 							<?php endif; ?>
 
@@ -1258,7 +1237,7 @@ if ( $is_edit_mode ) {
 							<?php endif; ?>
 						<?php endif; ?>
 					</div>
-					<?php echo $fanfic_story_messages_markup; ?>
+					<?php echo $fanfic_story_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 				</form>
 			</div>
 		</section>
@@ -1397,7 +1376,7 @@ if ( $is_edit_mode ) {
 			<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?></h2>
 			<?php if ( '' !== $add_chapter_url ) : ?>
 				<a href="<?php echo esc_url( $add_chapter_url ); ?>" class="fanfic-button fanfic-edit-button fanfic-add-chapter-button">
-					<?php echo fanfic_get_button_content_markup( __( 'Add Chapter', 'fanfiction-manager' ), 'dashicons-plus-alt' ); ?>
+					<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Add Chapter', 'fanfiction-manager' ), 'dashicons-plus-alt' ) ); ?>
 				</a>
 			<?php endif; ?>
 		</div>
@@ -1492,8 +1471,8 @@ if ( $is_edit_mode ) {
 								<strong class="fanfic-chapter-label"><?php echo esc_html( $display_number ); ?></strong>
 								<?php if ( $is_movable ) : ?>
 									<span class="fanfic-chapter-move-buttons">
-										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="-1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" up', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Up', 'fanfiction-manager' ); ?>"><?php echo fanfic_get_button_icon_markup( 'dashicons-arrow-up-alt2' ); ?></button>
-										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" down', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Down', 'fanfiction-manager' ); ?>"><?php echo fanfic_get_button_icon_markup( 'dashicons-arrow-down-alt2' ); ?></button>
+										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="-1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" up', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Up', 'fanfiction-manager' ); ?>"><?php echo wp_kses_post( fanfic_get_button_icon_markup( 'dashicons-arrow-up-alt2' ) ); ?></button>
+										<button type="button" class="fanfic-button small fanfic-move-chapter" data-offset="1" aria-label="<?php echo esc_attr( sprintf( __( 'Move "%s" down', 'fanfiction-manager' ), $chapter->post_title ) ); ?>" title="<?php esc_attr_e( 'Down', 'fanfiction-manager' ); ?>"><?php echo wp_kses_post( fanfic_get_button_icon_markup( 'dashicons-arrow-down-alt2' ) ); ?></button>
 									</span>
 								<?php endif; ?>
 							</td>
@@ -1515,18 +1494,18 @@ if ( $is_edit_mode ) {
 								<div class="fanfic-actions-buttons">
 									<?php if ( $can_moderate_chapter ) : ?>
 										<a href="<?php echo esc_url( fanfic_get_edit_chapter_url( $chapter_id ) ); ?>" class="fanfic-button small fanfic-edit-button" aria-label="<?php esc_attr_e( 'Edit chapter', 'fanfiction-manager' ); ?>">
-											<?php echo fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ); ?>
+											<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ) ); ?>
 										</a>
 										<a href="<?php echo esc_url( get_permalink( $chapter_id ) ); ?>" class="fanfic-button small" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'View chapter', 'fanfiction-manager' ); ?>">
-											<?php echo fanfic_get_button_content_markup( __( 'View', 'fanfiction-manager' ), 'dashicons-external' ); ?>
+											<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'View', 'fanfiction-manager' ), 'dashicons-external' ) ); ?>
 										</a>
 										<?php if ( 'publish' === $status ) : ?>
 											<button type="button" class="fanfic-button small fanfic-button-warning fanfic-hide-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" data-story-id="<?php echo absint( $story_id ); ?>" aria-label="<?php esc_attr_e( 'Hide chapter', 'fanfiction-manager' ); ?>">
-												<?php echo fanfic_get_button_content_markup( __( 'Hide', 'fanfiction-manager' ), 'dashicons-hidden' ); ?>
+												<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Hide', 'fanfiction-manager' ), 'dashicons-hidden' ) ); ?>
 											</button>
 										<?php else : ?>
 											<button type="button" class="fanfic-button small fanfic-button-primary fanfic-publish-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" aria-label="<?php esc_attr_e( 'Make chapter visible', 'fanfiction-manager' ); ?>">
-												<?php echo fanfic_get_button_content_markup( __( 'Make Visible', 'fanfiction-manager' ), 'dashicons-visibility' ); ?>
+												<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Make Visible', 'fanfiction-manager' ), 'dashicons-visibility' ) ); ?>
 											</button>
 										<?php endif; ?>
 										<?php if ( $is_chapter_blocked ) : ?>
@@ -1535,7 +1514,7 @@ if ( $is_edit_mode ) {
 												<input type="hidden" name="chapter_id" value="<?php echo esc_attr( $chapter_id ); ?>">
 												<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'fanfic_toggle_chapter_block_' . $chapter_id ) ); ?>">
 												<button type="submit" class="fanfic-button small fanfic-button-primary" aria-label="<?php esc_attr_e( 'Unblock chapter', 'fanfiction-manager' ); ?>">
-													<?php echo fanfic_get_button_content_markup( __( 'Unblock', 'fanfiction-manager' ), 'dashicons-unlock' ); ?>
+													<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Unblock', 'fanfiction-manager' ), 'dashicons-unlock' ) ); ?>
 												</button>
 											</form>
 										<?php else : ?>
@@ -1551,30 +1530,30 @@ if ( $is_edit_mode ) {
 												data-fanfic-block-warning="<?php echo esc_attr__( 'Choose a reason and optional details for the author before blocking this chapter.', 'fanfiction-manager' ); ?>"
 												data-fanfic-block-submit-label="<?php echo esc_attr__( 'Block Chapter', 'fanfiction-manager' ); ?>"
 												aria-label="<?php esc_attr_e( 'Block chapter', 'fanfiction-manager' ); ?>">
-												<?php echo fanfic_get_button_content_markup( __( 'Block', 'fanfiction-manager' ), 'dashicons-lock' ); ?>
+												<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Block', 'fanfiction-manager' ), 'dashicons-lock' ) ); ?>
 											</button>
 										<?php endif; ?>
 										<button type="button" class="fanfic-button small danger fanfic-delete-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" aria-label="<?php esc_attr_e( 'Delete chapter', 'fanfiction-manager' ); ?>">
-											<?php echo fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ); ?>
+											<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ) ); ?>
 										</button>
 									<?php elseif ( ! $is_chapter_blocked ) : ?>
 										<a href="<?php echo esc_url( fanfic_get_edit_chapter_url( $chapter_id ) ); ?>" class="fanfic-button small fanfic-edit-button" aria-label="<?php esc_attr_e( 'Edit chapter', 'fanfiction-manager' ); ?>">
-											<?php echo fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ); ?>
+											<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ) ); ?>
 										</a>
 										<a href="<?php echo esc_url( get_permalink( $chapter_id ) ); ?>" class="fanfic-button small" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'View chapter', 'fanfiction-manager' ); ?>">
-											<?php echo fanfic_get_button_content_markup( __( 'View', 'fanfiction-manager' ), 'dashicons-external' ); ?>
+											<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'View', 'fanfiction-manager' ), 'dashicons-external' ) ); ?>
 										</a>
 										<?php if ( 'publish' === $status ) : ?>
 											<button type="button" class="fanfic-button small fanfic-button-warning fanfic-hide-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" data-story-id="<?php echo absint( $story_id ); ?>" aria-label="<?php esc_attr_e( 'Hide chapter', 'fanfiction-manager' ); ?>">
-												<?php echo fanfic_get_button_content_markup( __( 'Hide', 'fanfiction-manager' ), 'dashicons-hidden' ); ?>
+												<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Hide', 'fanfiction-manager' ), 'dashicons-hidden' ) ); ?>
 											</button>
 										<?php else : ?>
 											<button type="button" class="fanfic-button small fanfic-button-primary fanfic-publish-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" aria-label="<?php esc_attr_e( 'Make chapter visible', 'fanfiction-manager' ); ?>">
-												<?php echo fanfic_get_button_content_markup( __( 'Make Visible', 'fanfiction-manager' ), 'dashicons-visibility' ); ?>
+												<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Make Visible', 'fanfiction-manager' ), 'dashicons-visibility' ) ); ?>
 											</button>
 										<?php endif; ?>
 										<button type="button" class="fanfic-button small danger fanfic-delete-chapter" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $chapter->post_title ); ?>" aria-label="<?php esc_attr_e( 'Delete chapter', 'fanfiction-manager' ); ?>">
-											<?php echo fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ); ?>
+											<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ) ); ?>
 										</button>
 									<?php endif; ?>
 								</div>
@@ -2544,7 +2523,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 				var checkFormData = new FormData();
 				checkFormData.append('action', 'fanfic_check_last_chapter');
 				checkFormData.append('chapter_id', chapterId);
-				checkFormData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_check_last_chapter' ); ?>');
+				checkFormData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_check_last_chapter' ) ); ?>');
 
 				fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
 					method: 'POST',
@@ -2574,7 +2553,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 					var formData = new FormData();
 					formData.append('action', 'fanfic_hide_chapter');
 					formData.append('chapter_id', chapterId);
-					formData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_hide_chapter' ); ?>');
+					formData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_hide_chapter' ) ); ?>');
 
 					// Send AJAX request
 					fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -2619,7 +2598,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 						var formData = new FormData();
 						formData.append('action', 'fanfic_hide_chapter');
 						formData.append('chapter_id', chapterId);
-						formData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_hide_chapter' ); ?>');
+						formData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_hide_chapter' ) ); ?>');
 
 						fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
 							method: 'POST',
@@ -2664,7 +2643,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 				var formData = new FormData();
 				formData.append('action', 'fanfic_publish_chapter');
 				formData.append('chapter_id', chapterId);
-				formData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_publish_chapter' ); ?>');
+				formData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_publish_chapter' ) ); ?>');
 
 				// Send AJAX request
 				fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -2725,7 +2704,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 				var formData = new FormData();
 				formData.append('action', 'fanfic_delete_chapter');
 				formData.append('chapter_id', chapterId);
-				formData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_delete_chapter' ); ?>');
+				formData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_delete_chapter' ) ); ?>');
 
 				fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
 					method: 'POST',
@@ -2782,7 +2761,7 @@ fanfic_render_breadcrumb( 'edit-story', array(
 						var checkFormData = new FormData();
 						checkFormData.append('action', 'fanfic_check_last_chapter');
 						checkFormData.append('chapter_id', chapterId);
-						checkFormData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_delete_chapter' ); ?>');
+						checkFormData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_delete_chapter' ) ); ?>');
 
 						fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
 							method: 'POST',

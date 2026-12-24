@@ -1,112 +1,101 @@
 <?php
 /**
- * Handles flash messages stored in the session.
+ * Messages that show on the next page, after a redirect.
  *
- * @package Fanfiction_Manager
+ * @package FanfictionManager
  */
 
+// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class Fanfic_Flash_Messages {
 
-    /**
-     * The key used to store messages in the session.
-     */
-    private static $session_key = 'fanfic_flash_messages';
+	/**
+	 * Cookie that identifies a visitor who has no account.
+	 */
+	const COOKIE = 'fanfic_visitor';
 
-    /**
-     * Messages of the previous page, read before the output starts.
-     */
-    private static $loaded = [];
+	/**
+	 * Add a message for the next page.
+	 *
+	 * @param string $type    Message type (success, error, warning, info).
+	 * @param string $message The message content.
+	 * @return void
+	 */
+	public static function add_message( $type, $message ) {
+		if ( ! is_user_logged_in() && empty( $_COOKIE[ self::COOKIE ] ) && ! headers_sent() ) {
+			$_COOKIE[ self::COOKIE ] = wp_generate_password( 32, false );
+			setcookie( self::COOKIE, $_COOKIE[ self::COOKIE ], 0, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+		}
 
-    /**
-     * Register hooks.
-     */
-    public static function init() {
-        // Last, so that a page that redirects leaves the messages for the next one.
-        add_action( 'template_redirect', [ __CLASS__, 'load_messages' ], PHP_INT_MAX );
-    }
+		$key = self::get_key();
+		if ( ! $key ) {
+			return;
+		}
 
-    /**
-     * Read the messages while a session can still start.
-     *
-     * The template shows them after the start of the page was sent, and then it is too late.
-     */
-    public static function load_messages() {
-        if ( isset( $_COOKIE[ session_name() ] ) && ! is_404() && ! is_feed() ) {
-            self::$loaded = self::get_messages();
-            session_write_close();
-        }
-    }
+		$messages   = get_transient( $key );
+		$messages   = is_array( $messages ) ? $messages : array();
+		$messages[] = array(
+			'type'    => $type,
+			'message' => $message,
+		);
+		set_transient( $key, $messages, 10 * MINUTE_IN_SECONDS );
+	}
 
-    /**
-     * Start the session if it's not already started.
-     */
-    private static function maybe_start_session() {
-        if ( PHP_SESSION_ACTIVE !== session_status() && ! headers_sent() ) {
-            session_start();
-        }
-    }
+	/**
+	 * Get all messages and forget them.
+	 *
+	 * @return array Messages.
+	 */
+	public static function get_messages() {
+		$key      = self::get_key();
+		$messages = $key ? get_transient( $key ) : false;
+		if ( ! is_array( $messages ) ) {
+			return array();
+		}
 
-    /**
-     * Add a message to the session queue.
-     *
-     * @param string $type    Message type (success, error, warning, info).
-     * @param string $message The message content.
-     */
-    public static function add_message( $type, $message ) {
-        self::maybe_start_session();
+		delete_transient( $key );
+		return $messages;
+	}
 
-        if ( ! isset( $_SESSION[ self::$session_key ] ) || ! is_array( $_SESSION[ self::$session_key ] ) ) {
-            $_SESSION[ self::$session_key ] = [];
-        }
+	/**
+	 * Print all messages and forget them.
+	 *
+	 * @return void
+	 */
+	public static function render_messages() {
+		$icons = array(
+			'success' => '&#10003;',
+			'info'    => '&#10003;',
+			'warning' => '&#9888;',
+			'error'   => '&#10007;',
+		);
 
-        $_SESSION[ self::$session_key ][] = [
-            'type'    => $type,
-            'message' => $message,
-        ];
-    }
+		foreach ( self::get_messages() as $message ) {
+			printf(
+				"<div class='fanfic-message fanfic-message-%1\$s' role='%2\$s'><span class='fanfic-message-icon' aria-hidden='true'>%3\$s</span><span class='fanfic-message-content'>%4\$s</span><button class='fanfic-message-close' aria-label='%5\$s'>&times;</button></div>",
+				esc_attr( $message['type'] ),
+				'error' === $message['type'] ? 'alert' : 'status',
+				esc_html( $icons[ $message['type'] ] ),
+				esc_html( $message['message'] ),
+				esc_attr__( 'Dismiss message', 'fanfiction-manager' )
+			);
+		}
+	}
 
-    /**
-     * Retrieve all messages and clear them from the session.
-     *
-     * @return array The array of messages.
-     */
-    public static function get_messages() {
-        self::maybe_start_session();
-        
-        $messages     = self::$loaded;
-        self::$loaded = [];
-        if ( isset( $_SESSION[ self::$session_key ] ) && is_array( $_SESSION[ self::$session_key ] ) ) {
-            $messages = array_merge( $messages, $_SESSION[ self::$session_key ] );
-            unset( $_SESSION[ self::$session_key ] );
-        }
-        
-        return $messages;
-    }
+	/**
+	 * Get the transient of the current user or visitor.
+	 *
+	 * @return string Transient name, or an empty string for an unknown visitor.
+	 */
+	private static function get_key() {
+		if ( is_user_logged_in() ) {
+			return 'fanfic_messages_' . get_current_user_id();
+		}
 
-    /**
-     * Print all messages and clear them from the session.
-     */
-    public static function render_messages() {
-        foreach ( self::get_messages() as $msg ) {
-            $type    = sanitize_key( $msg['type'] ?? 'info' );
-            $message = esc_html( $msg['message'] ?? '' );
-            if ( '' === $message ) {
-                continue;
-            }
-            $icon = ( 'success' === $type || 'info' === $type ) ? '&#10003;' : ( 'warning' === $type ? '&#9888;' : '&#10007;' );
-            $role = ( 'error' === $type ) ? 'alert' : 'status';
-            printf(
-                "<div class='fanfic-message fanfic-message-%1\$s' role='%2\$s'><span class='fanfic-message-icon' aria-hidden='true'>%3\$s</span><span class='fanfic-message-content'>%4\$s</span><button class='fanfic-message-close' aria-label='%5\$s'>&times;</button></div>",
-                esc_attr( $type ),
-                esc_attr( $role ),
-                $icon,
-                $message,
-                esc_attr__( 'Dismiss message', 'fanfiction-manager' )
-            );
-        }
-    }
+		$visitor = isset( $_COOKIE[ self::COOKIE ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE ] ) ) : '';
+		return $visitor ? 'fanfic_messages_' . md5( $visitor ) : '';
+	}
 }

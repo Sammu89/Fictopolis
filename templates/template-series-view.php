@@ -38,7 +38,7 @@ fanfic_render_page_header( 'view-series', array( 'series_id' => $series_id ) );
 			<h1 class="fanfic-title fanfic-series-title"><?php the_title(); ?></h1>
 			<?php if ( $can_manage ) : ?>
 				<a href="<?php echo esc_url( Fanfic_URL_Manager::get_instance()->get_edit_url( 'series', $series_id ) ); ?>" class="fanfic-button small">
-					<?php echo fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Edit', 'fanfiction-manager' ), 'dashicons-edit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</a>
 			<?php endif; ?>
 		</div>

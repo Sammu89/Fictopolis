@@ -60,7 +60,7 @@ class Fanfic_Taxonomies_Admin {
 	public static function render() {
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		// Get current tab with validation
@@ -419,8 +419,8 @@ class Fanfic_Taxonomies_Admin {
 											printf(
 												/* translators: 1: term count, 2: story count */
 												esc_html__( '%1$d terms, %2$d stories', 'fanfiction-manager' ),
-												$stats['term_count'],
-												$stats['story_count']
+												absint( $stats['term_count'] ),
+												absint( $stats['story_count'] )
 											);
 											?>
 										</td>
@@ -728,7 +728,7 @@ class Fanfic_Taxonomies_Admin {
 				printf(
 					/* translators: %s: comma-separated list of missing status slugs */
 					esc_html__( 'The following required status terms are missing and must be restored: %s.', 'fanfiction-manager' ),
-					'<strong>' . $missing_names . '</strong>'
+					'<strong>' . esc_html( $missing_names ) . '</strong>'
 				);
 				echo '</p><p>';
 				printf(
@@ -787,7 +787,7 @@ class Fanfic_Taxonomies_Admin {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'fanfiction-manager' ) ) );
 		}
 
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fanfic_rebuild_status_terms' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fanfic_rebuild_status_terms' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fanfiction-manager' ) ) );
 		}
 
@@ -986,12 +986,12 @@ class Fanfic_Taxonomies_Admin {
 	 */
 	public static function save_fandom_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! isset( $_POST['fanfic_save_fandom_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_save_fandom_settings_nonce'] ) ), 'fanfic_save_fandom_settings' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		$enabled = isset( $_POST['enable_fandom_classification'] ) && '1' === $_POST['enable_fandom_classification'];
@@ -1018,12 +1018,12 @@ class Fanfic_Taxonomies_Admin {
 	 */
 	public static function save_taxonomy_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fanfiction-manager' ) );
 		}
 
 		if ( ! isset( $_POST['fanfic_save_taxonomy_settings_nonce'] ) ||
 		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fanfic_save_taxonomy_settings_nonce'] ) ), 'fanfic_save_taxonomy_settings' ) ) {
-			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
+			wp_die( esc_html__( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
 		// Save fandom classification setting

@@ -69,7 +69,7 @@ class Fanfic_Profile_Handler {
 			exit;
 		}
 
-		if ( ! wp_verify_nonce( $_POST['fanfic_edit_profile_nonce'], 'fanfic_edit_profile_action' ) ) {
+		if ( ! wp_verify_nonce( sanitize_key( $_POST['fanfic_edit_profile_nonce'] ), 'fanfic_edit_profile_action' ) ) {
 			// Nonce verification failed - add error
 			if ( is_user_logged_in() ) {
 				$current_user = wp_get_current_user();
@@ -89,11 +89,11 @@ class Fanfic_Profile_Handler {
 		$errors = array();
 
 		// Get and sanitize form data
-		$display_name = isset( $_POST['display_name'] ) ? sanitize_text_field( trim( $_POST['display_name'] ) ) : '';
-		$user_email = isset( $_POST['user_email'] ) ? sanitize_email( trim( $_POST['user_email'] ) ) : '';
-		$user_url = isset( $_POST['user_url'] ) ? esc_url_raw( trim( $_POST['user_url'] ) ) : '';
-		$description = isset( $_POST['description'] ) ? sanitize_textarea_field( $_POST['description'] ) : '';
-		$avatar_url           = isset( $_POST['fanfic_avatar_url'] ) ? esc_url_raw( trim( $_POST['fanfic_avatar_url'] ) ) : '';
+		$display_name = isset( $_POST['display_name'] ) ? sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) : '';
+		$user_email = isset( $_POST['user_email'] ) ? sanitize_email( wp_unslash( $_POST['user_email'] ) ) : '';
+		$user_url = isset( $_POST['user_url'] ) ? esc_url_raw( wp_unslash( $_POST['user_url'] ) ) : '';
+		$description = isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '';
+		$avatar_url           = isset( $_POST['fanfic_avatar_url'] ) ? esc_url_raw( wp_unslash( $_POST['fanfic_avatar_url'] ) ) : '';
 		$avatar_attachment_id = 0;
 
 		if ( function_exists( 'fanfic_handle_image_upload' ) ) {
@@ -143,7 +143,7 @@ class Fanfic_Profile_Handler {
 			set_transient( 'fanfic_profile_errors_' . $current_user->ID, $errors, 60 );
 
 			// Check if AJAX request
-			$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
+			$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && sanitize_key( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
 
 			if ( $is_ajax ) {
 				wp_send_json_error(
@@ -167,14 +167,14 @@ class Fanfic_Profile_Handler {
 		);
 
 		// Update user profile
-		$updated = wp_update_user( $user_data );
+		$updated = wp_update_user( wp_slash( $user_data ) );
 
 		if ( is_wp_error( $updated ) ) {
 			$errors[] = $updated->get_error_message();
 			set_transient( 'fanfic_profile_errors_' . $current_user->ID, $errors, 60 );
 
 			// Check if AJAX request
-			$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
+			$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && sanitize_key( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
 
 			if ( $is_ajax ) {
 				wp_send_json_error(
@@ -212,7 +212,7 @@ class Fanfic_Profile_Handler {
 		clean_user_cache( $current_user->ID );
 
 		// Check if this is an AJAX request
-		$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
+		$is_ajax = ! empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && sanitize_key( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest';
 
 		if ( $is_ajax ) {
 			wp_send_json_success(

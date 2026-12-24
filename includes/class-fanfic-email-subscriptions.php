@@ -500,45 +500,45 @@ class Fanfic_Email_Subscriptions {
 			return;
 		}
 
-		$action = sanitize_text_field( $_GET['action'] );
+		$action = sanitize_text_field( wp_unslash( $_GET['action'] ) );
 
 		// Handle global unsubscribe
 		if ( 'unsubscribe_all' === $action ) {
 			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) ) {
-				wp_die( __( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
+				wp_die( esc_html__( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
 			}
 
-			$email = sanitize_email( $_GET['email'] );
-			$token = sanitize_text_field( $_GET['token'] );
+			$email = sanitize_email( wp_unslash( $_GET['email'] ) );
+			$token = sanitize_text_field( wp_unslash( $_GET['token'] ) );
 
 			$result = self::unsubscribe_all( $email, $token );
 
 			if ( is_wp_error( $result ) ) {
-				wp_die( $result->get_error_message() );
+				wp_die( esc_html( $result->get_error_message() ) );
 			}
 
 			wp_die( sprintf(
 				/* translators: %d: number of subscriptions */
-				__( 'Successfully unsubscribed from %d subscription(s).', 'fanfiction-manager' ),
-				$result
+				esc_html__( 'Successfully unsubscribed from %d subscription(s).', 'fanfiction-manager' ),
+				absint( $result )
 			) );
 		}
 
 		// Handle single unsubscribe
 		if ( 'unsubscribe' === $action ) {
 			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) || ! isset( $_GET['target_id'] ) || ! isset( $_GET['type'] ) ) {
-				wp_die( __( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
+				wp_die( esc_html__( 'Invalid unsubscribe link.', 'fanfiction-manager' ) );
 			}
 
-			$email     = sanitize_email( $_GET['email'] );
-			$token     = sanitize_text_field( $_GET['token'] );
+			$email     = sanitize_email( wp_unslash( $_GET['email'] ) );
+			$token     = sanitize_text_field( wp_unslash( $_GET['token'] ) );
 			$target_id = absint( $_GET['target_id'] );
-			$type      = sanitize_text_field( $_GET['type'] );
+			$type      = sanitize_text_field( wp_unslash( $_GET['type'] ) );
 
 			$result = self::unsubscribe( $email, $target_id, $type, $token );
 
 			if ( is_wp_error( $result ) ) {
-				wp_die( $result->get_error_message() );
+				wp_die( esc_html( $result->get_error_message() ) );
 			}
 
 			// Build a descriptive confirmation message.
@@ -560,7 +560,7 @@ class Fanfic_Email_Subscriptions {
 				$message = __( 'You have been successfully unsubscribed from email updates.', 'fanfiction-manager' );
 			}
 
-			wp_die( $message );
+			wp_die( esc_html( $message ) );
 		}
 	}
 }

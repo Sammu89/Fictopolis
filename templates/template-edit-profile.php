@@ -101,7 +101,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						name="display_name"
 						class="fanfic-input"
 						required
-						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( $_POST['display_name'] ) : esc_attr( $display_name ); ?>"
+						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $display_name ); ?>"
 					/>
 				</div>
 
@@ -114,7 +114,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						name="user_email"
 						class="fanfic-input"
 						required
-						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( $_POST['user_email'] ) : esc_attr( $user_email ); ?>"
+						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['user_email'] ) ) ) : esc_attr( $user_email ); ?>"
 					/>
 				</div>
 
@@ -126,7 +126,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						id="user_url"
 						name="user_url"
 						class="fanfic-input"
-						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( $_POST['user_url'] ) : esc_attr( $user_url ); ?>"
+						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['user_url'] ) ) ) : esc_attr( $user_url ); ?>"
 					/>
 				</div>
 
@@ -139,7 +139,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						class="fanfic-textarea"
 						rows="6"
 						maxlength="5000"
-					><?php echo isset( $_POST['description'] ) ? esc_textarea( $_POST['description'] ) : esc_textarea( $bio ); ?></textarea>
+					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $bio ); ?></textarea>
 					<p class="fanfic-field-description">
 						<span class="char-count"><?php echo esc_html( strlen( $bio ) ); ?></span> / 5000
 						<?php esc_html_e( 'characters', 'fanfiction-manager' ); ?>
@@ -217,7 +217,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 						id="fanfic_avatar_url"
 						name="fanfic_avatar_url"
 						class="fanfic-input"
-						value="<?php echo isset( $_POST['fanfic_avatar_url'] ) ? esc_attr( $_POST['fanfic_avatar_url'] ) : esc_attr( $avatar_url ); ?>"
+						value="<?php echo isset( $_POST['fanfic_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fanfic_avatar_url'] ) ) ) : esc_attr( $avatar_url ); ?>"
 						placeholder="<?php esc_attr_e( 'Image URL', 'fanfiction-manager' ); ?>"
 						aria-label="<?php esc_attr_e( 'Avatar image URL', 'fanfiction-manager' ); ?>"
 					>
@@ -242,7 +242,7 @@ $fanfic_profile_messages_markup = ob_get_clean();
 			</div>
 		</form>
 		<!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
-		<?php echo $fanfic_profile_messages_markup; ?>
+		<?php echo $fanfic_profile_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 	</div>
 </section>
 

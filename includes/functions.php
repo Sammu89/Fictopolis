@@ -1931,7 +1931,7 @@ function fanfic_create_image_attachment( $upload, $name, $optimize = true, $auth
 			if ( ! is_wp_error( $saved_image ) && file_exists( $saved_image['path'] ) ) {
 				// 3. Update upload info to point to the new WebP file
 				// First, delete the original file
-				unlink( $upload['file'] );
+				wp_delete_file( $upload['file'] );
 
 				// Then, update the upload array
 				$upload['file'] = $saved_image['path'];
@@ -2462,14 +2462,14 @@ function fanfic_get_story_block_controls_markup( $story_id ) {
 			<input type="hidden" name="story_id" value="<?php echo esc_attr( $story_id ); ?>">
 			<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'fanfic_toggle_story_block_' . $story_id ) ); ?>">
 			<button type="submit" class="fanfic-button secondary">
-				<?php echo fanfic_get_button_content_markup( __( 'Unblock Story', 'fanfiction-manager' ), 'dashicons-unlock' ); ?>
+				<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Unblock Story', 'fanfiction-manager' ), 'dashicons-unlock' ) ); ?>
 			</button>
 		</form>
 		<?php
 	else :
 		?>
 		<button type="button" class="fanfic-button secondary fanfic-open-block-modal fanfic-inline-block-toggle fanfic-story-block-toggle" data-story-id="<?php echo absint( $story_id ); ?>">
-			<?php echo fanfic_get_button_content_markup( __( 'Block Story', 'fanfiction-manager' ), 'dashicons-lock' ); ?>
+			<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Block Story', 'fanfiction-manager' ), 'dashicons-lock' ) ); ?>
 		</button>
 		<?php
 	endif;
@@ -2505,7 +2505,7 @@ function fanfic_get_story_delete_controls_markup( $story_id ) {
 		data-story-redirect-url="<?php echo esc_attr( fanfic_get_dashboard_url() ); ?>"
 		data-story-ajax-url="<?php echo esc_attr( admin_url( 'admin-ajax.php' ) ); ?>"
 		aria-label="<?php esc_attr_e( 'Delete story', 'fanfiction-manager' ); ?>">
-		<?php echo fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ); ?>
+		<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ) ); ?>
 	</button>
 	<?php
 	return trim( (string) ob_get_clean() );
@@ -2539,14 +2539,14 @@ function fanfic_get_chapter_block_controls_markup( $chapter_id ) {
 			<input type="hidden" name="chapter_id" value="<?php echo esc_attr( $chapter_id ); ?>">
 			<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'fanfic_toggle_chapter_block_' . $chapter_id ) ); ?>">
 			<button type="submit" class="fanfic-button secondary">
-				<?php echo fanfic_get_button_content_markup( __( 'Unblock Chapter', 'fanfiction-manager' ), 'dashicons-unlock' ); ?>
+				<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Unblock Chapter', 'fanfiction-manager' ), 'dashicons-unlock' ) ); ?>
 			</button>
 		</form>
 		<?php
 	else :
 		?>
 		<button type="button" class="fanfic-button secondary fanfic-open-block-modal fanfic-inline-block-toggle fanfic-chapter-block-toggle" data-chapter-id="<?php echo absint( $chapter_id ); ?>">
-			<?php echo fanfic_get_button_content_markup( __( 'Block Chapter', 'fanfiction-manager' ), 'dashicons-lock' ); ?>
+			<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Block Chapter', 'fanfiction-manager' ), 'dashicons-lock' ) ); ?>
 		</button>
 		<?php
 	endif;
@@ -2591,7 +2591,7 @@ function fanfic_get_chapter_delete_controls_markup( $chapter_id, $story_id = 0 )
 		data-chapter-check-nonce="<?php echo esc_attr( wp_create_nonce( 'fanfic_delete_chapter' ) ); ?>"
 		data-chapter-ajax-url="<?php echo esc_attr( admin_url( 'admin-ajax.php' ) ); ?>"
 		aria-label="<?php esc_attr_e( 'Delete chapter', 'fanfiction-manager' ); ?>">
-		<?php echo fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ); ?>
+		<?php echo wp_kses_post( fanfic_get_button_content_markup( __( 'Delete', 'fanfiction-manager' ), 'dashicons-trash' ) ); ?>
 	</button>
 	<?php
 	return trim( (string) ob_get_clean() );
@@ -3107,12 +3107,12 @@ function fanfic_custom_comment_template( $comment, $args, $depth ) {
 				}
 
 				if ( $can_report_comment && class_exists( 'Fanfic_Shortcodes_Buttons' ) ) {
-					echo Fanfic_Shortcodes_Buttons::render_report_trigger(
+					echo Fanfic_Shortcodes_Buttons::render_report_trigger( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 						$comment->comment_ID,
 						'comment',
-						__( 'Report this comment', 'fanfiction-manager' ),
+						esc_html__( 'Report this comment', 'fanfiction-manager' ),
 						'comment-report-link'
-					); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					);
 				}
 				?>
 			</div>
@@ -3505,9 +3505,9 @@ function fanfic_render_breadcrumb( $context, $args = array() ) {
 				?>
 				<li class="fanfic-breadcrumb-item <?php echo ! empty( $item['class'] ) ? esc_attr( $item['class'] ) : ''; ?> <?php echo ! empty( $item['active'] ) ? 'fanfic-breadcrumb-active' : ''; ?>" <?php echo ! empty( $item['active'] ) ? 'aria-current="page"' : ''; ?>>
 					<?php if ( ! empty( $item['url'] ) ) : ?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo $is_home_item ? $home_icon : esc_html( $item['label'] ); ?></a>
+						<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo $is_home_item ? wp_kses_post( $home_icon ) : esc_html( $item['label'] ); ?></a>
 					<?php else : ?>
-						<?php echo $is_home_item ? $home_icon : esc_html( $item['label'] ); ?>
+						<?php echo $is_home_item ? wp_kses_post( $home_icon ) : esc_html( $item['label'] ); ?>
 					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
@@ -3551,7 +3551,7 @@ function fanfic_admin_clear_cache_handler() {
 	fanfic_clear_theme_detection_cache();
 
 	Fanfic_Flash_Messages::add_message( 'success', __( 'Theme detection cache cleared successfully!', 'fanfiction-manager' ) );
-	wp_redirect( wp_get_referer() );
+	wp_safe_redirect( wp_get_referer() );
 	exit;
 }
 add_action( 'admin_post_fanfic_clear_cache', 'fanfic_admin_clear_cache_handler' );
@@ -4335,7 +4335,7 @@ function fanfic_wrap_story_age_confirmation_gate( $content, $story_id, $context 
 						printf(
 							/* translators: %d: minimum reader age */
 							esc_html__( 'Please confirm that you are at least %d years old to continue reading.', 'fanfiction-manager' ),
-							$gate['required_age']
+							absint( $gate['required_age'] )
 						);
 						?>
 					</p>
@@ -4353,7 +4353,7 @@ function fanfic_wrap_story_age_confirmation_gate( $content, $story_id, $context 
 						printf(
 							/* translators: %d: minimum reader age */
 							esc_html__( 'I am %d or older', 'fanfiction-manager' ),
-							$gate['required_age']
+							absint( $gate['required_age'] )
 						);
 						?>
 					</button>

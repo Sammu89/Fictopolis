@@ -355,7 +355,7 @@ class Fanfic_Comments {
 		$result = wp_update_comment(
 			array(
 				'comment_ID'      => $comment_id,
-				'comment_content' => $new_content,
+				'comment_content' => wp_slash( $new_content ),
 			)
 		);
 

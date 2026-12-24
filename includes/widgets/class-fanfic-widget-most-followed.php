@@ -126,7 +126,7 @@ class Fanfic_Widget_Most_Followed extends WP_Widget {
 			}
 
 			if ( $show_count ) {
-				echo Fanfic_Widgets::get_follow_count_badge( $story_data->follow_count );
+				echo wp_kses_post( Fanfic_Widgets::get_follow_count_badge( $story_data->follow_count ) );
 			}
 
 			echo '</div>';

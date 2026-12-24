@@ -1137,7 +1137,7 @@ function fanfic_get_story_card_html( $story_id ) {
 			<?php endif; ?>
 
 			<h2 class="fanfic-story-card-title search-story-card-title">
-				<?php echo Fanfic_Featured_Stories::render_star_badge( $story_id ); ?>
+				<?php echo Fanfic_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 				<span class="fanfic-badge fanfic-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fanfiction-manager' ); ?>" title="<?php esc_attr_e( 'Following', 'fanfiction-manager' ); ?>">
 					<span class="dashicons dashicons-heart" aria-hidden="true"></span>
 					<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fanfiction-manager' ); ?></span>
@@ -1147,7 +1147,7 @@ function fanfic_get_story_card_html( $story_id ) {
 
 			<p class="search-story-card-byline">
 				<?php echo fanfic_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; ?>
+				<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 			</p>
 
 			<?php if ( $shows_chapters || $shows_words ) : ?>

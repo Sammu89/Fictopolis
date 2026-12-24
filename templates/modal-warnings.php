@@ -439,7 +439,7 @@ window.FanficDeleteMessages = {
 				var formData = new FormData();
 				formData.append('action', 'fanfic_publish_story');
 				formData.append('story_id', storyId);
-				formData.append('nonce', '<?php echo wp_create_nonce( 'fanfic_publish_story' ); ?>');
+				formData.append('nonce', '<?php echo esc_js( wp_create_nonce( 'fanfic_publish_story' ) ); ?>');
 
 				// Send AJAX request
 				var ajaxUrl = '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>';

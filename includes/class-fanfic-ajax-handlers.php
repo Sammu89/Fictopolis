@@ -840,7 +840,7 @@ class Fanfic_AJAX_Handlers {
 		$local_data = array();
 
 		if ( is_string( $local_raw ) && '' !== $local_raw ) {
-			$decoded = json_decode( wp_unslash( $local_raw ), true );
+			$decoded = json_decode( $local_raw, true );
 			$local_data = is_array( $decoded ) ? $decoded : array();
 		} elseif ( is_array( $local_raw ) ) {
 			$local_data = $local_raw;

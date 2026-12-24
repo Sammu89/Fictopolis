@@ -56,45 +56,6 @@ class Fanfic_Shortcodes_Forms {
 	 * @param array $atts Shortcode attributes.
 	 * @return string Login form HTML.
 	 */
-	/**
-	 * Renders flash messages from the session.
-	 *
-	 * @since 1.0.0
-	 * @return string HTML for the messages.
-	 */
-	private static function render_flash_messages() {
-		$messages = Fanfic_Flash_Messages::get_messages();
-		if ( empty( $messages ) ) {
-			return '';
-		}
-
-		$output = '<div class="fanfic-messages-container" role="region" aria-label="' . esc_attr__( 'System Messages', 'fanfiction-manager' ) . '" aria-live="polite">';
-		foreach ( $messages as $msg ) {
-			$type = esc_attr( $msg['type'] );
-			$message = esc_html( $msg['message'] );
-			$icon = ( 'success' === $type ) ? '&#10003;' : '&#10007;'; // Simplified
-			$role = ( 'error' === $type ) ? 'alert' : 'status';
-
-			$output .= "<div class='fanfic-message fanfic-message-{$type}' role='{$role}'>
-							<span class='fanfic-message-icon' aria-hidden='true'>{$icon}</span>
-							<span class='fanfic-message-content'>{$message}</span>
-							<button class='fanfic-message-close' aria-label='" . esc_attr__( 'Dismiss message', 'fanfiction-manager' ) . "'>&times;</button>
-						  </div>";
-		}
-		$output .= '</div>';
-
-		return $output;
-	}
-
-	/**
-	 * Login form shortcode
-	 *
-	 * [fanfic-login-form]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Login form HTML.
-	 */
 	public static function login_form( $atts ) {
 		// If user is already logged in, show message
 		if ( is_user_logged_in() ) {
@@ -117,7 +78,9 @@ class Fanfic_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fanfic-login-form-wrapper">
-			<?php echo self::render_flash_messages(); ?>
+			<div class="fanfic-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fanfiction-manager' ); ?>" aria-live="polite">
+				<?php Fanfic_Flash_Messages::render_messages(); ?>
+			</div>
 			<form class="fanfic-login-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fanfic_login_action', 'fanfic_login_nonce' ); ?>
 
@@ -134,7 +97,7 @@ class Fanfic_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="username"
-						value="<?php echo isset( $_POST['fanfic_username'] ) ? esc_attr( $_POST['fanfic_username'] ) : ''; ?>"
+						value="<?php echo isset( $_POST['fanfic_username'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fanfic_username'] ) ) ) : ''; ?>"
 					/>
 				</div>
 
@@ -213,7 +176,9 @@ class Fanfic_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fanfic-register-form-wrapper">
-			<?php echo self::render_flash_messages(); ?>
+			<div class="fanfic-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fanfiction-manager' ); ?>" aria-live="polite">
+				<?php Fanfic_Flash_Messages::render_messages(); ?>
+			</div>
 
 			<form class="fanfic-register-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fanfic_register_action', 'fanfic_register_nonce' ); ?>
@@ -231,7 +196,7 @@ class Fanfic_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="username"
-						value="<?php echo isset( $_POST['fanfic_reg_username'] ) ? esc_attr( $_POST['fanfic_reg_username'] ) : ''; ?>"
+						value="<?php echo isset( $_POST['fanfic_reg_username'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fanfic_reg_username'] ) ) ) : ''; ?>"
 					/>
 					<p class="fanfic-field-description"><?php esc_html_e( 'Username cannot be changed later.', 'fanfiction-manager' ); ?></p>
 				</div>
@@ -249,7 +214,7 @@ class Fanfic_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="email"
-						value="<?php echo isset( $_POST['fanfic_reg_email'] ) ? esc_attr( $_POST['fanfic_reg_email'] ) : ''; ?>"
+						value="<?php echo isset( $_POST['fanfic_reg_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fanfic_reg_email'] ) ) ) : ''; ?>"
 					/>
 					<p class="fanfic-field-description"><?php esc_html_e( 'We will send a link to this address so that you can choose your password.', 'fanfiction-manager' ); ?></p>
 				</div>
@@ -264,7 +229,7 @@ class Fanfic_Shortcodes_Forms {
 						id="fanfic_reg_display_name"
 						class="fanfic-input"
 						autocomplete="name"
-						value="<?php echo isset( $_POST['fanfic_reg_display_name'] ) ? esc_attr( $_POST['fanfic_reg_display_name'] ) : ''; ?>"
+						value="<?php echo isset( $_POST['fanfic_reg_display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fanfic_reg_display_name'] ) ) ) : ''; ?>"
 					/>
 					<p class="fanfic-field-description"><?php esc_html_e( 'If left empty, your username will be used.', 'fanfiction-manager' ); ?></p>
 				</div>
@@ -279,7 +244,7 @@ class Fanfic_Shortcodes_Forms {
 						class="fanfic-textarea"
 						rows="4"
 						maxlength="3000"
-					><?php echo isset( $_POST['fanfic_reg_bio'] ) ? esc_textarea( $_POST['fanfic_reg_bio'] ) : ''; ?></textarea>
+					><?php echo isset( $_POST['fanfic_reg_bio'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['fanfic_reg_bio'] ) ) ) : ''; ?></textarea>
 					<p class="fanfic-field-description"><?php esc_html_e( 'Plain text only, max 3000 characters.', 'fanfiction-manager' ); ?></p>
 				</div>
 
@@ -324,7 +289,9 @@ class Fanfic_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fanfic-password-reset-form-wrapper">
-			<?php echo self::render_flash_messages(); ?>
+			<div class="fanfic-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fanfiction-manager' ); ?>" aria-live="polite">
+				<?php Fanfic_Flash_Messages::render_messages(); ?>
+			</div>
 			<form class="fanfic-password-reset-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fanfic_password_reset_action', 'fanfic_password_reset_nonce' ); ?>
 
@@ -341,7 +308,7 @@ class Fanfic_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="email"
-						value="<?php echo isset( $_POST['fanfic_reset_email'] ) ? esc_attr( $_POST['fanfic_reset_email'] ) : ''; ?>"
+						value="<?php echo isset( $_POST['fanfic_reset_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fanfic_reset_email'] ) ) ) : ''; ?>"
 					/>
 					<p class="fanfic-field-description"><?php esc_html_e( 'Enter your email address and we will send you instructions to reset your password.', 'fanfiction-manager' ); ?></p>
 				</div>
@@ -483,7 +450,7 @@ class Fanfic_Shortcodes_Forms {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_POST['fanfic_login_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_login_nonce'], 'fanfic_login_action' ) ) {
+		if ( ! isset( $_POST['fanfic_login_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_login_nonce'] ), 'fanfic_login_action' ) ) {
 			return;
 		}
 
@@ -492,7 +459,7 @@ class Fanfic_Shortcodes_Forms {
 		// Not unslashed, because WordPress also saves and checks passwords with the slashes
 		$password = isset( $_POST['fanfic_password'] ) ? $_POST['fanfic_password'] : '';
 		$remember = isset( $_POST['fanfic_remember'] ) ? true : false;
-		$redirect_to = isset( $_POST['fanfic_redirect_to'] ) ? esc_url_raw( $_POST['fanfic_redirect_to'] ) : home_url();
+		$redirect_to = isset( $_POST['fanfic_redirect_to'] ) ? esc_url_raw( wp_unslash( $_POST['fanfic_redirect_to'] ) ) : home_url();
 
 		// Validate
 		if ( empty( $username ) || empty( $password ) ) {
@@ -604,7 +571,7 @@ class Fanfic_Shortcodes_Forms {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_POST['fanfic_register_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_register_nonce'], 'fanfic_register_action' ) ) {
+		if ( ! isset( $_POST['fanfic_register_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_register_nonce'] ), 'fanfic_register_action' ) ) {
 			return;
 		}
 
@@ -659,12 +626,12 @@ class Fanfic_Shortcodes_Forms {
 		}
 
 		// Verify nonce
-		if ( ! isset( $_POST['fanfic_password_reset_nonce'] ) || ! wp_verify_nonce( $_POST['fanfic_password_reset_nonce'], 'fanfic_password_reset_action' ) ) {
+		if ( ! isset( $_POST['fanfic_password_reset_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fanfic_password_reset_nonce'] ), 'fanfic_password_reset_action' ) ) {
 			return;
 		}
 
 		// Get email
-		$email = isset( $_POST['fanfic_reset_email'] ) ? sanitize_email( $_POST['fanfic_reset_email'] ) : '';
+		$email = isset( $_POST['fanfic_reset_email'] ) ? sanitize_email( wp_unslash( $_POST['fanfic_reset_email'] ) ) : '';
 
 		// Validate
 		if ( empty( $email ) ) {

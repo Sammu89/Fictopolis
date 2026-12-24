@@ -245,7 +245,7 @@ add_action( 'fanfic_page_alerts', function( $context ) use ( $chapter_post, $is_
 			?>
 			<div class="fanfic-message fanfic-message-warning fanfic-draft-warning" role="status" aria-live="polite">
 				<span class="fanfic-message-icon" aria-hidden="true">&#9888;</span>
-				<span class="fanfic-message-content"><?php echo $text; ?></span>
+				<span class="fanfic-message-content"><?php echo esc_html( $text ); ?></span>
 			</div>
 			<?php
 		}
@@ -265,6 +265,4 @@ fanfic_render_moderation_controls( 'view-chapter', array(
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fanfic_get_dynamic_action_buttons_markup();
 $rendered_template = str_replace( '[fanfiction-action-buttons]', $action_buttons_markup, $rendered_template );
-echo function_exists( 'fanfic_wrap_story_age_confirmation_gate' )
-	? fanfic_wrap_story_age_confirmation_gate( $rendered_template, $parent_story_id, 'chapter' )
-	: $rendered_template;
+echo fanfic_wrap_story_age_confirmation_gate( $rendered_template, $parent_story_id, 'chapter' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

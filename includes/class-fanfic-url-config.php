@@ -290,7 +290,7 @@ class Fanfic_URL_Config {
                                             <?php esc_html_e( 'The subdirectory where individual stories are placed. Used in all story URLs.', 'fanfiction-manager' ); ?>
                                         </p>
                                         <p class="description">
-                                            <code id="story-path-preview-code"><?php echo $base_url_for_preview; ?><span class="fanfic-dynamic-slug"><?php echo esc_html( $current_slugs['story_path'] ); ?></span>/my-story-title/</code>
+                                            <code id="story-path-preview-code"><?php echo esc_html( $base_url_for_preview ); ?><span class="fanfic-dynamic-slug"><?php echo esc_html( $current_slugs['story_path'] ); ?></span>/my-story-title/</code>
                                         </p>
                                         <div class="fanfic-slug-validation" id="story-path-validation"></div>
                                     </td>

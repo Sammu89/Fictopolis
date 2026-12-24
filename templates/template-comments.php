@@ -222,12 +222,12 @@ if ( ! function_exists( 'fanfic_custom_comment_template' ) ) :
 				}
 
 				if ( $can_report_comment && class_exists( 'Fanfic_Shortcodes_Buttons' ) ) :
-					echo Fanfic_Shortcodes_Buttons::render_report_trigger(
+					echo Fanfic_Shortcodes_Buttons::render_report_trigger( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 						$comment->comment_ID,
 						'comment',
-						__( 'Report this comment', 'fanfiction-manager' ),
+						esc_html__( 'Report this comment', 'fanfiction-manager' ),
 						'comment-report-link'
-					); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					);
 				endif;
 				?>
 			</div>

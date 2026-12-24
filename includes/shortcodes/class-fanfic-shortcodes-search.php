@@ -745,11 +745,11 @@ class Fanfic_Shortcodes_Search {
 			<div class="fanfic-advanced-search-accordion fanfic-advanced-search-filters" id="fanfic-advanced-search-panel" style="display: none;">
 				<div id="fanfic_advanced_search">
 					<?php foreach ( self::get_advanced_search_filters( $context ) as $advanced_filter_markup ) : ?>
-						<?php echo $advanced_filter_markup; ?>
+						<?php echo $advanced_filter_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 					<?php endforeach; ?>
 				</div>
 				<div class="fanfic-advanced-search-footer">
-					<?php echo self::render_match_all_search_filter( $context ); ?>
+					<?php echo self::render_match_all_search_filter( $context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 				</div>
 			</div>
 			<!-- Current Filters Section with Live Pills -->
@@ -805,7 +805,7 @@ class Fanfic_Shortcodes_Search {
 		?>
 
 		<?php if ( $is_stories_all ) : ?>
-			<?php echo self::render_stories_all_terms(); ?>
+			<?php echo self::render_stories_all_terms(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		<?php else : ?>
 			<?php
 			// Display normal story results.
@@ -851,7 +851,7 @@ class Fanfic_Shortcodes_Search {
 							<?php
 							while ( $stories_query->have_posts() ) :
 								$stories_query->the_post();
-								echo fanfic_get_story_card_html( get_the_ID() );
+								echo fanfic_get_story_card_html( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 							endwhile;
 							?>
 						</div>
@@ -861,7 +861,7 @@ class Fanfic_Shortcodes_Search {
 							$pagination_base = function_exists( 'fanfic_build_stories_url' )
 								? fanfic_build_stories_url( $context['base_url'], $context['params'], array( 'paged' => null ) )
 								: $context['base_url'];
-							echo paginate_links( array(
+							echo paginate_links( array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 								'base'      => add_query_arg( 'paged', '%#%', $pagination_base ),
 								'format'    => '',
 								'current'   => max( 1, $paged ),
@@ -977,7 +977,7 @@ class Fanfic_Shortcodes_Search {
 												$term['count'],
 												'fanfiction-manager'
 											) ),
-											$term['count']
+											absint( $term['count'] )
 										);
 										?>
 									</span>
