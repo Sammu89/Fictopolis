@@ -62,7 +62,7 @@ msgid "Clear All Caches"
 msgstr "清除所有缓存"
 
 #: includes/admin/class-fictop-cache-admin.php:135
-#: includes/class-fictop-core.php:2131
+#: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
 #: templates/template-dashboard.php:882
 #: templates/template-dashboard.php:986
@@ -87,11 +87,11 @@ msgstr "无法加载统计数据。"
 #: includes/admin/class-fictop-warnings-admin.php:51
 #: includes/admin/class-fictop-warnings-admin.php:688
 #: includes/admin/class-fictop-warnings-admin.php:832
-#: includes/class-fictop-admin.php:412
-#: includes/class-fictop-admin.php:450
-#: includes/class-fictop-admin.php:531
+#: includes/class-fictop-admin.php:422
+#: includes/class-fictop-admin.php:460
+#: includes/class-fictop-admin.php:541
 #: includes/class-fictop-menu.php:388
-#: includes/class-fictop-moderation.php:83
+#: includes/class-fictop-moderation.php:84
 #: includes/class-fictop-settings.php:1986
 #: includes/class-fictop-settings.php:2370
 #: includes/class-fictop-settings.php:2515
@@ -110,7 +110,7 @@ msgstr "无法加载统计数据。"
 #: includes/class-fictop-url-config.php:997
 #: includes/class-fictop-url-config.php:1116
 #: includes/class-fictop-url-config.php:1372
-#: includes/class-fictop-users-admin.php:917
+#: includes/class-fictop-users-admin.php:845
 msgid "You do not have sufficient permissions to access this page."
 msgstr "您没有访问此页面的权限。"
 
@@ -174,16 +174,16 @@ msgstr "缓存版本："
 #: includes/admin/class-fictop-warnings-admin.php:693
 #: includes/admin/class-fictop-warnings-admin.php:836
 #: includes/class-fictop-ajax-handlers.php:336
-#: includes/class-fictop-ajax-handlers.php:440
-#: includes/class-fictop-ajax-handlers.php:517
+#: includes/class-fictop-ajax-handlers.php:469
+#: includes/class-fictop-ajax-handlers.php:550
 #: includes/class-fictop-auto-draft-warning.php:46
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:316
 #: includes/class-fictop-comments.php:390
-#: includes/class-fictop-core.php:2420
-#: includes/class-fictop-core.php:2470
+#: includes/class-fictop-core.php:2424
+#: includes/class-fictop-core.php:2474
 #: includes/class-fictop-database-setup.php:1008
-#: includes/class-fictop-moderation-table.php:1053
+#: includes/class-fictop-moderation-table.php:1035
 #: includes/class-fictop-settings.php:84
 #: includes/class-fictop-settings.php:2376
 #: includes/class-fictop-settings.php:2521
@@ -197,8 +197,8 @@ msgstr "缓存版本："
 #: includes/class-fictop-settings.php:3272
 #: includes/class-fictop-settings.php:3455
 #: includes/class-fictop-settings.php:3514
-#: includes/class-fictop-stories-table.php:882
-#: includes/class-fictop-stories-table.php:920
+#: includes/class-fictop-stories-table.php:900
+#: includes/class-fictop-stories-table.php:938
 #: includes/class-fictop-taxonomies-admin.php:671
 #: includes/class-fictop-taxonomies-admin.php:875
 #: includes/class-fictop-templates.php:496
@@ -208,12 +208,12 @@ msgstr "缓存版本："
 #: includes/class-fictop-url-config.php:1009
 #: includes/class-fictop-url-config.php:1122
 #: includes/class-fictop-url-config.php:1378
-#: includes/class-fictop-users-admin.php:1118
-#: includes/class-fictop-users-admin.php:1187
-#: includes/class-fictop-users-admin.php:1242
-#: includes/class-fictop-users-admin.php:1320
-#: includes/class-fictop-users-admin.php:1404
-#: includes/class-fictop-users-admin.php:1484
+#: includes/class-fictop-users-admin.php:1048
+#: includes/class-fictop-users-admin.php:1089
+#: includes/class-fictop-users-admin.php:1130
+#: includes/class-fictop-users-admin.php:1208
+#: includes/class-fictop-users-admin.php:1284
+#: includes/class-fictop-users-admin.php:1364
 #: includes/class-fictop-wizard.php:1224
 #: includes/class-fictop-wizard.php:1572
 #: includes/handlers/class-fictop-chapter-handler.php:227
@@ -221,11 +221,11 @@ msgstr "缓存版本："
 #: includes/handlers/class-fictop-chapter-handler.php:503
 #: includes/handlers/class-fictop-chapter-handler.php:504
 #: includes/handlers/class-fictop-chapter-handler.php:824
-#: includes/handlers/class-fictop-chapter-handler.php:910
+#: includes/handlers/class-fictop-chapter-handler.php:911
 #: includes/handlers/class-fictop-story-handler.php:377
 #: includes/handlers/class-fictop-story-handler.php:378
 #: includes/handlers/class-fictop-story-handler.php:381
-#: includes/handlers/class-fictop-story-handler.php:1073
+#: includes/handlers/class-fictop-story-handler.php:1075
 msgid "Security check failed."
 msgstr "安全检查失败。"
 
@@ -278,7 +278,7 @@ msgstr "搜索条目..."
 #: includes/admin/class-fictop-languages-admin.php:102
 #: includes/class-fictop-home.php:59
 #: includes/class-fictop-home.php:332
-#: includes/class-fictop-users-admin.php:1099
+#: includes/class-fictop-users-admin.php:1029
 #: includes/shortcodes/class-fictop-shortcodes-search.php:667
 #: includes/shortcodes/class-fictop-shortcodes-search.php:702
 #: includes/shortcodes/class-fictop-shortcodes-search.php:762
@@ -287,7 +287,7 @@ msgstr "搜索"
 
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:167
 #: includes/admin/class-fictop-languages-admin.php:110
-#: includes/class-fictop-moderation.php:526
+#: includes/class-fictop-moderation.php:532
 msgid "All"
 msgstr "全部"
 
@@ -347,24 +347,24 @@ msgstr "停用"
 #: includes/admin/class-fictop-languages-admin.php:301
 #: includes/admin/class-fictop-warnings-admin.php:175
 #: includes/admin/class-fictop-warnings-admin.php:398
-#: includes/class-fictop-admin.php:335
+#: includes/class-fictop-admin.php:345
 #: includes/class-fictop-comments.php:285
-#: includes/class-fictop-messages-table.php:568
+#: includes/class-fictop-messages-table.php:555
 #: includes/class-fictop-stories-table.php:106
-#: includes/class-fictop-stories-table.php:183
-#: includes/class-fictop-stories-table.php:624
+#: includes/class-fictop-stories-table.php:191
+#: includes/class-fictop-stories-table.php:639
 #: includes/class-fictop-url-config.php:538
 #: includes/functions.php:2519
-#: includes/functions.php:2609
+#: includes/functions.php:2631
 #: includes/shortcodes/class-fictop-shortcodes-user.php:410
 #: includes/shortcodes/class-fictop-shortcodes-user.php:412
 #: templates/modal-warnings.php:70
-#: templates/template-chapter-form.php:782
+#: templates/template-chapter-form.php:783
 #: templates/template-dashboard.php:550
 #: templates/template-dashboard.php:587
 #: templates/template-story-form.php:1233
-#: templates/template-story-form.php:1544
-#: templates/template-story-form.php:1563
+#: templates/template-story-form.php:1545
+#: templates/template-story-form.php:1565
 #: assets/js/fictopolis-form-modals.js:22
 #: assets/js/fictopolis-frontend.js:149
 #: assets/js/fictopolis-frontend.js:184
@@ -452,8 +452,8 @@ msgstr "状态"
 #: includes/class-fictop-taxonomies-admin.php:362
 #: includes/class-fictop-url-config.php:519
 #: includes/class-fictop-users-admin.php:63
-#: includes/class-fictop-users-admin.php:350
-#: includes/class-fictop-users-admin.php:1054
+#: includes/class-fictop-users-admin.php:331
+#: includes/class-fictop-users-admin.php:984
 #: templates/template-collection-form.php:55
 #: templates/template-dashboard.php:333
 #: templates/template-dashboard.php:479
@@ -487,12 +487,12 @@ msgstr "显示更多详情"
 #: includes/admin/class-fictop-languages-admin.php:203
 #: includes/admin/class-fictop-warnings-admin.php:269
 #: includes/class-fictop-comments.php:280
-#: includes/class-fictop-stories-table.php:162
+#: includes/class-fictop-stories-table.php:170
 #: includes/class-fictop-taxonomies-admin.php:430
-#: includes/functions.php:3259
-#: includes/functions.php:3303
-#: includes/functions.php:3417
-#: includes/functions.php:3433
+#: includes/functions.php:3281
+#: includes/functions.php:3325
+#: includes/functions.php:3439
+#: includes/functions.php:3455
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:763
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:764
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1011
@@ -504,7 +504,7 @@ msgstr "显示更多详情"
 #: templates/template-dashboard.php:735
 #: templates/template-series-view.php:41
 #: templates/template-story-form.php:1504
-#: templates/template-story-form.php:1548
+#: templates/template-story-form.php:1550
 msgid "Edit"
 msgstr "编辑"
 
@@ -533,18 +533,18 @@ msgstr "添加一个或多个条目，用逗号分隔。"
 #: includes/admin/class-fictop-languages-admin.php:302
 #: includes/admin/class-fictop-warnings-admin.php:342
 #: includes/admin/class-fictop-warnings-admin.php:402
-#: includes/class-fictop-admin.php:363
+#: includes/class-fictop-admin.php:373
 #: includes/class-fictop-comments.php:468
-#: includes/class-fictop-core.php:1686
-#: includes/class-fictop-core.php:1736
-#: includes/class-fictop-messages-table.php:312
-#: includes/class-fictop-moderation-table.php:729
-#: includes/class-fictop-stories-table.php:707
-#: includes/class-fictop-stories-table.php:743
-#: includes/class-fictop-stories-table.php:780
-#: includes/class-fictop-stories-table.php:816
+#: includes/class-fictop-core.php:1690
+#: includes/class-fictop-core.php:1740
+#: includes/class-fictop-messages-table.php:309
+#: includes/class-fictop-moderation-table.php:711
+#: includes/class-fictop-stories-table.php:725
+#: includes/class-fictop-stories-table.php:761
+#: includes/class-fictop-stories-table.php:798
+#: includes/class-fictop-stories-table.php:834
 #: includes/class-fictop-taxonomies-admin.php:491
-#: includes/functions.php:6406
+#: includes/functions.php:6428
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1260
 #: templates/modal-warnings.php:67
 #: templates/template-edit-profile.php:254
@@ -876,14 +876,14 @@ msgstr "选择当前显示的作品"
 
 #: includes/admin/class-fictop-export-import-admin.php:421
 #: includes/admin/class-fictop-warnings-admin.php:155
-#: includes/class-fictop-moderation.php:317
+#: includes/class-fictop-moderation.php:320
 msgid "Clear"
 msgstr "清除"
 
 #: includes/admin/class-fictop-export-import-admin.php:434
-#: includes/class-fictop-ajax-handlers.php:2259
-#: includes/class-fictop-core.php:2068
-#: includes/class-fictop-stories-table.php:322
+#: includes/class-fictop-ajax-handlers.php:2296
+#: includes/class-fictop-core.php:2072
+#: includes/class-fictop-stories-table.php:334
 #: includes/handlers/class-fictop-story-handler.php:635
 #: includes/handlers/class-fictop-story-handler.php:906
 #: includes/shortcodes/class-fictop-shortcodes-user.php:497
@@ -913,7 +913,7 @@ msgid "Search fandoms"
 msgstr "搜索同人圈"
 
 #: includes/admin/class-fictop-fandoms-admin.php:84
-#: includes/functions.php:3831
+#: includes/functions.php:3853
 #: includes/shortcodes/class-fictop-shortcodes-search.php:294
 #: templates/template-story-form.php:682
 msgid "Search fandoms..."
@@ -1055,7 +1055,7 @@ msgstr "缺少语言的数据表。请重新启用插件以在数据库中创建
 #: includes/class-fictop-taxonomies-admin.php:121
 #: includes/class-fictop-taxonomies-admin.php:787
 #: includes/class-fictop-wizard.php:815
-#: includes/functions.php:5280
+#: includes/functions.php:5302
 msgid "Languages"
 msgstr "语言"
 
@@ -1212,9 +1212,9 @@ msgid "Disabled"
 msgstr "已停用"
 
 #: includes/admin/class-fictop-warnings-admin.php:153
-#: includes/class-fictop-moderation-table.php:874
-#: includes/class-fictop-moderation.php:315
-#: includes/class-fictop-users-admin.php:708
+#: includes/class-fictop-moderation-table.php:856
+#: includes/class-fictop-moderation.php:318
+#: includes/class-fictop-users-admin.php:685
 msgid "Filter"
 msgstr "筛选"
 
@@ -1300,542 +1300,545 @@ msgstr "包含色情内容"
 msgid "Edit Warning"
 msgstr "编辑预警"
 
-#: includes/class-fictop-admin.php:98
-#: includes/class-fictop-admin.php:99
+#: includes/class-fictop-admin.php:103
+#: includes/class-fictop-admin.php:104
 #: includes/class-fictop-display.php:63
 msgid "Story list"
 msgstr "作品列表"
 
-#: includes/class-fictop-admin.php:108
-#: includes/class-fictop-admin.php:109
+#: includes/class-fictop-admin.php:113
+#: includes/class-fictop-admin.php:114
 msgid "Settings"
 msgstr "设置"
 
-#: includes/class-fictop-admin.php:118
-#: includes/class-fictop-admin.php:119
+#: includes/class-fictop-admin.php:123
+#: includes/class-fictop-admin.php:124
 msgid "Layout"
 msgstr "外观"
 
-#: includes/class-fictop-admin.php:129
-#: includes/class-fictop-admin.php:130
-#: includes/class-fictop-moderation.php:309
+#: includes/class-fictop-admin.php:134
+#: includes/class-fictop-admin.php:135
+#: includes/class-fictop-moderation.php:311
 msgid "Users"
 msgstr "用户"
 
-#: includes/class-fictop-admin.php:140
-#: includes/class-fictop-admin.php:141
+#: includes/class-fictop-admin.php:145
+#: includes/class-fictop-admin.php:146
 msgid "Taxonomies"
 msgstr "分类法"
 
-#: includes/class-fictop-admin.php:154
-#: includes/class-fictop-admin.php:155
+#: includes/class-fictop-admin.php:159
+#: includes/class-fictop-admin.php:160
 msgid "Moderation"
 msgstr "版务"
 
-#: includes/class-fictop-admin.php:165
-#: includes/class-fictop-admin.php:166
+#: includes/class-fictop-admin.php:170
+#: includes/class-fictop-admin.php:171
 msgid "Documentation"
 msgstr "文档"
 
-#: includes/class-fictop-admin.php:177
-#: includes/class-fictop-admin.php:178
+#: includes/class-fictop-admin.php:182
+#: includes/class-fictop-admin.php:183
 msgid "My Dashboard"
 msgstr "我的控制台"
 
-#: includes/class-fictop-admin.php:192
-#: includes/class-fictop-admin.php:193
+#: includes/class-fictop-admin.php:197
+#: includes/class-fictop-admin.php:198
 msgid "My Profile"
 msgstr "我的个人资料"
 
-#: includes/class-fictop-admin.php:329
+#: includes/class-fictop-admin.php:339
 msgid "Unblock this restricted item?"
 msgstr "要解除对此受限项目的屏蔽吗？"
 
-#: includes/class-fictop-admin.php:330
+#: includes/class-fictop-admin.php:340
 msgid "Delete this moderation message?"
 msgstr "要删除这条版务消息吗？"
 
-#: includes/class-fictop-admin.php:331
-#: includes/class-fictop-ajax-handlers.php:2549
+#: includes/class-fictop-admin.php:341
+#: includes/class-fictop-ajax-handlers.php:2576
 msgid "Action completed successfully."
 msgstr "操作已完成。"
 
-#: includes/class-fictop-admin.php:332
-#: includes/class-fictop-ajax-handlers.php:1970
-#: includes/class-fictop-core.php:2019
+#: includes/class-fictop-admin.php:342
+#: includes/class-fictop-ajax-handlers.php:2007
+#: includes/class-fictop-core.php:2023
 #: includes/class-fictop-wizard.php:289
 #: assets/js/fictopolis-frontend.js:1359
 #: assets/js/fictopolis-frontend.js:1397
 msgid "An error occurred. Please try again."
 msgstr "发生错误，请重试。"
 
-#: includes/class-fictop-admin.php:333
-#: includes/class-fictop-admin.php:350
-#: includes/class-fictop-blocks-table.php:724
-#: includes/class-fictop-blocks-table.php:738
-#: includes/class-fictop-core.php:2065
-#: includes/class-fictop-messages-table.php:552
-#: includes/class-fictop-moderation.php:302
+#: includes/class-fictop-admin.php:343
+#: includes/class-fictop-admin.php:360
+#: includes/class-fictop-blocks-table.php:719
+#: includes/class-fictop-blocks-table.php:733
+#: includes/class-fictop-core.php:2069
+#: includes/class-fictop-messages-table.php:539
+#: includes/class-fictop-moderation.php:304
+#: includes/class-fictop-moderation.php:406
 #: includes/class-fictop-stories-table.php:111
-#: includes/class-fictop-stories-table.php:620
+#: includes/class-fictop-stories-table.php:632
 #: templates/template-story-form.php:1524
 msgid "Unblock"
 msgstr "解除屏蔽"
 
-#: includes/class-fictop-admin.php:334
-#: includes/class-fictop-admin.php:351
-#: includes/class-fictop-messages-table.php:560
+#: includes/class-fictop-admin.php:344
+#: includes/class-fictop-admin.php:361
+#: includes/class-fictop-messages-table.php:547
 msgid "Ignore"
 msgstr "忽略"
 
-#: includes/class-fictop-admin.php:336
-#: includes/class-fictop-messages-table.php:532
+#: includes/class-fictop-admin.php:346
+#: includes/class-fictop-messages-table.php:518
 msgid "Review modifications"
 msgstr "查看更改"
 
-#: includes/class-fictop-admin.php:337
+#: includes/class-fictop-admin.php:347
 msgid "Hide review"
 msgstr "隐藏对比"
 
-#: includes/class-fictop-admin.php:338
+#: includes/class-fictop-admin.php:348
 msgid "Loading review..."
 msgstr "正在加载对比..."
 
-#: includes/class-fictop-admin.php:339
+#: includes/class-fictop-admin.php:349
 msgid "Author Message"
 msgstr "作者留言"
 
-#: includes/class-fictop-admin.php:340
+#: includes/class-fictop-admin.php:350
 #: includes/class-fictop-privacy.php:192
 #: includes/class-fictop-privacy.php:244
 #: assets/js/fictopolis-admin.js:1062
 msgid "Message"
 msgstr "消息"
 
-#: includes/class-fictop-admin.php:341
-#: includes/class-fictop-core.php:2041
+#: includes/class-fictop-admin.php:351
+#: includes/class-fictop-core.php:2045
 msgid "Loading conversation..."
 msgstr "正在加载对话..."
 
-#: includes/class-fictop-admin.php:342
+#: includes/class-fictop-admin.php:352
 msgid "No messages in this conversation yet."
 msgstr "此对话中还没有消息。"
 
-#: includes/class-fictop-admin.php:343
+#: includes/class-fictop-admin.php:353
 msgid "Reply to Author"
 msgstr "回复作者"
 
-#: includes/class-fictop-admin.php:344
+#: includes/class-fictop-admin.php:354
 msgid "Send Reply"
 msgstr "发送回复"
 
-#: includes/class-fictop-admin.php:345
+#: includes/class-fictop-admin.php:355
 #: assets/js/admin/email-templates.js:59
 msgid "Sending..."
 msgstr "正在发送..."
 
-#: includes/class-fictop-admin.php:346
+#: includes/class-fictop-admin.php:356
 msgid "Please enter a reply before sending."
 msgstr "请先填写回复再发送。"
 
-#: includes/class-fictop-admin.php:347
-#: includes/class-fictop-ajax-handlers.php:2638
+#: includes/class-fictop-admin.php:357
+#: includes/class-fictop-ajax-handlers.php:2665
 msgid "Reply sent successfully."
 msgstr "回复已发送。"
 
-#: includes/class-fictop-admin.php:348
+#: includes/class-fictop-admin.php:358
 msgid "Before continuing, add moderator notes for:"
 msgstr "继续之前，请为以下项目添加版务备注："
 
-#: includes/class-fictop-admin.php:349
+#: includes/class-fictop-admin.php:359
 msgid "Confirm"
 msgstr "确认"
 
-#: includes/class-fictop-admin.php:352
-#: includes/class-fictop-ajax-handlers.php:2543
-#: includes/class-fictop-moderation.php:524
+#: includes/class-fictop-admin.php:362
+#: includes/class-fictop-ajax-handlers.php:2570
+#: includes/class-fictop-moderation.php:530
 #: templates/template-dashboard.php:366
 msgid "Ignored"
 msgstr "已忽略"
 
-#: includes/class-fictop-admin.php:353
-#: includes/class-fictop-ajax-handlers.php:2544
-#: includes/class-fictop-moderation.php:525
+#: includes/class-fictop-admin.php:363
+#: includes/class-fictop-ajax-handlers.php:2571
+#: includes/class-fictop-moderation.php:531
 #: templates/template-dashboard.php:367
 msgid "Resolved"
 msgstr "已解决"
 
-#: includes/class-fictop-admin.php:354
+#: includes/class-fictop-admin.php:364
 msgid "Chat closed"
 msgstr "对话已关闭"
 
-#: includes/class-fictop-admin.php:355
-#: includes/class-fictop-messages-table.php:271
+#: includes/class-fictop-admin.php:365
+#: includes/class-fictop-messages-table.php:268
 msgid "This target is already unblocked. Unblock is unavailable, but the message remains for review."
 msgstr "此项目已解除屏蔽。无法再次解除，但消息仍可查看。"
 
-#: includes/class-fictop-admin.php:356
-#: includes/class-fictop-admin.php:362
+#: includes/class-fictop-admin.php:366
+#: includes/class-fictop-admin.php:372
 msgid "Suspend User"
 msgstr "封禁用户"
 
-#: includes/class-fictop-admin.php:357
+#: includes/class-fictop-admin.php:367
 msgid "Choose a suspension reason before confirming. This reason will be shown to the author."
 msgstr "确认前请选择封禁原因。作者会看到该原因。"
 
-#: includes/class-fictop-admin.php:358
+#: includes/class-fictop-admin.php:368
 #: includes/class-fictop-privacy.php:284
 msgid "Suspension reason"
 msgstr "封禁原因"
 
-#: includes/class-fictop-admin.php:359
+#: includes/class-fictop-admin.php:369
 msgid "Additional details"
 msgstr "补充说明"
 
-#: includes/class-fictop-admin.php:360
+#: includes/class-fictop-admin.php:370
 msgid "Add optional context for the user."
 msgstr "为用户添加说明（可选）。"
 
-#: includes/class-fictop-admin.php:361
+#: includes/class-fictop-admin.php:371
 msgid "Please choose a suspension reason."
 msgstr "请选择封禁原因。"
 
-#: includes/class-fictop-admin.php:364
+#: includes/class-fictop-admin.php:374
 msgid "Suspending..."
 msgstr "正在封禁..."
 
-#: includes/class-fictop-admin.php:365
+#: includes/class-fictop-admin.php:375
 msgid "Report Message"
 msgstr "举报留言"
 
-#: includes/class-fictop-admin.php:366
+#: includes/class-fictop-admin.php:376
 msgid "This report does not include a message."
 msgstr "此举报没有附带留言。"
 
-#: includes/class-fictop-admin.php:367
+#: includes/class-fictop-admin.php:377
 msgid "Loading message..."
 msgstr "正在加载消息..."
 
-#: includes/class-fictop-admin.php:368
-#: includes/class-fictop-core.php:2062
-#: includes/class-fictop-core.php:2075
+#: includes/class-fictop-admin.php:378
+#: includes/class-fictop-core.php:2066
+#: includes/class-fictop-core.php:2079
 msgid "Blocking..."
 msgstr "正在屏蔽..."
 
-#: includes/class-fictop-admin.php:369
+#: includes/class-fictop-admin.php:379
 msgid "Dismiss this report?"
 msgstr "忽略此举报？"
 
-#: includes/class-fictop-admin.php:370
+#: includes/class-fictop-admin.php:380
 msgid "Delete this report?"
 msgstr "删除此举报？"
 
-#: includes/class-fictop-admin.php:371
+#: includes/class-fictop-admin.php:381
 msgid "Block this reported comment?"
 msgstr "屏蔽这条被举报的评论？"
 
-#: includes/class-fictop-admin.php:372
+#: includes/class-fictop-admin.php:382
 msgid "Blacklist this reporter? They will no longer be able to submit reports."
 msgstr "将举报人加入黑名单？此人将无法再提交举报。"
 
-#: includes/class-fictop-admin.php:373
+#: includes/class-fictop-admin.php:383
 msgid "Blacklist this author? They will no longer be able to send moderation messages."
 msgstr "将此作者加入黑名单？此人将无法再向版务发送消息。"
 
-#: includes/class-fictop-admin.php:374
+#: includes/class-fictop-admin.php:384
 msgid "Remove this blacklist entry?"
 msgstr "从黑名单中移除此条目？"
 
-#: includes/class-fictop-admin.php:375
+#: includes/class-fictop-admin.php:385
 msgid "Unblock this content?"
 msgstr "解除对此内容的屏蔽？"
 
-#: includes/class-fictop-admin.php:376
+#: includes/class-fictop-admin.php:386
 msgid "Blacklist updated successfully."
 msgstr "黑名单已更新。"
 
-#: includes/class-fictop-admin.php:377
+#: includes/class-fictop-admin.php:387
 msgid "Blacklist entry removed successfully."
 msgstr "条目已从黑名单中移除。"
 
-#: includes/class-fictop-admin.php:378
-#: includes/class-fictop-messages-table.php:575
+#: includes/class-fictop-admin.php:388
+#: includes/class-fictop-messages-table.php:562
+#: includes/class-fictop-moderation.php:407
 msgid "End Chat"
 msgstr "结束对话"
 
-#: includes/class-fictop-admin.php:379
-#: includes/class-fictop-messages-table.php:574
+#: includes/class-fictop-admin.php:389
+#: includes/class-fictop-messages-table.php:561
+#: includes/class-fictop-moderation.php:408
 msgid "Enable Chat"
 msgstr "允许对话"
 
-#: includes/class-fictop-admin.php:380
+#: includes/class-fictop-admin.php:390
 msgid "End the chat for this item? The author will no longer be able to send messages about it."
 msgstr "结束关于此项目的对话？作者将无法再就此发送消息。"
 
-#: includes/class-fictop-admin.php:423
+#: includes/class-fictop-admin.php:433
 #: includes/shortcodes/class-fictop-shortcodes-story.php:669
 #: templates/template-collection-form.php:110
 #: templates/template-series-form.php:133
 msgid "Add Story"
 msgstr "添加作品"
 
-#: includes/class-fictop-admin.php:430
+#: includes/class-fictop-admin.php:440
 #: includes/class-fictop-post-types.php:64
 msgid "Search Stories"
 msgstr "搜索作品"
 
-#: includes/class-fictop-admin.php:467
-#: includes/class-fictop-admin.php:548
+#: includes/class-fictop-admin.php:477
+#: includes/class-fictop-admin.php:558
 #: includes/class-fictop-taxonomies-admin.php:101
 msgid "General"
 msgstr "常规"
 
-#: includes/class-fictop-admin.php:470
+#: includes/class-fictop-admin.php:480
 msgid "URL Name"
 msgstr "URL 名称"
 
-#: includes/class-fictop-admin.php:473
+#: includes/class-fictop-admin.php:483
 msgid "Stats and Status"
 msgstr "统计与状态"
 
-#: includes/class-fictop-admin.php:476
+#: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "缓存"
 
-#: includes/class-fictop-admin.php:479
+#: includes/class-fictop-admin.php:489
 msgid "Import / Export"
 msgstr "导入 / 导出"
 
-#: includes/class-fictop-admin.php:482
+#: includes/class-fictop-admin.php:492
 msgid "Logs"
 msgstr "日志"
 
-#: includes/class-fictop-admin.php:551
+#: includes/class-fictop-admin.php:561
 #: includes/class-fictop-settings.php:2213
 msgid "Page Templates"
 msgstr "页面模板"
 
-#: includes/class-fictop-admin.php:554
+#: includes/class-fictop-admin.php:564
 #: includes/class-fictop-settings.php:2006
 msgid "Email Templates"
 msgstr "邮件模板"
 
-#: includes/class-fictop-admin.php:557
+#: includes/class-fictop-admin.php:567
 #: includes/class-fictop-settings.php:2167
 msgid "Custom CSS"
 msgstr "自定义 CSS"
 
-#: includes/class-fictop-admin.php:600
+#: includes/class-fictop-admin.php:610
 msgid "Appearance"
 msgstr "外观"
 
-#: includes/class-fictop-admin.php:605
+#: includes/class-fictop-admin.php:615
 msgid "Main color"
 msgstr "主色"
 
-#: includes/class-fictop-admin.php:609
+#: includes/class-fictop-admin.php:619
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "用于按钮、链接和每部作品的顶部。其上的文字会自动变为白色或深色，确保始终清晰易读。"
 
-#: includes/class-fictop-admin.php:614
+#: includes/class-fictop-admin.php:624
 msgid "Background"
 msgstr "背景"
 
-#: includes/class-fictop-admin.php:626
+#: includes/class-fictop-admin.php:636
 msgid "Font"
 msgstr "字体"
 
-#: includes/class-fictop-admin.php:634
+#: includes/class-fictop-admin.php:644
 msgid "The plugin's fonts are served by this site, not by Google."
 msgstr "插件字体由本站提供，而不是由 Google 提供。"
 
-#: includes/class-fictop-admin.php:639
+#: includes/class-fictop-admin.php:649
 msgid "Corners"
 msgstr "边角"
 
-#: includes/class-fictop-admin.php:653
+#: includes/class-fictop-admin.php:663
 msgid "Layouts"
 msgstr "布局"
 
-#: includes/class-fictop-admin.php:654
+#: includes/class-fictop-admin.php:664
 msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
 msgstr "选择每个页面的外观。您选择的颜色、字体和信息适用于所有布局。"
 
-#: includes/class-fictop-admin.php:662
+#: includes/class-fictop-admin.php:672
 msgid "Custom"
 msgstr "自定义"
 
-#: includes/class-fictop-admin.php:663
+#: includes/class-fictop-admin.php:673
 msgid "Your version, from the Page Templates tab."
 msgstr "您在页面模板选项卡中的版本。"
 
-#: includes/class-fictop-admin.php:696
+#: includes/class-fictop-admin.php:706
 msgid "Home page"
 msgstr "首页"
 
-#: includes/class-fictop-admin.php:698
+#: includes/class-fictop-admin.php:708
 msgid "Choose the blocks of the home page and their order. A block with nothing to show stays hidden."
 msgstr "选择首页的区块及其顺序。没有内容可显示的区块会自动隐藏。"
 
-#: includes/class-fictop-admin.php:702
+#: includes/class-fictop-admin.php:712
 msgid "The home page of this site has other content, so these blocks do not show yet."
 msgstr "本站首页使用了其他内容，因此这些区块尚未显示。"
 
-#: includes/class-fictop-admin.php:706
+#: includes/class-fictop-admin.php:716
 msgid "Use these blocks as the home page"
 msgstr "将这些区块用作首页"
 
-#: includes/class-fictop-admin.php:709
+#: includes/class-fictop-admin.php:719
 msgid "The blocks replace the content of the page. WordPress keeps the previous content in the revisions of the page."
 msgstr "区块会替换页面内容。WordPress 会在页面修订版本中保留之前的内容。"
 
-#: includes/class-fictop-admin.php:715
+#: includes/class-fictop-admin.php:725
 msgid "Home page blocks"
 msgstr "首页区块"
 
 #. translators: %s: name of a block of the home page
-#: includes/class-fictop-admin.php:729
+#: includes/class-fictop-admin.php:739
 #, php-format
 msgid "Move up: %s"
 msgstr "上移：%s"
 
 #. translators: %s: name of a block of the home page
-#: includes/class-fictop-admin.php:731
+#: includes/class-fictop-admin.php:741
 #, php-format
 msgid "Move down: %s"
 msgstr "下移：%s"
 
-#: includes/class-fictop-admin.php:739
+#: includes/class-fictop-admin.php:749
 msgid "Welcome title"
 msgstr "欢迎标题"
 
-#: includes/class-fictop-admin.php:747
+#: includes/class-fictop-admin.php:757
 msgid "Welcome text"
 msgstr "欢迎文字"
 
-#: includes/class-fictop-admin.php:751
+#: includes/class-fictop-admin.php:761
 msgid "Leave empty to use the default text."
 msgstr "留空则使用默认文字。"
 
-#: includes/class-fictop-admin.php:758
+#: includes/class-fictop-admin.php:768
 msgid "Menu"
 msgstr "菜单"
 
-#: includes/class-fictop-admin.php:763
+#: includes/class-fictop-admin.php:773
 #: includes/class-fictop-wizard.php:536
 #: includes/class-fictop-wizard.php:1014
 msgid "Add Fanfiction to a menu"
 msgstr "将 Fanfiction 添加到菜单"
 
-#: includes/class-fictop-admin.php:768
+#: includes/class-fictop-admin.php:778
 msgid "Add to the menu"
 msgstr "添加到菜单"
 
-#: includes/class-fictop-admin.php:770
+#: includes/class-fictop-admin.php:780
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "本站的所有菜单都已包含 Fanfiction 项目。"
 
-#: includes/class-fictop-admin.php:772
+#: includes/class-fictop-admin.php:782
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "本站没有其他菜单。主题可以使用插件创建的菜单 \"Fanfiction Automatic Menu\"。"
 
-#: includes/class-fictop-admin.php:780
+#: includes/class-fictop-admin.php:790
 msgid "Information on each page"
 msgstr "每个页面的信息"
 
-#: includes/class-fictop-admin.php:781
+#: includes/class-fictop-admin.php:791
 msgid "Choose what readers see. Hidden information is not deleted."
 msgstr "选择读者能看到的内容。隐藏的信息不会被删除。"
 
-#: includes/class-fictop-admin.php:808
+#: includes/class-fictop-admin.php:818
 msgid "Page Template & Layout Settings"
 msgstr "页面模板与外观设置"
 
-#: includes/class-fictop-admin.php:810
+#: includes/class-fictop-admin.php:820
 msgid "These settings control the layout and appearance of Fanfiction plugin pages. They are synchronized with the Customizer settings."
 msgstr "这些设置控制 Fanfiction 插件页面的布局和外观，并与“自定义”中的设置同步。"
 
-#: includes/class-fictop-admin.php:818
+#: includes/class-fictop-admin.php:828
 msgid "Show Sidebar on Fanfiction Pages"
 msgstr "在同人页面上显示侧边栏"
 
-#: includes/class-fictop-admin.php:824
+#: includes/class-fictop-admin.php:834
 msgid "Display the Fanfiction Sidebar widget area on plugin pages"
 msgstr "在插件页面上显示“Fanfiction Sidebar”小工具区域"
 
 #. translators: %s: URL to widgets page
-#: includes/class-fictop-admin.php:830
+#: includes/class-fictop-admin.php:840
 #, php-format
 msgid "Manage sidebar widgets in %s"
 msgstr "在 %s 中管理侧边栏小工具"
 
-#: includes/class-fictop-admin.php:831
+#: includes/class-fictop-admin.php:841
 msgid "Appearance → Widgets"
 msgstr "外观 → 小工具"
 
-#: includes/class-fictop-admin.php:841
+#: includes/class-fictop-admin.php:851
 msgid "Show Breadcrumbs"
 msgstr "显示面包屑导航"
 
-#: includes/class-fictop-admin.php:847
+#: includes/class-fictop-admin.php:857
 msgid "Display breadcrumb navigation on plugin pages"
 msgstr "在插件页面上显示面包屑导航"
 
-#: includes/class-fictop-admin.php:850
+#: includes/class-fictop-admin.php:860
 msgid "Breadcrumbs help users understand their location and navigate through the site hierarchy."
 msgstr "面包屑导航帮助用户了解当前位置并浏览网站。"
 
-#: includes/class-fictop-admin.php:858
+#: includes/class-fictop-admin.php:868
 msgid "Content Width"
 msgstr "内容宽度"
 
-#: includes/class-fictop-admin.php:876
+#: includes/class-fictop-admin.php:886
 msgid "Automatic (adapt to theme)"
 msgstr "自动（跟随主题）"
 
-#: includes/class-fictop-admin.php:881
+#: includes/class-fictop-admin.php:891
 msgid "Custom width:"
 msgstr "自定义宽度："
 
-#: includes/class-fictop-admin.php:900
+#: includes/class-fictop-admin.php:910
 msgid "Automatic uses theme's default width. Custom width: pixels are responsive (max-width), percentages are exact proportions."
 msgstr "自动选项使用主题的宽度。使用自定义宽度时，像素值为自适应的最大宽度，百分比为精确比例。"
 
-#: includes/class-fictop-admin.php:903
+#: includes/class-fictop-admin.php:913
 msgid "Note:"
 msgstr "注意："
 
-#: includes/class-fictop-admin.php:904
+#: includes/class-fictop-admin.php:914
 msgid "Custom width settings can work differently depending on your theme. Some themes apply their own container widths that may constrain the plugin content."
 msgstr "自定义宽度的效果可能因主题而异。有些主题会应用自己的宽度，从而限制插件内容。"
 
-#: includes/class-fictop-admin.php:912
+#: includes/class-fictop-admin.php:922
 msgid "Save Layout Settings"
 msgstr "保存外观设置"
 
 #. translators: %d: pending reports count.
-#: includes/class-fictop-admin.php:1022
+#: includes/class-fictop-admin.php:1032
 #, php-format
 msgid "%d pending report"
 msgid_plural "%d pending reports"
 msgstr[0] "%d 条待处理举报"
 
 #. translators: %d: unread moderation messages count.
-#: includes/class-fictop-admin.php:1030
+#: includes/class-fictop-admin.php:1040
 #, php-format
 msgid "%d unread message"
 msgid_plural "%d unread messages"
 msgstr[0] "%d 条未读消息"
 
 #. translators: 1: number of pending reports, 2: number of unread messages
-#: includes/class-fictop-admin.php:1036
+#: includes/class-fictop-admin.php:1046
 #, php-format
 msgid "%1$s and %2$s"
 msgstr "%1$s和%2$s"
 
-#: includes/class-fictop-admin.php:1041
-#: includes/class-fictop-core.php:2837
-#: includes/class-fictop-core.php:2850
+#: includes/class-fictop-admin.php:1051
+#: includes/class-fictop-core.php:2841
+#: includes/class-fictop-core.php:2854
 #: includes/class-fictop-database-setup.php:969
 #: includes/class-fictop-database-setup.php:985
 #: includes/class-fictop-templates.php:438
@@ -1847,18 +1850,18 @@ msgid "Fictopolis:"
 msgstr "Fictopolis："
 
 #. translators: %s: what is waiting, such as "2 pending reports and 1 unread message"
-#: includes/class-fictop-admin.php:1044
+#: includes/class-fictop-admin.php:1054
 #, php-format
 msgid "Waiting for moderation: %s."
 msgstr "等待版务处理：%s。"
 
-#: includes/class-fictop-admin.php:1046
+#: includes/class-fictop-admin.php:1056
 msgid "Open Moderation"
 msgstr "打开版务"
 
 #: includes/class-fictop-ajax-handlers.php:344
-#: includes/class-fictop-ajax-handlers.php:452
-#: includes/class-fictop-ajax-handlers.php:524
+#: includes/class-fictop-ajax-handlers.php:481
+#: includes/class-fictop-ajax-handlers.php:557
 msgid "No stories were selected."
 msgstr "未选择任何作品。"
 
@@ -1879,349 +1882,349 @@ msgid "Failed to update story %1$d: %2$s"
 msgstr "无法更新作品 %1$d：%2$s"
 
 #. translators: %d: number of stories updated.
-#: includes/class-fictop-ajax-handlers.php:405
+#: includes/class-fictop-ajax-handlers.php:434
 #, php-format
 msgid "%d story has been successfully updated."
 msgid_plural "%d stories have been successfully updated."
 msgstr[0] "已更新 %d 部作品。"
 
 #. translators: 1: number of stories updated, 2: number of errors
-#: includes/class-fictop-ajax-handlers.php:412
+#: includes/class-fictop-ajax-handlers.php:441
 #, php-format
 msgid "Stories updated: %1$d. Errors: %2$d."
 msgstr "已更新作品：%1$d。错误：%2$d。"
 
-#: includes/class-fictop-ajax-handlers.php:456
+#: includes/class-fictop-ajax-handlers.php:485
 #: assets/js/admin/stories.js:244
 msgid "Please select at least one genre."
 msgstr "请至少选择一个类型。"
 
-#: includes/class-fictop-ajax-handlers.php:466
+#: includes/class-fictop-ajax-handlers.php:495
 msgid "The selected genre is not valid."
 msgstr "所选类型无效。"
 
 #. translators: %1$s: genre names, %2$d: number of stories.
-#: includes/class-fictop-ajax-handlers.php:491
+#: includes/class-fictop-ajax-handlers.php:524
 #, php-format
 msgid "Genre \"%1$s\" has been applied to %2$d story."
 msgid_plural "Genres \"%1$s\" have been applied to %2$d stories."
 msgstr[0] "已将类型“%1$s”应用到 %2$d 部作品。"
 
-#: includes/class-fictop-ajax-handlers.php:530
+#: includes/class-fictop-ajax-handlers.php:563
 msgid "The selected status is not valid."
 msgstr "所选状态无效。"
 
 #. translators: %1$s: status name, %2$d: number of stories.
-#: includes/class-fictop-ajax-handlers.php:550
+#: includes/class-fictop-ajax-handlers.php:587
 #, php-format
 msgid "Status \"%1$s\" has been set for %2$d story."
 msgid_plural "Status \"%1$s\" has been set for %2$d stories."
 msgstr[0] "已将状态“%1$s”应用到 %2$d 部作品。"
 
-#: includes/class-fictop-ajax-handlers.php:583
+#: includes/class-fictop-ajax-handlers.php:620
 msgid "Image uploads are disabled."
 msgstr "图片上传已停用。"
 
-#: includes/class-fictop-ajax-handlers.php:595
+#: includes/class-fictop-ajax-handlers.php:632
 msgid "No file was uploaded. Please select a file and try again."
 msgstr "没有上传任何文件。请选择文件后重试。"
 
-#: includes/class-fictop-ajax-handlers.php:617
+#: includes/class-fictop-ajax-handlers.php:654
 msgid "An unknown error occurred during upload."
 msgstr "上传时发生未知错误。"
 
-#: includes/class-fictop-ajax-handlers.php:627
+#: includes/class-fictop-ajax-handlers.php:664
 msgid "Image uploaded successfully."
 msgstr "图片已上传。"
 
-#: includes/class-fictop-ajax-handlers.php:663
-#: includes/class-fictop-ajax-handlers.php:795
-#: includes/class-fictop-ajax-handlers.php:2242
+#: includes/class-fictop-ajax-handlers.php:700
+#: includes/class-fictop-ajax-handlers.php:832
+#: includes/class-fictop-ajax-handlers.php:2279
 msgid "Invalid chapter."
 msgstr "章节无效。"
 
-#: includes/class-fictop-ajax-handlers.php:672
-#: includes/class-fictop-ajax-handlers.php:680
-#: includes/class-fictop-ajax-handlers.php:2247
+#: includes/class-fictop-ajax-handlers.php:709
+#: includes/class-fictop-ajax-handlers.php:717
+#: includes/class-fictop-ajax-handlers.php:2284
 #: includes/class-fictop-auto-draft-warning.php:64
 #: includes/class-fictop-auto-draft-warning.php:135
-#: includes/class-fictop-core.php:2429
-#: includes/class-fictop-moderation-table.php:1332
+#: includes/class-fictop-core.php:2433
+#: includes/class-fictop-moderation-table.php:1314
 #: includes/handlers/class-fictop-chapter-handler.php:843
-#: includes/handlers/class-fictop-chapter-handler.php:921
+#: includes/handlers/class-fictop-chapter-handler.php:922
 #: templates/template-chapter-form.php:179
 msgid "Chapter not found."
 msgstr "未找到章节。"
 
-#: includes/class-fictop-ajax-handlers.php:688
+#: includes/class-fictop-ajax-handlers.php:725
 msgid "Too many votes on this chapter from your network. Log in to vote."
 msgstr "来自您所在网络对此章节的投票过多。请登录后投票。"
 
-#: includes/class-fictop-ajax-handlers.php:739
+#: includes/class-fictop-ajax-handlers.php:776
 msgid "Invalid interaction type."
 msgstr "互动类型无效。"
 
-#: includes/class-fictop-ajax-handlers.php:764
+#: includes/class-fictop-ajax-handlers.php:801
 msgid "Interaction recorded successfully."
 msgstr "互动已记录。"
 
-#: includes/class-fictop-ajax-handlers.php:815
+#: includes/class-fictop-ajax-handlers.php:852
 msgid "View recorded successfully."
 msgstr "浏览已记录。"
 
-#: includes/class-fictop-ajax-handlers.php:856
+#: includes/class-fictop-ajax-handlers.php:893
 msgid "Interactions synchronized successfully."
 msgstr "互动已同步。"
 
-#: includes/class-fictop-ajax-handlers.php:902
+#: includes/class-fictop-ajax-handlers.php:939
 msgid "Failed to toggle follow."
 msgstr "无法更改关注状态。"
 
-#: includes/class-fictop-ajax-handlers.php:952
+#: includes/class-fictop-ajax-handlers.php:989
 msgid "Follow added!"
 msgstr "已经关注！"
 
 #. translators: %s: email address
-#: includes/class-fictop-ajax-handlers.php:956
+#: includes/class-fictop-ajax-handlers.php:993
 #, php-format
 msgid "Unfollow successful. \"%s\" will no longer receive email alerts."
 msgstr "已取消关注。“%s”将不再收到邮件通知。"
 
-#: includes/class-fictop-ajax-handlers.php:960
+#: includes/class-fictop-ajax-handlers.php:997
 msgid "Follow removed."
 msgstr "已取消关注。"
 
-#: includes/class-fictop-ajax-handlers.php:1014
+#: includes/class-fictop-ajax-handlers.php:1051
 msgid "No chapter IDs provided."
 msgstr "未提供章节 ID。"
 
-#: includes/class-fictop-ajax-handlers.php:1057
+#: includes/class-fictop-ajax-handlers.php:1094
 msgid "Stats loaded successfully."
 msgstr "统计数据已加载。"
 
-#: includes/class-fictop-ajax-handlers.php:1092
-#: includes/class-fictop-ajax-handlers.php:1297
+#: includes/class-fictop-ajax-handlers.php:1129
+#: includes/class-fictop-ajax-handlers.php:1334
 msgid "Invalid notification ID."
 msgstr "通知 ID 无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1103
+#: includes/class-fictop-ajax-handlers.php:1140
 msgid "Failed to delete notification. It may not exist or belong to another user."
 msgstr "无法删除通知。它可能不存在或属于其他用户。"
 
-#: includes/class-fictop-ajax-handlers.php:1114
+#: includes/class-fictop-ajax-handlers.php:1151
 msgid "Notification dismissed."
 msgstr "通知已移除。"
 
-#: includes/class-fictop-ajax-handlers.php:1177
+#: includes/class-fictop-ajax-handlers.php:1214
 msgid "Notifications loaded successfully."
 msgstr "通知已加载。"
 
-#: includes/class-fictop-ajax-handlers.php:1214
+#: includes/class-fictop-ajax-handlers.php:1251
 msgid "Invalid follow type. Must be \"story\" or \"chapter\"."
 msgstr "关注类型无效。必须是“story”或“chapter”。"
 
-#: includes/class-fictop-ajax-handlers.php:1263
+#: includes/class-fictop-ajax-handlers.php:1300
 msgid "Follows loaded successfully."
 msgstr "关注已加载。"
 
-#: includes/class-fictop-ajax-handlers.php:1308
+#: includes/class-fictop-ajax-handlers.php:1345
 msgid "Failed to mark notification as read."
 msgstr "无法将通知标记为已读。"
 
-#: includes/class-fictop-ajax-handlers.php:1318
+#: includes/class-fictop-ajax-handlers.php:1355
 msgid "Notification marked as read."
 msgstr "通知已标记为已读。"
 
-#: includes/class-fictop-ajax-handlers.php:1340
+#: includes/class-fictop-ajax-handlers.php:1377
 msgid "Failed to mark notifications as read."
 msgstr "无法将通知标记为已读。"
 
-#: includes/class-fictop-ajax-handlers.php:1347
+#: includes/class-fictop-ajax-handlers.php:1384
 msgid "All notifications marked as read."
 msgstr "所有通知已标记为已读。"
 
-#: includes/class-fictop-ajax-handlers.php:1374
+#: includes/class-fictop-ajax-handlers.php:1411
 msgid "Notifications cleared."
 msgstr "通知已清空。"
 
-#: includes/class-fictop-ajax-handlers.php:1393
+#: includes/class-fictop-ajax-handlers.php:1430
 msgid "Unread count retrieved."
 msgstr "已获取未读数量。"
 
-#: includes/class-fictop-ajax-handlers.php:1411
+#: includes/class-fictop-ajax-handlers.php:1448
 msgid "Content reporting is currently disabled."
 msgstr "内容举报功能目前已停用。"
 
-#: includes/class-fictop-ajax-handlers.php:1436
+#: includes/class-fictop-ajax-handlers.php:1473
 #: includes/class-fictop-validation.php:59
 #: includes/class-fictop-validation.php:121
 msgid "Invalid content type."
 msgstr "内容类型无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1446
+#: includes/class-fictop-ajax-handlers.php:1483
 msgid "Invalid report reason."
 msgstr "举报原因无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1455
+#: includes/class-fictop-ajax-handlers.php:1492
 msgid "Details must be less than 1000 characters."
 msgstr "详情必须少于 1000 个字符。"
 
-#: includes/class-fictop-ajax-handlers.php:1462
+#: includes/class-fictop-ajax-handlers.php:1499
 msgid "Please provide details when selecting Other."
 msgstr "选择“其他”时，请提供更多详情。"
 
-#: includes/class-fictop-ajax-handlers.php:1473
-#: includes/class-fictop-ajax-handlers.php:1483
+#: includes/class-fictop-ajax-handlers.php:1510
+#: includes/class-fictop-ajax-handlers.php:1520
 msgid "Content not found."
 msgstr "未找到内容。"
 
-#: includes/class-fictop-ajax-handlers.php:1497
-#: includes/class-fictop-ajax-handlers.php:1505
+#: includes/class-fictop-ajax-handlers.php:1534
+#: includes/class-fictop-ajax-handlers.php:1542
 msgid "You are unable to submit reports at this time."
 msgstr "您目前无法提交举报。"
 
-#: includes/class-fictop-ajax-handlers.php:1514
-#: includes/class-fictop-core.php:2024
+#: includes/class-fictop-ajax-handlers.php:1551
+#: includes/class-fictop-core.php:2028
 msgid "Anonymous reports are disabled. Please log in to report content."
 msgstr "匿名举报已停用。请登录后举报内容。"
 
-#: includes/class-fictop-ajax-handlers.php:1527
+#: includes/class-fictop-ajax-handlers.php:1564
 msgid "reCAPTCHA is not configured. Please contact the site administrator."
 msgstr "尚未配置 reCAPTCHA。请联系网站管理员。"
 
-#: includes/class-fictop-ajax-handlers.php:1548
-#: includes/class-fictop-ajax-handlers.php:1626
+#: includes/class-fictop-ajax-handlers.php:1585
+#: includes/class-fictop-ajax-handlers.php:1663
 msgid "Failed to submit report. Please try again."
 msgstr "无法提交举报，请重试。"
 
-#: includes/class-fictop-ajax-handlers.php:1599
-#: includes/class-fictop-core.php:2027
+#: includes/class-fictop-ajax-handlers.php:1636
+#: includes/class-fictop-core.php:2031
 msgid "You have already reported this version of the content. You can report it again after it receives a qualifying update."
 msgstr "您已举报过此版本的内容。内容有重大更新后，您可以再次举报。"
 
-#: includes/class-fictop-ajax-handlers.php:1635
-#: includes/class-fictop-core.php:2030
+#: includes/class-fictop-ajax-handlers.php:1672
+#: includes/class-fictop-core.php:2034
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "举报已提交。感谢您帮助维护社区安全。"
 
-#: includes/class-fictop-ajax-handlers.php:1648
+#: includes/class-fictop-ajax-handlers.php:1685
 #: includes/functions.php:108
 #: assets/js/fictopolis-interactions.js:1944
 msgid "Inappropriate Content"
 msgstr "不当内容"
 
-#: includes/class-fictop-ajax-handlers.php:1650
+#: includes/class-fictop-ajax-handlers.php:1687
 #: includes/functions.php:111
-#: includes/functions.php:5941
+#: includes/functions.php:5963
 #: assets/js/fictopolis-interactions.js:1948
 msgid "Other"
 msgstr "其他"
 
-#: includes/class-fictop-ajax-handlers.php:1663
-#: includes/handlers/class-fictop-story-handler.php:1084
+#: includes/class-fictop-ajax-handlers.php:1700
+#: includes/handlers/class-fictop-story-handler.php:1086
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:374
 msgid "Invalid story ID."
 msgstr "作品 ID 无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1668
+#: includes/class-fictop-ajax-handlers.php:1705
 #: includes/class-fictop-author-dashboard.php:95
 #: includes/class-fictop-coauthors.php:147
 #: includes/class-fictop-collections.php:388
-#: includes/class-fictop-core.php:2479
+#: includes/class-fictop-core.php:2483
 #: includes/class-fictop-feeds.php:152
-#: includes/class-fictop-moderation-table.php:1313
+#: includes/class-fictop-moderation-table.php:1295
 #: includes/class-fictop-series.php:376
-#: includes/handlers/class-fictop-story-handler.php:1091
+#: includes/handlers/class-fictop-story-handler.php:1093
 #: templates/template-chapter-form.php:207
 #: templates/template-story-form.php:70
 msgid "Story not found."
 msgstr "未找到作品。"
 
-#: includes/class-fictop-ajax-handlers.php:1673
-#: includes/class-fictop-stories-table.php:1046
+#: includes/class-fictop-ajax-handlers.php:1710
+#: includes/class-fictop-stories-table.php:1073
 msgid "Manual featuring is not available in automatic mode."
 msgstr "自动模式下无法手动设为精选。"
 
-#: includes/class-fictop-ajax-handlers.php:1734
+#: includes/class-fictop-ajax-handlers.php:1771
 msgid "System"
 msgstr "系统"
 
-#: includes/class-fictop-ajax-handlers.php:1738
+#: includes/class-fictop-ajax-handlers.php:1775
 #: includes/class-fictop-blocks-table.php:158
 #: includes/class-fictop-blocks-table.php:177
 #: includes/class-fictop-messages-table.php:122
 #: includes/class-fictop-stories-table.php:68
 #: includes/class-fictop-users-admin.php:195
-#: includes/class-fictop-users-admin.php:689
+#: includes/class-fictop-users-admin.php:666
 #: assets/js/fictopolis-admin.js:265
 msgid "Author"
 msgstr "作者"
 
-#: includes/class-fictop-ajax-handlers.php:1741
-#: includes/class-fictop-moderation.php:327
+#: includes/class-fictop-ajax-handlers.php:1778
+#: includes/class-fictop-moderation.php:330
 #: includes/class-fictop-privacy.php:243
 #: includes/class-fictop-users-admin.php:194
-#: includes/class-fictop-users-admin.php:690
-#: includes/class-fictop-users-admin.php:1076
-#: includes/class-fictop-users-admin.php:1382
+#: includes/class-fictop-users-admin.php:667
+#: includes/class-fictop-users-admin.php:1006
+#: includes/class-fictop-users-admin.php:1262
 #: includes/class-fictop-wizard.php:661
 #: templates/template-user-list.php:76
 #: assets/js/admin/users.js:177
 msgid "Moderator"
 msgstr "版主"
 
-#: includes/class-fictop-ajax-handlers.php:1766
-#: includes/class-fictop-ajax-handlers.php:2584
-#: includes/class-fictop-moderation.php:503
+#: includes/class-fictop-ajax-handlers.php:1803
+#: includes/class-fictop-ajax-handlers.php:2611
+#: includes/class-fictop-moderation.php:512
 msgid "Messages system is not available."
 msgstr "消息系统不可用。"
 
-#: includes/class-fictop-ajax-handlers.php:1781
-#: includes/class-fictop-ajax-handlers.php:2594
+#: includes/class-fictop-ajax-handlers.php:1818
+#: includes/class-fictop-ajax-handlers.php:2621
 #: includes/class-fictop-moderation-messages.php:506
 msgid "Message thread not found."
 msgstr "未找到对话。"
 
-#: includes/class-fictop-ajax-handlers.php:1786
+#: includes/class-fictop-ajax-handlers.php:1823
 msgid "You do not have permission to access this thread."
 msgstr "您没有访问此对话的权限。"
 
-#: includes/class-fictop-ajax-handlers.php:1794
+#: includes/class-fictop-ajax-handlers.php:1831
 msgid "Invalid moderation target."
 msgstr "版务目标无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1801
+#: includes/class-fictop-ajax-handlers.php:1838
 #: includes/class-fictop-moderation-messages.php:424
 msgid "Target user not found."
 msgstr "未找到用户。"
 
-#: includes/class-fictop-ajax-handlers.php:1826
-#: includes/class-fictop-ajax-handlers.php:1993
+#: includes/class-fictop-ajax-handlers.php:1863
+#: includes/class-fictop-ajax-handlers.php:2030
 msgid "You do not own this content."
 msgstr "此内容不属于您。"
 
-#: includes/class-fictop-ajax-handlers.php:1945
-#: includes/class-fictop-ajax-handlers.php:2665
+#: includes/class-fictop-ajax-handlers.php:1982
+#: includes/class-fictop-ajax-handlers.php:2692
 msgid "Invalid target type."
 msgstr "目标类型无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1949
-#: includes/class-fictop-ajax-handlers.php:2669
+#: includes/class-fictop-ajax-handlers.php:1986
+#: includes/class-fictop-ajax-handlers.php:2696
 msgid "Invalid target."
 msgstr "目标无效。"
 
-#: includes/class-fictop-ajax-handlers.php:1956
+#: includes/class-fictop-ajax-handlers.php:1993
 #: includes/class-fictop-moderation-messages.php:131
 #: includes/class-fictop-moderation-messages.php:315
 msgid "You are unable to send messages at this time."
 msgstr "您目前无法发送消息。"
 
-#: includes/class-fictop-ajax-handlers.php:1961
+#: includes/class-fictop-ajax-handlers.php:1998
 msgid "The moderation team has closed the chat for this item."
 msgstr "版务团队已关闭关于此项目的对话。"
 
-#: includes/class-fictop-ajax-handlers.php:1966
-#: includes/class-fictop-core.php:2039
+#: includes/class-fictop-ajax-handlers.php:2003
+#: includes/class-fictop-core.php:2043
 #: includes/class-fictop-moderation-messages.php:229
 #: includes/class-fictop-moderation-messages.php:308
 #: includes/class-fictop-moderation-messages.php:418
@@ -2229,143 +2232,144 @@ msgstr "版务团队已关闭关于此项目的对话。"
 msgid "Message must be between 1 and 1000 characters."
 msgstr "消息长度必须为 1 到 1000 个字符。"
 
-#: includes/class-fictop-ajax-handlers.php:1977
+#: includes/class-fictop-ajax-handlers.php:2014
 msgid "Direct moderation messages must target a user profile."
 msgstr "版务私信必须发送到用户的个人资料。"
 
-#: includes/class-fictop-ajax-handlers.php:1984
+#: includes/class-fictop-ajax-handlers.php:2021
 msgid "You can only reply to messages sent to your own account."
 msgstr "您只能回复发送到您账号的消息。"
 
-#: includes/class-fictop-ajax-handlers.php:1996
+#: includes/class-fictop-ajax-handlers.php:2033
 msgid "You can only message about your own account."
 msgstr "您只能发送关于您自己账号的消息。"
 
-#: includes/class-fictop-ajax-handlers.php:2002
+#: includes/class-fictop-ajax-handlers.php:2039
 #: includes/class-fictop-moderation-messages.php:140
 msgid "This item is no longer restricted."
 msgstr "此项目已不再受限。"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2022
+#: includes/class-fictop-ajax-handlers.php:2059
 #, php-format
 msgid "Moderation sent you a direct message: %s"
 msgstr "版务向您发送了一条私信：%s"
 
-#: includes/class-fictop-ajax-handlers.php:2035
-#: includes/class-fictop-core.php:2035
+#: includes/class-fictop-ajax-handlers.php:2072
+#: includes/class-fictop-core.php:2039
 msgid "Message sent successfully."
 msgstr "消息已发送。"
 
-#: includes/class-fictop-ajax-handlers.php:2056
+#: includes/class-fictop-ajax-handlers.php:2093
 msgid "No cover image"
 msgstr "没有封面图片"
 
-#: includes/class-fictop-ajax-handlers.php:2062
+#: includes/class-fictop-ajax-handlers.php:2099
 msgid "Cover image preview"
 msgstr "封面图片预览"
 
-#: includes/class-fictop-ajax-handlers.php:2063
+#: includes/class-fictop-ajax-handlers.php:2100
 msgid "Open image"
 msgstr "打开图片"
 
-#: includes/class-fictop-ajax-handlers.php:2068
+#: includes/class-fictop-ajax-handlers.php:2105
 #: includes/class-fictop-settings.php:3230
-#: includes/class-fictop-stories-table.php:360
+#: includes/class-fictop-stories-table.php:372
 #: includes/class-fictop-wizard.php:1146
 #: includes/class-fictop-wizard.php:1165
 msgid "None"
 msgstr "无"
 
-#: includes/class-fictop-ajax-handlers.php:2104
+#: includes/class-fictop-ajax-handlers.php:2141
 msgid "Blocked Story Comparison"
 msgstr "被屏蔽作品的对比"
 
 #. translators: %s: formatted snapshot date
-#: includes/class-fictop-ajax-handlers.php:2110
+#: includes/class-fictop-ajax-handlers.php:2147
 #, php-format
 msgid "Baseline captured on %s."
 msgstr "保存于 %s 的参考版本。"
 
-#: includes/class-fictop-ajax-handlers.php:2117
+#: includes/class-fictop-ajax-handlers.php:2154
 msgid "Open WordPress revision comparison"
 msgstr "打开 WordPress 修订版本对比"
 
-#: includes/class-fictop-ajax-handlers.php:2124
+#: includes/class-fictop-ajax-handlers.php:2161
 msgid "Field"
 msgstr "字段"
 
-#: includes/class-fictop-ajax-handlers.php:2125
+#: includes/class-fictop-ajax-handlers.php:2162
 msgid "Blocked Snapshot"
 msgstr "屏蔽时的版本"
 
-#: includes/class-fictop-ajax-handlers.php:2126
+#: includes/class-fictop-ajax-handlers.php:2163
 msgid "Current Version"
 msgstr "当前版本"
 
-#: includes/class-fictop-ajax-handlers.php:2148
+#: includes/class-fictop-ajax-handlers.php:2185
 msgid "No text diff output is available for this field."
 msgstr "此字段没有可用的文本对比。"
 
-#: includes/class-fictop-ajax-handlers.php:2165
+#: includes/class-fictop-ajax-handlers.php:2202
 msgid "No changes were detected between the snapshot and the current story state."
 msgstr "保存的版本与作品当前状态之间没有发现更改。"
 
-#: includes/class-fictop-ajax-handlers.php:2183
+#: includes/class-fictop-ajax-handlers.php:2220
 msgid "Invalid message."
 msgstr "消息无效。"
 
-#: includes/class-fictop-ajax-handlers.php:2187
-#: includes/class-fictop-ajax-handlers.php:2333
-#: includes/class-fictop-ajax-handlers.php:2673
+#: includes/class-fictop-ajax-handlers.php:2224
+#: includes/class-fictop-ajax-handlers.php:2370
+#: includes/class-fictop-ajax-handlers.php:2700
 #: assets/js/admin/users.js:135
 #: assets/js/admin/users.js:166
 msgid "An error occurred."
 msgstr "发生错误。"
 
-#: includes/class-fictop-ajax-handlers.php:2192
-#: includes/class-fictop-ajax-handlers.php:2338
+#: includes/class-fictop-ajax-handlers.php:2229
+#: includes/class-fictop-ajax-handlers.php:2375
 msgid "Message not found."
 msgstr "未找到消息。"
 
-#: includes/class-fictop-ajax-handlers.php:2197
+#: includes/class-fictop-ajax-handlers.php:2234
 msgid "No blocked-story comparison is available for this message."
 msgstr "此消息没有对应的被屏蔽作品对比。"
 
-#: includes/class-fictop-ajax-handlers.php:2203
+#: includes/class-fictop-ajax-handlers.php:2240
 msgid "No block snapshot was found for this story."
 msgstr "未找到此作品屏蔽时的版本。"
 
-#: includes/class-fictop-ajax-handlers.php:2214
+#: includes/class-fictop-ajax-handlers.php:2251
 msgid "No saved modifications were detected yet."
 msgstr "尚未发现已保存的更改。"
 
-#: includes/class-fictop-ajax-handlers.php:2238
-#: includes/class-fictop-ajax-handlers.php:2320
-#: includes/class-fictop-ajax-handlers.php:2576
-#: includes/class-fictop-ajax-handlers.php:2657
-#: includes/class-fictop-core.php:2424
-#: includes/class-fictop-core.php:2474
+#: includes/class-fictop-ajax-handlers.php:2275
+#: includes/class-fictop-ajax-handlers.php:2357
+#: includes/class-fictop-ajax-handlers.php:2603
+#: includes/class-fictop-ajax-handlers.php:2684
+#: includes/class-fictop-core.php:2428
+#: includes/class-fictop-core.php:2478
 #: includes/class-fictop-permalinks-check.php:186
 #: includes/class-fictop-security.php:209
-#: includes/class-fictop-stories-table.php:887
-#: includes/class-fictop-stories-table.php:925
+#: includes/class-fictop-stories-table.php:905
+#: includes/class-fictop-stories-table.php:943
+#: includes/class-fictop-stories-table.php:956
 #: includes/class-fictop-transfer-files.php:400
 #: includes/class-fictop-transfer-files.php:460
-#: includes/class-fictop-users-admin.php:1123
-#: includes/class-fictop-users-admin.php:1192
-#: includes/class-fictop-users-admin.php:1247
-#: includes/class-fictop-users-admin.php:1332
-#: includes/class-fictop-users-admin.php:1409
-#: includes/class-fictop-users-admin.php:1489
+#: includes/class-fictop-users-admin.php:1053
+#: includes/class-fictop-users-admin.php:1094
+#: includes/class-fictop-users-admin.php:1135
+#: includes/class-fictop-users-admin.php:1213
+#: includes/class-fictop-users-admin.php:1289
+#: includes/class-fictop-users-admin.php:1369
 #: includes/class-fictop-wizard.php:1229
 #: includes/class-fictop-wizard.php:1577
 msgid "You do not have permission to perform this action."
 msgstr "您没有执行此操作的权限。"
 
-#: includes/class-fictop-ajax-handlers.php:2259
-#: includes/class-fictop-core.php:2067
-#: includes/class-fictop-stories-table.php:319
+#: includes/class-fictop-ajax-handlers.php:2296
+#: includes/class-fictop-core.php:2071
+#: includes/class-fictop-stories-table.php:331
 #: includes/handlers/class-fictop-story-handler.php:906
 #: includes/shortcodes/class-fictop-shortcodes-user.php:497
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:269
@@ -2379,44 +2383,44 @@ msgstr "您没有执行此操作的权限。"
 msgid "Visible"
 msgstr "公开"
 
-#: includes/class-fictop-ajax-handlers.php:2259
+#: includes/class-fictop-ajax-handlers.php:2296
 #: templates/template-chapter-form.php:441
 #: templates/template-story-form.php:1469
 #: assets/js/fictopolis-chapter-form.js:445
 msgid "Scheduled"
 msgstr "已定时"
 
-#: includes/class-fictop-ajax-handlers.php:2263
-#: includes/class-fictop-moderation-table.php:1347
+#: includes/class-fictop-ajax-handlers.php:2300
+#: includes/class-fictop-moderation-table.php:1329
 msgid "Chapter unblocked successfully."
 msgstr "章节已解除屏蔽。"
 
-#: includes/class-fictop-ajax-handlers.php:2274
-#: includes/class-fictop-core.php:2059
+#: includes/class-fictop-ajax-handlers.php:2311
+#: includes/class-fictop-core.php:2063
 msgid "Please choose a block reason."
 msgstr "请选择屏蔽原因。"
 
-#: includes/class-fictop-ajax-handlers.php:2279
-#: includes/class-fictop-core.php:2437
-#: includes/class-fictop-core.php:2487
+#: includes/class-fictop-ajax-handlers.php:2316
+#: includes/class-fictop-core.php:2441
+#: includes/class-fictop-core.php:2491
 msgid "Invalid block reason."
 msgstr "屏蔽原因无效。"
 
-#: includes/class-fictop-ajax-handlers.php:2283
+#: includes/class-fictop-ajax-handlers.php:2320
 msgid "Additional block details must be 500 characters or fewer."
 msgstr "屏蔽的补充说明不能超过 500 个字符。"
 
-#: includes/class-fictop-ajax-handlers.php:2294
-#: includes/class-fictop-moderation-table.php:1157
+#: includes/class-fictop-ajax-handlers.php:2331
+#: includes/class-fictop-moderation-table.php:1139
 msgid "Chapter blocked successfully."
 msgstr "章节已屏蔽。"
 
-#: includes/class-fictop-ajax-handlers.php:2299
-#: includes/class-fictop-core.php:2066
-#: includes/class-fictop-messages-table.php:408
-#: includes/class-fictop-moderation-table.php:308
-#: includes/class-fictop-moderation-table.php:772
-#: includes/class-fictop-stories-table.php:311
+#: includes/class-fictop-ajax-handlers.php:2336
+#: includes/class-fictop-core.php:2070
+#: includes/class-fictop-messages-table.php:397
+#: includes/class-fictop-moderation-table.php:305
+#: includes/class-fictop-moderation-table.php:754
+#: includes/class-fictop-stories-table.php:323
 #: templates/template-chapter-form.php:438
 #: templates/template-dashboard.php:499
 #: templates/template-dashboard.php:510
@@ -2425,116 +2429,115 @@ msgstr "章节已屏蔽。"
 msgid "Blocked"
 msgstr "已屏蔽"
 
-#: includes/class-fictop-ajax-handlers.php:2324
+#: includes/class-fictop-ajax-handlers.php:2361
 msgid "Invalid message ID."
 msgstr "消息 ID 无效。"
 
-#: includes/class-fictop-ajax-handlers.php:2329
+#: includes/class-fictop-ajax-handlers.php:2366
 msgid "Invalid action."
 msgstr "操作无效。"
 
-#: includes/class-fictop-ajax-handlers.php:2342
+#: includes/class-fictop-ajax-handlers.php:2379
 msgid "This message has already been closed."
 msgstr "此消息已关闭。"
 
-#: includes/class-fictop-ajax-handlers.php:2367
+#: includes/class-fictop-ajax-handlers.php:2404
 msgid "Direct profile conversations do not support unblocking actions."
 msgstr "无法通过个人资料私信对话解除屏蔽。"
 
-#: includes/class-fictop-ajax-handlers.php:2371
+#: includes/class-fictop-ajax-handlers.php:2408
 msgid "This target is already unblocked."
 msgstr "此项目已解除屏蔽。"
 
 #. translators: %s: moderator reply text
-#: includes/class-fictop-ajax-handlers.php:2412
-#: includes/class-fictop-ajax-handlers.php:2455
+#: includes/class-fictop-ajax-handlers.php:2439
+#: includes/class-fictop-ajax-handlers.php:2482
 #, php-format
 msgid "Moderator reply: %s"
 msgstr "版主回复：%s"
 
 #. translators: 1: content type, 2: content title, 3: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2419
+#: includes/class-fictop-ajax-handlers.php:2446
 #, php-format
 msgid "Your %1$s \"%2$s\" has been unblocked.%3$s"
 msgstr "您的内容（%1$s）“%2$s”已解除屏蔽。%3$s"
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2424
+#: includes/class-fictop-ajax-handlers.php:2451
 #, php-format
 msgid "Your account has been unsuspended.%s"
 msgstr "您的账号已解除封禁。%s"
 
-#: includes/class-fictop-ajax-handlers.php:2437
+#: includes/class-fictop-ajax-handlers.php:2464
 msgid "This message is already ignored."
 msgstr "此消息已被忽略。"
 
 #. translators: 1: content title, 2: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2462
+#: includes/class-fictop-ajax-handlers.php:2489
 #, php-format
 msgid "Your message regarding \"%1$s\" has been reviewed. The restriction remains in place.%2$s"
 msgstr "您关于“%1$s”的消息已审核。限制维持不变。%2$s"
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2470
+#: includes/class-fictop-ajax-handlers.php:2497
 #, php-format
 msgid "Your direct conversation with moderation has been closed.%s"
 msgstr "您与版务的私信对话已关闭。%s"
 
 #. translators: %s: moderator reply, or empty
-#: includes/class-fictop-ajax-handlers.php:2475
+#: includes/class-fictop-ajax-handlers.php:2502
 #, php-format
 msgid "Your message regarding your account suspension has been reviewed. The restriction remains in place.%s"
 msgstr "您关于账号封禁的消息已审核。限制维持不变。%s"
 
 #. translators: 1: content title, 2: message text
-#: includes/class-fictop-ajax-handlers.php:2507
+#: includes/class-fictop-ajax-handlers.php:2534
 #, php-format
 msgid "A moderator replied regarding \"%1$s\": %2$s"
 msgstr "一位版主就“%1$s”作出回复：%2$s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2515
+#: includes/class-fictop-ajax-handlers.php:2542
 #, php-format
 msgid "A moderator replied in your direct conversation: %s"
 msgstr "一位版主在您的私信对话中作出回复：%s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2520
+#: includes/class-fictop-ajax-handlers.php:2547
 #, php-format
 msgid "A moderator replied regarding your account suspension: %s"
 msgstr "一位版主就您的账号封禁作出回复：%s"
 
-#: includes/class-fictop-ajax-handlers.php:2542
-#: includes/class-fictop-moderation.php:523
+#: includes/class-fictop-ajax-handlers.php:2569
 #: includes/shortcodes/class-fictop-shortcodes-user.php:369
 msgid "Unread"
 msgstr "未读"
 
-#: includes/class-fictop-ajax-handlers.php:2545
+#: includes/class-fictop-ajax-handlers.php:2572
 #: templates/template-dashboard.php:368
 #: assets/js/fictopolis-admin.js:257
 msgid "Deleted"
 msgstr "已删除"
 
-#: includes/class-fictop-ajax-handlers.php:2580
+#: includes/class-fictop-ajax-handlers.php:2607
 #: includes/class-fictop-moderation-messages.php:501
 msgid "Invalid message thread."
 msgstr "对话无效。"
 
 #. translators: 1: content title, 2: message text
-#: includes/class-fictop-ajax-handlers.php:2611
+#: includes/class-fictop-ajax-handlers.php:2638
 #, php-format
 msgid "Moderator replied regarding \"%1$s\": %2$s"
 msgstr "版主就“%1$s”作出回复：%2$s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2619
+#: includes/class-fictop-ajax-handlers.php:2646
 #, php-format
 msgid "Moderator replied in your direct conversation: %s"
 msgstr "版主在您的私信对话中作出回复：%s"
 
 #. translators: %s: message text
-#: includes/class-fictop-ajax-handlers.php:2624
+#: includes/class-fictop-ajax-handlers.php:2651
 #, php-format
 msgid "Moderator replied regarding your account suspension: %s"
 msgstr "版主就您的账号封禁作出回复：%s"
@@ -2627,7 +2630,7 @@ msgid "Round"
 msgstr "圆角"
 
 #: includes/class-fictop-author-dashboard.php:63
-#: includes/class-fictop-author-dashboard.php:191
+#: includes/class-fictop-author-dashboard.php:193
 #: includes/functions.php:2256
 msgid "Security verification failed. Please refresh the page and try again."
 msgstr "安全检查失败。请刷新页面后重试。"
@@ -2644,48 +2647,48 @@ msgstr "作品 ID 为必填项。"
 msgid "You do not have permission to delete this story."
 msgstr "您没有删除此作品的权限。"
 
-#: includes/class-fictop-author-dashboard.php:127
+#: includes/class-fictop-author-dashboard.php:129
 msgid "Unknown error"
 msgstr "未知错误"
 
 #. translators: 1: chapter ID, 2: error message
-#: includes/class-fictop-author-dashboard.php:129
+#: includes/class-fictop-author-dashboard.php:131
 #, php-format
 msgid "Failed to delete chapter %1$d: %2$s"
 msgstr "无法删除章节 %1$d：%2$s"
 
-#: includes/class-fictop-author-dashboard.php:137
+#: includes/class-fictop-author-dashboard.php:139
 msgid "Failed to delete some chapters."
 msgstr "有些章节无法删除。"
 
-#: includes/class-fictop-author-dashboard.php:148
-#: includes/handlers/class-fictop-chapter-handler.php:879
+#: includes/class-fictop-author-dashboard.php:150
+#: includes/handlers/class-fictop-chapter-handler.php:880
 msgid "wp_delete_post returned false"
 msgstr "wp_delete_post 返回了“false”"
 
 #. translators: %s: error message
-#: includes/class-fictop-author-dashboard.php:152
+#: includes/class-fictop-author-dashboard.php:154
 #, php-format
 msgid "Failed to delete story: %s"
 msgstr "无法删除作品：%s"
 
-#: includes/class-fictop-author-dashboard.php:163
+#: includes/class-fictop-author-dashboard.php:165
 msgid "Delete operation completed but story still exists in database."
 msgstr "删除已结束，但作品仍存在于数据库中。"
 
-#: includes/class-fictop-author-dashboard.php:171
+#: includes/class-fictop-author-dashboard.php:173
 msgid "Story and all chapters deleted successfully."
 msgstr "作品及其所有章节已删除。"
 
-#: includes/class-fictop-author-dashboard.php:204
+#: includes/class-fictop-author-dashboard.php:206
 msgid "You do not have permission to reorder chapters for this story."
 msgstr "您没有为此作品重新排列章节的权限。"
 
-#: includes/class-fictop-author-dashboard.php:213
+#: includes/class-fictop-author-dashboard.php:215
 msgid "The chapters of this story have changed. Please refresh the page and try again."
 msgstr "此作品的章节已发生变化。请刷新页面后重试。"
 
-#: includes/class-fictop-author-dashboard.php:221
+#: includes/class-fictop-author-dashboard.php:223
 msgid "Chapters reordered successfully."
 msgstr "章节已重新排序。"
 
@@ -2739,7 +2742,7 @@ msgstr "您必须登录才能隐藏章节。"
 #: includes/class-fictop-auto-draft-warning.php:57
 #: includes/class-fictop-auto-draft-warning.php:128
 #: includes/handlers/class-fictop-chapter-handler.php:835
-#: includes/handlers/class-fictop-chapter-handler.php:916
+#: includes/handlers/class-fictop-chapter-handler.php:917
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:515
 msgid "Invalid chapter ID."
 msgstr "章节 ID 无效。"
@@ -2823,23 +2826,23 @@ msgid "Failed to add blacklist entry."
 msgstr "无法加入黑名单。"
 
 #: includes/class-fictop-blocks-table.php:56
-#: includes/class-fictop-core.php:2064
-#: includes/class-fictop-moderation-table.php:651
-#: includes/class-fictop-moderation-table.php:666
-#: includes/class-fictop-moderation.php:301
+#: includes/class-fictop-core.php:2068
+#: includes/class-fictop-moderation-table.php:633
+#: includes/class-fictop-moderation-table.php:648
+#: includes/class-fictop-moderation.php:303
 #: includes/class-fictop-stories-table.php:110
-#: includes/class-fictop-stories-table.php:619
+#: includes/class-fictop-stories-table.php:631
 #: templates/template-story-form.php:1540
 msgid "Block"
 msgstr "屏蔽"
 
 #: includes/class-fictop-blocks-table.php:57
-#: includes/class-fictop-moderation.php:122
+#: includes/class-fictop-moderation.php:123
 msgid "Blocks"
 msgstr "屏蔽"
 
 #: includes/class-fictop-blocks-table.php:149
-#: includes/class-fictop-moderation.php:329
+#: includes/class-fictop-moderation.php:332
 msgid "Target"
 msgstr "目标"
 
@@ -2854,7 +2857,7 @@ msgstr "加入黑名单的操作人"
 #: includes/class-fictop-blocks-table.php:180
 #: includes/class-fictop-display.php:83
 #: includes/class-fictop-messages-table.php:120
-#: includes/class-fictop-moderation.php:326
+#: includes/class-fictop-moderation.php:329
 #: includes/class-fictop-privacy.php:150
 #: includes/class-fictop-privacy.php:170
 #: includes/class-fictop-privacy.php:182
@@ -2941,82 +2944,82 @@ msgstr "未找到条目。"
 msgid "Unknown user"
 msgstr "未知用户"
 
-#: includes/class-fictop-blocks-table.php:482
-#: includes/class-fictop-blocks-table.php:553
+#: includes/class-fictop-blocks-table.php:477
+#: includes/class-fictop-blocks-table.php:548
 msgid "Unknown author"
 msgstr "未知作者"
 
 #. translators: %d: user ID
-#: includes/class-fictop-blocks-table.php:488
+#: includes/class-fictop-blocks-table.php:483
 #, php-format
 msgid "Author #%d"
 msgstr "作者 #%d"
 
 #. translators: %d: user ID
-#: includes/class-fictop-blocks-table.php:496
-#: includes/class-fictop-moderation-table.php:563
+#: includes/class-fictop-blocks-table.php:491
+#: includes/class-fictop-moderation-table.php:545
 #, php-format
 msgid "User #%d"
 msgstr "用户 #%d"
 
-#: includes/class-fictop-blocks-table.php:508
-#: includes/class-fictop-moderation-table.php:599
-#: includes/class-fictop-moderation-table.php:955
+#: includes/class-fictop-blocks-table.php:503
+#: includes/class-fictop-moderation-table.php:581
+#: includes/class-fictop-moderation-table.php:937
 msgid "Guest"
 msgstr "访客"
 
-#: includes/class-fictop-blocks-table.php:523
-#: includes/class-fictop-blocks-table.php:611
-#: includes/class-fictop-blocks-table.php:637
-#: includes/class-fictop-messages-table.php:373
-#: includes/class-fictop-moderation-table.php:321
-#: includes/class-fictop-moderation-table.php:322
-#: includes/class-fictop-moderation-table.php:508
+#: includes/class-fictop-blocks-table.php:518
+#: includes/class-fictop-blocks-table.php:606
+#: includes/class-fictop-blocks-table.php:632
+#: includes/class-fictop-messages-table.php:365
+#: includes/class-fictop-moderation-table.php:318
+#: includes/class-fictop-moderation-table.php:319
+#: includes/class-fictop-moderation-table.php:490
 #: templates/template-dashboard.php:355
 msgid "(Deleted)"
 msgstr "（已删除）"
 
-#: includes/class-fictop-blocks-table.php:526
-#: includes/class-fictop-blocks-table.php:645
-#: includes/class-fictop-messages-table.php:402
-#: includes/class-fictop-moderation-table.php:332
-#: includes/class-fictop-moderation-table.php:345
-#: includes/class-fictop-moderation-table.php:378
-#: includes/class-fictop-moderation-table.php:493
+#: includes/class-fictop-blocks-table.php:521
+#: includes/class-fictop-blocks-table.php:640
+#: includes/class-fictop-messages-table.php:391
+#: includes/class-fictop-moderation-table.php:329
+#: includes/class-fictop-moderation-table.php:342
+#: includes/class-fictop-moderation-table.php:375
+#: includes/class-fictop-moderation-table.php:475
 msgid "(No Title)"
 msgstr "（无标题）"
 
-#: includes/class-fictop-blocks-table.php:535
+#: includes/class-fictop-blocks-table.php:530
 msgid "(No Story Title)"
 msgstr "（无作品标题）"
 
 #. translators: %s: story title
-#: includes/class-fictop-blocks-table.php:538
-#: includes/class-fictop-moderation-table.php:334
+#: includes/class-fictop-blocks-table.php:533
+#: includes/class-fictop-moderation-table.php:331
 #, php-format
 msgid "Story: %s"
 msgstr "作品：%s"
 
-#: includes/class-fictop-blocks-table.php:575
+#: includes/class-fictop-blocks-table.php:570
 #: includes/class-fictop-settings.php:1668
 msgid "Manual"
 msgstr "手动"
 
-#: includes/class-fictop-blocks-table.php:598
-#: includes/class-fictop-blocks-table.php:663
-#: includes/class-fictop-moderation-table.php:623
+#: includes/class-fictop-blocks-table.php:593
+#: includes/class-fictop-blocks-table.php:658
+#: includes/class-fictop-moderation-table.php:605
 msgid "Unknown moderator"
 msgstr "未知版主"
 
-#: includes/class-fictop-blocks-table.php:616
+#: includes/class-fictop-blocks-table.php:611
 msgid "(No content)"
 msgstr "（无内容）"
 
-#: includes/class-fictop-blocks-table.php:642
+#: includes/class-fictop-blocks-table.php:637
 msgid "(Deleted post)"
 msgstr "（文章已删除）"
 
-#: includes/class-fictop-blocks-table.php:711
+#: includes/class-fictop-blocks-table.php:706
 msgid "Unblacklist"
 msgstr "移出黑名单"
 
@@ -3288,8 +3291,8 @@ msgstr "评论数据无效。"
 
 #: includes/class-fictop-comments.php:339
 #: includes/class-fictop-comments.php:412
-#: includes/class-fictop-moderation-table.php:1116
-#: includes/class-fictop-moderation-table.php:1351
+#: includes/class-fictop-moderation-table.php:1098
+#: includes/class-fictop-moderation-table.php:1334
 msgid "Comment not found."
 msgstr "未找到评论。"
 
@@ -3330,7 +3333,7 @@ msgid "Failed to delete comment."
 msgstr "无法删除评论。"
 
 #: includes/class-fictop-comments.php:442
-#: includes/class-fictop-moderation.php:627
+#: includes/class-fictop-moderation.php:633
 msgid "Comment deleted successfully."
 msgstr "评论已删除。"
 
@@ -3452,28 +3455,29 @@ msgid "(Current)"
 msgstr "（当前）"
 
 #: includes/class-fictop-core.php:1082
-#: includes/class-fictop-core.php:1209
+#: includes/class-fictop-core.php:1211
 #: includes/class-fictop-post-types.php:61
-#: includes/functions.php:2657
-#: includes/functions.php:2663
-#: includes/functions.php:2765
+#: includes/functions.php:2679
+#: includes/functions.php:2685
+#: includes/functions.php:2787
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1015
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:89
 msgid "Edit Story"
 msgstr "编辑作品"
 
 #: includes/class-fictop-core.php:1093
+#: includes/class-fictop-moderation.php:410
 #: assets/js/fictopolis-frontend.js:280
 msgid "Delete Story"
 msgstr "删除作品"
 
 #: includes/class-fictop-core.php:1115
-#: includes/class-fictop-core.php:1236
+#: includes/class-fictop-core.php:1238
 msgid "Unfeature Story"
 msgstr "取消精选作品"
 
 #: includes/class-fictop-core.php:1116
-#: includes/class-fictop-core.php:1237
+#: includes/class-fictop-core.php:1239
 msgid "Feature Story"
 msgstr "设为精选作品"
 
@@ -3483,45 +3487,46 @@ msgid "Unblock Story"
 msgstr "解除屏蔽作品"
 
 #: includes/class-fictop-core.php:1138
-#: includes/class-fictop-core.php:1707
-#: includes/class-fictop-core.php:1714
+#: includes/class-fictop-core.php:1711
+#: includes/class-fictop-core.php:1718
 #: includes/functions.php:2483
 #: assets/js/fictopolis-admin-bar.js:92
 #: assets/js/fictopolis-admin-bar.js:102
 msgid "Block Story"
 msgstr "屏蔽作品"
 
-#: includes/class-fictop-core.php:1169
-#: includes/class-fictop-core.php:1693
+#: includes/class-fictop-core.php:1170
+#: includes/class-fictop-core.php:1697
+#: includes/class-fictop-moderation.php:409
 #: includes/class-fictop-stories-table.php:114
-#: includes/class-fictop-stories-table.php:621
+#: includes/class-fictop-stories-table.php:634
 msgid "Change Author"
 msgstr "更换作者"
 
-#: includes/class-fictop-core.php:1198
+#: includes/class-fictop-core.php:1200
 #: includes/class-fictop-post-types.php:127
-#: includes/functions.php:2750
-#: includes/functions.php:2756
+#: includes/functions.php:2772
+#: includes/functions.php:2778
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:136
 msgid "Edit Chapter"
 msgstr "编辑章节"
 
-#: includes/class-fictop-core.php:1225
-#: includes/class-fictop-core.php:1764
-#: includes/functions.php:2712
-#: includes/functions.php:2805
+#: includes/class-fictop-core.php:1227
+#: includes/class-fictop-core.php:1768
+#: includes/functions.php:2734
+#: includes/functions.php:2827
 msgid "Message Author"
 msgstr "给作者发消息"
 
-#: includes/class-fictop-core.php:1260
+#: includes/class-fictop-core.php:1262
 #: includes/functions.php:2557
 msgid "Unblock Chapter"
 msgstr "解除屏蔽章节"
 
-#: includes/class-fictop-core.php:1260
-#: includes/class-fictop-core.php:1707
-#: includes/class-fictop-core.php:1714
+#: includes/class-fictop-core.php:1262
+#: includes/class-fictop-core.php:1711
+#: includes/class-fictop-core.php:1718
 #: includes/functions.php:2564
 #: templates/template-story-form.php:1536
 #: templates/template-story-form.php:1538
@@ -3530,16 +3535,16 @@ msgstr "解除屏蔽章节"
 msgid "Block Chapter"
 msgstr "屏蔽章节"
 
-#: includes/class-fictop-core.php:1288
-#: includes/class-fictop-core.php:1673
-#: includes/class-fictop-stories-table.php:684
+#: includes/class-fictop-core.php:1291
+#: includes/class-fictop-core.php:1677
+#: includes/class-fictop-stories-table.php:702
 msgid "Change Story Author"
 msgstr "更换作品作者"
 
-#: includes/class-fictop-core.php:1317
+#: includes/class-fictop-core.php:1321
 #: includes/class-fictop-menu.php:111
-#: includes/functions.php:2839
-#: includes/functions.php:3323
+#: includes/functions.php:2861
+#: includes/functions.php:3345
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1021
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:238
 #: templates/template-dashboard.php:124
@@ -3548,167 +3553,167 @@ msgstr "更换作品作者"
 msgid "Edit Profile"
 msgstr "编辑个人资料"
 
-#: includes/class-fictop-core.php:1331
-#: includes/class-fictop-core.php:1788
-#: includes/functions.php:2873
+#: includes/class-fictop-core.php:1335
+#: includes/class-fictop-core.php:1792
+#: includes/functions.php:2895
 msgid "Message User"
 msgstr "给用户发消息"
 
-#: includes/class-fictop-core.php:1345
-#: includes/class-fictop-core.php:1800
-#: includes/class-fictop-core.php:1802
-#: includes/class-fictop-core.php:2070
-#: includes/functions.php:2881
-#: includes/functions.php:2892
+#: includes/class-fictop-core.php:1349
+#: includes/class-fictop-core.php:1804
+#: includes/class-fictop-core.php:1806
+#: includes/class-fictop-core.php:2074
+#: includes/functions.php:2903
+#: includes/functions.php:2914
 msgid "Unblock User"
 msgstr "解除屏蔽用户"
 
-#: includes/class-fictop-core.php:1345
-#: includes/class-fictop-core.php:1799
-#: includes/class-fictop-core.php:1802
-#: includes/class-fictop-core.php:2069
-#: includes/functions.php:2880
-#: includes/functions.php:2892
+#: includes/class-fictop-core.php:1349
+#: includes/class-fictop-core.php:1803
+#: includes/class-fictop-core.php:1806
+#: includes/class-fictop-core.php:2073
+#: includes/functions.php:2902
+#: includes/functions.php:2914
 msgid "Block User"
 msgstr "屏蔽用户"
 
-#: includes/class-fictop-core.php:1363
+#: includes/class-fictop-core.php:1367
 msgid "You are not allowed to change the preview mode."
 msgstr "您无法切换预览模式。"
 
-#: includes/class-fictop-core.php:1386
+#: includes/class-fictop-core.php:1390
 msgid "You are not allowed to feature stories."
 msgstr "您无法设置精选作品。"
 
-#: includes/class-fictop-core.php:1393
-#: includes/class-fictop-core.php:1423
-#: includes/class-fictop-core.php:2282
+#: includes/class-fictop-core.php:1397
+#: includes/class-fictop-core.php:1427
+#: includes/class-fictop-core.php:2286
 msgid "Invalid story."
 msgstr "作品无效。"
 
-#: includes/class-fictop-core.php:1416
+#: includes/class-fictop-core.php:1420
 msgid "You are not allowed to block stories."
 msgstr "您无法屏蔽作品。"
 
-#: includes/class-fictop-core.php:1568
-#: includes/functions.php:6036
+#: includes/class-fictop-core.php:1572
+#: includes/functions.php:6058
 msgid "Your account has been suspended."
 msgstr "您的账号已被封禁。"
 
-#: includes/class-fictop-core.php:1583
+#: includes/class-fictop-core.php:1587
 msgid "You can view your content but cannot create or edit stories."
 msgstr "您可以查看自己的内容，但无法创建或编辑作品。"
 
-#: includes/class-fictop-core.php:1592
-#: includes/functions.php:6523
+#: includes/class-fictop-core.php:1596
+#: includes/functions.php:6545
 #: templates/template-dashboard.php:559
 msgid "Messaging Unavailable"
 msgstr "消息不可用"
 
-#: includes/class-fictop-core.php:1603
-#: includes/class-fictop-core.php:1605
-#: includes/class-fictop-core.php:2036
-#: includes/functions.php:6533
-#: includes/functions.php:6535
+#: includes/class-fictop-core.php:1607
+#: includes/class-fictop-core.php:1609
+#: includes/class-fictop-core.php:2040
+#: includes/functions.php:6555
+#: includes/functions.php:6557
 #: templates/template-dashboard.php:348
 #: templates/template-dashboard.php:568
 #: templates/template-dashboard.php:570
 msgid "Open Moderation Chat"
 msgstr "打开与版务的对话"
 
-#: includes/class-fictop-core.php:1605
-#: includes/functions.php:6535
+#: includes/class-fictop-core.php:1609
+#: includes/functions.php:6557
 msgid "Message Moderation"
 msgstr "联系版务"
 
-#: includes/class-fictop-core.php:1674
+#: includes/class-fictop-core.php:1678
 msgid "Changing the author removes the original author edit ownership for this story."
 msgstr "更换作者后，原作者将无法再编辑此作品。"
 
-#: includes/class-fictop-core.php:1675
+#: includes/class-fictop-core.php:1679
 msgid "Select the new author"
 msgstr "选择新作者"
 
-#: includes/class-fictop-core.php:1677
-#: includes/class-fictop-stories-table.php:694
+#: includes/class-fictop-core.php:1681
+#: includes/class-fictop-stories-table.php:712
 msgid "-- Select Author --"
 msgstr "-- 选择作者 --"
 
-#: includes/class-fictop-core.php:1709
+#: includes/class-fictop-core.php:1713
 #: assets/js/fictopolis-admin-bar.js:98
 msgid "Choose a reason and optional details for the author before blocking this story."
 msgstr "屏蔽此作品前，请选择原因，并可填写给作者的说明。"
 
-#: includes/class-fictop-core.php:1710
+#: includes/class-fictop-core.php:1714
 #: templates/template-story-form.php:1537
 #: assets/js/fictopolis-admin-bar.js:97
 msgid "Choose a reason and optional details for the author before blocking this chapter."
 msgstr "屏蔽此章节前，请选择原因，并可填写给作者的说明。"
 
-#: includes/class-fictop-core.php:1725
+#: includes/class-fictop-core.php:1729
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1242
 msgid "Select a reason:"
 msgstr "选择原因："
 
-#: includes/class-fictop-core.php:1733
+#: includes/class-fictop-core.php:1737
 msgid "Optional details for the author:"
 msgstr "给作者的说明（可选）："
 
-#: includes/class-fictop-core.php:1734
+#: includes/class-fictop-core.php:1738
 msgid "Add a short explanation for the author."
 msgstr "请为作者写一段简短的说明。"
 
-#: includes/class-fictop-core.php:1763
-#: includes/class-fictop-core.php:1787
-#: includes/class-fictop-core.php:2037
-#: includes/functions.php:2697
-#: includes/functions.php:2790
-#: includes/functions.php:2858
+#: includes/class-fictop-core.php:1767
+#: includes/class-fictop-core.php:1791
+#: includes/class-fictop-core.php:2041
+#: includes/functions.php:2719
+#: includes/functions.php:2812
+#: includes/functions.php:2880
 #: templates/template-dashboard.php:351
 msgid "Open Conversation"
 msgstr "打开对话"
 
-#: includes/class-fictop-core.php:2011
+#: includes/class-fictop-core.php:2015
 msgid "Rating submitted!"
 msgstr "评分已提交！"
 
-#: includes/class-fictop-core.php:2012
+#: includes/class-fictop-core.php:2016
 msgid "Rating updated!"
 msgstr "评分已更新！"
 
-#: includes/class-fictop-core.php:2018
+#: includes/class-fictop-core.php:2022
 msgid "Subscription successful!"
 msgstr "订阅成功！"
 
-#: includes/class-fictop-core.php:2020
+#: includes/class-fictop-core.php:2024
 msgid "Too many requests. Please wait a moment."
 msgstr "请求过多，请稍候。"
 
-#: includes/class-fictop-core.php:2021
+#: includes/class-fictop-core.php:2025
 msgid "You must be logged in to do that."
 msgstr "您必须登录才能这样做。"
 
-#: includes/class-fictop-core.php:2022
+#: includes/class-fictop-core.php:2026
 msgid "Copied link."
 msgstr "链接已复制。"
 
-#: includes/class-fictop-core.php:2023
+#: includes/class-fictop-core.php:2027
 msgid "Copy this link:"
 msgstr "复制此链接："
 
-#: includes/class-fictop-core.php:2025
+#: includes/class-fictop-core.php:2029
 msgid "Please choose a report reason."
 msgstr "请选择举报原因。"
 
-#: includes/class-fictop-core.php:2026
+#: includes/class-fictop-core.php:2030
 msgid "Please add details when selecting Other."
 msgstr "选择“其他”时，请提供更多详情。"
 
-#: includes/class-fictop-core.php:2028
+#: includes/class-fictop-core.php:2032
 msgid "Reported"
 msgstr "已举报"
 
-#: includes/class-fictop-core.php:2029
+#: includes/class-fictop-core.php:2033
 #: includes/class-fictop-moderation-table.php:49
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:759
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:760
@@ -3717,231 +3722,232 @@ msgstr "已举报"
 msgid "Report"
 msgstr "举报"
 
-#: includes/class-fictop-core.php:2031
+#: includes/class-fictop-core.php:2035
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "无法加载 reCAPTCHA。请刷新页面后重试。"
 
-#: includes/class-fictop-core.php:2032
+#: includes/class-fictop-core.php:2036
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "请完成 reCAPTCHA 验证后重试。"
 
-#: includes/class-fictop-core.php:2033
+#: includes/class-fictop-core.php:2037
 #: includes/class-fictop-featured-stories.php:508
 #: includes/class-fictop-featured-stories.php:512
 #: includes/class-fictop-stories-table.php:109
-#: includes/class-fictop-stories-table.php:617
+#: includes/class-fictop-stories-table.php:629
 msgid "Feature"
 msgstr "设为精选"
 
-#: includes/class-fictop-core.php:2034
+#: includes/class-fictop-core.php:2038
 msgid "Unfeature"
 msgstr "取消精选"
 
-#: includes/class-fictop-core.php:2038
+#: includes/class-fictop-core.php:2042
 #: includes/class-fictop-moderation-messages.php:343
 msgid "Failed to send message. Please try again."
 msgstr "无法发送消息，请重试。"
 
-#: includes/class-fictop-core.php:2040
+#: includes/class-fictop-core.php:2044
 msgid "Please enter a message before sending."
 msgstr "请先填写消息再发送。"
 
-#: includes/class-fictop-core.php:2042
+#: includes/class-fictop-core.php:2046
 msgid "No messages yet. Send the first message to moderation."
 msgstr "还没有消息。向版务发送第一条消息吧。"
 
-#: includes/class-fictop-core.php:2043
+#: includes/class-fictop-core.php:2047
 msgid "No messages yet in this conversation."
 msgstr "此对话中还没有消息。"
 
-#: includes/class-fictop-core.php:2044
+#: includes/class-fictop-core.php:2048
 msgid "New moderator reply"
 msgstr "版主的新回复"
 
-#: includes/class-fictop-core.php:2045
+#: includes/class-fictop-core.php:2049
 msgid "This conversation is closed."
 msgstr "此对话已关闭。"
 
-#: includes/class-fictop-core.php:2046
+#: includes/class-fictop-core.php:2050
 msgid "Moderation has not started this conversation yet."
 msgstr "版务尚未开始此对话。"
 
-#: includes/class-fictop-core.php:2047
+#: includes/class-fictop-core.php:2051
 msgid "Preview mode: this account is not actually banned."
 msgstr "预览模式：此账号并未真正被封禁。"
 
-#: includes/class-fictop-core.php:2048
-#: includes/functions.php:6384
+#: includes/class-fictop-core.php:2052
+#: includes/functions.php:6406
 msgid "Moderation Chat"
 msgstr "与版务的对话"
 
-#: includes/class-fictop-core.php:2049
+#: includes/class-fictop-core.php:2053
 msgid "Direct Moderation Message"
 msgstr "版务私信"
 
-#: includes/class-fictop-core.php:2050
+#: includes/class-fictop-core.php:2054
 msgid "Use this chat to discuss a restriction with moderators."
 msgstr "通过此对话与版主沟通有关限制的问题。"
 
-#: includes/class-fictop-core.php:2051
+#: includes/class-fictop-core.php:2055
 msgid "Use this chat to reply to a moderator-initiated conversation."
 msgstr "通过此对话回复版务的消息。"
 
-#: includes/class-fictop-core.php:2052
+#: includes/class-fictop-core.php:2056
 msgid "Use this chat to send direct messages to this user."
 msgstr "通过此对话向该用户发送私信。"
 
-#: includes/class-fictop-core.php:2053
-#: includes/class-fictop-core.php:2054
-#: includes/functions.php:6394
+#: includes/class-fictop-core.php:2057
+#: includes/class-fictop-core.php:2058
+#: includes/functions.php:6416
 msgid "Send message:"
 msgstr "发送消息："
 
-#: includes/class-fictop-core.php:2055
+#: includes/class-fictop-core.php:2059
 msgid "Write your message to moderation..."
 msgstr "写下给版务的消息..."
 
-#: includes/class-fictop-core.php:2056
-#: includes/functions.php:6400
+#: includes/class-fictop-core.php:2060
+#: includes/functions.php:6422
 msgid "Write your message..."
 msgstr "写下您的消息..."
 
-#: includes/class-fictop-core.php:2057
-#: includes/class-fictop-core.php:2058
-#: includes/functions.php:6409
+#: includes/class-fictop-core.php:2061
+#: includes/class-fictop-core.php:2062
+#: includes/functions.php:6431
 msgid "Send Message"
 msgstr "发送消息"
 
-#: includes/class-fictop-core.php:2060
+#: includes/class-fictop-core.php:2064
 msgid "Block this chapter? Authors will be limited to view-only access."
 msgstr "屏蔽此章节？作者将只能查看，不能编辑。"
 
-#: includes/class-fictop-core.php:2061
+#: includes/class-fictop-core.php:2065
 msgid "Unblock this chapter?"
 msgstr "解除对此章节的屏蔽？"
 
-#: includes/class-fictop-core.php:2063
-#: includes/class-fictop-core.php:2076
+#: includes/class-fictop-core.php:2067
+#: includes/class-fictop-core.php:2080
 msgid "Unblocking..."
 msgstr "正在解除屏蔽..."
 
 #. translators: %s: user display name
-#: includes/class-fictop-core.php:2072
+#: includes/class-fictop-core.php:2076
 #, php-format
 msgid "Block %s?"
 msgstr "屏蔽%s？"
 
 #. translators: %s: user display name
-#: includes/class-fictop-core.php:2074
+#: includes/class-fictop-core.php:2078
 #, php-format
 msgid "Unblock %s?"
 msgstr "解除屏蔽%s？"
 
-#: includes/class-fictop-core.php:2107
+#: includes/class-fictop-core.php:2111
 #: templates/template-dashboard.php:958
 msgid "No recent activity"
 msgstr "没有最近动态"
 
-#: includes/class-fictop-core.php:2108
+#: includes/class-fictop-core.php:2112
 #: templates/template-dashboard.php:866
 msgid "Show more"
 msgstr "显示更多"
 
-#: includes/class-fictop-core.php:2109
+#: includes/class-fictop-core.php:2113
 #: includes/shortcodes/class-fictop-shortcodes-search.php:765
 #: templates/template-dashboard.php:870
 msgid "Clear all"
 msgstr "全部清除"
 
-#: includes/class-fictop-core.php:2110
-#: includes/class-fictop-moderation-table.php:673
+#: includes/class-fictop-core.php:2114
+#: includes/class-fictop-moderation-table.php:655
 #: templates/template-dashboard.php:852
 #: assets/js/fictopolis-frontend.js:2151
 msgid "Dismiss"
 msgstr "关闭"
 
-#: includes/class-fictop-core.php:2130
+#: includes/class-fictop-core.php:2134
 msgid "Load more..."
 msgstr "加载更多..."
 
 #. translators: %s: maximum size, e.g. "1 MB"
-#: includes/class-fictop-core.php:2175
+#: includes/class-fictop-core.php:2179
 #, php-format
 msgid "The image exceeds the maximum size of %s."
 msgstr "图片超过 %s 的大小上限。"
 
-#: includes/class-fictop-core.php:2181
+#: includes/class-fictop-core.php:2185
 #: templates/template-series-form.php:165
 msgid "Cover image"
 msgstr "封面图片"
 
-#: includes/class-fictop-core.php:2182
+#: includes/class-fictop-core.php:2186
 msgid "Uploading..."
 msgstr "正在上传..."
 
-#: includes/class-fictop-core.php:2183
+#: includes/class-fictop-core.php:2187
 msgid "The upload failed. Please try again."
 msgstr "上传失败，请重试。"
 
-#: includes/class-fictop-core.php:2184
+#: includes/class-fictop-core.php:2188
 msgid "Please choose an image file."
 msgstr "请选择图片文件。"
 
-#: includes/class-fictop-core.php:2208
-#: includes/class-fictop-core.php:2233
-#: includes/functions.php:3887
+#: includes/class-fictop-core.php:2212
+#: includes/class-fictop-core.php:2237
+#: includes/functions.php:3909
 #: includes/shortcodes/class-fictop-shortcodes-search.php:632
 msgid "Remove fandom"
 msgstr "移除同人圈"
 
-#: includes/class-fictop-core.php:2232
+#: includes/class-fictop-core.php:2236
 #: templates/template-story-form.php:767
 msgid "Remove translation link"
 msgstr "移除翻译链接"
 
-#: includes/class-fictop-core.php:2258
+#: includes/class-fictop-core.php:2262
 #: templates/template-story-form.php:812
 msgid "Remove co-author"
 msgstr "移除合著者"
 
-#: includes/class-fictop-core.php:2259
-#: includes/class-fictop-moderation-table.php:307
-#: includes/class-fictop-moderation-table.php:771
+#: includes/class-fictop-core.php:2263
+#: includes/class-fictop-moderation-table.php:304
+#: includes/class-fictop-moderation-table.php:753
+#: includes/class-fictop-moderation.php:529
 #: templates/template-story-form.php:810
 #: templates/template-story-form.php:1468
 msgid "Pending"
 msgstr "待处理"
 
-#: includes/class-fictop-core.php:2281
+#: includes/class-fictop-core.php:2285
 msgid "Failed to process invitation response."
 msgstr "无法处理对邀请的回复。"
 
-#: includes/class-fictop-core.php:2441
-#: includes/class-fictop-core.php:2491
+#: includes/class-fictop-core.php:2445
+#: includes/class-fictop-core.php:2495
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "屏蔽的补充说明不能超过 1000 个字符。"
 
-#: includes/class-fictop-core.php:2793
+#: includes/class-fictop-core.php:2797
 msgid "Main page template"
 msgstr "主页面模板"
 
-#: includes/class-fictop-core.php:2794
+#: includes/class-fictop-core.php:2798
 msgid "Single story template"
 msgstr "作品模板"
 
-#: includes/class-fictop-core.php:2795
+#: includes/class-fictop-core.php:2799
 msgid "Single chapter template"
 msgstr "章节模板"
 
-#: includes/class-fictop-core.php:2838
+#: includes/class-fictop-core.php:2842
 msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
 msgstr "插件的“templates”文件夹不存在或无法读取。请重新安装插件以恢复。"
 
-#: includes/class-fictop-core.php:2850
+#: includes/class-fictop-core.php:2854
 msgid "Some template files are missing:"
 msgstr "缺少一些模板文件："
 
-#: includes/class-fictop-core.php:2856
+#: includes/class-fictop-core.php:2860
 msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
 msgstr "在文件恢复之前，部分页面可能无法正常工作。请重新安装插件以恢复文件。"
 
@@ -4020,43 +4026,43 @@ msgstr "分类数据表已重建。"
 msgid "Classification tables are still missing after the rebuild attempt."
 msgstr "尝试重建后仍缺少分类数据表。"
 
-#: includes/class-fictop-database-setup.php:1285
+#: includes/class-fictop-database-setup.php:1304
 #: includes/class-fictop-home.php:142
 msgid "Welcome to the Fanfiction Archive"
 msgstr "欢迎来到同人小说库"
 
-#: includes/class-fictop-database-setup.php:1286
+#: includes/class-fictop-database-setup.php:1305
 msgid "Discover amazing stories written by talented authors in our community."
 msgstr "发现社区中才华横溢的作者写下的精彩作品。"
 
-#: includes/class-fictop-database-setup.php:1287
+#: includes/class-fictop-database-setup.php:1306
 msgid "Browse Stories"
 msgstr "探索作品"
 
-#: includes/class-fictop-database-setup.php:1288
+#: includes/class-fictop-database-setup.php:1307
 msgid "Explore our collection of fanfiction stories across multiple genres and fandoms. Find your next favorite read!"
 msgstr "浏览我们收录的各种类型和同人圈的同人小说，找到您的下一部心头好！"
 
-#: includes/class-fictop-database-setup.php:1289
+#: includes/class-fictop-database-setup.php:1308
 #: includes/shortcodes/class-fictop-shortcodes-search.php:883
 msgid "View All Stories"
 msgstr "查看所有作品"
 
-#: includes/class-fictop-database-setup.php:1290
+#: includes/class-fictop-database-setup.php:1309
 msgid "Join Our Community"
 msgstr "加入我们的社区"
 
-#: includes/class-fictop-database-setup.php:1291
+#: includes/class-fictop-database-setup.php:1310
 #: includes/class-fictop-home.php:143
 msgid "Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers."
 msgstr "成为我们创作社区的一员！分享您的作品，收获读者的反馈，结识其他写作者。"
 
-#: includes/class-fictop-database-setup.php:1292
+#: includes/class-fictop-database-setup.php:1311
 #: includes/class-fictop-home.php:451
 msgid "Create Account"
 msgstr "注册账号"
 
-#: includes/class-fictop-database-setup.php:1342
+#: includes/class-fictop-database-setup.php:1361
 #: includes/class-fictop-display.php:80
 #: includes/class-fictop-display.php:95
 #: includes/class-fictop-stories-table.php:72
@@ -4067,9 +4073,9 @@ msgstr "注册账号"
 msgid "Views"
 msgstr "浏览量"
 
-#: includes/class-fictop-database-setup.php:1342
-#: includes/class-fictop-moderation-table.php:847
-#: includes/class-fictop-moderation.php:311
+#: includes/class-fictop-database-setup.php:1361
+#: includes/class-fictop-moderation-table.php:829
+#: includes/class-fictop-moderation.php:313
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
 #: includes/class-fictop-settings.php:1084
@@ -4081,13 +4087,13 @@ msgstr "浏览量"
 msgid "Chapters"
 msgstr "章节"
 
-#: includes/class-fictop-database-setup.php:1342
+#: includes/class-fictop-database-setup.php:1361
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:281
 #: templates/template-story-view.php:60
 msgid "Words"
 msgstr "字数"
 
-#: includes/class-fictop-database-setup.php:1342
+#: includes/class-fictop-database-setup.php:1361
 #: includes/class-fictop-display.php:81
 #: includes/class-fictop-display.php:98
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:287
@@ -4096,7 +4102,7 @@ msgstr "字数"
 msgid "Likes"
 msgstr "点赞"
 
-#: includes/class-fictop-database-setup.php:1342
+#: includes/class-fictop-database-setup.php:1361
 #: includes/class-fictop-display.php:82
 #: includes/class-fictop-display.php:99
 #: includes/shortcodes/class-fictop-shortcodes-search.php:720
@@ -4104,10 +4110,10 @@ msgstr "点赞"
 msgid "Followers"
 msgstr "关注者"
 
-#: includes/class-fictop-database-setup.php:1342
-#: includes/class-fictop-database-setup.php:1346
-#: includes/class-fictop-moderation-table.php:853
-#: includes/class-fictop-moderation.php:312
+#: includes/class-fictop-database-setup.php:1361
+#: includes/class-fictop-database-setup.php:1365
+#: includes/class-fictop-moderation-table.php:835
+#: includes/class-fictop-moderation.php:315
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:290
 #: includes/shortcodes/class-fictop-shortcodes-search.php:716
 #: templates/template-chapter-view.php:67
@@ -4117,19 +4123,19 @@ msgstr "关注者"
 msgid "Comments"
 msgstr "评论"
 
-#: includes/class-fictop-database-setup.php:1346
+#: includes/class-fictop-database-setup.php:1365
 msgid "Visible since:"
 msgstr "公开于："
 
-#: includes/class-fictop-database-setup.php:1346
+#: includes/class-fictop-database-setup.php:1365
 msgid "Rate this chapter"
 msgstr "为此章节评分"
 
-#: includes/class-fictop-database-setup.php:1420
+#: includes/class-fictop-database-setup.php:1439
 msgid "Failed to create reports table."
 msgstr "无法创建举报数据表。"
 
-#: includes/class-fictop-database-setup.php:1446
+#: includes/class-fictop-database-setup.php:1465
 msgid "Failed to create blacklist table."
 msgstr "无法创建黑名单数据表。"
 
@@ -4149,8 +4155,8 @@ msgstr "封面"
 #: includes/class-fictop-taxonomies-admin.php:765
 #: includes/fictop-story-card.php:1121
 #: includes/functions.php:1392
-#: includes/functions.php:3829
-#: includes/functions.php:5276
+#: includes/functions.php:3851
+#: includes/functions.php:5298
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:117
 msgid "Fandoms"
 msgstr "同人圈"
@@ -4189,7 +4195,7 @@ msgstr "简介"
 #: includes/class-fictop-taxonomies.php:173
 #: includes/fictop-story-card.php:1184
 #: includes/functions.php:1390
-#: includes/functions.php:5266
+#: includes/functions.php:5288
 #: includes/shortcodes/class-fictop-shortcodes-search.php:442
 #: templates/template-story-form.php:602
 msgid "Genres"
@@ -4200,7 +4206,7 @@ msgstr "类型"
 #: includes/class-fictop-taxonomies-admin.php:111
 #: includes/fictop-story-card.php:1214
 #: includes/functions.php:1393
-#: includes/functions.php:5295
+#: includes/functions.php:5317
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr "预警"
@@ -4281,7 +4287,7 @@ msgstr "为章节评分和点赞"
 
 #: includes/class-fictop-email-queue.php:182
 #: includes/class-fictop-users-admin.php:196
-#: includes/class-fictop-users-admin.php:688
+#: includes/class-fictop-users-admin.php:665
 msgid "Reader"
 msgstr "读者"
 
@@ -4576,12 +4582,12 @@ msgstr "无法写入文件。请检查服务器的可用磁盘空间。"
 #: includes/class-fictop-fandoms.php:318
 #: includes/class-fictop-moderation-stamps.php:367
 #: includes/class-fictop-moderation-stamps.php:460
-#: includes/class-fictop-moderation.php:343
+#: includes/class-fictop-moderation.php:346
 #: includes/class-fictop-redirects.php:92
 #: includes/class-fictop-redirects.php:97
 #: includes/class-fictop-settings.php:1173
 #: includes/class-fictop-settings.php:1183
-#: includes/class-fictop-stories-table.php:287
+#: includes/class-fictop-stories-table.php:299
 #: includes/class-fictop-wizard.php:946
 #: includes/fictop-story-card.php:1220
 #: includes/shortcodes/class-fictop-shortcodes-story.php:705
@@ -4690,9 +4696,9 @@ msgstr "最后更新："
 #. translators: %s: date
 #: includes/class-fictop-follows.php:757
 #: includes/functions.php:47
-#: includes/functions.php:5983
-#: includes/functions.php:6047
-#: includes/functions.php:6336
+#: includes/functions.php:6005
+#: includes/functions.php:6069
+#: includes/functions.php:6358
 #, php-format
 msgid "on %s"
 msgstr "（%s）"
@@ -5241,13 +5247,13 @@ msgid "No rights reserved. Anyone can use, modify, or distribute this work for a
 msgstr "不保留任何权利。任何人都可以出于任何目的使用、修改或分发此作品。"
 
 #: includes/class-fictop-menu.php:74
-#: includes/functions.php:3226
-#: includes/functions.php:3543
+#: includes/functions.php:3248
+#: includes/functions.php:3565
 msgid "Home"
 msgstr "首页"
 
 #: includes/class-fictop-menu.php:75
-#: includes/functions.php:3479
+#: includes/functions.php:3501
 msgid "Browse"
 msgstr "探索"
 
@@ -5280,8 +5286,8 @@ msgstr "最受欢迎"
 #: includes/class-fictop-menu.php:96
 #: includes/class-fictop-templates.php:878
 #: includes/class-fictop-url-manager.php:1059
-#: includes/functions.php:3442
-#: includes/functions.php:3463
+#: includes/functions.php:3464
+#: includes/functions.php:3485
 msgid "Members"
 msgstr "成员"
 
@@ -5295,14 +5301,14 @@ msgstr "写作品"
 #: includes/class-fictop-url-config.php:409
 #: includes/class-fictop-url-manager.php:1055
 #: includes/class-fictop-url-schema.php:175
-#: includes/functions.php:2681
-#: includes/functions.php:2774
-#: includes/functions.php:3235
-#: includes/functions.php:3243
-#: includes/functions.php:3274
-#: includes/functions.php:3318
-#: includes/functions.php:3409
-#: includes/functions.php:3425
+#: includes/functions.php:2703
+#: includes/functions.php:2796
+#: includes/functions.php:3257
+#: includes/functions.php:3265
+#: includes/functions.php:3296
+#: includes/functions.php:3340
+#: includes/functions.php:3431
+#: includes/functions.php:3447
 msgid "Dashboard"
 msgstr "控制台"
 
@@ -5347,9 +5353,9 @@ msgid "Adds \"Fanfiction\" to the end of the menu that you choose, with the link
 msgstr "将“Fanfiction”添加到所选菜单的末尾，其中包含作品、成员和账号的链接。之后您可以像其他项目一样移动或更改它。"
 
 #: includes/class-fictop-messages-table.php:123
-#: includes/class-fictop-messages-table.php:466
+#: includes/class-fictop-messages-table.php:452
 #: includes/class-fictop-moderation-table.php:66
-#: includes/class-fictop-moderation-table.php:609
+#: includes/class-fictop-moderation-table.php:591
 msgid "View message"
 msgstr "查看消息"
 
@@ -5357,59 +5363,59 @@ msgstr "查看消息"
 msgid "Review submitted"
 msgstr "审核已提交"
 
-#: includes/class-fictop-messages-table.php:281
+#: includes/class-fictop-messages-table.php:278
 msgid "Internal Note:"
 msgstr "内部备注："
 
-#: includes/class-fictop-messages-table.php:297
+#: includes/class-fictop-messages-table.php:294
 msgid "Reply to Author:"
 msgstr "给作者的回复："
 
-#: includes/class-fictop-messages-table.php:339
-#: includes/class-fictop-messages-table.php:387
-#: includes/class-fictop-messages-table.php:418
+#: includes/class-fictop-messages-table.php:336
+#: includes/class-fictop-messages-table.php:379
+#: includes/class-fictop-messages-table.php:407
 msgid "(Deleted User)"
 msgstr "（用户已删除）"
 
-#: includes/class-fictop-messages-table.php:355
+#: includes/class-fictop-messages-table.php:347
+#: includes/class-fictop-moderation-table.php:551
 #: includes/class-fictop-moderation-table.php:569
-#: includes/class-fictop-moderation-table.php:587
 msgid "Blacklisted"
 msgstr "已在黑名单"
 
-#: includes/class-fictop-messages-table.php:360
-#: includes/class-fictop-moderation-table.php:575
-#: includes/class-fictop-moderation-table.php:592
+#: includes/class-fictop-messages-table.php:352
+#: includes/class-fictop-moderation-table.php:557
+#: includes/class-fictop-moderation-table.php:574
 msgid "Blacklist"
 msgstr "黑名单"
 
-#: includes/class-fictop-messages-table.php:386
+#: includes/class-fictop-messages-table.php:378
 msgid "Direct message:"
 msgstr "私信："
 
-#: includes/class-fictop-messages-table.php:393
+#: includes/class-fictop-messages-table.php:382
 msgid "Profile chat"
 msgstr "个人资料对话"
 
-#: includes/class-fictop-messages-table.php:401
-#: includes/class-fictop-moderation-table.php:450
+#: includes/class-fictop-messages-table.php:390
+#: includes/class-fictop-moderation-table.php:432
 msgid "Story:"
 msgstr "作品："
 
-#: includes/class-fictop-messages-table.php:401
-#: includes/class-fictop-moderation-table.php:452
+#: includes/class-fictop-messages-table.php:390
+#: includes/class-fictop-moderation-table.php:434
 msgid "Chapter:"
 msgstr "章节："
 
-#: includes/class-fictop-messages-table.php:417
+#: includes/class-fictop-messages-table.php:406
 msgid "User:"
 msgstr "用户："
 
-#: includes/class-fictop-messages-table.php:424
+#: includes/class-fictop-messages-table.php:410
 msgid "Suspended"
 msgstr "已封禁"
 
-#: includes/class-fictop-messages-table.php:480
+#: includes/class-fictop-messages-table.php:466
 #: includes/class-fictop-privacy.php:217
 #: includes/class-fictop-privacy.php:283
 #: includes/class-fictop-wizard.php:968
@@ -5423,7 +5429,7 @@ msgstr "已封禁"
 msgid "Yes"
 msgstr "是"
 
-#: includes/class-fictop-messages-table.php:481
+#: includes/class-fictop-messages-table.php:467
 #: includes/class-fictop-privacy.php:217
 #: includes/class-fictop-wizard.php:968
 #: includes/class-fictop-wizard.php:974
@@ -5436,23 +5442,23 @@ msgstr "是"
 msgid "No"
 msgstr "否"
 
-#: includes/class-fictop-messages-table.php:613
+#: includes/class-fictop-messages-table.php:600
 msgid "No moderation messages found."
 msgstr "未找到版务消息。"
 
-#: includes/class-fictop-moderation-log.php:317
+#: includes/class-fictop-moderation-log.php:337
 msgid "No reason provided"
 msgstr "未提供原因"
 
-#: includes/class-fictop-moderation-log.php:336
+#: includes/class-fictop-moderation-log.php:356
 msgid "User unbanned"
 msgstr "已解除对用户的封禁"
 
-#: includes/class-fictop-moderation-log.php:371
+#: includes/class-fictop-moderation-log.php:391
 msgid "Story unblocked"
 msgstr "作品已解除屏蔽"
 
-#: includes/class-fictop-moderation-log.php:405
+#: includes/class-fictop-moderation-log.php:425
 msgid "Chapter unblocked"
 msgstr "章节已解除屏蔽"
 
@@ -5566,8 +5572,8 @@ msgstr "已处理"
 #. translators: %s: time difference, such as "2 hours"
 #. translators: %s: time ago
 #: includes/class-fictop-moderation-stamps.php:469
-#: includes/class-fictop-moderation-table.php:754
-#: includes/class-fictop-stories-table.php:412
+#: includes/class-fictop-moderation-table.php:736
+#: includes/class-fictop-stories-table.php:424
 #: includes/class-fictop-users-admin.php:259
 #: includes/class-fictop-users-admin.php:283
 #: includes/shortcodes/class-fictop-shortcodes-user.php:389
@@ -5577,7 +5583,7 @@ msgid "%s ago"
 msgstr "%s前"
 
 #: includes/class-fictop-moderation-table.php:50
-#: includes/class-fictop-moderation.php:102
+#: includes/class-fictop-moderation.php:103
 msgid "Reports"
 msgstr "举报"
 
@@ -5591,7 +5597,7 @@ msgid "Report reason"
 msgstr "举报原因"
 
 #: includes/class-fictop-moderation-table.php:67
-#: includes/class-fictop-moderation.php:328
+#: includes/class-fictop-moderation.php:331
 #: includes/class-fictop-privacy.php:255
 msgid "Action"
 msgstr "操作"
@@ -5600,60 +5606,60 @@ msgstr "操作"
 msgid "No reports found."
 msgstr "未找到举报。"
 
-#: includes/class-fictop-moderation-table.php:309
-#: includes/class-fictop-moderation-table.php:773
+#: includes/class-fictop-moderation-table.php:306
+#: includes/class-fictop-moderation-table.php:755
 msgid "Dismissed"
 msgstr "已忽略"
 
-#: includes/class-fictop-moderation-table.php:331
+#: includes/class-fictop-moderation-table.php:328
 msgid "(Deleted story)"
 msgstr "（作品已删除）"
 
-#: includes/class-fictop-moderation-table.php:344
+#: includes/class-fictop-moderation-table.php:341
 msgid "(Deleted chapter)"
 msgstr "（章节已删除）"
 
 #. translators: %s: chapter title
-#: includes/class-fictop-moderation-table.php:347
+#: includes/class-fictop-moderation-table.php:344
 #, php-format
 msgid "Chapter: %s"
 msgstr "章节：%s"
 
-#: includes/class-fictop-moderation-table.php:357
+#: includes/class-fictop-moderation-table.php:354
 msgid "(Deleted collection)"
 msgstr "（合集已删除）"
 
 #. translators: %s: collection title
-#: includes/class-fictop-moderation-table.php:359
+#: includes/class-fictop-moderation-table.php:356
 #, php-format
 msgid "Collection: %s"
 msgstr "合集：%s"
 
-#: includes/class-fictop-moderation-table.php:368
-#: includes/class-fictop-moderation-table.php:377
+#: includes/class-fictop-moderation-table.php:365
+#: includes/class-fictop-moderation-table.php:374
 msgid "(Deleted context)"
 msgstr "（所在内容已删除）"
 
 #. translators: %s: title of the commented content
-#: includes/class-fictop-moderation-table.php:370
-#: includes/class-fictop-moderation-table.php:380
+#: includes/class-fictop-moderation-table.php:367
+#: includes/class-fictop-moderation-table.php:377
 #, php-format
 msgid "Comment on: %s"
 msgstr "评论于：%s"
 
-#: includes/class-fictop-moderation-table.php:440
+#: includes/class-fictop-moderation-table.php:422
 msgid "View Details"
 msgstr "查看详情"
 
-#: includes/class-fictop-moderation-table.php:454
+#: includes/class-fictop-moderation-table.php:436
 msgid "Comment on:"
 msgstr "评论于："
 
-#: includes/class-fictop-moderation-table.php:456
+#: includes/class-fictop-moderation-table.php:438
 msgid "Collection:"
 msgstr "合集："
 
-#: includes/class-fictop-moderation-table.php:527
+#: includes/class-fictop-moderation-table.php:509
 #: includes/class-fictop-post-types.php:55
 #: includes/class-fictop-post-types.php:57
 #: includes/class-fictop-privacy.php:180
@@ -5668,7 +5674,7 @@ msgid "Story"
 msgid_plural "Stories"
 msgstr[0] "作品"
 
-#: includes/class-fictop-moderation-table.php:530
+#: includes/class-fictop-moderation-table.php:512
 #: includes/class-fictop-post-types.php:121
 #: includes/class-fictop-post-types.php:123
 #: includes/class-fictop-url-config.php:359
@@ -5682,66 +5688,66 @@ msgid "Chapter"
 msgid_plural "Chapters"
 msgstr[0] "章节"
 
-#: includes/class-fictop-moderation-table.php:609
+#: includes/class-fictop-moderation-table.php:591
 msgid "View comment"
 msgstr "查看评论"
 
 #. translators: %s: moderator name
-#: includes/class-fictop-moderation-table.php:626
+#: includes/class-fictop-moderation-table.php:608
 #, php-format
 msgid "Blocked by %s"
 msgstr "由 %s 屏蔽"
 
 #. translators: %s: moderator name
-#: includes/class-fictop-moderation-table.php:628
+#: includes/class-fictop-moderation-table.php:610
 #, php-format
 msgid "Dismissed by %s"
 msgstr "由 %s 忽略"
 
-#: includes/class-fictop-moderation-table.php:659
+#: includes/class-fictop-moderation-table.php:641
 #: templates/template-collection-form.php:40
 msgid "Edit Collection"
 msgstr "编辑合集"
 
-#: includes/class-fictop-moderation-table.php:678
+#: includes/class-fictop-moderation-table.php:660
 msgid "Delete report"
 msgstr "删除举报"
 
-#: includes/class-fictop-moderation-table.php:723
+#: includes/class-fictop-moderation-table.php:705
 msgid "Block content"
 msgstr "屏蔽内容"
 
-#: includes/class-fictop-moderation-table.php:724
+#: includes/class-fictop-moderation-table.php:706
 msgid "Block reason"
 msgstr "屏蔽原因"
 
-#: includes/class-fictop-moderation-table.php:726
+#: includes/class-fictop-moderation-table.php:708
 msgid "Internal Note"
 msgstr "内部备注"
 
-#: includes/class-fictop-moderation-table.php:727
+#: includes/class-fictop-moderation-table.php:709
 msgid "Send Author Message"
 msgstr "给作者发消息"
 
-#: includes/class-fictop-moderation-table.php:728
+#: includes/class-fictop-moderation-table.php:710
 msgid "Confirm Block"
 msgstr "确认屏蔽"
 
-#: includes/class-fictop-moderation-table.php:842
+#: includes/class-fictop-moderation-table.php:824
 msgid "All types"
 msgstr "所有类型"
 
-#: includes/class-fictop-moderation-table.php:844
-#: includes/class-fictop-moderation.php:310
+#: includes/class-fictop-moderation-table.php:826
+#: includes/class-fictop-moderation.php:312
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
 #: includes/class-fictop-settings.php:1079
 #: includes/class-fictop-templates.php:868
-#: includes/functions.php:3331
-#: includes/functions.php:3351
-#: includes/functions.php:3385
-#: includes/functions.php:3397
-#: includes/functions.php:3471
+#: includes/functions.php:3353
+#: includes/functions.php:3373
+#: includes/functions.php:3407
+#: includes/functions.php:3419
+#: includes/functions.php:3493
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:644
@@ -5750,439 +5756,440 @@ msgstr "所有类型"
 msgid "Stories"
 msgstr "作品"
 
-#: includes/class-fictop-moderation-table.php:850
+#: includes/class-fictop-moderation-table.php:832
+#: includes/class-fictop-moderation.php:314
 #: includes/class-fictop-post-types.php:222
 #: includes/class-fictop-privacy.php:210
 msgid "Collections"
 msgstr "合集"
 
-#: includes/class-fictop-moderation-table.php:859
+#: includes/class-fictop-moderation-table.php:841
 msgid "All registered reporters"
 msgstr "所有已注册的举报人"
 
-#: includes/class-fictop-moderation-table.php:939
+#: includes/class-fictop-moderation-table.php:921
 #: assets/js/fictopolis-admin.js:1066
 msgid "Reporter message"
 msgstr "举报人留言"
 
-#: includes/class-fictop-moderation-table.php:947
+#: includes/class-fictop-moderation-table.php:929
 msgid "Comment content"
 msgstr "评论内容"
 
-#: includes/class-fictop-moderation-table.php:1056
+#: includes/class-fictop-moderation-table.php:1038
 #: includes/class-fictop-taxonomies-admin.php:667
 msgid "Permission denied."
 msgstr "权限被拒绝。"
 
-#: includes/class-fictop-moderation-table.php:1066
+#: includes/class-fictop-moderation-table.php:1048
 msgid "Invalid report ID."
 msgstr "举报 ID 无效。"
 
-#: includes/class-fictop-moderation-table.php:1072
-#: includes/class-fictop-moderation-table.php:1186
+#: includes/class-fictop-moderation-table.php:1054
+#: includes/class-fictop-moderation-table.php:1168
 msgid "Report not found."
 msgstr "未找到举报。"
 
 #. translators: %s: report reason
-#: includes/class-fictop-moderation-table.php:1081
+#: includes/class-fictop-moderation-table.php:1063
 #, php-format
 msgid "Report: %s."
 msgstr "举报：%s。"
 
 #. translators: %s: block reason
-#: includes/class-fictop-moderation-table.php:1084
+#: includes/class-fictop-moderation-table.php:1066
 #, php-format
 msgid "Block: %s."
 msgstr "屏蔽：%s。"
 
 #. translators: %s: note text
-#: includes/class-fictop-moderation-table.php:1088
+#: includes/class-fictop-moderation-table.php:1070
 #, php-format
 msgid "Internal note: %s"
 msgstr "内部备注：%s"
 
 #. translators: %s: message text
-#: includes/class-fictop-moderation-table.php:1092
+#: includes/class-fictop-moderation-table.php:1074
 #, php-format
 msgid "Author message: %s"
 msgstr "给作者的消息：%s"
 
-#: includes/class-fictop-moderation-table.php:1107
-#: includes/class-fictop-moderation-table.php:1132
+#: includes/class-fictop-moderation-table.php:1089
+#: includes/class-fictop-moderation-table.php:1114
 msgid "This report cannot be blocked."
 msgstr "无法屏蔽此举报的内容。"
 
-#: includes/class-fictop-moderation-table.php:1127
-#: includes/class-fictop-moderation-table.php:1128
+#: includes/class-fictop-moderation-table.php:1109
+#: includes/class-fictop-moderation-table.php:1110
 msgid "Comment blocked successfully."
 msgstr "评论已屏蔽。"
 
-#: includes/class-fictop-moderation-table.php:1140
+#: includes/class-fictop-moderation-table.php:1122
 msgid "Failed to block the reported content."
 msgstr "无法屏蔽被举报的内容。"
 
 #. translators: 1: content type, 2: content title, 3: moderator message
-#: includes/class-fictop-moderation-table.php:1147
+#: includes/class-fictop-moderation-table.php:1129
 #, php-format
 msgid "Your %1$s \"%2$s\" has been blocked. Moderator message: %3$s"
 msgstr "您的内容（%1$s）“%2$s”已被屏蔽。版主留言：%3$s"
 
-#: includes/class-fictop-moderation-table.php:1157
+#: includes/class-fictop-moderation-table.php:1139
 msgid "Story blocked successfully."
 msgstr "作品已屏蔽。"
 
-#: includes/class-fictop-moderation-table.php:1168
+#: includes/class-fictop-moderation-table.php:1150
 msgid "This report cannot be dismissed."
 msgstr "无法忽略此举报。"
 
-#: includes/class-fictop-moderation-table.php:1176
-#: includes/class-fictop-moderation-table.php:1177
-#: includes/class-fictop-moderation.php:623
+#: includes/class-fictop-moderation-table.php:1158
+#: includes/class-fictop-moderation-table.php:1159
+#: includes/class-fictop-moderation.php:629
 msgid "Report dismissed successfully."
 msgstr "举报已忽略。"
 
-#: includes/class-fictop-moderation-table.php:1191
+#: includes/class-fictop-moderation-table.php:1173
 msgid "Failed to delete the report."
 msgstr "无法删除举报。"
 
-#: includes/class-fictop-moderation-table.php:1196
-#: includes/class-fictop-moderation-table.php:1197
+#: includes/class-fictop-moderation-table.php:1178
+#: includes/class-fictop-moderation-table.php:1179
 msgid "Report deleted successfully."
 msgstr "举报已删除。"
 
-#: includes/class-fictop-moderation-table.php:1208
+#: includes/class-fictop-moderation-table.php:1190
 msgid "No reporter data was provided."
 msgstr "未提供举报人信息。"
 
 #. translators: %d: user ID
-#: includes/class-fictop-moderation-table.php:1217
+#: includes/class-fictop-moderation-table.php:1199
 #, php-format
 msgid "Reporter user ID: %d"
 msgstr "举报人用户 ID：%d"
 
 #. translators: %s: IP address
-#: includes/class-fictop-moderation-table.php:1218
+#: includes/class-fictop-moderation-table.php:1200
 #, php-format
 msgid "Reporter IP: %s"
 msgstr "举报人 IP：%s"
 
-#: includes/class-fictop-moderation-table.php:1223
+#: includes/class-fictop-moderation-table.php:1205
 msgid "Reporter blacklisted successfully."
 msgstr "举报人已加入黑名单。"
 
-#: includes/class-fictop-moderation-table.php:1235
-#: includes/class-fictop-users-admin.php:1129
-#: includes/class-fictop-users-admin.php:1198
-#: includes/class-fictop-users-admin.php:1253
-#: includes/class-fictop-users-admin.php:1339
-#: includes/class-fictop-users-admin.php:1415
-#: includes/class-fictop-users-admin.php:1495
+#: includes/class-fictop-moderation-table.php:1217
+#: includes/class-fictop-users-admin.php:1059
+#: includes/class-fictop-users-admin.php:1100
+#: includes/class-fictop-users-admin.php:1141
+#: includes/class-fictop-users-admin.php:1219
+#: includes/class-fictop-users-admin.php:1295
+#: includes/class-fictop-users-admin.php:1375
 msgid "Invalid user."
 msgstr "用户无效。"
 
 #. translators: %d: user ID
-#: includes/class-fictop-moderation-table.php:1250
+#: includes/class-fictop-moderation-table.php:1232
 #, php-format
 msgid "Message sender user ID: %d"
 msgstr "发送者用户 ID：%d"
 
-#: includes/class-fictop-moderation-table.php:1254
+#: includes/class-fictop-moderation-table.php:1236
 msgid "Author blacklisted successfully."
 msgstr "作者已加入黑名单。"
 
-#: includes/class-fictop-moderation-table.php:1266
+#: includes/class-fictop-moderation-table.php:1248
 msgid "Invalid blacklist entry."
 msgstr "黑名单条目无效。"
 
-#: includes/class-fictop-moderation-table.php:1271
+#: includes/class-fictop-moderation-table.php:1253
 msgid "Blacklist entry not found."
 msgstr "未找到黑名单条目。"
 
-#: includes/class-fictop-moderation-table.php:1275
+#: includes/class-fictop-moderation-table.php:1257
 msgid "Failed to remove blacklist entry."
 msgstr "无法从黑名单中移除。"
 
-#: includes/class-fictop-moderation-table.php:1284
+#: includes/class-fictop-moderation-table.php:1266
 msgid "Reporter removed from blacklist."
 msgstr "举报人已移出黑名单。"
 
-#: includes/class-fictop-moderation-table.php:1285
+#: includes/class-fictop-moderation-table.php:1267
 msgid "Author removed from blacklist."
 msgstr "作者已移出黑名单。"
 
 #. translators: %d: user ID
-#: includes/class-fictop-moderation-table.php:1287
+#: includes/class-fictop-moderation-table.php:1269
 #, php-format
 msgid "User ID: %d"
 msgstr "用户 ID：%d"
 
 #. translators: %s: IP address
-#: includes/class-fictop-moderation-table.php:1288
+#: includes/class-fictop-moderation-table.php:1270
 #, php-format
 msgid "IP: %s"
 msgstr "IP：%s"
 
-#: includes/class-fictop-moderation-table.php:1306
+#: includes/class-fictop-moderation-table.php:1288
 msgid "Invalid unblock target."
 msgstr "解除屏蔽的目标无效。"
 
-#: includes/class-fictop-moderation-table.php:1326
+#: includes/class-fictop-moderation-table.php:1308
 msgid "Failed to unblock story."
 msgstr "无法解除对作品的屏蔽。"
 
-#: includes/class-fictop-moderation-table.php:1328
+#: includes/class-fictop-moderation-table.php:1310
 msgid "Story unblocked successfully."
 msgstr "作品已解除屏蔽。"
 
-#: includes/class-fictop-moderation-table.php:1345
+#: includes/class-fictop-moderation-table.php:1327
 msgid "Failed to unblock chapter."
 msgstr "无法解除对章节的屏蔽。"
 
-#: includes/class-fictop-moderation-table.php:1356
+#: includes/class-fictop-moderation-table.php:1340
 msgid "Comment unblocked successfully."
 msgstr "评论已解除屏蔽。"
 
-#: includes/class-fictop-moderation.php:113
+#: includes/class-fictop-moderation.php:114
 msgid "Author Messages"
 msgstr "作者消息"
 
-#: includes/class-fictop-moderation.php:119
+#: includes/class-fictop-moderation.php:120
 msgid "Log"
 msgstr "日志"
 
-#: includes/class-fictop-moderation.php:171
+#: includes/class-fictop-moderation.php:172
 msgid "Review reports from users and decide whether to block the content, dismiss the report, or delete the report entry."
 msgstr "审核用户举报，并决定是屏蔽内容、忽略举报还是删除举报。"
 
 #. translators: %d: Number of pending reports
-#: includes/class-fictop-moderation.php:180
+#: includes/class-fictop-moderation.php:181
 #, php-format
 msgid "Pending (%d)"
 msgstr "待处理（%d）"
 
 #. translators: %d: Number of blocked reports
-#: includes/class-fictop-moderation.php:191
+#: includes/class-fictop-moderation.php:192
 #, php-format
 msgid "Blocked (%d)"
 msgstr "已屏蔽（%d）"
 
 #. translators: %d: Number of dismissed reports
-#: includes/class-fictop-moderation.php:202
+#: includes/class-fictop-moderation.php:203
 #, php-format
 msgid "Dismissed (%d)"
 msgstr "已忽略（%d）"
 
 #. translators: %d: Total number of reports
-#: includes/class-fictop-moderation.php:213
+#: includes/class-fictop-moderation.php:214
 #, php-format
 msgid "All (%d)"
 msgstr "全部（%d）"
 
-#: includes/class-fictop-moderation.php:239
+#: includes/class-fictop-moderation.php:241
 msgid "Moderation Guidelines"
 msgstr "版务指南"
 
-#: includes/class-fictop-moderation.php:241
+#: includes/class-fictop-moderation.php:243
 msgid "Review each report carefully before taking action."
 msgstr "处理前请仔细分析每条举报。"
 
-#: includes/class-fictop-moderation.php:242
+#: includes/class-fictop-moderation.php:244
 msgid "Use Block when the reported content should be restricted or hidden from readers."
 msgstr "当被举报的内容应受限制或对读者隐藏时，请使用“屏蔽”。"
 
-#: includes/class-fictop-moderation.php:243
+#: includes/class-fictop-moderation.php:245
 msgid "Dismiss reports that are invalid or do not violate community guidelines."
 msgstr "忽略无效或未违反社区规则的举报。"
 
-#: includes/class-fictop-moderation.php:244
+#: includes/class-fictop-moderation.php:246
 msgid "Delete report only removes the moderation entry. It does not restore or change the content."
 msgstr "删除举报只会移除版务条目，不会恢复或更改内容。"
 
-#: includes/class-fictop-moderation.php:245
+#: includes/class-fictop-moderation.php:247
 msgid "All moderation actions are logged with moderator stamps for accountability."
 msgstr "所有版务操作都会连同版主姓名一起记录。"
 
-#: includes/class-fictop-moderation.php:289
+#: includes/class-fictop-moderation.php:291
 msgid "View the history of moderation actions including bans, unbans, story/chapter restrictions, blacklist changes, and author-message decisions."
 msgstr "查看版务操作历史：封禁、作品和章节限制、黑名单变动以及对作者消息的处理。"
 
-#: includes/class-fictop-moderation.php:298
+#: includes/class-fictop-moderation.php:300
 msgid "All Actions"
 msgstr "所有操作"
 
-#: includes/class-fictop-moderation.php:299
-#: includes/class-fictop-moderation.php:384
+#: includes/class-fictop-moderation.php:301
+#: includes/class-fictop-moderation.php:387
 msgid "Ban"
 msgstr "封禁"
 
-#: includes/class-fictop-moderation.php:300
-#: includes/class-fictop-moderation.php:385
+#: includes/class-fictop-moderation.php:302
+#: includes/class-fictop-moderation.php:388
 msgid "Unban"
 msgstr "解除封禁"
 
-#: includes/class-fictop-moderation.php:303
+#: includes/class-fictop-moderation.php:305
 msgid "Blacklist Actions"
 msgstr "黑名单操作"
 
-#: includes/class-fictop-moderation.php:304
+#: includes/class-fictop-moderation.php:306
 msgid "Message Actions"
 msgstr "消息操作"
 
-#: includes/class-fictop-moderation.php:308
+#: includes/class-fictop-moderation.php:310
 msgid "All Targets"
 msgstr "所有目标"
 
-#: includes/class-fictop-moderation.php:330
+#: includes/class-fictop-moderation.php:333
 #: includes/class-fictop-privacy.php:230
 #: includes/class-fictop-privacy.php:256
 #: assets/js/fictopolis-admin.js:1072
 msgid "Reason"
 msgstr "原因"
 
-#: includes/class-fictop-moderation.php:336
+#: includes/class-fictop-moderation.php:339
 msgid "No moderation log entries found."
 msgstr "版务日志中没有条目。"
 
-#: includes/class-fictop-moderation.php:350
+#: includes/class-fictop-moderation.php:353
 msgid "Unknown User"
 msgstr "未知用户"
 
-#: includes/class-fictop-moderation.php:356
+#: includes/class-fictop-moderation.php:359
 msgid "Unknown Story"
 msgstr "未知作品"
 
-#: includes/class-fictop-moderation.php:362
+#: includes/class-fictop-moderation.php:365
 msgid "Unknown Chapter"
 msgstr "未知章节"
 
-#: includes/class-fictop-moderation.php:368
+#: includes/class-fictop-moderation.php:371
 msgid "Unknown Collection"
 msgstr "未知合集"
 
-#: includes/class-fictop-moderation.php:374
+#: includes/class-fictop-moderation.php:377
 msgid "Unknown Comment"
 msgstr "未知评论"
 
-#: includes/class-fictop-moderation.php:377
+#: includes/class-fictop-moderation.php:380
 msgid "Unknown Comment Context"
 msgstr "未知的评论位置"
 
-#: includes/class-fictop-moderation.php:386
-#: includes/class-fictop-moderation.php:387
-#: includes/class-fictop-moderation.php:388
+#: includes/class-fictop-moderation.php:389
+#: includes/class-fictop-moderation.php:390
+#: includes/class-fictop-moderation.php:391
 msgid "Story Block"
 msgstr "屏蔽作品"
 
-#: includes/class-fictop-moderation.php:389
+#: includes/class-fictop-moderation.php:392
 msgid "Story Unblock"
 msgstr "解除屏蔽作品"
 
-#: includes/class-fictop-moderation.php:390
-#: includes/class-fictop-moderation.php:391
-#: includes/class-fictop-moderation.php:392
+#: includes/class-fictop-moderation.php:393
+#: includes/class-fictop-moderation.php:394
+#: includes/class-fictop-moderation.php:395
 msgid "Chapter Block"
 msgstr "屏蔽章节"
 
-#: includes/class-fictop-moderation.php:393
+#: includes/class-fictop-moderation.php:396
 msgid "Chapter Unblock"
 msgstr "解除屏蔽章节"
 
-#: includes/class-fictop-moderation.php:394
+#: includes/class-fictop-moderation.php:397
 msgid "Comment Block"
 msgstr "屏蔽评论"
 
-#: includes/class-fictop-moderation.php:395
+#: includes/class-fictop-moderation.php:398
 msgid "Reporter Blacklisted"
 msgstr "举报人加入黑名单"
 
-#: includes/class-fictop-moderation.php:396
+#: includes/class-fictop-moderation.php:399
 msgid "Author Blacklisted"
 msgstr "作者加入黑名单"
 
-#: includes/class-fictop-moderation.php:397
+#: includes/class-fictop-moderation.php:400
 msgid "Reporter Unblacklisted"
 msgstr "举报人移出黑名单"
 
-#: includes/class-fictop-moderation.php:398
+#: includes/class-fictop-moderation.php:401
 msgid "Author Unblacklisted"
 msgstr "作者移出黑名单"
 
-#: includes/class-fictop-moderation.php:399
+#: includes/class-fictop-moderation.php:402
 msgid "Report Dismissed"
 msgstr "忽略举报"
 
-#: includes/class-fictop-moderation.php:400
+#: includes/class-fictop-moderation.php:403
 msgid "Report Deleted"
 msgstr "删除举报"
 
-#: includes/class-fictop-moderation.php:401
+#: includes/class-fictop-moderation.php:404
 msgid "Message Ignored"
 msgstr "忽略消息"
 
-#: includes/class-fictop-moderation.php:402
+#: includes/class-fictop-moderation.php:405
 msgid "Message Deleted"
 msgstr "删除消息"
 
 #. translators: %s: Number of items
-#: includes/class-fictop-moderation.php:443
+#: includes/class-fictop-moderation.php:452
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] "%s 项"
 
-#: includes/class-fictop-moderation.php:518
+#: includes/class-fictop-moderation.php:524
 msgid "Author conversations about blocked content, account suspensions, and direct profile outreach from moderation. Take action to resolve restrictions or archive messages."
 msgstr "与作者关于被屏蔽内容、账号封禁和版务私信的对话。请处理以解决限制或归档消息。"
 
-#: includes/class-fictop-moderation.php:564
+#: includes/class-fictop-moderation.php:570
 msgid "Blocks table is not available."
 msgstr "屏蔽数据表不可用。"
 
-#: includes/class-fictop-moderation.php:573
+#: includes/class-fictop-moderation.php:579
 msgid "Blacklisted Reporters"
 msgstr "黑名单中的举报人"
 
-#: includes/class-fictop-moderation.php:574
+#: includes/class-fictop-moderation.php:580
 msgid "Blacklisted Authors"
 msgstr "黑名单中的作者"
 
-#: includes/class-fictop-moderation.php:575
+#: includes/class-fictop-moderation.php:581
 msgid "Blocked Stories"
 msgstr "被屏蔽的作品"
 
-#: includes/class-fictop-moderation.php:576
+#: includes/class-fictop-moderation.php:582
 msgid "Blocked Chapters"
 msgstr "被屏蔽的章节"
 
-#: includes/class-fictop-moderation.php:577
+#: includes/class-fictop-moderation.php:583
 msgid "Blocked Comments"
 msgstr "被屏蔽的评论"
 
-#: includes/class-fictop-moderation.php:582
+#: includes/class-fictop-moderation.php:588
 msgid "Central hub for blacklist and block management. Use this page to unblacklist reporters/authors or unblock stories, chapters, and comments."
 msgstr "在一处管理黑名单和屏蔽。使用此页面可将举报人和作者移出黑名单，或解除对作品、章节和评论的屏蔽。"
 
-#: includes/class-fictop-moderation.php:622
+#: includes/class-fictop-moderation.php:628
 msgid "Report blocked successfully."
 msgstr "被举报的内容已屏蔽。"
 
-#: includes/class-fictop-moderation.php:624
+#: includes/class-fictop-moderation.php:630
 msgid "Comment approved successfully."
 msgstr "评论已批准。"
 
-#: includes/class-fictop-moderation.php:625
+#: includes/class-fictop-moderation.php:631
 msgid "Comment rejected successfully."
 msgstr "评论已驳回。"
 
-#: includes/class-fictop-moderation.php:626
+#: includes/class-fictop-moderation.php:632
 msgid "Comment marked as spam."
 msgstr "评论已标记为垃圾评论。"
 
-#: includes/class-fictop-moderation.php:643
+#: includes/class-fictop-moderation.php:649
 msgid "Error: Failed to update report status."
 msgstr "错误：无法更新举报状态。"
 
-#: includes/class-fictop-moderation.php:644
+#: includes/class-fictop-moderation.php:650
 msgid "Error: Comment not found."
 msgstr "错误：未找到评论。"
 
@@ -6246,7 +6253,7 @@ msgid "Story Status Change"
 msgstr "作品状态更改"
 
 #: includes/class-fictop-notifications.php:703
-#: includes/functions.php:6497
+#: includes/functions.php:6519
 msgid "Account Suspended"
 msgstr "账号已封禁"
 
@@ -6683,24 +6690,24 @@ msgstr "如果本站在表单中使用 Google reCAPTCHA，Google 会收到您的
 msgid "When you ask us to erase your data, your likes, ratings and views remain as anonymous numbers."
 msgstr "当您要求我们删除您的数据时，您的点赞、评分和浏览将仅作为匿名数字保留。"
 
-#: includes/class-fictop-roles-caps.php:168
+#: includes/class-fictop-roles-caps.php:295
 msgid "Fanfiction Author"
 msgstr "同人作者"
 
-#: includes/class-fictop-roles-caps.php:173
+#: includes/class-fictop-roles-caps.php:300
 msgid "Fanfiction Reader"
 msgstr "同人读者"
 
-#: includes/class-fictop-roles-caps.php:178
+#: includes/class-fictop-roles-caps.php:305
 #: includes/class-fictop-wizard.php:631
 msgid "Fanfiction Moderator"
 msgstr "同人版主"
 
-#: includes/class-fictop-roles-caps.php:183
+#: includes/class-fictop-roles-caps.php:310
 msgid "Fanfiction Admin"
 msgstr "同人管理员"
 
-#: includes/class-fictop-roles-caps.php:188
+#: includes/class-fictop-roles-caps.php:315
 msgid "Fanfiction Banned User"
 msgstr "已封禁的同人用户"
 
@@ -7948,12 +7955,12 @@ msgid "Last Updated"
 msgstr "最后更新"
 
 #: includes/class-fictop-stories-table.php:107
-#: includes/class-fictop-stories-table.php:614
+#: includes/class-fictop-stories-table.php:626
 #: templates/template-chapter-form.php:727
 #: templates/template-chapter-form.php:761
 #: templates/template-story-form.php:1214
 #: templates/template-story-form.php:1515
-#: templates/template-story-form.php:1559
+#: templates/template-story-form.php:1561
 #: assets/js/fictopolis-chapter-form.js:405
 #: assets/js/fictopolis-form-modals.js:24
 #: assets/js/fictopolis-story-form.js:1326
@@ -7961,210 +7968,210 @@ msgid "Make Visible"
 msgstr "公开"
 
 #: includes/class-fictop-stories-table.php:108
-#: includes/class-fictop-stories-table.php:615
+#: includes/class-fictop-stories-table.php:627
 #: templates/template-story-form.php:1511
-#: templates/template-story-form.php:1555
+#: templates/template-story-form.php:1557
 #: assets/js/fictopolis-form-modals.js:23
 msgid "Hide"
 msgstr "隐藏"
 
 #: includes/class-fictop-stories-table.php:112
-#: includes/class-fictop-stories-table.php:622
-#: includes/class-fictop-stories-table.php:744
+#: includes/class-fictop-stories-table.php:636
+#: includes/class-fictop-stories-table.php:762
 msgid "Change Genre"
 msgstr "更改类型"
 
 #: includes/class-fictop-stories-table.php:113
-#: includes/class-fictop-stories-table.php:623
-#: includes/class-fictop-stories-table.php:781
+#: includes/class-fictop-stories-table.php:637
+#: includes/class-fictop-stories-table.php:799
 msgid "Change Status"
 msgstr "更改状态"
 
-#: includes/class-fictop-stories-table.php:144
+#: includes/class-fictop-stories-table.php:152
 msgid "(no title)"
 msgstr "（无标题）"
 
-#: includes/class-fictop-stories-table.php:167
+#: includes/class-fictop-stories-table.php:175
 #: templates/template-chapter-form.php:730
 #: templates/template-chapter-form.php:767
 #: templates/template-story-form.php:1221
 #: templates/template-story-form.php:1507
-#: templates/template-story-form.php:1551
+#: templates/template-story-form.php:1553
 #: assets/js/fictopolis-chapter-form.js:475
 #: assets/js/fictopolis-chapter-form.js:486
 #: assets/js/fictopolis-story-form.js:1312
 msgid "View"
 msgstr "查看"
 
-#: includes/class-fictop-stories-table.php:182
+#: includes/class-fictop-stories-table.php:190
 msgid "Are you sure you want to delete this story and all its chapters?"
 msgstr "确定要删除此作品及其所有章节吗？"
 
-#: includes/class-fictop-stories-table.php:206
+#: includes/class-fictop-stories-table.php:218
 msgid "[Deleted User]"
 msgstr "[已删除的用户]"
 
-#: includes/class-fictop-stories-table.php:382
+#: includes/class-fictop-stories-table.php:394
 msgid "No ratings"
 msgstr "没有评分"
 
 #. translators: %d: Number of ratings
-#: includes/class-fictop-stories-table.php:391
+#: includes/class-fictop-stories-table.php:403
 #, php-format
 msgid "%d rating"
 msgid_plural "%d ratings"
 msgstr[0] "%d 个评分"
 
-#: includes/class-fictop-stories-table.php:661
+#: includes/class-fictop-stories-table.php:679
 msgid "Select Genre:"
 msgstr "选择类型："
 
-#: includes/class-fictop-stories-table.php:663
+#: includes/class-fictop-stories-table.php:681
 msgid "-- Select Genre --"
 msgstr "-- 选择类型 --"
 
-#: includes/class-fictop-stories-table.php:685
+#: includes/class-fictop-stories-table.php:703
 msgid "Warning: Changing the author will remove the original author's access to edit this story."
 msgstr "注意：更换作者后，原作者将无法再编辑此作品。"
 
-#: includes/class-fictop-stories-table.php:688
+#: includes/class-fictop-stories-table.php:706
 msgid "Search for an author:"
 msgstr "搜索作者："
 
-#: includes/class-fictop-stories-table.php:689
+#: includes/class-fictop-stories-table.php:707
 msgid "Type to search..."
 msgstr "输入以搜索..."
 
-#: includes/class-fictop-stories-table.php:692
+#: includes/class-fictop-stories-table.php:710
 msgid "Or select a new author from the list:"
 msgstr "或从列表中选择新作者："
 
-#: includes/class-fictop-stories-table.php:708
+#: includes/class-fictop-stories-table.php:726
 msgid "OK"
 msgstr "确定"
 
-#: includes/class-fictop-stories-table.php:726
+#: includes/class-fictop-stories-table.php:744
 msgid "Change Genre for Stories"
 msgstr "更改作品类型"
 
-#: includes/class-fictop-stories-table.php:729
+#: includes/class-fictop-stories-table.php:747
 msgid "Select one or more genres:"
 msgstr "选择一个或多个类型："
 
-#: includes/class-fictop-stories-table.php:762
+#: includes/class-fictop-stories-table.php:780
 msgid "Change Story Status"
 msgstr "更改作品状态"
 
-#: includes/class-fictop-stories-table.php:765
+#: includes/class-fictop-stories-table.php:783
 msgid "Select a new status:"
 msgstr "选择新状态："
 
-#: includes/class-fictop-stories-table.php:767
-#: includes/class-fictop-stories-table.php:846
+#: includes/class-fictop-stories-table.php:785
+#: includes/class-fictop-stories-table.php:864
 msgid "-- Select Status --"
 msgstr "-- 选择状态 --"
 
-#: includes/class-fictop-stories-table.php:799
 #: includes/class-fictop-stories-table.php:817
+#: includes/class-fictop-stories-table.php:835
 msgid "Block Stories"
 msgstr "屏蔽作品"
 
-#: includes/class-fictop-stories-table.php:800
+#: includes/class-fictop-stories-table.php:818
 msgid "Warning: Blocking stories will hide them from the public and prevent authors from editing. This action logs to the moderation log."
 msgstr "注意：屏蔽作品会使其对公众隐藏，且作者无法编辑。此操作会记录在版务日志中。"
 
-#: includes/class-fictop-stories-table.php:803
+#: includes/class-fictop-stories-table.php:821
 msgid "Select a reason for blocking:"
 msgstr "选择屏蔽原因："
 
-#: includes/class-fictop-stories-table.php:805
+#: includes/class-fictop-stories-table.php:823
 msgid "-- Select Reason --"
 msgstr "-- 选择原因 --"
 
-#: includes/class-fictop-stories-table.php:844
+#: includes/class-fictop-stories-table.php:862
 msgid "Select Status:"
 msgstr "选择状态："
 
-#: includes/class-fictop-stories-table.php:893
-#: includes/handlers/class-fictop-story-handler.php:1058
+#: includes/class-fictop-stories-table.php:911
+#: includes/handlers/class-fictop-story-handler.php:1060
 msgid "Story deleted successfully."
 msgstr "作品已删除。"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:938
+#: includes/class-fictop-stories-table.php:965
 #, php-format
 msgid "%d story deleted."
 msgid_plural "%d stories deleted."
 msgstr[0] "已删除 %d 部作品。"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:959
+#: includes/class-fictop-stories-table.php:986
 #, php-format
 msgid "%d story blocked."
 msgid_plural "%d stories blocked."
 msgstr[0] "已屏蔽 %d 部作品。"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:973
+#: includes/class-fictop-stories-table.php:1000
 #, php-format
 msgid "%d story unblocked."
 msgid_plural "%d stories unblocked."
 msgstr[0] "已解除屏蔽 %d 部作品。"
 
-#: includes/class-fictop-stories-table.php:987
+#: includes/class-fictop-stories-table.php:1014
 msgid "Story not found or invalid type"
 msgstr "未找到作品或类型无效"
 
-#: includes/class-fictop-stories-table.php:987
+#: includes/class-fictop-stories-table.php:1014
 msgid "Skipped"
 msgstr "已跳过"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:1010
+#: includes/class-fictop-stories-table.php:1037
 #, php-format
 msgid "%d story made visible."
 msgid_plural "%d stories made visible."
 msgstr[0] "已公开 %d 部作品。"
 
 #. translators: %s: Comma-separated list of failed story titles and reasons
-#: includes/class-fictop-stories-table.php:1020
+#: includes/class-fictop-stories-table.php:1047
 #, php-format
 msgid "The following stories could not be made visible because they do not meet the requirements: %s"
 msgstr "以下作品不符合要求，无法公开：%s"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:1037
+#: includes/class-fictop-stories-table.php:1064
 #, php-format
 msgid "%d story hidden."
 msgid_plural "%d stories hidden."
 msgstr[0] "已隐藏 %d 部作品。"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:1057
+#: includes/class-fictop-stories-table.php:1084
 #, php-format
 msgid "%d story featured."
 msgid_plural "%d stories featured."
 msgstr[0] "已将 %d 部作品设为精选。"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:1082
+#: includes/class-fictop-stories-table.php:1109
 #, php-format
 msgid "Genre applied to %d story."
 msgid_plural "Genre applied to %d stories."
 msgstr[0] "已将类型应用到 %d 部作品。"
 
-#: includes/class-fictop-stories-table.php:1088
+#: includes/class-fictop-stories-table.php:1115
 msgid "Please select a genre."
 msgstr "请选择类型。"
 
 #. translators: %d: Number of stories
-#: includes/class-fictop-stories-table.php:1107
+#: includes/class-fictop-stories-table.php:1134
 #, php-format
 msgid "Status changed for %d story."
 msgid_plural "Status changed for %d stories."
 msgstr[0] "已更改 %d 部作品的状态。"
 
-#: includes/class-fictop-stories-table.php:1113
+#: includes/class-fictop-stories-table.php:1140
 #: assets/js/admin/stories.js:287
 msgid "Please select a status."
 msgstr "请选择状态。"
@@ -8867,14 +8874,14 @@ msgstr "此页面没有默认内容。"
 
 #: includes/class-fictop-templates.php:853
 #: includes/class-fictop-url-config.php:421
-#: includes/functions.php:3487
+#: includes/functions.php:3509
 #: templates/template-edit-profile.php:21
 msgid "Login"
 msgstr "登录"
 
 #: includes/class-fictop-templates.php:858
 #: includes/class-fictop-url-config.php:425
-#: includes/functions.php:3495
+#: includes/functions.php:3517
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:267
 #: includes/shortcodes/class-fictop-shortcodes-user.php:724
 msgid "Register"
@@ -8883,18 +8890,18 @@ msgstr "注册账号"
 #: includes/class-fictop-templates.php:863
 #: includes/class-fictop-url-config.php:429
 #: includes/class-fictop-url-schema.php:162
-#: includes/functions.php:3503
+#: includes/functions.php:3525
 msgid "Password Reset"
 msgstr "重置密码"
 
 #: includes/class-fictop-templates.php:883
-#: includes/functions.php:3511
+#: includes/functions.php:3533
 #: assets/js/fictopolis-admin.js:1306
 msgid "Error"
 msgstr "错误"
 
 #: includes/class-fictop-templates.php:888
-#: includes/functions.php:3519
+#: includes/functions.php:3541
 msgid "Maintenance"
 msgstr "维护"
 
@@ -9528,20 +9535,20 @@ msgid "Privacy policy"
 msgstr "隐私政策"
 
 #: includes/class-fictop-users-admin.php:56
-#: includes/class-fictop-users-admin.php:1050
+#: includes/class-fictop-users-admin.php:980
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:195
 msgid "Username"
 msgstr "用户名"
 
 #: includes/class-fictop-users-admin.php:57
-#: includes/class-fictop-users-admin.php:1051
+#: includes/class-fictop-users-admin.php:981
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:231
 #: templates/template-edit-profile.php:97
 msgid "Display Name"
 msgstr "显示名称"
 
 #: includes/class-fictop-users-admin.php:58
-#: includes/class-fictop-users-admin.php:1052
+#: includes/class-fictop-users-admin.php:982
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:213
 msgid "Email"
 msgstr "邮箱"
@@ -9580,7 +9587,7 @@ msgid "Administrator"
 msgstr "管理员"
 
 #: includes/class-fictop-users-admin.php:197
-#: includes/class-fictop-users-admin.php:692
+#: includes/class-fictop-users-admin.php:669
 msgid "Banned"
 msgstr "已封禁"
 
@@ -9588,309 +9595,306 @@ msgstr "已封禁"
 msgid "WordPress Administrator"
 msgstr "WordPress 管理员"
 
-#: includes/class-fictop-users-admin.php:357
+#: includes/class-fictop-users-admin.php:337
 msgid "Unban User"
 msgstr "解除封禁"
 
-#: includes/class-fictop-users-admin.php:365
+#: includes/class-fictop-users-admin.php:343
 msgid "Ban User"
 msgstr "封禁用户"
 
-#: includes/class-fictop-users-admin.php:372
+#: includes/class-fictop-users-admin.php:349
 msgid "Remove Administrator Role"
 msgstr "移除管理员角色"
 
-#: includes/class-fictop-users-admin.php:379
+#: includes/class-fictop-users-admin.php:356
 msgid "Remove Moderator Role"
 msgstr "移除版主角色"
 
-#: includes/class-fictop-users-admin.php:385
+#: includes/class-fictop-users-admin.php:362
 msgid "Promote to Administrator"
 msgstr "提升为管理员"
 
-#: includes/class-fictop-users-admin.php:394
+#: includes/class-fictop-users-admin.php:371
 msgid "Promote to Moderator"
 msgstr "提升为版主"
 
-#: includes/class-fictop-users-admin.php:687
+#: includes/class-fictop-users-admin.php:664
 msgid "All Roles"
 msgstr "所有角色"
 
-#: includes/class-fictop-users-admin.php:691
-#: includes/class-fictop-users-admin.php:1079
-#: includes/class-fictop-users-admin.php:1382
+#: includes/class-fictop-users-admin.php:668
+#: includes/class-fictop-users-admin.php:1009
+#: includes/class-fictop-users-admin.php:1262
 #: templates/template-user-list.php:72
 #: templates/template-user-list.php:74
 #: assets/js/admin/users.js:177
 msgid "Admin"
 msgstr "管理员"
 
-#: includes/class-fictop-users-admin.php:697
+#: includes/class-fictop-users-admin.php:674
 msgid "All Story Counts"
 msgstr "任意作品数"
 
-#: includes/class-fictop-users-admin.php:698
+#: includes/class-fictop-users-admin.php:675
 msgid "0 Stories"
 msgstr "0 部作品"
 
-#: includes/class-fictop-users-admin.php:699
+#: includes/class-fictop-users-admin.php:676
 msgid "1-5 Stories"
 msgstr "1-5 部作品"
 
-#: includes/class-fictop-users-admin.php:700
+#: includes/class-fictop-users-admin.php:677
 msgid "6-10 Stories"
 msgstr "6-10 部作品"
 
-#: includes/class-fictop-users-admin.php:701
+#: includes/class-fictop-users-admin.php:678
 msgid "11+ Stories"
 msgstr "11 部以上作品"
 
-#: includes/class-fictop-users-admin.php:705
+#: includes/class-fictop-users-admin.php:682
 msgid "From Date"
 msgstr "开始日期"
 
-#: includes/class-fictop-users-admin.php:706
+#: includes/class-fictop-users-admin.php:683
 msgid "To Date"
 msgstr "结束日期"
 
-#: includes/class-fictop-users-admin.php:720
+#: includes/class-fictop-users-admin.php:697
 msgid "No users found."
 msgstr "未找到用户。"
 
-#: includes/class-fictop-users-admin.php:934
+#: includes/class-fictop-users-admin.php:862
 msgid "Fanfiction Users"
 msgstr "同人用户"
 
-#: includes/class-fictop-users-admin.php:937
+#: includes/class-fictop-users-admin.php:866
 msgid "Global Users"
 msgstr "全局用户"
 
-#: includes/class-fictop-users-admin.php:944
+#: includes/class-fictop-users-admin.php:874
 msgid "Manage fanfiction users: authors, readers, moderators. You can ban, promote, or demote users."
 msgstr "管理同人用户：作者、读者和版主。您可以封禁用户或更改其角色。"
 
-#: includes/class-fictop-users-admin.php:956
+#: includes/class-fictop-users-admin.php:886
 msgid "Search Users"
 msgstr "搜索用户"
 
-#: includes/class-fictop-users-admin.php:963
+#: includes/class-fictop-users-admin.php:893
 #: includes/class-fictop-wizard.php:98
 #: includes/class-fictop-wizard.php:1129
 msgid "User Roles"
 msgstr "用户角色"
 
-#: includes/class-fictop-users-admin.php:965
+#: includes/class-fictop-users-admin.php:895
 msgid "Reader:"
 msgstr "读者："
 
-#: includes/class-fictop-users-admin.php:965
+#: includes/class-fictop-users-admin.php:895
 msgid "Default role for registered users. Can follow stories, rate chapters, comment, and manage their profile."
 msgstr "注册用户的默认角色。可以关注作品、为章节评分、评论并管理自己的个人资料。"
 
-#: includes/class-fictop-users-admin.php:966
+#: includes/class-fictop-users-admin.php:896
 msgid "Author:"
 msgstr "作者："
 
-#: includes/class-fictop-users-admin.php:966
+#: includes/class-fictop-users-admin.php:896
 msgid "Automatically assigned when a user makes their first story visible (cannot be manually promoted). Can create, edit, and delete their own stories and chapters. Inherits all Reader permissions."
 msgstr "用户公开第一部作品时自动授予（无法手动授予）。可以创建、编辑和删除自己的作品和章节。拥有读者的所有权限。"
 
-#: includes/class-fictop-users-admin.php:967
+#: includes/class-fictop-users-admin.php:897
 msgid "Moderator:"
 msgstr "版主："
 
-#: includes/class-fictop-users-admin.php:967
+#: includes/class-fictop-users-admin.php:897
 msgid "Can edit any story, access the moderation queue, suspend users, and manage the platform user list. Inherits all Author and Reader permissions."
 msgstr "可以编辑任何作品、访问版务队列、封禁用户并管理用户列表。拥有作者和读者的所有权限。"
 
-#: includes/class-fictop-users-admin.php:968
+#: includes/class-fictop-users-admin.php:898
 msgid "Administrator:"
 msgstr "管理员："
 
-#: includes/class-fictop-users-admin.php:968
+#: includes/class-fictop-users-admin.php:898
 msgid "Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions."
 msgstr "可完全访问插件设置、自定义分类法、通知模板、URL 配置和自定义 CSS。拥有版主的所有权限。"
 
-#: includes/class-fictop-users-admin.php:969
+#: includes/class-fictop-users-admin.php:899
 msgid "Banned:"
 msgstr "已封禁："
 
-#: includes/class-fictop-users-admin.php:969
+#: includes/class-fictop-users-admin.php:899
 msgid "Suspended users can log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. A notice displays \"Your account has been suspended.\""
 msgstr "被封禁的用户可以登录，但无法创建或编辑内容。其作品会被屏蔽并对公众隐藏。系统会显示“您的账号已被封禁。”的提示。"
 
-#: includes/class-fictop-users-admin.php:971
+#: includes/class-fictop-users-admin.php:901
 msgid "User Management Guidelines"
 msgstr "用户管理指南"
 
-#: includes/class-fictop-users-admin.php:973
+#: includes/class-fictop-users-admin.php:903
 msgid "Ban:"
 msgstr "封禁："
 
-#: includes/class-fictop-users-admin.php:973
+#: includes/class-fictop-users-admin.php:903
 msgid "Banned users can still log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. Fanfiction admins cannot ban other admins; moderators cannot ban other moderators."
 msgstr "被封禁的用户可以登录，但无法创建或编辑内容。其作品会被屏蔽并对公众隐藏。同人管理员不能封禁其他管理员，版主不能封禁其他版主。"
 
-#: includes/class-fictop-users-admin.php:974
+#: includes/class-fictop-users-admin.php:904
 msgid "Unban:"
 msgstr "解除封禁："
 
-#: includes/class-fictop-users-admin.php:974
+#: includes/class-fictop-users-admin.php:904
 msgid "Restores user role based on visible story count. Users with stories become Authors; users without stories become Readers."
 msgstr "根据公开作品的数量恢复用户角色。有作品的用户成为作者，没有的成为读者。"
 
-#: includes/class-fictop-users-admin.php:975
+#: includes/class-fictop-users-admin.php:905
 msgid "Promote:"
 msgstr "提升："
 
-#: includes/class-fictop-users-admin.php:975
+#: includes/class-fictop-users-admin.php:905
 msgid "Reader → Author promotion is automatic when a user makes their first story visible. Only administrators can promote users to Moderator or Administrator roles."
 msgstr "用户公开第一部作品时会自动从读者变为作者。只有管理员可以将用户提升为版主或管理员。"
 
-#: includes/class-fictop-users-admin.php:976
+#: includes/class-fictop-users-admin.php:906
 msgid "Remove Role:"
 msgstr "移除角色："
 
-#: includes/class-fictop-users-admin.php:976
+#: includes/class-fictop-users-admin.php:906
 msgid "Remove Administrator or Moderator roles. Only WordPress administrators can remove Administrator roles. Only administrators can remove Moderator roles."
 msgstr "移除管理员或版主角色。只有 WordPress 管理员可以移除管理员角色。只有管理员可以移除版主角色。"
 
-#: includes/class-fictop-users-admin.php:977
+#: includes/class-fictop-users-admin.php:907
 msgid "Auto-Demotion:"
 msgstr "自动更改："
 
-#: includes/class-fictop-users-admin.php:977
+#: includes/class-fictop-users-admin.php:907
 msgid "Authors with 0 visible stories are automatically demoted to Reader role daily via WP-Cron."
 msgstr "公开作品数为 0 的作者每天会通过 WP-Cron 自动变为读者。"
 
-#: includes/class-fictop-users-admin.php:978
+#: includes/class-fictop-users-admin.php:908
 msgid "Content Preservation:"
 msgstr "内容保留："
 
-#: includes/class-fictop-users-admin.php:978
+#: includes/class-fictop-users-admin.php:908
 msgid "Banning preserves all user content - it just hides stories from public view. Stories remain in the database."
 msgstr "封禁会保留用户的所有内容，仅对公众隐藏作品。作品仍保存在数据库中。"
 
-#: includes/class-fictop-users-admin.php:987
+#: includes/class-fictop-users-admin.php:917
 msgid "Search and manage WordPress users without fanfiction roles. Promote users to moderator or admin roles for fanfiction management."
 msgstr "搜索并管理没有同人角色的 WordPress 用户。将其提升为版主或管理员，以便管理同人内容。"
 
-#: includes/class-fictop-users-admin.php:1053
+#: includes/class-fictop-users-admin.php:983
 msgid "Current Roles"
 msgstr "当前角色"
 
-#: includes/class-fictop-users-admin.php:1068
+#: includes/class-fictop-users-admin.php:998
 msgid "No roles"
 msgstr "没有角色"
 
-#: includes/class-fictop-users-admin.php:1087
+#: includes/class-fictop-users-admin.php:1017
 msgid "No users found without fanfiction roles."
 msgstr "没有缺少同人角色的用户。"
 
-#: includes/class-fictop-users-admin.php:1098
+#: includes/class-fictop-users-admin.php:1028
 msgid "Search users..."
 msgstr "搜索用户..."
 
-#: includes/class-fictop-users-admin.php:1134
+#: includes/class-fictop-users-admin.php:1064
 msgid "Cannot ban this user."
 msgstr "无法封禁此用户。"
 
-#: includes/class-fictop-users-admin.php:1139
-#: includes/class-fictop-users-admin.php:1207
-#: includes/class-fictop-users-admin.php:1258
-#: includes/class-fictop-users-admin.php:1344
-#: includes/class-fictop-users-admin.php:1420
-#: includes/class-fictop-users-admin.php:1500
+#: includes/class-fictop-ajax-handlers.php:2423
+#: includes/class-fictop-users-admin.php:1069
+#: includes/class-fictop-users-admin.php:1109
+#: includes/class-fictop-users-admin.php:1146
+#: includes/class-fictop-users-admin.php:1224
+#: includes/class-fictop-users-admin.php:1300
+#: includes/class-fictop-users-admin.php:1380
 msgid "You cannot change status for users with equal or higher rank."
 msgstr "您无法更改角色与您相同或更高的用户的状态。"
 
-#: includes/class-fictop-users-admin.php:1172
+#: includes/class-fictop-users-admin.php:1074
 msgid "User banned successfully."
 msgstr "用户已封禁。"
 
-#: includes/class-fictop-users-admin.php:1202
+#: includes/class-fictop-users-admin.php:1104
 msgid "This user is not banned."
 msgstr "此用户未被封禁。"
 
-#: includes/class-fictop-users-admin.php:1226
+#: includes/class-fictop-users-admin.php:1114
 msgid "User unbanned successfully."
 msgstr "已解除对用户的封禁。"
 
-#: includes/class-fictop-users-admin.php:1264
-#: includes/class-fictop-users-admin.php:1315
+#: includes/class-fictop-users-admin.php:1152
+#: includes/class-fictop-users-admin.php:1203
 msgid "Invalid target role."
 msgstr "角色无效。"
 
-#: includes/class-fictop-users-admin.php:1270
+#: includes/class-fictop-users-admin.php:1158
 msgid "Only administrators can promote users to moderator role."
 msgstr "只有管理员可以将用户提升为版主。"
 
-#: includes/class-fictop-users-admin.php:1275
+#: includes/class-fictop-users-admin.php:1163
 msgid "Only administrators can promote users to administrator role."
 msgstr "只有管理员可以将用户提升为管理员。"
 
-#: includes/class-fictop-users-admin.php:1296
+#: includes/class-fictop-users-admin.php:1184
 msgid "User promoted successfully."
 msgstr "用户已提升。"
 
-#: includes/class-fictop-users-admin.php:1327
-msgid "You do not have permission to promote to Admin."
-msgstr "您没有将用户提升为管理员的权限。"
-
-#: includes/class-fictop-users-admin.php:1349
+#: includes/class-fictop-users-admin.php:1229
 msgid "This user already has that role."
 msgstr "此用户已拥有该角色。"
 
-#: includes/class-fictop-users-admin.php:1355
+#: includes/class-fictop-users-admin.php:1235
 msgid "This user cannot be promoted from the global users table."
 msgstr "无法从全局用户表中提升此用户。"
 
-#: includes/class-fictop-users-admin.php:1370
+#: includes/class-fictop-users-admin.php:1250
 msgid "Failed to add role. Role may not exist in the database."
 msgstr "无法添加角色。它可能不存在于数据库中。"
 
 #. translators: %s: role name
-#: includes/class-fictop-users-admin.php:1384
+#: includes/class-fictop-users-admin.php:1264
 #, php-format
 msgid "User promoted to %s successfully."
 msgstr "用户已提升为%s。"
 
-#: includes/class-fictop-users-admin.php:1425
+#: includes/class-fictop-users-admin.php:1305
 msgid "This user does not have the moderator role."
 msgstr "此用户没有版主角色。"
 
-#: includes/class-fictop-users-admin.php:1433
+#: includes/class-fictop-users-admin.php:1313
 msgid "Only administrators can remove moderator roles."
 msgstr "只有管理员可以移除版主角色。"
 
-#: includes/class-fictop-users-admin.php:1466
+#: includes/class-fictop-users-admin.php:1346
 msgid "Moderator role removed successfully."
 msgstr "版主角色已移除。"
 
-#: includes/class-fictop-users-admin.php:1505
+#: includes/class-fictop-users-admin.php:1385
 msgid "This user does not have the admin role."
 msgstr "此用户没有管理员角色。"
 
-#: includes/class-fictop-users-admin.php:1537
+#: includes/class-fictop-users-admin.php:1417
 msgid "Admin role removed successfully."
 msgstr "管理员角色已移除。"
 
 #. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1747
+#: includes/class-fictop-users-admin.php:1605
 #, php-format
 msgid "%d user banned successfully."
 msgid_plural "%d users banned successfully."
 msgstr[0] "已封禁 %d 位用户。"
 
 #. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1752
+#: includes/class-fictop-users-admin.php:1610
 #, php-format
 msgid "%d user unbanned successfully."
 msgid_plural "%d users unbanned successfully."
 msgstr[0] "已解除对 %d 位用户的封禁。"
 
 #. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1757
+#: includes/class-fictop-users-admin.php:1615
 #, php-format
 msgid "Fanfiction roles removed from %d user."
 msgid_plural "Fanfiction roles removed from %d users."
@@ -10749,7 +10753,7 @@ msgid "Introduction"
 msgstr "简介"
 
 #: includes/functions.php:1391
-#: includes/functions.php:5271
+#: includes/functions.php:5293
 msgid "Statuses"
 msgstr "状态"
 
@@ -10873,14 +10877,14 @@ msgstr "网站正在维护。请稍后重试。"
 msgid "Delete story"
 msgstr "删除作品"
 
-#: includes/functions.php:2608
-#: templates/template-story-form.php:1543
-#: templates/template-story-form.php:1562
+#: includes/functions.php:2630
+#: templates/template-story-form.php:1544
+#: templates/template-story-form.php:1564
 msgid "Delete chapter"
 msgstr "删除章节"
 
-#: includes/functions.php:2672
-#: includes/functions.php:3309
+#: includes/functions.php:2694
+#: includes/functions.php:3331
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:182
 #: templates/template-dashboard.php:547
 #: templates/template-dashboard.php:579
@@ -10889,242 +10893,242 @@ msgstr "删除章节"
 msgid "Add Chapter"
 msgstr "添加章节"
 
-#: includes/functions.php:2702
-#: includes/functions.php:2795
-#: includes/functions.php:2863
+#: includes/functions.php:2724
+#: includes/functions.php:2817
+#: includes/functions.php:2885
 #: templates/template-dashboard.php:555
 msgid "Chat Closed"
 msgstr "对话已关闭"
 
-#: includes/functions.php:2902
-#: includes/functions.php:2903
+#: includes/functions.php:2924
+#: includes/functions.php:2925
 msgid "Content actions"
 msgstr "内容操作"
 
-#: includes/functions.php:3025
-#: includes/functions.php:3026
+#: includes/functions.php:3047
+#: includes/functions.php:3048
 msgid "Page actions"
 msgstr "页面操作"
 
 #. translators: %s: comment author name
-#: includes/functions.php:3047
+#: includes/functions.php:3069
 #, php-format
 msgid "Comment by %s"
 msgstr "%s 的评论"
 
-#: includes/functions.php:3081
+#: includes/functions.php:3103
 msgid "says:"
 msgstr "说："
 
 #. translators: 1: comment date, 2: comment time
-#: includes/functions.php:3090
+#: includes/functions.php:3112
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s %2$s"
 
-#: includes/functions.php:3103
+#: includes/functions.php:3125
 #: assets/js/fictopolis-frontend.js:1344
 msgid "(edited)"
 msgstr "（已编辑）"
 
-#: includes/functions.php:3109
+#: includes/functions.php:3131
 msgid "Your comment is awaiting moderation."
 msgstr "您的评论正在等待审核。"
 
-#: includes/functions.php:3150
+#: includes/functions.php:3172
 msgid "Report this comment"
 msgstr "举报此评论"
 
-#: includes/functions.php:3265
+#: includes/functions.php:3287
 msgid "Create Story"
 msgstr "创建作品"
 
-#: includes/functions.php:3537
+#: includes/functions.php:3559
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:478
 msgid "Breadcrumb"
 msgstr "面包屑导航"
 
-#: includes/functions.php:3586
+#: includes/functions.php:3608
 msgid "Unauthorized"
 msgstr "未经授权"
 
-#: includes/functions.php:3592
+#: includes/functions.php:3614
 msgid "Theme detection cache cleared successfully!"
 msgstr "主题检测缓存已清除！"
 
-#: includes/functions.php:3830
+#: includes/functions.php:3852
 #: includes/shortcodes/class-fictop-shortcodes-search.php:293
 #: templates/template-story-form.php:681
 msgid "Select Fandoms"
 msgstr "选择同人圈"
 
-#: includes/functions.php:3832
+#: includes/functions.php:3854
 msgid "Fandom search results"
 msgstr "同人圈搜索结果"
 
-#: includes/functions.php:4339
+#: includes/functions.php:4361
 msgid "This story"
 msgstr "此作品"
 
-#: includes/functions.php:4358
+#: includes/functions.php:4380
 msgid "Age Confirmation Required"
 msgstr "需要确认年龄"
 
 #. translators: 1: story title, 2: warning-derived age rating
-#: includes/functions.php:4364
+#: includes/functions.php:4386
 #, php-format
 msgid "\"%1$s\" is marked %2$s."
 msgstr "“%1$s”的分级为 %2$s。"
 
 #. translators: %d: minimum reader age
-#: includes/functions.php:4374
+#: includes/functions.php:4396
 #, php-format
 msgid "Please confirm that you are at least %d years old to continue reading."
 msgstr "请确认您已年满 %d 岁，以继续阅读。"
 
 #. translators: %d: minimum reader age
-#: includes/functions.php:4392
+#: includes/functions.php:4414
 #, php-format
 msgid "I am %d or older"
 msgstr "我已年满 %d 岁"
 
-#: includes/functions.php:4398
+#: includes/functions.php:4420
 msgid "Leave this page"
 msgstr "离开此页面"
 
-#: includes/functions.php:5936
+#: includes/functions.php:5958
 msgid "Terms of Service Violation"
 msgstr "违反服务条款"
 
-#: includes/functions.php:5937
+#: includes/functions.php:5959
 msgid "Harassment / Bullying"
 msgstr "骚扰 / 霸凌"
 
-#: includes/functions.php:5938
+#: includes/functions.php:5960
 msgid "Spam / Advertising"
 msgstr "垃圾信息 / 广告"
 
-#: includes/functions.php:5939
+#: includes/functions.php:5961
 msgid "Ban Evasion"
 msgstr "规避封禁"
 
-#: includes/functions.php:5940
+#: includes/functions.php:5962
 msgid "Inappropriate Conduct"
 msgstr "不当行为"
 
-#: includes/functions.php:5966
-#: includes/functions.php:5971
+#: includes/functions.php:5988
+#: includes/functions.php:5993
 msgid "This chapter has been blocked by a moderator."
 msgstr "此章节已被版主屏蔽。"
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:5992
+#: includes/functions.php:6014
 #, php-format
 msgid "This chapter was blocked%s because the author's account has been suspended."
 msgstr "由于作者的账号被封禁，此章节已被屏蔽%s。"
 
 #. translators: 1: " on" and the date, or empty, 2: rule that changed
-#: includes/functions.php:6000
+#: includes/functions.php:6022
 #, php-format
 msgid "This chapter was automatically blocked%1$s because site content rules have changed. %2$s"
 msgstr "由于网站内容规则变更，此章节已被自动屏蔽%1$s。%2$s"
 
 #. translators: 1: " on" and the date, or empty, 2: block reason
-#: includes/functions.php:6010
+#: includes/functions.php:6032
 #, php-format
 msgid "Your chapter was blocked%1$s because: %2$s"
 msgstr "您的章节因以下原因被屏蔽%1$s：%2$s"
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:6021
+#: includes/functions.php:6043
 #, php-format
 msgid "This chapter was blocked%s. If you believe this is a mistake, please contact the site administrator."
 msgstr "此章节已被屏蔽%s。如果您认为有误，请联系网站管理员。"
 
 #. translators: 1: " on" and the date, or empty, 2: reason
-#: includes/functions.php:6056
+#: includes/functions.php:6078
 #, php-format
 msgid "Your account was suspended%1$s for: %2$s"
 msgstr "您的账号因以下原因被封禁%1$s：%2$s"
 
 #. translators: 1: " on" and the date, or empty, 2: reason
-#: includes/functions.php:6069
+#: includes/functions.php:6091
 #, php-format
 msgid "Your account was suspended%1$s. Reason: %2$s"
 msgstr "您的账号已被封禁%1$s。原因：%2$s"
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:6077
+#: includes/functions.php:6099
 #, php-format
 msgid "Your account was suspended%s."
 msgstr "您的账号已被封禁%s。"
 
-#: includes/functions.php:6287
+#: includes/functions.php:6309
 msgid "Story blocked"
 msgstr "作品已屏蔽"
 
-#: includes/functions.php:6287
+#: includes/functions.php:6309
 msgid "Chapter blocked"
 msgstr "章节已屏蔽"
 
-#: includes/functions.php:6313
+#: includes/functions.php:6335
 msgid "Account suspended"
 msgstr "账号已封禁"
 
 #. translators: %s: moderator name
-#: includes/functions.php:6341
+#: includes/functions.php:6363
 #, php-format
 msgid "by %s."
 msgstr "操作人：%s。"
 
 #. translators: %s: block reason
-#: includes/functions.php:6357
+#: includes/functions.php:6379
 #, php-format
 msgid "Reason: %s"
 msgstr "原因：%s"
 
-#: includes/functions.php:6385
+#: includes/functions.php:6407
 msgid "Use this chat to communicate with the moderation team."
 msgstr "通过此对话与版务团队沟通。"
 
-#: includes/functions.php:6473
+#: includes/functions.php:6495
 msgid "Story Blocked"
 msgstr "作品已屏蔽"
 
-#: includes/functions.php:6475
+#: includes/functions.php:6497
 msgid "Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr "作品被屏蔽期间，您的更改不会公开。保存后，版务可以看到最新更改。如需请求审核，请在保存后向版务发送消息。"
 
-#: includes/functions.php:6477
+#: includes/functions.php:6499
 msgid "This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr "此章节属于被屏蔽的作品。保存后，版务可以看到最新更改。如需请求审核，请在保存后向版务发送消息。"
 
-#: includes/functions.php:6479
+#: includes/functions.php:6501
 msgid "You can still view your story, but editing and visibility changes are disabled until the block is lifted."
 msgstr "您仍可查看自己的作品，但在解除屏蔽之前无法编辑或更改可见性。"
 
-#: includes/functions.php:6481
-#: includes/functions.php:6492
+#: includes/functions.php:6503
+#: includes/functions.php:6514
 msgid "Moderation can access your latest saved version. Send a moderation message to prompt review."
 msgstr "版务可以看到您最后保存的版本。请向版务发送消息以请求审核。"
 
-#: includes/functions.php:6486
+#: includes/functions.php:6508
 msgid "Chapter Blocked"
 msgstr "章节已屏蔽"
 
-#: includes/functions.php:6488
+#: includes/functions.php:6510
 msgid "This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr "此章节已被屏蔽。保存后，版务可以看到最新更改。如需请求审核，请在保存后向版务发送消息。"
 
-#: includes/functions.php:6490
+#: includes/functions.php:6512
 msgid "You can still view this chapter, but editing and visibility actions are disabled until the block is lifted."
 msgstr "您仍可查看此章节，但在解除屏蔽之前无法编辑或更改可见性。"
 
-#: includes/functions.php:6498
+#: includes/functions.php:6520
 msgid "You can view your content but cannot create or edit stories while suspended."
 msgstr "账号被封禁期间，您可以查看自己的内容，但无法创建或编辑作品。"
 
-#: includes/functions.php:6501
+#: includes/functions.php:6523
 msgid "Restricted"
 msgstr "受限"
 
@@ -11207,7 +11211,7 @@ msgstr "您必须登录才能编辑章节。"
 
 #: includes/handlers/class-fictop-chapter-handler.php:540
 #: includes/handlers/class-fictop-chapter-handler.php:541
-#: includes/handlers/class-fictop-chapter-handler.php:925
+#: includes/handlers/class-fictop-chapter-handler.php:926
 msgid "You do not have permission to edit this chapter."
 msgstr "您没有编辑此章节的权限。"
 
@@ -11237,16 +11241,16 @@ msgid "You do not have permission to delete this chapter."
 msgstr "您没有删除此章节的权限。"
 
 #. translators: %s: error message
-#: includes/handlers/class-fictop-chapter-handler.php:882
+#: includes/handlers/class-fictop-chapter-handler.php:883
 #, php-format
 msgid "Failed to delete chapter: %s"
 msgstr "无法删除章节：%s"
 
-#: includes/handlers/class-fictop-chapter-handler.php:890
+#: includes/handlers/class-fictop-chapter-handler.php:891
 msgid "Delete operation completed but chapter still exists in database."
 msgstr "删除已结束，但章节仍存在于数据库中。"
 
-#: includes/handlers/class-fictop-chapter-handler.php:895
+#: includes/handlers/class-fictop-chapter-handler.php:896
 #: assets/js/fictopolis-form-modals.js:13
 #: assets/js/fictopolis-frontend.js:376
 msgid "Chapter deleted successfully."
@@ -11357,23 +11361,23 @@ msgstr "作品已更新！"
 msgid "Story updated. You can now add a chapter."
 msgstr "作品已更新。您现在可以添加章节。"
 
-#: includes/handlers/class-fictop-story-handler.php:1078
+#: includes/handlers/class-fictop-story-handler.php:1080
 msgid "You must be logged in to make stories visible."
 msgstr "您必须登录才能公开作品。"
 
-#: includes/handlers/class-fictop-story-handler.php:1096
+#: includes/handlers/class-fictop-story-handler.php:1098
 msgid "You do not have permission to make this story visible."
 msgstr "您没有公开此作品的权限。"
 
-#: includes/handlers/class-fictop-story-handler.php:1104
+#: includes/handlers/class-fictop-story-handler.php:1106
 msgid "Cannot make story visible. Missing required fields:"
 msgstr "无法公开作品。缺少必填项："
 
-#: includes/handlers/class-fictop-story-handler.php:1121
+#: includes/handlers/class-fictop-story-handler.php:1123
 msgid "Failed to make story visible. Please try again."
 msgstr "无法公开作品，请重试。"
 
-#: includes/handlers/class-fictop-story-handler.php:1131
+#: includes/handlers/class-fictop-story-handler.php:1133
 msgid "Story is now visible to readers."
 msgstr "此作品已对读者公开。"
 
@@ -13910,22 +13914,22 @@ msgid "Move \"%s\" down"
 msgstr "下移“%s”"
 
 #: templates/template-story-form.php:1503
-#: templates/template-story-form.php:1547
+#: templates/template-story-form.php:1549
 msgid "Edit chapter"
 msgstr "编辑章节"
 
 #: templates/template-story-form.php:1506
-#: templates/template-story-form.php:1550
+#: templates/template-story-form.php:1552
 msgid "View chapter"
 msgstr "查看章节"
 
 #: templates/template-story-form.php:1510
-#: templates/template-story-form.php:1554
+#: templates/template-story-form.php:1556
 msgid "Hide chapter"
 msgstr "隐藏章节"
 
 #: templates/template-story-form.php:1514
-#: templates/template-story-form.php:1558
+#: templates/template-story-form.php:1560
 msgid "Make chapter visible"
 msgstr "公开章节"
 
@@ -13937,7 +13941,7 @@ msgstr "解除屏蔽章节"
 msgid "Block chapter"
 msgstr "屏蔽章节"
 
-#: templates/template-story-form.php:1578
+#: templates/template-story-form.php:1580
 msgid "No chapters yet. Add your first chapter to get started!"
 msgstr "还没有章节。添加第一章开始吧！"
 
@@ -13988,676 +13992,11 @@ msgstr "文章分页"
 msgid "No posts found."
 msgstr "未找到文章。"
 
-#: assets/js/admin/custom-taxonomies.js:47
-msgid "Are you sure you want to delete this taxonomy? All terms and story associations will be permanently deleted. This cannot be undone."
-msgstr "确定要删除此分类法吗？所有条目及其与作品的关联都会被永久删除。此操作无法撤销。"
-
-#: assets/js/admin/custom-taxonomy-terms.js:51
-msgid "Are you sure you want to delete this term? Stories using this term will lose their assignment."
-msgstr "确定要删除此条目吗？使用它的作品将不再包含该条目。"
-
-#: assets/js/admin/custom-taxonomy-terms.js:71
-msgid "Are you sure you want to delete the selected terms?"
-msgstr "确定要删除所选条目吗？"
-
-#: assets/js/admin/docs.js:48
-msgid "Failed to load documentation."
-msgstr "无法加载文档。"
-
-#: assets/js/admin/docs.js:56
-msgid "Request failed. Please reload the page and try again."
-msgstr "请求失败。请重新加载页面后重试。"
-
-#: assets/js/admin/email-templates.js:35
-msgid "Preview failed."
-msgstr "预览失败。"
-
-#: assets/js/admin/email-templates.js:39
-msgid "Preview request failed."
-msgstr "预览请求失败。"
-
-#: assets/js/admin/email-templates.js:83
-msgid "Test email sent successfully!"
-msgstr "测试邮件已发送！"
-
-#: assets/js/admin/email-templates.js:85
-msgid "Failed to send test email."
-msgstr "无法发送测试邮件。"
-
-#: assets/js/admin/email-templates.js:89
-msgid "Test email request failed."
-msgstr "测试邮件请求失败。"
-
-#: assets/js/admin/email-templates.js:103
-msgid "Are you sure you want to reset this template to default? This cannot be undone."
-msgstr "确定要将此模板恢复为默认吗？此操作无法撤销。"
-
-#: assets/js/admin/email-templates.js:127
-msgid "Reset request failed."
-msgstr "恢复模板的请求失败。"
-
-#: assets/js/admin/languages.js:25
-msgid "Are you sure you want to delete this language? Stories using this language will lose their language assignment."
-msgstr "确定要删除此语言吗？使用它的作品将没有语言设置。"
-
-#: assets/js/admin/languages.js:46
-msgid "Are you sure you want to delete the selected languages?"
-msgstr "确定要删除所选语言吗？"
-
-#: assets/js/admin/rebuild-statuses.js:8
-msgid "Rebuilding…"
-msgstr "正在重建…"
-
-#: assets/js/admin/rebuild-statuses.js:19
-msgid "Rebuild failed. Please try again."
-msgstr "重建失败，请重试。"
-
-#: assets/js/admin/settings-general.js:45
-msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
-msgstr "注意：停用合著者功能会取消合著者对作品的访问权限。所有受影响的作者和合著者都会收到通知。数据会保留，重新启用此功能后会恢复。"
-
-#: assets/js/admin/stories.js:10
-msgid "Please select at least one story."
-msgstr "请至少选择一部作品。"
-
-#: assets/js/admin/stories.js:15
-msgid "Are you sure you want to delete the selected stories? This action cannot be undone."
-msgstr "确定要删除所选作品吗？此操作无法撤销。"
-
-#: assets/js/admin/stories.js:26
-msgid "Unblock selected stories? Authors will regain access."
-msgstr "解除对所选作品的屏蔽？作者将重新获得访问权限。"
-
-#: assets/js/admin/stories.js:51
-msgid "Please select at least one story to block."
-msgstr "请至少选择一部要屏蔽的作品。"
-
-#: assets/js/admin/stories.js:66
-msgid "Please select a reason for blocking."
-msgstr "请选择屏蔽原因。"
-
-#: assets/js/admin/stories.js:91
-msgid "Please select at least one story to change the author."
-msgstr "请至少选择一部要更换作者的作品。"
-
-#: assets/js/admin/stories.js:107
-msgid "Please select at least one story to apply a genre to."
-msgstr "请至少选择一部要应用类型的作品。"
-
-#: assets/js/admin/stories.js:123
-msgid "Please select at least one story to change the status of."
-msgstr "请至少选择一部要更改状态的作品。"
-
-#: assets/js/admin/stories.js:201
-msgid "Please select a new author."
-msgstr "请选择新作者。"
-
-#: assets/js/admin/stories.js:227
-#: assets/js/admin/stories.js:270
-#: assets/js/admin/stories.js:313
-msgid "An unexpected error occurred. Please try again."
-msgstr "发生意外错误，请重试。"
-
-#: assets/js/admin/stories.js:249
-msgid "Changing genre..."
-msgstr "正在更改类型..."
-
-#: assets/js/admin/stories.js:292
-msgid "Changing status..."
-msgstr "正在更改状态..."
-
-#: assets/js/admin/url-config.js:80
-msgid "Too long! Maximum 50 characters."
-msgstr "太长了！最多 50 个字符。"
-
-#: assets/js/admin/url-config.js:87
-msgid "Only lowercase letters, numbers, and hyphens allowed."
-msgstr "只允许小写字母、数字和连字符。"
-
-#: assets/js/admin/url-config.js:98
-msgid "Valid slug"
-msgstr "别名有效"
-
-#: assets/js/admin/url-config.js:120
-msgid "Please fix validation errors before saving."
-msgstr "请先更正错误再保存。"
-
-#: assets/js/admin/users.js:29
-msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."
-msgstr "确定要封禁此用户吗？该用户可以登录，但无法创建或编辑内容。"
-
-#: assets/js/admin/users.js:45
-msgid "Error banning user."
-msgstr "封禁用户时出错。"
-
-#: assets/js/admin/users.js:57
-msgid "Are you sure you want to unban this user?"
-msgstr "确定要解除对此用户的封禁吗？"
-
-#: assets/js/admin/users.js:73
-msgid "Error unbanning user."
-msgstr "解除用户封禁时出错。"
-
-#: assets/js/admin/users.js:86
-msgid "Are you sure you want to promote this user?"
-msgstr "确定要提升此用户吗？"
-
-#: assets/js/admin/users.js:103
-#: assets/js/admin/users.js:201
-msgid "Error promoting user."
-msgstr "提升用户时出错。"
-
-#: assets/js/admin/users.js:115
-msgid "Are you sure you want to remove the moderator role from this user? They will become an author if they have visible stories, otherwise they will become a reader."
-msgstr "确定要移除此用户的版主角色吗？如有公开作品，该用户会变为作者，否则变为读者。"
-
-#: assets/js/admin/users.js:131
-msgid "Error removing moderator role."
-msgstr "移除版主角色时出错。"
-
-#: assets/js/admin/users.js:146
-msgid "Are you sure you want to remove the admin role from this user? They will become a moderator if they had no previous WordPress role, or revert to their previous role."
-msgstr "确定要移除此用户的管理员角色吗？如果没有其他 WordPress 角色，该用户会变为版主，否则恢复为之前的角色。"
-
-#: assets/js/admin/users.js:162
-msgid "Error removing admin role."
-msgstr "移除管理员角色时出错。"
-
-#. translators: %s: role name
-#: assets/js/admin/users.js:182
-#, js-format
-msgid "Are you sure you want to promote this user to %s?"
-msgstr "确定要将此用户提升为%s吗？"
-
-#: assets/js/admin/users.js:198
-msgid "User promoted successfully!"
-msgstr "用户已提升！"
-
-#: assets/js/admin/users.js:205
-msgid "An error occurred while promoting the user."
-msgstr "提升用户时发生错误。"
-
-#: assets/js/admin/warnings.js:69
-msgid "Are you sure you want to delete this warning? This action cannot be undone."
-msgstr "确定要删除此预警吗？此操作无法撤销。"
-
-#. translators: %s: story
-#: assets/js/fictop-recent-activity.js:323
-#, js-format
-msgid "You browsed %s"
-msgstr "查看了 %s"
-
-#. translators: 1: chapter, 2: story
-#: assets/js/fictop-recent-activity.js:328
-#, js-format
-msgid "You read %1$s, part of %2$s"
-msgstr "阅读了 %2$s 的 %1$s"
-
-#. translators: %s: story or chapter
-#: assets/js/fictop-recent-activity.js:331
-#, js-format
-msgid "You read %s"
-msgstr "阅读了 %s"
-
-#. translators: 1: number of stars, 2: story or chapter
-#: assets/js/fictop-recent-activity.js:337
-#: assets/js/fictop-recent-activity.js:340
-#, js-format
-msgid "You rated %1$s stars: %2$s"
-msgstr "评了 %1$s 星：%2$s"
-
-#. translators: %s: story or chapter
-#: assets/js/fictop-recent-activity.js:344
-#, js-format
-msgid "You liked %s"
-msgstr "点赞了 %s"
-
-#. translators: %s: story or chapter
-#: assets/js/fictop-recent-activity.js:348
-#, js-format
-msgid "You disliked %s"
-msgstr "点踩了 %s"
-
-#. translators: %s: story or chapter
-#: assets/js/fictop-recent-activity.js:352
-#: assets/js/fictop-recent-activity.js:360
-#, js-format
-msgid "You bookmarked %s"
-msgstr "为 %s 添加了书签"
-
-#. translators: 1: chapter, 2: story
-#: assets/js/fictop-recent-activity.js:357
-#, js-format
-msgid "You bookmarked %1$s of %2$s"
-msgstr "为 %2$s 的 %1$s 添加了书签"
-
-#. translators: 1: chapter, 2: story
-#: assets/js/fictop-recent-activity.js:365
-#, js-format
-msgid "You commented on %1$s of %2$s"
-msgstr "评论了 %2$s 的 %1$s"
-
-#. translators: %s: story or chapter
-#: assets/js/fictop-recent-activity.js:368
-#, js-format
-msgid "You commented on %s"
-msgstr "评论了 %s"
-
-#. translators: %s: reason of a report
-#: assets/js/fictop-recent-activity.js:373
-#, js-format
-msgid "for %s"
-msgstr "作者：%s"
-
-#. translators: 1: chapter, 2: story
-#: assets/js/fictop-recent-activity.js:379
-#, js-format
-msgid "You reported a comment on %1$s of %2$s"
-msgstr "举报了 %2$s 的 %1$s 中的评论"
-
-#: assets/js/fictop-recent-activity.js:381
-msgid "You reported a comment"
-msgstr "举报了一条评论"
-
-#. translators: %s: story or chapter
-#: assets/js/fictop-recent-activity.js:385
-#: assets/js/fictop-recent-activity.js:389
-#, js-format
-msgid "You reported %s"
-msgstr "举报了 %s"
-
-#: assets/js/fictop-recent-activity.js:391
-msgid "You submitted a report"
-msgstr "提交了举报"
-
-#: assets/js/fictop-recent-activity.js:394
-msgid "You logged in"
-msgstr "登录了"
-
-#: assets/js/fictop-recent-activity.js:397
-msgid "You logged out"
-msgstr "退出了"
-
-#: assets/js/fictop-recent-activity.js:400
-msgid "Activity recorded"
-msgstr "动态已记录"
-
-#: assets/js/fictop-search-bar-frontend.js:41
-#: assets/js/fictop-search-bar-frontend.js:187
-#: assets/js/fictop-search-bar-frontend.js:858
-#: assets/js/fictop-search-bar-frontend.js:1414
-#: assets/js/fictop-search-bar-frontend.js:1468
-msgid "Select"
-msgstr "选择"
-
-#: assets/js/fictop-search-bar-frontend.js:390
-msgid "Age"
-msgstr "年龄"
-
-#: assets/js/fictop-search-bar-frontend.js:392
-msgid "Including"
-msgstr "包含"
-
-#: assets/js/fictop-search-bar-frontend.js:393
-msgid "Excluding"
-msgstr "排除"
-
-#: assets/js/fictop-wizard.js:316
-msgid "Server response:"
-msgstr "服务器响应："
-
-#: assets/js/fictop-wizard.js:322
-msgid "Please check the WordPress debug log at:"
-msgstr "请在以下位置查看 WordPress 调试日志："
-
-#: assets/js/fictop-wizard.js:355
-msgid "Please fill in all required fields correctly."
-msgstr "请正确填写所有必填项。"
-
-#: assets/js/fictop-wizard.js:377
-msgid "This field is required."
-msgstr "此项为必填项。"
-
-#: assets/js/fictop-wizard.js:385
-msgid "Please use only lowercase letters, numbers, and hyphens."
-msgstr "只能使用小写字母、数字和连字符。"
-
-#. translators: %s: number of characters
-#: assets/js/fictop-wizard.js:394
-#, js-format
-msgid "Maximum %s characters allowed."
-msgstr "最多允许 %s 个字符。"
-
-#: assets/js/fictopolis-admin-bar.js:253
-msgid "Select an author first."
-msgstr "请先选择作者。"
-
-#: assets/js/fictopolis-admin-bar.js:257
-msgid "Updating author..."
-msgstr "正在更新作者..."
-
-#: assets/js/fictopolis-admin-bar.js:276
-#: assets/js/fictopolis-admin-bar.js:284
-msgid "Author change failed."
-msgstr "无法更换作者。"
-
-#. translators: %s: fandom name
-#: assets/js/fictopolis-admin.js:763
-#, js-format
-msgid "Edit %s"
-msgstr "编辑 %s"
-
-#: assets/js/fictopolis-admin.js:884
-msgid "Delete this fandom?"
-msgstr "删除此同人圈？"
-
-#: assets/js/fictopolis-admin.js:897
-msgid "Delete selected items?"
-msgstr "删除所选项目？"
-
-#: assets/js/fictopolis-chapter-form.js:404
-msgid "Schedule"
-msgstr "定时发布"
-
-#: assets/js/fictopolis-chapter-form.js:537
-msgid "Please enter content for your chapter."
-msgstr "请填写章节内容。"
-
-#: assets/js/fictopolis-chapter-form.js:596
-msgid "Failed to save chapter. Please try again."
-msgstr "无法保存章节，请重试。"
-
-#: assets/js/fictopolis-chapter-form.js:659
-msgid "Story was automatically hidden because this was its last visible chapter, prologue, or epilogue."
-msgstr "这是作品最后一个公开的章节、序章或尾声，因此作品已自动隐藏。"
-
-#: assets/js/fictopolis-chapter-form.js:663
-msgid "This is your first visible chapter, prologue, or epilogue. You can now make your story visible."
-msgstr "这是您第一个公开的章节、序章或尾声。现在可以公开作品了。"
-
-#: assets/js/fictopolis-chapter-form.js:668
-msgid "An unexpected error occurred while saving the chapter."
-msgstr "保存章节时发生意外错误。"
-
-#: assets/js/fictopolis-form-modals.js:8
-#: assets/js/fictopolis-frontend.js:462
-msgid "If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers."
-msgstr "如果这是最后一个公开的章节、序章或尾声，删除后作品将对读者隐藏。"
-
+#: includes/class-fictop-moderation.php:411
 #: assets/js/fictopolis-form-modals.js:9
 #: assets/js/fictopolis-frontend.js:415
 msgid "Delete Chapter"
 msgstr "删除章节"
-
-#: assets/js/fictopolis-form-modals.js:10
-#: assets/js/fictopolis-frontend.js:416
-msgid "Are you sure you want to delete this chapter? This will permanently delete the chapter."
-msgstr "确定要删除此章节吗？章节将被永久删除。"
-
-#: assets/js/fictopolis-form-modals.js:11
-msgid "If this is the last visible chapter, prologue, or epilogue, hiding it will hide your story from readers."
-msgstr "如果这是最后一个公开的章节、序章或尾声，隐藏后作品也将对读者隐藏。"
-
-#: assets/js/fictopolis-form-modals.js:12
-msgid "Chapter hidden. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues."
-msgstr "章节已隐藏。由于没有公开的章节、序章或尾声，作品也已隐藏。"
-
-#: assets/js/fictopolis-form-modals.js:14
-#: assets/js/fictopolis-frontend.js:370
-msgid "Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues."
-msgstr "章节已删除。由于没有公开的章节、序章或尾声，作品已隐藏。"
-
-#: assets/js/fictopolis-form-modals.js:15
-msgid "Error checking if this is the last chapter. Please try again."
-msgstr "无法检查这是否为最后一章，请重试。"
-
-#: assets/js/fictopolis-form-modals.js:16
-#: assets/js/fictopolis-frontend.js:387
-#: assets/js/fictopolis-frontend.js:393
-msgid "An error occurred while deleting the chapter."
-msgstr "删除章节时发生错误。"
-
-#: assets/js/fictopolis-form-modals.js:17
-msgid "An error occurred while hiding the chapter."
-msgstr "隐藏章节时发生错误。"
-
-#: assets/js/fictopolis-form-modals.js:18
-msgid "An error occurred while making the chapter visible."
-msgstr "公开章节时发生错误。"
-
-#: assets/js/fictopolis-form-modals.js:19
-#: assets/js/fictopolis-frontend.js:188
-#: assets/js/fictopolis-frontend.js:308
-msgid "Deleting..."
-msgstr "正在删除..."
-
-#: assets/js/fictopolis-form-modals.js:20
-msgid "Hiding..."
-msgstr "正在隐藏..."
-
-#: assets/js/fictopolis-form-modals.js:21
-#: assets/js/fictopolis-form-modals.js:26
-msgid "Making visible..."
-msgstr "正在公开..."
-
-#: assets/js/fictopolis-form-modals.js:27
-msgid "Click Edit to correct these issues."
-msgstr "点击“编辑”以更正这些问题。"
-
-#: assets/js/fictopolis-form-modals.js:57
-msgid "Close message"
-msgstr "关闭消息"
-
-#: assets/js/fictopolis-form-modals.js:149
-msgid "Story ID not found."
-msgstr "未找到作品 ID。"
-
-#: assets/js/fictopolis-form-modals.js:189
-msgid "Failed to make story visible."
-msgstr "无法公开作品。"
-
-#: assets/js/fictopolis-form-modals.js:196
-msgid "An error occurred while making the story visible."
-msgstr "公开作品时发生错误。"
-
-#: assets/js/fictopolis-frontend.js:192
-msgid "An error occurred while deleting the story."
-msgstr "删除作品时发生错误。"
-
-#: assets/js/fictopolis-frontend.js:285
-msgid "Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments."
-msgstr "确定要删除此作品吗？作品、所有章节和所有评论都将被永久删除。"
-
-#: assets/js/fictopolis-frontend.js:533
-msgid "System messages"
-msgstr "系统消息"
-
-#: assets/js/fictopolis-frontend.js:903
-msgid "Close modal"
-msgstr "关闭窗口"
-
-#: assets/js/fictopolis-frontend.js:1315
-msgid "Comment cannot be empty."
-msgstr "评论不能为空。"
-
-#: assets/js/fictopolis-frontend.js:1519
-#: assets/js/fictopolis-frontend.js:2013
-#: assets/js/fictopolis-frontend.js:2060
-#: assets/js/fictopolis-frontend.js:2107
-msgid "Network error. Please try again."
-msgstr "网络错误，请重试。"
-
-#: assets/js/fictopolis-frontend.js:1596
-msgid "Navigating to previous chapter"
-msgstr "正在前往上一章"
-
-#: assets/js/fictopolis-frontend.js:1606
-msgid "Navigating to next chapter"
-msgstr "正在前往下一章"
-
-#. translators: %s: dialog title
-#: assets/js/fictopolis-frontend.js:1865
-#, js-format
-msgid "Dialog opened: %s"
-msgstr "窗口已打开：%s"
-
-#: assets/js/fictopolis-frontend.js:1890
-msgid "Dialog closed"
-msgstr "窗口已关闭"
-
-#: assets/js/fictopolis-frontend.js:2006
-msgid "Failed to dismiss notification"
-msgstr "无法关闭通知"
-
-#: assets/js/fictopolis-frontend.js:2054
-msgid "Failed to load notifications."
-msgstr "无法加载通知。"
-
-#: assets/js/fictopolis-frontend.js:2102
-msgid "Failed to clear notifications."
-msgstr "无法清空通知。"
-
-#: assets/js/fictopolis-frontend.js:2352
-msgid "Failed to load follows. Please try again."
-msgstr "无法加载您关注的内容，请重试。"
-
-#: assets/js/fictopolis-frontend.js:2357
-msgid "An error occurred while loading follows. Please try again."
-msgstr "加载您关注的内容时发生错误，请重试。"
-
-#: assets/js/fictopolis-image-upload.js:29
-#: assets/js/fictopolis-image-upload.js:351
-msgid "Select or Upload Image"
-msgstr "选择或上传图片"
-
-#: assets/js/fictopolis-image-upload.js:30
-#: assets/js/fictopolis-image-upload.js:356
-msgid "Use This Image"
-msgstr "使用此图片"
-
-#: assets/js/fictopolis-image-upload.js:94
-msgid "Invalid image selection"
-msgstr "图片选择无效"
-
-#: assets/js/fictopolis-image-upload.js:125
-msgid "Preview"
-msgstr "预览"
-
-#: assets/js/fictopolis-image-upload.js:126
-msgid "Remove image"
-msgstr "移除图片"
-
-#: assets/js/fictopolis-image-upload.js:201
-msgid "No files were dropped"
-msgstr "没有拖放任何文件"
-
-#. translators: %s: number of views
-#: assets/js/fictopolis-interactions.js:106
-#, js-format
-msgid "%s view"
-msgid_plural "%s views"
-msgstr[0] "%s 次浏览"
-
-#: assets/js/fictopolis-interactions.js:842
-msgid "User blocked."
-msgstr "用户已屏蔽。"
-
-#: assets/js/fictopolis-interactions.js:842
-msgid "User unblocked."
-msgstr "用户已解除屏蔽。"
-
-#: assets/js/fictopolis-interactions.js:1059
-msgid "Get notified when this author publishes a new story or updates a chapter."
-msgstr "此作者发布新作品或更新章节时通知我。"
-
-#: assets/js/fictopolis-interactions.js:1061
-msgid "Get notified when a story enters this series."
-msgstr "有作品加入此系列时通知我。"
-
-#. translators: %d: number of ratings
-#: assets/js/fictopolis-interactions.js:2286
-#: assets/js/fictopolis-interactions.js:3651
-#: assets/js/fictopolis-interactions.js:3727
-#, js-format
-msgid "(%d rating)"
-msgid_plural "(%d ratings)"
-msgstr[0] "（%d 个评分）"
-
-#. translators: %d: number of warnings selected
-#: assets/js/fictopolis-story-form.js:142
-#, js-format
-msgid "%d warning selected"
-msgid_plural "%d warnings selected"
-msgstr[0] "已选 %d 个预警"
-
-#: assets/js/fictopolis-story-form.js:244
-msgid "All matching terms already selected."
-msgstr "所有匹配的条目均已选择。"
-
-#: assets/js/fictopolis-story-form.js:246
-msgid "No results found."
-msgstr "未找到结果。"
-
-#: assets/js/fictopolis-story-form.js:783
-msgid "The new order could not be saved. Please try again."
-msgstr "无法保存新顺序，请重试。"
-
-#: assets/js/fictopolis-story-form.js:832
-msgid "this chapter"
-msgstr "此章节"
-
-#. translators: %s: chapter title
-#: assets/js/fictopolis-story-form.js:853
-#: assets/js/fictopolis-story-form.js:910
-#, js-format
-msgid "Are you sure you want to hide \"%s\"?"
-msgstr "确定要隐藏“%s”吗？"
-
-#: assets/js/fictopolis-story-form.js:857
-msgid "This is the last visible chapter, prologue, or epilogue. Hiding it will hide your story from readers."
-msgstr "这是最后一个公开的章节、序章或尾声。隐藏后，作品也将对读者隐藏。"
-
-#: assets/js/fictopolis-story-form.js:1035
-msgid "Chapter deleted. Your story has been set to Hidden because it no longer has any visible chapters, prologues, or epilogues."
-msgstr "章节已删除。由于没有公开的章节、序章或尾声，作品已隐藏。"
-
-#: assets/js/fictopolis-story-form.js:1356
-msgid "Please select at least one genre for your story."
-msgstr "请至少为作品选择一个类型。"
-
-#: assets/js/fictopolis-story-form.js:1429
-msgid "Failed to save story. Please try again."
-msgstr "无法保存作品，请重试。"
-
-#: assets/js/fictopolis-story-form.js:1495
-msgid "An unexpected error occurred while saving the story."
-msgstr "保存作品时发生意外错误。"
-
-#: assets/js/fictopolis-transfer.js:48
-msgid "The server refuses even small pieces of the file. Ask your host to raise the upload limit."
-msgstr "服务器连文件的小片段也拒绝接收。请联系主机商提高上传限制。"
-
-#: assets/js/fictopolis-transfer.js:52
-msgid "The connection to the server failed. Try again. Stories that already arrived are not repeated."
-msgstr "与服务器的连接失败。请重试。已导入的作品不会重复。"
-
-#: assets/js/fictopolis-transfer.js:83
-msgid "The connection failed. Trying again…"
-msgstr "连接失败。正在重试…"
-
-#. translators: %d: percentage
-#: assets/js/fictopolis-transfer.js:95
-#, js-format
-msgid "Sending: %d%%. Keep this page open."
-msgstr "正在发送：%d%%。请保持此页面打开。"
-
-#: assets/js/fictopolis-transfer.js:145
-msgid "Importing. This can take a few minutes. Keep this page open."
-msgstr "正在导入。可能需要几分钟。请保持此页面打开。"
-
-#: assets/js/fictopolis-transfer.js:142
-msgid "Checking the files…"
-msgstr "正在检查文件…"
 
 #: includes/class-fictop-transfer-files.php:311
 msgid "The server no longer has this export, or you started another one. Export again."
@@ -14676,26 +14015,6 @@ msgstr "请在一天内下载。"
 #, php-format
 msgid "The server does not have enough free disk space for this import, which needs about %s. Free some space and try again."
 msgstr "服务器的可用磁盘空间不足，此次导入大约需要 %s。请释放一些空间后重试。"
-
-#: assets/js/fictopolis-transfer.js:53
-msgid "The connection to the server failed. Try again."
-msgstr "与服务器的连接失败。请重试。"
-
-#. translators: %d: percentage
-#: assets/js/fictopolis-transfer.js:148
-#, js-format
-msgid "Importing: %d%%. Keep this page open."
-msgstr "正在导入：%d%%。请保持此页面打开。"
-
-#: assets/js/fictopolis-transfer.js:160
-msgid "Exporting. This can take a few minutes. Keep this page open."
-msgstr "正在导出。这可能需要几分钟。请保持此页面打开。"
-
-#. translators: %d: percentage
-#: assets/js/fictopolis-transfer.js:164
-#, js-format
-msgid "Exporting: %d%%. Keep this page open."
-msgstr "正在导出：%d%%。请保持此页面打开。"
 
 #: includes/class-fictop-account-pages.php:336
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:729
