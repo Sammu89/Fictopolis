@@ -26,8 +26,10 @@ class Fanfic_Usage_Statistics {
 
 	/**
 	 * Address that receives the reports. While it is empty, the plugin asks for nothing and sends nothing.
+	 *
+	 * It ends in a slash, because the web server redirects the address of a folder without it.
 	 */
-	const ENDPOINT = '';
+	const ENDPOINT = 'https://sammu.freeboxos.fr/plugins/receiver/';
 
 	/**
 	 * Privacy policy of the reports.

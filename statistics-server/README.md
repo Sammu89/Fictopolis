@@ -17,14 +17,43 @@ O que guarda e durante quanto tempo está em [`docs/statistics-privacy.md`](../d
 
 3. Crie as tabelas: `sudo mariadb fanfiction_statistics < schema.sql`
 4. Copie `config.sample.php` para `config.php` e preencha-o. Dê-lhe permissões para só o PHP o ler: `chown root:www-data config.php && chmod 640 config.php`
-5. Aponte um endereço HTTPS para a pasta **`public`**, nunca para a pasta de cima, que tem as palavras-passe. Em Apache com PHP-FPM, junte `CGIPassAuth On` ao `<Directory>`, senão o painel nunca aceita a palavra-passe.
+5. Ligue o endereço `/plugins/receiver/` à pasta **`public`**, dentro do site HTTPS que já existe. Não copie a pasta toda para dentro do site: a pasta de cima tem as palavras-passe.
+
+   **Apache**, dentro do `<VirtualHost *:443>`:
+
+   ```apache
+   Alias /plugins/receiver /var/www/fanfiction-statistics/public
+   <Directory /var/www/fanfiction-statistics/public>
+       Require all granted
+       DirectoryIndex index.php
+       CGIPassAuth On
+   </Directory>
+   ```
+
+   Depois: `sudo apachectl configtest && sudo systemctl reload apache2`
+
+   **Nginx**, dentro do `server` com `listen 443`:
+
+   ```nginx
+   location ^~ /plugins/receiver/ {
+       alias /var/www/fanfiction-statistics/public/;
+       index index.php;
+       location ~ \.php$ {
+           include fastcgi_params;
+           fastcgi_param SCRIPT_FILENAME $request_filename;
+           fastcgi_pass unix:/run/php/php-fpm.sock;
+       }
+   }
+   ```
+
+   Depois: `sudo nginx -t && sudo systemctl reload nginx`
 
 ## Confirmar
 
-- `curl -i https://o-seu-endereço/` deve responder `405`.
-- `https://o-seu-endereço/panel.php` deve pedir a palavra-passe (o nome de utilizador pode ser qualquer um).
+- `curl -i https://sammu.freeboxos.fr/plugins/receiver/` deve responder `405`. Se responder `404`, o endereço não está ligado à pasta.
+- `https://sammu.freeboxos.fr/plugins/receiver/panel.php` deve pedir a palavra-passe (o nome de utilizador pode ser qualquer um).
 
-O endereço `https://o-seu-endereço/` é o que vai para `ENDPOINT`, em `includes/class-fanfic-usage-statistics.php`. Enquanto estiver vazio, o plugin não mostra a caixa nem envia nada.
+O endereço está em `ENDPOINT`, em `includes/class-fanfic-usage-statistics.php`, e acaba em `/`. Se o mudar, os sites só passam a usar o novo quando atualizarem o plugin.
 
 ## A saber
 

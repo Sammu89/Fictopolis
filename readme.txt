@@ -76,7 +76,7 @@ An administrator can choose to send statistics about the site to the author of t
 
 When it is on, the site sends these data once a week, and also within about an hour of a fatal error of the plugin: its address, the versions of the plugin, WordPress and PHP, the features of the plugin that are on, the total number of published stories, chapters, authors, views, likes and comments, the fatal errors of the plugin (type, file, line, version and number of times, without the message), and a random key that lets the site erase its reports. It never sends the text of stories, nor data about authors or readers. When an administrator unticks the box, the reports stop and the site asks the server to erase the ones it has.
 
-This service is provided by the author of the plugin: [privacy policy](https://github.com/Sammu89/fanfiction/blob/main/docs/statistics-privacy.md).
+The data goes to sammu.freeboxos.fr. This service is provided by the author of the plugin: [privacy policy](https://github.com/Sammu89/fanfiction/blob/main/docs/statistics-privacy.md).
 
 == Privacy ==
 
@@ -91,7 +91,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 = 1.0.43 =
 * The setup wizard no longer says that continuing accepts statistics. The plugin never sent any.
-* An optional box, off by default, can let the site send usage statistics and fatal errors of the plugin to its author. It stays hidden until the server that receives them is ready.
+* An optional box, off by default, can let the site send usage statistics and fatal errors of the plugin to its author.
 
 = 1.0.40 =
 * The Fanfiction menu has a new order, with the submenus Browse and Dashboard, and a link to register.

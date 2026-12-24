@@ -2,7 +2,7 @@
 
 This policy is about the statistics that a site with the Fanfiction Manager plugin can send to the author of the plugin. It is not about the data that each site keeps on its own members and readers. The owner of each site answers for that.
 
-**Who receives the data:** Samuel Leça, author of the plugin.
+**Who receives the data:** Samuel Leça, author of the plugin, on a server of the author at sammu.freeboxos.fr.
 
 **When:** only if an administrator of the site ticks "Send statistics about how the plugin works". The box starts unticked, and the plugin works the same without it. The site then sends a report once a week, and also within about an hour of a fatal error of the plugin.
 
