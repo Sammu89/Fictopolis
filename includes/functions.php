@@ -2459,6 +2459,10 @@ function fictop_get_story_block_controls_markup( $story_id ) {
 	}
 
 	$is_story_blocked = fictop_is_story_blocked( $story_id );
+	if ( ! $is_story_blocked && Fictop_Individual_Mode::is_active() ) {
+		return '';
+	}
+
 	$block_endpoint   = admin_url( 'admin-post.php' );
 
 	ob_start();
@@ -2536,6 +2540,10 @@ function fictop_get_chapter_block_controls_markup( $chapter_id ) {
 	}
 
 	$is_chapter_blocked = fictop_is_chapter_blocked( $chapter_id );
+	if ( ! $is_chapter_blocked && Fictop_Individual_Mode::is_active() ) {
+		return '';
+	}
+
 	$block_endpoint     = admin_url( 'admin-post.php' );
 
 	ob_start();
@@ -2559,6 +2567,28 @@ function fictop_get_chapter_block_controls_markup( $chapter_id ) {
 	endif;
 
 	return trim( (string) ob_get_clean() );
+}
+
+/**
+ * Check whether the current user can delete a chapter.
+ *
+ * The author and co-authors of the story delete its chapters. Moderators, who can edit any chapter, cannot.
+ *
+ * @since 1.0.51
+ * @param int $chapter_id Chapter ID.
+ * @return bool
+ */
+function fictop_current_user_can_delete_chapter( $chapter_id ) {
+	if ( ! fictop_current_user_can_edit( 'chapter', $chapter_id ) ) {
+		return false;
+	}
+	if ( fictop_current_user_has_preview_cap( 'delete_fictopolis_chapter', $chapter_id ) ) {
+		return true;
+	}
+
+	return ! fictop_is_chapter_blocked( $chapter_id )
+		&& ! fictop_is_story_blocked( (int) wp_get_post_parent_id( $chapter_id ) )
+		&& fictop_current_user_is_content_owner( $chapter_id );
 }
 
 /**
@@ -2675,7 +2705,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 		}
 
 		if ( $is_moderator ) {
-			if ( 'view-story' === $context ) {
+			if ( 'view-story' === $context && ! Fictop_Individual_Mode::is_active() ) {
 				$story_author_id = (int) get_post_field( 'post_author', $story_id );
 				if ( $story_author_id > 0 && $story_author_id !== $current_user_id ) {
 					$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
@@ -2768,7 +2798,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 		}
 
 		if ( $is_moderator ) {
-			if ( 'view-chapter' === $context ) {
+			if ( 'view-chapter' === $context && ! Fictop_Individual_Mode::is_active() ) {
 				$chapter_author_id = (int) get_post_field( 'post_author', $chapter_id );
 				if ( $chapter_author_id > 0 && $chapter_author_id !== $current_user_id ) {
 					$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
@@ -2833,7 +2863,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			}
 		}
 
-		if ( ! $is_moderator ) {
+		if ( ! $is_moderator || Fictop_Individual_Mode::is_active() ) {
 			if ( empty( $buttons ) ) {
 				return;
 			}
@@ -2867,7 +2897,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 				$should_render_message_modal = true;
 			}
 
-			if ( $target_user_id !== $current_user_id ) {
+			if ( Fictop_Roles_Caps::can_current_user_change_target_status( $target_user ) ) {
 				$is_target_banned = in_array( 'fictopolis_banned_user', (array) $target_user->roles, true );
 				$block_label      = esc_html__( 'Block User', 'fictopolis' );
 				$unblock_label    = esc_html__( 'Unblock User', 'fictopolis' );
@@ -3428,10 +3458,12 @@ function fictop_render_breadcrumb( $context, $args = array() ) {
 			break;
 
 		case 'view-profile':
-			$items[] = array(
-				'url'   => fictop_get_members_url(),
-				'label' => __( 'Members', 'fictopolis' ),
-			);
+			if ( ! Fictop_Individual_Mode::is_active() ) {
+				$items[] = array(
+					'url'   => fictop_get_members_url(),
+					'label' => __( 'Members', 'fictopolis' ),
+				);
+			}
 
 			if ( $args['user_id'] ) {
 				if ( empty( $args['username'] ) ) {

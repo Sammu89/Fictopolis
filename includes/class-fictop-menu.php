@@ -425,7 +425,7 @@ class Fictop_Menu {
 			case 'popular':
 				return add_query_arg( 'sort', 'popularity', fictop_get_story_archive_url() );
 			case 'members':
-				return fictop_get_members_url();
+				return Fictop_Individual_Mode::is_active() ? '' : fictop_get_members_url();
 			case 'create-story':
 				return fictop_is_user_suspended( get_current_user_id() ) ? '' : fictop_get_create_story_url();
 			case 'dashboard':
@@ -437,7 +437,7 @@ class Fictop_Menu {
 			case 'logout':
 				return wp_logout_url( home_url( '/' ) );
 			case 'login':
-				return fictop_get_login_url();
+				return Fictop_Individual_Mode::is_active() ? '' : fictop_get_login_url();
 			case 'register':
 				return get_option( 'users_can_register' ) ? fictop_get_register_url() : '';
 		}
@@ -585,7 +585,7 @@ class Fictop_Menu {
 		$page_ids = (array) get_option( 'fictop_system_page_ids', array() );
 		if ( ! self::$in_navigation_with_submenu ) {
 			$hidden = array( 'error', 'maintenance', 'password-reset' );
-			if ( is_user_logged_in() ) {
+			if ( is_user_logged_in() || Fictop_Individual_Mode::is_active() ) {
 				$hidden[] = 'login';
 			}
 			if ( is_user_logged_in() || ! get_option( 'users_can_register' ) ) {

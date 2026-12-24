@@ -134,13 +134,15 @@ $part      = 0;
 			</form>
 		<?php endif; ?>
 
-		<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fictop-form-field fictop-inline-form">
-			<?php Fictop_Series::render_form_fields( $series_id ); ?>
-			<label for="fictop_series_story_url"><?php esc_html_e( 'A story by another author', 'fictopolis' ); ?></label>
-			<input type="url" id="fictop_series_story_url" name="fictop_series_story_url" class="fictop-input" placeholder="<?php esc_attr_e( 'Paste the link of the story', 'fictopolis' ); ?>" aria-describedby="fictop-series-story-url-help" required>
-			<?php Fictop_Series::render_form_button( 'add', __( 'Invite', 'fictopolis' ), 'dashicons-email-alt' ); ?>
-			<p class="description" id="fictop-series-story-url-help"><?php esc_html_e( 'The author gets an invitation. The story enters the series only if the author accepts.', 'fictopolis' ); ?></p>
-		</form>
+		<?php if ( ! Fictop_Individual_Mode::is_active() ) : ?>
+			<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fictop-form-field fictop-inline-form">
+				<?php Fictop_Series::render_form_fields( $series_id ); ?>
+				<label for="fictop_series_story_url"><?php esc_html_e( 'A story by another author', 'fictopolis' ); ?></label>
+				<input type="url" id="fictop_series_story_url" name="fictop_series_story_url" class="fictop-input" placeholder="<?php esc_attr_e( 'Paste the link of the story', 'fictopolis' ); ?>" aria-describedby="fictop-series-story-url-help" required>
+				<?php Fictop_Series::render_form_button( 'add', __( 'Invite', 'fictopolis' ), 'dashicons-email-alt' ); ?>
+				<p class="description" id="fictop-series-story-url-help"><?php esc_html_e( 'The author gets an invitation. The story enters the series only if the author accepts.', 'fictopolis' ); ?></p>
+			</form>
+		<?php endif; ?>
 	</section>
 
 	<section aria-labelledby="series-details-heading">

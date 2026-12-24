@@ -52,8 +52,22 @@
 			$('input[name="fictop_use_base_slug"]').on('change', this.toggleBaseSlugField.bind(this));
 			this.toggleBaseSlugField(); // Initial check
 
+			// Step 1: show the details of the chosen use
+			$('input[name="fictop_individual_mode"]').on('change', this.toggleUseDetails);
+			this.toggleUseDetails();
+
 			// Step 3 role matrix: one role per user.
 			$(document).on('change', '.fictop-role-toggle', this.handleRoleToggle.bind(this));
+		},
+
+		/**
+		 * Show the details of the chosen use of the site, and hide the other ones
+		 */
+		toggleUseDetails: function() {
+			var chosen = $('input[name="fictop_individual_mode"]:checked').val();
+			$('.fictop-wizard-use-details').each(function() {
+				$(this).toggle($(this).attr('data-individual') === chosen);
+			});
 		},
 
 		/**

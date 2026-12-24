@@ -59,6 +59,11 @@ class Fictop_Admin {
 			return false;
 		}
 
+		// Editors of the site keep their own screens when they also moderate stories.
+		if ( array_filter( $roles, array( 'Fictop_Roles_Caps', 'is_site_staff_role' ) ) ) {
+			return false;
+		}
+
 		return in_array( 'fictopolis_moderator', $roles, true ) || in_array( 'fictopolis_admin', $roles, true );
 	}
 
@@ -123,14 +128,16 @@ class Fictop_Admin {
 		);
 
 		// Add Users submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Users', 'fictopolis' ),
-			__( 'Users', 'fictopolis' ),
-			'moderate_fictopolis',
-			'fictopolis-users',
-			array( __CLASS__, 'render_users_page' )
-		);
+		if ( ! Fictop_Individual_Mode::is_active() ) {
+			add_submenu_page(
+				'fictopolis',
+				__( 'Users', 'fictopolis' ),
+				__( 'Users', 'fictopolis' ),
+				'moderate_fictopolis',
+				'fictopolis-users',
+				array( __CLASS__, 'render_users_page' )
+			);
+		}
 
 		// Add Taxonomies submenu
 		add_submenu_page(
@@ -146,14 +153,16 @@ class Fictop_Admin {
 		// Note: URL Name Rules menu item removed - now accessed via Settings > URL Name tab
 
 		// Add Moderation submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Moderation', 'fictopolis' ),
-			__( 'Moderation', 'fictopolis' ),
-			'moderate_fictopolis',
-			'fictopolis-moderation',
-			array( __CLASS__, 'render_moderation_page' )
-		);
+		if ( ! Fictop_Individual_Mode::is_active() ) {
+			add_submenu_page(
+				'fictopolis',
+				__( 'Moderation', 'fictopolis' ),
+				__( 'Moderation', 'fictopolis' ),
+				'moderate_fictopolis',
+				'fictopolis-moderation',
+				array( __CLASS__, 'render_moderation_page' )
+			);
+		}
 
 		// Add Documentation submenu
 		add_submenu_page(
@@ -242,6 +251,11 @@ class Fictop_Admin {
 
 		global $pagenow;
 		$pagenow = is_string( $pagenow ) ? $pagenow : '';
+
+		// Form handlers and the comparison of story revisions check the permissions themselves.
+		if ( in_array( $pagenow, array( 'admin-post.php', 'revision.php' ), true ) ) {
+			return;
+		}
 
 		// Allow the fanfiction admin pages only.
 		if ( 'admin.php' === $pagenow ) {
@@ -991,6 +1005,10 @@ class Fictop_Admin {
 	 * @return void
 	 */
 	public static function render_moderation_admin_notice() {
+		if ( Fictop_Individual_Mode::is_active() ) {
+			return;
+		}
+
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
 			return;
 		}

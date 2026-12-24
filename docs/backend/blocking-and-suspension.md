@@ -327,7 +327,7 @@ The moderation page at `wp-admin` has four tabs: Reports, Author Messages, Log, 
 
 **File**: `includes/class-fictop-messages-table.php`
 
-Extends `WP_List_Table`. Columns: date, title, author, view message, review submitted, actions.
+Opens on the pending conversations, which stay there until a moderator unblocks, ignores or deletes them. Extends `WP_List_Table`. Columns: date, title, author, view message, review submitted, actions.
 
 `View message` opens a modal that loads the full conversation via `fictop_get_moderation_thread`. In that modal, moderators can send live replies through `fictop_send_moderation_reply`.
 
@@ -346,7 +346,7 @@ Requires `moderate_fictopolis` capability and nonce. Supported actions:
 | `ignore` | Marks message as ignored. For story targets, clears `_fictop_re_review_requested` so author can resubmit. |
 | `delete` | Marks message as deleted. For story targets, clears `_fictop_re_review_requested`. |
 
-Ignore/Delete actions write message-specific moderation log entries (`message_ignored`, `message_deleted`). Unblock uses the canonical unblock path for story/chapter/user.
+Ignore/Delete actions write message-specific moderation log entries (`message_ignored`, `message_deleted`). Unblock uses the canonical unblock path for story/chapter/user. It refuses to reinstate a user of equal or higher rank than the moderator (`Fictop_Roles_Caps::can_current_user_change_target_status()`).
 
 ---
 
@@ -421,7 +421,7 @@ Relevant selectors: `.fictop-block-comparison`, `.fictop-comparison-table`, `.sn
 
 The log table (`wp_fictop_moderation_log`) uses `target_type varchar(50)` to support `user`, `story`, and `chapter` targets equally.
 
-Message ignore/delete actions write dedicated entries, while unblock actions use the normal unblock/suspension paths. Log rows record moderator ID, action type, target type, target ID, and optional reason/note.
+Message ignore/delete actions write dedicated entries, while unblock actions use the normal unblock/suspension paths. Log rows record moderator ID, action type, target type, target ID, and optional reason/note. Deleted stories and chapters (`story_deleted`, `chapter_deleted`), author changes (`author_changed`), unblocked comments (`comment_unblocked`) and closed chats also have entries.
 
 **File**: `includes/class-fictop-moderation-log.php`
 

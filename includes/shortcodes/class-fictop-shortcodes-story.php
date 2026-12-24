@@ -32,8 +32,6 @@ class Fictop_Shortcodes_Story {
 	public static function register() {
 		add_shortcode( 'story-author-link', array( __CLASS__, 'story_author_link' ) );
 		add_shortcode( 'story-intro', array( __CLASS__, 'story_intro' ) );
-		add_shortcode( 'story-featured-image', array( __CLASS__, 'story_featured_image' ) );
-		add_shortcode( 'story-genres', array( __CLASS__, 'story_genres' ) );
 		add_shortcode( 'story-genres-pills', array( __CLASS__, 'story_genres_pills' ) );
 		add_shortcode( 'story-fandoms', array( __CLASS__, 'story_fandoms' ) );
 		add_shortcode( 'story-language', array( __CLASS__, 'story_language' ) );
@@ -146,25 +144,6 @@ class Fictop_Shortcodes_Story {
 	}
 
 	/**
-	 * Story title shortcode
-	 *
-	 * [story-title]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Story title.
-	 */
-	public static function story_title( $atts ) {
-		$story_id = Fictop_Shortcodes::get_current_story_id();
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		return esc_html( get_the_title( $story_id ) );
-	}
-
-	/**
 	 * Story author link shortcode
 	 *
 	 * [story-author-link]
@@ -243,77 +222,6 @@ class Fictop_Shortcodes_Story {
 		}
 
 		return $heading . $intro;
-	}
-
-	/**
-	 * Story featured image shortcode
-	 *
-	 * [story-featured-image]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Featured image HTML.
-	 */
-	public static function story_featured_image( $atts ) {
-		$atts = Fictop_Shortcodes::sanitize_atts(
-			$atts,
-			array(
-				'size' => 'large',
-			),
-			'story-featured-image'
-		);
-
-		$story_id = Fictop_Shortcodes::get_current_story_id();
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		if ( ! has_post_thumbnail( $story_id ) ) {
-			return '';
-		}
-
-		// Add lazy loading attribute for performance optimization
-		$image_attrs = array(
-			'class'   => 'story-featured-image',
-			'loading' => 'lazy',
-		);
-
-		return get_the_post_thumbnail( $story_id, $atts['size'], $image_attrs );
-	}
-
-	/**
-	 * Story genres shortcode
-	 *
-	 * [story-genres]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Genres list HTML.
-	 */
-	public static function story_genres( $atts ) {
-		$story_id = Fictop_Shortcodes::get_current_story_id();
-
-		if ( ! $story_id ) {
-			return '';
-		}
-
-		$genres = get_the_terms( $story_id, 'fictopolis_genre' );
-
-		if ( ! $genres || is_wp_error( $genres ) ) {
-			return '<span class="story-no-genres">' . esc_html__( 'No genres', 'fictopolis' ) . '</span>';
-		}
-
-		$genre_links = array();
-		foreach ( $genres as $genre ) {
-			$genre_links[] = sprintf(
-				'<a href="%s" class="story-genre-link">%s</a>',
-				esc_url( get_term_link( $genre ) ),
-				esc_html( $genre->name )
-			);
-		}
-
-		return '<span class="story-genres" aria-label="' . esc_attr__( 'Story genres', 'fictopolis' ) . '">' . implode( ', ', $genre_links ) . '</span>';
 	}
 
 	/**
@@ -844,30 +752,24 @@ class Fictop_Shortcodes_Story {
 			return '';
 		}
 
-		// Use cached chapter count (6 hour cache)
-		$cache_key = Fictop_Cache::get_key( 'story', 'chapter_count', $story_id );
-		$count = Fictop_Cache::get(
-			$cache_key,
-			function() use ( $story_id ) {
-				$chapters = get_posts( array(
-					'post_type'      => 'fictopolis_chapter',
-					'post_parent'    => $story_id,
-					'post_status'    => fictop_current_user_can_view_restricted_post( $story_id ) ? 'any' : 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+		$can_view_restricted = fictop_current_user_can_view_restricted_post( $story_id );
 
-				$chapters = array_filter(
-					(array) $chapters,
-					static function( $chapter_id ) {
-						return fictop_current_user_can_view_post( $chapter_id );
-					}
-				);
+		$count_chapters = function() use ( $story_id, $can_view_restricted ) {
+			$chapters = get_posts( array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => $can_view_restricted ? 'any' : 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			) );
 
-				return count( $chapters );
-			},
-			6 * HOUR_IN_SECONDS
-		);
+			return count( array_filter( $chapters, 'fictop_current_user_can_view_post' ) );
+		};
+
+		// The author and the moderators also see drafts, so their count stays out of the shared cache (6 hours).
+		$count = $can_view_restricted
+			? $count_chapters()
+			: Fictop_Cache::get( Fictop_Cache::get_key( 'story', 'chapter_count', $story_id ), $count_chapters, 6 * HOUR_IN_SECONDS );
 
 		return '<span class="story-chapters-count">' . Fictop_Shortcodes::format_number( $count ) . '</span>';
 	}

@@ -1,11 +1,14 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.50**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.53**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.53, shortcodes:** saíram 42 que repetiam outras, só escreviam um endereço ou não funcionavam. Ficam 73, descritas em `docs/backend/shortcodes.md`. As do autor reconhecem a página de perfil (`Fictop_Shortcodes_Author::get_author_id()`), e os números do autor atualizam-se quando algo é publicado. `tests/ShortcodesTest.php` falha se um modelo, a ajuda ou a documentação falar de uma shortcode que não existe.
+- **1.0.52, moderadores:** o papel de moderador perdeu as permissões de editor do WordPress (páginas, artigos, média, categorias). Já não apaga histórias nem capítulos de outras pessoas, não muda o autor, não nomeia moderadores, não suspende editores do site e não levanta a suspensão de outro moderador ou administrador através de um ticket. Os botões de bloquear e destacar nas páginas do site, que não faziam nada para os moderadores, funcionam. As ações de apagar e de mudar o autor ficam no registo. Os sites que já existem mudam sozinhos (`Fictop_Database_Setup`, 2.18.0). Os testes estão em `tests/ModerationTest.php`.
+- **1.0.51, utilização individual:** para um site onde só o dono publica. Escolhe-se no primeiro passo do assistente ou em Definições > Geral, com a explicação ao lado (`includes/class-fictop-individual-mode.php`). Fecha os registos e esconde o que é de comunidade. Os comentários e os votos começam desligados. As opções escondidas guardam o valor e voltam quando o modo é desligado.
 - **1.0.50, contas fora do back-end:** leitores e autores registam-se, entram, escolhem ou mudam a palavra-passe e saem sempre em páginas do plugin (`includes/class-fictop-account-pages.php`). Se abrirem o `wp-admin`, vão para o painel. O `wp-login.php` continua a existir para moderadores e administradores. O assistente pergunta se os visitantes podem criar conta, com a caixa ligada por defeito.
 - **1.0.49, servidores pequenos:** a exportação e a importação fazem-se em muitos pedidos curtos, com barra de progresso. Se o servidor parar um pedido, o seguinte continua no mesmo ponto e dura menos tempo. O ZIP é escrito por `includes/class-fictop-zip-writer.php`, e o tempo de cada pedido está em `includes/class-fictop-transfer-clock.php`. Um site com uma versão anterior não importa os ficheiros exportados por esta.
 - **1.0.48, exportação em partes:** a exportação pode dividir-se em ficheiros de um tamanho escolhido, nas definições e no painel de cada autor. A importação aceita ficheiros maiores do que o limite do servidor e junta as partes (`includes/class-fictop-transfer-files.php`). São precisas todas as partes para importar.

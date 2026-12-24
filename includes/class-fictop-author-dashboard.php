@@ -108,6 +108,8 @@ class Fictop_Author_Dashboard {
 			);
 		}
 
+		Fictop_Moderation_Log::log_content_deleted( $story_id );
+
 		// Delete all chapters first
 		$chapters = get_children(
 			array(

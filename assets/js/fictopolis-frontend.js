@@ -1438,111 +1438,6 @@
 	};
 
 	/**
-	 * Notification Handler
-	 *
-	 * Handles all notification-related AJAX operations.
-	 */
-	const NotificationHandler = {
-		/**
-		 * Initialize notification handlers
-		 */
-		init: function() {
-			this.bindEvents();
-			this.startPolling();
-		},
-
-		/**
-		 * Bind event listeners
-		 */
-		bindEvents: function() {
-			const self = this;
-
-			$(document).on('click', '.fictop-notification-mark-read', function() {
-				const $button = $(this);
-				self.send('fictop_mark_notification_read', $button, function() {
-					const $item = $button.closest('.fictop-notification-item');
-					$item.removeClass('fictop-notification-unread').addClass('fictop-notification-read');
-					$item.find('.fictop-notification-dot').remove();
-					$button.remove();
-				});
-			});
-
-			$(document).on('click', '.fictop-notification-delete', function() {
-				const $button = $(this);
-				self.send('fictop_delete_notification', $button, function() {
-					$button.closest('.fictop-notification-item').fadeOut(300, function() {
-						$(this).remove();
-					});
-				});
-			});
-
-			$(document).on('click', '.fictop-mark-all-read', function() {
-				const $button = $(this);
-				self.send('fictop_mark_all_notifications_read', $button, function() {
-					const $list = $button.closest('.fictop-user-notifications');
-					$list.find('.fictop-notification-item').removeClass('fictop-notification-unread').addClass('fictop-notification-read');
-					$list.find('.fictop-notification-dot, .fictop-notification-mark-read').remove();
-					$button.remove();
-				});
-			});
-
-			// Notification bell click (toggle dropdown)
-			$(document).on('click', '.fictop-notification-bell', function(e) {
-				e.preventDefault();
-				$(this).find('.fictop-notification-dropdown').toggleClass('show');
-			});
-
-			// Close dropdown when clicking outside
-			$(document).on('click', function(e) {
-				if (!$(e.target).closest('.fictop-notification-bell').length) {
-					$('.fictop-notification-dropdown').removeClass('show');
-				}
-			});
-		},
-
-		/**
-		 * Send an action of a button and update the number of unread notifications
-		 */
-		send: function(action, $button, onSuccess) {
-			$button.prop('disabled', true);
-
-			$.post(fictopAjax.ajaxUrl, {
-				action: action,
-				notification_id: $button.data('notification-id'),
-				nonce: fictopAjax.nonce
-			}).done(function(response) {
-				updateNotificationBadge(response.data.data.unread_count);
-				onSuccess();
-			}).fail(function(xhr) {
-				const message = xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message;
-				$button.prop('disabled', false);
-				Messages.error(message || __('Network error. Please try again.', 'fictopolis'));
-			});
-		},
-
-		/**
-		 * Start polling for new notifications
-		 */
-		startPolling: function() {
-			if (!$('.fictop-notification-bell').length) {
-				return;
-			}
-
-			setInterval(function() {
-				if (document.hidden) {
-					return;
-				}
-				$.post(fictopAjax.ajaxUrl, {
-					action: 'fictop_get_unread_count',
-					nonce: fictopAjax.nonce
-				}).done(function(response) {
-					updateNotificationBadge(response.data.data.unread_count);
-				});
-			}, 60000);
-		}
-	};
-
-	/**
 	 * Keyboard Navigation Handler
 	 *
 	 * Provides comprehensive keyboard navigation for WCAG 2.1 AA compliance.
@@ -1743,14 +1638,6 @@
 				const $submitBtn = $form.find('button[type="submit"]');
 				$submitBtn.attr('aria-busy', 'true');
 			});
-
-			// Update aria-expanded on notification bell
-			$(document).on('click', '.fictop-notification-bell', function() {
-				const $bell = $(this);
-				const $dropdown = $bell.find('.fictop-notification-dropdown');
-				const isOpen = $dropdown.hasClass('show');
-				$bell.attr('aria-expanded', isOpen);
-			});
 		},
 
 		/**
@@ -1897,9 +1784,6 @@
 	$(document).ready(function() {
 		// Initialize comment handler
 		CommentHandler.init();
-
-		// Initialize notification handler
-		NotificationHandler.init();
 
 		// Initialize keyboard navigation
 		KeyboardNavigation.init();
@@ -2189,9 +2073,6 @@
 	function updateNotificationBadge(count) {
 		const badge = $('[data-badge-type="count"][data-badge-scope="notifications"]');
 		const heading = $('#notifications-heading');
-
-		$('.fictop-notification-bell-badge').text(count).toggle(count > 0);
-		$('[data-badge-scope="user-notifications-unread"]').text(count).toggle(count > 0);
 
 		if (count > 0) {
 			if (badge.length) {

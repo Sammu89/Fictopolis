@@ -269,8 +269,6 @@ class Fictop_Rate_Limit {
 			'fictop_record_interaction',
 			'fictop_sync_interactions',
 			'fictop_report_content',
-			'fictop_mark_notification_read',
-			'fictop_mark_all_notifications_read',
 			'fictop_delete_notification',
 			'fictop_clear_all_notifications',
 			'fictop_toggle_featured',

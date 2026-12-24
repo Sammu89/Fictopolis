@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.50
+Stable tag: 1.0.53
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,30 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.53 =
+* 42 shortcodes that repeated others, only printed an address or did not work were removed. The 73 that remain are listed in Documentation.
+* On a profile page, every author shortcode shows the numbers and stories of that member. Several were empty, and [author-stats] could show the numbers of someone else.
+* The numbers and the list of stories of an author change as soon as something is published or deleted.
+* The number of chapters that visitors see no longer includes drafts.
+* The comment shortcodes show nothing on the wrong page, instead of an error message.
+* The help in Page Templates and Taxonomies only names shortcodes that exist.
+
+= 1.0.52 =
+* Moderators manage the stories, comments and users of the archive only. They no longer have the rights of a WordPress editor over pages, posts, media and categories. Existing sites change by themselves.
+* Only administrators can delete the stories and chapters of other people, or change the author of a story. Moderators block or hide them.
+* Only administrators can appoint moderators. Moderators can no longer suspend the editors of the site, or lift the suspension of another moderator or an administrator.
+* The buttons to block, unblock and feature on the pages of the site work for moderators. They did nothing before.
+* The list of reports opens on the pending ones, and its filters and suggested block reason work in every language.
+* Conversations with authors stay in the list until a moderator closes them.
+* The moderation log also shows deleted stories and chapters, changes of author, unblocked comments and closed chats.
+* The links in the moderation screens open the pages of the site instead of screens that moderators cannot use.
+* A suspended user gets all previous roles back. A story that changes author takes its chapters with it.
+* Authors can search fandoms and original stories in the story form.
+
+= 1.0.51 =
+* New individual use, for a site where only its owner publishes. The setup wizard asks who publishes on the site, and the general settings have the same choice with an explanation.
+* Individual use closes registrations and hides co-authors, invitations to series, content reports, the Moderation and Users screens, the list of members and the links to log in and register. Comments and votes start turned off, and can be turned on. Nothing is deleted, and the community features come back when it is turned off.
 
 = 1.0.50 =
 * Readers and authors never need the WordPress admin. If they open it, they go to their dashboard, and the WordPress toolbar no longer shows for them. Moderators, administrators and people with another role, such as editor, keep both.

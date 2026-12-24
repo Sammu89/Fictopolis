@@ -139,39 +139,6 @@ class Fictop_AJAX_Handlers {
 			)
 		);
 
-		// Mark notification as read (authenticated only)
-		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_mark_notification_read',
-			array( __CLASS__, 'ajax_mark_notification_read' ),
-			true, // Require login
-			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
-			)
-		);
-
-		// Mark all notifications as read (authenticated only)
-		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_mark_all_notifications_read',
-			array( __CLASS__, 'ajax_mark_all_notifications_read' ),
-			true, // Require login
-			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
-			)
-		);
-
-		// Get unread notification count (authenticated only)
-		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_get_unread_count',
-			array( __CLASS__, 'ajax_get_unread_count' ),
-			true, // Require login
-			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
-			)
-		);
-
 		// Clear all notifications except invites (authenticated only)
 		Fictop_AJAX_Security::register_ajax_handler(
 			'fictop_clear_all_notifications',
@@ -212,7 +179,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'edit_others_posts',
+				'capability' => 'manage_fictopolis_settings', // Only administrators change the author,
 			)
 		);
 
@@ -223,7 +190,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'edit_others_posts',
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -234,7 +201,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'edit_others_posts',
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -385,6 +352,26 @@ class Fictop_AJAX_Handlers {
 					$result->get_error_message()
 				);
 			} else {
+				// The previous author must not keep the right to edit the chapters.
+				$chapter_ids = get_posts(
+					array(
+						'post_type'      => 'fictopolis_chapter',
+						'post_parent'    => $story_id,
+						'author'         => $original_author_id,
+						'post_status'    => 'any',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
+				foreach ( $chapter_ids as $chapter_id ) {
+					wp_update_post(
+						array(
+							'ID'          => $chapter_id,
+							'post_author' => $new_author_id,
+						)
+					);
+				}
+
 				// Add to audit log
 				$log_entry = array(
 					'timestamp'      => current_time( 'timestamp', true ),
@@ -393,6 +380,15 @@ class Fictop_AJAX_Handlers {
 					'new_author_id'  => $new_author_id,
 				);
 				add_post_meta( $story_id, '_fictop_author_change_log', $log_entry );
+
+				$original_author = get_userdata( $original_author_id );
+				Fictop_Moderation_Log::insert(
+					$moderator_id,
+					'author_changed',
+					'story',
+					$story_id,
+					( $original_author ? $original_author->display_name : '#' . $original_author_id ) . ' → ' . $new_author->display_name
+				);
 				$updated_count++;
 			}
 		}
@@ -468,6 +464,10 @@ class Fictop_AJAX_Handlers {
 
 		$updated_count = 0;
 		foreach ( $story_ids as $story_id ) {
+			if ( 'fictopolis_story' !== get_post_type( $story_id ) ) {
+				continue;
+			}
+
 			// true for append
 			wp_set_post_terms( $story_id, $genre_ids, 'fictopolis_genre', true );
 			if ( class_exists( 'Fictop_Translations' ) && Fictop_Translations::is_enabled() ) {
@@ -532,6 +532,10 @@ class Fictop_AJAX_Handlers {
 
 		$updated_count = 0;
 		foreach ( $story_ids as $story_id ) {
+			if ( 'fictopolis_story' !== get_post_type( $story_id ) ) {
+				continue;
+			}
+
 			// false for append, to overwrite existing status
 			wp_set_post_terms( $story_id, $status_id, 'fictopolis_status', false );
 			if ( class_exists( 'Fictop_Search_Index' ) && method_exists( 'Fictop_Search_Index', 'update_index' ) ) {
@@ -1265,90 +1269,6 @@ class Fictop_AJAX_Handlers {
 	}
 
 	/**
-	 * AJAX: Mark notification as read
-	 *
-	 * Marks a single notification as read.
-	 * Authenticated users only.
-	 *
-	 * @since 1.0.16
-	 * @return void Sends JSON response.
-	 */
-	public static function ajax_mark_notification_read() {
-		// Get and validate parameters
-		$params = Fictop_AJAX_Security::get_ajax_parameters(
-			array( 'notification_id' ),
-			array()
-		);
-
-		if ( is_wp_error( $params ) ) {
-			Fictop_AJAX_Security::send_error_response(
-				$params->get_error_code(),
-				$params->get_error_message(),
-				400
-			);
-		}
-
-		$notification_id = absint( $params['notification_id'] );
-		$user_id = get_current_user_id();
-
-		if ( ! $notification_id ) {
-			Fictop_AJAX_Security::send_error_response(
-				'invalid_notification',
-				__( 'Invalid notification ID.', 'fictopolis' ),
-				400
-			);
-		}
-
-		// Mark as read
-		$result = Fictop_Notifications::mark_as_read( $notification_id, $user_id );
-
-		if ( ! $result ) {
-			Fictop_AJAX_Security::send_error_response(
-				'mark_failed',
-				__( 'Failed to mark notification as read.', 'fictopolis' ),
-				400
-			);
-		}
-
-		// Get updated unread count
-		$unread_count = Fictop_Notifications::get_unread_count( $user_id );
-
-		Fictop_AJAX_Security::send_success_response(
-			array( 'unread_count' => $unread_count ),
-			__( 'Notification marked as read.', 'fictopolis' )
-		);
-	}
-
-	/**
-	 * AJAX: Mark all notifications as read
-	 *
-	 * Marks all notifications as read for the current user.
-	 * Authenticated users only.
-	 *
-	 * @since 1.0.16
-	 * @return void Sends JSON response.
-	 */
-	public static function ajax_mark_all_notifications_read() {
-		$user_id = get_current_user_id();
-
-		// Mark all as read
-		$result = Fictop_Notifications::mark_all_as_read( $user_id );
-
-		if ( ! $result ) {
-			Fictop_AJAX_Security::send_error_response(
-				'mark_failed',
-				__( 'Failed to mark notifications as read.', 'fictopolis' ),
-				400
-			);
-		}
-
-		Fictop_AJAX_Security::send_success_response(
-			array( 'unread_count' => 0 ),
-			__( 'All notifications marked as read.', 'fictopolis' )
-		);
-	}
-
-	/**
 	 * AJAX: Clear all notifications except co-author invites
 	 *
 	 * Deletes all notifications for the current user, preserving
@@ -1372,25 +1292,6 @@ class Fictop_AJAX_Handlers {
 				'total_count'  => $total_count,
 			),
 			__( 'Notifications cleared.', 'fictopolis' )
-		);
-	}
-
-	/**
-	 * AJAX: Get unread notification count
-	 *
-	 * Retrieves the count of unread notifications.
-	 * Authenticated users only.
-	 *
-	 * @since 1.0.16
-	 * @return void Sends JSON response.
-	 */
-	public static function ajax_get_unread_count() {
-		$user_id = get_current_user_id();
-		$unread_count = Fictop_Notifications::get_unread_count( $user_id );
-
-		Fictop_AJAX_Security::send_success_response(
-			array( 'unread_count' => $unread_count ),
-			__( 'Unread count retrieved.', 'fictopolis' )
 		);
 	}
 
@@ -2381,21 +2282,11 @@ class Fictop_AJAX_Handlers {
 						fictop_unblock_chapter( $target_id, $mod_id );
 					}
 				} elseif ( 'user' === $target_type ) {
-					// Reverse the ban.
 					$user = get_userdata( $target_id );
-					if ( $user ) {
-						$original_role = get_user_meta( $target_id, 'fictop_original_role', true );
-						$user->set_role( $original_role ?: 'fictopolis_author' );
-						delete_user_meta( $target_id, 'fictop_banned' );
-						delete_user_meta( $target_id, 'fictop_banned_by' );
-						delete_user_meta( $target_id, 'fictop_banned_at' );
-						delete_user_meta( $target_id, 'fictop_original_role' );
-						delete_user_meta( $target_id, 'fictop_suspension_reason' );
-						delete_user_meta( $target_id, 'fictop_suspension_reason_text' );
-						update_user_meta( $target_id, 'fictop_unbanned_by', $mod_id );
-						update_user_meta( $target_id, 'fictop_unbanned_at', current_time( 'mysql' ) );
-						do_action( 'fictop_user_unbanned', $target_id, $mod_id );
+					if ( ! $user || ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
+						wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 					}
+					Fictop_Users_Admin::unban_user( $user );
 				}
 				Fictop_Moderation_Messages::update_status( $message_id, 'resolved', $mod_id, $internal_note, $author_reply );
 				if ( function_exists( 'fictop_clear_restriction_reply_message' ) ) {

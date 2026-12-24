@@ -85,7 +85,7 @@ class Fictop_Fandoms {
 	 * @return bool
 	 */
 	public static function can_search() {
-		return is_user_logged_in() && current_user_can( 'edit_posts' );
+		return is_user_logged_in() && current_user_can( 'edit_fictopolis_stories' );
 	}
 
 	/**

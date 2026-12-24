@@ -39,6 +39,13 @@ class Fictop_Settings {
 	const CSS_OPTION_NAME = 'fictop_custom_css';
 
 	/**
+	 * Settings that count as off in individual use, whatever their stored value.
+	 *
+	 * @since 1.0.51
+	 */
+	const COMMUNITY_SETTINGS = array( 'enable_coauthors', 'enable_report', 'allow_anonymous_reports' );
+
+	/**
 	 * Initialize the settings class
 	 *
 	 * Sets up WordPress hooks for settings functionality.
@@ -157,6 +164,7 @@ class Fictop_Settings {
 			'featured_mode'                  => 'manual',
 			'featured_max_count'             => 6,
 			'maintenance_mode'               => false,
+			'individual_mode'                => false,
 			'cron_hour'                      => 3,
 			'recaptcha_require_logged_in'    => false,
 			'enable_likes'                   => true,
@@ -206,6 +214,10 @@ class Fictop_Settings {
 	 */
 	public static function get_setting( $key, $default = null ) {
 		$settings = get_option( self::OPTION_NAME, self::get_default_settings() );
+		if ( ! empty( $settings['individual_mode'] ) && in_array( $key, self::COMMUNITY_SETTINGS, true ) ) {
+			return false;
+		}
+
 		return isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
 	}
 
@@ -244,6 +256,8 @@ class Fictop_Settings {
 
 		// Maintenance mode
 		$sanitized['maintenance_mode'] = isset( $settings['maintenance_mode'] ) && $settings['maintenance_mode'];
+
+		$sanitized['individual_mode'] = ! empty( $settings['individual_mode'] );
 
 		// Cron hour (0-23)
 		$cron_hour = isset( $settings['cron_hour'] ) ? absint( $settings['cron_hour'] ) : 3;
@@ -1092,6 +1106,9 @@ class Fictop_Settings {
 				'icon'  => 'dashicons-dismiss',
 			),
 		);
+		if ( Fictop_Individual_Mode::is_active() ) {
+			$cards = array_slice( $cards, 0, 2 );
+		}
 		?>
 		<div class="postbox" style="margin: 12px 0 20px;">
 			<h2 class="hndle" style="padding: 10px 12px;"><span><?php esc_html_e( 'Platform Snapshot', 'fictopolis' ); ?></span></h2>
@@ -1352,6 +1369,8 @@ class Fictop_Settings {
 				$has_recaptcha = ! empty( $recaptcha_site_key ) && ! empty( $recaptcha_secret_key );
 				?>
 
+				<?php Fictop_Individual_Mode::render_settings(); ?>
+
 				<!-- Content Actions Features Section -->
 				<h3><?php esc_html_e( 'Content Actions Features', 'fictopolis' ); ?></h3>
 				<p class="description" style="margin-bottom: 15px;">
@@ -1419,7 +1438,7 @@ class Fictop_Settings {
 							</td>
 						</tr>
 
-						<tr>
+						<tr id="enable_coauthors_row">
 							<th scope="row">
 								<label for="fictop_enable_coauthors"><?php esc_html_e( 'Enable Co-Authors', 'fictopolis' ); ?></label>
 							</th>
@@ -1575,7 +1594,7 @@ class Fictop_Settings {
 							</td>
 						</tr>
 
-						<tr>
+						<tr id="enable_report_row">
 							<th scope="row">
 								<label for="enable_report"><?php esc_html_e( 'Enable Content Reporting', 'fictopolis' ); ?></label>
 							</th>
@@ -2226,10 +2245,10 @@ class Fictop_Settings {
 								?>
 								<p class="description">
 									<?php esc_html_e( 'Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[fictop-story-title]</code> <code>[story-author-link]</code> <code>[story-intro]</code> <code>[story-genres]</code>
+									<br><code>[fictop-story-title]</code> <code>[story-author-link]</code> <code>[story-intro]</code> <code>[story-genres-pills]</code>
 									<code>[story-fandoms]</code> <code>[story-status]</code> <code>[story-word-count-estimate]</code> <code>[story-chapters]</code> <code>[story-views]</code>
-									<code>[story-rating-form]</code> <code>[fictopolis-action-buttons]</code> <code>[edit-story-button]</code> <code>[chapters-list]</code>
-									<code>[story-chapters-dropdown]</code> <code>[story-featured-image]</code> <code>[story-comments]</code>
+									<code>[story-rating-display]</code> <code>[fictopolis-action-buttons]</code> <code>[chapters-list]</code>
+									<code>[story-chapters-dropdown]</code> <code>[fictop-story-image]</code> <code>[story-comments]</code>
 								</p>
 								<p>
 									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'story'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
@@ -2261,9 +2280,9 @@ class Fictop_Settings {
 								?>
 								<p class="description">
 									<?php esc_html_e( 'Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[chapter-breadcrumb]</code> <code>[chapter-story]</code> <code>[chapters-nav]</code> <code>[fictopolis-action-buttons]</code>
+									<br><code>[fictop-chapter-content]</code> <code>[fictop-story-title]</code> <code>[fictop-chapter-title]</code> <code>[chapters-nav]</code> <code>[fictopolis-action-buttons]</code>
 									<code>[chapter-rating-form]</code> <code>[chapter-comments]</code>
-									<br><?php esc_html_e( 'Note: Chapter content is automatically displayed. Do not add it manually.', 'fictopolis' ); ?>
+									<br><?php esc_html_e( 'Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter.', 'fictopolis' ); ?>
 								</p>
 								<p>
 									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'chapter'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
@@ -2294,7 +2313,7 @@ class Fictop_Settings {
 								);
 								?>
 								<p class="description">
-									<?php esc_html_e( 'Customize how user profiles are displayed. Uses shortcodes to build the layout. Use {user_id} placeholder in shortcodes. Available shortcodes:', 'fictopolis' ); ?>
+									<?php esc_html_e( 'Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
 									<br><code>[author-display-name]</code> <code>[author-bio]</code> <code>[author-story-list]</code>
 									<code>[fictopolis-action-buttons]</code> <code>[author-avatar]</code>
 									<code>[author-story-count]</code>
@@ -2358,7 +2377,7 @@ class Fictop_Settings {
 		}
 
 		$old_settings = get_option( self::OPTION_NAME, self::get_default_settings() );
-		$was_coauthors_enabled = ! empty( $old_settings['enable_coauthors'] );
+		$was_coauthors_enabled = Fictop_Coauthors::is_enabled();
 
 		// Get and sanitize settings
 		$settings = isset( $_POST['fictop_settings'] ) ? wp_unslash( $_POST['fictop_settings'] ) : array();
@@ -2367,7 +2386,8 @@ class Fictop_Settings {
 
 		// Update settings
 		update_option( self::OPTION_NAME, $sanitized_settings );
-		$is_coauthors_enabled = ! empty( $sanitized_settings['enable_coauthors'] );
+		Fictop_Individual_Mode::sync_ratings( $old_settings, $sanitized_settings );
+		$is_coauthors_enabled = Fictop_Coauthors::is_enabled();
 		self::maybe_dispatch_coauthor_toggle_notifications( $was_coauthors_enabled, $is_coauthors_enabled );
 
 		// Handle reCAPTCHA keys (stored as separate options)
@@ -2433,6 +2453,7 @@ class Fictop_Settings {
 
 		$checkbox_fields = array(
 			'maintenance_mode',
+			'individual_mode',
 			'recaptcha_require_logged_in',
 			'enable_image_uploads',
 			'enable_comments',
@@ -2906,7 +2927,7 @@ class Fictop_Settings {
 			$site_key = get_option( 'fictop_recaptcha_site_key', '' );
 			$secret_key = get_option( 'fictop_recaptcha_secret_key', '' );
 
-			if ( empty( $site_key ) || empty( $secret_key ) ) {
+			if ( ( empty( $site_key ) || empty( $secret_key ) ) && ! Fictop_Individual_Mode::is_active() ) {
 				?>
 				<div class="notice notice-warning is-dismissible">
 					<p>

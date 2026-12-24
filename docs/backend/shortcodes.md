@@ -24,8 +24,6 @@ This list contains every shortcode tag registered in the plugin.
 | --- | --- |
 | [story-author-link] | Shows linked author name(s), including accepted co-authors when enabled. |
 | [story-intro] | Shows the story introduction/excerpt, with optional author notes placement. |
-| [story-featured-image] | Shows the story featured image thumbnail. |
-| [story-genres] | Shows story genres as linked text. |
 | [story-genres-pills] | Shows story genres as pill-style linked badges. |
 | [story-fandoms] | Shows fandom labels (or Original Work when marked as original). |
 | [story-language] | Shows the story language label. |
@@ -44,6 +42,7 @@ This list contains every shortcode tag registered in the plugin.
 | [story-age-badge] | Shows a derived age-rating badge based on warnings/default policy. |
 | [story-series] | Shows the story's part number in each of its series, with links to the previous and next story. |
 | [story-collections] | Shows the public collections the story is in and, to logged-in users, a form to add it to one. |
+| [more-from-author] | Shows up to 8 other stories by the author, last updated first. |
 | [story-translations] | Shows available translated versions of the story (single link or language dropdown). |
 
 ## Chapter Navigation
@@ -54,22 +53,14 @@ This list contains every shortcode tag registered in the plugin.
 | [chapters-list] | Shows a chapter table with chapter links and key stats (views, words, rating, likes, comments, updated date). |
 | [first-chapter] | Shows a Start Reading link to the first chapter. |
 | [latest-chapter] | Shows a link to the most recent chapter. |
-| [chapter-breadcrumb] | Shows breadcrumb navigation from story to current chapter. |
-| [chapter-story] | Shows a link back to the parent story. |
 | [story-chapters-dropdown] | Shows a jump to chapter dropdown for all chapters in a story. |
 
 ## Comments
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [comments-list] | Shows approved comments list for a post, including empty/closed states. |
-| [comment-form] | Shows the comment submission form (or login/suspension/closed messages as needed). |
-| [comment-count] | Shows comment count as text (or just number format if configured). |
-| [comments-section] | Shows the full comments section using plugin/default comments template. |
 | [story-comments] | Shows a complete story-specific comments block (list + form + states). |
 | [chapter-comments] | Shows a complete chapter-specific comments block (list + form + states). |
-| [story-comments-count] | Shows story comment count with story-specific wording. |
-| [chapter-comments-count] | Shows chapter comment count with chapter-specific wording. |
 
 ## Account, Auth, Ratings, and Reporting Forms
 
@@ -78,7 +69,6 @@ This list contains every shortcode tag registered in the plugin.
 | [fictop-login-form] | Shows frontend login form (username/email, password, remember me, submit). |
 | [fictop-register-form] | Shows frontend user registration form with validation messages. |
 | [fictop-password-reset-form] | Shows password reset request form by email. |
-| [story-rating-form] | Shows read-only story average rating and rating count. |
 | [chapter-rating-form] | Shows interactive chapter star rating widget and rating totals. |
 
 ## Search and Archive
@@ -94,7 +84,6 @@ This list contains every shortcode tag registered in the plugin.
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
 | [author-display-name] | Shows the author display name. |
-| [author-username] | Shows the author username/login. |
 | [author-bio] | Shows author biography text or No biography available message. |
 | [author-avatar] | Shows author avatar image. |
 | [author-registration-date] | Shows the author's registration date. |
@@ -103,9 +92,8 @@ This list contains every shortcode tag registered in the plugin.
 | [author-total-words] | Shows total estimated words across the author's chapters. |
 | [author-total-views] | Shows cumulative views across the author's stories. |
 | [author-average-rating] | Shows average rating value (or stars mode when configured). |
-| [author-story-list] | Shows paginated list/grid of the author's stories. |
+| [author-story-list] | Shows a paginated list of the author's stories. |
 | [author-coauthored-stories] | Shows stories where the author is an accepted co-author. |
-| [author-stories-grid] | Shows the author's stories in grid/card layout. |
 | [author-completed-stories] | Shows the author's completed stories only. |
 | [author-ongoing-stories] | Shows the author's ongoing stories only. |
 | [author-featured-stories] | Shows the author's featured stories only. |
@@ -115,6 +103,7 @@ This list contains every shortcode tag registered in the plugin.
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
 | [fictopolis-action-buttons] | Shows a context-aware action bar (for example follow/bookmark, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
+| [fictop-like-dislike] | Shows the like and dislike buttons on a chapter page. |
 
 ## Rankings, Counts, and Leaderboards
 
@@ -126,13 +115,10 @@ This list contains every shortcode tag registered in the plugin.
 | [story-follow-button] | Shows follow/unfollow button for a story. |
 | [story-follow-count] | Shows follow count text for a story. |
 | [most-followed-stories] | Shows leaderboard of most-followed stories. |
-| [story-view-count] | Shows story views count text. |
 | [chapter-view-count] | Shows chapter views count text. |
 | [most-viewed-stories] | Shows leaderboard of most-viewed stories. |
 | [trending-stories] | Shows trending stories list. |
 | [author-stats] | Shows author statistics panel (stories, chapters, total views). |
-| [fictopolis-story-like-count] | Shows story like count text (hidden when zero). |
-| [fictopolis-story-rating] | Shows compact story rating summary or Not rated. |
 
 ## Combined and Dynamic Taxonomy Outputs
 
@@ -141,43 +127,8 @@ This list contains every shortcode tag registered in the plugin.
 | [story-taxonomies] | Shows a grouped taxonomy summary block for the current story (warnings, fandoms, language, and active custom taxonomies). |
 | [story-{taxonomy-slug}] | Dynamic shortcode created for each active custom taxonomy. It shows that taxonomy's selected term(s) for the current story (single-select as one value, multi-select as comma-separated values). |
 
-## URL Output Shortcodes
+## Reader
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [url-login] | Outputs login page URL as plain URL text. |
-| [url-register] | Outputs register page URL as plain URL text. |
-| [url-archive] | Outputs story archive URL as plain URL text. |
-| [url-parent] | Outputs main fanfiction page URL as plain URL text. |
-| [url-error] | Outputs error page URL as plain URL text. |
-| [url-search] | Outputs search page URL as plain URL text. |
-| [url-stories] | Outputs stories listing URL as plain URL text. |
-| [url-password-reset] | Outputs password reset URL as plain URL text. |
-| [url-create-story] | Outputs create-story URL as plain URL text. |
-| [url-edit-story] | Outputs edit-story URL as plain URL text. |
-| [url-edit-chapter] | Outputs edit-chapter URL as plain URL text. |
-| [url-edit-profile] | Outputs edit-profile URL as plain URL text. |
-| [url-members] | Outputs members page URL as plain URL text. |
-| [url-main] | Outputs main fanfiction URL as plain URL text. |
-
-## Utility and Status Shortcodes
-
-| Shortcode | What It Outputs (WordPress User POV) |
-| --- | --- |
-| [edit-story-button] | Shows Edit Story button when current user can edit that story. |
-| [edit-chapter-button] | Shows Edit Chapter button when current user can edit that chapter. |
-| [fictop-story-status] | Shows story publish status badge (Published or Draft). |
-| [fictop-chapter-status] | Shows chapter publish status badge (Published or Draft). |
-| [edit-author-button] | Shows Edit Profile button when allowed (owner/admin). |
-
-## User Dashboard and Moderation
-
-| Shortcode | What It Outputs (WordPress User POV) |
-| --- | --- |
-| [user-favorites] | Shows logged-in user's followed stories list with remove actions and pagination. |
-| [user-favorites-count] | Shows logged-in user's follow count. |
 | [user-reading-history] | Shows logged-in user's recently read chapters/stories. |
-| [user-notifications] | Shows full notifications center (unread badge, mark-read, delete, pagination). |
-| [user-story-list] | Shows logged-in author's own stories with status/chapter count and edit actions. |
-| [user-notification-settings] | Shows notification preferences form (email/in-app/frequency). |
-| [notification-bell-icon] | Shows notification bell with unread badge and recent notifications dropdown. |

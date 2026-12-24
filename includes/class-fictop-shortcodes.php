@@ -61,7 +61,6 @@ class Fictop_Shortcodes {
 			'chapter',
 			'author',
 			'navigation',
-			'url',
 			'taxonomy',
 			'search',
 			'user',
@@ -69,7 +68,6 @@ class Fictop_Shortcodes {
 			'author-forms',
 			'comments',
 			'stats',
-			'utility',
 			'buttons', // NEW v2.0: Context-aware action buttons
 		);
 
@@ -113,10 +111,6 @@ class Fictop_Shortcodes {
 			Fictop_Shortcodes_Navigation::register();
 		}
 
-		if ( class_exists( 'Fictop_Shortcodes_URL' ) ) {
-			Fictop_Shortcodes_URL::register();
-		}
-
 		if ( class_exists( 'Fictop_Shortcodes_Taxonomy' ) ) {
 			Fictop_Shortcodes_Taxonomy::register();
 		}
@@ -143,10 +137,6 @@ class Fictop_Shortcodes {
 
 		if ( class_exists( 'Fictop_Shortcodes_Stats' ) ) {
 			Fictop_Shortcodes_Stats::register();
-		}
-
-		if ( class_exists( 'Fictop_Shortcodes_Utility' ) ) {
-			Fictop_Shortcodes_Utility::register();
 		}
 
 		if ( class_exists( 'Fictop_Shortcodes_Buttons' ) ) {

@@ -122,7 +122,7 @@ class Fictop_Users_List_Table extends WP_List_Table {
 	 * @return string Username HTML with link
 	 */
 	protected function column_username( $item ) {
-		$edit_url = get_edit_user_link( $item->ID );
+		$edit_url = fictop_get_user_profile_url( $item );
 
 		return sprintf(
 			'<strong><a href="%s">%s</a></strong>',
@@ -225,10 +225,10 @@ class Fictop_Users_List_Table extends WP_List_Table {
 		if ( $count > 0 ) {
 			$stories_url = add_query_arg(
 				array(
-					'post_type' => 'fictopolis_story',
-					'author'    => $item->ID,
+					'page'          => 'fictopolis',
+					'author_filter' => $item->ID,
 				),
-				admin_url( 'edit.php' )
+				admin_url( 'admin.php' )
 			);
 
 			return sprintf(
@@ -307,7 +307,6 @@ class Fictop_Users_List_Table extends WP_List_Table {
 			}
 		}
 
-		$is_wp_admin = in_array( 'administrator', $effective_target_roles, true );
 		$is_fictop_admin = in_array( 'fictopolis_admin', $effective_target_roles, true );
 		$is_moderator = in_array( 'fictopolis_moderator', $effective_target_roles, true );
 
@@ -321,26 +320,8 @@ class Fictop_Users_List_Table extends WP_List_Table {
 		$current_user_is_fictop_admin = in_array( 'fictopolis_admin', wp_get_current_user()->roles, true );
 		$current_user_can_promote_admin = current_user_can( 'manage_options' ) || current_user_can( 'manage_fictopolis_settings' );
 
-		// Determine if current user can take actions on target user
-		$can_ban_target = true;
-		$can_demote_target = true;
-
-		// Only WordPress admins can ban/demote WordPress administrators.
-		if ( $is_wp_admin && ! $current_user_is_wp_admin ) {
-			$can_ban_target = false;
-			$can_demote_target = false;
-		}
-
-		// Only WordPress admins can ban/demote fictopolis_admins
-		if ( $is_fictop_admin && ! $current_user_is_wp_admin ) {
-			$can_ban_target = false;
-			$can_demote_target = false;
-		}
-
-		// Only fictopolis_admins or WordPress admins can ban/demote moderators
-		if ( $is_moderator && ! $current_user_is_fictop_admin && ! $current_user_is_wp_admin ) {
-			$can_ban_target = false;
-			$can_demote_target = false;
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $item ) ) {
+			return '&mdash;';
 		}
 
 		ob_start();
@@ -351,29 +332,25 @@ class Fictop_Users_List_Table extends WP_List_Table {
 			</button>
 			<ul class="fictop-actions-menu" style="display: none;">
 				<?php if ( $is_banned ) : ?>
-					<?php if ( $can_ban_target ) : ?>
-						<li>
-							<a href="#" class="fictop-action-unban" data-user-id="<?php echo absint( $item->ID ); ?>" data-nonce="<?php echo esc_attr( $nonce ); ?>">
-								<span class="dashicons dashicons-unlock"></span> <?php esc_html_e( 'Unban User', 'fictopolis' ); ?>
-							</a>
-						</li>
-					<?php endif; ?>
+					<li>
+						<a href="#" class="fictop-action-unban" data-user-id="<?php echo absint( $item->ID ); ?>" data-nonce="<?php echo esc_attr( $nonce ); ?>">
+							<span class="dashicons dashicons-unlock"></span> <?php esc_html_e( 'Unban User', 'fictopolis' ); ?>
+						</a>
+					</li>
 				<?php else : ?>
-					<?php if ( $can_ban_target ) : ?>
-						<li>
-							<a href="#" class="fictop-action-ban" data-user-id="<?php echo absint( $item->ID ); ?>" data-nonce="<?php echo esc_attr( $nonce ); ?>">
-								<span class="dashicons dashicons-lock"></span> <?php esc_html_e( 'Ban User', 'fictopolis' ); ?>
-							</a>
-						</li>
-					<?php endif; ?>
-					<?php if ( $is_fictop_admin && $can_demote_target && $current_user_is_wp_admin ) : ?>
+					<li>
+						<a href="#" class="fictop-action-ban" data-user-id="<?php echo absint( $item->ID ); ?>" data-nonce="<?php echo esc_attr( $nonce ); ?>">
+							<span class="dashicons dashicons-lock"></span> <?php esc_html_e( 'Ban User', 'fictopolis' ); ?>
+						</a>
+					</li>
+					<?php if ( $is_fictop_admin && $current_user_is_wp_admin ) : ?>
 						<li>
 							<a href="#" class="fictop-action-remove-admin" data-user-id="<?php echo absint( $item->ID ); ?>" data-nonce="<?php echo esc_attr( $nonce ); ?>">
 								<span class="dashicons dashicons-arrow-down"></span> <?php esc_html_e( 'Remove Administrator Role', 'fictopolis' ); ?>
 							</a>
 						</li>
 					<?php endif; ?>
-					<?php if ( $is_moderator && $can_demote_target ) : ?>
+					<?php if ( $is_moderator ) : ?>
 						<li>
 							<a href="#" class="fictop-action-remove-moderator" data-user-id="<?php echo absint( $item->ID ); ?>" data-nonce="<?php echo esc_attr( $nonce ); ?>">
 								<span class="dashicons dashicons-arrow-down"></span> <?php esc_html_e( 'Remove Moderator Role', 'fictopolis' ); ?>
@@ -685,10 +662,10 @@ class Fictop_Users_List_Table extends WP_List_Table {
 			<!-- Role filter -->
 			<select name="role_filter" id="role-filter">
 				<option value=""><?php esc_html_e( 'All Roles', 'fictopolis' ); ?></option>
-				<option value="subscriber" <?php selected( $role_filter, 'subscriber' ); ?>><?php esc_html_e( 'Reader', 'fictopolis' ); ?></option>
+				<option value="fictopolis_reader" <?php selected( $role_filter, 'fictopolis_reader' ); ?>><?php esc_html_e( 'Reader', 'fictopolis' ); ?></option>
 				<option value="fictopolis_author" <?php selected( $role_filter, 'fictopolis_author' ); ?>><?php esc_html_e( 'Author', 'fictopolis' ); ?></option>
 				<option value="fictopolis_moderator" <?php selected( $role_filter, 'fictopolis_moderator' ); ?>><?php esc_html_e( 'Moderator', 'fictopolis' ); ?></option>
-				<option value="administrator" <?php selected( $role_filter, 'administrator' ); ?>><?php esc_html_e( 'Admin', 'fictopolis' ); ?></option>
+				<option value="fictopolis_admin" <?php selected( $role_filter, 'fictopolis_admin' ); ?>><?php esc_html_e( 'Admin', 'fictopolis' ); ?></option>
 				<option value="fictopolis_banned_user" <?php selected( $role_filter, 'fictopolis_banned_user' ); ?>><?php esc_html_e( 'Banned', 'fictopolis' ); ?></option>
 			</select>
 
@@ -731,124 +708,28 @@ class Fictop_Users_List_Table extends WP_List_Table {
 class Fictop_Users_Admin {
 
 	/**
-	 * Get hierarchy rank for a role.
+	 * Check if the current user can give the Moderator and Admin roles.
 	 *
-	 * @since 1.0.0
-	 * @param string $role Role slug.
-	 * @return int
-	 */
-	private static function get_role_rank( $role ) {
-		$ranks = array(
-			'administrator'        => 300,
-			'fictopolis_admin'     => 200,
-			'fictopolis_moderator' => 100,
-			'fictopolis_author'    => 20,
-			'fictopolis_reader'    => 10,
-			'fictopolis_banned_user' => 0,
-		);
-
-		return isset( $ranks[ $role ] ) ? (int) $ranks[ $role ] : -1;
-	}
-
-	/**
-	 * Get highest ranked role from a role list.
-	 *
-	 * @since 1.0.0
-	 * @param array $roles Role slugs.
-	 * @return string
-	 */
-	private static function get_highest_ranked_role( $roles ) {
-		if ( ! is_array( $roles ) || empty( $roles ) ) {
-			return '';
-		}
-
-		$highest_role = '';
-		$highest_rank = -1;
-
-		foreach ( $roles as $role ) {
-			$rank = self::get_role_rank( $role );
-			if ( $rank > $highest_rank ) {
-				$highest_rank = $rank;
-				$highest_role = $role;
-			}
-		}
-
-		if ( '' === $highest_role && ! empty( $roles[0] ) ) {
-			return sanitize_key( $roles[0] );
-		}
-
-		return $highest_role;
-	}
-
-	/**
-	 * Get effective hierarchy rank for a user.
-	 *
-	 * For banned users, original role is considered so rank checks are still enforced.
-	 *
-	 * @since 1.0.0
-	 * @param WP_User $user User object.
-	 * @return int
-	 */
-	private static function get_user_effective_rank( $user ) {
-		if ( ! ( $user instanceof WP_User ) ) {
-			return -1;
-		}
-
-		$highest_role = self::get_highest_ranked_role( (array) $user->roles );
-		$rank = self::get_role_rank( $highest_role );
-
-		if ( in_array( 'fictopolis_banned_user', (array) $user->roles, true ) ) {
-			$original_role = get_user_meta( $user->ID, 'fictop_original_role', true );
-			if ( is_array( $original_role ) ) {
-				$original_role = self::get_highest_ranked_role( $original_role );
-			}
-
-			if ( is_string( $original_role ) && '' !== $original_role ) {
-				$rank = max( $rank, self::get_role_rank( $original_role ) );
-			}
-		}
-
-		return $rank;
-	}
-
-	/**
-	 * Check if current user can change target user's status.
-	 *
-	 * @since 1.0.0
-	 * @param WP_User $target_user Target user.
+	 * @since 1.0.51
 	 * @return bool
 	 */
-	private static function can_current_user_change_target_status( $target_user ) {
-		if ( ! ( $target_user instanceof WP_User ) ) {
-			return false;
-		}
-
-		$current_user = wp_get_current_user();
-		if ( ! ( $current_user instanceof WP_User ) ) {
-			return false;
-		}
-
-		// Banned users cannot perform moderation/admin actions, regardless of past role.
-		if ( in_array( 'fictopolis_banned_user', (array) $current_user->roles, true ) ) {
-			return false;
-		}
-
-		return self::get_user_effective_rank( $current_user ) > self::get_user_effective_rank( $target_user );
+	private static function can_current_user_promote() {
+		return current_user_can( 'manage_options' ) || current_user_can( 'manage_fictopolis_settings' );
 	}
 
 	/**
-	 * Get role value stored before banning a user.
+	 * Get the role that defines the rank of a user.
 	 *
 	 * @since 1.0.0
 	 * @param WP_User $user User object.
 	 * @return string
 	 */
-	private static function get_role_to_store_before_ban( $user ) {
+	private static function get_primary_role( $user ) {
 		if ( ! ( $user instanceof WP_User ) ) {
 			return '';
 		}
 
-		$role = self::get_highest_ranked_role( (array) $user->roles );
+		$role = Fictop_Roles_Caps::get_highest_ranked_role( (array) $user->roles );
 		if ( '' !== $role ) {
 			return $role;
 		}
@@ -858,25 +739,72 @@ class Fictop_Users_Admin {
 	}
 
 	/**
-	 * Determine role to restore during unban.
+	 * Suspend a user.
 	 *
-	 * @since 1.0.0
-	 * @param int          $user_id User ID.
-	 * @param string|array $original_role Original role value.
-	 * @return string
+	 * @since 1.0.51
+	 * @param WP_User $user        User object.
+	 * @param string  $reason      Optional suspension reason code.
+	 * @param string  $reason_text Optional details.
+	 * @return void
 	 */
-	private static function get_role_to_restore_after_unban( $user_id, $original_role ) {
-		if ( is_array( $original_role ) ) {
-			$original_role = self::get_highest_ranked_role( $original_role );
+	private static function ban_user( $user, $reason = '', $reason_text = '' ) {
+		if ( ! in_array( 'fictopolis_banned_user', $user->roles, true ) ) {
+			update_user_meta( $user->ID, 'fictop_original_role', array_values( $user->roles ) );
 		}
 
-		$original_role = is_string( $original_role ) ? sanitize_key( $original_role ) : '';
-		if ( in_array( $original_role, array( 'administrator', 'fictopolis_admin', 'fictopolis_moderator' ), true ) ) {
-			return $original_role;
+		$user->set_role( 'fictopolis_banned_user' );
+
+		update_user_meta( $user->ID, 'fictop_banned', '1' );
+		update_user_meta( $user->ID, 'fictop_banned_by', get_current_user_id() );
+		update_user_meta( $user->ID, 'fictop_banned_at', current_time( 'mysql' ) );
+
+		if ( $reason && array_key_exists( $reason, fictop_get_suspension_reason_labels() ) ) {
+			update_user_meta( $user->ID, 'fictop_suspension_reason', $reason );
+		} else {
+			delete_user_meta( $user->ID, 'fictop_suspension_reason' );
 		}
 
-		$story_count = count_user_posts( $user_id, 'fictopolis_story', true );
-		return ( $story_count > 0 ) ? 'fictopolis_author' : 'fictopolis_reader';
+		if ( '' !== $reason_text ) {
+			update_user_meta( $user->ID, 'fictop_suspension_reason_text', $reason_text );
+		} else {
+			delete_user_meta( $user->ID, 'fictop_suspension_reason_text' );
+		}
+
+		do_action( 'fictop_user_banned', $user->ID, get_current_user_id() );
+	}
+
+	/**
+	 * End the suspension of a user and restore the roles.
+	 *
+	 * The caller checks can_current_user_change_target_status() first.
+	 *
+	 * @since 1.0.51
+	 * @param WP_User $user User object.
+	 * @return void
+	 */
+	public static function unban_user( $user ) {
+		$roles = array_diff(
+			array_filter( (array) get_user_meta( $user->ID, 'fictop_original_role', true ) ),
+			array( 'fictopolis_author', 'fictopolis_reader', 'fictopolis_banned_user' )
+		);
+
+		// Author or Reader depends on the stories that the user has now.
+		if ( ! array_intersect( $roles, array( 'administrator', 'fictopolis_admin', 'fictopolis_moderator' ) ) ) {
+			$roles[] = count_user_posts( $user->ID, 'fictopolis_story', true ) > 0 ? 'fictopolis_author' : 'fictopolis_reader';
+		}
+
+		$user->set_role( array_shift( $roles ) );
+		foreach ( $roles as $role ) {
+			$user->add_role( $role );
+		}
+
+		foreach ( array( 'banned', 'banned_by', 'banned_at', 'original_role', 'suspension_reason', 'suspension_reason_text' ) as $key ) {
+			delete_user_meta( $user->ID, 'fictop_' . $key );
+		}
+		update_user_meta( $user->ID, 'fictop_unbanned_by', get_current_user_id() );
+		update_user_meta( $user->ID, 'fictop_unbanned_at', current_time( 'mysql' ) );
+
+		do_action( 'fictop_user_unbanned', $user->ID, get_current_user_id() );
 	}
 
 	/**
@@ -919,7 +847,7 @@ class Fictop_Users_Admin {
 
 		// Get current tab
 		$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'fictopolis-users';
-		$allowed_tabs = array( 'fictopolis-users', 'global-users' );
+		$allowed_tabs = self::can_current_user_promote() ? array( 'fictopolis-users', 'global-users' ) : array( 'fictopolis-users' );
 		$active_tab = in_array( $active_tab, $allowed_tabs, true ) ? $active_tab : 'fictopolis-users';
 
 		?>
@@ -933,9 +861,11 @@ class Fictop_Users_Admin {
 				<a href="?page=fictopolis-users&tab=fictopolis-users" class="nav-tab <?php echo 'fictopolis-users' === $active_tab ? 'nav-tab-active' : ''; ?>">
 					<?php esc_html_e( 'Fanfiction Users', 'fictopolis' ); ?>
 				</a>
-				<a href="?page=fictopolis-users&tab=global-users" class="nav-tab <?php echo 'global-users' === $active_tab ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Global Users', 'fictopolis' ); ?>
-				</a>
+				<?php if ( in_array( 'global-users', $allowed_tabs, true ) ) : ?>
+					<a href="?page=fictopolis-users&tab=global-users" class="nav-tab <?php echo 'global-users' === $active_tab ? 'nav-tab-active' : ''; ?>">
+						<?php esc_html_e( 'Global Users', 'fictopolis' ); ?>
+					</a>
+				<?php endif; ?>
 			</nav>
 
 			<!-- Fanfiction Users Tab -->
@@ -1135,39 +1065,11 @@ class Fictop_Users_Admin {
 		}
 
 		// Enforce hierarchy: cannot change status for equal/higher rank.
-		if ( ! self::can_current_user_change_target_status( $user ) ) {
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 		}
 
-		// Store original role
-		$original_role = self::get_role_to_store_before_ban( $user );
-		if ( '' !== $original_role ) {
-			update_user_meta( $user_id, 'fictop_original_role', $original_role );
-		}
-
-		// Change to banned role
-		$user->set_role( 'fictopolis_banned_user' );
-
-		// Track ban metadata
-		update_user_meta( $user_id, 'fictop_banned', '1' );
-		update_user_meta( $user_id, 'fictop_banned_by', get_current_user_id() );
-		update_user_meta( $user_id, 'fictop_banned_at', current_time( 'mysql' ) );
-
-		$valid_reasons = function_exists( 'fictop_get_suspension_reason_labels' ) ? array_keys( fictop_get_suspension_reason_labels() ) : array();
-		if ( $suspension_reason && in_array( $suspension_reason, $valid_reasons, true ) ) {
-			update_user_meta( $user_id, 'fictop_suspension_reason', $suspension_reason );
-		} else {
-			delete_user_meta( $user_id, 'fictop_suspension_reason' );
-		}
-
-		if ( '' !== $suspension_reason_text ) {
-			update_user_meta( $user_id, 'fictop_suspension_reason_text', $suspension_reason_text );
-		} else {
-			delete_user_meta( $user_id, 'fictop_suspension_reason_text' );
-		}
-
-		// Fire action hook
-		do_action( 'fictop_user_banned', $user_id, get_current_user_id() );
+		self::ban_user( $user, $suspension_reason, $suspension_reason_text );
 
 		wp_send_json_success( array( 'message' => __( 'User banned successfully.', 'fictopolis' ) ) );
 	}
@@ -1203,25 +1105,11 @@ class Fictop_Users_Admin {
 		}
 
 		// Enforce hierarchy: cannot change status for equal/higher rank.
-		if ( ! self::can_current_user_change_target_status( $user ) ) {
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 		}
 
-		// Determine role to restore
-		$original_role = get_user_meta( $user_id, 'fictop_original_role', true );
-		$restored_role = self::get_role_to_restore_after_unban( $user_id, $original_role );
-
-		// Restore role
-		$user->set_role( $restored_role );
-
-		// Clean up ban metadata
-		delete_user_meta( $user_id, 'fictop_banned' );
-		delete_user_meta( $user_id, 'fictop_original_role' );
-		update_user_meta( $user_id, 'fictop_unbanned_by', get_current_user_id() );
-		update_user_meta( $user_id, 'fictop_unbanned_at', current_time( 'mysql' ) );
-
-		// Fire action hook
-		do_action( 'fictop_user_unbanned', $user_id, get_current_user_id() );
+		self::unban_user( $user );
 
 		wp_send_json_success( array( 'message' => __( 'User unbanned successfully.', 'fictopolis' ) ) );
 	}
@@ -1254,7 +1142,7 @@ class Fictop_Users_Admin {
 		}
 
 		// Enforce hierarchy: cannot change status for equal/higher rank.
-		if ( ! self::can_current_user_change_target_status( $user ) ) {
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 		}
 
@@ -1277,7 +1165,7 @@ class Fictop_Users_Admin {
 		}
 
 		// Store previous role
-		$previous_role = self::get_role_to_store_before_ban( $user );
+		$previous_role = self::get_primary_role( $user );
 		if ( '' !== $previous_role ) {
 			update_user_meta( $user_id, 'fictop_previous_role', $previous_role );
 		}
@@ -1320,17 +1208,9 @@ class Fictop_Users_Admin {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fictopolis' ) ) );
 		}
 
-		// Check capabilities based on target role
-		if ( 'fictopolis_admin' === $target_role ) {
-			// Only WordPress admin or fictopolis_admin can promote to admin
-			if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'manage_fictopolis_settings' ) ) {
-				wp_send_json_error( array( 'message' => __( 'You do not have permission to promote to Admin.', 'fictopolis' ) ) );
-			}
-		} else {
-			// Moderator can promote to moderator
-			if ( ! current_user_can( 'moderate_fictopolis' ) && ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'fictopolis' ) ) );
-			}
+		// Moderators cannot appoint other moderators.
+		if ( ! self::can_current_user_promote() ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'fictopolis' ) ) );
 		}
 
 		// Validate user
@@ -1340,7 +1220,7 @@ class Fictop_Users_Admin {
 		}
 
 		// Enforce hierarchy: cannot change status for equal/higher rank.
-		if ( ! self::can_current_user_change_target_status( $user ) ) {
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 		}
 
@@ -1416,7 +1296,7 @@ class Fictop_Users_Admin {
 		}
 
 		// Enforce hierarchy: cannot change status for equal/higher rank.
-		if ( ! self::can_current_user_change_target_status( $user ) ) {
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 		}
 
@@ -1496,7 +1376,7 @@ class Fictop_Users_Admin {
 		}
 
 		// Enforce hierarchy: cannot change status for equal/higher rank.
-		if ( ! self::can_current_user_change_target_status( $user ) ) {
+		if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot change status for users with equal or higher rank.', 'fictopolis' ) ) );
 		}
 
@@ -1579,23 +1459,11 @@ class Fictop_Users_Admin {
 				foreach ( $user_ids as $user_id ) {
 					$user = get_userdata( $user_id );
 					if ( $user && $user_id !== get_current_user_id() ) {
-						if ( ! self::can_current_user_change_target_status( $user ) ) {
+						if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 							continue; // Skip this user
 						}
 
-						// Store original role
-						$original_role = self::get_role_to_store_before_ban( $user );
-						if ( '' !== $original_role ) {
-							update_user_meta( $user_id, 'fictop_original_role', $original_role );
-						}
-
-						// Ban user
-						$user->set_role( 'fictopolis_banned_user' );
-						update_user_meta( $user_id, 'fictop_banned', '1' );
-						update_user_meta( $user_id, 'fictop_banned_by', get_current_user_id() );
-						update_user_meta( $user_id, 'fictop_banned_at', current_time( 'mysql' ) );
-
-						do_action( 'fictop_user_banned', $user_id, get_current_user_id() );
+						self::ban_user( $user );
 						$banned_count++;
 					}
 				}
@@ -1617,21 +1485,11 @@ class Fictop_Users_Admin {
 				foreach ( $user_ids as $user_id ) {
 					$user = get_userdata( $user_id );
 					if ( $user && in_array( 'fictopolis_banned_user', $user->roles, true ) ) {
-						if ( ! self::can_current_user_change_target_status( $user ) ) {
+						if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 							continue; // Skip this user.
 						}
 
-						// Determine role to restore
-						$original_role = get_user_meta( $user_id, 'fictop_original_role', true );
-						$restored_role = self::get_role_to_restore_after_unban( $user_id, $original_role );
-
-						$user->set_role( $restored_role );
-						delete_user_meta( $user_id, 'fictop_banned' );
-						delete_user_meta( $user_id, 'fictop_original_role' );
-						update_user_meta( $user_id, 'fictop_unbanned_by', get_current_user_id() );
-						update_user_meta( $user_id, 'fictop_unbanned_at', current_time( 'mysql' ) );
-
-						do_action( 'fictop_user_unbanned', $user_id, get_current_user_id() );
+						self::unban_user( $user );
 						$unbanned_count++;
 					}
 				}
@@ -1653,7 +1511,7 @@ class Fictop_Users_Admin {
 				foreach ( $user_ids as $user_id ) {
 					$user = get_userdata( $user_id );
 					if ( $user && $user_id !== get_current_user_id() ) {
-						if ( ! self::can_current_user_change_target_status( $user ) ) {
+						if ( ! Fictop_Roles_Caps::can_current_user_change_target_status( $user ) ) {
 							continue;
 						}
 

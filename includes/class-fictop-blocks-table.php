@@ -454,14 +454,9 @@ class Fictop_Blocks_Table extends WP_List_Table {
 			return $fallback ? esc_html( $fallback ) : esc_html__( 'Unknown user', 'fictopolis' );
 		}
 
-		$edit_url = add_query_arg(
-			array( 'user_id' => $user_id ),
-			admin_url( 'user-edit.php' )
-		);
-
 		return sprintf(
 			'<a href="%1$s">%2$s</a>',
-			esc_url( $edit_url ),
+			esc_url( fictop_get_user_profile_url( $user ) ),
 			esc_html( $user->display_name )
 		);
 	}
@@ -524,7 +519,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 		}
 
 		$title = '' !== $post->post_title ? $post->post_title : __( '(No Title)', 'fictopolis' );
-		$link  = get_edit_post_link( $post_id );
+		$link  = get_permalink( $post_id );
 		$out   = $link
 			? sprintf( '<a href="%1$s"><strong>%2$s</strong></a>', esc_url( $link ), esc_html( $title ) )
 			: '<strong>' . esc_html( $title ) . '</strong>';
@@ -616,7 +611,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 			$excerpt = __( '(No content)', 'fictopolis' );
 		}
 
-		$edit_link = get_edit_comment_link( $comment->comment_ID );
+		$edit_link = get_comment_link( $comment );
 		if ( $edit_link ) {
 			return sprintf( '<a href="%1$s">%2$s</a>', esc_url( $edit_link ), esc_html( $excerpt ) );
 		}
@@ -643,7 +638,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 		}
 
 		$title = '' !== $post->post_title ? $post->post_title : __( '(No Title)', 'fictopolis' );
-		$link  = get_edit_post_link( $post->ID );
+		$link  = get_permalink( $post->ID );
 		if ( $link ) {
 			return sprintf( '<a href="%1$s">%2$s</a>', esc_url( $link ), esc_html( $title ) );
 		}

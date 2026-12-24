@@ -175,8 +175,6 @@ Before writing code:
 - Key shortcode groups:
   - `includes/shortcodes/class-fictop-shortcodes-author.php`
   - `includes/shortcodes/class-fictop-shortcodes-author-forms.php`
-  - `includes/shortcodes/class-fictop-shortcodes-url.php`
-  - `includes/shortcodes/class-fictop-shortcodes-utility.php`
   - `includes/shortcodes/class-fictop-shortcodes-story.php`
   - `includes/shortcodes/class-fictop-shortcodes-search.php`
   - `includes/shortcodes/class-fictop-shortcodes-forms.php`

@@ -311,6 +311,18 @@ class Fictop_Wizard {
 	}
 
 	/**
+	 * Check whether the site is for individual use, by the choice in step 1 or by the settings.
+	 *
+	 * @since 1.0.51
+	 * @return bool
+	 */
+	private function is_individual() {
+		$draft = get_option( 'fictop_wizard_draft', array() );
+
+		return isset( $draft['step_1']['individual_mode'] ) ? (bool) $draft['step_1']['individual_mode'] : Fictop_Individual_Mode::is_active();
+	}
+
+	/**
 	 * Check if all required system pages exist
 	 *
 	 * @since 1.0.0
@@ -394,9 +406,15 @@ class Fictop_Wizard {
 
 			<!-- Step Indicator -->
 			<div class="fictop-wizard-steps">
+				<?php $step_label = 0; ?>
 				<?php foreach ( $this->steps as $step_num => $step_data ) : ?>
+					<?php
+					if ( 3 === $step_num && $this->is_individual() ) {
+						continue;
+					}
+					?>
 					<div class="fictop-wizard-step <?php echo $step_num === $this->current_step ? 'active' : ''; ?> <?php echo $step_num < $this->current_step ? 'completed' : ''; ?>">
-						<div class="fictop-wizard-step-number"><?php echo esc_html( $step_num ); ?></div>
+						<div class="fictop-wizard-step-number"><?php echo esc_html( ++$step_label ); ?></div>
 						<div class="fictop-wizard-step-title"><?php echo esc_html( $step_data['title'] ); ?></div>
 					</div>
 				<?php endforeach; ?>
@@ -411,7 +429,7 @@ class Fictop_Wizard {
 			<div class="fictop-wizard-navigation">
 				<?php if ( $this->current_step > 1 && $this->current_step < $this->total_steps ) : ?>
 					<?php
-					$prev_url = admin_url( 'admin.php?page=fictop-setup-wizard&step=' . ( $this->current_step - 1 ) );
+					$prev_url = admin_url( 'admin.php?page=fictop-setup-wizard&step=' . ( 4 === $this->current_step && $this->is_individual() ? 2 : $this->current_step - 1 ) );
 					if ( $force_run ) {
 						$prev_url .= '&force=true';
 					}
@@ -518,15 +536,33 @@ class Fictop_Wizard {
 				<h3><label for="fictop_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fictopolis' ); ?></label></h3>
 				<?php Fictop_Menu::render_menu_select( isset( $draft['step_1']['menu_id'] ) ? $draft['step_1']['menu_id'] : 0 ); ?>
 			<?php endif; ?>
-			<?php if ( ! is_multisite() ) : ?>
-				<?php $draft = get_option( 'fictop_wizard_draft', array() ); ?>
-				<h3><?php esc_html_e( 'Accounts', 'fictopolis' ); ?></h3>
+			<?php $is_individual = $this->is_individual(); ?>
+			<h3><?php esc_html_e( 'Who publishes on this site?', 'fictopolis' ); ?></h3>
+			<fieldset class="fictop-wizard-use">
+				<legend class="screen-reader-text"><?php esc_html_e( 'Who publishes on this site?', 'fictopolis' ); ?></legend>
 				<label>
-					<input type="checkbox" name="fictop_users_can_register" value="1" <?php checked( isset( $draft['step_1']['users_can_register'] ) ? $draft['step_1']['users_can_register'] : true ); ?>>
-					<?php esc_html_e( 'Let visitors create an account', 'fictopolis' ); ?>
+					<input type="radio" name="fictop_individual_mode" value="0" <?php checked( ! $is_individual ); ?>>
+					<strong><?php esc_html_e( 'A community', 'fictopolis' ); ?></strong>
 				</label>
-				<p class="description"><?php esc_html_e( 'Readers need an account to follow stories, and authors to publish. This is the "Membership" option in the general settings of WordPress.', 'fictopolis' ); ?></p>
-			<?php endif; ?>
+				<div class="fictop-wizard-use-details" data-individual="0">
+					<p class="description"><?php esc_html_e( 'Different people publish stories, follow each other and work together, and moderators help you.', 'fictopolis' ); ?></p>
+					<?php if ( ! is_multisite() ) : ?>
+						<?php $draft = get_option( 'fictop_wizard_draft', array() ); ?>
+						<label>
+							<input type="checkbox" name="fictop_users_can_register" value="1" <?php checked( isset( $draft['step_1']['users_can_register'] ) ? $draft['step_1']['users_can_register'] : true ); ?>>
+							<?php esc_html_e( 'Let visitors create an account', 'fictopolis' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'Readers need an account to follow stories, and authors to publish. This is the "Membership" option in the general settings of WordPress.', 'fictopolis' ); ?></p>
+					<?php endif; ?>
+				</div>
+				<label>
+					<input type="radio" name="fictop_individual_mode" value="1" <?php checked( $is_individual ); ?>>
+					<strong><?php esc_html_e( 'Only me (individual use)', 'fictopolis' ); ?></strong>
+				</label>
+				<div class="fictop-wizard-use-details" data-individual="1">
+					<?php Fictop_Individual_Mode::render_explanation(); ?>
+				</div>
+			</fieldset>
 			<?php if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) : ?>
 				<h3><?php esc_html_e( 'Usage statistics', 'fictopolis' ); ?></h3>
 				<?php
@@ -786,7 +822,8 @@ class Fictop_Wizard {
 						<p class="description"><?php esc_html_e( 'Lets users choose story language and enables linking between versions of the same story in different languages.', 'fictopolis' ); ?></p>
 					</td>
 				</tr>
-				<tr>
+				<?php // Hidden, not removed, in individual use: the choice counts if the site becomes a community. ?>
+				<tr<?php echo $this->is_individual() ? ' hidden' : ''; ?>>
 					<th scope="row">
 						<label for="fictop_wizard_enable_coauthors"><?php esc_html_e( 'Co-author Functionality', 'fictopolis' ); ?></label>
 					</th>
@@ -810,7 +847,7 @@ class Fictop_Wizard {
 						<p class="description"><?php esc_html_e( 'Lets authors set a licence (All Rights Reserved, Creative Commons, or Public Domain) for their stories.', 'fictopolis' ); ?></p>
 					</td>
 				</tr>
-				<tr>
+				<tr<?php echo $this->is_individual() ? ' hidden' : ''; ?>>
 					<th scope="row">
 						<label for="fictop_wizard_enable_dislikes"><?php esc_html_e( 'Dislikes', 'fictopolis' ); ?></label>
 					</th>
@@ -921,6 +958,10 @@ class Fictop_Wizard {
 							</td>
 						</tr>
 					<?php endif; ?>
+					<tr>
+						<td><?php esc_html_e( 'Who publishes on this site?', 'fictopolis' ); ?></td>
+						<td><?php echo $this->is_individual() ? esc_html__( 'Only me (individual use)', 'fictopolis' ) : esc_html__( 'A community', 'fictopolis' ); ?></td>
+					</tr>
 					<?php if ( isset( $step_1['users_can_register'] ) ) : ?>
 						<tr>
 							<td><?php esc_html_e( 'Let visitors create an account', 'fictopolis' ); ?></td>
@@ -1041,7 +1082,7 @@ class Fictop_Wizard {
 						</td>
 					</tr>
 
-					<tr>
+					<tr<?php echo $this->is_individual() ? ' hidden' : ''; ?>>
 						<td><?php esc_html_e( 'Co-author Functionality', 'fictopolis' ); ?></td>
 						<td>
 							<?php
@@ -1061,7 +1102,7 @@ class Fictop_Wizard {
 							?>
 						</td>
 					</tr>
-					<tr>
+					<tr<?php echo $this->is_individual() ? ' hidden' : ''; ?>>
 						<td><?php esc_html_e( 'Dislikes', 'fictopolis' ); ?></td>
 						<td>
 							<?php
@@ -1215,7 +1256,7 @@ class Fictop_Wizard {
 		}
 
 		// Build next URL and preserve force parameter if present
-		$next_url = admin_url( 'admin.php?page=fictop-setup-wizard&step=' . ( $step + 1 ) );
+		$next_url = admin_url( 'admin.php?page=fictop-setup-wizard&step=' . ( 2 === $step && $this->is_individual() ? 4 : $step + 1 ) );
 		// Check for force parameter in POST data (from AJAX request)
 		if ( isset( $_POST['force'] ) && 'true' === $_POST['force'] ) {
 			$next_url .= '&force=true';
@@ -1281,7 +1322,9 @@ class Fictop_Wizard {
 			$step_data['menu_id'] = absint( $_POST['fictop_menu_id'] );
 		}
 
-		if ( ! is_multisite() ) {
+		$step_data['individual_mode'] = isset( $_POST['fictop_individual_mode'] ) && '1' === $_POST['fictop_individual_mode'];
+
+		if ( ! is_multisite() && ! $step_data['individual_mode'] ) {
 			$step_data['users_can_register'] = ! empty( $_POST['fictop_users_can_register'] );
 		}
 
@@ -1835,6 +1878,10 @@ class Fictop_Wizard {
 				update_option( 'fictop_homepage_source_id', $step_1['homepage_source_id'] );
 			}
 
+			if ( isset( $step_1['individual_mode'] ) ) {
+				Fictop_Individual_Mode::set_active( $step_1['individual_mode'] );
+			}
+
 			if ( isset( $step_1['users_can_register'] ) ) {
 				update_option( 'users_can_register', $step_1['users_can_register'] ? 1 : 0 );
 			}
@@ -1925,7 +1972,7 @@ class Fictop_Wizard {
 				Fictop_Settings::update_setting( 'enable_coauthors', $step_4['enable_coauthors'] );
 			}
 
-			if ( isset( $step_4['enable_dislikes'] ) ) {
+			if ( isset( $step_4['enable_dislikes'] ) && ! Fictop_Individual_Mode::is_active() ) {
 				Fictop_Settings::update_setting( 'enable_dislikes', $step_4['enable_dislikes'] );
 			}
 
@@ -1960,6 +2007,10 @@ class Fictop_Wizard {
 	 * @return void
 	 */
 	private function assign_user_roles() {
+		if ( Fictop_Individual_Mode::is_active() ) {
+			return;
+		}
+
 		// Get selected users
 		$moderators = get_option( 'fictop_wizard_moderators', array() );
 		$admins = get_option( 'fictop_wizard_admins', array() );
@@ -1978,9 +2029,7 @@ class Fictop_Wizard {
 		foreach ( $admins as $user_id ) {
 			$user = get_user_by( 'id', $user_id );
 			if ( $user ) {
-				// Add fanfiction capabilities to their existing role
-				$user->add_cap( 'manage_fictopolis' );
-				$user->add_cap( 'moderate_fictopolis' );
+				$user->add_role( 'fictopolis_admin' );
 			}
 		}
 	}

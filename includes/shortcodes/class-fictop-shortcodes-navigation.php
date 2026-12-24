@@ -34,8 +34,6 @@ class Fictop_Shortcodes_Navigation {
 		add_shortcode( 'chapters-list', array( __CLASS__, 'chapters_list' ) );
 		add_shortcode( 'first-chapter', array( __CLASS__, 'first_chapter' ) );
 		add_shortcode( 'latest-chapter', array( __CLASS__, 'latest_chapter' ) );
-		add_shortcode( 'chapter-breadcrumb', array( __CLASS__, 'chapter_breadcrumb' ) );
-		add_shortcode( 'chapter-story', array( __CLASS__, 'chapter_story' ) );
 		add_shortcode( 'story-chapters-dropdown', array( __CLASS__, 'story_chapters_dropdown' ) );
 	}
 
@@ -446,73 +444,6 @@ class Fictop_Shortcodes_Navigation {
 			'<a href="%s" class="latest-chapter-link">%s</a>',
 			esc_url( get_permalink( $latest_chapter->ID ) ),
 			esc_html__( 'Latest Chapter', 'fictopolis' )
-		);
-	}
-
-	/**
-	 * Chapter breadcrumb shortcode
-	 *
-	 * [chapter-breadcrumb]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Breadcrumb HTML.
-	 */
-	public static function chapter_breadcrumb( $atts ) {
-		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
-
-		if ( ! $chapter_id ) {
-			return '';
-		}
-
-		$story_id = get_post_field( 'post_parent', $chapter_id );
-		$story_title = get_the_title( $story_id );
-		$story_url = get_permalink( $story_id );
-		$chapter_title = get_the_title( $chapter_id );
-
-		// If chapter has no title, use the label instead
-		if ( empty( $chapter_title ) ) {
-			$chapter_title = self::get_chapter_label( $chapter_id );
-		}
-
-		$output = '<nav class="chapter-breadcrumb" aria-label="' . esc_attr__( 'Breadcrumb', 'fictopolis' ) . '">';
-		$output .= '<ol>';
-		$output .= sprintf(
-			'<li><a href="%s">%s</a></li>',
-			esc_url( $story_url ),
-			esc_html( $story_title )
-		);
-		$output .= '<li>' . esc_html( $chapter_title ) . '</li>';
-		$output .= '</ol>';
-		$output .= '</nav>';
-
-		return $output;
-	}
-
-	/**
-	 * Chapter story link shortcode
-	 *
-	 * [chapter-story]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Story link HTML.
-	 */
-	public static function chapter_story( $atts ) {
-		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
-
-		if ( ! $chapter_id ) {
-			return '';
-		}
-
-		$story_id = get_post_field( 'post_parent', $chapter_id );
-		$story_title = get_the_title( $story_id );
-		$story_url = get_permalink( $story_id );
-
-		return sprintf(
-			'<a href="%s" class="chapter-story-link">%s</a>',
-			esc_url( $story_url ),
-			esc_html( $story_title )
 		);
 	}
 
