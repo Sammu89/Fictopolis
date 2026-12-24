@@ -168,9 +168,9 @@ class Fanfic_Shortcodes_Forms {
 
 		// Check if registration is enabled
 		if ( ! get_option( 'users_can_register' ) ) {
-			return '<div class="fanfic-info-box fanfic-error">' .
+			return '<div class="fanfic-message fanfic-message-info"><span class="fanfic-message-content">' .
 				esc_html__( 'User registration is currently disabled.', 'fanfiction-manager' ) .
-				'</div>';
+				'</span></div>';
 		}
 
 		ob_start();

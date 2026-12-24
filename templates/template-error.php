@@ -2,7 +2,7 @@
 /**
  * Error Page Template
  *
- * Displays error messages passed for the error code in the URL.
+ * Displays the message of the error that Fanfic_System_Pages found.
  *
  * @package FanfictionManager
  * @subpackage Templates
@@ -14,34 +14,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Get the message of the error code in the URL
-$error_message = '';
-if ( isset( $_GET['error'] ) ) {
-	$error_message = fanfic_get_error_message_by_code( sanitize_text_field( wp_unslash( $_GET['error'] ) ) );
-}
-
-// Use generic message if no specific error provided
-if ( empty( $error_message ) ) {
+$error_message = fanfic_get_error_message_by_code( get_query_var( 'fanfic_error' ) );
+if ( '' === $error_message ) {
 	$error_message = __( 'Something went wrong. Please try again.', 'fanfiction-manager' );
 }
 
-// Get main page URL for back link
 $main_page_url = fanfic_get_main_url();
 if ( empty( $main_page_url ) ) {
 	$main_page_url = home_url( '/' );
 }
 ?>
-<section class="fanfic-content-section fanfic-fullpage-message" role="alert" aria-live="assertive">
+<section class="fanfic-content-section fanfic-fullpage-message">
 	<div class="fanfic-message fanfic-message-error fanfic-message-fullpage">
 		<span class="fanfic-message-icon" aria-hidden="true">&#9888;</span>
-		<span class="fanfic-message-content">
-			<strong class="fanfic-message-title"><?php esc_html_e( 'Error', 'fanfiction-manager' ); ?></strong>
-			<span class="fanfic-message-text"><?php echo esc_html( $error_message ); ?></span>
-			<span class="fanfic-message-actions">
+		<div class="fanfic-message-content">
+			<h1 class="fanfic-message-title"><?php esc_html_e( 'Error', 'fanfiction-manager' ); ?></h1>
+			<p class="fanfic-message-text"><?php echo esc_html( $error_message ); ?></p>
+			<div class="fanfic-message-actions">
 				<a href="<?php echo esc_url( $main_page_url ); ?>" class="fanfic-button">
 					<?php esc_html_e( 'Go to Main Page', 'fanfiction-manager' ); ?>
 				</a>
-			</span>
-		</span>
+			</div>
+		</div>
 	</div>
 </section>

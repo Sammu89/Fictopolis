@@ -829,30 +829,6 @@ body.fanfic-admin-bar-author-modal-open {
 	outline-offset: 2px;
 }
 
-/* Skip to Content Link - WCAG 2.1 AA Requirement */
-.skip-link {
-	position: absolute;
-	top: -40px;
-	left: 0;
-	background: var(--base-color);
-	color: var(--fanfic-on-accent);
-	padding: 12px 20px;
-	z-index: 100000;
-	text-decoration: none;
-	border-radius: 0 0 4px 0;
-	font-weight: 600;
-}
-
-.skip-link:focus {
-	top: 0;
-	outline: 3px solid white;
-	outline-offset: -3px;
-}
-
-.skip-link:hover {
-	background-color: var(--base-dark);
-}
-
 /* Screen Reader Only Text */
 .screen-reader-text {
 	clip: rect(1px, 1px, 1px, 1px);

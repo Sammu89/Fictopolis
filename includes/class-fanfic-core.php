@@ -150,6 +150,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-appearance.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-home.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-display.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-system-pages.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-layouts.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-auto-cover.php';
 
@@ -208,6 +209,7 @@ class Fanfic_Core {
 		// Initialize template system
 		Fanfic_Templates::init();
 		Fanfic_Menu::init();
+		Fanfic_System_Pages::init();
 
 		// Initialize shortcodes
 		Fanfic_Shortcodes::init();

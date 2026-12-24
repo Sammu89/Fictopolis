@@ -200,7 +200,13 @@ if ( $has_main ) {
                             the_content();
                         }
                     } else {
-                        the_content();
+                        // The theme does not print the title here, so print it when the content has none.
+                        $page_content = apply_filters( 'the_content', get_the_content() );
+                        $page_content = str_replace( ']]>', ']]&gt;', $page_content );
+                        if ( ! is_front_page() && ! preg_match( '/<h1\b|class="fanfic-home/', $page_content ) ) {
+                            the_title( '<header class="fanfic-page-header"><h1 class="fanfic-title fanfic-page-title">', '</h1></header>' );
+                        }
+                        echo $page_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         wp_link_pages(
                             array(
                                 'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'fanfiction-manager' ),

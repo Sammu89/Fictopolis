@@ -19,8 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <div class="fanfic-template-wrapper">
-	<a href="#fanfic-main-content" class="skip-link"><?php esc_html_e( 'Skip to main content', 'fanfiction-manager' ); ?></a>
-
 	<!-- Breadcrumb Navigation -->
 	<?php fanfic_render_breadcrumb( 'members' ); ?>
 
