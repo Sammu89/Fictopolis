@@ -53,6 +53,11 @@ class Fictop_Import {
 	const MAX_CONTENT_STORY_BYTES = 200 * MB_IN_BYTES;
 
 	/**
+	 * Largest image in a content file.
+	 */
+	const MAX_CONTENT_IMAGE_BYTES = 64 * MB_IN_BYTES;
+
+	/**
 	 * Most chapters of one story in an author's file.
 	 */
 	const MAX_AUTHOR_CHAPTERS = 1000;
@@ -1021,6 +1026,7 @@ class Fictop_Import {
 	 */
 	private function import_images( $data, $author_id ) {
 		if ( ! $this->is_content() && ! fictop_current_user_can_add_images() ) {
+			$this->report['failed_images'] += count( self::get_array( $data, 'images' ) );
 			return array();
 		}
 
@@ -1055,10 +1061,9 @@ class Fictop_Import {
 	 * @return array{url:string,attachment_id:int}|false
 	 */
 	private function import_image( $name, $owner_id ) {
-		$settings  = fictop_get_image_upload_settings();
-		$max_bytes = $this->is_content() ? wp_max_upload_size() : min( $settings['max_bytes'], wp_max_upload_size() );
-		$bytes     = $this->read_entry( $name, max( $max_bytes, MB_IN_BYTES ) );
-		if ( null === $bytes || ( ! $this->is_content() && strlen( $bytes ) > $max_bytes ) ) {
+		// The limit of the server is only for what a browser sends in one request.
+		$bytes = $this->read_entry( $name, $this->is_content() ? self::MAX_CONTENT_IMAGE_BYTES : fictop_get_image_upload_settings()['max_bytes'] );
+		if ( null === $bytes ) {
 			return false;
 		}
 

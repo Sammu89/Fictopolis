@@ -10,6 +10,7 @@ class TransferTest extends Fictop_Test_Case {
 
 	public function set_up() {
 		parent::set_up();
+		require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-export-import-admin.php'; // As in a request of the admin area.
 		$this->author_id = $this->create_user( 'author', 'fictopolis_author' );
 		$this->reader_id = $this->create_user( 'reader', 'fictopolis_reader' );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -452,6 +453,132 @@ class TransferTest extends Fictop_Test_Case {
 		$this->assertSame( 'newer_version', Fictop_Import::import_author( $newer, $this->author_id )->get_error_code() );
 		$this->assertSame( 'invalid_file', Fictop_Import::import_content( $text )->get_error_code() );
 		$this->assertSame( 'invalid_file', Fictop_Import::read_settings( $text )->get_error_code() );
+	}
+
+	/**
+	 * Split a file as the downloads do.
+	 */
+	private function split( $path, $slice ) {
+		$bytes  = filesize( $path );
+		$export = array(
+			'set'   => 'abc',
+			'bytes' => $bytes,
+			'slice' => $slice,
+			'parts' => (int) ceil( $bytes / $slice ),
+		);
+		$parts  = array();
+		foreach ( str_split( file_get_contents( $path ), $slice ) as $index => $data ) {
+			$header  = Fictop_Transfer_Files::get_part_header( $export, $index + 1 );
+			$parts[] = array(
+				'header' => $header,
+				'size'   => strlen( $header . $data ),
+				'data'   => $data,
+			);
+		}
+
+		return $parts;
+	}
+
+	/**
+	 * Send files as the script does, and return the token.
+	 */
+	private function send( $kind, $files ) {
+		$plan = Fictop_Transfer_Files::start( $kind, $files );
+		$this->assertIsArray( $plan );
+		$data = '';
+		foreach ( $plan['files'] as $file ) {
+			$data .= $files[ $file['index'] ]['data'];
+		}
+		$sent = 0;
+		while ( $sent < $plan['bytes'] ) {
+			$answer = Fictop_Transfer_Files::add_chunk( $plan['token'], $sent, substr( $data, $sent, 700 ) );
+			$this->assertGreaterThan( $sent, $answer['received'] );
+			// The answer was lost, so the same piece arrives again.
+			$this->assertSame( $answer, Fictop_Transfer_Files::add_chunk( $plan['token'], $sent, substr( $data, $sent, 700 ) ) );
+			$sent = $answer['received'];
+		}
+
+		return $plan['token'];
+	}
+
+	public function test_parts_in_any_order_are_imported_in_several_requests() {
+		$this->create_chapter( $this->create_story( $this->author_id, 'First' ) );
+		$this->create_story( $this->author_id, 'Second' );
+		$parts = $this->split( $this->move_site( $this->export( Fictop_Export::KIND_CONTENT ) ), 1000 );
+		$this->assertGreaterThan( 2, count( $parts ) );
+
+		$token = $this->send( Fictop_Export::KIND_CONTENT, array_merge( array_reverse( $parts ), array( $parts[0] ) ) );
+		$count = function () {
+			return count( get_posts( array( 'post_type' => 'fictopolis_story', 'post_status' => 'any', 'posts_per_page' => -1, 'suppress_filters' => true ) ) );
+		};
+
+		// There is only time for one story in the first request.
+		$start = $count();
+		$limit = function () use ( $count, $start ) {
+			return $count() > $start ? 0 : 40;
+		};
+		add_filter( 'fictop_import_time_budget', $limit );
+		$this->assertSame( array( 'finished' => false, 'stories' => 1 ), Fictop_Transfer_Files::import( $token ) );
+		remove_filter( 'fictop_import_time_budget', $limit );
+
+		$done = array( 'finished' => true, 'stories' => 2 );
+		$this->assertSame( $done, Fictop_Transfer_Files::import( $token ) );
+		$this->assertSame( $start + 2, $count() );
+		// The last answer was lost, so the browser asks again.
+		$this->assertSame( $done, Fictop_Transfer_Files::import( $token ) );
+		$this->assertSame( $start + 2, $count() );
+	}
+
+	public function test_images_can_be_larger_than_an_upload() {
+		$this->create_full_story();
+		$path = $this->move_site( $this->export( Fictop_Export::KIND_CONTENT ) );
+		add_filter( 'upload_size_limit', function () {
+			return 10;
+		} );
+		$this->assertSame( 0, Fictop_Import::import_content( $path )['failed_images'] );
+	}
+
+	public function test_missing_mixed_and_incomplete_parts_are_refused() {
+		$this->create_story( $this->author_id, 'First' );
+		$parts = $this->split( $this->export( Fictop_Export::KIND_CONTENT ), 500 );
+		$start = function ( $files ) {
+			return Fictop_Transfer_Files::start( Fictop_Export::KIND_CONTENT, $files )->get_error_code();
+		};
+
+		$result = Fictop_Transfer_Files::start( Fictop_Export::KIND_CONTENT, array_slice( $parts, 2 ) );
+		$this->assertSame( 'missing_parts', $result->get_error_code() );
+		$this->assertStringContainsString( '1, 2.', $result->get_error_message() );
+		$this->assertSame( 'mixed_files', $start( array_merge( $parts, array( array( 'size' => 10 ) ) ) ) );
+		$this->assertSame( 'mixed_files', $start( array( array( 'size' => 10 ), array( 'size' => 10 ) ) ) );
+		$this->assertSame( 'no_file', $start( array() ) );
+
+		$other = $parts;
+		$other[1]['header'] = str_replace( '"abc"', '"xyz"', $other[1]['header'] );
+		$this->assertSame( 'mixed_files', $start( $other ) );
+		$parts[1]['size']--;
+		$this->assertSame( 'damaged_part', $start( $parts ) );
+	}
+
+	public function test_uploads_are_only_for_who_can_import() {
+		$file = array( array( 'size' => 10, 'data' => '0123456789' ) );
+		$this->assertSame( 'invalid_file', Fictop_Transfer_Files::import( $this->send( Fictop_Export::KIND_CONTENT, $file ) )->get_error_code() );
+		$token = Fictop_Transfer_Files::start( Fictop_Export::KIND_CONTENT, $file )['token'];
+		$this->assertSame( array( 'received' => 0 ), Fictop_Transfer_Files::add_chunk( $token, 0, '01234567890' ) );
+		$this->assertSame( 'incomplete', Fictop_Transfer_Files::import( $token )->get_error_code() );
+
+		wp_set_current_user( $this->author_id );
+		$this->assertSame( 'expired', Fictop_Transfer_Files::add_chunk( $token, 0, '0' )->get_error_code() );
+		$this->assertSame( 'permission', Fictop_Transfer_Files::start( Fictop_Export::KIND_CONTENT, $file )->get_error_code() );
+		$this->assertSame( 'permission', Fictop_Transfer_Files::start( Fictop_Settings_Transfer::KIND, $file )->get_error_code() );
+		$this->assertSame( 'too_large', Fictop_Transfer_Files::start( Fictop_Export::KIND_AUTHOR, array( array( 'size' => Fictop_Transfer_Files::MAX_AUTHOR_BYTES + 1 ) ) )->get_error_code() );
+
+		for ( $i = 0; $i < Fictop_Author_Transfer::HOURLY_LIMIT; $i++ ) {
+			$token = Fictop_Transfer_Files::start( Fictop_Export::KIND_AUTHOR, $file )['token'];
+		}
+		$this->assertSame( 'rate_limit', Fictop_Transfer_Files::start( Fictop_Export::KIND_AUTHOR, $file )->get_error_code() );
+
+		get_userdata( $this->author_id )->set_role( 'fictopolis_banned_user' );
+		$this->assertSame( 'permission', Fictop_Transfer_Files::add_chunk( $token, 0, '0' )->get_error_code() );
 	}
 
 	public function test_suspended_author_can_only_export() {

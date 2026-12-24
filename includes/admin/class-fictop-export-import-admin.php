@@ -68,12 +68,8 @@ class Fictop_Export_Import_Admin {
 		}
 
 		if ( is_wp_error( $result ) ) {
-			$result = array(
-				'type'  => 'error',
-				'lines' => array( $result->get_error_message() ),
-			);
+			self::save_result( 'error', array( $result->get_error_message() ) );
 		}
-		set_transient( self::RESULT_TRANSIENT . get_current_user_id(), $result, 10 * MINUTE_IN_SECONDS );
 
 		wp_safe_redirect( admin_url( 'admin.php?page=fictopolis-settings&tab=import-export' ) );
 		exit;
@@ -83,7 +79,7 @@ class Fictop_Export_Import_Admin {
 	 * Send a file with stories
 	 *
 	 * @since 2.15.0
-	 * @return WP_Error Only when it fails. Otherwise the request ends here.
+	 * @return true|WP_Error True when the page shows the parts. A single file ends the request here.
 	 */
 	private static function export_content() {
 		// phpcs:disable WordPress.Security.NonceVerification -- Checked in handle_request().
@@ -105,7 +101,7 @@ class Fictop_Export_Import_Admin {
 			return $result;
 		}
 
-		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'content', 'zip' ) );
+		return Fictop_Transfer_Files::deliver_export( $path, Fictop_Export::get_file_name( 'content', 'zip' ), Fictop_Export::KIND_CONTENT, Fictop_Transfer_Files::get_requested_part_bytes() );
 	}
 
 	/**
@@ -126,7 +122,7 @@ class Fictop_Export_Import_Admin {
 	 * Import a content file, or only count what it has
 	 *
 	 * @since 2.15.0
-	 * @return array|WP_Error Result to show.
+	 * @return true|WP_Error
 	 */
 	private static function import_content() {
 		$path = self::get_upload( 'zip' );
@@ -140,6 +136,20 @@ class Fictop_Export_Import_Admin {
 			return $report;
 		}
 
+		self::save_content_result( $report, $dry_run );
+
+		return true;
+	}
+
+	/**
+	 * Keep the result of a content import, to show it on the next page
+	 *
+	 * @since 1.0.48
+	 * @param array $report  Report.
+	 * @param bool  $dry_run Whether nothing was imported.
+	 * @return void
+	 */
+	public static function save_content_result( $report, $dry_run ) {
 		$lines = Fictop_Import::get_summary( $report, $dry_run );
 		if ( $dry_run ) {
 			array_unshift( $lines, __( 'Nothing was changed. This is what the file would add:', 'fictopolis' ) );
@@ -147,36 +157,62 @@ class Fictop_Export_Import_Admin {
 			$lines[] = __( 'The new accounts got no email. Their owners choose a password with the "Lost your password?" link of the login page.', 'fictopolis' );
 		}
 
-		return array(
-			'type'  => $dry_run ? 'info' : ( $report['messages'] || $report['remaining'] ? 'warning' : 'success' ),
-			'lines' => $lines,
-			'more'  => $report['messages'],
+		self::save_result(
+			$dry_run ? 'info' : ( $report['messages'] || $report['remaining'] ? 'warning' : 'success' ),
+			$lines,
+			$report['messages']
 		);
 	}
 
 	/**
-	 * Import a settings file
+	 * Import a settings file from the form
 	 *
 	 * @since 2.15.0
-	 * @return array|WP_Error Result to show.
+	 * @return true|WP_Error
 	 */
 	private static function import_settings() {
 		$path = self::get_upload( 'json' );
-		$data = is_wp_error( $path ) ? $path : Fictop_Import::read_settings( $path );
+
+		return is_wp_error( $path ) ? $path : self::import_settings_file( $path );
+	}
+
+	/**
+	 * Import a settings file, and keep the result to show it on the next page
+	 *
+	 * @since 1.0.48
+	 * @param string $path File.
+	 * @return true|WP_Error
+	 */
+	public static function import_settings_file( $path ) {
+		$data = Fictop_Import::read_settings( $path );
 		if ( is_wp_error( $data ) ) {
 			return $data;
 		}
 
 		$count = Fictop_Settings_Transfer::import( $data );
-
-		return array(
-			'type'  => 'success',
-			'lines' => array(
+		self::save_result(
+			'success',
+			array(
 				__( 'Settings imported.', 'fictopolis' ),
 				/* translators: 1: number of added items, 2: number of changed items */
 				sprintf( __( 'Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d changed.', 'fictopolis' ), $count['added'], $count['updated'] ),
-			),
+			)
 		);
+
+		return true;
+	}
+
+	/**
+	 * Keep a result for the next page that the current user opens
+	 *
+	 * @since 1.0.48
+	 * @param string   $type  Type of notice.
+	 * @param string[] $lines Sentences.
+	 * @param string[] $more  List below them.
+	 * @return void
+	 */
+	private static function save_result( $type, $lines, $more = array() ) {
+		set_transient( self::RESULT_TRANSIENT . get_current_user_id(), compact( 'type', 'lines', 'more' ), 10 * MINUTE_IN_SECONDS );
 	}
 
 	/**
@@ -202,10 +238,8 @@ class Fictop_Export_Import_Admin {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
-		/* translators: %s: size, for example 64 MB */
-		$size_help = sprintf( __( 'This server accepts files up to %s.', 'fictopolis' ), size_format( wp_max_upload_size() ) );
-
 		self::render_result();
+		Fictop_Transfer_Files::enqueue_script();
 		?>
 		<div class="fictop-transfer">
 			<div class="card">
@@ -221,16 +255,18 @@ class Fictop_Export_Import_Admin {
 					</p>
 					<p class="description" id="fictop-readers-help"><?php esc_html_e( 'With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out.', 'fictopolis' ); ?></p>
 					<p class="description"><?php esc_html_e( 'The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks.', 'fictopolis' ); ?></p>
+					<?php Fictop_Transfer_Files::render_size_field( 'fictop-part-size', 'small-text' ); ?>
 					<?php submit_button( __( 'Export Content', 'fictopolis' ), 'primary', 'submit', true, array( 'id' => 'fictop-export-content' ) ); ?>
 				</form>
+				<?php Fictop_Transfer_Files::render_parts( Fictop_Export::KIND_CONTENT, 'button' ); ?>
 			</div>
 
 			<div class="card">
 				<h2><?php esc_html_e( 'Import content', 'fictopolis' ); ?></h2>
 				<p><?php esc_html_e( 'Adds the stories of a content file. Stories that are already here are not repeated or changed.', 'fictopolis' ); ?></p>
 				<p><?php esc_html_e( 'Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fictopolis' ); ?></p>
-				<?php self::render_form_start( 'fictop_import_content', true ); ?>
-					<?php self::render_file_field( 'fictop-content-file', __( 'Content file (.zip)', 'fictopolis' ), '.zip', $size_help ); ?>
+				<?php self::render_form_start( 'fictop_import_content', Fictop_Export::KIND_CONTENT ); ?>
+					<?php self::render_file_field( 'fictop-content-file', __( 'Content file (.zip)', 'fictopolis' ), __( 'If the export has several files, choose them all at the same time.', 'fictopolis' ) ); ?>
 					<p>
 						<label>
 							<input type="checkbox" name="dry_run" value="1">
@@ -254,8 +290,8 @@ class Fictop_Export_Import_Admin {
 				<h2><?php esc_html_e( 'Import settings', 'fictopolis' ); ?></h2>
 				<p><?php esc_html_e( 'Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them.', 'fictopolis' ); ?></p>
 				<p class="description"><?php esc_html_e( 'This cannot be undone. Export the current settings first if you may want them back.', 'fictopolis' ); ?></p>
-				<?php self::render_form_start( 'fictop_import_settings', true ); ?>
-					<?php self::render_file_field( 'fictop-settings-file', __( 'Settings file (.json)', 'fictopolis' ), '.json', $size_help ); ?>
+				<?php self::render_form_start( 'fictop_import_settings', Fictop_Settings_Transfer::KIND ); ?>
+					<?php self::render_file_field( 'fictop-settings-file', __( 'Settings file (.json)', 'fictopolis' ) ); ?>
 					<?php submit_button( __( 'Import Settings', 'fictopolis' ), 'secondary', 'submit', true, array( 'id' => 'fictop-import-settings' ) ); ?>
 				</form>
 			</div>
@@ -298,15 +334,15 @@ class Fictop_Export_Import_Admin {
 	 * The action is in the address, because PHP drops the fields of a file that is too large.
 	 *
 	 * @since 2.15.0
-	 * @param string $action   Action.
-	 * @param bool   $has_file Whether the form uploads a file.
+	 * @param string $action Action.
+	 * @param string $kind   Kind of file that the form uploads, if any.
 	 * @return void
 	 */
-	private static function render_form_start( $action, $has_file = false ) {
+	private static function render_form_start( $action, $kind = '' ) {
 		printf(
 			'<form method="post" action="%1$s"%2$s>',
 			esc_url( add_query_arg( 'action', $action, admin_url( 'admin-post.php' ) ) ),
-			$has_file ? ' enctype="multipart/form-data"' : ''
+			$kind ? ' enctype="multipart/form-data" data-fictop-transfer="' . esc_attr( $kind ) . '"' : ''
 		);
 		wp_nonce_field( $action, '_wpnonce', false );
 	}
@@ -315,19 +351,21 @@ class Fictop_Export_Import_Admin {
 	 * Render a file field
 	 *
 	 * @since 2.15.0
-	 * @param string $id     ID of the field.
-	 * @param string $label  Label.
-	 * @param string $accept Extension.
-	 * @param string $help   Text below the field.
+	 * @param string $id    ID of the field.
+	 * @param string $label Label.
+	 * @param string $help  Text below the field.
 	 * @return void
 	 */
-	private static function render_file_field( $id, $label, $accept, $help ) {
+	private static function render_file_field( $id, $label, $help = '' ) {
 		?>
 		<p>
 			<label for="<?php echo esc_attr( $id ); ?>"><strong><?php echo esc_html( $label ); ?></strong></label><br>
-			<input type="file" id="<?php echo esc_attr( $id ); ?>" name="file" accept="<?php echo esc_attr( $accept ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help" required>
+			<input type="file" id="<?php echo esc_attr( $id ); ?>" name="file" aria-describedby="<?php echo esc_attr( $id ); ?>-help" required>
 		</p>
-		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php echo esc_html( $help ); ?></p>
+		<p class="description" id="<?php echo esc_attr( $id ); ?>-help">
+			<?php echo esc_html( $help ); ?>
+			<?php Fictop_Transfer_Files::render_size_limit(); ?>
+		</p>
 		<?php
 	}
 

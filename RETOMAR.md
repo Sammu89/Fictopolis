@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.47**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.48**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.48, exportação em partes:** a exportação pode dividir-se em ficheiros de um tamanho escolhido, nas definições e no painel de cada autor. A importação aceita ficheiros maiores do que o limite do servidor e junta as partes (`includes/class-fictop-transfer-files.php`). São precisas todas as partes para importar.
 - **1.0.47, reativação:** o RSS, a página de membros e o painel continuam a abrir depois de desativar e voltar a ativar o plugin.
 - **1.0.46, nome novo:** o plugin chama-se *Fictopolis – Fanfiction Archive*, e os nomes internos mudaram todos (`fanfic` passou a `fictop` e `fanfiction` a `fictopolis`). O menu "Fanfiction" que os visitantes veem ficou igual. Um site com a versão antiga não passa os dados para a nova, e os ficheiros exportados pela antiga não se importam: use uma instalação limpa.
 - **1.0.45, traduções:** há nove traduções completas em `languages/` (espanhol, francês, português europeu e do Brasil, indonésio, filipino, japonês, chinês simplificado e russo). O inglês é a língua de origem. Foram feitas por IA: **falta** uma revisão por falantes nativos. `tests/TranslationsTest.php` falha se um texto novo ficar por traduzir. Os passos estão em `docs/translations.md`.
@@ -31,7 +32,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 ### 2. Testar à mão
 
 - [ ] Fazer os testes de `docs/human-tests.md`. Nenhum foi feito ainda.
-- [ ] Exportar de um site e importar noutro, com sites verdadeiros.
+- [ ] Exportar de um site e importar noutro, com sites verdadeiros. Experimentar também a exportação em partes.
 
 ### 3. Antes de publicar no WordPress.org
 

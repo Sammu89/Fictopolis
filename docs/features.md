@@ -97,7 +97,9 @@
 - **Stories of an author**: a section of the dashboard. The file has no comments, votes or views. The stories arrive hidden, and only with genres, fandoms, warnings and so on that the other site has. Suspended authors can export but not import.
 - Passwords, IP addresses, reports, blocks and moderation messages are never exported.
 - Accounts are matched by email and never changed. Missing ones are created as author or reader, whatever they were before, and nobody gets an email.
-- Importing the same file again skips what is already there. A long import stops after 40 seconds (filter `fictop_import_time_budget`), and the same file continues it.
+- Importing the same file again skips what is already there. A long import stops after 40 seconds (filter `fictop_import_time_budget`), and the same file continues it. With JavaScript, the page repeats the request until the import ends.
+- **Export in parts**: "Largest size of each file" splits the ZIP file into `.part` files, for the owner and for authors. A part is one line of JSON (set, number, size) and a slice of the ZIP file, so it is never larger than the chosen size, even when one image is. All the parts are needed to import, and they are chosen together, in any order. The export waits one day in the temporary folder of the server, up to 200 parts.
+- **Large files**: the browser sends them in pieces smaller than the upload limit of PHP, repeats a piece when the connection fails, and halves the pieces when the web server answers 413. An author can import up to 512 MB, 10 times an hour. Without JavaScript the form sends one ZIP file, with the limit of the server. Code: `includes/class-fictop-transfer-files.php` and `assets/js/fictopolis-transfer.js`.
 - Every value of a file is treated as untrusted. Code: `includes/class-fictop-export.php`, `class-fictop-import.php`, `class-fictop-settings-transfer.php` and `class-fictop-author-transfer.php`.
 
 ## Ideas for Upgrade

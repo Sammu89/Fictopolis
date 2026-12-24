@@ -10043,3 +10043,26 @@ ol.fictop-list-stories {
 		padding: 36px 40px;
 	}
 }
+
+/* Export and import of the author's stories */
+.fictop-export-parts {
+	margin-bottom: var(--space-6);
+}
+
+.fictop-export-parts ol {
+	max-height: 260px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.fictop-dashboard-transfer input[type="number"] {
+	max-width: 160px;
+}
+
+.fictop-transfer-status progress {
+	width: 100%;
+}
+
+.fictop-transfer-status.is-error {
+	color: var(--color-error);
+}

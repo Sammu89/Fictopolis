@@ -129,6 +129,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-export.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-import.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-author-transfer.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-transfer-files.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-widgets.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-seo.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-fandoms.php';
@@ -333,6 +334,7 @@ class Fictop_Core {
 		Fictop_Feeds::init();
 		Fictop_Moderation_Log::init();
 		Fictop_Author_Transfer::init();
+		Fictop_Transfer_Files::init();
 
 		// Register widgets
 		add_action( 'widgets_init', array( 'Fictop_Widgets', 'register_widgets' ) );
@@ -2748,6 +2750,10 @@ class Fictop_Core {
 		wp_unschedule_hook( 'fictop_send_email_batch' );
 		wp_unschedule_hook( 'fictop_process_email_queue' );
 		wp_unschedule_hook( 'fictop_retry_failed_emails' );
+
+		// Exported files have email addresses, and nothing deletes them later
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-transfer-files.php';
+		Fictop_Transfer_Files::delete_old_files( 0 );
 
 		// Remove activation flag
 		delete_option( 'fictop_activated' );

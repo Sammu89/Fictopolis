@@ -1431,6 +1431,28 @@ body.fictop-admin-modal-open {
 	overflow-y: auto;
 }
 
+.fictop-part-size label {
+	display: block;
+}
+
+.fictop-export-parts ol {
+	max-height: 260px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.fictop-transfer-status {
+	margin-bottom: 16px;
+}
+
+.fictop-transfer-status progress {
+	width: 100%;
+}
+
+.fictop-transfer-status.is-error {
+	color: #b32d2e;
+}
+
 /* Warnings */
 .fictop-warning-disabled td {
 	opacity: 0.6;
