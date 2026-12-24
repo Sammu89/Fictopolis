@@ -247,31 +247,12 @@ class Fanfic_Usage_Statistics {
 		?>
 		<label>
 			<input type="checkbox" name="<?php echo esc_attr( self::FIELD ); ?>" value="1" <?php checked( $checked ); ?>>
-			<?php esc_html_e( 'Send statistics about this site to the author of the plugin', 'fanfiction-manager' ); ?>
+			<?php esc_html_e( 'Send statistics about this site', 'fanfiction-manager' ); ?>
 		</label>
-		<p class="description"><?php esc_html_e( 'This is optional, and the plugin works the same without it. It shows the author whether the plugin is useful and where it has problems.', 'fanfiction-manager' ); ?></p>
-		<ul class="ul-disc">
-			<li>
-				<?php
-				printf(
-					/* translators: %s: address of the site */
-					esc_html__( 'The address of this site (%s), so this is not anonymous. The author may visit its public pages to look for problems. This gives no access to the admin area.', 'fanfiction-manager' ),
-					esc_html( home_url( '/' ) )
-				);
-				?>
-			</li>
-			<li><?php esc_html_e( 'The versions of the plugin, WordPress and PHP, and which features of the plugin are on.', 'fanfiction-manager' ); ?></li>
-			<li><?php esc_html_e( 'The total number of published stories, chapters, authors, views, likes and comments.', 'fanfiction-manager' ); ?></li>
-			<li><?php esc_html_e( 'Never the text of stories, nor names, emails or activity of authors and readers.', 'fanfiction-manager' ); ?></li>
-		</ul>
+		<p class="description"><?php esc_html_e( 'They show the author of the plugin how it is used and whether it has problems, and help to improve it.', 'fanfiction-manager' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Sends the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments.', 'fanfiction-manager' ); ?></p>
 		<p class="description">
-			<?php
-			printf(
-				/* translators: %s: name of a server */
-				esc_html__( 'The site sends this once a week to %s. You can untick this box at any time in Fanfiction > Settings > General. The reports then stop, and the site asks the server to erase the ones it has.', 'fanfiction-manager' ),
-				esc_html( (string) wp_parse_url( self::get_endpoint(), PHP_URL_HOST ) )
-			);
-			?>
+			<?php esc_html_e( 'Does not send the text of stories, nor names, emails, passwords or activity of authors and readers.', 'fanfiction-manager' ); ?>
 			<a href="<?php echo esc_url( self::POLICY_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'fanfiction-manager' ); ?></a>
 		</p>
 		<?php

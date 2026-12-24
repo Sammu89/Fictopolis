@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T12:04:39+00:00\n"
+"PO-Revision-Date: 2026-12-24T14:33:09+00:00\n"
 "POT-Creation-Date: 2026-12-23T11:51:07+00:00\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "Project-Id-Version: Fanfiction Manager\n"
@@ -9178,38 +9178,22 @@ msgid "This slug conflicts with the existing %s slug."
 msgstr "Ce slug est en conflit avec le slug %s existant."
 
 #: includes/class-fanfic-usage-statistics.php:250
-msgid "Send statistics about this site to the author of the plugin"
-msgstr "Envoyer des statistiques sur ce site à l’auteur de l’extension"
+msgid "Send statistics about this site"
+msgstr "Envoyer des statistiques sur ce site"
 
 #: includes/class-fanfic-usage-statistics.php:252
-msgid "This is optional, and the plugin works the same without it. It shows the author whether the plugin is useful and where it has problems."
-msgstr "C’est facultatif, et l’extension fonctionne de la même façon sans cela. L’auteur voit ainsi si l’extension est utile et où elle a des problèmes."
+msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
+msgstr "Elles montrent à l’auteur de l’extension comment elle est utilisée et si elle a des problèmes, et permettent de l’améliorer."
 
-#. translators: %s: address of the site
-#: includes/class-fanfic-usage-statistics.php:258
-#, php-format
-msgid "The address of this site (%s), so this is not anonymous. The author may visit its public pages to look for problems. This gives no access to the admin area."
-msgstr "L’adresse de ce site (%s), ce n’est donc pas anonyme. L’auteur peut visiter ses pages publiques pour chercher des problèmes. Cela ne donne aucun accès à l’administration."
+#: includes/class-fanfic-usage-statistics.php:253
+msgid "Sends the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
+msgstr "Envoie l’adresse du site, les versions de l’extension, de WordPress et de PHP, les fonctionnalités activées et le nombre total d’histoires, de chapitres, d’auteurs, de vues, de mentions J’aime et de commentaires."
 
-#: includes/class-fanfic-usage-statistics.php:263
-msgid "The versions of the plugin, WordPress and PHP, and which features of the plugin are on."
-msgstr "Les versions de l’extension, de WordPress et de PHP, et les fonctionnalités de l’extension qui sont activées."
+#: includes/class-fanfic-usage-statistics.php:255
+msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
+msgstr "N’envoie ni le texte des histoires, ni les noms, e-mails, mots de passe ou l’activité des auteurs et des lecteurs."
 
-#: includes/class-fanfic-usage-statistics.php:264
-msgid "The total number of published stories, chapters, authors, views, likes and comments."
-msgstr "Le nombre total d’histoires publiées, de chapitres, d’auteurs, de vues, de mentions J’aime et de commentaires."
-
-#: includes/class-fanfic-usage-statistics.php:265
-msgid "Never the text of stories, nor names, emails or activity of authors and readers."
-msgstr "Jamais le texte des histoires, ni les noms, les e-mails ou l’activité des auteurs et des lecteurs."
-
-#. translators: %s: name of a server
-#: includes/class-fanfic-usage-statistics.php:271
-#, php-format
-msgid "The site sends this once a week to %s. You can untick this box at any time in Fanfiction > Settings > General. The reports then stop, and the site asks the server to erase the ones it has."
-msgstr "Le site envoie cela une fois par semaine à %s. Vous pouvez décocher cette case à tout moment dans Fanfiction > Réglages > Général. Les envois s’arrêtent et le site demande au serveur d’effacer ceux qu’il a."
-
-#: includes/class-fanfic-usage-statistics.php:275
+#: includes/class-fanfic-usage-statistics.php:256
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 

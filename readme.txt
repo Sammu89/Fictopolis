@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.42
+Stable tag: 1.0.43
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,7 +89,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 == Changelog ==
 
-= 1.0.42 =
+= 1.0.43 =
 * The setup wizard no longer says that continuing accepts statistics. The plugin never sent any.
 * An optional box, off by default, can let the site send usage statistics to the author of the plugin. It stays hidden until the server that receives them is ready.
 

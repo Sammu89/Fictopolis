@@ -110,7 +110,7 @@ class UsageStatisticsTest extends Fanfic_Test_Case {
 
 		$this->assertStringContainsString( Fanfic_Usage_Statistics::FIELD, $html );
 		$this->assertStringNotContainsString( 'checked', $html );
-		$this->assertStringContainsString( 'statistics.example.org', $html );
+		$this->assertStringContainsString( Fanfic_Usage_Statistics::POLICY_URL, $html );
 	}
 
 	public function test_exported_settings_do_not_carry_the_permission() {

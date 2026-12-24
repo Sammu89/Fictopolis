@@ -4,7 +4,7 @@ This policy is about the statistics that a site with the Fanfiction Manager plug
 
 **Who receives the data:** Samuel Leça, author of the plugin.
 
-**When:** only if an administrator of the site ticks "Send statistics about this site to the author of the plugin". The box starts unticked, and the plugin works the same without it. The site then sends a report once a week.
+**When:** only if an administrator of the site ticks "Send statistics about this site". The box starts unticked, and the plugin works the same without it. The site then sends a report once a week.
 
 ## What a report has
 
@@ -14,7 +14,7 @@ This policy is about the statistics that a site with the Fanfiction Manager plug
 - The total number of published stories, chapters, authors, views, likes and comments.
 - A random key, which the server stores only as a hash. It lets the site erase its own reports later.
 
-A report never has the text of stories, nor names, emails, IP addresses or activity of authors and readers. As with any connection, the web server sees the IP address of the server that hosts the site. It is not stored with the reports, but it can stay for some time in the technical logs of the web server.
+A report never has the text of stories, nor names, emails, passwords, IP addresses or activity of authors and readers. As with any connection, the web server sees the IP address of the server that hosts the site. It is not stored with the reports, but it can stay for some time in the technical logs of the web server.
 
 ## What it is for
 
