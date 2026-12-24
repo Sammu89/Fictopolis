@@ -79,10 +79,10 @@ class Fanfic_Widget_Recent_Stories extends WP_Widget {
 		}
 
 		// Output widget
-		echo $args['before_widget'];
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme.
 
 		if ( ! empty( $title ) ) {
-			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title'];
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme.
 		}
 
 		if ( ! empty( $stories ) ) {
@@ -97,7 +97,7 @@ class Fanfic_Widget_Recent_Stories extends WP_Widget {
 			Fanfic_Widgets::render_empty_state( __( 'No stories found.', 'fanfiction-manager' ) );
 		}
 
-		echo $args['after_widget'];
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme.
 	}
 
 	/**
