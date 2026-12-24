@@ -26,6 +26,11 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Read a chapter with an account and go back to the home page. "Continue reading" shows the next chapter.
 - [ ] In the URL settings, switch between the custom home page and the story archive. The home page changes.
 
+## Fanfiction menu
+
+- [ ] Put the "Fanfiction Automatic Menu" in the main position of the theme. The submenus Browse and Dashboard open on a computer and on a phone.
+- [ ] Log in and out with the links of the menu. Logging out does not ask for confirmation.
+
 ## Login and email
 
 - [ ] Log in with a wrong password. An error message appears, not a blank page.

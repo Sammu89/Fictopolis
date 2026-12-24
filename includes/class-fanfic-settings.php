@@ -3539,8 +3539,7 @@ class Fanfic_Settings {
 		}
 		self::cleanup_memory();
 
-		$menu_name = 'Fanfiction Automatic Menu';
-		$menu = wp_get_nav_menu_object( $menu_name );
+		$menu = wp_get_nav_menu_object( Fanfic_Menu::NAME );
 
 		if ( $menu ) {
 			// Get the full menu item objects, as 'fields' => 'ids' is buggy in wp_get_nav_menu_items.
