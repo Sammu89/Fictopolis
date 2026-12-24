@@ -3,7 +3,7 @@
  * Navigation menu that the plugin creates.
  *
  * @package FanfictionManager
- * @since 1.0.38
+ * @since 1.0.40
  */
 
 // Exit if accessed directly.

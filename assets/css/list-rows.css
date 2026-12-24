@@ -1,0 +1,77 @@
+/* Story lists in rows: the text runs around the cover. The media attribute of the link says on which screens. */
+
+.fanfic-stories-page .fanfic-story-grid,
+.fanfic-followed-stories-grid,
+.fanfic-list-stories {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+}
+
+.search-story-card {
+	display: flow-root;
+	padding: 20px 0 12px;
+	border-top: 1px solid var(--color-border);
+}
+
+.search-story-card .search-story-card-cover {
+	float: left;
+	width: 104px;
+	margin: 0 16px 8px 0;
+}
+
+/* Only plain blocks and lines run around the cover: a flex or grid box would stay beside it */
+.search-story-card .search-story-card-body {
+	display: block;
+}
+
+.search-story-card .search-story-card-body > * {
+	margin: 0 0 5px;
+}
+
+/* The line of the author has them */
+.search-story-card .search-story-card-fandoms {
+	display: none;
+}
+
+.search-story-card .search-story-card-byline-fandoms {
+	display: inline;
+}
+
+.search-story-card .search-story-card-byline-fandoms::before {
+	content: "\B7  ";
+}
+
+.search-story-card .search-story-card-title {
+	font-size: 19px;
+}
+
+.search-story-card :is(.search-story-card-size, .search-story-card-facts) {
+	display: inline-flex;
+	margin-right: 10px;
+	vertical-align: middle;
+}
+
+.search-story-card .search-story-card-teaser {
+	display: block;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+@media (min-width: 700px) {
+	.search-story-card {
+		padding: 26px 0 16px;
+	}
+
+	.search-story-card .search-story-card-cover {
+		width: 130px;
+		margin: 0 24px 10px 0;
+	}
+
+	.search-story-card .search-story-card-title {
+		font-size: 22px;
+	}
+
+	.search-story-card .search-story-card-teaser {
+		font-size: 16px;
+	}
+}

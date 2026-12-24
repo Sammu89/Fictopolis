@@ -37,6 +37,7 @@ class Fanfic_Shortcodes_Taxonomy {
 	 * Global taxonomy shortcode.
 	 *
 	 * [story-taxonomies]
+	 * [story-taxonomies exclude="fandoms"] for a template that shows the fandoms in another place.
 	 *
 	 * Outputs a combined list of warnings, fandoms, languages, and custom taxonomies.
 	 *
@@ -50,6 +51,7 @@ class Fanfic_Shortcodes_Taxonomy {
 			return '';
 		}
 
+		$atts = shortcode_atts( array( 'exclude' => '' ), $atts, 'story-taxonomies' );
 		$rows = array();
 
 		// Warnings.
@@ -88,7 +90,7 @@ class Fanfic_Shortcodes_Taxonomy {
 		}
 
 		// Fandoms.
-		if ( Fanfic_Display::shows( 'story', 'fandoms' ) && class_exists( 'Fanfic_Fandoms' ) && Fanfic_Fandoms::is_enabled() ) {
+		if ( 'fandoms' !== $atts['exclude'] && Fanfic_Display::shows( 'story', 'fandoms' ) && class_exists( 'Fanfic_Fandoms' ) && Fanfic_Fandoms::is_enabled() ) {
 			$fandoms = Fanfic_Fandoms::get_story_fandom_labels( $story_id );
 			if ( ! empty( $fandoms ) ) {
 				$fandom_items = array();

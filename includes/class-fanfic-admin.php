@@ -645,6 +645,44 @@ class Fanfic_Admin {
 				</tbody>
 			</table>
 
+			<!-- Layouts -->
+			<h2 id="fanfic-layouts"><?php esc_html_e( 'Layouts', 'fanfiction-manager' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Choose how each page looks. The colours, the font and the information that you choose apply to all the layouts.', 'fanfiction-manager' ); ?></p>
+			<table class="form-table" role="presentation">
+				<tbody>
+					<?php foreach ( Fanfic_Layouts::get_pages() as $page_key => $layout_page ) : ?>
+						<?php
+						$layouts = $layout_page['layouts'];
+						if ( Fanfic_Layouts::has_custom_template( $page_key ) ) {
+							$layouts['custom'] = array(
+								'label'       => __( 'Custom', 'fanfiction-manager' ),
+								'description' => __( 'Your version, from the Page Templates tab.', 'fanfiction-manager' ),
+							);
+						}
+						?>
+						<tr>
+							<th scope="row"><?php echo esc_html( $layout_page['label'] ); ?></th>
+							<td>
+								<fieldset class="fanfic-layouts">
+									<legend class="screen-reader-text"><?php echo esc_html( $layout_page['label'] ); ?></legend>
+									<?php foreach ( $layouts as $layout_key => $layout ) : ?>
+										<label>
+											<input type="radio" name="fanfic_layouts[<?php echo esc_attr( $page_key ); ?>]" value="<?php echo esc_attr( $layout_key ); ?>" <?php checked( Fanfic_Layouts::get( $page_key ), $layout_key ); ?>>
+											<span class="fanfic-layout-picture fanfic-layout-picture--<?php echo esc_attr( $layout_key ); ?>" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+											<strong><?php echo esc_html( $layout['label'] ); ?></strong>
+											<span class="description"><?php echo esc_html( $layout['description'] ); ?></span>
+										</label>
+									<?php endforeach; ?>
+								</fieldset>
+								<?php if ( '' !== $layout_page['description'] ) : ?>
+									<p class="description"><?php echo esc_html( $layout_page['description'] ); ?></p>
+								<?php endif; ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+
 			<!-- Home page -->
 			<?php
 			$home    = Fanfic_Home::get();

@@ -128,6 +128,9 @@ class Fanfic_Shortcodes_Navigation {
 			return '';
 		}
 
+		// A shortcode attribute without a value comes as a value of the list.
+		$with_title = in_array( 'with-title', (array) $atts, true );
+
 		$output = '<nav class="chapters-navigation" role="navigation" aria-label="' . esc_attr__( 'Chapter navigation', 'fanfiction-manager' ) . '">';
 
 		// Previous button
@@ -148,14 +151,12 @@ class Fanfic_Shortcodes_Navigation {
 		foreach ( $chapters as $chapter ) {
 			$selected = ( $chapter->ID === $chapter_id ) ? ' selected' : '';
 			$aria_current = ( $chapter->ID === $chapter_id ) ? ' aria-current="page"' : '';
-			$chapter_label = self::get_chapter_label( $chapter->ID );
 			$output .= sprintf(
-				'<option value="%s"%s%s>%s: %s</option>',
+				'<option value="%s"%s%s>%s</option>',
 				esc_url( get_permalink( $chapter->ID ) ),
 				$selected,
 				$aria_current,
-				esc_html( $chapter_label ),
-				esc_html( $chapter->post_title )
+				esc_html( self::get_chapter_display_title( $chapter->ID, $chapter->post_title ) )
 			);
 		}
 
@@ -165,10 +166,11 @@ class Fanfic_Shortcodes_Navigation {
 		if ( $current_index < count( $chapters ) - 1 ) {
 			$next_chapter = $chapters[ $current_index + 1 ];
 			$output .= sprintf(
-				'<a href="%s" class="chapter-nav-next" rel="next" aria-label="%s">%s &rarr;</a>',
+				$with_title ? '<a href="%1$s" class="chapter-nav-next" rel="next"><span class="chapter-nav-text">%2$s<strong>%4$s</strong></span> <span aria-hidden="true">&rarr;</span></a>' : '<a href="%1$s" class="chapter-nav-next" rel="next" aria-label="%2$s">%3$s &rarr;</a>',
 				esc_url( get_permalink( $next_chapter->ID ) ),
-				esc_attr__( 'Next chapter', 'fanfiction-manager' ),
-				esc_html__( 'Next', 'fanfiction-manager' )
+				esc_html__( 'Next chapter', 'fanfiction-manager' ),
+				esc_html__( 'Next', 'fanfiction-manager' ),
+				esc_html( self::get_chapter_display_title( $next_chapter->ID, $next_chapter->post_title ) )
 			);
 		}
 
@@ -184,7 +186,7 @@ class Fanfic_Shortcodes_Navigation {
 	 * @param int $chapter_id Chapter ID.
 	 * @return string Chapter label (e.g., "Prologue", "Chapter 1", "Epilogue").
 	 */
-	private static function get_chapter_label( $chapter_id ) {
+	public static function get_chapter_label( $chapter_id ) {
 		$chapter_type = get_post_meta( $chapter_id, '_fanfic_chapter_type', true );
 		$chapter_number = get_post_meta( $chapter_id, '_fanfic_chapter_number', true );
 
@@ -349,7 +351,7 @@ class Fanfic_Shortcodes_Navigation {
 
 			// Stats columns.
 			if ( Fanfic_Display::shows( 'story', 'views' ) ) {
-				$output .= '<td class="fanfic-col-stat fanfic-col-views" data-label="' . esc_attr__( 'views', 'fanfiction-manager' ) . '"><span title="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['views'] ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['views'] ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $stats['views'] ) ) . '</span></td>';
+				$output .= '<td class="fanfic-col-stat fanfic-col-views' . ( $stats['views'] ? '' : ' is-zero' ) . '" data-label="' . esc_attr__( 'views', 'fanfiction-manager' ) . '"><span title="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['views'] ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['views'] ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $stats['views'] ) ) . '</span></td>';
 			}
 			if ( Fanfic_Display::shows( 'story', 'words' ) ) {
 				$output .= '<td class="fanfic-col-stat fanfic-col-words" data-label="' . esc_attr__( 'words', 'fanfiction-manager' ) . '"><span title="' . esc_attr( Fanfic_Shortcodes::format_number( $word_count ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $word_count ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) . '</span></td>';
@@ -358,7 +360,7 @@ class Fanfic_Shortcodes_Navigation {
 				$output .= '<td class="fanfic-col-stat fanfic-col-rating">'   . $rating_html . '</td>';
 			}
 			if ( $enable_likes ) {
-				$output .= '<td class="fanfic-col-stat fanfic-col-likes" data-label="' . esc_attr__( 'likes', 'fanfiction-manager' ) . '"><span title="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['likes'] ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['likes'] ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $stats['likes'] ) ) . '</span></td>';
+				$output .= '<td class="fanfic-col-stat fanfic-col-likes' . ( $stats['likes'] ? '' : ' is-zero' ) . '" data-label="' . esc_attr__( 'likes', 'fanfiction-manager' ) . '"><span title="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['likes'] ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $stats['likes'] ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $stats['likes'] ) ) . '</span></td>';
 			}
 			if ( $show_comments ) {
 				$chapter_comments_open = comments_open( $chapter_id );
@@ -366,7 +368,7 @@ class Fanfic_Shortcodes_Navigation {
 				if ( $chapter_comments_open ) {
 					$comment_cell_value = '<span title="' . esc_attr( Fanfic_Shortcodes::format_number( $comment_count ) ) . '" aria-label="' . esc_attr( Fanfic_Shortcodes::format_number( $comment_count ) ) . '">' . esc_html( Fanfic_Shortcodes::format_engagement_number( $comment_count ) ) . '</span>';
 				}
-				$output .= '<td class="fanfic-col-stat fanfic-col-comments" data-label="' . esc_attr__( 'comments', 'fanfiction-manager' ) . '">' . $comment_cell_value . '</td>';
+				$output .= '<td class="fanfic-col-stat fanfic-col-comments' . ( $comment_count ? '' : ' is-zero' ) . '" data-label="' . esc_attr__( 'comments', 'fanfiction-manager' ) . '">' . $comment_cell_value . '</td>';
 			}
 
 			// Updated date.

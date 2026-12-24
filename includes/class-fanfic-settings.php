@@ -2178,13 +2178,17 @@ class Fanfic_Settings {
 	 */
 	public static function render_page_templates_tab() {
 		// Get current templates
-		$story_template = get_option( 'fanfic_shortcode_story_view', self::get_default_story_template() );
-		$chapter_template = get_option( 'fanfic_shortcode_chapter_view', self::get_default_chapter_template() );
+		$story_template = Fanfic_Layouts::get_template_to_edit( 'story' );
+		$chapter_template = Fanfic_Layouts::get_template_to_edit( 'chapter' );
 		$profile_template = get_option( 'fanfic_shortcode_profile_view', self::get_default_profile_template() );
 		?>
 		<div class="fanfiction-settings-tab">
 			<h2><?php esc_html_e( 'Page Templates', 'fanfiction-manager' ); ?></h2>
 			<p><?php esc_html_e( 'Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates.', 'fanfiction-manager' ); ?></p>
+			<p>
+				<?php esc_html_e( 'The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved.', 'fanfiction-manager' ); ?>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fanfiction-layout#fanfic-layouts' ) ); ?>"><?php esc_html_e( 'Choose a layout', 'fanfiction-manager' ); ?></a>
+			</p>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="fanfic_save_page_templates">
@@ -2208,10 +2212,7 @@ class Fanfic_Settings {
 										'media_buttons' => false,
 										'teeny'         => false,
 										'wpautop'       => false,
-										'tinymce'       => array(
-											'toolbar1' => 'formatselect,bold,italic,underline,strikethrough,bullist,numlist,blockquote,link,unlink,forecolor,backcolor,undo,redo,removeformat,code',
-											'toolbar2' => '',
-										),
+										'tinymce'       => false, // The visual editor removes parts of the HTML.
 									)
 								);
 								?>
@@ -2246,10 +2247,7 @@ class Fanfic_Settings {
 										'media_buttons' => false,
 										'teeny'         => false,
 										'wpautop'       => false,
-										'tinymce'       => array(
-											'toolbar1' => 'formatselect,bold,italic,underline,strikethrough,bullist,numlist,blockquote,link,unlink,forecolor,backcolor,undo,redo,removeformat,code',
-											'toolbar2' => '',
-										),
+										'tinymce'       => false, // The visual editor removes parts of the HTML.
 									)
 								);
 								?>
@@ -2283,10 +2281,7 @@ class Fanfic_Settings {
 										'media_buttons' => false,
 										'teeny'         => false,
 										'wpautop'       => false,
-										'tinymce'       => array(
-											'toolbar1' => 'formatselect,bold,italic,underline,strikethrough,bullist,numlist,blockquote,link,unlink,forecolor,backcolor,undo,redo,removeformat,code',
-											'toolbar2' => '',
-										),
+										'tinymce'       => false, // The visual editor removes parts of the HTML.
 									)
 								);
 								?>
@@ -2312,50 +2307,6 @@ class Fanfic_Settings {
 			</form>
 		</div>
 		<?php
-	}
-
-	/**
-	 * Get default story view template
-	 *
-	 * Loads the default content from template-story-view.php.
-	 * The template file contains a function that returns the default user-editable content.
-	 *
-	 * @since 1.0.0
-	 * @return string Default template HTML
-	 */
-	private static function get_default_story_template() {
-		$template_path = FANFIC_PLUGIN_DIR . 'templates/template-story-view.php';
-		if ( file_exists( $template_path ) ) {
-			// Include the template file to load the function
-			require_once $template_path;
-			// Call the function that returns default content
-			if ( function_exists( 'fanfic_get_default_story_view_template' ) ) {
-				return fanfic_get_default_story_view_template();
-			}
-		}
-		return '';
-	}
-
-	/**
-	 * Get default chapter view template
-	 *
-	 * Loads the default content from template-chapter-view.php.
-	 * The template file contains a function that returns the default user-editable content.
-	 *
-	 * @since 1.0.0
-	 * @return string Default template HTML
-	 */
-	private static function get_default_chapter_template() {
-		$template_path = FANFIC_PLUGIN_DIR . 'templates/template-chapter-view.php';
-		if ( file_exists( $template_path ) ) {
-			// Include the template file to load the function
-			require_once $template_path;
-			// Call the function that returns default content
-			if ( function_exists( 'fanfic_get_default_chapter_view_template' ) ) {
-				return fanfic_get_default_chapter_view_template();
-			}
-		}
-		return '';
 	}
 
 	/**
@@ -2543,6 +2494,11 @@ class Fanfic_Settings {
 			update_option( Fanfic_Appearance::OPTION_NAME, Fanfic_Appearance::sanitize( $appearance ) );
 		}
 
+		// Handle the layouts of the story page, the chapter page and the lists
+		if ( isset( $_POST['fanfic_layouts'] ) && is_array( $_POST['fanfic_layouts'] ) ) {
+			update_option( Fanfic_Layouts::OPTION_NAME, Fanfic_Layouts::sanitize( array_map( 'sanitize_key', wp_unslash( $_POST['fanfic_layouts'] ) ) ) );
+		}
+
 		// Handle the home page: blocks in order and welcome texts
 		if ( isset( $_POST['fanfic_home'] ) && is_array( $_POST['fanfic_home'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fanfic_Home::from_form() sanitizes it.
@@ -2727,8 +2683,8 @@ class Fanfic_Settings {
 		$profile_template = isset( $_POST['fanfic_shortcode_profile_view'] ) ? wp_kses_post( wp_unslash( $_POST['fanfic_shortcode_profile_view'] ) ) : '';
 
 		// Update templates
-		update_option( 'fanfic_shortcode_story_view', $story_template );
-		update_option( 'fanfic_shortcode_chapter_view', $chapter_template );
+		Fanfic_Layouts::save_template( 'story', $story_template );
+		Fanfic_Layouts::save_template( 'chapter', $chapter_template );
 		update_option( 'fanfic_shortcode_profile_view', $profile_template );
 
 		// Redirect with success message

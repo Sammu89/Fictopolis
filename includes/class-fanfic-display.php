@@ -33,6 +33,7 @@ class Fanfic_Display {
 			'genres'       => array( 'fanfic-story-meta-details-left', 'story-genres-pills' ),
 			'language'     => array( '', 'story-language' ),
 			'translations' => array( '', 'story-translations' ),
+			'fandoms'      => array( '', 'story-fandoms' ),
 			'views'        => array( 'fanfic-story-metric-views', 'story-views' ),
 			'chapters'     => array( 'fanfic-story-metric-chapters', 'story-chapters' ),
 			'words'        => array( 'fanfic-story-metric-words', 'story-word-count-estimate' ),

@@ -75,6 +75,10 @@ class Fanfic_Shortcodes_Buttons {
 		$has_dislike = in_array( 'dislike', $available_actions, true );
 		$skip_dislike = false;
 
+		// The ready-made layouts keep the less used actions in a menu.
+		$menu = '';
+		$menu_actions = isset( Fanfic_Layouts::TEMPLATE_OPTIONS[ $context ] ) && 'custom' !== Fanfic_Layouts::get( $context ) ? array( 'share', 'rss', 'report' ) : array();
+
 		foreach ( $available_actions as $action ) {
 			// Skip dislike if already rendered inside segmented like/dislike group.
 			if ( 'dislike' === $action && $skip_dislike ) {
@@ -91,7 +95,16 @@ class Fanfic_Shortcodes_Buttons {
 				continue;
 			}
 
+			if ( in_array( $action, $menu_actions, true ) ) {
+				$menu .= self::render_button( $action, $context, $context_ids, $nonce );
+				continue;
+			}
+
 			$output .= self::render_button( $action, $context, $context_ids, $nonce );
+		}
+
+		if ( '' !== $menu ) {
+			$output .= '<details class="fanfic-actions-menu"><summary aria-label="' . esc_attr__( 'More actions', 'fanfiction-manager' ) . '" title="' . esc_attr__( 'More actions', 'fanfiction-manager' ) . '"><span aria-hidden="true">&hellip;</span></summary><div class="fanfic-actions-menu-items">' . $menu . '</div></details>';
 		}
 
 		$output .= '</div>';

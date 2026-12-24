@@ -3,7 +3,7 @@
  * Template for single story display
  *
  * This template contains two parts:
- * 1. Default content function (for admin settings)
+ * 1. The template of the ready-made layouts (for admin settings)
  * 2. PHP logic and rendering (for frontend display)
  *
  * @package FanfictionManager
@@ -16,87 +16,77 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get default user-editable content template
+ * Get the template of a ready-made story layout
  *
- * This function returns the default HTML/shortcode template.
- * This content gets saved to the database and is editable by users.
- * This function can be called safely from admin settings.
+ * The layouts have the same content, and the class of the first element gives each one its look.
+ * An administrator can edit this template, so it can only have HTML that wp_kses_post() keeps.
  *
- * @return string Default template HTML
+ * @param string $layout Layout: 'cover' or 'light'.
+ * @return string Template with shortcodes.
  */
-function fanfic_get_default_story_view_template() {
+function fanfic_get_default_story_view_template( $layout ) {
 	$enable_likes = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_likes', true ) : true;
 	$enable_comments = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_comments', true ) : true;
 	ob_start();
 	?>
-<div class="fanfic-story-single">
-	<header class="fanfic-story-header">
-		[fanfic-story-title with-badge]
-		[story-series]
-		<div class="fanfic-story-meta-details">
-			[story-age-badge]
-			<div class="fanfic-story-meta-details-left">[story-genres-pills]</div>
-			<div class="fanfic-story-meta-details-right">[story-language] [story-translations]</div>
-		</div>
-	</header>
+<div class="fanfic-story-page fanfic-story-page--<?php echo esc_attr( $layout ); ?>">
+	<div class="fanfic-story-hero">
+		<?php echo 'cover' === $layout ? '[story-cover-small]' : ''; ?>
 
-	<div class="fanfic-story-actions">
-		[first-chapter]
-		[fanfiction-action-buttons]
+		<figure class="fanfic-story-featured-image">[fanfic-story-image]</figure>
+		<header class="fanfic-story-header">
+			[story-fandoms]
+			[fanfic-story-title with-badge dates="false"]
+			<div class="fanfic-story-meta-details">
+				[story-age-badge]
+				<div class="fanfic-story-meta-details-left">[story-genres-pills]</div>
+			</div>
+		</header>
 	</div>
 
-	<div class="fanfic-story-media-grid fanfic-story-media-grid--portrait" data-fanfic-story-media-grid>
-		<figure class="fanfic-story-featured-image" data-fanfic-story-featured-image>[fanfic-story-image]</figure>
+	<div class="fanfic-story-columns">
+		<div class="fanfic-story-main">
+			<div class="fanfic-story-actions">
+				[first-chapter]
+				[fanfiction-action-buttons]
+			</div>
 
-		<div class="fanfic-story-stats" role="contentinfo" aria-label="<?php esc_attr_e( 'Story statistics', 'fanfiction-manager' ); ?>">
-			<div class="fanfic-story-metric fanfic-story-metric-views">
-				<span class="fanfic-story-metric-value">[story-views]</span>
-				<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
-				<span class="fanfic-story-metric-label"><?php esc_html_e( 'Views', 'fanfiction-manager' ); ?></span>
+			<section class="fanfic-story-intro">
+				[story-intro]
+			</section>
+
+			<div class="fanfic-story-stats" role="group" aria-label="<?php esc_attr_e( 'Story statistics', 'fanfiction-manager' ); ?>">
+				<div class="fanfic-story-metric fanfic-story-metric-chapters"><?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?> [story-chapters]</div>
+				<div class="fanfic-story-metric fanfic-story-metric-words"><?php esc_html_e( 'Words', 'fanfiction-manager' ); ?> [story-word-count-estimate]</div>
+				<div class="fanfic-story-metric fanfic-story-metric-views"><?php esc_html_e( 'Views', 'fanfiction-manager' ); ?> [story-views]</div>
+				<?php if ( $enable_likes ) : ?>
+					<div class="fanfic-story-metric fanfic-story-metric-likes"><?php esc_html_e( 'Likes', 'fanfiction-manager' ); ?> [story-likes]</div>
+				<?php endif; ?>
+				<section class="fanfic-story-metric fanfic-story-metric-rating">[story-rating-display]</section>
 			</div>
-			<div class="fanfic-story-metric fanfic-story-metric-chapters">
-				<span class="dashicons dashicons-text" aria-hidden="true"></span>
-				<span class="fanfic-story-metric-value">[story-chapters]</span>
-				<span class="fanfic-story-metric-label"><?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?></span>
-			</div>
-			<div class="fanfic-story-metric fanfic-story-metric-words">
-				<span class="dashicons dashicons-edit" aria-hidden="true"></span>
-				<span class="fanfic-story-metric-value">[story-word-count-estimate]</span>
-				<span class="fanfic-story-metric-label"><?php esc_html_e( 'Words', 'fanfiction-manager' ); ?></span>
-			</div>
-			<?php if ( $enable_likes ) : ?>
-				<div class="fanfic-story-metric fanfic-story-metric-likes">
-					<span class="fanfic-story-metric-value">[story-likes]</span>
-					<svg class="fanfic-metric-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M19.017 31.992c-9.088 0-9.158-0.377-10.284-1.224-0.597-0.449-1.723-0.76-5.838-1.028-0.298-0.020-0.583-0.134-0.773-0.365-0.087-0.107-2.143-3.105-2.143-7.907 0-4.732 1.472-6.89 1.534-6.99 0.182-0.293 0.503-0.47 0.847-0.47 3.378 0 8.062-4.313 11.21-11.841 0.544-1.302 0.657-2.159 2.657-2.159 1.137 0 2.413 0.815 3.042 1.86 1.291 2.135 0.636 6.721 0.029 9.171 2.063-0.017 5.796-0.045 7.572-0.045 2.471 0 4.107 1.473 4.156 3.627 0.017 0.711-0.077 1.619-0.282 2.089 0.544 0.543 1.245 1.36 1.276 2.414 0.038 1.36-0.852 2.395-1.421 2.989 0.131 0.395 0.391 0.92 0.366 1.547-0.063 1.542-1.253 2.535-1.994 3.054 0.061 0.422 0.11 1.218-0.026 1.834-0.535 2.457-4.137 3.443-9.928 3.443z"/></svg>
-					<span class="fanfic-story-metric-label"><?php esc_html_e( 'Likes', 'fanfiction-manager' ); ?></span>
-				</div>
-			<?php endif; ?>
-			<div class="fanfic-story-metric fanfic-story-metric-followers">
-				[story-follow-count]
-				<span class="fanfic-story-metric-label"><?php esc_html_e( 'Followers', 'fanfiction-manager' ); ?></span>
-			</div>
-			<div class="fanfic-story-metric fanfic-story-metric-rating">
-				[story-rating-display]
-			</div>
+
+			[story-series]
+
+			<section class="fanfic-story-chapters-list" aria-labelledby="chapters-heading">
+				<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?></h2>
+				[chapters-list]
+			</section>
 		</div>
-	</div>
 
-	<section class="fanfic-story-content">
-		<div class="fanfic-story-intro">
-			[story-intro]
-			<div class="fanfic-story-taxonomies">
-				[story-taxonomies]
+		<details class="fanfic-story-details">
+			<summary><?php esc_html_e( 'About this story', 'fanfiction-manager' ); ?></summary>
+			[story-taxonomies exclude="fandoms"]
+			<div class="fanfic-story-taxonomies-group">
+				<div class="fanfic-story-taxonomy-row fanfic-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fanfiction-manager' ); ?>:</strong> [story-follow-count]</div>
+				<div class="fanfic-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fanfiction-manager' ); ?>:</strong> [story-publication-date]</div>
+				<div class="fanfic-story-taxonomy-row"><strong><?php esc_html_e( 'Updated', 'fanfiction-manager' ); ?>:</strong> [story-last-updated]</div>
 			</div>
+			[story-translations]
 			<div class="fanfic-story-tags-row">
 				[story-visible-tags show_label="false" format="pills"]
 			</div>
-		</div>
-	</section>
-
-	<section class="fanfic-story-chapters-list" aria-labelledby="chapters-heading">
-		<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fanfiction-manager' ); ?></h2>
-		[chapters-list]
-	</section>
+		</details>
+	</div>
 
 	[story-collections]
 
@@ -126,12 +116,7 @@ if ( ! isset( $fanfic_load_template ) || ! $fanfic_load_template ) {
  * This section only runs when displaying the story on frontend.
  */
 
-// Load user-customized template from database, or use default
-$template = get_option( 'fanfic_shortcode_story_view', '' );
-
-if ( empty( $template ) ) {
-	$template = fanfic_get_default_story_view_template();
-}
+$template = Fanfic_Layouts::get_template( 'story' );
 
 $enable_likes = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_likes', true ) : true;
 $enable_comments = class_exists( 'Fanfic_Settings' ) ? (bool) Fanfic_Settings::get_setting( 'enable_comments', true ) : true;

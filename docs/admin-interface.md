@@ -73,6 +73,8 @@ Appearance of every plugin page, stored in the `fanfic_appearance` option (see `
 
 The frontend CSS takes these choices from the `--fanfic-*` properties.
 
+Layouts, stored in the `fanfic_layouts` option (see `Fanfic_Layouts`): one for the story page, one for the chapter page, and one for the story lists on computers and on phones.
+
 Home page, stored in the `fanfic_home` option (see `Fanfic_Home`):
 - Blocks: featured stories (carousel), continue reading, search, recently updated, most followed, popular fandoms, welcome. Each one can be turned on, turned off and moved up or down.
 - Welcome title and text. Empty means the default text.

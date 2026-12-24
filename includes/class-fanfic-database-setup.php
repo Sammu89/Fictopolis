@@ -55,7 +55,7 @@ class Fanfic_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.16.0';
+	const DB_VERSION = '2.17.0';
 
 	/**
 	 * Option name for database version tracking
@@ -1244,6 +1244,11 @@ class Fanfic_Database_Setup {
 		if ( version_compare( $current_version, '2.16.0', '<' ) ) {
 			wp_clear_scheduled_hook( 'fanfic_cleanup_transients' );
 		}
+
+		// v2.17.0: Ready-made layouts.
+		if ( version_compare( $current_version, '2.17.0', '<' ) ) {
+			self::keep_changed_templates();
+		}
 	}
 
 	/**
@@ -1319,6 +1324,54 @@ class Fanfic_Database_Setup {
 				preg_replace( '/^([ \t]*)(.*\[' . preg_quote( $after, '/' ) . '[^\]]*\].*)$/m', "$1$2\n$1{$shortcode}", $template, 1 )
 			);
 		}
+	}
+
+	/**
+	 * Keep the saved templates that someone changed, as the custom layout of the page.
+	 *
+	 * The page template form saved the default templates too, even when nobody changed
+	 * them. Those are deleted, so the page gets a ready-made layout.
+	 *
+	 * @since 2.17.0
+	 * @return void
+	 */
+	private static function keep_changed_templates() {
+		$defaults = array(
+			'story'   => array(
+				'signature' => 'e61f1da152504fa6a9a3b64b8ec29ad0',
+				'texts'     => array( __( 'Views', 'fanfiction-manager' ), __( 'Chapters', 'fanfiction-manager' ), __( 'Words', 'fanfiction-manager' ), __( 'Likes', 'fanfiction-manager' ), __( 'Followers', 'fanfiction-manager' ), __( 'Comments', 'fanfiction-manager' ) ),
+			),
+			'chapter' => array(
+				'signature' => 'bf1274576f202c6d2a551c1b40dbed31',
+				'texts'     => array( __( 'Visible since:', 'fanfiction-manager' ), __( 'Rate this chapter', 'fanfiction-manager' ), __( 'Comments', 'fanfiction-manager' ) ),
+			),
+		);
+
+		foreach ( $defaults as $page => $default ) {
+			$option   = Fanfic_Layouts::TEMPLATE_OPTIONS[ $page ];
+			$template = (string) get_option( $option, '' );
+			$text     = str_replace( $default['texts'], '', html_entity_decode( wp_strip_all_tags( preg_replace( '/\[[^\]]*\]/', '', $template ) ), ENT_QUOTES ) );
+			if ( self::get_template_signature( $template ) === $default['signature'] && '' === trim( $text, " \n\r\t\xC2\xA0" ) ) {
+				delete_option( $option );
+			} elseif ( Fanfic_Layouts::has_custom_template( $page ) ) {
+				Fanfic_Layouts::set( $page, 'custom' );
+			}
+		}
+	}
+
+	/**
+	 * Get a hash of the classes, the styles and the shortcodes of a template, in order.
+	 *
+	 * The icons do not count, because the visual editor removed them.
+	 *
+	 * @since 2.17.0
+	 * @param string $template Template.
+	 * @return string
+	 */
+	private static function get_template_signature( $template ) {
+		preg_match_all( '/(?:class|style)="[^"]*"|\[[a-z][^\]]*\]/', $template, $matches );
+
+		return md5( implode( '', preg_grep( '/dashicons|fanfic-metric-icon/', $matches[0], PREG_GREP_INVERT ) ) );
 	}
 
 	/**
