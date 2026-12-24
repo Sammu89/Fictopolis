@@ -57,6 +57,38 @@ class Fanfic_Interactions {
 	public static function init() {
 		self::get_instance();
 		add_action( 'wp_login', array( __CLASS__, 'flag_sync_needed' ), 10, 2 );
+		add_action( 'before_delete_post', array( __CLASS__, 'delete_post_interactions' ) );
+	}
+
+	/**
+	 * Delete the likes, ratings, views and follows of a story or chapter that is deleted.
+	 *
+	 * @since 1.0.35
+	 * @param int $post_id Post ID.
+	 * @return void
+	 */
+	public static function delete_post_interactions( $post_id ) {
+		if ( ! in_array( get_post_type( $post_id ), array( 'fanfiction_story', 'fanfiction_chapter' ), true ) ) {
+			return;
+		}
+
+		global $wpdb;
+
+		// Author follows keep the ID of a user in the same column.
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->prefix}fanfic_interactions WHERE chapter_id = %d AND interaction_type <> 'follow_author'",
+				$post_id
+			)
+		);
+		$wpdb->delete(
+			$wpdb->prefix . 'fanfic_email_subscriptions',
+			array(
+				'target_id'         => $post_id,
+				'subscription_type' => 'story',
+			),
+			array( '%d', '%s' )
+		);
 	}
 
 	/**

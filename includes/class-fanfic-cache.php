@@ -42,7 +42,7 @@ class Fanfic_Cache {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const BASE_PREFIX = 'ffm_';
+	const BASE_PREFIX = 'fanfic_cache_';
 
 	/**
 	 * Cache duration: Realtime (1 minute)
@@ -228,7 +228,7 @@ class Fanfic_Cache {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string $prefix The prefix to match (e.g., 'ffm_story_').
+	 * @param string $prefix The prefix to match (e.g., 'fanfic_cache_story_').
 	 * @return int Number of transients deleted.
 	 */
 	public static function delete_by_prefix( $prefix ) {
@@ -408,84 +408,7 @@ class Fanfic_Cache {
 		return $total;
 	}
 
-	/**
-	 * Clean up expired transients from database
-	 *
-	 * WordPress doesn't automatically delete expired transients, which can
-	 * bloat the options table. This method removes all expired transients
-	 * for the plugin.
-	 *
-	 * This is resource-intensive and should be run via cron or manually
-	 * by administrators.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return int Number of expired transients deleted.
-	 */
-	public static function cleanup_expired() {
-		$total = 0;
-		$batch_size = 1000;
 
-		do {
-			$count = self::cleanup_expired_batch( $batch_size );
-			$total += $count;
-		} while ( $count === $batch_size );
-
-		/**
-		 * Fires after expired transients are cleaned up
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param int $count Number of transients cleaned up.
-		 */
-		do_action( 'fanfic_cache_cleanup_expired', $total );
-
-		return $total;
-	}
-
-	/**
-	 * Clean up one batch of expired transients.
-	 *
-	 * @since 2.0.0
-	 * @param int $limit Batch size.
-	 * @return int Number of expired transients deleted in this batch.
-	 */
-	public static function cleanup_expired_batch( $limit = 500 ) {
-		global $wpdb;
-
-		$current_time = time();
-		$limit = max( 1, absint( $limit ) );
-
-		// Find expired transients with our prefix
-		$sql = $wpdb->prepare(
-			"SELECT option_name
-			FROM {$wpdb->options}
-			WHERE option_name LIKE %s
-			AND option_value < %d",
-			$wpdb->esc_like( '_transient_timeout_' . self::BASE_PREFIX ) . '%',
-			$current_time
-		);
-		$sql .= $wpdb->prepare( ' ORDER BY option_name ASC LIMIT %d', $limit );
-
-		$expired = $wpdb->get_col( $sql );
-		$count   = 0;
-
-		if ( empty( $expired ) ) {
-			return 0;
-		}
-
-		foreach ( $expired as $transient ) {
-			// Extract transient name (remove '_transient_timeout_' prefix)
-			$name = str_replace( '_transient_timeout_', '', $transient );
-
-			// Delete the transient
-			if ( delete_transient( $name ) ) {
-				$count++;
-			}
-		}
-
-		return $count;
-	}
 
 	/**
 	 * Clear all plugin transients

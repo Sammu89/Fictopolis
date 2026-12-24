@@ -64,11 +64,6 @@ class Fanfic_Settings {
 		add_action( 'wp_ajax_fanfic_preview_email_template', array( __CLASS__, 'ajax_preview_email_template' ) );
 		add_action( 'wp_ajax_fanfic_send_test_email', array( __CLASS__, 'ajax_send_test_email' ) );
 		add_action( 'wp_ajax_fanfic_reset_email_template', array( __CLASS__, 'ajax_reset_email_template' ) );
-
-		// AJAX handlers for cache management
-		add_action( 'wp_ajax_fanfic_clear_all_cache', array( __CLASS__, 'ajax_clear_all_cache' ) );
-		add_action( 'wp_ajax_fanfic_cleanup_expired_cache', array( __CLASS__, 'ajax_cleanup_expired_cache' ) );
-		add_action( 'wp_ajax_fanfic_get_cache_stats', array( __CLASS__, 'ajax_get_cache_stats' ) );
 	}
 
 	/**
@@ -2917,6 +2912,21 @@ class Fanfic_Settings {
 	}
 
 	/**
+	 * Get the next time a daily task runs, at the hour of the settings.
+	 *
+	 * @since 2.8.0
+	 * @param int $cron_hour      Hour in the time zone of the site (0-23).
+	 * @param int $offset_minutes Minutes after the hour.
+	 * @return int Timestamp.
+	 */
+	public static function get_next_daily_run( $cron_hour, $offset_minutes = 0 ) {
+		$now  = current_datetime();
+		$time = $now->setTime( min( 23, max( 0, (int) $cron_hour ) ), max( 0, (int) $offset_minutes ) );
+
+		return ( $time > $now ? $time : $time->modify( '+1 day' ) )->getTimestamp();
+	}
+
+	/**
 	 * Run Cron Now handler
 	 *
 	 * @since 1.0.0
@@ -2934,8 +2944,21 @@ class Fanfic_Settings {
 			wp_die( __( 'Security check failed.', 'fanfiction-manager' ) );
 		}
 
-		// Schedule single event to run immediately
-		wp_schedule_single_event( time(), 'fanfic_daily_maintenance' );
+		// Run each daily task once, now.
+		$hooks = array(
+			Fanfic_Author_Demotion::CRON_HOOK,
+			Fanfic_Story_Status_Automation::CRON_HOOK,
+			Fanfic_Media_Cleanup::CRON_HOOK,
+			Fanfic_Cron_Cleanup::CLEANUP_HOOK,
+			'fanfic_cleanup_old_notifications',
+			'fanfic_cleanup_expired_redirects',
+		);
+		if ( 'manual' !== self::get_setting( 'featured_mode', 'manual' ) ) {
+			$hooks[] = Fanfic_Featured_Stories::CRON_HOOK;
+		}
+		foreach ( $hooks as $hook ) {
+			wp_schedule_single_event( time(), $hook );
+		}
 
 		// Spawn cron to run the event
 		spawn_cron();
@@ -3013,24 +3036,6 @@ class Fanfic_Settings {
 			?>
 			<div class="notice error-message is-dismissible">
 				<p><?php esc_html_e( 'Author demotion failed. Class not found.', 'fanfiction-manager' ); ?></p>
-			</div>
-			<?php
-		}
-
-		// Success message for cache cleaned
-		if ( isset( $_GET['cache_cleaned'] ) && 'true' === $_GET['cache_cleaned'] ) {
-			$cleaned_count = isset( $_GET['cleaned_count'] ) ? absint( $_GET['cleaned_count'] ) : 0;
-			?>
-			<div class="notice notice-success is-dismissible">
-				<p>
-					<?php
-					printf(
-						/* translators: %s: number of items cleaned */
-						esc_html__( 'Successfully cleaned up %s expired cache items.', 'fanfiction-manager' ),
-						esc_html( number_format_i18n( $cleaned_count ) )
-					);
-					?>
-				</p>
 			</div>
 			<?php
 		}
@@ -3411,104 +3416,8 @@ class Fanfic_Settings {
 		exit;
 	}
 
-	/**
-	 * AJAX handler for clearing all caches
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_clear_all_cache() {
-		check_ajax_referer( 'fanfic_cache_action', 'nonce' );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
 
-		if ( class_exists( 'Fanfic_Cache' ) ) {
-			$deleted = Fanfic_Cache::clear_all();
-			wp_send_json_success( array(
-				'message' => sprintf(
-					__( 'Successfully cleared %d transients.', 'fanfiction-manager' ),
-					$deleted
-				)
-			) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Cache class not found.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX handler for cleaning up expired transients
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_cleanup_expired_cache() {
-		check_ajax_referer( 'fanfic_cache_action', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
-
-		if ( class_exists( 'Fanfic_Cache' ) ) {
-			$deleted = Fanfic_Cache::cleanup_expired();
-			wp_send_json_success( array(
-				'message' => sprintf(
-					__( 'Successfully cleaned up %d expired transients.', 'fanfiction-manager' ),
-					$deleted
-				)
-			) );
-		} else {
-			wp_send_json_error( array( 'message' => __( 'Cache class not found.', 'fanfiction-manager' ) ) );
-		}
-	}
-
-	/**
-	 * AJAX handler for getting cache statistics
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_get_cache_stats() {
-		check_ajax_referer( 'fanfic_cache_action', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fanfiction-manager' ) ) );
-		}
-
-		global $wpdb;
-
-		// Count total transients
-		$total_transients = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$wpdb->esc_like( '_transient_ffm_' ) . '%'
-			)
-		);
-
-		// Get database size (approximate)
-		$db_size_bytes = 0;
-		$results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT SUM(LENGTH(option_value)) as total_size FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$wpdb->esc_like( '_transient_ffm_' ) . '%'
-			)
-		);
-
-		if ( ! empty( $results ) && isset( $results[0]->total_size ) ) {
-			$db_size_bytes = (int) $results[0]->total_size;
-		}
-
-		// Format size
-		$db_size = size_format( $db_size_bytes, 2 );
-
-		wp_send_json_success( array(
-			'stats' => array(
-				'total_transients' => $total_transients,
-				'db_size'          => $db_size,
-			)
-		) );
-	}
 
 	/**
 	 * Run Author Demotion Now handler
@@ -3580,7 +3489,8 @@ class Fanfic_Settings {
 			$loop++;
 			$post_ids = get_posts( array(
 				'post_type'              => $post_type,
-				'post_status'            => 'any',
+				// 'any' leaves out the trash and the automatic drafts.
+				'post_status'            => array_keys( get_post_stati() ),
 				'fields'                 => 'ids',
 				'posts_per_page'         => 50, // Reduced from 200 to 50 for memory efficiency.
 				'orderby'                => 'ID',
@@ -3789,6 +3699,7 @@ class Fanfic_Settings {
 		// Disable timeout.
 		@set_time_limit( 0 );
 
+		// Posts go first, so that the cleanup hooks run while the tables still exist.
 		self::delete_posts_by_type( 'fanfiction_chapter' );
 
 		self::delete_posts_by_type( 'fanfiction_story' );

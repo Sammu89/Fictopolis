@@ -53,7 +53,7 @@ class Fanfic_Security {
 		add_action( 'send_headers', array( __CLASS__, 'set_security_headers' ) );
 
 		// Hook for cleaning old security logs
-		add_action( 'fanfic_daily_cleanup', array( __CLASS__, 'cleanup_old_logs' ) );
+		add_action( Fanfic_Cron_Cleanup::CLEANUP_HOOK, array( __CLASS__, 'cleanup_old_logs' ) );
 	}
 
 	/**

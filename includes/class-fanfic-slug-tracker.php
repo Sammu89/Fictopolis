@@ -71,6 +71,14 @@ class Fanfic_Slug_Tracker {
     public static function add_redirect( $old_slug, $new_slug ) {
         $redirects = get_option( 'fanfic_slug_redirects', array() );
 
+        // The new slug is a real address again, and older slugs go straight to it.
+        unset( $redirects[ $new_slug ] );
+        foreach ( $redirects as $slug => $data ) {
+            if ( $data['new_slug'] === $old_slug ) {
+                $redirects[ $slug ]['new_slug'] = $new_slug;
+            }
+        }
+
         $redirects[ $old_slug ] = array(
             'new_slug'  => $new_slug,
             'timestamp' => time(),

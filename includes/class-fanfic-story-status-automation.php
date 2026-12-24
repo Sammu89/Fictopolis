@@ -94,7 +94,6 @@ class Fanfic_Story_Status_Automation {
 	public static function init() {
 		add_action( self::CRON_HOOK, array( __CLASS__, 'start_daily_run' ) );
 		add_action( self::CONTINUATION_HOOK, array( __CLASS__, 'run_automation_batch' ) );
-		add_action( 'fanfic_daily_maintenance', array( __CLASS__, 'start_daily_run' ) );
 		add_action( 'update_option_fanfic_settings', array( __CLASS__, 'reschedule_on_settings_change' ), 10, 2 );
 
 		// Keep the search-index facet_value in sync when a status slug is renamed.
@@ -114,7 +113,7 @@ class Fanfic_Story_Status_Automation {
 	 */
 	public static function schedule_cron() {
 		$cron_hour = Fanfic_Settings::get_setting( 'cron_hour', 3 );
-		$next_run  = self::calculate_next_run_time( $cron_hour, self::CRON_OFFSET_MINUTES );
+		$next_run  = Fanfic_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
 		return wp_schedule_event( $next_run, 'daily', self::CRON_HOOK );
 	}
 
@@ -149,28 +148,6 @@ class Fanfic_Story_Status_Automation {
 		self::schedule_cron();
 	}
 
-	/**
-	 * Calculate next run timestamp for a target hour.
-	 *
-	 * @since 2.0.0
-	 * @param int $hour Hour (0-23).
-	 * @return int Timestamp.
-	 */
-	private static function calculate_next_run_time( $hour, $offset_minutes = 0 ) {
-		$hour = min( 23, max( 0, absint( $hour ) ) );
-		$offset_minutes = max( 0, absint( $offset_minutes ) );
-
-		$current_time   = current_time( 'timestamp' );
-		$today          = date_i18n( 'Y-m-d', $current_time );
-		$scheduled_time = strtotime( sprintf( '%s %02d:00:00', $today, $hour ) );
-		$scheduled_time = strtotime( '+' . $offset_minutes . ' minutes', $scheduled_time );
-
-		if ( $scheduled_time <= $current_time ) {
-			$scheduled_time = strtotime( '+1 day', $scheduled_time );
-		}
-
-		return $scheduled_time;
-	}
 
 	/**
 	 * Start a new daily automation cycle.

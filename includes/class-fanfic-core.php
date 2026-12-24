@@ -2851,7 +2851,6 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-settings.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-templates.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cache.php';
-		require_once FANFIC_INCLUDES_DIR . 'admin/class-fanfic-cache-admin.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-database-setup.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-fandoms.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-warnings.php';
@@ -2900,9 +2899,6 @@ class Fanfic_Core {
 		// Set activation flag
 		update_option( 'fanfic_activated', true );
 		update_option( 'fanfic_version', FANFIC_VERSION );
-
-		// Schedule cache cleanup cron
-		Fanfic_Cache_Admin::schedule_cleanup();
 
 		// Schedule rating/like anonymization cron (v2.0)
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cron-cleanup.php';
@@ -2953,6 +2949,8 @@ class Fanfic_Core {
 		wp_clear_scheduled_hook( 'fanfic_anonymize_old_data_continue' );
 		wp_clear_scheduled_hook( 'fanfic_cleanup_orphaned_media_continue' );
 		wp_clear_scheduled_hook( 'fanfic_auto_transition_story_statuses_continue' );
+		wp_unschedule_hook( 'fanfic_auto_feature_stories' );
+		wp_unschedule_hook( 'fanfic_cleanup_expired_redirects' );
 		wp_unschedule_hook( 'fanfic_announce_to_followers' );
 		wp_unschedule_hook( 'fanfic_send_email_batch' );
 		wp_unschedule_hook( 'fanfic_process_email_queue' );

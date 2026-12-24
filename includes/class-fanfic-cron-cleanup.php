@@ -105,7 +105,7 @@ class Fanfic_Cron_Cleanup {
 	public static function schedule_cron() {
 		if ( ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
 			$cron_hour = Fanfic_Settings::get_setting( 'cron_hour', 3 );
-			$next_run  = self::calculate_next_run_time( $cron_hour, self::CRON_OFFSET_MINUTES );
+			$next_run  = Fanfic_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
 			wp_schedule_event( $next_run, 'daily', self::CLEANUP_HOOK );
 		}
 	}
@@ -298,28 +298,6 @@ class Fanfic_Cron_Cleanup {
 		return $deleted ? absint( $deleted ) : 0;
 	}
 
-	/**
-	 * Calculate next run time based on configured cron hour.
-	 *
-	 * @since 2.0.0
-	 * @param int $cron_hour Hour (0-23).
-	 * @param int $offset_minutes Offset in minutes.
-	 * @return int
-	 */
-	private static function calculate_next_run_time( $cron_hour, $offset_minutes = 0 ) {
-		$cron_hour      = min( 23, max( 0, absint( $cron_hour ) ) );
-		$offset_minutes = max( 0, absint( $offset_minutes ) );
-		$current_time   = current_time( 'timestamp' );
-		$today          = date_i18n( 'Y-m-d', $current_time );
-		$scheduled_time = strtotime( sprintf( '%s %02d:00:00', $today, $cron_hour ) );
-		$scheduled_time = strtotime( '+' . $offset_minutes . ' minutes', $scheduled_time );
-
-		if ( $scheduled_time <= $current_time ) {
-			$scheduled_time = strtotime( '+1 day', $scheduled_time );
-		}
-
-		return $scheduled_time;
-	}
 
 	/**
 	 * Schedule continuation worker.

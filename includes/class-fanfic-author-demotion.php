@@ -111,39 +111,12 @@ class Fanfic_Author_Demotion {
 		$cron_hour = Fanfic_Settings::get_setting( 'cron_hour', 3 );
 
 		// Calculate next run time
-		$next_run = self::calculate_next_run_time( $cron_hour, self::CRON_OFFSET_MINUTES );
+		$next_run = Fanfic_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
 
 		// Schedule the event
 		return wp_schedule_event( $next_run, 'daily', self::CRON_HOOK );
 	}
 
-	/**
-	 * Calculate next cron execution time based on hour setting
-	 *
-	 * @since 1.0.0
-	 * @param int $hour Hour of day (0-23).
-	 * @return int Unix timestamp of next execution.
-	 */
-	private static function calculate_next_run_time( $hour, $offset_minutes = 0 ) {
-		$hour = absint( $hour );
-		$hour = min( 23, max( 0, $hour ) ); // Ensure 0-23 range
-		$offset_minutes = max( 0, absint( $offset_minutes ) );
-
-		// Get current time
-		$current_time = current_time( 'timestamp' );
-		$current_hour = (int) date( 'G', $current_time );
-
-		// Calculate today's run time
-		$today_run = strtotime( date( 'Y-m-d', $current_time ) . ' ' . sprintf( '%02d:00:00', $hour ) );
-		$today_run = strtotime( '+' . $offset_minutes . ' minutes', $today_run );
-
-		// If today's run time has passed, schedule for tomorrow
-		if ( $current_time >= $today_run ) {
-			return strtotime( '+1 day', $today_run );
-		}
-
-		return $today_run;
-	}
 
 	/**
 	 * Re-schedule cron when settings change
