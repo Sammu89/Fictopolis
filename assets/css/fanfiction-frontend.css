@@ -7892,7 +7892,7 @@ a.fanfic-botaozinho:hover,
 }
 
 /* The rows and the covers show these in their own style sheets */
-:is(.search-story-card-teaser, .search-story-card .search-story-card-moved) {
+.search-story-card :is(.search-story-card-teaser, .search-story-card-byline-fandoms, .search-story-card-moved) {
 	display: none;
 }
 

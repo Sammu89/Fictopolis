@@ -1105,6 +1105,7 @@ function fanfic_get_story_card_html( $story_id ) {
 		? $members_base_url . rawurlencode( $author_login ) . '/'
 		: fanfic_get_user_profile_url( $author_id );
 
+	$lists_use_rows = Fanfic_Layouts::lists_use( 'rows' );
 	$shows_chapters = Fanfic_Display::shows( 'list', 'chapters' );
 	$shows_words    = Fanfic_Display::shows( 'list', 'words' );
 	$shows_likes    = Fanfic_Display::shows( 'list', 'likes' ) && Fanfic_Settings::get_setting( 'enable_likes', true );
@@ -1138,6 +1139,9 @@ function fanfic_get_story_card_html( $story_id ) {
 			<p class="search-story-card-byline">
 				<?php echo fanfic_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+				<?php if ( ! empty( $fandom_items ) && $lists_use_rows && Fanfic_Display::shows( 'list', 'fandoms' ) ) : ?>
+					<span class="search-story-card-byline-fandoms"><?php echo fanfic_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<?php endif; ?>
 			</p>
 
 			<?php if ( $shows_chapters || $shows_words ) : ?>
@@ -1149,10 +1153,6 @@ function fanfic_get_story_card_html( $story_id ) {
 						<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fanfiction-manager' ), esc_html( Fanfic_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
 					<?php endif; ?>
 				</p>
-			<?php endif; ?>
-
-			<?php if ( '' !== $story_excerpt && Fanfic_Layouts::lists_use( 'rows' ) && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
-				<p class="search-story-card-teaser"><?php echo esc_html( $story_excerpt ); ?></p>
 			<?php endif; ?>
 
 			<div class="search-story-card-facts">
@@ -1167,6 +1167,11 @@ function fanfic_get_story_card_html( $story_id ) {
 					</span>
 				<?php endif; ?>
 			</div>
+
+			<?php if ( '' !== $story_excerpt && $lists_use_rows && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
+				<?php $teaser = wp_trim_words( $story_excerpt, 40, '…' ); ?>
+				<p class="search-story-card-teaser<?php echo '…' === mb_substr( $teaser, -1 ) ? ' is-cut' : ''; ?>"><?php echo esc_html( $teaser ); ?></p>
+			<?php endif; ?>
 
 			<?php ob_start(); ?>
 				<?php if ( '' !== $story_excerpt && Fanfic_Display::shows( 'list', 'summary' ) ) : ?>
