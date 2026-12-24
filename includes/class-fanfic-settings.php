@@ -152,7 +152,7 @@ class Fanfic_Settings {
 	 * @since 1.0.0
 	 * @return array Default settings array
 	 */
-	private static function get_default_settings() {
+	public static function get_default_settings() {
 		return array(
 			'featured_mode'                  => 'manual',
 			'featured_max_count'             => 6,
@@ -1855,6 +1855,14 @@ class Fanfic_Settings {
 								</label>
 							</td>
 						</tr>
+
+						<?php if ( '' !== Fanfic_Usage_Statistics::get_endpoint() ) : ?>
+							<!-- Usage statistics -->
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Usage statistics', 'fanfiction-manager' ); ?></th>
+								<td><?php Fanfic_Usage_Statistics::render_consent( Fanfic_Usage_Statistics::is_allowed() ); ?></td>
+							</tr>
+						<?php endif; ?>
 					</tbody>
 				</table>
 
@@ -2371,6 +2379,10 @@ class Fanfic_Settings {
 		if ( isset( $_POST['fanfic_recaptcha_secret_key'] ) ) {
 			$secret_key = sanitize_text_field( wp_unslash( $_POST['fanfic_recaptcha_secret_key'] ) );
 			update_option( 'fanfic_recaptcha_secret_key', $secret_key );
+		}
+
+		if ( '' !== Fanfic_Usage_Statistics::get_endpoint() ) {
+			Fanfic_Usage_Statistics::set_allowed( ! empty( $_POST[ Fanfic_Usage_Statistics::FIELD ] ) );
 		}
 
 		// Redirect with success message
@@ -3489,6 +3501,9 @@ class Fanfic_Settings {
 
 		// Disable timeout.
 		@set_time_limit( 0 );
+
+		// Before the options go, because erasing the reports needs the key.
+		Fanfic_Usage_Statistics::set_allowed( false );
 
 		// Posts go first, so that the cleanup hooks run while the tables still exist.
 		self::delete_posts_by_type( 'fanfiction_chapter' );
