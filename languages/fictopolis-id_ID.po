@@ -1,40 +1,40 @@
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: id_ID\n"
-"Language-Team: \n"
-"Last-Translator: \n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T15:49:51+00:00\n"
-"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
 "Project-Id-Version: Fictopolis 1.0.45\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-24T15:06:39+00:00\n"
+"PO-Revision-Date: 2026-12-24T15:49:51+00:00\n"
+"Language: id_ID\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Domain: fictopolis\n"
 
 #. Plugin Name of the plugin
-#: fictopolis.php:3
+#: fictopolis.php
 msgid "Fictopolis – Fanfiction Archive"
 msgstr "Fictopolis – Fanfiction Archive"
 
 #. Plugin URI of the plugin
-#: fictopolis.php:4
+#: fictopolis.php
 msgid "https://github.com/Sammu89/Fictopolis"
 msgstr ""
 
 #. Description of the plugin
-#: fictopolis.php:5
+#: fictopolis.php
 msgid "A comprehensive WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform with frontend-only interface for authors and readers."
 msgstr "Plugin lengkap yang mengubah WordPress menjadi platform penerbitan fanfiction, dengan antarmuka untuk penulis dan pembaca di luar area admin."
 
 #. Author of the plugin
-#: fictopolis.php:7
+#: fictopolis.php
 msgid "Samuel Leça"
 msgstr ""
 
 #. Author URI of the plugin
-#: fictopolis.php:8
+#: fictopolis.php
 msgid "https://github.com/Sammu89"
 msgstr ""
 
@@ -62,12 +62,12 @@ msgid "Clear All Caches"
 msgstr "Hapus semua cache"
 
 #: includes/admin/class-fictop-cache-admin.php:135
-#: includes/class-fictop-core.php:2114
+#: includes/class-fictop-core.php:2131
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
-#: templates/template-dashboard.php:877
-#: templates/template-dashboard.php:981
-#: templates/template-dashboard.php:1000
-#: templates/template-dashboard.php:1029
+#: templates/template-dashboard.php:880
+#: templates/template-dashboard.php:984
+#: templates/template-dashboard.php:1003
+#: templates/template-dashboard.php:1032
 msgid "Loading..."
 msgstr "Memuat..."
 
@@ -180,8 +180,8 @@ msgstr "Versi cache:"
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:308
 #: includes/class-fictop-comments.php:382
-#: includes/class-fictop-core.php:2403
-#: includes/class-fictop-core.php:2453
+#: includes/class-fictop-core.php:2420
+#: includes/class-fictop-core.php:2470
 #: includes/class-fictop-database-setup.php:1008
 #: includes/class-fictop-moderation-table.php:1053
 #: includes/class-fictop-settings.php:77
@@ -214,8 +214,8 @@ msgstr "Versi cache:"
 #: includes/class-fictop-users-admin.php:1320
 #: includes/class-fictop-users-admin.php:1404
 #: includes/class-fictop-users-admin.php:1484
-#: includes/class-fictop-wizard.php:1168
-#: includes/class-fictop-wizard.php:1510
+#: includes/class-fictop-wizard.php:1183
+#: includes/class-fictop-wizard.php:1529
 #: includes/handlers/class-fictop-chapter-handler.php:227
 #: includes/handlers/class-fictop-chapter-handler.php:228
 #: includes/handlers/class-fictop-chapter-handler.php:503
@@ -354,14 +354,14 @@ msgstr "Nonaktifkan"
 #: includes/class-fictop-stories-table.php:183
 #: includes/class-fictop-stories-table.php:624
 #: includes/class-fictop-url-config.php:538
-#: includes/functions.php:2513
-#: includes/functions.php:2599
+#: includes/functions.php:2515
+#: includes/functions.php:2601
 #: includes/shortcodes/class-fictop-shortcodes-user.php:410
 #: includes/shortcodes/class-fictop-shortcodes-user.php:412
 #: templates/modal-warnings.php:70
 #: templates/template-chapter-form.php:782
-#: templates/template-dashboard.php:545
-#: templates/template-dashboard.php:582
+#: templates/template-dashboard.php:548
+#: templates/template-dashboard.php:585
 #: templates/template-story-form.php:1233
 #: templates/template-story-form.php:1544
 #: templates/template-story-form.php:1563
@@ -430,8 +430,8 @@ msgstr "Slug"
 #: includes/class-fictop-taxonomies.php:229
 #: includes/class-fictop-taxonomies.php:230
 #: includes/shortcodes/class-fictop-shortcodes-search.php:421
-#: templates/template-dashboard.php:327
-#: templates/template-dashboard.php:470
+#: templates/template-dashboard.php:330
+#: templates/template-dashboard.php:473
 #: templates/template-series-form.php:57
 #: templates/template-story-form.php:633
 #: assets/js/fictop-search-bar-frontend.js:387
@@ -455,11 +455,11 @@ msgstr "Status"
 #: includes/class-fictop-users-admin.php:350
 #: includes/class-fictop-users-admin.php:1054
 #: templates/template-collection-form.php:55
-#: templates/template-dashboard.php:329
-#: templates/template-dashboard.php:474
-#: templates/template-dashboard.php:640
-#: templates/template-dashboard.php:679
-#: templates/template-dashboard.php:718
+#: templates/template-dashboard.php:332
+#: templates/template-dashboard.php:477
+#: templates/template-dashboard.php:643
+#: templates/template-dashboard.php:682
+#: templates/template-dashboard.php:721
 #: templates/template-series-form.php:58
 #: templates/template-story-form.php:1436
 #: templates/template-story-form.php:1500
@@ -489,19 +489,19 @@ msgstr "Tampilkan detail lainnya"
 #: includes/class-fictop-comments.php:272
 #: includes/class-fictop-stories-table.php:162
 #: includes/class-fictop-taxonomies-admin.php:430
-#: includes/functions.php:3249
-#: includes/functions.php:3293
-#: includes/functions.php:3407
-#: includes/functions.php:3423
+#: includes/functions.php:3251
+#: includes/functions.php:3295
+#: includes/functions.php:3409
+#: includes/functions.php:3425
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:763
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:764
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1011
 #: includes/shortcodes/class-fictop-shortcodes-user.php:530
 #: templates/template-collection-view.php:45
-#: templates/template-dashboard.php:539
-#: templates/template-dashboard.php:571
-#: templates/template-dashboard.php:651
-#: templates/template-dashboard.php:730
+#: templates/template-dashboard.php:542
+#: templates/template-dashboard.php:574
+#: templates/template-dashboard.php:654
+#: templates/template-dashboard.php:733
 #: templates/template-series-view.php:41
 #: templates/template-story-form.php:1504
 #: templates/template-story-form.php:1548
@@ -535,8 +535,8 @@ msgstr "Tambahkan satu atau beberapa istilah, dipisahkan koma."
 #: includes/admin/class-fictop-warnings-admin.php:402
 #: includes/class-fictop-admin.php:359
 #: includes/class-fictop-comments.php:460
-#: includes/class-fictop-core.php:1669
-#: includes/class-fictop-core.php:1719
+#: includes/class-fictop-core.php:1686
+#: includes/class-fictop-core.php:1736
 #: includes/class-fictop-messages-table.php:312
 #: includes/class-fictop-moderation-table.php:729
 #: includes/class-fictop-stories-table.php:707
@@ -544,10 +544,10 @@ msgstr "Tambahkan satu atau beberapa istilah, dipisahkan koma."
 #: includes/class-fictop-stories-table.php:780
 #: includes/class-fictop-stories-table.php:816
 #: includes/class-fictop-taxonomies-admin.php:491
-#: includes/functions.php:6394
+#: includes/functions.php:6396
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1260
 #: templates/modal-warnings.php:67
-#: templates/template-edit-profile.php:240
+#: templates/template-edit-profile.php:254
 #: templates/template-story-form.php:1186
 #: templates/template-story-form.php:1426
 msgid "Cancel"
@@ -882,7 +882,7 @@ msgstr "Bersihkan"
 
 #: includes/admin/class-fictop-export-import-admin.php:421
 #: includes/class-fictop-ajax-handlers.php:2259
-#: includes/class-fictop-core.php:2051
+#: includes/class-fictop-core.php:2068
 #: includes/class-fictop-stories-table.php:322
 #: includes/handlers/class-fictop-story-handler.php:635
 #: includes/handlers/class-fictop-story-handler.php:906
@@ -892,7 +892,7 @@ msgstr "Bersihkan"
 #: templates/template-chapter-form.php:441
 #: templates/template-chapter-view.php:167
 #: templates/template-chapter-view.php:187
-#: templates/template-dashboard.php:488
+#: templates/template-dashboard.php:491
 #: templates/template-series-form.php:127
 #: templates/template-story-form.php:408
 #: templates/template-story-form.php:1467
@@ -913,7 +913,7 @@ msgid "Search fandoms"
 msgstr "Cari fandom"
 
 #: includes/admin/class-fictop-fandoms-admin.php:84
-#: includes/functions.php:3819
+#: includes/functions.php:3821
 #: includes/shortcodes/class-fictop-shortcodes-search.php:294
 #: templates/template-story-form.php:682
 msgid "Search fandoms..."
@@ -1054,8 +1054,8 @@ msgstr "Tabel bahasa tidak ada. Aktifkan ulang plugin untuk membuat tabel di bas
 #: includes/admin/class-fictop-languages-admin.php:73
 #: includes/class-fictop-taxonomies-admin.php:121
 #: includes/class-fictop-taxonomies-admin.php:787
-#: includes/class-fictop-wizard.php:770
-#: includes/functions.php:5268
+#: includes/class-fictop-wizard.php:779
+#: includes/functions.php:5270
 msgid "Languages"
 msgstr "Bahasa"
 
@@ -1186,28 +1186,28 @@ msgstr "Semua status"
 #: includes/admin/class-fictop-warnings-admin.php:262
 #: includes/admin/class-fictop-warnings-admin.php:392
 #: includes/class-fictop-settings.php:609
-#: includes/class-fictop-wizard.php:741
-#: includes/class-fictop-wizard.php:753
-#: includes/class-fictop-wizard.php:775
-#: includes/class-fictop-wizard.php:973
-#: includes/class-fictop-wizard.php:1003
-#: includes/class-fictop-wizard.php:1013
-#: includes/class-fictop-wizard.php:1023
-#: includes/class-fictop-wizard.php:1034
-#: includes/class-fictop-wizard.php:1044
-#: includes/class-fictop-wizard.php:1054
+#: includes/class-fictop-wizard.php:750
+#: includes/class-fictop-wizard.php:762
+#: includes/class-fictop-wizard.php:784
+#: includes/class-fictop-wizard.php:988
+#: includes/class-fictop-wizard.php:1018
+#: includes/class-fictop-wizard.php:1028
+#: includes/class-fictop-wizard.php:1038
+#: includes/class-fictop-wizard.php:1049
+#: includes/class-fictop-wizard.php:1059
+#: includes/class-fictop-wizard.php:1069
 msgid "Enabled"
 msgstr "Diaktifkan"
 
 #: includes/admin/class-fictop-warnings-admin.php:150
 #: includes/admin/class-fictop-warnings-admin.php:264
 #: includes/class-fictop-settings.php:614
-#: includes/class-fictop-wizard.php:1004
-#: includes/class-fictop-wizard.php:1014
-#: includes/class-fictop-wizard.php:1024
-#: includes/class-fictop-wizard.php:1035
-#: includes/class-fictop-wizard.php:1045
-#: includes/class-fictop-wizard.php:1055
+#: includes/class-fictop-wizard.php:1019
+#: includes/class-fictop-wizard.php:1029
+#: includes/class-fictop-wizard.php:1039
+#: includes/class-fictop-wizard.php:1050
+#: includes/class-fictop-wizard.php:1060
+#: includes/class-fictop-wizard.php:1070
 msgid "Disabled"
 msgstr "Dinonaktifkan"
 
@@ -1362,7 +1362,7 @@ msgstr "Tindakan selesai."
 
 #: includes/class-fictop-admin.php:328
 #: includes/class-fictop-ajax-handlers.php:1970
-#: includes/class-fictop-core.php:2002
+#: includes/class-fictop-core.php:2019
 #: includes/class-fictop-wizard.php:289
 #: assets/js/fictopolis-frontend.js:1359
 #: assets/js/fictopolis-frontend.js:1397
@@ -1373,7 +1373,7 @@ msgstr "Terjadi kesalahan. Silakan coba lagi."
 #: includes/class-fictop-admin.php:346
 #: includes/class-fictop-blocks-table.php:724
 #: includes/class-fictop-blocks-table.php:738
-#: includes/class-fictop-core.php:2048
+#: includes/class-fictop-core.php:2065
 #: includes/class-fictop-messages-table.php:552
 #: includes/class-fictop-moderation.php:302
 #: includes/class-fictop-stories-table.php:111
@@ -1413,7 +1413,7 @@ msgid "Message"
 msgstr "Pesan"
 
 #: includes/class-fictop-admin.php:337
-#: includes/class-fictop-core.php:2024
+#: includes/class-fictop-core.php:2041
 msgid "Loading conversation..."
 msgstr "Memuat percakapan..."
 
@@ -1454,14 +1454,14 @@ msgstr "Konfirmasi"
 #: includes/class-fictop-admin.php:348
 #: includes/class-fictop-ajax-handlers.php:2543
 #: includes/class-fictop-moderation.php:524
-#: templates/template-dashboard.php:362
+#: templates/template-dashboard.php:365
 msgid "Ignored"
 msgstr "Diabaikan"
 
 #: includes/class-fictop-admin.php:349
 #: includes/class-fictop-ajax-handlers.php:2544
 #: includes/class-fictop-moderation.php:525
-#: templates/template-dashboard.php:363
+#: templates/template-dashboard.php:366
 msgid "Resolved"
 msgstr "Terselesaikan"
 
@@ -1517,8 +1517,8 @@ msgid "Loading message..."
 msgstr "Memuat pesan..."
 
 #: includes/class-fictop-admin.php:364
-#: includes/class-fictop-core.php:2045
-#: includes/class-fictop-core.php:2058
+#: includes/class-fictop-core.php:2062
+#: includes/class-fictop-core.php:2075
 msgid "Blocking..."
 msgstr "Memblokir..."
 
@@ -1723,7 +1723,7 @@ msgstr "Menu"
 
 #: includes/class-fictop-admin.php:759
 #: includes/class-fictop-wizard.php:518
-#: includes/class-fictop-wizard.php:958
+#: includes/class-fictop-wizard.php:973
 msgid "Add Fanfiction to a menu"
 msgstr "Tambahkan Fanfiction ke menu"
 
@@ -1836,8 +1836,8 @@ msgid "%1$s and %2$s"
 msgstr "%1$s dan %2$s"
 
 #: includes/class-fictop-admin.php:1033
-#: includes/class-fictop-core.php:2820
-#: includes/class-fictop-core.php:2833
+#: includes/class-fictop-core.php:2837
+#: includes/class-fictop-core.php:2850
 #: includes/class-fictop-database-setup.php:969
 #: includes/class-fictop-database-setup.php:985
 #: includes/class-fictop-templates.php:438
@@ -1950,7 +1950,7 @@ msgstr "Bab tidak valid."
 #: includes/class-fictop-ajax-handlers.php:2247
 #: includes/class-fictop-auto-draft-warning.php:64
 #: includes/class-fictop-auto-draft-warning.php:135
-#: includes/class-fictop-core.php:2412
+#: includes/class-fictop-core.php:2429
 #: includes/class-fictop-moderation-table.php:1332
 #: includes/handlers/class-fictop-chapter-handler.php:843
 #: includes/handlers/class-fictop-chapter-handler.php:921
@@ -2086,7 +2086,7 @@ msgid "You are unable to submit reports at this time."
 msgstr "Saat ini Anda tidak dapat mengirim laporan."
 
 #: includes/class-fictop-ajax-handlers.php:1514
-#: includes/class-fictop-core.php:2007
+#: includes/class-fictop-core.php:2024
 msgid "Anonymous reports are disabled. Please log in to report content."
 msgstr "Laporan anonim dinonaktifkan. Masuk untuk melaporkan konten."
 
@@ -2100,12 +2100,12 @@ msgid "Failed to submit report. Please try again."
 msgstr "Laporan tidak dapat dikirim. Silakan coba lagi."
 
 #: includes/class-fictop-ajax-handlers.php:1599
-#: includes/class-fictop-core.php:2010
+#: includes/class-fictop-core.php:2027
 msgid "You have already reported this version of the content. You can report it again after it receives a qualifying update."
 msgstr "Anda sudah melaporkan versi konten ini. Anda dapat melaporkannya lagi setelah ada pembaruan berarti."
 
 #: includes/class-fictop-ajax-handlers.php:1635
-#: includes/class-fictop-core.php:2013
+#: includes/class-fictop-core.php:2030
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "Laporan terkirim. Terima kasih telah membantu menjaga keamanan komunitas kita."
 
@@ -2117,7 +2117,7 @@ msgstr "Konten tidak pantas"
 
 #: includes/class-fictop-ajax-handlers.php:1650
 #: includes/functions.php:111
-#: includes/functions.php:5929
+#: includes/functions.php:5931
 #: assets/js/fictopolis-interactions.js:1948
 msgid "Other"
 msgstr "Lainnya"
@@ -2132,7 +2132,7 @@ msgstr "ID cerita tidak valid."
 #: includes/class-fictop-author-dashboard.php:95
 #: includes/class-fictop-coauthors.php:147
 #: includes/class-fictop-collections.php:388
-#: includes/class-fictop-core.php:2462
+#: includes/class-fictop-core.php:2479
 #: includes/class-fictop-feeds.php:152
 #: includes/class-fictop-moderation-table.php:1313
 #: includes/class-fictop-series.php:376
@@ -2169,7 +2169,7 @@ msgstr "Penulis"
 #: includes/class-fictop-users-admin.php:690
 #: includes/class-fictop-users-admin.php:1076
 #: includes/class-fictop-users-admin.php:1382
-#: includes/class-fictop-wizard.php:616
+#: includes/class-fictop-wizard.php:625
 #: templates/template-user-list.php:76
 #: assets/js/admin/users.js:177
 msgid "Moderator"
@@ -2226,7 +2226,7 @@ msgid "The moderation team has closed the chat for this item."
 msgstr "Tim moderasi telah menutup percakapan tentang item ini."
 
 #: includes/class-fictop-ajax-handlers.php:1966
-#: includes/class-fictop-core.php:2022
+#: includes/class-fictop-core.php:2039
 #: includes/class-fictop-moderation-messages.php:229
 #: includes/class-fictop-moderation-messages.php:308
 #: includes/class-fictop-moderation-messages.php:418
@@ -2258,7 +2258,7 @@ msgid "Moderation sent you a direct message: %s"
 msgstr "Moderasi mengirimi Anda pesan langsung: %s"
 
 #: includes/class-fictop-ajax-handlers.php:2035
-#: includes/class-fictop-core.php:2018
+#: includes/class-fictop-core.php:2035
 msgid "Message sent successfully."
 msgstr "Pesan terkirim."
 
@@ -2277,8 +2277,8 @@ msgstr "Buka gambar"
 #: includes/class-fictop-ajax-handlers.php:2068
 #: includes/class-fictop-settings.php:3209
 #: includes/class-fictop-stories-table.php:360
-#: includes/class-fictop-wizard.php:1090
-#: includes/class-fictop-wizard.php:1109
+#: includes/class-fictop-wizard.php:1105
+#: includes/class-fictop-wizard.php:1124
 msgid "None"
 msgstr "Tidak ada"
 
@@ -2349,8 +2349,8 @@ msgstr "Belum ada perubahan tersimpan yang terdeteksi."
 #: includes/class-fictop-ajax-handlers.php:2320
 #: includes/class-fictop-ajax-handlers.php:2576
 #: includes/class-fictop-ajax-handlers.php:2657
-#: includes/class-fictop-core.php:2407
-#: includes/class-fictop-core.php:2457
+#: includes/class-fictop-core.php:2424
+#: includes/class-fictop-core.php:2474
 #: includes/class-fictop-permalinks-check.php:186
 #: includes/class-fictop-security.php:192
 #: includes/class-fictop-stories-table.php:887
@@ -2364,13 +2364,13 @@ msgstr "Belum ada perubahan tersimpan yang terdeteksi."
 #: includes/class-fictop-users-admin.php:1332
 #: includes/class-fictop-users-admin.php:1409
 #: includes/class-fictop-users-admin.php:1489
-#: includes/class-fictop-wizard.php:1173
-#: includes/class-fictop-wizard.php:1515
+#: includes/class-fictop-wizard.php:1188
+#: includes/class-fictop-wizard.php:1534
 msgid "You do not have permission to perform this action."
 msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini."
 
 #: includes/class-fictop-ajax-handlers.php:2259
-#: includes/class-fictop-core.php:2050
+#: includes/class-fictop-core.php:2067
 #: includes/class-fictop-stories-table.php:319
 #: includes/handlers/class-fictop-story-handler.php:906
 #: includes/shortcodes/class-fictop-shortcodes-user.php:497
@@ -2398,13 +2398,13 @@ msgid "Chapter unblocked successfully."
 msgstr "Blokir bab dibuka."
 
 #: includes/class-fictop-ajax-handlers.php:2274
-#: includes/class-fictop-core.php:2042
+#: includes/class-fictop-core.php:2059
 msgid "Please choose a block reason."
 msgstr "Pilih alasan pemblokiran."
 
 #: includes/class-fictop-ajax-handlers.php:2279
-#: includes/class-fictop-core.php:2420
-#: includes/class-fictop-core.php:2470
+#: includes/class-fictop-core.php:2437
+#: includes/class-fictop-core.php:2487
 msgid "Invalid block reason."
 msgstr "Alasan pemblokiran tidak valid."
 
@@ -2418,14 +2418,14 @@ msgid "Chapter blocked successfully."
 msgstr "Bab diblokir."
 
 #: includes/class-fictop-ajax-handlers.php:2299
-#: includes/class-fictop-core.php:2049
+#: includes/class-fictop-core.php:2066
 #: includes/class-fictop-messages-table.php:408
 #: includes/class-fictop-moderation-table.php:308
 #: includes/class-fictop-moderation-table.php:772
 #: includes/class-fictop-stories-table.php:311
 #: templates/template-chapter-form.php:438
-#: templates/template-dashboard.php:494
-#: templates/template-dashboard.php:505
+#: templates/template-dashboard.php:497
+#: templates/template-dashboard.php:508
 #: templates/template-story-form.php:404
 #: templates/template-story-form.php:1471
 msgid "Blocked"
@@ -2517,7 +2517,7 @@ msgid "Unread"
 msgstr "Belum dibaca"
 
 #: includes/class-fictop-ajax-handlers.php:2545
-#: templates/template-dashboard.php:364
+#: templates/template-dashboard.php:367
 #: assets/js/fictopolis-admin.js:257
 msgid "Deleted"
 msgstr "Dihapus"
@@ -2634,7 +2634,7 @@ msgstr "Bulat"
 
 #: includes/class-fictop-author-dashboard.php:63
 #: includes/class-fictop-author-dashboard.php:191
-#: includes/functions.php:2254
+#: includes/functions.php:2256
 msgid "Security verification failed. Please refresh the page and try again."
 msgstr "Pemeriksaan keamanan gagal. Segarkan halaman lalu coba lagi."
 
@@ -2829,7 +2829,7 @@ msgid "Failed to add blacklist entry."
 msgstr "Tidak dapat menambahkan ke daftar hitam."
 
 #: includes/class-fictop-blocks-table.php:56
-#: includes/class-fictop-core.php:2047
+#: includes/class-fictop-core.php:2064
 #: includes/class-fictop-moderation-table.php:651
 #: includes/class-fictop-moderation-table.php:666
 #: includes/class-fictop-moderation.php:301
@@ -2900,9 +2900,9 @@ msgstr "Dimoderasi oleh"
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
 #: templates/template-collection-form.php:122
-#: templates/template-dashboard.php:469
-#: templates/template-dashboard.php:638
-#: templates/template-dashboard.php:715
+#: templates/template-dashboard.php:472
+#: templates/template-dashboard.php:641
+#: templates/template-dashboard.php:718
 #: templates/template-series-form.php:153
 #: templates/template-story-form.php:1433
 #: templates/template-story-form.php:1486
@@ -2978,7 +2978,7 @@ msgstr "Tamu"
 #: includes/class-fictop-moderation-table.php:321
 #: includes/class-fictop-moderation-table.php:322
 #: includes/class-fictop-moderation-table.php:508
-#: templates/template-dashboard.php:351
+#: templates/template-dashboard.php:354
 msgid "(Deleted)"
 msgstr "(Dihapus)"
 
@@ -3225,7 +3225,7 @@ msgstr "Judul koleksi baru"
 
 #: includes/class-fictop-collections.php:482
 #: includes/class-fictop-privacy.php:217
-#: templates/template-dashboard.php:726
+#: templates/template-dashboard.php:729
 msgid "Private"
 msgstr "Pribadi"
 
@@ -3437,98 +3437,98 @@ msgstr "Komentar tamu tidak tersedia karena reCAPTCHA belum dikonfigurasi."
 msgid "Verification Failed"
 msgstr "Verifikasi gagal"
 
-#: includes/class-fictop-core.php:612
+#: includes/class-fictop-core.php:629
 msgid "Your account has been suspended. You can still read stories, but making stories and chapters visible and using interactions are disabled."
 msgstr "Akun Anda telah ditangguhkan. Anda masih dapat membaca cerita, tetapi tidak dapat menampilkan cerita dan bab atau berinteraksi."
 
-#: includes/class-fictop-core.php:673
+#: includes/class-fictop-core.php:690
 msgid "Your account suspension has been lifted. You can now make stories and chapters visible and interact again."
 msgstr "Penangguhan akun Anda telah dicabut. Anda kini dapat menampilkan cerita dan bab serta berinteraksi lagi."
 
-#: includes/class-fictop-core.php:960
+#: includes/class-fictop-core.php:977
 msgid "Switch fanfiction frontend preview mode"
 msgstr "Ubah mode pratinjau situs"
 
-#: includes/class-fictop-core.php:969
+#: includes/class-fictop-core.php:986
 msgid "See as"
 msgstr "Lihat sebagai"
 
-#: includes/class-fictop-core.php:978
+#: includes/class-fictop-core.php:995
 msgid "(Current)"
 msgstr "(Saat ini)"
 
-#: includes/class-fictop-core.php:1065
-#: includes/class-fictop-core.php:1192
+#: includes/class-fictop-core.php:1082
+#: includes/class-fictop-core.php:1209
 #: includes/class-fictop-post-types.php:61
-#: includes/functions.php:2647
-#: includes/functions.php:2653
-#: includes/functions.php:2755
+#: includes/functions.php:2649
+#: includes/functions.php:2655
+#: includes/functions.php:2757
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1015
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:89
 msgid "Edit Story"
 msgstr "Sunting cerita"
 
-#: includes/class-fictop-core.php:1076
+#: includes/class-fictop-core.php:1093
 #: assets/js/fictopolis-frontend.js:280
 msgid "Delete Story"
 msgstr "Hapus cerita"
 
-#: includes/class-fictop-core.php:1098
-#: includes/class-fictop-core.php:1219
+#: includes/class-fictop-core.php:1115
+#: includes/class-fictop-core.php:1236
 msgid "Unfeature Story"
 msgstr "Batalkan unggulan cerita"
 
-#: includes/class-fictop-core.php:1099
-#: includes/class-fictop-core.php:1220
+#: includes/class-fictop-core.php:1116
+#: includes/class-fictop-core.php:1237
 msgid "Feature Story"
 msgstr "Jadikan cerita unggulan"
 
-#: includes/class-fictop-core.php:1121
-#: includes/functions.php:2470
+#: includes/class-fictop-core.php:1138
+#: includes/functions.php:2472
 msgid "Unblock Story"
 msgstr "Buka blokir cerita"
 
-#: includes/class-fictop-core.php:1121
-#: includes/class-fictop-core.php:1690
-#: includes/class-fictop-core.php:1697
-#: includes/functions.php:2477
+#: includes/class-fictop-core.php:1138
+#: includes/class-fictop-core.php:1707
+#: includes/class-fictop-core.php:1714
+#: includes/functions.php:2479
 #: assets/js/fictopolis-admin-bar.js:92
 #: assets/js/fictopolis-admin-bar.js:102
 msgid "Block Story"
 msgstr "Blokir cerita"
 
-#: includes/class-fictop-core.php:1152
-#: includes/class-fictop-core.php:1676
+#: includes/class-fictop-core.php:1169
+#: includes/class-fictop-core.php:1693
 #: includes/class-fictop-stories-table.php:114
 #: includes/class-fictop-stories-table.php:621
 msgid "Change Author"
 msgstr "Ganti penulis"
 
-#: includes/class-fictop-core.php:1181
+#: includes/class-fictop-core.php:1198
 #: includes/class-fictop-post-types.php:127
-#: includes/functions.php:2740
-#: includes/functions.php:2746
+#: includes/functions.php:2742
+#: includes/functions.php:2748
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:136
 msgid "Edit Chapter"
 msgstr "Sunting bab"
 
-#: includes/class-fictop-core.php:1208
-#: includes/class-fictop-core.php:1747
-#: includes/functions.php:2702
-#: includes/functions.php:2795
+#: includes/class-fictop-core.php:1225
+#: includes/class-fictop-core.php:1764
+#: includes/functions.php:2704
+#: includes/functions.php:2797
 msgid "Message Author"
 msgstr "Kirim pesan ke penulis"
 
-#: includes/class-fictop-core.php:1243
-#: includes/functions.php:2547
+#: includes/class-fictop-core.php:1260
+#: includes/functions.php:2549
 msgid "Unblock Chapter"
 msgstr "Buka blokir bab"
 
-#: includes/class-fictop-core.php:1243
-#: includes/class-fictop-core.php:1690
-#: includes/class-fictop-core.php:1697
-#: includes/functions.php:2554
+#: includes/class-fictop-core.php:1260
+#: includes/class-fictop-core.php:1707
+#: includes/class-fictop-core.php:1714
+#: includes/functions.php:2556
 #: templates/template-story-form.php:1536
 #: templates/template-story-form.php:1538
 #: assets/js/fictopolis-admin-bar.js:92
@@ -3536,185 +3536,185 @@ msgstr "Buka blokir bab"
 msgid "Block Chapter"
 msgstr "Blokir bab"
 
-#: includes/class-fictop-core.php:1271
-#: includes/class-fictop-core.php:1656
+#: includes/class-fictop-core.php:1288
+#: includes/class-fictop-core.php:1673
 #: includes/class-fictop-stories-table.php:684
 msgid "Change Story Author"
 msgstr "Ganti penulis cerita"
 
-#: includes/class-fictop-core.php:1300
+#: includes/class-fictop-core.php:1317
 #: includes/class-fictop-menu.php:111
-#: includes/functions.php:2829
-#: includes/functions.php:3313
+#: includes/functions.php:2831
+#: includes/functions.php:3315
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1021
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:238
 #: templates/template-dashboard.php:124
-#: templates/template-dashboard.php:200
+#: templates/template-dashboard.php:203
 #: templates/template-edit-profile.php:88
 msgid "Edit Profile"
 msgstr "Sunting profil"
 
-#: includes/class-fictop-core.php:1314
-#: includes/class-fictop-core.php:1771
-#: includes/functions.php:2863
+#: includes/class-fictop-core.php:1331
+#: includes/class-fictop-core.php:1788
+#: includes/functions.php:2865
 msgid "Message User"
 msgstr "Kirim pesan ke pengguna"
 
-#: includes/class-fictop-core.php:1328
-#: includes/class-fictop-core.php:1783
-#: includes/class-fictop-core.php:1785
-#: includes/class-fictop-core.php:2053
-#: includes/functions.php:2871
-#: includes/functions.php:2882
+#: includes/class-fictop-core.php:1345
+#: includes/class-fictop-core.php:1800
+#: includes/class-fictop-core.php:1802
+#: includes/class-fictop-core.php:2070
+#: includes/functions.php:2873
+#: includes/functions.php:2884
 msgid "Unblock User"
 msgstr "Buka blokir pengguna"
 
-#: includes/class-fictop-core.php:1328
-#: includes/class-fictop-core.php:1782
-#: includes/class-fictop-core.php:1785
-#: includes/class-fictop-core.php:2052
-#: includes/functions.php:2870
-#: includes/functions.php:2882
+#: includes/class-fictop-core.php:1345
+#: includes/class-fictop-core.php:1799
+#: includes/class-fictop-core.php:1802
+#: includes/class-fictop-core.php:2069
+#: includes/functions.php:2872
+#: includes/functions.php:2884
 msgid "Block User"
 msgstr "Blokir pengguna"
 
-#: includes/class-fictop-core.php:1346
+#: includes/class-fictop-core.php:1363
 msgid "You are not allowed to change the preview mode."
 msgstr "Anda tidak dapat mengubah mode pratinjau."
 
-#: includes/class-fictop-core.php:1369
+#: includes/class-fictop-core.php:1386
 msgid "You are not allowed to feature stories."
 msgstr "Anda tidak dapat menjadikan cerita unggulan."
 
-#: includes/class-fictop-core.php:1376
-#: includes/class-fictop-core.php:1406
-#: includes/class-fictop-core.php:2265
+#: includes/class-fictop-core.php:1393
+#: includes/class-fictop-core.php:1423
+#: includes/class-fictop-core.php:2282
 msgid "Invalid story."
 msgstr "Cerita tidak valid."
 
-#: includes/class-fictop-core.php:1399
+#: includes/class-fictop-core.php:1416
 msgid "You are not allowed to block stories."
 msgstr "Anda tidak dapat memblokir cerita."
 
-#: includes/class-fictop-core.php:1551
-#: includes/functions.php:6024
+#: includes/class-fictop-core.php:1568
+#: includes/functions.php:6026
 msgid "Your account has been suspended."
 msgstr "Akun Anda telah ditangguhkan."
 
-#: includes/class-fictop-core.php:1566
+#: includes/class-fictop-core.php:1583
 msgid "You can view your content but cannot create or edit stories."
 msgstr "Anda dapat melihat konten Anda, tetapi tidak dapat membuat atau menyunting cerita."
 
-#: includes/class-fictop-core.php:1575
-#: includes/functions.php:6511
-#: templates/template-dashboard.php:554
+#: includes/class-fictop-core.php:1592
+#: includes/functions.php:6513
+#: templates/template-dashboard.php:557
 msgid "Messaging Unavailable"
 msgstr "Pesan tidak tersedia"
 
-#: includes/class-fictop-core.php:1586
-#: includes/class-fictop-core.php:1588
-#: includes/class-fictop-core.php:2019
-#: includes/functions.php:6521
+#: includes/class-fictop-core.php:1603
+#: includes/class-fictop-core.php:1605
+#: includes/class-fictop-core.php:2036
 #: includes/functions.php:6523
-#: templates/template-dashboard.php:344
-#: templates/template-dashboard.php:563
-#: templates/template-dashboard.php:565
+#: includes/functions.php:6525
+#: templates/template-dashboard.php:347
+#: templates/template-dashboard.php:566
+#: templates/template-dashboard.php:568
 msgid "Open Moderation Chat"
 msgstr "Buka percakapan dengan moderasi"
 
-#: includes/class-fictop-core.php:1588
-#: includes/functions.php:6523
+#: includes/class-fictop-core.php:1605
+#: includes/functions.php:6525
 msgid "Message Moderation"
 msgstr "Hubungi moderasi"
 
-#: includes/class-fictop-core.php:1657
+#: includes/class-fictop-core.php:1674
 msgid "Changing the author removes the original author edit ownership for this story."
 msgstr "Jika penulis diganti, penulis asli tidak dapat lagi menyunting cerita ini."
 
-#: includes/class-fictop-core.php:1658
+#: includes/class-fictop-core.php:1675
 msgid "Select the new author"
 msgstr "Pilih penulis baru"
 
-#: includes/class-fictop-core.php:1660
+#: includes/class-fictop-core.php:1677
 #: includes/class-fictop-stories-table.php:694
 msgid "-- Select Author --"
 msgstr "-- Pilih penulis --"
 
-#: includes/class-fictop-core.php:1692
+#: includes/class-fictop-core.php:1709
 #: assets/js/fictopolis-admin-bar.js:98
 msgid "Choose a reason and optional details for the author before blocking this story."
 msgstr "Pilih alasan dan, jika mau, detail untuk penulis sebelum memblokir cerita ini."
 
-#: includes/class-fictop-core.php:1693
+#: includes/class-fictop-core.php:1710
 #: templates/template-story-form.php:1537
 #: assets/js/fictopolis-admin-bar.js:97
 msgid "Choose a reason and optional details for the author before blocking this chapter."
 msgstr "Pilih alasan dan, jika mau, detail untuk penulis sebelum memblokir bab ini."
 
-#: includes/class-fictop-core.php:1708
+#: includes/class-fictop-core.php:1725
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1242
 msgid "Select a reason:"
 msgstr "Pilih alasan:"
 
-#: includes/class-fictop-core.php:1716
+#: includes/class-fictop-core.php:1733
 msgid "Optional details for the author:"
 msgstr "Detail opsional untuk penulis:"
 
-#: includes/class-fictop-core.php:1717
+#: includes/class-fictop-core.php:1734
 msgid "Add a short explanation for the author."
 msgstr "Tulis penjelasan singkat untuk penulis."
 
-#: includes/class-fictop-core.php:1746
-#: includes/class-fictop-core.php:1770
-#: includes/class-fictop-core.php:2020
-#: includes/functions.php:2687
-#: includes/functions.php:2780
-#: includes/functions.php:2848
-#: templates/template-dashboard.php:347
+#: includes/class-fictop-core.php:1763
+#: includes/class-fictop-core.php:1787
+#: includes/class-fictop-core.php:2037
+#: includes/functions.php:2689
+#: includes/functions.php:2782
+#: includes/functions.php:2850
+#: templates/template-dashboard.php:350
 msgid "Open Conversation"
 msgstr "Buka percakapan"
 
-#: includes/class-fictop-core.php:1994
+#: includes/class-fictop-core.php:2011
 msgid "Rating submitted!"
 msgstr "Penilaian terkirim!"
 
-#: includes/class-fictop-core.php:1995
+#: includes/class-fictop-core.php:2012
 msgid "Rating updated!"
 msgstr "Penilaian diperbarui!"
 
-#: includes/class-fictop-core.php:2001
+#: includes/class-fictop-core.php:2018
 msgid "Subscription successful!"
 msgstr "Langganan berhasil!"
 
-#: includes/class-fictop-core.php:2003
+#: includes/class-fictop-core.php:2020
 msgid "Too many requests. Please wait a moment."
 msgstr "Terlalu banyak permintaan. Tunggu sebentar."
 
-#: includes/class-fictop-core.php:2004
+#: includes/class-fictop-core.php:2021
 msgid "You must be logged in to do that."
 msgstr "Anda harus masuk untuk melakukannya."
 
-#: includes/class-fictop-core.php:2005
+#: includes/class-fictop-core.php:2022
 msgid "Copied link."
 msgstr "Tautan disalin."
 
-#: includes/class-fictop-core.php:2006
+#: includes/class-fictop-core.php:2023
 msgid "Copy this link:"
 msgstr "Salin tautan ini:"
 
-#: includes/class-fictop-core.php:2008
+#: includes/class-fictop-core.php:2025
 msgid "Please choose a report reason."
 msgstr "Pilih alasan laporan."
 
-#: includes/class-fictop-core.php:2009
+#: includes/class-fictop-core.php:2026
 msgid "Please add details when selecting Other."
 msgstr "Berikan detail tambahan jika memilih “Lainnya”."
 
-#: includes/class-fictop-core.php:2011
+#: includes/class-fictop-core.php:2028
 msgid "Reported"
 msgstr "Dilaporkan"
 
-#: includes/class-fictop-core.php:2012
+#: includes/class-fictop-core.php:2029
 #: includes/class-fictop-moderation-table.php:49
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:759
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:760
@@ -3723,15 +3723,15 @@ msgstr "Dilaporkan"
 msgid "Report"
 msgstr "Laporkan"
 
-#: includes/class-fictop-core.php:2014
+#: includes/class-fictop-core.php:2031
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "reCAPTCHA tidak dapat dimuat. Segarkan halaman lalu coba lagi."
 
-#: includes/class-fictop-core.php:2015
+#: includes/class-fictop-core.php:2032
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "Selesaikan verifikasi reCAPTCHA lalu coba lagi."
 
-#: includes/class-fictop-core.php:2016
+#: includes/class-fictop-core.php:2033
 #: includes/class-fictop-featured-stories.php:508
 #: includes/class-fictop-featured-stories.php:512
 #: includes/class-fictop-stories-table.php:109
@@ -3739,178 +3739,178 @@ msgstr "Selesaikan verifikasi reCAPTCHA lalu coba lagi."
 msgid "Feature"
 msgstr "Jadikan unggulan"
 
-#: includes/class-fictop-core.php:2017
+#: includes/class-fictop-core.php:2034
 msgid "Unfeature"
 msgstr "Batalkan unggulan"
 
-#: includes/class-fictop-core.php:2021
+#: includes/class-fictop-core.php:2038
 #: includes/class-fictop-moderation-messages.php:343
 msgid "Failed to send message. Please try again."
 msgstr "Pesan tidak dapat dikirim. Silakan coba lagi."
 
-#: includes/class-fictop-core.php:2023
+#: includes/class-fictop-core.php:2040
 msgid "Please enter a message before sending."
 msgstr "Tulis pesan sebelum mengirim."
 
-#: includes/class-fictop-core.php:2025
+#: includes/class-fictop-core.php:2042
 msgid "No messages yet. Send the first message to moderation."
 msgstr "Belum ada pesan. Kirim pesan pertama ke moderasi."
 
-#: includes/class-fictop-core.php:2026
+#: includes/class-fictop-core.php:2043
 msgid "No messages yet in this conversation."
 msgstr "Belum ada pesan dalam percakapan ini."
 
-#: includes/class-fictop-core.php:2027
+#: includes/class-fictop-core.php:2044
 msgid "New moderator reply"
 msgstr "Balasan baru dari moderator"
 
-#: includes/class-fictop-core.php:2028
+#: includes/class-fictop-core.php:2045
 msgid "This conversation is closed."
 msgstr "Percakapan ini ditutup."
 
-#: includes/class-fictop-core.php:2029
+#: includes/class-fictop-core.php:2046
 msgid "Moderation has not started this conversation yet."
 msgstr "Moderasi belum memulai percakapan ini."
 
-#: includes/class-fictop-core.php:2030
+#: includes/class-fictop-core.php:2047
 msgid "Preview mode: this account is not actually banned."
 msgstr "Mode pratinjau: akun ini tidak benar-benar ditangguhkan."
 
-#: includes/class-fictop-core.php:2031
-#: includes/functions.php:6372
+#: includes/class-fictop-core.php:2048
+#: includes/functions.php:6374
 msgid "Moderation Chat"
 msgstr "Percakapan dengan moderasi"
 
-#: includes/class-fictop-core.php:2032
+#: includes/class-fictop-core.php:2049
 msgid "Direct Moderation Message"
 msgstr "Pesan langsung dari moderasi"
 
-#: includes/class-fictop-core.php:2033
+#: includes/class-fictop-core.php:2050
 msgid "Use this chat to discuss a restriction with moderators."
 msgstr "Gunakan percakapan ini untuk berbicara dengan moderator tentang pembatasan."
 
-#: includes/class-fictop-core.php:2034
+#: includes/class-fictop-core.php:2051
 msgid "Use this chat to reply to a moderator-initiated conversation."
 msgstr "Gunakan percakapan ini untuk membalas pesan dari moderasi."
 
-#: includes/class-fictop-core.php:2035
+#: includes/class-fictop-core.php:2052
 msgid "Use this chat to send direct messages to this user."
 msgstr "Gunakan percakapan ini untuk mengirim pesan langsung ke pengguna ini."
 
-#: includes/class-fictop-core.php:2036
-#: includes/class-fictop-core.php:2037
-#: includes/functions.php:6382
+#: includes/class-fictop-core.php:2053
+#: includes/class-fictop-core.php:2054
+#: includes/functions.php:6384
 msgid "Send message:"
 msgstr "Kirim pesan:"
 
-#: includes/class-fictop-core.php:2038
+#: includes/class-fictop-core.php:2055
 msgid "Write your message to moderation..."
 msgstr "Tulis pesan Anda untuk moderasi..."
 
-#: includes/class-fictop-core.php:2039
-#: includes/functions.php:6388
+#: includes/class-fictop-core.php:2056
+#: includes/functions.php:6390
 msgid "Write your message..."
 msgstr "Tulis pesan Anda..."
 
-#: includes/class-fictop-core.php:2040
-#: includes/class-fictop-core.php:2041
-#: includes/functions.php:6397
+#: includes/class-fictop-core.php:2057
+#: includes/class-fictop-core.php:2058
+#: includes/functions.php:6399
 msgid "Send Message"
 msgstr "Kirim pesan"
 
-#: includes/class-fictop-core.php:2043
+#: includes/class-fictop-core.php:2060
 msgid "Block this chapter? Authors will be limited to view-only access."
 msgstr "Blokir bab ini? Penulis hanya dapat melihatnya, tanpa menyunting."
 
-#: includes/class-fictop-core.php:2044
+#: includes/class-fictop-core.php:2061
 msgid "Unblock this chapter?"
 msgstr "Buka blokir bab ini?"
 
-#: includes/class-fictop-core.php:2046
-#: includes/class-fictop-core.php:2059
+#: includes/class-fictop-core.php:2063
+#: includes/class-fictop-core.php:2076
 msgid "Unblocking..."
 msgstr "Membuka blokir..."
 
 #. translators: %s: user display name
-#: includes/class-fictop-core.php:2055
+#: includes/class-fictop-core.php:2072
 #, php-format
 msgid "Block %s?"
 msgstr "Blokir %s?"
 
 #. translators: %s: user display name
-#: includes/class-fictop-core.php:2057
+#: includes/class-fictop-core.php:2074
 #, php-format
 msgid "Unblock %s?"
 msgstr "Buka blokir %s?"
 
-#: includes/class-fictop-core.php:2090
-#: templates/template-dashboard.php:953
+#: includes/class-fictop-core.php:2107
+#: templates/template-dashboard.php:956
 msgid "No recent activity"
 msgstr "Tidak ada aktivitas terbaru"
 
-#: includes/class-fictop-core.php:2091
-#: templates/template-dashboard.php:861
+#: includes/class-fictop-core.php:2108
+#: templates/template-dashboard.php:864
 msgid "Show more"
 msgstr "Tampilkan lebih banyak"
 
-#: includes/class-fictop-core.php:2092
+#: includes/class-fictop-core.php:2109
 #: includes/shortcodes/class-fictop-shortcodes-search.php:765
-#: templates/template-dashboard.php:865
+#: templates/template-dashboard.php:868
 msgid "Clear all"
 msgstr "Bersihkan semua"
 
-#: includes/class-fictop-core.php:2093
+#: includes/class-fictop-core.php:2110
 #: includes/class-fictop-moderation-table.php:673
-#: templates/template-dashboard.php:847
+#: templates/template-dashboard.php:850
 #: assets/js/fictopolis-frontend.js:2151
 msgid "Dismiss"
 msgstr "Tutup"
 
-#: includes/class-fictop-core.php:2113
+#: includes/class-fictop-core.php:2130
 msgid "Load more..."
 msgstr "Muat lebih banyak..."
 
 #. translators: %s: maximum size, e.g. "1 MB"
-#: includes/class-fictop-core.php:2158
+#: includes/class-fictop-core.php:2175
 #, php-format
 msgid "The image exceeds the maximum size of %s."
 msgstr "Gambar melebihi ukuran maksimum %s."
 
-#: includes/class-fictop-core.php:2164
+#: includes/class-fictop-core.php:2181
 #: templates/template-series-form.php:163
 msgid "Cover image"
 msgstr "Gambar sampul"
 
-#: includes/class-fictop-core.php:2165
+#: includes/class-fictop-core.php:2182
 msgid "Uploading..."
 msgstr "Mengunggah..."
 
-#: includes/class-fictop-core.php:2166
+#: includes/class-fictop-core.php:2183
 msgid "The upload failed. Please try again."
 msgstr "Unggahan gagal. Silakan coba lagi."
 
-#: includes/class-fictop-core.php:2167
+#: includes/class-fictop-core.php:2184
 msgid "Please choose an image file."
 msgstr "Pilih berkas gambar."
 
-#: includes/class-fictop-core.php:2191
-#: includes/class-fictop-core.php:2216
-#: includes/functions.php:3875
+#: includes/class-fictop-core.php:2208
+#: includes/class-fictop-core.php:2233
+#: includes/functions.php:3877
 #: includes/shortcodes/class-fictop-shortcodes-search.php:632
 msgid "Remove fandom"
 msgstr "Hapus fandom"
 
-#: includes/class-fictop-core.php:2215
+#: includes/class-fictop-core.php:2232
 #: templates/template-story-form.php:767
 msgid "Remove translation link"
 msgstr "Hapus tautan terjemahan"
 
-#: includes/class-fictop-core.php:2241
+#: includes/class-fictop-core.php:2258
 #: templates/template-story-form.php:812
 msgid "Remove co-author"
 msgstr "Hapus penulis bersama"
 
-#: includes/class-fictop-core.php:2242
+#: includes/class-fictop-core.php:2259
 #: includes/class-fictop-moderation-table.php:307
 #: includes/class-fictop-moderation-table.php:771
 #: templates/template-story-form.php:810
@@ -3918,36 +3918,36 @@ msgstr "Hapus penulis bersama"
 msgid "Pending"
 msgstr "Tertunda"
 
-#: includes/class-fictop-core.php:2264
+#: includes/class-fictop-core.php:2281
 msgid "Failed to process invitation response."
 msgstr "Balasan undangan tidak dapat diproses."
 
-#: includes/class-fictop-core.php:2424
-#: includes/class-fictop-core.php:2474
+#: includes/class-fictop-core.php:2441
+#: includes/class-fictop-core.php:2491
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "Detail tambahan pemblokiran maksimal 1000 karakter."
 
-#: includes/class-fictop-core.php:2776
+#: includes/class-fictop-core.php:2793
 msgid "Main page template"
 msgstr "Templat halaman utama"
 
-#: includes/class-fictop-core.php:2777
+#: includes/class-fictop-core.php:2794
 msgid "Single story template"
 msgstr "Templat cerita"
 
-#: includes/class-fictop-core.php:2778
+#: includes/class-fictop-core.php:2795
 msgid "Single chapter template"
 msgstr "Templat bab"
 
-#: includes/class-fictop-core.php:2821
+#: includes/class-fictop-core.php:2838
 msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
 msgstr "Folder “templates” plugin tidak ada atau tidak dapat dibaca. Pasang ulang plugin untuk memulihkannya."
 
-#: includes/class-fictop-core.php:2833
+#: includes/class-fictop-core.php:2850
 msgid "Some template files are missing:"
 msgstr "Beberapa berkas templat tidak ada:"
 
-#: includes/class-fictop-core.php:2839
+#: includes/class-fictop-core.php:2856
 msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
 msgstr "Beberapa halaman mungkin tidak berfungsi dengan baik sampai berkasnya kembali. Pasang ulang plugin untuk memulihkannya."
 
@@ -4068,7 +4068,7 @@ msgstr "Buat akun"
 #: includes/class-fictop-stories-table.php:72
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:278
 #: includes/shortcodes/class-fictop-shortcodes-search.php:717
-#: templates/template-dashboard.php:472
+#: templates/template-dashboard.php:475
 #: templates/template-story-view.php:61
 msgid "Views"
 msgstr "Dilihat"
@@ -4080,7 +4080,7 @@ msgstr "Dilihat"
 #: includes/class-fictop-post-types.php:122
 #: includes/class-fictop-settings.php:1070
 #: includes/functions.php:1389
-#: templates/template-dashboard.php:471
+#: templates/template-dashboard.php:474
 #: templates/template-story-form.php:1382
 #: templates/template-story-view.php:59
 #: templates/template-story-view.php:71
@@ -4155,8 +4155,8 @@ msgstr "Sampul"
 #: includes/class-fictop-taxonomies-admin.php:765
 #: includes/fictop-story-card.php:1121
 #: includes/functions.php:1392
-#: includes/functions.php:3817
-#: includes/functions.php:5264
+#: includes/functions.php:3819
+#: includes/functions.php:5266
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:117
 msgid "Fandoms"
 msgstr "Fandom"
@@ -4195,7 +4195,7 @@ msgstr "Ringkasan"
 #: includes/class-fictop-taxonomies.php:173
 #: includes/fictop-story-card.php:1184
 #: includes/functions.php:1390
-#: includes/functions.php:5254
+#: includes/functions.php:5256
 #: includes/shortcodes/class-fictop-shortcodes-search.php:442
 #: templates/template-story-form.php:602
 msgid "Genres"
@@ -4206,7 +4206,7 @@ msgstr "Genre"
 #: includes/class-fictop-taxonomies-admin.php:111
 #: includes/fictop-story-card.php:1214
 #: includes/functions.php:1393
-#: includes/functions.php:5283
+#: includes/functions.php:5285
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr "Peringatan"
@@ -4365,7 +4365,7 @@ msgstr "Langganan tidak dapat dibatalkan. Silakan coba lagi."
 
 #: includes/class-fictop-email-subscriptions.php:395
 #: includes/class-fictop-input-validation.php:63
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:646
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:684
 msgid "Invalid email address."
 msgstr "Alamat email tidak valid."
 
@@ -4581,6 +4581,7 @@ msgstr "Tidak ada cerita untuk diekspor."
 msgid "The file could not be written. Check the free disk space of the server."
 msgstr "Berkas tidak dapat ditulis. Periksa ruang disk yang tersisa di server."
 
+#. translators: %s: page title
 #: includes/class-fictop-fandoms.php:318
 #: includes/class-fictop-moderation-stamps.php:367
 #: includes/class-fictop-moderation-stamps.php:460
@@ -4590,10 +4591,10 @@ msgstr "Berkas tidak dapat ditulis. Periksa ruang disk yang tersisa di server."
 #: includes/class-fictop-settings.php:1156
 #: includes/class-fictop-settings.php:1166
 #: includes/class-fictop-stories-table.php:287
-#: includes/class-fictop-wizard.php:900
+#: includes/class-fictop-wizard.php:909
 #: includes/fictop-story-card.php:1220
 #: includes/shortcodes/class-fictop-shortcodes-story.php:705
-#: templates/template-dashboard.php:486
+#: templates/template-dashboard.php:489
 msgid "Unknown"
 msgstr "Tidak dikenal"
 
@@ -4630,7 +4631,7 @@ msgstr "Jadikan cerita unggulan"
 msgid "%1$s: new chapters on %2$s"
 msgstr "%1$s: bab baru di %2$s"
 
-#. translators: 1: story title, 2: site name
+#. translators: %s: site name
 #: includes/class-fictop-feeds.php:110
 #, php-format
 msgid "New chapters on %s"
@@ -4681,6 +4682,7 @@ msgstr "bagian dari %1$s, karya %2$s, diperbarui %3$s"
 msgid "✓ Read"
 msgstr "✓ Sudah dibaca"
 
+#. translators: %d: number of stories
 #. translators: %d: Number of stories
 #: includes/class-fictop-follows.php:597
 #: includes/shortcodes/class-fictop-shortcodes-search.php:975
@@ -4698,9 +4700,9 @@ msgstr "Pembaruan terakhir:"
 #. translators: %s: date
 #: includes/class-fictop-follows.php:757
 #: includes/functions.php:47
-#: includes/functions.php:5971
-#: includes/functions.php:6035
-#: includes/functions.php:6324
+#: includes/functions.php:5973
+#: includes/functions.php:6037
+#: includes/functions.php:6326
 #, php-format
 msgid "on %s"
 msgstr "pada %s"
@@ -4708,7 +4710,7 @@ msgstr "pada %s"
 #: includes/class-fictop-follows.php:812
 #: includes/class-fictop-url-config.php:347
 #: includes/class-fictop-url-schema.php:106
-#: includes/functions.php:2159
+#: includes/functions.php:2161
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:287
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:194
 #: templates/template-chapter-form.php:479
@@ -4719,7 +4721,7 @@ msgstr "Prolog"
 #: includes/class-fictop-follows.php:814
 #: includes/class-fictop-url-config.php:371
 #: includes/class-fictop-url-schema.php:128
-#: includes/functions.php:2161
+#: includes/functions.php:2163
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:289
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:196
 #: templates/template-chapter-form.php:504
@@ -4729,7 +4731,7 @@ msgstr "Epilog"
 
 #. translators: %s: chapter number
 #: includes/class-fictop-follows.php:817
-#: includes/functions.php:2164
+#: includes/functions.php:2166
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:292
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:199
 #: templates/template-story-form.php:1453
@@ -4840,8 +4842,8 @@ msgstr[0] "%s pengikut"
 msgstr[1] "%s pengikut"
 
 #: includes/class-fictop-home.php:443
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:137
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:175
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:141
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:179
 #: includes/shortcodes/class-fictop-shortcodes-user.php:721
 #: templates/template-chapter-form.php:137
 #: templates/template-dashboard.php:29
@@ -4924,6 +4926,7 @@ msgstr "Server ini tidak dapat membuka berkas ZIP. Minta penyedia hosting Anda m
 msgid "This is not a valid ZIP file."
 msgstr "Ini bukan berkas ZIP yang valid."
 
+#. translators: %d: position of the file in the list of chosen files
 #: includes/class-fictop-import.php:349
 #: includes/class-fictop-import.php:360
 #: includes/class-fictop-transfer-files.php:532
@@ -5252,13 +5255,13 @@ msgid "No rights reserved. Anyone can use, modify, or distribute this work for a
 msgstr "Tanpa hak yang dilindungi. Siapa pun boleh memakai, mengubah, atau menyebarkan karya ini untuk tujuan apa pun."
 
 #: includes/class-fictop-menu.php:74
-#: includes/functions.php:3216
-#: includes/functions.php:3531
+#: includes/functions.php:3218
+#: includes/functions.php:3533
 msgid "Home"
 msgstr "Beranda"
 
 #: includes/class-fictop-menu.php:75
-#: includes/functions.php:3467
+#: includes/functions.php:3469
 msgid "Browse"
 msgstr "Jelajahi"
 
@@ -5290,8 +5293,8 @@ msgstr "Paling populer"
 #: includes/class-fictop-menu.php:96
 #: includes/class-fictop-templates.php:878
 #: includes/class-fictop-url-manager.php:1059
-#: includes/functions.php:3431
-#: includes/functions.php:3451
+#: includes/functions.php:3433
+#: includes/functions.php:3453
 msgid "Members"
 msgstr "Anggota"
 
@@ -5305,14 +5308,14 @@ msgstr "Tulis cerita"
 #: includes/class-fictop-url-config.php:409
 #: includes/class-fictop-url-manager.php:1055
 #: includes/class-fictop-url-schema.php:175
-#: includes/functions.php:2671
-#: includes/functions.php:2764
-#: includes/functions.php:3225
-#: includes/functions.php:3233
-#: includes/functions.php:3264
-#: includes/functions.php:3308
-#: includes/functions.php:3399
-#: includes/functions.php:3415
+#: includes/functions.php:2673
+#: includes/functions.php:2766
+#: includes/functions.php:3227
+#: includes/functions.php:3235
+#: includes/functions.php:3266
+#: includes/functions.php:3310
+#: includes/functions.php:3401
+#: includes/functions.php:3417
 msgid "Dashboard"
 msgstr "Dasbor"
 
@@ -5348,7 +5351,7 @@ msgid "This menu does not exist or already has the Fanfiction items."
 msgstr "Menu ini tidak ada atau sudah memiliki item Fanfiction."
 
 #: includes/class-fictop-menu.php:371
-#: includes/class-fictop-wizard.php:959
+#: includes/class-fictop-wizard.php:974
 msgid "Do not change my menus"
 msgstr "Jangan ubah menu saya"
 
@@ -5422,8 +5425,9 @@ msgstr "Ditangguhkan"
 #: includes/class-fictop-messages-table.php:480
 #: includes/class-fictop-privacy.php:217
 #: includes/class-fictop-privacy.php:283
-#: includes/class-fictop-wizard.php:918
-#: includes/class-fictop-wizard.php:1064
+#: includes/class-fictop-wizard.php:927
+#: includes/class-fictop-wizard.php:933
+#: includes/class-fictop-wizard.php:1079
 #: includes/functions.php:1441
 #: includes/functions.php:1442
 #: templates/template-story-form.php:537
@@ -5434,8 +5438,9 @@ msgstr "Ya"
 
 #: includes/class-fictop-messages-table.php:481
 #: includes/class-fictop-privacy.php:217
-#: includes/class-fictop-wizard.php:918
-#: includes/class-fictop-wizard.php:1065
+#: includes/class-fictop-wizard.php:927
+#: includes/class-fictop-wizard.php:933
+#: includes/class-fictop-wizard.php:1080
 #: includes/functions.php:1441
 #: includes/functions.php:1442
 #: templates/template-story-form.php:538
@@ -5669,8 +5674,8 @@ msgstr "Koleksi:"
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
 #: includes/shortcodes/class-fictop-shortcodes-stats.php:674
 #: templates/template-collection-form.php:54
-#: templates/template-dashboard.php:350
-#: templates/template-dashboard.php:677
+#: templates/template-dashboard.php:353
+#: templates/template-dashboard.php:680
 #: templates/template-series-form.php:56
 msgid "Story"
 msgid_plural "Stories"
@@ -5686,7 +5691,7 @@ msgstr[1] "Cerita"
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:276
 #: includes/shortcodes/class-fictop-shortcodes-stats.php:679
 #: templates/template-chapter-form.php:491
-#: templates/template-dashboard.php:350
+#: templates/template-dashboard.php:353
 msgid "Chapter"
 msgid_plural "Chapters"
 msgstr[0] "Bab"
@@ -5747,15 +5752,15 @@ msgstr "Semua jenis"
 #: includes/class-fictop-privacy.php:218
 #: includes/class-fictop-settings.php:1065
 #: includes/class-fictop-templates.php:868
-#: includes/functions.php:3321
-#: includes/functions.php:3341
-#: includes/functions.php:3375
-#: includes/functions.php:3387
-#: includes/functions.php:3459
+#: includes/functions.php:3323
+#: includes/functions.php:3343
+#: includes/functions.php:3377
+#: includes/functions.php:3389
+#: includes/functions.php:3461
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
-#: templates/template-dashboard.php:639
-#: templates/template-dashboard.php:716
+#: templates/template-dashboard.php:642
+#: templates/template-dashboard.php:719
 #: templates/template-profile-view.php:55
 msgid "Stories"
 msgstr "Cerita"
@@ -5870,7 +5875,7 @@ msgstr "Data pelapor tidak diberikan."
 msgid "Reporter user ID: %d"
 msgstr "ID pengguna pelapor: %d"
 
-#. translators: %d: user ID
+#. translators: %s: IP address
 #: includes/class-fictop-moderation-table.php:1218
 #, php-format
 msgid "Reporter IP: %s"
@@ -5926,7 +5931,7 @@ msgstr "Penulis dihapus dari daftar hitam."
 msgid "User ID: %d"
 msgstr "ID pengguna: %d"
 
-#. translators: %d: user ID
+#. translators: %s: IP address
 #: includes/class-fictop-moderation-table.php:1288
 #, php-format
 msgid "IP: %s"
@@ -6257,7 +6262,7 @@ msgid "Story Status Change"
 msgstr "Perubahan status cerita"
 
 #: includes/class-fictop-notifications.php:703
-#: includes/functions.php:6485
+#: includes/functions.php:6487
 msgid "Account Suspended"
 msgstr "Akun ditangguhkan"
 
@@ -6396,7 +6401,7 @@ msgstr "Tambah cerita baru"
 
 #: includes/class-fictop-post-types.php:62
 #: templates/template-chapter-form.php:235
-#: templates/template-dashboard.php:233
+#: templates/template-dashboard.php:236
 #: templates/template-story-form.php:102
 msgid "View Story"
 msgstr "Lihat cerita"
@@ -6517,7 +6522,7 @@ msgid "Fanfiction story chapters"
 msgstr "Bab cerita fanfiction"
 
 #: includes/class-fictop-post-types.php:187
-#: templates/template-dashboard.php:678
+#: templates/template-dashboard.php:681
 msgid "Series"
 msgstr "Seri"
 
@@ -6587,7 +6592,7 @@ msgstr "Nomor bab"
 #: includes/shortcodes/class-fictop-shortcodes-user.php:319
 #: includes/shortcodes/class-fictop-shortcodes-user.php:323
 #: includes/shortcodes/class-fictop-shortcodes-user.php:804
-#: templates/template-dashboard.php:777
+#: templates/template-dashboard.php:780
 msgid "Notifications"
 msgstr "Notifikasi"
 
@@ -6706,7 +6711,7 @@ msgid "Fanfiction Reader"
 msgstr "Pembaca fanfiction"
 
 #: includes/class-fictop-roles-caps.php:178
-#: includes/class-fictop-wizard.php:586
+#: includes/class-fictop-wizard.php:595
 msgid "Fanfiction Moderator"
 msgstr "Moderator fanfiction"
 
@@ -6739,7 +6744,7 @@ msgid "Your account has been temporarily suspended."
 msgstr "Akun Anda ditangguhkan sementara."
 
 #: includes/class-fictop-security.php:433
-#: includes/functions.php:2247
+#: includes/functions.php:2249
 msgid "You must be logged in to access this page."
 msgstr "Anda harus masuk untuk mengakses halaman ini."
 
@@ -6778,7 +6783,7 @@ msgstr "Cerita ini tidak memiliki penulis yang dapat menerima undangan."
 
 #. translators: 1: user name, 2: story title, 3: series title
 #: includes/class-fictop-series.php:421
-#: templates/template-dashboard.php:267
+#: templates/template-dashboard.php:270
 #, php-format
 msgid "%1$s is asking to add \"%2$s\" to the series \"%3$s\"."
 msgstr "%1$s ingin menambahkan “%2$s” ke seri “%3$s”."
@@ -6851,7 +6856,7 @@ msgid "Series deleted. Its stories were kept."
 msgstr "Seri dihapus. Ceritanya tetap ada."
 
 #: includes/class-fictop-series.php:730
-#: templates/template-dashboard.php:268
+#: templates/template-dashboard.php:271
 msgid "Someone"
 msgstr "Seseorang"
 
@@ -6871,6 +6876,7 @@ msgstr "Cache tema dihapus. Segarkan halaman ini untuk melihat status templat sa
 msgid "%d pages updated!"
 msgstr "%d halaman diperbarui!"
 
+#. translators: %d: number of pages
 #: includes/class-fictop-settings.php:513
 msgid "System pages now have the correct template assigned."
 msgstr "Halaman sistem kini memakai templat yang benar."
@@ -7591,8 +7597,8 @@ msgid "Require reCAPTCHA verification for logged-in users too (recommended for h
 msgstr "Wajibkan verifikasi reCAPTCHA juga untuk pengguna yang sudah masuk (disarankan untuk situs yang perlu keamanan tinggi)"
 
 #: includes/class-fictop-settings.php:1862
-#: includes/class-fictop-wizard.php:522
-#: includes/class-fictop-wizard.php:917
+#: includes/class-fictop-wizard.php:531
+#: includes/class-fictop-wizard.php:932
 msgid "Usage statistics"
 msgstr "Statistik penggunaan"
 
@@ -7898,7 +7904,7 @@ msgstr "Belum ada email yang dikirim."
 
 #: includes/class-fictop-settings.php:3133
 #: includes/class-fictop-settings.php:3150
-#: includes/class-fictop-wizard.php:614
+#: includes/class-fictop-wizard.php:623
 msgid "User"
 msgstr "Pengguna"
 
@@ -7940,7 +7946,7 @@ msgid "Chapter Count"
 msgstr "Jumlah bab"
 
 #: includes/class-fictop-stories-table.php:71
-#: templates/template-dashboard.php:717
+#: templates/template-dashboard.php:720
 #: templates/template-story-form.php:1434
 #: templates/template-story-form.php:1489
 msgid "Visibility"
@@ -8224,8 +8230,8 @@ msgid "Example: set this to 16 to require confirmation for 16+ and 18+ stories."
 msgstr "Contoh: dengan 16, konfirmasi diminta untuk cerita 16+ dan 18+."
 
 #: includes/class-fictop-taxonomies-admin.php:237
-#: includes/class-fictop-wizard.php:736
-#: includes/class-fictop-wizard.php:999
+#: includes/class-fictop-wizard.php:745
+#: includes/class-fictop-wizard.php:1014
 msgid "Fandom Classification"
 msgstr "Klasifikasi fandom"
 
@@ -8247,7 +8253,7 @@ msgstr "Aktifkan sistem bahasa cerita. Penulis dapat memilih bahasa yang dipakai
 
 #: includes/class-fictop-taxonomies-admin.php:260
 #: includes/shortcodes/class-fictop-shortcodes-user.php:641
-#: templates/template-dashboard.php:942
+#: templates/template-dashboard.php:945
 msgid "Save Settings"
 msgstr "Simpan pengaturan"
 
@@ -8891,15 +8897,15 @@ msgstr "Tidak ada isi bawaan untuk halaman ini."
 
 #: includes/class-fictop-templates.php:853
 #: includes/class-fictop-url-config.php:421
-#: includes/functions.php:3475
+#: includes/functions.php:3477
 #: templates/template-edit-profile.php:21
 msgid "Login"
 msgstr "Masuk"
 
 #: includes/class-fictop-templates.php:858
 #: includes/class-fictop-url-config.php:425
-#: includes/functions.php:3483
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:263
+#: includes/functions.php:3485
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:267
 #: includes/shortcodes/class-fictop-shortcodes-user.php:724
 msgid "Register"
 msgstr "Buat akun"
@@ -8907,18 +8913,18 @@ msgstr "Buat akun"
 #: includes/class-fictop-templates.php:863
 #: includes/class-fictop-url-config.php:429
 #: includes/class-fictop-url-schema.php:162
-#: includes/functions.php:3491
+#: includes/functions.php:3493
 msgid "Password Reset"
 msgstr "Atur ulang kata sandi"
 
 #: includes/class-fictop-templates.php:883
-#: includes/functions.php:3499
+#: includes/functions.php:3501
 #: assets/js/fictopolis-admin.js:1306
 msgid "Error"
 msgstr "Kesalahan"
 
 #: includes/class-fictop-templates.php:888
-#: includes/functions.php:3507
+#: includes/functions.php:3509
 msgid "Maintenance"
 msgstr "Pemeliharaan"
 
@@ -8968,7 +8974,7 @@ msgstr "Perbaiki sekarang"
 
 #: includes/class-fictop-templates.php:1193
 #: includes/class-fictop-wizard.php:459
-#: includes/class-fictop-wizard.php:1139
+#: includes/class-fictop-wizard.php:1154
 msgid "Go to Settings"
 msgstr "Buka pengaturan"
 
@@ -9103,7 +9109,7 @@ msgstr "Ini adalah slug utama yang menentukan struktur situs. Slug ini muncul di
 #: includes/class-fictop-url-config.php:238
 #: includes/class-fictop-url-config.php:768
 #: includes/class-fictop-url-schema.php:58
-#: includes/class-fictop-wizard.php:978
+#: includes/class-fictop-wizard.php:993
 msgid "Base Slug"
 msgstr "Slug dasar"
 
@@ -9327,7 +9333,7 @@ msgid "URL mode switched successfully to \"%s\". All pages have been rebuilt."
 msgstr "Mode URL diubah menjadi “%s”. Semua halaman dibangun ulang."
 
 #: includes/class-fictop-url-config.php:1146
-#: includes/class-fictop-wizard.php:970
+#: includes/class-fictop-wizard.php:985
 msgid "Base Slug Mode"
 msgstr "Mode slug dasar"
 
@@ -9568,20 +9574,20 @@ msgstr "Kebijakan privasi"
 
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:1050
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:191
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:195
 msgid "Username"
 msgstr "Nama pengguna"
 
 #: includes/class-fictop-users-admin.php:57
 #: includes/class-fictop-users-admin.php:1051
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:227
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:231
 #: templates/template-edit-profile.php:97
 msgid "Display Name"
 msgstr "Nama tampilan"
 
 #: includes/class-fictop-users-admin.php:58
 #: includes/class-fictop-users-admin.php:1052
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:209
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:213
 msgid "Email"
 msgstr "Email"
 
@@ -9614,7 +9620,7 @@ msgid "Remove Fanfiction Roles"
 msgstr "Hapus peran fanfiction"
 
 #: includes/class-fictop-users-admin.php:193
-#: includes/class-fictop-wizard.php:615
+#: includes/class-fictop-wizard.php:624
 msgid "Administrator"
 msgstr "Administrator"
 
@@ -9714,7 +9720,7 @@ msgstr "Cari pengguna"
 
 #: includes/class-fictop-users-admin.php:963
 #: includes/class-fictop-wizard.php:98
-#: includes/class-fictop-wizard.php:1073
+#: includes/class-fictop-wizard.php:1088
 msgid "User Roles"
 msgstr "Peran pengguna"
 
@@ -10143,7 +10149,7 @@ msgid "This wizard will help you set up your fanfiction platform in just a few s
 msgstr "Wisaya ini membantu Anda menyiapkan platform fanfiction dalam beberapa langkah."
 
 #: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:966
+#: includes/class-fictop-wizard.php:981
 msgid "URL Settings"
 msgstr "Pengaturan URL"
 
@@ -10156,7 +10162,7 @@ msgid "Assign moderators and administrators"
 msgstr "Tetapkan moderator dan administrator"
 
 #: includes/class-fictop-wizard.php:103
-#: includes/class-fictop-wizard.php:702
+#: includes/class-fictop-wizard.php:711
 msgid "Taxonomy and Classification"
 msgstr "Taksonomi dan klasifikasi"
 
@@ -10197,9 +10203,9 @@ msgid "Completing setup..."
 msgstr "Menyelesaikan pengaturan..."
 
 #: includes/class-fictop-wizard.php:292
-#: includes/class-fictop-wizard.php:1210
+#: includes/class-fictop-wizard.php:1225
 #: includes/shortcodes/class-fictop-shortcodes-user.php:582
-#: templates/template-dashboard.php:888
+#: templates/template-dashboard.php:891
 msgid "Settings saved successfully!"
 msgstr "Pengaturan disimpan!"
 
@@ -10245,346 +10251,346 @@ msgstr "Menjalankan ulang wisaya tidak disarankan. Jika Anda mengubah pengaturan
 msgid "Run Wizard Again"
 msgstr "Jalankan ulang wisaya"
 
-#: includes/class-fictop-wizard.php:581
+#: includes/class-fictop-wizard.php:590
 msgid "Assign User Roles"
 msgstr "Tetapkan peran pengguna"
 
-#: includes/class-fictop-wizard.php:582
+#: includes/class-fictop-wizard.php:591
 msgid "You can assign existing WordPress users to fanfiction-specific roles:"
 msgstr "Anda dapat memberikan peran khusus fanfiction kepada pengguna WordPress yang ada:"
 
-#: includes/class-fictop-wizard.php:588
+#: includes/class-fictop-wizard.php:597
 msgid "Can moderate all content (approve, reject, delete)"
 msgstr "Dapat memoderasi semua konten (menyetujui, menolak, menghapus)"
 
-#: includes/class-fictop-wizard.php:589
+#: includes/class-fictop-wizard.php:598
 msgid "Can manage reports and user suspensions"
 msgstr "Dapat mengelola laporan dan penangguhan pengguna"
 
-#: includes/class-fictop-wizard.php:590
+#: includes/class-fictop-wizard.php:599
 msgid "Has access to moderation queue"
 msgstr "Memiliki akses ke antrean moderasi"
 
-#: includes/class-fictop-wizard.php:591
+#: includes/class-fictop-wizard.php:600
 msgid "Cannot change plugin settings"
 msgstr "Tidak dapat mengubah pengaturan plugin"
 
-#: includes/class-fictop-wizard.php:596
+#: includes/class-fictop-wizard.php:605
 msgid "Fanfiction Administrator"
 msgstr "Administrator fanfiction"
 
-#: includes/class-fictop-wizard.php:598
+#: includes/class-fictop-wizard.php:607
 msgid "Has all moderator capabilities"
 msgstr "Memiliki semua kemampuan moderator"
 
-#: includes/class-fictop-wizard.php:599
+#: includes/class-fictop-wizard.php:608
 msgid "Can configure plugin settings"
 msgstr "Dapat mengatur pengaturan plugin"
 
-#: includes/class-fictop-wizard.php:600
+#: includes/class-fictop-wizard.php:609
 msgid "Can manage taxonomies and URL rules"
 msgstr "Dapat mengelola taksonomi dan aturan URL"
 
-#: includes/class-fictop-wizard.php:601
+#: includes/class-fictop-wizard.php:610
 msgid "Full access to all plugin features"
 msgstr "Akses penuh ke semua fitur plugin"
 
-#: includes/class-fictop-wizard.php:608
+#: includes/class-fictop-wizard.php:617
 msgid "No other users found. You can assign roles later from the Users page."
 msgstr "Tidak ada pengguna lain. Anda dapat menetapkan peran nanti di halaman “Pengguna”."
 
-#: includes/class-fictop-wizard.php:641
+#: includes/class-fictop-wizard.php:650
 msgid "Assign as administrator"
 msgstr "Tetapkan sebagai administrator"
 
-#: includes/class-fictop-wizard.php:656
+#: includes/class-fictop-wizard.php:665
 msgid "Assign as moderator"
 msgstr "Tetapkan sebagai moderator"
 
-#: includes/class-fictop-wizard.php:664
+#: includes/class-fictop-wizard.php:673
 msgid "Choose at most one role per user. Leave both unchecked to skip that user."
 msgstr "Pilih paling banyak satu peran per pengguna. Biarkan keduanya kosong agar pengguna itu tidak berubah."
 
-#: includes/class-fictop-wizard.php:703
+#: includes/class-fictop-wizard.php:712
 msgid "Select the options that will help you organize your stories."
 msgstr "Pilih opsi yang akan membantu Anda mengatur cerita."
 
-#: includes/class-fictop-wizard.php:704
+#: includes/class-fictop-wizard.php:713
 msgid "You can individually manage each term later in the Taxonomy menu."
 msgstr "Anda dapat mengelola setiap istilah nanti di menu “Taksonomi”."
 
-#: includes/class-fictop-wizard.php:710
+#: includes/class-fictop-wizard.php:719
 msgid "Genre Terms"
 msgstr "Genre"
 
-#: includes/class-fictop-wizard.php:715
-#: includes/class-fictop-wizard.php:728
+#: includes/class-fictop-wizard.php:724
+#: includes/class-fictop-wizard.php:737
 msgid "Enabled (mandatory)"
 msgstr "Diaktifkan (wajib)"
 
-#: includes/class-fictop-wizard.php:717
+#: includes/class-fictop-wizard.php:726
 msgid "Classifies stories by genre, such as Romance, Adventure, Drama, etc."
 msgstr "Mengelompokkan cerita menurut genre, seperti romansa, petualangan, drama, dll."
 
-#: includes/class-fictop-wizard.php:723
+#: includes/class-fictop-wizard.php:732
 msgid "Status Terms"
 msgstr "Status"
 
-#: includes/class-fictop-wizard.php:730
+#: includes/class-fictop-wizard.php:739
 msgid "Lets users know if the story is ongoing, finished, on hiatus, etc."
 msgstr "Memberi tahu pengguna apakah cerita sedang berjalan, tamat, hiatus, dll."
 
-#: includes/class-fictop-wizard.php:743
+#: includes/class-fictop-wizard.php:752
 msgid "Lets users choose from several pre-filled fandoms to classify their story."
 msgstr "Memungkinkan pengguna memilih dari berbagai fandom yang sudah tersedia untuk mengelompokkan ceritanya."
 
-#: includes/class-fictop-wizard.php:748
-#: includes/class-fictop-wizard.php:1009
+#: includes/class-fictop-wizard.php:757
+#: includes/class-fictop-wizard.php:1024
 msgid "Warnings/Age System"
 msgstr "Sistem peringatan dan usia"
 
-#: includes/class-fictop-wizard.php:755
+#: includes/class-fictop-wizard.php:764
 msgid "Lets users choose warnings for story content, enabling the auto age-rating system."
 msgstr "Memungkinkan pengguna memilih peringatan konten, yang otomatis menentukan rating usia."
 
-#: includes/class-fictop-wizard.php:759
+#: includes/class-fictop-wizard.php:768
 msgid "Allow sexual content"
 msgstr "Izinkan konten seksual"
 
-#: includes/class-fictop-wizard.php:763
+#: includes/class-fictop-wizard.php:772
 msgid "Allow pornographic content"
 msgstr "Izinkan konten pornografi"
 
-#: includes/class-fictop-wizard.php:777
+#: includes/class-fictop-wizard.php:786
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."
 msgstr "Memungkinkan pengguna memilih bahasa cerita dan menautkan versi cerita yang sama dalam bahasa berbeda."
 
-#: includes/class-fictop-wizard.php:782
-#: includes/class-fictop-wizard.php:1030
+#: includes/class-fictop-wizard.php:791
+#: includes/class-fictop-wizard.php:1045
 msgid "Co-author Functionality"
 msgstr "Penulis bersama"
 
-#: includes/class-fictop-wizard.php:787
+#: includes/class-fictop-wizard.php:796
 msgid "Enable co-author functionality"
 msgstr "Aktifkan fitur penulis bersama"
 
-#: includes/class-fictop-wizard.php:789
+#: includes/class-fictop-wizard.php:798
 msgid "Allow authors to invite co-authors to collaborate on stories."
 msgstr "Izinkan penulis mengundang penulis bersama untuk menggarap cerita."
 
-#: includes/class-fictop-wizard.php:794
-#: includes/class-fictop-wizard.php:1040
+#: includes/class-fictop-wizard.php:803
+#: includes/class-fictop-wizard.php:1055
 msgid "Licence System"
 msgstr "Sistem lisensi"
 
-#: includes/class-fictop-wizard.php:799
+#: includes/class-fictop-wizard.php:808
 msgid "Enable licence selection"
 msgstr "Aktifkan pilihan lisensi"
 
-#: includes/class-fictop-wizard.php:801
+#: includes/class-fictop-wizard.php:810
 msgid "Lets authors set a licence (All Rights Reserved, Creative Commons, or Public Domain) for their stories."
 msgstr "Memungkinkan penulis menetapkan lisensi untuk ceritanya (hak cipta dilindungi, Creative Commons, atau domain publik)."
 
-#: includes/class-fictop-wizard.php:806
-#: includes/class-fictop-wizard.php:1050
+#: includes/class-fictop-wizard.php:815
+#: includes/class-fictop-wizard.php:1065
 msgid "Dislikes"
 msgstr "Tidak suka"
 
-#: includes/class-fictop-wizard.php:811
+#: includes/class-fictop-wizard.php:820
 msgid "Enable dislike interactions"
 msgstr "Aktifkan “tidak suka”"
 
-#: includes/class-fictop-wizard.php:813
+#: includes/class-fictop-wizard.php:822
 msgid "Adds a dislike action for chapters. Likes and dislikes are mutually exclusive."
 msgstr "Menambahkan opsi “tidak suka” pada bab. Tidak bisa menyukai dan tidak menyukai sekaligus."
 
-#: includes/class-fictop-wizard.php:818
-#: includes/class-fictop-wizard.php:1060
+#: includes/class-fictop-wizard.php:827
+#: includes/class-fictop-wizard.php:1075
 msgid "Sample Stories"
 msgstr "Contoh cerita"
 
-#: includes/class-fictop-wizard.php:823
+#: includes/class-fictop-wizard.php:832
 msgid "Create sample stories for testing"
 msgstr "Buat contoh cerita untuk pengujian"
 
-#: includes/class-fictop-wizard.php:857
+#: includes/class-fictop-wizard.php:866
 msgid "Please review your configuration carefully before proceeding."
 msgstr "Periksa konfigurasi dengan cermat sebelum melanjutkan."
 
-#: includes/class-fictop-wizard.php:869
+#: includes/class-fictop-wizard.php:878
 msgid "Homepage Settings"
 msgstr "Pengaturan beranda"
 
-#: includes/class-fictop-wizard.php:873
+#: includes/class-fictop-wizard.php:882
 msgid "Main Page Mode"
 msgstr "Mode halaman utama"
 
-#: includes/class-fictop-wizard.php:878
+#: includes/class-fictop-wizard.php:887
 msgid "Stories as Homepage"
 msgstr "Cerita sebagai beranda"
 
-#: includes/class-fictop-wizard.php:880
+#: includes/class-fictop-wizard.php:889
 msgid "Custom Homepage"
 msgstr "Beranda khusus"
 
-#: includes/class-fictop-wizard.php:887
+#: includes/class-fictop-wizard.php:896
 msgid "Homepage Source"
 msgstr "Sumber beranda"
 
-#: includes/class-fictop-wizard.php:893
+#: includes/class-fictop-wizard.php:902
 msgid "Fanfiction Custom Page"
 msgstr "Halaman fanfiction khusus"
 
 #. translators: %s: page title
-#: includes/class-fictop-wizard.php:900
+#: includes/class-fictop-wizard.php:909
 #, php-format
 msgid "Existing Page: %s"
 msgstr "Halaman yang ada: %s"
 
-#: includes/class-fictop-wizard.php:902
+#: includes/class-fictop-wizard.php:911
 msgid "Existing Page (Not Selected)"
 msgstr "Halaman yang ada (belum dipilih)"
 
-#: includes/class-fictop-wizard.php:906
+#: includes/class-fictop-wizard.php:915
 msgid "WordPress Posts Archive"
 msgstr "Arsip pos WordPress"
 
-#: includes/class-fictop-wizard.php:923
+#: includes/class-fictop-wizard.php:938
 msgid "Expected WordPress Settings"
 msgstr "Pengaturan WordPress yang diharapkan"
 
-#: includes/class-fictop-wizard.php:945
+#: includes/class-fictop-wizard.php:960
 msgid "Not applicable (Base Slug Mode enabled)"
 msgstr "Tidak berlaku (mode slug dasar aktif)"
 
-#: includes/class-fictop-wizard.php:948
+#: includes/class-fictop-wizard.php:963
 msgid "Unable to resolve (Homepage State class not loaded)"
 msgstr "Tidak dapat ditentukan (kelas Homepage State tidak dimuat)"
 
-#: includes/class-fictop-wizard.php:973
+#: includes/class-fictop-wizard.php:988
 msgid "Disabled (Root URL Mode)"
 msgstr "Dinonaktifkan (mode URL akar)"
 
-#: includes/class-fictop-wizard.php:981
+#: includes/class-fictop-wizard.php:996
 msgid "N/A (Root URL Mode)"
 msgstr "T/A (mode URL akar)"
 
-#: includes/class-fictop-wizard.php:988
+#: includes/class-fictop-wizard.php:1003
 msgid "Story Path"
 msgstr "Jalur cerita"
 
-#: includes/class-fictop-wizard.php:995
+#: includes/class-fictop-wizard.php:1010
 msgid "Feature Toggles"
 msgstr "Fitur"
 
-#: includes/class-fictop-wizard.php:1019
+#: includes/class-fictop-wizard.php:1034
 msgid "Language Classification"
 msgstr "Klasifikasi bahasa"
 
-#: includes/class-fictop-wizard.php:1077
+#: includes/class-fictop-wizard.php:1092
 msgid "Moderators"
 msgstr "Moderator"
 
-#: includes/class-fictop-wizard.php:1096
+#: includes/class-fictop-wizard.php:1111
 msgid "Administrators"
 msgstr "Administrator"
 
-#: includes/class-fictop-wizard.php:1135
+#: includes/class-fictop-wizard.php:1150
 msgid "Setup Already Completed!"
 msgstr "Pengaturan sudah selesai!"
 
-#: includes/class-fictop-wizard.php:1136
+#: includes/class-fictop-wizard.php:1151
 msgid "The wizard has already been completed for this installation."
 msgstr "Wisaya sudah selesai di instalasi ini."
 
-#: includes/class-fictop-wizard.php:1148
+#: includes/class-fictop-wizard.php:1163
 msgid "Ready to Complete Setup"
 msgstr "Siap menyelesaikan pengaturan"
 
-#: includes/class-fictop-wizard.php:1180
-#: includes/class-fictop-wizard.php:1532
+#: includes/class-fictop-wizard.php:1195
+#: includes/class-fictop-wizard.php:1551
 msgid "Invalid step."
 msgstr "Langkah tidak valid."
 
-#: includes/class-fictop-wizard.php:1463
+#: includes/class-fictop-wizard.php:1482
 msgid "Saving your choices..."
 msgstr "Menyimpan pilihan Anda..."
 
-#: includes/class-fictop-wizard.php:1467
+#: includes/class-fictop-wizard.php:1486
 msgid "Preparing fandoms, warnings and languages..."
 msgstr "Menyiapkan fandom, peringatan, dan bahasa..."
 
-#: includes/class-fictop-wizard.php:1471
+#: includes/class-fictop-wizard.php:1490
 msgid "Creating the pages of your site..."
 msgstr "Membuat halaman situs Anda..."
 
-#: includes/class-fictop-wizard.php:1475
+#: includes/class-fictop-wizard.php:1494
 msgid "Adding genres and story statuses..."
 msgstr "Menambahkan genre dan status cerita..."
 
-#: includes/class-fictop-wizard.php:1479
+#: includes/class-fictop-wizard.php:1498
 msgid "Giving moderators and administrators their roles..."
 msgstr "Menetapkan peran moderator dan administrator..."
 
-#: includes/class-fictop-wizard.php:1486
+#: includes/class-fictop-wizard.php:1505
 msgid "Writing the sample stories..."
 msgstr "Menulis contoh cerita..."
 
-#: includes/class-fictop-wizard.php:1492
+#: includes/class-fictop-wizard.php:1511
 msgid "Checking that everything is in place..."
 msgstr "Memeriksa apakah semuanya sudah siap..."
 
-#: includes/class-fictop-wizard.php:1524
+#: includes/class-fictop-wizard.php:1543
 msgid "Setup already completed. Redirecting..."
 msgstr "Pengaturan sudah selesai. Mengalihkan..."
 
 #. translators: %s: error message
-#: includes/class-fictop-wizard.php:1573
+#: includes/class-fictop-wizard.php:1592
 #, php-format
 msgid "Wizard completion failed: %s"
 msgstr "Wisaya gagal: %s"
 
-#: includes/class-fictop-wizard.php:1577
+#: includes/class-fictop-wizard.php:1596
 msgid "Check the WordPress debug log for more details."
 msgstr "Lihat log debug WordPress untuk detailnya."
 
-#: includes/class-fictop-wizard.php:1596
+#: includes/class-fictop-wizard.php:1615
 msgid "Failed to prepare classification data."
 msgstr "Data klasifikasi tidak dapat disiapkan."
 
 #. translators: 1: page title, 2: error message
-#: includes/class-fictop-wizard.php:1626
+#: includes/class-fictop-wizard.php:1645
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
 #. translators: 1: expected slug, 2: current slug
-#: includes/class-fictop-wizard.php:1686
+#: includes/class-fictop-wizard.php:1705
 #, php-format
 msgid "Base slug mismatch: expected \"%1$s\", got \"%2$s\""
 msgstr "Slug dasar tidak cocok: diharapkan “%1$s”, didapat “%2$s”"
 
-#: includes/class-fictop-wizard.php:1699
+#: includes/class-fictop-wizard.php:1718
 msgid "Homepage settings do not match expected configuration"
 msgstr "Pengaturan beranda tidak sesuai dengan konfigurasi yang diharapkan"
 
-#: includes/class-fictop-wizard.php:1705
+#: includes/class-fictop-wizard.php:1724
 msgid "Some required pages are missing or not visible"
 msgstr "Beberapa halaman wajib tidak ada atau tidak terlihat"
 
-#: includes/class-fictop-wizard.php:1711
+#: includes/class-fictop-wizard.php:1730
 msgid "Setup verification failed. Please review the configuration."
 msgstr "Pemeriksaan konfigurasi gagal. Periksa kembali konfigurasinya."
 
-#: includes/class-fictop-wizard.php:1735
+#: includes/class-fictop-wizard.php:1754
 msgid "Setup completed successfully! Redirecting..."
 msgstr "Pengaturan selesai! Mengalihkan..."
 
-#: includes/class-fictop-wizard.php:1749
+#: includes/class-fictop-wizard.php:1768
 msgid "Database setup class is unavailable."
 msgstr "Kelas konfigurasi basis data tidak tersedia."
 
-#: includes/class-fictop-wizard.php:1775
+#: includes/class-fictop-wizard.php:1794
 msgid "Classification tables are still missing after creation attempt."
 msgstr "Tabel klasifikasi masih ada yang hilang setelah upaya pembuatan."
 
@@ -10616,8 +10622,8 @@ msgstr "Diterbitkan"
 #: includes/fictop-story-card.php:835
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:292
 #: includes/shortcodes/class-fictop-shortcodes-search.php:714
-#: templates/template-dashboard.php:328
-#: templates/template-dashboard.php:473
+#: templates/template-dashboard.php:331
+#: templates/template-dashboard.php:476
 #: templates/template-story-view.php:82
 msgid "Updated"
 msgstr "Pembaruan"
@@ -10797,7 +10803,7 @@ msgid "Introduction"
 msgstr "Pengantar"
 
 #: includes/functions.php:1391
-#: includes/functions.php:5259
+#: includes/functions.php:5261
 msgid "Statuses"
 msgstr "Status"
 
@@ -10840,339 +10846,339 @@ msgid "reCAPTCHA verification failed. Please try again."
 msgstr "Verifikasi reCAPTCHA gagal. Silakan coba lagi."
 
 #. translators: %s: context label
-#: includes/functions.php:1857
+#: includes/functions.php:1859
 #, php-format
 msgid "File upload failed for %s."
 msgstr "Unggahan berkas gagal: %s."
 
 #. translators: 1: context label, 2: max size
-#: includes/functions.php:1866
+#: includes/functions.php:1868
 #, php-format
 msgid "%1$s exceeds the maximum size of %2$s."
 msgstr "Berkas melebihi ukuran maksimum %2$s: %1$s."
 
 #. translators: %s: context label
-#: includes/functions.php:1879
+#: includes/functions.php:1881
 #, php-format
 msgid "Invalid image type for %s. Allowed types: JPG, PNG, GIF, WEBP."
 msgstr "Jenis gambar tidak valid: %s. Jenis yang diizinkan: JPG, PNG, GIF, WEBP."
 
-#: includes/functions.php:2244
+#: includes/functions.php:2246
 msgid "The requested story could not be found."
 msgstr "Cerita yang diminta tidak ditemukan."
 
-#: includes/functions.php:2245
+#: includes/functions.php:2247
 msgid "The requested chapter could not be found."
 msgstr "Bab yang diminta tidak ditemukan."
 
-#: includes/functions.php:2246
+#: includes/functions.php:2248
 msgid "You do not have permission to access this page."
 msgstr "Anda tidak memiliki izin untuk mengakses halaman ini."
 
-#: includes/functions.php:2248
+#: includes/functions.php:2250
 msgid "The requested user profile could not be found."
 msgstr "Profil yang diminta tidak ditemukan."
 
-#: includes/functions.php:2249
+#: includes/functions.php:2251
 msgid "The submitted data failed validation. Please check your input and try again."
 msgstr "Data yang dikirim tidak valid. Periksa lalu coba lagi."
 
-#: includes/functions.php:2250
+#: includes/functions.php:2252
 msgid "Failed to save your changes. Please try again."
 msgstr "Perubahan tidak dapat disimpan. Silakan coba lagi."
 
-#: includes/functions.php:2251
+#: includes/functions.php:2253
 msgid "Failed to delete the item. Please try again."
 msgstr "Item tidak dapat dihapus. Silakan coba lagi."
 
-#: includes/functions.php:2252
+#: includes/functions.php:2254
 msgid "Your account has been suspended. Please contact the site administrator for more information."
 msgstr "Akun Anda telah ditangguhkan. Hubungi administrator situs untuk informasi lebih lanjut."
 
-#: includes/functions.php:2253
+#: includes/functions.php:2255
 msgid "Your account has been banned. If you believe this is an error, please contact the site administrator."
 msgstr "Akun Anda telah ditangguhkan. Jika menurut Anda ini keliru, hubungi administrator situs."
 
-#: includes/functions.php:2255
+#: includes/functions.php:2257
 msgid "Your session has expired. Please log in again."
 msgstr "Sesi Anda telah berakhir. Silakan masuk lagi."
 
-#: includes/functions.php:2256
+#: includes/functions.php:2258
 msgid "A database error occurred. Please try again later or contact the site administrator."
 msgstr "Terjadi kesalahan basis data. Coba lagi nanti atau hubungi administrator situs."
 
-#: includes/functions.php:2257
+#: includes/functions.php:2259
 msgid "File upload failed. Please check the file size and format, then try again."
 msgstr "Unggahan berkas gagal. Periksa ukuran dan formatnya lalu coba lagi."
 
-#: includes/functions.php:2258
+#: includes/functions.php:2260
 msgid "Invalid request. Please check your input and try again."
 msgstr "Permintaan tidak valid. Periksa datanya lalu coba lagi."
 
-#: includes/functions.php:2259
+#: includes/functions.php:2261
 msgid "You have exceeded the rate limit. Please wait a few minutes and try again."
 msgstr "Anda mengirim terlalu banyak permintaan. Tunggu beberapa menit lalu coba lagi."
 
-#: includes/functions.php:2260
+#: includes/functions.php:2262
 msgid "The site is currently under maintenance. Please try again later."
 msgstr "Situs sedang dalam pemeliharaan. Silakan coba lagi nanti."
 
-#: includes/functions.php:2512
+#: includes/functions.php:2514
 msgid "Delete story"
 msgstr "Hapus cerita"
 
-#: includes/functions.php:2598
+#: includes/functions.php:2600
 #: templates/template-story-form.php:1543
 #: templates/template-story-form.php:1562
 msgid "Delete chapter"
 msgstr "Hapus bab"
 
-#: includes/functions.php:2662
-#: includes/functions.php:3299
+#: includes/functions.php:2664
+#: includes/functions.php:3301
 #: includes/shortcodes/class-fictop-shortcodes-utility.php:182
-#: templates/template-dashboard.php:542
-#: templates/template-dashboard.php:574
+#: templates/template-dashboard.php:545
+#: templates/template-dashboard.php:577
 #: templates/template-story-form.php:1180
 #: templates/template-story-form.php:1385
 msgid "Add Chapter"
 msgstr "Tambah bab"
 
-#: includes/functions.php:2692
-#: includes/functions.php:2785
-#: includes/functions.php:2853
-#: templates/template-dashboard.php:550
+#: includes/functions.php:2694
+#: includes/functions.php:2787
+#: includes/functions.php:2855
+#: templates/template-dashboard.php:553
 msgid "Chat Closed"
 msgstr "Percakapan ditutup"
 
-#: includes/functions.php:2892
-#: includes/functions.php:2893
+#: includes/functions.php:2894
+#: includes/functions.php:2895
 msgid "Content actions"
 msgstr "Tindakan konten"
 
-#: includes/functions.php:3015
-#: includes/functions.php:3016
+#: includes/functions.php:3017
+#: includes/functions.php:3018
 msgid "Page actions"
 msgstr "Tindakan halaman"
 
 #. translators: %s: comment author name
-#: includes/functions.php:3037
+#: includes/functions.php:3039
 #, php-format
 msgid "Comment by %s"
 msgstr "Komentar dari %s"
 
-#: includes/functions.php:3071
+#: includes/functions.php:3073
 msgid "says:"
 msgstr "berkata:"
 
 #. translators: 1: comment date, 2: comment time
-#: includes/functions.php:3080
+#: includes/functions.php:3082
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s pukul %2$s"
 
-#: includes/functions.php:3093
+#: includes/functions.php:3095
 #: assets/js/fictopolis-frontend.js:1344
 msgid "(edited)"
 msgstr "(disunting)"
 
-#: includes/functions.php:3099
+#: includes/functions.php:3101
 msgid "Your comment is awaiting moderation."
 msgstr "Komentar Anda menunggu moderasi."
 
-#: includes/functions.php:3140
+#: includes/functions.php:3142
 msgid "Report this comment"
 msgstr "Laporkan komentar ini"
 
-#: includes/functions.php:3255
+#: includes/functions.php:3257
 msgid "Create Story"
 msgstr "Buat cerita"
 
-#: includes/functions.php:3525
+#: includes/functions.php:3527
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:478
 msgid "Breadcrumb"
 msgstr "Jejak navigasi"
 
-#: includes/functions.php:3574
+#: includes/functions.php:3576
 msgid "Unauthorized"
 msgstr "Tidak diizinkan"
 
-#: includes/functions.php:3580
+#: includes/functions.php:3582
 msgid "Theme detection cache cleared successfully!"
 msgstr "Cache deteksi tema dihapus!"
 
-#: includes/functions.php:3818
+#: includes/functions.php:3820
 #: includes/shortcodes/class-fictop-shortcodes-search.php:293
 #: templates/template-story-form.php:681
 msgid "Select Fandoms"
 msgstr "Pilih fandom"
 
-#: includes/functions.php:3820
+#: includes/functions.php:3822
 msgid "Fandom search results"
 msgstr "Hasil pencarian fandom"
 
-#: includes/functions.php:4327
+#: includes/functions.php:4329
 msgid "This story"
 msgstr "Cerita ini"
 
-#: includes/functions.php:4346
+#: includes/functions.php:4348
 msgid "Age Confirmation Required"
 msgstr "Konfirmasi usia diperlukan"
 
 #. translators: 1: story title, 2: warning-derived age rating
-#: includes/functions.php:4352
+#: includes/functions.php:4354
 #, php-format
 msgid "\"%1$s\" is marked %2$s."
 msgstr "“%1$s” memiliki rating %2$s."
 
 #. translators: %d: minimum reader age
-#: includes/functions.php:4362
+#: includes/functions.php:4364
 #, php-format
 msgid "Please confirm that you are at least %d years old to continue reading."
 msgstr "Konfirmasi bahwa Anda berusia minimal %d tahun untuk melanjutkan membaca."
 
 #. translators: %d: minimum reader age
-#: includes/functions.php:4380
+#: includes/functions.php:4382
 #, php-format
 msgid "I am %d or older"
 msgstr "Saya berusia %d tahun atau lebih"
 
-#: includes/functions.php:4386
+#: includes/functions.php:4388
 msgid "Leave this page"
 msgstr "Tinggalkan halaman ini"
 
-#: includes/functions.php:5924
+#: includes/functions.php:5926
 msgid "Terms of Service Violation"
 msgstr "Pelanggaran ketentuan layanan"
 
-#: includes/functions.php:5925
+#: includes/functions.php:5927
 msgid "Harassment / Bullying"
 msgstr "Pelecehan / Perundungan"
 
-#: includes/functions.php:5926
+#: includes/functions.php:5928
 msgid "Spam / Advertising"
 msgstr "Spam / Iklan"
 
-#: includes/functions.php:5927
+#: includes/functions.php:5929
 msgid "Ban Evasion"
 msgstr "Menghindari penangguhan"
 
-#: includes/functions.php:5928
+#: includes/functions.php:5930
 msgid "Inappropriate Conduct"
 msgstr "Perilaku tidak pantas"
 
-#: includes/functions.php:5954
-#: includes/functions.php:5959
+#: includes/functions.php:5956
+#: includes/functions.php:5961
 msgid "This chapter has been blocked by a moderator."
 msgstr "Bab ini telah diblokir oleh moderator."
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:5980
+#: includes/functions.php:5982
 #, php-format
 msgid "This chapter was blocked%s because the author's account has been suspended."
 msgstr "Bab ini telah diblokir%s karena akun penulisnya ditangguhkan."
 
 #. translators: 1: " on" and the date, or empty, 2: rule that changed
-#: includes/functions.php:5988
+#: includes/functions.php:5990
 #, php-format
 msgid "This chapter was automatically blocked%1$s because site content rules have changed. %2$s"
 msgstr "Bab ini otomatis diblokir%1$s karena aturan konten situs berubah. %2$s"
 
 #. translators: 1: " on" and the date, or empty, 2: block reason
-#: includes/functions.php:5998
+#: includes/functions.php:6000
 #, php-format
 msgid "Your chapter was blocked%1$s because: %2$s"
 msgstr "Bab Anda telah diblokir%1$s dengan alasan berikut: %2$s"
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:6009
+#: includes/functions.php:6011
 #, php-format
 msgid "This chapter was blocked%s. If you believe this is a mistake, please contact the site administrator."
 msgstr "Bab ini telah diblokir%s. Jika menurut Anda ini keliru, hubungi administrator situs."
 
 #. translators: 1: " on" and the date, or empty, 2: reason
-#: includes/functions.php:6044
+#: includes/functions.php:6046
 #, php-format
 msgid "Your account was suspended%1$s for: %2$s"
 msgstr "Akun Anda telah ditangguhkan%1$s dengan alasan berikut: %2$s"
 
 #. translators: 1: " on" and the date, or empty, 2: reason
-#: includes/functions.php:6057
+#: includes/functions.php:6059
 #, php-format
 msgid "Your account was suspended%1$s. Reason: %2$s"
 msgstr "Akun Anda telah ditangguhkan%1$s. Alasan: %2$s"
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:6065
+#: includes/functions.php:6067
 #, php-format
 msgid "Your account was suspended%s."
 msgstr "Akun Anda telah ditangguhkan%s."
 
-#: includes/functions.php:6275
+#: includes/functions.php:6277
 msgid "Story blocked"
 msgstr "Cerita diblokir"
 
-#: includes/functions.php:6275
+#: includes/functions.php:6277
 msgid "Chapter blocked"
 msgstr "Bab diblokir"
 
-#: includes/functions.php:6301
+#: includes/functions.php:6303
 msgid "Account suspended"
 msgstr "Akun ditangguhkan"
 
 #. translators: %s: moderator name
-#: includes/functions.php:6329
+#: includes/functions.php:6331
 #, php-format
 msgid "by %s."
 msgstr "oleh %s."
 
 #. translators: %s: block reason
-#: includes/functions.php:6345
+#: includes/functions.php:6347
 #, php-format
 msgid "Reason: %s"
 msgstr "Alasan: %s"
 
-#: includes/functions.php:6373
+#: includes/functions.php:6375
 msgid "Use this chat to communicate with the moderation team."
 msgstr "Gunakan percakapan ini untuk berbicara dengan tim moderasi."
 
-#: includes/functions.php:6461
+#: includes/functions.php:6463
 msgid "Story Blocked"
 msgstr "Cerita diblokir"
 
-#: includes/functions.php:6463
+#: includes/functions.php:6465
 msgid "Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr "Perubahan Anda tetap tersembunyi selama cerita diblokir. Saat disimpan, moderasi dapat melihat perubahan terakhir. Untuk meminta peninjauan, kirim pesan ke moderasi setelahnya."
 
-#: includes/functions.php:6465
+#: includes/functions.php:6467
 msgid "This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr "Bab ini bagian dari cerita yang diblokir. Saat disimpan, moderasi dapat melihat perubahan terakhir. Untuk meminta peninjauan, kirim pesan ke moderasi setelahnya."
 
-#: includes/functions.php:6467
+#: includes/functions.php:6469
 msgid "You can still view your story, but editing and visibility changes are disabled until the block is lifted."
 msgstr "Anda masih dapat melihat cerita Anda, tetapi tidak dapat menyuntingnya atau mengubah visibilitasnya sampai blokir dibuka."
 
-#: includes/functions.php:6469
-#: includes/functions.php:6480
+#: includes/functions.php:6471
+#: includes/functions.php:6482
 msgid "Moderation can access your latest saved version. Send a moderation message to prompt review."
 msgstr "Moderasi dapat melihat versi terakhir yang Anda simpan. Kirim pesan ke moderasi untuk meminta peninjauan."
 
-#: includes/functions.php:6474
+#: includes/functions.php:6476
 msgid "Chapter Blocked"
 msgstr "Bab diblokir"
 
-#: includes/functions.php:6476
+#: includes/functions.php:6478
 msgid "This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr "Bab ini diblokir. Saat disimpan, moderasi dapat melihat perubahan terakhir. Untuk meminta peninjauan, kirim pesan ke moderasi setelahnya."
 
-#: includes/functions.php:6478
+#: includes/functions.php:6480
 msgid "You can still view this chapter, but editing and visibility actions are disabled until the block is lifted."
 msgstr "Anda masih dapat melihat bab ini, tetapi tidak dapat menyuntingnya atau mengubah visibilitasnya sampai blokir dibuka."
 
-#: includes/functions.php:6486
+#: includes/functions.php:6488
 msgid "You can view your content but cannot create or edit stories while suspended."
 msgstr "Anda dapat melihat konten Anda, tetapi tidak dapat membuat atau menyunting cerita selama akun ditangguhkan."
 
-#: includes/functions.php:6489
+#: includes/functions.php:6491
 msgid "Restricted"
 msgstr "Dibatasi"
 
@@ -11329,8 +11335,8 @@ msgstr "Alamat email ini sudah dipakai pengguna lain."
 msgid "Biographical info must be less than 5000 characters."
 msgstr "Info biografi harus kurang dari 5000 karakter."
 
-#: includes/handlers/class-fictop-profile-handler.php:220
-#: includes/handlers/class-fictop-profile-handler.php:228
+#: includes/handlers/class-fictop-profile-handler.php:240
+#: includes/handlers/class-fictop-profile-handler.php:248
 msgid "Profile updated successfully!"
 msgstr "Profil diperbarui!"
 
@@ -11662,7 +11668,7 @@ msgid "Get notified when new chapters become visible for this story."
 msgstr "Dapatkan pemberitahuan saat ada bab baru di cerita ini."
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1193
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:303
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:312
 #: templates/template-edit-profile.php:110
 msgid "Email Address"
 msgstr "Alamat email"
@@ -11848,11 +11854,11 @@ msgstr "Tulis komentar di cerita ini"
 
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:460
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:601
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:90
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:107
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:192
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:210
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:304
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:94
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:111
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:196
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:214
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:313
 msgid "required"
 msgstr "wajib"
 
@@ -11904,134 +11910,135 @@ msgstr "1 komentar bab"
 msgid "%s chapter comments"
 msgstr "%s komentar bab"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:63
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:64
 msgid "You are already logged in."
 msgstr "Anda sudah masuk."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:81
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:182
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:295
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:85
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:186
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:304
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:351
 #: templates/template-chapter-form.php:369
 #: templates/template-story-form.php:147
 #: assets/js/fictopolis-form-modals.js:44
 msgid "System Messages"
 msgstr "Pesan sistem"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:89
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:93
 msgid "Username or Email"
 msgstr "Nama pengguna atau email"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:106
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:110
 msgid "Password"
 msgstr "Kata sandi"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:128
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:132
 msgid "Remember Me"
 msgstr "Ingat saya"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:142
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:146
 msgid "Lost your password?"
 msgstr "Lupa kata sandi?"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:144
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:148
 msgid "Create account"
 msgstr "Buat akun"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:165
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:169
 msgid "You are already registered and logged in."
 msgstr "Anda sudah punya akun dan sudah masuk."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:174
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:178
 msgid "User registration is currently disabled."
 msgstr "Pendaftaran pengguna sedang dinonaktifkan."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:175
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:179
 #: templates/template-chapter-view.php:108
 msgid "Back to Stories"
 msgstr "Kembali ke cerita"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:204
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:208
 msgid "Username cannot be changed later."
 msgstr "Nama pengguna tidak dapat diubah nanti."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:222
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:226
 msgid "We will send a link to this address so that you can choose your password."
 msgstr "Kami akan mengirim tautan ke alamat ini agar Anda dapat memilih kata sandi."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:237
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:241
 msgid "If left empty, your username will be used."
 msgstr "Jika dikosongkan, nama pengguna yang dipakai."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:242
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:246
 msgid "Bio (Optional)"
 msgstr "Biografi (opsional)"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:251
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:255
 msgid "Plain text only, max 3000 characters."
 msgstr "Hanya teks biasa, maksimal 3000 karakter."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:268
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:272
 msgid "Already have an account? Log in"
 msgstr "Sudah punya akun? Masuk"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:288
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:297
 msgid "You are already logged in. If you need to change your password, please use your profile settings."
 msgstr "Anda sudah masuk. Jika perlu mengganti kata sandi, gunakan pengaturan profil."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:316
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:325
 msgid "Enter your email address and we will send you instructions to reset your password."
 msgstr "Masukkan alamat email Anda. Kami akan mengirim petunjuk untuk mengatur ulang kata sandi."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:323
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:332
 msgid "Reset Password"
 msgstr "Atur ulang kata sandi"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:362
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:400
 msgid "Story rating"
 msgstr "Penilaian cerita"
 
 #. translators: %s: number of ratings
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:370
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:418
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:408
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:456
 #, php-format
 msgid "(%s rating)"
 msgid_plural "(%s ratings)"
 msgstr[0] "(%s penilaian)"
 msgstr[1] "(%s penilaian)"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:414
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:452
 #: assets/js/fictopolis-interactions.js:2283
 #: assets/js/fictopolis-interactions.js:3648
 #: assets/js/fictopolis-interactions.js:3724
 msgid "(No ratings yet)"
 msgstr "(Belum ada penilaian)"
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:469
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:507
 msgid "Please enter your username and password."
 msgstr "Masukkan nama pengguna dan kata sandi."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:483
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:521
 msgid "Login failed. Please check your username and password."
 msgstr "Tidak dapat masuk. Periksa nama pengguna dan kata sandi."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:538
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:576
 msgid "Bio must be less than 3000 characters."
 msgstr "Biografi harus kurang dari 3000 karakter."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:610
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:648
 msgid "Your account was created, but the site could not send you the email to choose your password. Try \"Lost your password?\" on this page later, or contact the site administrator."
 msgstr "Akun Anda sudah dibuat, tetapi situs tidak dapat mengirim email untuk memilih kata sandi. Coba lagi nanti lewat “Lupa kata sandi?” di halaman ini atau hubungi administrator situs."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:612
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:650
 msgid "Almost done! Open the link we sent to your email address to choose your password. If you do not see the email, look in the spam folder."
 msgstr "Hampir selesai! Buka tautan yang kami kirim ke email Anda untuk memilih kata sandi. Jika emailnya tidak terlihat, periksa folder spam."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:641
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:679
 msgid "Please enter your email address."
 msgstr "Masukkan alamat email Anda."
 
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:655
-#: includes/shortcodes/class-fictop-shortcodes-forms.php:668
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:693
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:706
 msgid "Password reset instructions have been sent to your email address."
 msgstr "Kami telah mengirim petunjuk mengatur ulang kata sandi ke alamat email Anda."
 
@@ -12203,14 +12210,14 @@ msgstr "Penomoran halaman cerita"
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:872
 #: includes/shortcodes/class-fictop-shortcodes-user.php:684
-#: templates/template-dashboard.php:602
+#: templates/template-dashboard.php:605
 #: templates/template-user-list.php:129
 msgid "&laquo; Previous"
 msgstr "&laquo; Sebelumnya"
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:873
 #: includes/shortcodes/class-fictop-shortcodes-user.php:699
-#: templates/template-dashboard.php:603
+#: templates/template-dashboard.php:606
 #: templates/template-user-list.php:130
 msgid "Next &raquo;"
 msgstr "Berikutnya &raquo;"
@@ -12425,7 +12432,7 @@ msgid "Take your story out of this collection? Its owner cannot add it again."
 msgstr "Keluarkan cerita Anda dari koleksi ini? Pemilik koleksi tidak dapat menambahkannya lagi."
 
 #: includes/shortcodes/class-fictop-shortcodes-story.php:641
-#: templates/template-dashboard.php:691
+#: templates/template-dashboard.php:694
 msgid "Withdraw Story"
 msgstr "Keluarkan cerita"
 
@@ -12579,49 +12586,49 @@ msgid "Please log in to manage notification settings."
 msgstr "Masuk untuk mengelola pengaturan notifikasi."
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:578
-#: templates/template-dashboard.php:884
+#: templates/template-dashboard.php:887
 msgid "Notification Settings"
 msgstr "Pengaturan notifikasi"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:588
-#: templates/template-dashboard.php:895
+#: templates/template-dashboard.php:898
 msgid "Email Notifications"
 msgstr "Notifikasi email"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:593
-#: templates/template-dashboard.php:899
+#: templates/template-dashboard.php:902
 msgid "Followed stories: new chapters and status changes"
 msgstr "Cerita yang saya ikuti: bab baru dan perubahan status"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:599
-#: templates/template-dashboard.php:903
+#: templates/template-dashboard.php:906
 msgid "Followed chapters: chapter content updates"
 msgstr "Bab yang saya ikuti: pembaruan konten"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:605
-#: templates/template-dashboard.php:907
+#: templates/template-dashboard.php:910
 msgid "Followed authors: new stories and chapter updates"
 msgstr "Penulis yang saya ikuti: cerita baru dan pembaruan bab"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:611
 #: includes/shortcodes/class-fictop-shortcodes-user.php:628
-#: templates/template-dashboard.php:917
-#: templates/template-dashboard.php:929
+#: templates/template-dashboard.php:920
+#: templates/template-dashboard.php:932
 msgid "New comments on my stories and replies to my comments"
 msgstr "Komentar baru di cerita saya dan balasan atas komentar saya"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:617
-#: templates/template-dashboard.php:921
+#: templates/template-dashboard.php:924
 msgid "Dashboard Notifications"
 msgstr "Notifikasi di dasbor"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:622
-#: templates/template-dashboard.php:925
+#: templates/template-dashboard.php:928
 msgid "New chapter updates"
 msgstr "Bab baru"
 
 #: includes/shortcodes/class-fictop-shortcodes-user.php:634
-#: templates/template-dashboard.php:933
+#: templates/template-dashboard.php:936
 msgid "Story update notifications"
 msgstr "Pembaruan cerita"
 
@@ -12634,7 +12641,7 @@ msgstr "Halaman %1$d dari %2$d"
 #. translators: %d: unread notification count
 #. translators: %d: number of notifications
 #: includes/shortcodes/class-fictop-shortcodes-user.php:813
-#: templates/template-dashboard.php:779
+#: templates/template-dashboard.php:782
 #: assets/js/fictopolis-frontend.js:2203
 #, js-format,php-format
 msgid "%d unread notification"
@@ -12792,7 +12799,7 @@ msgstr "Akun Anda ditangguhkan. Anda dapat melihat cerita dan bab Anda, tetapi t
 #: templates/template-chapter-form.php:221
 #: templates/template-chapter-form.php:234
 #: templates/template-chapter-view.php:149
-#: templates/template-edit-profile.php:250
+#: templates/template-edit-profile.php:264
 #: templates/template-story-form.php:43
 #: templates/template-story-form.php:72
 #: templates/template-story-form.php:88
@@ -12897,7 +12904,7 @@ msgid "Click to select image"
 msgstr "Klik untuk memilih gambar"
 
 #: templates/template-chapter-form.php:581
-#: templates/template-edit-profile.php:187
+#: templates/template-edit-profile.php:201
 #: templates/template-series-form.php:177
 #: templates/template-story-form.php:1107
 msgid "or drag and drop here"
@@ -13168,220 +13175,220 @@ msgstr "Anggota sejak %s"
 msgid "View Profile"
 msgstr "Lihat profil"
 
-#: templates/template-dashboard.php:134
+#: templates/template-dashboard.php:137
 msgid "Your Statistics"
 msgstr "Statistik Anda"
 
-#: templates/template-dashboard.php:143
+#: templates/template-dashboard.php:146
 msgid "Total Stories"
 msgstr "Jumlah cerita"
 
-#: templates/template-dashboard.php:154
+#: templates/template-dashboard.php:157
 msgid "Total Chapters"
 msgstr "Jumlah bab"
 
-#: templates/template-dashboard.php:165
+#: templates/template-dashboard.php:168
 msgid "Total Views"
 msgstr "Total dilihat"
 
-#: templates/template-dashboard.php:177
-#: templates/template-dashboard.php:960
+#: templates/template-dashboard.php:180
+#: templates/template-dashboard.php:963
 msgid "Followed Stories"
 msgstr "Cerita yang saya ikuti"
 
-#: templates/template-dashboard.php:186
+#: templates/template-dashboard.php:189
 msgid "Quick Actions"
 msgstr "Tindakan cepat"
 
 #. translators: %s: story title
-#: templates/template-dashboard.php:191
+#: templates/template-dashboard.php:194
 #: templates/template-story-form.php:398
 msgid "Create New Story"
 msgstr "Buat cerita baru"
 
-#: templates/template-dashboard.php:196
+#: templates/template-dashboard.php:199
 msgid "View My Stories"
 msgstr "Lihat cerita saya"
 
-#: templates/template-dashboard.php:210
+#: templates/template-dashboard.php:213
 msgid "Pending Co-Author Invitations"
 msgstr "Undangan penulis bersama yang tertunda"
 
 #. translators: 1: inviter display name, 2: story title with link.
-#: templates/template-dashboard.php:227
+#: templates/template-dashboard.php:230
 #, php-format
 msgid "%1$s invited you to co-author %2$s."
 msgstr "%1$s mengundang Anda menjadi penulis bersama %2$s."
 
-#: templates/template-dashboard.php:238
-#: templates/template-dashboard.php:281
+#: templates/template-dashboard.php:241
+#: templates/template-dashboard.php:284
 msgid "Accept"
 msgstr "Terima"
 
-#: templates/template-dashboard.php:241
-#: templates/template-dashboard.php:282
+#: templates/template-dashboard.php:244
+#: templates/template-dashboard.php:285
 msgid "Refuse"
 msgstr "Tolak"
 
-#: templates/template-dashboard.php:244
-#: templates/template-dashboard.php:283
+#: templates/template-dashboard.php:247
+#: templates/template-dashboard.php:286
 msgid "Refuse & Block"
 msgstr "Tolak dan blokir"
 
-#: templates/template-dashboard.php:255
+#: templates/template-dashboard.php:258
 msgid "Pending Series Invitations"
 msgstr "Undangan seri yang tertunda"
 
-#: templates/template-dashboard.php:275
+#: templates/template-dashboard.php:278
 #: templates/template-series-form.php:43
 msgid "View Series"
 msgstr "Lihat seri"
 
-#: templates/template-dashboard.php:312
+#: templates/template-dashboard.php:315
 msgid "Moderation Messages"
 msgstr "Pesan dari moderasi"
 
 #. translators: %d: number of conversations
-#: templates/template-dashboard.php:314
+#: templates/template-dashboard.php:317
 #, php-format
 msgid "%d unread conversation"
 msgid_plural "%d unread conversations"
 msgstr[0] "%d percakapan belum dibaca"
 msgstr[1] "%d percakapan belum dibaca"
 
-#: templates/template-dashboard.php:325
+#: templates/template-dashboard.php:328
 msgid "Context"
 msgstr "Konteks"
 
-#: templates/template-dashboard.php:326
+#: templates/template-dashboard.php:329
 msgid "Latest message"
 msgstr "Pesan terakhir"
 
-#: templates/template-dashboard.php:343
+#: templates/template-dashboard.php:346
 msgid "Moderation conversation"
 msgstr "Percakapan dengan moderasi"
 
-#: templates/template-dashboard.php:346
+#: templates/template-dashboard.php:349
 msgid "Direct message from moderation"
 msgstr "Pesan langsung dari moderasi"
 
-#: templates/template-dashboard.php:354
+#: templates/template-dashboard.php:357
 msgid "Account suspension"
 msgstr "Penangguhan akun"
 
-#: templates/template-dashboard.php:361
+#: templates/template-dashboard.php:364
 msgid "Open"
 msgstr "Terbuka"
 
-#: templates/template-dashboard.php:374
+#: templates/template-dashboard.php:377
 msgid "New"
 msgstr "Baru"
 
-#: templates/template-dashboard.php:392
+#: templates/template-dashboard.php:395
 msgid "View Messages"
 msgstr "Lihat pesan"
 
-#: templates/template-dashboard.php:401
+#: templates/template-dashboard.php:404
 msgid "No moderation conversations yet."
 msgstr "Belum ada percakapan dengan moderasi."
 
-#: templates/template-dashboard.php:407
+#: templates/template-dashboard.php:410
 msgid "Your Stories"
 msgstr "Cerita Anda"
 
-#: templates/template-dashboard.php:502
+#: templates/template-dashboard.php:505
 msgid "Co-author"
 msgstr "Penulis bersama"
 
-#: templates/template-dashboard.php:520
+#: templates/template-dashboard.php:523
 msgid "Suspended (read-only)"
 msgstr "Ditangguhkan (hanya baca)"
 
-#: templates/template-dashboard.php:577
+#: templates/template-dashboard.php:580
 msgid "Are you sure you want to delete this story and all its chapters? This action cannot be undone."
 msgstr "Yakin ingin menghapus cerita ini beserta semua babnya? Tindakan ini tidak dapat dibatalkan."
 
-#: templates/template-dashboard.php:611
+#: templates/template-dashboard.php:614
 msgid "You have not created any stories yet."
 msgstr "Anda belum membuat cerita."
 
-#: templates/template-dashboard.php:614
+#: templates/template-dashboard.php:617
 msgid "Create Your First Story"
 msgstr "Buat cerita pertama"
 
-#: templates/template-dashboard.php:630
+#: templates/template-dashboard.php:633
 msgid "Your Series"
 msgstr "Seri Anda"
 
-#: templates/template-dashboard.php:631
+#: templates/template-dashboard.php:634
 msgid "Different stories that are read in order. For the universe, use the fandom."
 msgstr "Cerita berbeda yang dibaca berurutan. Untuk semestanya, gunakan fandom."
 
-#: templates/template-dashboard.php:665
+#: templates/template-dashboard.php:668
 msgid "Title of the new series"
 msgstr "Judul seri baru"
 
-#: templates/template-dashboard.php:667
+#: templates/template-dashboard.php:670
 msgid "Create Series"
 msgstr "Buat seri"
 
-#: templates/template-dashboard.php:672
+#: templates/template-dashboard.php:675
 msgid "Your stories in series of other people"
 msgstr "Cerita Anda di seri orang lain"
 
-#: templates/template-dashboard.php:707
+#: templates/template-dashboard.php:710
 msgid "Your Collections"
 msgstr "Koleksi Anda"
 
-#: templates/template-dashboard.php:708
+#: templates/template-dashboard.php:711
 msgid "Lists of stories you like, by any author."
 msgstr "Daftar cerita yang Anda sukai, dari penulis mana pun."
 
-#: templates/template-dashboard.php:726
+#: templates/template-dashboard.php:729
 msgid "Public"
 msgstr "Publik"
 
-#: templates/template-dashboard.php:746
+#: templates/template-dashboard.php:749
 msgid "Create Collection"
 msgstr "Buat koleksi"
 
-#: templates/template-dashboard.php:765
+#: templates/template-dashboard.php:768
 msgid "Dashboard Sidebar"
 msgstr "Bilah samping dasbor"
 
-#: templates/template-dashboard.php:846
+#: templates/template-dashboard.php:849
 #: assets/js/fictopolis-frontend.js:2150
 msgid "Dismiss notification"
 msgstr "Tutup notifikasi"
 
-#: templates/template-dashboard.php:871
+#: templates/template-dashboard.php:874
 #: assets/js/fictopolis-frontend.js:2234
 msgid "No notifications"
 msgstr "Tidak ada notifikasi"
 
-#: templates/template-dashboard.php:912
+#: templates/template-dashboard.php:915
 msgid "Followed series: new stories"
 msgstr "Seri yang saya ikuti: cerita baru"
 
-#: templates/template-dashboard.php:937
+#: templates/template-dashboard.php:940
 msgid "New stories in followed series"
 msgstr "Cerita baru di seri yang saya ikuti"
 
-#: templates/template-dashboard.php:950
+#: templates/template-dashboard.php:953
 msgid "Recent Activity"
 msgstr "Aktivitas terbaru"
 
-#: templates/template-dashboard.php:977
-#: templates/template-dashboard.php:996
-#: templates/template-dashboard.php:1025
+#: templates/template-dashboard.php:980
+#: templates/template-dashboard.php:999
+#: templates/template-dashboard.php:1028
 msgid "Show More"
 msgstr "Tampilkan lebih banyak"
 
-#: templates/template-dashboard.php:989
+#: templates/template-dashboard.php:992
 msgid "Followed Series"
 msgstr "Seri yang saya ikuti"
 
-#: templates/template-dashboard.php:1008
+#: templates/template-dashboard.php:1011
 msgid "Bookmarked Chapters"
 msgstr "Bab dengan penanda"
 
@@ -13401,64 +13408,64 @@ msgstr "Perbarui informasi profil penulis Anda."
 msgid "Profile edit form"
 msgstr "Formulir sunting profil"
 
-#: templates/template-edit-profile.php:123
+#: templates/template-edit-profile.php:137
 msgid "Website"
 msgstr "Situs web"
 
-#: templates/template-edit-profile.php:135
+#: templates/template-edit-profile.php:149
 msgid "Bio"
 msgstr "Biografi"
 
-#: templates/template-edit-profile.php:145
+#: templates/template-edit-profile.php:159
 #: assets/js/fictopolis-frontend.js:865
 msgid "characters"
 msgstr "karakter"
 
-#: templates/template-edit-profile.php:161
+#: templates/template-edit-profile.php:175
 msgid "Do not allow my stories in the collections of other people"
 msgstr "Jangan izinkan cerita saya masuk koleksi orang lain"
 
-#: templates/template-edit-profile.php:163
+#: templates/template-edit-profile.php:177
 msgid "You can also take a single story out of a collection, on the page of the story."
 msgstr "Anda juga dapat mengeluarkan satu cerita saja dari koleksi, di halaman cerita itu."
 
-#: templates/template-edit-profile.php:169
+#: templates/template-edit-profile.php:183
 msgid "Avatar Image"
 msgstr "Gambar avatar"
 
-#: templates/template-edit-profile.php:182
+#: templates/template-edit-profile.php:196
 msgid "Click or drag to upload avatar image"
 msgstr "Klik atau seret untuk mengunggah avatar"
 
-#: templates/template-edit-profile.php:186
+#: templates/template-edit-profile.php:200
 msgid "Click to select avatar"
 msgstr "Klik untuk memilih avatar"
 
-#: templates/template-edit-profile.php:191
+#: templates/template-edit-profile.php:205
 msgid "Remove avatar"
 msgstr "Hapus avatar"
 
-#: templates/template-edit-profile.php:210
+#: templates/template-edit-profile.php:224
 msgid "JPG, PNG, GIF or WebP. Click or drag-and-drop to upload."
 msgstr "JPG, PNG, GIF, atau WebP. Klik atau seret untuk mengunggah."
 
-#: templates/template-edit-profile.php:221
+#: templates/template-edit-profile.php:235
 msgid "Image URL"
 msgstr "URL gambar"
 
-#: templates/template-edit-profile.php:222
+#: templates/template-edit-profile.php:236
 msgid "Avatar image URL"
 msgstr "URL gambar avatar"
 
-#: templates/template-edit-profile.php:225
+#: templates/template-edit-profile.php:239
 msgid "Enter a direct URL to your avatar image."
 msgstr "Masukkan URL langsung gambar avatar Anda."
 
-#: templates/template-edit-profile.php:237
+#: templates/template-edit-profile.php:251
 msgid "Update Profile"
 msgstr "Perbarui profil"
 
-#: templates/template-edit-profile.php:249
+#: templates/template-edit-profile.php:263
 msgid "Profile navigation"
 msgstr "Navigasi profil"
 
@@ -14734,3 +14741,67 @@ msgstr "Mengimpor. Cerita sejauh ini: %d. Biarkan halaman ini terbuka."
 #: assets/js/fictopolis-transfer.js:160
 msgid "Checking the files…"
 msgstr "Memeriksa berkas…"
+
+#: includes/class-fictop-account-pages.php:336
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:729
+msgid "This link is no longer valid. Ask for a new one here."
+msgstr "Tautan ini sudah tidak berlaku. Minta yang baru di sini."
+
+#. translators: %d: number of characters
+#: includes/class-fictop-account-pages.php:377
+#, php-format
+msgid "The password must have at least %d characters."
+msgstr "Kata sandi harus memiliki setidaknya %d karakter."
+
+#: includes/class-fictop-account-pages.php:380
+msgid "The two passwords are different."
+msgstr "Kedua kata sandi berbeda."
+
+#: includes/class-fictop-account-pages.php:391
+msgid "New Password"
+msgstr "Kata sandi baru"
+
+#: includes/class-fictop-account-pages.php:392
+msgid "Repeat New Password"
+msgstr "Ulangi kata sandi baru"
+
+#: includes/class-fictop-wizard.php:523
+msgid "Accounts"
+msgstr "Akun"
+
+#: includes/class-fictop-wizard.php:526
+#: includes/class-fictop-wizard.php:926
+msgid "Let visitors create an account"
+msgstr "Izinkan pengunjung membuat akun"
+
+#: includes/class-fictop-wizard.php:528
+msgid "Readers need an account to follow stories, and authors to publish. This is the \"Membership\" option in the general settings of WordPress."
+msgstr "Pembaca memerlukan akun untuk mengikuti cerita, dan penulis untuk menerbitkan. Ini adalah opsi \"Keanggotaan\" di pengaturan umum WordPress."
+
+#: includes/handlers/class-fictop-profile-handler.php:150
+msgid "The current password is not correct."
+msgstr "Kata sandi saat ini salah."
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:356
+msgid "Choose the password of your account."
+msgstr "Pilih kata sandi akun Anda."
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:361
+msgid "Save Password"
+msgstr "Simpan kata sandi"
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:757
+msgid "Your password was saved. You can log in now."
+msgstr "Kata sandi Anda telah disimpan. Anda dapat masuk sekarang."
+
+#: templates/template-dashboard.php:128
+msgid "Log Out"
+msgstr "Keluar"
+
+#: templates/template-edit-profile.php:123
+msgid "Current Password"
+msgstr "Kata sandi saat ini"
+
+#: templates/template-edit-profile.php:131
+msgid "Fill in the three password fields only to change your password."
+msgstr "Isi ketiga kolom kata sandi hanya untuk mengubah kata sandi Anda."

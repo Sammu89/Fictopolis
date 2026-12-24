@@ -41,6 +41,7 @@ class Fictop_Shortcodes_Forms {
 		add_action( 'init', array( __CLASS__, 'handle_login_submission' ), 20 );
 		add_action( 'init', array( __CLASS__, 'handle_register_submission' ), 20 );
 		add_action( 'init', array( __CLASS__, 'handle_password_reset_submission' ), 20 );
+		add_action( 'init', array( __CLASS__, 'handle_new_password_submission' ), 20 );
 
 		// These hooks belong to WordPress, so its own registration form gets reCAPTCHA too.
 		add_action( 'register_form', array( __CLASS__, 'show_register_recaptcha' ) );
@@ -72,8 +73,11 @@ class Fictop_Shortcodes_Forms {
 			'fictop-login-form'
 		);
 
-		// Get redirect URL
-		$redirect_to = ! empty( $atts['redirect'] ) ? $atts['redirect'] : home_url();
+		// The page that sent the visitor here comes first.
+		$redirect_to = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( '' === $redirect_to ) {
+			$redirect_to = ! empty( $atts['redirect'] ) ? $atts['redirect'] : Fictop_Account_Pages::get_start_url();
+		}
 
 		ob_start();
 		?>
@@ -282,6 +286,11 @@ class Fictop_Shortcodes_Forms {
 	 * @return string Password reset form HTML.
 	 */
 	public static function password_reset_form( $atts ) {
+		// The visitor opened the link of the email
+		if ( Fictop_Account_Pages::get_password_user() instanceof WP_User ) {
+			return self::new_password_form();
+		}
+
 		// If user is already logged in, show message
 		if ( is_user_logged_in() ) {
 			return '<div class="fictop-info-box fictop-info">' .
@@ -321,6 +330,35 @@ class Fictop_Shortcodes_Forms {
 				<div class="fictop-form-actions">
 					<button type="submit" class="fictop-button">
 						<?php esc_html_e( 'Reset Password', 'fictopolis' ); ?>
+					</button>
+				</div>
+			</form>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * Form to choose a password, for who opened the link of the email
+	 *
+	 * @since 1.0.49
+	 * @return string Form HTML.
+	 */
+	private static function new_password_form() {
+		ob_start();
+		?>
+		<div class="fictop-password-reset-form-wrapper">
+			<div class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
+				<?php Fictop_Flash_Messages::render_messages(); ?>
+			</div>
+			<form class="fictop-new-password-form" method="post" action="">
+				<?php wp_nonce_field( 'fictop_new_password_action', 'fictop_new_password_nonce' ); ?>
+				<p><?php esc_html_e( 'Choose the password of your account.', 'fictopolis' ); ?></p>
+				<?php Fictop_Account_Pages::render_password_fields( true ); ?>
+				<input type="hidden" name="fictop_new_password_submit" value="1" />
+				<div class="fictop-form-actions">
+					<button type="submit" class="fictop-button">
+						<?php esc_html_e( 'Save Password', 'fictopolis' ); ?>
 					</button>
 				</div>
 			</form>
@@ -667,5 +705,57 @@ class Fictop_Shortcodes_Forms {
 		// Success
 		Fictop_Flash_Messages::add_message( 'success', __( 'Password reset instructions have been sent to your email address.', 'fictopolis' ) );
 		self::redirect_back();
+	}
+
+	/**
+	 * Save the password chosen with the link of the email
+	 *
+	 * @since 1.0.49
+	 * @return void
+	 */
+	public static function handle_new_password_submission() {
+		if ( ! isset( $_POST['fictop_new_password_submit'] ) ) {
+			return;
+		}
+
+		// Verify nonce
+		if ( ! isset( $_POST['fictop_new_password_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fictop_new_password_nonce'] ), 'fictop_new_password_action' ) ) {
+			return;
+		}
+
+		$user = Fictop_Account_Pages::get_password_user();
+		if ( ! $user instanceof WP_User ) {
+			Fictop_Account_Pages::set_password_cookie( '' );
+			Fictop_Flash_Messages::add_message( 'error', __( 'This link is no longer valid. Ask for a new one here.', 'fictopolis' ) );
+			self::redirect_back();
+		}
+
+		// Not unslashed, because WordPress also saves and checks passwords with the slashes
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput
+		$password = isset( $_POST['fictop_new_password'] ) ? (string) $_POST['fictop_new_password'] : '';
+		$repeated = isset( $_POST['fictop_new_password_repeat'] ) ? (string) $_POST['fictop_new_password_repeat'] : '';
+		// phpcs:enable
+
+		$errors  = new WP_Error();
+		$message = Fictop_Account_Pages::get_password_error( $password, $repeated );
+		if ( '' !== $message ) {
+			$errors->add( 'fictop_password', $message );
+		}
+
+		/** This action is documented in wp-login.php */
+		do_action( 'validate_password_reset', $errors, $user );
+
+		if ( $errors->has_errors() ) {
+			foreach ( $errors->get_error_messages() as $error ) {
+				Fictop_Flash_Messages::add_message( 'error', html_entity_decode( wp_strip_all_tags( $error ), ENT_QUOTES, 'UTF-8' ) );
+			}
+			self::redirect_back();
+		}
+
+		reset_password( $user, $password );
+		Fictop_Account_Pages::set_password_cookie( '' );
+		Fictop_Flash_Messages::add_message( 'success', __( 'Your password was saved. You can log in now.', 'fictopolis' ) );
+		wp_safe_redirect( wp_login_url() );
+		exit;
 	}
 }

@@ -133,7 +133,11 @@ class Fictop_AJAX_Security {
 
 		// 3. Check capabilities
 		if ( is_user_logged_in() && isset( $options['capability'] ) ) {
-			$capability_check = Fictop_Security::verify_capabilities( get_current_user_id(), $options['capability'] );
+			$capability_check = Fictop_Security::verify_capabilities(
+				get_current_user_id(),
+				$options['capability'],
+				in_array( $action, Fictop_Security::SUSPENDED_USER_ACTIONS, true )
+			);
 
 			if ( is_wp_error( $capability_check ) ) {
 				self::send_error_response(

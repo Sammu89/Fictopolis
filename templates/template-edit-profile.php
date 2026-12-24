@@ -118,6 +118,20 @@ $fictop_profile_messages_markup = ob_get_clean();
 					/>
 				</div>
 
+				<!-- Password -->
+				<div class="fictop-form-field">
+					<label for="fictop_current_password"><?php esc_html_e( 'Current Password', 'fictopolis' ); ?></label>
+					<input
+						type="password"
+						id="fictop_current_password"
+						name="fictop_current_password"
+						class="fictop-input"
+						autocomplete="current-password"
+					/>
+					<p class="fictop-field-description"><?php esc_html_e( 'Fill in the three password fields only to change your password.', 'fictopolis' ); ?></p>
+				</div>
+				<?php Fictop_Account_Pages::render_password_fields( false ); ?>
+
 				<!-- Website -->
 				<div class="fictop-form-field">
 					<label for="user_url"><?php esc_html_e( 'Website', 'fictopolis' ); ?></label>

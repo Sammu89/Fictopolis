@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.48
+Stable tag: 1.0.49
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,14 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.49 =
+* Readers and authors never need the WordPress admin. If they open it, they go to their dashboard, and the WordPress toolbar no longer shows for them. Moderators, administrators and people with another role, such as editor, keep both.
+* The link in the registration and lost password emails opens a page of the site to choose the password, instead of the WordPress screen.
+* "Log In" opens the login page of the site everywhere, and then goes back to the page where the reader was.
+* The password can be changed in Edit Profile, and the dashboard has a "Log Out" button.
+* The setup wizard asks whether visitors can create an account. Before, registration stayed closed until an administrator opened it in the WordPress settings.
+* Suspended users can write to the moderators again.
 
 = 1.0.48 =
 * An export can be split into several files of a size you choose, in the settings and in the dashboard of each author.
