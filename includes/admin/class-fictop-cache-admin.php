@@ -204,7 +204,7 @@ class Fictop_Cache_Admin {
 	 */
 	public static function render_cache_management() {
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -320,7 +320,7 @@ class Fictop_Cache_Admin {
 		}
 
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fictopolis' ) ) );
 		}
 
@@ -356,7 +356,7 @@ class Fictop_Cache_Admin {
 		}
 
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fictopolis' ) ) );
 		}
 

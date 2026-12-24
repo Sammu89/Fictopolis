@@ -46,8 +46,10 @@ For a site where only its owner publishes. It is chosen in the first step of the
 - Inherits all Fictop_Author and Fictop_Reader permissions.
 
 **Fictop_Admin**
-- Full access to plugin settings and configuration.
-- Can manage custom taxonomies (create, edit, delete).
+- Shown as "Fictopolis Admin".
+- Full access to plugin settings and configuration (`manage_fictopolis_settings`). Only WordPress admins run the setup wizard and delete all the data of the plugin.
+- Has no rights over the pages, posts, media and categories of the WordPress site.
+- Can manage genres, statuses and custom taxonomies (create, edit, delete).
 - Can configure notification templates and preferences.
 - Can manage URL slugs and rewrite rules.
 - Can add custom CSS for the plugin.

@@ -6760,7 +6760,8 @@ msgid "Fanfiction Moderator"
 msgstr ""
 
 #: includes/class-fictop-roles-caps.php:310
-msgid "Fanfiction Admin"
+#: includes/class-fictop-wizard.php:641
+msgid "Fictopolis Admin"
 msgstr ""
 
 #: includes/class-fictop-roles-caps.php:315
@@ -10330,10 +10331,6 @@ msgstr ""
 
 #: includes/class-fictop-wizard.php:636
 msgid "Cannot change plugin settings"
-msgstr ""
-
-#: includes/class-fictop-wizard.php:641
-msgid "Fanfiction Administrator"
 msgstr ""
 
 #: includes/class-fictop-wizard.php:643
