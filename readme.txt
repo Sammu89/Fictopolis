@@ -83,6 +83,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 * The Fanfiction menu has a new order, with the submenus Browse and Dashboard, and a link to register.
 * The menu follows the settings and the addresses of the site, and keeps the changes that you make to it.
 * The logout link in the menu no longer asks for confirmation.
+* The menu works the same way in block themes.
 
 = 1.0.37 =
 * The setup wizard finishes on slow servers and in WordPress Playground, and says what it is doing.

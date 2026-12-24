@@ -17,6 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The items store a placeholder, such as "#fanfic-browse", instead of an address.
  * The address is found when the menu is shown, so it follows the settings of the
  * site and the current user, and the menu never has to be created again.
+ *
+ * Block themes copy the menu into a Navigation block. The copy keeps the placeholders
+ * and the classes, so its links follow the same rules.
  */
 class Fanfic_Menu {
 
@@ -31,13 +34,23 @@ class Fanfic_Menu {
 	const PLACEHOLDER_PREFIX = '#fanfic-';
 
 	/**
+	 * Whether wp_nav_menu() is preparing a menu.
+	 *
+	 * @var bool
+	 */
+	private static $rendering = false;
+
+	/**
 	 * Register the hooks.
 	 *
 	 * @return void
 	 */
 	public static function init() {
+		add_filter( 'pre_wp_nav_menu', array( __CLASS__, 'start_rendering' ) );
 		add_filter( 'wp_setup_nav_menu_item', array( __CLASS__, 'set_item_url' ) );
 		add_filter( 'wp_nav_menu_objects', array( __CLASS__, 'filter_items' ) );
+		add_filter( 'render_block_core/navigation-link', array( __CLASS__, 'filter_block' ), 10, 2 );
+		add_filter( 'render_block_core/navigation-submenu', array( __CLASS__, 'filter_block' ), 10, 2 );
 	}
 
 	/**
@@ -189,17 +202,51 @@ class Fanfic_Menu {
 	}
 
 	/**
-	 * Replace the placeholder of an item with its address.
+	 * Get the item that a placeholder stands for.
 	 *
-	 * The admin screens keep the placeholder, because saving the menu there would
-	 * store the address.
+	 * @param string $url Address of a menu item.
+	 * @return string Item key, or an empty string when the address is not a placeholder.
+	 */
+	private static function get_placeholder_key( $url ) {
+		return 0 === strpos( $url, self::PLACEHOLDER_PREFIX ) ? substr( $url, strlen( self::PLACEHOLDER_PREFIX ) ) : '';
+	}
+
+	/**
+	 * Get the class of the items that the current user must not see.
+	 *
+	 * Any item of any menu can have the class "menu-item-logged-in" or "menu-item-logged-out".
+	 *
+	 * @return string Class.
+	 */
+	private static function get_hidden_class() {
+		return is_user_logged_in() ? 'menu-item-logged-out' : 'menu-item-logged-in';
+	}
+
+	/**
+	 * Note that wp_nav_menu() started.
+	 *
+	 * Only there are the placeholders replaced. The admin screens and the copy that
+	 * block themes make would store the address of the moment.
+	 *
+	 * @param string|null $output Menu, when another plugin already created it.
+	 * @return string|null Same value.
+	 */
+	public static function start_rendering( $output ) {
+		self::$rendering = null === $output;
+
+		return $output;
+	}
+
+	/**
+	 * Replace the placeholder of an item with its address.
 	 *
 	 * @param object $item Menu item.
 	 * @return object Menu item.
 	 */
 	public static function set_item_url( $item ) {
-		if ( ! is_admin() && isset( $item->url ) && 0 === strpos( $item->url, self::PLACEHOLDER_PREFIX ) ) {
-			$item->url           = self::get_item_url( substr( $item->url, strlen( self::PLACEHOLDER_PREFIX ) ) );
+		$key = self::$rendering && isset( $item->url ) ? self::get_placeholder_key( $item->url ) : '';
+		if ( '' !== $key ) {
+			$item->url           = self::get_item_url( $key );
 			$item->fanfic_hidden = '' === $item->url;
 		}
 
@@ -209,20 +256,42 @@ class Fanfic_Menu {
 	/**
 	 * Remove the items that do not apply to the current user or to the settings.
 	 *
-	 * Any item of any menu can have the class "menu-item-logged-in" or "menu-item-logged-out".
-	 *
 	 * @param array $items Menu items.
 	 * @return array Menu items to show.
 	 */
 	public static function filter_items( $items ) {
-		$hidden_class = is_user_logged_in() ? 'menu-item-logged-out' : 'menu-item-logged-in';
+		self::$rendering = false;
+		$hidden_class    = self::get_hidden_class();
 
-		foreach ( $items as $key => $item ) {
+		foreach ( $items as $index => $item ) {
 			if ( ! empty( $item->fanfic_hidden ) || in_array( $hidden_class, (array) $item->classes, true ) ) {
-				unset( $items[ $key ] );
+				unset( $items[ $index ] );
 			}
 		}
 
 		return $items;
+	}
+
+	/**
+	 * Apply the same rules to a link in a Navigation block.
+	 *
+	 * @param string $content HTML of the block.
+	 * @param array  $block   Block.
+	 * @return string HTML to show.
+	 */
+	public static function filter_block( $content, $block ) {
+		$classes = isset( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		if ( in_array( self::get_hidden_class(), $classes, true ) ) {
+			return '';
+		}
+
+		$key = isset( $block['attrs']['url'] ) ? self::get_placeholder_key( $block['attrs']['url'] ) : '';
+		if ( '' === $key ) {
+			return $content;
+		}
+
+		$url = self::get_item_url( $key );
+
+		return '' === $url ? '' : str_replace( 'href="' . self::PLACEHOLDER_PREFIX . $key . '"', 'href="' . esc_url( $url ) . '"', $content );
 	}
 }

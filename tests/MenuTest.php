@@ -27,11 +27,16 @@ class MenuTest extends Fanfic_Test_Case {
 	 * Titles in order, with the items of a submenu after a dash.
 	 */
 	private function titles() {
-		$titles = array();
-		$items  = Fanfic_Menu::filter_items( wp_get_nav_menu_items( Fanfic_Menu::NAME ) );
-		foreach ( $items as $item ) {
-			$titles[] = ( $item->menu_item_parent ? '- ' : '' ) . $item->title;
-		}
+		$titles  = array();
+		$collect = function ( $items ) use ( &$titles ) {
+			foreach ( $items as $item ) {
+				$titles[] = ( $item->menu_item_parent ? '- ' : '' ) . $item->title;
+			}
+			return $items;
+		};
+		add_filter( 'wp_nav_menu_objects', $collect, 20 );
+		$this->render();
+		remove_filter( 'wp_nav_menu_objects', $collect, 20 );
 
 		return $titles;
 	}
@@ -84,10 +89,29 @@ class MenuTest extends Fanfic_Test_Case {
 		$this->assertStringContainsString( '_wpnonce=' . wp_create_nonce( 'log-out' ), $this->render() );
 	}
 
-	public function test_admin_screens_keep_the_placeholders() {
-		set_current_screen( 'nav-menus' );
+	public function test_block_themes_follow_the_same_rules() {
+		$this->set_fandoms( false );
+		$blocks = WP_Classic_To_Block_Menu_Converter::convert( wp_get_nav_menu_object( Fanfic_Menu::NAME ) );
+		$render = function () use ( $blocks ) {
+			return do_blocks( '<!-- wp:navigation {"overlayMenu":"never"} -->' . $blocks . '<!-- /wp:navigation -->' );
+		};
+
+		$visitor = $render();
+		$this->assertStringContainsString( 'href="' . esc_url( fanfic_get_login_url() ) . '"', $visitor );
+		$this->assertStringNotContainsString( 'By fandom', $visitor );
+		$this->assertStringNotContainsString( 'Dashboard', $visitor );
+		$this->assertStringNotContainsString( '#fanfic-', $visitor );
+
+		wp_set_current_user( $this->create_user( 'member' ) );
+		$member = $render();
+		$this->assertStringContainsString( '_wpnonce=' . wp_create_nonce( 'log-out' ), $member );
+		$this->assertStringNotContainsString( 'Register', $member );
+		$this->assertStringNotContainsString( '#fanfic-', $member );
+	}
+
+	public function test_stored_items_keep_the_placeholders() {
+		$this->render();
 		$items = wp_get_nav_menu_items( Fanfic_Menu::NAME );
-		unset( $GLOBALS['current_screen'] );
 
 		$this->assertSame( '#fanfic-home', $items[0]->url );
 	}
