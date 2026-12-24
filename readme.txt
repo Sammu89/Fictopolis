@@ -91,6 +91,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 = 1.0.51 =
 * Moderators manage the stories, comments and users of the archive only. They no longer have the rights of a WordPress editor over pages, posts, media and categories. Existing sites change by themselves.
+* Only administrators can delete the stories and chapters of other people, or change the author of a story. Moderators block or hide them.
 * Only administrators can appoint moderators. Moderators can no longer suspend the editors of the site, or lift the suspension of another moderator or an administrator.
 * The buttons to block, unblock and feature on the pages of the site work for moderators. They did nothing before.
 * The list of reports opens on the pending ones, and its filters and suggested block reason work in every language.

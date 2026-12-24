@@ -1153,18 +1153,20 @@ class Fictop_Core {
 			)
 		);
 
-		$wp_admin_bar->add_node(
-			array(
-				'parent' => 'fictop-frontend-preview',
-				'id'     => 'fictop-story-action-change-author',
-				'title'  => esc_html__( 'Change Author', 'fictopolis' ),
-				'position' => 23,
-				'href'   => '#',
-				'meta'   => array(
-					'class' => 'fictop-admin-bar-change-author-trigger',
-				),
-			)
-		);
+		if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+			$wp_admin_bar->add_node(
+				array(
+					'parent' => 'fictop-frontend-preview',
+					'id'     => 'fictop-story-action-change-author',
+					'title'  => esc_html__( 'Change Author', 'fictopolis' ),
+					'position' => 23,
+					'href'   => '#',
+					'meta'   => array(
+						'class' => 'fictop-admin-bar-change-author-trigger',
+					),
+				)
+			);
+		}
 		}
 
 	/**
@@ -1272,18 +1274,20 @@ class Fictop_Core {
 				)
 			);
 
-			$wp_admin_bar->add_node(
-				array(
-					'parent' => 'fictop-frontend-preview',
-					'id'     => 'fictop-chapter-action-change-author',
-					'title'  => esc_html__( 'Change Story Author', 'fictopolis' ),
-					'position' => 22,
-					'href'   => '#',
-					'meta'   => array(
-						'class' => 'fictop-admin-bar-change-author-trigger',
-					),
-				)
-			);
+			if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+				$wp_admin_bar->add_node(
+					array(
+						'parent' => 'fictop-frontend-preview',
+						'id'     => 'fictop-chapter-action-change-author',
+						'title'  => esc_html__( 'Change Story Author', 'fictopolis' ),
+						'position' => 22,
+						'href'   => '#',
+						'meta'   => array(
+							'class' => 'fictop-admin-bar-change-author-trigger',
+						),
+					)
+				);
+			}
 		}
 
 	/**
@@ -1643,7 +1647,7 @@ class Fictop_Core {
 			$story_id = absint( $post_object->post_parent );
 		}
 
-		if ( $story_id > 0 && 'fictopolis_story' === get_post_type( $story_id ) ) {
+		if ( current_user_can( 'manage_fictopolis_settings' ) && $story_id > 0 && 'fictopolis_story' === get_post_type( $story_id ) ) {
 			$authors = get_users(
 				array(
 					'role__in' => array(

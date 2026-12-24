@@ -2560,6 +2560,28 @@ function fictop_get_chapter_block_controls_markup( $chapter_id ) {
 }
 
 /**
+ * Check whether the current user can delete a chapter.
+ *
+ * The author and co-authors of the story delete its chapters. Moderators, who can edit any chapter, cannot.
+ *
+ * @since 1.0.51
+ * @param int $chapter_id Chapter ID.
+ * @return bool
+ */
+function fictop_current_user_can_delete_chapter( $chapter_id ) {
+	if ( ! fictop_current_user_can_edit( 'chapter', $chapter_id ) ) {
+		return false;
+	}
+	if ( fictop_current_user_has_preview_cap( 'delete_fictopolis_chapter', $chapter_id ) ) {
+		return true;
+	}
+
+	return ! fictop_is_chapter_blocked( $chapter_id )
+		&& ! fictop_is_story_blocked( (int) wp_get_post_parent_id( $chapter_id ) )
+		&& fictop_current_user_is_content_owner( $chapter_id );
+}
+
+/**
  * Build chapter delete control markup.
  *
  * @since 2.6.0

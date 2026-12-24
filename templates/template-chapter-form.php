@@ -777,10 +777,12 @@ if ( $is_edit_mode ) {
 						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Back to Story', 'fictopolis' ), 'dashicons-arrow-left' ) ); ?>
 					</a>
 
-					<!-- Delete: always present in edit mode -->
-					<button type="button" id="delete-chapter-button" class="fictop-button danger" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( get_the_title( $chapter_id ) ); ?>" data-story-id="<?php echo absint( $story_id ); ?>">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
-					</button>
+					<!-- Delete: for the authors of the story and administrators -->
+					<?php if ( fictop_current_user_can_delete_chapter( $chapter_id ) ) : ?>
+						<button type="button" id="delete-chapter-button" class="fictop-button danger" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( get_the_title( $chapter_id ) ); ?>" data-story-id="<?php echo absint( $story_id ); ?>">
+							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
+						</button>
+					<?php endif; ?>
 				<?php endif; ?>
 			</div>
 			<?php echo $fictop_chapter_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>

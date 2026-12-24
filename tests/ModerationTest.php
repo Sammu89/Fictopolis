@@ -82,6 +82,14 @@ class ModerationTest extends Fictop_Test_Case {
 			$this->assertFalse( current_user_can( $capability ), $capability );
 		}
 		$this->assertFalse( current_user_can( 'edit_post', $page_id ) );
+
+		// Only administrators delete, but moderators delete their own stories, as any author.
+		$this->assertFalse( current_user_can( 'delete_post', $story_id ) );
+		$this->assertTrue( current_user_can( 'delete_post', $this->create_story( $this->moderator ) ) );
+		fictop_block_story( $story_id, 'spam', $this->moderator );
+		$this->assertFalse( current_user_can( 'delete_post', $story_id ) );
+		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
+		$this->assertTrue( current_user_can( 'delete_post', $story_id ) );
 		$this->assertTrue( get_role( 'fictopolis_admin' )->has_cap( 'edit_others_posts' ), 'Administrators of the plugin keep theirs.' );
 	}
 
@@ -168,6 +176,19 @@ class ModerationTest extends Fictop_Test_Case {
 		$process  = new ReflectionMethod( Fictop_Stories_Table::class, 'process_bulk_action' );
 		$process->setAccessible( true );
 
+		$table = new Fictop_Stories_Table( array( 'screen' => 'stories' ) );
+		$this->assertArrayNotHasKey( 'delete', $table->get_bulk_actions() );
+		$this->assertArrayNotHasKey( 'change_author', $table->get_bulk_actions() );
+		$_REQUEST['action'] = 'delete';
+		try {
+			$process->invoke( $table );
+			$this->fail( 'Moderators cannot delete stories.' );
+		} catch ( WPDieException $e ) {
+			$this->assertNotNull( get_post( $story_id ) );
+		}
+
+		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'bulk-stories' );
 		foreach ( array( 'set_draft', 'delete' ) as $action ) {
 			$_REQUEST['action'] = $action;
 			$process->invoke( new Fictop_Stories_Table( array( 'screen' => 'stories' ) ) );
@@ -182,6 +203,7 @@ class ModerationTest extends Fictop_Test_Case {
 		$story_id   = $this->create_story( $this->author );
 		$chapter_id = $this->create_chapter( $story_id );
 		$new_author = $this->create_user( 'heir', 'fictopolis_author' );
+		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
 
 		$this->ajax(
 			array( 'Fictop_AJAX_Handlers', 'ajax_bulk_change_author' ),
@@ -196,6 +218,20 @@ class ModerationTest extends Fictop_Test_Case {
 		$this->assertFalse( user_can( $this->author, 'edit_post', $story_id ) );
 		$this->assertFalse( user_can( $this->author, 'edit_post', $chapter_id ) );
 		$this->assertContains( 'author_changed', $this->get_log_actions() );
+	}
+
+	public function test_moderators_do_not_delete_chapters_of_others() {
+		$chapter_id = $this->create_chapter( $this->create_story( $this->author ) );
+		$delete     = function () use ( $chapter_id ) {
+			return $this->ajax( array( 'Fictop_Chapter_Handler', 'ajax_delete_chapter' ), array( 'chapter_id' => $chapter_id, 'nonce' => wp_create_nonce( 'fictop_delete_chapter' ) ) );
+		};
+
+		$this->assertFalse( $delete()['success'] );
+		$this->assertNotNull( get_post( $chapter_id ) );
+
+		wp_set_current_user( $this->author );
+		$this->assertTrue( $delete()['success'] );
+		$this->assertNull( get_post( $chapter_id ) );
 	}
 
 	public function test_only_comments_that_moderation_blocked_can_be_unblocked() {

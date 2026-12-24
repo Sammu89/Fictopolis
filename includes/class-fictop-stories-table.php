@@ -102,7 +102,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 * @return array Bulk actions
 	 */
 	public function get_bulk_actions() {
-		return array(
+		$actions = array(
 			'delete'         => __( 'Delete', 'fictopolis' ),
 			'publish'        => __( 'Make Visible', 'fictopolis' ),
 			'set_draft'      => __( 'Hide', 'fictopolis' ),
@@ -113,6 +113,14 @@ class Fictop_Stories_Table extends WP_List_Table {
 			'change_status'  => __( 'Change Status', 'fictopolis' ),
 			'change_author'  => __( 'Change Author', 'fictopolis' ),
 		);
+		if ( ! current_user_can( 'delete_others_fictopolis_stories' ) ) {
+			unset( $actions['delete'] );
+		}
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
+			unset( $actions['change_author'] );
+		}
+
+		return $actions;
 	}
 
 	/**
@@ -183,6 +191,10 @@ class Fictop_Stories_Table extends WP_List_Table {
 				__( 'Delete', 'fictopolis' )
 			),
 		);
+
+		if ( ! current_user_can( 'delete_others_fictopolis_stories' ) ) {
+			unset( $actions['delete'] );
+		}
 
 		$output .= $this->row_actions( $actions );
 
@@ -618,10 +630,14 @@ class Fictop_Stories_Table extends WP_List_Table {
 			<?php endif; ?>
 			<button type="button" id="bulk-block-<?php echo esc_attr($which); ?>" class="button bulk-block"><?php esc_html_e( 'Block', 'fictopolis' ); ?></button>
 			<button type="button" id="bulk-unblock-<?php echo esc_attr($which); ?>" class="button bulk-unblock"><?php esc_html_e( 'Unblock', 'fictopolis' ); ?></button>
-			<button type="button" id="bulk-change-author-<?php echo esc_attr($which); ?>" class="button bulk-change-author"><?php esc_html_e( 'Change Author', 'fictopolis' ); ?></button>
+			<?php if ( current_user_can( 'manage_fictopolis_settings' ) ) : ?>
+				<button type="button" id="bulk-change-author-<?php echo esc_attr($which); ?>" class="button bulk-change-author"><?php esc_html_e( 'Change Author', 'fictopolis' ); ?></button>
+			<?php endif; ?>
 			<button type="button" id="bulk-apply-genre-<?php echo esc_attr($which); ?>" class="button bulk-apply-genre"><?php esc_html_e( 'Change Genre', 'fictopolis' ); ?></button>
 			<button type="button" id="bulk-change-status-<?php echo esc_attr($which); ?>" class="button bulk-change-status"><?php esc_html_e( 'Change Status', 'fictopolis' ); ?></button>
-			<button type="button" id="bulk-delete-<?php echo esc_attr($which); ?>" class="button button-link-delete bulk-delete"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
+			<?php if ( current_user_can( 'delete_others_fictopolis_stories' ) ) : ?>
+				<button type="button" id="bulk-delete-<?php echo esc_attr($which); ?>" class="button button-link-delete bulk-delete"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
+			<?php endif; ?>
 		</div>
 		<div class="alignleft actions" style="display:none;">
 			<?php $this->bulk_actions( $which ); ?>
@@ -632,7 +648,9 @@ class Fictop_Stories_Table extends WP_List_Table {
 			$this->genre_bulk_dropdown();
 			$this->status_bulk_dropdown();
 			// Render the modals
-			$this->render_change_author_modal();
+			if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+				$this->render_change_author_modal();
+			}
 			$this->render_apply_genre_modal();
 			$this->render_change_status_modal();
 			$this->render_block_reason_modal();
@@ -883,7 +901,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		}
 
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
+		if ( ! current_user_can( 'delete_others_fictopolis_stories' ) ) {
 			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fictopolis' ) );
 		}
 
@@ -934,6 +952,10 @@ class Fictop_Stories_Table extends WP_List_Table {
 
 		switch ( $action ) {
 			case 'delete':
+				if ( ! current_user_can( 'delete_others_fictopolis_stories' ) ) {
+					wp_die( esc_html__( 'You do not have permission to perform this action.', 'fictopolis' ) );
+				}
+
 				foreach ( $story_ids as $story_id ) {
 					$this->delete_story( $story_id );
 				}

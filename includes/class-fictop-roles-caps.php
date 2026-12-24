@@ -96,6 +96,7 @@ class Fictop_Roles_Caps {
 
 		// Create Fanfiction Moderator role
 		// Moderators manage stories and users of the plugin, not the posts, pages and media of the site.
+		// They block or hide the stories of others. Only administrators delete them.
 		$moderator_caps = array_merge(
 			$author_base_caps,
 			array(
@@ -103,12 +104,10 @@ class Fictop_Roles_Caps {
 				'edit_others_fictopolis_stories'   => true,
 				'publish_fictopolis_stories'       => true,
 				'delete_fictopolis_stories'        => true,
-				'delete_others_fictopolis_stories' => true,
 				'edit_fictopolis_chapters'         => true,
 				'edit_others_fictopolis_chapters'  => true,
 				'publish_fictopolis_chapters'      => true,
 				'delete_fictopolis_chapters'       => true,
-				'delete_others_fictopolis_chapters'=> true,
 				'moderate_fictopolis'              => true,
 			)
 		);
@@ -125,6 +124,8 @@ class Fictop_Roles_Caps {
 			$editor_caps,
 			$moderator_caps,
 			array(
+				'delete_others_fictopolis_stories'  => true,
+				'delete_others_fictopolis_chapters' => true,
 				'manage_fictopolis_settings'    => true,
 				'manage_fictopolis_taxonomies'  => true,
 				'manage_fictopolis_url_config'  => true,
@@ -423,11 +424,11 @@ class Fictop_Roles_Caps {
 			}
 		}
 
-		// Blocked content is moderation evidence: only moderators may delete it.
+		// Blocked content is moderation evidence: only administrators may delete it.
 		if ( in_array( $cap, array( 'delete_post', 'delete_fictopolis_story', 'delete_fictopolis_chapter' ), true ) && ! empty( $args[0] ) ) {
 			$post = get_post( $args[0] );
 			if ( $post && ( fictop_is_post_blocked( $post->ID ) || ( 'fictopolis_chapter' === $post->post_type && fictop_is_story_blocked( (int) $post->post_parent ) ) ) ) {
-				return array( 'moderate_fictopolis' );
+				return array( 'delete_others_fictopolis_stories' );
 			}
 		}
 

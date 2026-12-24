@@ -212,7 +212,7 @@ class Fictop_AJAX_Handlers {
 			true, // Require login
 			array(
 				'rate_limit' => true,
-				'capability' => 'moderate_fictopolis',
+				'capability' => 'manage_fictopolis_settings', // Only administrators change the author,
 			)
 		);
 
