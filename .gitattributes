@@ -23,5 +23,6 @@
 /phpunit.xml.dist export-ignore
 /purgecss.config.js export-ignore
 /scripts export-ignore
+/statistics-server export-ignore
 /tests export-ignore
 /tingly-sleeping-peach.md export-ignore

@@ -102,6 +102,7 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-interactions.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-cron-cleanup.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-privacy.php';
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-usage-statistics.php';
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-media-cleanup.php';
 
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-follows.php';
@@ -274,6 +275,7 @@ class Fanfic_Core {
 		Fanfic_Cron_Cleanup::init();
 		Fanfic_Media_Cleanup::init();
 		Fanfic_Privacy::init();
+		Fanfic_Usage_Statistics::init();
 
 		// Initialize co-author system
 		Fanfic_Coauthors::init();
@@ -2660,6 +2662,8 @@ class Fanfic_Core {
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-media-cleanup.php';
 		Fanfic_Media_Cleanup::schedule_cron();
 		Fanfic_Story_Status_Automation::schedule_cron();
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-usage-statistics.php';
+		Fanfic_Usage_Statistics::schedule_cron();
 
 		// Clean up legacy/duplicate cron hooks from older versions.
 		wp_clear_scheduled_hook( 'fanfic_daily_user_role_check' );
@@ -2690,6 +2694,8 @@ class Fanfic_Core {
 		Fanfic_Media_Cleanup::unschedule_cron();
 		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-story-status-automation.php';
 		Fanfic_Story_Status_Automation::unschedule_cron();
+		require_once FANFIC_INCLUDES_DIR . 'class-fanfic-usage-statistics.php';
+		Fanfic_Usage_Statistics::unschedule_cron();
 		// Unschedule old cron jobs from previous versions (pre-v2.0)
 		wp_clear_scheduled_hook( 'fanfic_daily_sync_anonymous_likes' );
 		wp_unschedule_hook( 'fanfic_build_chapter_text_index' );

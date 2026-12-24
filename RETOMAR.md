@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.43**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.44**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.44, estatísticas de utilização:** o aviso falso do assistente saiu. No lugar dele há uma caixa desligada por defeito, também em Definições > Geral (`includes/class-fanfic-usage-statistics.php`). O recebedor está em `statistics-server/`, com instruções. **Falta** instalá-lo em `https://sammu.freeboxos.fr/plugins/receiver/`, que já está em `ENDPOINT`: até lá os envios falham sem afetar o site. O endereço fica gravado em cada site que instala o plugin.
 - **1.0.43, aspeto das páginas de sistema:** erro, manutenção, login necessário, registo fechado e capítulo não público usam a mesma mensagem com capa desenhada, feita por `Fanfic_System_Pages::get_message_html()`. A página de erro tem ainda a pesquisa e as últimas histórias atualizadas.
 - **1.0.42, páginas de sistema e layouts:** o modo de manutenção fecha mesmo as páginas do plugin, e as histórias, capítulos e membros que não existem mostram a página de erro (`includes/class-fanfic-system-pages.php`). Os layouts foram vistos a 390, 820 e 1300 px nos temas Twenty Twenty e Twenty Twenty-One (clássicos) e Twenty Twenty-Two, Twenty Twenty-Four e Twenty Twenty-Five (blocos). Falta vê-los no tema Ipsum.
 - **1.0.41, ativação:** o plugin volta a ativar-se num site novo. As versões 1.0.39 e 1.0.40 paravam com um erro crítico.
