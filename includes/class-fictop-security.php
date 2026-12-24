@@ -31,7 +31,7 @@ class Fictop_Security {
 	/**
 	 * AJAX actions that a suspended user keeps: their notices and their messages with moderators
 	 *
-	 * @since 1.0.49
+	 * @since 1.0.50
 	 */
 	const SUSPENDED_USER_ACTIONS = array(
 		'fictop_send_moderation_message',

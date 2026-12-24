@@ -341,7 +341,7 @@ class Fictop_Shortcodes_Forms {
 	/**
 	 * Form to choose a password, for who opened the link of the email
 	 *
-	 * @since 1.0.49
+	 * @since 1.0.50
 	 * @return string Form HTML.
 	 */
 	private static function new_password_form() {
@@ -710,7 +710,7 @@ class Fictop_Shortcodes_Forms {
 	/**
 	 * Save the password chosen with the link of the email
 	 *
-	 * @since 1.0.49
+	 * @since 1.0.50
 	 * @return void
 	 */
 	public static function handle_new_password_submission() {

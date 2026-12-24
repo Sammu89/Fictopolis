@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the plugin. Moderators and administrators keep wp-login.php and the WordPress admin,
  * which also work when the pages of the plugin do not exist.
  *
- * @since 1.0.49
+ * @since 1.0.50
  */
 class Fictop_Account_Pages {
 

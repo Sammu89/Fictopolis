@@ -82,7 +82,26 @@ class Fictop_Export_Import_Admin {
 	 * @return true|WP_Error True when the page shows the parts. A single file ends the request here.
 	 */
 	private static function export_content() {
-		// phpcs:disable WordPress.Security.NonceVerification -- Checked in handle_request().
+		$path   = wp_tempnam( 'fictop-export' );
+		$result = self::start_content_export( $path );
+		$result = is_wp_error( $result ) ? $result : Fictop_Export::advance( $path );
+		if ( is_wp_error( $result ) ) {
+			wp_delete_file( $path );
+			return $result;
+		}
+
+		return Fictop_Transfer_Files::deliver_export( $path, Fictop_Export::get_file_name( 'content', 'zip' ), Fictop_Export::KIND_CONTENT, Fictop_Transfer_Files::get_requested_part_bytes() );
+	}
+
+	/**
+	 * Prepare an export with the choices of the form
+	 *
+	 * @since 1.0.49
+	 * @param string $path Path of the file to write.
+	 * @return true|WP_Error
+	 */
+	public static function start_content_export( $path ) {
+		// phpcs:disable WordPress.Security.NonceVerification -- Checked in handle_request(), or by Fictop_AJAX_Security.
 		$story_ids = array();
 		if ( isset( $_POST['which'] ) && 'some' === $_POST['which'] ) {
 			$story_ids = isset( $_POST['story_ids'] ) ? wp_parse_id_list( sanitize_text_field( wp_unslash( $_POST['story_ids'] ) ) ) : array();
@@ -94,14 +113,7 @@ class Fictop_Export_Import_Admin {
 		$with_readers = ! empty( $_POST['with_readers'] );
 		// phpcs:enable
 
-		$path   = wp_tempnam( 'fictop-export' );
-		$result = Fictop_Export::export_content( $path, $story_ids, $with_readers );
-		if ( is_wp_error( $result ) ) {
-			wp_delete_file( $path );
-			return $result;
-		}
-
-		return Fictop_Transfer_Files::deliver_export( $path, Fictop_Export::get_file_name( 'content', 'zip' ), Fictop_Export::KIND_CONTENT, Fictop_Transfer_Files::get_requested_part_bytes() );
+		return Fictop_Export::start_content( $path, $story_ids, $with_readers );
 	}
 
 	/**
@@ -242,10 +254,10 @@ class Fictop_Export_Import_Admin {
 		Fictop_Transfer_Files::enqueue_script();
 		?>
 		<div class="fictop-transfer">
-			<div class="card">
+			<div class="card" id="fictop-export">
 				<h2><?php esc_html_e( 'Export content', 'fictopolis' ); ?></h2>
 				<p><?php esc_html_e( 'A ZIP file with stories, hidden ones too: chapters, images, genres, fandoms, warnings, tags, series, translations, authors, comments, views and votes.', 'fictopolis' ); ?></p>
-				<?php self::render_form_start( 'fictop_export_content' ); ?>
+				<?php self::render_form_start( 'fictop_export_content', Fictop_Export::KIND_CONTENT, 'export' ); ?>
 					<?php self::render_story_choice(); ?>
 					<p>
 						<label>
@@ -335,14 +347,15 @@ class Fictop_Export_Import_Admin {
 	 *
 	 * @since 2.15.0
 	 * @param string $action Action.
-	 * @param string $kind   Kind of file that the form uploads, if any.
+	 * @param string $kind   Kind of file that the script exports or imports, if any.
+	 * @param string $what   "import" or "export".
 	 * @return void
 	 */
-	private static function render_form_start( $action, $kind = '' ) {
+	private static function render_form_start( $action, $kind = '', $what = 'import' ) {
 		printf(
 			'<form method="post" action="%1$s"%2$s>',
 			esc_url( add_query_arg( 'action', $action, admin_url( 'admin-post.php' ) ) ),
-			$kind ? ' enctype="multipart/form-data" data-fictop-transfer="' . esc_attr( $kind ) . '"' : ''
+			$kind ? ' enctype="multipart/form-data" data-fictop-' . esc_attr( $what ) . '="' . esc_attr( $kind ) . '"' : ''
 		);
 		wp_nonce_field( $action, '_wpnonce', false );
 	}

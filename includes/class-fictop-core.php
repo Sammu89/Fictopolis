@@ -126,6 +126,8 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-story-status-automation.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-featured-stories.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-settings-transfer.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-transfer-clock.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-zip-writer.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-export.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-import.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-author-transfer.php';
@@ -462,6 +464,12 @@ class Fictop_Core {
 		}
 
 		$current_user = wp_get_current_user();
+
+		// They can still export their stories, and that request checks what they may do.
+		// phpcs:ignore WordPress.Security.NonceVerification -- Checked by Fictop_AJAX_Security.
+		if ( wp_doing_ajax() && isset( $_REQUEST['action'] ) && Fictop_Transfer_Files::UPLOAD_ACTION === $_REQUEST['action'] ) {
+			return;
+		}
 
 		// Check if user has the banned role
 		if ( in_array( 'fictopolis_banned_user', $current_user->roles, true ) ) {

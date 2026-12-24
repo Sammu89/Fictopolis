@@ -204,8 +204,9 @@ class Fictop_Author_Transfer {
 			<h2 id="transfer-heading"><?php esc_html_e( 'Take your stories with you', 'fictopolis' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'Save your stories in a file, with their chapters, images, genres, warnings and age rating. You can import the file in your account on another site that uses this plugin. Views, votes and comments stay here.', 'fictopolis' ); ?></p>
 
+			<?php Fictop_Transfer_Files::enqueue_script(); ?>
 			<?php if ( $has_stories ) : ?>
-				<form method="post" action="<?php echo esc_url( add_query_arg( self::ACTION, 'export', $url ) ); ?>" class="fictop-form-field">
+				<form method="post" data-fictop-export="<?php echo esc_attr( Fictop_Export::KIND_AUTHOR ); ?>" action="<?php echo esc_url( add_query_arg( self::ACTION, 'export', $url ) ); ?>" class="fictop-form-field">
 					<?php wp_nonce_field( self::NONCE, 'fictop_transfer_nonce', false ); ?>
 					<?php Fictop_Transfer_Files::render_size_field( 'fictop_transfer_part_size', 'fictop-input' ); ?>
 					<button type="submit" class="fictop-button">
@@ -216,8 +217,7 @@ class Fictop_Author_Transfer {
 			<?php endif; ?>
 
 			<?php if ( self::can_import( $user_id ) ) : ?>
-				<?php Fictop_Transfer_Files::enqueue_script(); ?>
-				<form method="post" enctype="multipart/form-data" data-fictop-transfer="<?php echo esc_attr( Fictop_Export::KIND_AUTHOR ); ?>" action="<?php echo esc_url( add_query_arg( self::ACTION, 'import', $url ) ); ?>" class="fictop-form-field">
+				<form method="post" enctype="multipart/form-data" data-fictop-import="<?php echo esc_attr( Fictop_Export::KIND_AUTHOR ); ?>" action="<?php echo esc_url( add_query_arg( self::ACTION, 'import', $url ) ); ?>" class="fictop-form-field">
 					<?php wp_nonce_field( self::NONCE, 'fictop_transfer_nonce', false ); ?>
 					<label for="fictop_transfer_file"><?php esc_html_e( 'File exported from another site', 'fictopolis' ); ?></label>
 					<input type="file" id="fictop_transfer_file" name="fictop_transfer_file" class="fictop-input" aria-describedby="fictop_transfer_help" required>
