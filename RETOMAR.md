@@ -46,8 +46,8 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 - [ ] Logo depois de submeter, mudar o endereço (*slug*) para `fictopolis`. O WordPress.org tira-o do nome e propõe `fictopolis-fanfiction-archive`. Só se pode mudar uma vez, antes de a revisão começar, e tem de ser igual ao *text domain*.
 - [x] Correr o plugin oficial *Plugin Check*. Sem erros na 1.0.54. Os avisos que ficam são quase todos sobre consultas diretas às tabelas do plugin e nomes de variáveis em modelos. Corra-o outra vez antes de submeter.
-- [ ] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Foi um palpite.
-- [ ] Confirmar a origem e a licença das três imagens de exemplo: `assets/img/chapter1.jpg`, `assets/img/prologue.jpg` e `assets/img/storyimg.jpg`. Se não forem livres, têm de ser trocadas.
+- [x] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Confirmado pelo autor.
+- [x] Confirmar a origem e a licença das três imagens de exemplo em `assets/img`. Foram feitas pelo autor para este projeto.
 - [ ] Ver as otimizações de `docs/pre-production.md`.
 
 ## A saber
