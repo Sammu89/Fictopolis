@@ -1,6 +1,6 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.56**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 25 de dezembro de 2026, versão **1.0.56**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
@@ -48,6 +48,8 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 - [x] Correr o plugin oficial *Plugin Check*. Sem erros na 1.0.54. Os avisos que ficam são quase todos sobre consultas diretas às tabelas do plugin e nomes de variáveis em modelos. Corra-o outra vez antes de submeter.
 - [x] Confirmar o nome de utilizador do WordPress.org em `readme.txt` (`Contributors: sammu89`). Confirmado pelo autor.
 - [x] Confirmar a origem e a licença das três imagens de exemplo em `assets/img`. Foram feitas pelo autor para este projeto.
+- [x] Preparar a página do WordPress.org: textos e legendas em `readme.txt`, e faixa, ícone e 10 imagens em `.wordpress-org/`.
+- [ ] Depois de o plugin ser aprovado, copiar o conteúdo de `.wordpress-org/` para a pasta `assets/` do SVN, ao lado de `trunk/` e não dentro dela. As imagens não vão no ZIP. A legenda número 1 de `readme.txt` é a de `screenshot-1.jpg`, e assim por diante.
 - [ ] Ver as otimizações de `docs/pre-production.md`.
 
 ## A saber
