@@ -38,6 +38,15 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:32
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "Colors and letters"
+msgstr "色と文字"
+
+#: includes/admin/class-fictop-appearance-admin.php:33
+msgid "Layout"
+msgstr "レイアウト"
+
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -1648,6 +1657,10 @@ msgstr "ボタン、リンク、各作品の上部に使われます。上に載
 msgid "Background"
 msgstr "背景"
 
+#: includes/admin/class-fictop-appearance-admin.php:92
+msgid "The color behind the text of the pages."
+msgstr "ページの文章の背景の色です。"
+
 #: includes/class-fictop-admin.php:636
 msgid "Font"
 msgstr "フォント"
@@ -1660,13 +1673,13 @@ msgstr "プラグインのフォントは Google ではなく、このサイト�
 msgid "Corners"
 msgstr "角"
 
-#: includes/class-fictop-admin.php:663
-msgid "Layouts"
-msgstr "レイアウト"
+#: includes/admin/class-fictop-appearance-admin.php:94
+msgid "The corners of the buttons and of the boxes."
+msgstr "ボタンと枠の角の形です。"
 
-#: includes/class-fictop-admin.php:664
-msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
-msgstr "各ページの外観を選びます。選んだ色、フォント、情報はすべてのレイアウトに適用されます。"
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "They apply to all the pages of the stories."
+msgstr "作品のすべてのページに適用されます。"
 
 #: includes/class-fictop-admin.php:672
 msgid "Custom"
@@ -1676,13 +1689,61 @@ msgstr "カスタム"
 msgid "Your version, from the Page Templates tab."
 msgstr "ページテンプレートのタブで作成した独自版です。"
 
+#: includes/admin/class-fictop-appearance-admin.php:162
+msgid "On all the pages"
+msgstr "すべてのページ"
+
+#: includes/admin/class-fictop-appearance-admin.php:165
+msgid "Column next to the text"
+msgstr "文章の横の列"
+
+#: includes/admin/class-fictop-appearance-admin.php:166
+msgid "A space to show, for example, the recent stories."
+msgstr "最近の作品などを表示するスペースです。"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Choose what it shows"
+msgstr "表示する内容を選ぶ"
+
+#: includes/admin/class-fictop-appearance-admin.php:177
+msgid "Show where I am"
+msgstr "現在の位置を表示する"
+
+#: includes/admin/class-fictop-appearance-admin.php:178
+msgid "A line at the top of the page, with links to go back."
+msgstr "ページの上に、戻るためのリンクを 1 行で表示します。"
+
+#: includes/admin/class-fictop-appearance-admin.php:179
+msgid "Example: Home > Stories > My story"
+msgstr "例: ホーム > 作品 > 私の物語"
+
+#: includes/admin/class-fictop-appearance-admin.php:187
+msgid "Choose the width of the pages"
+msgstr "ページの幅を選ぶ"
+
+#: includes/admin/class-fictop-appearance-admin.php:188
+msgid "When it is off, the pages have the width of the theme."
+msgstr "オフのときは、テーマの幅になります。"
+
+#: includes/admin/class-fictop-appearance-admin.php:196
+msgid "Largest width"
+msgstr "最大の幅"
+
+#: includes/admin/class-fictop-appearance-admin.php:197
+msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
+msgstr "小さい画面では自動的に縮みます。テーマによっては、ページを広くできないことがあります。"
+
+#: includes/admin/class-fictop-appearance-admin.php:198
+msgid "Example: 1200 px, or 90 % of the screen"
+msgstr "例: 1200 px、または画面の 90 %"
+
 #: includes/class-fictop-admin.php:706
 msgid "Home page"
 msgstr "ホームページ"
 
-#: includes/class-fictop-admin.php:708
-msgid "Choose the blocks of the home page and their order. A block with nothing to show stays hidden."
-msgstr "ホームページのブロックとその順番を選びます。表示する内容がないブロックは隠れます。"
+#: includes/admin/class-fictop-appearance-admin.php:35
+msgid "What shows"
+msgstr "表示する内容"
 
 #: includes/class-fictop-admin.php:712
 msgid "The home page of this site has other content, so these blocks do not show yet."
@@ -1701,9 +1762,13 @@ msgstr "ブロックがページの内容を置き換えます。以前の内容
 msgid "What opens first"
 msgstr "最初に開くページ"
 
-#: includes/class-fictop-admin.php:725
-msgid "Home page blocks"
-msgstr "ホームページのブロック"
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "What to show, and in which order"
+msgstr "表示する内容と順番"
+
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "A block with nothing to show stays hidden."
+msgstr "表示するものがないブロックは表示されません。"
 
 #. translators: %s: name of a block of the home page
 #: includes/class-fictop-admin.php:739
@@ -1724,10 +1789,6 @@ msgstr "ウェルカムの見出し"
 #: includes/class-fictop-admin.php:757
 msgid "Welcome text"
 msgstr "ウェルカムの文章"
-
-#: includes/class-fictop-admin.php:761
-msgid "Leave empty to use the default text."
-msgstr "空欄にすると初期設定の文章が使われます。"
 
 #: includes/class-fictop-admin.php:768
 msgid "Menu"
@@ -1751,79 +1812,25 @@ msgstr "このサイトのすべてのメニューに、すでに Fanfiction の
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "このサイトに他のメニューはありません。テーマでは、プラグインが作成した \"Fanfiction Automatic Menu\" を使えます。"
 
-#: includes/class-fictop-admin.php:790
-msgid "Information on each page"
-msgstr "各ページの情報"
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "People"
+msgstr "人"
+
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "Administrators and moderators choose, with a button on the page of the story."
+msgstr "管理者とモデレーターが、作品ページのボタンで選びます。"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "The plugin"
+msgstr "プラグイン"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
+msgstr "コメント、投票、いいね、閲覧数、フォロワーの多い作品を毎日選びます。"
 
 #: includes/class-fictop-admin.php:791
 msgid "Choose what readers see. Hidden information is not deleted."
 msgstr "読者に表示する内容を選びます。隠した情報は削除されません。"
-
-#: includes/class-fictop-admin.php:818
-msgid "Page Template & Layout Settings"
-msgstr "ページのテンプレートと外観の設定"
-
-#: includes/class-fictop-admin.php:820
-msgid "These settings control the layout and appearance of Fanfiction plugin pages. They are synchronized with the Customizer settings."
-msgstr "Fanfiction プラグインのページの配置と外観を設定します。カスタマイザーの設定と同期しています。"
-
-#: includes/class-fictop-admin.php:828
-msgid "Show Sidebar on Fanfiction Pages"
-msgstr "Fanfiction のページにサイドバーを表示"
-
-#: includes/class-fictop-admin.php:834
-msgid "Display the Fanfiction Sidebar widget area on plugin pages"
-msgstr "プラグインのページに「Fanfiction Sidebar」ウィジェットエリアを表示"
-
-#. translators: %s: URL to widgets page
-#: includes/class-fictop-admin.php:840
-#, php-format
-msgid "Manage sidebar widgets in %s"
-msgstr "サイドバーのウィジェットは %s で管理できます"
-
-#: includes/class-fictop-admin.php:841
-msgid "Appearance → Widgets"
-msgstr "外観 → ウィジェット"
-
-#: includes/class-fictop-admin.php:851
-msgid "Show Breadcrumbs"
-msgstr "パンくずリストを表示"
-
-#: includes/class-fictop-admin.php:857
-msgid "Display breadcrumb navigation on plugin pages"
-msgstr "プラグインのページにパンくずリストを表示"
-
-#: includes/class-fictop-admin.php:860
-msgid "Breadcrumbs help users understand their location and navigate through the site hierarchy."
-msgstr "パンくずリストは、ユーザーが現在地を把握し、サイト内を移動するのに役立ちます。"
-
-#: includes/class-fictop-admin.php:868
-msgid "Content Width"
-msgstr "コンテンツの幅"
-
-#: includes/class-fictop-admin.php:886
-msgid "Automatic (adapt to theme)"
-msgstr "自動（テーマに合わせる）"
-
-#: includes/class-fictop-admin.php:891
-msgid "Custom width:"
-msgstr "カスタム幅："
-
-#: includes/class-fictop-admin.php:910
-msgid "Automatic uses theme's default width. Custom width: pixels are responsive (max-width), percentages are exact proportions."
-msgstr "自動ではテーマの幅を使います。カスタム幅では、ピクセルは最大幅として可変になり、パーセントは正確な割合になります。"
-
-#: includes/class-fictop-admin.php:913
-msgid "Note:"
-msgstr "注意："
-
-#: includes/class-fictop-admin.php:914
-msgid "Custom width settings can work differently depending on your theme. Some themes apply their own container widths that may constrain the plugin content."
-msgstr "カスタム幅の動作はテーマによって異なることがあります。独自の幅を適用し、プラグインのコンテンツを制限するテーマもあります。"
-
-#: includes/class-fictop-admin.php:922
-msgid "Save Layout Settings"
-msgstr "外観の設定を保存"
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4185,16 +4192,16 @@ msgstr "ジャンル"
 msgid "Warnings"
 msgstr "警告"
 
+#: includes/class-fictop-display.php:77
+#: includes/class-fictop-display.php:103
+msgid "Other categories"
+msgstr "その他のカテゴリー"
+
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/fictop-story-card.php:1206
 msgid "Tags"
 msgstr "タグ"
-
-#: includes/class-fictop-display.php:77
-#: includes/class-fictop-display.php:103
-msgid "Custom taxonomies"
-msgstr "カスタムタクソノミー"
 
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
@@ -4714,6 +4721,18 @@ msgstr "第%s章"
 #: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "注目作品"
+
+#: includes/admin/class-fictop-appearance-admin.php:315
+msgid "Who chooses them"
+msgstr "選ぶ人"
+
+#: includes/admin/class-fictop-appearance-admin.php:328
+msgid "How many the plugin chooses"
+msgstr "プラグインが選ぶ数"
+
+#: includes/admin/class-fictop-appearance-admin.php:329
+msgid "If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "最後の作品が同点の場合は、すべて表示されます。人が選んだ作品は数に入りません。"
 
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
@@ -7041,6 +7060,10 @@ msgstr "「保護」を開く"
 msgid "Unit"
 msgstr "単位"
 
+#: includes/admin/class-fictop-appearance-admin.php:220
+msgid "Add Fanfiction to my menu"
+msgstr "自分のメニューに Fanfiction を追加する"
+
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
 #: includes/class-fictop-wizard.php:1012
@@ -7107,37 +7130,13 @@ msgstr "訪問者からの通報"
 msgid "People without an account can report too."
 msgstr "アカウントのない人も通報できます。"
 
-#: includes/class-fictop-settings.php:1662
-msgid "Featured Stories Mode"
-msgstr "注目作品のモード"
-
-#: includes/class-fictop-settings.php:1670
-msgid "Admins and moderators manually select featured stories via a button on the story page."
-msgstr "管理者とモデレーターが、作品ページのボタンで注目作品を選びます。"
-
-#: includes/class-fictop-settings.php:1674
-msgid "Automatic"
-msgstr "自動"
-
-#: includes/class-fictop-settings.php:1676
-msgid "A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula."
-msgstr "コメント、評価、いいね、閲覧数、フォロワーをもとに毎日計算するスコアで優れた作品を選びます。無効な機能は計算に含まれません。"
-
 #: includes/class-fictop-settings.php:1680
 msgid "Both"
 msgstr "両方"
 
-#: includes/class-fictop-settings.php:1682
-msgid "Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count)."
-msgstr "手動で選んだ作品は常に残ります。残りの枠は自動スコアで上限まで埋まります（手動で選んだ作品は合計に含まれません）。"
-
-#: includes/class-fictop-settings.php:1690
-msgid "Maximum Featured Stories"
-msgstr "注目作品の上限"
-
-#: includes/class-fictop-settings.php:1694
-msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
-msgstr "自動で選ぶ注目作品の最大数です。上限で同点の作品はすべて含まれます。「両方」モードでは、手動で選んだ作品はこの上限に含まれません。"
+#: includes/admin/class-fictop-appearance-admin.php:251
+msgid "The choices of people always show, and the plugin adds others."
+msgstr "人が選んだ作品は必ず表示され、プラグインがほかの作品を加えます。"
 
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
@@ -13633,6 +13632,10 @@ msgstr "パスワードを変更する場合のみ、3つのパスワード欄�
 #: includes/class-fictop-home.php:136
 msgid "Welcome"
 msgstr "ようこそ"
+
+#: includes/admin/class-fictop-appearance-admin.php:299
+msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
+msgstr "ログインしていない訪問者だけに表示されます。空欄にすると、最初の文章を使います。"
 
 #: includes/class-fictop-home.php:137
 msgid "Here you can read all my stories, from the first chapter to the latest one."

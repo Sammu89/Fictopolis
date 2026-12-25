@@ -39,6 +39,15 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:32
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "Colors and letters"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:33
+msgid "Layout"
+msgstr ""
+
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -1674,6 +1683,10 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:92
+msgid "The color behind the text of the pages."
+msgstr ""
+
 #: includes/class-fictop-admin.php:636
 msgid "Font"
 msgstr ""
@@ -1686,12 +1699,12 @@ msgstr ""
 msgid "Corners"
 msgstr ""
 
-#: includes/class-fictop-admin.php:663
-msgid "Layouts"
+#: includes/admin/class-fictop-appearance-admin.php:94
+msgid "The corners of the buttons and of the boxes."
 msgstr ""
 
-#: includes/class-fictop-admin.php:664
-msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "They apply to all the pages of the stories."
 msgstr ""
 
 #: includes/class-fictop-admin.php:672
@@ -1702,12 +1715,60 @@ msgstr ""
 msgid "Your version, from the Page Templates tab."
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:162
+msgid "On all the pages"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:165
+msgid "Column next to the text"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:166
+msgid "A space to show, for example, the recent stories."
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Choose what it shows"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:177
+msgid "Show where I am"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:178
+msgid "A line at the top of the page, with links to go back."
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:179
+msgid "Example: Home > Stories > My story"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:187
+msgid "Choose the width of the pages"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:188
+msgid "When it is off, the pages have the width of the theme."
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:196
+msgid "Largest width"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:197
+msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:198
+msgid "Example: 1200 px, or 90 % of the screen"
+msgstr ""
+
 #: includes/class-fictop-admin.php:706
 msgid "Home page"
 msgstr ""
 
-#: includes/class-fictop-admin.php:708
-msgid "Choose the blocks of the home page and their order. A block with nothing to show stays hidden."
+#: includes/admin/class-fictop-appearance-admin.php:35
+msgid "What shows"
 msgstr ""
 
 #: includes/class-fictop-admin.php:712
@@ -1727,8 +1788,12 @@ msgstr ""
 msgid "What opens first"
 msgstr ""
 
-#: includes/class-fictop-admin.php:725
-msgid "Home page blocks"
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "What to show, and in which order"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "A block with nothing to show stays hidden."
 msgstr ""
 
 #. translators: %s: name of a block of the home page
@@ -1749,10 +1814,6 @@ msgstr ""
 
 #: includes/class-fictop-admin.php:757
 msgid "Welcome text"
-msgstr ""
-
-#: includes/class-fictop-admin.php:761
-msgid "Leave empty to use the default text."
 msgstr ""
 
 #: includes/class-fictop-admin.php:768
@@ -1777,78 +1838,24 @@ msgstr ""
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr ""
 
-#: includes/class-fictop-admin.php:790
-msgid "Information on each page"
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "People"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "Administrators and moderators choose, with a button on the page of the story."
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "The plugin"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
 msgstr ""
 
 #: includes/class-fictop-admin.php:791
 msgid "Choose what readers see. Hidden information is not deleted."
-msgstr ""
-
-#: includes/class-fictop-admin.php:818
-msgid "Page Template & Layout Settings"
-msgstr ""
-
-#: includes/class-fictop-admin.php:820
-msgid "These settings control the layout and appearance of Fanfiction plugin pages. They are synchronized with the Customizer settings."
-msgstr ""
-
-#: includes/class-fictop-admin.php:828
-msgid "Show Sidebar on Fanfiction Pages"
-msgstr ""
-
-#: includes/class-fictop-admin.php:834
-msgid "Display the Fanfiction Sidebar widget area on plugin pages"
-msgstr ""
-
-#. translators: %s: URL to widgets page
-#: includes/class-fictop-admin.php:840
-#, php-format
-msgid "Manage sidebar widgets in %s"
-msgstr ""
-
-#: includes/class-fictop-admin.php:841
-msgid "Appearance → Widgets"
-msgstr ""
-
-#: includes/class-fictop-admin.php:851
-msgid "Show Breadcrumbs"
-msgstr ""
-
-#: includes/class-fictop-admin.php:857
-msgid "Display breadcrumb navigation on plugin pages"
-msgstr ""
-
-#: includes/class-fictop-admin.php:860
-msgid "Breadcrumbs help users understand their location and navigate through the site hierarchy."
-msgstr ""
-
-#: includes/class-fictop-admin.php:868
-msgid "Content Width"
-msgstr ""
-
-#: includes/class-fictop-admin.php:886
-msgid "Automatic (adapt to theme)"
-msgstr ""
-
-#: includes/class-fictop-admin.php:891
-msgid "Custom width:"
-msgstr ""
-
-#: includes/class-fictop-admin.php:910
-msgid "Automatic uses theme's default width. Custom width: pixels are responsive (max-width), percentages are exact proportions."
-msgstr ""
-
-#: includes/class-fictop-admin.php:913
-msgid "Note:"
-msgstr ""
-
-#: includes/class-fictop-admin.php:914
-msgid "Custom width settings can work differently depending on your theme. Some themes apply their own container widths that may constrain the plugin content."
-msgstr ""
-
-#: includes/class-fictop-admin.php:922
-msgid "Save Layout Settings"
 msgstr ""
 
 #. translators: %d: pending reports count.
@@ -4228,15 +4235,15 @@ msgstr ""
 msgid "Warnings"
 msgstr ""
 
+#: includes/class-fictop-display.php:77
+#: includes/class-fictop-display.php:103
+msgid "Other categories"
+msgstr ""
+
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/fictop-story-card.php:1206
 msgid "Tags"
-msgstr ""
-
-#: includes/class-fictop-display.php:77
-#: includes/class-fictop-display.php:103
-msgid "Custom taxonomies"
 msgstr ""
 
 #: includes/class-fictop-display.php:78
@@ -4759,6 +4766,18 @@ msgstr ""
 msgid "Featured stories"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:315
+msgid "Who chooses them"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:328
+msgid "How many the plugin chooses"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:329
+msgid "If the last ones are tied, all of them show. The choices of people do not count."
+msgstr ""
+
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
 msgstr ""
@@ -4814,6 +4833,10 @@ msgstr ""
 
 #: includes/class-fictop-home.php:136
 msgid "Welcome"
+msgstr ""
+
+#: includes/admin/class-fictop-appearance-admin.php:299
+msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
 msgstr ""
 
 #: includes/class-fictop-home.php:137
@@ -7165,6 +7188,10 @@ msgstr ""
 msgid "Unit"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:220
+msgid "Add Fanfiction to my menu"
+msgstr ""
+
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
 #: includes/class-fictop-wizard.php:1012
@@ -7231,36 +7258,12 @@ msgstr ""
 msgid "People without an account can report too."
 msgstr ""
 
-#: includes/class-fictop-settings.php:1662
-msgid "Featured Stories Mode"
-msgstr ""
-
-#: includes/class-fictop-settings.php:1670
-msgid "Admins and moderators manually select featured stories via a button on the story page."
-msgstr ""
-
-#: includes/class-fictop-settings.php:1674
-msgid "Automatic"
-msgstr ""
-
-#: includes/class-fictop-settings.php:1676
-msgid "A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula."
-msgstr ""
-
 #: includes/class-fictop-settings.php:1680
 msgid "Both"
 msgstr ""
 
-#: includes/class-fictop-settings.php:1682
-msgid "Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count)."
-msgstr ""
-
-#: includes/class-fictop-settings.php:1690
-msgid "Maximum Featured Stories"
-msgstr ""
-
-#: includes/class-fictop-settings.php:1694
-msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
+#: includes/admin/class-fictop-appearance-admin.php:251
+msgid "The choices of people always show, and the plugin adds others."
 msgstr ""
 
 #: includes/class-fictop-settings.php:1729

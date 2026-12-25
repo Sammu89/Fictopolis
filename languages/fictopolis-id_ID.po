@@ -38,6 +38,15 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:32
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "Colors and letters"
+msgstr "Warna dan huruf"
+
+#: includes/admin/class-fictop-appearance-admin.php:33
+msgid "Layout"
+msgstr "Tata letak"
+
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -1648,6 +1657,10 @@ msgstr "Dipakai pada tombol, tautan, dan bagian atas setiap cerita. Teks di atas
 msgid "Background"
 msgstr "Latar belakang"
 
+#: includes/admin/class-fictop-appearance-admin.php:92
+msgid "The color behind the text of the pages."
+msgstr "Warna di belakang teks halaman."
+
 #: includes/class-fictop-admin.php:636
 msgid "Font"
 msgstr "Jenis huruf"
@@ -1660,13 +1673,13 @@ msgstr "Huruf plugin disajikan oleh situs ini, bukan oleh Google."
 msgid "Corners"
 msgstr "Sudut"
 
-#: includes/class-fictop-admin.php:663
-msgid "Layouts"
-msgstr "Tata letak"
+#: includes/admin/class-fictop-appearance-admin.php:94
+msgid "The corners of the buttons and of the boxes."
+msgstr "Sudut tombol dan kotak."
 
-#: includes/class-fictop-admin.php:664
-msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
-msgstr "Pilih tampilan setiap halaman. Warna, huruf, dan informasi yang Anda pilih berlaku untuk semua tata letak."
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "They apply to all the pages of the stories."
+msgstr "Berlaku untuk semua halaman cerita."
 
 #: includes/class-fictop-admin.php:672
 msgid "Custom"
@@ -1676,13 +1689,61 @@ msgstr "Khusus"
 msgid "Your version, from the Page Templates tab."
 msgstr "Versi Anda sendiri, dari tab templat halaman."
 
+#: includes/admin/class-fictop-appearance-admin.php:162
+msgid "On all the pages"
+msgstr "Di semua halaman"
+
+#: includes/admin/class-fictop-appearance-admin.php:165
+msgid "Column next to the text"
+msgstr "Kolom di samping teks"
+
+#: includes/admin/class-fictop-appearance-admin.php:166
+msgid "A space to show, for example, the recent stories."
+msgstr "Ruang untuk menampilkan, misalnya, cerita terbaru."
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Choose what it shows"
+msgstr "Pilih apa yang ditampilkan"
+
+#: includes/admin/class-fictop-appearance-admin.php:177
+msgid "Show where I am"
+msgstr "Tampilkan posisi saya"
+
+#: includes/admin/class-fictop-appearance-admin.php:178
+msgid "A line at the top of the page, with links to go back."
+msgstr "Sebuah baris di bagian atas halaman, dengan tautan untuk kembali."
+
+#: includes/admin/class-fictop-appearance-admin.php:179
+msgid "Example: Home > Stories > My story"
+msgstr "Contoh: Beranda > Cerita > Cerita saya"
+
+#: includes/admin/class-fictop-appearance-admin.php:187
+msgid "Choose the width of the pages"
+msgstr "Pilih lebar halaman"
+
+#: includes/admin/class-fictop-appearance-admin.php:188
+msgid "When it is off, the pages have the width of the theme."
+msgstr "Jika dimatikan, halaman mengikuti lebar tema."
+
+#: includes/admin/class-fictop-appearance-admin.php:196
+msgid "Largest width"
+msgstr "Lebar maksimum"
+
+#: includes/admin/class-fictop-appearance-admin.php:197
+msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
+msgstr "Di layar kecil halaman menyesuaikan sendiri. Beberapa tema tidak mengizinkan halaman yang lebih lebar."
+
+#: includes/admin/class-fictop-appearance-admin.php:198
+msgid "Example: 1200 px, or 90 % of the screen"
+msgstr "Contoh: 1200 px, atau 90 % dari layar"
+
 #: includes/class-fictop-admin.php:706
 msgid "Home page"
 msgstr "Beranda"
 
-#: includes/class-fictop-admin.php:708
-msgid "Choose the blocks of the home page and their order. A block with nothing to show stays hidden."
-msgstr "Pilih blok beranda dan urutannya. Blok yang tidak punya isi akan disembunyikan."
+#: includes/admin/class-fictop-appearance-admin.php:35
+msgid "What shows"
+msgstr "Yang ditampilkan"
 
 #: includes/class-fictop-admin.php:712
 msgid "The home page of this site has other content, so these blocks do not show yet."
@@ -1701,9 +1762,13 @@ msgstr "Blok akan menggantikan isi halaman. WordPress menyimpan isi sebelumnya d
 msgid "What opens first"
 msgstr "Yang terbuka pertama"
 
-#: includes/class-fictop-admin.php:725
-msgid "Home page blocks"
-msgstr "Blok beranda"
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "What to show, and in which order"
+msgstr "Apa yang ditampilkan, dan urutannya"
+
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "A block with nothing to show stays hidden."
+msgstr "Blok yang tidak memiliki isi tetap tersembunyi."
 
 #. translators: %s: name of a block of the home page
 #: includes/class-fictop-admin.php:739
@@ -1724,10 +1789,6 @@ msgstr "Judul sambutan"
 #: includes/class-fictop-admin.php:757
 msgid "Welcome text"
 msgstr "Teks sambutan"
-
-#: includes/class-fictop-admin.php:761
-msgid "Leave empty to use the default text."
-msgstr "Kosongkan untuk memakai teks bawaan."
 
 #: includes/class-fictop-admin.php:768
 msgid "Menu"
@@ -1751,79 +1812,25 @@ msgstr "Semua menu di situs ini sudah memiliki item Fanfiction."
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "Situs ini tidak punya menu lain. Tema dapat memakai menu yang dibuat plugin, \"Fanfiction Automatic Menu\"."
 
-#: includes/class-fictop-admin.php:790
-msgid "Information on each page"
-msgstr "Informasi di setiap halaman"
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "People"
+msgstr "Orang"
+
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "Administrators and moderators choose, with a button on the page of the story."
+msgstr "Administrator dan moderator memilih, dengan tombol di halaman cerita."
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "The plugin"
+msgstr "Plugin"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
+msgstr "Setiap hari plugin memilih cerita dengan komentar, suara, suka, tayangan, dan pengikut terbaik."
 
 #: includes/class-fictop-admin.php:791
 msgid "Choose what readers see. Hidden information is not deleted."
 msgstr "Pilih apa yang dilihat pembaca. Informasi yang disembunyikan tidak dihapus."
-
-#: includes/class-fictop-admin.php:818
-msgid "Page Template & Layout Settings"
-msgstr "Pengaturan templat dan tampilan halaman"
-
-#: includes/class-fictop-admin.php:820
-msgid "These settings control the layout and appearance of Fanfiction plugin pages. They are synchronized with the Customizer settings."
-msgstr "Pengaturan ini mengatur tata letak dan tampilan halaman plugin Fanfiction. Pengaturan ini disinkronkan dengan Penyesuai."
-
-#: includes/class-fictop-admin.php:828
-msgid "Show Sidebar on Fanfiction Pages"
-msgstr "Tampilkan bilah samping di halaman fanfiction"
-
-#: includes/class-fictop-admin.php:834
-msgid "Display the Fanfiction Sidebar widget area on plugin pages"
-msgstr "Tampilkan area widget “Fanfiction Sidebar” di halaman plugin"
-
-#. translators: %s: URL to widgets page
-#: includes/class-fictop-admin.php:840
-#, php-format
-msgid "Manage sidebar widgets in %s"
-msgstr "Kelola widget bilah samping di %s"
-
-#: includes/class-fictop-admin.php:841
-msgid "Appearance → Widgets"
-msgstr "Tampilan → Widget"
-
-#: includes/class-fictop-admin.php:851
-msgid "Show Breadcrumbs"
-msgstr "Tampilkan jejak navigasi"
-
-#: includes/class-fictop-admin.php:857
-msgid "Display breadcrumb navigation on plugin pages"
-msgstr "Tampilkan jejak navigasi di halaman plugin"
-
-#: includes/class-fictop-admin.php:860
-msgid "Breadcrumbs help users understand their location and navigate through the site hierarchy."
-msgstr "Jejak navigasi membantu pengguna mengetahui posisi mereka dan menjelajahi situs."
-
-#: includes/class-fictop-admin.php:868
-msgid "Content Width"
-msgstr "Lebar konten"
-
-#: includes/class-fictop-admin.php:886
-msgid "Automatic (adapt to theme)"
-msgstr "Otomatis (mengikuti tema)"
-
-#: includes/class-fictop-admin.php:891
-msgid "Custom width:"
-msgstr "Lebar khusus:"
-
-#: includes/class-fictop-admin.php:910
-msgid "Automatic uses theme's default width. Custom width: pixels are responsive (max-width), percentages are exact proportions."
-msgstr "Opsi otomatis memakai lebar tema. Pada lebar khusus, piksel bersifat adaptif (lebar maksimum) dan persentase adalah proporsi tetap."
-
-#: includes/class-fictop-admin.php:913
-msgid "Note:"
-msgstr "Catatan:"
-
-#: includes/class-fictop-admin.php:914
-msgid "Custom width settings can work differently depending on your theme. Some themes apply their own container widths that may constrain the plugin content."
-msgstr "Lebar khusus dapat berperilaku berbeda tergantung tema. Beberapa tema menerapkan lebarnya sendiri yang dapat membatasi konten plugin."
-
-#: includes/class-fictop-admin.php:922
-msgid "Save Layout Settings"
-msgstr "Simpan pengaturan tampilan"
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4192,16 +4199,16 @@ msgstr "Genre"
 msgid "Warnings"
 msgstr "Peringatan"
 
+#: includes/class-fictop-display.php:77
+#: includes/class-fictop-display.php:103
+msgid "Other categories"
+msgstr "Kategori lain"
+
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/fictop-story-card.php:1206
 msgid "Tags"
 msgstr "Tag"
-
-#: includes/class-fictop-display.php:77
-#: includes/class-fictop-display.php:103
-msgid "Custom taxonomies"
-msgstr "Taksonomi khusus"
 
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
@@ -4722,6 +4729,18 @@ msgstr "Bab %s"
 #: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "Cerita unggulan"
+
+#: includes/admin/class-fictop-appearance-admin.php:315
+msgid "Who chooses them"
+msgstr "Siapa yang memilih"
+
+#: includes/admin/class-fictop-appearance-admin.php:328
+msgid "How many the plugin chooses"
+msgstr "Jumlah yang dipilih plugin"
+
+#: includes/admin/class-fictop-appearance-admin.php:329
+msgid "If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "Jika yang terakhir seri, semuanya tampil. Pilihan orang tidak dihitung."
 
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
@@ -7059,6 +7078,10 @@ msgstr "Buka Perlindungan"
 msgid "Unit"
 msgstr "Satuan"
 
+#: includes/admin/class-fictop-appearance-admin.php:220
+msgid "Add Fanfiction to my menu"
+msgstr "Tambahkan Fanfiction ke menu saya"
+
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
 #: includes/class-fictop-wizard.php:1012
@@ -7125,37 +7148,13 @@ msgstr "Laporan dari pengunjung"
 msgid "People without an account can report too."
 msgstr "Orang tanpa akun juga dapat melapor."
 
-#: includes/class-fictop-settings.php:1662
-msgid "Featured Stories Mode"
-msgstr "Mode cerita unggulan"
-
-#: includes/class-fictop-settings.php:1670
-msgid "Admins and moderators manually select featured stories via a button on the story page."
-msgstr "Administrator dan moderator memilih cerita unggulan lewat tombol di halaman cerita."
-
-#: includes/class-fictop-settings.php:1674
-msgid "Automatic"
-msgstr "Otomatis"
-
-#: includes/class-fictop-settings.php:1676
-msgid "A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula."
-msgstr "Skor harian memilih cerita terbaik berdasarkan komentar, penilaian, suka, kunjungan, dan pengikut. Fitur yang dinonaktifkan tidak dihitung."
-
 #: includes/class-fictop-settings.php:1680
 msgid "Both"
 msgstr "Keduanya"
 
-#: includes/class-fictop-settings.php:1682
-msgid "Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count)."
-msgstr "Pilihan manual selalu dipertahankan. Skor otomatis mengisi tempat yang tersisa hingga batas maksimum (pilihan manual tidak dihitung dalam total)."
-
-#: includes/class-fictop-settings.php:1690
-msgid "Maximum Featured Stories"
-msgstr "Batas cerita unggulan"
-
-#: includes/class-fictop-settings.php:1694
-msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
-msgstr "Jumlah maksimum cerita unggulan otomatis. Cerita dengan nilai seri di batas akan disertakan semua. Dalam mode “Keduanya”, pilihan manual tidak dihitung dalam batas ini."
+#: includes/admin/class-fictop-appearance-admin.php:251
+msgid "The choices of people always show, and the plugin adds others."
+msgstr "Pilihan orang selalu tampil, dan plugin menambahkan yang lain."
 
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
@@ -13694,6 +13693,10 @@ msgstr "Isi ketiga kolom kata sandi hanya untuk mengubah kata sandi Anda."
 #: includes/class-fictop-home.php:136
 msgid "Welcome"
 msgstr "Selamat datang"
+
+#: includes/admin/class-fictop-appearance-admin.php:299
+msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
+msgstr "Hanya pengunjung yang belum masuk yang melihatnya. Kosongkan untuk memakai teks bawaan."
 
 #: includes/class-fictop-home.php:137
 msgid "Here you can read all my stories, from the first chapter to the latest one."

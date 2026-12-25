@@ -115,7 +115,7 @@ The plugin provides a **Page Templates** settings tab (`Fictopolis > Appearance 
 
 ### **How It Works**
 
-- The story and chapter pages use a ready-made layout, chosen in **Appearance > General** and stored in the option `fictop_layouts` (see `Fictop_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
+- The story and chapter pages use a ready-made layout, chosen in **Appearance > Layout** and stored in the option `fictop_layouts` (see `Fictop_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
 - A template that the administrator changed is the **Custom** layout of that page. Choosing a ready-made layout does not delete it.
 - Changed templates are stored as HTML with shortcodes in WordPress options:
   - `fictop_shortcode_story_view`

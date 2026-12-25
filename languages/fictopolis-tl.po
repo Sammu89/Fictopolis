@@ -38,6 +38,15 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:32
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "Colors and letters"
+msgstr "Mga kulay at titik"
+
+#: includes/admin/class-fictop-appearance-admin.php:33
+msgid "Layout"
+msgstr "Ayos"
+
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -1650,6 +1659,10 @@ msgstr "Ginagamit sa mga button, link at itaas ng bawat kuwento. Awtomatikong na
 msgid "Background"
 msgstr "Background"
 
+#: includes/admin/class-fictop-appearance-admin.php:92
+msgid "The color behind the text of the pages."
+msgstr "Ang kulay sa likod ng teksto ng mga pahina."
+
 #: includes/class-fictop-admin.php:636
 msgid "Font"
 msgstr "Font"
@@ -1662,13 +1675,13 @@ msgstr "Ang site na ito ang nagbibigay ng mga font ng plugin, hindi ang Google."
 msgid "Corners"
 msgstr "Mga sulok"
 
-#: includes/class-fictop-admin.php:663
-msgid "Layouts"
-msgstr "Mga layout"
+#: includes/admin/class-fictop-appearance-admin.php:94
+msgid "The corners of the buttons and of the boxes."
+msgstr "Ang mga sulok ng mga button at ng mga kahon."
 
-#: includes/class-fictop-admin.php:664
-msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
-msgstr "Piliin ang itsura ng bawat pahina. Gagamitin sa lahat ng layout ang mga kulay, font at impormasyong pipiliin mo."
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "They apply to all the pages of the stories."
+msgstr "Para ito sa lahat ng pahina ng mga kuwento."
 
 #: includes/class-fictop-admin.php:672
 msgid "Custom"
@@ -1678,13 +1691,61 @@ msgstr "Custom"
 msgid "Your version, from the Page Templates tab."
 msgstr "Ang sarili mong bersyon, mula sa tab ng mga template ng pahina."
 
+#: includes/admin/class-fictop-appearance-admin.php:162
+msgid "On all the pages"
+msgstr "Sa lahat ng pahina"
+
+#: includes/admin/class-fictop-appearance-admin.php:165
+msgid "Column next to the text"
+msgstr "Hanay sa tabi ng teksto"
+
+#: includes/admin/class-fictop-appearance-admin.php:166
+msgid "A space to show, for example, the recent stories."
+msgstr "Isang espasyo para ipakita, halimbawa, ang mga bagong kuwento."
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Choose what it shows"
+msgstr "Piliin kung ano ang ipapakita nito"
+
+#: includes/admin/class-fictop-appearance-admin.php:177
+msgid "Show where I am"
+msgstr "Ipakita kung nasaan ako"
+
+#: includes/admin/class-fictop-appearance-admin.php:178
+msgid "A line at the top of the page, with links to go back."
+msgstr "Isang linya sa itaas ng pahina, na may mga link pabalik."
+
+#: includes/admin/class-fictop-appearance-admin.php:179
+msgid "Example: Home > Stories > My story"
+msgstr "Halimbawa: Home > Mga kuwento > Ang aking kuwento"
+
+#: includes/admin/class-fictop-appearance-admin.php:187
+msgid "Choose the width of the pages"
+msgstr "Piliin ang lapad ng mga pahina"
+
+#: includes/admin/class-fictop-appearance-admin.php:188
+msgid "When it is off, the pages have the width of the theme."
+msgstr "Kapag naka-off, sinusunod ng mga pahina ang lapad ng tema."
+
+#: includes/admin/class-fictop-appearance-admin.php:196
+msgid "Largest width"
+msgstr "Pinakamalaking lapad"
+
+#: includes/admin/class-fictop-appearance-admin.php:197
+msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
+msgstr "Sa maliliit na screen, kusang lumiliit ang mga pahina. May mga temang hindi pumapayag sa mas malapad na pahina."
+
+#: includes/admin/class-fictop-appearance-admin.php:198
+msgid "Example: 1200 px, or 90 % of the screen"
+msgstr "Halimbawa: 1200 px, o 90 % ng screen"
+
 #: includes/class-fictop-admin.php:706
 msgid "Home page"
 msgstr "Homepage"
 
-#: includes/class-fictop-admin.php:708
-msgid "Choose the blocks of the home page and their order. A block with nothing to show stays hidden."
-msgstr "Piliin ang mga block ng homepage at ang ayos ng mga ito. Nakatago ang block na walang maipapakita."
+#: includes/admin/class-fictop-appearance-admin.php:35
+msgid "What shows"
+msgstr "Ano ang makikita"
 
 #: includes/class-fictop-admin.php:712
 msgid "The home page of this site has other content, so these blocks do not show yet."
@@ -1703,9 +1764,13 @@ msgstr "Papalitan ng mga block ang nilalaman ng pahina. Iniimbak ng WordPress an
 msgid "What opens first"
 msgstr "Ano ang unang bubukas"
 
-#: includes/class-fictop-admin.php:725
-msgid "Home page blocks"
-msgstr "Mga block ng homepage"
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "What to show, and in which order"
+msgstr "Ano ang ipapakita, at sa anong pagkakasunod"
+
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "A block with nothing to show stays hidden."
+msgstr "Nananatiling nakatago ang block na walang maipapakita."
 
 #. translators: %s: name of a block of the home page
 #: includes/class-fictop-admin.php:739
@@ -1726,10 +1791,6 @@ msgstr "Pamagat ng pagbati"
 #: includes/class-fictop-admin.php:757
 msgid "Welcome text"
 msgstr "Teksto ng pagbati"
-
-#: includes/class-fictop-admin.php:761
-msgid "Leave empty to use the default text."
-msgstr "Iwanang blangko para gamitin ang default na teksto."
 
 #: includes/class-fictop-admin.php:768
 msgid "Menu"
@@ -1753,79 +1814,25 @@ msgstr "Nasa lahat na ng menu ng site na ito ang mga item ng Fanfiction."
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "Walang ibang menu ang site na ito. Magagamit ng tema ang ginawa ng plugin, ang \"Fanfiction Automatic Menu\"."
 
-#: includes/class-fictop-admin.php:790
-msgid "Information on each page"
-msgstr "Impormasyon sa bawat pahina"
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "People"
+msgstr "Mga tao"
+
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "Administrators and moderators choose, with a button on the page of the story."
+msgstr "Pumipili ang mga administrator at moderator, gamit ang button sa pahina ng kuwento."
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "The plugin"
+msgstr "Ang plugin"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
+msgstr "Araw-araw nitong pinipili ang mga kuwentong may pinakamagandang komento, boto, like, view at tagasubaybay."
 
 #: includes/class-fictop-admin.php:791
 msgid "Choose what readers see. Hidden information is not deleted."
 msgstr "Piliin kung ano ang makikita ng mga mambabasa. Hindi nabubura ang nakatagong impormasyon."
-
-#: includes/class-fictop-admin.php:818
-msgid "Page Template & Layout Settings"
-msgstr "Mga setting ng template at itsura ng mga pahina"
-
-#: includes/class-fictop-admin.php:820
-msgid "These settings control the layout and appearance of Fanfiction plugin pages. They are synchronized with the Customizer settings."
-msgstr "Kinokontrol ng mga setting na ito ang ayos at itsura ng mga pahina ng plugin na Fanfiction. Naka-sync ang mga ito sa Customizer."
-
-#: includes/class-fictop-admin.php:828
-msgid "Show Sidebar on Fanfiction Pages"
-msgstr "Ipakita ang sidebar sa mga pahina ng fanfiction"
-
-#: includes/class-fictop-admin.php:834
-msgid "Display the Fanfiction Sidebar widget area on plugin pages"
-msgstr "Ipakita ang widget area na “Fanfiction Sidebar” sa mga pahina ng plugin"
-
-#. translators: %s: URL to widgets page
-#: includes/class-fictop-admin.php:840
-#, php-format
-msgid "Manage sidebar widgets in %s"
-msgstr "Pamahalaan ang mga widget ng sidebar sa %s"
-
-#: includes/class-fictop-admin.php:841
-msgid "Appearance → Widgets"
-msgstr "Itsura → Mga Widget"
-
-#: includes/class-fictop-admin.php:851
-msgid "Show Breadcrumbs"
-msgstr "Ipakita ang breadcrumb"
-
-#: includes/class-fictop-admin.php:857
-msgid "Display breadcrumb navigation on plugin pages"
-msgstr "Ipakita ang breadcrumb sa mga pahina ng plugin"
-
-#: includes/class-fictop-admin.php:860
-msgid "Breadcrumbs help users understand their location and navigate through the site hierarchy."
-msgstr "Tinutulungan ng breadcrumb ang mga user na malaman kung nasaan sila at makapaglibot sa site."
-
-#: includes/class-fictop-admin.php:868
-msgid "Content Width"
-msgstr "Lapad ng nilalaman"
-
-#: includes/class-fictop-admin.php:886
-msgid "Automatic (adapt to theme)"
-msgstr "Awtomatiko (sumusunod sa tema)"
-
-#: includes/class-fictop-admin.php:891
-msgid "Custom width:"
-msgstr "Custom na lapad:"
-
-#: includes/class-fictop-admin.php:910
-msgid "Automatic uses theme's default width. Custom width: pixels are responsive (max-width), percentages are exact proportions."
-msgstr "Ginagamit ng awtomatikong opsyon ang lapad ng tema. Sa custom na lapad, umaangkop ang mga pixel (pinakamalaking lapad) at eksaktong proporsyon ang mga porsyento."
-
-#: includes/class-fictop-admin.php:913
-msgid "Note:"
-msgstr "Tandaan:"
-
-#: includes/class-fictop-admin.php:914
-msgid "Custom width settings can work differently depending on your theme. Some themes apply their own container widths that may constrain the plugin content."
-msgstr "Maaaring iba ang gana ng custom na lapad depende sa tema. May mga temang may sariling lapad na maaaring limitahan ang nilalaman ng plugin."
-
-#: includes/class-fictop-admin.php:922
-msgid "Save Layout Settings"
-msgstr "I-save ang mga setting ng itsura"
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4194,16 +4201,16 @@ msgstr "Mga genre"
 msgid "Warnings"
 msgstr "Mga babala"
 
+#: includes/class-fictop-display.php:77
+#: includes/class-fictop-display.php:103
+msgid "Other categories"
+msgstr "Iba pang kategorya"
+
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/fictop-story-card.php:1206
 msgid "Tags"
 msgstr "Mga tag"
-
-#: includes/class-fictop-display.php:77
-#: includes/class-fictop-display.php:103
-msgid "Custom taxonomies"
-msgstr "Mga custom na taxonomy"
 
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
@@ -4724,6 +4731,18 @@ msgstr "Kabanata %s"
 #: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "Mga tampok na kuwento"
+
+#: includes/admin/class-fictop-appearance-admin.php:315
+msgid "Who chooses them"
+msgstr "Sino ang pumipili"
+
+#: includes/admin/class-fictop-appearance-admin.php:328
+msgid "How many the plugin chooses"
+msgstr "Ilan ang pipiliin ng plugin"
+
+#: includes/admin/class-fictop-appearance-admin.php:329
+msgid "If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "Kung tabla ang mga huli, lalabas ang lahat. Hindi binibilang ang mga pinili ng mga tao."
 
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
@@ -7061,6 +7080,10 @@ msgstr "Buksan ang Proteksyon"
 msgid "Unit"
 msgstr "Yunit"
 
+#: includes/admin/class-fictop-appearance-admin.php:220
+msgid "Add Fanfiction to my menu"
+msgstr "Idagdag ang Fanfiction sa aking menu"
+
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
 #: includes/class-fictop-wizard.php:1012
@@ -7127,37 +7150,13 @@ msgstr "Mga report mula sa mga bisita"
 msgid "People without an account can report too."
 msgstr "Makakapag-report din ang mga taong walang account."
 
-#: includes/class-fictop-settings.php:1662
-msgid "Featured Stories Mode"
-msgstr "Mode ng mga tampok na kuwento"
-
-#: includes/class-fictop-settings.php:1670
-msgid "Admins and moderators manually select featured stories via a button on the story page."
-msgstr "Pinipili ng mga administrator at moderator ang mga tampok na kuwento gamit ang button sa pahina ng kuwento."
-
-#: includes/class-fictop-settings.php:1674
-msgid "Automatic"
-msgstr "Awtomatiko"
-
-#: includes/class-fictop-settings.php:1676
-msgid "A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula."
-msgstr "Pinipili ng araw-araw na puntos ang pinakamahuhusay na kuwento batay sa mga komento, rating, like, view at tagasunod. Hindi binibilang ang mga naka-off na feature."
-
 #: includes/class-fictop-settings.php:1680
 msgid "Both"
 msgstr "Pareho"
 
-#: includes/class-fictop-settings.php:1682
-msgid "Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count)."
-msgstr "Laging pinananatili ang mga manual na pinili. Pinupunan ng awtomatikong puntos ang mga natitirang puwesto hanggang sa limitasyon (hindi binibilang sa kabuuan ang mga manual na pinili)."
-
-#: includes/class-fictop-settings.php:1690
-msgid "Maximum Featured Stories"
-msgstr "Pinakamaraming tampok na kuwento"
-
-#: includes/class-fictop-settings.php:1694
-msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
-msgstr "Pinakamaraming kuwentong awtomatikong itatampok. Isasama lahat ng kuwentong magkakapantay sa limitasyon. Sa mode na “Pareho”, hindi binibilang dito ang mga manual na pinili."
+#: includes/admin/class-fictop-appearance-admin.php:251
+msgid "The choices of people always show, and the plugin adds others."
+msgstr "Laging lumalabas ang mga pinili ng mga tao, at nagdaragdag ng iba ang plugin."
 
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
@@ -13696,6 +13695,10 @@ msgstr "Punan ang tatlong field ng password para lang palitan ang iyong password
 #: includes/class-fictop-home.php:136
 msgid "Welcome"
 msgstr "Maligayang pagdating"
+
+#: includes/admin/class-fictop-appearance-admin.php:299
+msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
+msgstr "Mga bisitang hindi naka-log in lang ang nakakakita nito. Iwanang walang laman para gamitin ang default na teksto."
 
 #: includes/class-fictop-home.php:137
 msgid "Here you can read all my stories, from the first chapter to the latest one."

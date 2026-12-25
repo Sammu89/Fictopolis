@@ -1259,14 +1259,17 @@ body.fictop-admin-modal-open {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 16px;
+	padding: 4px 16px 16px;
 }
 
-.form-table fieldset.fictop-layouts label {
+.fictop-layouts label {
 	position: relative;
 	display: grid;
 	gap: 6px;
 	align-content: start;
-	width: 168px;
+	flex: 1 1 140px;
+	max-width: 168px;
+	box-sizing: border-box;
 	padding: 10px;
 	border: 2px solid #dcdcde;
 	border-radius: 8px;
@@ -1403,10 +1406,17 @@ body.fictop-admin-modal-open {
 }
 
 .fictop-display-items label {
+	display: flex;
 	flex: 0 0 190px;
+	align-items: center;
+	gap: 4px;
 }
 
 /* Import / Export */
+.fictop-panel-body {
+	padding: 4px 16px 12px;
+}
+
 .fictop-transfer-block {
 	padding: 4px 16px;
 	border-top: 1px solid #f0f0f1;

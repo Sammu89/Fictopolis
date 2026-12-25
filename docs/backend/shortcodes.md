@@ -75,7 +75,7 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fictop-home] | Shows the blocks of the home page, as chosen in Appearance > General: featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
+| [fictop-home] | Shows the blocks of the home page, as chosen in Appearance > Home page: featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
 | [fictop-search-bar] | Shows the stories search/filter interface (search, taxonomies, status, language, warnings, advanced filters, active filters). |
 | [fictop-story-archive] | Shows story results grid with pagination, no-results state, and taxonomy directory mode when applicable. |
 

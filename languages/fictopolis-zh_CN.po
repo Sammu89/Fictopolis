@@ -38,6 +38,15 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
+#: includes/admin/class-fictop-appearance-admin.php:32
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "Colors and letters"
+msgstr "颜色和字体"
+
+#: includes/admin/class-fictop-appearance-admin.php:33
+msgid "Layout"
+msgstr "布局"
+
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -1648,6 +1657,10 @@ msgstr "用于按钮、链接和每部作品的顶部。其上的文字会自动
 msgid "Background"
 msgstr "背景"
 
+#: includes/admin/class-fictop-appearance-admin.php:92
+msgid "The color behind the text of the pages."
+msgstr "页面文字后面的颜色。"
+
 #: includes/class-fictop-admin.php:636
 msgid "Font"
 msgstr "字体"
@@ -1660,13 +1673,13 @@ msgstr "插件字体由本站提供，而不是由 Google 提供。"
 msgid "Corners"
 msgstr "边角"
 
-#: includes/class-fictop-admin.php:663
-msgid "Layouts"
-msgstr "布局"
+#: includes/admin/class-fictop-appearance-admin.php:94
+msgid "The corners of the buttons and of the boxes."
+msgstr "按钮和方框的边角。"
 
-#: includes/class-fictop-admin.php:664
-msgid "Choose how each page looks. The colors, the font and the information that you choose apply to all the layouts."
-msgstr "选择每个页面的外观。您选择的颜色、字体和信息适用于所有布局。"
+#: includes/admin/class-fictop-appearance-admin.php:98
+msgid "They apply to all the pages of the stories."
+msgstr "适用于所有故事页面。"
 
 #: includes/class-fictop-admin.php:672
 msgid "Custom"
@@ -1676,13 +1689,61 @@ msgstr "自定义"
 msgid "Your version, from the Page Templates tab."
 msgstr "您在页面模板选项卡中的版本。"
 
+#: includes/admin/class-fictop-appearance-admin.php:162
+msgid "On all the pages"
+msgstr "所有页面"
+
+#: includes/admin/class-fictop-appearance-admin.php:165
+msgid "Column next to the text"
+msgstr "文字旁边的栏"
+
+#: includes/admin/class-fictop-appearance-admin.php:166
+msgid "A space to show, for example, the recent stories."
+msgstr "用于显示例如最新故事的空间。"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Choose what it shows"
+msgstr "选择显示的内容"
+
+#: includes/admin/class-fictop-appearance-admin.php:177
+msgid "Show where I am"
+msgstr "显示我的位置"
+
+#: includes/admin/class-fictop-appearance-admin.php:178
+msgid "A line at the top of the page, with links to go back."
+msgstr "页面顶部的一行,带有返回的链接。"
+
+#: includes/admin/class-fictop-appearance-admin.php:179
+msgid "Example: Home > Stories > My story"
+msgstr "示例:首页 > 故事 > 我的故事"
+
+#: includes/admin/class-fictop-appearance-admin.php:187
+msgid "Choose the width of the pages"
+msgstr "选择页面宽度"
+
+#: includes/admin/class-fictop-appearance-admin.php:188
+msgid "When it is off, the pages have the width of the theme."
+msgstr "关闭时,页面使用主题的宽度。"
+
+#: includes/admin/class-fictop-appearance-admin.php:196
+msgid "Largest width"
+msgstr "最大宽度"
+
+#: includes/admin/class-fictop-appearance-admin.php:197
+msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
+msgstr "在小屏幕上页面会自动缩小。某些主题不允许页面更宽。"
+
+#: includes/admin/class-fictop-appearance-admin.php:198
+msgid "Example: 1200 px, or 90 % of the screen"
+msgstr "示例:1200 px,或屏幕的 90 %"
+
 #: includes/class-fictop-admin.php:706
 msgid "Home page"
 msgstr "首页"
 
-#: includes/class-fictop-admin.php:708
-msgid "Choose the blocks of the home page and their order. A block with nothing to show stays hidden."
-msgstr "选择首页的区块及其顺序。没有内容可显示的区块会自动隐藏。"
+#: includes/admin/class-fictop-appearance-admin.php:35
+msgid "What shows"
+msgstr "显示内容"
 
 #: includes/class-fictop-admin.php:712
 msgid "The home page of this site has other content, so these blocks do not show yet."
@@ -1701,9 +1762,13 @@ msgstr "区块会替换页面内容。WordPress 会在页面修订版本中保�
 msgid "What opens first"
 msgstr "最先打开的页面"
 
-#: includes/class-fictop-admin.php:725
-msgid "Home page blocks"
-msgstr "首页区块"
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "What to show, and in which order"
+msgstr "显示哪些内容以及顺序"
+
+#: includes/admin/class-fictop-appearance-admin.php:263
+msgid "A block with nothing to show stays hidden."
+msgstr "没有内容可显示的区块会保持隐藏。"
 
 #. translators: %s: name of a block of the home page
 #: includes/class-fictop-admin.php:739
@@ -1724,10 +1789,6 @@ msgstr "欢迎标题"
 #: includes/class-fictop-admin.php:757
 msgid "Welcome text"
 msgstr "欢迎文字"
-
-#: includes/class-fictop-admin.php:761
-msgid "Leave empty to use the default text."
-msgstr "留空则使用默认文字。"
 
 #: includes/class-fictop-admin.php:768
 msgid "Menu"
@@ -1751,79 +1812,25 @@ msgstr "本站的所有菜单都已包含 Fanfiction 项目。"
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "本站没有其他菜单。主题可以使用插件创建的菜单 \"Fanfiction Automatic Menu\"。"
 
-#: includes/class-fictop-admin.php:790
-msgid "Information on each page"
-msgstr "每个页面的信息"
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "People"
+msgstr "人工"
+
+#: includes/admin/class-fictop-appearance-admin.php:249
+msgid "Administrators and moderators choose, with a button on the page of the story."
+msgstr "管理员和版主通过故事页面上的按钮进行选择。"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "The plugin"
+msgstr "插件"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
+msgstr "每天选出评论、投票、点赞、浏览量和关注者表现最好的故事。"
 
 #: includes/class-fictop-admin.php:791
 msgid "Choose what readers see. Hidden information is not deleted."
 msgstr "选择读者能看到的内容。隐藏的信息不会被删除。"
-
-#: includes/class-fictop-admin.php:818
-msgid "Page Template & Layout Settings"
-msgstr "页面模板与外观设置"
-
-#: includes/class-fictop-admin.php:820
-msgid "These settings control the layout and appearance of Fanfiction plugin pages. They are synchronized with the Customizer settings."
-msgstr "这些设置控制 Fanfiction 插件页面的布局和外观，并与“自定义”中的设置同步。"
-
-#: includes/class-fictop-admin.php:828
-msgid "Show Sidebar on Fanfiction Pages"
-msgstr "在同人页面上显示侧边栏"
-
-#: includes/class-fictop-admin.php:834
-msgid "Display the Fanfiction Sidebar widget area on plugin pages"
-msgstr "在插件页面上显示“Fanfiction Sidebar”小工具区域"
-
-#. translators: %s: URL to widgets page
-#: includes/class-fictop-admin.php:840
-#, php-format
-msgid "Manage sidebar widgets in %s"
-msgstr "在 %s 中管理侧边栏小工具"
-
-#: includes/class-fictop-admin.php:841
-msgid "Appearance → Widgets"
-msgstr "外观 → 小工具"
-
-#: includes/class-fictop-admin.php:851
-msgid "Show Breadcrumbs"
-msgstr "显示面包屑导航"
-
-#: includes/class-fictop-admin.php:857
-msgid "Display breadcrumb navigation on plugin pages"
-msgstr "在插件页面上显示面包屑导航"
-
-#: includes/class-fictop-admin.php:860
-msgid "Breadcrumbs help users understand their location and navigate through the site hierarchy."
-msgstr "面包屑导航帮助用户了解当前位置并浏览网站。"
-
-#: includes/class-fictop-admin.php:868
-msgid "Content Width"
-msgstr "内容宽度"
-
-#: includes/class-fictop-admin.php:886
-msgid "Automatic (adapt to theme)"
-msgstr "自动（跟随主题）"
-
-#: includes/class-fictop-admin.php:891
-msgid "Custom width:"
-msgstr "自定义宽度："
-
-#: includes/class-fictop-admin.php:910
-msgid "Automatic uses theme's default width. Custom width: pixels are responsive (max-width), percentages are exact proportions."
-msgstr "自动选项使用主题的宽度。使用自定义宽度时，像素值为自适应的最大宽度，百分比为精确比例。"
-
-#: includes/class-fictop-admin.php:913
-msgid "Note:"
-msgstr "注意："
-
-#: includes/class-fictop-admin.php:914
-msgid "Custom width settings can work differently depending on your theme. Some themes apply their own container widths that may constrain the plugin content."
-msgstr "自定义宽度的效果可能因主题而异。有些主题会应用自己的宽度，从而限制插件内容。"
-
-#: includes/class-fictop-admin.php:922
-msgid "Save Layout Settings"
-msgstr "保存外观设置"
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4185,16 +4192,16 @@ msgstr "类型"
 msgid "Warnings"
 msgstr "预警"
 
+#: includes/class-fictop-display.php:77
+#: includes/class-fictop-display.php:103
+msgid "Other categories"
+msgstr "其他分类"
+
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/fictop-story-card.php:1206
 msgid "Tags"
 msgstr "标签"
-
-#: includes/class-fictop-display.php:77
-#: includes/class-fictop-display.php:103
-msgid "Custom taxonomies"
-msgstr "自定义分类法"
 
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
@@ -4714,6 +4721,18 @@ msgstr "第 %s 章"
 #: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "精选作品"
+
+#: includes/admin/class-fictop-appearance-admin.php:315
+msgid "Who chooses them"
+msgstr "由谁选择"
+
+#: includes/admin/class-fictop-appearance-admin.php:328
+msgid "How many the plugin chooses"
+msgstr "插件选择的数量"
+
+#: includes/admin/class-fictop-appearance-admin.php:329
+msgid "If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "如果最后几个得分相同,则全部显示。人工选择的不计入。"
 
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
@@ -7041,6 +7060,10 @@ msgstr "打开“防护”"
 msgid "Unit"
 msgstr "单位"
 
+#: includes/admin/class-fictop-appearance-admin.php:220
+msgid "Add Fanfiction to my menu"
+msgstr "将 Fanfiction 添加到我的菜单"
+
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
 #: includes/class-fictop-wizard.php:1012
@@ -7107,37 +7130,13 @@ msgstr "访客举报"
 msgid "People without an account can report too."
 msgstr "没有账户的人也可以举报。"
 
-#: includes/class-fictop-settings.php:1662
-msgid "Featured Stories Mode"
-msgstr "精选作品模式"
-
-#: includes/class-fictop-settings.php:1670
-msgid "Admins and moderators manually select featured stories via a button on the story page."
-msgstr "管理员和版主使用作品页面上的按钮选择精选作品。"
-
-#: includes/class-fictop-settings.php:1674
-msgid "Automatic"
-msgstr "自动"
-
-#: includes/class-fictop-settings.php:1676
-msgid "A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula."
-msgstr "根据评论、评分、点赞、浏览量和关注者每日计算得分，选出最佳作品。已停用的功能不计入。"
-
 #: includes/class-fictop-settings.php:1680
 msgid "Both"
 msgstr "两者兼用"
 
-#: includes/class-fictop-settings.php:1682
-msgid "Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count)."
-msgstr "手动选择的作品始终保留。自动评分会填满剩余名额直至上限（手动选择的作品不计入总数）。"
-
-#: includes/class-fictop-settings.php:1690
-msgid "Maximum Featured Stories"
-msgstr "精选作品上限"
-
-#: includes/class-fictop-settings.php:1694
-msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
-msgstr "自动精选作品的最大数量。处于上限且得分相同的作品会全部包含。在“两者兼用”模式下，手动选择的作品不计入此上限。"
+#: includes/admin/class-fictop-appearance-admin.php:251
+msgid "The choices of people always show, and the plugin adds others."
+msgstr "人工选择的故事始终显示,插件会添加其他故事。"
 
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
@@ -13633,6 +13632,10 @@ msgstr "仅在需要更改密码时填写这三个密码字段。"
 #: includes/class-fictop-home.php:136
 msgid "Welcome"
 msgstr "欢迎"
+
+#: includes/admin/class-fictop-appearance-admin.php:299
+msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
+msgstr "只有未登录的访客才能看到。留空则使用默认文字。"
 
 #: includes/class-fictop-home.php:137
 msgid "Here you can read all my stories, from the first chapter to the latest one."

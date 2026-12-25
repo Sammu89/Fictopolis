@@ -189,6 +189,7 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-start-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-health.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-log-admin.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-appearance-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-emails-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-admin.php';
 		}
@@ -232,6 +233,7 @@ class Fictop_Core {
 			Fictop_Settings::init();
 			Fictop_Health::init();
 			Fictop_Log_Admin::init();
+			Fictop_Appearance_Admin::init();
 			Fictop_URL_Config::init();
 			Fictop_Taxonomies_Admin::init();
 			Fictop_Fandoms_Admin::init();

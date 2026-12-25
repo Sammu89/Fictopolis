@@ -50,7 +50,6 @@ class Fictop_Settings {
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_init', array( __CLASS__, 'handle_reset_page_template' ) );
 		add_action( 'admin_post_fictop_save_general_settings', array( __CLASS__, 'save_general_settings' ) );
-		add_action( 'admin_post_fictop_save_layout_settings', array( __CLASS__, 'save_layout_settings' ) );
 		add_action( 'admin_post_fictop_save_email_templates', array( __CLASS__, 'save_email_templates' ) );
 		add_action( 'admin_post_fictop_save_page_templates', array( __CLASS__, 'save_page_templates' ) );
 		add_action( 'admin_post_fictop_delete_data', array( __CLASS__, 'handle_delete_data' ) );
@@ -674,7 +673,7 @@ class Fictop_Settings {
 			<p><?php esc_html_e( 'Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates.', 'fictopolis' ); ?></p>
 			<p>
 				<?php esc_html_e( 'The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved.', 'fictopolis' ); ?>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-layout#fictop-layouts' ) ); ?>"><?php esc_html_e( 'Choose a layout', 'fictopolis' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-layout&tab=layout' ) ); ?>"><?php esc_html_e( 'Choose a layout', 'fictopolis' ); ?></a>
 			</p>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -881,122 +880,6 @@ class Fictop_Settings {
 		} elseif ( ! $was_enabled && $is_enabled ) {
 			Fictop_Coauthors::notify_feature_enabled();
 		}
-	}
-
-	/**
-	 * Save Layout Settings handler
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function save_layout_settings() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fictop_layout_settings_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_layout_settings_nonce'] ) ), 'fictop_save_layout_settings_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Handle the appearance: colour, background, font and corners
-		if ( isset( $_POST['fictop_appearance'] ) && is_array( $_POST['fictop_appearance'] ) ) {
-			$appearance = array_map( 'sanitize_text_field', wp_unslash( $_POST['fictop_appearance'] ) );
-			update_option( Fictop_Appearance::OPTION_NAME, Fictop_Appearance::sanitize( $appearance ) );
-		}
-
-		// Handle the layouts of the story page, the chapter page and the lists
-		if ( isset( $_POST['fictop_layouts'] ) && is_array( $_POST['fictop_layouts'] ) ) {
-			update_option( Fictop_Layouts::OPTION_NAME, Fictop_Layouts::sanitize( array_map( 'sanitize_key', wp_unslash( $_POST['fictop_layouts'] ) ) ) );
-		}
-
-		// Handle the page that opens first. The box to use the blocks, below, wins over it.
-		if ( isset( $_POST['fictop_first_page'] ) ) {
-			Fictop_URL_Config::save_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ) );
-		}
-
-		// Handle the home page: blocks in order and welcome texts
-		if ( isset( $_POST['fictop_home'] ) && is_array( $_POST['fictop_home'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_Home::from_form() sanitizes it.
-			update_option( Fictop_Home::OPTION_NAME, Fictop_Home::from_form( wp_unslash( $_POST['fictop_home'] ) ) );
-			if ( ! empty( $_POST['fictop_home']['use'] ) ) {
-				Fictop_Home::use_in_main_page();
-			}
-		}
-
-		// Handle the featured stories of the home page
-		if ( isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_settings() sanitizes it.
-			$featured = array_intersect_key( wp_unslash( $_POST['fictop_settings'] ), array_flip( array( 'featured_mode', 'featured_max_count' ) ) );
-			$settings = get_option( self::OPTION_NAME, self::get_default_settings() );
-			update_option( self::OPTION_NAME, self::sanitize_settings( array_merge( $settings, $featured ) ) );
-		}
-
-		// Handle the information that each page shows. The hidden field sends the group when nothing is ticked.
-		if ( isset( $_POST['fictop_display'] ) && is_array( $_POST['fictop_display'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_Display::from_form() keeps only known items.
-			update_option( Fictop_Display::OPTION_NAME, Fictop_Display::from_form( wp_unslash( $_POST['fictop_display'] ) ) );
-		}
-
-		// Handle Show Sidebar setting
-		if ( isset( $_POST['fictop_show_sidebar'] ) && '1' === $_POST['fictop_show_sidebar'] ) {
-			update_option( 'fictop_show_sidebar', '1' );
-		} else {
-			update_option( 'fictop_show_sidebar', '0' );
-		}
-
-		// Handle Show Breadcrumbs setting
-		if ( isset( $_POST['fictop_show_breadcrumbs'] ) && '1' === $_POST['fictop_show_breadcrumbs'] ) {
-			update_option( 'fictop_show_breadcrumbs', '1' );
-		} else {
-			update_option( 'fictop_show_breadcrumbs', '0' );
-		}
-
-		// Handle Content Width setting
-		if ( isset( $_POST['fictop_page_width_mode'] ) ) {
-			$width_mode = sanitize_text_field( wp_unslash( $_POST['fictop_page_width_mode'] ) );
-
-			if ( 'automatic' === $width_mode ) {
-				update_option( 'fictop_page_width', 'automatic' );
-			} elseif ( 'custom' === $width_mode && isset( $_POST['fictop_page_width_value'] ) && isset( $_POST['fictop_page_width_unit'] ) ) {
-				$width_value = absint( $_POST['fictop_page_width_value'] );
-				$width_unit = sanitize_text_field( wp_unslash( $_POST['fictop_page_width_unit'] ) );
-
-				// Validate unit
-				if ( ! in_array( $width_unit, array( 'px', '%' ), true ) ) {
-					$width_unit = 'px';
-				}
-
-				// Validate percentage (max 100%)
-				if ( '%' === $width_unit && $width_value > 100 ) {
-					$width_value = 100;
-				}
-
-				// Ensure reasonable minimum for pixels
-				if ( 'px' === $width_unit && $width_value < 300 ) {
-					$width_value = 300;
-				}
-
-				// Ensure value is not 0
-				if ( $width_value > 0 ) {
-					update_option( 'fictop_page_width', $width_value . $width_unit );
-				}
-			}
-		}
-
-		// Redirect with success message
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fictopolis-layout',
-					'updated' => 'true',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-		exit;
 	}
 
 	/**
