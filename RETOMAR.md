@@ -52,6 +52,10 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 - [ ] Depois de o plugin ser aprovado, copiar o conteúdo de `.wordpress-org/` para a pasta `assets/` do SVN, ao lado de `trunk/` e não dentro dela. As imagens não vão no ZIP. A legenda número 1 de `readme.txt` é a de `screenshot-1.jpg`, e assim por diante.
 - [ ] Ver as otimizações de `docs/pre-production.md`.
 
+### 4. Simplificar os ecrãs de administração
+
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos encontrados. Nada do backend novo está construído na 1.0.56.
+
 ## A saber
 
 - As etiquetas que perderam letras com acento antes da 1.0.36 (por exemplo "mistrio") não se corrigem sozinhas. O autor tem de as escrever de novo.
