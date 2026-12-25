@@ -361,13 +361,12 @@ class Fictop_Menu {
 	/**
 	 * Show the list of menus to choose from.
 	 *
-	 * @param int    $selected Chosen menu.
-	 * @param string $form     ID of the form that the list belongs to, when it is outside of it.
+	 * @param int $selected Chosen menu.
 	 * @return void
 	 */
-	public static function render_menu_select( $selected = 0, $form = '' ) {
+	public static function render_menu_select( $selected = 0 ) {
 		?>
-		<select id="fictop_menu_id" name="fictop_menu_id"<?php echo '' === $form ? '' : ' form="' . esc_attr( $form ) . '"'; ?>>
+		<select id="fictop_menu_id" name="fictop_menu_id">
 			<option value="0"><?php esc_html_e( 'Do not change my menus', 'fictopolis' ); ?></option>
 			<?php foreach ( self::get_available_menus() as $menu_id => $name ) : ?>
 				<option value="<?php echo esc_attr( $menu_id ); ?>" <?php selected( $selected, $menu_id ); ?>><?php echo esc_html( $name ); ?></option>
@@ -391,7 +390,7 @@ class Fictop_Menu {
 		$menu_id = isset( $_POST['fictop_menu_id'] ) ? absint( $_POST['fictop_menu_id'] ) : 0;
 		$args    = array(
 			'page' => 'fictopolis-layout',
-			'tab'  => 'general',
+			'tab'  => 'layout',
 		);
 		if ( $menu_id ) {
 			$args['menu_added'] = is_wp_error( self::add_submenu( $menu_id ) ) ? 'false' : 'true';

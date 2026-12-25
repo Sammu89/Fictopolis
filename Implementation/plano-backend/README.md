@@ -64,7 +64,7 @@ Feita na 1.0.58. A página desapareceu e as opções dividem-se assim:
 - [x] **Definições > Leitores:** comentários, comentários de visitantes, gostos, «não gosto», coleções e máximo de coleções, partilha, modo de leitura, RSS, pesquisar dentro dos capítulos, denúncias, denúncias de visitantes.
 - [x] **Definições > Autores:** escrever a dois (coautores), séries e máximo de séries, licença, etiquetas, enviar imagens e tamanho máximo, histórias paradas.
 - [x] **Definições > Proteção:** votos de visitantes sem conta, proteção contra robôs (reCAPTCHA), pedir também a quem tem conta.
-- [x] **Aparência > Página inicial:** quem escolhe os destaques, quantos destaques. Até à página 7, estão na secção «Página inicial» de Aparência > Geral.
+- [x] **Aparência > Página inicial:** quem escolhe os destaques, quantos destaques.
 - [x] **Definições > Avançado:** hora da limpeza diária, fazer a limpeza agora, ajudar a melhorar o plugin (estatísticas de utilização), voltar ao assistente inicial, apagar tudo. «Reparar o site» (1.0.60) substitui «Fazer a limpeza diária agora».
 - [x] **Saem do ecrã:** «Gerir taxonomias» e «Atualizar já o estatuto dos autores».
 
@@ -111,10 +111,12 @@ Feita na 1.0.63. Um email conta como falhado nos últimos 7 dias, se nenhuma ten
 
 ### 7. Aspeto > Geral
 
-- [ ] **Aparência > Cores e letra:** cor principal, fundo, tipo de letra, cantos.
-- [ ] **Aparência > Disposição:** modelos da história, do capítulo, do perfil e das listas, coluna ao lado do texto, mostrar onde estou, largura das páginas, juntar o Fanfiction ao meu menu.
-- [ ] **Aparência > Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
-- [ ] **Aparência > O que se vê:** informações nas listas, na página da história e na do capítulo.
+A divisão em quatro separadores está feita na 1.0.64 (`includes/admin/class-fictop-appearance-admin.php`). «O meu modelo» e as peças vêm a seguir, com a página 8.
+
+- [x] **Aparência > Cores e letra:** cor principal, fundo, tipo de letra, cantos.
+- [x] **Aparência > Disposição:** modelos da história, do capítulo e das listas, coluna ao lado do texto, mostrar onde estou, largura das páginas, juntar o Fanfiction ao meu menu.
+- [x] **Aparência > Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
+- [x] **Aparência > O que se vê:** informações nas listas, na página da história e na do capítulo.
 - [x] Modelos prontos para a página da história, a do capítulo e as listas (1.0.39). O perfil ainda não tem.
 - [ ] **Escolher:** cada página tem modelos prontos ou «O meu modelo», com uma lista clara do que se pode e não se pode mudar.
 - [ ] **«O meu modelo»** faz-se no editor de blocos do WordPress, a partir de uma cópia do modelo pronto. Não obriga a saber HTML.

@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-appearance-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -248,17 +248,35 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertEquals( 1, get_option( 'users_can_register' ) );
 	}
 
+	/**
+	 * Send the form of a tab of the appearance.
+	 */
+	private function save_appearance( $tab, $fields ) {
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'fictop_save_appearance' );
+		return $this->send_form( array( 'Fictop_Appearance_Admin', 'save' ), array( 'fictop_tab' => $tab ) + $fields );
+	}
+
 	public function test_featured_stories_are_saved_with_the_home_page() {
-		$this->send_form(
-			array( 'Fictop_Settings', 'save_layout_settings' ),
-			array(
-				'fictop_layout_settings_nonce' => wp_create_nonce( 'fictop_save_layout_settings_nonce' ),
-				'fictop_settings'              => array( 'featured_mode' => 'both', 'featured_max_count' => '9', 'maintenance_mode' => '1' ),
-			)
-		);
+		$this->save_appearance( 'home', array( 'fictop_settings' => array( 'featured_mode' => 'both', 'featured_max_count' => '9', 'maintenance_mode' => '1' ) ) );
 		$this->assertSame( 'both', Fictop_Settings::get_setting( 'featured_mode' ) );
 		$this->assertSame( 9, Fictop_Settings::get_setting( 'featured_max_count' ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'maintenance_mode' ) );
+	}
+
+	public function test_a_tab_of_the_appearance_only_changes_its_own_options() {
+		$layout = array( 'fictop_layouts' => array( 'story' => 'light' ), 'fictop_show_sidebar' => '1', 'fictop_has_page_width' => '1', 'fictop_page_width_value' => '120', 'fictop_page_width_unit' => '%' );
+		$this->assertStringEndsWith( '&tab=layout&updated=true', $this->save_appearance( 'layout', $layout ) );
+		$this->save_appearance( 'display', array( 'fictop_display' => array( 'sent' => '1', 'story' => array( 'cover' ) ) ) );
+		$this->save_appearance( 'colors', array( 'fictop_appearance' => array( 'color' => '#123456' ), 'fictop_layouts' => array( 'story' => 'cover' ) ) );
+
+		$this->assertSame( 'light', Fictop_Layouts::get( 'story' ) );
+		$this->assertSame( array( '1', '0', '100%' ), array( get_option( 'fictop_show_sidebar' ), get_option( 'fictop_show_breadcrumbs' ), get_option( 'fictop_page_width' ) ) );
+		$this->assertSame( '#123456', Fictop_Appearance::get()['color'] );
+		$this->assertTrue( Fictop_Display::shows( 'story', 'cover' ) );
+		$this->assertFalse( Fictop_Display::shows( 'story', 'views' ) );
+
+		$this->save_appearance( 'layout', array( 'fictop_page_width_value' => '900' ) );
+		$this->assertSame( 'automatic', get_option( 'fictop_page_width' ) );
 	}
 
 	/**

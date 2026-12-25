@@ -55,8 +55,10 @@ The first screen of the plugin, for moderators and administrators:
 
 Individual use leaves out the options of a community. They keep their values.
 
-### Appearance > General Tab
-Appearance of every plugin page, stored in the `fictop_appearance` option (see `Fictop_Appearance`):
+### Appearance
+Four tabs, in `includes/admin/class-fictop-appearance-admin.php`. Each one has its own form, and saves only its own options.
+
+Colors and letters, stored in the `fictop_appearance` option (see `Fictop_Appearance`):
 - Main color: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
 - Background: white, light grey, paper, a light shade of the main colour, or the background of the theme.
 - Fonts: four pairs served from the plugin (no request to other sites), or the font of the theme.
@@ -64,7 +66,7 @@ Appearance of every plugin page, stored in the `fictop_appearance` option (see `
 
 The frontend CSS takes these choices from the `--fictop-*` properties.
 
-Layouts, stored in the `fictop_layouts` option (see `Fictop_Layouts`): one for the story page, one for the chapter page, and one for the story lists on computers and on phones.
+Layout, stored in the `fictop_layouts` option (see `Fictop_Layouts`): one for the story page, one for the chapter page, and one for the story lists on computers and on phones. The same tab has the column next to the text, the line that shows where the reader is, the width of the pages, and the form that adds the links of the plugin to a menu.
 
 Home page, stored in the `fictop_home` option (see `Fictop_Home`):
 - Blocks: featured stories (carousel), continue reading, search, recently updated, most followed, popular fandoms, welcome. Each one can be turned on, turned off and moved up or down.
@@ -74,7 +76,7 @@ Home page, stored in the `fictop_home` option (see `Fictop_Home`):
 
 The `[fictop-home]` shortcode shows the blocks. It is the default content of the main page. A block with nothing to show is left out.
 
-Information on each page, stored in the `fictop_display_hidden` option (see `Fictop_Display`):
+What shows, stored in the `fictop_display_hidden` option (see `Fictop_Display`):
 - Checkboxes for what the story list, the story page and the chapter page show. Everything shows by default. The option has the hidden items, so new items show.
 - The story and chapter pages take the hidden parts out of the page template, also when the template was edited. The parts are found by the CSS classes and shortcodes in `Fictop_Display::TEMPLATE_PARTS`.
 
