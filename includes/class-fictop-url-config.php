@@ -603,7 +603,7 @@ foreach ( $definitions as $key => $def ) {
      */
     public static function render() {
         // Check user capabilities
-        if ( ! current_user_can( 'manage_options' ) ) {
+        if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
             wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ), esc_html__( 'Permission Denied', 'fictopolis' ), array( 'response' => 403 ) );
         }
 
@@ -745,7 +745,7 @@ foreach ( $definitions as $key => $def ) {
      */
     public function save_url_config() {
         // Check user capabilities
-        if ( ! current_user_can( 'manage_options' ) ) {
+        if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
             wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ), esc_html__( 'Permission Denied', 'fictopolis' ), array( 'response' => 403 ) );
         }
 
@@ -993,7 +993,7 @@ foreach ( $definitions as $key => $def ) {
      */
     public function delete_redirect() {
         // Check user capabilities
-        if ( ! current_user_can( 'manage_options' ) ) {
+        if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
             wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ), esc_html__( 'Permission Denied', 'fictopolis' ), array( 'response' => 403 ) );
         }
 
@@ -1112,7 +1112,7 @@ foreach ( $definitions as $key => $def ) {
      */
     public function switch_url_mode() {
         // Check user capabilities
-        if ( ! current_user_can( 'manage_options' ) ) {
+        if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
             wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ), esc_html__( 'Permission Denied', 'fictopolis' ), array( 'response' => 403 ) );
         }
 
@@ -1368,7 +1368,7 @@ foreach ( $definitions as $key => $def ) {
      */
     public function save_homepage() {
         // Check user capabilities
-        if ( ! current_user_can( 'manage_options' ) ) {
+        if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
             wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ), esc_html__( 'Permission Denied', 'fictopolis' ), array( 'response' => 403 ) );
         }
 

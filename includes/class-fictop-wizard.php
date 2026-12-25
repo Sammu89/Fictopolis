@@ -638,7 +638,7 @@ class Fictop_Wizard {
 					</div>
 
 					<div class="fictop-role-description">
-						<h4><?php esc_html_e( 'Fanfiction Administrator', 'fictopolis' ); ?></h4>
+						<h4><?php esc_html_e( 'Fictopolis Admin', 'fictopolis' ); ?></h4>
 						<ul style="list-style: disc; margin-left: 2em;">
 							<li><?php esc_html_e( 'Has all moderator capabilities', 'fictopolis' ); ?></li>
 							<li><?php esc_html_e( 'Can configure plugin settings', 'fictopolis' ); ?></li>

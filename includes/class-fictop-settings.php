@@ -80,7 +80,7 @@ class Fictop_Settings {
 	 */
 	public static function handle_reset_page_template() {
 		if ( isset( $_GET['reset_template'] ) && isset( $_GET['_wpnonce'] ) ) {
-			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_reset_page_template' ) ) {
+			if ( ! current_user_can( 'manage_fictopolis_settings' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_reset_page_template' ) ) {
 				wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 			}
 
@@ -630,9 +630,11 @@ class Fictop_Settings {
 									<?php esc_html_e( 'Disabled', 'fictopolis' ); ?>
 								</span>
 								<p style="margin: 5px 0 0 0; color: #646970;">
-									<a href="<?php echo esc_url( admin_url( 'options-permalink.php' ) ); ?>" class="button button-small">
-										<?php esc_html_e( 'Fix Permalinks', 'fictopolis' ); ?>
-									</a>
+									<?php if ( current_user_can( 'manage_options' ) ) : ?>
+										<a href="<?php echo esc_url( admin_url( 'options-permalink.php' ) ); ?>" class="button button-small">
+											<?php esc_html_e( 'Fix Permalinks', 'fictopolis' ); ?>
+										</a>
+									<?php endif; ?>
 								</p>
 							<?php endif; ?>
 						</td>
@@ -748,9 +750,13 @@ class Fictop_Settings {
 										<ul style="margin: 10px 0 0 20px; list-style: disc;">
 											<?php foreach ( $pages_without_template as $page ) : ?>
 												<li>
-													<a href="<?php echo esc_url( get_edit_post_link( $page['id'] ) ); ?>">
+													<?php if ( current_user_can( 'edit_post', $page['id'] ) ) : ?>
+														<a href="<?php echo esc_url( get_edit_post_link( $page['id'] ) ); ?>">
+															<?php echo esc_html( $page['title'] ); ?>
+														</a>
+													<?php else : ?>
 														<?php echo esc_html( $page['title'] ); ?>
-													</a>
+													<?php endif; ?>
 												</li>
 											<?php endforeach; ?>
 										</ul>
@@ -879,9 +885,13 @@ class Fictop_Settings {
 										<td><code><?php echo esc_html( $page_key ); ?></code></td>
 										<td><?php echo esc_html( $page_id ); ?></td>
 										<td>
-											<a href="<?php echo esc_url( get_edit_post_link( $page_id ) ); ?>" target="_blank">
+											<?php if ( current_user_can( 'edit_post', $page_id ) ) : ?>
+												<a href="<?php echo esc_url( get_edit_post_link( $page_id ) ); ?>" target="_blank">
+													<?php echo esc_html( $page_title ?: '(No title)' ); ?>
+												</a>
+											<?php else : ?>
 												<?php echo esc_html( $page_title ?: '(No title)' ); ?>
-											</a>
+											<?php endif; ?>
 										</td>
 										<td><?php echo esc_html( $page_status ?: 'not found' ); ?></td>
 										<td>
@@ -1942,6 +1952,7 @@ class Fictop_Settings {
 							?>
 						</td>
 					</tr>
+					<?php if ( current_user_can( 'manage_options' ) ) : ?>
 					<tr>
 						<th scope="row">
 							<label><?php esc_html_e( 'Re-run Setup Wizard', 'fictopolis' ); ?></label>
@@ -1968,6 +1979,7 @@ class Fictop_Settings {
 							<p class="description"><?php esc_html_e( 'Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard.', 'fictopolis' ); ?></p>
 						</td>
 					</tr>
+					<?php endif; ?>
 				</tbody>
 			</table>
 
@@ -1984,7 +1996,7 @@ class Fictop_Settings {
 	 */
 	public static function render_email_templates_tab() {
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2368,7 +2380,7 @@ class Fictop_Settings {
 	 */
 	public static function save_general_settings() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2513,7 +2525,7 @@ class Fictop_Settings {
 	 */
 	public static function save_layout_settings() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2616,7 +2628,7 @@ class Fictop_Settings {
 	 */
 	public static function save_email_templates() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2664,7 +2676,7 @@ class Fictop_Settings {
 	 */
 	public static function save_custom_css() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2702,7 +2714,7 @@ class Fictop_Settings {
 	 */
 	public static function save_page_templates() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2759,7 +2771,7 @@ class Fictop_Settings {
 	 */
 	public static function run_cron_now() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -2960,7 +2972,7 @@ class Fictop_Settings {
 		}
 
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fictopolis' ) ) );
 		}
 
@@ -3012,7 +3024,7 @@ class Fictop_Settings {
 		}
 
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fictopolis' ) ) );
 		}
 
@@ -3082,7 +3094,7 @@ class Fictop_Settings {
 		}
 
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fictopolis' ) ) );
 		}
 
@@ -3239,7 +3251,7 @@ class Fictop_Settings {
 	 * @return void
 	 */
 	public static function clear_logs() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 		check_admin_referer( 'fictop_clear_logs' );
@@ -3264,7 +3276,7 @@ class Fictop_Settings {
 	 */
 	public static function run_demotion_now() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -3457,7 +3469,7 @@ class Fictop_Settings {
 		}
 
 		// Check capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 

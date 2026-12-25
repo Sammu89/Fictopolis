@@ -240,7 +240,7 @@ class Fictop_Transfer_Files {
 	 * @return bool
 	 */
 	private static function can_export( $kind ) {
-		return Fictop_Export::KIND_AUTHOR === $kind ? is_user_logged_in() : Fictop_Export::KIND_CONTENT === $kind && current_user_can( 'manage_options' );
+		return Fictop_Export::KIND_AUTHOR === $kind ? is_user_logged_in() : Fictop_Export::KIND_CONTENT === $kind && current_user_can( 'manage_fictopolis_settings' );
 	}
 
 	/**
@@ -456,7 +456,7 @@ class Fictop_Transfer_Files {
 		check_admin_referer( self::PART_ACTION );
 		$kind = sanitize_key( wp_unslash( $_GET['kind'] ) );
 		$part = absint( $_GET[ self::PART_ACTION ] );
-		if ( Fictop_Export::KIND_AUTHOR !== $kind && ! current_user_can( 'manage_options' ) ) {
+		if ( Fictop_Export::KIND_AUTHOR !== $kind && ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have permission to perform this action.', 'fictopolis' ), '', array( 'response' => 403 ) );
 		}
 
@@ -753,7 +753,7 @@ class Fictop_Transfer_Files {
 			return Fictop_Author_Transfer::can_import( get_current_user_id() );
 		}
 
-		return in_array( $kind, array( Fictop_Export::KIND_CONTENT, Fictop_Settings_Transfer::KIND ), true ) && current_user_can( 'manage_options' );
+		return in_array( $kind, array( Fictop_Export::KIND_CONTENT, Fictop_Settings_Transfer::KIND ), true ) && current_user_can( 'manage_fictopolis_settings' );
 	}
 
 	/**

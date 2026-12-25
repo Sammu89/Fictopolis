@@ -57,7 +57,7 @@ class Fictop_Taxonomies_Admin {
 	 */
 	public static function render() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -266,7 +266,7 @@ class Fictop_Taxonomies_Admin {
 		if ( class_exists( 'Fictop_Custom_Taxonomies_Admin' ) ) {
 			Fictop_Custom_Taxonomies_Admin::display_notices();
 			
-			if ( ! current_user_can( 'manage_options' ) ) {
+			if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 				return;
 			}
 
@@ -662,7 +662,7 @@ class Fictop_Taxonomies_Admin {
 	 * @return void
 	 */
 	public static function ajax_rebuild_status_terms() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'fictopolis' ) ) );
 		}
 
@@ -864,7 +864,7 @@ class Fictop_Taxonomies_Admin {
 	 * @return void
 	 */
 	public static function save_taxonomy_settings() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 

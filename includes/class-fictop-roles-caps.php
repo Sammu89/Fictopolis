@@ -47,10 +47,6 @@ class Fictop_Roles_Caps {
 		$subscriber = get_role( 'subscriber' );
 		$subscriber_caps = $subscriber ? $subscriber->capabilities : array( 'read' => true );
 
-		// Get base capabilities for editor role
-		$editor = get_role( 'editor' );
-		$editor_caps = $editor ? $editor->capabilities : array( 'read' => true );
-
 		// Remove read capability to prevent admin access for authors
 		$author_base_caps = array( 'read' => true );
 
@@ -118,10 +114,10 @@ class Fictop_Roles_Caps {
 			$moderator_caps
 		);
 
-		// Create Fanfiction Admin role
-		// Admin role has full control over plugin settings and inherits all moderator permissions
+		// Create Fictopolis Admin role
+		// They have full control over the plugin and inherit all moderator permissions,
+		// but have no rights over the posts, pages, media and settings of the site.
 		$admin_caps = array_merge(
-			$editor_caps,
 			$moderator_caps,
 			array(
 				'delete_others_fictopolis_stories'  => true,
@@ -136,7 +132,7 @@ class Fictop_Roles_Caps {
 
 		add_role(
 			'fictopolis_admin',
-			'Fanfiction Admin',
+			'Fictopolis Admin',
 			$admin_caps
 		);
 
@@ -154,7 +150,7 @@ class Fictop_Roles_Caps {
 
 		// NOTE: WordPress administrators do NOT get fanfiction capabilities added to their role.
 		// Instead, they inherit all permissions automatically via the cascade system in map_meta_cap().
-		// This uses the hierarchy: WordPress Admin >> Fanfiction Admin > Fanfiction Moderator > Fanfiction Author > Fanfiction Reader
+		// This uses the hierarchy: WordPress Admin >> Fictopolis Admin > Fanfiction Moderator > Fanfiction Author > Fanfiction Reader
 	}
 
 	/**
@@ -307,7 +303,7 @@ class Fictop_Roles_Caps {
 
 		$admin_role = get_role( 'fictopolis_admin' );
 		if ( $admin_role ) {
-			$admin_role->name = __( 'Fanfiction Admin', 'fictopolis' );
+			$admin_role->name = __( 'Fictopolis Admin', 'fictopolis' );
 		}
 
 		$banned_role = get_role( 'fictopolis_banned_user' );
@@ -361,7 +357,7 @@ class Fictop_Roles_Caps {
 	 * Handles granular permission checks, such as ensuring authors
 	 * can only edit their own stories and chapters.
 	 *
-	 * Implements cascade system: WordPress Admin >> Fanfiction Admin > Fanfiction Moderator > Fanfiction Author > Fanfiction Reader
+	 * Implements cascade system: WordPress Admin >> Fictopolis Admin > Fanfiction Moderator > Fanfiction Author > Fanfiction Reader
 	 * WordPress admins automatically have all fanfiction permissions without needing explicit capabilities.
 	 *
 	 * @since 1.0.0
@@ -413,10 +409,10 @@ class Fictop_Roles_Caps {
 		}
 
 		if ( in_array( $cap, $fictop_caps, true ) ) {
-			// Check if user is WordPress administrator (has 'administrator' role)
+			// Check if user is WordPress administrator, or has a role of another plugin that manages the site.
 			// IMPORTANT: Don't use user_can() here - it causes infinite recursion!
 			$user = get_userdata( $user_id );
-			$is_admin = $user && in_array( 'administrator', $user->roles, true );
+			$is_admin = $user && ( in_array( 'administrator', $user->roles, true ) || ! empty( $user->allcaps['manage_options'] ) );
 
 			// WordPress admins bypass all checks - they have manage_options which is top-level
 			if ( $is_admin ) {

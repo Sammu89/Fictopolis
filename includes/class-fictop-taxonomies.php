@@ -18,6 +18,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Registers built-in taxonomies (Genre and Status) and supports dynamic custom taxonomies.
  */
 class Fictop_Taxonomies {
+
+	/**
+	 * Who manages the genres and statuses: administrators of the plugin, not every editor of the site.
+	 *
+	 * @since 1.0.56
+	 */
+	const TERM_CAPABILITIES = array(
+		'manage_terms' => 'manage_fictopolis_taxonomies',
+		'edit_terms'   => 'manage_fictopolis_taxonomies',
+		'delete_terms' => 'manage_fictopolis_taxonomies',
+	);
 	/**
 	 * Default genres, keyed by slug.
 	 *
@@ -210,6 +221,7 @@ class Fictop_Taxonomies {
 				'hierarchical'           => true,
 			),
 			'meta_box_cb'                => 'post_categories_meta_box',
+			'capabilities'               => self::TERM_CAPABILITIES,
 		);
 
 		register_taxonomy( 'fictopolis_genre', array( 'fictopolis_story' ), $args );
@@ -267,6 +279,7 @@ class Fictop_Taxonomies {
 				'hierarchical'           => true,
 			),
 			'meta_box_cb'                => 'post_categories_meta_box',
+			'capabilities'               => self::TERM_CAPABILITIES,
 		);
 
 		register_taxonomy( 'fictopolis_status', array( 'fictopolis_story' ), $args );

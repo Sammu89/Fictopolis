@@ -55,7 +55,7 @@ class Fictop_Database_Setup {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	const DB_VERSION = '2.18.0';
+	const DB_VERSION = '2.19.0';
 
 	/**
 	 * Option name for database version tracking
@@ -917,7 +917,7 @@ class Fictop_Database_Setup {
 	 */
 	public static function check_missing_classification_tables() {
 		// Only run in admin for users who can fix issues.
-		if ( ! is_admin() || ! current_user_can( 'manage_options' ) ) {
+		if ( ! is_admin() || ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			return;
 		}
 
@@ -945,7 +945,7 @@ class Fictop_Database_Setup {
 	 * @return void
 	 */
 	public static function missing_classification_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			return;
 		}
 
@@ -1009,7 +1009,7 @@ class Fictop_Database_Setup {
 		}
 
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to perform this action.', 'fictopolis' ) );
 		}
 
@@ -1267,6 +1267,12 @@ class Fictop_Database_Setup {
 					$user->add_role( 'fictopolis_admin' );
 				}
 			}
+		}
+
+		// v2.19.0: Administrators of the plugin no longer have the capabilities of WordPress editors.
+		if ( version_compare( $current_version, '2.19.0', '<' ) ) {
+			remove_role( 'fictopolis_admin' );
+			Fictop_Roles_Caps::create_roles();
 		}
 	}
 

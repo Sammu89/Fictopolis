@@ -11,9 +11,11 @@ class ModerationTest extends Fictop_Test_Case {
 	public static function set_up_before_class() {
 		parent::set_up_before_class();
 		require_once ABSPATH . 'wp-admin/includes/admin.php';
-		foreach ( array( 'admin', 'stories-table', 'moderation', 'moderation-table', 'blocks-table', 'messages-table', 'users-admin' ) as $file ) {
+		foreach ( array( 'admin', 'stories-table', 'moderation', 'moderation-table', 'blocks-table', 'messages-table', 'users-admin', 'url-config' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . "class-fictop-$file.php";
 		}
+		require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-cache-admin.php';
+		require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-export-import-admin.php';
 	}
 
 	public function set_up() {
@@ -90,11 +92,61 @@ class ModerationTest extends Fictop_Test_Case {
 		$this->assertFalse( current_user_can( 'delete_post', $story_id ) );
 		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
 		$this->assertTrue( current_user_can( 'delete_post', $story_id ) );
-		$this->assertTrue( get_role( 'fictopolis_admin' )->has_cap( 'edit_others_posts' ), 'Administrators of the plugin keep theirs.' );
+	}
+
+	public function test_plugin_admins_manage_the_plugin_but_not_the_site() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$term_id = self::factory()->term->create( array( 'taxonomy' => 'fictopolis_genre' ) );
+		$tabs    = array(
+			'render_settings_page' => array( 'general', 'url-name', 'stats-status', 'cache', 'import-export', 'logs' ),
+			'render_layout_page'   => array( 'general', 'page-templates', 'email-templates', 'custom-css' ),
+		);
+
+		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
+		foreach ( array( 'edit_posts', 'edit_others_posts', 'edit_pages', 'upload_files', 'unfiltered_html', 'moderate_comments', 'manage_categories', 'manage_options' ) as $capability ) {
+			$this->assertFalse( current_user_can( $capability ), $capability );
+		}
+		$this->assertFalse( current_user_can( 'edit_post', $page_id ) );
+		$this->assertTrue( current_user_can( 'edit_term', $term_id ) );
+
+		foreach ( $tabs as $render => $names ) {
+			foreach ( $names as $name ) {
+				$_GET['tab'] = $name;
+				ob_start();
+				Fictop_Admin::$render();
+				$html = ob_get_clean();
+				$this->assertStringContainsString( 'nav-tab-active', $html, $name );
+				$this->assertStringNotContainsString( 'fictop_delete_data', $html, 'Only WordPress administrators delete all the data.' );
+				$this->assertStringNotContainsString( 'fictop-setup-wizard', $html );
+			}
+		}
+
+		$_POST['fictop_delete_data_nonce'] = wp_create_nonce( 'fictop_delete_data_nonce' );
+		try {
+			Fictop_Settings::handle_delete_data();
+			$this->fail( 'A plugin administrator deleted all the data.' );
+		} catch ( WPDieException $e ) {
+			$this->assertStringContainsString( 'sufficient permissions', $e->getMessage() );
+		}
+	}
+
+	public function test_moderators_and_editors_cannot_open_the_settings() {
+		$term_id = self::factory()->term->create( array( 'taxonomy' => 'fictopolis_genre' ) );
+		foreach ( array( $this->moderator, $this->create_user( 'editor', 'editor' ) ) as $user_id ) {
+			wp_set_current_user( $user_id );
+			$this->assertFalse( current_user_can( 'edit_term', $term_id ) );
+			try {
+				Fictop_Admin::render_settings_page();
+				$this->fail( 'The settings opened.' );
+			} catch ( WPDieException $e ) {
+				$this->assertStringContainsString( 'sufficient permissions', $e->getMessage() );
+			}
+		}
 	}
 
 	public function test_update_changes_the_roles_of_an_existing_site() {
 		get_role( 'fictopolis_moderator' )->add_cap( 'edit_others_posts' );
+		get_role( 'fictopolis_admin' )->add_cap( 'edit_others_posts' );
 		$chosen = get_userdata( $this->create_user( 'chosen' ) );
 		$chosen->add_cap( 'manage_fictopolis' );
 		$chosen->add_cap( 'moderate_fictopolis' );
@@ -106,6 +158,9 @@ class ModerationTest extends Fictop_Test_Case {
 
 		$this->assertFalse( get_role( 'fictopolis_moderator' )->has_cap( 'edit_others_posts' ) );
 		$this->assertTrue( get_role( 'fictopolis_moderator' )->has_cap( 'moderate_fictopolis' ) );
+		$this->assertFalse( get_role( 'fictopolis_admin' )->has_cap( 'edit_others_posts' ) );
+		$this->assertTrue( get_role( 'fictopolis_admin' )->has_cap( 'manage_fictopolis_settings' ) );
+		$this->assertSame( 'Fictopolis Admin', wp_roles()->role_names['fictopolis_admin'] );
 		$this->assertSame( array( 'subscriber', 'fictopolis_admin' ), array_values( get_userdata( $chosen->ID )->roles ) );
 		$this->assertArrayNotHasKey( 'moderate_fictopolis', get_userdata( $chosen->ID )->caps );
 		$this->assertSame( array( 'fictopolis_author' ), get_userdata( $this->author )->roles );
