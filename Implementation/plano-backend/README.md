@@ -98,8 +98,8 @@ Feita na 1.0.61.
 - [x] Dividir a exportação em ficheiros do tamanho escolhido (1.0.48).
 - [x] Importar ficheiros maiores do que o limite do servidor, e em partes (1.0.48 e 1.0.49).
 - [x] O separador chama-se **Exportar e importar** (1.0.58). O nome foi escolhido pelo autor.
-- [ ] Dois grupos: **As histórias** (guardar uma cópia, trazer de uma cópia, ver primeiro o que vai entrar) e **As definições** (guardar, usar as de uma cópia).
-- [ ] Aviso no topo: não é uma cópia de segurança completa.
+- [x] Dois grupos: **As histórias** (guardar uma cópia, trazer de uma cópia, ver primeiro o que vai entrar) e **As definições** (guardar, usar as de uma cópia).
+- [x] Aviso no topo: não é uma cópia de segurança completa (1.0.62).
 
 ### 6. Definições > Registos
 

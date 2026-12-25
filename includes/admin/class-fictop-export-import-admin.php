@@ -253,58 +253,74 @@ class Fictop_Export_Import_Admin {
 		self::render_result();
 		Fictop_Transfer_Files::enqueue_script();
 		?>
-		<div class="fictop-transfer">
-			<div class="card" id="fictop-export">
-				<h2><?php esc_html_e( 'Export content', 'fictopolis' ); ?></h2>
-				<p><?php esc_html_e( 'A ZIP file with stories, hidden ones too: chapters, images, genres, fandoms, warnings, tags, series, translations, authors, comments, views and votes.', 'fictopolis' ); ?></p>
+		<div class="notice notice-info inline fictop-transfer-warning">
+			<p>
+				<strong><?php esc_html_e( 'This is not a full backup of the site.', 'fictopolis' ); ?></strong>
+				<?php esc_html_e( 'It saves the stories and the settings of Fictopolis. The theme, the other pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site.', 'fictopolis' ); ?>
+			</p>
+		</div>
+
+		<div class="fictop-panel">
+			<div class="fictop-panel-title">
+				<h2><?php esc_html_e( 'The stories', 'fictopolis' ); ?></h2>
+			</div>
+			<div class="fictop-transfer-block" id="fictop-export">
+				<h3><?php esc_html_e( 'Save a copy of the stories', 'fictopolis' ); ?></h3>
+				<p><?php esc_html_e( 'The file has the stories, hidden ones too, with their chapters, images, categories, series, authors, comments and votes.', 'fictopolis' ); ?></p>
 				<?php self::render_form_start( 'fictop_export_content', Fictop_Export::KIND_CONTENT, 'export' ); ?>
 					<?php self::render_story_choice(); ?>
 					<p>
 						<label>
 							<input type="checkbox" name="with_readers" value="1" aria-describedby="fictop-readers-help">
-							<?php esc_html_e( 'Include the accounts of readers', 'fictopolis' ); ?>
+							<?php esc_html_e( 'Save the accounts of the readers too', 'fictopolis' ); ?>
 						</label>
 					</p>
 					<p class="description" id="fictop-readers-help"><?php esc_html_e( 'With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out.', 'fictopolis' ); ?></p>
 					<p class="description"><?php esc_html_e( 'The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks.', 'fictopolis' ); ?></p>
 					<?php Fictop_Transfer_Files::render_size_field( 'fictop-part-size', 'small-text' ); ?>
-					<?php submit_button( __( 'Export Content', 'fictopolis' ), 'primary', 'submit', true, array( 'id' => 'fictop-export-content' ) ); ?>
+					<?php submit_button( __( 'Save a copy', 'fictopolis' ), 'primary', 'submit', true, array( 'id' => 'fictop-export-content' ) ); ?>
 				</form>
 				<?php Fictop_Transfer_Files::render_parts( Fictop_Export::KIND_CONTENT, 'button' ); ?>
 			</div>
 
-			<div class="card">
-				<h2><?php esc_html_e( 'Import content', 'fictopolis' ); ?></h2>
-				<p><?php esc_html_e( 'Adds the stories of a content file. Stories that are already here are not repeated or changed.', 'fictopolis' ); ?></p>
+			<div class="fictop-transfer-block">
+				<h3><?php esc_html_e( 'Bring stories from a copy', 'fictopolis' ); ?></h3>
+				<p><?php esc_html_e( 'Adds the stories of the file to this site. Stories that are already here are not repeated or changed.', 'fictopolis' ); ?></p>
 				<p><?php esc_html_e( 'Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email.', 'fictopolis' ); ?></p>
 				<?php self::render_form_start( 'fictop_import_content', Fictop_Export::KIND_CONTENT ); ?>
-					<?php self::render_file_field( 'fictop-content-file', __( 'Content file (.zip)', 'fictopolis' ), __( 'If the export has several files, choose them all at the same time.', 'fictopolis' ) ); ?>
+					<?php self::render_file_field( 'fictop-content-file', __( 'File with the stories (.zip)', 'fictopolis' ), __( 'If the copy has several files, choose them all at the same time.', 'fictopolis' ) ); ?>
 					<p>
 						<label>
-							<input type="checkbox" name="dry_run" value="1">
-							<?php esc_html_e( 'Only check the file, without importing', 'fictopolis' ); ?>
+							<input type="checkbox" name="dry_run" value="1" aria-describedby="fictop-dry-run-help">
+							<?php esc_html_e( 'See first what will come in', 'fictopolis' ); ?>
 						</label>
 					</p>
-					<?php submit_button( __( 'Import Content', 'fictopolis' ), 'secondary', 'submit', true, array( 'id' => 'fictop-import-content' ) ); ?>
+					<p class="description" id="fictop-dry-run-help"><?php esc_html_e( 'Shows what the file has, and changes nothing.', 'fictopolis' ); ?></p>
+					<?php submit_button( __( 'Bring the stories', 'fictopolis' ), 'secondary', 'submit', true, array( 'id' => 'fictop-import-content' ) ); ?>
 				</form>
 			</div>
+		</div>
 
-			<div class="card">
-				<h2><?php esc_html_e( 'Export settings', 'fictopolis' ); ?></h2>
-				<p><?php esc_html_e( 'A file with the options, appearance, home page, email texts, and the lists of genres, statuses, fandoms, warnings, languages and your own taxonomies.', 'fictopolis' ); ?></p>
-				<p class="description"><?php esc_html_e( 'The reCAPTCHA keys, the pages and the addresses are left out, because they are different on each site.', 'fictopolis' ); ?></p>
+		<div class="fictop-panel">
+			<div class="fictop-panel-title">
+				<h2><?php esc_html_e( 'The settings', 'fictopolis' ); ?></h2>
+			</div>
+			<div class="fictop-transfer-block">
+				<h3><?php esc_html_e( 'Save a copy of the settings', 'fictopolis' ); ?></h3>
+				<p><?php esc_html_e( 'The file has the options, the appearance, the home page, the texts of the emails and the lists of categories.', 'fictopolis' ); ?></p>
+				<p class="description"><?php esc_html_e( 'The keys of the protection against robots, the pages and the addresses are left out, because they are different on each site.', 'fictopolis' ); ?></p>
 				<?php self::render_form_start( 'fictop_export_settings' ); ?>
-					<?php submit_button( __( 'Export Settings', 'fictopolis' ), 'primary', 'submit', true, array( 'id' => 'fictop-export-settings' ) ); ?>
+					<?php submit_button( __( 'Save a copy', 'fictopolis' ), 'primary', 'submit', true, array( 'id' => 'fictop-export-settings' ) ); ?>
 				</form>
 			</div>
 
-			<div class="card">
-				<h2><?php esc_html_e( 'Import settings', 'fictopolis' ); ?></h2>
+			<div class="fictop-transfer-block">
+				<h3><?php esc_html_e( 'Use the settings of a copy', 'fictopolis' ); ?></h3>
 				<p><?php esc_html_e( 'Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them.', 'fictopolis' ); ?></p>
-				<p class="description"><?php esc_html_e( 'This cannot be undone. Export the current settings first if you may want them back.', 'fictopolis' ); ?></p>
+				<p class="description"><?php esc_html_e( 'There is no way back. First save a copy of the settings that you have now.', 'fictopolis' ); ?></p>
 				<?php self::render_form_start( 'fictop_import_settings', Fictop_Settings_Transfer::KIND ); ?>
-					<?php self::render_file_field( 'fictop-settings-file', __( 'Settings file (.json)', 'fictopolis' ) ); ?>
-					<?php submit_button( __( 'Import Settings', 'fictopolis' ), 'secondary', 'submit', true, array( 'id' => 'fictop-import-settings' ) ); ?>
+					<?php self::render_file_field( 'fictop-settings-file', __( 'File with the settings (.json)', 'fictopolis' ) ); ?>
+					<?php submit_button( __( 'Use these settings', 'fictopolis' ), 'secondary', 'submit', true, array( 'id' => 'fictop-import-settings' ) ); ?>
 				</form>
 			</div>
 		</div>

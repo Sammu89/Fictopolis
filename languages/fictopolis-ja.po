@@ -676,16 +676,28 @@ msgid "Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d ch
 msgstr "ジャンル、ファンダム、警告、言語などのリスト：追加 %1$d 件、変更 %2$d 件。"
 
 #: includes/admin/class-fictop-export-import-admin.php:258
-msgid "Export content"
-msgstr "コンテンツのエクスポート"
+msgid "This is not a full backup of the site."
+msgstr "これはサイト全体のバックアップではありません。"
 
 #: includes/admin/class-fictop-export-import-admin.php:259
-msgid "A ZIP file with stories, hidden ones too: chapters, images, genres, fandoms, warnings, tags, series, translations, authors, comments, views and votes."
-msgstr "非公開を含む作品の ZIP ファイルです。章、画像、ジャンル、ファンダム、警告、タグ、シリーズ、翻訳、作者、コメント、閲覧数、投票が入ります。"
+msgid "It saves the stories and the settings of Fictopolis. The theme, the other pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
+msgstr "Fictopolis の作品と設定を保存します。テーマ、ほかのページ、ほかのプラグイン、パスワードは含まれません。すべてを保存したいときは、サイトのホスティング会社に問い合わせてください。"
 
 #: includes/admin/class-fictop-export-import-admin.php:265
-msgid "Include the accounts of readers"
-msgstr "読者のアカウントを含める"
+msgid "The stories"
+msgstr "作品"
+
+#: includes/admin/class-fictop-export-import-admin.php:268
+msgid "Save a copy of the stories"
+msgstr "作品のコピーを保存する"
+
+#: includes/admin/class-fictop-export-import-admin.php:269
+msgid "The file has the stories, hidden ones too, with their chapters, images, categories, series, authors, comments and votes."
+msgstr "非公開のものも含めて、作品と、その章、画像、カテゴリー、シリーズ、作者、コメント、投票がファイルに入ります。"
+
+#: includes/admin/class-fictop-export-import-admin.php:275
+msgid "Save the accounts of the readers too"
+msgstr "読者のアカウントも保存する"
 
 #: includes/admin/class-fictop-export-import-admin.php:268
 msgid "With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out."
@@ -695,73 +707,78 @@ msgstr "含めると、コメント、投票、フォロー、コレクション
 msgid "The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks."
 msgstr "ファイルには必ず作者のメールアドレスが入ります。安全な場所に保管してください。パスワード、IP アドレス、通報、ブロックは入りません。"
 
-#: includes/admin/class-fictop-export-import-admin.php:271
-msgid "Export Content"
-msgstr "コンテンツをエクスポート"
+#: includes/admin/class-fictop-export-import-admin.php:281
+#: includes/admin/class-fictop-export-import-admin.php:313
+msgid "Save a copy"
+msgstr "コピーを保存"
 
-#: includes/admin/class-fictop-export-import-admin.php:277
-msgid "Import content"
-msgstr "コンテンツのインポート"
+#: includes/admin/class-fictop-export-import-admin.php:287
+msgid "Bring stories from a copy"
+msgstr "コピーから作品を取り込む"
 
-#: includes/admin/class-fictop-export-import-admin.php:278
-msgid "Adds the stories of a content file. Stories that are already here are not repeated or changed."
-msgstr "コンテンツファイルの作品を追加します。すでにこのサイトにある作品は重複も変更もされません。"
+#: includes/admin/class-fictop-export-import-admin.php:288
+msgid "Adds the stories of the file to this site. Stories that are already here are not repeated or changed."
+msgstr "ファイルの作品をこのサイトに追加します。すでにある作品は重複せず、変更もされません。"
 
 #: includes/admin/class-fictop-export-import-admin.php:279
 msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
 msgstr "作者はメールアドレスで照合されます。アカウントがない人には作成されますが、メールは誰にも送信されません。"
 
-#: includes/admin/class-fictop-export-import-admin.php:281
-msgid "Content file (.zip)"
-msgstr "コンテンツファイル（.zip）"
+#: includes/admin/class-fictop-export-import-admin.php:291
+msgid "File with the stories (.zip)"
+msgstr "作品のファイル (.zip)"
 
-#: includes/admin/class-fictop-export-import-admin.php:281
-msgid "If the export has several files, choose them all at the same time."
-msgstr "エクスポートが複数のファイルに分かれている場合は、すべてを同時に選択してください。"
-
-#: includes/admin/class-fictop-export-import-admin.php:285
-msgid "Only check the file, without importing"
-msgstr "インポートせず、ファイルの確認だけを行う"
-
-#: includes/admin/class-fictop-export-import-admin.php:288
-msgid "Import Content"
-msgstr "コンテンツをインポート"
-
-#: includes/admin/class-fictop-export-import-admin.php:293
-msgid "Export settings"
-msgstr "設定のエクスポート"
-
-#: includes/admin/class-fictop-export-import-admin.php:294
-msgid "A file with the options, appearance, home page, email texts, and the lists of genres, statuses, fandoms, warnings, languages and your own taxonomies."
-msgstr "オプション、外観、ホームページ、メールの文面、およびジャンル、ステータス、ファンダム、警告、言語、独自タクソノミーのリストが入ったファイルです。"
+#: includes/admin/class-fictop-export-import-admin.php:291
+msgid "If the copy has several files, choose them all at the same time."
+msgstr "コピーが複数のファイルに分かれている場合は、すべてを同時に選んでください。"
 
 #: includes/admin/class-fictop-export-import-admin.php:295
-msgid "The reCAPTCHA keys, the pages and the addresses are left out, because they are different on each site."
-msgstr "reCAPTCHA のキー、ページ、アドレスはサイトごとに異なるため含まれません。"
+msgid "See first what will come in"
+msgstr "取り込む内容を先に確認する"
 
-#: includes/admin/class-fictop-export-import-admin.php:297
-msgid "Export Settings"
-msgstr "設定をエクスポート"
+#: includes/admin/class-fictop-export-import-admin.php:298
+msgid "Shows what the file has, and changes nothing."
+msgstr "ファイルの内容を表示するだけで、何も変更しません。"
 
-#: includes/admin/class-fictop-export-import-admin.php:302
-msgid "Import settings"
-msgstr "設定のインポート"
+#: includes/admin/class-fictop-export-import-admin.php:299
+msgid "Bring the stories"
+msgstr "作品を取り込む"
+
+#: includes/admin/class-fictop-export-import-admin.php:306
+msgid "The settings"
+msgstr "設定"
+
+#: includes/admin/class-fictop-export-import-admin.php:309
+msgid "Save a copy of the settings"
+msgstr "設定のコピーを保存する"
+
+#: includes/admin/class-fictop-export-import-admin.php:310
+msgid "The file has the options, the appearance, the home page, the texts of the emails and the lists of categories."
+msgstr "オプション、外観、ホームページ、メールの文章、カテゴリーの一覧がファイルに入ります。"
+
+#: includes/admin/class-fictop-export-import-admin.php:311
+msgid "The keys of the protection against robots, the pages and the addresses are left out, because they are different on each site."
+msgstr "ロボット対策のキー、ページ、アドレスは、サイトごとに違うため含まれません。"
+
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "Use the settings of a copy"
+msgstr "コピーの設定を使う"
 
 #: includes/admin/class-fictop-export-import-admin.php:303
 msgid "Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them."
 msgstr "このサイトの設定をファイルの設定で置き換えます。リストには不足分が追加され、削除されるものはありません。"
 
-#: includes/admin/class-fictop-export-import-admin.php:304
-msgid "This cannot be undone. Export the current settings first if you may want them back."
-msgstr "元に戻せません。現在の設定が必要になりそうな場合は、先にエクスポートしてください。"
+#: includes/admin/class-fictop-export-import-admin.php:320
+msgid "There is no way back. First save a copy of the settings that you have now."
+msgstr "元に戻すことはできません。先に今の設定のコピーを保存してください。"
 
-#: includes/admin/class-fictop-export-import-admin.php:306
-msgid "Settings file (.json)"
-msgstr "設定ファイル（.json）"
+#: includes/admin/class-fictop-export-import-admin.php:322
+msgid "File with the settings (.json)"
+msgstr "設定のファイル (.json)"
 
-#: includes/admin/class-fictop-export-import-admin.php:307
-msgid "Import Settings"
-msgstr "設定をインポート"
+#: includes/admin/class-fictop-export-import-admin.php:323
+msgid "Use these settings"
+msgstr "この設定を使う"
 
 #: includes/admin/class-fictop-export-import-admin.php:401
 msgid "Stories to export"
