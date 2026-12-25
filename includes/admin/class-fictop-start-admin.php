@@ -29,6 +29,9 @@ class Fictop_Start_Admin {
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 			<p><?php esc_html_e( 'What happens on your site and what needs your attention.', 'fictopolis' ); ?></p>
 			<?php
+			if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+				Fictop_Health::render();
+			}
 			self::render_numbers();
 			if ( ! Fictop_Individual_Mode::is_active() ) {
 				self::render_pending();

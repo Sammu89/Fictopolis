@@ -1041,6 +1041,68 @@ msgstr "Na-import ang mga fandom."
 msgid "No fandoms imported (file missing or already imported)."
 msgstr "Walang na-import na fandom (nawawala ang file o na-import na ang mga ito)."
 
+#: includes/admin/class-fictop-health.php:48
+msgid "Files of the plugin are missing"
+msgstr "May mga nawawalang file ng plugin"
+
+#: includes/admin/class-fictop-health.php:49
+msgid "Some pages may not open. Install the plugin again. Your stories are not deleted."
+msgstr "Maaaring hindi bumukas ang ilang pahina. I-install muli ang plugin. Hindi mabubura ang iyong mga kuwento."
+
+#. translators: %s: number of pages
+#: includes/admin/class-fictop-health.php:60
+#, php-format
+msgid "%s page of the plugin is missing"
+msgid_plural "%s pages of the plugin are missing"
+msgstr[0] "May %s nawawalang pahina ng plugin"
+msgstr[1] "May %s nawawalang pahina ng plugin"
+
+#: includes/admin/class-fictop-health.php:61
+msgid "Someone deleted or hid pages that the plugin needs. The button puts them back."
+msgstr "May nagbura o nagtago ng mga pahinang kailangan ng plugin. Ibabalik ng button ang mga ito."
+
+#. translators: %s: title of a page
+#: includes/admin/class-fictop-health.php:69
+#, php-format
+msgid "The page \"%s\" does not work"
+msgstr "Hindi gumagana ang pahinang \"%s\""
+
+#: includes/admin/class-fictop-health.php:70
+msgid "Someone edited it and removed the part that the plugin fills in. The button replaces the text of the page with the original."
+msgstr "May nag-edit nito at nag-alis ng bahaging pinupunan ng plugin. Papalitan ng button ang teksto ng pahina ng orihinal."
+
+#: includes/admin/class-fictop-health.php:78
+msgid "The site opens another page first"
+msgstr "Ibang pahina ang unang binubuksan ng site"
+
+#: includes/admin/class-fictop-health.php:79
+msgid "The WordPress settings no longer match \"What opens first\" in Appearance. The button puts your choice back."
+msgstr "Hindi na tugma ang mga setting ng WordPress sa \"Ano ang unang bubukas\" sa Hitsura. Ibabalik ng button ang iyong pinili."
+
+#: includes/admin/class-fictop-health.php:85
+msgid "The place of the categories is missing"
+msgstr "Nawawala ang lugar ng mga kategorya"
+
+#: includes/admin/class-fictop-health.php:86
+msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
+msgstr "Hindi mai-save ang mga fandom, babala at wika. Gagawin itong muli ng button."
+
+#: includes/admin/class-fictop-health.php:216
+msgid "Done. Everything is working"
+msgstr "Tapos na. Gumagana ang lahat"
+
+#: includes/admin/class-fictop-health.php:216
+msgid "Everything is working"
+msgstr "Gumagana ang lahat"
+
+#: includes/admin/class-fictop-health.php:217
+msgid "If there is a problem, it shows here with a button to fix it."
+msgstr "Kung may problema, lalabas ito rito na may button para ayusin."
+
+#: includes/admin/class-fictop-health.php:228
+msgid "Fix"
+msgstr "Ayusin"
+
 #: includes/admin/class-fictop-languages-admin.php:57
 msgid "Language tables are missing. Please re-activate the plugin to create database tables."
 msgstr "Nawawala ang mga table ng wika. I-activate ulit ang plugin para magawa ang mga table sa database."
@@ -1575,17 +1637,14 @@ msgstr "Mag-export at mag-import"
 msgid "General"
 msgstr "Pangkalahatan"
 
-#: includes/class-fictop-admin.php:483
-msgid "Stats and Status"
-msgstr "Mga estadistika at status"
-
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "Cache"
 
-#: includes/class-fictop-admin.php:492
-msgid "Logs"
-msgstr "Mga log"
+#: includes/class-fictop-admin.php:413
+msgctxt "settings tab"
+msgid "Log"
+msgstr "Log"
 
 #: includes/class-fictop-admin.php:561
 #: includes/class-fictop-settings.php:2213
@@ -3860,30 +3919,6 @@ msgstr "Hindi maproseso ang sagot sa imbitasyon."
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "Hanggang 1000 karakter lang ang karagdagang detalye ng pag-block."
 
-#: includes/class-fictop-core.php:2797
-msgid "Main page template"
-msgstr "Template ng pangunahing pahina"
-
-#: includes/class-fictop-core.php:2798
-msgid "Single story template"
-msgstr "Template ng kuwento"
-
-#: includes/class-fictop-core.php:2799
-msgid "Single chapter template"
-msgstr "Template ng kabanata"
-
-#: includes/class-fictop-core.php:2842
-msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
-msgstr "Wala o hindi mabasa ang folder na “templates” ng plugin. I-install ulit ang plugin para maibalik ito."
-
-#: includes/class-fictop-core.php:2854
-msgid "Some template files are missing:"
-msgstr "May mga nawawalang file ng template:"
-
-#: includes/class-fictop-core.php:2860
-msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
-msgstr "Maaaring hindi gumana nang maayos ang ilang pahina hanggang maibalik ang mga file. I-install ulit ang plugin para maibalik ang mga ito."
-
 #: includes/class-fictop-custom-taxonomies.php:261
 #: includes/class-fictop-custom-taxonomies.php:328
 #: includes/class-fictop-custom-taxonomies.php:413
@@ -3935,29 +3970,6 @@ msgstr "Hindi ma-update ang termino."
 #: includes/class-fictop-custom-taxonomies.php:774
 msgid "Failed to delete term."
 msgstr "Hindi mabura ang termino."
-
-#: includes/class-fictop-database-setup.php:986
-msgid "Some data is missing on database. Click the button to rebuild."
-msgstr "May nawawalang datos sa database. I-click ang button para buuin ulit."
-
-#: includes/class-fictop-database-setup.php:990
-msgid "Rebuild classification tables"
-msgstr "Buuin ulit ang mga table ng pag-uuri"
-
-#: includes/class-fictop-database-setup.php:1013
-#: includes/class-fictop-templates.php:501
-#: includes/class-fictop-templates.php:721
-#: includes/class-fictop-templates.php:1214
-msgid "You do not have sufficient permissions to perform this action."
-msgstr "Kulang ang pahintulot mo para gawin ang aksyong ito."
-
-#: includes/class-fictop-database-setup.php:1019
-msgid "Classification tables rebuilt successfully."
-msgstr "Nabuo ulit ang mga table ng pag-uuri."
-
-#: includes/class-fictop-database-setup.php:1030
-msgid "Classification tables are still missing after the rebuild attempt."
-msgstr "May mga nawawala pa ring table ng pag-uuri pagkatapos ng muling pagbuo."
 
 #: includes/class-fictop-database-setup.php:1304
 #: includes/class-fictop-home.php:142
@@ -6856,216 +6868,6 @@ msgstr "Isang tao"
 msgid "\"%1$s\" is now in the series \"%2$s\""
 msgstr "Nasa seryeng “%2$s” na ang “%1$s”"
 
-#: includes/class-fictop-settings.php:517
-msgid "Theme cache cleared. Refresh this page to see the current template status."
-msgstr "Na-clear ang cache ng tema. I-refresh ang pahinang ito para makita ang kasalukuyang status ng template."
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:527
-#, php-format
-msgid "%d pages updated!"
-msgstr "%d pahina ang na-update!"
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:527
-msgid "System pages now have the correct template assigned."
-msgstr "Tama na ang template ng mga pahina ng sistema."
-
-#: includes/class-fictop-settings.php:529
-msgid "No pages needed updating."
-msgstr "Walang pahinang kailangang i-update."
-
-#: includes/class-fictop-settings.php:609
-msgid "System Status"
-msgstr "Status ng sistema"
-
-#: includes/class-fictop-settings.php:617
-msgid "Pretty Permalinks"
-msgstr "Mga permalink"
-
-#: includes/class-fictop-settings.php:632
-msgid "Fix Permalinks"
-msgstr "Ayusin ang mga permalink"
-
-#: includes/class-fictop-settings.php:642
-msgid "Page Template File"
-msgstr "File ng template ng pahina"
-
-#: includes/class-fictop-settings.php:648
-msgid "Exists"
-msgstr "Mayroon"
-
-#: includes/class-fictop-settings.php:654
-msgid "Missing"
-msgstr "Nawawala"
-
-#: includes/class-fictop-settings.php:657
-msgid "The template file is missing from the templates directory."
-msgstr "Wala sa folder ng mga template ang file ng template."
-
-#: includes/class-fictop-settings.php:666
-msgid "Template Registration"
-msgstr "Rehistro ng template"
-
-#: includes/class-fictop-settings.php:672
-msgid "Registered"
-msgstr "Nakarehistro"
-
-#: includes/class-fictop-settings.php:677
-msgid "Not Registered"
-msgstr "Hindi nakarehistro"
-
-#: includes/class-fictop-settings.php:680
-msgid "Template may not appear in page template dropdown."
-msgstr "Maaaring hindi lumabas ang template sa listahan ng mga template ng pahina."
-
-#: includes/class-fictop-settings.php:686
-msgid "Clear Theme Cache"
-msgstr "I-clear ang cache ng tema"
-
-#: includes/class-fictop-settings.php:689
-msgid "(Click if template doesn't appear in dropdown)"
-msgstr "(I-click kung hindi lumalabas sa listahan ang template)"
-
-#: includes/class-fictop-settings.php:698
-msgid "System Pages"
-msgstr "Mga pahina ng sistema"
-
-#: includes/class-fictop-settings.php:704
-msgid "No system pages created"
-msgstr "Hindi pa nagagawa ang mga pahina ng sistema"
-
-#: includes/class-fictop-settings.php:707
-msgid "Run the setup wizard to create system pages."
-msgstr "Patakbuhin ang setup wizard para magawa ang mga pahina ng sistema."
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:716
-#, php-format
-msgid "All %d pages have template assigned"
-msgstr "May template na ang lahat ng %d pahina"
-
-#. translators: 1: pages with template, 2: total pages
-#: includes/class-fictop-settings.php:727
-#, php-format
-msgid "%1$d of %2$d pages have template"
-msgstr "%1$d sa %2$d pahina ang may template"
-
-#: includes/class-fictop-settings.php:736
-msgid "Fix All System Pages"
-msgstr "Ayusin ang lahat ng pahina ng sistema"
-
-#: includes/class-fictop-settings.php:739
-msgid "(Assign template to all pages at once)"
-msgstr "(Inilalapat ang template sa lahat ng pahina nang sabay-sabay)"
-
-#: includes/class-fictop-settings.php:744
-msgid "View pages without template"
-msgstr "Tingnan ang mga pahinang walang template"
-
-#: includes/class-fictop-settings.php:767
-msgid "Debug Information (Click to expand)"
-msgstr "Impormasyon sa debug (i-click para buksan)"
-
-#: includes/class-fictop-settings.php:772
-msgid "Filter Registration Status"
-msgstr "Status ng rehistro ng filter"
-
-#: includes/class-fictop-settings.php:779
-msgid "All Available Templates from WordPress"
-msgstr "Lahat ng template na magagamit sa WordPress"
-
-#: includes/class-fictop-settings.php:782
-msgid "No templates found!"
-msgstr "Walang nahanap na template!"
-
-#: includes/class-fictop-settings.php:783
-msgid "This means WordPress is not detecting any page templates."
-msgstr "Ibig sabihin, walang nakikitang template ng pahina ang WordPress."
-
-#: includes/class-fictop-settings.php:789
-msgid "Template File"
-msgstr "File ng template"
-
-#: includes/class-fictop-settings.php:790
-msgid "Template Name"
-msgstr "Pangalan ng template"
-
-#. translators: %s: our template file name
-#: includes/class-fictop-settings.php:806
-#, php-format
-msgid "Looking for: %s"
-msgstr "Hinahanap: %s"
-
-#: includes/class-fictop-settings.php:814
-msgid "Registered Filter Callbacks for \"template_include\""
-msgstr "Mga function na nakarehistro sa filter na “template_include”"
-
-#: includes/class-fictop-settings.php:817
-msgid "No callbacks registered!"
-msgstr "Walang nakarehistrong function!"
-
-#: includes/class-fictop-settings.php:823
-msgid "Priority"
-msgstr "Priyoridad"
-
-#: includes/class-fictop-settings.php:824
-msgid "Callback"
-msgstr "Function"
-
-#: includes/class-fictop-settings.php:852
-msgid "System Pages Template Assignment"
-msgstr "Pagtatalaga ng template sa mga pahina ng sistema"
-
-#: includes/class-fictop-settings.php:855
-msgid "No system pages created yet."
-msgstr "Wala pang nagagawang pahina ng sistema."
-
-#: includes/class-fictop-settings.php:861
-msgid "Page Key"
-msgstr "Key ng pahina"
-
-#: includes/class-fictop-settings.php:862
-msgid "Page ID"
-msgstr "ID ng pahina"
-
-#: includes/class-fictop-settings.php:863
-#: includes/class-fictop-settings.php:1293
-msgid "Page Title"
-msgstr "Pamagat ng pahina"
-
-#: includes/class-fictop-settings.php:865
-msgid "Assigned Template"
-msgstr "Nakatalagang template"
-
-#: includes/class-fictop-settings.php:898
-msgid "Class Availability"
-msgstr "Availability ng mga class"
-
-#: includes/class-fictop-settings.php:939
-msgid "Manual Filter Test"
-msgstr "Manual na pagsubok ng filter"
-
-#: includes/class-fictop-settings.php:941
-msgid "This simulates calling the filter to see what WordPress would return:"
-msgstr "Ginagaya ang pagtawag sa filter para makita kung ano ang ibabalik ng WordPress:"
-
-#: includes/class-fictop-settings.php:974
-msgid "WordPress Template Discovery Method"
-msgstr "Paraan ng WordPress sa paghahanap ng template"
-
-#: includes/class-fictop-settings.php:976
-msgid "WordPress finds templates in two ways:"
-msgstr "Dalawang paraan ang paghahanap ng WordPress ng mga template:"
-
-#: includes/class-fictop-settings.php:979
-msgid "Scanning theme directory for files with \"Template Name:\" header"
-msgstr "Naghahanap sa folder ng tema ng mga file na may header na “Template Name:”"
-
-#: includes/class-fictop-settings.php:980
-msgid "Using the \"template_include\" filter to choose the final template"
-msgstr "Gumagamit ng filter na “template_include” para piliin ang huling template"
-
 #: includes/class-fictop-settings.php:1089
 msgid "Authors"
 msgstr "Mga may-akda"
@@ -7098,146 +6900,6 @@ msgstr "Tumugon sa mga kuwento"
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "Mga mambabasa"
-
-#: includes/class-fictop-settings.php:1167
-msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
-msgstr "Naka-on ang base slug. Hiwalay sa plugin ng fanfiction ang homepage ng WordPress."
-
-#: includes/class-fictop-settings.php:1170
-msgid "Stories are set as homepage. WordPress will show posts archive."
-msgstr "Nakatakdang homepage ang mga kuwento. Ipapakita ng WordPress ang arkibo ng mga post."
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:1176
-#, php-format
-msgid "Existing page \"%s\" is set as homepage."
-msgstr "Nakatakdang homepage ang pahinang “%s”."
-
-#: includes/class-fictop-settings.php:1180
-msgid "WordPress posts archive is set as homepage."
-msgstr "Nakatakdang homepage ang arkibo ng mga post ng WordPress."
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:1186
-#, php-format
-msgid "Fanfiction main page \"%s\" is set as homepage."
-msgstr "Nakatakdang homepage ang pangunahing pahina ng fanfiction na “%s”."
-
-#: includes/class-fictop-settings.php:1190
-msgid "Configuration unclear or incomplete."
-msgstr "Hindi malinaw o hindi kumpleto ang configuration."
-
-#. translators: 1: current value, 2: expected value
-#: includes/class-fictop-settings.php:1200
-#, php-format
-msgid "show_on_front: current = \"%1$s\", expected = \"%2$s\""
-msgstr "show_on_front: kasalukuyan = “%1$s”, inaasahan = “%2$s”"
-
-#. translators: 1: current value, 2: expected value
-#: includes/class-fictop-settings.php:1208
-#, php-format
-msgid "page_on_front: current = %1$d, expected = %2$d"
-msgstr "page_on_front: kasalukuyan = %1$d, inaasahan = %2$d"
-
-#: includes/class-fictop-settings.php:1216
-msgid "Homepage Diagnostics"
-msgstr "Diagnostic ng homepage"
-
-#: includes/class-fictop-settings.php:1218
-msgid "This page shows detailed information about your homepage configuration and the synchronization status between plugin settings and WordPress front page settings."
-msgstr "Ipinapakita ng pahinang ito ang detalyadong impormasyon tungkol sa configuration ng homepage at sa pag-sync ng mga setting ng plugin at ng WordPress."
-
-#: includes/class-fictop-settings.php:1223
-msgid "Stored Intent (Plugin Options)"
-msgstr "Naka-save na layunin (mga opsyon ng plugin)"
-
-#: includes/class-fictop-settings.php:1227
-msgid "fictop_use_base_slug"
-msgstr "fictop_use_base_slug"
-
-#: includes/class-fictop-settings.php:1231
-msgid "fictop_main_page_mode"
-msgstr "fictop_main_page_mode"
-
-#: includes/class-fictop-settings.php:1235
-msgid "fictop_homepage_source"
-msgstr "fictop_homepage_source"
-
-#: includes/class-fictop-settings.php:1239
-msgid "fictop_homepage_source_id"
-msgstr "fictop_homepage_source_id"
-
-#: includes/class-fictop-settings.php:1243
-msgid "fictop_system_page_ids['main']"
-msgstr "fictop_system_page_ids['main']"
-
-#: includes/class-fictop-settings.php:1252
-msgid "Resolved Expected (What WordPress Should Be)"
-msgstr "Inaasahang resulta (kung paano dapat ang WordPress)"
-
-#: includes/class-fictop-settings.php:1255
-msgid "Independent Mode:"
-msgstr "Hiwalay na mode:"
-
-#: includes/class-fictop-settings.php:1256
-msgid "WordPress homepage is independent (base slug is enabled)."
-msgstr "Hiwalay ang homepage ng WordPress (naka-on ang base slug)."
-
-#: includes/class-fictop-settings.php:1262
-msgid "Expected show_on_front"
-msgstr "Inaasahang show_on_front"
-
-#: includes/class-fictop-settings.php:1266
-msgid "Expected page_on_front"
-msgstr "Inaasahang page_on_front"
-
-#: includes/class-fictop-settings.php:1270
-msgid "Explanation"
-msgstr "Paliwanag"
-
-#: includes/class-fictop-settings.php:1280
-msgid "Actual WordPress Settings"
-msgstr "Kasalukuyang mga setting ng WordPress"
-
-#: includes/class-fictop-settings.php:1284
-msgid "Current show_on_front"
-msgstr "Kasalukuyang show_on_front"
-
-#: includes/class-fictop-settings.php:1288
-msgid "Current page_on_front"
-msgstr "Kasalukuyang page_on_front"
-
-#: includes/class-fictop-settings.php:1304
-msgid "Synchronization Status"
-msgstr "Status ng pag-sync"
-
-#: includes/class-fictop-settings.php:1310
-msgid "IN SYNC"
-msgstr "NAKA-SYNC"
-
-#: includes/class-fictop-settings.php:1312
-msgid "WordPress front page settings match the expected configuration from plugin settings."
-msgstr "Tugma ang mga setting ng homepage ng WordPress sa configuration na inaasahan ng plugin."
-
-#: includes/class-fictop-settings.php:1316
-msgid "MISMATCH"
-msgstr "MAGKAIBA"
-
-#: includes/class-fictop-settings.php:1318
-msgid "WordPress front page settings do not match the expected configuration from plugin settings."
-msgstr "Hindi tugma ang mga setting ng homepage ng WordPress sa configuration na inaasahan ng plugin."
-
-#: includes/class-fictop-settings.php:1322
-msgid "Differences:"
-msgstr "Mga pagkakaiba:"
-
-#: includes/class-fictop-settings.php:1337
-msgid "Sync Homepage Settings"
-msgstr "I-sync ang mga setting ng homepage"
-
-#: includes/class-fictop-settings.php:1341
-msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
-msgstr "I-click ang button na ito para i-sync ang mga setting ng homepage ng WordPress sa configuration ng plugin."
 
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
@@ -7443,17 +7105,17 @@ msgstr "Ang aking kuwento"
 msgid "Change"
 msgstr "Baguhin"
 
-#: includes/admin/class-fictop-options-admin.php:604
-msgid "Do the daily cleanup now"
-msgstr "Gawin ngayon ang araw-araw na paglilinis"
+#: includes/admin/class-fictop-options-admin.php:618
+msgid "Repair the site"
+msgstr "Ayusin ang site"
 
-#: includes/admin/class-fictop-options-admin.php:605
-msgid "Do not wait for the chosen time."
-msgstr "Huwag nang hintayin ang napiling oras."
+#: includes/admin/class-fictop-options-admin.php:619
+msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
+msgstr "Subukan ito kapag hindi bumubukas ang isang pahina o luma ang ipinapakita nito. Ibinabalik nito ang mga nawawalang pahina at ginagawa ang araw-araw na paglilinis. Hindi magbabago ang iyong mga kuwento."
 
-#: includes/admin/class-fictop-options-admin.php:610
-msgid "Clean up"
-msgstr "Maglinis"
+#: includes/admin/class-fictop-options-admin.php:621
+msgid "Repair"
+msgstr "Ayusin"
 
 #: includes/admin/class-fictop-options-admin.php:616
 msgid "Go back to the setup wizard"
@@ -7623,6 +7285,14 @@ msgstr "Mga istatistika ng paggamit"
 msgid "Run Setup Wizard"
 msgstr "Patakbuhin ang setup wizard"
 
+#: includes/admin/class-fictop-health.php:257
+msgid "Something on the site is not working."
+msgstr "May hindi gumagana sa site."
+
+#: includes/admin/class-fictop-health.php:258
+msgid "See the problem"
+msgstr "Tingnan ang problema"
+
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "Sigurado ka bang gusto mong burahin ang lahat ng datos ng fanfiction? Hindi na ito maibabalik."
@@ -7756,32 +7426,6 @@ msgstr "Hindi maidagdag ang Fanfiction sa menu."
 msgid "Template reset to default."
 msgstr "Naibalik ang default na template."
 
-#: includes/class-fictop-settings.php:2842
-msgid "Cron tasks have been scheduled to run immediately."
-msgstr "Tatakbo agad ang mga naka-iskedyul na gawain."
-
-#: includes/class-fictop-settings.php:2880
-msgid "Homepage settings synchronized successfully."
-msgstr "Na-sync ang mga setting ng homepage."
-
-#: includes/class-fictop-settings.php:2889
-msgid "Failed to synchronize homepage settings. Please check the error log for details."
-msgstr "Hindi ma-sync ang mga setting ng homepage. Tingnan ang error log para sa detalye."
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:2904
-#, php-format
-msgid "Page \"%s\" has been restored to default content with required shortcodes."
-msgstr "Naibalik ang default na nilalaman ng pahinang “%s”, kasama ang mga kinakailangang shortcode."
-
-#: includes/class-fictop-settings.php:2908
-msgid "Page has been restored to default content with required shortcodes."
-msgstr "Naibalik ang default na nilalaman ng pahina, kasama ang mga kinakailangang shortcode."
-
-#: includes/class-fictop-settings.php:2920
-msgid "Failed to restore page content. Please try again or contact support."
-msgstr "Hindi maibalik ang nilalaman ng pahina. Subukan ulit o makipag-ugnayan sa support."
-
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
 #, php-format
@@ -7867,6 +7511,14 @@ msgstr "Ang 100 pinakabagong entry ng bawat log."
 #: includes/class-fictop-settings.php:3214
 msgid "Clear Logs"
 msgstr "I-clear ang mga log"
+
+#: includes/admin/class-fictop-log-admin.php:99
+msgid "Technical data"
+msgstr "Teknikal na datos"
+
+#: includes/admin/class-fictop-log-admin.php:100
+msgid "Whoever helps you with a problem may ask for this. It has no passwords."
+msgstr "Maaaring hingin ito ng tumutulong sa iyo sa isang problema. Wala itong mga password."
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439
@@ -8762,57 +8414,6 @@ msgstr "Status ng paglalathala ng mga kuwento"
 msgid "Please run the setup wizard to configure and activate the plugin."
 msgstr "Patakbuhin ang setup wizard para i-configure at i-activate ang plugin."
 
-#. translators: %d: number of missing pages
-#: includes/class-fictop-templates.php:466
-#, php-format
-msgid "%d system page is missing or has been deleted."
-msgid_plural "%d system pages are missing or have been deleted."
-msgstr[0] "%d pahina ng sistema ang nawawala o nabura."
-msgstr[1] "%d pahina ng sistema ang nawawala o nabura."
-
-#: includes/class-fictop-templates.php:478
-msgid "Rebuild Missing Pages"
-msgstr "Buuin ulit ang mga nawawalang pahina"
-
-#. translators: %d: number of pages with missing shortcodes
-#: includes/class-fictop-templates.php:658
-#, php-format
-msgid "%d system page is missing required shortcodes."
-msgid_plural "%d system pages are missing required shortcodes."
-msgstr[0] "May mga nawawalang kinakailangang shortcode sa %d pahina ng sistema."
-msgstr[1] "May mga nawawalang kinakailangang shortcode sa %d pahina ng sistema."
-
-#. translators: %s: comma-separated list of missing shortcode names
-#: includes/class-fictop-templates.php:675
-#, php-format
-msgid "missing: [%s]"
-msgstr "nawawala: [%s]"
-
-#: includes/class-fictop-templates.php:683
-msgid "Restore Default Content"
-msgstr "Ibalik ang default na nilalaman"
-
-#: includes/class-fictop-templates.php:686
-msgid "Edit Page"
-msgstr "I-edit ang pahina"
-
-#: includes/class-fictop-templates.php:692
-msgid "Note: You can customize page content, but required shortcodes must be present for the page to function properly."
-msgstr "Tandaan: mako-customize mo ang nilalaman ng pahina, pero dapat naroon ang mga kinakailangang shortcode para gumana ang pahina."
-
-#: includes/class-fictop-templates.php:711
-msgid "Invalid page specified."
-msgstr "Hindi balidong pahina."
-
-#: includes/class-fictop-templates.php:727
-#: includes/class-fictop-templates.php:734
-msgid "Page not found."
-msgstr "Hindi nahanap ang pahina."
-
-#: includes/class-fictop-templates.php:741
-msgid "No default content available for this page."
-msgstr "Walang default na nilalaman para sa pahinang ito."
-
 #: includes/class-fictop-templates.php:853
 #: includes/class-fictop-url-config.php:421
 #: includes/functions.php:3509
@@ -8869,26 +8470,6 @@ msgid "Failed to create %d system page."
 msgid_plural "Failed to create %d system pages."
 msgstr[0] "%d pahina ng sistema ang hindi nagawa."
 msgstr[1] "%d pahina ng sistema ang hindi nagawa."
-
-#: includes/class-fictop-templates.php:1177
-msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with stories as the homepage."
-msgstr "Nabago ang mga setting ng homepage ng WordPress. Naka-configure ang plugin sa mode na “Pangunahing root URL”, na ang mga kuwento ang homepage."
-
-#: includes/class-fictop-templates.php:1179
-msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with a custom homepage."
-msgstr "Nabago ang mga setting ng homepage ng WordPress. Naka-configure ang plugin sa mode na “Pangunahing root URL”, na may custom na homepage."
-
-#: includes/class-fictop-templates.php:1181
-msgid "Your WordPress homepage settings have been changed and may affect the plugin functionality."
-msgstr "Nabago ang mga setting ng homepage ng WordPress at maaaring makaapekto ito sa paggana ng plugin."
-
-#: includes/class-fictop-templates.php:1186
-msgid "This can break your fanfiction site URLs. Click \"Fix Now\" to restore the correct settings, or switch to \"Base Slug\" mode in the plugin settings to avoid this issue."
-msgstr "Maaaring masira nito ang mga URL ng site. I-click ang “Ayusin ngayon” para ibalik ang tamang mga setting, o lumipat sa mode na “Base slug” sa mga setting ng plugin para maiwasan ang problemang ito."
-
-#: includes/class-fictop-templates.php:1190
-msgid "Fix Now"
-msgstr "Ayusin ngayon"
 
 #: includes/class-fictop-templates.php:1193
 #: includes/class-fictop-wizard.php:477

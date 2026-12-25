@@ -907,152 +907,21 @@ class Fictop_Database_Setup {
 	}
 
 	/**
-	 * Track missing classification tables for admin notice.
-	 *
-	 * Sets a transient when any classification table is missing so we can
-	 * surface a rebuild prompt in the admin UI.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function check_missing_classification_tables() {
-		// Only run in admin for users who can fix issues.
-		if ( ! is_admin() || ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		// Skip while the setup wizard is running or classification creation is paused.
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
-			return;
-		}
-
-		if ( get_transient( 'fictop_skip_classification' ) ) {
-			return;
-		}
-
-		if ( self::classification_tables_exist() ) {
-			delete_transient( 'fictop_missing_classification_tables' );
-			return;
-		}
-
-		set_transient( 'fictop_missing_classification_tables', true, MINUTE_IN_SECONDS * 10 );
-	}
-
-	/**
-	 * Display admin notice for missing classification tables.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function missing_classification_notice() {
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		// Don't show during wizard run or while classification is intentionally skipped.
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
-			return;
-		}
-
-		if ( get_transient( 'fictop_skip_classification' ) ) {
-			return;
-		}
-
-		// Show rebuild result messages if present.
-		$rebuild_result = get_transient( 'fictop_classification_rebuild_result' );
-		if ( is_array( $rebuild_result ) && ! empty( $rebuild_result['message'] ) && ! empty( $rebuild_result['status'] ) ) {
-			delete_transient( 'fictop_classification_rebuild_result' );
-			$notice_class = ( 'success' === $rebuild_result['status'] ) ? 'notice notice-success is-dismissible' : 'notice error-message is-dismissible';
-			?>
-			<div class="<?php echo esc_attr( $notice_class ); ?>">
-				<p>
-					<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-					<?php echo esc_html( $rebuild_result['message'] ); ?>
-				</p>
-			</div>
-			<?php
-		}
-
-		if ( ! get_transient( 'fictop_missing_classification_tables' ) ) {
-			return;
-		}
-
-		$rebuild_url = admin_url( 'admin-post.php?action=fictop_rebuild_classification' );
-		$rebuild_url = wp_nonce_url( $rebuild_url, 'fictop_rebuild_classification' );
-		?>
-		<div class="notice error-message is-dismissible">
-			<p>
-				<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-				<?php esc_html_e( 'Some data is missing on database. Click the button to rebuild.', 'fictopolis' ); ?>
-			</p>
-			<p>
-				<a href="<?php echo esc_url( $rebuild_url ); ?>" class="button button-primary">
-					<?php esc_html_e( 'Rebuild classification tables', 'fictopolis' ); ?>
-				</a>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Handle rebuild request for missing classification tables.
-	 *
-	 * Recreates classification tables and seeds default data.
+	 * Create the classification tables again, with their first content.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	public static function rebuild_classification_tables() {
-		// Verify nonce
-		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_rebuild_classification' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
+		if ( is_wp_error( self::create_classification_tables() ) || ! self::classification_tables_exist() ) {
+			return;
 		}
 
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to perform this action.', 'fictopolis' ) );
-		}
-
-		$result = self::create_classification_tables();
-		$notice = array(
-			'status'  => 'success',
-			'message' => __( 'Classification tables rebuilt successfully.', 'fictopolis' ),
-		);
-
-		if ( is_wp_error( $result ) ) {
-			$notice = array(
-				'status'  => 'error',
-				'message' => $result->get_error_message(),
-			);
-		} elseif ( ! self::classification_tables_exist() ) {
-			$notice = array(
-				'status'  => 'error',
-				'message' => __( 'Classification tables are still missing after the rebuild attempt.', 'fictopolis' ),
-			);
-		} else {
-			// Seed default datasets and taxonomy terms.
-			if ( class_exists( 'Fictop_Fandoms' ) ) {
-				Fictop_Fandoms::maybe_seed_fandoms();
-			}
-			if ( class_exists( 'Fictop_Warnings' ) ) {
-				Fictop_Warnings::maybe_seed_warnings();
-			}
-			if ( class_exists( 'Fictop_Languages' ) ) {
-				Fictop_Languages::maybe_seed_languages();
-			}
-			if ( class_exists( 'Fictop_Taxonomies' ) && taxonomy_exists( 'fictopolis_genre' ) && taxonomy_exists( 'fictopolis_status' ) ) {
-				Fictop_Taxonomies::ensure_default_terms();
-			}
-
-			delete_transient( 'fictop_missing_classification_tables' );
-			delete_transient( 'fictop_skip_classification' );
-		}
-
-		set_transient( 'fictop_classification_rebuild_result', $notice, MINUTE_IN_SECONDS * 5 );
-
-		$redirect = wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=fictopolis-settings' );
-		wp_safe_redirect( $redirect );
-		exit;
+		Fictop_Fandoms::maybe_seed_fandoms();
+		Fictop_Warnings::maybe_seed_warnings();
+		Fictop_Languages::maybe_seed_languages();
+		Fictop_Taxonomies::ensure_default_terms();
+		delete_transient( 'fictop_skip_classification' );
 	}
 
 	/**

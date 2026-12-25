@@ -1041,6 +1041,67 @@ msgstr "同人圈已导入。"
 msgid "No fandoms imported (file missing or already imported)."
 msgstr "没有导入任何同人圈（文件缺失或已导入过）。"
 
+#: includes/admin/class-fictop-health.php:48
+msgid "Files of the plugin are missing"
+msgstr "缺少插件文件"
+
+#: includes/admin/class-fictop-health.php:49
+msgid "Some pages may not open. Install the plugin again. Your stories are not deleted."
+msgstr "某些页面可能无法打开。请重新安装插件。您的故事不会被删除。"
+
+#. translators: %s: number of pages
+#: includes/admin/class-fictop-health.php:60
+#, php-format
+msgid "%s page of the plugin is missing"
+msgid_plural "%s pages of the plugin are missing"
+msgstr[0] "缺少 %s 个插件页面"
+
+#: includes/admin/class-fictop-health.php:61
+msgid "Someone deleted or hid pages that the plugin needs. The button puts them back."
+msgstr "有人删除或隐藏了插件需要的页面。点击按钮即可恢复。"
+
+#. translators: %s: title of a page
+#: includes/admin/class-fictop-health.php:69
+#, php-format
+msgid "The page \"%s\" does not work"
+msgstr "页面“%s”无法使用"
+
+#: includes/admin/class-fictop-health.php:70
+msgid "Someone edited it and removed the part that the plugin fills in. The button replaces the text of the page with the original."
+msgstr "有人编辑了该页面并删除了由插件填充的部分。点击按钮会用原始内容替换页面文字。"
+
+#: includes/admin/class-fictop-health.php:78
+msgid "The site opens another page first"
+msgstr "网站最先打开了其他页面"
+
+#: includes/admin/class-fictop-health.php:79
+msgid "The WordPress settings no longer match \"What opens first\" in Appearance. The button puts your choice back."
+msgstr "WordPress 的设置与“外观”中的“最先打开的页面”不一致。点击按钮即可恢复您的选择。"
+
+#: includes/admin/class-fictop-health.php:85
+msgid "The place of the categories is missing"
+msgstr "缺少存放分类的位置"
+
+#: includes/admin/class-fictop-health.php:86
+msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
+msgstr "无法保存同人圈、警告和语言。点击按钮即可重新创建。"
+
+#: includes/admin/class-fictop-health.php:216
+msgid "Done. Everything is working"
+msgstr "完成。一切正常"
+
+#: includes/admin/class-fictop-health.php:216
+msgid "Everything is working"
+msgstr "一切正常"
+
+#: includes/admin/class-fictop-health.php:217
+msgid "If there is a problem, it shows here with a button to fix it."
+msgstr "如果出现问题,会显示在这里,并附有修复按钮。"
+
+#: includes/admin/class-fictop-health.php:228
+msgid "Fix"
+msgstr "修复"
+
 #: includes/admin/class-fictop-languages-admin.php:57
 msgid "Language tables are missing. Please re-activate the plugin to create database tables."
 msgstr "缺少语言的数据表。请重新启用插件以在数据库中创建数据表。"
@@ -1575,16 +1636,13 @@ msgstr "导出和导入"
 msgid "General"
 msgstr "常规"
 
-#: includes/class-fictop-admin.php:483
-msgid "Stats and Status"
-msgstr "统计与状态"
-
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "缓存"
 
-#: includes/class-fictop-admin.php:492
-msgid "Logs"
+#: includes/class-fictop-admin.php:413
+msgctxt "settings tab"
+msgid "Log"
 msgstr "日志"
 
 #: includes/class-fictop-admin.php:561
@@ -3855,30 +3913,6 @@ msgstr "无法处理对邀请的回复。"
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "屏蔽的补充说明不能超过 1000 个字符。"
 
-#: includes/class-fictop-core.php:2797
-msgid "Main page template"
-msgstr "主页面模板"
-
-#: includes/class-fictop-core.php:2798
-msgid "Single story template"
-msgstr "作品模板"
-
-#: includes/class-fictop-core.php:2799
-msgid "Single chapter template"
-msgstr "章节模板"
-
-#: includes/class-fictop-core.php:2842
-msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
-msgstr "插件的“templates”文件夹不存在或无法读取。请重新安装插件以恢复。"
-
-#: includes/class-fictop-core.php:2854
-msgid "Some template files are missing:"
-msgstr "缺少一些模板文件："
-
-#: includes/class-fictop-core.php:2860
-msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
-msgstr "在文件恢复之前，部分页面可能无法正常工作。请重新安装插件以恢复文件。"
-
 #: includes/class-fictop-custom-taxonomies.php:261
 #: includes/class-fictop-custom-taxonomies.php:328
 #: includes/class-fictop-custom-taxonomies.php:413
@@ -3930,29 +3964,6 @@ msgstr "无法更新条目。"
 #: includes/class-fictop-custom-taxonomies.php:774
 msgid "Failed to delete term."
 msgstr "无法删除条目。"
-
-#: includes/class-fictop-database-setup.php:986
-msgid "Some data is missing on database. Click the button to rebuild."
-msgstr "数据库中缺少数据。请点击按钮重建。"
-
-#: includes/class-fictop-database-setup.php:990
-msgid "Rebuild classification tables"
-msgstr "重建分类数据表"
-
-#: includes/class-fictop-database-setup.php:1013
-#: includes/class-fictop-templates.php:501
-#: includes/class-fictop-templates.php:721
-#: includes/class-fictop-templates.php:1214
-msgid "You do not have sufficient permissions to perform this action."
-msgstr "您没有执行此操作的权限。"
-
-#: includes/class-fictop-database-setup.php:1019
-msgid "Classification tables rebuilt successfully."
-msgstr "分类数据表已重建。"
-
-#: includes/class-fictop-database-setup.php:1030
-msgid "Classification tables are still missing after the rebuild attempt."
-msgstr "尝试重建后仍缺少分类数据表。"
 
 #: includes/class-fictop-database-setup.php:1304
 #: includes/class-fictop-home.php:142
@@ -6838,216 +6849,6 @@ msgstr "有人"
 msgid "\"%1$s\" is now in the series \"%2$s\""
 msgstr "“%1$s”已在系列“%2$s”中"
 
-#: includes/class-fictop-settings.php:517
-msgid "Theme cache cleared. Refresh this page to see the current template status."
-msgstr "主题缓存已清除。刷新此页面可查看模板的当前状态。"
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:527
-#, php-format
-msgid "%d pages updated!"
-msgstr "已更新 %d 个页面！"
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:527
-msgid "System pages now have the correct template assigned."
-msgstr "系统页面现已使用正确的模板。"
-
-#: includes/class-fictop-settings.php:529
-msgid "No pages needed updating."
-msgstr "没有需要更新的页面。"
-
-#: includes/class-fictop-settings.php:609
-msgid "System Status"
-msgstr "系统状态"
-
-#: includes/class-fictop-settings.php:617
-msgid "Pretty Permalinks"
-msgstr "固定链接"
-
-#: includes/class-fictop-settings.php:632
-msgid "Fix Permalinks"
-msgstr "修复固定链接"
-
-#: includes/class-fictop-settings.php:642
-msgid "Page Template File"
-msgstr "页面模板文件"
-
-#: includes/class-fictop-settings.php:648
-msgid "Exists"
-msgstr "存在"
-
-#: includes/class-fictop-settings.php:654
-msgid "Missing"
-msgstr "缺失"
-
-#: includes/class-fictop-settings.php:657
-msgid "The template file is missing from the templates directory."
-msgstr "模板文件夹中没有该模板文件。"
-
-#: includes/class-fictop-settings.php:666
-msgid "Template Registration"
-msgstr "模板注册"
-
-#: includes/class-fictop-settings.php:672
-msgid "Registered"
-msgstr "已注册"
-
-#: includes/class-fictop-settings.php:677
-msgid "Not Registered"
-msgstr "未注册"
-
-#: includes/class-fictop-settings.php:680
-msgid "Template may not appear in page template dropdown."
-msgstr "该模板可能不会出现在页面模板列表中。"
-
-#: includes/class-fictop-settings.php:686
-msgid "Clear Theme Cache"
-msgstr "清除主题缓存"
-
-#: includes/class-fictop-settings.php:689
-msgid "(Click if template doesn't appear in dropdown)"
-msgstr "（如果模板没有出现在列表中，请点击）"
-
-#: includes/class-fictop-settings.php:698
-msgid "System Pages"
-msgstr "系统页面"
-
-#: includes/class-fictop-settings.php:704
-msgid "No system pages created"
-msgstr "尚未创建系统页面"
-
-#: includes/class-fictop-settings.php:707
-msgid "Run the setup wizard to create system pages."
-msgstr "请运行设置向导以创建系统页面。"
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:716
-#, php-format
-msgid "All %d pages have template assigned"
-msgstr "全部 %d 个页面都已分配模板"
-
-#. translators: 1: pages with template, 2: total pages
-#: includes/class-fictop-settings.php:727
-#, php-format
-msgid "%1$d of %2$d pages have template"
-msgstr "%2$d 个页面中有 %1$d 个已分配模板"
-
-#: includes/class-fictop-settings.php:736
-msgid "Fix All System Pages"
-msgstr "修复所有系统页面"
-
-#: includes/class-fictop-settings.php:739
-msgid "(Assign template to all pages at once)"
-msgstr "（一次为所有页面分配模板）"
-
-#: includes/class-fictop-settings.php:744
-msgid "View pages without template"
-msgstr "查看没有模板的页面"
-
-#: includes/class-fictop-settings.php:767
-msgid "Debug Information (Click to expand)"
-msgstr "调试信息（点击展开）"
-
-#: includes/class-fictop-settings.php:772
-msgid "Filter Registration Status"
-msgstr "过滤器注册状态"
-
-#: includes/class-fictop-settings.php:779
-msgid "All Available Templates from WordPress"
-msgstr "WordPress 中所有可用的模板"
-
-#: includes/class-fictop-settings.php:782
-msgid "No templates found!"
-msgstr "未找到模板！"
-
-#: includes/class-fictop-settings.php:783
-msgid "This means WordPress is not detecting any page templates."
-msgstr "这表示 WordPress 没有检测到任何页面模板。"
-
-#: includes/class-fictop-settings.php:789
-msgid "Template File"
-msgstr "模板文件"
-
-#: includes/class-fictop-settings.php:790
-msgid "Template Name"
-msgstr "模板名称"
-
-#. translators: %s: our template file name
-#: includes/class-fictop-settings.php:806
-#, php-format
-msgid "Looking for: %s"
-msgstr "正在查找：%s"
-
-#: includes/class-fictop-settings.php:814
-msgid "Registered Filter Callbacks for \"template_include\""
-msgstr "注册到“template_include”过滤器的函数"
-
-#: includes/class-fictop-settings.php:817
-msgid "No callbacks registered!"
-msgstr "没有注册的函数！"
-
-#: includes/class-fictop-settings.php:823
-msgid "Priority"
-msgstr "优先级"
-
-#: includes/class-fictop-settings.php:824
-msgid "Callback"
-msgstr "函数"
-
-#: includes/class-fictop-settings.php:852
-msgid "System Pages Template Assignment"
-msgstr "系统页面的模板分配"
-
-#: includes/class-fictop-settings.php:855
-msgid "No system pages created yet."
-msgstr "尚未创建系统页面。"
-
-#: includes/class-fictop-settings.php:861
-msgid "Page Key"
-msgstr "页面键"
-
-#: includes/class-fictop-settings.php:862
-msgid "Page ID"
-msgstr "页面 ID"
-
-#: includes/class-fictop-settings.php:863
-#: includes/class-fictop-settings.php:1293
-msgid "Page Title"
-msgstr "页面标题"
-
-#: includes/class-fictop-settings.php:865
-msgid "Assigned Template"
-msgstr "已分配模板"
-
-#: includes/class-fictop-settings.php:898
-msgid "Class Availability"
-msgstr "类的可用性"
-
-#: includes/class-fictop-settings.php:939
-msgid "Manual Filter Test"
-msgstr "手动测试过滤器"
-
-#: includes/class-fictop-settings.php:941
-msgid "This simulates calling the filter to see what WordPress would return:"
-msgstr "模拟过滤器调用，查看 WordPress 会返回什么："
-
-#: includes/class-fictop-settings.php:974
-msgid "WordPress Template Discovery Method"
-msgstr "WordPress 的模板检测方法"
-
-#: includes/class-fictop-settings.php:976
-msgid "WordPress finds templates in two ways:"
-msgstr "WordPress 通过两种方式查找模板："
-
-#: includes/class-fictop-settings.php:979
-msgid "Scanning theme directory for files with \"Template Name:\" header"
-msgstr "在主题文件夹中查找带有“Template Name:”标头的文件"
-
-#: includes/class-fictop-settings.php:980
-msgid "Using the \"template_include\" filter to choose the final template"
-msgstr "使用“template_include”过滤器选择最终模板"
-
 #: includes/class-fictop-settings.php:1089
 msgid "Authors"
 msgstr "作者"
@@ -7080,146 +6881,6 @@ msgstr "对作品作出反应"
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "读者"
-
-#: includes/class-fictop-settings.php:1167
-msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
-msgstr "已启用基础别名。WordPress 首页独立于同人插件。"
-
-#: includes/class-fictop-settings.php:1170
-msgid "Stories are set as homepage. WordPress will show posts archive."
-msgstr "作品已设为首页。WordPress 将显示文章归档。"
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:1176
-#, php-format
-msgid "Existing page \"%s\" is set as homepage."
-msgstr "页面“%s”已设为首页。"
-
-#: includes/class-fictop-settings.php:1180
-msgid "WordPress posts archive is set as homepage."
-msgstr "WordPress 文章归档已设为首页。"
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:1186
-#, php-format
-msgid "Fanfiction main page \"%s\" is set as homepage."
-msgstr "同人主页面“%s”已设为首页。"
-
-#: includes/class-fictop-settings.php:1190
-msgid "Configuration unclear or incomplete."
-msgstr "配置不明确或不完整。"
-
-#. translators: 1: current value, 2: expected value
-#: includes/class-fictop-settings.php:1200
-#, php-format
-msgid "show_on_front: current = \"%1$s\", expected = \"%2$s\""
-msgstr "show_on_front：当前 = “%1$s”，预期 = “%2$s”"
-
-#. translators: 1: current value, 2: expected value
-#: includes/class-fictop-settings.php:1208
-#, php-format
-msgid "page_on_front: current = %1$d, expected = %2$d"
-msgstr "page_on_front：当前 = %1$d，预期 = %2$d"
-
-#: includes/class-fictop-settings.php:1216
-msgid "Homepage Diagnostics"
-msgstr "首页诊断"
-
-#: includes/class-fictop-settings.php:1218
-msgid "This page shows detailed information about your homepage configuration and the synchronization status between plugin settings and WordPress front page settings."
-msgstr "此页面显示首页配置以及插件与 WordPress 设置同步情况的详细信息。"
-
-#: includes/class-fictop-settings.php:1223
-msgid "Stored Intent (Plugin Options)"
-msgstr "保存的意图（插件选项）"
-
-#: includes/class-fictop-settings.php:1227
-msgid "fictop_use_base_slug"
-msgstr "fictop_use_base_slug"
-
-#: includes/class-fictop-settings.php:1231
-msgid "fictop_main_page_mode"
-msgstr "fictop_main_page_mode"
-
-#: includes/class-fictop-settings.php:1235
-msgid "fictop_homepage_source"
-msgstr "fictop_homepage_source"
-
-#: includes/class-fictop-settings.php:1239
-msgid "fictop_homepage_source_id"
-msgstr "fictop_homepage_source_id"
-
-#: includes/class-fictop-settings.php:1243
-msgid "fictop_system_page_ids['main']"
-msgstr "fictop_system_page_ids['main']"
-
-#: includes/class-fictop-settings.php:1252
-msgid "Resolved Expected (What WordPress Should Be)"
-msgstr "预期结果（WordPress 应有的状态）"
-
-#: includes/class-fictop-settings.php:1255
-msgid "Independent Mode:"
-msgstr "独立模式："
-
-#: includes/class-fictop-settings.php:1256
-msgid "WordPress homepage is independent (base slug is enabled)."
-msgstr "WordPress 首页是独立的（已启用基础别名）。"
-
-#: includes/class-fictop-settings.php:1262
-msgid "Expected show_on_front"
-msgstr "预期的 show_on_front"
-
-#: includes/class-fictop-settings.php:1266
-msgid "Expected page_on_front"
-msgstr "预期的 page_on_front"
-
-#: includes/class-fictop-settings.php:1270
-msgid "Explanation"
-msgstr "说明"
-
-#: includes/class-fictop-settings.php:1280
-msgid "Actual WordPress Settings"
-msgstr "当前的 WordPress 设置"
-
-#: includes/class-fictop-settings.php:1284
-msgid "Current show_on_front"
-msgstr "当前的 show_on_front"
-
-#: includes/class-fictop-settings.php:1288
-msgid "Current page_on_front"
-msgstr "当前的 page_on_front"
-
-#: includes/class-fictop-settings.php:1304
-msgid "Synchronization Status"
-msgstr "同步状态"
-
-#: includes/class-fictop-settings.php:1310
-msgid "IN SYNC"
-msgstr "已同步"
-
-#: includes/class-fictop-settings.php:1312
-msgid "WordPress front page settings match the expected configuration from plugin settings."
-msgstr "WordPress 首页设置与插件预期的配置一致。"
-
-#: includes/class-fictop-settings.php:1316
-msgid "MISMATCH"
-msgstr "不一致"
-
-#: includes/class-fictop-settings.php:1318
-msgid "WordPress front page settings do not match the expected configuration from plugin settings."
-msgstr "WordPress 首页设置与插件预期的配置不一致。"
-
-#: includes/class-fictop-settings.php:1322
-msgid "Differences:"
-msgstr "差异："
-
-#: includes/class-fictop-settings.php:1337
-msgid "Sync Homepage Settings"
-msgstr "同步首页设置"
-
-#: includes/class-fictop-settings.php:1341
-msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
-msgstr "点击此按钮，将 WordPress 首页设置与插件配置同步。"
 
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
@@ -7425,17 +7086,17 @@ msgstr "我的故事"
 msgid "Change"
 msgstr "更改"
 
-#: includes/admin/class-fictop-options-admin.php:604
-msgid "Do the daily cleanup now"
-msgstr "立即执行每日清理"
+#: includes/admin/class-fictop-options-admin.php:618
+msgid "Repair the site"
+msgstr "修复网站"
 
-#: includes/admin/class-fictop-options-admin.php:605
-msgid "Do not wait for the chosen time."
-msgstr "不必等到所选的时间。"
+#: includes/admin/class-fictop-options-admin.php:619
+msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
+msgstr "当页面无法打开或显示旧信息时,请尝试此操作。它会恢复缺少的页面并执行每日清理。您的故事不会改变。"
 
-#: includes/admin/class-fictop-options-admin.php:610
-msgid "Clean up"
-msgstr "清理"
+#: includes/admin/class-fictop-options-admin.php:621
+msgid "Repair"
+msgstr "修复"
 
 #: includes/admin/class-fictop-options-admin.php:616
 msgid "Go back to the setup wizard"
@@ -7605,6 +7266,14 @@ msgstr "使用统计"
 msgid "Run Setup Wizard"
 msgstr "运行设置向导"
 
+#: includes/admin/class-fictop-health.php:257
+msgid "Something on the site is not working."
+msgstr "网站上有内容无法正常使用。"
+
+#: includes/admin/class-fictop-health.php:258
+msgid "See the problem"
+msgstr "查看问题"
+
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "确定要删除所有同人数据吗？此操作无法撤销。"
@@ -7738,32 +7407,6 @@ msgstr "无法将 Fanfiction 添加到菜单。"
 msgid "Template reset to default."
 msgstr "已恢复默认模板。"
 
-#: includes/class-fictop-settings.php:2842
-msgid "Cron tasks have been scheduled to run immediately."
-msgstr "定时任务将立即运行。"
-
-#: includes/class-fictop-settings.php:2880
-msgid "Homepage settings synchronized successfully."
-msgstr "首页设置已同步。"
-
-#: includes/class-fictop-settings.php:2889
-msgid "Failed to synchronize homepage settings. Please check the error log for details."
-msgstr "无法同步首页设置。详情请查看错误日志。"
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:2904
-#, php-format
-msgid "Page \"%s\" has been restored to default content with required shortcodes."
-msgstr "页面“%s”的默认内容及必需的短代码已恢复。"
-
-#: includes/class-fictop-settings.php:2908
-msgid "Page has been restored to default content with required shortcodes."
-msgstr "页面的默认内容及必需的短代码已恢复。"
-
-#: includes/class-fictop-settings.php:2920
-msgid "Failed to restore page content. Please try again or contact support."
-msgstr "无法恢复页面内容。请重试或联系支持。"
-
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
 #, php-format
@@ -7849,6 +7492,14 @@ msgstr "每个日志最近的 100 条记录。"
 #: includes/class-fictop-settings.php:3214
 msgid "Clear Logs"
 msgstr "清空日志"
+
+#: includes/admin/class-fictop-log-admin.php:99
+msgid "Technical data"
+msgstr "技术数据"
+
+#: includes/admin/class-fictop-log-admin.php:100
+msgid "Whoever helps you with a problem may ask for this. It has no passwords."
+msgstr "帮助您解决问题的人可能会需要这些信息。其中不含密码。"
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439
@@ -8735,55 +8386,6 @@ msgstr "作品的连载状态"
 msgid "Please run the setup wizard to configure and activate the plugin."
 msgstr "请运行设置向导以配置并启用插件。"
 
-#. translators: %d: number of missing pages
-#: includes/class-fictop-templates.php:466
-#, php-format
-msgid "%d system page is missing or has been deleted."
-msgid_plural "%d system pages are missing or have been deleted."
-msgstr[0] "%d 个系统页面缺失或已被删除。"
-
-#: includes/class-fictop-templates.php:478
-msgid "Rebuild Missing Pages"
-msgstr "重建缺失的页面"
-
-#. translators: %d: number of pages with missing shortcodes
-#: includes/class-fictop-templates.php:658
-#, php-format
-msgid "%d system page is missing required shortcodes."
-msgid_plural "%d system pages are missing required shortcodes."
-msgstr[0] "%d 个系统页面缺少必需的短代码。"
-
-#. translators: %s: comma-separated list of missing shortcode names
-#: includes/class-fictop-templates.php:675
-#, php-format
-msgid "missing: [%s]"
-msgstr "缺少：[%s]"
-
-#: includes/class-fictop-templates.php:683
-msgid "Restore Default Content"
-msgstr "恢复默认内容"
-
-#: includes/class-fictop-templates.php:686
-msgid "Edit Page"
-msgstr "编辑页面"
-
-#: includes/class-fictop-templates.php:692
-msgid "Note: You can customize page content, but required shortcodes must be present for the page to function properly."
-msgstr "注意：您可以自定义页面内容，但必须保留必需的短代码，页面才能正常工作。"
-
-#: includes/class-fictop-templates.php:711
-msgid "Invalid page specified."
-msgstr "页面无效。"
-
-#: includes/class-fictop-templates.php:727
-#: includes/class-fictop-templates.php:734
-msgid "Page not found."
-msgstr "未找到页面。"
-
-#: includes/class-fictop-templates.php:741
-msgid "No default content available for this page."
-msgstr "此页面没有默认内容。"
-
 #: includes/class-fictop-templates.php:853
 #: includes/class-fictop-url-config.php:421
 #: includes/functions.php:3509
@@ -8838,26 +8440,6 @@ msgstr "页面验证失败：页面不存在或未公开。"
 msgid "Failed to create %d system page."
 msgid_plural "Failed to create %d system pages."
 msgstr[0] "无法创建 %d 个系统页面。"
-
-#: includes/class-fictop-templates.php:1177
-msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with stories as the homepage."
-msgstr "WordPress 首页设置已更改。插件配置为“主根 URL”模式，以作品作为首页。"
-
-#: includes/class-fictop-templates.php:1179
-msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with a custom homepage."
-msgstr "WordPress 首页设置已更改。插件配置为“主根 URL”模式，使用自定义首页。"
-
-#: includes/class-fictop-templates.php:1181
-msgid "Your WordPress homepage settings have been changed and may affect the plugin functionality."
-msgstr "WordPress 首页设置已更改，可能会影响插件运行。"
-
-#: includes/class-fictop-templates.php:1186
-msgid "This can break your fanfiction site URLs. Click \"Fix Now\" to restore the correct settings, or switch to \"Base Slug\" mode in the plugin settings to avoid this issue."
-msgstr "这可能会破坏网站的 URL。点击“立即修复”恢复正确的设置，或在插件设置中切换到“基础别名”模式以避免此问题。"
-
-#: includes/class-fictop-templates.php:1190
-msgid "Fix Now"
-msgstr "立即修复"
 
 #: includes/class-fictop-templates.php:1193
 #: includes/class-fictop-wizard.php:477

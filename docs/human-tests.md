@@ -35,6 +35,11 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] In Appearance, change "What opens first". The first page of the site changes.
 - [ ] In Settings > Advanced > Addresses of the pages, change the address of the stories and of the members. The old links open the new pages.
 
+## Problems of the site
+
+- [ ] Delete the login page. The Dashboard of WordPress shows a notice, and the Home screen of the plugin shows the problem. "Fix" puts the page back.
+- [ ] In Settings > Advanced, press "Repair". The Home screen says that everything is working.
+
 ## Fanfiction menu
 
 - [ ] Put the "Fanfiction Automatic Menu" in the main position of the theme. The submenus Browse and Dashboard open on a computer and on a phone.

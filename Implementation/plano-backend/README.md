@@ -65,7 +65,7 @@ Feita na 1.0.58. A página desapareceu e as opções dividem-se assim:
 - [x] **Definições > Autores:** escrever a dois (coautores), séries e máximo de séries, licença, etiquetas, enviar imagens e tamanho máximo, histórias paradas.
 - [x] **Definições > Proteção:** votos de visitantes sem conta, proteção contra robôs (reCAPTCHA), pedir também a quem tem conta.
 - [x] **Aparência > Página inicial:** quem escolhe os destaques, quantos destaques. Até à página 7, estão na secção «Página inicial» de Aparência > Geral.
-- [x] **Definições > Avançado:** hora da limpeza diária, fazer a limpeza agora, ajudar a melhorar o plugin (estatísticas de utilização), voltar ao assistente inicial, apagar tudo. «Reparar o site» vem com a página 4 e substitui «Fazer a limpeza diária agora».
+- [x] **Definições > Avançado:** hora da limpeza diária, fazer a limpeza agora, ajudar a melhorar o plugin (estatísticas de utilização), voltar ao assistente inicial, apagar tudo. «Reparar o site» (1.0.60) substitui «Fazer a limpeza diária agora».
 - [x] **Saem do ecrã:** «Gerir taxonomias» e «Atualizar já o estatuto dos autores».
 
 ### 2. Definições > Nomes dos URL
@@ -78,10 +78,12 @@ Feita na 1.0.59. O assistente inicial usa os mesmos campos.
 
 ### 3. Definições > Estatísticas e estado
 
-- [ ] A página desaparece.
-- [ ] **Início:** avisa só quando há um problema, com um botão «Corrigir» quando o plugin o consegue resolver. Sem problemas, uma linha: «Está tudo a funcionar».
-- [ ] **Reparar o site:** inclui limpar a cache do tema.
-- [ ] **Log:** informação de depuração, intenção guardada, resultado esperado, definições atuais do WordPress.
+Feita na 1.0.60. As verificações e a reparação estão em `includes/admin/class-fictop-health.php`. Saiu a verificação do modelo de cada página, porque o plugin abre as suas páginas com o modelo certo mesmo quando ela falhava.
+
+- [x] A página desaparece.
+- [x] **Início:** avisa só quando há um problema, com um botão «Corrigir» quando o plugin o consegue resolver. Sem problemas, uma linha: «Está tudo a funcionar».
+- [x] **Reparar o site:** está em Definições > Avançado e inclui limpar a cache do tema.
+- [x] **Log:** informação de depuração, intenção guardada, resultado esperado, definições atuais do WordPress.
 
 ### 4. Definições > Cache
 

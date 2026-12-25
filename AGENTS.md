@@ -181,8 +181,7 @@ Before writing code:
   - `includes/shortcodes/class-fictop-shortcodes-buttons.php`
 
 ## Debug and Diagnostics
-- Activation and template checks: `Fictop_Core::verify_template_files()`
-- Template registration status: `Fictop_Settings::render_system_status_box()`
+- Problems of the site and the button that repairs them: `Fictop_Health`. Technical data: `Fictop_Log_Admin::get_technical_data()`
 - Addresses of the pages, with the redirects and the rewrite flush: `Fictop_URL_Schema::save()`
 - Debug logging should be checked in `wp-content/debug.log` when `WP_DEBUG` is enabled
 - For localhost/browser debugging, confirm the exact URL with the user before navigating.
