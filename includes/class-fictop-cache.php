@@ -441,7 +441,7 @@ class Fictop_Cache {
 	public static function is_object_cache_active() {
 		// Check if wp_using_ext_object_cache function exists
 		if ( function_exists( 'wp_using_ext_object_cache' ) ) {
-			return wp_using_ext_object_cache();
+			return (bool) wp_using_ext_object_cache();
 		}
 
 		// Fallback: check global variable

@@ -168,6 +168,7 @@ class Fictop_Log_Admin {
 				},
 				get_option( 'fictop_system_page_ids', array() )
 			),
+			'Cache'                  => Fictop_Cache::get_stats(),
 			'Active plugins'         => array_values( get_option( 'active_plugins', array() ) ),
 			'Problems'               => wp_list_pluck( Fictop_Health::get_problems(), 'label' ),
 		);
@@ -176,7 +177,7 @@ class Fictop_Log_Admin {
 		foreach ( $sections as $title => $values ) {
 			$text .= "== $title ==\n";
 			foreach ( $values as $key => $value ) {
-				$text .= ( is_int( $key ) ? '' : "$key: " ) . $value . "\n";
+				$text .= ( is_int( $key ) ? '' : "$key: " ) . ( is_bool( $value ) ? ( $value ? 'yes' : 'no' ) : $value ) . "\n";
 			}
 			$text .= "\n";
 		}

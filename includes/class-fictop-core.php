@@ -168,7 +168,6 @@ class Fictop_Core {
 
 		// Load admin classes
 		if ( is_admin() ) {
-			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-cache-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-wizard.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-stories-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-url-config.php';
@@ -228,7 +227,6 @@ class Fictop_Core {
 
 		// Initialize admin interface (only in admin)
 		if ( is_admin() ) {
-			Fictop_Cache_Admin::init();
 			Fictop_Wizard::get_instance(); // Initialize wizard singleton
 			Fictop_Settings::init();
 			Fictop_Health::init();

@@ -38,29 +38,6 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
-#: includes/admin/class-fictop-cache-admin.php:91
-msgid "Are you sure you want to clear all caches? This will temporarily slow down the site until caches are rebuilt."
-msgstr "确定要清除所有缓存吗？在缓存重建之前，网站会变慢。"
-
-#: includes/admin/class-fictop-cache-admin.php:95
-msgid "Clearing..."
-msgstr "正在清除..."
-
-#: includes/admin/class-fictop-cache-admin.php:112
-msgid "Failed to clear cache."
-msgstr "无法清除缓存。"
-
-#: includes/admin/class-fictop-cache-admin.php:117
-#: includes/admin/class-fictop-cache-admin.php:152
-msgid "Request failed."
-msgstr "请求失败。"
-
-#: includes/admin/class-fictop-cache-admin.php:121
-#: includes/admin/class-fictop-cache-admin.php:242
-#: includes/admin/class-fictop-cache-admin.php:246
-msgid "Clear All Caches"
-msgstr "清除所有缓存"
-
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -70,10 +47,6 @@ msgstr "清除所有缓存"
 #: templates/template-dashboard.php:1034
 msgid "Loading..."
 msgstr "正在加载..."
-
-#: includes/admin/class-fictop-cache-admin.php:148
-msgid "Failed to load statistics."
-msgstr "无法加载统计数据。"
 
 #: includes/admin/class-fictop-cache-admin.php:208
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:92
@@ -113,58 +86,6 @@ msgstr "无法加载统计数据。"
 #: includes/class-fictop-users-admin.php:845
 msgid "You do not have sufficient permissions to access this page."
 msgstr "您没有访问此页面的权限。"
-
-#: includes/admin/class-fictop-cache-admin.php:213
-msgid "Cache Management"
-msgstr "缓存管理"
-
-#: includes/admin/class-fictop-cache-admin.php:216
-msgid "About Caching:"
-msgstr "关于缓存："
-
-#: includes/admin/class-fictop-cache-admin.php:217
-msgid "Fictopolis uses caching to improve performance by storing frequently accessed data temporarily. Clearing caches may temporarily slow down your site until data is cached again."
-msgstr "Fictopolis 使用缓存临时保存常用数据，以提高性能。清除缓存后，在数据重新保存之前网站可能会变慢。"
-
-#: includes/admin/class-fictop-cache-admin.php:225
-msgid "Cache Statistics"
-msgstr "缓存统计"
-
-#: includes/admin/class-fictop-cache-admin.php:233
-msgid "Refresh Statistics"
-msgstr "刷新统计"
-
-#: includes/admin/class-fictop-cache-admin.php:249
-msgid "Removes all cached data created by the Fictopolis plugin. Use this if you experience caching issues or after making major changes."
-msgstr "删除 Fictopolis 插件创建的所有缓存数据。遇到缓存问题或进行重大更改后可使用此选项。"
-
-#: includes/admin/class-fictop-cache-admin.php:272
-msgid "Total Cached Items:"
-msgstr "缓存项目总数："
-
-#: includes/admin/class-fictop-cache-admin.php:278
-msgid "Expired Items:"
-msgstr "已过期项目："
-
-#: includes/admin/class-fictop-cache-admin.php:285
-msgid "Active Items:"
-msgstr "有效项目："
-
-#: includes/admin/class-fictop-cache-admin.php:291
-msgid "Object Cache:"
-msgstr "对象缓存："
-
-#: includes/admin/class-fictop-cache-admin.php:294
-msgid "Active (Redis/Memcached)"
-msgstr "已启用（Redis/Memcached）"
-
-#: includes/admin/class-fictop-cache-admin.php:296
-msgid "Not Active (Database Only)"
-msgstr "未启用（仅数据库）"
-
-#: includes/admin/class-fictop-cache-admin.php:303
-msgid "Cache Version:"
-msgstr "缓存版本："
 
 #: includes/admin/class-fictop-cache-admin.php:319
 #: includes/admin/class-fictop-cache-admin.php:355
@@ -237,12 +158,6 @@ msgstr "安全检查失败。"
 #: includes/class-fictop-settings.php:3084
 msgid "Insufficient permissions."
 msgstr "权限不足。"
-
-#. translators: %s: number of cache items cleared
-#: includes/admin/class-fictop-cache-admin.php:337
-#, php-format
-msgid "Successfully cleared %s cache items."
-msgstr "已清除 %s 个缓存项目。"
 
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:99
 #: includes/class-fictop-custom-taxonomies.php:338
@@ -1635,10 +1550,6 @@ msgstr "导出和导入"
 #: includes/class-fictop-taxonomies-admin.php:101
 msgid "General"
 msgstr "常规"
-
-#: includes/class-fictop-admin.php:486
-msgid "Cache"
-msgstr "缓存"
 
 #: includes/class-fictop-admin.php:413
 msgctxt "settings tab"

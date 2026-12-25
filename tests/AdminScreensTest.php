@@ -348,7 +348,11 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertStringContainsString( 'page=fictopolis"', $this->render( array( 'Fictop_Health', 'show_notice' ) ) );
 		$this->assertSame( 1, substr_count( Fictop_Log_Admin::get_technical_data(), 'The site opens another page first' ) );
 
+		set_transient( Fictop_Cache::BASE_PREFIX . 'old', 'old', HOUR_IN_SECONDS );
+		$this->assertStringContainsString( 'object_cache: no', Fictop_Log_Admin::get_technical_data() );
+
 		$this->assertStringEndsWith( '&repaired=1', $this->repair() );
+		$this->assertFalse( get_transient( Fictop_Cache::BASE_PREFIX . 'old' ) );
 		$this->assertSame( array(), Fictop_Health::get_problems() );
 		$this->assertSame( $page_ids['error'], get_option( 'fictop_system_page_ids' )['error'] );
 		$this->assertSame( 'Join us', get_the_title( $page_ids['register'] ) );

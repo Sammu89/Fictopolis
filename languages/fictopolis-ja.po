@@ -38,29 +38,6 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
-#: includes/admin/class-fictop-cache-admin.php:91
-msgid "Are you sure you want to clear all caches? This will temporarily slow down the site until caches are rebuilt."
-msgstr "すべてのキャッシュを削除しますか？再構築されるまでサイトの表示が遅くなります。"
-
-#: includes/admin/class-fictop-cache-admin.php:95
-msgid "Clearing..."
-msgstr "削除中..."
-
-#: includes/admin/class-fictop-cache-admin.php:112
-msgid "Failed to clear cache."
-msgstr "キャッシュを削除できませんでした。"
-
-#: includes/admin/class-fictop-cache-admin.php:117
-#: includes/admin/class-fictop-cache-admin.php:152
-msgid "Request failed."
-msgstr "リクエストに失敗しました。"
-
-#: includes/admin/class-fictop-cache-admin.php:121
-#: includes/admin/class-fictop-cache-admin.php:242
-#: includes/admin/class-fictop-cache-admin.php:246
-msgid "Clear All Caches"
-msgstr "すべてのキャッシュを削除"
-
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -70,10 +47,6 @@ msgstr "すべてのキャッシュを削除"
 #: templates/template-dashboard.php:1034
 msgid "Loading..."
 msgstr "読み込み中..."
-
-#: includes/admin/class-fictop-cache-admin.php:148
-msgid "Failed to load statistics."
-msgstr "統計を読み込めませんでした。"
 
 #: includes/admin/class-fictop-cache-admin.php:208
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:92
@@ -113,58 +86,6 @@ msgstr "統計を読み込めませんでした。"
 #: includes/class-fictop-users-admin.php:845
 msgid "You do not have sufficient permissions to access this page."
 msgstr "このページにアクセスする権限がありません。"
-
-#: includes/admin/class-fictop-cache-admin.php:213
-msgid "Cache Management"
-msgstr "キャッシュの管理"
-
-#: includes/admin/class-fictop-cache-admin.php:216
-msgid "About Caching:"
-msgstr "キャッシュについて："
-
-#: includes/admin/class-fictop-cache-admin.php:217
-msgid "Fictopolis uses caching to improve performance by storing frequently accessed data temporarily. Clearing caches may temporarily slow down your site until data is cached again."
-msgstr "Fictopolis は、よく使われるデータを一時的に保存するキャッシュを使って表示を速くしています。キャッシュを削除すると、データが再び保存されるまでサイトが遅くなることがあります。"
-
-#: includes/admin/class-fictop-cache-admin.php:225
-msgid "Cache Statistics"
-msgstr "キャッシュの統計"
-
-#: includes/admin/class-fictop-cache-admin.php:233
-msgid "Refresh Statistics"
-msgstr "統計を更新"
-
-#: includes/admin/class-fictop-cache-admin.php:249
-msgid "Removes all cached data created by the Fictopolis plugin. Use this if you experience caching issues or after making major changes."
-msgstr "Fictopolis プラグインが作成したキャッシュデータをすべて削除します。キャッシュに問題があるときや、大きな変更のあとに使ってください。"
-
-#: includes/admin/class-fictop-cache-admin.php:272
-msgid "Total Cached Items:"
-msgstr "キャッシュ項目の合計："
-
-#: includes/admin/class-fictop-cache-admin.php:278
-msgid "Expired Items:"
-msgstr "期限切れの項目："
-
-#: includes/admin/class-fictop-cache-admin.php:285
-msgid "Active Items:"
-msgstr "有効な項目："
-
-#: includes/admin/class-fictop-cache-admin.php:291
-msgid "Object Cache:"
-msgstr "オブジェクトキャッシュ："
-
-#: includes/admin/class-fictop-cache-admin.php:294
-msgid "Active (Redis/Memcached)"
-msgstr "有効（Redis/Memcached）"
-
-#: includes/admin/class-fictop-cache-admin.php:296
-msgid "Not Active (Database Only)"
-msgstr "無効（データベースのみ）"
-
-#: includes/admin/class-fictop-cache-admin.php:303
-msgid "Cache Version:"
-msgstr "キャッシュのバージョン："
 
 #: includes/admin/class-fictop-cache-admin.php:319
 #: includes/admin/class-fictop-cache-admin.php:355
@@ -237,12 +158,6 @@ msgstr "セキュリティチェックに失敗しました。"
 #: includes/class-fictop-settings.php:3084
 msgid "Insufficient permissions."
 msgstr "権限が不足しています。"
-
-#. translators: %s: number of cache items cleared
-#: includes/admin/class-fictop-cache-admin.php:337
-#, php-format
-msgid "Successfully cleared %s cache items."
-msgstr "%s 件のキャッシュを削除しました。"
 
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:99
 #: includes/class-fictop-custom-taxonomies.php:338
@@ -1635,10 +1550,6 @@ msgstr "エクスポートとインポート"
 #: includes/class-fictop-taxonomies-admin.php:101
 msgid "General"
 msgstr "一般"
-
-#: includes/class-fictop-admin.php:486
-msgid "Cache"
-msgstr "キャッシュ"
 
 #: includes/class-fictop-admin.php:413
 msgctxt "settings tab"

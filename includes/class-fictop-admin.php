@@ -409,7 +409,6 @@ class Fictop_Admin {
 			array(
 				'import-export' => __( 'Export and import', 'fictopolis' ),
 				'advanced'      => $options_tabs['advanced'],
-				'cache'         => __( 'Cache', 'fictopolis' ),
 				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),
 			)
 		);
@@ -435,11 +434,6 @@ class Fictop_Admin {
 				switch ( $current_tab ) {
 					case 'addresses':
 						Fictop_URL_Config::render();
-						break;
-					case 'cache':
-						if ( class_exists( 'Fictop_Cache_Admin' ) ) {
-							Fictop_Cache_Admin::render_cache_management();
-						}
 						break;
 					case 'import-export':
 						Fictop_Export_Import_Admin::render_page();
