@@ -103,6 +103,7 @@ A página desaparece e as opções dividem-se assim:
 - [ ] **Aparência > Disposição:** modelos da história, do capítulo, do perfil e das listas, coluna ao lado do texto, mostrar onde estou, largura das páginas, juntar o Fanfiction ao meu menu.
 - [ ] **Aparência > Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
 - [ ] **Aparência > O que se vê:** informações nas listas, na página da história e na do capítulo.
+- [x] Modelos prontos para a página da história, a do capítulo e as listas (1.0.39). O perfil ainda não tem.
 - [ ] **Escolher:** cada página tem modelos prontos ou «O meu modelo», com uma lista clara do que se pode e não se pode mudar.
 - [ ] **«O meu modelo»** faz-se no editor de blocos do WordPress, a partir de uma cópia do modelo pronto. Não obriga a saber HTML.
 - [ ] **As peças:** cada shortcode útil é uma peça com nome comum. No editor aparecem no botão «+», só as da página que se edita. Ao lado de «O meu modelo» há uma lista com o nome, o que mostra e a shortcode para copiar.
@@ -139,7 +140,8 @@ A página desaparece e as opções dividem-se assim:
 - [ ] Passa para **Definições > Emails**, com uma lista dos 7 emails e quem recebe cada um.
 - [ ] As variáveis aparecem com nome português («Título da história» em vez de `{{story_title}}`) e tocam-se para as pôr no texto.
 - [ ] As cores são as do site. Hoje o azul `#0073aa` está fixo em `class-fictop-email-templates.php`.
-- [ ] Botões: Guardar, Ver como fica, Enviar-me um teste, Voltar ao texto original.
+- [x] Guardar, pré-visualizar, enviar um teste e repor já existem e só mudam de nome e de lugar.
+- [ ] Botões, com os nomes novos: Guardar, Ver como fica, Enviar-me um teste, Voltar ao texto original.
 - [ ] Sai o separador de código.
 
 ![Lista dos emails](emails-lista.png)
@@ -199,18 +201,18 @@ Proposta mostrada, **sem resposta do autor**:
 
 ### Ainda presentes na 1.0.56
 
-Os primeiros cinco foram repetidos no browser nesta versão. Os dois últimos foram confirmados no código.
+Os seis foram repetidos no browser nesta versão, em português.
 
 - [ ] **CSS personalizado não faz nada.** Guardar `.fictop-story-title{font-size:77px}` e abrir uma história: o tamanho não muda. Resolve-se com a página 10.
-- [ ] **Utilizadores, filtro «Leitor»:** diz que não há ninguém, mesmo havendo leitores. Procura o papel `subscriber`, mas a lista só aceita papéis `fictopolis_*` (`class-fictop-users-admin.php`).
 - [ ] **Utilizadores, filtro «0 histórias»:** mostra toda a gente, porque `empty( '0' )` é verdadeiro em PHP.
 - [ ] **Modelos de email no telemóvel:** os quatro botões do fundo ficam cortados, a 390 e a 600 px.
 - [ ] **Outros cortes a 390 e 600 px:** as caixas de «Informações em cada página» (Aspeto > Geral), os botões de «Utilizadores globais» e «Gerir termos» em Taxonomias.
-- [ ] **Conteúdo sexual e pornográfico:** `allow_sexual_content` e `allow_pornographic_content` só se mudam no assistente. Não há campo nas definições.
+- [ ] **Conteúdo sexual e pornográfico:** `allow_sexual_content` e `allow_pornographic_content` só se mudam no assistente. Não há campo nas definições, e em Taxonomias > Avisos a ligação «Alterar nas definições» leva a uma página onde a opção não existe.
 - [ ] **Modelos de email:** a explicação no topo mostra `{{double_braces}}` sem tradução.
 
 ### Já corrigidos
 
+- [x] Utilizadores, filtro «Leitor»: dizia que não havia ninguém, porque procurava o papel `subscriber`. Procura `fictopolis_reader` e encontra os leitores (1.0.52).
 - [x] No perfil, nove shortcodes do autor saíam vazias e `[author-stats]` mostrava os números de outra pessoa (1.0.53).
 - [x] «by» por traduzir nas histórias em alta e nas mais vistas (1.0.53).
 - [x] Os comentários da história ou do capítulo escreviam um erro na página errada (1.0.53).
