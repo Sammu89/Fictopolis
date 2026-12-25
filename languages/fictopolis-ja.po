@@ -653,6 +653,28 @@ msgstr "不明なドキュメントのセクションです。"
 msgid "Documentation file not found."
 msgstr "ドキュメントのファイルが見つかりません。"
 
+#: includes/admin/class-fictop-emails-admin.php:27
+msgid "Emails that did not go out"
+msgstr "送信できなかったメール"
+
+#: includes/admin/class-fictop-emails-admin.php:29
+msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
+msgstr "この 7 日間に送信できなかったメールです。数が多い場合は、サイトのホスティング会社にメールを送信できるか問い合わせてください。"
+
+#: includes/admin/class-fictop-emails-admin.php:31
+msgid "All the emails of the last 7 days went out."
+msgstr "この 7 日間のメールはすべて送信されました。"
+
+#. translators: %s: name of a person
+#: includes/admin/class-fictop-emails-admin.php:42
+#, php-format
+msgid "To: %s"
+msgstr "宛先: %s"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "a reader without an account"
+msgstr "アカウントのない読者"
+
 #: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
 msgstr "作品を1つ以上選んでください。"
@@ -1018,6 +1040,21 @@ msgstr "カテゴリーの保存場所がありません"
 msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
 msgstr "ファンダム、警告、言語を保存できません。ボタンを押すと作り直します。"
 
+#. translators: %s: number of emails
+#: includes/admin/class-fictop-health.php:95
+#, php-format
+msgid "%s email did not go out"
+msgid_plural "%s emails did not go out"
+msgstr[0] "%s 件のメールを送信できませんでした"
+
+#: includes/admin/class-fictop-health.php:96
+msgid "The site could not send them in the last 7 days."
+msgstr "この 7 日間に送信できませんでした。"
+
+#: includes/admin/class-fictop-health.php:97
+msgid "See the emails"
+msgstr "メールを見る"
+
 #: includes/admin/class-fictop-health.php:216
 msgid "Done. Everything is working"
 msgstr "完了しました。すべて正常です"
@@ -1111,6 +1148,18 @@ msgstr "言語をインポートしました。"
 #: includes/admin/class-fictop-languages-admin.php:544
 msgid "No languages imported (file missing or already imported)."
 msgstr "インポートされた言語はありません（ファイルがないか、すでにインポート済みです）。"
+
+#: includes/admin/class-fictop-log-admin.php:36
+msgid "Technical information"
+msgstr "技術情報"
+
+#: includes/admin/class-fictop-log-admin.php:37
+msgid "You do not need this page every day. If someone helps you with a problem, send them this file. It has names of accounts, but no passwords."
+msgstr "ふだんは必要のないページです。問題の解決を手伝ってくれる人がいるときは、このファイルを送ってください。アカウント名は含まれますが、パスワードは含まれません。"
+
+#: includes/admin/class-fictop-log-admin.php:42
+msgid "Download"
+msgstr "ダウンロード"
 
 #: includes/admin/class-fictop-warnings-admin.php:58
 msgid "Warnings are disabled. Enable them in the General tab to manage content warnings."
@@ -7383,51 +7432,23 @@ msgstr "素晴らしい章でした！続きが待ちきれません。"
 msgid "Emails"
 msgstr "メール"
 
-#: includes/class-fictop-settings.php:3153
-msgid "No emails were sent yet."
-msgstr "送信されたメールはまだありません。"
-
 #: includes/class-fictop-settings.php:3154
 #: includes/class-fictop-settings.php:3171
 #: includes/class-fictop-wizard.php:659
 msgid "User"
 msgstr "ユーザー"
 
-#: includes/class-fictop-settings.php:3154
-msgid "Result"
-msgstr "結果"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Sent"
-msgstr "送信済み"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Failed"
-msgstr "失敗"
-
 #: includes/class-fictop-settings.php:3170
 msgid "No security events were recorded."
 msgstr "セキュリティイベントの記録はありません。"
 
-#: includes/class-fictop-settings.php:3187
-msgid "Logs cleared."
-msgstr "ログを消去しました。"
-
-#: includes/class-fictop-settings.php:3190
-msgid "The newest 100 entries of each log."
-msgstr "各ログの最新100件です。"
-
-#: includes/class-fictop-settings.php:3214
-msgid "Clear Logs"
-msgstr "ログを消去"
+#: includes/admin/class-fictop-log-admin.php:51
+msgid "The newest 100. The older ones are deleted."
+msgstr "最新の 100 件です。それより古いものは削除されます。"
 
 #: includes/admin/class-fictop-log-admin.php:99
 msgid "Technical data"
 msgstr "技術データ"
-
-#: includes/admin/class-fictop-log-admin.php:100
-msgid "Whoever helps you with a problem may ask for this. It has no passwords."
-msgstr "問題の解決を手伝う人に求められることがあります。パスワードは含まれていません。"
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439

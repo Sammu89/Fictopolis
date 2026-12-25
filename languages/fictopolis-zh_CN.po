@@ -653,6 +653,28 @@ msgstr "未知的文档章节。"
 msgid "Documentation file not found."
 msgstr "未找到文档文件。"
 
+#: includes/admin/class-fictop-emails-admin.php:27
+msgid "Emails that did not go out"
+msgstr "未能发送的电子邮件"
+
+#: includes/admin/class-fictop-emails-admin.php:29
+msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
+msgstr "网站在过去 7 天内未能发送这些电子邮件。如果数量很多,请咨询您的网站托管公司是否可以发送电子邮件。"
+
+#: includes/admin/class-fictop-emails-admin.php:31
+msgid "All the emails of the last 7 days went out."
+msgstr "过去 7 天的所有电子邮件均已发送。"
+
+#. translators: %s: name of a person
+#: includes/admin/class-fictop-emails-admin.php:42
+#, php-format
+msgid "To: %s"
+msgstr "收件人:%s"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "a reader without an account"
+msgstr "没有账户的读者"
+
 #: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
 msgstr "请至少选择一部作品。"
@@ -1018,6 +1040,21 @@ msgstr "缺少存放分类的位置"
 msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
 msgstr "无法保存同人圈、警告和语言。点击按钮即可重新创建。"
 
+#. translators: %s: number of emails
+#: includes/admin/class-fictop-health.php:95
+#, php-format
+msgid "%s email did not go out"
+msgid_plural "%s emails did not go out"
+msgstr[0] "%s 封电子邮件未能发送"
+
+#: includes/admin/class-fictop-health.php:96
+msgid "The site could not send them in the last 7 days."
+msgstr "网站在过去 7 天内未能发送。"
+
+#: includes/admin/class-fictop-health.php:97
+msgid "See the emails"
+msgstr "查看电子邮件"
+
 #: includes/admin/class-fictop-health.php:216
 msgid "Done. Everything is working"
 msgstr "完成。一切正常"
@@ -1111,6 +1148,18 @@ msgstr "语言已导入。"
 #: includes/admin/class-fictop-languages-admin.php:544
 msgid "No languages imported (file missing or already imported)."
 msgstr "没有导入任何语言（文件缺失或已导入过）。"
+
+#: includes/admin/class-fictop-log-admin.php:36
+msgid "Technical information"
+msgstr "技术信息"
+
+#: includes/admin/class-fictop-log-admin.php:37
+msgid "You do not need this page every day. If someone helps you with a problem, send them this file. It has names of accounts, but no passwords."
+msgstr "平时不需要此页面。如果有人帮助您解决问题,请将此文件发送给对方。文件包含账户名称,但不含密码。"
+
+#: includes/admin/class-fictop-log-admin.php:42
+msgid "Download"
+msgstr "下载"
 
 #: includes/admin/class-fictop-warnings-admin.php:58
 msgid "Warnings are disabled. Enable them in the General tab to manage content warnings."
@@ -7383,51 +7432,23 @@ msgstr "太精彩的一章！迫不及待想看后续了。"
 msgid "Emails"
 msgstr "邮件"
 
-#: includes/class-fictop-settings.php:3153
-msgid "No emails were sent yet."
-msgstr "尚未发送任何邮件。"
-
 #: includes/class-fictop-settings.php:3154
 #: includes/class-fictop-settings.php:3171
 #: includes/class-fictop-wizard.php:659
 msgid "User"
 msgstr "用户"
 
-#: includes/class-fictop-settings.php:3154
-msgid "Result"
-msgstr "结果"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Sent"
-msgstr "已发送"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Failed"
-msgstr "失败"
-
 #: includes/class-fictop-settings.php:3170
 msgid "No security events were recorded."
 msgstr "没有安全事件记录。"
 
-#: includes/class-fictop-settings.php:3187
-msgid "Logs cleared."
-msgstr "日志已清空。"
-
-#: includes/class-fictop-settings.php:3190
-msgid "The newest 100 entries of each log."
-msgstr "每个日志最近的 100 条记录。"
-
-#: includes/class-fictop-settings.php:3214
-msgid "Clear Logs"
-msgstr "清空日志"
+#: includes/admin/class-fictop-log-admin.php:51
+msgid "The newest 100. The older ones are deleted."
+msgstr "最新的 100 条。更早的记录会被删除。"
 
 #: includes/admin/class-fictop-log-admin.php:99
 msgid "Technical data"
 msgstr "技术数据"
-
-#: includes/admin/class-fictop-log-admin.php:100
-msgid "Whoever helps you with a problem may ask for this. It has no passwords."
-msgstr "帮助您解决问题的人可能会需要这些信息。其中不含密码。"
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439

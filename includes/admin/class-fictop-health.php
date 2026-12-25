@@ -30,6 +30,7 @@ class Fictop_Health {
 	 * - label, text: what the person reads.
 	 * - page:        key of the page whose text the button replaces. Without it, the button repairs the site.
 	 * - manual:      true if only the person can solve it.
+	 * - link:        screen that explains the problem, and text of the link. These problems do not show in other screens.
 	 *
 	 * @return array[]
 	 */
@@ -84,6 +85,16 @@ class Fictop_Health {
 			$problems[] = array(
 				'label' => __( 'The place of the categories is missing', 'fictopolis' ),
 				'text'  => __( 'Fandoms, warnings and languages cannot be saved. The button creates it again.', 'fictopolis' ),
+			);
+		}
+
+		$failed_emails = count( Fictop_Email_Sender::get_failed_emails() );
+		if ( $failed_emails ) {
+			$problems[] = array(
+				/* translators: %s: number of emails */
+				'label' => sprintf( _n( '%s email did not go out', '%s emails did not go out', $failed_emails, 'fictopolis' ), number_format_i18n( $failed_emails ) ),
+				'text'  => __( 'The site could not send them in the last 7 days.', 'fictopolis' ),
+				'link'  => array( 'fictopolis-settings&tab=emails', __( 'See the emails', 'fictopolis' ) ),
 			);
 		}
 
@@ -225,7 +236,13 @@ class Fictop_Health {
 						<p><?php echo esc_html( $problem['text'] ); ?></p>
 					</div>
 					<?php
-					if ( empty( $problem['manual'] ) ) {
+					if ( isset( $problem['link'] ) ) {
+						?>
+						<div class="fictop-option-control">
+							<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . $problem['link'][0] ) ); ?>"><?php echo esc_html( $problem['link'][1] ); ?></a>
+						</div>
+						<?php
+					} elseif ( empty( $problem['manual'] ) ) {
 						self::render_button( __( 'Fix', 'fictopolis' ), isset( $problem['page'] ) ? $problem['page'] : '' );
 					}
 					?>
@@ -254,7 +271,7 @@ class Fictop_Health {
 			}
 			$text = __( 'Please run the setup wizard to configure and activate the plugin.', 'fictopolis' );
 			$link = array( 'fictop-setup-wizard', __( 'Run Setup Wizard', 'fictopolis' ) );
-		} elseif ( self::get_problems() ) {
+		} elseif ( array_filter( self::get_problems(), static function ( $problem ) { return ! isset( $problem['link'] ); } ) ) {
 			$text = __( 'Something on the site is not working.', 'fictopolis' );
 			$link = array( 'fictopolis', __( 'See the problem', 'fictopolis' ) );
 		} else {

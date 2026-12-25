@@ -653,6 +653,28 @@ msgstr "Hindi kilalang seksyon ng dokumentasyon."
 msgid "Documentation file not found."
 msgstr "Hindi nahanap ang file ng dokumentasyon."
 
+#: includes/admin/class-fictop-emails-admin.php:27
+msgid "Emails that did not go out"
+msgstr "Mga email na hindi naipadala"
+
+#: includes/admin/class-fictop-emails-admin.php:29
+msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
+msgstr "Hindi naipadala ng site ang mga email na ito sa huling 7 araw. Kung marami, itanong sa kumpanyang nagho-host ng iyong site kung nakakapagpadala ito ng email."
+
+#: includes/admin/class-fictop-emails-admin.php:31
+msgid "All the emails of the last 7 days went out."
+msgstr "Naipadala ang lahat ng email sa huling 7 araw."
+
+#. translators: %s: name of a person
+#: includes/admin/class-fictop-emails-admin.php:42
+#, php-format
+msgid "To: %s"
+msgstr "Para kay: %s"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "a reader without an account"
+msgstr "isang mambabasang walang account"
+
 #: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
 msgstr "Pumili ng kahit isang kuwento."
@@ -1019,6 +1041,22 @@ msgstr "Nawawala ang lugar ng mga kategorya"
 msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
 msgstr "Hindi mai-save ang mga fandom, babala at wika. Gagawin itong muli ng button."
 
+#. translators: %s: number of emails
+#: includes/admin/class-fictop-health.php:95
+#, php-format
+msgid "%s email did not go out"
+msgid_plural "%s emails did not go out"
+msgstr[0] "%s email ang hindi naipadala"
+msgstr[1] "%s email ang hindi naipadala"
+
+#: includes/admin/class-fictop-health.php:96
+msgid "The site could not send them in the last 7 days."
+msgstr "Hindi naipadala ng site ang mga ito sa huling 7 araw."
+
+#: includes/admin/class-fictop-health.php:97
+msgid "See the emails"
+msgstr "Tingnan ang mga email"
+
 #: includes/admin/class-fictop-health.php:216
 msgid "Done. Everything is working"
 msgstr "Tapos na. Gumagana ang lahat"
@@ -1112,6 +1150,18 @@ msgstr "Na-import ang mga wika."
 #: includes/admin/class-fictop-languages-admin.php:544
 msgid "No languages imported (file missing or already imported)."
 msgstr "Walang na-import na wika (nawawala ang file o na-import na ang mga ito)."
+
+#: includes/admin/class-fictop-log-admin.php:36
+msgid "Technical information"
+msgstr "Teknikal na impormasyon"
+
+#: includes/admin/class-fictop-log-admin.php:37
+msgid "You do not need this page every day. If someone helps you with a problem, send them this file. It has names of accounts, but no passwords."
+msgstr "Hindi mo kailangan ang pahinang ito araw-araw. Kung may tumutulong sa iyo sa isang problema, ipadala sa kaniya ang file na ito. May mga pangalan ng account ito, pero walang password."
+
+#: includes/admin/class-fictop-log-admin.php:42
+msgid "Download"
+msgstr "I-download"
 
 #: includes/admin/class-fictop-warnings-admin.php:58
 msgid "Warnings are disabled. Enable them in the General tab to manage content warnings."
@@ -7402,51 +7452,23 @@ msgstr "Ang ganda ng kabanata! Hindi na ako makapaghintay sa susunod."
 msgid "Emails"
 msgstr "Mga email"
 
-#: includes/class-fictop-settings.php:3153
-msgid "No emails were sent yet."
-msgstr "Wala pang naipadalang email."
-
 #: includes/class-fictop-settings.php:3154
 #: includes/class-fictop-settings.php:3171
 #: includes/class-fictop-wizard.php:659
 msgid "User"
 msgstr "User"
 
-#: includes/class-fictop-settings.php:3154
-msgid "Result"
-msgstr "Resulta"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Sent"
-msgstr "Naipadala"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Failed"
-msgstr "Hindi naipadala"
-
 #: includes/class-fictop-settings.php:3170
 msgid "No security events were recorded."
 msgstr "Walang naitalang pangyayari sa seguridad."
 
-#: includes/class-fictop-settings.php:3187
-msgid "Logs cleared."
-msgstr "Na-clear ang mga log."
-
-#: includes/class-fictop-settings.php:3190
-msgid "The newest 100 entries of each log."
-msgstr "Ang 100 pinakabagong entry ng bawat log."
-
-#: includes/class-fictop-settings.php:3214
-msgid "Clear Logs"
-msgstr "I-clear ang mga log"
+#: includes/admin/class-fictop-log-admin.php:51
+msgid "The newest 100. The older ones are deleted."
+msgstr "Ang pinakabagong 100. Binubura ang mga mas luma."
 
 #: includes/admin/class-fictop-log-admin.php:99
 msgid "Technical data"
 msgstr "Teknikal na datos"
-
-#: includes/admin/class-fictop-log-admin.php:100
-msgid "Whoever helps you with a problem may ask for this. It has no passwords."
-msgstr "Maaaring hingin ito ng tumutulong sa iyo sa isang problema. Wala itong mga password."
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 25 de dezembro de 2026, versão **1.0.62**.
+Ponto de situação a 25 de dezembro de 2026, versão **1.0.63**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.63, Log e Emails:** o Log mostra os eventos de segurança e os dados técnicos, e descarrega tudo num ficheiro. Definições > Emails mostra os emails que falharam (`includes/admin/class-fictop-emails-admin.php`), e o Início avisa.
 - **1.0.62, Exportar e importar:** o ecrã tem dois grupos, «As histórias» e «As definições», e avisa que não é uma cópia de segurança completa.
 - **1.0.61, cache:** a página Cache desapareceu. «Reparar o site» limpa também as caches, e os números delas estão no Log.
 - **1.0.60, problemas do site:** a página «Estatísticas e estado» desapareceu. O Início mostra os problemas com um botão «Corrigir», e Definições > Avançado tem «Reparar o site» (`includes/admin/class-fictop-health.php`). Estes botões não mudam os textos nem os títulos das páginas. O separador Log (`includes/admin/class-fictop-log-admin.php`) tem os dados técnicos.
@@ -60,7 +61,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 4. Simplificar os ecrãs de administração
 
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar) e 10 (CSS personalizado). A seguir vem a página 6.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log) e 10 (CSS personalizado). A seguir vem a página 7.
 
 ## A saber
 

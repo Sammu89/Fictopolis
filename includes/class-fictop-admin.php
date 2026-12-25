@@ -405,8 +405,10 @@ class Fictop_Admin {
 		// Get current tab with validation
 		$options_tabs = Fictop_Options_Admin::get_tabs();
 		$tabs         = array_merge(
-			array_slice( $options_tabs, 0, 3 ),
+			array_slice( $options_tabs, 0, 2 ),
 			array(
+				'emails'        => __( 'Emails', 'fictopolis' ),
+				'protection'    => $options_tabs['protection'],
 				'import-export' => __( 'Export and import', 'fictopolis' ),
 				'advanced'      => $options_tabs['advanced'],
 				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),
@@ -437,6 +439,9 @@ class Fictop_Admin {
 						break;
 					case 'import-export':
 						Fictop_Export_Import_Admin::render_page();
+						break;
+					case 'emails':
+						Fictop_Emails_Admin::render();
 						break;
 					case 'logs':
 						Fictop_Log_Admin::render();

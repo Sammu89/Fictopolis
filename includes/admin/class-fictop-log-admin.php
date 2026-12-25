@@ -19,119 +19,122 @@ class Fictop_Log_Admin {
 	 * @return void
 	 */
 	public static function init() {
-		add_action( 'admin_post_fictop_clear_logs', array( __CLASS__, 'clear_logs' ) );
+		add_action( 'admin_post_fictop_download_log', array( __CLASS__, 'download' ) );
 	}
 
 	/**
-	 * Show the newest emails and security events, and the technical data.
+	 * Show the security events and the technical data, with the button that saves everything in a file.
 	 *
-	 * @since 2.7.0
 	 * @return void
 	 */
 	public static function render() {
-		$sections = array(
-			array(
-				'title'   => __( 'Emails', 'fictopolis' ),
-				'empty'   => __( 'No emails were sent yet.', 'fictopolis' ),
-				'columns' => array( __( 'Date', 'fictopolis' ), __( 'User', 'fictopolis' ), __( 'Type', 'fictopolis' ), __( 'Result', 'fictopolis' ) ),
-				'rows'    => array_map(
-					function ( $entry ) {
-						return array(
-							// Stored in the site's local time.
-							gmdate( 'Y-m-d H:i:s', $entry['timestamp'] ),
-							self::get_log_user_name( $entry['user_id'] ),
-							$entry['notification_type'],
-							'success' === $entry['status'] ? __( 'Sent', 'fictopolis' ) : trim( __( 'Failed', 'fictopolis' ) . '. ' . $entry['error_message'] ),
-						);
-					},
-					Fictop_Email_Sender::get_email_log( null, 100 )
-				),
-			),
-			array(
-				'title'   => __( 'Security events', 'fictopolis' ),
-				'empty'   => __( 'No security events were recorded.', 'fictopolis' ),
-				'columns' => array( __( 'Date', 'fictopolis' ), __( 'User', 'fictopolis' ), __( 'Event', 'fictopolis' ), __( 'Details', 'fictopolis' ) ),
-				'rows'    => array_map(
-					function ( $entry ) {
-						return array(
-							$entry['timestamp'],
-							self::get_log_user_name( $entry['user_id'] ),
-							$entry['event_type'],
-							$entry['details'] ? wp_json_encode( $entry['details'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) : '',
-						);
-					},
-					Fictop_Security::get_security_logs( 100 )
-				),
-			),
-		);
-
-		if ( isset( $_GET['logs_cleared'] ) ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Logs cleared.', 'fictopolis' ) . '</p></div>';
-		}
-
-		echo '<p>' . esc_html__( 'The newest 100 entries of each log.', 'fictopolis' ) . '</p>';
-
-		foreach ( $sections as $section ) {
-			echo '<h2>' . esc_html( $section['title'] ) . '</h2>';
-			if ( empty( $section['rows'] ) ) {
-				echo '<p>' . esc_html( $section['empty'] ) . '</p>';
-				continue;
-			}
-
-			echo '<table class="widefat striped"><thead><tr>';
-			foreach ( $section['columns'] as $column ) {
-				echo '<th scope="col">' . esc_html( $column ) . '</th>';
-			}
-			echo '</tr></thead><tbody>';
-			foreach ( $section['rows'] as $row ) {
-				echo '<tr><td>' . implode( '</td><td>', array_map( 'esc_html', $row ) ) . '</td></tr>';
-			}
-			echo '</tbody></table>';
-		}
+		$events = Fictop_Security::get_security_logs( 100 );
 		?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="fictop_clear_logs">
-			<?php
-			wp_nonce_field( 'fictop_clear_logs' );
-			submit_button( __( 'Clear Logs', 'fictopolis' ), 'secondary' );
-			?>
-		</form>
+		<div class="fictop-panel">
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Technical information', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'You do not need this page every day. If someone helps you with a problem, send them this file. It has names of accounts, but no passwords.', 'fictopolis' ); ?></p>
+				</div>
+				<form class="fictop-option-control" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="fictop_download_log">
+					<?php wp_nonce_field( 'fictop_download_log' ); ?>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Download', 'fictopolis' ); ?></button>
+				</form>
+			</div>
+		</div>
+
+		<h2><?php esc_html_e( 'Security events', 'fictopolis' ); ?></h2>
+		<?php if ( ! $events ) : ?>
+			<p><?php esc_html_e( 'No security events were recorded.', 'fictopolis' ); ?></p>
+		<?php else : ?>
+			<p><?php esc_html_e( 'The newest 100. The older ones are deleted.', 'fictopolis' ); ?></p>
+			<div class="fictop-log-table">
+				<table class="widefat striped">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Date', 'fictopolis' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'User', 'fictopolis' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Event', 'fictopolis' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Details', 'fictopolis' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $events as $event ) : ?>
+							<tr>
+								<td><?php echo esc_html( $event['timestamp'] ); ?></td>
+								<td><?php echo esc_html( self::get_user_name( $event['user_id'] ) ); ?></td>
+								<td><?php echo esc_html( $event['event_type'] ); ?></td>
+								<td><?php echo esc_html( self::get_details( $event ) ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
+		<?php endif; ?>
+
 		<h2><?php esc_html_e( 'Technical data', 'fictopolis' ); ?></h2>
-		<p><?php esc_html_e( 'Whoever helps you with a problem may ask for this. It has no passwords.', 'fictopolis' ); ?></p>
 		<pre class="fictop-technical-data"><?php echo esc_html( self::get_technical_data() ); ?></pre>
 		<?php
 	}
 
 	/**
-	 * Get the name to show for a user in the logs
+	 * Get the user name of an account.
 	 *
-	 * @since 2.7.0
 	 * @param int $user_id User ID.
 	 * @return string
 	 */
-	private static function get_log_user_name( $user_id ) {
+	private static function get_user_name( $user_id ) {
 		$user = $user_id ? get_userdata( $user_id ) : false;
 
-		return $user ? $user->user_login : __( 'None', 'fictopolis' );
+		return $user ? $user->user_login : '-';
 	}
 
 	/**
-	 * Clear the email and security logs
+	 * Get the details of a security event in one line.
 	 *
-	 * @since 2.7.0
+	 * @param array $event Event.
+	 * @return string
+	 */
+	private static function get_details( $event ) {
+		return $event['details'] ? (string) wp_json_encode( $event['details'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) : '';
+	}
+
+	/**
+	 * Send the file with the technical data, the security events and the emails.
+	 *
 	 * @return void
 	 */
-	public static function clear_logs() {
+	public static function download() {
 		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
-		check_admin_referer( 'fictop_clear_logs' );
+		check_admin_referer( 'fictop_download_log' );
 
-		Fictop_Email_Sender::clear_log();
-		Fictop_Security::clear_security_logs();
+		$path = wp_tempnam( 'fictop-log' );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions
+		file_put_contents( $path, self::get_file_text() );
+		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'log', 'txt' ) );
+	}
 
-		wp_safe_redirect( admin_url( 'admin.php?page=fictopolis-settings&tab=logs&logs_cleared=1' ) );
-		exit;
+	/**
+	 * Get the text of the file. It stays in English, because it is for those who help.
+	 *
+	 * @return string
+	 */
+	public static function get_file_text() {
+		$text = self::get_technical_data() . "\n\n== Security events ==\n";
+		foreach ( Fictop_Security::get_security_logs( 100 ) as $event ) {
+			$text .= rtrim( implode( ' | ', array( $event['timestamp'], self::get_user_name( $event['user_id'] ), $event['event_type'], self::get_details( $event ) ) ), ' |' ) . "\n";
+		}
+
+		$text .= "\n== Emails ==\n";
+		foreach ( Fictop_Email_Sender::get_email_log( null, 100 ) as $email ) {
+			// The time is already the local time of the site.
+			$text .= rtrim( implode( ' | ', array( gmdate( 'Y-m-d H:i:s', $email['timestamp'] ), self::get_user_name( $email['user_id'] ), $email['notification_type'], $email['status'], $email['error_message'] ) ), ' |' ) . "\n";
+		}
+
+		return $text;
 	}
 
 	/**

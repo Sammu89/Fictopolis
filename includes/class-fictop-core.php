@@ -189,6 +189,7 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-start-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-health.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-log-admin.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-emails-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-admin.php';
 		}
 	}

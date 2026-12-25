@@ -653,6 +653,28 @@ msgstr "Неизвестный раздел документации."
 msgid "Documentation file not found."
 msgstr "Файл документации не найден."
 
+#: includes/admin/class-fictop-emails-admin.php:27
+msgid "Emails that did not go out"
+msgstr "Письма, которые не ушли"
+
+#: includes/admin/class-fictop-emails-admin.php:29
+msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
+msgstr "Сайт не смог отправить эти письма за последние 7 дней. Если их много, спросите компанию, где размещён ваш сайт, может ли она отправлять письма."
+
+#: includes/admin/class-fictop-emails-admin.php:31
+msgid "All the emails of the last 7 days went out."
+msgstr "Все письма за последние 7 дней ушли."
+
+#. translators: %s: name of a person
+#: includes/admin/class-fictop-emails-admin.php:42
+#, php-format
+msgid "To: %s"
+msgstr "Кому: %s"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "a reader without an account"
+msgstr "читатель без аккаунта"
+
 #: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
 msgstr "Выберите хотя бы одну историю."
@@ -1020,6 +1042,23 @@ msgstr "Не хватает места для категорий"
 msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
 msgstr "Фандомы, предупреждения и языки нельзя сохранить. Кнопка создаст его заново."
 
+#. translators: %s: number of emails
+#: includes/admin/class-fictop-health.php:95
+#, php-format
+msgid "%s email did not go out"
+msgid_plural "%s emails did not go out"
+msgstr[0] "%s письмо не ушло"
+msgstr[1] "%s письма не ушли"
+msgstr[2] "%s писем не ушли"
+
+#: includes/admin/class-fictop-health.php:96
+msgid "The site could not send them in the last 7 days."
+msgstr "Сайт не смог отправить их за последние 7 дней."
+
+#: includes/admin/class-fictop-health.php:97
+msgid "See the emails"
+msgstr "Посмотреть письма"
+
 #: includes/admin/class-fictop-health.php:216
 msgid "Done. Everything is working"
 msgstr "Готово. Всё работает"
@@ -1113,6 +1152,18 @@ msgstr "Языки импортированы."
 #: includes/admin/class-fictop-languages-admin.php:544
 msgid "No languages imported (file missing or already imported)."
 msgstr "Языки не импортированы (файла нет или они уже импортированы)."
+
+#: includes/admin/class-fictop-log-admin.php:36
+msgid "Technical information"
+msgstr "Техническая информация"
+
+#: includes/admin/class-fictop-log-admin.php:37
+msgid "You do not need this page every day. If someone helps you with a problem, send them this file. It has names of accounts, but no passwords."
+msgstr "Эта страница не нужна каждый день. Если кто-то помогает вам с проблемой, отправьте ему этот файл. В нём есть имена аккаунтов, но нет паролей."
+
+#: includes/admin/class-fictop-log-admin.php:42
+msgid "Download"
+msgstr "Скачать"
 
 #: includes/admin/class-fictop-warnings-admin.php:58
 msgid "Warnings are disabled. Enable them in the General tab to manage content warnings."
@@ -7421,51 +7472,23 @@ msgstr "Потрясающая глава! С нетерпением жду пр
 msgid "Emails"
 msgstr "Письма"
 
-#: includes/class-fictop-settings.php:3153
-msgid "No emails were sent yet."
-msgstr "Писем ещё не отправляли."
-
 #: includes/class-fictop-settings.php:3154
 #: includes/class-fictop-settings.php:3171
 #: includes/class-fictop-wizard.php:659
 msgid "User"
 msgstr "Пользователь"
 
-#: includes/class-fictop-settings.php:3154
-msgid "Result"
-msgstr "Результат"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Sent"
-msgstr "Отправлено"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Failed"
-msgstr "Не удалось"
-
 #: includes/class-fictop-settings.php:3170
 msgid "No security events were recorded."
 msgstr "Событий безопасности не записано."
 
-#: includes/class-fictop-settings.php:3187
-msgid "Logs cleared."
-msgstr "Журналы очищены."
-
-#: includes/class-fictop-settings.php:3190
-msgid "The newest 100 entries of each log."
-msgstr "Последние 100 записей каждого журнала."
-
-#: includes/class-fictop-settings.php:3214
-msgid "Clear Logs"
-msgstr "Очистить журналы"
+#: includes/admin/class-fictop-log-admin.php:51
+msgid "The newest 100. The older ones are deleted."
+msgstr "Последние 100. Более старые удаляются."
 
 #: includes/admin/class-fictop-log-admin.php:99
 msgid "Technical data"
 msgstr "Технические данные"
-
-#: includes/admin/class-fictop-log-admin.php:100
-msgid "Whoever helps you with a problem may ask for this. It has no passwords."
-msgstr "Это может попросить тот, кто помогает вам с проблемой. Паролей здесь нет."
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439
