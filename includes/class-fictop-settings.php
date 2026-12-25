@@ -3,7 +3,7 @@
  * Settings Management Class
  *
  * Handles all settings functionality including Dashboard statistics,
- * General settings, Email Templates, and Custom CSS.
+ * General settings and Email Templates.
  *
  * @package Fictopolis
  * @subpackage Settings
@@ -32,13 +32,6 @@ class Fictop_Settings {
 	const OPTION_NAME = 'fictop_settings';
 
 	/**
-	 * Option name for storing custom CSS
-	 *
-	 * @var string
-	 */
-	const CSS_OPTION_NAME = 'fictop_custom_css';
-
-	/**
 	 * Settings that count as off in individual use, whatever their stored value.
 	 *
 	 * @since 1.0.51
@@ -60,7 +53,6 @@ class Fictop_Settings {
 		add_action( 'admin_post_fictop_save_layout_settings', array( __CLASS__, 'save_layout_settings' ) );
 		add_action( 'admin_post_fictop_save_email_templates', array( __CLASS__, 'save_email_templates' ) );
 		add_action( 'admin_post_fictop_save_page_templates', array( __CLASS__, 'save_page_templates' ) );
-		add_action( 'admin_post_fictop_save_custom_css', array( __CLASS__, 'save_custom_css' ) );
 		add_action( 'admin_post_fictop_run_cron_now', array( __CLASS__, 'run_cron_now' ) );
 		add_action( 'admin_post_fictop_run_demotion_now', array( __CLASS__, 'run_demotion_now' ) );
 		add_action( 'admin_post_fictop_clear_logs', array( __CLASS__, 'clear_logs' ) );
@@ -117,17 +109,6 @@ class Fictop_Settings {
 				'type'              => 'array',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_settings' ),
 				'default'           => self::get_default_settings(),
-			)
-		);
-
-		// Register custom CSS
-		register_setting(
-			'fictop_css_group',
-			self::CSS_OPTION_NAME,
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'wp_strip_all_tags',
-				'default'           => '',
 			)
 		);
 
@@ -2018,7 +1999,7 @@ class Fictop_Settings {
 		?>
 		<div class="fictopolis-settings-tab fictop-email-templates-admin">
 			<h2><?php esc_html_e( 'Email Templates', 'fictopolis' ); ?></h2>
-			<p><?php esc_html_e( 'Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages.', 'fictopolis' ); ?></p>
+			<p><?php esc_html_e( 'Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent.', 'fictopolis' ); ?></p>
 
 			<!-- Template Type Navigation -->
 			<h3 class="nav-tab-wrapper" style="margin-bottom: 20px;">
@@ -2114,7 +2095,7 @@ class Fictop_Settings {
 				</table>
 
 				<!-- Action Buttons -->
-				<p class="submit" style="display: flex; gap: 10px; align-items: center;">
+				<p class="submit" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
 					<?php submit_button( __( 'Save Template', 'fictopolis' ), 'primary', 'submit', false ); ?>
 
 					<button type="button"
@@ -2166,47 +2147,6 @@ class Fictop_Settings {
 			'nonceSendTestEmail' => wp_create_nonce( 'fictop_send_test_email' ),
 			'nonceResetTemplate' => wp_create_nonce( 'fictop_reset_template' ),
 		) );
-	}
-
-	/**
-	 * Render Custom CSS tab
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_custom_css_tab() {
-		$custom_css = get_option( self::CSS_OPTION_NAME, '' );
-		?>
-		<div class="fictopolis-settings-tab">
-			<h2><?php esc_html_e( 'Custom CSS', 'fictopolis' ); ?></h2>
-			<p><?php esc_html_e( 'Add custom CSS styles that will be applied only to fanfiction plugin pages.', 'fictopolis' ); ?></p>
-
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fictop_save_custom_css">
-				<?php wp_nonce_field( 'fictop_custom_css_nonce', 'fictop_custom_css_nonce' ); ?>
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<tr>
-							<th scope="row">
-								<label for="custom_css"><?php esc_html_e( 'Custom CSS Code', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<textarea id="custom_css" name="fictop_custom_css" rows="20" class="large-text code" style="font-family: Consolas, Monaco, monospace;"><?php echo esc_textarea( $custom_css ); ?></textarea>
-								<p class="description">
-									<?php esc_html_e( 'Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags.', 'fictopolis' ); ?>
-								</p>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-
-				<p class="submit">
-					<?php submit_button( __( 'Save Custom CSS', 'fictopolis' ), 'primary', 'submit', false ); ?>
-				</p>
-			</form>
-		</div>
-		<?php
 	}
 
 	/**
@@ -2661,44 +2601,6 @@ class Fictop_Settings {
 					'tab'           => 'email-templates',
 					'template_type' => $template_type,
 					'updated'       => $result ? 'true' : 'false',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-		exit;
-	}
-
-	/**
-	 * Save Custom CSS handler
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function save_custom_css() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fictop_custom_css_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_custom_css_nonce'] ) ), 'fictop_custom_css_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Get and sanitize CSS
-		$custom_css = isset( $_POST['fictop_custom_css'] ) ? wp_strip_all_tags( wp_unslash( $_POST['fictop_custom_css'] ) ) : '';
-
-		// Update CSS
-		update_option( self::CSS_OPTION_NAME, $custom_css );
-
-		// Redirect with success message
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fictopolis-layout',
-					'tab'     => 'custom-css',
-					'updated' => 'true',
 				),
 				admin_url( 'admin.php' )
 			)

@@ -4,7 +4,7 @@
 **CSS Customization:**
 - Plugin CSS classes follow BEM naming: `.fictop-story`, `.fictop-story__title`, `.fictop-story--featured`.
 - Themes can override via additional CSS or child theme's style.css.
-- Custom CSS can be added via Settings > Custom CSS page (applied to all plugin pages).
+- Site owners add their own CSS in the Additional CSS field of WordPress.
 
 ## Developer Hooks & Filters
 **Action Hooks:**

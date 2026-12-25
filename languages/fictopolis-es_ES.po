@@ -1617,11 +1617,6 @@ msgstr "Plantillas de página"
 msgid "Email Templates"
 msgstr "Plantillas de correo"
 
-#: includes/class-fictop-admin.php:567
-#: includes/class-fictop-settings.php:2167
-msgid "Custom CSS"
-msgstr "CSS personalizado"
-
 #: includes/class-fictop-admin.php:610
 msgid "Appearance"
 msgstr "Apariencia"
@@ -7608,9 +7603,9 @@ msgstr "¿Seguro que quieres eliminar todos los datos de fanfiction? Esto no se 
 msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
 msgstr "Elimina todas las historias, los capítulos, las páginas creadas por el plugin y sus tablas y opciones (menos los usuarios y los roles), y vuelve al asistente de configuración."
 
-#: includes/class-fictop-settings.php:2007
-msgid "Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages."
-msgstr "Personaliza las plantillas de los correos de notificación. Usa las variables disponibles (entre {{double_braces}}) para personalizar los mensajes."
+#: includes/class-fictop-settings.php:2002
+msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
+msgstr "Cambia el texto de los correos. Las palabras entre llaves dobles, como {{story_title}}, se sustituyen por la información real cuando se envía cada correo."
 
 #: includes/class-fictop-settings.php:2030
 msgid "Email Subject"
@@ -7673,22 +7668,6 @@ msgstr "Asunto:"
 #, php-format
 msgid "Send a test email to %s?"
 msgstr "¿Enviar un correo de prueba a %s?"
-
-#: includes/class-fictop-settings.php:2168
-msgid "Add custom CSS styles that will be applied only to fanfiction plugin pages."
-msgstr "Añade estilos CSS personalizados que solo se aplicarán a las páginas del plugin."
-
-#: includes/class-fictop-settings.php:2178
-msgid "Custom CSS Code"
-msgstr "Código CSS personalizado"
-
-#: includes/class-fictop-settings.php:2183
-msgid "Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags."
-msgstr "Escribe aquí tu CSS personalizado. Solo se aplicará a las páginas del plugin. No incluyas etiquetas <style>."
-
-#: includes/class-fictop-settings.php:2191
-msgid "Save Custom CSS"
-msgstr "Guardar CSS personalizado"
 
 #: includes/class-fictop-settings.php:2214
 msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
@@ -9669,9 +9648,9 @@ msgstr "Puede editar cualquier historia, acceder a la moderación, suspender usu
 msgid "Administrator:"
 msgstr "Administrador:"
 
-#: includes/class-fictop-users-admin.php:898
-msgid "Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions."
-msgstr "Acceso completo a los ajustes del plugin, las taxonomías, las plantillas de notificación, las URL y el CSS personalizado. Tiene todos los permisos de moderador."
+#: includes/class-fictop-users-admin.php:917
+msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
+msgstr "Acceso completo a los ajustes del plugin, las taxonomías, las plantillas de notificación y las URL. Tiene todos los permisos de moderador."
 
 #: includes/class-fictop-users-admin.php:899
 msgid "Banned:"
@@ -10269,6 +10248,10 @@ msgstr "Permitir contenido sexual"
 #: includes/class-fictop-wizard.php:808
 msgid "Allow pornographic content"
 msgstr "Permitir contenido pornográfico"
+
+#: includes/class-fictop-taxonomies-admin.php:234
+msgid "Authors can choose the warnings about this content only when it is allowed."
+msgstr "Los autores solo pueden elegir los avisos sobre este contenido cuando está permitido."
 
 #: includes/class-fictop-wizard.php:822
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."

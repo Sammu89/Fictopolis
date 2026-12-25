@@ -7,8 +7,7 @@ Fanfiction
 ├─ Settings (Tabbed admin page with all configuration)
 │   ├─ Dashboard (Platform statistics overview)
 │   ├─ General (Transient cleanup settings, Maintenance mode)
-│   ├─ Email templates (Email template management)
-│   └─ Custom CSS (CSS editor with syntax highlighting)
+│   └─ Email templates (Email template management)
 ├─ Users (a list of the fanfiction users (readers, authors, mods and admin) each with a story count, and actions to ban, promote or demote
 ├─ Taxonomies (Manage genres, status, and custom taxonomies)
 ├─ URL Name Rules (Configure base slug and chapter-type slugs)
@@ -97,12 +96,6 @@ Manages email template system:
 Each template shows available variables (e.g., `{{author_name}}`, `{{story_title}}`, `{{user_name}}`) that the system substitutes with actual values when sending.
 
 Email batch frequency not customizable (every 30 min). No SMS notifications. No per-author notification rules.
-
-### Custom CSS Tab
-CSS editor interface:
-- Textarea with syntax highlighting (CodeMirror).
-- Help text: "CSS applies only to fanfiction plugin pages".
-- CSS is generated dynamically on every page load (not saved to file) and applied inline to plugin pages only.
 
 ## Taxonomies Management Page
 Displays a table of all content taxonomies (built-in and custom). See data-models.md for full details.

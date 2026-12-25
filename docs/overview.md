@@ -31,7 +31,7 @@ Enable independent fanfiction communities to operate on WordPress without relyin
 - Tracks all content modifications with moderation stamps showing who edited what and when.
 
 ### For Administrators
-- Offers configuration pages for customizing the plugin (base URL, custom taxonomies, notification templates, custom CSS).
+- Offers configuration pages for customizing the plugin (base URL, custom taxonomies, notification templates).
 - Provides analytics dashboard showing platform statistics.
 - Enables bulk taxonomy management (creating, editing, deleting content categories).
 

@@ -499,6 +499,19 @@ class Fictop_Users_List_Table extends WP_List_Table {
 			$args['date_query']['inclusive'] = true;
 		}
 
+		// Story count filter
+		$count_ranges = array(
+			'1-5'  => array( 1, 5 ),
+			'6-10' => array( 6, 10 ),
+			'11+'  => array( 11, PHP_INT_MAX ),
+		);
+		if ( '0' === $filters['story_count'] ) {
+			$args['exclude'] = $this->get_author_ids_by_story_count( 1, PHP_INT_MAX );
+		} elseif ( isset( $count_ranges[ $filters['story_count'] ] ) ) {
+			// An empty list would include everyone.
+			$args['include'] = $this->get_author_ids_by_story_count( ...$count_ranges[ $filters['story_count'] ] ) ?: array( 0 );
+		}
+
 		// Handle sorting
 		switch ( $orderby ) {
 			case 'user_login':
@@ -546,28 +559,6 @@ class Fictop_Users_List_Table extends WP_List_Table {
 			}
 		);
 
-		// Apply story count filter
-		if ( ! empty( $filters['story_count'] ) ) {
-			$users = array_filter(
-				$users,
-				function( $user ) use ( $filters ) {
-					$count = $this->get_published_story_count( $user->ID );
-					switch ( $filters['story_count'] ) {
-						case '0':
-							return 0 === $count;
-						case '1-5':
-							return $count >= 1 && $count <= 5;
-						case '6-10':
-							return $count >= 6 && $count <= 10;
-						case '11+':
-							return $count >= 11;
-						default:
-							return true;
-					}
-				}
-			);
-		}
-
 		// Custom sorting for story count
 		if ( 'story_count' === $orderby ) {
 			usort(
@@ -588,6 +579,34 @@ class Fictop_Users_List_Table extends WP_List_Table {
 		return array(
 			'users' => $users,
 			'total' => $user_query->get_total(),
+		);
+	}
+
+	/**
+	 * Get the users with a number of published stories
+	 *
+	 * @since 1.0.57
+	 * @param int $min Smallest number of stories
+	 * @param int $max Largest number of stories
+	 * @return int[] User IDs
+	 */
+	protected function get_author_ids_by_story_count( $min, $max ) {
+		global $wpdb;
+
+		return array_map(
+			'intval',
+			$wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT post_author
+					FROM {$wpdb->posts}
+					WHERE post_type = 'fictopolis_story'
+					AND post_status = 'publish'
+					GROUP BY post_author
+					HAVING COUNT(*) BETWEEN %d AND %d",
+					$min,
+					$max
+				)
+			)
 		);
 	}
 
@@ -895,7 +914,7 @@ class Fictop_Users_Admin {
 							<li><strong><?php esc_html_e( 'Reader:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Default role for registered users. Can follow stories, rate chapters, comment, and manage their profile.', 'fictopolis' ); ?></li>
 							<li><strong><?php esc_html_e( 'Author:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Automatically assigned when a user makes their first story visible (cannot be manually promoted). Can create, edit, and delete their own stories and chapters. Inherits all Reader permissions.', 'fictopolis' ); ?></li>
 							<li><strong><?php esc_html_e( 'Moderator:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Can edit any story, access the moderation queue, suspend users, and manage the platform user list. Inherits all Author and Reader permissions.', 'fictopolis' ); ?></li>
-							<li><strong><?php esc_html_e( 'Administrator:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions.', 'fictopolis' ); ?></li>
+							<li><strong><?php esc_html_e( 'Administrator:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions.', 'fictopolis' ); ?></li>
 							<li><strong><?php esc_html_e( 'Banned:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Suspended users can log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. A notice displays "Your account has been suspended."', 'fictopolis' ); ?></li>
 						</ul>
 						<h3><?php esc_html_e( 'User Management Guidelines', 'fictopolis' ); ?></h3>
@@ -977,7 +996,7 @@ class Fictop_Users_Admin {
 		<table class="wp-list-table widefat fixed striped">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'Username', 'fictopolis' ); ?></th>
+					<th class="column-primary"><?php esc_html_e( 'Username', 'fictopolis' ); ?></th>
 					<th><?php esc_html_e( 'Display Name', 'fictopolis' ); ?></th>
 					<th><?php esc_html_e( 'Email', 'fictopolis' ); ?></th>
 					<th><?php esc_html_e( 'Current Roles', 'fictopolis' ); ?></th>
@@ -987,11 +1006,11 @@ class Fictop_Users_Admin {
 			<tbody>
 				<?php if ( ! empty( $global_users ) ) : ?>
 					<?php foreach ( $global_users as $user ) : ?>
-						<tr>
-							<td><strong><?php echo esc_html( $user->user_login ); ?></strong></td>
-							<td><?php echo esc_html( $user->display_name ); ?></td>
-							<td><a href="mailto:<?php echo esc_attr( $user->user_email ); ?>"><?php echo esc_html( $user->user_email ); ?></a></td>
-							<td>
+						<tr class="is-expanded">
+							<td class="column-primary"><strong><?php echo esc_html( $user->user_login ); ?></strong></td>
+							<td data-colname="<?php esc_attr_e( 'Display Name', 'fictopolis' ); ?>"><?php echo esc_html( $user->display_name ); ?></td>
+							<td data-colname="<?php esc_attr_e( 'Email', 'fictopolis' ); ?>"><a href="mailto:<?php echo esc_attr( $user->user_email ); ?>"><?php echo esc_html( $user->user_email ); ?></a></td>
+							<td data-colname="<?php esc_attr_e( 'Current Roles', 'fictopolis' ); ?>">
 								<?php
 								$roles = $user->roles;
 								if ( empty( $roles ) ) {
@@ -1001,7 +1020,7 @@ class Fictop_Users_Admin {
 								}
 								?>
 							</td>
-							<td>
+							<td data-colname="<?php esc_attr_e( 'Actions', 'fictopolis' ); ?>">
 								<button type="button" class="button button-small fictop-promote-global" data-user-id="<?php echo esc_attr( $user->ID ); ?>" data-role="fictopolis_moderator" data-nonce="<?php echo esc_attr( wp_create_nonce( 'fictop_promote_' . $user->ID ) ); ?>">
 									<?php esc_html_e( 'Moderator', 'fictopolis' ); ?>
 								</button>

@@ -102,9 +102,6 @@ class Fictop_Settings_Transfer {
 				$value['maintenance_mode'] = Fictop_Settings::get_setting( 'maintenance_mode', false );
 				return Fictop_Settings::sanitize_settings( array_filter( $value, 'is_scalar' ) );
 			},
-			Fictop_Settings::CSS_OPTION_NAME    => function ( $value ) {
-				return is_string( $value ) ? wp_strip_all_tags( $value ) : null;
-			},
 			Fictop_Appearance::OPTION_NAME      => array( 'Fictop_Appearance', 'sanitize' ),
 			Fictop_Home::OPTION_NAME            => array( 'Fictop_Home', 'sanitize' ),
 			Fictop_Layouts::OPTION_NAME         => array( 'Fictop_Layouts', 'sanitize' ),

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 25 de dezembro de 2026, versão **1.0.56**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 25 de dezembro de 2026, versão **1.0.57**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.57, defeitos dos ecrãs de administração:** o conteúdo sexual e pornográfico permite-se em Taxonomias > Geral. Saiu a página CSS personalizado, que não fazia nada. O filtro pelo número de histórias funciona, e nenhum botão fica cortado no telemóvel. Os testes estão em `tests/AdminScreensTest.php`.
 - **1.0.56, papel Fictopolis Admin:** abre todos os ecrãs do plugin, incluindo as Definições, e deixa de ter as permissões de editor sobre o resto do site. O assistente e o botão "Delete Data" continuam só para administradores do WordPress.
 - **1.0.55, estatísticas de vários plugins:** o recebedor (`statistics-server/`) aceita relatórios de qualquer plugin do autor, distinguidos pelo campo `plugin`, e o painel tem uma secção para cada um. A 1.0.54 e as anteriores não enviam esse campo, por isso os relatórios delas são recusados.
 - **1.0.54, passagem final:** o *Plugin Check* oficial (2.2.0) já não dá erros. O plugin passa a pedir o WordPress 6.1, porque usava funções que não existem antes. O primeiro comentário de um leitor aparece logo (`Fictop_Comments::publish_first_comment()`), em vez de ficar retido pelo WordPress. Um capítulo marcado como lido sozinho já não para os botões da página. Os prólogos sem título têm nome no separador do browser. Visto num browser, no WordPress 7.2 e com o tema Ipsum: assistente, registo, história, comentário, denúncia, bloqueio, ticket e utilização individual.
@@ -54,7 +55,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 4. Simplificar os ecrãs de administração
 
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos encontrados. Nada do backend novo está construído na 1.0.56.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo só está feita a página 10 (o fim do CSS personalizado).
 
 ## A saber
 

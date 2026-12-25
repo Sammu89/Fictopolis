@@ -457,7 +457,7 @@ class Fictop_Admin {
 	 * Displays the settings page with tabs: General, URL Name, Stats and Status, Cache, Import / Export, Logs.
 	 *
 	 * @since 1.0.0
-	 * @since 1.2.0 Reorganized tabs - moved Email Templates, Page Templates, Custom CSS to Layout page.
+	 * @since 1.2.0 Reorganized tabs - moved Email Templates, Page Templates to Layout page.
 	 * @return void
 	 */
 	public static function render_settings_page() {
@@ -535,10 +535,10 @@ class Fictop_Admin {
 	 * Render Layout page
 	 *
 	 * Displays the page template and layout settings with tabs:
-	 * General, Page Templates, Email Templates, Custom CSS.
+	 * General, Page Templates, Email Templates.
 	 *
 	 * @since 1.0.0
-	 * @since 1.2.0 Added tabs for Page Templates, Email Templates, Custom CSS.
+	 * @since 1.2.0 Added tabs for Page Templates, Email Templates.
 	 * @return void
 	 */
 	public static function render_layout_page() {
@@ -548,7 +548,7 @@ class Fictop_Admin {
 		}
 
 		// Get current tab with validation
-		$allowed_tabs = array( 'general', 'page-templates', 'email-templates', 'custom-css' );
+		$allowed_tabs = array( 'general', 'page-templates', 'email-templates' );
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
 		$current_tab = in_array( $current_tab, $allowed_tabs, true ) ? $current_tab : 'general';
 
@@ -569,9 +569,6 @@ class Fictop_Admin {
 				<a href="?page=fictopolis-layout&tab=email-templates" class="nav-tab <?php echo $current_tab === 'email-templates' ? 'nav-tab-active' : ''; ?>">
 					<?php esc_html_e( 'Email Templates', 'fictopolis' ); ?>
 				</a>
-				<a href="?page=fictopolis-layout&tab=custom-css" class="nav-tab <?php echo $current_tab === 'custom-css' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Custom CSS', 'fictopolis' ); ?>
-				</a>
 			</nav>
 
 			<div class="tab-content">
@@ -582,9 +579,6 @@ class Fictop_Admin {
 						break;
 					case 'email-templates':
 						Fictop_Settings::render_email_templates_tab();
-						break;
-					case 'custom-css':
-						Fictop_Settings::render_custom_css_tab();
 						break;
 					case 'general':
 					default:

@@ -1617,11 +1617,6 @@ msgstr "Mga template ng pahina"
 msgid "Email Templates"
 msgstr "Mga template ng email"
 
-#: includes/class-fictop-admin.php:567
-#: includes/class-fictop-settings.php:2167
-msgid "Custom CSS"
-msgstr "Custom na CSS"
-
 #: includes/class-fictop-admin.php:610
 msgid "Appearance"
 msgstr "Itsura"
@@ -7608,9 +7603,9 @@ msgstr "Sigurado ka bang gusto mong burahin ang lahat ng datos ng fanfiction? Hi
 msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
 msgstr "Binubura ang lahat ng kuwento, kabanata, pahinang gawa ng plugin, at mga table at opsyon ng fictop (maliban sa mga user at role), at bumabalik sa setup wizard."
 
-#: includes/class-fictop-settings.php:2007
-msgid "Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages."
-msgstr "I-customize ang mga template ng email ng notipikasyon. Gamitin ang mga available na variable (nasa loob ng {{double_braces}}) para i-personalize ang mga mensahe."
+#: includes/class-fictop-settings.php:2002
+msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
+msgstr "Baguhin ang teksto ng mga email. Ang mga salitang nasa loob ng dobleng brace, gaya ng {{story_title}}, ay pinapalitan ng totoong impormasyon kapag ipinadala ang bawat email."
 
 #: includes/class-fictop-settings.php:2030
 msgid "Email Subject"
@@ -7673,22 +7668,6 @@ msgstr "Paksa:"
 #, php-format
 msgid "Send a test email to %s?"
 msgstr "Magpadala ng test email sa %s?"
-
-#: includes/class-fictop-settings.php:2168
-msgid "Add custom CSS styles that will be applied only to fanfiction plugin pages."
-msgstr "Magdagdag ng mga CSS style na para lang sa mga pahina ng plugin ng fanfiction."
-
-#: includes/class-fictop-settings.php:2178
-msgid "Custom CSS Code"
-msgstr "Custom na CSS code"
-
-#: includes/class-fictop-settings.php:2183
-msgid "Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags."
-msgstr "Ilagay dito ang CSS mo. Para lang ito sa mga pahina ng plugin ng fanfiction. Huwag isama ang mga <style> tag."
-
-#: includes/class-fictop-settings.php:2191
-msgid "Save Custom CSS"
-msgstr "I-save ang custom na CSS"
 
 #: includes/class-fictop-settings.php:2214
 msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
@@ -9669,9 +9648,9 @@ msgstr "Makapag-e-edit ng kahit anong kuwento, mabubuksan ang pila ng moderasyon
 msgid "Administrator:"
 msgstr "Administrator:"
 
-#: includes/class-fictop-users-admin.php:898
-msgid "Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions."
-msgstr "Buong access sa mga setting ng plugin, custom na taxonomy, template ng notipikasyon, configuration ng URL at custom na CSS. May lahat ng pahintulot ng moderator."
+#: includes/class-fictop-users-admin.php:917
+msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
+msgstr "Buong access sa mga setting ng plugin, custom na taxonomy, template ng notipikasyon at configuration ng URL. May lahat ng pahintulot ng moderator."
 
 #: includes/class-fictop-users-admin.php:899
 msgid "Banned:"
@@ -10269,6 +10248,10 @@ msgstr "Payagan ang sekswal na nilalaman"
 #: includes/class-fictop-wizard.php:808
 msgid "Allow pornographic content"
 msgstr "Payagan ang pornograpikong nilalaman"
+
+#: includes/class-fictop-taxonomies-admin.php:234
+msgid "Authors can choose the warnings about this content only when it is allowed."
+msgstr "Mapipili lang ng mga may-akda ang mga babala tungkol sa content na ito kapag pinapayagan ito."
 
 #: includes/class-fictop-wizard.php:822
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."

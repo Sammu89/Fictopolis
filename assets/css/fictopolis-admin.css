@@ -1396,10 +1396,14 @@ body.fictop-admin-modal-open {
 
 /* Information on each page */
 .fictop-display-items {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	display: flex;
+	flex-wrap: wrap;
 	gap: 8px 16px;
 	max-width: 860px;
+}
+
+.fictop-display-items label {
+	flex: 0 0 190px;
 }
 
 /* Import / Export */
