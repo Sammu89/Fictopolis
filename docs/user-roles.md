@@ -52,7 +52,6 @@ For a site where only its owner publishes. It is chosen in the first step of the
 - Can manage genres, statuses and custom taxonomies (create, edit, delete).
 - Can configure notification templates and preferences.
 - Can manage URL slugs and rewrite rules.
-- Can add custom CSS for the plugin.
 - Can access all moderation functions.
 - Can permanently delete any story or chapter and change the author of a story. Both go to the moderation log.
 - Inherits all Fictop_Mod permissions.

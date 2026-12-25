@@ -1641,11 +1641,6 @@ msgstr ""
 msgid "Email Templates"
 msgstr ""
 
-#: includes/class-fictop-admin.php:567
-#: includes/class-fictop-settings.php:2167
-msgid "Custom CSS"
-msgstr ""
-
 #: includes/class-fictop-admin.php:610
 msgid "Appearance"
 msgstr ""
@@ -7704,8 +7699,8 @@ msgstr ""
 msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
 msgstr ""
 
-#: includes/class-fictop-settings.php:2007
-msgid "Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages."
+#: includes/class-fictop-settings.php:2002
+msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
 msgstr ""
 
 #: includes/class-fictop-settings.php:2030
@@ -7768,22 +7763,6 @@ msgstr ""
 #: includes/class-fictop-settings.php:2151
 #, php-format
 msgid "Send a test email to %s?"
-msgstr ""
-
-#: includes/class-fictop-settings.php:2168
-msgid "Add custom CSS styles that will be applied only to fanfiction plugin pages."
-msgstr ""
-
-#: includes/class-fictop-settings.php:2178
-msgid "Custom CSS Code"
-msgstr ""
-
-#: includes/class-fictop-settings.php:2183
-msgid "Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags."
-msgstr ""
-
-#: includes/class-fictop-settings.php:2191
-msgid "Save Custom CSS"
 msgstr ""
 
 #: includes/class-fictop-settings.php:2214
@@ -9795,8 +9774,8 @@ msgstr ""
 msgid "Administrator:"
 msgstr ""
 
-#: includes/class-fictop-users-admin.php:898
-msgid "Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions."
+#: includes/class-fictop-users-admin.php:917
+msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
 msgstr ""
 
 #: includes/class-fictop-users-admin.php:899
@@ -10413,6 +10392,10 @@ msgstr ""
 
 #: includes/class-fictop-wizard.php:808
 msgid "Allow pornographic content"
+msgstr ""
+
+#: includes/class-fictop-taxonomies-admin.php:234
+msgid "Authors can choose the warnings about this content only when it is allowed."
 msgstr ""
 
 #: includes/class-fictop-wizard.php:822

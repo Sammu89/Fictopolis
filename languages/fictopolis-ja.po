@@ -1617,11 +1617,6 @@ msgstr "ページテンプレート"
 msgid "Email Templates"
 msgstr "メールテンプレート"
 
-#: includes/class-fictop-admin.php:567
-#: includes/class-fictop-settings.php:2167
-msgid "Custom CSS"
-msgstr "カスタム CSS"
-
 #: includes/class-fictop-admin.php:610
 msgid "Appearance"
 msgstr "外観"
@@ -7592,9 +7587,9 @@ msgstr "Fanfiction のデータをすべて削除しますか？この操作は�
 msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
 msgstr "すべての作品、章、プラグインが作成したページ、fictop のテーブルとオプション（ユーザーと権限グループを除く）を削除し、設定ウィザードに戻ります。"
 
-#: includes/class-fictop-settings.php:2007
-msgid "Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages."
-msgstr "通知メールのテンプレートをカスタマイズします。利用できる変数（{{double_braces}} の形式）でメッセージを調整できます。"
+#: includes/class-fictop-settings.php:2002
+msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
+msgstr "メールの文面を変更します。{{story_title}} のように二重の波かっこで囲まれた語は、メールの送信時に実際の情報に置き換えられます。"
 
 #: includes/class-fictop-settings.php:2030
 msgid "Email Subject"
@@ -7657,22 +7652,6 @@ msgstr "件名："
 #, php-format
 msgid "Send a test email to %s?"
 msgstr "%s にテストメールを送りますか？"
-
-#: includes/class-fictop-settings.php:2168
-msgid "Add custom CSS styles that will be applied only to fanfiction plugin pages."
-msgstr "Fanfiction プラグインのページにだけ適用される CSS を追加します。"
-
-#: includes/class-fictop-settings.php:2178
-msgid "Custom CSS Code"
-msgstr "カスタム CSS コード"
-
-#: includes/class-fictop-settings.php:2183
-msgid "Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags."
-msgstr "ここに CSS を入力してください。Fanfiction プラグインのページにだけ適用されます。<style> タグは入れないでください。"
-
-#: includes/class-fictop-settings.php:2191
-msgid "Save Custom CSS"
-msgstr "カスタム CSS を保存"
 
 #: includes/class-fictop-settings.php:2214
 msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
@@ -9637,9 +9616,9 @@ msgstr "すべての作品の編集、モデレーション待ちの一覧の利
 msgid "Administrator:"
 msgstr "管理者："
 
-#: includes/class-fictop-users-admin.php:898
-msgid "Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions."
-msgstr "プラグインの設定、カスタムタクソノミー、通知テンプレート、URL の設定、カスタム CSS をすべて利用できます。モデレーターの権限もすべて持ちます。"
+#: includes/class-fictop-users-admin.php:917
+msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
+msgstr "プラグインの設定、カスタムタクソノミー、通知テンプレート、URL の設定をすべて利用できます。モデレーターの権限もすべて持ちます。"
 
 #: includes/class-fictop-users-admin.php:899
 msgid "Banned:"
@@ -10233,6 +10212,10 @@ msgstr "性的なコンテンツを許可"
 #: includes/class-fictop-wizard.php:808
 msgid "Allow pornographic content"
 msgstr "ポルノコンテンツを許可"
+
+#: includes/class-fictop-taxonomies-admin.php:234
+msgid "Authors can choose the warnings about this content only when it is allowed."
+msgstr "作者がこの内容に関する警告を選べるのは、この内容が許可されている場合だけです。"
 
 #: includes/class-fictop-wizard.php:822
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."

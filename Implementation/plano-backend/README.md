@@ -6,9 +6,10 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 
 ## Resumo
 
-- **O backend novo ainda não está construído.** O menu e os separadores são os antigos: Lista de histórias, Definições (6 separadores), Aspeto (4), Utilizadores, Taxonomias, Moderação e Documentação.
+- **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
+- **O resto do backend novo ainda não está construído.** O menu e os separadores são os antigos: Lista de histórias, Definições (6 separadores), Aspeto (3), Utilizadores, Taxonomias, Moderação e Documentação.
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
-- **11 páginas estão decididas.** A 12, Taxonomias, tem uma proposta à espera de resposta do autor.
+- **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
 
 ### Como usar
@@ -35,11 +36,11 @@ O autor quer que uma pessoa sem conhecimentos de web consiga usar o backend.
 |---|---|---|
 | Início | | Novo. Números do site, avisos, fechar o site para obras |
 | Histórias | | Lista de histórias (**por ver**) |
-| Categorias | | Taxonomias (**por decidir**) |
+| Categorias | | Taxonomias |
 | Membros | | Utilizadores |
 | Denúncias | | Moderação (**por ver**) |
 | Aparência | Cores e letra, Disposição, Página inicial, O que se vê | Aspeto |
-| Definições | Leitores, Autores, Emails, Proteção, Mudar de site, Avançado, Log | Definições |
+| Definições | Leitores, Autores, Emails, Proteção, Exportar e importar, Avançado, Log | Definições |
 | Ajuda | | Documentação (**por ver**) |
 
 Os nomes Início, Histórias, Denúncias e Ajuda vêm da proposta geral. O autor não os aprovou um a um.
@@ -48,7 +49,7 @@ Os nomes Início, Histórias, Denúncias e Ajuda vêm da proposta geral. O autor
 
 ![Definições, separador Leitores](definicoes-leitores.png)
 
-Estas duas maquetes são as primeiras que se fizeram. Valem pelo estilo, não pelos nomes: «Cópias e mudança de site» passou a «Mudar de site», e falta-lhes o separador Log.
+Estas duas maquetes são as primeiras que se fizeram. Valem pelo estilo, não pelos nomes: «Cópias e mudança de site» passou a «Exportar e importar», e falta-lhes o separador Log.
 
 ## Páginas decididas
 
@@ -87,7 +88,7 @@ A página desaparece e as opções dividem-se assim:
 
 - [x] Dividir a exportação em ficheiros do tamanho escolhido (1.0.48).
 - [x] Importar ficheiros maiores do que o limite do servidor, e em partes (1.0.48 e 1.0.49).
-- [ ] O separador passa a chamar-se **Mudar de site**. O autor viu este nome e não respondeu: confirma com ele.
+- [ ] O separador passa a chamar-se **Exportar e importar**. O nome foi escolhido pelo autor.
 - [ ] Dois grupos: **As histórias** (guardar uma cópia, trazer de uma cópia, ver primeiro o que vai entrar) e **As definições** (guardar, usar as de uma cópia).
 - [ ] Aviso no topo: não é uma cópia de segurança completa.
 
@@ -103,6 +104,7 @@ A página desaparece e as opções dividem-se assim:
 - [ ] **Aparência > Disposição:** modelos da história, do capítulo, do perfil e das listas, coluna ao lado do texto, mostrar onde estou, largura das páginas, juntar o Fanfiction ao meu menu.
 - [ ] **Aparência > Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
 - [ ] **Aparência > O que se vê:** informações nas listas, na página da história e na do capítulo.
+- [x] Modelos prontos para a página da história, a do capítulo e as listas (1.0.39). O perfil ainda não tem.
 - [ ] **Escolher:** cada página tem modelos prontos ou «O meu modelo», com uma lista clara do que se pode e não se pode mudar.
 - [ ] **«O meu modelo»** faz-se no editor de blocos do WordPress, a partir de uma cópia do modelo pronto. Não obriga a saber HTML.
 - [ ] **As peças:** cada shortcode útil é uma peça com nome comum. No editor aparecem no botão «+», só as da página que se edita. Ao lado de «O meu modelo» há uma lista com o nome, o que mostra e a shortcode para copiar.
@@ -139,7 +141,8 @@ A página desaparece e as opções dividem-se assim:
 - [ ] Passa para **Definições > Emails**, com uma lista dos 7 emails e quem recebe cada um.
 - [ ] As variáveis aparecem com nome português («Título da história» em vez de `{{story_title}}`) e tocam-se para as pôr no texto.
 - [ ] As cores são as do site. Hoje o azul `#0073aa` está fixo em `class-fictop-email-templates.php`.
-- [ ] Botões: Guardar, Ver como fica, Enviar-me um teste, Voltar ao texto original.
+- [x] Guardar, pré-visualizar, enviar um teste e repor já existem e só mudam de nome e de lugar.
+- [ ] Botões, com os nomes novos: Guardar, Ver como fica, Enviar-me um teste, Voltar ao texto original.
 - [ ] Sai o separador de código.
 
 ![Lista dos emails](emails-lista.png)
@@ -148,7 +151,7 @@ A página desaparece e as opções dividem-se assim:
 
 ### 10. Aspeto > CSS personalizado
 
-- [ ] Apagar a página, a opção `fictop_custom_css` e a sua entrada na exportação das definições. O campo guarda o texto, mas nenhuma página o usa. Quem sabe CSS tem o «CSS adicional» do WordPress.
+- [x] Apagar a página, a opção `fictop_custom_css` e a sua entrada na exportação das definições (1.0.57). O campo guardava o texto, mas nenhuma página o usava. Quem sabe CSS tem o «CSS adicional» do WordPress.
 
 ![Definições > Avançado](avancado.png)
 
@@ -163,24 +166,31 @@ A página desaparece e as opções dividem-se assim:
 
 ![Membros](membros.png)
 
-## Por decidir
-
-Pergunta ao autor antes de construir.
-
 ### 12. Taxonomias
 
-Proposta mostrada, **sem resposta do autor**:
+Proposta aprovada pelo autor.
 
-- A página passa a **Categorias**, com uma lista em vez de separadores: Géneros, Estado da história, Avisos e idade, Fandoms, Línguas. As opcionais ligam-se e desligam-se ali.
-- **Avisos e idade** junta os avisos, a pergunta da idade e a permissão de conteúdo sexual e pornográfico.
-- «Taxonomias personalizadas» passa a **As suas listas**. Exemplo: Personagens, Casais.
-- Géneros e Estado abrem logo a lista, em vez de mostrarem um código e um botão.
+- [ ] A página passa a **Categorias**, com uma lista em vez de separadores: Géneros, Estado da história, Avisos e idade, Fandoms, Línguas. As opcionais ligam-se e desligam-se ali.
+- [ ] **Avisos e idade** junta os avisos, a pergunta da idade e a permissão de conteúdo sexual e pornográfico. Desde a 1.0.57, a permissão está em Taxonomias > Geral.
+- [ ] «Taxonomias personalizadas» passa a **As suas listas**. Exemplo: Personagens, Casais.
+- [ ] Géneros e Estado abrem logo a lista, em vez de mostrarem um código e um botão.
 
 ![Categorias](categorias.png)
 
 ![Avisos e idade](avisos-idade.png)
 
 ![Nova lista](nova-lista.png)
+
+### Opções criadas depois da revisão
+
+Lugares aprovados pelo autor.
+
+- [ ] **Utilização individual** (1.0.51) está em Definições > Geral, que desaparece. Passa para o topo de Definições > Autores.
+- [ ] **Os visitantes podem criar conta** (1.0.50) só se escolhe no assistente. Passa a escolher-se também em Definições > Leitores.
+
+## Por decidir
+
+Mostra maquetes ao autor antes de escrever código.
 
 ### Páginas por ver
 
@@ -190,27 +200,18 @@ Proposta mostrada, **sem resposta do autor**:
 - [ ] O meu painel e O meu perfil. Ideia inicial: passam a ligações no Início.
 - [ ] Maquete geral com tudo junto, que o autor pediu para o fim.
 
-### Opções criadas depois da revisão
-
-- [ ] **Utilização individual** (1.0.51) está em Definições > Geral, que desaparece. Falta decidir para onde vai.
-- [ ] **Os visitantes podem criar conta** (1.0.50) só se escolhe no assistente. Falta decidir se também aparece nas Definições.
-
 ## Defeitos encontrados
 
-### Ainda presentes na 1.0.56
-
-Os primeiros cinco foram repetidos no browser nesta versão. Os dois últimos foram confirmados no código.
-
-- [ ] **CSS personalizado não faz nada.** Guardar `.fictop-story-title{font-size:77px}` e abrir uma história: o tamanho não muda. Resolve-se com a página 10.
-- [ ] **Utilizadores, filtro «Leitor»:** diz que não há ninguém, mesmo havendo leitores. Procura o papel `subscriber`, mas a lista só aceita papéis `fictopolis_*` (`class-fictop-users-admin.php`).
-- [ ] **Utilizadores, filtro «0 histórias»:** mostra toda a gente, porque `empty( '0' )` é verdadeiro em PHP.
-- [ ] **Modelos de email no telemóvel:** os quatro botões do fundo ficam cortados, a 390 e a 600 px.
-- [ ] **Outros cortes a 390 e 600 px:** as caixas de «Informações em cada página» (Aspeto > Geral), os botões de «Utilizadores globais» e «Gerir termos» em Taxonomias.
-- [ ] **Conteúdo sexual e pornográfico:** `allow_sexual_content` e `allow_pornographic_content` só se mudam no assistente. Não há campo nas definições.
-- [ ] **Modelos de email:** a explicação no topo mostra `{{double_braces}}` sem tradução.
+Não se conhece nenhum por corrigir. Os seis que restavam na 1.0.56 foram repetidos no browser e corrigidos na 1.0.57.
 
 ### Já corrigidos
 
+- [x] **CSS personalizado:** a página não fazia nada e saiu (1.0.57).
+- [x] **Utilizadores, filtro pelo número de histórias:** «0 histórias» mostrava toda a gente, e os outros só procuravam na página aberta da lista (1.0.57). O filtro sai com a página 11.
+- [x] **Cortes a 390 e 600 px:** botões dos modelos de email, «Informações em cada página», «Utilizadores globais», «Gerir termos» e a lista de avisos (1.0.57). As tabelas usam as classes do WordPress `column-primary` e `is-expanded` e o atributo `data-colname`.
+- [x] **Conteúdo sexual e pornográfico:** escolhe-se em Taxonomias > Geral, e a ligação dos avisos leva lá (1.0.57).
+- [x] **Modelos de email:** a explicação dá um exemplo verdadeiro em vez de `{{double_braces}}` (1.0.57).
+- [x] Utilizadores, filtro «Leitor»: dizia que não havia ninguém, porque procurava o papel `subscriber`. Procura `fictopolis_reader` e encontra os leitores (1.0.52).
 - [x] No perfil, nove shortcodes do autor saíam vazias e `[author-stats]` mostrava os números de outra pessoa (1.0.53).
 - [x] «by» por traduzir nas histórias em alta e nas mais vistas (1.0.53).
 - [x] Os comentários da história ou do capítulo escreviam um erro na página errada (1.0.53).
@@ -328,8 +329,8 @@ Algumas peças servem em mais de uma página.
 
 O trabalho fica fechado quando:
 
-- [ ] As páginas 1 a 11 estiverem construídas, ou o autor disser que já não as quer.
+- [ ] As páginas 1 a 12 estiverem construídas, ou o autor disser que já não as quer.
 - [ ] O autor tiver respondido a tudo o que está em «Por decidir».
-- [ ] Os defeitos ainda presentes estiverem corrigidos.
+- [x] Os defeitos encontrados estiverem corrigidos.
 - [ ] Os textos novos estiverem traduzidos e `tests/` passar.
 - [ ] O `RETOMAR.md` disser o mesmo que este documento.

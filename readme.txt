@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.56
+Stable tag: 1.0.57
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,13 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.57 =
+* Taxonomies > General lets you allow sexual and pornographic content. Before, only the setup wizard did, and the link in the list of warnings led to a page without the option.
+* The Custom CSS page is gone, because it saved the text and never used it. Use the Additional CSS of WordPress.
+* The filter by number of stories, in Users, finds people on every page of the list. "0 Stories" showed everyone.
+* On a phone, no button or box is cut off in Layout, Email Templates, Global Users, Taxonomies and Warnings.
+* The explanation of the email templates shows a real example of a variable.
 
 = 1.0.56 =
 * The role "Fanfiction Admin" is now called "Fictopolis Admin". It opens every screen of the plugin, including Settings, Layout, Taxonomies and Documentation. Before, only WordPress administrators could.

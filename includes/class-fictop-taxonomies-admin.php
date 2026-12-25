@@ -191,6 +191,8 @@ class Fictop_Taxonomies_Admin {
 		$enable_fandoms  = Fictop_Settings::get_setting( 'enable_fandom_classification', false );
 		$enable_languages = Fictop_Settings::get_setting( 'enable_language_classification', false );
 		$enable_warnings = Fictop_Settings::get_setting( 'enable_warnings', true );
+		$allow_sexual = Fictop_Settings::get_setting( 'allow_sexual_content', true );
+		$allow_pornographic = Fictop_Settings::get_setting( 'allow_pornographic_content', false );
 		$enable_story_age_confirmation = Fictop_Settings::get_setting( 'enable_story_age_confirmation', false );
 		$story_age_confirmation_minimum = absint( Fictop_Settings::get_setting( 'story_age_confirmation_minimum', 18 ) );
 		$story_age_confirmation_minimum = min( 18, max( 1, $story_age_confirmation_minimum ) );
@@ -215,6 +217,20 @@ class Fictop_Taxonomies_Admin {
 									<?php esc_html_e( 'Enable warnings and age classification', 'fictopolis' ); ?>
 								</label>
 								<p class="description"><?php esc_html_e( 'Enable content warnings and derived age ratings.', 'fictopolis' ); ?></p>
+							</td>
+						</tr>
+						<tr id="fictop-content-permission-row" style="<?php echo $enable_warnings ? '' : 'display:none;'; ?>">
+							<th scope="row"></th>
+							<td style="padding-left: 24px;">
+								<label style="display: block; margin-bottom: 8px;">
+									<input type="checkbox" id="fictop-allow-sexual-content" name="allow_sexual_content" value="1" <?php checked( $allow_sexual || $allow_pornographic ); ?> <?php disabled( $allow_pornographic ); ?>>
+									<?php esc_html_e( 'Allow sexual content', 'fictopolis' ); ?>
+								</label>
+								<label style="display: block; margin-bottom: 8px;">
+									<input type="checkbox" id="fictop-allow-pornographic-content" name="allow_pornographic_content" value="1" <?php checked( $allow_pornographic ); ?>>
+									<?php esc_html_e( 'Allow pornographic content', 'fictopolis' ); ?>
+								</label>
+								<p class="description"><?php esc_html_e( 'Authors can choose the warnings about this content only when it is allowed.', 'fictopolis' ); ?></p>
 							</td>
 						</tr>
 						<tr id="fictop-story-age-confirmation-row" style="<?php echo $enable_warnings ? '' : 'display:none;'; ?>">
@@ -354,7 +370,7 @@ class Fictop_Taxonomies_Admin {
 						<table class="wp-list-table widefat fixed striped">
 							<thead>
 								<tr>
-									<th scope="col" class="manage-column column-name"><?php esc_html_e( 'Name', 'fictopolis' ); ?></th>
+									<th scope="col" class="manage-column column-name column-primary"><?php esc_html_e( 'Name', 'fictopolis' ); ?></th>
 									<th scope="col" class="manage-column column-type"><?php esc_html_e( 'Type', 'fictopolis' ); ?></th>
 									<th scope="col" class="manage-column column-shortcode"><?php esc_html_e( 'Shortcode', 'fictopolis' ); ?></th>
 									<th scope="col" class="manage-column column-stats"><?php esc_html_e( 'Stats', 'fictopolis' ); ?></th>
@@ -370,11 +386,11 @@ class Fictop_Taxonomies_Admin {
 									$tab_link   = admin_url( 'admin.php?page=fictopolis-taxonomies&tab=custom-' . $taxonomy['slug'] );
 									$edit_nonce = wp_create_nonce( 'fictop_update_custom_taxonomy_' . $taxonomy['id'] );
 									?>
-									<tr>
-										<td class="column-name">
+									<tr class="is-expanded">
+										<td class="column-name column-primary">
 											<strong><a href="<?php echo esc_url( $tab_link ); ?>"><?php echo esc_html( $taxonomy['name'] ); ?></a></strong>
 										</td>
-										<td class="column-type">
+										<td class="column-type" data-colname="<?php esc_attr_e( 'Type', 'fictopolis' ); ?>">
 											<?php
 											if ( 'multi' === $taxonomy['selection_type'] ) {
 												$format_labels = array(
@@ -394,10 +410,10 @@ class Fictop_Taxonomies_Admin {
 											}
 											?>
 										</td>
-										<td class="column-shortcode">
+										<td class="column-shortcode" data-colname="<?php esc_attr_e( 'Shortcode', 'fictopolis' ); ?>">
 											<code>[story-<?php echo esc_html( $taxonomy['slug'] ); ?>]</code>
 										</td>
-										<td class="column-stats">
+										<td class="column-stats" data-colname="<?php esc_attr_e( 'Stats', 'fictopolis' ); ?>">
 											<?php
 											printf(
 												/* translators: 1: term count, 2: story count */
@@ -407,14 +423,14 @@ class Fictop_Taxonomies_Admin {
 											);
 											?>
 										</td>
-										<td class="column-status">
+										<td class="column-status" data-colname="<?php esc_attr_e( 'Status', 'fictopolis' ); ?>">
 											<?php if ( $is_active ) : ?>
 												<span class="fictop-badge fictop-badge--status is-success fictop-status-active" data-badge-type="status" data-badge-scope="admin-taxonomy-status" data-status="active"><?php esc_html_e( 'Active', 'fictopolis' ); ?></span>
 											<?php else : ?>
 												<span class="fictop-badge fictop-badge--status is-muted fictop-status-inactive" data-badge-type="status" data-badge-scope="admin-taxonomy-status" data-status="inactive"><?php esc_html_e( 'Inactive', 'fictopolis' ); ?></span>
 											<?php endif; ?>
 										</td>
-										<td class="column-actions">
+										<td class="column-actions" data-colname="<?php esc_attr_e( 'Actions', 'fictopolis' ); ?>">
 											<a href="<?php echo esc_url( $tab_link ); ?>" class="button button-small">
 												<?php esc_html_e( 'Manage Terms', 'fictopolis' ); ?>
 											</a>
@@ -883,6 +899,13 @@ class Fictop_Taxonomies_Admin {
 		$story_age_confirmation_minimum = isset( $_POST['story_age_confirmation_minimum'] ) ? absint( wp_unslash( $_POST['story_age_confirmation_minimum'] ) ) : 18;
 		$story_age_confirmation_minimum = min( 18, max( 1, $story_age_confirmation_minimum ) );
 		Fictop_Settings::update_setting( 'enable_warnings', $enable_warnings );
+
+		// Pornographic content requires sexual content
+		$allow_pornographic = isset( $_POST['allow_pornographic_content'] ) && '1' === $_POST['allow_pornographic_content'];
+		$allow_sexual       = $allow_pornographic || ( isset( $_POST['allow_sexual_content'] ) && '1' === $_POST['allow_sexual_content'] );
+		Fictop_Settings::update_setting( 'allow_sexual_content', $allow_sexual );
+		Fictop_Settings::update_setting( 'allow_pornographic_content', $allow_pornographic );
+
 		Fictop_Settings::update_setting( 'enable_story_age_confirmation', $enable_story_age_confirmation );
 		Fictop_Settings::update_setting( 'story_age_confirmation_minimum', $story_age_confirmation_minimum );
 

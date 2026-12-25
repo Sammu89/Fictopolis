@@ -112,7 +112,7 @@ class Fictop_Warnings_Admin {
 						<?php if ( ! $allow_pornographic ) : ?>
 							<?php esc_html_e( 'Pornographic content warnings are hidden from authors.', 'fictopolis' ); ?>
 						<?php endif; ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=general' ) ); ?>">
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-taxonomies&tab=general#fictop-content-permission-row' ) ); ?>">
 							<?php esc_html_e( 'Change in Settings', 'fictopolis' ); ?>
 						</a>
 					</p>
@@ -121,12 +121,12 @@ class Fictop_Warnings_Admin {
 
 			<!-- Filters and Search -->
 			<div class="fictop-warnings-filters" style="margin: 20px 0; display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
-				<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+				<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: 100%;">
 					<input type="hidden" name="page" value="fictopolis-taxonomies">
 					<input type="hidden" name="tab" value="warnings">
 
 					<label class="screen-reader-text" for="fictop-warning-search"><?php esc_html_e( 'Search warnings', 'fictopolis' ); ?></label>
-					<input type="search" id="fictop-warning-search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search warnings...', 'fictopolis' ); ?>" class="regular-text">
+					<input type="search" id="fictop-warning-search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search warnings...', 'fictopolis' ); ?>" class="regular-text" style="max-width: 100%;">
 
 					<select name="age_filter">
 						<option value=""><?php esc_html_e( 'All Ages', 'fictopolis' ); ?></option>
@@ -186,7 +186,7 @@ class Fictop_Warnings_Admin {
 							<td class="manage-column column-cb check-column">
 								<input type="checkbox" id="cb-select-all">
 							</td>
-							<th scope="col" class="manage-column column-name"><?php esc_html_e( 'Name', 'fictopolis' ); ?></th>
+							<th scope="col" class="manage-column column-name column-primary"><?php esc_html_e( 'Name', 'fictopolis' ); ?></th>
 							<th scope="col" class="manage-column column-age"><?php esc_html_e( 'Min Age', 'fictopolis' ); ?></th>
 							<th scope="col" class="manage-column column-flags"><?php esc_html_e( 'Flags', 'fictopolis' ); ?></th>
 							<th scope="col" class="manage-column column-status"><?php esc_html_e( 'Status', 'fictopolis' ); ?></th>
@@ -215,11 +215,11 @@ class Fictop_Warnings_Admin {
 								// Check if warning is restricted
 								$is_restricted = ( $is_sexual && ! $allow_sexual ) || ( $is_pornographic && ! $allow_pornographic );
 								?>
-								<tr class="<?php echo esc_attr( $row_class ); ?>">
+								<tr class="is-expanded <?php echo esc_attr( $row_class ); ?>">
 									<th scope="row" class="check-column">
 										<input type="checkbox" name="warning_ids[]" value="<?php echo esc_attr( $warning['id'] ); ?>">
 									</th>
-									<td class="column-name">
+									<td class="column-name column-primary">
 										<strong>
 											<a href="#" class="fictop-edit-warning-link"
 												data-id="<?php echo esc_attr( $warning['id'] ); ?>"
@@ -238,12 +238,12 @@ class Fictop_Warnings_Admin {
 											<p class="description" style="margin: 5px 0 0;"><?php echo esc_html( $warning['description'] ); ?></p>
 										<?php endif; ?>
 									</td>
-									<td class="column-age">
+									<td class="column-age" data-colname="<?php esc_attr_e( 'Min Age', 'fictopolis' ); ?>">
 										<span class="fictop-badge fictop-badge--age <?php echo esc_attr( $age_badge_modifier ); ?>">
 											<?php echo esc_html( $age_badge_label ); ?>
 										</span>
 									</td>
-									<td class="column-flags">
+									<td class="column-flags" data-colname="<?php esc_attr_e( 'Flags', 'fictopolis' ); ?>">
 										<?php if ( $is_sexual ) : ?>
 											<span class="fictop-flag fictop-flag-sexual" title="<?php esc_attr_e( 'Sexual Content', 'fictopolis' ); ?>">S</span>
 										<?php endif; ?>
@@ -257,14 +257,14 @@ class Fictop_Warnings_Admin {
 											<span class="description">-</span>
 										<?php endif; ?>
 									</td>
-									<td class="column-status">
+									<td class="column-status" data-colname="<?php esc_attr_e( 'Status', 'fictopolis' ); ?>">
 										<?php if ( $is_enabled ) : ?>
 											<span class="fictop-badge fictop-badge--status is-success fictop-status-enabled" data-badge-type="status" data-badge-scope="admin-warning-status" data-status="enabled"><?php esc_html_e( 'Enabled', 'fictopolis' ); ?></span>
 										<?php else : ?>
 											<span class="fictop-badge fictop-badge--status is-muted fictop-status-disabled" data-badge-type="status" data-badge-scope="admin-warning-status" data-status="disabled"><?php esc_html_e( 'Disabled', 'fictopolis' ); ?></span>
 										<?php endif; ?>
 									</td>
-									<td class="column-actions">
+									<td class="column-actions" data-colname="<?php esc_attr_e( 'Actions', 'fictopolis' ); ?>">
 										<a href="#" class="fictop-edit-warning-link" data-id="<?php echo esc_attr( $warning['id'] ); ?>">
 											<?php esc_html_e( 'Edit', 'fictopolis' ); ?>
 										</a>

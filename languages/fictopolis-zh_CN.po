@@ -1617,11 +1617,6 @@ msgstr "页面模板"
 msgid "Email Templates"
 msgstr "邮件模板"
 
-#: includes/class-fictop-admin.php:567
-#: includes/class-fictop-settings.php:2167
-msgid "Custom CSS"
-msgstr "自定义 CSS"
-
 #: includes/class-fictop-admin.php:610
 msgid "Appearance"
 msgstr "外观"
@@ -7592,9 +7587,9 @@ msgstr "确定要删除所有同人数据吗？此操作无法撤销。"
 msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
 msgstr "删除所有作品、章节、插件创建的页面以及 fictop 数据表和选项（用户和角色除外），并返回设置向导。"
 
-#: includes/class-fictop-settings.php:2007
-msgid "Customize email notification templates. Use the available variables (in {{double_braces}}) to personalize messages."
-msgstr "自定义通知邮件模板。使用可用变量（格式为 {{double_braces}}）来个性化消息。"
+#: includes/class-fictop-settings.php:2002
+msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
+msgstr "修改邮件的文字。双大括号中的词（例如 {{story_title}}）会在发送每封邮件时替换为真实信息。"
 
 #: includes/class-fictop-settings.php:2030
 msgid "Email Subject"
@@ -7657,22 +7652,6 @@ msgstr "主题："
 #, php-format
 msgid "Send a test email to %s?"
 msgstr "向 %s 发送测试邮件？"
-
-#: includes/class-fictop-settings.php:2168
-msgid "Add custom CSS styles that will be applied only to fanfiction plugin pages."
-msgstr "添加仅应用于同人插件页面的 CSS 样式。"
-
-#: includes/class-fictop-settings.php:2178
-msgid "Custom CSS Code"
-msgstr "自定义 CSS 代码"
-
-#: includes/class-fictop-settings.php:2183
-msgid "Enter your custom CSS here. This CSS will only apply to fanfiction plugin pages. Do not include <style> tags."
-msgstr "在此输入您的 CSS。仅应用于同人插件页面。请勿包含 <style> 标签。"
-
-#: includes/class-fictop-settings.php:2191
-msgid "Save Custom CSS"
-msgstr "保存自定义 CSS"
 
 #: includes/class-fictop-settings.php:2214
 msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
@@ -9637,9 +9616,9 @@ msgstr "可以编辑任何作品、访问版务队列、封禁用户并管理用
 msgid "Administrator:"
 msgstr "管理员："
 
-#: includes/class-fictop-users-admin.php:898
-msgid "Full access to plugin settings, custom taxonomies, notification templates, URL configuration, and custom CSS. Inherits all Moderator permissions."
-msgstr "可完全访问插件设置、自定义分类法、通知模板、URL 配置和自定义 CSS。拥有版主的所有权限。"
+#: includes/class-fictop-users-admin.php:917
+msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
+msgstr "可完全访问插件设置、自定义分类法、通知模板和 URL 配置。拥有版主的所有权限。"
 
 #: includes/class-fictop-users-admin.php:899
 msgid "Banned:"
@@ -10233,6 +10212,10 @@ msgstr "允许性内容"
 #: includes/class-fictop-wizard.php:808
 msgid "Allow pornographic content"
 msgstr "允许色情内容"
+
+#: includes/class-fictop-taxonomies-admin.php:234
+msgid "Authors can choose the warnings about this content only when it is allowed."
+msgstr "只有在允许此类内容时，作者才能选择与其相关的警告。"
 
 #: includes/class-fictop-wizard.php:822
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."
