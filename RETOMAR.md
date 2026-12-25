@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 25 de dezembro de 2026, versão **1.0.60**.
+Ponto de situação a 25 de dezembro de 2026, versão **1.0.61**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.61, cache:** a página Cache desapareceu. «Reparar o site» limpa também as caches, e os números delas estão no Log.
 - **1.0.60, problemas do site:** a página «Estatísticas e estado» desapareceu. O Início mostra os problemas com um botão «Corrigir», e Definições > Avançado tem «Reparar o site» (`includes/admin/class-fictop-health.php`). Estes botões não mudam os textos nem os títulos das páginas. O separador Log (`includes/admin/class-fictop-log-admin.php`) tem os dados técnicos.
 - **1.0.59, endereços das páginas:** a página «Nomes dos URL» passou a Definições > Avançado > Endereços das páginas, com os campos partilhados com o assistente (`Fictop_URL_Config::render_fields()`). «O que abre primeiro» está na Aparência. A lista de endereços e a gravação estão em `includes/class-fictop-url-schema.php`.
 - **1.0.58, menu novo e Início:** o menu passa a Início, Histórias, Categorias, Membros, Denúncias, Aparência, Definições e Ajuda. As Definições > Geral desapareceram: as opções estão em Leitores, Autores, Proteção e Avançado, descritas uma só vez em `includes/admin/class-fictop-options-admin.php`. Os destaques passaram para a Aparência. O Início está em `includes/admin/class-fictop-start-admin.php`.
@@ -58,7 +59,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 4. Simplificar os ecrãs de administração
 
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado) e 10 (CSS personalizado). A seguir vem a página 4.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache) e 10 (CSS personalizado). A seguir vem a página 5.
 
 ## A saber
 

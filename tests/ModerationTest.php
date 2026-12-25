@@ -14,7 +14,6 @@ class ModerationTest extends Fictop_Test_Case {
 		foreach ( array( 'admin', 'stories-table', 'moderation', 'moderation-table', 'blocks-table', 'messages-table', 'users-admin', 'url-config' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . "class-fictop-$file.php";
 		}
-		require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-cache-admin.php';
 		require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-export-import-admin.php';
 	}
 
@@ -98,7 +97,7 @@ class ModerationTest extends Fictop_Test_Case {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$term_id = self::factory()->term->create( array( 'taxonomy' => 'fictopolis_genre' ) );
 		$tabs    = array(
-			'render_settings_page' => array( 'readers', 'authors', 'protection', 'import-export', 'advanced', 'addresses', 'cache', 'logs' ),
+			'render_settings_page' => array( 'readers', 'authors', 'protection', 'import-export', 'advanced', 'addresses', 'logs' ),
 			'render_layout_page'   => array( 'general', 'page-templates', 'email-templates' ),
 		);
 

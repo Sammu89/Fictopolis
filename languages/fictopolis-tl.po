@@ -38,29 +38,6 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
-#: includes/admin/class-fictop-cache-admin.php:91
-msgid "Are you sure you want to clear all caches? This will temporarily slow down the site until caches are rebuilt."
-msgstr "Sigurado ka bang gusto mong i-clear ang lahat ng cache? Babagal ang site hanggang mabuo ulit ang mga ito."
-
-#: includes/admin/class-fictop-cache-admin.php:95
-msgid "Clearing..."
-msgstr "Nililinis..."
-
-#: includes/admin/class-fictop-cache-admin.php:112
-msgid "Failed to clear cache."
-msgstr "Hindi ma-clear ang cache."
-
-#: includes/admin/class-fictop-cache-admin.php:117
-#: includes/admin/class-fictop-cache-admin.php:152
-msgid "Request failed."
-msgstr "Hindi nagtagumpay ang request."
-
-#: includes/admin/class-fictop-cache-admin.php:121
-#: includes/admin/class-fictop-cache-admin.php:242
-#: includes/admin/class-fictop-cache-admin.php:246
-msgid "Clear All Caches"
-msgstr "I-clear ang lahat ng cache"
-
 #: includes/admin/class-fictop-cache-admin.php:135
 #: includes/class-fictop-core.php:2135
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
@@ -70,10 +47,6 @@ msgstr "I-clear ang lahat ng cache"
 #: templates/template-dashboard.php:1034
 msgid "Loading..."
 msgstr "Naglo-load..."
-
-#: includes/admin/class-fictop-cache-admin.php:148
-msgid "Failed to load statistics."
-msgstr "Hindi ma-load ang mga estadistika."
 
 #: includes/admin/class-fictop-cache-admin.php:208
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:92
@@ -113,58 +86,6 @@ msgstr "Hindi ma-load ang mga estadistika."
 #: includes/class-fictop-users-admin.php:845
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Kulang ang pahintulot mo para buksan ang pahinang ito."
-
-#: includes/admin/class-fictop-cache-admin.php:213
-msgid "Cache Management"
-msgstr "Pamamahala ng cache"
-
-#: includes/admin/class-fictop-cache-admin.php:216
-msgid "About Caching:"
-msgstr "Tungkol sa cache:"
-
-#: includes/admin/class-fictop-cache-admin.php:217
-msgid "Fictopolis uses caching to improve performance by storing frequently accessed data temporarily. Clearing caches may temporarily slow down your site until data is cached again."
-msgstr "Gumagamit ng cache ang Fictopolis para bumilis, sa pamamagitan ng pansamantalang pag-iimbak ng datos na madalas gamitin. Maaaring bumagal ang site kapag ni-clear ang cache hanggang maimbak ulit ang datos."
-
-#: includes/admin/class-fictop-cache-admin.php:225
-msgid "Cache Statistics"
-msgstr "Mga estadistika ng cache"
-
-#: includes/admin/class-fictop-cache-admin.php:233
-msgid "Refresh Statistics"
-msgstr "I-refresh ang mga estadistika"
-
-#: includes/admin/class-fictop-cache-admin.php:249
-msgid "Removes all cached data created by the Fictopolis plugin. Use this if you experience caching issues or after making major changes."
-msgstr "Inaalis ang lahat ng naka-cache na datos na gawa ng plugin na Fictopolis. Gamitin ito kung may problema sa cache o pagkatapos ng malalaking pagbabago."
-
-#: includes/admin/class-fictop-cache-admin.php:272
-msgid "Total Cached Items:"
-msgstr "Kabuuang item sa cache:"
-
-#: includes/admin/class-fictop-cache-admin.php:278
-msgid "Expired Items:"
-msgstr "Mga expired na item:"
-
-#: includes/admin/class-fictop-cache-admin.php:285
-msgid "Active Items:"
-msgstr "Mga aktibong item:"
-
-#: includes/admin/class-fictop-cache-admin.php:291
-msgid "Object Cache:"
-msgstr "Object cache:"
-
-#: includes/admin/class-fictop-cache-admin.php:294
-msgid "Active (Redis/Memcached)"
-msgstr "Aktibo (Redis/Memcached)"
-
-#: includes/admin/class-fictop-cache-admin.php:296
-msgid "Not Active (Database Only)"
-msgstr "Hindi aktibo (database lang)"
-
-#: includes/admin/class-fictop-cache-admin.php:303
-msgid "Cache Version:"
-msgstr "Bersyon ng cache:"
 
 #: includes/admin/class-fictop-cache-admin.php:319
 #: includes/admin/class-fictop-cache-admin.php:355
@@ -237,12 +158,6 @@ msgstr "Hindi pumasa sa pagsusuri ng seguridad."
 #: includes/class-fictop-settings.php:3084
 msgid "Insufficient permissions."
 msgstr "Kulang ang pahintulot."
-
-#. translators: %s: number of cache items cleared
-#: includes/admin/class-fictop-cache-admin.php:337
-#, php-format
-msgid "Successfully cleared %s cache items."
-msgstr "%s item ang na-clear sa cache."
 
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:99
 #: includes/class-fictop-custom-taxonomies.php:338
@@ -1636,10 +1551,6 @@ msgstr "Mag-export at mag-import"
 #: includes/class-fictop-taxonomies-admin.php:101
 msgid "General"
 msgstr "Pangkalahatan"
-
-#: includes/class-fictop-admin.php:486
-msgid "Cache"
-msgstr "Cache"
 
 #: includes/class-fictop-admin.php:413
 msgctxt "settings tab"

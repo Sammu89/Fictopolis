@@ -96,7 +96,7 @@ Displays a table of all content taxonomies (built-in and custom). See data-model
 ## Problems of the site
 `Fictop_Health::get_problems()` checks the files, the pages, the first page of the site and the tables of the categories. The Home screen shows each problem with a button, or one line that says that everything is working. The other screens of WordPress show one notice with a link to the Home screen.
 
-"Fix" and Settings > Advanced > Repair the site do the same (`Fictop_Health::repair()`), and never change the text of a page. Only the button of a page that lost its shortcode replaces its text.
+"Fix" and Settings > Advanced > Repair the site do the same (`Fictop_Health::repair()`): missing pages, first page, caches, addresses and daily tasks. They never change the text of a page. Only the button of a page that lost its shortcode replaces its text.
 
 Settings > Log has the newest emails and security events, and the technical data, in English.
 

@@ -147,6 +147,7 @@ class Fictop_Health {
 
 		Fictop_Homepage_State::sync_homepage_settings();
 		Fictop_Templates::clear_theme_cache();
+		Fictop_Cache::clear_all();
 		// WordPress creates the rules again on the next visit.
 		delete_option( 'rewrite_rules' );
 		Fictop_Settings::run_daily_tasks();

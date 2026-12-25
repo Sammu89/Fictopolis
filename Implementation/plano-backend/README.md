@@ -87,9 +87,11 @@ Feita na 1.0.60. As verificações e a reparação estão em `includes/admin/cla
 
 ### 4. Definições > Cache
 
-- [ ] A página desaparece.
-- [ ] **Reparar o site:** inclui limpar todas as caches. É um só botão, que também corrige as páginas do sistema, acerta a página inicial e corre as tarefas diárias.
-- [ ] **Log:** os números da cache.
+Feita na 1.0.61.
+
+- [x] A página desaparece.
+- [x] **Reparar o site:** inclui limpar todas as caches. É um só botão, que também corrige as páginas do sistema, acerta a página inicial e corre as tarefas diárias.
+- [x] **Log:** os números da cache.
 
 ### 5. Definições > Importar / Exportar
 
