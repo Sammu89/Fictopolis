@@ -36,7 +36,13 @@ Fictopolis adds stories, chapters, member profiles and reader tools to a WordPre
 * Export and import of the content and of the settings.
 * Widgets, shortcodes, and options for colours, fonts and page layout.
 
-The plugin comes in English, European Portuguese and French.
+= For a single author =
+
+Individual use is for a site where only its owner publishes. It closes registrations and hides the community tools. You can turn it on or off at any time.
+
+= Languages =
+
+English, Spanish, French, European Portuguese, Brazilian Portuguese, Indonesian, Filipino, Japanese, Simplified Chinese and Russian. The translations were made with AI and still need a review by native speakers. Corrections are welcome on [GitHub](https://github.com/Sammu89/fictopolis/issues).
 
 == Installation ==
 
@@ -56,9 +62,30 @@ The plugin shows its pages inside the header and the footer of your theme. You c
 
 They stay in the database. To erase them, use the option to delete all the data in Fictopolis > Settings before you delete the plugin.
 
+= Do authors and readers need the WordPress admin area? =
+
+No. They register, log in, write, read and manage their account on the pages of the site. Only moderators and administrators use the admin area.
+
+= Can an author move their stories to another site? =
+
+Yes, if the other site also uses this plugin. Authors export their own stories from their dashboard. Administrators can export and import the whole archive, in several files if the server has low limits.
+
 = Does it slow down the rest of the site? =
 
 Its scripts and styles load only on its own pages, and on the pages where you place one of its shortcodes or widgets.
+
+== Screenshots ==
+
+1. The home page of the archive, with featured stories, search and the latest updates.
+2. The list of stories, with filters for fandom, genre, language, status, age rating and content warnings.
+3. The page of a story, with its cover, summary, details and chapters.
+4. A chapter on a computer and on a phone.
+5. Reading mode, where the reader sets the size and the width of the text.
+6. Comments under a chapter, with replies from the author.
+7. The dashboard of an author, on the pages of the site.
+8. The chapter form, with the publication date and the text editor.
+9. A collection of stories made by a reader.
+10. The Layout screen, where administrators choose colors, fonts, corners and page layouts.
 
 == External services ==
 
