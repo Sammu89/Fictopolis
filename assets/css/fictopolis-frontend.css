@@ -8269,6 +8269,15 @@ ol.fictop-list-stories {
 	grid-column: 1 / -1;
 }
 
+/* In a layout from the block editor, these lines are paragraphs. */
+.fictop-story-stats > p,
+.fictop-story-taxonomies-group > p,
+.fictop-chapter-meta > p,
+.fictop-profile-meta > p {
+	margin: 0;
+	line-height: inherit;
+}
+
 .fictop-story-taxonomy-row strong {
 	color: var(--color-text-muted);
 	font-weight: 400;

@@ -135,10 +135,11 @@ class Fictop_Appearance_Admin {
 
 		foreach ( Fictop_Layouts::get_pages() as $page => $settings ) :
 			$layouts = $settings['layouts'];
-			if ( Fictop_Layouts::has_custom_template( $page ) ) {
+			$has_own = in_array( $page, Fictop_Own_Layouts::PAGES, true );
+			if ( $has_own && Fictop_Own_Layouts::is_ready( $page ) ) {
 				$layouts['custom'] = array(
-					'label'       => __( 'Custom', 'fictopolis' ),
-					'description' => __( 'Your version, from the Page Templates tab.', 'fictopolis' ),
+					'label'       => __( 'My layout', 'fictopolis' ),
+					'description' => __( 'The one you made in the WordPress editor.', 'fictopolis' ),
 				);
 			}
 			?>
@@ -155,8 +156,20 @@ class Fictop_Appearance_Admin {
 						</label>
 					<?php endforeach; ?>
 				</fieldset>
+				<?php
+				if ( $has_own ) {
+					self::render_own_layout( $page );
+				}
+				?>
 			</div>
 		<?php endforeach; ?>
+
+		<div class="fictop-panel">
+			<?php self::render_title( __( 'Why can I not make my own list layout?', 'fictopolis' ), __( 'In the lists, the order of the information is fixed.', 'fictopolis' ) ); ?>
+			<div class="fictop-panel-body">
+				<?php self::render_limits( __( 'choose the layout, the colors and the letters, and which information shows, in "What shows".', 'fictopolis' ), __( 'change the order of the information, or hide the title and the author.', 'fictopolis' ) ); ?>
+			</div>
+		</div>
 
 		<div class="fictop-panel">
 			<?php self::render_title( __( 'On all the pages', 'fictopolis' ) ); ?>
@@ -205,6 +218,81 @@ class Fictop_Appearance_Admin {
 					</select>
 				</div>
 			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show the button that opens the administrator's own layout of a page, what it can have, and its pieces.
+	 *
+	 * @param string $page Page: 'story', 'chapter' or 'profile'.
+	 * @return void
+	 */
+	private static function render_own_layout( $page ) {
+		$post = Fictop_Own_Layouts::get_post( $page );
+		if ( ! $post ) {
+			$text = __( 'Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved.', 'fictopolis' );
+		} elseif ( ! Fictop_Own_Layouts::is_ready( $page ) ) {
+			$text = __( 'Your layout is still a draft, and visitors do not see it. Open it and publish it to use it.', 'fictopolis' );
+		} elseif ( 'custom' === Fictop_Layouts::get( $page ) ) {
+			$text = __( 'Visitors see your layout. If you go back to the ready-made one, yours stays saved.', 'fictopolis' );
+		} else {
+			$text = __( 'Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save.', 'fictopolis' );
+		}
+		$cannot = 'chapter' === $page
+			? __( 'take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript).', 'fictopolis' )
+			: __( 'add programs (JavaScript) to the layout. They are taken out when you save, for safety.', 'fictopolis' );
+		?>
+		<div class="fictop-own-layout">
+			<h3><?php echo esc_html( $post ? __( 'My layout', 'fictopolis' ) : __( 'Make my own layout', 'fictopolis' ) ); ?></h3>
+			<p><?php echo esc_html( $text ); ?></p>
+			<p>
+				<a class="button" href="<?php echo esc_url( Fictop_Own_Layouts::get_action_url( 'fictop_open_own_layout', $page ) ); ?>"><?php esc_html_e( 'Open in the WordPress editor', 'fictopolis' ); ?></a>
+				<?php if ( 'custom' === Fictop_Layouts::get( $page ) ) : ?>
+					<a class="button" href="<?php echo esc_url( Fictop_Own_Layouts::get_action_url( 'fictop_use_ready_layout', $page ) ); ?>"><?php esc_html_e( 'Go back to the ready-made layout', 'fictopolis' ); ?></a>
+				<?php endif; ?>
+			</p>
+			<?php self::render_limits( __( 'change the order of the pieces, take pieces out and add others, text or pictures.', 'fictopolis' ), $cannot ); ?>
+			<details class="fictop-pieces">
+				<summary><?php esc_html_e( 'Pieces that you can use', 'fictopolis' ); ?></summary>
+				<p><?php esc_html_e( 'In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece.', 'fictopolis' ); ?></p>
+				<div class="fictop-pieces-groups">
+					<?php foreach ( Fictop_Pieces::get_groups( $page ) as $group ) : ?>
+						<section>
+							<h4><?php echo esc_html( $group['label'] ); ?></h4>
+							<ul>
+								<?php foreach ( $group['pieces'] as $shortcode => $texts ) : ?>
+									<li>
+										<div>
+											<strong><?php echo esc_html( $texts[0] ); ?></strong>
+											<span><?php echo esc_html( $texts[1] ); ?></span>
+											<code>[<?php echo esc_html( $shortcode ); ?>]</code>
+										</div>
+										<?php /* translators: %s: name of a piece of the page */ ?>
+										<button type="button" class="button" data-fictop-copy="[<?php echo esc_attr( $shortcode ); ?>]" aria-label="<?php echo esc_attr( sprintf( __( 'Copy: %s', 'fictopolis' ), $texts[0] ) ); ?>"><?php esc_html_e( 'Copy', 'fictopolis' ); ?></button>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</section>
+					<?php endforeach; ?>
+				</div>
+			</details>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show what the administrator can and cannot do.
+	 *
+	 * @param string $can    What they can do.
+	 * @param string $cannot What they cannot do.
+	 * @return void
+	 */
+	private static function render_limits( $can, $cannot ) {
+		?>
+		<div class="fictop-limits">
+			<p><span aria-hidden="true">✅</span> <strong><?php esc_html_e( 'You can:', 'fictopolis' ); ?></strong> <?php echo esc_html( $can ); ?></p>
+			<p><span aria-hidden="true">🚫</span> <strong><?php esc_html_e( 'You cannot:', 'fictopolis' ); ?></strong> <?php echo esc_html( $cannot ); ?></p>
 		</div>
 		<?php
 	}

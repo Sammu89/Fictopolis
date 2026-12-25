@@ -3,7 +3,7 @@
  * Template: View User Profile
  *
  * This template contains two parts:
- * 1. Default content function (for admin settings)
+ * 1. The template of the ready-made layout (for admin settings)
  * 2. PHP logic and rendering (for frontend display)
  *
  * @package Fictopolis
@@ -15,13 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get default user-editable content template
+ * Get the template of the ready-made profile layout
  *
- * This function returns the default HTML/shortcode template.
- * This content gets saved to the database and is editable by users.
- * This function can be called safely from admin settings.
+ * An administrator can edit a copy of it in the block editor (see Fictop_Own_Layouts).
  *
- * @return string Default template HTML
+ * @return string Template with shortcodes.
  */
 function fictop_get_default_profile_view_template() {
 	ob_start();
@@ -91,15 +89,8 @@ if ( ! $user ) {
 	return;
 }
 
-// Load user-customized template from database, or use default
-$template = get_option( 'fictop_shortcode_profile_view', '' );
-
-if ( empty( $template ) ) {
-	$template = fictop_get_default_profile_view_template();
-}
-
-$user_id = $user->ID;
-$template = fictop_inject_dynamic_action_buttons_placeholder( $template, 'view-profile' );
+$template = Fictop_Layouts::get_template( 'profile' );
+$user_id  = $user->ID;
 
 fictop_render_page_header( 'view-profile', array(
 	'user_id'  => $user_id,
@@ -114,5 +105,4 @@ fictop_render_moderation_controls( 'view-profile', array( 'user_id' => $user_id 
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
 $rendered_template = str_replace( '[fictopolis-action-buttons]', $action_buttons_markup, $rendered_template );
-$rendered_template = str_replace( '[content-actions]', $action_buttons_markup, $rendered_template );
 echo $rendered_template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

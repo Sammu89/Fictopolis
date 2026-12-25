@@ -20,6 +20,7 @@ class LayoutsTest extends Fictop_Test_Case {
 			array(
 				'story'      => 'light',
 				'chapter'    => 'centred',
+				'profile'    => 'standard',
 				'list'       => 'cards',
 				'list_phone' => 'covers',
 			),
@@ -27,57 +28,106 @@ class LayoutsTest extends Fictop_Test_Case {
 		);
 	}
 
-	public function test_only_a_changed_template_becomes_the_custom_layout() {
-		$template = wp_kses_post( Fictop_Layouts::get_template( 'story' ) );
-		Fictop_Layouts::save_template( 'story', str_replace( "\n", "\r\n", $template ) );
-		$this->assertFalse( Fictop_Layouts::has_custom_template( 'story' ) );
-		$this->assertSame( 'cover', Fictop_Layouts::get( 'story' ) );
-
-		Fictop_Layouts::save_template( 'story', $template . '<p>Mine</p>' );
-		$this->assertSame( 'custom', Fictop_Layouts::get( 'story' ) );
-		$this->assertStringContainsString( '<p>Mine</p>', Fictop_Layouts::get_template( 'story' ) );
-
-		// Another layout keeps the version of the administrator, also after the form is saved again.
-		Fictop_Layouts::set( 'story', 'light' );
-		$this->assertStringContainsString( 'fictop-story-page--light', Fictop_Layouts::get_template( 'story' ) );
-		Fictop_Layouts::save_template( 'story', Fictop_Layouts::get_template_to_edit( 'story' ) );
-		$this->assertSame( 'light', Fictop_Layouts::get( 'story' ) );
-		$this->assertStringContainsString( '<p>Mine</p>', Fictop_Layouts::get_template_to_edit( 'story' ) );
-
-		Fictop_Layouts::set( 'story', 'custom' );
-		delete_option( Fictop_Layouts::TEMPLATE_OPTIONS['story'] );
-		$this->assertSame( 'cover', Fictop_Layouts::get( 'story' ) );
+	/**
+	 * Log in an administrator, who can make layouts.
+	 */
+	private function log_in_administrator() {
+		$administrator = get_user_by( 'id', $this->create_user( 'administrator', 'administrator' ) );
+		$administrator->add_cap( 'manage_fictopolis_settings' );
+		wp_set_current_user( $administrator->ID );
 	}
 
-	public function test_saved_form_keeps_all_the_html_of_the_layouts() {
-		foreach ( array( 'story', 'chapter' ) as $page ) {
+	/**
+	 * Save a layout as the block editor does.
+	 */
+	private function save_layout( $post_id, $fields ) {
+		$request = new WP_REST_Request( 'POST', '/wp/v2/' . Fictop_Own_Layouts::POST_TYPE . '/' . $post_id );
+		$request->set_body_params( $fields );
+		return rest_do_request( $request );
+	}
+
+	public function test_own_layout_is_used_after_it_is_published() {
+		$this->log_in_administrator();
+		$post_id = Fictop_Own_Layouts::create( 'story' );
+		$this->assertSame( 'cover', Fictop_Layouts::get( 'story' ) );
+
+		$content  = get_post( $post_id )->post_content . "\n<!-- wp:paragraph -->\n<p>Mine</p>\n<!-- /wp:paragraph --><!-- wp:html --><script>alert(1)</script><!-- /wp:html -->";
+		$response = $this->save_layout( $post_id, array( 'status' => 'publish', 'content' => $content ) );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'custom', Fictop_Layouts::get( 'story' ) );
+		$this->assertStringContainsString( '>Mine</p>', Fictop_Layouts::get_template( 'story' ) );
+		$this->assertStringNotContainsString( '<script', Fictop_Layouts::get_template( 'story' ) );
+
+		// A ready-made layout keeps the one of the administrator, also when it is saved again.
+		Fictop_Layouts::set( 'story', 'light' );
+		$this->save_layout( $post_id, array( 'content' => $content . '<!-- wp:spacer /-->' ) );
+		$this->assertStringContainsString( 'fictop-story-page--light', Fictop_Layouts::get_template( 'story' ) );
+		$this->assertTrue( Fictop_Own_Layouts::is_ready( 'story' ) );
+
+		// In the trash, the page has a ready-made layout.
+		Fictop_Layouts::set( 'story', 'custom' );
+		wp_trash_post( $post_id );
+		$this->assertSame( 'cover', Fictop_Layouts::get( 'story' ) );
+		$this->assertNull( Fictop_Own_Layouts::get_post( 'story' ) );
+	}
+
+	public function test_chapter_layout_needs_the_text_of_the_chapter() {
+		$this->log_in_administrator();
+		$post_id  = Fictop_Own_Layouts::create( 'chapter' );
+		$content  = get_post( $post_id )->post_content;
+		$response = $this->save_layout( $post_id, array( 'content' => str_replace( '[fictop-chapter-content]', '', $content ), 'status' => 'publish' ) );
+
+		$this->assertSame( 'fictop_no_chapter_text', $response->get_data()['code'] );
+		$this->assertSame( $content, get_post( $post_id )->post_content );
+		$this->assertSame( 'draft', get_post_status( $post_id ) );
+		$this->assertSame( 200, $this->save_layout( $post_id, array( 'content' => $content ) )->get_status() );
+	}
+
+	public function test_only_administrators_change_layouts() {
+		$this->log_in_administrator();
+		$post_id = Fictop_Own_Layouts::create( 'story' );
+		wp_set_current_user( $this->create_user( 'moderator', 'fictopolis_moderator' ) );
+
+		$this->assertSame( 403, $this->save_layout( $post_id, array( 'content' => 'Mine' ) )->get_status() );
+		$this->assertFalse( current_user_can( 'edit_post', $post_id ) );
+	}
+
+	public function test_copy_has_the_classes_and_the_pieces_of_the_ready_made_layout() {
+		foreach ( Fictop_Own_Layouts::PAGES as $page ) {
 			foreach ( array_keys( Fictop_Layouts::get_pages()[ $page ]['layouts'] ) as $layout ) {
 				Fictop_Layouts::set( $page, $layout );
-				$template = Fictop_Layouts::get_template( $page );
-				$this->assertStringContainsString( '--' . $layout . '"', $template );
-				$this->assertSame( $this->get_words( $template ), $this->get_words( wp_kses_post( $template ) ) );
+				$ready   = Fictop_Layouts::get_template( $page );
+				$post_id = Fictop_Own_Layouts::create( $page );
+				$this->assertSame( get_post( $post_id )->post_content, wp_kses_post( get_post( $post_id )->post_content ) );
+
+				$own = Fictop_Own_Layouts::get_template( $page );
+				foreach ( array( '/\[[^\]]+\]/', '/ class="fictop-[^"]+"/' ) as $pattern ) {
+					$this->assertSame( $this->find( $pattern, $ready ), $this->find( $pattern, $own ) );
+				}
+				$this->assertSame( $this->get_text( $ready ), $this->get_text( $own ) );
 			}
 		}
 	}
 
-	/**
-	 * Get the pieces of the HTML in alphabetical order, because WordPress can change the order of the attributes.
-	 */
-	private function get_words( $html ) {
-		$words = preg_split( '/[\s<>]+/', $html, -1, PREG_SPLIT_NO_EMPTY );
-		sort( $words );
-		return $words;
+	private function find( $pattern, $html ) {
+		preg_match_all( $pattern, $html, $matches );
+		return $matches[0];
 	}
 
-	public function test_upgrade_keeps_a_changed_template() {
-		update_option( 'fictop_shortcode_story_view', '<div class="fictop-story-single">Mine [chapters-list]</div>' );
-		update_option( Fictop_Database_Setup::VERSION_OPTION, '2.16.0' );
+	private function get_text( $html ) {
+		return preg_replace( '/\s+/', '', wp_strip_all_tags( $html ) );
+	}
 
-		Fictop_Database_Setup::init();
-
-		$this->assertSame( 'custom', Fictop_Layouts::get( 'story' ) );
-		$this->assertSame( 'centred', Fictop_Layouts::get( 'chapter' ) );
-		$this->assertStringContainsString( 'Mine', Fictop_Layouts::get_template( 'story' ) );
+	public function test_all_the_pieces_exist() {
+		foreach ( Fictop_Own_Layouts::PAGES as $page ) {
+			$pieces = array_merge( ...array_values( wp_list_pluck( Fictop_Pieces::get_groups( $page ), 'pieces' ) ) );
+			foreach ( array_keys( $pieces ) as $shortcode ) {
+				// The templates put the buttons of the page themselves.
+				$this->assertTrue( 'fictopolis-action-buttons' === $shortcode || shortcode_exists( $shortcode ), $shortcode );
+			}
+			preg_match_all( '/\[([\w-]+)/', Fictop_Layouts::get_template( $page ), $used );
+			$this->assertSame( array(), array_diff( $used[1], array_keys( $pieces ) ) );
+		}
 	}
 
 	public function test_drawn_cover_is_always_the_same_for_a_story() {

@@ -1633,11 +1633,6 @@ msgctxt "settings tab"
 msgid "Log"
 msgstr "Registro"
 
-#: includes/class-fictop-admin.php:561
-#: includes/class-fictop-settings.php:2213
-msgid "Page Templates"
-msgstr "Plantillas de página"
-
 #: includes/class-fictop-admin.php:564
 #: includes/class-fictop-settings.php:2006
 msgid "Email Templates"
@@ -1654,6 +1649,31 @@ msgstr "Color principal"
 #: includes/class-fictop-admin.php:619
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "Se usa en los botones, los enlaces y la parte superior de cada historia. El texto que va encima se vuelve blanco u oscuro por sí solo, para que siempre se pueda leer."
+
+#: includes/admin/class-fictop-appearance-admin.php:141
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "My layout"
+msgstr "Mi diseño"
+
+#: includes/admin/class-fictop-appearance-admin.php:142
+msgid "The one you made in the WordPress editor."
+msgstr "El que hiciste en el editor de WordPress."
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Why can I not make my own list layout?"
+msgstr "¿Por qué no puedo hacer mi propio diseño de lista?"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "In the lists, the order of the information is fixed."
+msgstr "En las listas, el orden de la información es fijo."
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
+msgstr "elegir el diseño, los colores y la letra, y qué información aparece, en «Qué se ve»."
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "change the order of the information, or hide the title and the author."
+msgstr "cambiar el orden de la información, ni ocultar el título y el autor."
 
 #: includes/class-fictop-admin.php:624
 msgid "Background"
@@ -1682,14 +1702,6 @@ msgstr "Las esquinas de los botones y de las cajas."
 #: includes/admin/class-fictop-appearance-admin.php:98
 msgid "They apply to all the pages of the stories."
 msgstr "Se aplican a todas las páginas de las historias."
-
-#: includes/class-fictop-admin.php:672
-msgid "Custom"
-msgstr "Personalizado"
-
-#: includes/class-fictop-admin.php:673
-msgid "Your version, from the Page Templates tab."
-msgstr "Tu versión, de la pestaña Plantillas de página."
 
 #: includes/admin/class-fictop-appearance-admin.php:162
 msgid "On all the pages"
@@ -4113,14 +4125,6 @@ msgstr "Seguidores"
 msgid "Comments"
 msgstr "Comentarios"
 
-#: includes/class-fictop-database-setup.php:1365
-msgid "Visible since:"
-msgstr "Visible desde:"
-
-#: includes/class-fictop-database-setup.php:1365
-msgid "Rate this chapter"
-msgstr "Valora este capítulo"
-
 #: includes/class-fictop-database-setup.php:1439
 msgid "Failed to create reports table."
 msgstr "No se pudo crear la tabla de denuncias."
@@ -5172,6 +5176,18 @@ msgstr "Franja con imagen"
 #: includes/class-fictop-layouts.php:92
 msgid "The title on the left and a low picture, cut at the top and bottom."
 msgstr "El título a la izquierda y una imagen baja, recortada por arriba y por abajo."
+
+#: includes/class-fictop-layouts.php:90
+msgid "Profile page"
+msgstr "Página del perfil"
+
+#: includes/class-fictop-layouts.php:94
+msgid "Simple"
+msgstr "Sencillo"
+
+#: includes/class-fictop-layouts.php:95
+msgid "The photo next to the name, and the stories below."
+msgstr "La foto al lado del nombre, y las historias debajo."
 
 #: includes/class-fictop-layouts.php:97
 msgid "Story lists on computers"
@@ -6355,6 +6371,35 @@ msgstr "%1$s respondió a tu comentario en «%2$s»"
 msgid "%1$s commented on \"%2$s\""
 msgstr "%1$s comentó en «%2$s»"
 
+#: includes/class-fictop-own-layouts.php:67
+msgid "Layouts"
+msgstr "Diseños"
+
+#: includes/class-fictop-own-layouts.php:276
+msgid "The layout was not saved, because it does not have the text of the chapter. Add the piece \"Chapter text\" with the + button."
+msgstr "El diseño no se guardó, porque no tiene el texto del capítulo. Añade la pieza «Texto del capítulo» con el botón +."
+
+#: includes/class-fictop-own-layouts.php:463
+#: includes/class-fictop-own-layouts.php:464
+#: includes/class-fictop-own-layouts.php:465
+msgid "Top"
+msgstr "Parte de arriba"
+
+#: includes/class-fictop-own-layouts.php:466
+msgid "Columns"
+msgstr "Columnas"
+
+#: includes/class-fictop-own-layouts.php:467
+#: includes/class-fictop-pieces.php:90
+#: includes/class-fictop-pieces.php:202
+msgid "Numbers"
+msgstr "Números"
+
+#: includes/class-fictop-own-layouts.php:469
+#: includes/class-fictop-pieces.php:136
+msgid "Chapter text"
+msgstr "Texto del capítulo"
+
 #: includes/class-fictop-permalinks-check.php:123
 msgid "Fictopolis requires Pretty Permalinks to be enabled to function correctly."
 msgstr "Fictopolis necesita que los enlaces permanentes amigables estén activados para funcionar bien."
@@ -6390,6 +6435,219 @@ msgstr "Los enlaces permanentes amigables ya están activados."
 #, php-format
 msgid "Your permalink structure is now set to %s. The Fictopolis plugin is now fully active and ready to use."
 msgstr "La estructura de tus enlaces permanentes ahora es %s. Fictopolis está activo y listo para usarse."
+
+#: includes/class-fictop-pieces.php:27
+msgid "About the author"
+msgstr "Sobre el autor"
+
+#: includes/class-fictop-pieces.php:29
+msgid "Photo of the author"
+msgstr "Foto del autor"
+
+#: includes/class-fictop-pieces.php:29
+msgid "The picture of the author"
+msgstr "La imagen del autor"
+
+#: includes/class-fictop-pieces.php:30
+msgid "Text of the author"
+msgstr "Texto del autor"
+
+#: includes/class-fictop-pieces.php:30
+msgid "What the author wrote about themselves"
+msgstr "Lo que el autor escribió sobre sí"
+
+#: includes/class-fictop-pieces.php:35
+msgid "On any page"
+msgstr "En cualquier página"
+
+#: includes/class-fictop-pieces.php:37
+msgid "Trending stories"
+msgstr "Historias en tendencia"
+
+#: includes/class-fictop-pieces.php:37
+msgid "The most read in these days"
+msgstr "Las más leídas estos días"
+
+#: includes/class-fictop-pieces.php:38
+msgid "Most viewed"
+msgstr "Más vistas"
+
+#: includes/class-fictop-pieces.php:38
+msgid "The most read of all time"
+msgstr "Las más leídas de siempre"
+
+#: includes/class-fictop-pieces.php:39
+msgid "The ones with the most followers"
+msgstr "Las que tienen más seguidores"
+
+#: includes/class-fictop-pieces.php:40
+msgid "Best ratings"
+msgstr "Mejores notas"
+
+#: includes/class-fictop-pieces.php:40
+msgid "The ones with the best rating"
+msgstr "Las que tienen mejor nota"
+
+#: includes/class-fictop-pieces.php:57
+msgid "Title and author"
+msgstr "Título y autor"
+
+#: includes/class-fictop-pieces.php:57
+msgid "The name of the story, the author and the dates"
+msgstr "El nombre de la historia, el autor y las fechas"
+
+#: includes/class-fictop-pieces.php:58
+msgid "Only the name, with a link to the profile"
+msgstr "Solo el nombre, con enlace al perfil"
+
+#: includes/class-fictop-pieces.php:59
+msgid "The picture of the story"
+msgstr "La imagen de la historia"
+
+#: includes/class-fictop-pieces.php:60
+#: includes/class-fictop-pieces.php:153
+msgid "Small cover"
+msgstr "Portada pequeña"
+
+#: includes/class-fictop-pieces.php:60
+msgid "The cover in a small size"
+msgstr "La portada en tamaño pequeño"
+
+#: includes/class-fictop-pieces.php:61
+msgid "The text that presents the story"
+msgstr "El texto que presenta la historia"
+
+#: includes/class-fictop-pieces.php:62
+msgid "Example: Ongoing"
+msgstr "Ejemplo: En curso"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Featured badge"
+msgstr "Distintivo de destacada"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Only shows on featured stories"
+msgstr "Solo aparece en las historias destacadas"
+
+#: includes/class-fictop-pieces.php:64
+#: includes/class-fictop-pieces.php:141
+msgid "When it was published"
+msgstr "Cuándo se publicó"
+
+#: includes/class-fictop-pieces.php:65
+#: includes/class-fictop-pieces.php:142
+msgid "Last update"
+msgstr "Última actualización"
+
+#: includes/class-fictop-pieces.php:65
+msgid "When it last changed"
+msgstr "Cuándo cambió por última vez"
+
+#: includes/class-fictop-pieces.php:71
+msgid "Example: Romance, Mystery"
+msgstr "Ejemplo: Romance, Misterio"
+
+#: includes/class-fictop-pieces.php:72
+msgid "Example: Harry Potter"
+msgstr "Ejemplo: Harry Potter"
+
+#: includes/class-fictop-pieces.php:73
+msgid "Example: 16+"
+msgstr "Ejemplo: 16+"
+
+#: includes/class-fictop-pieces.php:74
+msgid "Example: Violence"
+msgstr "Ejemplo: Violencia"
+
+#: includes/class-fictop-pieces.php:75
+msgid "The words that the author chose"
+msgstr "Las palabras que eligió el autor"
+
+#: includes/class-fictop-pieces.php:76
+msgid "The language it is written in"
+msgstr "El idioma en que está escrita"
+
+#: includes/class-fictop-pieces.php:77
+msgid "All the categories together"
+msgstr "Todas las categorías juntas"
+
+#: includes/class-fictop-pieces.php:77
+msgid "Everything above, in one list"
+msgstr "Todo lo de arriba, en una sola lista"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Start reading"
+msgstr "Empezar a leer"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Button to the first chapter"
+msgstr "Botón al primer capítulo"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Latest chapter"
+msgstr "Último capítulo"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Button to the most recent chapter"
+msgstr "Botón al capítulo más reciente"
+
+#: includes/class-fictop-pieces.php:85
+msgid "List of chapters"
+msgstr "Lista de capítulos"
+
+#: includes/class-fictop-pieces.php:85
+msgid "All the chapters, with links"
+msgstr "Todos los capítulos, con enlaces"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "Go to the chapter"
+msgstr "Ir al capítulo"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "A box to choose the chapter"
+msgstr "Una caja para elegir el capítulo"
+
+#: includes/class-fictop-pieces.php:92
+msgid "Example: 12"
+msgstr "Ejemplo: 12"
+
+#: includes/class-fictop-pieces.php:93
+msgid "Example: 45,000"
+msgstr "Ejemplo: 45 000"
+
+#: includes/class-fictop-pieces.php:94
+#: includes/class-fictop-pieces.php:143
+msgid "How many times it was seen"
+msgstr "Cuántas veces se ha visto"
+
+#: includes/class-fictop-pieces.php:95
+msgid "How many likes it got"
+msgstr "Cuántos me gusta recibió"
+
+#: includes/class-fictop-pieces.php:96
+msgid "How many people follow it"
+msgstr "Cuántas personas la siguen"
+
+#: includes/class-fictop-pieces.php:97
+msgid "The stars of the readers"
+msgstr "Las estrellas de los lectores"
+
+#: includes/class-fictop-pieces.php:101
+#: includes/class-fictop-pieces.php:157
+msgid "Buttons and comments"
+msgstr "Botones y comentarios"
+
+#: includes/class-fictop-pieces.php:103
+#: includes/class-fictop-pieces.php:161
+#: includes/class-fictop-pieces.php:188
+msgid "Buttons of the page"
+msgstr "Botones de la página"
+
+#: includes/class-fictop-pieces.php:103
+msgid "Follow, share, RSS, report"
+msgstr "Seguir, compartir, RSS, denunciar"
 
 #: includes/class-fictop-post-types.php:58
 #: includes/class-fictop-post-types.php:124
@@ -6531,6 +6789,212 @@ msgstr "Series"
 msgctxt "singular"
 msgid "Series"
 msgstr "Serie"
+
+#: includes/class-fictop-pieces.php:111
+msgid "The series it belongs to"
+msgstr "La serie a la que pertenece"
+
+#: includes/class-fictop-pieces.php:112
+msgid "The same story in other languages"
+msgstr "La misma historia en otros idiomas"
+
+#: includes/class-fictop-pieces.php:113
+msgid "Save it in a collection"
+msgstr "Guardarla en una colección"
+
+#: includes/class-fictop-pieces.php:114
+#: includes/class-fictop-pieces.php:168
+msgid "Other stories of the author"
+msgstr "Otras historias del autor"
+
+#: includes/class-fictop-pieces.php:120
+msgid "A category that this site created"
+msgstr "Una categoría que creó este sitio"
+
+#: includes/class-fictop-pieces.php:136
+msgid "Required. Without it, there is nothing to read"
+msgstr "Obligatoria. Sin ella, no hay nada que leer"
+
+#: includes/class-fictop-pieces.php:137
+msgid "The name of the chapter"
+msgstr "El nombre del capítulo"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Chapter number"
+msgstr "Número del capítulo"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Example: Chapter 3"
+msgstr "Ejemplo: Capítulo 3"
+
+#: includes/class-fictop-pieces.php:139
+msgid "Chapter picture"
+msgstr "Imagen del capítulo"
+
+#: includes/class-fictop-pieces.php:139
+msgid "The picture at the top, if there is one"
+msgstr "La imagen de arriba, si la hay"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Words and reading time"
+msgstr "Palabras y tiempo de lectura"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Example: 1,200 words, 5 min"
+msgstr "Ejemplo: 1200 palabras, 5 min"
+
+#: includes/class-fictop-pieces.php:142
+msgid "Only shows if it changed later"
+msgstr "Solo aparece si cambió después"
+
+#: includes/class-fictop-pieces.php:144
+msgid "The chapter in other languages"
+msgstr "El capítulo en otros idiomas"
+
+#: includes/class-fictop-pieces.php:148
+msgid "Move through the story"
+msgstr "Moverse por la historia"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Previous and next"
+msgstr "Anterior y siguiente"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Buttons to change chapter"
+msgstr "Botones para cambiar de capítulo"
+
+#: includes/class-fictop-pieces.php:152
+msgid "The name of the story and the author"
+msgstr "El nombre de la historia y el autor"
+
+#: includes/class-fictop-pieces.php:153
+msgid "The cover of the story"
+msgstr "La portada de la historia"
+
+#: includes/class-fictop-pieces.php:159
+msgid "Rate"
+msgstr "Puntuar"
+
+#: includes/class-fictop-pieces.php:159
+msgid "The stars for the reader to vote"
+msgstr "Las estrellas para que el lector vote"
+
+#: includes/class-fictop-pieces.php:160
+msgid "Like and dislike"
+msgstr "Me gusta y no me gusta"
+
+#: includes/class-fictop-pieces.php:160
+msgid "The like buttons"
+msgstr "Los botones de me gusta"
+
+#: includes/class-fictop-pieces.php:161
+msgid "Bookmark, mark as read, share, report"
+msgstr "Marcar, ya leído, compartir, denunciar"
+
+#: includes/class-fictop-pieces.php:166
+msgid "At the end of the chapter"
+msgstr "Al final del capítulo"
+
+#: includes/class-fictop-pieces.php:182
+msgid "Person"
+msgstr "Persona"
+
+#: includes/class-fictop-pieces.php:184
+msgid "Photo"
+msgstr "Foto"
+
+#: includes/class-fictop-pieces.php:184
+msgid "The picture of the member"
+msgstr "La imagen del miembro"
+
+#: includes/class-fictop-pieces.php:185
+msgid "The name that others see"
+msgstr "El nombre que ven los demás"
+
+#: includes/class-fictop-pieces.php:186
+msgid "About me"
+msgstr "Sobre mí"
+
+#: includes/class-fictop-pieces.php:186
+msgid "The text that the person wrote"
+msgstr "El texto que escribió la persona"
+
+#: includes/class-fictop-pieces.php:187
+msgid "Member since"
+msgstr "Miembro desde"
+
+#: includes/class-fictop-pieces.php:187
+msgid "When the account was created"
+msgstr "Cuándo se creó la cuenta"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Follow the author, share, report"
+msgstr "Seguir al autor, compartir, denunciar"
+
+#: includes/class-fictop-pieces.php:194
+msgid "All the stories"
+msgstr "Todas las historias"
+
+#: includes/class-fictop-pieces.php:194
+msgid "The stories of the person"
+msgstr "Las historias de la persona"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories with others"
+msgstr "Historias con otras personas"
+
+#: includes/class-fictop-pieces.php:195
+msgid "The ones written with another person"
+msgstr "Las que escribió con otra persona"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Ongoing stories"
+msgstr "Historias en curso"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Only the ones that have not ended"
+msgstr "Solo las que no han terminado"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Completed stories"
+msgstr "Historias completas"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Only the finished ones"
+msgstr "Solo las terminadas"
+
+#: includes/class-fictop-pieces.php:198
+msgid "Only the featured ones"
+msgstr "Solo las destacadas"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Number of stories"
+msgstr "Número de historias"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Example: 7"
+msgstr "Ejemplo: 7"
+
+#: includes/class-fictop-pieces.php:205
+msgid "Example: 32"
+msgstr "Ejemplo: 32"
+
+#: includes/class-fictop-pieces.php:206
+msgid "Example: 85,000"
+msgstr "Ejemplo: 85 000"
+
+#: includes/class-fictop-pieces.php:207
+#: includes/class-fictop-pieces.php:208
+msgid "Of all the stories together"
+msgstr "De todas las historias juntas"
+
+#: includes/class-fictop-pieces.php:209
+msgid "All the numbers together"
+msgstr "Todos los números juntos"
+
+#: includes/class-fictop-pieces.php:209
+msgid "The numbers in one box"
+msgstr "Los números en una sola caja"
 
 #: includes/class-fictop-post-types.php:190
 msgid "Different stories that are read in order"
@@ -7080,6 +7544,72 @@ msgstr "Abrir Protección"
 msgid "Unit"
 msgstr "Unidad"
 
+#: includes/admin/class-fictop-appearance-admin.php:234
+msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
+msgstr "Abre una copia del diseño ya hecho en el editor de WordPress, el mismo de las páginas. Mueve las piezas, quita las que no quieras y escribe tu texto. No hace falta saber HTML. Puedes volver a un diseño ya hecho en cualquier momento, y el tuyo queda guardado."
+
+#: includes/admin/class-fictop-appearance-admin.php:236
+msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
+msgstr "Tu diseño todavía es un borrador, y los visitantes no lo ven. Ábrelo y publícalo para usarlo."
+
+#: includes/admin/class-fictop-appearance-admin.php:238
+msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
+msgstr "Los visitantes ven tu diseño. Si vuelves al diseño ya hecho, el tuyo queda guardado."
+
+#: includes/admin/class-fictop-appearance-admin.php:240
+msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
+msgstr "Tu diseño está guardado, pero los visitantes ven uno ya hecho. Para usar el tuyo, elígelo arriba y guarda."
+
+#: includes/admin/class-fictop-appearance-admin.php:243
+msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
+msgstr "quitar el texto del capítulo (el plugin avisa y no guarda), ni poner programas (JavaScript)."
+
+#: includes/admin/class-fictop-appearance-admin.php:244
+msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
+msgstr "poner programas (JavaScript) en el diseño. Se quitan al guardar, por seguridad."
+
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "Make my own layout"
+msgstr "Hacer mi propio diseño"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Open in the WordPress editor"
+msgstr "Abrir en el editor de WordPress"
+
+#: includes/admin/class-fictop-appearance-admin.php:252
+msgid "Go back to the ready-made layout"
+msgstr "Volver al diseño ya hecho"
+
+#: includes/admin/class-fictop-appearance-admin.php:255
+msgid "change the order of the pieces, take pieces out and add others, text or pictures."
+msgstr "cambiar el orden de las piezas, quitar piezas y añadir otras, texto o imágenes."
+
+#: includes/admin/class-fictop-appearance-admin.php:257
+msgid "Pieces that you can use"
+msgstr "Piezas que puedes usar"
+
+#: includes/admin/class-fictop-appearance-admin.php:258
+msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
+msgstr "En el editor, estas piezas están en el botón +. Si prefieres escribir, copia el código de la pieza."
+
+#. translators: %s: name of a piece of the page
+#: includes/admin/class-fictop-appearance-admin.php:272
+#, php-format
+msgid "Copy: %s"
+msgstr "Copiar: %s"
+
+#: includes/admin/class-fictop-appearance-admin.php:272
+msgid "Copy"
+msgstr "Copiar"
+
+#: includes/admin/class-fictop-appearance-admin.php:294
+msgid "You can:"
+msgstr "Puedes:"
+
+#: includes/admin/class-fictop-appearance-admin.php:295
+msgid "You cannot:"
+msgstr "No puedes:"
+
 #: includes/admin/class-fictop-appearance-admin.php:220
 msgid "Add Fanfiction to my menu"
 msgstr "Añadir Fanfiction a mi menú"
@@ -7344,42 +7874,6 @@ msgstr "Asunto:"
 msgid "Send a test email to %s?"
 msgstr "¿Enviar un correo de prueba a %s?"
 
-#: includes/class-fictop-settings.php:2214
-msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
-msgstr "Personaliza las plantillas que muestran las historias, los capítulos y los perfiles. Usa shortcodes para crearlas."
-
-#: includes/class-fictop-settings.php:2216
-msgid "The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved."
-msgstr "La primera vez que cambies la plantilla de la historia o del capítulo, esa página empezará a usar tu versión. Puedes volver a un diseño ya preparado cuando quieras, y tu versión queda guardada."
-
-#: includes/class-fictop-settings.php:2217
-msgid "Choose a layout"
-msgstr "Elegir un diseño"
-
-#: includes/class-fictop-settings.php:2229
-msgid "Story View Shortcode Template"
-msgstr "Plantilla de shortcodes de la historia"
-
-#: includes/class-fictop-settings.php:2247
-msgid "Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "Personaliza cómo se muestra cada historia. El diseño se hace con shortcodes. Shortcodes disponibles:"
-
-#: includes/class-fictop-settings.php:2264
-msgid "Chapter View Shortcode Template"
-msgstr "Plantilla de shortcodes del capítulo"
-
-#: includes/class-fictop-settings.php:2282
-msgid "Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "Personaliza cómo se muestra cada capítulo. El diseño se hace con shortcodes. Shortcodes disponibles:"
-
-#: includes/class-fictop-settings.php:2298
-msgid "Profile View Shortcode Template"
-msgstr "Plantilla de shortcodes del perfil"
-
-#: includes/class-fictop-settings.php:2332
-msgid "Save Page Templates"
-msgstr "Guardar plantillas de página"
-
 #: includes/class-fictop-settings.php:2632
 #: includes/class-fictop-settings.php:2970
 #: includes/class-fictop-settings.php:3022
@@ -7398,10 +7892,6 @@ msgstr "Fanfiction ya está en el menú."
 #: includes/class-fictop-settings.php:2824
 msgid "Fanfiction could not be added to the menu."
 msgstr "No se pudo añadir Fanfiction al menú."
-
-#: includes/class-fictop-settings.php:2833
-msgid "Template reset to default."
-msgstr "Plantilla restablecida."
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -10573,6 +11063,19 @@ msgstr "Seguir al autor"
 msgid "Follow"
 msgstr "Seguir"
 
+#: includes/class-fictop-pieces.php:104
+msgid "Only the button to follow"
+msgstr "Solo el botón de seguir"
+
+#: includes/class-fictop-pieces.php:105
+#: includes/class-fictop-pieces.php:162
+msgid "Read and write comments"
+msgstr "Leer y escribir comentarios"
+
+#: includes/class-fictop-pieces.php:109
+msgid "Links to other stories"
+msgstr "Enlaces a otras historias"
+
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
@@ -12988,6 +13491,10 @@ msgstr "¿Seguro que quieres eliminar este idioma? Las historias que lo usan se 
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "¿Seguro que quieres eliminar los idiomas seleccionados?"
 
+#: assets/js/admin/options.js:25
+msgid "Copied"
+msgstr "Copiado"
+
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "Reconstruyendo…"
@@ -13779,14 +14286,6 @@ msgstr "Varias personas publican historias, se siguen y trabajan juntas, y los m
 #: includes/class-fictop-wizard.php:963
 msgid "Only me (individual use)"
 msgstr "Solo yo (uso individual)"
-
-#: includes/class-fictop-settings.php:2285
-msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
-msgstr "Conserva [fictop-chapter-content]. Sin él, la página no muestra el texto del capítulo."
-
-#: includes/class-fictop-settings.php:2316
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "Personaliza cómo se muestran los perfiles. El diseño se hace con shortcodes. Shortcodes disponibles:"
 
 #: includes/class-fictop-taxonomies-admin.php:717
 msgid "Display story status"

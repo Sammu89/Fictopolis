@@ -1631,11 +1631,6 @@ msgctxt "settings tab"
 msgid "Log"
 msgstr "ログ"
 
-#: includes/class-fictop-admin.php:561
-#: includes/class-fictop-settings.php:2213
-msgid "Page Templates"
-msgstr "ページテンプレート"
-
 #: includes/class-fictop-admin.php:564
 #: includes/class-fictop-settings.php:2006
 msgid "Email Templates"
@@ -1652,6 +1647,31 @@ msgstr "メインカラー"
 #: includes/class-fictop-admin.php:619
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "ボタン、リンク、各作品の上部に使われます。上に載る文字は、常に読みやすいように自動で白か濃い色になります。"
+
+#: includes/admin/class-fictop-appearance-admin.php:141
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "My layout"
+msgstr "自分のレイアウト"
+
+#: includes/admin/class-fictop-appearance-admin.php:142
+msgid "The one you made in the WordPress editor."
+msgstr "WordPress のエディターで作ったものです。"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Why can I not make my own list layout?"
+msgstr "一覧のレイアウトを自分で作れないのはなぜですか?"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "In the lists, the order of the information is fixed."
+msgstr "一覧では、情報の順番が決まっています。"
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
+msgstr "レイアウト、色と文字、表示する情報(「表示する内容」)を選ぶこと。"
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "change the order of the information, or hide the title and the author."
+msgstr "情報の順番を変えること、タイトルと作者を隠すこと。"
 
 #: includes/class-fictop-admin.php:624
 msgid "Background"
@@ -1680,14 +1700,6 @@ msgstr "ボタンと枠の角の形です。"
 #: includes/admin/class-fictop-appearance-admin.php:98
 msgid "They apply to all the pages of the stories."
 msgstr "作品のすべてのページに適用されます。"
-
-#: includes/class-fictop-admin.php:672
-msgid "Custom"
-msgstr "カスタム"
-
-#: includes/class-fictop-admin.php:673
-msgid "Your version, from the Page Templates tab."
-msgstr "ページテンプレートのタブで作成した独自版です。"
 
 #: includes/admin/class-fictop-appearance-admin.php:162
 msgid "On all the pages"
@@ -4104,14 +4116,6 @@ msgstr "フォロワー"
 msgid "Comments"
 msgstr "コメント"
 
-#: includes/class-fictop-database-setup.php:1365
-msgid "Visible since:"
-msgstr "公開日："
-
-#: includes/class-fictop-database-setup.php:1365
-msgid "Rate this chapter"
-msgstr "この章を評価"
-
 #: includes/class-fictop-database-setup.php:1439
 msgid "Failed to create reports table."
 msgstr "通報のテーブルを作成できませんでした。"
@@ -5158,6 +5162,18 @@ msgstr "画像の帯"
 #: includes/class-fictop-layouts.php:92
 msgid "The title on the left and a low picture, cut at the top and bottom."
 msgstr "左にタイトル、上下を切り取った低めの画像。"
+
+#: includes/class-fictop-layouts.php:90
+msgid "Profile page"
+msgstr "プロフィールページ"
+
+#: includes/class-fictop-layouts.php:94
+msgid "Simple"
+msgstr "シンプル"
+
+#: includes/class-fictop-layouts.php:95
+msgid "The photo next to the name, and the stories below."
+msgstr "名前の横に写真、その下に作品。"
 
 #: includes/class-fictop-layouts.php:97
 msgid "Story lists on computers"
@@ -6335,6 +6351,35 @@ msgstr "%1$s さんが「%2$s」のあなたのコメントに返信しました
 msgid "%1$s commented on \"%2$s\""
 msgstr "%1$s さんが「%2$s」にコメントしました"
 
+#: includes/class-fictop-own-layouts.php:67
+msgid "Layouts"
+msgstr "レイアウト"
+
+#: includes/class-fictop-own-layouts.php:276
+msgid "The layout was not saved, because it does not have the text of the chapter. Add the piece \"Chapter text\" with the + button."
+msgstr "章の本文がないため、レイアウトは保存されませんでした。+ ボタンで部品「章の本文」を加えてください。"
+
+#: includes/class-fictop-own-layouts.php:463
+#: includes/class-fictop-own-layouts.php:464
+#: includes/class-fictop-own-layouts.php:465
+msgid "Top"
+msgstr "上の部分"
+
+#: includes/class-fictop-own-layouts.php:466
+msgid "Columns"
+msgstr "列"
+
+#: includes/class-fictop-own-layouts.php:467
+#: includes/class-fictop-pieces.php:90
+#: includes/class-fictop-pieces.php:202
+msgid "Numbers"
+msgstr "数"
+
+#: includes/class-fictop-own-layouts.php:469
+#: includes/class-fictop-pieces.php:136
+msgid "Chapter text"
+msgstr "章の本文"
+
 #: includes/class-fictop-permalinks-check.php:123
 msgid "Fictopolis requires Pretty Permalinks to be enabled to function correctly."
 msgstr "Fictopolis を正しく動作させるには、パーマリンクを有効にする必要があります。"
@@ -6370,6 +6415,219 @@ msgstr "パーマリンクが有効になりました。"
 #, php-format
 msgid "Your permalink structure is now set to %s. The Fictopolis plugin is now fully active and ready to use."
 msgstr "パーマリンク構造は %s になりました。Fictopolis プラグインを使う準備ができました。"
+
+#: includes/class-fictop-pieces.php:27
+msgid "About the author"
+msgstr "作者について"
+
+#: includes/class-fictop-pieces.php:29
+msgid "Photo of the author"
+msgstr "作者の写真"
+
+#: includes/class-fictop-pieces.php:29
+msgid "The picture of the author"
+msgstr "作者の画像"
+
+#: includes/class-fictop-pieces.php:30
+msgid "Text of the author"
+msgstr "作者の文章"
+
+#: includes/class-fictop-pieces.php:30
+msgid "What the author wrote about themselves"
+msgstr "作者が自分について書いたこと"
+
+#: includes/class-fictop-pieces.php:35
+msgid "On any page"
+msgstr "どのページでも"
+
+#: includes/class-fictop-pieces.php:37
+msgid "Trending stories"
+msgstr "話題の作品"
+
+#: includes/class-fictop-pieces.php:37
+msgid "The most read in these days"
+msgstr "最近よく読まれている作品"
+
+#: includes/class-fictop-pieces.php:38
+msgid "Most viewed"
+msgstr "閲覧数の多い作品"
+
+#: includes/class-fictop-pieces.php:38
+msgid "The most read of all time"
+msgstr "これまでに最も読まれた作品"
+
+#: includes/class-fictop-pieces.php:39
+msgid "The ones with the most followers"
+msgstr "フォロワーの多い作品"
+
+#: includes/class-fictop-pieces.php:40
+msgid "Best ratings"
+msgstr "評価の高い作品"
+
+#: includes/class-fictop-pieces.php:40
+msgid "The ones with the best rating"
+msgstr "評価が最も高い作品"
+
+#: includes/class-fictop-pieces.php:57
+msgid "Title and author"
+msgstr "タイトルと作者"
+
+#: includes/class-fictop-pieces.php:57
+msgid "The name of the story, the author and the dates"
+msgstr "作品の名前、作者、日付"
+
+#: includes/class-fictop-pieces.php:58
+msgid "Only the name, with a link to the profile"
+msgstr "名前だけ(プロフィールへのリンク付き)"
+
+#: includes/class-fictop-pieces.php:59
+msgid "The picture of the story"
+msgstr "作品の画像"
+
+#: includes/class-fictop-pieces.php:60
+#: includes/class-fictop-pieces.php:153
+msgid "Small cover"
+msgstr "小さい表紙"
+
+#: includes/class-fictop-pieces.php:60
+msgid "The cover in a small size"
+msgstr "小さいサイズの表紙"
+
+#: includes/class-fictop-pieces.php:61
+msgid "The text that presents the story"
+msgstr "作品を紹介する文章"
+
+#: includes/class-fictop-pieces.php:62
+msgid "Example: Ongoing"
+msgstr "例: 連載中"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Featured badge"
+msgstr "注目のバッジ"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Only shows on featured stories"
+msgstr "注目の作品だけに表示されます"
+
+#: includes/class-fictop-pieces.php:64
+#: includes/class-fictop-pieces.php:141
+msgid "When it was published"
+msgstr "公開された日"
+
+#: includes/class-fictop-pieces.php:65
+#: includes/class-fictop-pieces.php:142
+msgid "Last update"
+msgstr "最終更新"
+
+#: includes/class-fictop-pieces.php:65
+msgid "When it last changed"
+msgstr "最後に変わった日"
+
+#: includes/class-fictop-pieces.php:71
+msgid "Example: Romance, Mystery"
+msgstr "例: 恋愛、ミステリー"
+
+#: includes/class-fictop-pieces.php:72
+msgid "Example: Harry Potter"
+msgstr "例: ハリー・ポッター"
+
+#: includes/class-fictop-pieces.php:73
+msgid "Example: 16+"
+msgstr "例: 16+"
+
+#: includes/class-fictop-pieces.php:74
+msgid "Example: Violence"
+msgstr "例: 暴力"
+
+#: includes/class-fictop-pieces.php:75
+msgid "The words that the author chose"
+msgstr "作者が選んだ言葉"
+
+#: includes/class-fictop-pieces.php:76
+msgid "The language it is written in"
+msgstr "書かれている言語"
+
+#: includes/class-fictop-pieces.php:77
+msgid "All the categories together"
+msgstr "すべてのカテゴリーをまとめて"
+
+#: includes/class-fictop-pieces.php:77
+msgid "Everything above, in one list"
+msgstr "上のすべてを 1 つの一覧で"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Start reading"
+msgstr "読み始める"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Button to the first chapter"
+msgstr "最初の章へのボタン"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Latest chapter"
+msgstr "最新の章"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Button to the most recent chapter"
+msgstr "いちばん新しい章へのボタン"
+
+#: includes/class-fictop-pieces.php:85
+msgid "List of chapters"
+msgstr "章の一覧"
+
+#: includes/class-fictop-pieces.php:85
+msgid "All the chapters, with links"
+msgstr "すべての章(リンク付き)"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "Go to the chapter"
+msgstr "章へ移動"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "A box to choose the chapter"
+msgstr "章を選ぶボックス"
+
+#: includes/class-fictop-pieces.php:92
+msgid "Example: 12"
+msgstr "例: 12"
+
+#: includes/class-fictop-pieces.php:93
+msgid "Example: 45,000"
+msgstr "例: 45,000"
+
+#: includes/class-fictop-pieces.php:94
+#: includes/class-fictop-pieces.php:143
+msgid "How many times it was seen"
+msgstr "見られた回数"
+
+#: includes/class-fictop-pieces.php:95
+msgid "How many likes it got"
+msgstr "もらった「いいね」の数"
+
+#: includes/class-fictop-pieces.php:96
+msgid "How many people follow it"
+msgstr "フォローしている人の数"
+
+#: includes/class-fictop-pieces.php:97
+msgid "The stars of the readers"
+msgstr "読者の星"
+
+#: includes/class-fictop-pieces.php:101
+#: includes/class-fictop-pieces.php:157
+msgid "Buttons and comments"
+msgstr "ボタンとコメント"
+
+#: includes/class-fictop-pieces.php:103
+#: includes/class-fictop-pieces.php:161
+#: includes/class-fictop-pieces.php:188
+msgid "Buttons of the page"
+msgstr "ページのボタン"
+
+#: includes/class-fictop-pieces.php:103
+msgid "Follow, share, RSS, report"
+msgstr "フォロー、共有、RSS、通報"
 
 #: includes/class-fictop-post-types.php:58
 #: includes/class-fictop-post-types.php:124
@@ -6511,6 +6769,212 @@ msgstr "シリーズ"
 msgctxt "singular"
 msgid "Series"
 msgstr "シリーズ"
+
+#: includes/class-fictop-pieces.php:111
+msgid "The series it belongs to"
+msgstr "属しているシリーズ"
+
+#: includes/class-fictop-pieces.php:112
+msgid "The same story in other languages"
+msgstr "ほかの言語の同じ作品"
+
+#: includes/class-fictop-pieces.php:113
+msgid "Save it in a collection"
+msgstr "コレクションに保存する"
+
+#: includes/class-fictop-pieces.php:114
+#: includes/class-fictop-pieces.php:168
+msgid "Other stories of the author"
+msgstr "作者のほかの作品"
+
+#: includes/class-fictop-pieces.php:120
+msgid "A category that this site created"
+msgstr "このサイトが作ったカテゴリー"
+
+#: includes/class-fictop-pieces.php:136
+msgid "Required. Without it, there is nothing to read"
+msgstr "必須です。ないと読むものがありません"
+
+#: includes/class-fictop-pieces.php:137
+msgid "The name of the chapter"
+msgstr "章の名前"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Chapter number"
+msgstr "章の番号"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Example: Chapter 3"
+msgstr "例: 第3章"
+
+#: includes/class-fictop-pieces.php:139
+msgid "Chapter picture"
+msgstr "章の画像"
+
+#: includes/class-fictop-pieces.php:139
+msgid "The picture at the top, if there is one"
+msgstr "上にある画像(ある場合)"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Words and reading time"
+msgstr "文字数と読む時間"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Example: 1,200 words, 5 min"
+msgstr "例: 1,200 語、5 分"
+
+#: includes/class-fictop-pieces.php:142
+msgid "Only shows if it changed later"
+msgstr "あとで変わったときだけ表示されます"
+
+#: includes/class-fictop-pieces.php:144
+msgid "The chapter in other languages"
+msgstr "ほかの言語の章"
+
+#: includes/class-fictop-pieces.php:148
+msgid "Move through the story"
+msgstr "作品の中を移動する"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Previous and next"
+msgstr "前と次"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Buttons to change chapter"
+msgstr "章を移動するボタン"
+
+#: includes/class-fictop-pieces.php:152
+msgid "The name of the story and the author"
+msgstr "作品の名前と作者"
+
+#: includes/class-fictop-pieces.php:153
+msgid "The cover of the story"
+msgstr "作品の表紙"
+
+#: includes/class-fictop-pieces.php:159
+msgid "Rate"
+msgstr "評価する"
+
+#: includes/class-fictop-pieces.php:159
+msgid "The stars for the reader to vote"
+msgstr "読者が投票するための星"
+
+#: includes/class-fictop-pieces.php:160
+msgid "Like and dislike"
+msgstr "いいねとよくないね"
+
+#: includes/class-fictop-pieces.php:160
+msgid "The like buttons"
+msgstr "いいねのボタン"
+
+#: includes/class-fictop-pieces.php:161
+msgid "Bookmark, mark as read, share, report"
+msgstr "しおり、既読にする、共有、通報"
+
+#: includes/class-fictop-pieces.php:166
+msgid "At the end of the chapter"
+msgstr "章の終わり"
+
+#: includes/class-fictop-pieces.php:182
+msgid "Person"
+msgstr "人"
+
+#: includes/class-fictop-pieces.php:184
+msgid "Photo"
+msgstr "写真"
+
+#: includes/class-fictop-pieces.php:184
+msgid "The picture of the member"
+msgstr "メンバーの画像"
+
+#: includes/class-fictop-pieces.php:185
+msgid "The name that others see"
+msgstr "ほかの人に見える名前"
+
+#: includes/class-fictop-pieces.php:186
+msgid "About me"
+msgstr "自己紹介"
+
+#: includes/class-fictop-pieces.php:186
+msgid "The text that the person wrote"
+msgstr "その人が書いた文章"
+
+#: includes/class-fictop-pieces.php:187
+msgid "Member since"
+msgstr "登録日"
+
+#: includes/class-fictop-pieces.php:187
+msgid "When the account was created"
+msgstr "アカウントが作られた日"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Follow the author, share, report"
+msgstr "作者をフォロー、共有、通報"
+
+#: includes/class-fictop-pieces.php:194
+msgid "All the stories"
+msgstr "すべての作品"
+
+#: includes/class-fictop-pieces.php:194
+msgid "The stories of the person"
+msgstr "その人の作品"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories with others"
+msgstr "共同の作品"
+
+#: includes/class-fictop-pieces.php:195
+msgid "The ones written with another person"
+msgstr "ほかの人と書いた作品"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Ongoing stories"
+msgstr "連載中の作品"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Only the ones that have not ended"
+msgstr "まだ終わっていない作品だけ"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Completed stories"
+msgstr "完結した作品"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Only the finished ones"
+msgstr "終わった作品だけ"
+
+#: includes/class-fictop-pieces.php:198
+msgid "Only the featured ones"
+msgstr "注目の作品だけ"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Number of stories"
+msgstr "作品の数"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Example: 7"
+msgstr "例: 7"
+
+#: includes/class-fictop-pieces.php:205
+msgid "Example: 32"
+msgstr "例: 32"
+
+#: includes/class-fictop-pieces.php:206
+msgid "Example: 85,000"
+msgstr "例: 85,000"
+
+#: includes/class-fictop-pieces.php:207
+#: includes/class-fictop-pieces.php:208
+msgid "Of all the stories together"
+msgstr "すべての作品の合計"
+
+#: includes/class-fictop-pieces.php:209
+msgid "All the numbers together"
+msgstr "すべての数をまとめて"
+
+#: includes/class-fictop-pieces.php:209
+msgid "The numbers in one box"
+msgstr "1 つの枠に入った数"
 
 #: includes/class-fictop-post-types.php:190
 msgid "Different stories that are read in order"
@@ -7060,6 +7524,72 @@ msgstr "「保護」を開く"
 msgid "Unit"
 msgstr "単位"
 
+#: includes/admin/class-fictop-appearance-admin.php:234
+msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
+msgstr "用意されたレイアウトのコピーを、固定ページと同じ WordPress のエディターで開きます。部品を動かし、いらないものを外し、文章を書いてください。HTML の知識は必要ありません。いつでも用意されたレイアウトに戻せて、自分のものは保存されたままです。"
+
+#: includes/admin/class-fictop-appearance-admin.php:236
+msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
+msgstr "自分のレイアウトはまだ下書きで、訪問者には見えません。使うには、開いて公開してください。"
+
+#: includes/admin/class-fictop-appearance-admin.php:238
+msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
+msgstr "訪問者には自分のレイアウトが見えています。用意されたものに戻しても、自分のものは保存されたままです。"
+
+#: includes/admin/class-fictop-appearance-admin.php:240
+msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
+msgstr "自分のレイアウトは保存されていますが、訪問者には用意されたものが見えています。使うには、上で選んで保存してください。"
+
+#: includes/admin/class-fictop-appearance-admin.php:243
+msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
+msgstr "章の本文を外すこと(プラグインが知らせ、保存しません)、プログラム(JavaScript)を入れること。"
+
+#: includes/admin/class-fictop-appearance-admin.php:244
+msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
+msgstr "レイアウトにプログラム(JavaScript)を入れること。安全のため、保存するときに取り除かれます。"
+
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "Make my own layout"
+msgstr "自分のレイアウトを作る"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Open in the WordPress editor"
+msgstr "WordPress のエディターで開く"
+
+#: includes/admin/class-fictop-appearance-admin.php:252
+msgid "Go back to the ready-made layout"
+msgstr "用意されたレイアウトに戻す"
+
+#: includes/admin/class-fictop-appearance-admin.php:255
+msgid "change the order of the pieces, take pieces out and add others, text or pictures."
+msgstr "部品の順番を変えること、部品を外すこと、ほかの部品や文章、画像を加えること。"
+
+#: includes/admin/class-fictop-appearance-admin.php:257
+msgid "Pieces that you can use"
+msgstr "使える部品"
+
+#: includes/admin/class-fictop-appearance-admin.php:258
+msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
+msgstr "エディターでは、これらの部品は + ボタンの中にあります。自分で書く場合は、部品のコードをコピーしてください。"
+
+#. translators: %s: name of a piece of the page
+#: includes/admin/class-fictop-appearance-admin.php:272
+#, php-format
+msgid "Copy: %s"
+msgstr "コピー: %s"
+
+#: includes/admin/class-fictop-appearance-admin.php:272
+msgid "Copy"
+msgstr "コピー"
+
+#: includes/admin/class-fictop-appearance-admin.php:294
+msgid "You can:"
+msgstr "できること:"
+
+#: includes/admin/class-fictop-appearance-admin.php:295
+msgid "You cannot:"
+msgstr "できないこと:"
+
 #: includes/admin/class-fictop-appearance-admin.php:220
 msgid "Add Fanfiction to my menu"
 msgstr "自分のメニューに Fanfiction を追加する"
@@ -7324,42 +7854,6 @@ msgstr "件名："
 msgid "Send a test email to %s?"
 msgstr "%s にテストメールを送りますか？"
 
-#: includes/class-fictop-settings.php:2214
-msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
-msgstr "作品、章、プロフィールの表示に使うテンプレートをカスタマイズします。テンプレートはショートコードで組み立てます。"
-
-#: includes/class-fictop-settings.php:2216
-msgid "The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved."
-msgstr "作品または章のテンプレートを初めて変更すると、そのページはあなたの版を使うようになります。用意されたレイアウトにはいつでも戻せ、あなたの版は保存されたままです。"
-
-#: includes/class-fictop-settings.php:2217
-msgid "Choose a layout"
-msgstr "レイアウトを選ぶ"
-
-#: includes/class-fictop-settings.php:2229
-msgid "Story View Shortcode Template"
-msgstr "作品ページのテンプレート"
-
-#: includes/class-fictop-settings.php:2247
-msgid "Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "各作品の表示方法をカスタマイズします。配置はショートコードで行います。利用できるショートコード："
-
-#: includes/class-fictop-settings.php:2264
-msgid "Chapter View Shortcode Template"
-msgstr "章ページのテンプレート"
-
-#: includes/class-fictop-settings.php:2282
-msgid "Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "各章の表示方法をカスタマイズします。配置はショートコードで行います。利用できるショートコード："
-
-#: includes/class-fictop-settings.php:2298
-msgid "Profile View Shortcode Template"
-msgstr "プロフィールページのテンプレート"
-
-#: includes/class-fictop-settings.php:2332
-msgid "Save Page Templates"
-msgstr "ページテンプレートを保存"
-
 #: includes/class-fictop-settings.php:2632
 #: includes/class-fictop-settings.php:2970
 #: includes/class-fictop-settings.php:3022
@@ -7378,10 +7872,6 @@ msgstr "Fanfiction はすでにメニューにあります。"
 #: includes/class-fictop-settings.php:2824
 msgid "Fanfiction could not be added to the menu."
 msgstr "Fanfiction をメニューに追加できませんでした。"
-
-#: includes/class-fictop-settings.php:2833
-msgid "Template reset to default."
-msgstr "初期設定のテンプレートに戻しました。"
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -10529,6 +11019,19 @@ msgstr "作者をフォロー"
 msgid "Follow"
 msgstr "フォロー"
 
+#: includes/class-fictop-pieces.php:104
+msgid "Only the button to follow"
+msgstr "フォローするボタンだけ"
+
+#: includes/class-fictop-pieces.php:105
+#: includes/class-fictop-pieces.php:162
+msgid "Read and write comments"
+msgstr "コメントを読む、書く"
+
+#: includes/class-fictop-pieces.php:109
+msgid "Links to other stories"
+msgstr "ほかの作品へのリンク"
+
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
@@ -12928,6 +13431,10 @@ msgstr "この言語を削除しますか？使っている作品は言語が未
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "選択した言語を削除しますか？"
 
+#: assets/js/admin/options.js:25
+msgid "Copied"
+msgstr "コピーしました"
+
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "再構築中…"
@@ -13715,14 +14222,6 @@ msgstr "さまざまな人が作品を公開し、フォローし合い、協力
 #: includes/class-fictop-wizard.php:963
 msgid "Only me (individual use)"
 msgstr "自分だけ（個人利用）"
-
-#: includes/class-fictop-settings.php:2285
-msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
-msgstr "[fictop-chapter-content] は残してください。これがないと、ページに章の本文が表示されません。"
-
-#: includes/class-fictop-settings.php:2316
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "プロフィールの表示方法をカスタマイズします。配置はショートコードで行います。利用できるショートコード："
 
 #: includes/class-fictop-taxonomies-admin.php:717
 msgid "Display story status"

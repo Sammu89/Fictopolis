@@ -1631,11 +1631,6 @@ msgctxt "settings tab"
 msgid "Log"
 msgstr "Log"
 
-#: includes/class-fictop-admin.php:561
-#: includes/class-fictop-settings.php:2213
-msgid "Page Templates"
-msgstr "Templat halaman"
-
 #: includes/class-fictop-admin.php:564
 #: includes/class-fictop-settings.php:2006
 msgid "Email Templates"
@@ -1652,6 +1647,31 @@ msgstr "Warna utama"
 #: includes/class-fictop-admin.php:619
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "Dipakai pada tombol, tautan, dan bagian atas setiap cerita. Teks di atasnya otomatis menjadi putih atau gelap agar selalu mudah dibaca."
+
+#: includes/admin/class-fictop-appearance-admin.php:141
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "My layout"
+msgstr "Tata letak saya"
+
+#: includes/admin/class-fictop-appearance-admin.php:142
+msgid "The one you made in the WordPress editor."
+msgstr "Yang Anda buat di editor WordPress."
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Why can I not make my own list layout?"
+msgstr "Mengapa saya tidak bisa membuat tata letak daftar sendiri?"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "In the lists, the order of the information is fixed."
+msgstr "Dalam daftar, urutan informasi sudah tetap."
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
+msgstr "memilih tata letak, warna dan huruf, serta informasi yang tampil, di "Yang ditampilkan"."
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "change the order of the information, or hide the title and the author."
+msgstr "mengubah urutan informasi, atau menyembunyikan judul dan penulis."
 
 #: includes/class-fictop-admin.php:624
 msgid "Background"
@@ -1680,14 +1700,6 @@ msgstr "Sudut tombol dan kotak."
 #: includes/admin/class-fictop-appearance-admin.php:98
 msgid "They apply to all the pages of the stories."
 msgstr "Berlaku untuk semua halaman cerita."
-
-#: includes/class-fictop-admin.php:672
-msgid "Custom"
-msgstr "Khusus"
-
-#: includes/class-fictop-admin.php:673
-msgid "Your version, from the Page Templates tab."
-msgstr "Versi Anda sendiri, dari tab templat halaman."
 
 #: includes/admin/class-fictop-appearance-admin.php:162
 msgid "On all the pages"
@@ -4111,14 +4123,6 @@ msgstr "Pengikut"
 msgid "Comments"
 msgstr "Komentar"
 
-#: includes/class-fictop-database-setup.php:1365
-msgid "Visible since:"
-msgstr "Terlihat sejak:"
-
-#: includes/class-fictop-database-setup.php:1365
-msgid "Rate this chapter"
-msgstr "Nilai bab ini"
-
 #: includes/class-fictop-database-setup.php:1439
 msgid "Failed to create reports table."
 msgstr "Tabel laporan tidak dapat dibuat."
@@ -5170,6 +5174,18 @@ msgstr "Pita gambar"
 #: includes/class-fictop-layouts.php:92
 msgid "The title on the left and a low picture, cut at the top and bottom."
 msgstr "Judul di kiri dan gambar pendek, dipotong di atas dan bawah."
+
+#: includes/class-fictop-layouts.php:90
+msgid "Profile page"
+msgstr "Halaman profil"
+
+#: includes/class-fictop-layouts.php:94
+msgid "Simple"
+msgstr "Sederhana"
+
+#: includes/class-fictop-layouts.php:95
+msgid "The photo next to the name, and the stories below."
+msgstr "Foto di samping nama, dan cerita di bawahnya."
 
 #: includes/class-fictop-layouts.php:97
 msgid "Story lists on computers"
@@ -6353,6 +6369,35 @@ msgstr "%1$s membalas komentar Anda di “%2$s”"
 msgid "%1$s commented on \"%2$s\""
 msgstr "%1$s mengomentari “%2$s”"
 
+#: includes/class-fictop-own-layouts.php:67
+msgid "Layouts"
+msgstr "Tata letak"
+
+#: includes/class-fictop-own-layouts.php:276
+msgid "The layout was not saved, because it does not have the text of the chapter. Add the piece \"Chapter text\" with the + button."
+msgstr "Tata letak tidak disimpan, karena tidak memiliki teks bab. Tambahkan bagian "Teks bab" dengan tombol +."
+
+#: includes/class-fictop-own-layouts.php:463
+#: includes/class-fictop-own-layouts.php:464
+#: includes/class-fictop-own-layouts.php:465
+msgid "Top"
+msgstr "Bagian atas"
+
+#: includes/class-fictop-own-layouts.php:466
+msgid "Columns"
+msgstr "Kolom"
+
+#: includes/class-fictop-own-layouts.php:467
+#: includes/class-fictop-pieces.php:90
+#: includes/class-fictop-pieces.php:202
+msgid "Numbers"
+msgstr "Angka"
+
+#: includes/class-fictop-own-layouts.php:469
+#: includes/class-fictop-pieces.php:136
+msgid "Chapter text"
+msgstr "Teks bab"
+
 #: includes/class-fictop-permalinks-check.php:123
 msgid "Fictopolis requires Pretty Permalinks to be enabled to function correctly."
 msgstr "Fictopolis memerlukan permalink aktif agar berfungsi dengan benar."
@@ -6388,6 +6433,219 @@ msgstr "Permalink telah diaktifkan."
 #, php-format
 msgid "Your permalink structure is now set to %s. The Fictopolis plugin is now fully active and ready to use."
 msgstr "Struktur permalink sekarang %s. Plugin Fictopolis aktif dan siap digunakan."
+
+#: includes/class-fictop-pieces.php:27
+msgid "About the author"
+msgstr "Tentang penulis"
+
+#: includes/class-fictop-pieces.php:29
+msgid "Photo of the author"
+msgstr "Foto penulis"
+
+#: includes/class-fictop-pieces.php:29
+msgid "The picture of the author"
+msgstr "Gambar penulis"
+
+#: includes/class-fictop-pieces.php:30
+msgid "Text of the author"
+msgstr "Teks penulis"
+
+#: includes/class-fictop-pieces.php:30
+msgid "What the author wrote about themselves"
+msgstr "Yang ditulis penulis tentang dirinya"
+
+#: includes/class-fictop-pieces.php:35
+msgid "On any page"
+msgstr "Di halaman mana pun"
+
+#: includes/class-fictop-pieces.php:37
+msgid "Trending stories"
+msgstr "Cerita yang sedang tren"
+
+#: includes/class-fictop-pieces.php:37
+msgid "The most read in these days"
+msgstr "Yang paling banyak dibaca hari-hari ini"
+
+#: includes/class-fictop-pieces.php:38
+msgid "Most viewed"
+msgstr "Paling banyak dilihat"
+
+#: includes/class-fictop-pieces.php:38
+msgid "The most read of all time"
+msgstr "Yang paling banyak dibaca sepanjang masa"
+
+#: includes/class-fictop-pieces.php:39
+msgid "The ones with the most followers"
+msgstr "Yang pengikutnya paling banyak"
+
+#: includes/class-fictop-pieces.php:40
+msgid "Best ratings"
+msgstr "Penilaian terbaik"
+
+#: includes/class-fictop-pieces.php:40
+msgid "The ones with the best rating"
+msgstr "Yang penilaiannya paling baik"
+
+#: includes/class-fictop-pieces.php:57
+msgid "Title and author"
+msgstr "Judul dan penulis"
+
+#: includes/class-fictop-pieces.php:57
+msgid "The name of the story, the author and the dates"
+msgstr "Nama cerita, penulis, dan tanggal"
+
+#: includes/class-fictop-pieces.php:58
+msgid "Only the name, with a link to the profile"
+msgstr "Hanya nama, dengan tautan ke profil"
+
+#: includes/class-fictop-pieces.php:59
+msgid "The picture of the story"
+msgstr "Gambar cerita"
+
+#: includes/class-fictop-pieces.php:60
+#: includes/class-fictop-pieces.php:153
+msgid "Small cover"
+msgstr "Sampul kecil"
+
+#: includes/class-fictop-pieces.php:60
+msgid "The cover in a small size"
+msgstr "Sampul dalam ukuran kecil"
+
+#: includes/class-fictop-pieces.php:61
+msgid "The text that presents the story"
+msgstr "Teks yang memperkenalkan cerita"
+
+#: includes/class-fictop-pieces.php:62
+msgid "Example: Ongoing"
+msgstr "Contoh: Sedang berjalan"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Featured badge"
+msgstr "Lencana unggulan"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Only shows on featured stories"
+msgstr "Hanya tampil pada cerita unggulan"
+
+#: includes/class-fictop-pieces.php:64
+#: includes/class-fictop-pieces.php:141
+msgid "When it was published"
+msgstr "Kapan diterbitkan"
+
+#: includes/class-fictop-pieces.php:65
+#: includes/class-fictop-pieces.php:142
+msgid "Last update"
+msgstr "Pembaruan terakhir"
+
+#: includes/class-fictop-pieces.php:65
+msgid "When it last changed"
+msgstr "Kapan terakhir berubah"
+
+#: includes/class-fictop-pieces.php:71
+msgid "Example: Romance, Mystery"
+msgstr "Contoh: Romansa, Misteri"
+
+#: includes/class-fictop-pieces.php:72
+msgid "Example: Harry Potter"
+msgstr "Contoh: Harry Potter"
+
+#: includes/class-fictop-pieces.php:73
+msgid "Example: 16+"
+msgstr "Contoh: 16+"
+
+#: includes/class-fictop-pieces.php:74
+msgid "Example: Violence"
+msgstr "Contoh: Kekerasan"
+
+#: includes/class-fictop-pieces.php:75
+msgid "The words that the author chose"
+msgstr "Kata-kata yang dipilih penulis"
+
+#: includes/class-fictop-pieces.php:76
+msgid "The language it is written in"
+msgstr "Bahasa yang dipakai"
+
+#: includes/class-fictop-pieces.php:77
+msgid "All the categories together"
+msgstr "Semua kategori bersama"
+
+#: includes/class-fictop-pieces.php:77
+msgid "Everything above, in one list"
+msgstr "Semua yang di atas, dalam satu daftar"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Start reading"
+msgstr "Mulai membaca"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Button to the first chapter"
+msgstr "Tombol ke bab pertama"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Latest chapter"
+msgstr "Bab terbaru"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Button to the most recent chapter"
+msgstr "Tombol ke bab yang paling baru"
+
+#: includes/class-fictop-pieces.php:85
+msgid "List of chapters"
+msgstr "Daftar bab"
+
+#: includes/class-fictop-pieces.php:85
+msgid "All the chapters, with links"
+msgstr "Semua bab, dengan tautan"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "Go to the chapter"
+msgstr "Pergi ke bab"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "A box to choose the chapter"
+msgstr "Kotak untuk memilih bab"
+
+#: includes/class-fictop-pieces.php:92
+msgid "Example: 12"
+msgstr "Contoh: 12"
+
+#: includes/class-fictop-pieces.php:93
+msgid "Example: 45,000"
+msgstr "Contoh: 45.000"
+
+#: includes/class-fictop-pieces.php:94
+#: includes/class-fictop-pieces.php:143
+msgid "How many times it was seen"
+msgstr "Berapa kali dilihat"
+
+#: includes/class-fictop-pieces.php:95
+msgid "How many likes it got"
+msgstr "Berapa banyak suka yang didapat"
+
+#: includes/class-fictop-pieces.php:96
+msgid "How many people follow it"
+msgstr "Berapa banyak orang yang mengikuti"
+
+#: includes/class-fictop-pieces.php:97
+msgid "The stars of the readers"
+msgstr "Bintang dari pembaca"
+
+#: includes/class-fictop-pieces.php:101
+#: includes/class-fictop-pieces.php:157
+msgid "Buttons and comments"
+msgstr "Tombol dan komentar"
+
+#: includes/class-fictop-pieces.php:103
+#: includes/class-fictop-pieces.php:161
+#: includes/class-fictop-pieces.php:188
+msgid "Buttons of the page"
+msgstr "Tombol halaman"
+
+#: includes/class-fictop-pieces.php:103
+msgid "Follow, share, RSS, report"
+msgstr "Ikuti, bagikan, RSS, laporkan"
 
 #: includes/class-fictop-post-types.php:58
 #: includes/class-fictop-post-types.php:124
@@ -6529,6 +6787,212 @@ msgstr "Seri"
 msgctxt "singular"
 msgid "Series"
 msgstr "Seri"
+
+#: includes/class-fictop-pieces.php:111
+msgid "The series it belongs to"
+msgstr "Seri tempat cerita ini berada"
+
+#: includes/class-fictop-pieces.php:112
+msgid "The same story in other languages"
+msgstr "Cerita yang sama dalam bahasa lain"
+
+#: includes/class-fictop-pieces.php:113
+msgid "Save it in a collection"
+msgstr "Simpan dalam koleksi"
+
+#: includes/class-fictop-pieces.php:114
+#: includes/class-fictop-pieces.php:168
+msgid "Other stories of the author"
+msgstr "Cerita lain dari penulis"
+
+#: includes/class-fictop-pieces.php:120
+msgid "A category that this site created"
+msgstr "Kategori yang dibuat situs ini"
+
+#: includes/class-fictop-pieces.php:136
+msgid "Required. Without it, there is nothing to read"
+msgstr "Wajib. Tanpanya, tidak ada yang bisa dibaca"
+
+#: includes/class-fictop-pieces.php:137
+msgid "The name of the chapter"
+msgstr "Nama bab"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Chapter number"
+msgstr "Nomor bab"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Example: Chapter 3"
+msgstr "Contoh: Bab 3"
+
+#: includes/class-fictop-pieces.php:139
+msgid "Chapter picture"
+msgstr "Gambar bab"
+
+#: includes/class-fictop-pieces.php:139
+msgid "The picture at the top, if there is one"
+msgstr "Gambar di bagian atas, jika ada"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Words and reading time"
+msgstr "Kata dan waktu baca"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Example: 1,200 words, 5 min"
+msgstr "Contoh: 1.200 kata, 5 mnt"
+
+#: includes/class-fictop-pieces.php:142
+msgid "Only shows if it changed later"
+msgstr "Hanya tampil jika kemudian diubah"
+
+#: includes/class-fictop-pieces.php:144
+msgid "The chapter in other languages"
+msgstr "Bab dalam bahasa lain"
+
+#: includes/class-fictop-pieces.php:148
+msgid "Move through the story"
+msgstr "Berpindah dalam cerita"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Previous and next"
+msgstr "Sebelumnya dan berikutnya"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Buttons to change chapter"
+msgstr "Tombol untuk pindah bab"
+
+#: includes/class-fictop-pieces.php:152
+msgid "The name of the story and the author"
+msgstr "Nama cerita dan penulis"
+
+#: includes/class-fictop-pieces.php:153
+msgid "The cover of the story"
+msgstr "Sampul cerita"
+
+#: includes/class-fictop-pieces.php:159
+msgid "Rate"
+msgstr "Beri nilai"
+
+#: includes/class-fictop-pieces.php:159
+msgid "The stars for the reader to vote"
+msgstr "Bintang agar pembaca memberi nilai"
+
+#: includes/class-fictop-pieces.php:160
+msgid "Like and dislike"
+msgstr "Suka dan tidak suka"
+
+#: includes/class-fictop-pieces.php:160
+msgid "The like buttons"
+msgstr "Tombol suka"
+
+#: includes/class-fictop-pieces.php:161
+msgid "Bookmark, mark as read, share, report"
+msgstr "Penanda, tandai sudah dibaca, bagikan, laporkan"
+
+#: includes/class-fictop-pieces.php:166
+msgid "At the end of the chapter"
+msgstr "Di akhir bab"
+
+#: includes/class-fictop-pieces.php:182
+msgid "Person"
+msgstr "Orang"
+
+#: includes/class-fictop-pieces.php:184
+msgid "Photo"
+msgstr "Foto"
+
+#: includes/class-fictop-pieces.php:184
+msgid "The picture of the member"
+msgstr "Gambar anggota"
+
+#: includes/class-fictop-pieces.php:185
+msgid "The name that others see"
+msgstr "Nama yang dilihat orang lain"
+
+#: includes/class-fictop-pieces.php:186
+msgid "About me"
+msgstr "Tentang saya"
+
+#: includes/class-fictop-pieces.php:186
+msgid "The text that the person wrote"
+msgstr "Teks yang ditulis orang itu"
+
+#: includes/class-fictop-pieces.php:187
+msgid "Member since"
+msgstr "Anggota sejak"
+
+#: includes/class-fictop-pieces.php:187
+msgid "When the account was created"
+msgstr "Kapan akun dibuat"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Follow the author, share, report"
+msgstr "Ikuti penulis, bagikan, laporkan"
+
+#: includes/class-fictop-pieces.php:194
+msgid "All the stories"
+msgstr "Semua cerita"
+
+#: includes/class-fictop-pieces.php:194
+msgid "The stories of the person"
+msgstr "Cerita milik orang itu"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories with others"
+msgstr "Cerita bersama orang lain"
+
+#: includes/class-fictop-pieces.php:195
+msgid "The ones written with another person"
+msgstr "Yang ditulis bersama orang lain"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Ongoing stories"
+msgstr "Cerita yang sedang berjalan"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Only the ones that have not ended"
+msgstr "Hanya yang belum selesai"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Completed stories"
+msgstr "Cerita selesai"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Only the finished ones"
+msgstr "Hanya yang sudah selesai"
+
+#: includes/class-fictop-pieces.php:198
+msgid "Only the featured ones"
+msgstr "Hanya yang unggulan"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Number of stories"
+msgstr "Jumlah cerita"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Example: 7"
+msgstr "Contoh: 7"
+
+#: includes/class-fictop-pieces.php:205
+msgid "Example: 32"
+msgstr "Contoh: 32"
+
+#: includes/class-fictop-pieces.php:206
+msgid "Example: 85,000"
+msgstr "Contoh: 85.000"
+
+#: includes/class-fictop-pieces.php:207
+#: includes/class-fictop-pieces.php:208
+msgid "Of all the stories together"
+msgstr "Dari semua cerita bersama"
+
+#: includes/class-fictop-pieces.php:209
+msgid "All the numbers together"
+msgstr "Semua angka bersama"
+
+#: includes/class-fictop-pieces.php:209
+msgid "The numbers in one box"
+msgstr "Angka-angka dalam satu kotak"
 
 #: includes/class-fictop-post-types.php:190
 msgid "Different stories that are read in order"
@@ -7078,6 +7542,72 @@ msgstr "Buka Perlindungan"
 msgid "Unit"
 msgstr "Satuan"
 
+#: includes/admin/class-fictop-appearance-admin.php:234
+msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
+msgstr "Membuka salinan tata letak siap pakai di editor WordPress, sama seperti untuk halaman. Pindahkan bagian, buang yang tidak Anda inginkan, dan tulis teks Anda. Tidak perlu tahu HTML. Anda bisa kembali ke tata letak siap pakai kapan saja, dan milik Anda tetap tersimpan."
+
+#: includes/admin/class-fictop-appearance-admin.php:236
+msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
+msgstr "Tata letak Anda masih konsep, dan pengunjung tidak melihatnya. Buka dan terbitkan untuk memakainya."
+
+#: includes/admin/class-fictop-appearance-admin.php:238
+msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
+msgstr "Pengunjung melihat tata letak Anda. Jika kembali ke yang siap pakai, milik Anda tetap tersimpan."
+
+#: includes/admin/class-fictop-appearance-admin.php:240
+msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
+msgstr "Tata letak Anda tersimpan, tetapi pengunjung melihat yang siap pakai. Untuk memakai milik Anda, pilih di atas lalu simpan."
+
+#: includes/admin/class-fictop-appearance-admin.php:243
+msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
+msgstr "membuang teks bab (plugin memberi tahu dan tidak menyimpan), atau menambahkan program (JavaScript)."
+
+#: includes/admin/class-fictop-appearance-admin.php:244
+msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
+msgstr "menambahkan program (JavaScript) ke tata letak. Program dibuang saat disimpan, demi keamanan."
+
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "Make my own layout"
+msgstr "Buat tata letak saya sendiri"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Open in the WordPress editor"
+msgstr "Buka di editor WordPress"
+
+#: includes/admin/class-fictop-appearance-admin.php:252
+msgid "Go back to the ready-made layout"
+msgstr "Kembali ke tata letak siap pakai"
+
+#: includes/admin/class-fictop-appearance-admin.php:255
+msgid "change the order of the pieces, take pieces out and add others, text or pictures."
+msgstr "mengubah urutan bagian, membuang bagian dan menambahkan yang lain, teks atau gambar."
+
+#: includes/admin/class-fictop-appearance-admin.php:257
+msgid "Pieces that you can use"
+msgstr "Bagian yang bisa Anda pakai"
+
+#: includes/admin/class-fictop-appearance-admin.php:258
+msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
+msgstr "Di editor, bagian ini ada di tombol +. Jika lebih suka menulis, salin kode bagian tersebut."
+
+#. translators: %s: name of a piece of the page
+#: includes/admin/class-fictop-appearance-admin.php:272
+#, php-format
+msgid "Copy: %s"
+msgstr "Salin: %s"
+
+#: includes/admin/class-fictop-appearance-admin.php:272
+msgid "Copy"
+msgstr "Salin"
+
+#: includes/admin/class-fictop-appearance-admin.php:294
+msgid "You can:"
+msgstr "Anda bisa:"
+
+#: includes/admin/class-fictop-appearance-admin.php:295
+msgid "You cannot:"
+msgstr "Anda tidak bisa:"
+
 #: includes/admin/class-fictop-appearance-admin.php:220
 msgid "Add Fanfiction to my menu"
 msgstr "Tambahkan Fanfiction ke menu saya"
@@ -7342,42 +7872,6 @@ msgstr "Subjek:"
 msgid "Send a test email to %s?"
 msgstr "Kirim email uji ke %s?"
 
-#: includes/class-fictop-settings.php:2214
-msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
-msgstr "Sesuaikan templat yang menampilkan cerita, bab, dan profil. Susun templat dengan shortcode."
-
-#: includes/class-fictop-settings.php:2216
-msgid "The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved."
-msgstr "Saat pertama kali Anda mengubah templat cerita atau bab, halaman itu mulai memakai versi Anda. Anda dapat kembali ke tata letak siap pakai kapan saja, dan versi Anda tetap tersimpan."
-
-#: includes/class-fictop-settings.php:2217
-msgid "Choose a layout"
-msgstr "Pilih tata letak"
-
-#: includes/class-fictop-settings.php:2229
-msgid "Story View Shortcode Template"
-msgstr "Templat halaman cerita"
-
-#: includes/class-fictop-settings.php:2247
-msgid "Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "Sesuaikan cara setiap cerita ditampilkan. Tata letak dibuat dengan shortcode. Shortcode yang tersedia:"
-
-#: includes/class-fictop-settings.php:2264
-msgid "Chapter View Shortcode Template"
-msgstr "Templat halaman bab"
-
-#: includes/class-fictop-settings.php:2282
-msgid "Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "Sesuaikan cara setiap bab ditampilkan. Tata letak dibuat dengan shortcode. Shortcode yang tersedia:"
-
-#: includes/class-fictop-settings.php:2298
-msgid "Profile View Shortcode Template"
-msgstr "Templat halaman profil"
-
-#: includes/class-fictop-settings.php:2332
-msgid "Save Page Templates"
-msgstr "Simpan templat halaman"
-
 #: includes/class-fictop-settings.php:2632
 #: includes/class-fictop-settings.php:2970
 #: includes/class-fictop-settings.php:3022
@@ -7396,10 +7890,6 @@ msgstr "Fanfiction sudah ada di menu."
 #: includes/class-fictop-settings.php:2824
 msgid "Fanfiction could not be added to the menu."
 msgstr "Fanfiction tidak dapat ditambahkan ke menu."
-
-#: includes/class-fictop-settings.php:2833
-msgid "Template reset to default."
-msgstr "Templat bawaan dipulihkan."
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -10571,6 +11061,19 @@ msgstr "Ikuti penulis"
 msgid "Follow"
 msgstr "Ikuti"
 
+#: includes/class-fictop-pieces.php:104
+msgid "Only the button to follow"
+msgstr "Hanya tombol ikuti"
+
+#: includes/class-fictop-pieces.php:105
+#: includes/class-fictop-pieces.php:162
+msgid "Read and write comments"
+msgstr "Baca dan tulis komentar"
+
+#: includes/class-fictop-pieces.php:109
+msgid "Links to other stories"
+msgstr "Tautan ke cerita lain"
+
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
@@ -12986,6 +13489,10 @@ msgstr "Yakin ingin menghapus bahasa ini? Cerita yang memakainya akan kehilangan
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "Yakin ingin menghapus bahasa yang dipilih?"
 
+#: assets/js/admin/options.js:25
+msgid "Copied"
+msgstr "Disalin"
+
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "Membangun ulang…"
@@ -13777,14 +14284,6 @@ msgstr "Beberapa orang menerbitkan cerita, saling mengikuti, dan bekerja sama, d
 #: includes/class-fictop-wizard.php:963
 msgid "Only me (individual use)"
 msgstr "Hanya saya (penggunaan pribadi)"
-
-#: includes/class-fictop-settings.php:2285
-msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
-msgstr "Pertahankan [fictop-chapter-content]. Tanpanya, halaman tidak menampilkan teks bab."
-
-#: includes/class-fictop-settings.php:2316
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "Sesuaikan cara profil ditampilkan. Tata letak dibuat dengan shortcode. Shortcode yang tersedia:"
 
 #: includes/class-fictop-taxonomies-admin.php:717
 msgid "Display story status"

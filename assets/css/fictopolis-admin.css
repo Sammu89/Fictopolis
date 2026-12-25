@@ -1331,6 +1331,14 @@ body.fictop-admin-modal-open {
 .fictop-layout-picture--strip i:nth-child(5) { inset: 86px 10px 13px; }
 .fictop-layout-picture--strip i:nth-child(6) { inset: 95px 24px 4px 10px; }
 
+.fictop-layout-picture--standard i:nth-child(1) { inset: 10px auto 62px 12px; width: 32px; border-radius: 50%; background: #72aee6; }
+.fictop-layout-picture--standard i:nth-child(2) { inset: 16px 34px 80px 54px; background: #3c434a; }
+.fictop-layout-picture--standard i:nth-child(3) { inset: 30px 54px 69px 54px; }
+.fictop-layout-picture--standard i:nth-child(n+4) { top: 54px; bottom: 10px; width: 34px; background: #72aee6; }
+.fictop-layout-picture--standard i:nth-child(4) { left: 12px; }
+.fictop-layout-picture--standard i:nth-child(5) { left: 53px; }
+.fictop-layout-picture--standard i:nth-child(6) { left: 94px; }
+
 .fictop-layout-picture--cards i:nth-child(-n+3) { top: 12px; bottom: 42px; width: 34px; background: #72aee6; }
 .fictop-layout-picture--cards i:nth-child(n+4) { top: 68px; width: 34px; height: 24px; }
 .fictop-layout-picture--cards i:nth-child(3n+1) { left: 14px; }
@@ -1413,6 +1421,69 @@ body.fictop-admin-modal-open {
 }
 
 /* Import / Export */
+.fictop-own-layout {
+	margin: 0 16px 16px;
+	padding: 12px;
+	border: 2px dashed #68a57a;
+	border-radius: 8px;
+}
+
+.fictop-own-layout h3,
+.fictop-own-layout p,
+.fictop-limits p {
+	margin: 0 0 8px;
+}
+
+.fictop-limits {
+	padding: 12px 12px 4px;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.fictop-pieces {
+	margin-top: 12px;
+}
+
+.fictop-pieces summary {
+	padding: 8px 0;
+	color: #2271b1;
+	cursor: pointer;
+}
+
+.fictop-pieces-groups {
+	columns: 320px 3;
+	column-gap: 24px;
+}
+
+.fictop-pieces h4 {
+	margin: 12px 0 0;
+}
+
+.fictop-pieces ul {
+	margin: 0;
+}
+
+.fictop-pieces li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 0;
+	border-top: 1px solid #f0f0f1;
+	break-inside: avoid;
+}
+
+.fictop-pieces li div {
+	display: grid;
+	min-width: 0;
+	justify-items: start;
+}
+
+.fictop-pieces code {
+	overflow-wrap: anywhere;
+}
+
 .fictop-panel-body {
 	padding: 4px 16px 12px;
 }

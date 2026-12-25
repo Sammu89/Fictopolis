@@ -1072,21 +1072,13 @@ class Fictop_Database_Setup {
 
 			$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_email_subscriptions MODIFY subscription_type enum('story','author','series') NOT NULL" );
 
-			self::add_to_story_template( '[story-series]', 'fictop-story-title' );
-
 			// WordPress builds the rules again, with the series URLs, on the next visit.
 			delete_option( 'rewrite_rules' );
 		}
 
 		// v2.9.0: Collections.
 		if ( version_compare( $current_version, '2.9.0', '<' ) ) {
-			self::add_to_story_template( '[story-collections]', 'fictopolis-action-buttons' );
 			delete_option( 'rewrite_rules' );
-		}
-
-		// v2.10.0: The action buttons go under the title of the story.
-		if ( version_compare( $current_version, '2.10.0', '<' ) ) {
-			self::move_story_template_actions();
 		}
 
 		// v2.11.0: The home page is made of blocks.
@@ -1094,29 +1086,14 @@ class Fictop_Database_Setup {
 			self::use_home_blocks();
 		}
 
-		// v2.12.0: More stories from the author on the story page.
-		if ( version_compare( $current_version, '2.12.0', '<' ) ) {
-			self::add_to_story_template( '[more-from-author]', 'story-collections' );
-		}
-
 		// v2.14.0: RSS feeds. WordPress builds the rules again on the next visit.
 		if ( version_compare( $current_version, '2.14.0', '<' ) ) {
 			delete_option( 'rewrite_rules' );
 		}
 
-		// v2.15.0: Age rating on the story page.
-		if ( version_compare( $current_version, '2.15.0', '<' ) ) {
-			self::add_to_story_template( '[story-age-badge]', 'fictop-story-title' );
-		}
-
 		// v2.16.0: WordPress already deletes expired transients every day.
 		if ( version_compare( $current_version, '2.16.0', '<' ) ) {
 			wp_clear_scheduled_hook( 'fictop_cleanup_transients' );
-		}
-
-		// v2.17.0: Ready-made layouts.
-		if ( version_compare( $current_version, '2.17.0', '<' ) ) {
-			self::keep_changed_templates();
 		}
 
 		// v2.18.0: Moderators no longer have the capabilities of WordPress editors.
@@ -1200,96 +1177,6 @@ class Fictop_Database_Setup {
 				'post_content' => Fictop_Templates::get_default_template_content( 'main' ),
 			)
 		);
-	}
-
-	/**
-	 * Show a new shortcode on story pages that already have a saved template.
-	 *
-	 * @since 2.9.0
-	 * @param string $shortcode New shortcode, with brackets.
-	 * @param string $after     Name of the shortcode that comes before it.
-	 * @return void
-	 */
-	private static function add_to_story_template( $shortcode, $after ) {
-		$template = get_option( 'fictop_shortcode_story_view', '' );
-		if ( is_string( $template ) && '' !== $template && false === strpos( $template, $shortcode ) ) {
-			update_option(
-				'fictop_shortcode_story_view',
-				preg_replace( '/^([ \t]*)(.*\[' . preg_quote( $after, '/' ) . '[^\]]*\].*)$/m', "$1$2\n$1{$shortcode}", $template, 1 )
-			);
-		}
-	}
-
-	/**
-	 * Keep the saved templates that someone changed, as the custom layout of the page.
-	 *
-	 * The page template form saved the default templates too, even when nobody changed
-	 * them. Those are deleted, so the page gets a ready-made layout.
-	 *
-	 * @since 2.17.0
-	 * @return void
-	 */
-	private static function keep_changed_templates() {
-		$defaults = array(
-			'story'   => array(
-				'signature' => 'e61f1da152504fa6a9a3b64b8ec29ad0',
-				'texts'     => array( __( 'Views', 'fictopolis' ), __( 'Chapters', 'fictopolis' ), __( 'Words', 'fictopolis' ), __( 'Likes', 'fictopolis' ), __( 'Followers', 'fictopolis' ), __( 'Comments', 'fictopolis' ) ),
-			),
-			'chapter' => array(
-				'signature' => 'bf1274576f202c6d2a551c1b40dbed31',
-				'texts'     => array( __( 'Visible since:', 'fictopolis' ), __( 'Rate this chapter', 'fictopolis' ), __( 'Comments', 'fictopolis' ) ),
-			),
-		);
-
-		foreach ( $defaults as $page => $default ) {
-			$option   = Fictop_Layouts::TEMPLATE_OPTIONS[ $page ];
-			$template = (string) get_option( $option, '' );
-			$text     = str_replace( $default['texts'], '', html_entity_decode( wp_strip_all_tags( preg_replace( '/\[[^\]]*\]/', '', $template ) ), ENT_QUOTES ) );
-			if ( self::get_template_signature( $template ) === $default['signature'] && '' === trim( $text, " \n\r\t\xC2\xA0" ) ) {
-				delete_option( $option );
-			} elseif ( Fictop_Layouts::has_custom_template( $page ) ) {
-				Fictop_Layouts::set( $page, 'custom' );
-			}
-		}
-	}
-
-	/**
-	 * Get a hash of the classes, the styles and the shortcodes of a template, in order.
-	 *
-	 * The icons do not count, because the visual editor removed them.
-	 *
-	 * @since 2.17.0
-	 * @param string $template Template.
-	 * @return string
-	 */
-	private static function get_template_signature( $template ) {
-		preg_match_all( '/(?:class|style)="[^"]*"|\[[a-z][^\]]*\]/', $template, $matches );
-
-		return md5( implode( '', preg_grep( '/dashicons|fictop-metric-icon/', $matches[0], PREG_GREP_INVERT ) ) );
-	}
-
-	/**
-	 * Move the action buttons of a saved story template under the header, next to a link to the first chapter.
-	 *
-	 * A template without the buttons stays as it is: its owner took them out.
-	 *
-	 * @since 2.10.0
-	 * @return void
-	 */
-	private static function move_story_template_actions() {
-		$template = get_option( 'fictop_shortcode_story_view', '' );
-		if ( ! is_string( $template ) || false === strpos( $template, '</header>' ) || false === strpos( $template, '[fictopolis-action-buttons]' ) || false !== strpos( $template, '[first-chapter]' ) ) {
-			return;
-		}
-
-		$template = preg_replace( '/^[ \t]*\[fictopolis-action-buttons\][ \t]*\R?/m', '', $template );
-		$template = preg_replace(
-			'/<\/header>/',
-			"</header>\n\n\t<div class=\"fictop-story-actions\">\n\t\t[first-chapter]\n\t\t[fictopolis-action-buttons]\n\t</div>",
-			$template,
-			1
-		);
-		update_option( 'fictop_shortcode_story_view', $template );
 	}
 
 	/**

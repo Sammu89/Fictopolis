@@ -1,6 +1,6 @@
 <?php
 /**
- * Ready-made layouts of the story page, the chapter page and the story lists
+ * Layouts of the story page, the chapter page, the profile page and the story lists
  *
  * @package Fictopolis
  */
@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Fictop_Layouts
  *
- * The story and chapter layouts are templates with shortcodes. An administrator can
- * write a template of their own, which is the 'custom' layout of that page.
+ * The layouts of the pages are templates with shortcodes. An administrator can make one
+ * of their own, which is the 'custom' layout of that page (see Fictop_Own_Layouts).
  * The list layouts are style sheets, one for computers and one for phones.
  *
  * @since 1.0.39
@@ -31,16 +31,9 @@ class Fictop_Layouts {
 	const DEFAULTS = array(
 		'story'      => 'cover',
 		'chapter'    => 'centred',
+		'profile'    => 'standard',
 		'list'       => 'cards',
 		'list_phone' => 'rows',
-	);
-
-	/**
-	 * Option that stores the template of the administrator, by page.
-	 */
-	const TEMPLATE_OPTIONS = array(
-		'story'   => 'fictop_shortcode_story_view',
-		'chapter' => 'fictop_shortcode_chapter_view',
 	);
 
 	/**
@@ -93,6 +86,16 @@ class Fictop_Layouts {
 					),
 				),
 			),
+			'profile'    => array(
+				'label'       => __( 'Profile page', 'fictopolis' ),
+				'description' => '',
+				'layouts'     => array(
+					'standard' => array(
+						'label'       => __( 'Simple', 'fictopolis' ),
+						'description' => __( 'The photo next to the name, and the stories below.', 'fictopolis' ),
+					),
+				),
+			),
 			'list'       => array(
 				'label'       => __( 'Story lists on computers', 'fictopolis' ),
 				'description' => __( 'Also for the stories in profiles, series and collections.', 'fictopolis' ),
@@ -109,7 +112,7 @@ class Fictop_Layouts {
 	/**
 	 * Get the layout of a page.
 	 *
-	 * @param string $page Page: 'story', 'chapter', 'list' or 'list_phone'.
+	 * @param string $page Page: 'story', 'chapter', 'profile', 'list' or 'list_phone'.
 	 * @return string
 	 */
 	public static function get( $page ) {
@@ -128,7 +131,7 @@ class Fictop_Layouts {
 		$layouts = self::DEFAULTS;
 		foreach ( self::get_pages() as $page => $settings ) {
 			$layout = is_array( $input ) && isset( $input[ $page ] ) ? $input[ $page ] : '';
-			if ( is_string( $layout ) && ( isset( $settings['layouts'][ $layout ] ) || ( 'custom' === $layout && self::has_custom_template( $page ) ) ) ) {
+			if ( is_string( $layout ) && ( isset( $settings['layouts'][ $layout ] ) || ( 'custom' === $layout && Fictop_Own_Layouts::is_ready( $page ) ) ) ) {
 				$layouts[ $page ] = $layout;
 			}
 		}
@@ -137,61 +140,15 @@ class Fictop_Layouts {
 	}
 
 	/**
-	 * Check whether the administrator has a template of their own for a page.
-	 *
-	 * @param string $page Page.
-	 * @return bool
-	 */
-	public static function has_custom_template( $page ) {
-		return isset( self::TEMPLATE_OPTIONS[ $page ] ) && '' !== trim( (string) get_option( self::TEMPLATE_OPTIONS[ $page ], '' ) );
-	}
-
-	/**
 	 * Get the template that a page uses.
 	 *
-	 * @param string $page Page: 'story' or 'chapter'.
+	 * @param string $page Page: 'story', 'chapter' or 'profile'.
 	 * @return string Template with shortcodes.
 	 */
 	public static function get_template( $page ) {
 		$layout = self::get( $page );
 
-		return 'custom' === $layout ? (string) get_option( self::TEMPLATE_OPTIONS[ $page ] ) : self::get_layout_template( $page, $layout );
-	}
-
-	/**
-	 * Get the template to edit: the one of the administrator, in use or not, or the one of the layout.
-	 *
-	 * @param string $page Page: 'story' or 'chapter'.
-	 * @return string Template with shortcodes.
-	 */
-	public static function get_template_to_edit( $page ) {
-		return self::has_custom_template( $page ) ? (string) get_option( self::TEMPLATE_OPTIONS[ $page ] ) : self::get_template( $page );
-	}
-
-	/**
-	 * Save the template that the administrator edited.
-	 *
-	 * A layout that nobody changed stays a layout, so that it keeps receiving updates.
-	 *
-	 * @param string $page     Page: 'story' or 'chapter'.
-	 * @param string $template Template, after wp_kses_post().
-	 * @return void
-	 */
-	public static function save_template( $page, $template ) {
-		if ( '' === trim( $template ) ) {
-			delete_option( self::TEMPLATE_OPTIONS[ $page ] );
-			return;
-		}
-
-		$has_custom_template = self::has_custom_template( $page );
-		if ( ! $has_custom_template && self::normalize( $template ) === self::normalize( wp_kses_post( self::get_template( $page ) ) ) ) {
-			return;
-		}
-
-		update_option( self::TEMPLATE_OPTIONS[ $page ], $template );
-		if ( ! $has_custom_template ) {
-			self::set( $page, 'custom' );
-		}
+		return 'custom' === $layout ? Fictop_Own_Layouts::get_template( $page ) : self::get_layout_template( $page, $layout );
 	}
 
 	/**
@@ -239,23 +196,17 @@ class Fictop_Layouts {
 	/**
 	 * Get the template of a ready-made layout.
 	 *
-	 * @param string $page   Page: 'story' or 'chapter'.
+	 * @param string $page   Page: 'story', 'chapter' or 'profile'.
 	 * @param string $layout Layout.
 	 * @return string
 	 */
 	private static function get_layout_template( $page, $layout ) {
 		require_once FICTOP_PLUGIN_DIR . 'templates/template-' . $page . '-view.php';
 
-		return 'story' === $page ? fictop_get_default_story_view_template( $layout ) : fictop_get_default_chapter_view_template( $layout );
-	}
+		if ( 'profile' === $page ) {
+			return fictop_get_default_profile_view_template();
+		}
 
-	/**
-	 * Remove what a form changes in a text: the line breaks and the spaces around it.
-	 *
-	 * @param string $template Template.
-	 * @return string
-	 */
-	private static function normalize( $template ) {
-		return trim( preg_replace( '/\s+/', ' ', $template ) );
+		return 'story' === $page ? fictop_get_default_story_view_template( $layout ) : fictop_get_default_chapter_view_template( $layout );
 	}
 }

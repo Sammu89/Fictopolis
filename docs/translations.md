@@ -43,6 +43,6 @@ Commit the `.po`, `.mo` and `.json` files.
 ## What does not follow the language
 
 - Default URL slugs are always English, so a change of language never changes the site's URLs. Admins choose other slugs in the URL settings.
-- The story, chapter and profile page templates are stored in the database when the plugin is installed, in the site's language at that moment. After a change of language, use **Reset to Default** on each one in the Layout screen. This discards custom changes to the template.
+- The texts of a layout that the administrator made in the block editor are in the language that the site had when the layout was created. The ready-made layouts follow the language.
 - Default genres, statuses and warnings are created in the language that the site has when the plugin is installed. After that they are data: they do not follow a change of language, and admins rename them in Taxonomies. Their slugs are always English.
 - Fandoms are data and keep their original names.

@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Get the template of a ready-made story layout
  *
  * The layouts have the same content, and the class of the first element gives each one its look.
- * An administrator can edit this template, so it can only have HTML that wp_kses_post() keeps.
+ * An administrator can edit a copy in the block editor, so it can only have the HTML that
+ * Fictop_Own_Layouts::to_blocks() knows.
  *
  * @param string $layout Layout: 'cover' or 'light'.
  * @return string Template with shortcodes.
@@ -130,7 +131,6 @@ if ( ! $enable_comments ) {
 }
 
 $template = Fictop_Display::filter_template( 'story', (string) $template );
-$template = fictop_inject_dynamic_action_buttons_placeholder( $template, 'view-story' );
 
 $story_post       = get_post();
 $is_story_author  = $story_post && fictop_effective_is_user_logged_in() && function_exists( 'fictop_user_is_story_author_or_coauthor' ) && fictop_user_is_story_author_or_coauthor( $story_post->ID, fictop_get_effective_current_user_id() );

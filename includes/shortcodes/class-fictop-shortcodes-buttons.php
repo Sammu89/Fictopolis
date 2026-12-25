@@ -75,9 +75,9 @@ class Fictop_Shortcodes_Buttons {
 		$has_dislike = in_array( 'dislike', $available_actions, true );
 		$skip_dislike = false;
 
-		// The ready-made layouts keep the less used actions in a menu.
+		// The less used actions are in a menu.
 		$menu = '';
-		$menu_actions = isset( Fictop_Layouts::TEMPLATE_OPTIONS[ $context ] ) && 'custom' !== Fictop_Layouts::get( $context ) ? array( 'share', 'rss', 'report' ) : array();
+		$menu_actions = in_array( $context, array( 'story', 'chapter' ), true ) ? array( 'share', 'rss', 'report' ) : array();
 
 		foreach ( $available_actions as $action ) {
 			// Skip dislike if already rendered inside segmented like/dislike group.

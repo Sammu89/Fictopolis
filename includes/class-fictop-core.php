@@ -158,6 +158,8 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-account-pages.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-individual-mode.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-layouts.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-own-layouts.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-pieces.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-auto-cover.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
@@ -226,6 +228,7 @@ class Fictop_Core {
 
 		// Initialize shortcodes
 		Fictop_Shortcodes::init();
+		Fictop_Own_Layouts::init();
 
 		// Initialize admin interface (only in admin)
 		if ( is_admin() ) {
@@ -2657,6 +2660,8 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-settings.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-templates.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-layouts.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-own-layouts.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-pieces.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-cache.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-database-setup.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-fandoms.php';

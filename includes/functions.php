@@ -2953,67 +2953,6 @@ function fictop_get_dynamic_action_buttons_markup() {
 }
 
 /**
- * Ensure the dynamic action buttons placeholder exists in the right place
- * for the current template context.
- *
- * @since 1.0.0
- * @param string $template Template markup.
- * @param string $context  Template context.
- * @return string
- */
-function fictop_inject_dynamic_action_buttons_placeholder( $template, $context ) {
-	$template = (string) $template;
-
-	if ( '' === $template || false !== strpos( $template, '[fictopolis-action-buttons]' ) ) {
-		return $template;
-	}
-
-	switch ( $context ) {
-		case 'view-story':
-			$template = preg_replace(
-				'/(<section[^>]*class="[^"]*fictop-story-comments[^"]*"[^>]*>)/i',
-				"[fictopolis-action-buttons]\n$1",
-				$template,
-				1
-			);
-			break;
-
-		case 'view-chapter':
-			$template = preg_replace(
-				'/(<section[^>]*class="[^"]*fictop-chapter-comments[^"]*"[^>]*>)/i',
-				"[fictopolis-action-buttons]\n$1",
-				$template,
-				1
-			);
-			break;
-
-		case 'view-profile':
-			$template = preg_replace(
-				'/(<div[^>]*class="[^"]*fictop-profile-stories[^"]*"[^>]*>)/i',
-				"[fictopolis-action-buttons]\n$1",
-				$template,
-				1
-			);
-
-			if ( false === strpos( $template, '[fictopolis-action-buttons]' ) ) {
-				$template = preg_replace(
-					'/(<div[^>]*class="[^"]*fictop-profile-coauthored-stories[^"]*"[^>]*>)/i',
-					"[fictopolis-action-buttons]\n$1",
-					$template,
-					1
-				);
-			}
-			break;
-	}
-
-	if ( false === strpos( $template, '[fictopolis-action-buttons]' ) ) {
-		$template .= "\n[fictopolis-action-buttons]";
-	}
-
-	return $template;
-}
-
-/**
  * Enqueue one of the plugin's scripts in the footer, with its translations and its data.
  *
  * @since 1.0.35

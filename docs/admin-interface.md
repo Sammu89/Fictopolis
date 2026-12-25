@@ -66,7 +66,7 @@ Colors and letters, stored in the `fictop_appearance` option (see `Fictop_Appear
 
 The frontend CSS takes these choices from the `--fictop-*` properties.
 
-Layout, stored in the `fictop_layouts` option (see `Fictop_Layouts`): one for the story page, one for the chapter page, and one for the story lists on computers and on phones. The same tab has the column next to the text, the line that shows where the reader is, the width of the pages, and the form that adds the links of the plugin to a menu.
+Layout, stored in the `fictop_layouts` option (see `Fictop_Layouts`): one for the story page, one for the chapter page, one for the profile page, and one for the story lists on computers and on phones. For the first three, the administrator can make a layout in the block editor (see `docs/frontend-templates.md`). The same tab has the column next to the text, the line that shows where the reader is, the width of the pages, and the form that adds the links of the plugin to a menu.
 
 Home page, stored in the `fictop_home` option (see `Fictop_Home`):
 - Blocks: featured stories (carousel), continue reading, search, recently updated, most followed, popular fandoms, welcome. Each one can be turned on, turned off and moved up or down.
@@ -78,7 +78,7 @@ The `[fictop-home]` shortcode shows the blocks. It is the default content of the
 
 What shows, stored in the `fictop_display_hidden` option (see `Fictop_Display`):
 - Checkboxes for what the story list, the story page and the chapter page show. Everything shows by default. The option has the hidden items, so new items show.
-- The story and chapter pages take the hidden parts out of the page template, also when the template was edited. The parts are found by the CSS classes and shortcodes in `Fictop_Display::TEMPLATE_PARTS`.
+- The story and chapter pages take the hidden parts out of the page template, also in a layout made by the administrator. The parts are found by the CSS classes and shortcodes in `Fictop_Display::TEMPLATE_PARTS`.
 
 ### Email Templates Tab
 Manages email template system:

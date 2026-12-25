@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Get the template of a ready-made chapter layout
  *
  * The class of the first element gives each layout its look.
- * An administrator can edit this template, so it can only have HTML that wp_kses_post() keeps.
+ * An administrator can edit a copy in the block editor, so it can only have the HTML that
+ * Fictop_Own_Layouts::to_blocks() knows.
  *
  * @param string $layout Layout: 'centred' or 'strip'.
  * @return string Template with shortcodes.
@@ -121,8 +122,6 @@ if ( ! $enable_comments ) {
 	$template = Fictop_Display::remove_part( (string) $template, 'fictop-chapter-comments', 'chapter-comments' );
 }
 $template = Fictop_Display::filter_template( 'chapter', (string) $template );
-$template = fictop_inject_dynamic_action_buttons_placeholder( $template, 'view-chapter' );
-$template = preg_replace( '/<div[^>]*fictop-chapter-actions[^>]*>\s*<\/div>/is', '', (string) $template );
 
 $parent_story_id      = $chapter_post ? absint( $chapter_post->post_parent ) : 0;
 $is_chapter_author    = false;
