@@ -66,39 +66,4 @@ class Fictop_Redirects {
         $query = (string) wp_parse_url( $request_uri, PHP_URL_QUERY );
         return home_url( user_trailingslashit( '/' . $new_path ) ) . ( '' === $query ? '' : '?' . $query );
     }
-
-    /**
-     * Get count of active redirects
-     *
-     * @return int Number of active redirects
-     */
-    public static function get_redirect_count() {
-        $redirects = get_option( 'fictop_slug_redirects', array() );
-        return count( $redirects );
-    }
-
-    /**
-     * Get all redirects with formatted info
-     *
-     * @return array Formatted redirect info
-     */
-    public static function get_redirect_info() {
-        $redirects = get_option( 'fictop_slug_redirects', array() );
-        $info = array();
-
-        foreach ( $redirects as $old_slug => $data ) {
-            $new_slug = isset( $data['new_slug'] ) ? $data['new_slug'] : $data;
-            $timestamp = isset( $data['timestamp'] ) ? $data['timestamp'] : 0;
-            $expires = $timestamp ? wp_date( 'Y-m-d', strtotime( '+3 months', $timestamp ) ) : __( 'Unknown', 'fictopolis' );
-
-            $info[] = array(
-                'old_slug' => $old_slug,
-                'new_slug' => $new_slug,
-                'created'  => $timestamp ? wp_date( 'Y-m-d H:i:s', $timestamp ) : __( 'Unknown', 'fictopolis' ),
-                'expires'  => $expires,
-            );
-        }
-
-        return $info;
-    }
 }

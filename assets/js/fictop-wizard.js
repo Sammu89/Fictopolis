@@ -21,7 +21,6 @@
 		 */
 		init: function() {
 			this.bindEvents();
-			this.updatePreviewSlugs();
 		},
 
 		/**
@@ -34,23 +33,10 @@
 			// Complete button click (use button selector to avoid triggering on div clicks)
 			$('button.fictop-wizard-complete').on('click', this.handleComplete.bind(this));
 
-			// Live preview updates for base slug
-			$('#fictop_base_slug').on('input', this.updateBaseSlugPreview.bind(this));
-
-			// Live preview updates for story path
-			$('#fictop_story_path').on('input', this.updateStoryPathPreview.bind(this));
-
-			// Live preview updates for secondary paths
-			$('input[name^="fictop_secondary_paths"]').on('input', this.updateSecondaryPathPreview.bind(this));
-
 			// Form validation on input
 			$('.fictop-wizard-form input[required]').on('blur', function() {
 			FictopWizard.validateField.call(this);
 		});
-
-			// Toggle base slug field based on choice
-			$('input[name="fictop_use_base_slug"]').on('change', this.toggleBaseSlugField.bind(this));
-			this.toggleBaseSlugField(); // Initial check
 
 			// Step 1: show the details of the chosen use
 			$('input[name="fictop_individual_mode"]').on('change', this.toggleUseDetails);
@@ -71,26 +57,6 @@
 		},
 
 		/**
-		 * Toggle the visibility of the base slug field
-		 */
-		toggleBaseSlugField: function() {
-			var useBaseSlug = $('input[name="fictop_use_base_slug"]:checked').val() === '1';
-			var $baseSlugInput = $('#fictop_base_slug');
-			var $baseSlugRow = $baseSlugInput.closest('tr');
-
-			if (useBaseSlug) {
-				$baseSlugRow.show();
-				$baseSlugInput.prop('disabled', false);
-			} else {
-				$baseSlugRow.hide();
-				// Disable, not just hide: disabled inputs are excluded from
-				// serialize() and from required-field validation.
-				$baseSlugInput.prop('disabled', true);
-			}
-			this.updateLiveUrlPreviews();
-		},
-
-		/**
 		 * Keep Step 3 role selection mutually exclusive per user.
 		 *
 		 * @param {Event} e Change event
@@ -107,81 +73,6 @@
 			var oppositeRole = currentRole === 'admin' ? 'moderator' : 'admin';
 
 			$('.fictop-role-toggle[data-user-id="' + userId + '"][data-role="' + oppositeRole + '"]').prop('checked', false);
-		},
-
-		/**
-		 * Update all live URL previews
-		 */
-		updateLiveUrlPreviews: function() {
-			var useBaseSlug = $('input[name="fictop_use_base_slug"]:checked').val() === '1';
-			var baseSlugInput = $('#fictop_base_slug');
-			var baseSlug = useBaseSlug && baseSlugInput.length ? baseSlugInput.val().trim() : '';
-			
-			var storyPathInput = $('#fictop_story_path_slug');
-			var storyPath = storyPathInput.length ? storyPathInput.val().trim() : '';
-			
-			var homeUrl = fictopWizard.homeUrl || (window.location.protocol + '//' + window.location.host);
-
-			var baseUrl = homeUrl + '/';
-			if (useBaseSlug && baseSlug) {
-				baseUrl += baseSlug + '/';
-			}
-
-			// Update base preview
-			$('#base-preview-code').html(homeUrl + '/<span class="fictop-dynamic-slug">' + baseSlug + '</span>/');
-
-			// Update story path preview
-			var storyPathPreview = baseUrl + '<span class="fictop-dynamic-slug">' + storyPath + '</span>/my-story-title/';
-			$('#story-path-preview-code').html(storyPathPreview);
-
-			// Update series preview
-			var seriesSlugInput = $('#fictop_series_slug');
-			var seriesSlug = seriesSlugInput.length ? seriesSlugInput.val().trim() : '';
-			$('#series-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + seriesSlug + '</span>/my-series-title/');
-
-			// Update collections preview
-			var collectionsSlugInput = $('#fictop_collections_slug');
-			var collectionsSlug = collectionsSlugInput.length ? collectionsSlugInput.val().trim() : '';
-			$('#collections-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + collectionsSlug + '</span>/my-collection-title/');
-
-			// Update chapter previews
-			var prologueSlugInput = $('#fictop_prologue_slug');
-			var prologueSlug = prologueSlugInput.length ? prologueSlugInput.val().trim() : '';
-			var chapterSlugInput = $('#fictop_chapter_slug');
-			var chapterSlug = chapterSlugInput.length ? chapterSlugInput.val().trim() : '';
-			var epilogueSlugInput = $('#fictop_epilogue_slug');
-			var epilogueSlug = epilogueSlugInput.length ? epilogueSlugInput.val().trim() : '';
-
-			$('#prologue-preview-code').html(baseUrl + storyPath + '/my-story-title/<span class="fictop-dynamic-slug">' + prologueSlug + '</span>/');
-			$('#chapter-preview-code').html(baseUrl + storyPath + '/my-story-title/<span class="fictop-dynamic-slug">' + chapterSlug + '</span>-1/');
-			$('#epilogue-preview-code').html(baseUrl + storyPath + '/my-story-title/<span class="fictop-dynamic-slug">' + epilogueSlug + '</span>/');
-
-			// Update user/system previews
-			var dashboardSlugInput = $('#fictop_dashboard_slug');
-			var dashboardSlug = dashboardSlugInput.length ? dashboardSlugInput.val().trim() : '';
-			var membersSlugInput = $('#fictop_members_slug');
-			var membersSlug = membersSlugInput.length ? membersSlugInput.val().trim() : '';
-			var loginSlugInput = $('#fictop_login_slug');
-			var loginSlug = loginSlugInput.length ? loginSlugInput.val().trim() : '';
-			var searchSlugInput = $('#fictop_search_slug');
-			var searchSlug = searchSlugInput.length ? searchSlugInput.val().trim() : '';
-			var registerSlugInput = $('#fictop_register_slug');
-			var registerSlug = registerSlugInput.length ? registerSlugInput.val().trim() : '';
-			var passwordResetSlugInput = $('#fictop_password-reset_slug');
-			var passwordResetSlug = passwordResetSlugInput.length ? passwordResetSlugInput.val().trim() : '';
-			var errorSlugInput = $('#fictop_error_slug');
-			var errorSlug = errorSlugInput.length ? errorSlugInput.val().trim() : '';
-			var maintenanceSlugInput = $('#fictop_maintenance_slug');
-			var maintenanceSlug = maintenanceSlugInput.length ? maintenanceSlugInput.val().trim() : '';
-
-			$('#dashboard-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + dashboardSlug + '</span>/');
-			$('#members-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + membersSlug + '</span>/username/');
-			$('#login-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + loginSlug + '</span>/');
-			$('#search-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + searchSlug + '</span>/');
-			$('#register-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + registerSlug + '</span>/');
-			$('#password-reset-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + passwordResetSlug + '</span>/');
-			$('#error-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + errorSlug + '</span>/');
-			$('#maintenance-preview-code').html(baseUrl + '<span class="fictop-dynamic-slug">' + maintenanceSlug + '</span>/');
 		},
 
 		/**
@@ -450,60 +341,6 @@
 				error: function() {
 					FictopWizard.showMessage('error', fictopWizard.strings.error);
 					callback({ success: false });
-				}
-			});
-		},
-
-		/**
-		 * Update base slug preview
-		 */
-		updateBaseSlugPreview: function(e) {
-			var slug = $(e.currentTarget).val().trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-			$('.fictop-base-slug-preview').text(slug || 'fanfiction');
-		},
-
-		/**
-		 * Update story path preview
-		 */
-		updateStoryPathPreview: function(e) {
-			var path = $(e.currentTarget).val().trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-			$('.fictop-story-path-preview').text(path || 'stories');
-		},
-
-		/**
-		 * Update secondary path preview
-		 */
-		updateSecondaryPathPreview: function(e) {
-			var $input = $(e.currentTarget);
-			var path = $input.val().trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-			var pathKey = $input.attr('name').match(/\[([a-z]+)\]/)[1];
-
-			$('.fictop-path-preview[data-path="' + pathKey + '"]').text(path || pathKey);
-		},
-
-		/**
-		 * Initialize preview slugs
-		 */
-		updatePreviewSlugs: function() {
-			// Update base slug preview
-			var baseSlug = $('#fictop_base_slug').val();
-			if (baseSlug) {
-				$('.fictop-base-slug-preview').text(baseSlug);
-			}
-
-			// Update story path preview
-			var storyPath = $('#fictop_story_path').val();
-			if (storyPath) {
-				$('.fictop-story-path-preview').text(storyPath);
-			}
-
-			// Update secondary path previews
-			$('input[name^="fictop_secondary_paths"]').each(function() {
-				var $input = $(this);
-				var path = $input.val();
-				var pathKey = $input.attr('name').match(/\[([a-z]+)\]/)[1];
-				if (path) {
-					$('.fictop-path-preview[data-path="' + pathKey + '"]').text(path);
 				}
 			});
 		},

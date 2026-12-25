@@ -170,29 +170,9 @@ No direct writes yet to:
 
 Those are applied later at page creation/commit time.
 
-### 5.2 Step 2 (URL Settings)
+### 5.2 Step 2 (Addresses of the pages)
 
-Render:
-
-- URL mode radios + slug fields (`includes/class-fictop-wizard.php:580-583`, `includes/class-fictop-url-config.php:1591`, `183+`).
-
-On Next:
-
-- Saves via `save_wizard_url_settings()` (`includes/class-fictop-wizard.php:982-985`, `includes/class-fictop-url-config.php:1544`).
-
-Actually persisted in wizard path:
-
-- `fictop_use_base_slug` (stored as int 1/0)
-- `fictop_base_slug` (when mode is enabled)
-- `fictop_story_path`
-
-Not persisted in wizard path despite being shown in step 2 UI:
-
-- Chapter slugs (`fictop_chapter_slugs`)
-- Most system page slugs (`fictop_system_page_slugs`)
-- Dynamic slugs in coherent way
-
-This mismatch is a UX/data consistency issue.
+Shows the same fields as Settings > Advanced > Addresses of the pages (`Fictop_URL_Config::render_fields()`). Next validates them with `Fictop_URL_Schema::get_errors()` and keeps them in the draft. Complete saves all of them with `Fictop_URL_Schema::save()`.
 
 ### 5.3 Step 3 (User Roles)
 

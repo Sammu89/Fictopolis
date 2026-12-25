@@ -262,10 +262,6 @@ class Fictop_Admin {
 			'all'
 		);
 
-		if ( strpos( $hook, 'fictopolis-settings' ) !== false ) {
-			wp_enqueue_style( 'fictop-url-config', FICTOP_PLUGIN_URL . 'assets/css/fictop-url-config.css', array(), FICTOP_VERSION );
-		}
-
 		// Enqueue admin JavaScript
 		$script_deps = array( 'jquery' );
 		wp_enqueue_script(
@@ -413,14 +409,14 @@ class Fictop_Admin {
 			array(
 				'import-export' => __( 'Export and import', 'fictopolis' ),
 				'advanced'      => $options_tabs['advanced'],
-				'url-name'      => __( 'URL Name', 'fictopolis' ),
 				'stats-status'  => __( 'Stats and Status', 'fictopolis' ),
 				'cache'         => __( 'Cache', 'fictopolis' ),
 				'logs'          => __( 'Logs', 'fictopolis' ),
 			)
 		);
 		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'readers';
-		$current_tab  = isset( $tabs[ $current_tab ] ) ? $current_tab : 'readers';
+		$current_tab  = isset( $tabs[ $current_tab ] ) || 'addresses' === $current_tab ? $current_tab : 'readers';
+		$active_tab   = 'addresses' === $current_tab ? 'advanced' : $current_tab;
 
 		// Display admin notices
 		Fictop_Settings::display_admin_notices();
@@ -431,14 +427,14 @@ class Fictop_Admin {
 
 			<nav class="nav-tab-wrapper">
 				<?php foreach ( $tabs as $tab => $label ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ); ?>" class="nav-tab<?php echo $current_tab === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $label ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ); ?>" class="nav-tab<?php echo $active_tab === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</nav>
 
 			<div class="tab-content">
 				<?php
 				switch ( $current_tab ) {
-					case 'url-name':
+					case 'addresses':
 						Fictop_URL_Config::render();
 						break;
 					case 'stats-status':
@@ -656,6 +652,12 @@ class Fictop_Admin {
 			<?php endif; ?>
 			<table class="form-table" role="presentation">
 				<tbody>
+					<tr>
+						<th scope="row">
+							<label for="fictop_first_page"><?php esc_html_e( 'What opens first', 'fictopolis' ); ?></label>
+						</th>
+						<td><?php Fictop_URL_Config::render_first_page_select(); ?></td>
+					</tr>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Home page blocks', 'fictopolis' ); ?></th>
 						<td>

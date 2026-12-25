@@ -1713,6 +1713,11 @@ class Fictop_Settings {
 			update_option( Fictop_Layouts::OPTION_NAME, Fictop_Layouts::sanitize( array_map( 'sanitize_key', wp_unslash( $_POST['fictop_layouts'] ) ) ) );
 		}
 
+		// Handle the page that opens first. The box to use the blocks, below, wins over it.
+		if ( isset( $_POST['fictop_first_page'] ) ) {
+			Fictop_URL_Config::save_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ) );
+		}
+
 		// Handle the home page: blocks in order and welcome texts
 		if ( isset( $_POST['fictop_home'] ) && is_array( $_POST['fictop_home'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_Home::from_form() sanitizes it.

@@ -1575,10 +1575,6 @@ msgstr "エクスポートとインポート"
 msgid "General"
 msgstr "一般"
 
-#: includes/class-fictop-admin.php:480
-msgid "URL Name"
-msgstr "URL の名前"
-
 #: includes/class-fictop-admin.php:483
 msgid "Stats and Status"
 msgstr "統計とステータス"
@@ -1664,6 +1660,11 @@ msgstr "これらのブロックをホームページに使う"
 #: includes/class-fictop-admin.php:719
 msgid "The blocks replace the content of the page. WordPress keeps the previous content in the revisions of the page."
 msgstr "ブロックがページの内容を置き換えます。以前の内容は WordPress のページリビジョンに保存されます。"
+
+#: includes/class-fictop-admin.php:657
+#: includes/class-fictop-wizard.php:529
+msgid "What opens first"
+msgstr "最初に開くページ"
 
 #: includes/class-fictop-admin.php:725
 msgid "Home page blocks"
@@ -7403,6 +7404,28 @@ msgid "Unit"
 msgstr "単位"
 
 #: includes/admin/class-fictop-options-admin.php:604
+#: includes/class-fictop-wizard.php:93
+#: includes/class-fictop-wizard.php:1012
+msgid "Addresses of the pages"
+msgstr "ページのアドレス"
+
+#. translators: %s: address of a story
+#: includes/admin/class-fictop-options-admin.php:608
+#, php-format
+msgid "Example: %s"
+msgstr "例: %s"
+
+#. translators: title of an example story, shown in its address
+#: includes/admin/class-fictop-options-admin.php:608
+#: includes/class-fictop-url-schema.php:39
+msgid "My story"
+msgstr "私の物語"
+
+#: includes/admin/class-fictop-options-admin.php:613
+msgid "Change"
+msgstr "変更"
+
+#: includes/admin/class-fictop-options-admin.php:604
 msgid "Do the daily cleanup now"
 msgstr "毎日のクリーンアップを今すぐ実行"
 
@@ -8950,83 +8973,45 @@ msgstr "統合できません：両方のグループに同じ言語の作品が
 msgid "A story in this language already exists in this translation group."
 msgstr "この翻訳グループには、すでにこの言語の作品があります。"
 
-#: includes/class-fictop-url-config.php:223
-msgid "Primary URLs"
-msgstr "メイン URL"
+#: includes/class-fictop-url-config.php:46
+msgid "Nothing was saved. Correct this and save again:"
+msgstr "何も保存されていません。次の点を直して、もう一度保存してください。"
 
-#: includes/class-fictop-url-config.php:225
-msgid "These are the main URL slugs that define your site structure. They appear in all story and archive URLs."
-msgstr "サイトの構造を決める主要なスラッグです。すべての作品とアーカイブの URL に使われます。"
+#: includes/class-fictop-url-config.php:75
+msgid "Use one word, or more words with hyphens. Old addresses go to the new ones for 3 months."
+msgstr "1 つの単語か、ハイフンでつないだ複数の単語を使ってください。古いアドレスは 3 か月間、新しいアドレスに移動します。"
 
-#: includes/class-fictop-url-config.php:238
-#: includes/class-fictop-url-config.php:768
-#: includes/class-fictop-url-schema.php:58
-#: includes/class-fictop-wizard.php:1034
-msgid "Base Slug"
-msgstr "ベーススラッグ"
+#: includes/class-fictop-url-config.php:79
+msgid "Accounts and notices"
+msgstr "アカウントとお知らせ"
 
-#: includes/class-fictop-url-config.php:255
-#: includes/class-fictop-url-schema.php:59
-msgid "The root path for all fanfiction content. Used in all URLs."
-msgstr "すべての Fanfiction コンテンツのルートパスです。すべての URL に使われます。"
+#: includes/class-fictop-url-config.php:87
+msgid "Put the pages together in a folder"
+msgstr "ページを 1 つのフォルダーにまとめる"
 
-#: includes/class-fictop-url-config.php:273
-#: includes/class-fictop-url-schema.php:70
-msgid "Stories Slug"
-msgstr "作品のスラッグ"
+#: includes/class-fictop-url-config.php:88
+msgid "Keeps the pages of the stories apart from the other pages of your site. If you change this later, links that people saved may stop working."
+msgstr "作品のページをサイトのほかのページと分けておきます。あとで変更すると、保存されたリンクが使えなくなることがあります。"
 
-#: includes/class-fictop-url-config.php:290
-#: includes/class-fictop-url-schema.php:71
-msgid "The subdirectory where individual stories are placed. Used in all story URLs."
-msgstr "作品を置くフォルダーです。すべての作品の URL に使われます。"
+#: includes/class-fictop-url-config.php:192
+msgid "The home page of the stories"
+msgstr "作品のホームページ"
 
-#: includes/class-fictop-url-config.php:303
-#: includes/class-fictop-url-schema.php:81
-msgid "Series Slug"
-msgstr "シリーズのスラッグ"
+#: includes/class-fictop-url-config.php:193
+msgid "The list of all the stories"
+msgstr "すべての作品の一覧"
 
-#: includes/class-fictop-url-config.php:309
-#: includes/class-fictop-url-schema.php:82
-msgid "The subdirectory where series are placed."
-msgstr "シリーズを置くフォルダーです。"
+#: includes/class-fictop-url-config.php:194
+msgid "The posts of WordPress"
+msgstr "WordPress の投稿"
 
-#: includes/class-fictop-url-config.php:314
-#: includes/class-fictop-url-schema.php:92
-msgid "Collections Slug"
-msgstr "コレクションのスラッグ"
+#: includes/class-fictop-url-config.php:208
+msgid "Another page of the site"
+msgstr "サイトの別のページ"
 
-#: includes/class-fictop-url-config.php:320
-#: includes/class-fictop-url-schema.php:93
-msgid "The subdirectory where collections are placed."
-msgstr "コレクションを置くサブフォルダーです。"
-
-#: includes/class-fictop-url-config.php:333
-msgid "Chapter URLs"
-msgstr "章の URL"
-
-#: includes/class-fictop-url-config.php:335
-msgid "Define URL slugs for different chapter types. These must be unique from each other."
-msgstr "章の種類ごとにスラッグを設定します。それぞれ異なる必要があります。"
-
-#: includes/class-fictop-url-config.php:384
-msgid "All chapter type slugs must be unique. Numbers will be automatically appended to chapter URLs (e.g., chapter-1, chapter-2)."
-msgstr "章の種類のスラッグは重複できません。番号は自動で URL に追加されます（例：chapter-1、chapter-2）。"
-
-#: includes/class-fictop-url-config.php:394
-msgid "User & System URLs"
-msgstr "ユーザーとシステムの URL"
-
-#: includes/class-fictop-url-config.php:396
-msgid "Configure URLs for user profiles, dashboard, and system pages."
-msgstr "プロフィール、ダッシュボード、システムページの URL を設定します。"
-
-#: includes/class-fictop-url-config.php:414
-msgid "Members directory"
-msgstr "メンバー一覧"
-
-#: includes/class-fictop-url-config.php:418
-msgid "Handles URLs for author profiles"
-msgstr "作者のプロフィール URL に使います"
+#: includes/class-fictop-url-config.php:215
+msgid "The first page that visitors see. When the pages of the stories are in a folder, it is the first page of that folder."
+msgstr "訪問者が最初に見るページです。作品のページがフォルダーに入っている場合は、そのフォルダーの最初のページになります。"
 
 #: includes/class-fictop-url-config.php:433
 msgid "Error Page"
@@ -9037,273 +9022,28 @@ msgstr "エラーページ"
 msgid "Maintenance Page"
 msgstr "メンテナンスページ"
 
-#: includes/class-fictop-url-config.php:495
-msgid "Active URL Redirects"
-msgstr "有効な URL リダイレクト"
-
-#: includes/class-fictop-url-config.php:497
-msgid "When you change URL slugs, old URLs automatically redirect to new ones for 90 days to maintain SEO and prevent broken links."
-msgstr "スラッグを変更すると、SEO の維持とリンク切れ防止のため、古い URL は90日間自動で新しい URL にリダイレクトされます。"
-
-#. translators: %d: number of redirects
-#: includes/class-fictop-url-config.php:510
+#. translators: %s: name of a page, such as "Stories"
+#: includes/class-fictop-url-schema.php:192
 #, php-format
-msgid "%d active redirect"
-msgid_plural "%d active redirects"
-msgstr[0] "有効なリダイレクト %d 件"
+msgid "%s: write 1 to 50 letters, numbers or hyphens, without other characters."
+msgstr "%s: 文字、数字、ハイフンを 1〜50 文字で入力してください。ほかの記号は使えません。"
 
-#: includes/class-fictop-url-config.php:515
-msgid "Old Slug"
-msgstr "古いスラッグ"
-
-#: includes/class-fictop-url-config.php:516
-msgid "New Slug"
-msgstr "新しいスラッグ"
-
-#: includes/class-fictop-url-config.php:517
-msgid "Created"
-msgstr "作成日"
-
-#: includes/class-fictop-url-config.php:518
-msgid "Expires"
-msgstr "有効期限"
-
-#: includes/class-fictop-url-config.php:537
-msgid "Are you sure you want to delete this redirect? Old URLs will no longer redirect to new ones."
-msgstr "このリダイレクトを削除しますか？古い URL は新しい URL にリダイレクトされなくなります。"
-
-#: includes/class-fictop-url-config.php:550
-msgid "No active redirects. Redirects will appear here when you change URL slugs."
-msgstr "有効なリダイレクトはありません。スラッグを変更するとここに表示されます。"
-
-#: includes/class-fictop-url-config.php:558
-msgid "Redirect tracking is not available."
-msgstr "リダイレクトの追跡を利用できません。"
-
-#: includes/class-fictop-url-config.php:570
-msgid "Save All URL Settings"
-msgstr "URL の設定をすべて保存"
-
-#: includes/class-fictop-url-config.php:572
-msgid "Changes take effect immediately. Old URLs will redirect automatically."
-msgstr "変更はすぐに反映されます。古い URL は自動でリダイレクトされます。"
-
-#: includes/class-fictop-url-config.php:607
-#: includes/class-fictop-url-config.php:749
-#: includes/class-fictop-url-config.php:997
-#: includes/class-fictop-url-config.php:1116
-#: includes/class-fictop-url-config.php:1372
-msgid "Permission Denied"
-msgstr "権限がありません"
-
-#: includes/class-fictop-url-config.php:612
-msgid "URL Configuration"
-msgstr "URL の設定"
-
-#: includes/class-fictop-url-config.php:614
-msgid "Configure how your fanfiction site URLs are structured. Changes are applied immediately and old URLs will redirect automatically."
-msgstr "サイトの URL 構造を設定します。変更はすぐに反映され、古い URL は自動でリダイレクトされます。"
-
-#: includes/class-fictop-url-config.php:630
-msgid "Save Homepage Settings"
-msgstr "ホームページの設定を保存"
-
-#: includes/class-fictop-url-config.php:690
-msgid "Stories slug cannot be empty."
-msgstr "作品のスラッグを空にはできません。"
-
-#: includes/class-fictop-url-config.php:755
-#: includes/class-fictop-url-config.php:1009
-#: includes/class-fictop-url-config.php:1122
-#: includes/class-fictop-url-config.php:1378
-msgid "Security Error"
-msgstr "セキュリティエラー"
-
-#: includes/class-fictop-url-config.php:788
-msgid "Base slug saved."
-msgstr "ベーススラッグを保存しました。"
-
-#: includes/class-fictop-url-config.php:794
-msgid "Stories slug"
-msgstr "作品のスラッグ"
-
-#. translators: %s: error message
-#: includes/class-fictop-url-config.php:805
+#. translators: 1 and 2: names of pages, such as "Stories" and "Series"
+#: includes/class-fictop-url-schema.php:195
 #, php-format
-msgid "Stories page slug sync failed: %s"
-msgstr "作品ページのスラッグを同期できませんでした：%s"
+msgid "%1$s and %2$s cannot have the same address."
+msgstr "%1$sと%2$sを同じアドレスにすることはできません。"
 
-#: includes/class-fictop-url-config.php:817
-msgid "Dashboard slug"
-msgstr "ダッシュボードのスラッグ"
-
-#: includes/class-fictop-url-config.php:829
-msgid "Series slug"
-msgstr "シリーズのスラッグ"
-
-#: includes/class-fictop-url-config.php:839
-msgid "Collections slug"
-msgstr "コレクションのスラッグ"
-
-#: includes/class-fictop-url-config.php:849
-msgid "Members slug"
-msgstr "メンバーのスラッグ"
-
-#: includes/class-fictop-url-config.php:872
-msgid "Chapter type slugs must be unique from each other."
-msgstr "章の種類のスラッグはそれぞれ異なる必要があります。"
-
-#: includes/class-fictop-url-config.php:886
-msgid "Chapter URLs saved."
-msgstr "章の URL を保存しました。"
-
-#: includes/class-fictop-url-config.php:936
-msgid "System page slugs saved."
-msgstr "システムページのスラッグを保存しました。"
-
-#: includes/class-fictop-url-config.php:1014
-msgid "Missing redirect identifier."
-msgstr "リダイレクトの識別子がありません。"
-
-#: includes/class-fictop-url-config.php:1014
-msgid "Invalid Request"
-msgstr "無効なリクエスト"
-
-#: includes/class-fictop-url-config.php:1024
-msgid "Redirect deleted successfully."
-msgstr "リダイレクトを削除しました。"
-
-#: includes/class-fictop-url-config.php:1026
-msgid "Failed to delete redirect."
-msgstr "リダイレクトを削除できませんでした。"
-
-#. translators: %s: new mode name
-#: includes/class-fictop-url-config.php:1145
+#. translators: 1: name of a page, such as "Stories", 2: address
+#: includes/class-fictop-url-schema.php:198
 #, php-format
-msgid "URL mode switched successfully to \"%s\". All pages have been rebuilt."
-msgstr "URL モードを「%s」に変更しました。すべてのページを再構築しました。"
-
-#: includes/class-fictop-url-config.php:1146
-#: includes/class-fictop-wizard.php:1026
-msgid "Base Slug Mode"
-msgstr "ベーススラッグモード"
-
-#: includes/class-fictop-url-config.php:1146
-msgid "Root URL Mode"
-msgstr "ルート URL モード"
-
-#: includes/class-fictop-url-config.php:1151
-msgid "Note: Old followed links may be broken. Search engines will need to re-index your site."
-msgstr "注意：古いリンクは使えなくなることがあります。検索エンジンによるサイトの再インデックスが必要です。"
-
-#: includes/class-fictop-url-config.php:1154
-msgid "No changes made - mode is already set to the selected value."
-msgstr "変更はありません：すでに選択したモードです。"
-
-#: includes/class-fictop-url-config.php:1201
-msgid "URL Strategy Mode"
-msgstr "URL 構造のモード"
-
-#: includes/class-fictop-url-config.php:1203
-msgid "Choose the fundamental structure for your fanfiction URLs."
-msgstr "Fanfiction の URL の基本構造を選びます。"
-
-#: includes/class-fictop-url-config.php:1214
-msgid "URL Mode"
-msgstr "URL モード"
-
-#: includes/class-fictop-url-config.php:1218
-msgid "Use a Base Slug"
-msgstr "ベーススラッグを使う"
-
-#: includes/class-fictop-url-config.php:1221
-msgid "Isolate the fanfiction pages from other Wordpress pages by using a base slug"
-msgstr "ベーススラッグで Fanfiction のページを他の WordPress ページと分けます"
-
-#: includes/class-fictop-url-config.php:1227
-msgid "Don't use a Base Slug"
-msgstr "ベーススラッグを使わない"
-
-#: includes/class-fictop-url-config.php:1230
-msgid "Plugin pages live at the wordpress root URL. This may conflict with other pages if they share a similar name."
-msgstr "プラグインのページはサイトのルートに置かれます。似た名前の他のページと競合することがあります。"
+msgid "%1$s: WordPress already uses \"%2$s\". Choose another word."
+msgstr "%1$s: 「%2$s」は WordPress がすでに使っています。別の単語を選んでください。"
 
 #: includes/class-fictop-url-config.php:1240
 #: includes/class-fictop-wizard.php:476
 msgid "Warning:"
 msgstr "警告："
-
-#: includes/class-fictop-url-config.php:1241
-msgid "Switching URL modes will rebuild all system pages and change your site structure. This will result in:"
-msgstr "URL モードを変更すると、すべてのシステムページが再構築され、サイトの構造が変わります。影響："
-
-#: includes/class-fictop-url-config.php:1244
-msgid "Broken followed links for users"
-msgstr "ユーザーが保存したリンクが使えなくなる"
-
-#: includes/class-fictop-url-config.php:1245
-msgid "Search engines will need to re-index your entire site"
-msgstr "検索エンジンによるサイト全体の再インデックスが必要になる"
-
-#: includes/class-fictop-url-config.php:1246
-msgid "Temporary disruption to site navigation"
-msgstr "サイトの移動に一時的な支障が出る"
-
-#: includes/class-fictop-url-config.php:1249
-msgid "Only switch URL mode if you are ok with this."
-msgstr "これらの影響を受け入れられる場合にのみ URL モードを変更してください。"
-
-#: includes/class-fictop-url-config.php:1254
-msgid "Are you sure you want to switch URL modes? This will rebuild all pages and may temporarily break site navigation."
-msgstr "URL モードを変更しますか？すべてのページが再構築され、一時的にサイト内の移動ができなくなることがあります。"
-
-#: includes/class-fictop-url-config.php:1255
-msgid "Switch Mode and Rebuild Pages"
-msgstr "モードを変更してページを再構築"
-
-#: includes/class-fictop-url-config.php:1298
-msgid "Homepage"
-msgstr "ホームページ"
-
-#: includes/class-fictop-url-config.php:1300
-msgid "Choose whether your homepage shows the story archive or a custom homepage."
-msgstr "ホームページに作品アーカイブを表示するか、カスタムページを表示するかを選びます。"
-
-#: includes/class-fictop-url-config.php:1312
-msgid "A Custom Page"
-msgstr "カスタムページ"
-
-#: includes/class-fictop-url-config.php:1315
-msgid "Select a specific page to act as the homepage."
-msgstr "ホームページにするページを選びます。"
-
-#: includes/class-fictop-url-config.php:1319
-msgid "Homepage Source:"
-msgstr "ホームページの表示元："
-
-#: includes/class-fictop-url-config.php:1323
-msgid "Fanfiction Homepage (default)"
-msgstr "Fanfiction のホームページ（初期設定）"
-
-#: includes/class-fictop-url-config.php:1326
-msgid "WordPress Post Archive (Native)"
-msgstr "WordPress の投稿アーカイブ（標準）"
-
-#: includes/class-fictop-url-config.php:1329
-msgid "Existing Page"
-msgstr "既存のページ"
-
-#: includes/class-fictop-url-config.php:1349
-msgid "Stories Archive"
-msgstr "作品アーカイブ"
-
-#: includes/class-fictop-url-config.php:1352
-msgid "The homepage will directly display the story listing archive."
-msgstr "ホームページに作品アーカイブを直接表示します。"
-
-#: includes/class-fictop-url-config.php:1422
-msgid "Homepage settings saved successfully."
-msgstr "ホームページの設定を保存しました。"
 
 #: includes/class-fictop-url-manager.php:776
 msgid "User not found"
@@ -9313,95 +9053,18 @@ msgstr "ユーザーが見つかりません"
 msgid "You do not have permission to edit this profile."
 msgstr "このプロフィールを編集する権限がありません。"
 
-#: includes/class-fictop-url-manager.php:1103
-#: includes/class-fictop-url-schema.php:316
-msgid "Slug cannot be empty."
-msgstr "スラッグを空にはできません。"
+#: includes/class-fictop-url-schema.php:43
+#: includes/class-fictop-wizard.php:1016
+msgid "Folder name"
+msgstr "フォルダー名"
 
-#. translators: %d: maximum number of characters
-#: includes/class-fictop-url-manager.php:1111
-#, php-format
-msgid "Slug cannot exceed %d characters."
-msgstr "スラッグは %d 文字以内にしてください。"
+#: includes/class-fictop-url-schema.php:78
+msgid "Author's dashboard"
+msgstr "作者のダッシュボード"
 
-#: includes/class-fictop-url-manager.php:1118
-msgid "Slug can only contain lowercase letters, numbers, and hyphens."
-msgstr "スラッグに使えるのは小文字の英字、数字、ハイフンのみです。"
-
-#: includes/class-fictop-url-manager.php:1141
-#: includes/class-fictop-url-schema.php:363
-msgid "This slug is reserved by WordPress and cannot be used."
-msgstr "このスラッグは WordPress が予約しているため使えません。"
-
-#: includes/class-fictop-url-schema.php:107
-msgid "URL slug for story prologues."
-msgstr "プロローグのスラッグ。"
-
-#: includes/class-fictop-url-schema.php:118
-msgid "URL slug for regular chapters (numbers will be appended)."
-msgstr "通常の章のスラッグ（番号が付きます）。"
-
-#: includes/class-fictop-url-schema.php:129
-msgid "URL slug for story epilogues."
-msgstr "エピローグのスラッグ。"
-
-#: includes/class-fictop-url-schema.php:142
-msgid "Login Page"
-msgstr "ログインページ"
-
-#: includes/class-fictop-url-schema.php:143
-msgid "URL for the login page."
-msgstr "ログインページの URL。"
-
-#: includes/class-fictop-url-schema.php:152
-msgid "Register Page"
-msgstr "アカウント作成ページ"
-
-#: includes/class-fictop-url-schema.php:153
-msgid "URL for the registration page."
-msgstr "アカウント作成ページの URL。"
-
-#: includes/class-fictop-url-schema.php:163
-msgid "URL for password reset."
-msgstr "パスワードをリセットする URL。"
-
-#: includes/class-fictop-url-schema.php:176
-msgid "URL for the author dashboard."
-msgstr "作者ダッシュボードの URL。"
-
-#: includes/class-fictop-url-schema.php:185
-msgid "Profile Page"
-msgstr "プロフィールページ"
-
-#: includes/class-fictop-url-schema.php:186
-msgid "URL for the members/profile page."
-msgstr "メンバーとプロフィールのページの URL。"
-
-#: includes/class-fictop-url-schema.php:195
-msgid "Default Error Page"
-msgstr "初期設定のエラーページ"
-
-#: includes/class-fictop-url-schema.php:196
-msgid "URL for the error page."
-msgstr "エラーページの URL。"
-
-#: includes/class-fictop-url-schema.php:206
-msgid "URL for the maintenance page."
-msgstr "メンテナンスページの URL。"
-
-#: includes/class-fictop-url-schema.php:321
-msgid "Slug must be 50 characters or less."
-msgstr "スラッグは50文字以内にしてください。"
-
-#: includes/class-fictop-url-schema.php:328
-msgid "Slug must contain only lowercase letters, numbers, and hyphens."
-msgstr "スラッグに使えるのは小文字の英字、数字、ハイフンのみです。"
-
-#. translators: %s: slug type that conflicts
-#: includes/class-fictop-url-schema.php:346
-#, php-format
-msgid "This slug conflicts with the existing %s slug."
-msgstr "このスラッグは既存の %s のスラッグと競合しています。"
+#: includes/class-fictop-url-schema.php:83
+msgid "Member profiles"
+msgstr "メンバーのプロフィール"
 
 #: includes/class-fictop-usage-statistics.php:327
 msgid "Send statistics about how the plugin works"
@@ -9996,14 +9659,9 @@ msgstr "Fictopolis へようこそ！"
 msgid "This wizard will help you set up your fanfiction platform in just a few steps."
 msgstr "このウィザードで、二次創作プラットフォームを数ステップで設定できます。"
 
-#: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1022
-msgid "URL Settings"
-msgstr "URL の設定"
-
 #: includes/class-fictop-wizard.php:94
-msgid "Configure your plugin URLs and paths"
-msgstr "プラグインの URL とパスを設定します"
+msgid "Choose the words that show in the addresses of your site."
+msgstr "サイトのアドレスに表示される言葉を選びます。"
 
 #: includes/class-fictop-wizard.php:99
 msgid "Assign moderators and administrators"
@@ -10322,17 +9980,9 @@ msgstr "対象外（ベーススラッグモードが有効）"
 msgid "Unable to resolve (Homepage State class not loaded)"
 msgstr "判定できませんでした（Homepage State クラスが読み込まれていません）"
 
-#: includes/class-fictop-wizard.php:1029
-msgid "Disabled (Root URL Mode)"
-msgstr "無効（ルート URL モード）"
-
-#: includes/class-fictop-wizard.php:1037
-msgid "N/A (Root URL Mode)"
-msgstr "なし（ルート URL モード）"
-
-#: includes/class-fictop-wizard.php:1044
-msgid "Story Path"
-msgstr "作品のパス"
+#: includes/class-fictop-wizard.php:1017
+msgid "No folder"
+msgstr "フォルダーなし"
 
 #: includes/class-fictop-wizard.php:1051
 msgid "Feature Toggles"
@@ -13810,21 +13460,9 @@ msgstr "ジャンルを変更中..."
 msgid "Changing status..."
 msgstr "ステータスを変更中..."
 
-#: assets/js/admin/url-config.js:80
-msgid "Too long! Maximum 50 characters."
-msgstr "長すぎます！50文字以内にしてください。"
-
-#: assets/js/admin/url-config.js:87
-msgid "Only lowercase letters, numbers, and hyphens allowed."
-msgstr "使えるのは小文字の英字、数字、ハイフンのみです。"
-
-#: assets/js/admin/url-config.js:98
-msgid "Valid slug"
-msgstr "有効なスラッグ"
-
-#: assets/js/admin/url-config.js:120
-msgid "Please fix validation errors before saving."
-msgstr "保存する前にエラーを修正してください。"
+#: assets/js/admin/url-config.js:38
+msgid "This changes the address of every page of the stories, and links that people saved may stop working. Continue?"
+msgstr "作品のすべてのページのアドレスが変わり、保存されたリンクが使えなくなることがあります。続けますか?"
 
 #: assets/js/admin/users.js:29
 msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."

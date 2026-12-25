@@ -49,13 +49,6 @@ class Fictop_URL_Manager {
 	const DEFAULT_BASE_SLUG = 'fanfiction';
 
 	/**
-	 * Maximum slug length
-	 *
-	 * @var int
-	 */
-	const MAX_SLUG_LENGTH = 50;
-
-	/**
 	 * Get singleton instance
 	 *
 	 * @return Fictop_URL_Manager
@@ -102,7 +95,6 @@ class Fictop_URL_Manager {
 		add_action( 'wp', array( $this, 'setup_virtual_page_postdata' ), 999 );
 
 		// Redirects.
-		add_action( 'template_redirect', array( $this, 'handle_old_slug_redirects' ) );
 	}
 
 	/**
@@ -1091,61 +1083,6 @@ class Fictop_URL_Manager {
 	}
 
 	/**
-	 * Validate a slug
-	 *
-	 * @param string $slug The slug to validate.
-	 * @return bool|WP_Error True if valid, WP_Error otherwise.
-	 */
-	public function validate_slug( $slug ) {
-		if ( empty( $slug ) ) {
-			return new WP_Error(
-				'empty_slug',
-				__( 'Slug cannot be empty.', 'fictopolis' )
-			);
-		}
-
-		if ( strlen( $slug ) > self::MAX_SLUG_LENGTH ) {
-			return new WP_Error(
-				'slug_too_long',
-				/* translators: %d: maximum number of characters */
-				sprintf( __( 'Slug cannot exceed %d characters.', 'fictopolis' ), self::MAX_SLUG_LENGTH )
-			);
-		}
-
-		if ( ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
-			return new WP_Error(
-				'invalid_slug_format',
-				__( 'Slug can only contain lowercase letters, numbers, and hyphens.', 'fictopolis' )
-			);
-		}
-
-		// Check against reserved WordPress slugs.
-		$reserved_slugs = array(
-			'wp-admin',
-			'wp-content',
-			'wp-includes',
-			'admin',
-			'login',
-			'register',
-			'wp-login',
-			'feed',
-			'rss',
-			'rss2',
-			'atom',
-			'rdf',
-		);
-
-		if ( in_array( $slug, $reserved_slugs, true ) ) {
-			return new WP_Error(
-				'reserved_slug',
-				__( 'This slug is reserved by WordPress and cannot be used.', 'fictopolis' )
-			);
-		}
-
-		return true;
-	}
-
-	/**
 	 * Sanitize a slug value
 	 *
 	 * @param string $slug Slug to sanitize.
@@ -1156,31 +1093,8 @@ class Fictop_URL_Manager {
 	}
 
 	// ========================================================================
-	// REDIRECTS & CACHE
+	// CACHE
 	// ========================================================================
-
-	/**
-	 * Handle redirects from old slugs
-	 */
-	public function handle_old_slug_redirects() {
-		$previous_slugs = get_option( 'fictop_previous_slugs', array() );
-
-		if ( empty( $previous_slugs ) ) {
-			return;
-		}
-
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$request_uri = trim( wp_parse_url( $request_uri, PHP_URL_PATH ), '/' );
-
-		foreach ( $previous_slugs as $old_slug => $new_slug ) {
-			if ( 0 === strpos( $request_uri, $old_slug . '/' ) ) {
-				$new_url = str_replace( $old_slug . '/', $new_slug . '/', $request_uri );
-				$new_url = home_url( '/' . $new_url );
-				wp_safe_redirect( $new_url, 301 );
-				exit;
-			}
-		}
-	}
 
 	/**
 	 * Invalidate cache (call when slugs are updated)
@@ -1209,29 +1123,5 @@ class Fictop_URL_Manager {
 	 */
 	public function get_slugs() {
 		return $this->slugs['dynamic'];
-	}
-
-	/**
-	 * Update dynamic page slugs
-	 *
-	 * @param array $slugs Array of slug values.
-	 * @return bool Whether update was successful.
-	 */
-	public function update_slugs( $slugs ) {
-		// Save to individual options (matching load pattern in load_all_slugs() lines 120-124)
-		$result = true;
-
-		if ( isset( $slugs['dashboard'] ) ) {
-			$result = update_option( 'fictop_dashboard_slug', $slugs['dashboard'] ) && $result;
-		}
-
-		if ( isset( $slugs['members'] ) ) {
-			$result = update_option( 'fictop_members_slug', $slugs['members'] ) && $result;
-		}
-
-		if ( $result ) {
-			$this->flush_cache();
-		}
-		return $result;
 	}
 }

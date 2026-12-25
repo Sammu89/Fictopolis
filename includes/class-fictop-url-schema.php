@@ -26,378 +26,204 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_URL_Schema {
 
     /**
-     * Get the complete slug configuration schema
+     * Get the parts of the addresses that can change
      *
-     * Returns the centralized configuration for all URL slugs including:
-     * - type: Category of slug (primary, chapter, secondary, system)
-     * - default: Default value, the same in every language
-     * - label: Translatable display label
-     * - preview_template: URL preview pattern
-     * - required: Whether the field is required
-     * - option_key: Where this slug is stored
-     * - group: Grouping for storage/validation
-     *
-     * NOTE ON EDIT URLS:
-     * Edit functionality uses query parameters instead of separate slugs:
-     * - Story edit: {story-url}?action=edit
-     * - Chapter edit: {chapter-url}?action=edit
-     * - Profile edit: {profile-url}?action=edit
-     * This eliminates the need for edit-story, edit-chapter, edit-profile slugs.
+     * The preview has {home}, which is the address of the site with the folder, and the
+     * keys of other parts.
      *
      * @since 1.0.0
-     * @return array Complete slug configuration schema
+     * @return array[] Label, default and preview of each part.
      */
     public static function get_slug_config() {
+        /* translators: title of an example story, shown in its address */
+        $title = sanitize_title( __( 'My story', 'fictopolis' ) );
         return array(
-            // ========================================
-            // PRIMARY SLUGS
-            // ========================================
-            'base' => array(
-                'type'             => 'primary',
-                'default'          => 'fanfiction',
-                'label'            => __( 'Base Slug', 'fictopolis' ),
-                'description'      => __( 'The root path for all fanfiction content. Used in all URLs.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/',
-                'required'         => true,
-                'option_key'       => 'fictop_base_slug',
-                'group'            => 'primary',
-                'updates_page'     => 'main',
+            'base'           => array(
+                'default' => 'fanfiction',
+                'label'   => __( 'Folder name', 'fictopolis' ),
+                'preview' => '{home}',
             ),
-
-            'story_path' => array(
-                'type'             => 'primary',
-                'default'          => 'stories',
-                'label'            => __( 'Stories Slug', 'fictopolis' ),
-                'description'      => __( 'The subdirectory where individual stories are placed. Used in all story URLs.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{story_path}/my-story-title/',
-                'required'         => true,
-                'option_key'       => 'fictop_story_path',
-                'group'            => 'primary',
+            'story_path'     => array(
+                'default' => 'stories',
+                'label'   => __( 'Stories', 'fictopolis' ),
+                'preview' => '{home}{story_path}/' . $title . '/',
             ),
-
-            'series' => array(
-                'type'             => 'primary',
-                'default'          => 'series',
-                'label'            => __( 'Series Slug', 'fictopolis' ),
-                'description'      => __( 'The subdirectory where series are placed.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{series}/my-series-title/',
-                'required'         => true,
-                'option_key'       => 'fictop_series_slug',
-                'group'            => 'primary',
+            'series'         => array(
+                'default' => 'series',
+                'label'   => __( 'Series', 'fictopolis' ),
+                'preview' => '{home}{series}/' . $title . '/',
             ),
-
-            'collection' => array(
-                'type'             => 'primary',
-                'default'          => 'collections',
-                'label'            => __( 'Collections Slug', 'fictopolis' ),
-                'description'      => __( 'The subdirectory where collections are placed.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{collection}/my-collection-title/',
-                'required'         => true,
-                'option_key'       => 'fictop_collections_slug',
-                'group'            => 'primary',
+            'collection'     => array(
+                'default' => 'collections',
+                'label'   => __( 'Collections', 'fictopolis' ),
+                'preview' => '{home}{collection}/' . $title . '/',
             ),
-
-            // ========================================
-            // CHAPTER TYPE SLUGS
-            // ========================================
-            'prologue' => array(
-                'type'             => 'chapter',
-                'default'          => 'prologue',
-                'label'            => __( 'Prologue', 'fictopolis' ),
-                'description'      => __( 'URL slug for story prologues.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{story_path}/my-story-title/{prologue}/',
-                'required'         => true,
-                'option_key'       => 'fictop_chapter_slugs',
-                'group'            => 'chapters',
+            'prologue'       => array(
+                'default' => 'prologue',
+                'label'   => __( 'Prologue', 'fictopolis' ),
+                'preview' => '{home}{story_path}/' . $title . '/{prologue}/',
             ),
-
-            'chapter' => array(
-                'type'             => 'chapter',
-                'default'          => 'chapter',
-                'label'            => __( 'Chapter', 'fictopolis' ),
-                'description'      => __( 'URL slug for regular chapters (numbers will be appended).', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{story_path}/my-story-title/{chapter}-1/',
-                'required'         => true,
-                'option_key'       => 'fictop_chapter_slugs',
-                'group'            => 'chapters',
+            'chapter'        => array(
+                'default' => 'chapter',
+                'label'   => __( 'Chapter', 'fictopolis' ),
+                'preview' => '{home}{story_path}/' . $title . '/{chapter}-1/',
             ),
-
-            'epilogue' => array(
-                'type'             => 'chapter',
-                'default'          => 'epilogue',
-                'label'            => __( 'Epilogue', 'fictopolis' ),
-                'description'      => __( 'URL slug for story epilogues.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{story_path}/my-story-title/{epilogue}/',
-                'required'         => true,
-                'option_key'       => 'fictop_chapter_slugs',
-                'group'            => 'chapters',
+            'epilogue'       => array(
+                'default' => 'epilogue',
+                'label'   => __( 'Epilogue', 'fictopolis' ),
+                'preview' => '{home}{story_path}/' . $title . '/{epilogue}/',
             ),
-
-            // ========================================
-            // SYSTEM PAGE SLUGS
-            // ========================================
-            'login' => array(
-                'type'             => 'system',
-                'default'          => 'login',
-                'label'            => __( 'Login Page', 'fictopolis' ),
-                'description'      => __( 'URL for the login page.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{login}/',
-                'option_key'       => 'fictop_system_page_slugs',
-                'group'            => 'system',
+            'dashboard'      => array(
+                'default' => 'dashboard',
+                'label'   => __( "Author's dashboard", 'fictopolis' ),
+                'preview' => '{home}{dashboard}/',
             ),
-
-            'register' => array(
-                'type'             => 'system',
-                'default'          => 'register',
-                'label'            => __( 'Register Page', 'fictopolis' ),
-                'description'      => __( 'URL for the registration page.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{register}/',
-                'option_key'       => 'fictop_system_page_slugs',
-                'group'            => 'system',
+            'members'        => array(
+                'default' => 'members',
+                'label'   => __( 'Member profiles', 'fictopolis' ),
+                'preview' => '{home}{members}/username/',
             ),
-
+            'login'          => array(
+                'default' => 'login',
+                'label'   => __( 'Login', 'fictopolis' ),
+                'preview' => '{home}{login}/',
+            ),
+            'register'       => array(
+                'default' => 'register',
+                'label'   => __( 'Register', 'fictopolis' ),
+                'preview' => '{home}{register}/',
+            ),
             'password-reset' => array(
-                'type'             => 'system',
-                'default'          => 'password-reset',
-                'label'            => __( 'Password Reset', 'fictopolis' ),
-                'description'      => __( 'URL for password reset.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{password-reset}/',
-                'option_key'       => 'fictop_system_page_slugs',
-                'group'            => 'system',
+                'default' => 'password-reset',
+                'label'   => __( 'Password Reset', 'fictopolis' ),
+                'preview' => '{home}{password-reset}/',
             ),
-
-            // ========================================
-            // DYNAMIC PAGE SLUGS
-            // ========================================
-            'dashboard' => array(
-                'type'             => 'dynamic',
-                'default'          => 'dashboard',
-                'label'            => __( 'Dashboard', 'fictopolis' ),
-                'description'      => __( 'URL for the author dashboard.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{dashboard}/',
-                'option_key'       => 'fictop_dashboard_slug',
-                'group'            => 'dynamic',
+            'error'          => array(
+                'default' => 'error',
+                'label'   => __( 'Error Page', 'fictopolis' ),
+                'preview' => '{home}{error}/',
             ),
-
-            'members' => array(
-                'type'             => 'dynamic',
-                'default'          => 'members',
-                'label'            => __( 'Profile Page', 'fictopolis' ),
-                'description'      => __( 'URL for the members/profile page.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{members}/',
-                'option_key'       => 'fictop_members_slug',
-                'group'            => 'dynamic',
-            ),
-
-            'error' => array(
-                'type'             => 'system',
-                'default'          => 'error',
-                'label'            => __( 'Default Error Page', 'fictopolis' ),
-                'description'      => __( 'URL for the error page.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{error}/',
-                'option_key'       => 'fictop_system_page_slugs',
-                'group'            => 'system',
-            ),
-
-            'maintenance' => array(
-                'type'             => 'system',
-                'default'          => 'maintenance',
-                'label'            => __( 'Maintenance Page', 'fictopolis' ),
-                'description'      => __( 'URL for the maintenance page.', 'fictopolis' ),
-                'preview_template' => '{home}{base}/{maintenance}/',
-                'option_key'       => 'fictop_system_page_slugs',
-                'group'            => 'system',
+            'maintenance'    => array(
+                'default' => 'maintenance',
+                'label'   => __( 'Maintenance Page', 'fictopolis' ),
+                'preview' => '{home}{maintenance}/',
             ),
         );
     }
 
     /**
-     * Get slugs by group
-     *
-     * @since 1.0.0
-     * @param string $group The group to retrieve (primary, chapters, secondary, dynamic, system).
-     * @return array Filtered slug configuration
+     * Options that have one part each. Chapters and system pages share an option.
      */
-    public static function get_slugs_by_group( $group ) {
-        $all_slugs = self::get_slug_config();
-        return array_filter( $all_slugs, function( $config ) use ( $group ) {
-            return isset( $config['group'] ) && $config['group'] === $group;
-        } );
-    }
+    const OWN_OPTIONS = array(
+        'base'       => 'fictop_base_slug',
+        'story_path' => 'fictop_story_path',
+        'series'     => 'fictop_series_slug',
+        'collection' => 'fictop_collections_slug',
+        'dashboard'  => 'fictop_dashboard_slug',
+        'members'    => 'fictop_members_slug',
+    );
+
+    const CHAPTER_KEYS = array( 'prologue', 'chapter', 'epilogue' );
 
     /**
-     * Get all current slug values from database
-     *
-     * Returns an associative array of all current slug values with defaults.
-     * This is the single method to retrieve all slugs consistently.
+     * Get the current value of each part
      *
      * @since 1.0.0
-     * @return array Array of current slug values (key => value)
+     * @return array<string,string>
      */
     public static function get_current_slugs() {
-        $config = self::get_slug_config();
-        $current_slugs = array();
+        $stored = array_merge(
+            (array) get_option( 'fictop_system_page_slugs', array() ),
+            (array) get_option( 'fictop_chapter_slugs', array() ),
+            array_map( 'get_option', self::OWN_OPTIONS )
+        );
 
-        // Get values from different storage locations
-        $primary_base = get_option( 'fictop_base_slug', '' );
-        $primary_story = get_option( 'fictop_story_path', '' );
-        $chapter_slugs = get_option( 'fictop_chapter_slugs', array() );
-        $secondary_paths = get_option( 'fictop_secondary_paths', array() );
-        $system_page_slugs = get_option( 'fictop_system_page_slugs', array() );
-
-        foreach ( $config as $key => $slug_config ) {
-            $group = isset( $slug_config['group'] ) ? $slug_config['group'] : '';
-
-            // Determine current value based on storage location
-            switch ( $group ) {
-                case 'primary':
-                    if ( $key === 'base' ) {
-                        $current_slugs[ $key ] = ! empty( $primary_base ) ? $primary_base : $slug_config['default'];
-                    } elseif ( $key === 'story_path' ) {
-                        $current_slugs[ $key ] = ! empty( $primary_story ) ? $primary_story : $slug_config['default'];
-                    } elseif ( $key === 'series' ) {
-                        $current_slugs[ $key ] = get_option( 'fictop_series_slug', '' ) ?: $slug_config['default'];
-                    } elseif ( $key === 'collection' ) {
-                        $current_slugs[ $key ] = get_option( 'fictop_collections_slug', '' ) ?: $slug_config['default'];
-                    }
-                    break;
-
-                case 'chapters':
-                    $current_slugs[ $key ] = isset( $chapter_slugs[ $key ] ) && ! empty( $chapter_slugs[ $key ] )
-                        ? $chapter_slugs[ $key ]
-                        : $slug_config['default'];
-                    break;
-
-                case 'secondary':
-                    $current_slugs[ $key ] = isset( $secondary_paths[ $key ] ) && ! empty( $secondary_paths[ $key ] )
-                        ? $secondary_paths[ $key ]
-                        : $slug_config['default'];
-                    break;
-
-                case 'dynamic':
-                    // Load from individual option (same pattern as story_path)
-                    $option_key = isset( $slug_config['option_key'] ) ? $slug_config['option_key'] : '';
-                    if ( ! empty( $option_key ) ) {
-                        $value = get_option( $option_key, '' );
-                        $current_slugs[ $key ] = ! empty( $value ) ? $value : $slug_config['default'];
-                    } else {
-                        $current_slugs[ $key ] = $slug_config['default'];
-                    }
-                    break;
-
-                case 'system':
-                    $current_slugs[ $key ] = isset( $system_page_slugs[ $key ] ) && ! empty( $system_page_slugs[ $key ] )
-                        ? $system_page_slugs[ $key ]
-                        : $slug_config['default'];
-                    break;
-
-                default:
-                    $current_slugs[ $key ] = $slug_config['default'];
-                    break;
-            }
+        $slugs = array();
+        foreach ( self::get_slug_config() as $key => $config ) {
+            $slugs[ $key ] = ! empty( $stored[ $key ] ) ? $stored[ $key ] : $config['default'];
         }
-
-        return $current_slugs;
+        return $slugs;
     }
 
     /**
-     * Validate a slug
+     * Clean the parts sent by a form. A part that is missing keeps its value.
      *
-     * Checks if a slug meets format requirements and doesn't conflict.
-     *
-     * @since 1.0.0
-     * @param string $slug The slug to validate.
-     * @param array  $exclude Array of slug keys to exclude from uniqueness check.
-     * @return bool|WP_Error True if valid, WP_Error if invalid.
+     * @since 1.0.59
+     * @param mixed $submitted Fields of the form.
+     * @return array<string,string>
      */
-    public static function validate_slug( $slug, $exclude = array() ) {
-        // Check if empty
-        if ( empty( $slug ) ) {
-            return new WP_Error( 'empty_slug', __( 'Slug cannot be empty.', 'fictopolis' ) );
+    public static function from_form( $submitted ) {
+        $slugs = self::get_current_slugs();
+        foreach ( is_array( $submitted ) ? $submitted : array() as $key => $value ) {
+            if ( isset( $slugs[ $key ] ) && is_string( $value ) ) {
+                $slugs[ $key ] = sanitize_title( $value );
+            }
+        }
+        return $slugs;
+    }
+
+    /**
+     * Find what is wrong with a set of parts
+     *
+     * @since 1.0.59
+     * @param array<string,string> $slugs         Parts.
+     * @param bool                 $use_base_slug Whether the pages are in a folder.
+     * @return string[] Messages. Empty when all is right.
+     */
+    public static function get_errors( $slugs, $use_base_slug ) {
+        $reserved = array(
+            'wp-admin', 'wp-content', 'wp-includes', 'wp-login', 'admin', 'login', 'register',
+            'page', 'post', 'tag', 'category', 'attachment', 'feed', 'rss', 'rdf', 'atom', 'trackback', 'comments', 'embed',
+        );
+        if ( ! $use_base_slug ) {
+            unset( $slugs['base'] );
         }
 
-        // Check length
-        if ( strlen( $slug ) > 50 ) {
-            return new WP_Error( 'slug_too_long', __( 'Slug must be 50 characters or less.', 'fictopolis' ) );
-        }
-
-        // Check format (alphanumeric and hyphens only)
-        if ( ! preg_match( '/^[a-z0-9\-]+$/', $slug ) ) {
-            return new WP_Error(
-                'invalid_slug_format',
-                __( 'Slug must contain only lowercase letters, numbers, and hyphens.', 'fictopolis' )
-            );
-        }
-
-        // Check for conflicts with existing slugs
-        $current_slugs = self::get_current_slugs();
-        foreach ( $current_slugs as $type => $existing_slug ) {
-            // Skip if this type is in the exclude list
-            if ( in_array( $type, $exclude, true ) ) {
+        $errors = array();
+        $seen   = array();
+        foreach ( self::get_slug_config() as $key => $config ) {
+            if ( ! isset( $slugs[ $key ] ) ) {
                 continue;
             }
 
-            // Check for conflict
-            if ( $existing_slug === $slug ) {
-                return new WP_Error(
-                    'slug_conflict',
-                    sprintf(
-                        /* translators: %s: slug type that conflicts */
-                        __( 'This slug conflicts with the existing %s slug.', 'fictopolis' ),
-                        $type
-                    )
-                );
+            $slug = $slugs[ $key ];
+            if ( strlen( $slug ) > 50 || ! preg_match( '/^[a-z0-9\-]+$/', $slug ) ) {
+                /* translators: %s: name of a page, such as "Stories" */
+                $errors[] = sprintf( __( '%s: write 1 to 50 letters, numbers or hyphens, without other characters.', 'fictopolis' ), $config['label'] );
+            } elseif ( isset( $seen[ $slug ] ) ) {
+                /* translators: 1 and 2: names of pages, such as "Stories" and "Series" */
+                $errors[] = sprintf( __( '%1$s and %2$s cannot have the same address.', 'fictopolis' ), $seen[ $slug ], $config['label'] );
+            } elseif ( $slug !== $config['default'] && in_array( $slug, $reserved, true ) ) {
+                /* translators: 1: name of a page, such as "Stories", 2: address */
+                $errors[] = sprintf( __( '%1$s: WordPress already uses "%2$s". Choose another word.', 'fictopolis' ), $config['label'], $slug );
             }
+            $seen[ $slug ] = $config['label'];
         }
-
-        // Check for conflicts with WordPress reserved slugs
-        $reserved_slugs = array(
-            'wp-admin', 'wp-content', 'wp-includes', 'admin', 'login', 'register',
-            'page', 'post', 'tag', 'category', 'attachment', 'feed', 'rss', 'rdf',
-            'atom', 'trackback', 'comments', 'embed',
-        );
-
-        if ( in_array( $slug, $reserved_slugs, true ) ) {
-            return new WP_Error(
-                'reserved_slug',
-                __( 'This slug is reserved by WordPress and cannot be used.', 'fictopolis' )
-            );
-        }
-
-        return true;
+        return $errors;
     }
 
     /**
-     * Get JavaScript configuration for preview updates
+     * Store a set of parts that has no errors. Old addresses go to the new ones.
      *
-     * Returns configuration array for client-side preview generation.
+     * The caller creates the pages again and flushes the rewrite rules.
      *
-     * @since 1.0.0
-     * @return array JavaScript-ready configuration
+     * @since 1.0.59
+     * @param array<string,string> $slugs         Parts.
+     * @param bool                 $use_base_slug Whether the pages are in a folder.
+     * @return void
      */
-    public static function get_js_preview_config() {
-        $config = self::get_slug_config();
-        $js_config = array();
-
-        foreach ( $config as $key => $slug_config ) {
-            $js_config[ $key ] = array(
-                'template' => $slug_config['preview_template'],
-                'label'    => $slug_config['label'],
-            );
+    public static function save( $slugs, $use_base_slug ) {
+        foreach ( self::get_current_slugs() as $key => $old_slug ) {
+            Fictop_Slug_Tracker::add_manual_redirect( $old_slug, 'base' === $key && ! $use_base_slug ? $old_slug : $slugs[ $key ] );
         }
 
-        return $js_config;
-    }
-
-    /**
-     * Check if two slug groups have duplicates
-     *
-     * @since 1.0.0
-     * @param array $slugs Array of slug values to check.
-     * @return bool True if duplicates found, false otherwise.
-     */
-    public static function has_duplicates( $slugs ) {
-        $slugs = array_filter( $slugs ); // Remove empty values
-        return count( $slugs ) !== count( array_unique( $slugs ) );
+        // An integer, because update_option() does not store false when the option does not exist.
+        update_option( 'fictop_use_base_slug', $use_base_slug ? 1 : 0 );
+        foreach ( self::OWN_OPTIONS as $key => $option ) {
+            update_option( $option, 'base' === $key && ! $use_base_slug ? '' : $slugs[ $key ] );
+        }
+        update_option( 'fictop_chapter_slugs', array_intersect_key( $slugs, array_flip( self::CHAPTER_KEYS ) ) );
+        update_option( 'fictop_system_page_slugs', array_diff_key( $slugs, self::OWN_OPTIONS, array_flip( self::CHAPTER_KEYS ) ) );
+        Fictop_URL_Manager::get_instance()->flush_cache();
     }
 }

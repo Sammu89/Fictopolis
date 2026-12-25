@@ -601,6 +601,20 @@ class Fictop_Options_Admin {
 		<div class="fictop-panel">
 			<div class="fictop-option">
 				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Addresses of the pages', 'fictopolis' ); ?></strong>
+					<p class="fictop-option-example">
+						<?php
+						/* translators: %s: address of a story */
+						echo esc_html( sprintf( __( 'Example: %s', 'fictopolis' ), trailingslashit( fictop_get_story_archive_url() ) . sanitize_title( __( 'My story', 'fictopolis' ) ) . '/' ) );
+						?>
+					</p>
+				</div>
+				<div class="fictop-option-control">
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=addresses' ) ); ?>" class="button"><?php esc_html_e( 'Change', 'fictopolis' ); ?></a>
+				</div>
+			</div>
+			<div class="fictop-option">
+				<div class="fictop-option-text">
 					<strong><?php esc_html_e( 'Do the daily cleanup now', 'fictopolis' ); ?></strong>
 					<p><?php esc_html_e( 'Do not wait for the chosen time.', 'fictopolis' ); ?></p>
 				</div>

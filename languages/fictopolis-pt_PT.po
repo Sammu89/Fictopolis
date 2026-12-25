@@ -1575,10 +1575,6 @@ msgstr "Exportar e importar"
 msgid "General"
 msgstr "Geral"
 
-#: includes/class-fictop-admin.php:480
-msgid "URL Name"
-msgstr "Nomes dos URL"
-
 #: includes/class-fictop-admin.php:483
 msgid "Stats and Status"
 msgstr "Estatísticas e estado"
@@ -1664,6 +1660,11 @@ msgstr "Usar estes blocos como página inicial"
 #: includes/class-fictop-admin.php:719
 msgid "The blocks replace the content of the page. WordPress keeps the previous content in the revisions of the page."
 msgstr "Os blocos substituem o conteúdo da página. O WordPress guarda o conteúdo anterior nas revisões da página."
+
+#: includes/class-fictop-admin.php:657
+#: includes/class-fictop-wizard.php:529
+msgid "What opens first"
+msgstr "O que abre primeiro"
 
 #: includes/class-fictop-admin.php:725
 msgid "Home page blocks"
@@ -7421,6 +7422,28 @@ msgid "Unit"
 msgstr "Unidade"
 
 #: includes/admin/class-fictop-options-admin.php:604
+#: includes/class-fictop-wizard.php:93
+#: includes/class-fictop-wizard.php:1012
+msgid "Addresses of the pages"
+msgstr "Endereços das páginas"
+
+#. translators: %s: address of a story
+#: includes/admin/class-fictop-options-admin.php:608
+#, php-format
+msgid "Example: %s"
+msgstr "Exemplo: %s"
+
+#. translators: title of an example story, shown in its address
+#: includes/admin/class-fictop-options-admin.php:608
+#: includes/class-fictop-url-schema.php:39
+msgid "My story"
+msgstr "O meu conto"
+
+#: includes/admin/class-fictop-options-admin.php:613
+msgid "Change"
+msgstr "Mudar"
+
+#: includes/admin/class-fictop-options-admin.php:604
 msgid "Do the daily cleanup now"
 msgstr "Fazer a limpeza diária agora"
 
@@ -8983,83 +9006,45 @@ msgstr "Não é possível juntar: ambos os grupos têm uma história na mesma l�
 msgid "A story in this language already exists in this translation group."
 msgstr "Já existe uma história nesta língua neste grupo de traduções."
 
-#: includes/class-fictop-url-config.php:223
-msgid "Primary URLs"
-msgstr "URL principais"
+#: includes/class-fictop-url-config.php:46
+msgid "Nothing was saved. Correct this and save again:"
+msgstr "Nada foi guardado. Corrija isto e volte a guardar:"
 
-#: includes/class-fictop-url-config.php:225
-msgid "These are the main URL slugs that define your site structure. They appear in all story and archive URLs."
-msgstr "São os slugs principais, que definem a estrutura do site. Aparecem em todos os URL de histórias e arquivos."
+#: includes/class-fictop-url-config.php:75
+msgid "Use one word, or more words with hyphens. Old addresses go to the new ones for 3 months."
+msgstr "Use uma palavra, ou várias palavras com hífenes. Os endereços antigos levam aos novos durante 3 meses."
 
-#: includes/class-fictop-url-config.php:238
-#: includes/class-fictop-url-config.php:768
-#: includes/class-fictop-url-schema.php:58
-#: includes/class-fictop-wizard.php:1034
-msgid "Base Slug"
-msgstr "Slug base"
+#: includes/class-fictop-url-config.php:79
+msgid "Accounts and notices"
+msgstr "Contas e avisos"
 
-#: includes/class-fictop-url-config.php:255
-#: includes/class-fictop-url-schema.php:59
-msgid "The root path for all fanfiction content. Used in all URLs."
-msgstr "O caminho raiz de todo o conteúdo de fanfiction. Usado em todos os URL."
+#: includes/class-fictop-url-config.php:87
+msgid "Put the pages together in a folder"
+msgstr "Juntar as páginas numa pasta"
 
-#: includes/class-fictop-url-config.php:273
-#: includes/class-fictop-url-schema.php:70
-msgid "Stories Slug"
-msgstr "Slug das histórias"
+#: includes/class-fictop-url-config.php:88
+msgid "Keeps the pages of the stories apart from the other pages of your site. If you change this later, links that people saved may stop working."
+msgstr "Mantém as páginas das histórias separadas das outras páginas do seu site. Se mudar isto mais tarde, as ligações que as pessoas guardaram podem deixar de funcionar."
 
-#: includes/class-fictop-url-config.php:290
-#: includes/class-fictop-url-schema.php:71
-msgid "The subdirectory where individual stories are placed. Used in all story URLs."
-msgstr "A pasta onde ficam as histórias. Usada em todos os URL de histórias."
+#: includes/class-fictop-url-config.php:192
+msgid "The home page of the stories"
+msgstr "A página inicial das histórias"
 
-#: includes/class-fictop-url-config.php:303
-#: includes/class-fictop-url-schema.php:81
-msgid "Series Slug"
-msgstr "Slug das séries"
+#: includes/class-fictop-url-config.php:193
+msgid "The list of all the stories"
+msgstr "A lista de todas as histórias"
 
-#: includes/class-fictop-url-config.php:309
-#: includes/class-fictop-url-schema.php:82
-msgid "The subdirectory where series are placed."
-msgstr "A pasta onde ficam as séries."
+#: includes/class-fictop-url-config.php:194
+msgid "The posts of WordPress"
+msgstr "Os artigos do WordPress"
 
-#: includes/class-fictop-url-config.php:314
-#: includes/class-fictop-url-schema.php:92
-msgid "Collections Slug"
-msgstr "Slug das coleções"
+#: includes/class-fictop-url-config.php:208
+msgid "Another page of the site"
+msgstr "Outra página do site"
 
-#: includes/class-fictop-url-config.php:320
-#: includes/class-fictop-url-schema.php:93
-msgid "The subdirectory where collections are placed."
-msgstr "A subpasta onde ficam as coleções."
-
-#: includes/class-fictop-url-config.php:333
-msgid "Chapter URLs"
-msgstr "URL dos capítulos"
-
-#: includes/class-fictop-url-config.php:335
-msgid "Define URL slugs for different chapter types. These must be unique from each other."
-msgstr "Defina os slugs dos vários tipos de capítulo. Têm de ser diferentes uns dos outros."
-
-#: includes/class-fictop-url-config.php:384
-msgid "All chapter type slugs must be unique. Numbers will be automatically appended to chapter URLs (e.g., chapter-1, chapter-2)."
-msgstr "Todos os slugs de tipos de capítulo têm de ser únicos. Os números são acrescentados automaticamente aos URL (por exemplo, chapter-1, chapter-2)."
-
-#: includes/class-fictop-url-config.php:394
-msgid "User & System URLs"
-msgstr "URL de utilizadores e do sistema"
-
-#: includes/class-fictop-url-config.php:396
-msgid "Configure URLs for user profiles, dashboard, and system pages."
-msgstr "Configure os URL dos perfis, do painel e das páginas do sistema."
-
-#: includes/class-fictop-url-config.php:414
-msgid "Members directory"
-msgstr "Diretório de membros"
-
-#: includes/class-fictop-url-config.php:418
-msgid "Handles URLs for author profiles"
-msgstr "Trata dos URL dos perfis de autores"
+#: includes/class-fictop-url-config.php:215
+msgid "The first page that visitors see. When the pages of the stories are in a folder, it is the first page of that folder."
+msgstr "A primeira página que os visitantes veem. Se as páginas das histórias estiverem numa pasta, é a primeira página dessa pasta."
 
 #: includes/class-fictop-url-config.php:433
 msgid "Error Page"
@@ -9070,274 +9055,28 @@ msgstr "Página de erro"
 msgid "Maintenance Page"
 msgstr "Página de manutenção"
 
-#: includes/class-fictop-url-config.php:495
-msgid "Active URL Redirects"
-msgstr "Redirecionamentos de URL ativos"
-
-#: includes/class-fictop-url-config.php:497
-msgid "When you change URL slugs, old URLs automatically redirect to new ones for 90 days to maintain SEO and prevent broken links."
-msgstr "Quando muda os slugs, os URL antigos redirecionam automaticamente para os novos durante 90 dias, para manter o SEO e evitar ligações partidas."
-
-#. translators: %d: number of redirects
-#: includes/class-fictop-url-config.php:510
+#. translators: %s: name of a page, such as "Stories"
+#: includes/class-fictop-url-schema.php:192
 #, php-format
-msgid "%d active redirect"
-msgid_plural "%d active redirects"
-msgstr[0] "%d redirecionamento ativo"
-msgstr[1] "%d redirecionamentos ativos"
+msgid "%s: write 1 to 50 letters, numbers or hyphens, without other characters."
+msgstr "%s: escreva de 1 a 50 letras, números ou hífenes, sem outros caracteres."
 
-#: includes/class-fictop-url-config.php:515
-msgid "Old Slug"
-msgstr "Slug antigo"
-
-#: includes/class-fictop-url-config.php:516
-msgid "New Slug"
-msgstr "Slug novo"
-
-#: includes/class-fictop-url-config.php:517
-msgid "Created"
-msgstr "Criado em"
-
-#: includes/class-fictop-url-config.php:518
-msgid "Expires"
-msgstr "Expira em"
-
-#: includes/class-fictop-url-config.php:537
-msgid "Are you sure you want to delete this redirect? Old URLs will no longer redirect to new ones."
-msgstr "Tem a certeza de que quer eliminar este redirecionamento? Os URL antigos deixam de redirecionar para os novos."
-
-#: includes/class-fictop-url-config.php:550
-msgid "No active redirects. Redirects will appear here when you change URL slugs."
-msgstr "Não há redirecionamentos ativos. Aparecem aqui quando mudar os slugs."
-
-#: includes/class-fictop-url-config.php:558
-msgid "Redirect tracking is not available."
-msgstr "O acompanhamento de redirecionamentos não está disponível."
-
-#: includes/class-fictop-url-config.php:570
-msgid "Save All URL Settings"
-msgstr "Guardar todas as definições de URL"
-
-#: includes/class-fictop-url-config.php:572
-msgid "Changes take effect immediately. Old URLs will redirect automatically."
-msgstr "As alterações têm efeito imediato. Os URL antigos redirecionam automaticamente."
-
-#: includes/class-fictop-url-config.php:607
-#: includes/class-fictop-url-config.php:749
-#: includes/class-fictop-url-config.php:997
-#: includes/class-fictop-url-config.php:1116
-#: includes/class-fictop-url-config.php:1372
-msgid "Permission Denied"
-msgstr "Permissão recusada"
-
-#: includes/class-fictop-url-config.php:612
-msgid "URL Configuration"
-msgstr "Configuração dos URL"
-
-#: includes/class-fictop-url-config.php:614
-msgid "Configure how your fanfiction site URLs are structured. Changes are applied immediately and old URLs will redirect automatically."
-msgstr "Configure a estrutura dos URL do site de fanfiction. As alterações têm efeito imediato e os URL antigos redirecionam automaticamente."
-
-#: includes/class-fictop-url-config.php:630
-msgid "Save Homepage Settings"
-msgstr "Guardar definições da página inicial"
-
-#: includes/class-fictop-url-config.php:690
-msgid "Stories slug cannot be empty."
-msgstr "O slug das histórias não pode estar vazio."
-
-#: includes/class-fictop-url-config.php:755
-#: includes/class-fictop-url-config.php:1009
-#: includes/class-fictop-url-config.php:1122
-#: includes/class-fictop-url-config.php:1378
-msgid "Security Error"
-msgstr "Erro de segurança"
-
-#: includes/class-fictop-url-config.php:788
-msgid "Base slug saved."
-msgstr "Slug base guardado."
-
-#: includes/class-fictop-url-config.php:794
-msgid "Stories slug"
-msgstr "Slug das histórias"
-
-#. translators: %s: error message
-#: includes/class-fictop-url-config.php:805
+#. translators: 1 and 2: names of pages, such as "Stories" and "Series"
+#: includes/class-fictop-url-schema.php:195
 #, php-format
-msgid "Stories page slug sync failed: %s"
-msgstr "Não foi possível sincronizar o slug da página de histórias: %s"
+msgid "%1$s and %2$s cannot have the same address."
+msgstr "%1$s e %2$s não podem ter o mesmo endereço."
 
-#: includes/class-fictop-url-config.php:817
-msgid "Dashboard slug"
-msgstr "Slug do painel"
-
-#: includes/class-fictop-url-config.php:829
-msgid "Series slug"
-msgstr "Slug das séries"
-
-#: includes/class-fictop-url-config.php:839
-msgid "Collections slug"
-msgstr "Slug das coleções"
-
-#: includes/class-fictop-url-config.php:849
-msgid "Members slug"
-msgstr "Slug dos membros"
-
-#: includes/class-fictop-url-config.php:872
-msgid "Chapter type slugs must be unique from each other."
-msgstr "Os slugs dos tipos de capítulo têm de ser diferentes uns dos outros."
-
-#: includes/class-fictop-url-config.php:886
-msgid "Chapter URLs saved."
-msgstr "URL dos capítulos guardados."
-
-#: includes/class-fictop-url-config.php:936
-msgid "System page slugs saved."
-msgstr "Slugs das páginas do sistema guardados."
-
-#: includes/class-fictop-url-config.php:1014
-msgid "Missing redirect identifier."
-msgstr "Falta o identificador do redirecionamento."
-
-#: includes/class-fictop-url-config.php:1014
-msgid "Invalid Request"
-msgstr "Pedido inválido"
-
-#: includes/class-fictop-url-config.php:1024
-msgid "Redirect deleted successfully."
-msgstr "Redirecionamento eliminado."
-
-#: includes/class-fictop-url-config.php:1026
-msgid "Failed to delete redirect."
-msgstr "Não foi possível eliminar o redirecionamento."
-
-#. translators: %s: new mode name
-#: includes/class-fictop-url-config.php:1145
+#. translators: 1: name of a page, such as "Stories", 2: address
+#: includes/class-fictop-url-schema.php:198
 #, php-format
-msgid "URL mode switched successfully to \"%s\". All pages have been rebuilt."
-msgstr "O modo de URL mudou para «%s». Todas as páginas foram reconstruídas."
-
-#: includes/class-fictop-url-config.php:1146
-#: includes/class-fictop-wizard.php:1026
-msgid "Base Slug Mode"
-msgstr "Modo de slug base"
-
-#: includes/class-fictop-url-config.php:1146
-msgid "Root URL Mode"
-msgstr "Modo de URL raiz"
-
-#: includes/class-fictop-url-config.php:1151
-msgid "Note: Old followed links may be broken. Search engines will need to re-index your site."
-msgstr "Nota: as ligações antigas podem deixar de funcionar. Os motores de busca terão de voltar a indexar o site."
-
-#: includes/class-fictop-url-config.php:1154
-msgid "No changes made - mode is already set to the selected value."
-msgstr "Nada foi alterado: o modo já é o que selecionou."
-
-#: includes/class-fictop-url-config.php:1201
-msgid "URL Strategy Mode"
-msgstr "Modo da estrutura dos URL"
-
-#: includes/class-fictop-url-config.php:1203
-msgid "Choose the fundamental structure for your fanfiction URLs."
-msgstr "Escolha a estrutura base dos URL de fanfiction."
-
-#: includes/class-fictop-url-config.php:1214
-msgid "URL Mode"
-msgstr "Modo de URL"
-
-#: includes/class-fictop-url-config.php:1218
-msgid "Use a Base Slug"
-msgstr "Usar um slug base"
-
-#: includes/class-fictop-url-config.php:1221
-msgid "Isolate the fanfiction pages from other Wordpress pages by using a base slug"
-msgstr "Separa as páginas de fanfiction das outras páginas do WordPress com um slug base"
-
-#: includes/class-fictop-url-config.php:1227
-msgid "Don't use a Base Slug"
-msgstr "Não usar um slug base"
-
-#: includes/class-fictop-url-config.php:1230
-msgid "Plugin pages live at the wordpress root URL. This may conflict with other pages if they share a similar name."
-msgstr "As páginas do plugin ficam na raiz do site. Podem entrar em conflito com outras páginas que tenham um nome semelhante."
+msgid "%1$s: WordPress already uses \"%2$s\". Choose another word."
+msgstr "%1$s: o WordPress já usa «%2$s». Escolha outra palavra."
 
 #: includes/class-fictop-url-config.php:1240
 #: includes/class-fictop-wizard.php:476
 msgid "Warning:"
 msgstr "Atenção:"
-
-#: includes/class-fictop-url-config.php:1241
-msgid "Switching URL modes will rebuild all system pages and change your site structure. This will result in:"
-msgstr "Mudar o modo de URL reconstrói todas as páginas do sistema e altera a estrutura do site. Consequências:"
-
-#: includes/class-fictop-url-config.php:1244
-msgid "Broken followed links for users"
-msgstr "Ligações guardadas pelos utilizadores que deixam de funcionar"
-
-#: includes/class-fictop-url-config.php:1245
-msgid "Search engines will need to re-index your entire site"
-msgstr "Os motores de busca terão de voltar a indexar todo o site"
-
-#: includes/class-fictop-url-config.php:1246
-msgid "Temporary disruption to site navigation"
-msgstr "Perturbação temporária da navegação no site"
-
-#: includes/class-fictop-url-config.php:1249
-msgid "Only switch URL mode if you are ok with this."
-msgstr "Mude o modo de URL apenas se aceitar estas consequências."
-
-#: includes/class-fictop-url-config.php:1254
-msgid "Are you sure you want to switch URL modes? This will rebuild all pages and may temporarily break site navigation."
-msgstr "Tem a certeza de que quer mudar o modo de URL? Todas as páginas serão reconstruídas e a navegação pode falhar temporariamente."
-
-#: includes/class-fictop-url-config.php:1255
-msgid "Switch Mode and Rebuild Pages"
-msgstr "Mudar o modo e reconstruir as páginas"
-
-#: includes/class-fictop-url-config.php:1298
-msgid "Homepage"
-msgstr "Página inicial"
-
-#: includes/class-fictop-url-config.php:1300
-msgid "Choose whether your homepage shows the story archive or a custom homepage."
-msgstr "Escolha se a página inicial mostra o arquivo de histórias ou uma página personalizada."
-
-#: includes/class-fictop-url-config.php:1312
-msgid "A Custom Page"
-msgstr "Uma página personalizada"
-
-#: includes/class-fictop-url-config.php:1315
-msgid "Select a specific page to act as the homepage."
-msgstr "Selecione a página que vai servir de página inicial."
-
-#: includes/class-fictop-url-config.php:1319
-msgid "Homepage Source:"
-msgstr "Origem da página inicial:"
-
-#: includes/class-fictop-url-config.php:1323
-msgid "Fanfiction Homepage (default)"
-msgstr "Página inicial de fanfiction (predefinição)"
-
-#: includes/class-fictop-url-config.php:1326
-msgid "WordPress Post Archive (Native)"
-msgstr "Arquivo de artigos do WordPress (nativo)"
-
-#: includes/class-fictop-url-config.php:1329
-msgid "Existing Page"
-msgstr "Página existente"
-
-#: includes/class-fictop-url-config.php:1349
-msgid "Stories Archive"
-msgstr "Arquivo de histórias"
-
-#: includes/class-fictop-url-config.php:1352
-msgid "The homepage will directly display the story listing archive."
-msgstr "A página inicial mostra diretamente o arquivo de histórias."
-
-#: includes/class-fictop-url-config.php:1422
-msgid "Homepage settings saved successfully."
-msgstr "Definições da página inicial guardadas."
 
 #: includes/class-fictop-url-manager.php:776
 msgid "User not found"
@@ -9347,95 +9086,18 @@ msgstr "Utilizador não encontrado"
 msgid "You do not have permission to edit this profile."
 msgstr "Não tem permissão para editar este perfil."
 
-#: includes/class-fictop-url-manager.php:1103
-#: includes/class-fictop-url-schema.php:316
-msgid "Slug cannot be empty."
-msgstr "O slug não pode estar vazio."
+#: includes/class-fictop-url-schema.php:43
+#: includes/class-fictop-wizard.php:1016
+msgid "Folder name"
+msgstr "Nome da pasta"
 
-#. translators: %d: maximum number of characters
-#: includes/class-fictop-url-manager.php:1111
-#, php-format
-msgid "Slug cannot exceed %d characters."
-msgstr "O slug não pode ter mais de %d caracteres."
+#: includes/class-fictop-url-schema.php:78
+msgid "Author's dashboard"
+msgstr "Painel do autor"
 
-#: includes/class-fictop-url-manager.php:1118
-msgid "Slug can only contain lowercase letters, numbers, and hyphens."
-msgstr "O slug só pode ter letras minúsculas, números e hífenes."
-
-#: includes/class-fictop-url-manager.php:1141
-#: includes/class-fictop-url-schema.php:363
-msgid "This slug is reserved by WordPress and cannot be used."
-msgstr "Este slug está reservado pelo WordPress e não pode ser usado."
-
-#: includes/class-fictop-url-schema.php:107
-msgid "URL slug for story prologues."
-msgstr "Slug dos prólogos."
-
-#: includes/class-fictop-url-schema.php:118
-msgid "URL slug for regular chapters (numbers will be appended)."
-msgstr "Slug dos capítulos normais (o número é acrescentado)."
-
-#: includes/class-fictop-url-schema.php:129
-msgid "URL slug for story epilogues."
-msgstr "Slug dos epílogos."
-
-#: includes/class-fictop-url-schema.php:142
-msgid "Login Page"
-msgstr "Página de início de sessão"
-
-#: includes/class-fictop-url-schema.php:143
-msgid "URL for the login page."
-msgstr "URL da página de início de sessão."
-
-#: includes/class-fictop-url-schema.php:152
-msgid "Register Page"
-msgstr "Página de criação de conta"
-
-#: includes/class-fictop-url-schema.php:153
-msgid "URL for the registration page."
-msgstr "URL da página de criação de conta."
-
-#: includes/class-fictop-url-schema.php:163
-msgid "URL for password reset."
-msgstr "URL para repor a palavra-passe."
-
-#: includes/class-fictop-url-schema.php:176
-msgid "URL for the author dashboard."
-msgstr "URL do painel do autor."
-
-#: includes/class-fictop-url-schema.php:185
-msgid "Profile Page"
-msgstr "Página de perfil"
-
-#: includes/class-fictop-url-schema.php:186
-msgid "URL for the members/profile page."
-msgstr "URL da página de membros e perfis."
-
-#: includes/class-fictop-url-schema.php:195
-msgid "Default Error Page"
-msgstr "Página de erro predefinida"
-
-#: includes/class-fictop-url-schema.php:196
-msgid "URL for the error page."
-msgstr "URL da página de erro."
-
-#: includes/class-fictop-url-schema.php:206
-msgid "URL for the maintenance page."
-msgstr "URL da página de manutenção."
-
-#: includes/class-fictop-url-schema.php:321
-msgid "Slug must be 50 characters or less."
-msgstr "O slug tem de ter no máximo 50 caracteres."
-
-#: includes/class-fictop-url-schema.php:328
-msgid "Slug must contain only lowercase letters, numbers, and hyphens."
-msgstr "O slug só pode ter letras minúsculas, números e hífenes."
-
-#. translators: %s: slug type that conflicts
-#: includes/class-fictop-url-schema.php:346
-#, php-format
-msgid "This slug conflicts with the existing %s slug."
-msgstr "Este slug está em conflito com o slug %s, que já existe."
+#: includes/class-fictop-url-schema.php:83
+msgid "Member profiles"
+msgstr "Perfis dos membros"
 
 #: includes/class-fictop-usage-statistics.php:327
 msgid "Send statistics about how the plugin works"
@@ -10034,14 +9696,9 @@ msgstr "Bem-vindo ao Fictopolis!"
 msgid "This wizard will help you set up your fanfiction platform in just a few steps."
 msgstr "Este assistente ajuda-o a configurar a sua plataforma de fanfiction em poucos passos."
 
-#: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1022
-msgid "URL Settings"
-msgstr "Definições de URL"
-
 #: includes/class-fictop-wizard.php:94
-msgid "Configure your plugin URLs and paths"
-msgstr "Configure os URL e os caminhos do plugin"
+msgid "Choose the words that show in the addresses of your site."
+msgstr "Escolha as palavras que aparecem nos endereços do seu site."
 
 #: includes/class-fictop-wizard.php:99
 msgid "Assign moderators and administrators"
@@ -10360,17 +10017,9 @@ msgstr "Não se aplica (modo de slug base ativado)"
 msgid "Unable to resolve (Homepage State class not loaded)"
 msgstr "Não foi possível determinar (a classe Homepage State não foi carregada)"
 
-#: includes/class-fictop-wizard.php:1029
-msgid "Disabled (Root URL Mode)"
-msgstr "Desativado (modo de URL raiz)"
-
-#: includes/class-fictop-wizard.php:1037
-msgid "N/A (Root URL Mode)"
-msgstr "N/D (modo de URL raiz)"
-
-#: includes/class-fictop-wizard.php:1044
-msgid "Story Path"
-msgstr "Caminho das histórias"
+#: includes/class-fictop-wizard.php:1017
+msgid "No folder"
+msgstr "Sem pasta"
 
 #: includes/class-fictop-wizard.php:1051
 msgid "Feature Toggles"
@@ -13871,21 +13520,9 @@ msgstr "A mudar o género..."
 msgid "Changing status..."
 msgstr "A mudar o estado..."
 
-#: assets/js/admin/url-config.js:80
-msgid "Too long! Maximum 50 characters."
-msgstr "Demasiado longo! O máximo é de 50 caracteres."
-
-#: assets/js/admin/url-config.js:87
-msgid "Only lowercase letters, numbers, and hyphens allowed."
-msgstr "Só são permitidas letras minúsculas, números e hífenes."
-
-#: assets/js/admin/url-config.js:98
-msgid "Valid slug"
-msgstr "Slug válido"
-
-#: assets/js/admin/url-config.js:120
-msgid "Please fix validation errors before saving."
-msgstr "Corrija os erros antes de guardar."
+#: assets/js/admin/url-config.js:38
+msgid "This changes the address of every page of the stories, and links that people saved may stop working. Continue?"
+msgstr "Isto muda o endereço de todas as páginas das histórias, e as ligações que as pessoas guardaram podem deixar de funcionar. Continuar?"
 
 #: assets/js/admin/users.js:29
 msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."

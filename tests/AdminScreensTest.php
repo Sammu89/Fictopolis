@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -23,6 +23,9 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$_GET  = array();
 		$_POST = array();
 		parent::tear_down();
+
+		// The database goes back to the first addresses, and so must the addresses in memory.
+		Fictop_URL_Manager::get_instance()->flush_cache();
 	}
 
 	/**
@@ -256,5 +259,51 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertSame( 'both', Fictop_Settings::get_setting( 'featured_mode' ) );
 		$this->assertSame( 9, Fictop_Settings::get_setting( 'featured_max_count' ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'maintenance_mode' ) );
+	}
+
+	/**
+	 * Send the form with the addresses.
+	 */
+	private function save_addresses( $slugs, $use_folder = true ) {
+		$_REQUEST['fictop_url_config_nonce'] = wp_create_nonce( 'fictop_save_url_config' );
+		return $this->send_form( array( 'Fictop_URL_Config', 'save' ), array( 'fictop_slugs' => $slugs ) + ( $use_folder ? array( 'fictop_use_base_slug' => '1' ) : array() ) );
+	}
+
+	public function test_addresses_are_saved_together() {
+		$this->assertStringEndsWith( '&updated=true', $this->save_addresses( array( 'base' => 'Arquivo', 'story_path' => 'Histórias', 'chapter' => 'parte', 'dashboard' => 'painel', 'members' => 'pessoas', 'login' => 'entrar' ) ) );
+		$slugs = Fictop_URL_Schema::get_current_slugs();
+		$this->assertSame( array( 'arquivo', 'historias', 'parte', 'painel', 'pessoas', 'entrar', 'series' ), array( $slugs['base'], $slugs['story_path'], $slugs['chapter'], $slugs['dashboard'], $slugs['members'], $slugs['login'], $slugs['series'] ) );
+
+		$page_ids = get_option( 'fictop_system_page_ids' );
+		$this->assertSame( 'arquivo', get_post( $page_ids['main'] )->post_name );
+		$this->assertSame( 'historias', get_post( $page_ids['stories'] )->post_name );
+		$this->assertSame( 'entrar', get_post( $page_ids['login'] )->post_name );
+		$this->assertStringEndsWith( '/arquivo/historias/x/', untrailingslashit( Fictop_Redirects::get_new_url( '/fanfiction/stories/x/' ) ) . '/' );
+
+		$this->save_addresses( array(), false );
+		$this->assertSame( '', get_option( 'fictop_base_slug' ) );
+		$this->assertSame( 0, get_post( $page_ids['login'] )->post_parent );
+		$this->assertSame( 'pessoas', get_option( 'fictop_members_slug' ) );
+	}
+
+	public function test_wrong_addresses_change_nothing_and_stay_in_the_form() {
+		$before = Fictop_URL_Schema::get_current_slugs();
+		$this->save_addresses( array( 'series' => 'stories', 'chapter' => '', 'members' => 'feed', 'login' => 'entrar' ) );
+		$this->assertSame( $before, Fictop_URL_Schema::get_current_slugs() );
+
+		$html = $this->render( array( 'Fictop_URL_Config', 'render' ) );
+		$this->assertSame( 3, substr_count( $html, '<p>' ) - substr_count( $this->render( array( 'Fictop_URL_Config', 'render' ) ), '<p>' ) - 1 );
+		$this->assertStringContainsString( 'value="entrar"', $html );
+	}
+
+	public function test_first_page_is_chosen_in_the_appearance() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$draft   = self::factory()->post->create( array( 'post_type' => 'page', 'post_status' => 'draft' ) );
+		foreach ( array( 'stories', "page:$page_id", "page:$draft", 'other', 'wordpress_archive', 'fictopolis_page' ) as $value ) {
+			Fictop_URL_Config::save_first_page( $value );
+			$html     = $this->render( array( 'Fictop_URL_Config', 'render_first_page_select' ) );
+			$expected = in_array( $value, array( "page:$draft", 'other' ), true ) ? "page:$page_id" : $value;
+			$this->assertMatchesRegularExpression( '/value="' . $expected . '"\s+selected/', $html );
+		}
 	}
 }
