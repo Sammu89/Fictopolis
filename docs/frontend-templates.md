@@ -182,8 +182,8 @@ Example URLs:
 ## Page Management & Protection
 **Plugin Pages are Protected:**
 - Plugin pages cannot be permanently deleted by admins (they're automatically recreated if missing).
-- If a user deletes a system page, the plugin detects it on the next load and displays an admin notice with a "Rebuild Pages" button.
-- Clicking "Rebuild Pages" recreates all missing pages using the default templates.
+- If a user deletes a system page, the plugin detects it on the next load and shows it in the Home screen of the plugin with a "Fix" button.
+- Clicking "Fix" recreates all missing pages using the default templates. The titles and texts of the other pages stay as they are.
 - The plugin page slug (`/plugin_base_name/`) can only be changed in Settings > Advanced > Addresses of the pages (not by directly editing the page).
 
 **User-Editable Content:**

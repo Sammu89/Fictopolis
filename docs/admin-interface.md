@@ -51,7 +51,7 @@ The first screen of the plugin, for moderators and administrators:
 - **Readers:** accounts, comments, likes, collections, reading mode, sharing, RSS, search inside the chapters, reports.
 - **Authors:** individual use, co-authors, series, tags, licence, images, stories without new chapters.
 - **Protection:** reCAPTCHA keys and the votes of visitors.
-- **Advanced:** hour of the daily cleanup, usage statistics, daily cleanup now. Only WordPress administrators see the setup wizard and "Delete everything".
+- **Advanced:** hour of the daily cleanup, usage statistics, repair the site. Only WordPress administrators see the setup wizard and "Delete everything".
 
 Individual use leaves out the options of a community. They keep their values.
 
@@ -92,6 +92,13 @@ Email batch frequency not customizable (every 30 min). No SMS notifications. No 
 
 ## Categories Page
 Displays a table of all content taxonomies (built-in and custom). See data-models.md for full details.
+
+## Problems of the site
+`Fictop_Health::get_problems()` checks the files, the pages, the first page of the site and the tables of the categories. The Home screen shows each problem with a button, or one line that says that everything is working. The other screens of WordPress show one notice with a link to the Home screen.
+
+"Fix" and Settings > Advanced > Repair the site do the same (`Fictop_Health::repair()`), and never change the text of a page. Only the button of a page that lost its shortcode replaces its text.
+
+Settings > Log has the newest emails and security events, and the technical data, in English.
 
 ## Addresses of the pages
 `admin.php?page=fictopolis-settings&tab=addresses`, opened from Settings > Advanced. The setup wizard shows the same fields (`Fictop_URL_Config::render_fields()`).

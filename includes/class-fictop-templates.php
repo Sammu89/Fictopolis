@@ -31,6 +31,20 @@ class Fictop_Templates {
 	const TEMPLATE_FILE = 'fictopolis-page-template.php';
 
 	/**
+	 * Templates without which the stories do not open.
+	 *
+	 * @since 1.0.60
+	 */
+	const MAIN_FILES = array( self::TEMPLATE_FILE, 'template-story-view.php', 'template-chapter-view.php' );
+
+	/**
+	 * Keys of the WordPress pages that the plugin needs.
+	 *
+	 * @since 1.0.60
+	 */
+	const REQUIRED_PAGES = array( 'main', 'login', 'register', 'password-reset', 'stories', 'error', 'maintenance' );
+
+	/**
 	 * Flag to bypass slug reservation during system page creation.
 	 *
 	 * @since 1.0.0
@@ -48,16 +62,7 @@ class Fictop_Templates {
 	 */
 	public static function init() {
 		add_filter( 'template_include', array( __CLASS__, 'template_loader' ) );
-		add_action( 'init', array( __CLASS__, 'check_missing_pages' ) );
-		add_action( 'init', array( __CLASS__, 'check_missing_shortcodes' ) );
-		add_action( 'init', array( __CLASS__, 'check_homepage_settings' ) );
-		add_action( 'admin_notices', array( __CLASS__, 'missing_pages_notice' ) );
-		add_action( 'admin_notices', array( __CLASS__, 'missing_shortcodes_notice' ) );
-		add_action( 'admin_notices', array( __CLASS__, 'homepage_changed_notice' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'slug_conflict_notice' ) );
-		add_action( 'admin_post_fictop_rebuild_pages', array( __CLASS__, 'rebuild_pages' ) );
-		add_action( 'admin_post_fictop_fix_page_shortcodes', array( __CLASS__, 'fix_page_shortcodes' ) );
-		add_action( 'admin_post_fictop_fix_homepage', array( __CLASS__, 'fix_homepage_settings' ) );
 		add_filter( 'wp_insert_post_data', array( __CLASS__, 'reserve_plugin_urls' ), 10, 2 );
 	}
 
@@ -341,192 +346,6 @@ class Fictop_Templates {
 	}
 
 	/**
-	 * Check for missing system pages
-	 *
-	 * Verifies all required system pages exist.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function check_missing_pages() {
-		// Only check for logged-in admins
-		if ( ! is_admin() || ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		// Only check if wizard has been completed
-		$wizard_completed = get_option( 'fictop_wizard_completed', false );
-		if ( ! $wizard_completed ) {
-			return;
-		}
-
-		$page_ids = get_option( 'fictop_system_page_ids', array() );
-
-		// Get list of dynamic pages (don't check these as they don't have WordPress pages)
-		$dynamic_pages = Fictop_URL_Manager::get_instance()->get_dynamic_pages();
-
-		$missing_pages = array();
-		$required_pages = array(
-			'main',
-			'login',
-			'register',
-			'password-reset',
-			'stories',
-			'error',
-			'maintenance',
-		);
-		$slugs_to_check = array_unique( array_merge( array_keys( $page_ids ), $required_pages ) );
-
-		foreach ( $slugs_to_check as $slug ) {
-			// Skip dynamic pages (they don't have WordPress page entries)
-			if ( in_array( $slug, $dynamic_pages, true ) ) {
-				continue;
-			}
-
-			$page_id = isset( $page_ids[ $slug ] ) ? $page_ids[ $slug ] : 0;
-			if ( empty( $page_id ) ) {
-				$missing_pages[] = $slug;
-				continue;
-			}
-
-			$page = get_post( $page_id );
-			if ( ! $page || $page->post_status === 'trash' ) {
-				$missing_pages[] = $slug;
-			}
-		}
-
-		// Store missing pages for admin notice
-		if ( ! empty( $missing_pages ) ) {
-			set_transient( 'fictop_missing_pages', $missing_pages, DAY_IN_SECONDS );
-		} else {
-			delete_transient( 'fictop_missing_pages' );
-		}
-	}
-
-	/**
-	 * Display admin notice for missing pages
-	 *
-	 * Shows a notice with rebuild button if pages are missing.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function missing_pages_notice() {
-		// Don't show during wizard run
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
-			return;
-		}
-
-		// Don't show if Pretty Permalinks are disabled (permalink notice takes priority)
-		if ( Fictop_Permalinks_Check::should_disable_plugin() ) {
-			return;
-		}
-
-		// Only show to admins
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		$wizard_completed = get_option( 'fictop_wizard_completed', false );
-
-		// If wizard hasn't been completed, show yellow notice to run wizard
-		if ( ! $wizard_completed ) {
-			if ( ! current_user_can( 'manage_options' ) ) {
-				return;
-			}
-			$wizard_url = admin_url( 'admin.php?page=fictop-setup-wizard' );
-			?>
-			<div class="notice notice-warning is-dismissible">
-				<p>
-					<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-					<?php esc_html_e( 'Please run the setup wizard to configure and activate the plugin.', 'fictopolis' ); ?>
-					<a href="<?php echo esc_url( $wizard_url ); ?>" class="button button-primary">
-						<?php esc_html_e( 'Run Setup Wizard', 'fictopolis' ); ?>
-					</a>
-				</p>
-			</div>
-			<?php
-			return;
-		}
-
-		// Wizard completed, check for missing pages
-		$missing_pages = get_transient( 'fictop_missing_pages' );
-
-		if ( ! $missing_pages ) {
-			return;
-		}
-
-		$rebuild_url = admin_url( 'admin-post.php?action=fictop_rebuild_pages' );
-		$rebuild_url = wp_nonce_url( $rebuild_url, 'fictop_rebuild_pages' );
-
-		?>
-		<div class="notice error-message is-dismissible">
-			<p>
-				<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-				<?php
-				printf(
-					/* translators: %d: number of missing pages */
-					esc_html( _n(
-						'%d system page is missing or has been deleted.',
-						'%d system pages are missing or have been deleted.',
-						count( $missing_pages ),
-						'fictopolis'
-					) ),
-					count( $missing_pages )
-				);
-				?>
-			</p>
-			<p>
-				<a href="<?php echo esc_url( $rebuild_url ); ?>" class="button button-primary">
-					<?php esc_html_e( 'Rebuild Missing Pages', 'fictopolis' ); ?>
-				</a>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Rebuild missing pages
-	 *
-	 * Recreates all system pages.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function rebuild_pages() {
-		// Verify nonce
-		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_rebuild_pages' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to perform this action.', 'fictopolis' ) );
-		}
-
-		// Get base slug from settings
-		$base_slug = get_option( 'fictop_base_slug', 'fanfiction' );
-
-		// Rebuild pages with error handling
-		$result = self::create_system_pages( $base_slug );
-
-		// Prepare redirect arguments
-		$redirect_args = array(
-			'page' => 'fictopolis-settings',
-		);
-
-		if ( $result['success'] ) {
-			$redirect_args['rebuilt'] = '1';
-		} else {
-			$redirect_args['rebuild_error'] = '1';
-		}
-
-		// Redirect back with success or error message
-		wp_safe_redirect( add_query_arg( $redirect_args, admin_url( 'admin.php' ) ) );
-		exit;
-	}
-
-	/**
 	 * Get required shortcodes for a system page
 	 *
 	 * Returns array of shortcodes that must be present in the page content.
@@ -548,230 +367,6 @@ class Fictop_Templates {
 		);
 
 		return isset( $required_shortcodes[ $page_slug ] ) ? $required_shortcodes[ $page_slug ] : array();
-	}
-
-	/**
-	 * Check for missing shortcodes in system pages
-	 *
-	 * Checks all system pages to ensure they contain their required shortcodes.
-	 * Stores results in a transient for use in admin notices.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function check_missing_shortcodes() {
-		// Only run for admins
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		// Only check if wizard is completed
-		if ( ! get_option( 'fictop_wizard_completed', false ) ) {
-			return;
-		}
-
-		$page_ids = get_option( 'fictop_system_page_ids', array() );
-		if ( empty( $page_ids ) ) {
-			return;
-		}
-
-		// Get list of dynamic pages (don't check these as they don't have WordPress pages)
-		$dynamic_pages = Fictop_URL_Manager::get_instance()->get_dynamic_pages();
-
-		$pages_with_missing_shortcodes = array();
-
-		foreach ( $page_ids as $slug => $page_id ) {
-			// Skip dynamic pages (they don't have WordPress page content)
-			if ( in_array( $slug, $dynamic_pages, true ) ) {
-				continue;
-			}
-
-			$page = get_post( $page_id );
-
-			// Skip if page doesn't exist
-			if ( ! $page || $page->post_status === 'trash' ) {
-				continue;
-			}
-
-			$required_shortcodes = self::get_required_shortcodes_for_page( $slug );
-
-			// Skip if no required shortcodes for this page
-			if ( empty( $required_shortcodes ) ) {
-				continue;
-			}
-
-			// Check if page content contains all required shortcodes
-			$page_content = $page->post_content;
-			$missing_shortcodes = array();
-
-			foreach ( $required_shortcodes as $shortcode ) {
-				// Check for shortcode in brackets
-				if ( strpos( $page_content, '[' . $shortcode ) === false ) {
-					$missing_shortcodes[] = $shortcode;
-				}
-			}
-
-			// If any shortcodes are missing, add to list
-			if ( ! empty( $missing_shortcodes ) ) {
-				$pages_with_missing_shortcodes[ $slug ] = array(
-					'page_id'            => $page_id,
-					'page_title'         => $page->post_title,
-					'missing_shortcodes' => $missing_shortcodes,
-				);
-			}
-		}
-
-		// Store in transient (expires in 24 hours)
-		set_transient( 'fictop_missing_shortcodes', $pages_with_missing_shortcodes, DAY_IN_SECONDS );
-	}
-
-	/**
-	 * Display admin notice for pages with missing shortcodes
-	 *
-	 * Shows a warning notice to admins when system pages are missing required shortcodes.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function missing_shortcodes_notice() {
-		// Don't show if Pretty Permalinks are disabled (permalink notice takes priority)
-		if ( Fictop_Permalinks_Check::should_disable_plugin() ) {
-			return;
-		}
-
-		// Only show to admins
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		$pages_with_issues = get_transient( 'fictop_missing_shortcodes' );
-
-		if ( empty( $pages_with_issues ) ) {
-			return;
-		}
-
-		?>
-		<div class="notice notice-warning is-dismissible">
-			<p>
-				<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-				<?php
-				echo esc_html(
-					sprintf(
-						/* translators: %d: number of pages with missing shortcodes */
-						_n(
-							'%d system page is missing required shortcodes.',
-							'%d system pages are missing required shortcodes.',
-							count( $pages_with_issues ),
-							'fictopolis'
-						),
-						count( $pages_with_issues )
-					)
-				);
-				?>
-			</p>
-			<ul style="list-style: disc; margin-left: 20px;">
-				<?php foreach ( $pages_with_issues as $slug => $info ) : ?>
-					<li>
-						<strong><?php echo esc_html( $info['page_title'] ); ?></strong>
-						<?php
-						/* translators: %s: comma-separated list of missing shortcode names */
-						echo esc_html( sprintf( __( 'missing: [%s]', 'fictopolis' ), implode( '], [', $info['missing_shortcodes'] ) ) );
-						?>
-						-
-						<?php
-						$fix_url = admin_url( 'admin-post.php?action=fictop_fix_page_shortcodes&page_slug=' . $slug );
-						$fix_url = wp_nonce_url( $fix_url, 'fictop_fix_page_' . $slug );
-						?>
-						<a href="<?php echo esc_url( $fix_url ); ?>" class="button button-small">
-							<?php esc_html_e( 'Restore Default Content', 'fictopolis' ); ?>
-						</a>
-						<?php if ( current_user_can( 'edit_post', $info['page_id'] ) ) : ?>
-							<a href="<?php echo esc_url( get_edit_post_link( $info['page_id'] ) ); ?>" class="button button-small">
-								<?php esc_html_e( 'Edit Page', 'fictopolis' ); ?>
-							</a>
-						<?php endif; ?>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-			<p>
-				<em><?php esc_html_e( 'Note: You can customize page content, but required shortcodes must be present for the page to function properly.', 'fictopolis' ); ?></em>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Fix page shortcodes by restoring default content
-	 *
-	 * Handles the admin action to restore a page's content to include required shortcodes.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function fix_page_shortcodes() {
-		// Get page slug from request
-		$page_slug = isset( $_GET['page_slug'] ) ? sanitize_text_field( wp_unslash( $_GET['page_slug'] ) ) : '';
-
-		if ( empty( $page_slug ) ) {
-			wp_die( esc_html__( 'Invalid page specified.', 'fictopolis' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_fix_page_' . $page_slug ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to perform this action.', 'fictopolis' ) );
-		}
-
-		// Get page ID
-		$page_ids = get_option( 'fictop_system_page_ids', array() );
-		if ( ! isset( $page_ids[ $page_slug ] ) ) {
-			wp_die( esc_html__( 'Page not found.', 'fictopolis' ) );
-		}
-
-		$page_id = $page_ids[ $page_slug ];
-		$page = get_post( $page_id );
-
-		if ( ! $page ) {
-			wp_die( esc_html__( 'Page not found.', 'fictopolis' ) );
-		}
-
-		// Get default content for this page
-		$default_content = self::get_default_template_content( $page_slug );
-
-		if ( empty( $default_content ) ) {
-			wp_die( esc_html__( 'No default content available for this page.', 'fictopolis' ) );
-		}
-
-		// Update page content
-		$updated = wp_update_post(
-			array(
-				'ID'           => $page_id,
-				'post_content' => $default_content,
-			)
-		);
-
-		// Clear the transient so notice updates
-		delete_transient( 'fictop_missing_shortcodes' );
-
-		// Prepare redirect arguments
-		$redirect_args = array(
-			'page' => 'fictopolis-settings',
-		);
-
-		if ( $updated && ! is_wp_error( $updated ) ) {
-			$redirect_args['shortcode_fixed'] = '1';
-			$redirect_args['fixed_page'] = rawurlencode( $page->post_title );
-		} else {
-			$redirect_args['shortcode_fix_error'] = '1';
-		}
-
-		// Redirect back with success or error message
-		wp_safe_redirect( add_query_arg( $redirect_args, admin_url( 'admin.php' ) ) );
-		exit;
 	}
 
 	/**
@@ -924,18 +519,8 @@ class Fictop_Templates {
 
 		// Validate only physical WordPress pages (not dynamic pages)
 		// Main page should ALWAYS exist now
-		$required_pages = array(
-			'main',
-			'login',
-			'register',
-			'password-reset',
-			'stories',
-			'error',
-			'maintenance',
-		);
-
 		$validation_failed = array();
-		foreach ( $required_pages as $page_key ) {
+		foreach ( self::REQUIRED_PAGES as $page_key ) {
 			if ( empty( $page_ids[ $page_key ] ) ) {
 				$validation_failed[] = $page_key;
 				continue;
@@ -1069,140 +654,6 @@ class Fictop_Templates {
 	}
 
 	/**
-	 * Check if WordPress homepage settings have been changed externally
-	 *
-	 * Detects when homepage is changed in scenarios 3 & 4 (no base slug).
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function check_homepage_settings() {
-		// Only check for admins
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		// Only check if wizard is completed
-		if ( ! get_option( 'fictop_wizard_completed', false ) ) {
-			return;
-		}
-
-		// Throttle expensive sync-status checks to once every 2 minutes.
-		$throttle_key = 'fictop_homepage_sync_check_throttle';
-		if ( false !== get_transient( $throttle_key ) ) {
-			return;
-		}
-		set_transient( $throttle_key, 1, 2 * MINUTE_IN_SECONDS );
-
-		// Use helper to check sync status
-		if ( class_exists( 'Fictop_Homepage_State' ) ) {
-			$in_sync = Fictop_Homepage_State::is_wp_front_page_in_sync();
-
-			if ( ! $in_sync ) {
-				set_transient( 'fictop_homepage_changed', true, DAY_IN_SECONDS );
-			} else {
-				delete_transient( 'fictop_homepage_changed' );
-			}
-		}
-	}
-
-	/**
-	 * Display admin notice when homepage settings have been changed
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function homepage_changed_notice() {
-		// Don't show if Pretty Permalinks are disabled
-		if ( Fictop_Permalinks_Check::should_disable_plugin() ) {
-			return;
-		}
-
-		// Only show to admins
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			return;
-		}
-
-		// Check if homepage has been changed
-		$homepage_changed = get_transient( 'fictop_homepage_changed' );
-		if ( ! $homepage_changed ) {
-			return;
-		}
-
-		// Get current state for messaging
-		$use_base_slug = get_option( 'fictop_use_base_slug', true );
-		$main_page_mode = get_option( 'fictop_main_page_mode', 'custom_homepage' );
-
-		// Build fix URL
-		$fix_url = admin_url( 'admin-post.php?action=fictop_fix_homepage' );
-		$fix_url = wp_nonce_url( $fix_url, 'fictop_fix_homepage' );
-
-		?>
-		<div class="notice notice-warning is-dismissible">
-			<p>
-				<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-				<?php
-				if ( 'stories_homepage' === $main_page_mode ) {
-					esc_html_e( 'Your WordPress homepage settings have been changed. The plugin is configured to use "Main URL Root" mode with stories as the homepage.', 'fictopolis' );
-				} elseif ( 'custom_homepage' === $main_page_mode ) {
-					esc_html_e( 'Your WordPress homepage settings have been changed. The plugin is configured to use "Main URL Root" mode with a custom homepage.', 'fictopolis' );
-				} else {
-					esc_html_e( 'Your WordPress homepage settings have been changed and may affect the plugin functionality.', 'fictopolis' );
-				}
-				?>
-			</p>
-			<p>
-				<?php esc_html_e( 'This can break your fanfiction site URLs. Click "Fix Now" to restore the correct settings, or switch to "Base Slug" mode in the plugin settings to avoid this issue.', 'fictopolis' ); ?>
-			</p>
-			<p>
-				<a href="<?php echo esc_url( $fix_url ); ?>" class="button button-primary">
-					<?php esc_html_e( 'Fix Now', 'fictopolis' ); ?>
-				</a>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings' ) ); ?>" class="button button-secondary">
-					<?php esc_html_e( 'Go to Settings', 'fictopolis' ); ?>
-				</a>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Fix homepage settings when user clicks Fix Now button
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function fix_homepage_settings() {
-		// Verify nonce
-		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_fix_homepage' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to perform this action.', 'fictopolis' ) );
-		}
-
-		// Use helper to sync homepage settings
-		if ( class_exists( 'Fictop_Homepage_State' ) ) {
-			Fictop_Homepage_State::sync_homepage_settings();
-		}
-
-		// Clear the transient
-		delete_transient( 'fictop_homepage_changed' );
-
-		// Redirect back with success message
-		wp_safe_redirect( add_query_arg(
-			array(
-				'page' => 'fictopolis-settings',
-				'homepage_fixed' => '1',
-			),
-			admin_url( 'admin.php' )
-		) );
-		exit;
-	}
-
-	/**
 	 * Create or update a page
 	 *
 	 * Creates a new page if it doesn't exist, or updates if it does.
@@ -1244,12 +695,6 @@ class Fictop_Templates {
 				// Check if slug needs updating
 				if ( $existing_page->post_name !== $post_name ) {
 					$update_data['post_name'] = $post_name;
-					$needs_update = true;
-				}
-
-				// Check if title needs updating
-				if ( $existing_page->post_title !== $title ) {
-					$update_data['post_title'] = $title;
 					$needs_update = true;
 				}
 

@@ -333,17 +333,8 @@ class Fictop_Wizard {
 
 		// Only check physical WordPress pages (not dynamic pages)
 		// Main page is always required — it is created in every scenario
-		$required_pages = array(
-			'main',
-			'login',
-			'register',
-			'password-reset',
-			'error',
-			'maintenance',
-		);
-
 		// Check if all required pages exist and are published
-		foreach ( $required_pages as $page_key ) {
+		foreach ( Fictop_Templates::REQUIRED_PAGES as $page_key ) {
 			if ( empty( $page_ids[ $page_key ] ) ) {
 				return false;
 			}
@@ -1681,9 +1672,7 @@ class Fictop_Wizard {
 		delete_option( 'fictop_wizard_moderators' );
 		delete_option( 'fictop_wizard_admins' );
 
-		// Clear stale admin notice transients that may have been set before wizard ran
-		delete_transient( 'fictop_homepage_changed' );
-		delete_transient( 'fictop_homepage_sync_check_throttle' );
+		// Clear a notice that may have been set before the wizard ran
 		delete_transient( 'fictop_slug_conflict' );
 
 		delete_option( 'fictop_wizard_draft' );

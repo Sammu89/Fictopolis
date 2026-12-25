@@ -188,6 +188,8 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-docs-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-options-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-start-admin.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-health.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-log-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-admin.php';
 		}
 	}
@@ -229,14 +231,8 @@ class Fictop_Core {
 			Fictop_Cache_Admin::init();
 			Fictop_Wizard::get_instance(); // Initialize wizard singleton
 			Fictop_Settings::init();
-
-			// Classification table health checks and rebuild handler.
-			add_action( 'init', array( 'Fictop_Database_Setup', 'check_missing_classification_tables' ) );
-			add_action( 'admin_notices', array( 'Fictop_Database_Setup', 'missing_classification_notice' ) );
-			add_action( 'admin_post_fictop_rebuild_classification', array( 'Fictop_Database_Setup', 'rebuild_classification_tables' ) );
-
-			// Add admin notices for activation issues
-			add_action( 'admin_notices', array( __CLASS__, 'show_activation_warnings' ) );
+			Fictop_Health::init();
+			Fictop_Log_Admin::init();
 			Fictop_URL_Config::init();
 			Fictop_Taxonomies_Admin::init();
 			Fictop_Fandoms_Admin::init();
@@ -2649,9 +2645,6 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-permalinks-check.php';
 		Fictop_Permalinks_Check::check_on_activation();
 
-		// Verify template files exist
-		self::verify_template_files();
-
 		// The default genres and pages are created in the language of the site
 		self::load_textdomain();
 
@@ -2781,88 +2774,4 @@ class Fictop_Core {
 		// Remove activation flag
 		delete_option( 'fictop_activated' );
 	}
-
-	/**
-	 * Verify that required template files exist
-	 *
-	 * Checks for critical template files during activation.
-	 * Sets a transient for admin notice if files are missing.
-	 *
-	 * @since 1.0.0
-	 */
-	private static function verify_template_files() {
-		$template_dir = FICTOP_PLUGIN_DIR . 'templates/';
-		$missing_files = array();
-
-		// Critical template files that must exist
-		$required_templates = array(
-			'fictopolis-page-template.php' => __( 'Main page template', 'fictopolis' ),
-			'template-story-view.php'  => __( 'Single story template', 'fictopolis' ),
-			'template-chapter-view.php' => __( 'Single chapter template', 'fictopolis' ),
-		);
-
-		// Check if template directory exists
-		if ( ! file_exists( $template_dir ) || ! is_dir( $template_dir ) ) {
-			set_transient( 'fictop_template_dir_missing', true, 60 );
-			return;
-		}
-
-		// Check each required template file
-		foreach ( $required_templates as $file => $label ) {
-			$file_path = $template_dir . $file;
-			if ( ! file_exists( $file_path ) || ! is_readable( $file_path ) ) {
-				$missing_files[ $file ] = $label;
-			}
-		}
-
-		// Set transient if any files are missing
-		if ( ! empty( $missing_files ) ) {
-			set_transient( 'fictop_missing_templates', $missing_files, 60 );
-		}
-	}
-
-	/**
-	 * Show admin notices for activation warnings
-	 *
-	 * Displays warnings if template files are missing or template system failed to register.
-	 *
-	 * @since 1.0.0
-	 */
-	public static function show_activation_warnings() {
-		// Only show to administrators
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		// Check for template directory missing
-		if ( get_transient( 'fictop_template_dir_missing' ) ) {
-			delete_transient( 'fictop_template_dir_missing' );
-			?>
-			<div class="notice error-message">
-				<p>
-					<strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong>
-					<?php esc_html_e( 'The "templates" folder of the plugin is missing or cannot be read. Install the plugin again to restore it.', 'fictopolis' ); ?>
-				</p>
-			</div>
-			<?php
-		}
-
-		// Check for missing template files
-		$missing_templates = get_transient( 'fictop_missing_templates' );
-		if ( $missing_templates ) {
-			delete_transient( 'fictop_missing_templates' );
-			?>
-			<div class="notice notice-warning">
-				<p><strong><?php esc_html_e( 'Fictopolis:', 'fictopolis' ); ?></strong> <?php esc_html_e( 'Some template files are missing:', 'fictopolis' ); ?></p>
-				<ul style="list-style: disc; margin-left: 20px;">
-					<?php foreach ( $missing_templates as $file => $label ) : ?>
-						<li><code><?php echo esc_html( $file ); ?></code> - <?php echo esc_html( $label ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-				<p><?php esc_html_e( 'Some pages may not work well until the files are back. Install the plugin again to restore them.', 'fictopolis' ); ?></p>
-			</div>
-			<?php
-		}
-	}
-
 }

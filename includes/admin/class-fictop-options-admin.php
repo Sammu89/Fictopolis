@@ -615,14 +615,10 @@ class Fictop_Options_Admin {
 			</div>
 			<div class="fictop-option">
 				<div class="fictop-option-text">
-					<strong><?php esc_html_e( 'Do the daily cleanup now', 'fictopolis' ); ?></strong>
-					<p><?php esc_html_e( 'Do not wait for the chosen time.', 'fictopolis' ); ?></p>
+					<strong><?php esc_html_e( 'Repair the site', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change.', 'fictopolis' ); ?></p>
 				</div>
-				<form class="fictop-option-control" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="fictop_run_cron_now">
-					<?php wp_nonce_field( 'fictop_run_cron_now_nonce', 'fictop_run_cron_now_nonce' ); ?>
-					<button type="submit" class="button"><?php esc_html_e( 'Clean up', 'fictopolis' ); ?></button>
-				</form>
+				<?php Fictop_Health::render_button( __( 'Repair', 'fictopolis' ) ); ?>
 			</div>
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 				<div class="fictop-option">

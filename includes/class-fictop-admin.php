@@ -409,9 +409,8 @@ class Fictop_Admin {
 			array(
 				'import-export' => __( 'Export and import', 'fictopolis' ),
 				'advanced'      => $options_tabs['advanced'],
-				'stats-status'  => __( 'Stats and Status', 'fictopolis' ),
 				'cache'         => __( 'Cache', 'fictopolis' ),
-				'logs'          => __( 'Logs', 'fictopolis' ),
+				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),
 			)
 		);
 		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'readers';
@@ -437,10 +436,6 @@ class Fictop_Admin {
 					case 'addresses':
 						Fictop_URL_Config::render();
 						break;
-					case 'stats-status':
-						Fictop_Settings::render_dashboard_tab();
-						Fictop_Settings::render_homepage_diagnostics_tab();
-						break;
 					case 'cache':
 						if ( class_exists( 'Fictop_Cache_Admin' ) ) {
 							Fictop_Cache_Admin::render_cache_management();
@@ -450,7 +445,7 @@ class Fictop_Admin {
 						Fictop_Export_Import_Admin::render_page();
 						break;
 					case 'logs':
-						Fictop_Settings::render_logs_tab();
+						Fictop_Log_Admin::render();
 						break;
 					default:
 						Fictop_Options_Admin::render( $current_tab );

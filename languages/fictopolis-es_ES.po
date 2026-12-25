@@ -1041,6 +1041,68 @@ msgstr "Fandoms importados."
 msgid "No fandoms imported (file missing or already imported)."
 msgstr "No se importó ningún fandom (falta el archivo o ya se había importado)."
 
+#: includes/admin/class-fictop-health.php:48
+msgid "Files of the plugin are missing"
+msgstr "Faltan archivos del plugin"
+
+#: includes/admin/class-fictop-health.php:49
+msgid "Some pages may not open. Install the plugin again. Your stories are not deleted."
+msgstr "Puede que algunas páginas no se abran. Vuelve a instalar el plugin. Tus historias no se borran."
+
+#. translators: %s: number of pages
+#: includes/admin/class-fictop-health.php:60
+#, php-format
+msgid "%s page of the plugin is missing"
+msgid_plural "%s pages of the plugin are missing"
+msgstr[0] "Falta %s página del plugin"
+msgstr[1] "Faltan %s páginas del plugin"
+
+#: includes/admin/class-fictop-health.php:61
+msgid "Someone deleted or hid pages that the plugin needs. The button puts them back."
+msgstr "Alguien borró u ocultó páginas que el plugin necesita. El botón las recupera."
+
+#. translators: %s: title of a page
+#: includes/admin/class-fictop-health.php:69
+#, php-format
+msgid "The page \"%s\" does not work"
+msgstr "La página «%s» no funciona"
+
+#: includes/admin/class-fictop-health.php:70
+msgid "Someone edited it and removed the part that the plugin fills in. The button replaces the text of the page with the original."
+msgstr "Alguien la editó y quitó la parte que rellena el plugin. El botón sustituye el texto de la página por el original."
+
+#: includes/admin/class-fictop-health.php:78
+msgid "The site opens another page first"
+msgstr "El sitio abre primero otra página"
+
+#: includes/admin/class-fictop-health.php:79
+msgid "The WordPress settings no longer match \"What opens first\" in Appearance. The button puts your choice back."
+msgstr "Los ajustes de WordPress ya no coinciden con «Qué se abre primero» en Apariencia. El botón recupera tu elección."
+
+#: includes/admin/class-fictop-health.php:85
+msgid "The place of the categories is missing"
+msgstr "Falta el lugar de las categorías"
+
+#: includes/admin/class-fictop-health.php:86
+msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
+msgstr "No se pueden guardar fandoms, advertencias ni idiomas. El botón lo vuelve a crear."
+
+#: includes/admin/class-fictop-health.php:216
+msgid "Done. Everything is working"
+msgstr "Hecho. Todo funciona"
+
+#: includes/admin/class-fictop-health.php:216
+msgid "Everything is working"
+msgstr "Todo funciona"
+
+#: includes/admin/class-fictop-health.php:217
+msgid "If there is a problem, it shows here with a button to fix it."
+msgstr "Si hay un problema, aparece aquí con un botón para arreglarlo."
+
+#: includes/admin/class-fictop-health.php:228
+msgid "Fix"
+msgstr "Arreglar"
+
 #: includes/admin/class-fictop-languages-admin.php:57
 msgid "Language tables are missing. Please re-activate the plugin to create database tables."
 msgstr "Faltan las tablas de idiomas. Reactiva el plugin para crear las tablas de la base de datos."
@@ -1575,17 +1637,14 @@ msgstr "Exportar e importar"
 msgid "General"
 msgstr "General"
 
-#: includes/class-fictop-admin.php:483
-msgid "Stats and Status"
-msgstr "Estadísticas y estado"
-
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "Caché"
 
-#: includes/class-fictop-admin.php:492
-msgid "Logs"
-msgstr "Registros"
+#: includes/class-fictop-admin.php:413
+msgctxt "settings tab"
+msgid "Log"
+msgstr "Registro"
 
 #: includes/class-fictop-admin.php:561
 #: includes/class-fictop-settings.php:2213
@@ -3860,30 +3919,6 @@ msgstr "No se pudo procesar la respuesta a la invitación."
 msgid "Additional block details must be 1000 characters or fewer."
 msgstr "Los detalles adicionales del bloqueo deben tener 1000 caracteres como máximo."
 
-#: includes/class-fictop-core.php:2797
-msgid "Main page template"
-msgstr "Plantilla de la página principal"
-
-#: includes/class-fictop-core.php:2798
-msgid "Single story template"
-msgstr "Plantilla de historia"
-
-#: includes/class-fictop-core.php:2799
-msgid "Single chapter template"
-msgstr "Plantilla de capítulo"
-
-#: includes/class-fictop-core.php:2842
-msgid "The \"templates\" folder of the plugin is missing or cannot be read. Install the plugin again to restore it."
-msgstr "La carpeta «templates» del plugin no existe o no se puede leer. Instala el plugin otra vez para recuperarla."
-
-#: includes/class-fictop-core.php:2854
-msgid "Some template files are missing:"
-msgstr "Faltan algunos archivos de plantilla:"
-
-#: includes/class-fictop-core.php:2860
-msgid "Some pages may not work well until the files are back. Install the plugin again to restore them."
-msgstr "Algunas páginas pueden no funcionar bien hasta que vuelvan los archivos. Instala el plugin otra vez para recuperarlos."
-
 #: includes/class-fictop-custom-taxonomies.php:261
 #: includes/class-fictop-custom-taxonomies.php:328
 #: includes/class-fictop-custom-taxonomies.php:413
@@ -3935,29 +3970,6 @@ msgstr "No se pudo actualizar el término."
 #: includes/class-fictop-custom-taxonomies.php:774
 msgid "Failed to delete term."
 msgstr "No se pudo eliminar el término."
-
-#: includes/class-fictop-database-setup.php:986
-msgid "Some data is missing on database. Click the button to rebuild."
-msgstr "Faltan datos en la base de datos. Haz clic en el botón para reconstruirlos."
-
-#: includes/class-fictop-database-setup.php:990
-msgid "Rebuild classification tables"
-msgstr "Reconstruir las tablas de clasificación"
-
-#: includes/class-fictop-database-setup.php:1013
-#: includes/class-fictop-templates.php:501
-#: includes/class-fictop-templates.php:721
-#: includes/class-fictop-templates.php:1214
-msgid "You do not have sufficient permissions to perform this action."
-msgstr "No tienes permisos suficientes para realizar esta acción."
-
-#: includes/class-fictop-database-setup.php:1019
-msgid "Classification tables rebuilt successfully."
-msgstr "Tablas de clasificación reconstruidas."
-
-#: includes/class-fictop-database-setup.php:1030
-msgid "Classification tables are still missing after the rebuild attempt."
-msgstr "Las tablas de clasificación siguen faltando después de intentar reconstruirlas."
 
 #: includes/class-fictop-database-setup.php:1304
 #: includes/class-fictop-home.php:142
@@ -6856,216 +6868,6 @@ msgstr "Alguien"
 msgid "\"%1$s\" is now in the series \"%2$s\""
 msgstr "«%1$s» ahora está en la serie «%2$s»"
 
-#: includes/class-fictop-settings.php:517
-msgid "Theme cache cleared. Refresh this page to see the current template status."
-msgstr "Caché del tema vaciada. Actualiza esta página para ver el estado actual de la plantilla."
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:527
-#, php-format
-msgid "%d pages updated!"
-msgstr "¡%d páginas actualizadas!"
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:527
-msgid "System pages now have the correct template assigned."
-msgstr "Las páginas del sistema ya tienen la plantilla correcta asignada."
-
-#: includes/class-fictop-settings.php:529
-msgid "No pages needed updating."
-msgstr "No hizo falta actualizar ninguna página."
-
-#: includes/class-fictop-settings.php:609
-msgid "System Status"
-msgstr "Estado del sistema"
-
-#: includes/class-fictop-settings.php:617
-msgid "Pretty Permalinks"
-msgstr "Enlaces permanentes amigables"
-
-#: includes/class-fictop-settings.php:632
-msgid "Fix Permalinks"
-msgstr "Corregir enlaces permanentes"
-
-#: includes/class-fictop-settings.php:642
-msgid "Page Template File"
-msgstr "Archivo de plantilla de página"
-
-#: includes/class-fictop-settings.php:648
-msgid "Exists"
-msgstr "Existe"
-
-#: includes/class-fictop-settings.php:654
-msgid "Missing"
-msgstr "Falta"
-
-#: includes/class-fictop-settings.php:657
-msgid "The template file is missing from the templates directory."
-msgstr "El archivo de plantilla no está en la carpeta de plantillas."
-
-#: includes/class-fictop-settings.php:666
-msgid "Template Registration"
-msgstr "Registro de la plantilla"
-
-#: includes/class-fictop-settings.php:672
-msgid "Registered"
-msgstr "Registrada"
-
-#: includes/class-fictop-settings.php:677
-msgid "Not Registered"
-msgstr "No registrada"
-
-#: includes/class-fictop-settings.php:680
-msgid "Template may not appear in page template dropdown."
-msgstr "Es posible que la plantilla no aparezca en el desplegable de plantillas de página."
-
-#: includes/class-fictop-settings.php:686
-msgid "Clear Theme Cache"
-msgstr "Vaciar la caché del tema"
-
-#: includes/class-fictop-settings.php:689
-msgid "(Click if template doesn't appear in dropdown)"
-msgstr "(Haz clic si la plantilla no aparece en el desplegable)"
-
-#: includes/class-fictop-settings.php:698
-msgid "System Pages"
-msgstr "Páginas del sistema"
-
-#: includes/class-fictop-settings.php:704
-msgid "No system pages created"
-msgstr "No se han creado páginas del sistema"
-
-#: includes/class-fictop-settings.php:707
-msgid "Run the setup wizard to create system pages."
-msgstr "Ejecuta el asistente de configuración para crear las páginas del sistema."
-
-#. translators: %d: number of pages
-#: includes/class-fictop-settings.php:716
-#, php-format
-msgid "All %d pages have template assigned"
-msgstr "Las %d páginas tienen la plantilla asignada"
-
-#. translators: 1: pages with template, 2: total pages
-#: includes/class-fictop-settings.php:727
-#, php-format
-msgid "%1$d of %2$d pages have template"
-msgstr "%1$d de %2$d páginas tienen la plantilla"
-
-#: includes/class-fictop-settings.php:736
-msgid "Fix All System Pages"
-msgstr "Corregir todas las páginas del sistema"
-
-#: includes/class-fictop-settings.php:739
-msgid "(Assign template to all pages at once)"
-msgstr "(Asigna la plantilla a todas las páginas a la vez)"
-
-#: includes/class-fictop-settings.php:744
-msgid "View pages without template"
-msgstr "Ver páginas sin plantilla"
-
-#: includes/class-fictop-settings.php:767
-msgid "Debug Information (Click to expand)"
-msgstr "Información de depuración (haz clic para abrir)"
-
-#: includes/class-fictop-settings.php:772
-msgid "Filter Registration Status"
-msgstr "Estado del registro del filtro"
-
-#: includes/class-fictop-settings.php:779
-msgid "All Available Templates from WordPress"
-msgstr "Todas las plantillas disponibles en WordPress"
-
-#: includes/class-fictop-settings.php:782
-msgid "No templates found!"
-msgstr "¡No se encontraron plantillas!"
-
-#: includes/class-fictop-settings.php:783
-msgid "This means WordPress is not detecting any page templates."
-msgstr "Esto significa que WordPress no detecta ninguna plantilla de página."
-
-#: includes/class-fictop-settings.php:789
-msgid "Template File"
-msgstr "Archivo de plantilla"
-
-#: includes/class-fictop-settings.php:790
-msgid "Template Name"
-msgstr "Nombre de la plantilla"
-
-#. translators: %s: our template file name
-#: includes/class-fictop-settings.php:806
-#, php-format
-msgid "Looking for: %s"
-msgstr "Buscando: %s"
-
-#: includes/class-fictop-settings.php:814
-msgid "Registered Filter Callbacks for \"template_include\""
-msgstr "Funciones registradas en el filtro «template_include»"
-
-#: includes/class-fictop-settings.php:817
-msgid "No callbacks registered!"
-msgstr "¡No hay funciones registradas!"
-
-#: includes/class-fictop-settings.php:823
-msgid "Priority"
-msgstr "Prioridad"
-
-#: includes/class-fictop-settings.php:824
-msgid "Callback"
-msgstr "Función"
-
-#: includes/class-fictop-settings.php:852
-msgid "System Pages Template Assignment"
-msgstr "Plantillas asignadas a las páginas del sistema"
-
-#: includes/class-fictop-settings.php:855
-msgid "No system pages created yet."
-msgstr "Todavía no se han creado páginas del sistema."
-
-#: includes/class-fictop-settings.php:861
-msgid "Page Key"
-msgstr "Clave de la página"
-
-#: includes/class-fictop-settings.php:862
-msgid "Page ID"
-msgstr "ID de la página"
-
-#: includes/class-fictop-settings.php:863
-#: includes/class-fictop-settings.php:1293
-msgid "Page Title"
-msgstr "Título de la página"
-
-#: includes/class-fictop-settings.php:865
-msgid "Assigned Template"
-msgstr "Plantilla asignada"
-
-#: includes/class-fictop-settings.php:898
-msgid "Class Availability"
-msgstr "Clases disponibles"
-
-#: includes/class-fictop-settings.php:939
-msgid "Manual Filter Test"
-msgstr "Prueba manual del filtro"
-
-#: includes/class-fictop-settings.php:941
-msgid "This simulates calling the filter to see what WordPress would return:"
-msgstr "Esto simula una llamada al filtro para ver qué devolvería WordPress:"
-
-#: includes/class-fictop-settings.php:974
-msgid "WordPress Template Discovery Method"
-msgstr "Método de detección de plantillas de WordPress"
-
-#: includes/class-fictop-settings.php:976
-msgid "WordPress finds templates in two ways:"
-msgstr "WordPress encuentra plantillas de dos formas:"
-
-#: includes/class-fictop-settings.php:979
-msgid "Scanning theme directory for files with \"Template Name:\" header"
-msgstr "Busca en la carpeta del tema archivos con la cabecera «Template Name:»"
-
-#: includes/class-fictop-settings.php:980
-msgid "Using the \"template_include\" filter to choose the final template"
-msgstr "Usa el filtro «template_include» para elegir la plantilla final"
-
 #: includes/class-fictop-settings.php:1089
 msgid "Authors"
 msgstr "Autores"
@@ -7098,146 +6900,6 @@ msgstr "Reaccionar a las historias"
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "Lectores"
-
-#: includes/class-fictop-settings.php:1167
-msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
-msgstr "El slug base está activado. La página de inicio de WordPress es independiente del plugin de fanfiction."
-
-#: includes/class-fictop-settings.php:1170
-msgid "Stories are set as homepage. WordPress will show posts archive."
-msgstr "Las historias son la página de inicio. WordPress mostrará el archivo de entradas."
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:1176
-#, php-format
-msgid "Existing page \"%s\" is set as homepage."
-msgstr "La página existente «%s» es la página de inicio."
-
-#: includes/class-fictop-settings.php:1180
-msgid "WordPress posts archive is set as homepage."
-msgstr "El archivo de entradas de WordPress es la página de inicio."
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:1186
-#, php-format
-msgid "Fanfiction main page \"%s\" is set as homepage."
-msgstr "La página principal de Fanfiction «%s» es la página de inicio."
-
-#: includes/class-fictop-settings.php:1190
-msgid "Configuration unclear or incomplete."
-msgstr "Configuración confusa o incompleta."
-
-#. translators: 1: current value, 2: expected value
-#: includes/class-fictop-settings.php:1200
-#, php-format
-msgid "show_on_front: current = \"%1$s\", expected = \"%2$s\""
-msgstr "show_on_front: actual = «%1$s», esperado = «%2$s»"
-
-#. translators: 1: current value, 2: expected value
-#: includes/class-fictop-settings.php:1208
-#, php-format
-msgid "page_on_front: current = %1$d, expected = %2$d"
-msgstr "page_on_front: actual = %1$d, esperado = %2$d"
-
-#: includes/class-fictop-settings.php:1216
-msgid "Homepage Diagnostics"
-msgstr "Diagnóstico de la página de inicio"
-
-#: includes/class-fictop-settings.php:1218
-msgid "This page shows detailed information about your homepage configuration and the synchronization status between plugin settings and WordPress front page settings."
-msgstr "Esta página muestra información detallada sobre la configuración de tu página de inicio y la sincronización entre los ajustes del plugin y los de la portada de WordPress."
-
-#: includes/class-fictop-settings.php:1223
-msgid "Stored Intent (Plugin Options)"
-msgstr "Elección guardada (opciones del plugin)"
-
-#: includes/class-fictop-settings.php:1227
-msgid "fictop_use_base_slug"
-msgstr "fictop_use_base_slug"
-
-#: includes/class-fictop-settings.php:1231
-msgid "fictop_main_page_mode"
-msgstr "fictop_main_page_mode"
-
-#: includes/class-fictop-settings.php:1235
-msgid "fictop_homepage_source"
-msgstr "fictop_homepage_source"
-
-#: includes/class-fictop-settings.php:1239
-msgid "fictop_homepage_source_id"
-msgstr "fictop_homepage_source_id"
-
-#: includes/class-fictop-settings.php:1243
-msgid "fictop_system_page_ids['main']"
-msgstr "fictop_system_page_ids['main']"
-
-#: includes/class-fictop-settings.php:1252
-msgid "Resolved Expected (What WordPress Should Be)"
-msgstr "Resultado esperado (cómo debería estar WordPress)"
-
-#: includes/class-fictop-settings.php:1255
-msgid "Independent Mode:"
-msgstr "Modo independiente:"
-
-#: includes/class-fictop-settings.php:1256
-msgid "WordPress homepage is independent (base slug is enabled)."
-msgstr "La página de inicio de WordPress es independiente (el slug base está activado)."
-
-#: includes/class-fictop-settings.php:1262
-msgid "Expected show_on_front"
-msgstr "show_on_front esperado"
-
-#: includes/class-fictop-settings.php:1266
-msgid "Expected page_on_front"
-msgstr "page_on_front esperado"
-
-#: includes/class-fictop-settings.php:1270
-msgid "Explanation"
-msgstr "Explicación"
-
-#: includes/class-fictop-settings.php:1280
-msgid "Actual WordPress Settings"
-msgstr "Ajustes reales de WordPress"
-
-#: includes/class-fictop-settings.php:1284
-msgid "Current show_on_front"
-msgstr "show_on_front actual"
-
-#: includes/class-fictop-settings.php:1288
-msgid "Current page_on_front"
-msgstr "page_on_front actual"
-
-#: includes/class-fictop-settings.php:1304
-msgid "Synchronization Status"
-msgstr "Estado de la sincronización"
-
-#: includes/class-fictop-settings.php:1310
-msgid "IN SYNC"
-msgstr "SINCRONIZADO"
-
-#: includes/class-fictop-settings.php:1312
-msgid "WordPress front page settings match the expected configuration from plugin settings."
-msgstr "Los ajustes de portada de WordPress coinciden con la configuración esperada por el plugin."
-
-#: includes/class-fictop-settings.php:1316
-msgid "MISMATCH"
-msgstr "NO COINCIDE"
-
-#: includes/class-fictop-settings.php:1318
-msgid "WordPress front page settings do not match the expected configuration from plugin settings."
-msgstr "Los ajustes de portada de WordPress no coinciden con la configuración esperada por el plugin."
-
-#: includes/class-fictop-settings.php:1322
-msgid "Differences:"
-msgstr "Diferencias:"
-
-#: includes/class-fictop-settings.php:1337
-msgid "Sync Homepage Settings"
-msgstr "Sincronizar los ajustes de la página de inicio"
-
-#: includes/class-fictop-settings.php:1341
-msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
-msgstr "Haz clic en este botón para sincronizar los ajustes de portada de WordPress con la configuración del plugin."
 
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
@@ -7443,17 +7105,17 @@ msgstr "Mi historia"
 msgid "Change"
 msgstr "Cambiar"
 
-#: includes/admin/class-fictop-options-admin.php:604
-msgid "Do the daily cleanup now"
-msgstr "Hacer la limpieza diaria ahora"
+#: includes/admin/class-fictop-options-admin.php:618
+msgid "Repair the site"
+msgstr "Reparar el sitio"
 
-#: includes/admin/class-fictop-options-admin.php:605
-msgid "Do not wait for the chosen time."
-msgstr "No esperes a la hora elegida."
+#: includes/admin/class-fictop-options-admin.php:619
+msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
+msgstr "Pruébalo cuando una página no se abra o muestre información antigua. Recupera las páginas que faltan y hace la limpieza diaria. Tus historias no cambian."
 
-#: includes/admin/class-fictop-options-admin.php:610
-msgid "Clean up"
-msgstr "Limpiar"
+#: includes/admin/class-fictop-options-admin.php:621
+msgid "Repair"
+msgstr "Reparar"
 
 #: includes/admin/class-fictop-options-admin.php:616
 msgid "Go back to the setup wizard"
@@ -7623,6 +7285,14 @@ msgstr "Estadísticas de uso"
 msgid "Run Setup Wizard"
 msgstr "Ejecutar el asistente de configuración"
 
+#: includes/admin/class-fictop-health.php:257
+msgid "Something on the site is not working."
+msgstr "Algo en el sitio no funciona."
+
+#: includes/admin/class-fictop-health.php:258
+msgid "See the problem"
+msgstr "Ver el problema"
+
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "¿Seguro que quieres eliminar todos los datos de fanfiction? Esto no se puede deshacer."
@@ -7756,32 +7426,6 @@ msgstr "No se pudo añadir Fanfiction al menú."
 msgid "Template reset to default."
 msgstr "Plantilla restablecida."
 
-#: includes/class-fictop-settings.php:2842
-msgid "Cron tasks have been scheduled to run immediately."
-msgstr "Las tareas programadas se ejecutarán de inmediato."
-
-#: includes/class-fictop-settings.php:2880
-msgid "Homepage settings synchronized successfully."
-msgstr "Ajustes de la página de inicio sincronizados."
-
-#: includes/class-fictop-settings.php:2889
-msgid "Failed to synchronize homepage settings. Please check the error log for details."
-msgstr "No se pudieron sincronizar los ajustes de la página de inicio. Consulta el registro de errores."
-
-#. translators: %s: page title
-#: includes/class-fictop-settings.php:2904
-#, php-format
-msgid "Page \"%s\" has been restored to default content with required shortcodes."
-msgstr "Se restauró el contenido predeterminado de la página «%s», con los shortcodes obligatorios."
-
-#: includes/class-fictop-settings.php:2908
-msgid "Page has been restored to default content with required shortcodes."
-msgstr "Se restauró el contenido predeterminado de la página, con los shortcodes obligatorios."
-
-#: includes/class-fictop-settings.php:2920
-msgid "Failed to restore page content. Please try again or contact support."
-msgstr "No se pudo restaurar el contenido de la página. Inténtalo de nuevo o pide ayuda."
-
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
 #, php-format
@@ -7867,6 +7511,14 @@ msgstr "Las 100 entradas más recientes de cada registro."
 #: includes/class-fictop-settings.php:3214
 msgid "Clear Logs"
 msgstr "Borrar registros"
+
+#: includes/admin/class-fictop-log-admin.php:99
+msgid "Technical data"
+msgstr "Datos técnicos"
+
+#: includes/admin/class-fictop-log-admin.php:100
+msgid "Whoever helps you with a problem may ask for this. It has no passwords."
+msgstr "Quien te ayude con un problema puede pedirte esto. No contiene contraseñas."
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439
@@ -8762,57 +8414,6 @@ msgstr "Estado de publicación de las historias"
 msgid "Please run the setup wizard to configure and activate the plugin."
 msgstr "Ejecuta el asistente de configuración para configurar y activar el plugin."
 
-#. translators: %d: number of missing pages
-#: includes/class-fictop-templates.php:466
-#, php-format
-msgid "%d system page is missing or has been deleted."
-msgid_plural "%d system pages are missing or have been deleted."
-msgstr[0] "Falta %d página del sistema o se ha eliminado."
-msgstr[1] "Faltan %d páginas del sistema o se han eliminado."
-
-#: includes/class-fictop-templates.php:478
-msgid "Rebuild Missing Pages"
-msgstr "Reconstruir las páginas que faltan"
-
-#. translators: %d: number of pages with missing shortcodes
-#: includes/class-fictop-templates.php:658
-#, php-format
-msgid "%d system page is missing required shortcodes."
-msgid_plural "%d system pages are missing required shortcodes."
-msgstr[0] "A %d página del sistema le faltan shortcodes obligatorios."
-msgstr[1] "A %d páginas del sistema les faltan shortcodes obligatorios."
-
-#. translators: %s: comma-separated list of missing shortcode names
-#: includes/class-fictop-templates.php:675
-#, php-format
-msgid "missing: [%s]"
-msgstr "faltan: [%s]"
-
-#: includes/class-fictop-templates.php:683
-msgid "Restore Default Content"
-msgstr "Restaurar el contenido predeterminado"
-
-#: includes/class-fictop-templates.php:686
-msgid "Edit Page"
-msgstr "Editar página"
-
-#: includes/class-fictop-templates.php:692
-msgid "Note: You can customize page content, but required shortcodes must be present for the page to function properly."
-msgstr "Nota: puedes personalizar el contenido de las páginas, pero necesitan los shortcodes obligatorios para funcionar bien."
-
-#: includes/class-fictop-templates.php:711
-msgid "Invalid page specified."
-msgstr "Página no válida."
-
-#: includes/class-fictop-templates.php:727
-#: includes/class-fictop-templates.php:734
-msgid "Page not found."
-msgstr "Página no encontrada."
-
-#: includes/class-fictop-templates.php:741
-msgid "No default content available for this page."
-msgstr "No hay contenido predeterminado para esta página."
-
 #: includes/class-fictop-templates.php:853
 #: includes/class-fictop-url-config.php:421
 #: includes/functions.php:3509
@@ -8869,26 +8470,6 @@ msgid "Failed to create %d system page."
 msgid_plural "Failed to create %d system pages."
 msgstr[0] "No se pudo crear %d página del sistema."
 msgstr[1] "No se pudieron crear %d páginas del sistema."
-
-#: includes/class-fictop-templates.php:1177
-msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with stories as the homepage."
-msgstr "Los ajustes de la página de inicio de WordPress han cambiado. El plugin está configurado en el modo «URL raíz», con las historias como página de inicio."
-
-#: includes/class-fictop-templates.php:1179
-msgid "Your WordPress homepage settings have been changed. The plugin is configured to use \"Main URL Root\" mode with a custom homepage."
-msgstr "Los ajustes de la página de inicio de WordPress han cambiado. El plugin está configurado en el modo «URL raíz», con una página de inicio personalizada."
-
-#: includes/class-fictop-templates.php:1181
-msgid "Your WordPress homepage settings have been changed and may affect the plugin functionality."
-msgstr "Los ajustes de la página de inicio de WordPress han cambiado y esto puede afectar al plugin."
-
-#: includes/class-fictop-templates.php:1186
-msgid "This can break your fanfiction site URLs. Click \"Fix Now\" to restore the correct settings, or switch to \"Base Slug\" mode in the plugin settings to avoid this issue."
-msgstr "Esto puede romper las URL de tu sitio de fanfiction. Haz clic en «Corregir ahora» para restaurar los ajustes correctos o cambia al modo «Slug base» en los ajustes del plugin para evitar este problema."
-
-#: includes/class-fictop-templates.php:1190
-msgid "Fix Now"
-msgstr "Corregir ahora"
 
 #: includes/class-fictop-templates.php:1193
 #: includes/class-fictop-wizard.php:477

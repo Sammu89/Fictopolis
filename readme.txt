@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.59
+Stable tag: 1.0.60
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.60 =
+* The Home screen tells you when something on the site is not working, with a button to fix it. One short notice replaces the four long ones that WordPress showed.
+* "Repair the site", in Settings > Advanced, puts back missing pages and does the daily cleanup.
+* The Stats and Status page is gone. Its technical data is in Settings > Log.
+* Fixed: saving the addresses changed the titles of the pages back to the original ones.
 
 = 1.0.59 =
 * The addresses of the pages are now in Settings > Advanced, with an example of each address that changes while you type. The setup wizard shows the same fields.

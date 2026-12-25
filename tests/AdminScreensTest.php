@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -305,5 +305,70 @@ class AdminScreensTest extends Fictop_Test_Case {
 			$expected = in_array( $value, array( "page:$draft", 'other' ), true ) ? "page:$page_id" : $value;
 			$this->assertMatchesRegularExpression( '/value="' . $expected . '"\s+selected/', $html );
 		}
+	}
+
+	/**
+	 * Create the pages, as the wizard does.
+	 */
+	private function create_pages() {
+		$this->set_permalink_structure( '/%postname%/' );
+		update_option( 'fictop_wizard_completed', true );
+		Fictop_Templates::create_system_pages();
+		return get_option( 'fictop_system_page_ids' );
+	}
+
+	/**
+	 * Press "Fix" or "Repair".
+	 */
+	private function repair( $page = '' ) {
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'fictop_repair_site' );
+		return $this->send_form( array( 'Fictop_Health', 'handle_repair' ), '' === $page ? array() : array( 'fictop_page' => $page ) );
+	}
+
+	public function test_first_screen_says_that_everything_works() {
+		$this->create_pages();
+		$this->assertSame( array(), Fictop_Health::get_problems() );
+		$this->assertStringContainsString( 'fictop-panel--good', $this->render( array( 'Fictop_Start_Admin', 'render' ) ) );
+		$this->assertSame( '', $this->render( array( 'Fictop_Health', 'show_notice' ) ) );
+
+		wp_set_current_user( $this->create_user( 'helper', 'fictopolis_moderator' ) );
+		$this->assertStringNotContainsString( 'fictop-panel--good', $this->render( array( 'Fictop_Start_Admin', 'render' ) ) );
+	}
+
+	public function test_missing_pages_and_the_first_page_are_repaired() {
+		update_option( 'fictop_use_base_slug', 0 );
+		$page_ids = $this->create_pages();
+		wp_delete_post( $page_ids['login'], true );
+		wp_trash_post( $page_ids['stories'] );
+		wp_update_post( array( 'ID' => $page_ids['register'], 'post_title' => 'Join us' ) );
+		wp_update_post( array( 'ID' => $page_ids['error'], 'post_status' => 'draft' ) );
+		update_option( 'show_on_front', 'posts' );
+
+		$this->assertSame( array( '3 pages of the plugin are missing', 'The site opens another page first' ), wp_list_pluck( Fictop_Health::get_problems(), 'label' ) );
+		$this->assertStringContainsString( 'page=fictopolis"', $this->render( array( 'Fictop_Health', 'show_notice' ) ) );
+		$this->assertSame( 1, substr_count( Fictop_Log_Admin::get_technical_data(), 'The site opens another page first' ) );
+
+		$this->assertStringEndsWith( '&repaired=1', $this->repair() );
+		$this->assertSame( array(), Fictop_Health::get_problems() );
+		$this->assertSame( $page_ids['error'], get_option( 'fictop_system_page_ids' )['error'] );
+		$this->assertSame( 'Join us', get_the_title( $page_ids['register'] ) );
+		$this->assertNotFalse( wp_next_scheduled( Fictop_Cron_Cleanup::CLEANUP_HOOK ) );
+	}
+
+	public function test_the_text_of_a_page_only_changes_when_asked() {
+		$page_ids = $this->create_pages();
+		wp_update_post( array( 'ID' => $page_ids['login'], 'post_content' => 'Welcome' ) );
+		wp_update_post( array( 'ID' => $page_ids['register'], 'post_content' => 'Hello [fictop-register-form]' ) );
+		$this->assertSame( array( 'login' ), wp_list_pluck( Fictop_Health::get_problems(), 'page' ) );
+
+		$this->repair();
+		$this->assertSame( 'Welcome', get_post_field( 'post_content', $page_ids['login'] ) );
+
+		$this->repair( 'register' );
+		$this->assertSame( 'Hello [fictop-register-form]', get_post_field( 'post_content', $page_ids['register'] ) );
+
+		$this->repair( 'login' );
+		$this->assertStringContainsString( '[fictop-login-form]', get_post_field( 'post_content', $page_ids['login'] ) );
+		$this->assertSame( array(), Fictop_Health::get_problems() );
 	}
 }
