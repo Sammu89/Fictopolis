@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.55
+Stable tag: 1.0.56
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,11 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.56 =
+* The role "Fanfiction Admin" is now called "Fictopolis Admin". It opens every screen of the plugin, including Settings, Layout, Taxonomies and Documentation. Before, only WordPress administrators could.
+* A Fictopolis Admin no longer has the rights of a WordPress editor over pages, posts, media and categories. Existing sites change by themselves.
+* Only WordPress administrators can run the setup wizard again or delete all the data of the plugin.
 
 = 1.0.55 =
 * The usage statistics, if you allow them, also say the name of the plugin, because the same server receives those of other plugins of the author.

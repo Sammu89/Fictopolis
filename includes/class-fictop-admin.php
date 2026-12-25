@@ -112,7 +112,7 @@ class Fictop_Admin {
 			'fictopolis',
 			__( 'Settings', 'fictopolis' ),
 			__( 'Settings', 'fictopolis' ),
-			'manage_options',
+			'manage_fictopolis_settings',
 			'fictopolis-settings',
 			array( __CLASS__, 'render_settings_page' )
 		);
@@ -122,7 +122,7 @@ class Fictop_Admin {
 			'fictopolis',
 			__( 'Layout', 'fictopolis' ),
 			__( 'Layout', 'fictopolis' ),
-			'manage_options',
+			'manage_fictopolis_settings',
 			'fictopolis-layout',
 			array( __CLASS__, 'render_layout_page' )
 		);
@@ -144,7 +144,7 @@ class Fictop_Admin {
 			'fictopolis',
 			__( 'Taxonomies', 'fictopolis' ),
 			__( 'Taxonomies', 'fictopolis' ),
-			'manage_options',
+			'manage_fictopolis_settings',
 			'fictopolis-taxonomies',
 			array( __CLASS__, 'render_taxonomies_page' )
 		);
@@ -169,7 +169,7 @@ class Fictop_Admin {
 			'fictopolis',
 			__( 'Documentation', 'fictopolis' ),
 			__( 'Documentation', 'fictopolis' ),
-			'manage_options',
+			'manage_fictopolis_settings',
 			'fictopolis-docs',
 			array( __CLASS__, 'render_docs_page' )
 		);
@@ -254,6 +254,12 @@ class Fictop_Admin {
 
 		// Form handlers and the comparison of story revisions check the permissions themselves.
 		if ( in_array( $pagenow, array( 'admin-post.php', 'revision.php' ), true ) ) {
+			return;
+		}
+
+		// Genres and statuses are managed in the WordPress screens for terms, which check the permissions themselves.
+		$taxonomy = isset( $_REQUEST['taxonomy'] ) ? sanitize_key( wp_unslash( $_REQUEST['taxonomy'] ) ) : '';
+		if ( in_array( $pagenow, array( 'edit-tags.php', 'term.php' ), true ) && in_array( $taxonomy, array( 'fictopolis_genre', 'fictopolis_status' ), true ) ) {
 			return;
 		}
 
@@ -456,7 +462,7 @@ class Fictop_Admin {
 	 */
 	public static function render_settings_page() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -537,7 +543,7 @@ class Fictop_Admin {
 	 */
 	public static function render_layout_page() {
 		// Check user capabilities
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
@@ -833,15 +839,17 @@ class Fictop_Admin {
 								<input type="checkbox" id="fictop_show_sidebar" name="fictop_show_sidebar" value="1" <?php checked( '1', $show_sidebar ); ?>>
 								<?php esc_html_e( 'Display the Fanfiction Sidebar widget area on plugin pages', 'fictopolis' ); ?>
 							</label>
-							<p class="description">
-								<?php
-								printf(
-									/* translators: %s: URL to widgets page */
-									esc_html__( 'Manage sidebar widgets in %s', 'fictopolis' ),
-									'<a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">' . esc_html__( 'Appearance → Widgets', 'fictopolis' ) . '</a>'
-								);
-								?>
-							</p>
+							<?php if ( current_user_can( 'edit_theme_options' ) ) : ?>
+								<p class="description">
+									<?php
+									printf(
+										/* translators: %s: URL to widgets page */
+										esc_html__( 'Manage sidebar widgets in %s', 'fictopolis' ),
+										'<a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">' . esc_html__( 'Appearance → Widgets', 'fictopolis' ) . '</a>'
+									);
+									?>
+								</p>
+							<?php endif; ?>
 						</td>
 					</tr>
 

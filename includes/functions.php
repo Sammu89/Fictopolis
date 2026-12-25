@@ -3604,7 +3604,7 @@ add_action( 'upgrader_process_complete', 'fictop_clear_theme_detection_cache', 1
  * @since 1.0.0
  */
 function fictop_admin_clear_cache_handler() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 		wp_die( esc_html__( 'Unauthorized', 'fictopolis' ) );
 	}
 

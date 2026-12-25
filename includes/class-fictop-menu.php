@@ -384,7 +384,7 @@ class Fictop_Menu {
 	 */
 	public static function handle_add_to_menu() {
 		check_admin_referer( 'fictop_add_to_menu' );
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 24 de dezembro de 2026, versão **1.0.55**. Está tudo no `main`: não há trabalho por juntar noutras branches.
+Ponto de situação a 24 de dezembro de 2026, versão **1.0.56**. Está tudo no `main`: não há trabalho por juntar noutras branches.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.56, papel Fictopolis Admin:** abre todos os ecrãs do plugin, incluindo as Definições, e deixa de ter as permissões de editor sobre o resto do site. O assistente e o botão "Delete Data" continuam só para administradores do WordPress.
 - **1.0.55, estatísticas de vários plugins:** o recebedor (`statistics-server/`) aceita relatórios de qualquer plugin do autor, distinguidos pelo campo `plugin`, e o painel tem uma secção para cada um. A 1.0.54 e as anteriores não enviam esse campo, por isso os relatórios delas são recusados.
 - **1.0.54, passagem final:** o *Plugin Check* oficial (2.2.0) já não dá erros. O plugin passa a pedir o WordPress 6.1, porque usava funções que não existem antes. O primeiro comentário de um leitor aparece logo (`Fictop_Comments::publish_first_comment()`), em vez de ficar retido pelo WordPress. Um capítulo marcado como lido sozinho já não para os botões da página. Os prólogos sem título têm nome no separador do browser. Visto num browser, no WordPress 7.2 e com o tema Ipsum: assistente, registo, história, comentário, denúncia, bloqueio, ticket e utilização individual.
 - **1.0.53, shortcodes:** saíram 42 que repetiam outras, só escreviam um endereço ou não funcionavam. Ficam 73, descritas em `docs/backend/shortcodes.md`. As do autor reconhecem a página de perfil (`Fictop_Shortcodes_Author::get_author_id()`), e os números do autor atualizam-se quando algo é publicado. `tests/ShortcodesTest.php` falha se um modelo, a ajuda ou a documentação falar de uma shortcode que não existe.

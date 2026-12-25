@@ -6648,8 +6648,9 @@ msgid "Fanfiction Moderator"
 msgstr "同人版主"
 
 #: includes/class-fictop-roles-caps.php:310
-msgid "Fanfiction Admin"
-msgstr "同人管理员"
+#: includes/class-fictop-wizard.php:641
+msgid "Fictopolis Admin"
+msgstr "Fictopolis 管理员"
 
 #: includes/class-fictop-roles-caps.php:315
 msgid "Fanfiction Banned User"
@@ -10150,10 +10151,6 @@ msgstr "可以访问版务队列"
 #: includes/class-fictop-wizard.php:636
 msgid "Cannot change plugin settings"
 msgstr "无法更改插件设置"
-
-#: includes/class-fictop-wizard.php:641
-msgid "Fanfiction Administrator"
-msgstr "同人管理员"
 
 #: includes/class-fictop-wizard.php:643
 msgid "Has all moderator capabilities"
