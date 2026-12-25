@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.61
+Stable tag: 1.0.62
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.62 =
+* Settings > Export and import has two groups, the stories and the settings, with simpler names. A notice says what the copy does not save.
 
 = 1.0.61 =
 * The Cache page is gone. "Repair the site" also clears the saved copies of the pages, and the numbers are in Settings > Log.

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 25 de dezembro de 2026, versão **1.0.61**.
+Ponto de situação a 25 de dezembro de 2026, versão **1.0.62**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.62, Exportar e importar:** o ecrã tem dois grupos, «As histórias» e «As definições», e avisa que não é uma cópia de segurança completa.
 - **1.0.61, cache:** a página Cache desapareceu. «Reparar o site» limpa também as caches, e os números delas estão no Log.
 - **1.0.60, problemas do site:** a página «Estatísticas e estado» desapareceu. O Início mostra os problemas com um botão «Corrigir», e Definições > Avançado tem «Reparar o site» (`includes/admin/class-fictop-health.php`). Estes botões não mudam os textos nem os títulos das páginas. O separador Log (`includes/admin/class-fictop-log-admin.php`) tem os dados técnicos.
 - **1.0.59, endereços das páginas:** a página «Nomes dos URL» passou a Definições > Avançado > Endereços das páginas, com os campos partilhados com o assistente (`Fictop_URL_Config::render_fields()`). «O que abre primeiro» está na Aparência. A lista de endereços e a gravação estão em `includes/class-fictop-url-schema.php`.
@@ -59,7 +60,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 4. Simplificar os ecrãs de administração
 
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache) e 10 (CSS personalizado). A seguir vem a página 5.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar) e 10 (CSS personalizado). A seguir vem a página 6.
 
 ## A saber
 

@@ -676,16 +676,28 @@ msgid "Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d ch
 msgstr "Gêneros, fandoms, avisos, idiomas e outras listas: %1$d adicionados, %2$d alterados."
 
 #: includes/admin/class-fictop-export-import-admin.php:258
-msgid "Export content"
-msgstr "Exportar conteúdo"
+msgid "This is not a full backup of the site."
+msgstr "Isto não é um backup completo do site."
 
 #: includes/admin/class-fictop-export-import-admin.php:259
-msgid "A ZIP file with stories, hidden ones too: chapters, images, genres, fandoms, warnings, tags, series, translations, authors, comments, views and votes."
-msgstr "Um arquivo ZIP com as histórias, mesmo as ocultas: capítulos, imagens, gêneros, fandoms, avisos, tags, séries, traduções, autores, comentários, visualizações e votos."
+msgid "It saves the stories and the settings of Fictopolis. The theme, the other pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
+msgstr "Salva as histórias e as configurações do Fictopolis. O tema, as outras páginas, os outros plugins e as senhas ficam de fora. Para salvar tudo, pergunte à empresa que hospeda o seu site."
 
 #: includes/admin/class-fictop-export-import-admin.php:265
-msgid "Include the accounts of readers"
-msgstr "Incluir as contas dos leitores"
+msgid "The stories"
+msgstr "As histórias"
+
+#: includes/admin/class-fictop-export-import-admin.php:268
+msgid "Save a copy of the stories"
+msgstr "Salvar uma cópia das histórias"
+
+#: includes/admin/class-fictop-export-import-admin.php:269
+msgid "The file has the stories, hidden ones too, with their chapters, images, categories, series, authors, comments and votes."
+msgstr "O arquivo tem as histórias, mesmo as ocultas, com os capítulos, imagens, categorias, séries, autores, comentários e votos."
+
+#: includes/admin/class-fictop-export-import-admin.php:275
+msgid "Save the accounts of the readers too"
+msgstr "Salvar também as contas dos leitores"
 
 #: includes/admin/class-fictop-export-import-admin.php:268
 msgid "With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out."
@@ -695,73 +707,78 @@ msgstr "Com elas, cada comentário, voto, história seguida e coleção continua
 msgid "The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks."
 msgstr "O arquivo sempre contém os endereços de email dos autores. Guarde-o em um lugar seguro. Ele nunca contém senhas, endereços IP, denúncias ou bloqueios."
 
-#: includes/admin/class-fictop-export-import-admin.php:271
-msgid "Export Content"
-msgstr "Exportar conteúdo"
+#: includes/admin/class-fictop-export-import-admin.php:281
+#: includes/admin/class-fictop-export-import-admin.php:313
+msgid "Save a copy"
+msgstr "Salvar uma cópia"
 
-#: includes/admin/class-fictop-export-import-admin.php:277
-msgid "Import content"
-msgstr "Importar conteúdo"
+#: includes/admin/class-fictop-export-import-admin.php:287
+msgid "Bring stories from a copy"
+msgstr "Trazer histórias de uma cópia"
 
-#: includes/admin/class-fictop-export-import-admin.php:278
-msgid "Adds the stories of a content file. Stories that are already here are not repeated or changed."
-msgstr "Adiciona as histórias de um arquivo de conteúdo. As histórias que já estão aqui não são repetidas nem alteradas."
+#: includes/admin/class-fictop-export-import-admin.php:288
+msgid "Adds the stories of the file to this site. Stories that are already here are not repeated or changed."
+msgstr "Adiciona as histórias do arquivo a este site. As histórias que já estão aqui não são repetidas nem alteradas."
 
 #: includes/admin/class-fictop-export-import-admin.php:279
 msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
 msgstr "Os autores são reconhecidos pelo endereço de email. É criada uma conta para quem não a tem, e ninguém recebe emails."
 
-#: includes/admin/class-fictop-export-import-admin.php:281
-msgid "Content file (.zip)"
-msgstr "Arquivo de conteúdo (.zip)"
+#: includes/admin/class-fictop-export-import-admin.php:291
+msgid "File with the stories (.zip)"
+msgstr "Arquivo com as histórias (.zip)"
 
-#: includes/admin/class-fictop-export-import-admin.php:281
-msgid "If the export has several files, choose them all at the same time."
-msgstr "Se a exportação tiver vários arquivos, escolha todos ao mesmo tempo."
-
-#: includes/admin/class-fictop-export-import-admin.php:285
-msgid "Only check the file, without importing"
-msgstr "Só verificar o arquivo, sem importar"
-
-#: includes/admin/class-fictop-export-import-admin.php:288
-msgid "Import Content"
-msgstr "Importar conteúdo"
-
-#: includes/admin/class-fictop-export-import-admin.php:293
-msgid "Export settings"
-msgstr "Exportar configurações"
-
-#: includes/admin/class-fictop-export-import-admin.php:294
-msgid "A file with the options, appearance, home page, email texts, and the lists of genres, statuses, fandoms, warnings, languages and your own taxonomies."
-msgstr "Um arquivo com as opções, a aparência, a página inicial, os textos dos emails e as listas de gêneros, status, fandoms, avisos, idiomas e taxonomias próprias."
+#: includes/admin/class-fictop-export-import-admin.php:291
+msgid "If the copy has several files, choose them all at the same time."
+msgstr "Se a cópia tiver vários arquivos, escolha todos ao mesmo tempo."
 
 #: includes/admin/class-fictop-export-import-admin.php:295
-msgid "The reCAPTCHA keys, the pages and the addresses are left out, because they are different on each site."
-msgstr "As chaves do reCAPTCHA, as páginas e os endereços ficam de fora, porque são diferentes em cada site."
+msgid "See first what will come in"
+msgstr "Ver primeiro o que vai entrar"
 
-#: includes/admin/class-fictop-export-import-admin.php:297
-msgid "Export Settings"
-msgstr "Exportar configurações"
+#: includes/admin/class-fictop-export-import-admin.php:298
+msgid "Shows what the file has, and changes nothing."
+msgstr "Mostra o que o arquivo tem e não muda nada."
 
-#: includes/admin/class-fictop-export-import-admin.php:302
-msgid "Import settings"
-msgstr "Importar configurações"
+#: includes/admin/class-fictop-export-import-admin.php:299
+msgid "Bring the stories"
+msgstr "Trazer as histórias"
+
+#: includes/admin/class-fictop-export-import-admin.php:306
+msgid "The settings"
+msgstr "As configurações"
+
+#: includes/admin/class-fictop-export-import-admin.php:309
+msgid "Save a copy of the settings"
+msgstr "Salvar uma cópia das configurações"
+
+#: includes/admin/class-fictop-export-import-admin.php:310
+msgid "The file has the options, the appearance, the home page, the texts of the emails and the lists of categories."
+msgstr "O arquivo tem as opções, a aparência, a página inicial, os textos dos emails e as listas de categorias."
+
+#: includes/admin/class-fictop-export-import-admin.php:311
+msgid "The keys of the protection against robots, the pages and the addresses are left out, because they are different on each site."
+msgstr "As chaves da proteção contra robôs, as páginas e os endereços ficam de fora, porque são diferentes em cada site."
+
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "Use the settings of a copy"
+msgstr "Usar as configurações de uma cópia"
 
 #: includes/admin/class-fictop-export-import-admin.php:303
 msgid "Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them."
 msgstr "Substitui as configurações deste site pelas do arquivo. As listas são completadas e nada é apagado delas."
 
-#: includes/admin/class-fictop-export-import-admin.php:304
-msgid "This cannot be undone. Export the current settings first if you may want them back."
-msgstr "Não é possível desfazer. Exporte primeiro as configurações atuais, caso precise delas depois."
+#: includes/admin/class-fictop-export-import-admin.php:320
+msgid "There is no way back. First save a copy of the settings that you have now."
+msgstr "Não há volta. Salve primeiro uma cópia das configurações que você tem agora."
 
-#: includes/admin/class-fictop-export-import-admin.php:306
-msgid "Settings file (.json)"
-msgstr "Arquivo de configurações (.json)"
+#: includes/admin/class-fictop-export-import-admin.php:322
+msgid "File with the settings (.json)"
+msgstr "Arquivo com as configurações (.json)"
 
-#: includes/admin/class-fictop-export-import-admin.php:307
-msgid "Import Settings"
-msgstr "Importar configurações"
+#: includes/admin/class-fictop-export-import-admin.php:323
+msgid "Use these settings"
+msgstr "Usar estas configurações"
 
 #: includes/admin/class-fictop-export-import-admin.php:401
 msgid "Stories to export"
