@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -374,5 +374,39 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->repair( 'login' );
 		$this->assertStringContainsString( '[fictop-login-form]', get_post_field( 'post_content', $page_ids['login'] ) );
 		$this->assertSame( array(), Fictop_Health::get_problems() );
+	}
+
+	public function test_only_emails_that_never_went_out_are_shown() {
+		$this->create_pages();
+		$ana = $this->create_user( 'ana' );
+		$rui = $this->create_user( 'rui' );
+		Fictop_Email_Sender::log_email( $ana, 'new_chapter', 'failed' );
+		Fictop_Email_Sender::log_email( $ana, 'new_chapter', 'success' );
+		Fictop_Email_Sender::log_email( $rui, 'new_chapter', 'failed', 'wp_mail() returned false' );
+		Fictop_Email_Sender::log_email( $rui, 'new_chapter', 'failed', 'wp_mail() returned false' );
+		$log   = get_option( Fictop_Email_Sender::LOG_OPTION );
+		$log[] = array( 'timestamp' => current_time( 'timestamp' ) - MONTH_IN_SECONDS, 'notification_type' => 'new_story' ) + $log[0];
+		update_option( Fictop_Email_Sender::LOG_OPTION, $log );
+
+		$html = $this->render( array( 'Fictop_Emails_Admin', 'render' ) );
+		$this->assertSame( 1, substr_count( $html, 'class="fictop-option"' ) );
+		$this->assertStringContainsString( 'To: ' . get_userdata( $rui )->display_name, $html );
+		$this->assertStringNotContainsString( 'wp_mail', $html );
+
+		// The first screen tells it, but the other screens of WordPress do not.
+		$this->assertStringContainsString( '1 email did not go out', $this->render( array( 'Fictop_Start_Admin', 'render' ) ) );
+		$this->assertSame( '', $this->render( array( 'Fictop_Health', 'show_notice' ) ) );
+	}
+
+	public function test_the_log_file_has_everything_except_secrets() {
+		update_option( 'fictop_recaptcha_secret_key', 'top-secret' );
+		Fictop_Email_Sender::log_email( get_current_user_id(), 'new_chapter', 'failed', 'wp_mail() returned false' );
+		Fictop_Security::log_security_event( 'invalid_nonce', array( 'action' => 'fictop_like' ) );
+
+		$text = Fictop_Log_Admin::get_file_text();
+		$this->assertStringContainsString( 'boss | invalid_nonce | {"action":"fictop_like"}', $text );
+		$this->assertStringContainsString( 'boss | new_chapter | failed | wp_mail() returned false', $text );
+		$this->assertStringContainsString( 'WordPress: ' . get_bloginfo( 'version' ), $text );
+		$this->assertStringNotContainsString( 'top-secret', $text );
 	}
 }

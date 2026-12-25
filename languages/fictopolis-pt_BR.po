@@ -653,6 +653,28 @@ msgstr "Seção da documentação desconhecida."
 msgid "Documentation file not found."
 msgstr "Arquivo de documentação não encontrado."
 
+#: includes/admin/class-fictop-emails-admin.php:27
+msgid "Emails that did not go out"
+msgstr "Emails que não saíram"
+
+#: includes/admin/class-fictop-emails-admin.php:29
+msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
+msgstr "O site não conseguiu enviar estes emails nos últimos 7 dias. Se forem muitos, pergunte à empresa que hospeda o seu site se ela consegue enviar emails."
+
+#: includes/admin/class-fictop-emails-admin.php:31
+msgid "All the emails of the last 7 days went out."
+msgstr "Todos os emails dos últimos 7 dias saíram."
+
+#. translators: %s: name of a person
+#: includes/admin/class-fictop-emails-admin.php:42
+#, php-format
+msgid "To: %s"
+msgstr "Para: %s"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "a reader without an account"
+msgstr "um leitor sem conta"
+
 #: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
 msgstr "Escolha pelo menos uma história."
@@ -1019,6 +1041,22 @@ msgstr "Falta o lugar das categorias"
 msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
 msgstr "Não é possível salvar fandoms, avisos e idiomas. O botão o cria novamente."
 
+#. translators: %s: number of emails
+#: includes/admin/class-fictop-health.php:95
+#, php-format
+msgid "%s email did not go out"
+msgid_plural "%s emails did not go out"
+msgstr[0] "%s email não saiu"
+msgstr[1] "%s emails não saíram"
+
+#: includes/admin/class-fictop-health.php:96
+msgid "The site could not send them in the last 7 days."
+msgstr "O site não conseguiu enviá-los nos últimos 7 dias."
+
+#: includes/admin/class-fictop-health.php:97
+msgid "See the emails"
+msgstr "Ver os emails"
+
 #: includes/admin/class-fictop-health.php:216
 msgid "Done. Everything is working"
 msgstr "Pronto. Está tudo funcionando"
@@ -1112,6 +1150,18 @@ msgstr "Idiomas importados."
 #: includes/admin/class-fictop-languages-admin.php:544
 msgid "No languages imported (file missing or already imported)."
 msgstr "Nenhum idioma importado (falta o arquivo ou já foram importados)."
+
+#: includes/admin/class-fictop-log-admin.php:36
+msgid "Technical information"
+msgstr "Informação técnica"
+
+#: includes/admin/class-fictop-log-admin.php:37
+msgid "You do not need this page every day. If someone helps you with a problem, send them this file. It has names of accounts, but no passwords."
+msgstr "Você não precisa desta página no dia a dia. Se alguém ajudar você com um problema, envie este arquivo. Ele tem nomes de contas, mas não tem senhas."
+
+#: includes/admin/class-fictop-log-admin.php:42
+msgid "Download"
+msgstr "Baixar"
 
 #: includes/admin/class-fictop-warnings-admin.php:58
 msgid "Warnings are disabled. Enable them in the General tab to manage content warnings."
@@ -7402,51 +7452,23 @@ msgstr "Que capítulo fantástico! Mal posso esperar para saber o que vai aconte
 msgid "Emails"
 msgstr "Emails"
 
-#: includes/class-fictop-settings.php:3153
-msgid "No emails were sent yet."
-msgstr "Ainda não foram enviados emails."
-
 #: includes/class-fictop-settings.php:3154
 #: includes/class-fictop-settings.php:3171
 #: includes/class-fictop-wizard.php:659
 msgid "User"
 msgstr "Usuário"
 
-#: includes/class-fictop-settings.php:3154
-msgid "Result"
-msgstr "Resultado"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Sent"
-msgstr "Enviado"
-
-#: includes/class-fictop-settings.php:3162
-msgid "Failed"
-msgstr "Falhou"
-
 #: includes/class-fictop-settings.php:3170
 msgid "No security events were recorded."
 msgstr "Não há eventos de segurança registrados."
 
-#: includes/class-fictop-settings.php:3187
-msgid "Logs cleared."
-msgstr "Registros limpos."
-
-#: includes/class-fictop-settings.php:3190
-msgid "The newest 100 entries of each log."
-msgstr "As 100 entradas mais recentes de cada registro."
-
-#: includes/class-fictop-settings.php:3214
-msgid "Clear Logs"
-msgstr "Limpar registros"
+#: includes/admin/class-fictop-log-admin.php:51
+msgid "The newest 100. The older ones are deleted."
+msgstr "Os 100 mais recentes. Os mais antigos são excluídos."
 
 #: includes/admin/class-fictop-log-admin.php:99
 msgid "Technical data"
 msgstr "Dados técnicos"
-
-#: includes/admin/class-fictop-log-admin.php:100
-msgid "Whoever helps you with a problem may ask for this. It has no passwords."
-msgstr "Quem ajudar você com um problema pode pedir isto. Não tem senhas."
 
 #: includes/class-fictop-stories-table.php:67
 #: templates/template-story-form.php:439

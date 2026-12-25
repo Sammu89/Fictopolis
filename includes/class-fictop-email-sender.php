@@ -338,14 +338,31 @@ class Fictop_Email_Sender {
 	}
 
 	/**
-	 * Clear email log
+	 * Get the emails of the last 7 days that did not go out, the newest first.
 	 *
-	 * Admin utility to clear email log.
+	 * Attempts of the same email to the same person count once, and not at all if a later one went out.
 	 *
-	 * @since 1.0.0
-	 * @return bool True on success.
+	 * @since 1.0.63
+	 * @return array[] Entries of the log.
 	 */
-	public static function clear_log() {
-		return delete_option( self::LOG_OPTION );
+	public static function get_failed_emails() {
+		$since = current_time( 'timestamp' ) - WEEK_IN_SECONDS;
+		$last  = array();
+		// In reverse, because entries of the same second are in the order in which they were written.
+		foreach ( array_reverse( get_option( self::LOG_OPTION, array() ) ) as $entry ) {
+			$key = $entry['user_id'] . ':' . $entry['notification_type'];
+			if ( $entry['timestamp'] >= $since && ! isset( $last[ $key ] ) ) {
+				$last[ $key ] = $entry;
+			}
+		}
+
+		return array_values(
+			array_filter(
+				$last,
+				static function ( $entry ) {
+					return 'failed' === $entry['status'];
+				}
+			)
+		);
 	}
 }

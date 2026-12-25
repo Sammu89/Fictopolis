@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.62
+Stable tag: 1.0.63
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.63 =
+* Settings > Emails shows the emails that did not go out in the last 7 days, and the Home screen tells you about them.
+* Settings > Log saves the security events, the emails and the technical data in one file, for those who help you with a problem.
 
 = 1.0.62 =
 * Settings > Export and import has two groups, the stories and the settings, with simpler names. A notice says what the copy does not save.

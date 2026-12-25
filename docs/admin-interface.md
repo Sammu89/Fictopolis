@@ -98,7 +98,9 @@ Displays a table of all content taxonomies (built-in and custom). See data-model
 
 "Fix" and Settings > Advanced > Repair the site do the same (`Fictop_Health::repair()`): missing pages, first page, caches, addresses and daily tasks. They never change the text of a page. Only the button of a page that lost its shortcode replaces its text.
 
-Settings > Log has the newest emails and security events, and the technical data, in English.
+Settings > Emails has the emails that did not go out in the last 7 days (`Fictop_Email_Sender::get_failed_emails()`). They show as a problem only in the Home screen.
+
+Settings > Log has the security events and the technical data. "Download" saves them, with the newest 100 emails, in a text file in English (`Fictop_Log_Admin::get_file_text()`).
 
 ## Addresses of the pages
 `admin.php?page=fictopolis-settings&tab=addresses`, opened from Settings > Advanced. The setup wizard shows the same fields (`Fictop_URL_Config::render_fields()`).

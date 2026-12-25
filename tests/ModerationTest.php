@@ -97,7 +97,7 @@ class ModerationTest extends Fictop_Test_Case {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$term_id = self::factory()->term->create( array( 'taxonomy' => 'fictopolis_genre' ) );
 		$tabs    = array(
-			'render_settings_page' => array( 'readers', 'authors', 'protection', 'import-export', 'advanced', 'addresses', 'logs' ),
+			'render_settings_page' => array( 'readers', 'authors', 'emails', 'protection', 'import-export', 'advanced', 'addresses', 'logs' ),
 			'render_layout_page'   => array( 'general', 'page-templates', 'email-templates' ),
 		);
 

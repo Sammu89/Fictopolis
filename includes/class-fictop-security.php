@@ -416,16 +416,6 @@ class Fictop_Security {
 	}
 
 	/**
-	 * Clear security logs
-	 *
-	 * @since 1.0.15
-	 * @return bool True on success.
-	 */
-	public static function clear_security_logs() {
-		return delete_option( self::SECURITY_LOG_OPTION );
-	}
-
-	/**
 	 * Require user login
 	 *
 	 * @since 1.0.15

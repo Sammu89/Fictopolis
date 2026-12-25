@@ -44,7 +44,7 @@ O autor quer que uma pessoa sem conhecimentos de web consiga usar o backend.
 | Definições | Leitores, Autores, Emails, Proteção, Exportar e importar, Avançado, Log | Definições |
 | Ajuda | | Documentação (**por ver**) |
 
-O menu está feito desde a 1.0.58. Falta o separador Emails (página 9) e o Log (página 6). «O meu painel» e «O meu perfil» ficam no fim do menu até serem revistos.
+O menu está feito desde a 1.0.58. O separador Emails (1.0.63) mostra só as falhas, e recebe os textos dos emails com a página 9. «O meu painel» e «O meu perfil» ficam no fim do menu até serem revistos.
 
 Os nomes Início, Histórias, Denúncias e Ajuda vêm da proposta geral. O autor não os aprovou um a um.
 
@@ -103,9 +103,11 @@ Feita na 1.0.61.
 
 ### 6. Definições > Registos
 
-- [ ] Um separador **Log**, o último das Definições, junta os eventos de segurança e os dados técnicos das páginas 3 e 4, com um botão para descarregar. O nome «Log» foi pedido pelo autor.
-- [ ] **Definições > Emails:** só os emails que falharam, em palavras normais. O Início avisa quando há falhas.
-- [ ] **Sai do ecrã:** «Limpar registos».
+Feita na 1.0.63. Um email conta como falhado nos últimos 7 dias, se nenhuma tentativa seguinte chegou à mesma pessoa.
+
+- [x] Um separador **Log**, o último das Definições, junta os eventos de segurança e os dados técnicos das páginas 3 e 4, com um botão para descarregar. O nome «Log» foi pedido pelo autor.
+- [x] **Definições > Emails:** só os emails que falharam, em palavras normais. O Início avisa quando há falhas.
+- [x] **Sai do ecrã:** «Limpar registos».
 
 ### 7. Aspeto > Geral
 

@@ -312,7 +312,12 @@ class Fictop_Export {
 		}
 
 		nocache_headers();
-		header( 'Content-Type: ' . ( '.zip' === substr( $name, -4 ) ? 'application/zip' : 'application/json' ) );
+		$types = array(
+			'zip'  => 'application/zip',
+			'json' => 'application/json',
+			'txt'  => 'text/plain; charset=utf-8',
+		);
+		header( 'Content-Type: ' . $types[ pathinfo( $name, PATHINFO_EXTENSION ) ] );
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $name ) . '"' );
 		header( 'Content-Length: ' . filesize( $path ) );
 		header( 'X-Content-Type-Options: nosniff' );
