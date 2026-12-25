@@ -517,3 +517,8 @@
 .fictop-wizard-use-details {
 	margin: 0 0 16px 24px;
 }
+
+.fictop-wizard-step-content .fictop-panel-title h2 {
+	margin: 0;
+	font-size: 16px;
+}

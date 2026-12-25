@@ -10,7 +10,7 @@ Fanfiction
 │   └─ Email templates (Email template management)
 ├─ Users (a list of the fanfiction users (readers, authors, mods and admin) each with a story count, and actions to ban, promote or demote
 ├─ Taxonomies (Manage genres, status, and custom taxonomies)
-├─ URL Name Rules (Configure base slug and chapter-type slugs)
+├─ Settings > Advanced > Addresses of the pages (folder and address of each page)
 └─ Moderation Queue (View, approve, or delete reports) Reports are shown in form of entries, telling what was reported, why and by who. And have a check button that saves which admin or mod checked them as treated and what action they did (per writing) for log purposes
 text## Stories Page
 The Stories page displays a sortable, filterable table of all fanfiction stories:
@@ -93,42 +93,16 @@ Email batch frequency not customizable (every 30 min). No SMS notifications. No 
 ## Categories Page
 Displays a table of all content taxonomies (built-in and custom). See data-models.md for full details.
 
-## URL Name Rules Page
-Consolidated page for managing all URL-related configuration:
+## Addresses of the pages
+`admin.php?page=fictopolis-settings&tab=addresses`, opened from Settings > Advanced. The setup wizard shows the same fields (`Fictop_URL_Config::render_fields()`).
 
-  Core Structure:
+- **Put the pages together in a folder:** on by default, with the folder `fanfiction`. Off, the pages are at the root of the site.
+- **Stories:** stories, series, collections, prologue, chapter and epilogue.
+- **Accounts and notices:** dashboard, members, login, register, password reset, error and maintenance.
 
-  1. Base Slug (fictop_base_slug) - default: fanfiction
-  2. Stories Path (fictop_story_path) - default: stories
-  3. Main Page Mode (new) - Stories as Homepage OR Custom Homepage
+The list of addresses, with the default of each one, is in `Fictop_URL_Schema::get_slug_config()`. An address has 1 to 50 letters, numbers or hyphens, cannot repeat another one and cannot be a word that WordPress uses. If one is wrong, nothing is saved. Old addresses redirect to the new ones for 3 months.
 
-  System Page Slugs:
-
-  4. Login - default: login
-  5. Register - default: register
-  6. Password Reset - default: password-reset
-  7. Dashboard - default: dashboard
-  8. Create Story - default: create-story
-  9. Edit Story - default: edit-story
-  10. Edit Chapter - default: edit-chapter
-  11. Edit Profile - default: edit-profile
-  12. Search - default: search
-  13. Error - default: error
-  14. Maintenance - default: maintenance
-  15. Members (new) - default: members
-
-  Chapter Type Slugs:
-
-  16. Prologue - default: prologue
-  17. Chapter - default: chapter
-  18. Epilogue - default: epilogue
-
-  Total: 18 modifiable elements
-
-Slugs must be unique, alphanumeric, and no longer than 50 characters to prevent conflicts.
-
-**Section 4: Admin Information Box**
-Warning notice explaining that system page names (Login, Register, etc.) are renamed directly in the WordPress Pages list, not here. The plugin recognizes pages by ID, so changing the slug/title in Pages doesn't break functionality.
+What opens first (`Fictop_URL_Config::render_first_page_select()`) is in Appearance, with the home page.
 
 ## Moderation Queue Page
 Displays all reported content in a sortable, filterable table. The reports are like messages sent via the report tab.

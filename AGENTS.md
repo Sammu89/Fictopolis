@@ -183,7 +183,7 @@ Before writing code:
 ## Debug and Diagnostics
 - Activation and template checks: `Fictop_Core::verify_template_files()`
 - Template registration status: `Fictop_Settings::render_system_status_box()`
-- Rewrite flush and URL slug management: `Fictop_URL_Config::flush_all_rewrite_rules()`
+- Addresses of the pages, with the redirects and the rewrite flush: `Fictop_URL_Schema::save()`
 - Debug logging should be checked in `wp-content/debug.log` when `WP_DEBUG` is enabled
 - For localhost/browser debugging, confirm the exact URL with the user before navigating.
 - Keep the browser visible during live debugging rather than running headless only.

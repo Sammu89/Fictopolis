@@ -90,8 +90,8 @@ class Fictop_Wizard {
 			),
 			2 => array(
 				'id'          => 'url_settings',
-				'title'       => __( 'URL Settings', 'fictopolis' ),
-				'description' => __( 'Configure your plugin URLs and paths', 'fictopolis' ),
+				'title'       => __( 'Addresses of the pages', 'fictopolis' ),
+				'description' => __( 'Choose the words that show in the addresses of your site.', 'fictopolis' ),
 			),
 			3 => array(
 				'id'          => 'user_roles',
@@ -253,7 +253,7 @@ class Fictop_Wizard {
 			return;
 		}
 
-		wp_enqueue_style( 'fictop-url-config', FICTOP_PLUGIN_URL . 'assets/css/fictop-url-config.css', array(), FICTOP_VERSION );
+		wp_enqueue_style( 'fictopolis-admin', FICTOP_PLUGIN_URL . 'assets/css/fictopolis-admin.css', array(), FICTOP_VERSION );
 
 		// Enqueue wizard CSS
 		wp_enqueue_style(
@@ -526,11 +526,8 @@ class Fictop_Wizard {
 	private function render_welcome_step() {
 		?>
 		<form id="fictop-wizard-form-step-1" class="fictop-wizard-form">
-			<?php
-			if ( class_exists( 'Fictop_URL_Config' ) ) {
-				Fictop_URL_Config::render_homepage_settings( true );
-			}
-			?>
+			<h3><label for="fictop_first_page"><?php esc_html_e( 'What opens first', 'fictopolis' ); ?></label></h3>
+			<?php Fictop_URL_Config::render_first_page_select(); ?>
 			<?php if ( Fictop_Menu::get_available_menus() ) : ?>
 				<?php $draft = get_option( 'fictop_wizard_draft', array() ); ?>
 				<h3><label for="fictop_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fictopolis' ); ?></label></h3>
@@ -587,19 +584,11 @@ class Fictop_Wizard {
 		?>
 		<form id="fictop-wizard-form-step-2" class="fictop-wizard-form">
 			<?php
-			if ( class_exists( 'Fictop_URL_Config' ) ) {
-				// Render the radio buttons for URL mode
-				Fictop_URL_Config::render_url_mode_selection( true );
-				// Render the rest of the URL slug fields
-				Fictop_URL_Config::render_form_fields( true );
-			}
+			wp_nonce_field( 'fictop_wizard_step_2', 'fictop_wizard_nonce_step_2' );
+			Fictop_URL_Config::render_fields( Fictop_URL_Schema::get_current_slugs(), (bool) get_option( 'fictop_use_base_slug', 1 ) );
 			?>
 		</form>
 		<?php
-		// Scripts and styles are still needed for the previews
-		if ( class_exists( 'Fictop_URL_Config' ) ) {
-			Fictop_URL_Config::render_scripts();
-		}
 	}
 
 	/**
@@ -893,6 +882,7 @@ class Fictop_Wizard {
 
 		// Extract key settings early so they're available to all sections
 		$use_base_slug = isset( $step_2['use_base_slug'] ) ? $step_2['use_base_slug'] : 1;
+		$slugs         = isset( $step_2['slugs'] ) ? $step_2['slugs'] : Fictop_URL_Schema::get_current_slugs();
 
 		// Get saved role data (step 3 saves directly)
 		$moderators = get_option( 'fictop_wizard_moderators', array() );
@@ -1016,33 +1006,19 @@ class Fictop_Wizard {
 						</tr>
 					<?php endif; ?>
 
-					<!-- Step 2: URL Settings -->
+					<!-- Step 2: Addresses of the pages -->
 					<tr>
 						<td colspan="2" style="background: #f9f9f9; font-weight: bold;">
-							<?php esc_html_e( 'URL Settings', 'fictopolis' ); ?>
+							<?php esc_html_e( 'Addresses of the pages', 'fictopolis' ); ?>
 						</td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'Base Slug Mode', 'fictopolis' ); ?></td>
-						<td>
-							<?php
-							echo $use_base_slug ? esc_html__( 'Enabled', 'fictopolis' ) : esc_html__( 'Disabled (Root URL Mode)', 'fictopolis' );
-							?>
-						</td>
+						<td><?php esc_html_e( 'Folder name', 'fictopolis' ); ?></td>
+						<td><?php echo $use_base_slug ? '<code>' . esc_html( $slugs['base'] ) . '</code>' : esc_html__( 'No folder', 'fictopolis' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'Base Slug', 'fictopolis' ); ?></td>
-						<td>
-							<?php if ( ! $use_base_slug ) : ?>
-								<?php esc_html_e( 'N/A (Root URL Mode)', 'fictopolis' ); ?>
-							<?php else : ?>
-								<code><?php echo esc_html( array_key_exists( 'base_slug', $step_2 ) ? ( $step_2['base_slug'] !== '' ? $step_2['base_slug'] : '(none)' ) : 'fanfiction' ); ?></code>
-							<?php endif; ?>
-						</td>
-					</tr>
-					<tr>
-						<td><?php esc_html_e( 'Story Path', 'fictopolis' ); ?></td>
-						<td><code><?php echo esc_html( isset( $step_2['story_path'] ) ? $step_2['story_path'] : 'story' ); ?></code></td>
+						<td><?php esc_html_e( 'Stories', 'fictopolis' ); ?></td>
+						<td><code><?php echo esc_html( $slugs['story_path'] ); ?></code></td>
 					</tr>
 
 					<!-- Step 4: Feature Toggles -->
@@ -1283,38 +1259,9 @@ class Fictop_Wizard {
 		// Collect step 1 data
 		$step_data = array();
 
-		// Main page mode
-		if ( isset( $_POST['fictop_main_page_mode'] ) ) {
-			$main_page_mode = sanitize_text_field( wp_unslash( $_POST['fictop_main_page_mode'] ) );
-			if ( in_array( $main_page_mode, array( 'stories_homepage', 'custom_homepage' ), true ) ) {
-				$step_data['main_page_mode'] = $main_page_mode;
-			}
-		}
-
-		// Homepage source (for custom_homepage mode)
-		// The form uses fictop_homepage_source_select
-		if ( isset( $_POST['fictop_main_page_mode'] ) && 'custom_homepage' === $_POST['fictop_main_page_mode'] ) {
-			if ( isset( $_POST['fictop_homepage_source_select'] ) ) {
-				$source = sanitize_text_field( wp_unslash( $_POST['fictop_homepage_source_select'] ) );
-				if ( 'fictopolis_page' === $source ) {
-					$step_data['homepage_source'] = 'fictopolis_page';
-					$step_data['homepage_source_id'] = 0;
-				} elseif ( 'wordpress_archive' === $source ) {
-					$step_data['homepage_source'] = 'wordpress_archive';
-					$step_data['homepage_source_id'] = 0;
-				} elseif ( preg_match( '/^page:(\d+)$/', $source, $matches ) ) {
-					$post_id = (int) $matches[1];
-					$post = get_post( $post_id );
-					if ( $post && 'publish' === $post->post_status && 'page' === $post->post_type ) {
-						$step_data['homepage_source'] = 'existing_page';
-						$step_data['homepage_source_id'] = $post_id;
-					}
-				}
-			}
-		} elseif ( isset( $_POST['fictop_main_page_mode'] ) && 'stories_homepage' === $_POST['fictop_main_page_mode'] ) {
-			// If stories_homepage, set source to fictopolis_page
-			$step_data['homepage_source'] = 'fictopolis_page';
-			$step_data['homepage_source_id'] = 0;
+		// Page that opens first
+		if ( isset( $_POST['fictop_first_page'] ) ) {
+			$step_data = Fictop_URL_Config::parse_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ) );
 		}
 
 		// Menu that receives the Fanfiction submenu
@@ -1349,65 +1296,17 @@ class Fictop_Wizard {
 		// Get draft
 		$draft = get_option( 'fictop_wizard_draft', array() );
 
-		// Collect step 2 data
-		$step_data = array();
-
-		// Use base slug (radio button: 1 = use base slug, 0 = no base slug)
-		if ( isset( $_POST['fictop_use_base_slug'] ) ) {
-			$step_data['use_base_slug'] = '1' === $_POST['fictop_use_base_slug'] ? 1 : 0;
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_URL_Schema::from_form() sanitizes it.
+		$slugs         = Fictop_URL_Schema::from_form( isset( $_POST['fictop_slugs'] ) ? wp_unslash( $_POST['fictop_slugs'] ) : array() );
+		$use_base_slug = ! empty( $_POST['fictop_use_base_slug'] );
+		$errors        = Fictop_URL_Schema::get_errors( $slugs, $use_base_slug );
+		if ( $errors ) {
+			wp_send_json_error( array( 'message' => implode( ' ', $errors ) ) );
 		}
-
-		// Base slug value (only relevant when use_base_slug = 1)
-		if ( isset( $_POST['fictop_base_slug'] ) ) {
-			$step_data['base_slug'] = sanitize_title( wp_unslash( $_POST['fictop_base_slug'] ) );
-		}
-
-		// Story path
-		if ( isset( $_POST['fictop_story_path'] ) ) {
-			$step_data['story_path'] = sanitize_title( wp_unslash( $_POST['fictop_story_path'] ) );
-		}
-
-		// Chapter slugs
-		$chapter_slugs = array();
-		if ( isset( $_POST['fictop_chapter_slug_prologue'] ) ) {
-			$chapter_slugs['prologue'] = sanitize_title( wp_unslash( $_POST['fictop_chapter_slug_prologue'] ) );
-		}
-		if ( isset( $_POST['fictop_chapter_slug_chapter'] ) ) {
-			$chapter_slugs['chapter'] = sanitize_title( wp_unslash( $_POST['fictop_chapter_slug_chapter'] ) );
-		}
-		if ( isset( $_POST['fictop_chapter_slug_epilogue'] ) ) {
-			$chapter_slugs['epilogue'] = sanitize_title( wp_unslash( $_POST['fictop_chapter_slug_epilogue'] ) );
-		}
-		if ( ! empty( $chapter_slugs ) ) {
-			$step_data['chapter_slugs'] = $chapter_slugs;
-		}
-
-		// System page slugs
-		$system_page_slugs = array();
-		$system_page_keys = array( 'login', 'register', 'password-reset', 'search', 'error', 'maintenance' );
-		foreach ( $system_page_keys as $key ) {
-			$post_key = 'fictop_page_slug_' . str_replace( '-', '_', $key );
-			if ( isset( $_POST[ $post_key ] ) ) {
-				$system_page_slugs[ $key ] = sanitize_title( wp_unslash( $_POST[ $post_key ] ) );
-			}
-		}
-		if ( ! empty( $system_page_slugs ) ) {
-			$step_data['system_page_slugs'] = $system_page_slugs;
-		}
-
-		// Dynamic page slugs
-		if ( isset( $_POST['fictop_dashboard_slug'] ) ) {
-			$step_data['dashboard_slug'] = sanitize_title( wp_unslash( $_POST['fictop_dashboard_slug'] ) );
-		}
-		if ( isset( $_POST['fictop_members_slug'] ) ) {
-			$step_data['members_slug'] = sanitize_title( wp_unslash( $_POST['fictop_members_slug'] ) );
-		}
-		if ( isset( $_POST['fictop_series_slug'] ) ) {
-			$step_data['series_slug'] = sanitize_title( wp_unslash( $_POST['fictop_series_slug'] ) );
-		}
-		if ( isset( $_POST['fictop_collections_slug'] ) ) {
-			$step_data['collections_slug'] = sanitize_title( wp_unslash( $_POST['fictop_collections_slug'] ) );
-		}
+		$step_data = array(
+			'use_base_slug' => $use_base_slug ? 1 : 0,
+			'slugs'         => $slugs,
+		);
 
 		// Save to draft
 		$draft['step_2'] = $step_data;
@@ -1735,8 +1634,8 @@ class Fictop_Wizard {
 			$expected_base_slug = '';
 		} else {
 			// Base slug mode - prefer step 2 value, fallback to persisted option.
-			$expected_base_slug = isset( $step_2['base_slug'] )
-				? sanitize_title( (string) $step_2['base_slug'] )
+			$expected_base_slug = isset( $step_2['slugs']['base'] )
+				? $step_2['slugs']['base']
 				: sanitize_title( (string) get_option( 'fictop_base_slug', 'fanfiction' ) );
 		}
 
@@ -1893,62 +1792,7 @@ class Fictop_Wizard {
 
 		// Commit Step 2: URL settings
 		if ( isset( $draft['step_2'] ) ) {
-			$step_2 = $draft['step_2'];
-
-			// Save use_base_slug setting (set in step 2 URL settings)
-			if ( isset( $step_2['use_base_slug'] ) ) {
-				update_option( 'fictop_use_base_slug', $step_2['use_base_slug'] );
-			}
-
-			// Check if user chose "no base slug" mode
-			$use_base_slug = isset( $step_2['use_base_slug'] ) ? (int) $step_2['use_base_slug'] : 1;
-
-			if ( 0 === $use_base_slug ) {
-				// No base slug mode - explicitly set base_slug to empty string
-				update_option( 'fictop_base_slug', '' );
-			} elseif ( array_key_exists( 'base_slug', $step_2 ) ) {
-				// Base slug mode - use the value from step 2
-				update_option( 'fictop_base_slug', $step_2['base_slug'] );
-			}
-
-			if ( isset( $step_2['story_path'] ) ) {
-				update_option( 'fictop_story_path', $step_2['story_path'] );
-			}
-
-			if ( isset( $step_2['chapter_slugs'] ) ) {
-				update_option( 'fictop_chapter_slugs', $step_2['chapter_slugs'] );
-			}
-
-			if ( isset( $step_2['system_page_slugs'] ) ) {
-				$new_system_page_slugs = is_array( $step_2['system_page_slugs'] ) ? $step_2['system_page_slugs'] : array();
-				if ( isset( $step_2['story_path'] ) ) {
-					$new_system_page_slugs['story_path'] = $step_2['story_path'];
-				}
-				update_option( 'fictop_system_page_slugs', $new_system_page_slugs );
-			} elseif ( isset( $step_2['story_path'] ) ) {
-				$existing_system_page_slugs = get_option( 'fictop_system_page_slugs', array() );
-				if ( ! is_array( $existing_system_page_slugs ) ) {
-					$existing_system_page_slugs = array();
-				}
-				$existing_system_page_slugs['story_path'] = $step_2['story_path'];
-				update_option( 'fictop_system_page_slugs', $existing_system_page_slugs );
-			}
-
-			if ( isset( $step_2['dashboard_slug'] ) ) {
-				update_option( 'fictop_dashboard_slug', $step_2['dashboard_slug'] );
-			}
-
-			if ( ! empty( $step_2['series_slug'] ) ) {
-				update_option( 'fictop_series_slug', $step_2['series_slug'] );
-			}
-
-			if ( ! empty( $step_2['collections_slug'] ) ) {
-				update_option( 'fictop_collections_slug', $step_2['collections_slug'] );
-			}
-
-			if ( isset( $step_2['members_slug'] ) ) {
-				update_option( 'fictop_members_slug', $step_2['members_slug'] );
-			}
+			Fictop_URL_Schema::save( $draft['step_2']['slugs'], (bool) $draft['step_2']['use_base_slug'] );
 		}
 
 		// Commit Step 4: Taxonomy settings

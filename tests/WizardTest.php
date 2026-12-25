@@ -63,8 +63,7 @@ class WizardTest extends Fictop_Test_Case {
 				),
 				'step_2' => array(
 					'use_base_slug' => 1,
-					'base_slug'     => 'archive',
-					'story_path'    => 'tales',
+					'slugs'         => Fictop_URL_Schema::from_form( array( 'base' => 'archive', 'story_path' => 'tales', 'login' => 'enter', 'chapter' => 'part', 'members' => 'people' ) ),
 				),
 				'step_4' => array(
 					'genre_terms'    => array( 'Adventure' ),
@@ -100,6 +99,7 @@ class WizardTest extends Fictop_Test_Case {
 		$this->assertStringEndsWith( 'page=fictopolis', $answer['data']['redirect_url'] );
 		$this->assertTrue( (bool) get_option( 'fictop_wizard_completed' ) );
 		$this->assertSame( 'archive', get_option( 'fictop_base_slug' ) );
+		$this->assertSame( array( 'archive', 'tales', 'part', 'people', 'enter' ), array_values( array_intersect_key( Fictop_URL_Schema::get_current_slugs(), array_flip( array( 'base', 'story_path', 'chapter', 'members', 'login' ) ) ) ) );
 		$this->assertSame( 3, $this->count_stories() );
 	}
 

@@ -803,19 +803,10 @@ class Fictop_Templates {
 
 		// Get custom page slugs from settings
 		$custom_slugs = get_option( 'fictop_system_page_slugs', array() );
-		$stories_page_slug = sanitize_title(
-			get_option(
-				'fictop_story_path',
-				isset( $custom_slugs['story_path'] ) ? $custom_slugs['story_path'] : 'stories'
-			)
-		);
+		$stories_page_slug = sanitize_title( get_option( 'fictop_story_path', 'stories' ) );
 		if ( '' === $stories_page_slug ) {
 			$stories_page_slug = 'stories';
 		}
-
-		// Separate dynamic page slugs (don't create WordPress pages for these)
-		$dynamic_slugs = array();
-		$dynamic_pages = Fictop_URL_Manager::get_instance()->get_dynamic_pages();
 
 		// Get URL strategy settings
 		$use_base_slug  = get_option( 'fictop_use_base_slug', true );
@@ -874,16 +865,6 @@ class Fictop_Templates {
 				'slug'     => $stories_page_slug,
 				'template' => 'stories',
 			),
-			'dashboard'       => array(
-				'title'    => __( 'Dashboard', 'fictopolis' ),
-				'slug'     => isset( $custom_slugs['dashboard'] ) ? $custom_slugs['dashboard'] : 'dashboard',
-				'template' => 'dashboard',
-			),
-			'members'         => array(
-				'title'    => __( 'Members', 'fictopolis' ),
-				'slug'     => isset( $custom_slugs['members'] ) ? $custom_slugs['members'] : 'members',
-				'template' => 'members',
-			),
 			'error'           => array(
 				'title'    => __( 'Error', 'fictopolis' ),
 				'slug'     => isset( $custom_slugs['error'] ) ? $custom_slugs['error'] : 'error',
@@ -901,16 +882,9 @@ class Fictop_Templates {
 		// If not using base slug, pages are root-level (parent_id = 0)
 		$parent_id = $use_base_slug ? $main_page_id : 0;
 
-		// Create child pages (only for non-dynamic pages)
+		// Create child pages. The dashboard and the members are not WordPress pages.
 		$page_count = 0;
 		foreach ( $pages as $key => $page_data ) {
-			// Check if this page should be dynamic
-			if ( in_array( $key, $dynamic_pages, true ) ) {
-				// Store slug for dynamic page but don't create WordPress page
-				$dynamic_slugs[ $key ] = $page_data['slug'];
-				continue;
-			}
-
 			// Resolve slug conflicts if not using base slug
 			$page_slug = $use_base_slug ? $page_data['slug'] : self::resolve_slug_conflict( $page_data['slug'] );
 
@@ -936,11 +910,6 @@ class Fictop_Templates {
 			if ( $page_count % 3 === 0 ) {
 				self::cleanup_memory_during_page_creation();
 			}
-		}
-
-		// Save dynamic page slugs separately
-		if ( ! empty( $dynamic_slugs ) ) {
-			Fictop_URL_Manager::get_instance()->update_slugs( $dynamic_slugs );
 		}
 
 		// Save page IDs
@@ -976,11 +945,6 @@ class Fictop_Templates {
 			if ( ! $page || 'publish' !== $page->post_status ) {
 				$validation_failed[] = $page_key;
 			}
-		}
-
-		// Validate dynamic page slugs are saved
-		$saved_dynamic_slugs = Fictop_URL_Manager::get_instance()->get_slugs();
-		foreach ( $dynamic_pages as $dynamic_page ) {
 		}
 
 		// Build result array

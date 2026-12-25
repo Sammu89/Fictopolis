@@ -70,9 +70,11 @@ Feita na 1.0.58. A página desapareceu e as opções dividem-se assim:
 
 ### 2. Definições > Nomes dos URL
 
-- [ ] **Aparência > Página inicial:** «O que abre primeiro».
-- [ ] **Definições > Avançado > Endereços das páginas:** tudo o resto. O «slug base» explica-se como juntar as páginas numa pasta. Exemplo: osite.com/**historias**/o-meu-conto.
-- [ ] **Sai do ecrã:** a lista de redirecionamentos ativos. O redirecionamento continua a funcionar.
+Feita na 1.0.59. O assistente inicial usa os mesmos campos.
+
+- [x] **Aparência > Página inicial:** «O que abre primeiro».
+- [x] **Definições > Avançado > Endereços das páginas:** tudo o resto. O «slug base» explica-se como juntar as páginas numa pasta. Exemplo: osite.com/**historias**/o-meu-conto.
+- [x] **Sai do ecrã:** a lista de redirecionamentos ativos. O redirecionamento continua a funcionar.
 
 ### 3. Definições > Estatísticas e estado
 

@@ -119,23 +119,4 @@ class Fictop_Slug_Tracker {
             update_option( 'fictop_slug_redirects', $redirects );
         }
     }
-
-    /**
-     * Delete a specific redirect
-     *
-     * @param string $old_slug The old slug to remove from redirects
-     * @return bool True if deleted, false otherwise
-     */
-    public static function delete_redirect( $old_slug ) {
-        $redirects = get_option( 'fictop_slug_redirects', array() );
-
-        if ( ! isset( $redirects[ $old_slug ] ) ) {
-            return false;
-        }
-
-        unset( $redirects[ $old_slug ] );
-        update_option( 'fictop_slug_redirects', $redirects );
-
-        return true;
-    }
 }
