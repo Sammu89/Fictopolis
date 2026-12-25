@@ -14,8 +14,8 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 ## Individual use
 
 - [ ] Run the setup wizard on a new site and choose "Only me". The step about roles is skipped. In the site, no link offers to log in or to register, and the menu has no list of members.
-- [ ] In Settings, turn on "Enable Likes". The stars and the like button show in the chapters, and a visitor without an account can use them.
-- [ ] Turn individual use off. Co-authors, reports, Moderation and Users come back.
+- [ ] In Settings, turn on "Likes". The stars and the like button show in the chapters, and a visitor without an account can use them.
+- [ ] Turn individual use off. Co-authors, Members and Reports come back.
 
 ## Look
 
@@ -55,7 +55,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 ## Series
 
-- [ ] On a copy of the site, open any page after installing. Existing stories still open, and the settings show "Enable Series".
+- [ ] On a copy of the site, open any page after installing. Existing stories still open, and the settings of the authors show "Series".
 - [ ] In the dashboard, create a series, add two stories and change their order. The series page shows them in the right order.
 - [ ] Open the second story. "Part 2 of the series" appears near the title, with a link to the previous story.
 - [ ] Invite a story by a second account. It enters the series only after that account accepts.
@@ -69,7 +69,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Make the collection private. Another account and a visitor cannot open it.
 - [ ] As the author of the story, take it out of the collection. The reader cannot add it again.
 - [ ] As the author, choose in the profile not to allow collections. The stories leave the collections of other people.
-- [ ] Report a collection. The report appears in Moderation and opens the edit page of the collection.
+- [ ] Report a collection. The report appears in Reports and opens the edit page of the collection.
 - [ ] Look at the collection page and the edit page on a phone, with the theme of the site.
 
 ## Chapter order
@@ -79,9 +79,9 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 ## Layouts
 
-- [ ] In Layout, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.
+- [ ] In Appearance, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.
 - [ ] Choose a different list layout for computers and for phones. Each one shows on its screen.
-- [ ] Change a word in Page Templates and save. "Custom" appears in Layout and is chosen. Choose another layout, then "Custom" again. Your change is still there.
+- [ ] Change a word in Page Templates and save. "Custom" appears in Appearance and is chosen. Choose another layout, then "Custom" again. Your change is still there.
 - [ ] Publish two stories without a cover. Each one gets its own drawing, which stays the same after a reload.
 
 ## Reading mode
@@ -89,7 +89,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Open a chapter and choose "Reading mode". Only the title, the text and the chapter navigation remain.
 - [ ] Go to the next chapter. The mode stays on. Exit with the × button. The page returns to the same place in the text.
 - [ ] Repeat on a phone, with the theme of the site.
-- [ ] Turn off "Enable Reading Mode" in the settings. The button disappears.
+- [ ] Turn off "Reading mode" in the settings. The button disappears.
 
 ## Text size
 
@@ -111,7 +111,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 ## Search in chapter text
 
-- [ ] Turn on "Search in Chapter Text" in the settings. After some minutes, "Chapters ready to search" shows all the chapters.
+- [ ] Turn on "Search inside the chapters" in the settings. After some minutes, "Chapters ready to search" shows all the chapters.
 - [ ] Search for a rare word from the middle of a chapter. The story appears.
 
 ## Story and chapter forms

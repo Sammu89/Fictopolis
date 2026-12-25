@@ -1305,31 +1305,15 @@ msgstr "作品一覧"
 msgid "Settings"
 msgstr "設定"
 
-#: includes/class-fictop-admin.php:123
-#: includes/class-fictop-admin.php:124
-msgid "Layout"
-msgstr "外観"
+#: includes/class-fictop-admin.php:115
+msgid "Help"
+msgstr "ヘルプ"
 
 #: includes/class-fictop-admin.php:134
 #: includes/class-fictop-admin.php:135
 #: includes/class-fictop-moderation.php:311
 msgid "Users"
 msgstr "ユーザー"
-
-#: includes/class-fictop-admin.php:145
-#: includes/class-fictop-admin.php:146
-msgid "Taxonomies"
-msgstr "タクソノミー"
-
-#: includes/class-fictop-admin.php:159
-#: includes/class-fictop-admin.php:160
-msgid "Moderation"
-msgstr "モデレーション"
-
-#: includes/class-fictop-admin.php:170
-#: includes/class-fictop-admin.php:171
-msgid "Documentation"
-msgstr "ドキュメント"
 
 #: includes/class-fictop-admin.php:182
 #: includes/class-fictop-admin.php:183
@@ -1581,6 +1565,10 @@ msgstr "作品を追加"
 msgid "Search Stories"
 msgstr "作品を検索"
 
+#: includes/class-fictop-admin.php:414
+msgid "Export and import"
+msgstr "エクスポートとインポート"
+
 #: includes/class-fictop-admin.php:477
 #: includes/class-fictop-admin.php:558
 #: includes/class-fictop-taxonomies-admin.php:101
@@ -1598,10 +1586,6 @@ msgstr "統計とステータス"
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "キャッシュ"
-
-#: includes/class-fictop-admin.php:489
-msgid "Import / Export"
-msgstr "インポート / エクスポート"
 
 #: includes/class-fictop-admin.php:492
 msgid "Logs"
@@ -1843,10 +1827,6 @@ msgstr "Fictopolis："
 #, php-format
 msgid "Waiting for moderation: %s."
 msgstr "モデレーション待ち：%s。"
-
-#: includes/class-fictop-admin.php:1056
-msgid "Open Moderation"
-msgstr "モデレーションを開く"
 
 #: includes/class-fictop-ajax-handlers.php:311
 #: includes/class-fictop-ajax-handlers.php:448
@@ -4034,6 +4014,65 @@ msgstr "閲覧数"
 msgid "Chapters"
 msgstr "章"
 
+#. translators: %s: number of reports
+#: includes/admin/class-fictop-start-admin.php:82
+#, php-format
+msgid "%s report to see"
+msgid_plural "%s reports to see"
+msgstr[0] "確認する通報 %s 件"
+
+#: includes/admin/class-fictop-start-admin.php:83
+msgid "Readers say that this content may break the rules."
+msgstr "このコンテンツは規約に違反している可能性があると、読者から連絡がありました。"
+
+#: includes/admin/class-fictop-start-admin.php:84
+#: includes/class-fictop-admin.php:1025
+msgid "See reports"
+msgstr "通報を見る"
+
+#. translators: %s: number of messages
+#: includes/admin/class-fictop-start-admin.php:90
+#, php-format
+msgid "%s message from an author"
+msgid_plural "%s messages from authors"
+msgstr[0] "作者からのメッセージ %s 件"
+
+#: includes/admin/class-fictop-start-admin.php:91
+msgid "An author wrote about something that was blocked."
+msgstr "ブロックされた内容について、作者からメッセージが届きました。"
+
+#: includes/admin/class-fictop-start-admin.php:92
+msgid "Read messages"
+msgstr "メッセージを読む"
+
+#: includes/admin/class-fictop-start-admin.php:99
+msgid "Needs your attention"
+msgstr "対応が必要です"
+
+#: includes/admin/class-fictop-start-admin.php:101
+msgid "There are no reports or messages to answer."
+msgstr "対応が必要な通報やメッセージはありません。"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "The site is closed for works"
+msgstr "サイトは作業のため閉じています"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "Close the site for works"
+msgstr "作業のためサイトを閉じる"
+
+#: includes/admin/class-fictop-start-admin.php:131
+msgid "Visitors see a notice that the site will be back soon. Only administrators can still enter."
+msgstr "訪問者には、サイトがまもなく再開するというお知らせが表示されます。引き続き利用できるのは管理者だけです。"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Open the site"
+msgstr "サイトを開く"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Close the site"
+msgstr "サイトを閉じる"
+
 #: includes/class-fictop-database-setup.php:1361
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
@@ -5197,6 +5236,10 @@ msgstr "権利の留保なし。誰でもどんな目的でも、この作品を
 #: includes/functions.php:3565
 msgid "Home"
 msgstr "ホーム"
+
+#: includes/class-fictop-admin.php:108
+msgid "Categories"
+msgstr "カテゴリー"
 
 #: includes/class-fictop-menu.php:75
 #: includes/functions.php:3501
@@ -7008,21 +7051,34 @@ msgstr "「template_include」フィルターで最終的なテンプレート�
 msgid "Authors"
 msgstr "作者"
 
+#: includes/admin/class-fictop-options-admin.php:28
+msgid "Protection"
+msgstr "保護"
+
+#: includes/admin/class-fictop-options-admin.php:29
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "Advanced"
+msgstr "詳細設定"
+
+#: includes/admin/class-fictop-options-admin.php:64
+msgid "Accounts"
+msgstr "アカウント"
+
+#: includes/admin/class-fictop-options-admin.php:69
+msgid "Visitors can create an account"
+msgstr "訪問者がアカウントを作成できる"
+
+#: includes/admin/class-fictop-options-admin.php:70
+msgid "Readers need an account to follow stories, and authors to publish them."
+msgstr "作品をフォローする読者にも、作品を公開する作者にも、アカウントが必要です。"
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "React to stories"
+msgstr "作品への反応"
+
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "読者"
-
-#: includes/class-fictop-settings.php:1099
-msgid "Pending Reports"
-msgstr "未対応の通報"
-
-#: includes/class-fictop-settings.php:1104
-msgid "Suspended Users"
-msgstr "利用停止中のユーザー"
-
-#: includes/class-fictop-settings.php:1114
-msgid "Platform Snapshot"
-msgstr "プラットフォームの概要"
 
 #: includes/class-fictop-settings.php:1167
 msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
@@ -7164,19 +7220,6 @@ msgstr "ホームページ設定を同期"
 msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
 msgstr "このボタンをクリックすると、WordPress のホームページ設定をプラグインの設定に同期します。"
 
-#: includes/class-fictop-settings.php:1360
-#: includes/class-fictop-settings.php:2938
-msgid "General Settings"
-msgstr "一般設定"
-
-#: includes/class-fictop-settings.php:1375
-msgid "Content Actions Features"
-msgstr "コンテンツへの反応に関する機能"
-
-#: includes/class-fictop-settings.php:1377
-msgid "Enable or disable specific features for story and chapter interactions."
-msgstr "作品や章への反応に関する機能の有効・無効を切り替えます。"
-
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
 msgid "Enable Comments"
@@ -7186,45 +7229,41 @@ msgstr "コメントを有効にする"
 msgid "Allow comments on stories and chapters."
 msgstr "作品と章へのコメントを許可します。"
 
-#: includes/class-fictop-settings.php:1399
-msgid "Enable guest comments (requires reCAPTCHA)"
-msgstr "ゲストのコメントを許可（reCAPTCHA が必要）"
+#: includes/admin/class-fictop-options-admin.php:85
+msgid "Comments from visitors"
+msgstr "訪問者からのコメント"
 
-#: includes/class-fictop-settings.php:1403
-msgid "Configure reCAPTCHA keys below to enable guest comments."
-msgstr "ゲストのコメントを許可するには、下で reCAPTCHA のキーを設定してください。"
-
-#: includes/class-fictop-settings.php:1411
-msgid "Enable Likes"
-msgstr "いいねを有効にする"
+#: includes/admin/class-fictop-options-admin.php:86
+msgid "People without an account can comment too."
+msgstr "アカウントのない人もコメントできます。"
 
 #: includes/class-fictop-settings.php:1416
 msgid "Allow users to like stories and chapters."
 msgstr "ユーザーが作品と章に「いいね」できるようにします。"
 
-#: includes/class-fictop-settings.php:1426
-msgid "Enable Dislikes"
-msgstr "「よくないね」を有効にする"
-
-#: includes/class-fictop-settings.php:1433
-msgid "Anonymous Vote Limit"
-msgstr "匿名投票の上限"
-
 #: includes/class-fictop-settings.php:1437
 msgid "How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit."
 msgstr "同じインターネット接続から、アカウントのない訪問者が1日に何人まで同じ章を評価または「いいね」できるかを指定します。0 にすると無制限です。"
 
-#: includes/class-fictop-settings.php:1443
-msgid "Enable Co-Authors"
-msgstr "共著者を有効にする"
+#: includes/admin/class-fictop-options-admin.php:303
+msgid "visitors per day"
+msgstr "人の訪問者（1日あたり）"
+
+#: includes/admin/class-fictop-options-admin.php:314
+msgid "Time of the daily cleanup"
+msgstr "毎日のクリーンアップの時刻"
+
+#: includes/admin/class-fictop-options-admin.php:315
+msgid "Choose a time with few visits."
+msgstr "訪問者の少ない時刻を選んでください。"
+
+#: includes/admin/class-fictop-options-admin.php:321
+msgid "Help to improve the plugin"
+msgstr "プラグインの改善に協力する"
 
 #: includes/class-fictop-settings.php:1448
 msgid "Allow authors to invite co-authors."
 msgstr "作者が共著者を招待できるようにします。"
-
-#: includes/class-fictop-settings.php:1455
-msgid "Enable Series"
-msgstr "シリーズを有効にする"
 
 #: includes/class-fictop-settings.php:1460
 msgid "Allow authors to put different stories in a reading order."
@@ -7233,6 +7272,10 @@ msgstr "作者が複数の作品を読む順に並べられるようにします
 #: includes/class-fictop-settings.php:1462
 msgid "When disabled, series are hidden but not deleted."
 msgstr "無効にすると、シリーズは非表示になりますが削除はされません。"
+
+#: includes/admin/class-fictop-options-admin.php:199
+msgid "Example: the three books of a trilogy"
+msgstr "例：三部作の3冊"
 
 #: includes/class-fictop-settings.php:1467
 msgid "Series Limits"
@@ -7251,10 +7294,6 @@ msgstr "シリーズ1つあたりの作品"
 msgid "Use 0 for no limit."
 msgstr "0 にすると無制限です。"
 
-#: includes/class-fictop-settings.php:1483
-msgid "Enable Collections"
-msgstr "コレクションを有効にする"
-
 #: includes/class-fictop-settings.php:1488
 msgid "Allow logged-in users to put stories they like in lists."
 msgstr "ログイン中のユーザーが、好きな作品をリストにまとめられるようにします。"
@@ -7262,6 +7301,10 @@ msgstr "ログイン中のユーザーが、好きな作品をリストにまと
 #: includes/class-fictop-settings.php:1490
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "無効にすると、コレクションは非表示になりますが削除はされません。"
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Example: \"To read on holiday\""
+msgstr "例：「休暇中に読む」"
 
 #: includes/class-fictop-settings.php:1495
 msgid "Collection Limits"
@@ -7275,41 +7318,45 @@ msgstr "ユーザー1人あたりのコレクション"
 msgid "stories per collection"
 msgstr "コレクション1つあたりの作品"
 
-#: includes/class-fictop-settings.php:1511
-msgid "Enable Licence"
-msgstr "ライセンスを有効にする"
-
 #: includes/class-fictop-settings.php:1516
 msgid "Allow authors to set a licence for their stories."
 msgstr "作者が作品のライセンスを設定できるようにします。"
 
-#: includes/class-fictop-settings.php:1523
-msgid "Enable Tags"
-msgstr "タグを有効にする"
+#: includes/admin/class-fictop-options-admin.php:220
+msgid "Example: anyone can translate the story, if they name the author"
+msgstr "例：作者名を示せば、誰でも作品を翻訳できる"
+
+#: includes/admin/class-fictop-options-admin.php:225
+msgid "Images"
+msgstr "画像"
+
+#: includes/admin/class-fictop-options-admin.php:229
+msgid "Send images"
+msgstr "画像の送信"
+
+#: includes/admin/class-fictop-options-admin.php:230
+msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
+msgstr "作者は自分の端末から表紙やプロフィール画像を送信できます。無効にすると、ほかのサイトにある画像のアドレスしか指定できません。"
 
 #: includes/class-fictop-settings.php:1528
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "作者が作品に、表示されるタグと表示されないタグを追加できるようにします。"
 
-#: includes/class-fictop-settings.php:1535
-msgid "Enable Share Button"
-msgstr "共有ボタンを有効にする"
-
 #: includes/class-fictop-settings.php:1540
 msgid "Show share button on stories, chapters, and profiles."
 msgstr "作品、章、プロフィールに共有ボタンを表示します。"
 
-#: includes/class-fictop-settings.php:1547
-msgid "Enable Reading Mode"
-msgstr "読書モードを有効にする"
+#: includes/admin/class-fictop-options-admin.php:133
+msgid "News by RSS"
+msgstr "RSS で更新を知らせる"
 
 #: includes/class-fictop-settings.php:1552
 msgid "Show a button on chapters that hides everything except the text."
 msgstr "章に、本文以外をすべて隠すボタンを表示します。"
 
-#: includes/class-fictop-settings.php:1559
-msgid "Enable RSS Feeds"
-msgstr "RSS を有効にする"
+#: includes/admin/class-fictop-options-admin.php:128
+msgid "Share button"
+msgstr "共有ボタン"
 
 #: includes/class-fictop-settings.php:1564
 msgid "Let readers follow new chapters in a feed reader, for the whole site or for one story."
@@ -7321,9 +7368,9 @@ msgstr "読者が RSS リーダーで、サイト全体または1つの作品の
 msgid "Feed of the site: %s"
 msgstr "サイトの RSS：%s"
 
-#: includes/class-fictop-settings.php:1577
-msgid "Search in Chapter Text"
-msgstr "章の本文の検索"
+#: includes/admin/class-fictop-options-admin.php:140
+msgid "Search inside the chapters"
+msgstr "章の本文を検索"
 
 #: includes/class-fictop-settings.php:1582
 msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
@@ -7333,49 +7380,71 @@ msgstr "タイトル、あらすじ、作者、タグだけでなく、章の本
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
 msgstr "1000章ごとにデータベースを約 30 MB 使用します。無効にすると、その容量は解放されます。"
 
+#: includes/admin/class-fictop-options-admin.php:147
+msgid "Safety of the readers"
+msgstr "読者の安全"
+
 #. translators: 1: number of chapters ready, 2: number of visible chapters
 #: includes/class-fictop-settings.php:1590
 #, php-format
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "検索できる章：%2$s 章中 %1$s 章。"
 
-#: includes/class-fictop-settings.php:1599
-msgid "Enable Content Reporting"
-msgstr "コンテンツの通報を有効にする"
+#: includes/admin/class-fictop-options-admin.php:513
+msgid "First turn on the protection against robots."
+msgstr "先にロボット対策を有効にしてください。"
+
+#: includes/admin/class-fictop-options-admin.php:514
+msgid "Open Protection"
+msgstr "「保護」を開く"
+
+#: includes/admin/class-fictop-options-admin.php:569
+msgid "Unit"
+msgstr "単位"
+
+#: includes/admin/class-fictop-options-admin.php:604
+msgid "Do the daily cleanup now"
+msgstr "毎日のクリーンアップを今すぐ実行"
+
+#: includes/admin/class-fictop-options-admin.php:605
+msgid "Do not wait for the chosen time."
+msgstr "設定した時刻を待たずに実行します。"
+
+#: includes/admin/class-fictop-options-admin.php:610
+msgid "Clean up"
+msgstr "クリーンアップ"
+
+#: includes/admin/class-fictop-options-admin.php:616
+msgid "Go back to the setup wizard"
+msgstr "設定ウィザードに戻る"
+
+#: includes/admin/class-fictop-options-admin.php:617
+msgid "Repeats the questions of the installation. Your stories are not deleted."
+msgstr "インストール時の質問をもう一度表示します。作品は削除されません。"
+
+#: includes/admin/class-fictop-options-admin.php:620
+msgid "Open the wizard"
+msgstr "ウィザードを開く"
+
+#: includes/admin/class-fictop-options-admin.php:625
+msgid "Delete everything"
+msgstr "すべて削除"
+
+#: includes/admin/class-fictop-options-admin.php:626
+msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
+msgstr "作品、章、プラグインのページ、設定を削除します。アカウントは残ります。元に戻すことはできません。"
 
 #: includes/class-fictop-settings.php:1604
 msgid "Allow users to report inappropriate content."
 msgstr "ユーザーが不適切なコンテンツを通報できるようにします。"
 
-#: includes/class-fictop-settings.php:1614
-msgid "Allow guest reports (requires reCAPTCHA)"
-msgstr "ゲストの通報を許可（reCAPTCHA が必要）"
+#: includes/admin/class-fictop-options-admin.php:157
+msgid "Reports from visitors"
+msgstr "訪問者からの通報"
 
-#: includes/class-fictop-settings.php:1618
-msgid "Configure reCAPTCHA keys below to enable guest reports."
-msgstr "ゲストの通報を許可するには、下で reCAPTCHA のキーを設定してください。"
-
-#: includes/class-fictop-settings.php:1629
-msgid "Taxonomy Management"
-msgstr "タクソノミーの管理"
-
-#: includes/class-fictop-settings.php:1631
-msgid "Warnings & Age Classification, Language, Fandoms, and other taxonomy systems are managed from the Taxonomies submenu."
-msgstr "警告と年齢区分、言語、ファンダム、その他のタクソノミーは「タクソノミー」サブメニューで管理します。"
-
-#: includes/class-fictop-settings.php:1638
-msgid "Manage Taxonomies"
-msgstr "タクソノミーを管理"
-
-#. translators: %s: admin page link
-#: includes/class-fictop-settings.php:1645
-#, php-format
-msgid "Custom taxonomies such as Warnings & Age Classification, Language, and Fandoms can be managed in %s."
-msgstr "警告と年齢区分、言語、ファンダムなどのカスタムタクソノミーは %s で管理します。"
-
-#: includes/class-fictop-settings.php:1646
-msgid "Fictopolis > Taxonomies"
-msgstr "Fictopolis > タクソノミー"
+#: includes/admin/class-fictop-options-admin.php:158
+msgid "People without an account can report too."
+msgstr "アカウントのない人も通報できます。"
 
 #: includes/class-fictop-settings.php:1662
 msgid "Featured Stories Mode"
@@ -7409,33 +7478,9 @@ msgstr "注目作品の上限"
 msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
 msgstr "自動で選ぶ注目作品の最大数です。上限で同点の作品はすべて含まれます。「両方」モードでは、手動で選んだ作品はこの上限に含まれません。"
 
-#: includes/class-fictop-settings.php:1701
-msgid "Maintenance Mode"
-msgstr "メンテナンスモード"
-
-#: includes/class-fictop-settings.php:1706
-msgid "Close the fanfiction pages and show the maintenance page. Administrators can still use them."
-msgstr "二次創作のページを閉じて、メンテナンスページを表示します。管理者は引き続き利用できます。"
-
-#: includes/class-fictop-settings.php:1714
-msgid "Image Uploads"
-msgstr "画像のアップロード"
-
-#: includes/class-fictop-settings.php:1719
-msgid "Enable users to upload images for story covers and profile avatars"
-msgstr "ユーザーが作品の表紙とアバターの画像をアップロードできるようにする"
-
-#: includes/class-fictop-settings.php:1721
-msgid "When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it."
-msgstr "無効にすると、作者は画像の URL だけを指定でき、画像はサーバーに保存されません。メディアライブラリを利用できるユーザーは、引き続きそこから画像を選べます。"
-
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
 msgstr "画像の最大サイズ"
-
-#: includes/class-fictop-settings.php:1731
-msgid "Image size unit"
-msgstr "画像サイズの単位"
 
 #. translators: %s: server upload limit, e.g. "8 MB"
 #: includes/class-fictop-settings.php:1739
@@ -7443,25 +7488,69 @@ msgstr "画像サイズの単位"
 msgid "Larger images are refused. Your server accepts files up to %s."
 msgstr "これより大きい画像は拒否されます。このサーバーが受け付けるファイルは最大 %s です。"
 
-#: includes/class-fictop-settings.php:1750
-msgid "Daily Cron Hour"
-msgstr "毎日のタスクの時刻"
+#: includes/admin/class-fictop-options-admin.php:246
+msgid "Stories without new chapters"
+msgstr "新しい章のない作品"
 
-#: includes/class-fictop-settings.php:1760
-msgid "Hour of the day (server time) when daily maintenance tasks should run."
-msgstr "毎日のメンテナンス作業を実行する時刻（サーバー時間）です。"
+#: includes/admin/class-fictop-options-admin.php:250
+msgid "Mark as \"On Hiatus\""
+msgstr "「休載中」にする"
 
-#: includes/class-fictop-settings.php:1770
-msgid "Inactivity Thresholds"
-msgstr "更新がない期間の上限"
+#: includes/admin/class-fictop-options-admin.php:251
+msgid "How long an ongoing story can go without changes."
+msgstr "連載中の作品が更新されないままでいられる期間です。"
 
-#: includes/class-fictop-settings.php:1772
-msgid "Control how long a story must be inactive before its status changes automatically."
-msgstr "作品の更新がないまま、どれだけ経つとステータスが自動で変わるかを設定します。"
+#: includes/admin/class-fictop-options-admin.php:256
+msgid "Mark as \"Abandoned\""
+msgstr "「打ち切り」にする"
 
-#: includes/class-fictop-settings.php:1787
-msgid "Ongoing → On Hiatus after"
-msgstr "連載中 → 休載中になるまで"
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "How long a story on hiatus can go without changes."
+msgstr "休載中の作品が更新されないままでいられる期間です。"
+
+#: includes/admin/class-fictop-options-admin.php:272
+msgid "Protection against robots"
+msgstr "ロボット対策"
+
+#: includes/admin/class-fictop-options-admin.php:273
+msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
+msgstr "偽のアカウントやコメントの広告を防ぎます。無料の Google reCAPTCHA v2 を使用し、2つのキーを取得します。"
+
+#: includes/admin/class-fictop-options-admin.php:274
+msgid "Get the keys from Google"
+msgstr "Google でキーを取得"
+
+#: includes/admin/class-fictop-options-admin.php:279
+msgid "First key"
+msgstr "1つ目のキー"
+
+#: includes/admin/class-fictop-options-admin.php:280
+msgid "Google calls it \"Site key\"."
+msgstr "Google では「サイトキー」と呼ばれています。"
+
+#: includes/admin/class-fictop-options-admin.php:285
+msgid "Second key"
+msgstr "2つ目のキー"
+
+#: includes/admin/class-fictop-options-admin.php:286
+msgid "Google calls it \"Secret key\". Do not show it to anyone."
+msgstr "Google では「シークレットキー」と呼ばれています。誰にも見せないでください。"
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "Ask people with an account too"
+msgstr "アカウントを持つ人にも求める"
+
+#: includes/admin/class-fictop-options-admin.php:291
+msgid "Safer, but less comfortable for your readers."
+msgstr "より安全ですが、読者には少し不便になります。"
+
+#: includes/admin/class-fictop-options-admin.php:296
+msgid "Votes"
+msgstr "投票"
+
+#: includes/admin/class-fictop-options-admin.php:300
+msgid "Votes of visitors without an account"
+msgstr "アカウントのない訪問者の投票"
 
 #: includes/class-fictop-settings.php:1793
 #: includes/class-fictop-settings.php:1810
@@ -7478,51 +7567,9 @@ msgstr "週"
 msgid "Months"
 msgstr "か月"
 
-#: includes/class-fictop-settings.php:1797
-msgid "Default: 4 months of inactivity."
-msgstr "初期設定：4か月更新なし。"
-
-#: includes/class-fictop-settings.php:1804
-msgid "On Hiatus → Abandoned after"
-msgstr "休載中 → 打ち切りになるまで"
-
-#: includes/class-fictop-settings.php:1814
-msgid "Default: 10 months of inactivity."
-msgstr "初期設定：10か月更新なし。"
-
-#: includes/class-fictop-settings.php:1824
-msgid "Google reCAPTCHA v2 Settings"
-msgstr "Google reCAPTCHA v2 の設定"
-
-#. translators: %s: URL to Google reCAPTCHA admin page
-#: includes/class-fictop-settings.php:1829
-#, php-format
-msgid "Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s"
-msgstr "Google reCAPTCHA v2 を設定して、登録、ゲストのコメント、通報をスパムや不正利用から守ります。キーは %s で取得できます"
-
-#: includes/class-fictop-settings.php:1840
-msgid "reCAPTCHA Site Key"
-msgstr "reCAPTCHA サイトキー"
-
-#: includes/class-fictop-settings.php:1847
-msgid "Enter your reCAPTCHA Site Key (public key)"
-msgstr "reCAPTCHA サイトキー（公開キー）を入力"
-
-#: includes/class-fictop-settings.php:1854
-msgid "reCAPTCHA Secret Key"
-msgstr "reCAPTCHA シークレットキー"
-
-#: includes/class-fictop-settings.php:1861
-msgid "Enter your reCAPTCHA Secret Key (private key)"
-msgstr "reCAPTCHA シークレットキー（秘密キー）を入力"
-
-#: includes/class-fictop-settings.php:1868
-msgid "Enable for Logged-in Users"
-msgstr "ログイン中のユーザーにも有効にする"
-
-#: includes/class-fictop-settings.php:1873
-msgid "Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)"
-msgstr "ログイン中のユーザーにも reCAPTCHA の確認を求めます（高いセキュリティが必要なサイトに推奨）"
+#: includes/admin/class-fictop-options-admin.php:358
+msgid "Example: searching for \"dragon\" finds the chapters that speak of dragons"
+msgstr "例：「ドラゴン」を検索すると、ドラゴンが出てくる章が見つかります"
 
 #: includes/class-fictop-settings.php:1881
 #: includes/class-fictop-wizard.php:567
@@ -7530,62 +7577,18 @@ msgstr "ログイン中のユーザーにも reCAPTCHA の確認を求めます�
 msgid "Usage statistics"
 msgstr "利用統計"
 
-#: includes/class-fictop-settings.php:1889
-msgid "Save General Settings"
-msgstr "一般設定を保存"
-
-#: includes/class-fictop-settings.php:1896
-msgid "Maintenance Actions"
-msgstr "メンテナンス操作"
-
-#: includes/class-fictop-settings.php:1902
-msgid "Run Cron Now"
-msgstr "予約タスクを実行"
-
-#: includes/class-fictop-settings.php:1908
-msgid "Run Cron Tasks Now"
-msgstr "予約タスクを今すぐ実行"
-
-#: includes/class-fictop-settings.php:1910
-msgid "Manually trigger all scheduled maintenance tasks."
-msgstr "予約されているメンテナンスタスクをすべて手動で実行します。"
-
-#: includes/class-fictop-settings.php:1915
-#: includes/class-fictop-settings.php:1926
-msgid "Run Author Demotion Now"
-msgstr "作者の状態を今すぐ更新"
-
-#. translators: 1: Number of candidates, 2: Total demoted
-#: includes/class-fictop-settings.php:1932
-#, php-format
-msgid "Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d"
-msgstr "公開中の作品が0件の作者は読者になります。現在の対象：%1$d 人。自動変更の合計：%2$d 件"
-
-#: includes/class-fictop-settings.php:1945
-msgid "Re-run Setup Wizard"
-msgstr "設定ウィザードをもう一度実行"
-
 #: includes/class-fictop-settings.php:1949
 #: includes/class-fictop-templates.php:441
 msgid "Run Setup Wizard"
 msgstr "設定ウィザードを実行"
 
-#: includes/class-fictop-settings.php:1952
-msgid "Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content."
-msgstr "初期設定ウィザードをもう一度実行し、基本設定、パス、ユーザーの権限グループを設定し直します。既存のページやコンテンツは削除されません。"
-
-#: includes/class-fictop-settings.php:1958
-#: includes/class-fictop-settings.php:1964
-msgid "Delete Data"
-msgstr "データを削除"
-
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "Fanfiction のデータをすべて削除しますか？この操作は元に戻せません。"
 
-#: includes/class-fictop-settings.php:1966
-msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
-msgstr "すべての作品、章、プラグインが作成したページ、fictop のテーブルとオプション（ユーザーと権限グループを除く）を削除し、設定ウィザードに戻ります。"
+#: includes/admin/class-fictop-start-admin.php:30
+msgid "What happens on your site and what needs your attention."
+msgstr "サイトの状況と、対応が必要なことを表示します。"
 
 #: includes/class-fictop-settings.php:2002
 msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
@@ -7716,16 +7719,6 @@ msgstr "初期設定のテンプレートに戻しました。"
 msgid "Cron tasks have been scheduled to run immediately."
 msgstr "予約タスクはすぐに実行されます。"
 
-#. translators: 1: Number of authors processed, 2: Number of authors demoted
-#: includes/class-fictop-settings.php:2857
-#, php-format
-msgid "Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role."
-msgstr "作者の更新が完了しました。確認した作者：%1$d 人。読者になった作者：%2$d 人。"
-
-#: includes/class-fictop-settings.php:2871
-msgid "Author demotion failed. Class not found."
-msgstr "作者の更新に失敗しました。クラスが見つかりません。"
-
 #: includes/class-fictop-settings.php:2880
 msgid "Homepage settings synchronized successfully."
 msgstr "ホームページの設定を同期しました。"
@@ -7747,12 +7740,6 @@ msgstr "ページの初期内容を、必須のショートコードとともに
 #: includes/class-fictop-settings.php:2920
 msgid "Failed to restore page content. Please try again or contact support."
 msgstr "ページの内容を復元できませんでした。もう一度試すか、サポートに連絡してください。"
-
-#. translators: %s: URL to settings page
-#: includes/class-fictop-settings.php:2937
-#, php-format
-msgid "Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s."
-msgstr "Google reCAPTCHA が設定されていません。%s でキーを追加するまで、匿名の通報は無効です。"
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -9420,6 +9407,10 @@ msgstr "このスラッグは既存の %s のスラッグと競合していま�
 msgid "Send statistics about how the plugin works"
 msgstr "プラグインの動作に関する統計を送信する"
 
+#: includes/admin/class-fictop-options-admin.php:329
+msgid "Almost nobody needs to change anything here."
+msgstr "ここを変更する必要がある人はほとんどいません。"
+
 #: includes/class-fictop-usage-statistics.php:329
 msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
 msgstr "プラグインの作者に、使われ方や問題の有無を伝え、改善に役立てます。"
@@ -10148,8 +10139,8 @@ msgid "Full access to all plugin features"
 msgstr "プラグインのすべての機能を利用できます"
 
 #: includes/class-fictop-wizard.php:653
-msgid "No other users found. You can assign roles later from the Users page."
-msgstr "他のユーザーがいません。権限グループはあとで「ユーザー」ページから割り当てられます。"
+msgid "No other users found. You can assign roles later from the Members page."
+msgstr "他のユーザーがいません。権限グループはあとで「メンバー」ページから割り当てられます。"
 
 #: includes/class-fictop-wizard.php:686
 msgid "Assign as administrator"
@@ -10251,6 +10242,14 @@ msgstr "作者が作品のライセンス（無断転載禁止、Creative Common
 #: includes/class-fictop-wizard.php:1106
 msgid "Dislikes"
 msgstr "よくないね"
+
+#: includes/admin/class-fictop-options-admin.php:98
+msgid "Add a button to say that you did not like it."
+msgstr "気に入らなかったことを伝えるボタンを追加します。"
+
+#: includes/admin/class-fictop-options-admin.php:103
+msgid "Read and keep"
+msgstr "読む・保存する"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13757,7 +13756,7 @@ msgstr "再構築中…"
 msgid "Rebuild failed. Please try again."
 msgstr "再構築に失敗しました。もう一度お試しください。"
 
-#: assets/js/admin/settings-general.js:45
+#: assets/js/admin/options.js:45
 msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
 msgstr "注意：共著者を無効にすると、共著者は作品にアクセスできなくなります。影響を受けるすべての作者と共著者に通知が届きます。データは保存され、この機能を再び有効にすると復元されます。"
 
@@ -14483,8 +14482,8 @@ msgid "Nobody can create an account. The accounts that already exist still work.
 msgstr "誰もアカウントを作成できません。既存のアカウントは引き続き使えます。"
 
 #: includes/class-fictop-individual-mode.php:145
-msgid "Co-authors, invitations to series, content reports and the Moderation and Users screens are hidden."
-msgstr "共著者、シリーズへの招待、コンテンツの報告、「モデレーション」と「ユーザー」の画面は非表示になります。"
+msgid "Co-authors, invitations to series, content reports and the Members and Reports screens are hidden."
+msgstr "共著者、シリーズへの招待、コンテンツの通報、「メンバー」と「通報」の画面は非表示になります。"
 
 #: includes/class-fictop-individual-mode.php:146
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
@@ -14499,8 +14498,8 @@ msgid "For a site with the stories of one person, who does not want to open it t
 msgstr "コミュニティに公開せず、一人の作品だけを載せるサイト向けです。アカウントがなくても誰でも読めます。"
 
 #: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in the general settings, and then choose again whether to have comments and likes."
-msgstr "何も削除されません。一般設定でいつでもコミュニティに戻せます。その際、コメントといいねを使うかどうかを選び直してください。"
+msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
+msgstr "何も削除されません。「設定 > 作者」でいつでもコミュニティに戻せます。その際、コメントといいねを使うかどうかを選び直してください。"
 
 #: includes/class-fictop-individual-mode.php:176
 msgid "Individual Use"
@@ -14509,6 +14508,14 @@ msgstr "個人利用"
 #: includes/class-fictop-individual-mode.php:179
 msgid "Only I publish on this site"
 msgstr "このサイトで公開するのは自分だけ"
+
+#: includes/admin/class-fictop-options-admin.php:188
+msgid "Write"
+msgstr "執筆"
+
+#: includes/admin/class-fictop-options-admin.php:192
+msgid "Write with other people"
+msgstr "ほかの人と一緒に書く"
 
 #. translators: %s: number of accounts
 #: includes/class-fictop-individual-mode.php:187

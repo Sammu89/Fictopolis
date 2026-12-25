@@ -1580,3 +1580,156 @@ body.fictop-admin-modal-open {
 .fictop-stamp-action { font-weight: bold; color: #d63638; }
 .fictop-stamp-moderator { color: #2271b1; }
 .fictop-stamp-time { color: #646970; font-size: 11px; }
+
+/* Panels with one option per row */
+.fictop-panel {
+	max-width: 870px;
+	box-sizing: border-box;
+	margin: 16px 0;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+}
+
+.fictop-panel-title,
+.fictop-option {
+	padding: 12px 16px;
+}
+
+.fictop-panel-title h2,
+.fictop-panel-title p,
+.fictop-option-text p {
+	margin: 0;
+}
+
+.fictop-panel-title p,
+.fictop-option-text p {
+	margin-top: 4px;
+}
+
+.fictop-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.fictop-option[hidden] {
+	display: none;
+}
+
+.fictop-option + .fictop-option,
+.fictop-panel-title + .fictop-option {
+	border-top: 1px solid #f0f0f1;
+}
+
+.fictop-option--child {
+	padding-left: 40px;
+}
+
+.fictop-option-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fictop-option-text > label,
+.fictop-option-text > strong {
+	font-weight: 600;
+}
+
+.fictop-option-text p {
+	color: #50575e;
+}
+
+.fictop-option-text .fictop-option-example {
+	color: #135e96;
+}
+
+.fictop-option--danger .fictop-option-text > strong {
+	color: #b32d2e;
+}
+
+.fictop-option-control {
+	flex-shrink: 0;
+}
+
+.fictop-option-control > label {
+	display: block;
+	margin: 4px 0;
+}
+
+.fictop-option-control input[type="number"] {
+	width: 80px;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"] {
+	position: relative;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 0;
+	background: #8c8f94;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: none;
+	transition: background-color 0.1s;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.1s;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]:checked {
+	background: #2271b1;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]:checked::before {
+	transform: translateX(16px);
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.fictop-numbers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 12px;
+	max-width: 870px;
+	margin: 16px 0;
+}
+
+.fictop-numbers .fictop-panel {
+	margin: 0;
+	padding: 12px 16px;
+}
+
+.fictop-numbers dd {
+	margin: 4px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+	.fictop-option:not(:has(.fictop-switch)) {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.fictop-option-control input[type="text"],
+	.fictop-option-control input[type="password"] {
+		width: 100%;
+	}
+}

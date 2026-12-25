@@ -79,7 +79,7 @@ class Fictop_Individual_Mode {
 		printf(
 			'<div class="notice notice-info"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
 			esc_html__( 'Fictopolis is in individual use, so nobody can create an account, whatever the "Membership" option says.', 'fictopolis' ),
-			esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=general' ) ),
+			esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=authors' ) ),
 			esc_html__( 'Change this in Fictopolis', 'fictopolis' )
 		);
 	}
@@ -142,7 +142,7 @@ class Fictop_Individual_Mode {
 	public static function render_explanation() {
 		$changes = array(
 			__( 'Nobody can create an account. The accounts that already exist still work.', 'fictopolis' ),
-			__( 'Co-authors, invitations to series, content reports and the Moderation and Users screens are hidden.', 'fictopolis' ),
+			__( 'Co-authors, invitations to series, content reports and the Members and Reports screens are hidden.', 'fictopolis' ),
 			__( 'The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before.', 'fictopolis' ),
 			__( 'Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Comments from visitors need Google reCAPTCHA.', 'fictopolis' ),
 		);
@@ -153,12 +153,12 @@ class Fictop_Individual_Mode {
 				<li><?php echo esc_html( $change ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p class="description"><?php esc_html_e( 'Nothing is deleted. You can go back to a community in the general settings, and then choose again whether to have comments and likes.', 'fictopolis' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes.', 'fictopolis' ); ?></p>
 		<?php
 	}
 
 	/**
-	 * Show the option in the general settings.
+	 * Explain the option in the settings.
 	 *
 	 * @return void
 	 */
@@ -172,13 +172,9 @@ class Fictop_Individual_Mode {
 			)
 		);
 		$total          = $other_accounts->get_total();
+
+		self::render_explanation();
 		?>
-		<h3><?php esc_html_e( 'Individual Use', 'fictopolis' ); ?></h3>
-		<label>
-			<input type="checkbox" id="fictop_individual_mode" name="fictop_settings[individual_mode]" value="1" <?php checked( self::is_active() ); ?>>
-			<strong><?php esc_html_e( 'Only I publish on this site', 'fictopolis' ); ?></strong>
-		</label>
-		<?php self::render_explanation(); ?>
 		<?php if ( $total > 0 ) : ?>
 			<p class="description">
 				<strong>
@@ -189,7 +185,6 @@ class Fictop_Individual_Mode {
 				</strong>
 			</p>
 		<?php endif; ?>
-		<hr style="margin: 30px 0;">
 		<?php
 	}
 }

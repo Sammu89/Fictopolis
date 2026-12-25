@@ -200,12 +200,12 @@ class EdgeCasesTest extends Fictop_Test_Case {
 		get_userdata( $this->author_id )->add_role( 'editor' );
 		$story_id = $this->create_story( $this->author_id );
 
-		Fictop_Author_Demotion::run_manual();
+		Fictop_Author_Demotion::start_demotion_run();
 		$this->assertContains( 'fictopolis_author', get_userdata( $this->author_id )->roles );
 
 		$this->set_status( $story_id, 'draft' );
 		$this->mails = array();
-		Fictop_Author_Demotion::run_manual();
+		Fictop_Author_Demotion::start_demotion_run();
 		$this->assertSame( array(), $this->mails );
 		$this->assertEqualSets( array( 'editor', 'fictopolis_reader' ), get_userdata( $this->author_id )->roles );
 		$this->assertTrue( user_can( $this->author_id, 'edit_post', $story_id ) );

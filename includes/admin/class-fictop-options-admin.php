@@ -1,0 +1,638 @@
+<?php
+/**
+ * Settings of readers, authors, protection and advanced options
+ *
+ * Each option is described once, in get_sections(). The same description draws the
+ * screen and says which fields a form may change.
+ *
+ * @package Fictopolis
+ * @since 1.0.58
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class Fictop_Options_Admin {
+
+	/**
+	 * Get the tabs, with their names.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function get_tabs() {
+		return array(
+			'readers'    => __( 'Readers', 'fictopolis' ),
+			'authors'    => __( 'Authors', 'fictopolis' ),
+			'protection' => __( 'Protection', 'fictopolis' ),
+			'advanced'   => __( 'Advanced', 'fictopolis' ),
+		);
+	}
+
+	/**
+	 * Get the sections of a tab, with their options.
+	 *
+	 * Keys of an option:
+	 * - type:     switch, numbers, duration, size, text, password, hour or consent.
+	 * - label, text, example: what the person reads.
+	 * - parent:   option that must be on for this one to show.
+	 * - fields:   for numbers, the name after each one.
+	 * - option:   WordPress option where the value is, if not in fictop_settings.
+	 * - disabled: whether it cannot be turned on.
+	 *
+	 * @param string $tab Tab.
+	 * @return array[]
+	 */
+	public static function get_sections( $tab ) {
+		$is_individual = Fictop_Individual_Mode::is_active();
+		$no_recaptcha  = ! get_option( 'fictop_recaptcha_site_key', '' ) || ! get_option( 'fictop_recaptcha_secret_key', '' );
+
+		switch ( $tab ) {
+			case 'home':
+				return array(
+					array(
+						'options' => array(
+							'maintenance_mode' => array( 'type' => 'switch' ),
+						),
+					),
+				);
+
+			case 'readers':
+				$sections = array(
+					'accounts' => array(
+						'title'   => __( 'Accounts', 'fictopolis' ),
+						'options' => array(
+							'users_can_register' => array(
+								'type'   => 'switch',
+								'option' => 'users_can_register',
+								'label'  => __( 'Visitors can create an account', 'fictopolis' ),
+								'text'   => __( 'Readers need an account to follow stories, and authors to publish them.', 'fictopolis' ),
+							),
+						),
+					),
+					'react'    => array(
+						'title'   => __( 'React to stories', 'fictopolis' ),
+						'options' => array(
+							'enable_comments'          => array(
+								'type'  => 'switch',
+								'label' => __( 'Comments', 'fictopolis' ),
+								'text'  => __( 'Allow comments on stories and chapters.', 'fictopolis' ),
+							),
+							'allow_anonymous_comments' => array(
+								'type'     => 'switch',
+								'parent'   => 'enable_comments',
+								'label'    => __( 'Comments from visitors', 'fictopolis' ),
+								'text'     => __( 'People without an account can comment too.', 'fictopolis' ),
+								'disabled' => $no_recaptcha,
+							),
+							'enable_likes'             => array(
+								'type'  => 'switch',
+								'label' => __( 'Likes', 'fictopolis' ),
+								'text'  => __( 'Allow users to like stories and chapters.', 'fictopolis' ),
+							),
+							'enable_dislikes'          => array(
+								'type'   => 'switch',
+								'parent' => 'enable_likes',
+								'label'  => __( 'Dislikes', 'fictopolis' ),
+								'text'   => __( 'Add a button to say that you did not like it.', 'fictopolis' ),
+							),
+						),
+					),
+					'keep'     => array(
+						'title'   => __( 'Read and keep', 'fictopolis' ),
+						'options' => array(
+							'enable_collections'         => array(
+								'type'    => 'switch',
+								'label'   => __( 'Collections', 'fictopolis' ),
+								'text'    => __( 'Allow logged-in users to put stories they like in lists.', 'fictopolis' ) . ' ' . __( 'When disabled, collections are hidden but not deleted.', 'fictopolis' ),
+								'example' => __( 'Example: "To read on holiday"', 'fictopolis' ),
+							),
+							'collection_limits'          => array(
+								'type'   => 'numbers',
+								'parent' => 'enable_collections',
+								'label'  => __( 'Collection Limits', 'fictopolis' ),
+								'text'   => __( 'Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_collections_per_user'   => __( 'collections per user', 'fictopolis' ),
+									'max_stories_per_collection' => __( 'stories per collection', 'fictopolis' ),
+								),
+							),
+							'enable_reading_mode'        => array(
+								'type'  => 'switch',
+								'label' => __( 'Reading mode', 'fictopolis' ),
+								'text'  => __( 'Show a button on chapters that hides everything except the text.', 'fictopolis' ),
+							),
+							'enable_share'               => array(
+								'type'  => 'switch',
+								'label' => __( 'Share button', 'fictopolis' ),
+								'text'  => __( 'Show share button on stories, chapters, and profiles.', 'fictopolis' ),
+							),
+							'enable_feeds'               => array(
+								'type'    => 'switch',
+								'label'   => __( 'News by RSS', 'fictopolis' ),
+								'text'    => __( 'Let readers follow new chapters in a feed reader, for the whole site or for one story.', 'fictopolis' ),
+								/* translators: %s: address of the feed */
+								'example' => sprintf( __( 'Feed of the site: %s', 'fictopolis' ), Fictop_Feeds::get_url() ),
+							),
+							'enable_chapter_text_search' => array(
+								'type'    => 'switch',
+								'label'   => __( 'Search inside the chapters', 'fictopolis' ),
+								'text'    => __( 'Also search in the text of the chapters, and not only in titles, summaries, authors and tags.', 'fictopolis' ) . ' ' . __( 'Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space.', 'fictopolis' ),
+								'example' => self::get_text_search_example(),
+							),
+						),
+					),
+					'safety'   => array(
+						'title'   => __( 'Safety of the readers', 'fictopolis' ),
+						'options' => array(
+							'enable_report'           => array(
+								'type'  => 'switch',
+								'label' => __( 'Reports', 'fictopolis' ),
+								'text'  => __( 'Allow users to report inappropriate content.', 'fictopolis' ),
+							),
+							'allow_anonymous_reports' => array(
+								'type'     => 'switch',
+								'parent'   => 'enable_report',
+								'label'    => __( 'Reports from visitors', 'fictopolis' ),
+								'text'     => __( 'People without an account can report too.', 'fictopolis' ),
+								'disabled' => $no_recaptcha,
+							),
+						),
+					),
+				);
+
+				// What is hidden is not in the form either, so its value comes back with the community.
+				if ( $is_individual ) {
+					unset( $sections['accounts'], $sections['safety'] );
+				}
+				// "Membership" is an option of WordPress, and in a network it belongs to the network.
+				if ( is_multisite() || ! current_user_can( 'manage_options' ) ) {
+					unset( $sections['accounts'] );
+				}
+				return $sections;
+
+			case 'authors':
+				$sections = array(
+					'individual' => array(
+						'title'   => __( 'Individual Use', 'fictopolis' ),
+						'options' => array(
+							'individual_mode' => array(
+								'type'   => 'switch',
+								'label'  => __( 'Only I publish on this site', 'fictopolis' ),
+								'render' => array( 'Fictop_Individual_Mode', 'render_settings' ),
+							),
+						),
+					),
+					'write'      => array(
+						'title'   => __( 'Write', 'fictopolis' ),
+						'options' => array(
+							'enable_coauthors' => array(
+								'type'  => 'switch',
+								'label' => __( 'Write with other people', 'fictopolis' ),
+								'text'  => __( 'Allow authors to invite co-authors.', 'fictopolis' ),
+							),
+							'enable_series'    => array(
+								'type'    => 'switch',
+								'label'   => __( 'Series', 'fictopolis' ),
+								'text'    => __( 'Allow authors to put different stories in a reading order.', 'fictopolis' ) . ' ' . __( 'When disabled, series are hidden but not deleted.', 'fictopolis' ),
+								'example' => __( 'Example: the three books of a trilogy', 'fictopolis' ),
+							),
+							'series_limits'    => array(
+								'type'   => 'numbers',
+								'parent' => 'enable_series',
+								'label'  => __( 'Series Limits', 'fictopolis' ),
+								'text'   => __( 'Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_series_per_author'  => __( 'series per author', 'fictopolis' ),
+									'max_stories_per_series' => __( 'stories per series', 'fictopolis' ),
+								),
+							),
+							'enable_tags'      => array(
+								'type'  => 'switch',
+								'label' => __( 'Tags', 'fictopolis' ),
+								'text'  => __( 'Allow authors to add visible and invisible tags to their stories.', 'fictopolis' ),
+							),
+							'enable_licence'   => array(
+								'type'    => 'switch',
+								'label'   => __( 'Licence', 'fictopolis' ),
+								'text'    => __( 'Allow authors to set a licence for their stories.', 'fictopolis' ),
+								'example' => __( 'Example: anyone can translate the story, if they name the author', 'fictopolis' ),
+							),
+						),
+					),
+					'images'     => array(
+						'title'   => __( 'Images', 'fictopolis' ),
+						'options' => array(
+							'enable_image_uploads' => array(
+								'type'  => 'switch',
+								'label' => __( 'Send images', 'fictopolis' ),
+								'text'  => __( 'Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site.', 'fictopolis' ),
+							),
+							'image_upload_max'     => array(
+								'type'   => 'size',
+								'parent' => 'enable_image_uploads',
+								'label'  => __( 'Maximum image size', 'fictopolis' ),
+								/* translators: %s: server upload limit, e.g. "8 MB" */
+								'text'   => sprintf( __( 'Larger images are refused. Your server accepts files up to %s.', 'fictopolis' ), size_format( wp_max_upload_size() ) ),
+								'units'  => array(
+									'kb' => 'KB',
+									'mb' => 'MB',
+								),
+							),
+						),
+					),
+					'inactive'   => array(
+						'title'   => __( 'Stories without new chapters', 'fictopolis' ),
+						'options' => array(
+							'hiatus_threshold'    => array(
+								'type'  => 'duration',
+								'label' => __( 'Mark as "On Hiatus"', 'fictopolis' ),
+								'text'  => __( 'How long an ongoing story can go without changes.', 'fictopolis' ),
+								'units' => self::get_time_units(),
+							),
+							'abandoned_threshold' => array(
+								'type'  => 'duration',
+								'label' => __( 'Mark as "Abandoned"', 'fictopolis' ),
+								'text'  => __( 'How long a story on hiatus can go without changes.', 'fictopolis' ),
+								'units' => self::get_time_units(),
+							),
+						),
+					),
+				);
+
+				if ( $is_individual ) {
+					unset( $sections['write']['options']['enable_coauthors'] );
+				}
+				return $sections;
+
+			case 'protection':
+				return array(
+					'robots'  => array(
+						'title'   => __( 'Protection against robots', 'fictopolis' ),
+						'text'    => __( 'Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys.', 'fictopolis' ),
+						'link'    => array( 'https://www.google.com/recaptcha/admin', __( 'Get the keys from Google', 'fictopolis' ) ),
+						'options' => array(
+							'fictop_recaptcha_site_key'   => array(
+								'type'   => 'text',
+								'option' => 'fictop_recaptcha_site_key',
+								'label'  => __( 'First key', 'fictopolis' ),
+								'text'   => __( 'Google calls it "Site key".', 'fictopolis' ),
+							),
+							'fictop_recaptcha_secret_key' => array(
+								'type'   => 'password',
+								'option' => 'fictop_recaptcha_secret_key',
+								'label'  => __( 'Second key', 'fictopolis' ),
+								'text'   => __( 'Google calls it "Secret key". Do not show it to anyone.', 'fictopolis' ),
+							),
+							'recaptcha_require_logged_in' => array(
+								'type'  => 'switch',
+								'label' => __( 'Ask people with an account too', 'fictopolis' ),
+								'text'  => __( 'Safer, but less comfortable for your readers.', 'fictopolis' ),
+							),
+						),
+					),
+					'votes'   => array(
+						'title'   => __( 'Votes', 'fictopolis' ),
+						'options' => array(
+							'vote_limits' => array(
+								'type'   => 'numbers',
+								'label'  => __( 'Votes of visitors without an account', 'fictopolis' ),
+								'text'   => __( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'anonymous_votes_per_network' => __( 'visitors per day', 'fictopolis' ),
+								),
+							),
+						),
+					),
+				);
+
+			case 'advanced':
+				$options = array(
+					'cron_hour' => array(
+						'type'  => 'hour',
+						'label' => __( 'Time of the daily cleanup', 'fictopolis' ),
+						'text'  => __( 'Choose a time with few visits.', 'fictopolis' ),
+					),
+				);
+				if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) {
+					$options['usage_statistics'] = array(
+						'type'   => 'consent',
+						'label'  => __( 'Help to improve the plugin', 'fictopolis' ),
+						'text'   => __( 'Send statistics about how the plugin works', 'fictopolis' ),
+						'render' => array( 'Fictop_Usage_Statistics', 'render_explanation' ),
+					);
+				}
+				return array(
+					'advanced' => array(
+						'title'   => __( 'Advanced', 'fictopolis' ),
+						'text'    => __( 'Almost nobody needs to change anything here.', 'fictopolis' ),
+						'options' => $options,
+					),
+				);
+		}
+
+		return array();
+	}
+
+	/**
+	 * Get the units of a duration.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function get_time_units() {
+		return array(
+			'days'   => __( 'Days', 'fictopolis' ),
+			'weeks'  => __( 'Weeks', 'fictopolis' ),
+			'months' => __( 'Months', 'fictopolis' ),
+		);
+	}
+
+	/**
+	 * Get the example of the search in the chapters, or how many are ready while it is on.
+	 *
+	 * @return string
+	 */
+	private static function get_text_search_example() {
+		if ( ! Fictop_Chapter_Text_Index::is_enabled() ) {
+			return __( 'Example: searching for "dragon" finds the chapters that speak of dragons', 'fictopolis' );
+		}
+
+		$progress = Fictop_Chapter_Text_Index::get_progress();
+		/* translators: 1: number of chapters ready, 2: number of visible chapters */
+		return sprintf( __( 'Chapters ready to search: %1$s of %2$s.', 'fictopolis' ), number_format_i18n( $progress['indexed'] ), number_format_i18n( $progress['total'] ) );
+	}
+
+	/**
+	 * Get the options of a tab, without the sections.
+	 *
+	 * @param string $tab Tab.
+	 * @return array<string,array>
+	 */
+	private static function get_options( $tab ) {
+		$options = array();
+		foreach ( self::get_sections( $tab ) as $section ) {
+			$options += $section['options'];
+		}
+		return $options;
+	}
+
+	/**
+	 * Get the settings after a form of one tab. The other tabs keep their values.
+	 *
+	 * @param string $tab       Tab.
+	 * @param array  $submitted Fields of the form.
+	 * @param array  $settings  Settings before.
+	 * @return array
+	 */
+	public static function merge_submission( $tab, $submitted, $settings ) {
+		foreach ( self::get_options( $tab ) as $key => $option ) {
+			if ( isset( $option['option'] ) || 'consent' === $option['type'] ) {
+				continue;
+			}
+
+			if ( 'switch' === $option['type'] ) {
+				$settings[ $key ] = ! empty( $submitted[ $key ] );
+				continue;
+			}
+
+			$names = array( $key );
+			if ( 'numbers' === $option['type'] ) {
+				$names = array_keys( $option['fields'] );
+			} elseif ( isset( $option['units'] ) ) {
+				$names = array( $key . '_value', $key . '_unit' );
+			}
+			foreach ( $names as $name ) {
+				if ( isset( $submitted[ $name ] ) && is_scalar( $submitted[ $name ] ) ) {
+					$settings[ $name ] = $submitted[ $name ];
+				}
+			}
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Save the options of a tab that are not in fictop_settings.
+	 *
+	 * @param string $tab       Tab.
+	 * @param array  $submitted Fields of the form.
+	 * @return void
+	 */
+	public static function save_other_options( $tab, $submitted ) {
+		foreach ( self::get_options( $tab ) as $key => $option ) {
+			if ( 'consent' === $option['type'] ) {
+				Fictop_Usage_Statistics::set_allowed( ! empty( $submitted[ $key ] ) );
+			} elseif ( isset( $option['option'] ) && 'switch' === $option['type'] ) {
+				update_option( $option['option'], empty( $submitted[ $key ] ) ? 0 : 1 );
+			} elseif ( isset( $option['option'], $submitted[ $key ] ) && is_scalar( $submitted[ $key ] ) ) {
+				update_option( $option['option'], sanitize_text_field( $submitted[ $key ] ) );
+			}
+		}
+	}
+
+	/**
+	 * Show a tab.
+	 *
+	 * @param string $tab Tab.
+	 * @return void
+	 */
+	public static function render( $tab ) {
+		$settings = wp_parse_args( get_option( Fictop_Settings::OPTION_NAME, array() ), Fictop_Settings::get_default_settings() );
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php self::render_form_fields( $tab ); ?>
+			<?php foreach ( self::get_sections( $tab ) as $section ) : ?>
+				<div class="fictop-panel">
+					<div class="fictop-panel-title">
+						<h2><?php echo esc_html( $section['title'] ); ?></h2>
+						<?php if ( isset( $section['text'] ) ) : ?>
+							<p><?php echo esc_html( $section['text'] ); ?></p>
+						<?php endif; ?>
+						<?php if ( isset( $section['link'] ) ) : ?>
+							<p><a href="<?php echo esc_url( $section['link'][0] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $section['link'][1] ); ?></a></p>
+						<?php endif; ?>
+					</div>
+					<?php
+					foreach ( $section['options'] as $key => $option ) {
+						self::render_option( $key, $option, $settings );
+					}
+					?>
+				</div>
+			<?php endforeach; ?>
+			<?php submit_button( __( 'Save', 'fictopolis' ) ); ?>
+		</form>
+		<?php
+		if ( 'advanced' === $tab ) {
+			self::render_actions();
+		}
+		fictop_enqueue_script( 'admin/options', array( 'jquery', 'wp-i18n' ) );
+	}
+
+	/**
+	 * Show the hidden fields that every form of settings needs.
+	 *
+	 * @param string $tab Tab.
+	 * @return void
+	 */
+	public static function render_form_fields( $tab ) {
+		?>
+		<input type="hidden" name="action" value="fictop_save_general_settings">
+		<input type="hidden" name="fictop_tab" value="<?php echo esc_attr( $tab ); ?>">
+		<?php
+		wp_nonce_field( 'fictop_general_settings_nonce', 'fictop_general_settings_nonce' );
+	}
+
+	/**
+	 * Show one option.
+	 *
+	 * @param string $key      Option.
+	 * @param array  $option   Description of the option.
+	 * @param array  $settings Settings.
+	 * @return void
+	 */
+	private static function render_option( $key, $option, $settings ) {
+		$is_disabled = ! empty( $option['disabled'] );
+		$has_group   = 'numbers' === $option['type'];
+		?>
+		<div class="fictop-option<?php echo isset( $option['parent'] ) ? ' fictop-option--child' : ''; ?>"<?php echo isset( $option['parent'] ) ? ' data-fictop-parent="' . esc_attr( $option['parent'] ) . '"' : ''; ?>>
+			<div class="fictop-option-text">
+				<?php if ( $has_group ) : ?>
+					<strong><?php echo esc_html( $option['label'] ); ?></strong>
+				<?php else : ?>
+					<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $option['label'] ); ?></label>
+				<?php endif; ?>
+				<?php if ( isset( $option['text'] ) ) : ?>
+					<p><?php echo esc_html( $option['text'] ); ?></p>
+				<?php endif; ?>
+				<?php if ( isset( $option['example'] ) ) : ?>
+					<p class="fictop-option-example"><?php echo esc_html( $option['example'] ); ?></p>
+				<?php endif; ?>
+				<?php if ( $is_disabled ) : ?>
+					<p>
+						<?php esc_html_e( 'First turn on the protection against robots.', 'fictopolis' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=protection' ) ); ?>"><?php esc_html_e( 'Open Protection', 'fictopolis' ); ?></a>
+					</p>
+				<?php endif; ?>
+				<?php
+				if ( isset( $option['render'] ) ) {
+					call_user_func( $option['render'] );
+				}
+				?>
+			</div>
+			<div class="fictop-option-control">
+				<?php self::render_control( $key, $option, $settings ); ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show the control of an option.
+	 *
+	 * @param string $key      Option.
+	 * @param array  $option   Description of the option.
+	 * @param array  $settings Settings.
+	 * @return void
+	 */
+	private static function render_control( $key, $option, $settings ) {
+		$name = "fictop_settings[$key]";
+
+		switch ( $option['type'] ) {
+			case 'switch':
+			case 'consent':
+				if ( 'consent' === $option['type'] ) {
+					$is_on = Fictop_Usage_Statistics::is_allowed();
+				} else {
+					$is_on = isset( $option['option'] ) ? get_option( $option['option'] ) : $settings[ $key ];
+				}
+				?>
+				<input type="checkbox" role="switch" class="fictop-switch" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $is_on && empty( $option['disabled'] ) ); ?> <?php disabled( ! empty( $option['disabled'] ) ); ?>>
+				<?php
+				break;
+
+			case 'numbers':
+				foreach ( $option['fields'] as $field => $label ) :
+					?>
+					<label>
+						<input type="number" name="fictop_settings[<?php echo esc_attr( $field ); ?>]" value="<?php echo esc_attr( $settings[ $field ] ); ?>" min="0">
+						<?php echo esc_html( $label ); ?>
+					</label>
+					<?php
+				endforeach;
+				break;
+
+			case 'duration':
+			case 'size':
+				?>
+				<input type="number" id="<?php echo esc_attr( $key ); ?>" name="fictop_settings[<?php echo esc_attr( $key ); ?>_value]" value="<?php echo esc_attr( $settings[ $key . '_value' ] ); ?>" min="1">
+				<select name="fictop_settings[<?php echo esc_attr( $key ); ?>_unit]" aria-label="<?php esc_attr_e( 'Unit', 'fictopolis' ); ?>">
+					<?php foreach ( $option['units'] as $unit => $label ) : ?>
+						<option value="<?php echo esc_attr( $unit ); ?>" <?php selected( $settings[ $key . '_unit' ], $unit ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<?php
+				break;
+
+			case 'hour':
+				?>
+				<select id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>">
+					<?php for ( $hour = 0; $hour < 24; $hour++ ) : ?>
+						<option value="<?php echo esc_attr( $hour ); ?>" <?php selected( (int) $settings[ $key ], $hour ); ?>><?php echo esc_html( sprintf( '%02d:00', $hour ) ); ?></option>
+					<?php endfor; ?>
+				</select>
+				<?php
+				break;
+
+			default:
+				?>
+				<input type="<?php echo esc_attr( $option['type'] ); ?>" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( get_option( $option['option'], '' ) ); ?>" autocomplete="off">
+				<?php
+		}
+	}
+
+	/**
+	 * Show the actions of the advanced tab. Only WordPress administrators repeat the wizard or delete everything.
+	 *
+	 * @return void
+	 */
+	private static function render_actions() {
+		?>
+		<div class="fictop-panel">
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Do the daily cleanup now', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'Do not wait for the chosen time.', 'fictopolis' ); ?></p>
+				</div>
+				<form class="fictop-option-control" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="fictop_run_cron_now">
+					<?php wp_nonce_field( 'fictop_run_cron_now_nonce', 'fictop_run_cron_now_nonce' ); ?>
+					<button type="submit" class="button"><?php esc_html_e( 'Clean up', 'fictopolis' ); ?></button>
+				</form>
+			</div>
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+				<div class="fictop-option">
+					<div class="fictop-option-text">
+						<strong><?php esc_html_e( 'Go back to the setup wizard', 'fictopolis' ); ?></strong>
+						<p><?php esc_html_e( 'Repeats the questions of the installation. Your stories are not deleted.', 'fictopolis' ); ?></p>
+					</div>
+					<div class="fictop-option-control">
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictop-setup-wizard' ) ); ?>" class="button"><?php esc_html_e( 'Open the wizard', 'fictopolis' ); ?></a>
+					</div>
+				</div>
+				<div class="fictop-option fictop-option--danger">
+					<div class="fictop-option-text">
+						<strong><?php esc_html_e( 'Delete everything', 'fictopolis' ); ?></strong>
+						<p><?php esc_html_e( 'Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back.', 'fictopolis' ); ?></p>
+					</div>
+					<form class="fictop-option-control" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete all fanfiction data? This cannot be undone.', 'fictopolis' ) ); ?>')">
+						<input type="hidden" name="action" value="fictop_delete_data">
+						<?php wp_nonce_field( 'fictop_delete_data_nonce', 'fictop_delete_data_nonce' ); ?>
+						<button type="submit" class="button button-link-delete"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
+					</form>
+				</div>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+}

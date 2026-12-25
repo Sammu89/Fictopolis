@@ -2,12 +2,13 @@
 
 Este documento é para o agente de código que continua o Fictopolis. Diz o que o autor do plugin decidiu sobre os ecrãs de administração, o que já está feito e o que falta. Percebe-se sozinho: não é preciso ter visto as conversas onde isto foi decidido.
 
-**Estado verificado a 25 de dezembro de 2026, na versão 1.0.56 (`f96fa97`), com o plugin aberto num WordPress 6.8 em português.** Se o código que tens é mais recente, confirma de novo cada ponto antes de mexer.
+**Estado verificado a 25 de dezembro de 2026, na versão 1.0.58, com o plugin aberto num WordPress 6.8 em português.** Se o código que tens é mais recente, confirma de novo cada ponto antes de mexer.
 
 ## Resumo
 
 - **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
-- **O resto do backend novo ainda não está construído.** O menu e os separadores são os antigos: Lista de histórias, Definições (6 separadores), Aspeto (3), Utilizadores, Taxonomias, Moderação e Documentação.
+- **Na 1.0.58 construíram-se o menu novo, o Início e a página 1.** As outras páginas têm o nome novo no menu, mas por dentro ainda são as antigas. As Definições têm, no fim, os separadores antigos que faltam: Nomes dos URL, Estatísticas e estado, Cache e Registos.
+- **A seguir vem a página 2.**
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
@@ -43,6 +44,8 @@ O autor quer que uma pessoa sem conhecimentos de web consiga usar o backend.
 | Definições | Leitores, Autores, Emails, Proteção, Exportar e importar, Avançado, Log | Definições |
 | Ajuda | | Documentação (**por ver**) |
 
+O menu está feito desde a 1.0.58. Falta o separador Emails (página 9) e o Log (página 6). «O meu painel» e «O meu perfil» ficam no fim do menu até serem revistos.
+
 Os nomes Início, Histórias, Denúncias e Ajuda vêm da proposta geral. O autor não os aprovou um a um.
 
 ![Página Início](inicio.png)
@@ -55,15 +58,15 @@ Estas duas maquetes são as primeiras que se fizeram. Valem pelo estilo, não pe
 
 ### 1. Definições > Geral
 
-A página desaparece e as opções dividem-se assim:
+Feita na 1.0.58. A página desapareceu e as opções dividem-se assim:
 
-- [ ] **Início:** números do site, fechar o site para obras (modo de manutenção).
-- [ ] **Definições > Leitores:** comentários, comentários de visitantes, gostos, «não gosto», coleções e máximo de coleções, partilha, modo de leitura, RSS, pesquisar dentro dos capítulos, denúncias, denúncias de visitantes.
-- [ ] **Definições > Autores:** escrever a dois (coautores), séries e máximo de séries, licença, etiquetas, enviar imagens e tamanho máximo, histórias paradas.
-- [ ] **Definições > Proteção:** votos de visitantes sem conta, proteção contra robôs (reCAPTCHA), pedir também a quem tem conta.
-- [ ] **Aparência > Página inicial:** quem escolhe os destaques, quantos destaques.
-- [ ] **Definições > Avançado:** hora da limpeza diária, ajudar a melhorar o plugin (estatísticas de utilização), reparar o site, voltar ao assistente inicial, apagar tudo.
-- [ ] **Saem do ecrã:** «Gerir taxonomias» e «Atualizar já o estatuto dos autores».
+- [x] **Início:** números do site, fechar o site para obras (modo de manutenção).
+- [x] **Definições > Leitores:** comentários, comentários de visitantes, gostos, «não gosto», coleções e máximo de coleções, partilha, modo de leitura, RSS, pesquisar dentro dos capítulos, denúncias, denúncias de visitantes.
+- [x] **Definições > Autores:** escrever a dois (coautores), séries e máximo de séries, licença, etiquetas, enviar imagens e tamanho máximo, histórias paradas.
+- [x] **Definições > Proteção:** votos de visitantes sem conta, proteção contra robôs (reCAPTCHA), pedir também a quem tem conta.
+- [x] **Aparência > Página inicial:** quem escolhe os destaques, quantos destaques. Até à página 7, estão na secção «Página inicial» de Aparência > Geral.
+- [x] **Definições > Avançado:** hora da limpeza diária, fazer a limpeza agora, ajudar a melhorar o plugin (estatísticas de utilização), voltar ao assistente inicial, apagar tudo. «Reparar o site» vem com a página 4 e substitui «Fazer a limpeza diária agora».
+- [x] **Saem do ecrã:** «Gerir taxonomias» e «Atualizar já o estatuto dos autores».
 
 ### 2. Definições > Nomes dos URL
 
@@ -88,7 +91,7 @@ A página desaparece e as opções dividem-se assim:
 
 - [x] Dividir a exportação em ficheiros do tamanho escolhido (1.0.48).
 - [x] Importar ficheiros maiores do que o limite do servidor, e em partes (1.0.48 e 1.0.49).
-- [ ] O separador passa a chamar-se **Exportar e importar**. O nome foi escolhido pelo autor.
+- [x] O separador chama-se **Exportar e importar** (1.0.58). O nome foi escolhido pelo autor.
 - [ ] Dois grupos: **As histórias** (guardar uma cópia, trazer de uma cópia, ver primeiro o que vai entrar) e **As definições** (guardar, usar as de uma cópia).
 - [ ] Aviso no topo: não é uma cópia de segurança completa.
 
@@ -185,10 +188,12 @@ Proposta aprovada pelo autor.
 
 Lugares aprovados pelo autor.
 
-- [ ] **Utilização individual** (1.0.51) está em Definições > Geral, que desaparece. Passa para o topo de Definições > Autores.
-- [ ] **Os visitantes podem criar conta** (1.0.50) só se escolhe no assistente. Passa a escolher-se também em Definições > Leitores.
+- [x] **Utilização individual** (1.0.51) passou, na 1.0.58, para o topo de Definições > Autores.
+- [x] **Os visitantes podem criar conta** (1.0.50) escolhe-se no assistente e, desde a 1.0.58, em Definições > Leitores. Só os administradores do WordPress veem a opção, porque é a «Inscrição» do próprio WordPress.
 
 ## Por decidir
+
+- [ ] O quadro «Primeiros passos» da maquete do Início não está descrito no plano e ficou de fora: falta dizer quando desaparece.
 
 Mostra maquetes ao autor antes de escrever código.
 

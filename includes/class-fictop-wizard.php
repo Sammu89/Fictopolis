@@ -650,7 +650,7 @@ class Fictop_Wizard {
 			</div>
 
 			<?php if ( empty( $users ) ) : ?>
-				<p class="description"><?php esc_html_e( 'No other users found. You can assign roles later from the Users page.', 'fictopolis' ); ?></p>
+				<p class="description"><?php esc_html_e( 'No other users found. You can assign roles later from the Members page.', 'fictopolis' ); ?></p>
 			<?php else : ?>
 				<div class="fictop-wizard-role-table-wrap">
 					<table class="widefat striped fictop-wizard-role-matrix">
@@ -1584,7 +1584,7 @@ class Fictop_Wizard {
 			wp_send_json_success(
 				array(
 					'message'      => __( 'Setup already completed. Redirecting...', 'fictopolis' ),
-					'redirect_url' => admin_url( 'admin.php?page=fictopolis-settings&tab=general' ),
+					'redirect_url' => admin_url( 'admin.php?page=fictopolis' ),
 				)
 			);
 		}
@@ -1795,7 +1795,7 @@ class Fictop_Wizard {
 
 		wp_send_json_success( array(
 			'message'      => __( 'Setup completed successfully! Redirecting...', 'fictopolis' ),
-			'redirect_url' => admin_url( 'admin.php?page=fictopolis-settings&tab=general' ),
+			'redirect_url' => admin_url( 'admin.php?page=fictopolis' ),
 		) );
 	}
 

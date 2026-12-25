@@ -30,7 +30,7 @@ The legal basis is the consent of the administrator who ticks the box. Each repo
 
 ## How to stop and erase
 
-Untick the box in Fictopolis > Settings > General. The reports stop, and the site asks the server to erase the ones it has. If the server does not answer, the site tries again once a day, up to 7 times in total. The same happens if you use "Delete Data" in the plugin.
+Turn off "Help to improve the plugin" in Fictopolis > Settings > Advanced. The reports stop, and the site asks the server to erase the ones it has. If the server does not answer, the site tries again once a day, up to 7 times in total. The same happens if you use "Delete everything" in the plugin.
 
 If you delete the plugin without unticking the box, the reports stop but the old ones stay until they are 24 months old.
 

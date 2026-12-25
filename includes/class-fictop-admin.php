@@ -86,93 +86,33 @@ class Fictop_Admin {
 			return;
 		}
 
-		// Add top-level menu
 		add_menu_page(
 			'Fictopolis',
 			'Fictopolis',
 			'moderate_fictopolis',
 			'fictopolis',
-			array( __CLASS__, 'render_stories_page' ),
+			array( 'Fictop_Start_Admin', 'render' ),
 			'dashicons-book',
 			30
 		);
 
-		// Add Stories submenu (replaces the default first submenu) - renamed to "Story list"
-		add_submenu_page(
-			'fictopolis',
-			__( 'Story list', 'fictopolis' ),
-			__( 'Story list', 'fictopolis' ),
-			'moderate_fictopolis',
-			'fictopolis',
-			array( __CLASS__, 'render_stories_page' )
-		);
-
-		// Add Settings submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Settings', 'fictopolis' ),
-			__( 'Settings', 'fictopolis' ),
-			'manage_fictopolis_settings',
-			'fictopolis-settings',
-			array( __CLASS__, 'render_settings_page' )
-		);
-
-		// Add Layout submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Layout', 'fictopolis' ),
-			__( 'Layout', 'fictopolis' ),
-			'manage_fictopolis_settings',
-			'fictopolis-layout',
-			array( __CLASS__, 'render_layout_page' )
-		);
-
-		// Add Users submenu
-		if ( ! Fictop_Individual_Mode::is_active() ) {
-			add_submenu_page(
-				'fictopolis',
-				__( 'Users', 'fictopolis' ),
-				__( 'Users', 'fictopolis' ),
-				'moderate_fictopolis',
-				'fictopolis-users',
-				array( __CLASS__, 'render_users_page' )
-			);
+		$is_individual = Fictop_Individual_Mode::is_active();
+		$reports_label = __( 'Reports', 'fictopolis' );
+		$pending       = $is_individual ? 0 : self::get_pending_moderation_counts()['total'];
+		if ( $pending ) {
+			$reports_label .= ' <span class="awaiting-mod">' . esc_html( number_format_i18n( $pending ) ) . '</span>';
 		}
 
-		// Add Taxonomies submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Taxonomies', 'fictopolis' ),
-			__( 'Taxonomies', 'fictopolis' ),
-			'manage_fictopolis_settings',
-			'fictopolis-taxonomies',
-			array( __CLASS__, 'render_taxonomies_page' )
-		);
-
-		// Note: Fandoms menu item removed - now accessed via Taxonomies > Fandoms tab
-		// Note: URL Name Rules menu item removed - now accessed via Settings > URL Name tab
-
-		// Add Moderation submenu
-		if ( ! Fictop_Individual_Mode::is_active() ) {
-			add_submenu_page(
-				'fictopolis',
-				__( 'Moderation', 'fictopolis' ),
-				__( 'Moderation', 'fictopolis' ),
-				'moderate_fictopolis',
-				'fictopolis-moderation',
-				array( __CLASS__, 'render_moderation_page' )
-			);
+		add_submenu_page( 'fictopolis', __( 'Home', 'fictopolis' ), __( 'Home', 'fictopolis' ), 'moderate_fictopolis', 'fictopolis', array( 'Fictop_Start_Admin', 'render' ) );
+		add_submenu_page( 'fictopolis', __( 'Stories', 'fictopolis' ), __( 'Stories', 'fictopolis' ), 'moderate_fictopolis', 'fictopolis-stories', array( __CLASS__, 'render_stories_page' ) );
+		add_submenu_page( 'fictopolis', __( 'Categories', 'fictopolis' ), __( 'Categories', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-taxonomies', array( __CLASS__, 'render_taxonomies_page' ) );
+		if ( ! $is_individual ) {
+			add_submenu_page( 'fictopolis', __( 'Members', 'fictopolis' ), __( 'Members', 'fictopolis' ), 'moderate_fictopolis', 'fictopolis-users', array( __CLASS__, 'render_users_page' ) );
+			add_submenu_page( 'fictopolis', __( 'Reports', 'fictopolis' ), $reports_label, 'moderate_fictopolis', 'fictopolis-moderation', array( __CLASS__, 'render_moderation_page' ) );
 		}
-
-		// Add Documentation submenu
-		add_submenu_page(
-			'fictopolis',
-			__( 'Documentation', 'fictopolis' ),
-			__( 'Documentation', 'fictopolis' ),
-			'manage_fictopolis_settings',
-			'fictopolis-docs',
-			array( __CLASS__, 'render_docs_page' )
-		);
+		add_submenu_page( 'fictopolis', __( 'Appearance', 'fictopolis' ), __( 'Appearance', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-layout', array( __CLASS__, 'render_layout_page' ) );
+		add_submenu_page( 'fictopolis', __( 'Settings', 'fictopolis' ), __( 'Settings', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-settings', array( __CLASS__, 'render_settings_page' ) );
+		add_submenu_page( 'fictopolis', __( 'Help', 'fictopolis' ), __( 'Help', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-docs', array( __CLASS__, 'render_docs_page' ) );
 
 		// Add My Dashboard submenu (links to frontend dashboard - opens in new tab)
 		$dashboard_url = fictop_get_dashboard_url();
@@ -441,7 +381,7 @@ class Fictop_Admin {
 			<hr class="wp-header-end">
 
 			<form method="get">
-				<input type="hidden" name="page" value="fictopolis" />
+				<input type="hidden" name="page" value="fictopolis-stories" />
 				<?php
 				$stories_table->search_box( __( 'Search Stories', 'fictopolis' ), 'story' );
 				$stories_table->display();
@@ -454,7 +394,7 @@ class Fictop_Admin {
 	/**
 	 * Render Settings page
 	 *
-	 * Displays the settings page with tabs: General, URL Name, Stats and Status, Cache, Import / Export, Logs.
+	 * Displays the options of readers, authors and protection, the screens of tools and the advanced options.
 	 *
 	 * @since 1.0.0
 	 * @since 1.2.0 Reorganized tabs - moved Email Templates, Page Templates to Layout page.
@@ -467,9 +407,20 @@ class Fictop_Admin {
 		}
 
 		// Get current tab with validation
-		$allowed_tabs = array( 'general', 'url-name', 'stats-status', 'cache', 'import-export', 'logs' );
-		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
-		$current_tab = in_array( $current_tab, $allowed_tabs, true ) ? $current_tab : 'general';
+		$options_tabs = Fictop_Options_Admin::get_tabs();
+		$tabs         = array_merge(
+			array_slice( $options_tabs, 0, 3 ),
+			array(
+				'import-export' => __( 'Export and import', 'fictopolis' ),
+				'advanced'      => $options_tabs['advanced'],
+				'url-name'      => __( 'URL Name', 'fictopolis' ),
+				'stats-status'  => __( 'Stats and Status', 'fictopolis' ),
+				'cache'         => __( 'Cache', 'fictopolis' ),
+				'logs'          => __( 'Logs', 'fictopolis' ),
+			)
+		);
+		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'readers';
+		$current_tab  = isset( $tabs[ $current_tab ] ) ? $current_tab : 'readers';
 
 		// Display admin notices
 		Fictop_Settings::display_admin_notices();
@@ -479,24 +430,9 @@ class Fictop_Admin {
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 
 			<nav class="nav-tab-wrapper">
-				<a href="?page=fictopolis-settings&tab=general" class="nav-tab <?php echo $current_tab === 'general' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'General', 'fictopolis' ); ?>
-				</a>
-				<a href="?page=fictopolis-settings&tab=url-name" class="nav-tab <?php echo $current_tab === 'url-name' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'URL Name', 'fictopolis' ); ?>
-				</a>
-				<a href="?page=fictopolis-settings&tab=stats-status" class="nav-tab <?php echo $current_tab === 'stats-status' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Stats and Status', 'fictopolis' ); ?>
-				</a>
-				<a href="?page=fictopolis-settings&tab=cache" class="nav-tab <?php echo $current_tab === 'cache' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Cache', 'fictopolis' ); ?>
-				</a>
-				<a href="?page=fictopolis-settings&tab=import-export" class="nav-tab <?php echo $current_tab === 'import-export' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Import / Export', 'fictopolis' ); ?>
-				</a>
-				<a href="?page=fictopolis-settings&tab=logs" class="nav-tab <?php echo $current_tab === 'logs' ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Logs', 'fictopolis' ); ?>
-				</a>
+				<?php foreach ( $tabs as $tab => $label ) : ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ); ?>" class="nav-tab<?php echo $current_tab === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
 			</nav>
 
 			<div class="tab-content">
@@ -520,9 +456,8 @@ class Fictop_Admin {
 					case 'logs':
 						Fictop_Settings::render_logs_tab();
 						break;
-					case 'general':
 					default:
-						Fictop_Settings::render_general_settings_tab();
+						Fictop_Options_Admin::render( $current_tab );
 						break;
 				}
 				?>
@@ -761,6 +696,38 @@ class Fictop_Admin {
 							<p class="description"><?php esc_html_e( 'Leave empty to use the default text.', 'fictopolis' ); ?></p>
 						</td>
 					</tr>
+					<?php
+					$featured_mode  = Fictop_Settings::get_setting( 'featured_mode', 'manual' );
+					$featured_modes = array(
+						'manual'    => array( __( 'Manual', 'fictopolis' ), __( 'Admins and moderators manually select featured stories via a button on the story page.', 'fictopolis' ) ),
+						'automatic' => array( __( 'Automatic', 'fictopolis' ), __( 'A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula.', 'fictopolis' ) ),
+						'both'      => array( __( 'Both', 'fictopolis' ), __( 'Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count).', 'fictopolis' ) ),
+					);
+					?>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Featured Stories Mode', 'fictopolis' ); ?></th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Featured Stories Mode', 'fictopolis' ); ?></legend>
+								<?php foreach ( $featured_modes as $mode => $texts ) : ?>
+									<label>
+										<input type="radio" name="fictop_settings[featured_mode]" value="<?php echo esc_attr( $mode ); ?>" <?php checked( $featured_mode, $mode ); ?>>
+										<?php echo esc_html( $texts[0] ); ?>
+									</label>
+									<p class="description"><?php echo esc_html( $texts[1] ); ?></p>
+								<?php endforeach; ?>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="featured_max_count"><?php esc_html_e( 'Maximum Featured Stories', 'fictopolis' ); ?></label>
+						</th>
+						<td>
+							<input type="number" id="featured_max_count" class="small-text" name="fictop_settings[featured_max_count]" value="<?php echo esc_attr( Fictop_Settings::get_setting( 'featured_max_count', 6 ) ); ?>" min="1" max="50">
+							<p class="description"><?php esc_html_e( 'Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap.', 'fictopolis' ); ?></p>
+						</td>
+					</tr>
 				</tbody>
 			</table>
 
@@ -976,7 +943,7 @@ class Fictop_Admin {
 	 * @since 2.3.0
 	 * @return array{reports:int,messages:int,total:int}
 	 */
-	private static function get_pending_moderation_counts() {
+	public static function get_pending_moderation_counts() {
 		global $wpdb;
 
 		$counts = array(
@@ -1016,7 +983,7 @@ class Fictop_Admin {
 		}
 
 		$current_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		if ( 'fictopolis-moderation' === $current_page ) {
+		if ( in_array( $current_page, array( 'fictopolis', 'fictopolis-moderation' ), true ) ) {
 			return;
 		}
 
@@ -1055,7 +1022,7 @@ class Fictop_Admin {
 				/* translators: %s: what is waiting, such as "2 pending reports and 1 unread message" */
 				echo esc_html( sprintf( __( 'Waiting for moderation: %s.', 'fictopolis' ), $summary_text ) );
 				?>
-				<a class="button button-primary" href="<?php echo esc_url( $moderation_url ); ?>"><?php esc_html_e( 'Open Moderation', 'fictopolis' ); ?></a>
+				<a class="button button-primary" href="<?php echo esc_url( $moderation_url ); ?>"><?php esc_html_e( 'See reports', 'fictopolis' ); ?></a>
 			</p>
 		</div>
 		<?php

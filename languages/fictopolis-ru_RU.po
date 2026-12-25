@@ -1305,31 +1305,15 @@ msgstr "Список историй"
 msgid "Settings"
 msgstr "Настройки"
 
-#: includes/class-fictop-admin.php:123
-#: includes/class-fictop-admin.php:124
-msgid "Layout"
-msgstr "Внешний вид"
+#: includes/class-fictop-admin.php:115
+msgid "Help"
+msgstr "Помощь"
 
 #: includes/class-fictop-admin.php:134
 #: includes/class-fictop-admin.php:135
 #: includes/class-fictop-moderation.php:311
 msgid "Users"
 msgstr "Пользователи"
-
-#: includes/class-fictop-admin.php:145
-#: includes/class-fictop-admin.php:146
-msgid "Taxonomies"
-msgstr "Таксономии"
-
-#: includes/class-fictop-admin.php:159
-#: includes/class-fictop-admin.php:160
-msgid "Moderation"
-msgstr "Модерация"
-
-#: includes/class-fictop-admin.php:170
-#: includes/class-fictop-admin.php:171
-msgid "Documentation"
-msgstr "Документация"
 
 #: includes/class-fictop-admin.php:182
 #: includes/class-fictop-admin.php:183
@@ -1581,6 +1565,10 @@ msgstr "Добавить историю"
 msgid "Search Stories"
 msgstr "Найти истории"
 
+#: includes/class-fictop-admin.php:414
+msgid "Export and import"
+msgstr "Экспорт и импорт"
+
 #: includes/class-fictop-admin.php:477
 #: includes/class-fictop-admin.php:558
 #: includes/class-fictop-taxonomies-admin.php:101
@@ -1598,10 +1586,6 @@ msgstr "Статистика и состояние"
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "Кеш"
-
-#: includes/class-fictop-admin.php:489
-msgid "Import / Export"
-msgstr "Импорт / экспорт"
 
 #: includes/class-fictop-admin.php:492
 msgid "Logs"
@@ -1847,10 +1831,6 @@ msgstr "Fictopolis:"
 #, php-format
 msgid "Waiting for moderation: %s."
 msgstr "Ожидает модерации: %s."
-
-#: includes/class-fictop-admin.php:1056
-msgid "Open Moderation"
-msgstr "Открыть модерацию"
 
 #: includes/class-fictop-ajax-handlers.php:311
 #: includes/class-fictop-ajax-handlers.php:448
@@ -4044,6 +4024,69 @@ msgstr "Просмотры"
 msgid "Chapters"
 msgstr "Главы"
 
+#. translators: %s: number of reports
+#: includes/admin/class-fictop-start-admin.php:82
+#, php-format
+msgid "%s report to see"
+msgid_plural "%s reports to see"
+msgstr[0] "%s жалоба на рассмотрении"
+msgstr[1] "%s жалобы на рассмотрении"
+msgstr[2] "%s жалоб на рассмотрении"
+
+#: includes/admin/class-fictop-start-admin.php:83
+msgid "Readers say that this content may break the rules."
+msgstr "Читатели сообщают, что это содержание может нарушать правила."
+
+#: includes/admin/class-fictop-start-admin.php:84
+#: includes/class-fictop-admin.php:1025
+msgid "See reports"
+msgstr "Посмотреть жалобы"
+
+#. translators: %s: number of messages
+#: includes/admin/class-fictop-start-admin.php:90
+#, php-format
+msgid "%s message from an author"
+msgid_plural "%s messages from authors"
+msgstr[0] "%s сообщение от автора"
+msgstr[1] "%s сообщения от авторов"
+msgstr[2] "%s сообщений от авторов"
+
+#: includes/admin/class-fictop-start-admin.php:91
+msgid "An author wrote about something that was blocked."
+msgstr "Автор написал о том, что было заблокировано."
+
+#: includes/admin/class-fictop-start-admin.php:92
+msgid "Read messages"
+msgstr "Прочитать сообщения"
+
+#: includes/admin/class-fictop-start-admin.php:99
+msgid "Needs your attention"
+msgstr "Требует вашего внимания"
+
+#: includes/admin/class-fictop-start-admin.php:101
+msgid "There are no reports or messages to answer."
+msgstr "Нет жалоб и сообщений, на которые нужно ответить."
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "The site is closed for works"
+msgstr "Сайт закрыт на обслуживание"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "Close the site for works"
+msgstr "Закрыть сайт на обслуживание"
+
+#: includes/admin/class-fictop-start-admin.php:131
+msgid "Visitors see a notice that the site will be back soon. Only administrators can still enter."
+msgstr "Посетители видят сообщение о том, что сайт скоро вернётся. Входить по-прежнему могут только администраторы."
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Open the site"
+msgstr "Открыть сайт"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Close the site"
+msgstr "Закрыть сайт"
+
 #: includes/class-fictop-database-setup.php:1361
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
@@ -5217,6 +5260,10 @@ msgstr "Без сохранения прав. Любой может исполь
 #: includes/functions.php:3565
 msgid "Home"
 msgstr "Главная"
+
+#: includes/class-fictop-admin.php:108
+msgid "Categories"
+msgstr "Категории"
 
 #: includes/class-fictop-menu.php:75
 #: includes/functions.php:3501
@@ -7040,21 +7087,34 @@ msgstr "Использует фильтр «template_include», чтобы вы�
 msgid "Authors"
 msgstr "Авторы"
 
+#: includes/admin/class-fictop-options-admin.php:28
+msgid "Protection"
+msgstr "Защита"
+
+#: includes/admin/class-fictop-options-admin.php:29
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#: includes/admin/class-fictop-options-admin.php:64
+msgid "Accounts"
+msgstr "Учётные записи"
+
+#: includes/admin/class-fictop-options-admin.php:69
+msgid "Visitors can create an account"
+msgstr "Посетители могут создать учётную запись"
+
+#: includes/admin/class-fictop-options-admin.php:70
+msgid "Readers need an account to follow stories, and authors to publish them."
+msgstr "Учётная запись нужна читателям, чтобы следить за историями, а авторам — чтобы их публиковать."
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "React to stories"
+msgstr "Отклики на истории"
+
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "Читатели"
-
-#: includes/class-fictop-settings.php:1099
-msgid "Pending Reports"
-msgstr "Ожидающие жалобы"
-
-#: includes/class-fictop-settings.php:1104
-msgid "Suspended Users"
-msgstr "Приостановленные пользователи"
-
-#: includes/class-fictop-settings.php:1114
-msgid "Platform Snapshot"
-msgstr "Обзор платформы"
 
 #: includes/class-fictop-settings.php:1167
 msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
@@ -7196,19 +7256,6 @@ msgstr "Синхронизировать настройки главной ст�
 msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
 msgstr "Нажмите кнопку, чтобы синхронизировать настройки главной страницы WordPress с конфигурацией плагина."
 
-#: includes/class-fictop-settings.php:1360
-#: includes/class-fictop-settings.php:2938
-msgid "General Settings"
-msgstr "Общие настройки"
-
-#: includes/class-fictop-settings.php:1375
-msgid "Content Actions Features"
-msgstr "Функции взаимодействия с контентом"
-
-#: includes/class-fictop-settings.php:1377
-msgid "Enable or disable specific features for story and chapter interactions."
-msgstr "Включайте и выключайте функции взаимодействия с историями и главами."
-
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
 msgid "Enable Comments"
@@ -7218,45 +7265,41 @@ msgstr "Включить комментарии"
 msgid "Allow comments on stories and chapters."
 msgstr "Разрешить комментарии к историям и главам."
 
-#: includes/class-fictop-settings.php:1399
-msgid "Enable guest comments (requires reCAPTCHA)"
-msgstr "Разрешить комментарии гостей (нужна reCAPTCHA)"
+#: includes/admin/class-fictop-options-admin.php:85
+msgid "Comments from visitors"
+msgstr "Комментарии посетителей"
 
-#: includes/class-fictop-settings.php:1403
-msgid "Configure reCAPTCHA keys below to enable guest comments."
-msgstr "Чтобы разрешить комментарии гостей, настройте ключи reCAPTCHA ниже."
-
-#: includes/class-fictop-settings.php:1411
-msgid "Enable Likes"
-msgstr "Включить лайки"
+#: includes/admin/class-fictop-options-admin.php:86
+msgid "People without an account can comment too."
+msgstr "Люди без учётной записи тоже могут комментировать."
 
 #: includes/class-fictop-settings.php:1416
 msgid "Allow users to like stories and chapters."
 msgstr "Разрешить пользователям ставить лайки историям и главам."
 
-#: includes/class-fictop-settings.php:1426
-msgid "Enable Dislikes"
-msgstr "Включить дизлайки"
-
-#: includes/class-fictop-settings.php:1433
-msgid "Anonymous Vote Limit"
-msgstr "Лимит анонимных голосов"
-
 #: includes/class-fictop-settings.php:1437
 msgid "How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit."
 msgstr "Сколько разных посетителей без учётной записи могут за день оценить одну и ту же главу или поставить ей лайк с одного подключения к интернету. 0 — без ограничений."
 
-#: includes/class-fictop-settings.php:1443
-msgid "Enable Co-Authors"
-msgstr "Включить соавторов"
+#: includes/admin/class-fictop-options-admin.php:303
+msgid "visitors per day"
+msgstr "посетителей в день"
+
+#: includes/admin/class-fictop-options-admin.php:314
+msgid "Time of the daily cleanup"
+msgstr "Время ежедневной очистки"
+
+#: includes/admin/class-fictop-options-admin.php:315
+msgid "Choose a time with few visits."
+msgstr "Выберите время, когда посетителей мало."
+
+#: includes/admin/class-fictop-options-admin.php:321
+msgid "Help to improve the plugin"
+msgstr "Помочь улучшить плагин"
 
 #: includes/class-fictop-settings.php:1448
 msgid "Allow authors to invite co-authors."
 msgstr "Разрешить авторам приглашать соавторов."
-
-#: includes/class-fictop-settings.php:1455
-msgid "Enable Series"
-msgstr "Включить серии"
 
 #: includes/class-fictop-settings.php:1460
 msgid "Allow authors to put different stories in a reading order."
@@ -7265,6 +7308,10 @@ msgstr "Разрешить авторам выстраивать разные и
 #: includes/class-fictop-settings.php:1462
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Когда функция выключена, серии скрыты, но не удалены."
+
+#: includes/admin/class-fictop-options-admin.php:199
+msgid "Example: the three books of a trilogy"
+msgstr "Пример: три книги одной трилогии"
 
 #: includes/class-fictop-settings.php:1467
 msgid "Series Limits"
@@ -7283,10 +7330,6 @@ msgstr "историй в серии"
 msgid "Use 0 for no limit."
 msgstr "0 — без ограничений."
 
-#: includes/class-fictop-settings.php:1483
-msgid "Enable Collections"
-msgstr "Включить сборники"
-
 #: includes/class-fictop-settings.php:1488
 msgid "Allow logged-in users to put stories they like in lists."
 msgstr "Разрешить вошедшим пользователям собирать понравившиеся истории в списки."
@@ -7294,6 +7337,10 @@ msgstr "Разрешить вошедшим пользователям соби�
 #: includes/class-fictop-settings.php:1490
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Когда функция выключена, сборники скрыты, но не удалены."
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Example: \"To read on holiday\""
+msgstr "Пример: «Почитать в отпуске»"
 
 #: includes/class-fictop-settings.php:1495
 msgid "Collection Limits"
@@ -7307,41 +7354,45 @@ msgstr "сборников на пользователя"
 msgid "stories per collection"
 msgstr "историй в сборнике"
 
-#: includes/class-fictop-settings.php:1511
-msgid "Enable Licence"
-msgstr "Включить лицензию"
-
 #: includes/class-fictop-settings.php:1516
 msgid "Allow authors to set a licence for their stories."
 msgstr "Разрешить авторам указывать лицензию для своих историй."
 
-#: includes/class-fictop-settings.php:1523
-msgid "Enable Tags"
-msgstr "Включить метки"
+#: includes/admin/class-fictop-options-admin.php:220
+msgid "Example: anyone can translate the story, if they name the author"
+msgstr "Пример: любой может перевести историю, если укажет автора"
+
+#: includes/admin/class-fictop-options-admin.php:225
+msgid "Images"
+msgstr "Изображения"
+
+#: includes/admin/class-fictop-options-admin.php:229
+msgid "Send images"
+msgstr "Отправка изображений"
+
+#: includes/admin/class-fictop-options-admin.php:230
+msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
+msgstr "Авторы могут отправлять обложки и фотографии профиля со своего устройства. Если выключено, они могут указать только адрес изображения на другом сайте."
 
 #: includes/class-fictop-settings.php:1528
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "Разрешить авторам добавлять к историям видимые и скрытые метки."
 
-#: includes/class-fictop-settings.php:1535
-msgid "Enable Share Button"
-msgstr "Включить кнопку «Поделиться»"
-
 #: includes/class-fictop-settings.php:1540
 msgid "Show share button on stories, chapters, and profiles."
 msgstr "Показывать кнопку «Поделиться» в историях, главах и профилях."
 
-#: includes/class-fictop-settings.php:1547
-msgid "Enable Reading Mode"
-msgstr "Включить режим чтения"
+#: includes/admin/class-fictop-options-admin.php:133
+msgid "News by RSS"
+msgstr "Новости по RSS"
 
 #: includes/class-fictop-settings.php:1552
 msgid "Show a button on chapters that hides everything except the text."
 msgstr "Показывать в главах кнопку, которая скрывает всё, кроме текста."
 
-#: includes/class-fictop-settings.php:1559
-msgid "Enable RSS Feeds"
-msgstr "Включить RSS"
+#: includes/admin/class-fictop-options-admin.php:128
+msgid "Share button"
+msgstr "Кнопка «Поделиться»"
 
 #: includes/class-fictop-settings.php:1564
 msgid "Let readers follow new chapters in a feed reader, for the whole site or for one story."
@@ -7353,9 +7404,9 @@ msgstr "Разрешить читателям следить за новыми �
 msgid "Feed of the site: %s"
 msgstr "RSS сайта: %s"
 
-#: includes/class-fictop-settings.php:1577
-msgid "Search in Chapter Text"
-msgstr "Поиск по тексту глав"
+#: includes/admin/class-fictop-options-admin.php:140
+msgid "Search inside the chapters"
+msgstr "Поиск внутри глав"
 
 #: includes/class-fictop-settings.php:1582
 msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
@@ -7365,49 +7416,71 @@ msgstr "Искать и в тексте глав, а не только в наз
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
 msgstr "Занимает в базе данных около 30 МБ на каждые 1000 глав. При выключении место освобождается."
 
+#: includes/admin/class-fictop-options-admin.php:147
+msgid "Safety of the readers"
+msgstr "Безопасность читателей"
+
 #. translators: 1: number of chapters ready, 2: number of visible chapters
 #: includes/class-fictop-settings.php:1590
 #, php-format
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "Главы, готовые к поиску: %1$s из %2$s."
 
-#: includes/class-fictop-settings.php:1599
-msgid "Enable Content Reporting"
-msgstr "Включить жалобы на контент"
+#: includes/admin/class-fictop-options-admin.php:513
+msgid "First turn on the protection against robots."
+msgstr "Сначала включите защиту от роботов."
+
+#: includes/admin/class-fictop-options-admin.php:514
+msgid "Open Protection"
+msgstr "Открыть «Защиту»"
+
+#: includes/admin/class-fictop-options-admin.php:569
+msgid "Unit"
+msgstr "Единица"
+
+#: includes/admin/class-fictop-options-admin.php:604
+msgid "Do the daily cleanup now"
+msgstr "Выполнить ежедневную очистку сейчас"
+
+#: includes/admin/class-fictop-options-admin.php:605
+msgid "Do not wait for the chosen time."
+msgstr "Не ждать выбранного времени."
+
+#: includes/admin/class-fictop-options-admin.php:610
+msgid "Clean up"
+msgstr "Очистить"
+
+#: includes/admin/class-fictop-options-admin.php:616
+msgid "Go back to the setup wizard"
+msgstr "Вернуться к мастеру настройки"
+
+#: includes/admin/class-fictop-options-admin.php:617
+msgid "Repeats the questions of the installation. Your stories are not deleted."
+msgstr "Повторяет вопросы, заданные при установке. Ваши истории не удаляются."
+
+#: includes/admin/class-fictop-options-admin.php:620
+msgid "Open the wizard"
+msgstr "Открыть мастер"
+
+#: includes/admin/class-fictop-options-admin.php:625
+msgid "Delete everything"
+msgstr "Удалить всё"
+
+#: includes/admin/class-fictop-options-admin.php:626
+msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
+msgstr "Удаляет истории, главы, страницы плагина и настройки. Учётные записи остаются. Вернуть всё назад нельзя."
 
 #: includes/class-fictop-settings.php:1604
 msgid "Allow users to report inappropriate content."
 msgstr "Разрешить пользователям жаловаться на недопустимое содержание."
 
-#: includes/class-fictop-settings.php:1614
-msgid "Allow guest reports (requires reCAPTCHA)"
-msgstr "Разрешить жалобы гостей (нужна reCAPTCHA)"
+#: includes/admin/class-fictop-options-admin.php:157
+msgid "Reports from visitors"
+msgstr "Жалобы от посетителей"
 
-#: includes/class-fictop-settings.php:1618
-msgid "Configure reCAPTCHA keys below to enable guest reports."
-msgstr "Чтобы разрешить жалобы гостей, настройте ключи reCAPTCHA ниже."
-
-#: includes/class-fictop-settings.php:1629
-msgid "Taxonomy Management"
-msgstr "Управление таксономиями"
-
-#: includes/class-fictop-settings.php:1631
-msgid "Warnings & Age Classification, Language, Fandoms, and other taxonomy systems are managed from the Taxonomies submenu."
-msgstr "Предупреждения и возрастной рейтинг, язык, фандомы и другие таксономии настраиваются в подменю «Таксономии»."
-
-#: includes/class-fictop-settings.php:1638
-msgid "Manage Taxonomies"
-msgstr "Управлять таксономиями"
-
-#. translators: %s: admin page link
-#: includes/class-fictop-settings.php:1645
-#, php-format
-msgid "Custom taxonomies such as Warnings & Age Classification, Language, and Fandoms can be managed in %s."
-msgstr "Пользовательские таксономии, такие как предупреждения и возрастной рейтинг, язык и фандомы, настраиваются здесь: %s."
-
-#: includes/class-fictop-settings.php:1646
-msgid "Fictopolis > Taxonomies"
-msgstr "Fictopolis > Таксономии"
+#: includes/admin/class-fictop-options-admin.php:158
+msgid "People without an account can report too."
+msgstr "Люди без учётной записи тоже могут пожаловаться."
 
 #: includes/class-fictop-settings.php:1662
 msgid "Featured Stories Mode"
@@ -7441,33 +7514,9 @@ msgstr "Максимум избранных историй"
 msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
 msgstr "Наибольшее число автоматически избранных историй. Истории с одинаковым результатом на границе включаются все. В режиме «Оба варианта» выбранное вручную в этот лимит не входит."
 
-#: includes/class-fictop-settings.php:1701
-msgid "Maintenance Mode"
-msgstr "Режим обслуживания"
-
-#: includes/class-fictop-settings.php:1706
-msgid "Close the fanfiction pages and show the maintenance page. Administrators can still use them."
-msgstr "Закрывает страницы фанфиков и показывает страницу обслуживания. Администраторы по-прежнему могут ими пользоваться."
-
-#: includes/class-fictop-settings.php:1714
-msgid "Image Uploads"
-msgstr "Загрузка изображений"
-
-#: includes/class-fictop-settings.php:1719
-msgid "Enable users to upload images for story covers and profile avatars"
-msgstr "Разрешить пользователям загружать изображения для обложек историй и аватаров"
-
-#: includes/class-fictop-settings.php:1721
-msgid "When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it."
-msgstr "Когда функция выключена, авторы могут указывать только URL изображений, и изображения не хранятся на вашем сервере. Пользователи с доступом к медиатеке по-прежнему могут выбирать изображения оттуда."
-
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
 msgstr "Максимальный размер изображения"
-
-#: includes/class-fictop-settings.php:1731
-msgid "Image size unit"
-msgstr "Единица размера изображения"
 
 #. translators: %s: server upload limit, e.g. "8 MB"
 #: includes/class-fictop-settings.php:1739
@@ -7475,25 +7524,69 @@ msgstr "Единица размера изображения"
 msgid "Larger images are refused. Your server accepts files up to %s."
 msgstr "Изображения большего размера отклоняются. Ваш сервер принимает файлы до %s."
 
-#: includes/class-fictop-settings.php:1750
-msgid "Daily Cron Hour"
-msgstr "Время ежедневной задачи"
+#: includes/admin/class-fictop-options-admin.php:246
+msgid "Stories without new chapters"
+msgstr "Истории без новых глав"
 
-#: includes/class-fictop-settings.php:1760
-msgid "Hour of the day (server time) when daily maintenance tasks should run."
-msgstr "Время суток (по серверу), когда выполняются ежедневные задачи обслуживания."
+#: includes/admin/class-fictop-options-admin.php:250
+msgid "Mark as \"On Hiatus\""
+msgstr "Отмечать «На паузе»"
 
-#: includes/class-fictop-settings.php:1770
-msgid "Inactivity Thresholds"
-msgstr "Сроки неактивности"
+#: includes/admin/class-fictop-options-admin.php:251
+msgid "How long an ongoing story can go without changes."
+msgstr "Сколько времени продолжающаяся история может оставаться без изменений."
 
-#: includes/class-fictop-settings.php:1772
-msgid "Control how long a story must be inactive before its status changes automatically."
-msgstr "Укажите, сколько история должна быть без обновлений, чтобы её статус изменился автоматически."
+#: includes/admin/class-fictop-options-admin.php:256
+msgid "Mark as \"Abandoned\""
+msgstr "Отмечать «Заброшена»"
 
-#: includes/class-fictop-settings.php:1787
-msgid "Ongoing → On Hiatus after"
-msgstr "В процессе → На паузе через"
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "How long a story on hiatus can go without changes."
+msgstr "Сколько времени история на паузе может оставаться без изменений."
+
+#: includes/admin/class-fictop-options-admin.php:272
+msgid "Protection against robots"
+msgstr "Защита от роботов"
+
+#: includes/admin/class-fictop-options-admin.php:273
+msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
+msgstr "Защищает от фальшивых учётных записей и рекламы в комментариях. Использует Google reCAPTCHA v2: это бесплатно, и вы получаете два ключа."
+
+#: includes/admin/class-fictop-options-admin.php:274
+msgid "Get the keys from Google"
+msgstr "Получить ключи в Google"
+
+#: includes/admin/class-fictop-options-admin.php:279
+msgid "First key"
+msgstr "Первый ключ"
+
+#: includes/admin/class-fictop-options-admin.php:280
+msgid "Google calls it \"Site key\"."
+msgstr "Google называет его «Ключ сайта»."
+
+#: includes/admin/class-fictop-options-admin.php:285
+msgid "Second key"
+msgstr "Второй ключ"
+
+#: includes/admin/class-fictop-options-admin.php:286
+msgid "Google calls it \"Secret key\". Do not show it to anyone."
+msgstr "Google называет его «Секретный ключ». Никому его не показывайте."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "Ask people with an account too"
+msgstr "Проверять и тех, у кого есть учётная запись"
+
+#: includes/admin/class-fictop-options-admin.php:291
+msgid "Safer, but less comfortable for your readers."
+msgstr "Безопаснее, но менее удобно для читателей."
+
+#: includes/admin/class-fictop-options-admin.php:296
+msgid "Votes"
+msgstr "Голоса"
+
+#: includes/admin/class-fictop-options-admin.php:300
+msgid "Votes of visitors without an account"
+msgstr "Голоса посетителей без учётной записи"
 
 #: includes/class-fictop-settings.php:1793
 #: includes/class-fictop-settings.php:1810
@@ -7510,51 +7603,9 @@ msgstr "Недели"
 msgid "Months"
 msgstr "Месяцы"
 
-#: includes/class-fictop-settings.php:1797
-msgid "Default: 4 months of inactivity."
-msgstr "По умолчанию: 4 месяца без обновлений."
-
-#: includes/class-fictop-settings.php:1804
-msgid "On Hiatus → Abandoned after"
-msgstr "На паузе → Заброшена через"
-
-#: includes/class-fictop-settings.php:1814
-msgid "Default: 10 months of inactivity."
-msgstr "По умолчанию: 10 месяцев без обновлений."
-
-#: includes/class-fictop-settings.php:1824
-msgid "Google reCAPTCHA v2 Settings"
-msgstr "Настройки Google reCAPTCHA v2"
-
-#. translators: %s: URL to Google reCAPTCHA admin page
-#: includes/class-fictop-settings.php:1829
-#, php-format
-msgid "Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s"
-msgstr "Настройте Google reCAPTCHA v2, чтобы защитить регистрацию, комментарии гостей и жалобы от спама и злоупотреблений. Ключи можно получить здесь: %s"
-
-#: includes/class-fictop-settings.php:1840
-msgid "reCAPTCHA Site Key"
-msgstr "Ключ сайта reCAPTCHA"
-
-#: includes/class-fictop-settings.php:1847
-msgid "Enter your reCAPTCHA Site Key (public key)"
-msgstr "Введите ключ сайта reCAPTCHA (открытый ключ)"
-
-#: includes/class-fictop-settings.php:1854
-msgid "reCAPTCHA Secret Key"
-msgstr "Секретный ключ reCAPTCHA"
-
-#: includes/class-fictop-settings.php:1861
-msgid "Enter your reCAPTCHA Secret Key (private key)"
-msgstr "Введите секретный ключ reCAPTCHA (закрытый ключ)"
-
-#: includes/class-fictop-settings.php:1868
-msgid "Enable for Logged-in Users"
-msgstr "Включить для вошедших пользователей"
-
-#: includes/class-fictop-settings.php:1873
-msgid "Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)"
-msgstr "Требовать проверку reCAPTCHA и от вошедших пользователей (рекомендуется для сайтов с высокими требованиями к безопасности)"
+#: includes/admin/class-fictop-options-admin.php:358
+msgid "Example: searching for \"dragon\" finds the chapters that speak of dragons"
+msgstr "Пример: поиск «дракон» находит главы, где говорится о драконах"
 
 #: includes/class-fictop-settings.php:1881
 #: includes/class-fictop-wizard.php:567
@@ -7562,62 +7613,18 @@ msgstr "Требовать проверку reCAPTCHA и от вошедших �
 msgid "Usage statistics"
 msgstr "Статистика использования"
 
-#: includes/class-fictop-settings.php:1889
-msgid "Save General Settings"
-msgstr "Сохранить общие настройки"
-
-#: includes/class-fictop-settings.php:1896
-msgid "Maintenance Actions"
-msgstr "Обслуживание"
-
-#: includes/class-fictop-settings.php:1902
-msgid "Run Cron Now"
-msgstr "Запустить задачи Cron"
-
-#: includes/class-fictop-settings.php:1908
-msgid "Run Cron Tasks Now"
-msgstr "Запустить задачи Cron сейчас"
-
-#: includes/class-fictop-settings.php:1910
-msgid "Manually trigger all scheduled maintenance tasks."
-msgstr "Запускает вручную все запланированные задачи обслуживания."
-
-#: includes/class-fictop-settings.php:1915
-#: includes/class-fictop-settings.php:1926
-msgid "Run Author Demotion Now"
-msgstr "Обновить авторов сейчас"
-
-#. translators: 1: Number of candidates, 2: Total demoted
-#: includes/class-fictop-settings.php:1932
-#, php-format
-msgid "Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d"
-msgstr "Авторы без опубликованных историй становятся читателями. Сейчас таких: %1$d. Всего автоматических изменений: %2$d"
-
-#: includes/class-fictop-settings.php:1945
-msgid "Re-run Setup Wizard"
-msgstr "Запустить мастер настройки ещё раз"
-
 #: includes/class-fictop-settings.php:1949
 #: includes/class-fictop-templates.php:441
 msgid "Run Setup Wizard"
 msgstr "Запустить мастер настройки"
 
-#: includes/class-fictop-settings.php:1952
-msgid "Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content."
-msgstr "Снова запускает начальный мастер, чтобы заново задать основные настройки, пути и роли пользователей. Существующие страницы и контент не удаляются."
-
-#: includes/class-fictop-settings.php:1958
-#: includes/class-fictop-settings.php:1964
-msgid "Delete Data"
-msgstr "Удалить данные"
-
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "Удалить все данные фанфиков? Это действие нельзя отменить."
 
-#: includes/class-fictop-settings.php:1966
-msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
-msgstr "Удаляет все истории, главы, созданные плагином страницы, таблицы и параметры fictop (кроме пользователей и ролей) и возвращает к мастеру настройки."
+#: includes/admin/class-fictop-start-admin.php:30
+msgid "What happens on your site and what needs your attention."
+msgstr "Что происходит на вашем сайте и что требует вашего внимания."
 
 #: includes/class-fictop-settings.php:2002
 msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
@@ -7748,16 +7755,6 @@ msgstr "Шаблоны по умолчанию восстановлены."
 msgid "Cron tasks have been scheduled to run immediately."
 msgstr "Задачи Cron сейчас выполнятся."
 
-#. translators: 1: Number of authors processed, 2: Number of authors demoted
-#: includes/class-fictop-settings.php:2857
-#, php-format
-msgid "Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role."
-msgstr "Обновление авторов завершено. Проверено авторов: %1$d. Стали читателями: %2$d."
-
-#: includes/class-fictop-settings.php:2871
-msgid "Author demotion failed. Class not found."
-msgstr "Не удалось обновить авторов. Класс не найден."
-
 #: includes/class-fictop-settings.php:2880
 msgid "Homepage settings synchronized successfully."
 msgstr "Настройки главной страницы синхронизированы."
@@ -7779,12 +7776,6 @@ msgstr "Содержимое страницы по умолчанию с нуж�
 #: includes/class-fictop-settings.php:2920
 msgid "Failed to restore page content. Please try again or contact support."
 msgstr "Не удалось восстановить содержимое страницы. Попробуйте ещё раз или обратитесь в поддержку."
-
-#. translators: %s: URL to settings page
-#: includes/class-fictop-settings.php:2937
-#, php-format
-msgid "Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s."
-msgstr "Google reCAPTCHA не настроена. Анонимные жалобы выключены, пока вы не добавите ключи здесь: %s."
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -9484,6 +9475,10 @@ msgstr "Этот ярлык конфликтует с существующим �
 msgid "Send statistics about how the plugin works"
 msgstr "Отправлять статистику о работе плагина"
 
+#: includes/admin/class-fictop-options-admin.php:329
+msgid "Almost nobody needs to change anything here."
+msgstr "Почти никому не нужно ничего здесь менять."
+
 #: includes/class-fictop-usage-statistics.php:329
 msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
 msgstr "Она показывает автору плагина, как его используют и есть ли проблемы, и помогает его улучшать."
@@ -10220,8 +10215,8 @@ msgid "Full access to all plugin features"
 msgstr "Полный доступ ко всем функциям плагина"
 
 #: includes/class-fictop-wizard.php:653
-msgid "No other users found. You can assign roles later from the Users page."
-msgstr "Других пользователей нет. Роли можно назначить позже на странице «Пользователи»."
+msgid "No other users found. You can assign roles later from the Members page."
+msgstr "Других пользователей нет. Роли можно назначить позже на странице «Участники»."
 
 #: includes/class-fictop-wizard.php:686
 msgid "Assign as administrator"
@@ -10323,6 +10318,14 @@ msgstr "Позволяет авторам указывать лицензию д
 #: includes/class-fictop-wizard.php:1106
 msgid "Dislikes"
 msgstr "Дизлайк"
+
+#: includes/admin/class-fictop-options-admin.php:98
+msgid "Add a button to say that you did not like it."
+msgstr "Добавляет кнопку, чтобы сказать, что вам не понравилось."
+
+#: includes/admin/class-fictop-options-admin.php:103
+msgid "Read and keep"
+msgstr "Чтение и подборки"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13875,7 +13878,7 @@ msgstr "Создаём заново…"
 msgid "Rebuild failed. Please try again."
 msgstr "Не удалось создать заново. Попробуйте ещё раз."
 
-#: assets/js/admin/settings-general.js:45
+#: assets/js/admin/options.js:45
 msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
 msgstr "Внимание: если выключить соавторство, соавторы потеряют доступ к историям. Все затронутые авторы и соавторы получат уведомление. Данные сохранятся и вернутся, если вы снова включите эту функцию."
 
@@ -14607,8 +14610,8 @@ msgid "Nobody can create an account. The accounts that already exist still work.
 msgstr "Никто не может создать учётную запись. Уже существующие учётные записи продолжают работать."
 
 #: includes/class-fictop-individual-mode.php:145
-msgid "Co-authors, invitations to series, content reports and the Moderation and Users screens are hidden."
-msgstr "Соавторы, приглашения в серии, жалобы на контент и экраны «Модерация» и «Пользователи» скрыты."
+msgid "Co-authors, invitations to series, content reports and the Members and Reports screens are hidden."
+msgstr "Соавторы, приглашения в серии, жалобы на контент и экраны «Участники» и «Жалобы» скрыты."
 
 #: includes/class-fictop-individual-mode.php:146
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
@@ -14623,8 +14626,8 @@ msgid "For a site with the stories of one person, who does not want to open it t
 msgstr "Для сайта с историями одного человека, который не хочет открывать его для сообщества. Читать могут все, без учётной записи."
 
 #: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in the general settings, and then choose again whether to have comments and likes."
-msgstr "Ничего не удаляется. В общих настройках можно вернуться к сообществу, а затем снова выбрать, нужны ли комментарии и лайки."
+msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
+msgstr "Ничего не удаляется. В разделе «Настройки > Авторы» можно вернуться к сообществу, а затем снова выбрать, нужны ли комментарии и лайки."
 
 #: includes/class-fictop-individual-mode.php:176
 msgid "Individual Use"
@@ -14633,6 +14636,14 @@ msgstr "Личное использование"
 #: includes/class-fictop-individual-mode.php:179
 msgid "Only I publish on this site"
 msgstr "На этом сайте публикую только я"
+
+#: includes/admin/class-fictop-options-admin.php:188
+msgid "Write"
+msgstr "Написание"
+
+#: includes/admin/class-fictop-options-admin.php:192
+msgid "Write with other people"
+msgstr "Писать вместе с другими"
 
 #. translators: %s: number of accounts
 #: includes/class-fictop-individual-mode.php:187

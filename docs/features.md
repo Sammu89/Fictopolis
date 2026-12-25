@@ -76,7 +76,7 @@
 - A button on each chapter hides everything except the title, the text and the chapter navigation.
 - The mode stays on from chapter to chapter of the same story, until the reader exits with the × button or Escape.
 - It works in any theme, and with custom chapter templates that use `[fictop-chapter-content]`.
-- Admins turn it on or off in the general settings.
+- Admins turn it on or off in Settings > Readers.
 
 ## Text Size and Width
 - Each chapter has buttons for the size of the text. Reading mode also has them for the width of the column. The browser of the reader remembers the choice.
@@ -92,7 +92,7 @@
 - "Enable RSS Feeds" in the settings turns them off. Code: `includes/class-fictop-feeds.php`.
 
 ## Export/Import
-- **Content** (Settings → Import / Export): a ZIP file with all the stories or only the chosen ones, hidden ones too, with chapters, images, classification, series, translations, authors, comments, stars, votes and views. Accounts of readers are an option, off by default. Without them, comments keep only the name, votes stay as totals, and follows are left out.
+- **Content** (Settings → Export and import): a ZIP file with all the stories or only the chosen ones, hidden ones too, with chapters, images, classification, series, translations, authors, comments, stars, votes and views. Accounts of readers are an option, off by default. Without them, comments keep only the name, votes stay as totals, and follows are left out.
 - **Settings**: a JSON file with the options, appearance, home page, email texts and lists. The reCAPTCHA keys, pages and addresses are left out.
 - **Stories of an author**: a section of the dashboard. The file has no comments, votes or views. The stories arrive hidden, and only with genres, fandoms, warnings and so on that the other site has. Suspended authors can export but not import.
 - Passwords, IP addresses, reports, blocks and moderation messages are never exported.

@@ -1305,31 +1305,15 @@ msgstr "作品列表"
 msgid "Settings"
 msgstr "设置"
 
-#: includes/class-fictop-admin.php:123
-#: includes/class-fictop-admin.php:124
-msgid "Layout"
-msgstr "外观"
+#: includes/class-fictop-admin.php:115
+msgid "Help"
+msgstr "帮助"
 
 #: includes/class-fictop-admin.php:134
 #: includes/class-fictop-admin.php:135
 #: includes/class-fictop-moderation.php:311
 msgid "Users"
 msgstr "用户"
-
-#: includes/class-fictop-admin.php:145
-#: includes/class-fictop-admin.php:146
-msgid "Taxonomies"
-msgstr "分类法"
-
-#: includes/class-fictop-admin.php:159
-#: includes/class-fictop-admin.php:160
-msgid "Moderation"
-msgstr "版务"
-
-#: includes/class-fictop-admin.php:170
-#: includes/class-fictop-admin.php:171
-msgid "Documentation"
-msgstr "文档"
 
 #: includes/class-fictop-admin.php:182
 #: includes/class-fictop-admin.php:183
@@ -1581,6 +1565,10 @@ msgstr "添加作品"
 msgid "Search Stories"
 msgstr "搜索作品"
 
+#: includes/class-fictop-admin.php:414
+msgid "Export and import"
+msgstr "导出和导入"
+
 #: includes/class-fictop-admin.php:477
 #: includes/class-fictop-admin.php:558
 #: includes/class-fictop-taxonomies-admin.php:101
@@ -1598,10 +1586,6 @@ msgstr "统计与状态"
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "缓存"
-
-#: includes/class-fictop-admin.php:489
-msgid "Import / Export"
-msgstr "导入 / 导出"
 
 #: includes/class-fictop-admin.php:492
 msgid "Logs"
@@ -1843,10 +1827,6 @@ msgstr "Fictopolis："
 #, php-format
 msgid "Waiting for moderation: %s."
 msgstr "等待版务处理：%s。"
-
-#: includes/class-fictop-admin.php:1056
-msgid "Open Moderation"
-msgstr "打开版务"
 
 #: includes/class-fictop-ajax-handlers.php:311
 #: includes/class-fictop-ajax-handlers.php:448
@@ -4034,6 +4014,65 @@ msgstr "浏览量"
 msgid "Chapters"
 msgstr "章节"
 
+#. translators: %s: number of reports
+#: includes/admin/class-fictop-start-admin.php:82
+#, php-format
+msgid "%s report to see"
+msgid_plural "%s reports to see"
+msgstr[0] "%s 条举报待查看"
+
+#: includes/admin/class-fictop-start-admin.php:83
+msgid "Readers say that this content may break the rules."
+msgstr "有读者认为此内容可能违反规则。"
+
+#: includes/admin/class-fictop-start-admin.php:84
+#: includes/class-fictop-admin.php:1025
+msgid "See reports"
+msgstr "查看举报"
+
+#. translators: %s: number of messages
+#: includes/admin/class-fictop-start-admin.php:90
+#, php-format
+msgid "%s message from an author"
+msgid_plural "%s messages from authors"
+msgstr[0] "%s 条作者消息"
+
+#: includes/admin/class-fictop-start-admin.php:91
+msgid "An author wrote about something that was blocked."
+msgstr "一位作者就被屏蔽的内容发来了消息。"
+
+#: includes/admin/class-fictop-start-admin.php:92
+msgid "Read messages"
+msgstr "阅读消息"
+
+#: includes/admin/class-fictop-start-admin.php:99
+msgid "Needs your attention"
+msgstr "需要您关注"
+
+#: includes/admin/class-fictop-start-admin.php:101
+msgid "There are no reports or messages to answer."
+msgstr "没有需要处理的举报或消息。"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "The site is closed for works"
+msgstr "网站已关闭，正在维护"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "Close the site for works"
+msgstr "关闭网站进行维护"
+
+#: includes/admin/class-fictop-start-admin.php:131
+msgid "Visitors see a notice that the site will be back soon. Only administrators can still enter."
+msgstr "访客会看到网站即将恢复的通知。只有管理员仍可进入。"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Open the site"
+msgstr "开放网站"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Close the site"
+msgstr "关闭网站"
+
 #: includes/class-fictop-database-setup.php:1361
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
@@ -5197,6 +5236,10 @@ msgstr "不保留任何权利。任何人都可以出于任何目的使用、修
 #: includes/functions.php:3565
 msgid "Home"
 msgstr "首页"
+
+#: includes/class-fictop-admin.php:108
+msgid "Categories"
+msgstr "分类"
 
 #: includes/class-fictop-menu.php:75
 #: includes/functions.php:3501
@@ -7008,21 +7051,34 @@ msgstr "使用“template_include”过滤器选择最终模板"
 msgid "Authors"
 msgstr "作者"
 
+#: includes/admin/class-fictop-options-admin.php:28
+msgid "Protection"
+msgstr "防护"
+
+#: includes/admin/class-fictop-options-admin.php:29
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "Advanced"
+msgstr "高级"
+
+#: includes/admin/class-fictop-options-admin.php:64
+msgid "Accounts"
+msgstr "账户"
+
+#: includes/admin/class-fictop-options-admin.php:69
+msgid "Visitors can create an account"
+msgstr "访客可以创建账户"
+
+#: includes/admin/class-fictop-options-admin.php:70
+msgid "Readers need an account to follow stories, and authors to publish them."
+msgstr "读者需要账户才能关注作品，作者需要账户才能发布作品。"
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "React to stories"
+msgstr "对作品作出反应"
+
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "读者"
-
-#: includes/class-fictop-settings.php:1099
-msgid "Pending Reports"
-msgstr "待处理举报"
-
-#: includes/class-fictop-settings.php:1104
-msgid "Suspended Users"
-msgstr "已封禁用户"
-
-#: includes/class-fictop-settings.php:1114
-msgid "Platform Snapshot"
-msgstr "平台概览"
 
 #: includes/class-fictop-settings.php:1167
 msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
@@ -7164,19 +7220,6 @@ msgstr "同步首页设置"
 msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
 msgstr "点击此按钮，将 WordPress 首页设置与插件配置同步。"
 
-#: includes/class-fictop-settings.php:1360
-#: includes/class-fictop-settings.php:2938
-msgid "General Settings"
-msgstr "常规设置"
-
-#: includes/class-fictop-settings.php:1375
-msgid "Content Actions Features"
-msgstr "内容互动功能"
-
-#: includes/class-fictop-settings.php:1377
-msgid "Enable or disable specific features for story and chapter interactions."
-msgstr "启用或停用作品和章节的互动功能。"
-
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
 msgid "Enable Comments"
@@ -7186,45 +7229,41 @@ msgstr "启用评论"
 msgid "Allow comments on stories and chapters."
 msgstr "允许在作品和章节中评论。"
 
-#: includes/class-fictop-settings.php:1399
-msgid "Enable guest comments (requires reCAPTCHA)"
-msgstr "允许访客评论（需要 reCAPTCHA）"
+#: includes/admin/class-fictop-options-admin.php:85
+msgid "Comments from visitors"
+msgstr "访客评论"
 
-#: includes/class-fictop-settings.php:1403
-msgid "Configure reCAPTCHA keys below to enable guest comments."
-msgstr "请在下方配置 reCAPTCHA 密钥以允许访客评论。"
-
-#: includes/class-fictop-settings.php:1411
-msgid "Enable Likes"
-msgstr "启用点赞"
+#: includes/admin/class-fictop-options-admin.php:86
+msgid "People without an account can comment too."
+msgstr "没有账户的人也可以评论。"
 
 #: includes/class-fictop-settings.php:1416
 msgid "Allow users to like stories and chapters."
 msgstr "允许用户为作品和章节点赞。"
 
-#: includes/class-fictop-settings.php:1426
-msgid "Enable Dislikes"
-msgstr "启用“点踩”"
-
-#: includes/class-fictop-settings.php:1433
-msgid "Anonymous Vote Limit"
-msgstr "匿名投票上限"
-
 #: includes/class-fictop-settings.php:1437
 msgid "How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit."
 msgstr "同一网络连接每天可有多少位无账号的不同访客为同一章节评分或点赞。设为 0 表示不限制。"
 
-#: includes/class-fictop-settings.php:1443
-msgid "Enable Co-Authors"
-msgstr "启用合著者"
+#: includes/admin/class-fictop-options-admin.php:303
+msgid "visitors per day"
+msgstr "位访客（每天）"
+
+#: includes/admin/class-fictop-options-admin.php:314
+msgid "Time of the daily cleanup"
+msgstr "每日清理的时间"
+
+#: includes/admin/class-fictop-options-admin.php:315
+msgid "Choose a time with few visits."
+msgstr "请选择访问量较少的时间。"
+
+#: includes/admin/class-fictop-options-admin.php:321
+msgid "Help to improve the plugin"
+msgstr "帮助改进插件"
 
 #: includes/class-fictop-settings.php:1448
 msgid "Allow authors to invite co-authors."
 msgstr "允许作者邀请合著者。"
-
-#: includes/class-fictop-settings.php:1455
-msgid "Enable Series"
-msgstr "启用系列"
 
 #: includes/class-fictop-settings.php:1460
 msgid "Allow authors to put different stories in a reading order."
@@ -7233,6 +7272,10 @@ msgstr "允许作者将不同的作品按阅读顺序排列。"
 #: includes/class-fictop-settings.php:1462
 msgid "When disabled, series are hidden but not deleted."
 msgstr "停用后，系列会被隐藏，但不会被删除。"
+
+#: includes/admin/class-fictop-options-admin.php:199
+msgid "Example: the three books of a trilogy"
+msgstr "例如：三部曲中的三本书"
 
 #: includes/class-fictop-settings.php:1467
 msgid "Series Limits"
@@ -7251,10 +7294,6 @@ msgstr "部作品（每个系列）"
 msgid "Use 0 for no limit."
 msgstr "设为 0 表示不限制。"
 
-#: includes/class-fictop-settings.php:1483
-msgid "Enable Collections"
-msgstr "启用合集"
-
 #: includes/class-fictop-settings.php:1488
 msgid "Allow logged-in users to put stories they like in lists."
 msgstr "允许已登录的用户将喜欢的作品整理成列表。"
@@ -7262,6 +7301,10 @@ msgstr "允许已登录的用户将喜欢的作品整理成列表。"
 #: includes/class-fictop-settings.php:1490
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "停用后，合集会被隐藏，但不会被删除。"
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Example: \"To read on holiday\""
+msgstr "例如：“假期阅读”"
 
 #: includes/class-fictop-settings.php:1495
 msgid "Collection Limits"
@@ -7275,41 +7318,45 @@ msgstr "个合集（每位用户）"
 msgid "stories per collection"
 msgstr "部作品（每个合集）"
 
-#: includes/class-fictop-settings.php:1511
-msgid "Enable Licence"
-msgstr "启用许可协议"
-
 #: includes/class-fictop-settings.php:1516
 msgid "Allow authors to set a licence for their stories."
 msgstr "允许作者为作品设置许可协议。"
 
-#: includes/class-fictop-settings.php:1523
-msgid "Enable Tags"
-msgstr "启用标签"
+#: includes/admin/class-fictop-options-admin.php:220
+msgid "Example: anyone can translate the story, if they name the author"
+msgstr "例如：只要注明作者，任何人都可以翻译该作品"
+
+#: includes/admin/class-fictop-options-admin.php:225
+msgid "Images"
+msgstr "图片"
+
+#: includes/admin/class-fictop-options-admin.php:229
+msgid "Send images"
+msgstr "发送图片"
+
+#: includes/admin/class-fictop-options-admin.php:230
+msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
+msgstr "作者可以从自己的设备发送封面和头像。关闭后，他们只能提供其他网站上图片的地址。"
 
 #: includes/class-fictop-settings.php:1528
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "允许作者为作品添加可见和不可见的标签。"
 
-#: includes/class-fictop-settings.php:1535
-msgid "Enable Share Button"
-msgstr "启用分享按钮"
-
 #: includes/class-fictop-settings.php:1540
 msgid "Show share button on stories, chapters, and profiles."
 msgstr "在作品、章节和个人资料中显示分享按钮。"
 
-#: includes/class-fictop-settings.php:1547
-msgid "Enable Reading Mode"
-msgstr "启用阅读模式"
+#: includes/admin/class-fictop-options-admin.php:133
+msgid "News by RSS"
+msgstr "RSS 更新通知"
 
 #: includes/class-fictop-settings.php:1552
 msgid "Show a button on chapters that hides everything except the text."
 msgstr "在章节中显示一个按钮，可隐藏除正文以外的所有内容。"
 
-#: includes/class-fictop-settings.php:1559
-msgid "Enable RSS Feeds"
-msgstr "启用 RSS"
+#: includes/admin/class-fictop-options-admin.php:128
+msgid "Share button"
+msgstr "分享按钮"
 
 #: includes/class-fictop-settings.php:1564
 msgid "Let readers follow new chapters in a feed reader, for the whole site or for one story."
@@ -7321,9 +7368,9 @@ msgstr "允许读者在 RSS 阅读器中关注整个网站或某一部作品的�
 msgid "Feed of the site: %s"
 msgstr "网站 RSS：%s"
 
-#: includes/class-fictop-settings.php:1577
-msgid "Search in Chapter Text"
-msgstr "搜索章节正文"
+#: includes/admin/class-fictop-options-admin.php:140
+msgid "Search inside the chapters"
+msgstr "在章节正文中搜索"
 
 #: includes/class-fictop-settings.php:1582
 msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
@@ -7333,49 +7380,71 @@ msgstr "除标题、简介、作者和标签外，也搜索章节正文。"
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
 msgstr "每 1000 个章节约占用数据库 30 MB。停用后会释放空间。"
 
+#: includes/admin/class-fictop-options-admin.php:147
+msgid "Safety of the readers"
+msgstr "读者安全"
+
 #. translators: 1: number of chapters ready, 2: number of visible chapters
 #: includes/class-fictop-settings.php:1590
 #, php-format
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "可搜索的章节：%1$s / %2$s。"
 
-#: includes/class-fictop-settings.php:1599
-msgid "Enable Content Reporting"
-msgstr "启用内容举报"
+#: includes/admin/class-fictop-options-admin.php:513
+msgid "First turn on the protection against robots."
+msgstr "请先启用机器人防护。"
+
+#: includes/admin/class-fictop-options-admin.php:514
+msgid "Open Protection"
+msgstr "打开“防护”"
+
+#: includes/admin/class-fictop-options-admin.php:569
+msgid "Unit"
+msgstr "单位"
+
+#: includes/admin/class-fictop-options-admin.php:604
+msgid "Do the daily cleanup now"
+msgstr "立即执行每日清理"
+
+#: includes/admin/class-fictop-options-admin.php:605
+msgid "Do not wait for the chosen time."
+msgstr "不必等到所选的时间。"
+
+#: includes/admin/class-fictop-options-admin.php:610
+msgid "Clean up"
+msgstr "清理"
+
+#: includes/admin/class-fictop-options-admin.php:616
+msgid "Go back to the setup wizard"
+msgstr "返回设置向导"
+
+#: includes/admin/class-fictop-options-admin.php:617
+msgid "Repeats the questions of the installation. Your stories are not deleted."
+msgstr "重新显示安装时的问题。您的作品不会被删除。"
+
+#: includes/admin/class-fictop-options-admin.php:620
+msgid "Open the wizard"
+msgstr "打开向导"
+
+#: includes/admin/class-fictop-options-admin.php:625
+msgid "Delete everything"
+msgstr "全部删除"
+
+#: includes/admin/class-fictop-options-admin.php:626
+msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
+msgstr "删除作品、章节、插件页面和设置。账户会保留。此操作无法撤销。"
 
 #: includes/class-fictop-settings.php:1604
 msgid "Allow users to report inappropriate content."
 msgstr "允许用户举报不当内容。"
 
-#: includes/class-fictop-settings.php:1614
-msgid "Allow guest reports (requires reCAPTCHA)"
-msgstr "允许访客举报（需要 reCAPTCHA）"
+#: includes/admin/class-fictop-options-admin.php:157
+msgid "Reports from visitors"
+msgstr "访客举报"
 
-#: includes/class-fictop-settings.php:1618
-msgid "Configure reCAPTCHA keys below to enable guest reports."
-msgstr "请在下方配置 reCAPTCHA 密钥以允许访客举报。"
-
-#: includes/class-fictop-settings.php:1629
-msgid "Taxonomy Management"
-msgstr "分类法管理"
-
-#: includes/class-fictop-settings.php:1631
-msgid "Warnings & Age Classification, Language, Fandoms, and other taxonomy systems are managed from the Taxonomies submenu."
-msgstr "预警和年龄分级、语言、同人圈及其他分类法在“分类法”子菜单中管理。"
-
-#: includes/class-fictop-settings.php:1638
-msgid "Manage Taxonomies"
-msgstr "管理分类法"
-
-#. translators: %s: admin page link
-#: includes/class-fictop-settings.php:1645
-#, php-format
-msgid "Custom taxonomies such as Warnings & Age Classification, Language, and Fandoms can be managed in %s."
-msgstr "预警和年龄分级、语言、同人圈等自定义分类法在 %s 中管理。"
-
-#: includes/class-fictop-settings.php:1646
-msgid "Fictopolis > Taxonomies"
-msgstr "Fictopolis > 分类法"
+#: includes/admin/class-fictop-options-admin.php:158
+msgid "People without an account can report too."
+msgstr "没有账户的人也可以举报。"
 
 #: includes/class-fictop-settings.php:1662
 msgid "Featured Stories Mode"
@@ -7409,33 +7478,9 @@ msgstr "精选作品上限"
 msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
 msgstr "自动精选作品的最大数量。处于上限且得分相同的作品会全部包含。在“两者兼用”模式下，手动选择的作品不计入此上限。"
 
-#: includes/class-fictop-settings.php:1701
-msgid "Maintenance Mode"
-msgstr "维护模式"
-
-#: includes/class-fictop-settings.php:1706
-msgid "Close the fanfiction pages and show the maintenance page. Administrators can still use them."
-msgstr "关闭同人小说页面并显示维护页面。管理员仍可使用这些页面。"
-
-#: includes/class-fictop-settings.php:1714
-msgid "Image Uploads"
-msgstr "图片上传"
-
-#: includes/class-fictop-settings.php:1719
-msgid "Enable users to upload images for story covers and profile avatars"
-msgstr "允许用户上传作品封面和头像图片"
-
-#: includes/class-fictop-settings.php:1721
-msgid "When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it."
-msgstr "停用后，作者只能填写图片 URL，图片不会保存在您的服务器上。有权访问媒体库的用户仍可从中选择图片。"
-
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
 msgstr "图片大小上限"
-
-#: includes/class-fictop-settings.php:1731
-msgid "Image size unit"
-msgstr "图片大小单位"
 
 #. translators: %s: server upload limit, e.g. "8 MB"
 #: includes/class-fictop-settings.php:1739
@@ -7443,25 +7488,69 @@ msgstr "图片大小单位"
 msgid "Larger images are refused. Your server accepts files up to %s."
 msgstr "超过上限的图片会被拒绝。您的服务器接受的文件最大为 %s。"
 
-#: includes/class-fictop-settings.php:1750
-msgid "Daily Cron Hour"
-msgstr "每日任务时间"
+#: includes/admin/class-fictop-options-admin.php:246
+msgid "Stories without new chapters"
+msgstr "没有新章节的作品"
 
-#: includes/class-fictop-settings.php:1760
-msgid "Hour of the day (server time) when daily maintenance tasks should run."
-msgstr "每日维护任务运行的时间（服务器时间）。"
+#: includes/admin/class-fictop-options-admin.php:250
+msgid "Mark as \"On Hiatus\""
+msgstr "标记为“暂停更新”"
 
-#: includes/class-fictop-settings.php:1770
-msgid "Inactivity Thresholds"
-msgstr "不活跃时限"
+#: includes/admin/class-fictop-options-admin.php:251
+msgid "How long an ongoing story can go without changes."
+msgstr "连载中的作品可以多久没有更改。"
 
-#: includes/class-fictop-settings.php:1772
-msgid "Control how long a story must be inactive before its status changes automatically."
-msgstr "设置作品多久未更新后自动更改状态。"
+#: includes/admin/class-fictop-options-admin.php:256
+msgid "Mark as \"Abandoned\""
+msgstr "标记为“已弃坑”"
 
-#: includes/class-fictop-settings.php:1787
-msgid "Ongoing → On Hiatus after"
-msgstr "连载中 → 暂停更新的时限"
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "How long a story on hiatus can go without changes."
+msgstr "暂停更新的作品可以多久没有更改。"
+
+#: includes/admin/class-fictop-options-admin.php:272
+msgid "Protection against robots"
+msgstr "机器人防护"
+
+#: includes/admin/class-fictop-options-admin.php:273
+msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
+msgstr "防止虚假账户和评论中的广告。使用免费的 Google reCAPTCHA v2，它会为您提供两个密钥。"
+
+#: includes/admin/class-fictop-options-admin.php:274
+msgid "Get the keys from Google"
+msgstr "从 Google 获取密钥"
+
+#: includes/admin/class-fictop-options-admin.php:279
+msgid "First key"
+msgstr "第一个密钥"
+
+#: includes/admin/class-fictop-options-admin.php:280
+msgid "Google calls it \"Site key\"."
+msgstr "Google 称之为“网站密钥”。"
+
+#: includes/admin/class-fictop-options-admin.php:285
+msgid "Second key"
+msgstr "第二个密钥"
+
+#: includes/admin/class-fictop-options-admin.php:286
+msgid "Google calls it \"Secret key\". Do not show it to anyone."
+msgstr "Google 称之为“密钥”（Secret key）。请勿向任何人展示。"
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "Ask people with an account too"
+msgstr "也要求有账户的人验证"
+
+#: includes/admin/class-fictop-options-admin.php:291
+msgid "Safer, but less comfortable for your readers."
+msgstr "更安全，但对读者来说不太方便。"
+
+#: includes/admin/class-fictop-options-admin.php:296
+msgid "Votes"
+msgstr "投票"
+
+#: includes/admin/class-fictop-options-admin.php:300
+msgid "Votes of visitors without an account"
+msgstr "无账户访客的投票"
 
 #: includes/class-fictop-settings.php:1793
 #: includes/class-fictop-settings.php:1810
@@ -7478,51 +7567,9 @@ msgstr "周"
 msgid "Months"
 msgstr "个月"
 
-#: includes/class-fictop-settings.php:1797
-msgid "Default: 4 months of inactivity."
-msgstr "默认：4 个月未更新。"
-
-#: includes/class-fictop-settings.php:1804
-msgid "On Hiatus → Abandoned after"
-msgstr "暂停更新 → 已弃坑的时限"
-
-#: includes/class-fictop-settings.php:1814
-msgid "Default: 10 months of inactivity."
-msgstr "默认：10 个月未更新。"
-
-#: includes/class-fictop-settings.php:1824
-msgid "Google reCAPTCHA v2 Settings"
-msgstr "Google reCAPTCHA v2 设置"
-
-#. translators: %s: URL to Google reCAPTCHA admin page
-#: includes/class-fictop-settings.php:1829
-#, php-format
-msgid "Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s"
-msgstr "配置 Google reCAPTCHA v2，保护注册、访客评论和举报免受垃圾信息和滥用。请在 %s 获取密钥"
-
-#: includes/class-fictop-settings.php:1840
-msgid "reCAPTCHA Site Key"
-msgstr "reCAPTCHA 站点密钥"
-
-#: includes/class-fictop-settings.php:1847
-msgid "Enter your reCAPTCHA Site Key (public key)"
-msgstr "输入 reCAPTCHA 站点密钥（公钥）"
-
-#: includes/class-fictop-settings.php:1854
-msgid "reCAPTCHA Secret Key"
-msgstr "reCAPTCHA 密钥"
-
-#: includes/class-fictop-settings.php:1861
-msgid "Enter your reCAPTCHA Secret Key (private key)"
-msgstr "输入 reCAPTCHA 密钥（私钥）"
-
-#: includes/class-fictop-settings.php:1868
-msgid "Enable for Logged-in Users"
-msgstr "对已登录用户启用"
-
-#: includes/class-fictop-settings.php:1873
-msgid "Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)"
-msgstr "已登录用户也需要通过 reCAPTCHA 验证（建议安全要求较高的网站使用）"
+#: includes/admin/class-fictop-options-admin.php:358
+msgid "Example: searching for \"dragon\" finds the chapters that speak of dragons"
+msgstr "例如：搜索“龙”会找到提到龙的章节"
 
 #: includes/class-fictop-settings.php:1881
 #: includes/class-fictop-wizard.php:567
@@ -7530,62 +7577,18 @@ msgstr "已登录用户也需要通过 reCAPTCHA 验证（建议安全要求较�
 msgid "Usage statistics"
 msgstr "使用统计"
 
-#: includes/class-fictop-settings.php:1889
-msgid "Save General Settings"
-msgstr "保存常规设置"
-
-#: includes/class-fictop-settings.php:1896
-msgid "Maintenance Actions"
-msgstr "维护操作"
-
-#: includes/class-fictop-settings.php:1902
-msgid "Run Cron Now"
-msgstr "运行定时任务"
-
-#: includes/class-fictop-settings.php:1908
-msgid "Run Cron Tasks Now"
-msgstr "立即运行定时任务"
-
-#: includes/class-fictop-settings.php:1910
-msgid "Manually trigger all scheduled maintenance tasks."
-msgstr "手动运行所有定时维护任务。"
-
-#: includes/class-fictop-settings.php:1915
-#: includes/class-fictop-settings.php:1926
-msgid "Run Author Demotion Now"
-msgstr "立即更新作者身份"
-
-#. translators: 1: Number of candidates, 2: Total demoted
-#: includes/class-fictop-settings.php:1932
-#, php-format
-msgid "Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d"
-msgstr "公开作品数为 0 的作者会变为读者。当前候选人：%1$d。自动更改总数：%2$d"
-
-#: includes/class-fictop-settings.php:1945
-msgid "Re-run Setup Wizard"
-msgstr "重新运行设置向导"
-
 #: includes/class-fictop-settings.php:1949
 #: includes/class-fictop-templates.php:441
 msgid "Run Setup Wizard"
 msgstr "运行设置向导"
 
-#: includes/class-fictop-settings.php:1952
-msgid "Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content."
-msgstr "重新运行初始向导，以重新配置基本设置、路径和用户角色。不会删除现有的页面和内容。"
-
-#: includes/class-fictop-settings.php:1958
-#: includes/class-fictop-settings.php:1964
-msgid "Delete Data"
-msgstr "删除数据"
-
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "确定要删除所有同人数据吗？此操作无法撤销。"
 
-#: includes/class-fictop-settings.php:1966
-msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
-msgstr "删除所有作品、章节、插件创建的页面以及 fictop 数据表和选项（用户和角色除外），并返回设置向导。"
+#: includes/admin/class-fictop-start-admin.php:30
+msgid "What happens on your site and what needs your attention."
+msgstr "您网站上发生的事情，以及需要您关注的内容。"
 
 #: includes/class-fictop-settings.php:2002
 msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
@@ -7716,16 +7719,6 @@ msgstr "已恢复默认模板。"
 msgid "Cron tasks have been scheduled to run immediately."
 msgstr "定时任务将立即运行。"
 
-#. translators: 1: Number of authors processed, 2: Number of authors demoted
-#: includes/class-fictop-settings.php:2857
-#, php-format
-msgid "Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role."
-msgstr "作者更新完成。已检查的作者：%1$d。变为读者：%2$d。"
-
-#: includes/class-fictop-settings.php:2871
-msgid "Author demotion failed. Class not found."
-msgstr "作者更新失败。未找到类。"
-
 #: includes/class-fictop-settings.php:2880
 msgid "Homepage settings synchronized successfully."
 msgstr "首页设置已同步。"
@@ -7747,12 +7740,6 @@ msgstr "页面的默认内容及必需的短代码已恢复。"
 #: includes/class-fictop-settings.php:2920
 msgid "Failed to restore page content. Please try again or contact support."
 msgstr "无法恢复页面内容。请重试或联系支持。"
-
-#. translators: %s: URL to settings page
-#: includes/class-fictop-settings.php:2937
-#, php-format
-msgid "Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s."
-msgstr "尚未配置 Google reCAPTCHA。在 %s 中添加密钥之前，匿名举报会保持停用。"
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -9420,6 +9407,10 @@ msgstr "此别名与已有的%s别名冲突。"
 msgid "Send statistics about how the plugin works"
 msgstr "发送有关插件运行情况的统计数据"
 
+#: includes/admin/class-fictop-options-admin.php:329
+msgid "Almost nobody needs to change anything here."
+msgstr "几乎没有人需要更改这里的内容。"
+
 #: includes/class-fictop-usage-statistics.php:329
 msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
 msgstr "这些数据让插件作者了解插件的使用情况以及是否存在问题，并帮助改进插件。"
@@ -10148,8 +10139,8 @@ msgid "Full access to all plugin features"
 msgstr "可完全使用插件的所有功能"
 
 #: includes/class-fictop-wizard.php:653
-msgid "No other users found. You can assign roles later from the Users page."
-msgstr "没有其他用户。您可以稍后在“用户”页面分配角色。"
+msgid "No other users found. You can assign roles later from the Members page."
+msgstr "没有其他用户。您可以稍后在“成员”页面分配角色。"
 
 #: includes/class-fictop-wizard.php:686
 msgid "Assign as administrator"
@@ -10251,6 +10242,14 @@ msgstr "允许作者为作品设置许可协议（保留所有权利、Creative 
 #: includes/class-fictop-wizard.php:1106
 msgid "Dislikes"
 msgstr "点踩"
+
+#: includes/admin/class-fictop-options-admin.php:98
+msgid "Add a button to say that you did not like it."
+msgstr "添加一个表示不喜欢的按钮。"
+
+#: includes/admin/class-fictop-options-admin.php:103
+msgid "Read and keep"
+msgstr "阅读和收藏"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13757,7 +13756,7 @@ msgstr "正在重建…"
 msgid "Rebuild failed. Please try again."
 msgstr "重建失败，请重试。"
 
-#: assets/js/admin/settings-general.js:45
+#: assets/js/admin/options.js:45
 msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
 msgstr "注意：停用合著者功能会取消合著者对作品的访问权限。所有受影响的作者和合著者都会收到通知。数据会保留，重新启用此功能后会恢复。"
 
@@ -14483,8 +14482,8 @@ msgid "Nobody can create an account. The accounts that already exist still work.
 msgstr "任何人都无法创建账户。已有的账户仍可使用。"
 
 #: includes/class-fictop-individual-mode.php:145
-msgid "Co-authors, invitations to series, content reports and the Moderation and Users screens are hidden."
-msgstr "合著者、系列邀请、内容举报以及“版务”和“用户”页面将被隐藏。"
+msgid "Co-authors, invitations to series, content reports and the Members and Reports screens are hidden."
+msgstr "合著者、系列邀请、内容举报以及“成员”和“举报”页面将被隐藏。"
 
 #: includes/class-fictop-individual-mode.php:146
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
@@ -14499,8 +14498,8 @@ msgid "For a site with the stories of one person, who does not want to open it t
 msgstr "适合只发布一个人的作品、不想向社区开放的网站。所有人无需账户即可阅读。"
 
 #: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in the general settings, and then choose again whether to have comments and likes."
-msgstr "不会删除任何内容。您可以在常规设置中恢复为社区，然后重新选择是否启用评论和点赞。"
+msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
+msgstr "不会删除任何内容。您可以在“设置 > 作者”中恢复为社区，然后重新选择是否启用评论和点赞。"
 
 #: includes/class-fictop-individual-mode.php:176
 msgid "Individual Use"
@@ -14509,6 +14508,14 @@ msgstr "个人使用"
 #: includes/class-fictop-individual-mode.php:179
 msgid "Only I publish on this site"
 msgstr "只有我在此网站发布作品"
+
+#: includes/admin/class-fictop-options-admin.php:188
+msgid "Write"
+msgstr "写作"
+
+#: includes/admin/class-fictop-options-admin.php:192
+msgid "Write with other people"
+msgstr "与他人一起写作"
 
 #. translators: %s: number of accounts
 #: includes/class-fictop-individual-mode.php:187

@@ -54,7 +54,6 @@ class Fictop_Settings {
 		add_action( 'admin_post_fictop_save_email_templates', array( __CLASS__, 'save_email_templates' ) );
 		add_action( 'admin_post_fictop_save_page_templates', array( __CLASS__, 'save_page_templates' ) );
 		add_action( 'admin_post_fictop_run_cron_now', array( __CLASS__, 'run_cron_now' ) );
-		add_action( 'admin_post_fictop_run_demotion_now', array( __CLASS__, 'run_demotion_now' ) );
 		add_action( 'admin_post_fictop_clear_logs', array( __CLASS__, 'clear_logs' ) );
 		add_action( 'admin_post_fictop_delete_data', array( __CLASS__, 'handle_delete_data' ) );
 		add_action( 'admin_post_fictop_sync_homepage_settings', array( __CLASS__, 'sync_homepage_settings' ) );
@@ -1060,69 +1059,6 @@ class Fictop_Settings {
 	}
 
 	/**
-	 * Render compact statistics cards in a classic WordPress admin style.
-	 *
-	 * @since 1.6.2
-	 * @return void
-	 */
-	private static function render_compact_statistics_cards() {
-		$stats = self::get_statistics( 'all-time' );
-		$cards = array(
-			array(
-				'label' => __( 'Stories', 'fictopolis' ),
-				'value' => $stats['total_stories'],
-				'icon'  => 'dashicons-book',
-			),
-			array(
-				'label' => __( 'Chapters', 'fictopolis' ),
-				'value' => $stats['total_chapters'],
-				'icon'  => 'dashicons-text',
-			),
-			array(
-				'label' => __( 'Authors', 'fictopolis' ),
-				'value' => $stats['total_authors'],
-				'icon'  => 'dashicons-admin-users',
-			),
-			array(
-				'label' => __( 'Readers', 'fictopolis' ),
-				'value' => $stats['active_readers'],
-				'icon'  => 'dashicons-groups',
-			),
-			array(
-				'label' => __( 'Pending Reports', 'fictopolis' ),
-				'value' => $stats['pending_reports'],
-				'icon'  => 'dashicons-warning',
-			),
-			array(
-				'label' => __( 'Suspended Users', 'fictopolis' ),
-				'value' => $stats['suspended_users'],
-				'icon'  => 'dashicons-dismiss',
-			),
-		);
-		if ( Fictop_Individual_Mode::is_active() ) {
-			$cards = array_slice( $cards, 0, 2 );
-		}
-		?>
-		<div class="postbox" style="margin: 12px 0 20px;">
-			<h2 class="hndle" style="padding: 10px 12px;"><span><?php esc_html_e( 'Platform Snapshot', 'fictopolis' ); ?></span></h2>
-			<div class="inside" style="margin: 0; padding: 10px 12px; overflow: hidden;">
-				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; width: 100%;">
-					<?php foreach ( $cards as $card ) : ?>
-						<div class="card" style="max-width: none; min-width: 0; width: 100%; box-sizing: border-box; float: none; margin: 0; padding: 8px 10px;">
-							<div style="display:flex; align-items:center; gap:6px; margin-bottom:4px; color:#646970;">
-								<span class="dashicons <?php echo esc_attr( $card['icon'] ); ?>" aria-hidden="true"></span>
-								<span style="font-size:12px; line-height:1.3;"><?php echo esc_html( $card['label'] ); ?></span>
-							</div>
-							<div style="font-size:20px; line-height:1.1; font-weight:600;"><?php echo esc_html( number_format_i18n( (int) $card['value'] ) ); ?></div>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</div>
-		<?php
-	}
-
-	/**
 	 * Render Homepage Diagnostics tab
 	 *
 	 * Displays comprehensive diagnostic information about homepage configuration
@@ -1338,635 +1274,6 @@ class Fictop_Settings {
 			</div>
 		</div>
 		<?php
-	}
-
-	/**
-	 * Render General settings tab
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_general_settings_tab() {
-		$settings = get_option( self::OPTION_NAME, self::get_default_settings() );
-		?>
-		<div class="fictopolis-settings-tab">
-			<h2><?php esc_html_e( 'General Settings', 'fictopolis' ); ?></h2>
-			<?php self::render_compact_statistics_cards(); ?>
-
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fictop_save_general_settings">
-				<?php wp_nonce_field( 'fictop_general_settings_nonce', 'fictop_general_settings_nonce' ); ?>
-				<?php
-				$recaptcha_site_key = get_option( 'fictop_recaptcha_site_key', '' );
-				$recaptcha_secret_key = get_option( 'fictop_recaptcha_secret_key', '' );
-				$has_recaptcha = ! empty( $recaptcha_site_key ) && ! empty( $recaptcha_secret_key );
-				?>
-
-				<?php Fictop_Individual_Mode::render_settings(); ?>
-
-				<!-- Content Actions Features Section -->
-				<h3><?php esc_html_e( 'Content Actions Features', 'fictopolis' ); ?></h3>
-				<p class="description" style="margin-bottom: 15px;">
-					<?php esc_html_e( 'Enable or disable specific features for story and chapter interactions.', 'fictopolis' ); ?>
-				</p>
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<tr>
-							<th scope="row">
-								<label for="enable_comments"><?php esc_html_e( 'Enable Comments', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_comments" name="fictop_settings[enable_comments]" value="1" <?php checked( isset( $settings['enable_comments'] ) ? $settings['enable_comments'] : true, true ); ?>>
-									<?php esc_html_e( 'Allow comments on stories and chapters.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr id="allow_anonymous_comments_row" style="<?php echo ! empty( $settings['enable_comments'] ) ? '' : 'display:none;'; ?>">
-							<th scope="row"></th>
-							<td style="padding-left: 24px;">
-								<label for="allow_anonymous_comments">
-									<input type="checkbox" id="allow_anonymous_comments" name="fictop_settings[allow_anonymous_comments]" value="1" <?php checked( isset( $settings['allow_anonymous_comments'] ) && $has_recaptcha ? $settings['allow_anonymous_comments'] : false, true ); ?> <?php disabled( ! $has_recaptcha ); ?>>
-									<?php esc_html_e( 'Enable guest comments (requires reCAPTCHA)', 'fictopolis' ); ?>
-								</label>
-								<?php if ( ! $has_recaptcha ) : ?>
-									<p class="description" style="color: #d63638;">
-										<?php esc_html_e( 'Configure reCAPTCHA keys below to enable guest comments.', 'fictopolis' ); ?>
-									</p>
-								<?php endif; ?>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_likes"><?php esc_html_e( 'Enable Likes', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_likes" name="fictop_settings[enable_likes]" value="1" <?php checked( isset( $settings['enable_likes'] ) ? $settings['enable_likes'] : true, true ); ?>>
-									<?php esc_html_e( 'Allow users to like stories and chapters.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr id="enable_dislikes_row" style="<?php echo ! empty( $settings['enable_likes'] ) ? '' : 'display:none;'; ?>">
-							<th scope="row"></th>
-							<td style="padding-left: 24px;">
-								<label for="enable_dislikes">
-									<input type="checkbox" id="enable_dislikes" name="fictop_settings[enable_dislikes]" value="1" <?php checked( isset( $settings['enable_dislikes'] ) ? $settings['enable_dislikes'] : false, true ); ?>>
-									<?php esc_html_e( 'Enable Dislikes', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="anonymous_votes_per_network"><?php esc_html_e( 'Anonymous Vote Limit', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<input type="number" id="anonymous_votes_per_network" name="fictop_settings[anonymous_votes_per_network]" value="<?php echo esc_attr( $settings['anonymous_votes_per_network'] ?? 3 ); ?>" min="0" style="width: 80px;">
-								<p class="description"><?php esc_html_e( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<tr id="enable_coauthors_row">
-							<th scope="row">
-								<label for="fictop_enable_coauthors"><?php esc_html_e( 'Enable Co-Authors', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="fictop_enable_coauthors" name="fictop_settings[enable_coauthors]" value="1" <?php checked( isset( $settings['enable_coauthors'] ) ? $settings['enable_coauthors'] : false, true ); ?>>
-									<?php esc_html_e( 'Allow authors to invite co-authors.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_series"><?php esc_html_e( 'Enable Series', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_series" name="fictop_settings[enable_series]" value="1" <?php checked( $settings['enable_series'] ?? true, true ); ?>>
-									<?php esc_html_e( 'Allow authors to put different stories in a reading order.', 'fictopolis' ); ?>
-								</label>
-								<p class="description"><?php esc_html_e( 'When disabled, series are hidden but not deleted.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Series Limits', 'fictopolis' ); ?></th>
-							<td>
-								<p>
-									<input type="number" id="max_series_per_author" name="fictop_settings[max_series_per_author]" value="<?php echo esc_attr( $settings['max_series_per_author'] ?? 50 ); ?>" min="0" style="width: 80px;">
-									<label for="max_series_per_author"><?php esc_html_e( 'series per author', 'fictopolis' ); ?></label>
-								</p>
-								<p>
-									<input type="number" id="max_stories_per_series" name="fictop_settings[max_stories_per_series]" value="<?php echo esc_attr( $settings['max_stories_per_series'] ?? 50 ); ?>" min="0" style="width: 80px;">
-									<label for="max_stories_per_series"><?php esc_html_e( 'stories per series', 'fictopolis' ); ?></label>
-								</p>
-								<p class="description"><?php esc_html_e( 'Use 0 for no limit.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_collections"><?php esc_html_e( 'Enable Collections', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_collections" name="fictop_settings[enable_collections]" value="1" <?php checked( $settings['enable_collections'] ?? true, true ); ?>>
-									<?php esc_html_e( 'Allow logged-in users to put stories they like in lists.', 'fictopolis' ); ?>
-								</label>
-								<p class="description"><?php esc_html_e( 'When disabled, collections are hidden but not deleted.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Collection Limits', 'fictopolis' ); ?></th>
-							<td>
-								<p>
-									<input type="number" id="max_collections_per_user" name="fictop_settings[max_collections_per_user]" value="<?php echo esc_attr( $settings['max_collections_per_user'] ?? 20 ); ?>" min="0" style="width: 80px;">
-									<label for="max_collections_per_user"><?php esc_html_e( 'collections per user', 'fictopolis' ); ?></label>
-								</p>
-								<p>
-									<input type="number" id="max_stories_per_collection" name="fictop_settings[max_stories_per_collection]" value="<?php echo esc_attr( $settings['max_stories_per_collection'] ?? 100 ); ?>" min="0" style="width: 80px;">
-									<label for="max_stories_per_collection"><?php esc_html_e( 'stories per collection', 'fictopolis' ); ?></label>
-								</p>
-								<p class="description"><?php esc_html_e( 'Use 0 for no limit.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="fictop_enable_licence"><?php esc_html_e( 'Enable Licence', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="fictop_enable_licence" name="fictop_settings[enable_licence]" value="1" <?php checked( isset( $settings['enable_licence'] ) ? $settings['enable_licence'] : false, true ); ?>>
-									<?php esc_html_e( 'Allow authors to set a licence for their stories.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_tags"><?php esc_html_e( 'Enable Tags', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_tags" name="fictop_settings[enable_tags]" value="1" <?php checked( isset( $settings['enable_tags'] ) ? $settings['enable_tags'] : true, true ); ?>>
-									<?php esc_html_e( 'Allow authors to add visible and invisible tags to their stories.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_share"><?php esc_html_e( 'Enable Share Button', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_share" name="fictop_settings[enable_share]" value="1" <?php checked( isset( $settings['enable_share'] ) ? $settings['enable_share'] : true, true ); ?>>
-									<?php esc_html_e( 'Show share button on stories, chapters, and profiles.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_reading_mode"><?php esc_html_e( 'Enable Reading Mode', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_reading_mode" name="fictop_settings[enable_reading_mode]" value="1" <?php checked( $settings['enable_reading_mode'] ?? true, true ); ?>>
-									<?php esc_html_e( 'Show a button on chapters that hides everything except the text.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_feeds"><?php esc_html_e( 'Enable RSS Feeds', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_feeds" name="fictop_settings[enable_feeds]" value="1" <?php checked( $settings['enable_feeds'] ?? true, true ); ?>>
-									<?php esc_html_e( 'Let readers follow new chapters in a feed reader, for the whole site or for one story.', 'fictopolis' ); ?>
-								</label>
-								<p class="description">
-									<?php
-									/* translators: %s: address of the feed */
-									printf( esc_html__( 'Feed of the site: %s', 'fictopolis' ), '<code>' . esc_html( Fictop_Feeds::get_url() ) . '</code>' );
-									?>
-								</p>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="enable_chapter_text_search"><?php esc_html_e( 'Search in Chapter Text', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_chapter_text_search" name="fictop_settings[enable_chapter_text_search]" value="1" <?php checked( $settings['enable_chapter_text_search'] ?? false, true ); ?>>
-									<?php esc_html_e( 'Also search in the text of the chapters, and not only in titles, summaries, authors and tags.', 'fictopolis' ); ?>
-								</label>
-								<p class="description"><?php esc_html_e( 'Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space.', 'fictopolis' ); ?></p>
-								<?php if ( Fictop_Chapter_Text_Index::is_enabled() ) : ?>
-									<?php $text_index = Fictop_Chapter_Text_Index::get_progress(); ?>
-									<p class="description">
-										<?php
-										/* translators: 1: number of chapters ready, 2: number of visible chapters */
-										printf( esc_html__( 'Chapters ready to search: %1$s of %2$s.', 'fictopolis' ), esc_html( number_format_i18n( $text_index['indexed'] ) ), esc_html( number_format_i18n( $text_index['total'] ) ) );
-										?>
-									</p>
-								<?php endif; ?>
-							</td>
-						</tr>
-
-						<tr id="enable_report_row">
-							<th scope="row">
-								<label for="enable_report"><?php esc_html_e( 'Enable Content Reporting', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_report" name="fictop_settings[enable_report]" value="1" <?php checked( isset( $settings['enable_report'] ) ? $settings['enable_report'] : true, true ); ?>>
-									<?php esc_html_e( 'Allow users to report inappropriate content.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<tr id="allow_anonymous_reports_row" style="<?php echo ! empty( $settings['enable_report'] ) ? '' : 'display:none;'; ?>">
-							<th scope="row"></th>
-							<td style="padding-left: 24px;">
-								<label for="allow_anonymous_reports">
-									<input type="checkbox" id="allow_anonymous_reports" name="fictop_settings[allow_anonymous_reports]" value="1" <?php checked( isset( $settings['allow_anonymous_reports'] ) && $has_recaptcha ? $settings['allow_anonymous_reports'] : false, true ); ?> <?php disabled( ! $has_recaptcha ); ?>>
-									<?php esc_html_e( 'Allow guest reports (requires reCAPTCHA)', 'fictopolis' ); ?>
-								</label>
-								<?php if ( ! $has_recaptcha ) : ?>
-									<p class="description" style="color: #d63638;">
-										<?php esc_html_e( 'Configure reCAPTCHA keys below to enable guest reports.', 'fictopolis' ); ?>
-									</p>
-								<?php endif; ?>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-
-				<hr style="margin: 30px 0;">
-
-				<!-- Taxonomy Management Section -->
-				<h3><?php esc_html_e( 'Taxonomy Management', 'fictopolis' ); ?></h3>
-				<p class="description" style="margin-bottom: 15px;">
-					<?php esc_html_e( 'Warnings & Age Classification, Language, Fandoms, and other taxonomy systems are managed from the Taxonomies submenu.', 'fictopolis' ); ?>
-				</p>
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<tr>
-							<th scope="row">
-								<?php esc_html_e( 'Manage Taxonomies', 'fictopolis' ); ?>
-							</th>
-							<td>
-								<p class="description">
-									<?php
-									printf(
-										/* translators: %s: admin page link */
-										esc_html__( 'Custom taxonomies such as Warnings & Age Classification, Language, and Fandoms can be managed in %s.', 'fictopolis' ),
-										'<a href="' . esc_url( admin_url( 'admin.php?page=fictopolis-taxonomies&tab=general' ) ) . '">' . esc_html__( 'Fictopolis > Taxonomies', 'fictopolis' ) . '</a>'
-									);
-									?>
-								</p>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-
-				<hr style="margin: 30px 0;">
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<!-- Featured Stories Mode -->
-						<tr>
-							<th scope="row">
-								<label><?php esc_html_e( 'Featured Stories Mode', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<fieldset>
-									<label>
-										<input type="radio" name="fictop_settings[featured_mode]" value="manual" <?php checked( $settings['featured_mode'], 'manual' ); ?>>
-										<?php esc_html_e( 'Manual', 'fictopolis' ); ?>
-									</label>
-									<p class="description" style="margin-left: 24px; margin-top: 2px;"><?php esc_html_e( 'Admins and moderators manually select featured stories via a button on the story page.', 'fictopolis' ); ?></p>
-									<br>
-									<label>
-										<input type="radio" name="fictop_settings[featured_mode]" value="automatic" <?php checked( $settings['featured_mode'], 'automatic' ); ?>>
-										<?php esc_html_e( 'Automatic', 'fictopolis' ); ?>
-									</label>
-									<p class="description" style="margin-left: 24px; margin-top: 2px;"><?php esc_html_e( 'A daily scoring formula selects top stories based on comments, ratings, likes, views, and follows. Disabled features are excluded from the formula.', 'fictopolis' ); ?></p>
-									<br>
-									<label>
-										<input type="radio" name="fictop_settings[featured_mode]" value="both" <?php checked( $settings['featured_mode'], 'both' ); ?>>
-										<?php esc_html_e( 'Both', 'fictopolis' ); ?>
-									</label>
-									<p class="description" style="margin-left: 24px; margin-top: 2px;"><?php esc_html_e( 'Manual picks always stay. Automatic scoring fills remaining slots up to the cap (manual picks are excluded from the count).', 'fictopolis' ); ?></p>
-								</fieldset>
-							</td>
-						</tr>
-
-						<!-- Maximum Featured Stories -->
-						<tr>
-							<th scope="row">
-								<label for="featured_max_count"><?php esc_html_e( 'Maximum Featured Stories', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<input type="number" id="featured_max_count" name="fictop_settings[featured_max_count]" value="<?php echo esc_attr( $settings['featured_max_count'] ); ?>" min="1" max="50" style="width: 80px;">
-								<p class="description"><?php esc_html_e( 'Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<!-- Maintenance Mode -->
-						<tr>
-							<th scope="row">
-								<label for="maintenance_mode"><?php esc_html_e( 'Maintenance Mode', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="maintenance_mode" name="fictop_settings[maintenance_mode]" value="1" <?php checked( $settings['maintenance_mode'], true ); ?>>
-									<?php esc_html_e( 'Close the fanfiction pages and show the maintenance page. Administrators can still use them.', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<!-- Image Uploads -->
-						<tr>
-							<th scope="row">
-								<label for="enable_image_uploads"><?php esc_html_e( 'Image Uploads', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="enable_image_uploads" name="fictop_settings[enable_image_uploads]" value="1" <?php checked( isset( $settings['enable_image_uploads'] ) ? $settings['enable_image_uploads'] : false, true ); ?>>
-									<?php esc_html_e( 'Enable users to upload images for story covers and profile avatars', 'fictopolis' ); ?>
-								</label>
-								<p class="description"><?php esc_html_e( 'When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<tr id="image_upload_max_row" style="<?php echo ! empty( $settings['enable_image_uploads'] ) ? '' : 'display:none;'; ?>">
-							<th scope="row"></th>
-							<td style="padding-left: 24px;">
-								<?php $image_upload_unit = $settings['image_upload_max_unit'] ?? 'mb'; ?>
-								<label for="image_upload_max_value"><?php esc_html_e( 'Maximum image size', 'fictopolis' ); ?></label>
-								<input type="number" id="image_upload_max_value" name="fictop_settings[image_upload_max_value]" value="<?php echo esc_attr( $settings['image_upload_max_value'] ?? 1 ); ?>" min="1" style="width: 80px;">
-								<select id="image_upload_max_unit" name="fictop_settings[image_upload_max_unit]" aria-label="<?php esc_attr_e( 'Image size unit', 'fictopolis' ); ?>">
-									<option value="kb" <?php selected( $image_upload_unit, 'kb' ); ?>>KB</option>
-									<option value="mb" <?php selected( $image_upload_unit, 'mb' ); ?>>MB</option>
-								</select>
-								<p class="description">
-									<?php
-									printf(
-										/* translators: %s: server upload limit, e.g. "8 MB" */
-										esc_html__( 'Larger images are refused. Your server accepts files up to %s.', 'fictopolis' ),
-										esc_html( size_format( wp_max_upload_size() ) )
-									);
-									?>
-								</p>
-							</td>
-						</tr>
-
-						<!-- WP-Cron Hour -->
-						<tr>
-							<th scope="row">
-								<label for="cron_hour"><?php esc_html_e( 'Daily Cron Hour', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<select id="cron_hour" name="fictop_settings[cron_hour]">
-									<?php for ( $hour = 0; $hour < 24; $hour++ ) : ?>
-										<option value="<?php echo esc_attr( $hour ); ?>" <?php selected( $settings['cron_hour'], $hour ); ?>>
-											<?php echo esc_html( sprintf( '%02d:00', $hour ) ); ?>
-										</option>
-									<?php endfor; ?>
-								</select>
-								<p class="description"><?php esc_html_e( 'Hour of the day (server time) when daily maintenance tasks should run.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-					</tbody>
-				</table>
-
-				<hr style="margin: 30px 0;">
-
-				<!-- Inactivity Thresholds Section -->
-				<h3><?php esc_html_e( 'Inactivity Thresholds', 'fictopolis' ); ?></h3>
-				<p class="description" style="margin-bottom: 15px;">
-					<?php esc_html_e( 'Control how long a story must be inactive before its status changes automatically.', 'fictopolis' ); ?>
-				</p>
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<?php
-						$hiatus_value    = isset( $settings['hiatus_threshold_value'] ) ? absint( $settings['hiatus_threshold_value'] ) : 4;
-						$hiatus_unit     = isset( $settings['hiatus_threshold_unit'] ) ? $settings['hiatus_threshold_unit'] : 'months';
-						$abandoned_value = isset( $settings['abandoned_threshold_value'] ) ? absint( $settings['abandoned_threshold_value'] ) : 10;
-						$abandoned_unit  = isset( $settings['abandoned_threshold_unit'] ) ? $settings['abandoned_threshold_unit'] : 'months';
-						?>
-
-						<!-- Ongoing → On Hiatus threshold -->
-						<tr>
-							<th scope="row">
-								<?php esc_html_e( 'Ongoing → On Hiatus after', 'fictopolis' ); ?>
-							</th>
-							<td>
-								<input type="number" name="fictop_settings[hiatus_threshold_value]"
-									value="<?php echo esc_attr( $hiatus_value ); ?>" min="1" style="width:70px">
-								<select name="fictop_settings[hiatus_threshold_unit]">
-									<option value="days" <?php selected( $hiatus_unit, 'days' ); ?>><?php esc_html_e( 'Days', 'fictopolis' ); ?></option>
-									<option value="weeks" <?php selected( $hiatus_unit, 'weeks' ); ?>><?php esc_html_e( 'Weeks', 'fictopolis' ); ?></option>
-									<option value="months" <?php selected( $hiatus_unit, 'months' ); ?>><?php esc_html_e( 'Months', 'fictopolis' ); ?></option>
-								</select>
-								<p class="description"><?php esc_html_e( 'Default: 4 months of inactivity.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<!-- On Hiatus → Abandoned threshold -->
-						<tr>
-							<th scope="row">
-								<?php esc_html_e( 'On Hiatus → Abandoned after', 'fictopolis' ); ?>
-							</th>
-							<td>
-								<input type="number" name="fictop_settings[abandoned_threshold_value]"
-									value="<?php echo esc_attr( $abandoned_value ); ?>" min="1" style="width:70px">
-								<select name="fictop_settings[abandoned_threshold_unit]">
-									<option value="days" <?php selected( $abandoned_unit, 'days' ); ?>><?php esc_html_e( 'Days', 'fictopolis' ); ?></option>
-									<option value="weeks" <?php selected( $abandoned_unit, 'weeks' ); ?>><?php esc_html_e( 'Weeks', 'fictopolis' ); ?></option>
-									<option value="months" <?php selected( $abandoned_unit, 'months' ); ?>><?php esc_html_e( 'Months', 'fictopolis' ); ?></option>
-								</select>
-								<p class="description"><?php esc_html_e( 'Default: 10 months of inactivity.', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-					</tbody>
-				</table>
-
-				<hr style="margin: 30px 0;">
-
-				<!-- reCAPTCHA Settings Section -->
-				<h3><?php esc_html_e( 'Google reCAPTCHA v2 Settings', 'fictopolis' ); ?></h3>
-				<p class="description" style="margin-bottom: 15px;">
-					<?php
-					printf(
-						/* translators: %s: URL to Google reCAPTCHA admin page */
-						esc_html__( 'Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s', 'fictopolis' ),
-						'<a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener noreferrer">https://www.google.com/recaptcha/admin</a>'
-					);
-					?>
-				</p>
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<!-- reCAPTCHA Site Key -->
-						<tr>
-							<th scope="row">
-								<label for="fictop_recaptcha_site_key"><?php esc_html_e( 'reCAPTCHA Site Key', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<?php
-								$site_key = get_option( 'fictop_recaptcha_site_key', '' );
-								?>
-								<input type="text" id="fictop_recaptcha_site_key" name="fictop_recaptcha_site_key" value="<?php echo esc_attr( $site_key ); ?>" class="regular-text" placeholder="6Lc...">
-								<p class="description"><?php esc_html_e( 'Enter your reCAPTCHA Site Key (public key)', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<!-- reCAPTCHA Secret Key -->
-						<tr>
-							<th scope="row">
-								<label for="fictop_recaptcha_secret_key"><?php esc_html_e( 'reCAPTCHA Secret Key', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<?php
-								$secret_key = get_option( 'fictop_recaptcha_secret_key', '' );
-								?>
-								<input type="password" id="fictop_recaptcha_secret_key" name="fictop_recaptcha_secret_key" value="<?php echo esc_attr( $secret_key ); ?>" class="regular-text" placeholder="6Lc...">
-								<p class="description"><?php esc_html_e( 'Enter your reCAPTCHA Secret Key (private key)', 'fictopolis' ); ?></p>
-							</td>
-						</tr>
-
-						<!-- reCAPTCHA for Logged-in Users -->
-						<tr>
-							<th scope="row">
-								<label for="recaptcha_require_logged_in"><?php esc_html_e( 'Enable for Logged-in Users', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="recaptcha_require_logged_in" name="fictop_settings[recaptcha_require_logged_in]" value="1" <?php checked( $settings['recaptcha_require_logged_in'], true ); ?>>
-									<?php esc_html_e( 'Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)', 'fictopolis' ); ?>
-								</label>
-							</td>
-						</tr>
-
-						<?php if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) : ?>
-							<!-- Usage statistics -->
-							<tr>
-								<th scope="row"><?php esc_html_e( 'Usage statistics', 'fictopolis' ); ?></th>
-								<td><?php Fictop_Usage_Statistics::render_consent( Fictop_Usage_Statistics::is_allowed() ); ?></td>
-							</tr>
-						<?php endif; ?>
-					</tbody>
-				</table>
-
-				<p class="submit">
-					<?php submit_button( __( 'Save General Settings', 'fictopolis' ), 'primary', 'submit', false ); ?>
-				</p>
-			</form>
-
-			<hr>
-
-			<!-- Utility Actions -->
-			<h3><?php esc_html_e( 'Maintenance Actions', 'fictopolis' ); ?></h3>
-
-			<table class="form-table" role="presentation">
-				<tbody>
-					<tr>
-						<th scope="row">
-							<label><?php esc_html_e( 'Run Cron Now', 'fictopolis' ); ?></label>
-						</th>
-						<td>
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline;">
-								<input type="hidden" name="action" value="fictop_run_cron_now">
-								<?php wp_nonce_field( 'fictop_run_cron_now_nonce', 'fictop_run_cron_now_nonce' ); ?>
-								<?php submit_button( __( 'Run Cron Tasks Now', 'fictopolis' ), 'secondary', 'submit', false ); ?>
-							</form>
-							<p class="description"><?php esc_html_e( 'Manually trigger all scheduled maintenance tasks.', 'fictopolis' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row">
-							<label><?php esc_html_e( 'Run Author Demotion Now', 'fictopolis' ); ?></label>
-						</th>
-						<td>
-							<?php
-							// Get demotion statistics
-							if ( class_exists( 'Fictop_Author_Demotion' ) ) {
-								$stats = Fictop_Author_Demotion::get_statistics();
-								?>
-								<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline;">
-									<input type="hidden" name="action" value="fictop_run_demotion_now">
-									<?php wp_nonce_field( 'fictop_run_demotion_now_nonce', 'fictop_run_demotion_now_nonce' ); ?>
-									<?php submit_button( __( 'Run Author Demotion Now', 'fictopolis' ), 'secondary', 'submit', false ); ?>
-								</form>
-								<p class="description">
-									<?php
-									printf(
-										/* translators: 1: Number of candidates, 2: Total demoted */
-										esc_html__( 'Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d', 'fictopolis' ),
-										esc_html( $stats['candidates'] ),
-										esc_html( $stats['total_demoted'] )
-									);
-									?>
-								</p>
-								<?php
-							}
-							?>
-						</td>
-					</tr>
-					<?php if ( current_user_can( 'manage_options' ) ) : ?>
-					<tr>
-						<th scope="row">
-							<label><?php esc_html_e( 'Re-run Setup Wizard', 'fictopolis' ); ?></label>
-						</th>
-						<td>
-							<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictop-setup-wizard' ) ); ?>" class="button button-secondary">
-								<?php esc_html_e( 'Run Setup Wizard', 'fictopolis' ); ?>
-							</a>
-							<p class="description">
-								<?php esc_html_e( 'Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content.', 'fictopolis' ); ?>
-							</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row">
-							<label><?php esc_html_e( 'Delete Data', 'fictopolis' ); ?></label>
-						</th>
-						<td>
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline;">
-								<input type="hidden" name="action" value="fictop_delete_data">
-								<?php wp_nonce_field( 'fictop_delete_data_nonce', 'fictop_delete_data_nonce' ); ?>
-								<?php submit_button( __( 'Delete Data', 'fictopolis' ), 'delete', 'submit', false, array( 'onclick' => "return confirm('" . __( 'Are you sure you want to delete all fanfiction data? This cannot be undone.', 'fictopolis' ) . "')" ) ); ?>
-							</form>
-							<p class="description"><?php esc_html_e( 'Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard.', 'fictopolis' ); ?></p>
-						</td>
-					</tr>
-					<?php endif; ?>
-				</tbody>
-			</table>
-
-		</div>
-		<?php
-		fictop_enqueue_script( 'admin/settings-general', array( 'jquery', 'wp-i18n' ) );
 	}
 
 	/**
@@ -2313,7 +1620,7 @@ class Fictop_Settings {
 	}
 
 	/**
-	 * Save General Settings handler
+	 * Save the options of one tab, or the button of the first screen that closes the site
 	 *
 	 * @since 1.0.0
 	 * @return void
@@ -2330,46 +1637,30 @@ class Fictop_Settings {
 			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 		}
 
-		$old_settings = get_option( self::OPTION_NAME, self::get_default_settings() );
+		$tab       = isset( $_POST['fictop_tab'] ) ? sanitize_key( wp_unslash( $_POST['fictop_tab'] ) ) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_settings() and save_other_options() sanitize it.
+		$submitted = isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ? wp_unslash( $_POST['fictop_settings'] ) : array();
+		if ( 'home' !== $tab && ! isset( Fictop_Options_Admin::get_tabs()[ $tab ] ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
+		}
+
+		// Individual use hides options, so what the form has must be read before saving.
+		$old_settings          = get_option( self::OPTION_NAME, self::get_default_settings() );
 		$was_coauthors_enabled = Fictop_Coauthors::is_enabled();
-
-		// Get and sanitize settings
-		$settings = isset( $_POST['fictop_settings'] ) ? wp_unslash( $_POST['fictop_settings'] ) : array();
-		$prepared_settings = self::prepare_general_settings_submission( $settings, $old_settings );
-		$sanitized_settings = self::sanitize_settings( $prepared_settings );
-
-		// Update settings
-		update_option( self::OPTION_NAME, $sanitized_settings );
-		Fictop_Individual_Mode::sync_ratings( $old_settings, $sanitized_settings );
-		$is_coauthors_enabled = Fictop_Coauthors::is_enabled();
-		self::maybe_dispatch_coauthor_toggle_notifications( $was_coauthors_enabled, $is_coauthors_enabled );
-
-		// Handle reCAPTCHA keys (stored as separate options)
-		if ( isset( $_POST['fictop_recaptcha_site_key'] ) ) {
-			$site_key = sanitize_text_field( wp_unslash( $_POST['fictop_recaptcha_site_key'] ) );
-			update_option( 'fictop_recaptcha_site_key', $site_key );
+		$settings              = Fictop_Options_Admin::merge_submission( $tab, $submitted, $old_settings );
+		if ( ! empty( $settings['individual_mode'] ) && empty( $old_settings['individual_mode'] ) ) {
+			$settings = array_merge( $settings, array_fill_keys( Fictop_Individual_Mode::OFF_AT_START, false ) );
 		}
 
-		if ( isset( $_POST['fictop_recaptcha_secret_key'] ) ) {
-			$secret_key = sanitize_text_field( wp_unslash( $_POST['fictop_recaptcha_secret_key'] ) );
-			update_option( 'fictop_recaptcha_secret_key', $secret_key );
-		}
-
-		if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) {
-			Fictop_Usage_Statistics::set_allowed( ! empty( $_POST[ Fictop_Usage_Statistics::FIELD ] ) );
-		}
+		// The reCAPTCHA keys go first, because without them visitors cannot comment or report.
+		Fictop_Options_Admin::save_other_options( $tab, $submitted );
+		$settings = self::sanitize_settings( $settings );
+		update_option( self::OPTION_NAME, $settings );
+		Fictop_Individual_Mode::sync_ratings( $old_settings, $settings );
+		self::maybe_dispatch_coauthor_toggle_notifications( $was_coauthors_enabled, Fictop_Coauthors::is_enabled() );
 
 		// Redirect with success message
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fictopolis-settings',
-					'tab'     => 'general',
-					'updated' => 'true',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
+		wp_safe_redirect( admin_url( 'home' === $tab ? 'admin.php?page=fictopolis&updated=true' : 'admin.php?page=fictopolis-settings&tab=' . $tab . '&updated=true' ) );
 		exit;
 	}
 
@@ -2391,70 +1682,6 @@ class Fictop_Settings {
 		} elseif ( ! $was_enabled && $is_enabled ) {
 			Fictop_Coauthors::notify_feature_enabled();
 		}
-	}
-
-	/**
-	 * Prepare submitted General-tab settings while preserving settings owned elsewhere.
-	 *
-	 * @since 1.0.0
-	 * @param array $submitted_settings Submitted settings from the General tab.
-	 * @param array $existing_settings  Existing saved settings.
-	 * @return array
-	 */
-	private static function prepare_general_settings_submission( $submitted_settings, $existing_settings ) {
-		$submitted_settings = is_array( $submitted_settings ) ? $submitted_settings : array();
-		$prepared_settings  = is_array( $existing_settings ) ? $existing_settings : self::get_default_settings();
-
-		$checkbox_fields = array(
-			'maintenance_mode',
-			'individual_mode',
-			'recaptcha_require_logged_in',
-			'enable_image_uploads',
-			'enable_comments',
-			'allow_anonymous_comments',
-			'enable_likes',
-			'enable_dislikes',
-			'enable_share',
-			'enable_reading_mode',
-			'enable_feeds',
-			'enable_chapter_text_search',
-			'enable_report',
-			'allow_anonymous_reports',
-			'enable_coauthors',
-			'enable_series',
-			'enable_collections',
-			'enable_licence',
-			'enable_tags',
-		);
-
-		foreach ( $checkbox_fields as $field ) {
-			$prepared_settings[ $field ] = isset( $submitted_settings[ $field ] ) ? $submitted_settings[ $field ] : false;
-		}
-
-		$value_fields = array(
-			'featured_mode',
-			'featured_max_count',
-			'cron_hour',
-			'hiatus_threshold_value',
-			'hiatus_threshold_unit',
-			'abandoned_threshold_value',
-			'abandoned_threshold_unit',
-			'image_upload_max_value',
-			'image_upload_max_unit',
-			'anonymous_votes_per_network',
-			'max_series_per_author',
-			'max_stories_per_series',
-			'max_collections_per_user',
-			'max_stories_per_collection',
-		);
-
-		foreach ( $value_fields as $field ) {
-			if ( isset( $submitted_settings[ $field ] ) ) {
-				$prepared_settings[ $field ] = $submitted_settings[ $field ];
-			}
-		}
-
-		return $prepared_settings;
 	}
 
 	/**
@@ -2493,6 +1720,14 @@ class Fictop_Settings {
 			if ( ! empty( $_POST['fictop_home']['use'] ) ) {
 				Fictop_Home::use_in_main_page();
 			}
+		}
+
+		// Handle the featured stories of the home page
+		if ( isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_settings() sanitizes it.
+			$featured = array_intersect_key( wp_unslash( $_POST['fictop_settings'] ), array_flip( array( 'featured_mode', 'featured_max_count' ) ) );
+			$settings = get_option( self::OPTION_NAME, self::get_default_settings() );
+			update_option( self::OPTION_NAME, self::sanitize_settings( array_merge( $settings, $featured ) ) );
 		}
 
 		// Handle the information that each page shows. The hidden field sends the group when nothing is ticked.
@@ -2707,7 +1942,7 @@ class Fictop_Settings {
 			add_query_arg(
 				array(
 					'page'       => 'fictopolis-settings',
-					'tab'        => 'general',
+					'tab'        => 'advanced',
 					'cron_run'   => 'true',
 				),
 				admin_url( 'admin.php' )
@@ -2760,35 +1995,6 @@ class Fictop_Settings {
 			<?php
 		}
 
-		// Success message for author demotion
-		if ( isset( $_GET['demotion_run'] ) && 'true' === $_GET['demotion_run'] ) {
-			$processed = isset( $_GET['demotion_processed'] ) ? absint( $_GET['demotion_processed'] ) : 0;
-			$demoted = isset( $_GET['demotion_demoted'] ) ? absint( $_GET['demotion_demoted'] ) : 0;
-			?>
-			<div class="notice notice-success is-dismissible">
-				<p>
-					<?php
-					printf(
-						/* translators: 1: Number of authors processed, 2: Number of authors demoted */
-						esc_html__( 'Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role.', 'fictopolis' ),
-						esc_html( $processed ),
-						esc_html( $demoted )
-					);
-					?>
-				</p>
-			</div>
-			<?php
-		}
-
-		// Error message for author demotion
-		if ( isset( $_GET['demotion_run'] ) && 'false' === $_GET['demotion_run'] ) {
-			?>
-			<div class="notice error-message is-dismissible">
-				<p><?php esc_html_e( 'Author demotion failed. Class not found.', 'fictopolis' ); ?></p>
-			</div>
-			<?php
-		}
-
 		// Success message for homepage settings synced
 		if ( isset( $_GET['synced'] ) && '1' === $_GET['synced'] ) {
 			?>
@@ -2836,28 +2042,6 @@ class Fictop_Settings {
 				<p><?php esc_html_e( 'Failed to restore page content. Please try again or contact support.', 'fictopolis' ); ?></p>
 			</div>
 			<?php
-		}
-
-		// Warning for missing reCAPTCHA keys (only show on settings page)
-		if ( isset( $_GET['page'] ) && 'fictopolis-settings' === $_GET['page'] ) {
-			$site_key = get_option( 'fictop_recaptcha_site_key', '' );
-			$secret_key = get_option( 'fictop_recaptcha_secret_key', '' );
-
-			if ( ( empty( $site_key ) || empty( $secret_key ) ) && ! Fictop_Individual_Mode::is_active() ) {
-				?>
-				<div class="notice notice-warning is-dismissible">
-					<p>
-						<?php
-						printf(
-							/* translators: %s: URL to settings page */
-							esc_html__( 'Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s.', 'fictopolis' ),
-							'<a href="' . esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=general' ) ) . '#fictop_recaptcha_site_key">' . esc_html__( 'General Settings', 'fictopolis' ) . '</a>'
-						);
-						?>
-					</p>
-				</div>
-				<?php
-			}
 		}
 	}
 
@@ -3162,63 +2346,6 @@ class Fictop_Settings {
 		Fictop_Security::clear_security_logs();
 
 		wp_safe_redirect( admin_url( 'admin.php?page=fictopolis-settings&tab=logs&logs_cleared=1' ) );
-		exit;
-	}
-
-
-
-
-	/**
-	 * Run Author Demotion Now handler
-	 *
-	 * Manually triggers author demotion for all authors with 0 published stories.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function run_demotion_now() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fictop_run_demotion_now_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_run_demotion_now_nonce'] ) ), 'fictop_run_demotion_now_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Run manual demotion (no batch limit)
-		if ( class_exists( 'Fictop_Author_Demotion' ) ) {
-			$result = Fictop_Author_Demotion::run_manual();
-
-			// Redirect with success message
-			wp_safe_redirect(
-				add_query_arg(
-					array(
-						'page'              => 'fictopolis-settings',
-						'tab'               => 'general',
-						'demotion_run'      => 'true',
-						'demotion_processed' => $result['processed'],
-						'demotion_demoted'   => $result['demoted'],
-					),
-					admin_url( 'admin.php' )
-				)
-			);
-			exit;
-		}
-
-		// If class not found, redirect with error
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'         => 'fictopolis-settings',
-					'tab'          => 'general',
-					'demotion_run' => 'false',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
 		exit;
 	}
 

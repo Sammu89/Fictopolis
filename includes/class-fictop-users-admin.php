@@ -225,7 +225,7 @@ class Fictop_Users_List_Table extends WP_List_Table {
 		if ( $count > 0 ) {
 			$stories_url = add_query_arg(
 				array(
-					'page'          => 'fictopolis',
+					'page'          => 'fictopolis-stories',
 					'author_filter' => $item->ID,
 				),
 				admin_url( 'admin.php' )

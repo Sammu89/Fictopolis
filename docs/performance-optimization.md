@@ -56,6 +56,6 @@ Plugin sets appropriate cache headers:
 ## Transient System
 - Indefinite-lifetime transients for story validity, chapter counts, etc.
 - Hybrid invalidation: Individual (on single change) vs. bulk (on taxonomy changes, etc.).
-- Manual cleanup utility in Settings > General.
+- Manual cleanup utility in Settings > Cache.
 
 For large-scale data (e.g., follows), see features.md.

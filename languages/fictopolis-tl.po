@@ -1305,31 +1305,15 @@ msgstr "Listahan ng mga kuwento"
 msgid "Settings"
 msgstr "Mga setting"
 
-#: includes/class-fictop-admin.php:123
-#: includes/class-fictop-admin.php:124
-msgid "Layout"
-msgstr "Itsura"
+#: includes/class-fictop-admin.php:115
+msgid "Help"
+msgstr "Tulong"
 
 #: includes/class-fictop-admin.php:134
 #: includes/class-fictop-admin.php:135
 #: includes/class-fictop-moderation.php:311
 msgid "Users"
 msgstr "Mga user"
-
-#: includes/class-fictop-admin.php:145
-#: includes/class-fictop-admin.php:146
-msgid "Taxonomies"
-msgstr "Mga taxonomy"
-
-#: includes/class-fictop-admin.php:159
-#: includes/class-fictop-admin.php:160
-msgid "Moderation"
-msgstr "Moderasyon"
-
-#: includes/class-fictop-admin.php:170
-#: includes/class-fictop-admin.php:171
-msgid "Documentation"
-msgstr "Dokumentasyon"
 
 #: includes/class-fictop-admin.php:182
 #: includes/class-fictop-admin.php:183
@@ -1581,6 +1565,10 @@ msgstr "Magdagdag ng kuwento"
 msgid "Search Stories"
 msgstr "Maghanap ng kuwento"
 
+#: includes/class-fictop-admin.php:414
+msgid "Export and import"
+msgstr "Mag-export at mag-import"
+
 #: includes/class-fictop-admin.php:477
 #: includes/class-fictop-admin.php:558
 #: includes/class-fictop-taxonomies-admin.php:101
@@ -1598,10 +1586,6 @@ msgstr "Mga estadistika at status"
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "Cache"
-
-#: includes/class-fictop-admin.php:489
-msgid "Import / Export"
-msgstr "Import / Export"
 
 #: includes/class-fictop-admin.php:492
 msgid "Logs"
@@ -1845,10 +1829,6 @@ msgstr "Fictopolis:"
 #, php-format
 msgid "Waiting for moderation: %s."
 msgstr "Naghihintay ng moderasyon: %s."
-
-#: includes/class-fictop-admin.php:1056
-msgid "Open Moderation"
-msgstr "Buksan ang moderasyon"
 
 #: includes/class-fictop-ajax-handlers.php:311
 #: includes/class-fictop-ajax-handlers.php:448
@@ -4039,6 +4019,67 @@ msgstr "Mga view"
 msgid "Chapters"
 msgstr "Mga kabanata"
 
+#. translators: %s: number of reports
+#: includes/admin/class-fictop-start-admin.php:82
+#, php-format
+msgid "%s report to see"
+msgid_plural "%s reports to see"
+msgstr[0] "%s report na titingnan"
+msgstr[1] "%s report na titingnan"
+
+#: includes/admin/class-fictop-start-admin.php:83
+msgid "Readers say that this content may break the rules."
+msgstr "Sinasabi ng mga mambabasa na maaaring labag sa mga patakaran ang content na ito."
+
+#: includes/admin/class-fictop-start-admin.php:84
+#: includes/class-fictop-admin.php:1025
+msgid "See reports"
+msgstr "Tingnan ang mga report"
+
+#. translators: %s: number of messages
+#: includes/admin/class-fictop-start-admin.php:90
+#, php-format
+msgid "%s message from an author"
+msgid_plural "%s messages from authors"
+msgstr[0] "%s mensahe mula sa isang may-akda"
+msgstr[1] "%s mensahe mula sa mga may-akda"
+
+#: includes/admin/class-fictop-start-admin.php:91
+msgid "An author wrote about something that was blocked."
+msgstr "Sumulat ang isang may-akda tungkol sa bagay na na-block."
+
+#: includes/admin/class-fictop-start-admin.php:92
+msgid "Read messages"
+msgstr "Basahin ang mga mensahe"
+
+#: includes/admin/class-fictop-start-admin.php:99
+msgid "Needs your attention"
+msgstr "Nangangailangan ng pansin mo"
+
+#: includes/admin/class-fictop-start-admin.php:101
+msgid "There are no reports or messages to answer."
+msgstr "Walang report o mensaheng dapat sagutin."
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "The site is closed for works"
+msgstr "Sarado ang site para sa pag-aayos"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "Close the site for works"
+msgstr "Isara ang site para sa pag-aayos"
+
+#: includes/admin/class-fictop-start-admin.php:131
+msgid "Visitors see a notice that the site will be back soon. Only administrators can still enter."
+msgstr "Makakakita ang mga bisita ng abiso na malapit nang bumalik ang site. Mga administrator lang ang makakapasok pa rin."
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Open the site"
+msgstr "Buksan ang site"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Close the site"
+msgstr "Isara ang site"
+
 #: includes/class-fictop-database-setup.php:1361
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
@@ -5207,6 +5248,10 @@ msgstr "Walang nakalaang karapatan. Kahit sino ay puwedeng gumamit, magbago o ma
 #: includes/functions.php:3565
 msgid "Home"
 msgstr "Home"
+
+#: includes/class-fictop-admin.php:108
+msgid "Categories"
+msgstr "Mga kategorya"
 
 #: includes/class-fictop-menu.php:75
 #: includes/functions.php:3501
@@ -7024,21 +7069,34 @@ msgstr "Gumagamit ng filter na “template_include” para piliin ang huling tem
 msgid "Authors"
 msgstr "Mga may-akda"
 
+#: includes/admin/class-fictop-options-admin.php:28
+msgid "Protection"
+msgstr "Proteksyon"
+
+#: includes/admin/class-fictop-options-admin.php:29
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "Advanced"
+msgstr "Advanced"
+
+#: includes/admin/class-fictop-options-admin.php:64
+msgid "Accounts"
+msgstr "Mga account"
+
+#: includes/admin/class-fictop-options-admin.php:69
+msgid "Visitors can create an account"
+msgstr "Makakagawa ng account ang mga bisita"
+
+#: includes/admin/class-fictop-options-admin.php:70
+msgid "Readers need an account to follow stories, and authors to publish them."
+msgstr "Kailangan ng mga mambabasa ng account para masundan ang mga kuwento, at ng mga may-akda para mailathala ang mga ito."
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "React to stories"
+msgstr "Tumugon sa mga kuwento"
+
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "Mga mambabasa"
-
-#: includes/class-fictop-settings.php:1099
-msgid "Pending Reports"
-msgstr "Mga nakabinbing report"
-
-#: includes/class-fictop-settings.php:1104
-msgid "Suspended Users"
-msgstr "Mga suspendidong user"
-
-#: includes/class-fictop-settings.php:1114
-msgid "Platform Snapshot"
-msgstr "Buod ng plataporma"
 
 #: includes/class-fictop-settings.php:1167
 msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
@@ -7180,19 +7238,6 @@ msgstr "I-sync ang mga setting ng homepage"
 msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
 msgstr "I-click ang button na ito para i-sync ang mga setting ng homepage ng WordPress sa configuration ng plugin."
 
-#: includes/class-fictop-settings.php:1360
-#: includes/class-fictop-settings.php:2938
-msgid "General Settings"
-msgstr "Pangkalahatang setting"
-
-#: includes/class-fictop-settings.php:1375
-msgid "Content Actions Features"
-msgstr "Mga feature ng interaksyon sa nilalaman"
-
-#: includes/class-fictop-settings.php:1377
-msgid "Enable or disable specific features for story and chapter interactions."
-msgstr "I-on o i-off ang mga feature ng interaksyon sa mga kuwento at kabanata."
-
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
 msgid "Enable Comments"
@@ -7202,45 +7247,41 @@ msgstr "I-on ang mga komento"
 msgid "Allow comments on stories and chapters."
 msgstr "Payagan ang mga komento sa mga kuwento at kabanata."
 
-#: includes/class-fictop-settings.php:1399
-msgid "Enable guest comments (requires reCAPTCHA)"
-msgstr "Payagan ang mga komento ng bisita (kailangan ng reCAPTCHA)"
+#: includes/admin/class-fictop-options-admin.php:85
+msgid "Comments from visitors"
+msgstr "Mga komento mula sa mga bisita"
 
-#: includes/class-fictop-settings.php:1403
-msgid "Configure reCAPTCHA keys below to enable guest comments."
-msgstr "I-configure ang mga reCAPTCHA key sa ibaba para payagan ang mga komento ng bisita."
-
-#: includes/class-fictop-settings.php:1411
-msgid "Enable Likes"
-msgstr "I-on ang mga like"
+#: includes/admin/class-fictop-options-admin.php:86
+msgid "People without an account can comment too."
+msgstr "Makakapagkomento rin ang mga taong walang account."
 
 #: includes/class-fictop-settings.php:1416
 msgid "Allow users to like stories and chapters."
 msgstr "Payagan ang mga user na mag-like ng mga kuwento at kabanata."
 
-#: includes/class-fictop-settings.php:1426
-msgid "Enable Dislikes"
-msgstr "I-on ang “dislike”"
-
-#: includes/class-fictop-settings.php:1433
-msgid "Anonymous Vote Limit"
-msgstr "Limitasyon ng mga anonymous na boto"
-
 #: includes/class-fictop-settings.php:1437
 msgid "How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit."
 msgstr "Ilang magkakaibang bisitang walang account ang puwedeng mag-rate o mag-like ng parehong kabanata, bawat araw, mula sa iisang koneksyon sa internet. Gamitin ang 0 para walang limitasyon."
 
-#: includes/class-fictop-settings.php:1443
-msgid "Enable Co-Authors"
-msgstr "I-on ang mga kasamang may-akda"
+#: includes/admin/class-fictop-options-admin.php:303
+msgid "visitors per day"
+msgstr "bisita bawat araw"
+
+#: includes/admin/class-fictop-options-admin.php:314
+msgid "Time of the daily cleanup"
+msgstr "Oras ng araw-araw na paglilinis"
+
+#: includes/admin/class-fictop-options-admin.php:315
+msgid "Choose a time with few visits."
+msgstr "Pumili ng oras na kaunti ang bumibisita."
+
+#: includes/admin/class-fictop-options-admin.php:321
+msgid "Help to improve the plugin"
+msgstr "Tumulong na pagandahin ang plugin"
 
 #: includes/class-fictop-settings.php:1448
 msgid "Allow authors to invite co-authors."
 msgstr "Payagan ang mga may-akda na mag-imbita ng mga kasamang may-akda."
-
-#: includes/class-fictop-settings.php:1455
-msgid "Enable Series"
-msgstr "I-on ang mga serye"
 
 #: includes/class-fictop-settings.php:1460
 msgid "Allow authors to put different stories in a reading order."
@@ -7249,6 +7290,10 @@ msgstr "Payagan ang mga may-akda na pagsunod-sunurin ang iba't ibang kuwento ayo
 #: includes/class-fictop-settings.php:1462
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Kapag naka-off, nakatago ang mga serye pero hindi nabubura."
+
+#: includes/admin/class-fictop-options-admin.php:199
+msgid "Example: the three books of a trilogy"
+msgstr "Halimbawa: ang tatlong aklat ng isang trilogy"
 
 #: includes/class-fictop-settings.php:1467
 msgid "Series Limits"
@@ -7267,10 +7312,6 @@ msgstr "kuwento bawat serye"
 msgid "Use 0 for no limit."
 msgstr "Gamitin ang 0 para walang limitasyon."
 
-#: includes/class-fictop-settings.php:1483
-msgid "Enable Collections"
-msgstr "I-on ang mga koleksyon"
-
 #: includes/class-fictop-settings.php:1488
 msgid "Allow logged-in users to put stories they like in lists."
 msgstr "Payagan ang mga naka-login na user na ilagay sa mga listahan ang mga kuwentong gusto nila."
@@ -7278,6 +7319,10 @@ msgstr "Payagan ang mga naka-login na user na ilagay sa mga listahan ang mga kuw
 #: includes/class-fictop-settings.php:1490
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Kapag naka-off, nakatago ang mga koleksyon pero hindi nabubura."
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Example: \"To read on holiday\""
+msgstr "Halimbawa: “Babasahin sa bakasyon”"
 
 #: includes/class-fictop-settings.php:1495
 msgid "Collection Limits"
@@ -7291,41 +7336,45 @@ msgstr "koleksyon bawat user"
 msgid "stories per collection"
 msgstr "kuwento bawat koleksyon"
 
-#: includes/class-fictop-settings.php:1511
-msgid "Enable Licence"
-msgstr "I-on ang lisensya"
-
 #: includes/class-fictop-settings.php:1516
 msgid "Allow authors to set a licence for their stories."
 msgstr "Payagan ang mga may-akda na magtakda ng lisensya para sa kanilang mga kuwento."
 
-#: includes/class-fictop-settings.php:1523
-msgid "Enable Tags"
-msgstr "I-on ang mga tag"
+#: includes/admin/class-fictop-options-admin.php:220
+msgid "Example: anyone can translate the story, if they name the author"
+msgstr "Halimbawa: puwedeng isalin ng kahit sino ang kuwento, basta’t babanggitin ang may-akda"
+
+#: includes/admin/class-fictop-options-admin.php:225
+msgid "Images"
+msgstr "Mga larawan"
+
+#: includes/admin/class-fictop-options-admin.php:229
+msgid "Send images"
+msgstr "Magpadala ng mga larawan"
+
+#: includes/admin/class-fictop-options-admin.php:230
+msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
+msgstr "Makakapagpadala ang mga may-akda ng mga pabalat at larawan sa profile mula sa device nila. Kapag naka-off ito, ang address lang ng larawang nasa ibang site ang maibibigay nila."
 
 #: includes/class-fictop-settings.php:1528
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "Payagan ang mga may-akda na magdagdag ng mga nakikita at nakatagong tag sa kanilang mga kuwento."
 
-#: includes/class-fictop-settings.php:1535
-msgid "Enable Share Button"
-msgstr "I-on ang button ng pagbabahagi"
-
 #: includes/class-fictop-settings.php:1540
 msgid "Show share button on stories, chapters, and profiles."
 msgstr "Ipakita ang button ng pagbabahagi sa mga kuwento, kabanata at profile."
 
-#: includes/class-fictop-settings.php:1547
-msgid "Enable Reading Mode"
-msgstr "I-on ang reading mode"
+#: includes/admin/class-fictop-options-admin.php:133
+msgid "News by RSS"
+msgstr "Balita sa RSS"
 
 #: includes/class-fictop-settings.php:1552
 msgid "Show a button on chapters that hides everything except the text."
 msgstr "Magpakita sa mga kabanata ng button na nagtatago ng lahat maliban sa teksto."
 
-#: includes/class-fictop-settings.php:1559
-msgid "Enable RSS Feeds"
-msgstr "I-on ang RSS"
+#: includes/admin/class-fictop-options-admin.php:128
+msgid "Share button"
+msgstr "Button na ibahagi"
 
 #: includes/class-fictop-settings.php:1564
 msgid "Let readers follow new chapters in a feed reader, for the whole site or for one story."
@@ -7337,9 +7386,9 @@ msgstr "Payagan ang mga mambabasa na masubaybayan ang mga bagong kabanata sa RSS
 msgid "Feed of the site: %s"
 msgstr "RSS ng site: %s"
 
-#: includes/class-fictop-settings.php:1577
-msgid "Search in Chapter Text"
-msgstr "Paghahanap sa teksto ng mga kabanata"
+#: includes/admin/class-fictop-options-admin.php:140
+msgid "Search inside the chapters"
+msgstr "Maghanap sa loob ng mga kabanata"
 
 #: includes/class-fictop-settings.php:1582
 msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
@@ -7349,49 +7398,71 @@ msgstr "Maghanap din sa teksto ng mga kabanata, hindi lang sa mga pamagat, buod,
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
 msgstr "Gumagamit ng mga 30 MB sa database bawat 1000 kabanata. Kapag in-off, mababakante ang espasyo."
 
+#: includes/admin/class-fictop-options-admin.php:147
+msgid "Safety of the readers"
+msgstr "Kaligtasan ng mga mambabasa"
+
 #. translators: 1: number of chapters ready, 2: number of visible chapters
 #: includes/class-fictop-settings.php:1590
 #, php-format
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "Mga kabanatang handa nang hanapin: %1$s sa %2$s."
 
-#: includes/class-fictop-settings.php:1599
-msgid "Enable Content Reporting"
-msgstr "I-on ang mga report ng nilalaman"
+#: includes/admin/class-fictop-options-admin.php:513
+msgid "First turn on the protection against robots."
+msgstr "I-on muna ang proteksyon laban sa mga robot."
+
+#: includes/admin/class-fictop-options-admin.php:514
+msgid "Open Protection"
+msgstr "Buksan ang Proteksyon"
+
+#: includes/admin/class-fictop-options-admin.php:569
+msgid "Unit"
+msgstr "Yunit"
+
+#: includes/admin/class-fictop-options-admin.php:604
+msgid "Do the daily cleanup now"
+msgstr "Gawin ngayon ang araw-araw na paglilinis"
+
+#: includes/admin/class-fictop-options-admin.php:605
+msgid "Do not wait for the chosen time."
+msgstr "Huwag nang hintayin ang napiling oras."
+
+#: includes/admin/class-fictop-options-admin.php:610
+msgid "Clean up"
+msgstr "Maglinis"
+
+#: includes/admin/class-fictop-options-admin.php:616
+msgid "Go back to the setup wizard"
+msgstr "Bumalik sa setup wizard"
+
+#: includes/admin/class-fictop-options-admin.php:617
+msgid "Repeats the questions of the installation. Your stories are not deleted."
+msgstr "Inuulit ang mga tanong sa pag-install. Hindi mabubura ang mga kuwento mo."
+
+#: includes/admin/class-fictop-options-admin.php:620
+msgid "Open the wizard"
+msgstr "Buksan ang wizard"
+
+#: includes/admin/class-fictop-options-admin.php:625
+msgid "Delete everything"
+msgstr "Burahin ang lahat"
+
+#: includes/admin/class-fictop-options-admin.php:626
+msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
+msgstr "Binubura ang mga kuwento, ang mga kabanata, ang mga pahina ng plugin at ang mga setting. Mananatili ang mga account. Hindi na ito mababawi."
 
 #: includes/class-fictop-settings.php:1604
 msgid "Allow users to report inappropriate content."
 msgstr "Payagan ang mga user na mag-report ng hindi angkop na nilalaman."
 
-#: includes/class-fictop-settings.php:1614
-msgid "Allow guest reports (requires reCAPTCHA)"
-msgstr "Payagan ang mga report ng bisita (kailangan ng reCAPTCHA)"
+#: includes/admin/class-fictop-options-admin.php:157
+msgid "Reports from visitors"
+msgstr "Mga report mula sa mga bisita"
 
-#: includes/class-fictop-settings.php:1618
-msgid "Configure reCAPTCHA keys below to enable guest reports."
-msgstr "I-configure ang mga reCAPTCHA key sa ibaba para payagan ang mga report ng bisita."
-
-#: includes/class-fictop-settings.php:1629
-msgid "Taxonomy Management"
-msgstr "Pamamahala ng mga taxonomy"
-
-#: includes/class-fictop-settings.php:1631
-msgid "Warnings & Age Classification, Language, Fandoms, and other taxonomy systems are managed from the Taxonomies submenu."
-msgstr "Pinamamahalaan sa submenu na “Mga taxonomy” ang mga babala at rating ng edad, wika, fandom at iba pang taxonomy."
-
-#: includes/class-fictop-settings.php:1638
-msgid "Manage Taxonomies"
-msgstr "Pamahalaan ang mga taxonomy"
-
-#. translators: %s: admin page link
-#: includes/class-fictop-settings.php:1645
-#, php-format
-msgid "Custom taxonomies such as Warnings & Age Classification, Language, and Fandoms can be managed in %s."
-msgstr "Pinamamahalaan sa %s ang mga custom na taxonomy, gaya ng mga babala at rating ng edad, wika at fandom."
-
-#: includes/class-fictop-settings.php:1646
-msgid "Fictopolis > Taxonomies"
-msgstr "Fictopolis > Mga taxonomy"
+#: includes/admin/class-fictop-options-admin.php:158
+msgid "People without an account can report too."
+msgstr "Makakapag-report din ang mga taong walang account."
 
 #: includes/class-fictop-settings.php:1662
 msgid "Featured Stories Mode"
@@ -7425,33 +7496,9 @@ msgstr "Pinakamaraming tampok na kuwento"
 msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
 msgstr "Pinakamaraming kuwentong awtomatikong itatampok. Isasama lahat ng kuwentong magkakapantay sa limitasyon. Sa mode na “Pareho”, hindi binibilang dito ang mga manual na pinili."
 
-#: includes/class-fictop-settings.php:1701
-msgid "Maintenance Mode"
-msgstr "Maintenance mode"
-
-#: includes/class-fictop-settings.php:1706
-msgid "Close the fanfiction pages and show the maintenance page. Administrators can still use them."
-msgstr "Isinasara ang mga pahina ng fanfiction at ipinapakita ang pahina ng maintenance. Magagamit pa rin ang mga ito ng mga administrator."
-
-#: includes/class-fictop-settings.php:1714
-msgid "Image Uploads"
-msgstr "Pag-upload ng larawan"
-
-#: includes/class-fictop-settings.php:1719
-msgid "Enable users to upload images for story covers and profile avatars"
-msgstr "Payagan ang mga user na mag-upload ng mga larawan para sa pabalat ng kuwento at avatar"
-
-#: includes/class-fictop-settings.php:1721
-msgid "When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it."
-msgstr "Kapag naka-off, URL lang ng larawan ang mailalagay ng mga may-akda, at hindi iniimbak sa server mo ang mga larawan. Makapipili pa rin ng larawan sa media library ang mga user na may access dito."
-
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
 msgstr "Pinakamalaking sukat ng larawan"
-
-#: includes/class-fictop-settings.php:1731
-msgid "Image size unit"
-msgstr "Unit ng sukat ng larawan"
 
 #. translators: %s: server upload limit, e.g. "8 MB"
 #: includes/class-fictop-settings.php:1739
@@ -7459,25 +7506,69 @@ msgstr "Unit ng sukat ng larawan"
 msgid "Larger images are refused. Your server accepts files up to %s."
 msgstr "Tinatanggihan ang mas malalaking larawan. Tumatanggap ang server mo ng mga file na hanggang %s."
 
-#: includes/class-fictop-settings.php:1750
-msgid "Daily Cron Hour"
-msgstr "Oras ng araw-araw na gawain"
+#: includes/admin/class-fictop-options-admin.php:246
+msgid "Stories without new chapters"
+msgstr "Mga kuwentong walang bagong kabanata"
 
-#: includes/class-fictop-settings.php:1760
-msgid "Hour of the day (server time) when daily maintenance tasks should run."
-msgstr "Oras ng araw (ng server) kung kailan tatakbo ang mga araw-araw na gawain sa maintenance."
+#: includes/admin/class-fictop-options-admin.php:250
+msgid "Mark as \"On Hiatus\""
+msgstr "Markahan bilang “Naka-hiatus”"
 
-#: includes/class-fictop-settings.php:1770
-msgid "Inactivity Thresholds"
-msgstr "Mga limitasyon ng kawalan ng aktibidad"
+#: includes/admin/class-fictop-options-admin.php:251
+msgid "How long an ongoing story can go without changes."
+msgstr "Gaano katagal puwedeng walang pagbabago ang isang tuloy-tuloy na kuwento."
 
-#: includes/class-fictop-settings.php:1772
-msgid "Control how long a story must be inactive before its status changes automatically."
-msgstr "Itakda kung gaano katagal dapat walang aktibidad ang isang kuwento bago awtomatikong magbago ang status nito."
+#: includes/admin/class-fictop-options-admin.php:256
+msgid "Mark as \"Abandoned\""
+msgstr "Markahan bilang “Inabandona”"
 
-#: includes/class-fictop-settings.php:1787
-msgid "Ongoing → On Hiatus after"
-msgstr "Patuloy pa → Naka-hiatus pagkatapos ng"
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "How long a story on hiatus can go without changes."
+msgstr "Gaano katagal puwedeng walang pagbabago ang isang kuwentong naka-hiatus."
+
+#: includes/admin/class-fictop-options-admin.php:272
+msgid "Protection against robots"
+msgstr "Proteksyon laban sa mga robot"
+
+#: includes/admin/class-fictop-options-admin.php:273
+msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
+msgstr "Pinipigilan ang mga pekeng account at patalastas sa mga komento. Gumagamit ito ng Google reCAPTCHA v2, na libre at nagbibigay sa iyo ng dalawang key."
+
+#: includes/admin/class-fictop-options-admin.php:274
+msgid "Get the keys from Google"
+msgstr "Kunin ang mga key sa Google"
+
+#: includes/admin/class-fictop-options-admin.php:279
+msgid "First key"
+msgstr "Unang key"
+
+#: includes/admin/class-fictop-options-admin.php:280
+msgid "Google calls it \"Site key\"."
+msgstr "“Site key” ang tawag dito ng Google."
+
+#: includes/admin/class-fictop-options-admin.php:285
+msgid "Second key"
+msgstr "Ikalawang key"
+
+#: includes/admin/class-fictop-options-admin.php:286
+msgid "Google calls it \"Secret key\". Do not show it to anyone."
+msgstr "“Secret key” ang tawag dito ng Google. Huwag itong ipakita kahit kanino."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "Ask people with an account too"
+msgstr "Hingin din sa mga taong may account"
+
+#: includes/admin/class-fictop-options-admin.php:291
+msgid "Safer, but less comfortable for your readers."
+msgstr "Mas ligtas, pero hindi gaanong maginhawa para sa mga mambabasa mo."
+
+#: includes/admin/class-fictop-options-admin.php:296
+msgid "Votes"
+msgstr "Mga boto"
+
+#: includes/admin/class-fictop-options-admin.php:300
+msgid "Votes of visitors without an account"
+msgstr "Mga boto ng mga bisitang walang account"
 
 #: includes/class-fictop-settings.php:1793
 #: includes/class-fictop-settings.php:1810
@@ -7494,51 +7585,9 @@ msgstr "Linggo"
 msgid "Months"
 msgstr "Buwan"
 
-#: includes/class-fictop-settings.php:1797
-msgid "Default: 4 months of inactivity."
-msgstr "Default: 4 na buwang walang aktibidad."
-
-#: includes/class-fictop-settings.php:1804
-msgid "On Hiatus → Abandoned after"
-msgstr "Naka-hiatus → Inabandona pagkatapos ng"
-
-#: includes/class-fictop-settings.php:1814
-msgid "Default: 10 months of inactivity."
-msgstr "Default: 10 buwang walang aktibidad."
-
-#: includes/class-fictop-settings.php:1824
-msgid "Google reCAPTCHA v2 Settings"
-msgstr "Mga setting ng Google reCAPTCHA v2"
-
-#. translators: %s: URL to Google reCAPTCHA admin page
-#: includes/class-fictop-settings.php:1829
-#, php-format
-msgid "Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s"
-msgstr "I-configure ang Google reCAPTCHA v2 para protektahan ang pagrehistro, mga komento ng bisita at mga report laban sa spam at pang-aabuso. Kunin ang mga key mo sa %s"
-
-#: includes/class-fictop-settings.php:1840
-msgid "reCAPTCHA Site Key"
-msgstr "Site key ng reCAPTCHA"
-
-#: includes/class-fictop-settings.php:1847
-msgid "Enter your reCAPTCHA Site Key (public key)"
-msgstr "Ilagay ang site key ng reCAPTCHA (pampublikong key)"
-
-#: includes/class-fictop-settings.php:1854
-msgid "reCAPTCHA Secret Key"
-msgstr "Secret key ng reCAPTCHA"
-
-#: includes/class-fictop-settings.php:1861
-msgid "Enter your reCAPTCHA Secret Key (private key)"
-msgstr "Ilagay ang secret key ng reCAPTCHA (pribadong key)"
-
-#: includes/class-fictop-settings.php:1868
-msgid "Enable for Logged-in Users"
-msgstr "I-on para sa mga naka-login na user"
-
-#: includes/class-fictop-settings.php:1873
-msgid "Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)"
-msgstr "Hingin din ang beripikasyon ng reCAPTCHA sa mga naka-login na user (inirerekomenda para sa mga site na mas mahigpit ang seguridad)"
+#: includes/admin/class-fictop-options-admin.php:358
+msgid "Example: searching for \"dragon\" finds the chapters that speak of dragons"
+msgstr "Halimbawa: ang paghahanap ng “dragon” ay nakakahanap ng mga kabanatang tungkol sa mga dragon"
 
 #: includes/class-fictop-settings.php:1881
 #: includes/class-fictop-wizard.php:567
@@ -7546,62 +7595,18 @@ msgstr "Hingin din ang beripikasyon ng reCAPTCHA sa mga naka-login na user (inir
 msgid "Usage statistics"
 msgstr "Mga istatistika ng paggamit"
 
-#: includes/class-fictop-settings.php:1889
-msgid "Save General Settings"
-msgstr "I-save ang mga pangkalahatang setting"
-
-#: includes/class-fictop-settings.php:1896
-msgid "Maintenance Actions"
-msgstr "Mga aksyon sa maintenance"
-
-#: includes/class-fictop-settings.php:1902
-msgid "Run Cron Now"
-msgstr "Patakbuhin ang mga naka-iskedyul na gawain"
-
-#: includes/class-fictop-settings.php:1908
-msgid "Run Cron Tasks Now"
-msgstr "Patakbuhin ngayon ang mga naka-iskedyul na gawain"
-
-#: includes/class-fictop-settings.php:1910
-msgid "Manually trigger all scheduled maintenance tasks."
-msgstr "Mano-manong pinatatakbo ang lahat ng naka-iskedyul na gawain sa maintenance."
-
-#: includes/class-fictop-settings.php:1915
-#: includes/class-fictop-settings.php:1926
-msgid "Run Author Demotion Now"
-msgstr "I-update ngayon ang status ng mga may-akda"
-
-#. translators: 1: Number of candidates, 2: Total demoted
-#: includes/class-fictop-settings.php:1932
-#, php-format
-msgid "Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d"
-msgstr "Nagiging mambabasa ang mga may-akdang may 0 nakikitang kuwento. Mga kandidato ngayon: %1$d. Kabuuang awtomatikong pagbabago: %2$d"
-
-#: includes/class-fictop-settings.php:1945
-msgid "Re-run Setup Wizard"
-msgstr "Patakbuhin ulit ang setup wizard"
-
 #: includes/class-fictop-settings.php:1949
 #: includes/class-fictop-templates.php:441
 msgid "Run Setup Wizard"
 msgstr "Patakbuhin ang setup wizard"
 
-#: includes/class-fictop-settings.php:1952
-msgid "Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content."
-msgstr "Pinatatakbo ulit ang unang wizard para i-configure muli ang mga pangunahing setting, path at role ng mga user. Hindi nito binubura ang mga kasalukuyang pahina o nilalaman."
-
-#: includes/class-fictop-settings.php:1958
-#: includes/class-fictop-settings.php:1964
-msgid "Delete Data"
-msgstr "Burahin ang datos"
-
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "Sigurado ka bang gusto mong burahin ang lahat ng datos ng fanfiction? Hindi na ito maibabalik."
 
-#: includes/class-fictop-settings.php:1966
-msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
-msgstr "Binubura ang lahat ng kuwento, kabanata, pahinang gawa ng plugin, at mga table at opsyon ng fictop (maliban sa mga user at role), at bumabalik sa setup wizard."
+#: includes/admin/class-fictop-start-admin.php:30
+msgid "What happens on your site and what needs your attention."
+msgstr "Ang nangyayari sa site mo at ang nangangailangan ng pansin mo."
 
 #: includes/class-fictop-settings.php:2002
 msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
@@ -7732,16 +7737,6 @@ msgstr "Naibalik ang default na template."
 msgid "Cron tasks have been scheduled to run immediately."
 msgstr "Tatakbo agad ang mga naka-iskedyul na gawain."
 
-#. translators: 1: Number of authors processed, 2: Number of authors demoted
-#: includes/class-fictop-settings.php:2857
-#, php-format
-msgid "Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role."
-msgstr "Tapos na ang update ng mga may-akda. Mga nasuring may-akda: %1$d. Naging mambabasa: %2$d."
-
-#: includes/class-fictop-settings.php:2871
-msgid "Author demotion failed. Class not found."
-msgstr "Hindi nagtagumpay ang update ng mga may-akda. Hindi nahanap ang class."
-
 #: includes/class-fictop-settings.php:2880
 msgid "Homepage settings synchronized successfully."
 msgstr "Na-sync ang mga setting ng homepage."
@@ -7763,12 +7758,6 @@ msgstr "Naibalik ang default na nilalaman ng pahina, kasama ang mga kinakailanga
 #: includes/class-fictop-settings.php:2920
 msgid "Failed to restore page content. Please try again or contact support."
 msgstr "Hindi maibalik ang nilalaman ng pahina. Subukan ulit o makipag-ugnayan sa support."
-
-#. translators: %s: URL to settings page
-#: includes/class-fictop-settings.php:2937
-#, php-format
-msgid "Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s."
-msgstr "Hindi naka-configure ang Google reCAPTCHA. Naka-off ang mga anonymous na report hanggang magdagdag ka ng mga key sa %s."
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -9452,6 +9441,10 @@ msgstr "Sumasalungat ang slug na ito sa slug na %s na mayroon na."
 msgid "Send statistics about how the plugin works"
 msgstr "Magpadala ng mga istatistika tungkol sa paggana ng plugin"
 
+#: includes/admin/class-fictop-options-admin.php:329
+msgid "Almost nobody needs to change anything here."
+msgstr "Halos walang kailangang magbago ng anuman dito."
+
 #: includes/class-fictop-usage-statistics.php:329
 msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
 msgstr "Ipinapakita ng mga ito sa may-akda ng plugin kung paano ito ginagamit at kung may problema ito, at tumutulong na mapabuti ito."
@@ -10184,8 +10177,8 @@ msgid "Full access to all plugin features"
 msgstr "Buong access sa lahat ng feature ng plugin"
 
 #: includes/class-fictop-wizard.php:653
-msgid "No other users found. You can assign roles later from the Users page."
-msgstr "Walang ibang user. Makapagtatalaga ka ng mga role mamaya sa pahinang “Mga user”."
+msgid "No other users found. You can assign roles later from the Members page."
+msgstr "Walang ibang user. Makapagtatalaga ka ng mga role mamaya sa pahinang “Mga miyembro”."
 
 #: includes/class-fictop-wizard.php:686
 msgid "Assign as administrator"
@@ -10287,6 +10280,14 @@ msgstr "Pinapayagan ang mga may-akda na magtakda ng lisensya para sa kanilang mg
 #: includes/class-fictop-wizard.php:1106
 msgid "Dislikes"
 msgstr "Dislike"
+
+#: includes/admin/class-fictop-options-admin.php:98
+msgid "Add a button to say that you did not like it."
+msgstr "Nagdaragdag ng button para sabihing hindi mo ito nagustuhan."
+
+#: includes/admin/class-fictop-options-admin.php:103
+msgid "Read and keep"
+msgstr "Magbasa at magtabi"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13816,7 +13817,7 @@ msgstr "Binubuo ulit…"
 msgid "Rebuild failed. Please try again."
 msgstr "Hindi nagtagumpay ang muling pagbuo. Subukan ulit."
 
-#: assets/js/admin/settings-general.js:45
+#: assets/js/admin/options.js:45
 msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
 msgstr "Babala: kapag in-off ang mga kasamang may-akda, mawawalan sila ng access sa mga kuwento. Makatatanggap ng notipikasyon ang lahat ng apektadong may-akda at kasamang may-akda. Mananatiling naka-save ang datos at ibabalik kapag in-on mo ulit ang feature na ito."
 
@@ -14545,8 +14546,8 @@ msgid "Nobody can create an account. The accounts that already exist still work.
 msgstr "Walang makakagawa ng account. Gumagana pa rin ang mga account na mayroon na."
 
 #: includes/class-fictop-individual-mode.php:145
-msgid "Co-authors, invitations to series, content reports and the Moderation and Users screens are hidden."
-msgstr "Nakatago ang mga kasamang may-akda, imbitasyon sa serye, ulat ng content, at ang mga screen na Moderasyon at Mga user."
+msgid "Co-authors, invitations to series, content reports and the Members and Reports screens are hidden."
+msgstr "Nakatago ang mga kasamang may-akda, imbitasyon sa serye, ulat ng content, at ang mga screen na Mga miyembro at Mga report."
 
 #: includes/class-fictop-individual-mode.php:146
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
@@ -14561,8 +14562,8 @@ msgid "For a site with the stories of one person, who does not want to open it t
 msgstr "Para sa site na may mga kuwento ng iisang tao na ayaw itong buksan sa isang komunidad. Makakabasa ang lahat, kahit walang account."
 
 #: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in the general settings, and then choose again whether to have comments and likes."
-msgstr "Walang mabubura. Makakabalik ka sa komunidad sa pangkalahatang settings, at saka mapipili muli kung magkakaroon ng mga komento at like."
+msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
+msgstr "Walang mabubura. Makakabalik ka sa komunidad sa Mga setting > Mga may-akda, at saka mapipili muli kung magkakaroon ng mga komento at like."
 
 #: includes/class-fictop-individual-mode.php:176
 msgid "Individual Use"
@@ -14571,6 +14572,14 @@ msgstr "Indibidwal na paggamit"
 #: includes/class-fictop-individual-mode.php:179
 msgid "Only I publish on this site"
 msgstr "Ako lang ang nagpa-publish sa site na ito"
+
+#: includes/admin/class-fictop-options-admin.php:188
+msgid "Write"
+msgstr "Magsulat"
+
+#: includes/admin/class-fictop-options-admin.php:192
+msgid "Write with other people"
+msgstr "Magsulat kasama ang ibang tao"
 
 #. translators: %s: number of accounts
 #: includes/class-fictop-individual-mode.php:187

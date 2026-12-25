@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Fictop_Usage_Statistics
  *
- * Whatever get_report() returns must match the text of render_consent(), the
+ * Whatever get_report() returns must match the text of render_explanation(), the
  * readme.txt file and docs/statistics-privacy.md.
  *
  * @since 2.18.0
@@ -320,7 +320,7 @@ class Fictop_Usage_Statistics {
 	}
 
 	/**
-	 * Render the checkbox and the explanation
+	 * Render the checkbox and the explanation, for the setup wizard
 	 *
 	 * @since 2.18.0
 	 * @param bool $checked Whether the box is ticked.
@@ -332,6 +332,18 @@ class Fictop_Usage_Statistics {
 			<input type="checkbox" name="<?php echo esc_attr( self::FIELD ); ?>" value="1" <?php checked( $checked ); ?>>
 			<?php esc_html_e( 'Send statistics about how the plugin works', 'fictopolis' ); ?>
 		</label>
+		<?php
+		self::render_explanation();
+	}
+
+	/**
+	 * Render what is sent and what is not
+	 *
+	 * @since 1.0.58
+	 * @return void
+	 */
+	public static function render_explanation() {
+		?>
 		<p class="description"><?php esc_html_e( 'They show the author of the plugin how it is used and whether it has problems, and help to improve it.', 'fictopolis' ); ?></p>
 		<p class="description"><?php esc_html_e( 'Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments.', 'fictopolis' ); ?></p>
 		<p class="description">

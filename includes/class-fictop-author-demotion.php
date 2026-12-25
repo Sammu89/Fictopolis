@@ -222,57 +222,6 @@ class Fictop_Author_Demotion {
 	}
 
 	/**
-	 * Run manual author demotion (triggered by admin button)
-	 *
-	 * Processes ALL authors without batch limit. Used for manual cleanup.
-	 *
-	 * @since 1.0.0
-	 * @return array Array with 'processed' and 'demoted' counts.
-	 */
-	public static function run_manual() {
-		wp_clear_scheduled_hook( self::CONTINUATION_HOOK );
-		delete_option( self::STATE_OPTION );
-
-		// Get ALL authors (no batch limit)
-		$authors = get_users(
-			array(
-				'role'   => 'fictopolis_author',
-				'fields' => 'ID',
-			)
-		);
-
-		if ( empty( $authors ) ) {
-			return array(
-				'processed' => 0,
-				'demoted'   => 0,
-			);
-		}
-
-		$processed = 0;
-		$demoted = 0;
-
-		foreach ( $authors as $author_id ) {
-			$processed++;
-
-			// Count published stories
-			$story_count = (int) count_user_posts( $author_id, 'fictopolis_story', true );
-
-			// Demote if no published stories
-			if ( 0 === $story_count ) {
-				$result = self::demote_author( $author_id );
-				if ( $result ) {
-					$demoted++;
-				}
-			}
-		}
-
-		return array(
-			'processed' => $processed,
-			'demoted'   => $demoted,
-		);
-	}
-
-	/**
 	 * Demote a single author to 'fictopolis_reader' role
 	 *
 	 * Changes role to reader and stores tracking metadata.
@@ -329,47 +278,6 @@ class Fictop_Author_Demotion {
 		if ( ! $user ) {
 			return;
 		}
-	}
-
-	/**
-	 * Get demotion statistics
-	 *
-	 * Returns counts of auto-demoted users and candidates for demotion.
-	 *
-	 * @since 1.0.0
-	 * @return array Array with 'total_demoted' and 'candidates' counts.
-	 */
-	public static function get_statistics() {
-		// Count users who have been auto-demoted
-		$demoted_users = get_users(
-			array(
-				'meta_key'   => '_fictop_auto_demoted',
-				'meta_value' => '1',
-				'count_total' => true,
-				'fields'     => 'ID',
-			)
-		);
-
-		// Count current authors with 0 published stories (candidates for demotion)
-		$all_authors = get_users(
-			array(
-				'role'   => 'fictopolis_author',
-				'fields' => 'ID',
-			)
-		);
-
-		$candidates = 0;
-		foreach ( $all_authors as $author_id ) {
-			$story_count = (int) count_user_posts( $author_id, 'fictopolis_story', true );
-			if ( 0 === $story_count ) {
-				$candidates++;
-			}
-		}
-
-		return array(
-			'total_demoted' => count( $demoted_users ),
-			'candidates'    => $candidates,
-		);
 	}
 
 	/**
