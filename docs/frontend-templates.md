@@ -58,7 +58,7 @@ These pages exist as real WordPress pages in `wp_posts` table:
 
 - **Members Page** (`/plugin_base_name/members/`)
   - User profile directory or specific user profile display
-  - Template content configured in **Settings > Page Templates** tab
+  - Template content configured in **Appearance > Page Templates** tab
 
 ### **Dynamic Edit Modes (Query Parameter Based)**
 These do NOT exist as separate WordPress pages. They use `?action=edit` on existing URLs:
@@ -105,7 +105,7 @@ fictop_current_user_can_edit($content_type, $content_id) // $content_type: 'stor
 
 ## Page Templates Settings
 
-The plugin provides a **Page Templates** settings tab (`Settings > Fictopolis > Page Templates`) where administrators can customize the templates used to display stories, chapters, and user profiles.
+The plugin provides a **Page Templates** settings tab (`Fictopolis > Appearance > Page Templates`) where administrators can customize the templates used to display stories, chapters, and user profiles.
 
 ### **Templates Available**
 
@@ -115,7 +115,7 @@ The plugin provides a **Page Templates** settings tab (`Settings > Fictopolis > 
 
 ### **How It Works**
 
-- The story and chapter pages use a ready-made layout, chosen in **Layout > General** and stored in the option `fictop_layouts` (see `Fictop_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
+- The story and chapter pages use a ready-made layout, chosen in **Appearance > General** and stored in the option `fictop_layouts` (see `Fictop_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
 - A template that the administrator changed is the **Custom** layout of that page. Choosing a ready-made layout does not delete it.
 - Changed templates are stored as HTML with shortcodes in WordPress options:
   - `fictop_shortcode_story_view`

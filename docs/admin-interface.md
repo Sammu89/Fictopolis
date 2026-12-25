@@ -40,30 +40,22 @@ When an admin clicks "Edit" on a story, they are prompted in a new window to the
 
 ## Settings Pages (Tabbed Interface)
 
-### Dashboard Tab
-Displays platform statistics:
-- Total Stories (published only).
-- Total Chapters (across all published stories).
-- Total Authors (users with at least one published story).
-- Active Readers (total registered users).
-- Pending Reports (count of unreviewed reports in moderation queue).
-- Suspended Users (count of users with Fictop_Banned_Users role).
-- Chart that shows the view increase for the last week and last month.
+### Home (`Fictop_Start_Admin`)
+The first screen of the plugin, for moderators and administrators:
+- Number of stories, chapters, authors and readers. In individual use, only stories and chapters.
+- Reports and messages from authors that wait for an answer. The menu shows their total next to "Reports".
+- A button that closes and opens the site (maintenance mode), only for who can change the settings. Every fictop-related page shows the Maintenance page, except to administrators. The login page stays open.
 
-Visual representations (charts, numbers) make it easy to understand platform health at a glance.
+### Readers, Authors, Protection and Advanced Tabs (`Fictop_Options_Admin`)
+`get_sections()` describes each option once: type, name, explanation, example and the option it depends on. The same description draws the screen and says which fields a form may change, so a tab never changes the options of another one.
+- **Readers:** accounts, comments, likes, collections, reading mode, sharing, RSS, search inside the chapters, reports.
+- **Authors:** individual use, co-authors, series, tags, licence, images, stories without new chapters.
+- **Protection:** reCAPTCHA keys and the votes of visitors.
+- **Advanced:** hour of the daily cleanup, usage statistics, daily cleanup now. Only WordPress administrators see the setup wizard and "Delete everything".
 
-Moderators have access to detailed analytics (top stories, trending authors, comment activity over time). Dashboard is sufficient—no separate Analytics page. Time periods: Let the user choose between All-time, last 30 days, last year. Stats not exportable to CSV/PDF. No author-level analytics (overkill on server).
+Individual use leaves out the options of a community. They keep their values.
 
-### General Tab
-Configures core plugin behavior:
-- Featured stories [radio box] with "Manual" or "Automatic". Featured stories can be set to 'Manual' (mods/admins select stories) or 'Automatic' (based on criteria like mean rating ≥ X after ≥ X votes, and or ≥ X comments). Maximum X featured stories at a time. A 'Featured' badge is displayed on story cards via [story-is-featured].
-- If automatic feature is ON, there is no possibility of having a mod or admin feat a custom story. If a featured story is tagged manually and then admin chooses to go automatic, the story loses their featured tag.
-- Maintenance mode (if activated, every fictop-related page shows the Maintenance page, except to administrators; the login page stays open).
-- Transient cleanup settings: option to manually clear all fanfiction transients.
-- Define hour of wp_cron tasks (explain to user that sync tasks occur once per day, and user should choose an hour of least traffic not to overload the server).
-- A “Run Cron Now” button allows admins to manually trigger the daily WP-Cron tasks (e.g., author demotion, view count sync) if cron is disabled or delayed on the hosting environment. The button is in the Settings > General tab, protected by a nonce, and logs the manual run timestamp in wp_options (fictop_last_cron_run).
-
-### Layout > General Tab
+### Appearance > General Tab
 Appearance of every plugin page, stored in the `fictop_appearance` option (see `Fictop_Appearance`):
 - Main color: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
 - Background: white, light grey, paper, a light shade of the main colour, or the background of the theme.
@@ -77,6 +69,7 @@ Layouts, stored in the `fictop_layouts` option (see `Fictop_Layouts`): one for t
 Home page, stored in the `fictop_home` option (see `Fictop_Home`):
 - Blocks: featured stories (carousel), continue reading, search, recently updated, most followed, popular fandoms, welcome. Each one can be turned on, turned off and moved up or down.
 - Welcome title and text. Empty means the default text.
+- Who chooses the featured stories, and how many. Stored in `fictop_settings` (`featured_mode`, `featured_max_count`).
 - When the home page has other content, a checkbox puts the blocks in its place.
 
 The `[fictop-home]` shortcode shows the blocks. It is the default content of the main page. A block with nothing to show is left out.
@@ -97,7 +90,7 @@ Each template shows available variables (e.g., `{{author_name}}`, `{{story_title
 
 Email batch frequency not customizable (every 30 min). No SMS notifications. No per-author notification rules.
 
-## Taxonomies Management Page
+## Categories Page
 Displays a table of all content taxonomies (built-in and custom). See data-models.md for full details.
 
 ## URL Name Rules Page

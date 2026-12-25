@@ -179,7 +179,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 				esc_url( wp_nonce_url(
 					add_query_arg(
 						array(
-							'page'     => 'fictopolis',
+							'page'     => 'fictopolis-stories',
 							'action'   => 'delete',
 							'story_id' => $story_id,
 						),
@@ -911,7 +911,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		$this->add_notice( __( 'Story deleted successfully.', 'fictopolis' ), 'success' );
 
 		// Redirect to clean URL
-		wp_safe_redirect( admin_url( 'admin.php?page=fictopolis' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=fictopolis-stories' ) );
 		exit;
 	}
 

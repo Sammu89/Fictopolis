@@ -97,7 +97,7 @@ class WizardTest extends Fictop_Test_Case {
 		$answer = $this->request_stage( 'finish' );
 
 		$this->assertTrue( $answer['success'] );
-		$this->assertStringContainsString( 'fictopolis-settings', $answer['data']['redirect_url'] );
+		$this->assertStringEndsWith( 'page=fictopolis', $answer['data']['redirect_url'] );
 		$this->assertTrue( (bool) get_option( 'fictop_wizard_completed' ) );
 		$this->assertSame( 'archive', get_option( 'fictop_base_slug' ) );
 		$this->assertSame( 3, $this->count_stories() );

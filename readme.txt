@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.57
+Stable tag: 1.0.58
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,11 +56,11 @@ The plugin needs a permalink structure other than "Plain". It shows a notice wit
 
 = Does it work with my theme? =
 
-The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fictopolis > Layout.
+The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fictopolis > Appearance.
 
 = What happens to the stories if I delete the plugin? =
 
-They stay in the database. To erase them, use the option to delete all the data in Fictopolis > Settings before you delete the plugin.
+They stay in the database. To erase them, use the option to delete everything in Fictopolis > Settings > Advanced before you delete the plugin.
 
 = Do authors and readers need the WordPress admin area? =
 
@@ -85,7 +85,7 @@ Its scripts and styles load only on its own pages, and on the pages where you pl
 7. The dashboard of an author, on the pages of the site.
 8. The chapter form, with the publication date and the text editor.
 9. A collection of stories made by a reader.
-10. The Layout screen, where administrators choose colors, fonts, corners and page layouts.
+10. The Appearance screen, where administrators choose colors, fonts, corners and page layouts.
 
 == External services ==
 
@@ -99,7 +99,7 @@ This service is provided by Google: [terms of service](https://policies.google.c
 
 = Usage statistics =
 
-An administrator can choose to send statistics about the site to the author of the plugin, Samuel Leça, to show whether the plugin is useful and where it has problems. This is off by default. It works only after an administrator ticks the box in the setup wizard or in Fictopolis > Settings > General.
+An administrator can choose to send statistics about the site to the author of the plugin, Samuel Leça, to show whether the plugin is useful and where it has problems. This is off by default. It works only after an administrator ticks the box in the setup wizard or in Fictopolis > Settings > Advanced.
 
 When it is on, the site sends these data once a week, and also within about an hour of a fatal error of the plugin: its address, the name of the plugin, the versions of the plugin, WordPress and PHP, the features of the plugin that are on, the total number of published stories, chapters, authors, views, likes and comments, the fatal errors of the plugin (type, file, line, version and number of times, without the message), and a random key that lets the site erase its reports. It never sends the text of stories, nor data about authors or readers. When an administrator unticks the box, the reports stop and the site asks the server to erase the ones it has.
 
@@ -116,6 +116,14 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.58 =
+* New menu with common names: Home, Stories, Categories, Members, Reports, Appearance, Settings and Help.
+* The new Home screen shows the numbers of the site, the reports and messages that wait for an answer, and a button that closes the site for works.
+* The General settings are now four tabs: Readers, Authors, Protection and Advanced. Each option has a sentence that explains it, and some have an example.
+* You can now let visitors create an account in Settings > Readers.
+* The mode and the number of the featured stories are now in Appearance, with the home page.
+* The buttons "Manage Taxonomies" and "Run Author Demotion Now" are gone. The daily cleanup already updates the authors.
 
 = 1.0.57 =
 * Taxonomies > General lets you allow sexual and pornographic content. Before, only the setup wizard did, and the link in the list of warnings led to a page without the option.

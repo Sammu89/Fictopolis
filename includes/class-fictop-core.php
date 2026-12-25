@@ -186,6 +186,8 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-languages-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-custom-taxonomies-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-docs-admin.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-options-admin.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-start-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-admin.php';
 		}
 	}

@@ -33,7 +33,7 @@ A story moves from **On Hiatus** to **Abandoned** if it has not received a meani
 
 Both periods are calculated from the **last content update**, not from the date the status was changed.
 
-You can configure these thresholds under **Fictopolis → Settings → General** in the "Inactivity Thresholds" section.
+You can configure these thresholds under **Fictopolis → Settings → Authors** in the "Stories without new chapters" section.
 
 
 ---
@@ -91,7 +91,7 @@ The plugin processes up to **200 stories per run** to avoid performance issues o
 
 If more than 200 stories need to be checked, the system schedules another run 1 minute later and continues until all eligible stories are evaluated.
 
-You can adjust the scheduled run time under **Fictopolis → Settings → General**.
+You can adjust the scheduled run time under **Fictopolis → Settings → Advanced**.
 
 ---
 

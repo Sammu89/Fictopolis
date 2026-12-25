@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin screens: content permission, filters of the users list and email templates.
+ * Admin screens: menu, options, content permission, filters of the users list and email templates.
  */
 class AdminScreensTest extends Fictop_Test_Case {
 
@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -38,17 +38,53 @@ class AdminScreensTest extends Fictop_Test_Case {
 	 * Send the form of Taxonomies > General.
 	 */
 	private function save_taxonomy_settings( $fields ) {
-		$_POST = $fields + array( 'fictop_save_taxonomy_settings_nonce' => wp_create_nonce( 'fictop_save_taxonomy_settings' ) );
-		$stop  = static function () {
-			throw new RuntimeException( 'redirect' );
+		$this->send_form(
+			array( 'Fictop_Taxonomies_Admin', 'save_taxonomy_settings' ),
+			$fields + array( 'fictop_save_taxonomy_settings_nonce' => wp_create_nonce( 'fictop_save_taxonomy_settings' ) )
+		);
+	}
+
+	/**
+	 * Send the form of a tab of the settings, and get the address where it goes after.
+	 */
+	private function save_options( $tab, $fields ) {
+		return $this->send_form(
+			array( 'Fictop_Settings', 'save_general_settings' ),
+			array(
+				'fictop_general_settings_nonce' => wp_create_nonce( 'fictop_general_settings_nonce' ),
+				'fictop_tab'                    => $tab,
+				'fictop_settings'               => $fields,
+			)
+		);
+	}
+
+	/**
+	 * Send a form and get the address where it goes after.
+	 */
+	private function send_form( $handler, $fields ) {
+		$_POST = $fields;
+		$stop  = static function ( $location ) {
+			throw new RuntimeException( $location );
 		};
 		add_filter( 'wp_redirect', $stop );
 		try {
-			Fictop_Taxonomies_Admin::save_taxonomy_settings();
+			call_user_func( $handler );
+			$this->fail( 'The form did not redirect.' );
 		} catch ( RuntimeException $e ) {
-			$this->assertSame( 'redirect', $e->getMessage() );
+			return $e->getMessage();
+		} finally {
+			remove_filter( 'wp_redirect', $stop );
 		}
-		remove_filter( 'wp_redirect', $stop );
+	}
+
+	/**
+	 * Get the pages of the plugin in the menu.
+	 */
+	private function get_menu() {
+		global $submenu;
+		$submenu = array();
+		Fictop_Admin::add_admin_menu();
+		return array_values( preg_grep( '/^fictopolis/', wp_list_pluck( $submenu['fictopolis'] ?? array(), 2 ) ) );
 	}
 
 	/**
@@ -115,5 +151,110 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$html = $this->render( array( 'Fictop_Settings', 'render_email_templates_tab' ) );
 		$this->assertStringNotContainsString( 'double_braces', $html );
 		$this->assertStringContainsString( 'such as {{story_title}}', $html );
+	}
+
+	public function test_menu_follows_the_role_and_the_individual_use() {
+		$this->set_permalink_structure( '/%postname%/' );
+		update_option( 'fictop_wizard_completed', true );
+		$all = array( 'fictopolis', 'fictopolis-stories', 'fictopolis-taxonomies', 'fictopolis-users', 'fictopolis-moderation', 'fictopolis-layout', 'fictopolis-settings', 'fictopolis-docs' );
+		$this->assertSame( $all, $this->get_menu() );
+
+		Fictop_Individual_Mode::set_active( true );
+		$this->assertSame( array_values( array_diff( $all, array( 'fictopolis-users', 'fictopolis-moderation' ) ) ), $this->get_menu() );
+		Fictop_Individual_Mode::set_active( false );
+
+		wp_set_current_user( $this->create_user( 'mod', 'fictopolis_moderator' ) );
+		$this->assertSame( array( 'fictopolis', 'fictopolis-stories', 'fictopolis-users', 'fictopolis-moderation' ), $this->get_menu() );
+		$this->assertStringNotContainsString( 'maintenance_mode', $this->render( array( 'Fictop_Start_Admin', 'render' ) ) );
+	}
+
+	public function test_first_screen_closes_the_site() {
+		$this->assertStringEndsWith( 'page=fictopolis&updated=true', $this->save_options( 'home', array( 'maintenance_mode' => '1' ) ) );
+		$this->assertTrue( Fictop_Settings::get_setting( 'maintenance_mode' ) );
+		$this->assertStringContainsString( 'name="fictop_settings[maintenance_mode]" value="0"', $this->render( array( 'Fictop_Start_Admin', 'render' ) ) );
+
+		$this->save_options( 'home', array( 'maintenance_mode' => '0' ) );
+		$this->assertFalse( Fictop_Settings::get_setting( 'maintenance_mode' ) );
+	}
+
+	public function test_a_tab_only_changes_its_own_options() {
+		$before = Fictop_Settings::sanitize_settings( Fictop_Settings::get_default_settings() );
+		update_option( 'fictop_settings', $before );
+
+		// Fields of other tabs in the same form are ignored.
+		$this->save_options( 'authors', array( 'enable_series' => '1', 'max_series_per_author' => '7', 'cron_hour' => '9', 'hiatus_threshold_value' => '6', 'hiatus_threshold_unit' => 'weeks' ) );
+		$expected = array_merge(
+			$before,
+			array( 'enable_series' => true, 'max_series_per_author' => 7, 'enable_tags' => false, 'enable_licence' => false, 'enable_coauthors' => false, 'enable_image_uploads' => false, 'hiatus_threshold_value' => 6, 'hiatus_threshold_unit' => 'weeks' )
+		);
+		$this->assertEqualSetsWithIndex( $expected, get_option( 'fictop_settings' ) );
+
+		$this->save_options( 'advanced', array( 'cron_hour' => '9' ) );
+		$this->assertSame( 9, Fictop_Settings::get_setting( 'cron_hour' ) );
+		$this->assertTrue( Fictop_Settings::get_setting( 'enable_series' ) );
+	}
+
+	public function test_every_option_of_a_tab_is_in_its_form() {
+		foreach ( array_keys( Fictop_Options_Admin::get_tabs() ) as $tab ) {
+			$html = $this->render( static function () use ( $tab ) { Fictop_Options_Admin::render( $tab ); } );
+			$this->assertStringContainsString( 'name="fictop_tab" value="' . $tab . '"', $html );
+			foreach ( wp_list_pluck( Fictop_Options_Admin::get_sections( $tab ), 'options' ) as $options ) {
+				foreach ( $options as $key => $option ) {
+					$name = isset( $option['fields'] ) ? key( $option['fields'] ) : $key . ( isset( $option['units'] ) ? '_value' : '' );
+					$this->assertStringContainsString( "name=\"fictop_settings[$name]\"", $html );
+				}
+			}
+		}
+	}
+
+	public function test_individual_use_hides_options_and_keeps_their_values() {
+		update_option( 'fictop_recaptcha_site_key', 'a' );
+		update_option( 'fictop_recaptcha_secret_key', 'b' );
+		$settings = array_merge( Fictop_Settings::get_default_settings(), array( 'enable_report' => true, 'allow_anonymous_reports' => true, 'enable_comments' => true, 'enable_likes' => true ) );
+		update_option( 'fictop_settings', $settings );
+
+		$this->save_options( 'authors', array( 'individual_mode' => '1', 'enable_coauthors' => '1' ) );
+		$this->assertTrue( Fictop_Individual_Mode::is_active() );
+		$this->assertFalse( Fictop_Settings::get_setting( 'enable_comments' ) );
+		$this->assertFalse( Fictop_Settings::get_setting( 'enable_likes' ) );
+
+		$this->save_options( 'readers', array( 'enable_comments' => '1' ) );
+		$this->save_options( 'authors', array() );
+		$this->assertFalse( Fictop_Individual_Mode::is_active() );
+		foreach ( array( 'enable_comments', 'enable_report', 'allow_anonymous_reports', 'enable_coauthors' ) as $key ) {
+			$this->assertTrue( Fictop_Settings::get_setting( $key ), $key );
+		}
+	}
+
+	public function test_comments_from_visitors_need_the_recaptcha_keys() {
+		$this->save_options( 'protection', array( 'fictop_recaptcha_site_key' => 'a', 'fictop_recaptcha_secret_key' => 'b' ) );
+		$this->save_options( 'readers', array( 'enable_comments' => '1', 'allow_anonymous_comments' => '1' ) );
+		$this->assertTrue( Fictop_Settings::get_setting( 'allow_anonymous_comments' ) );
+
+		$this->save_options( 'protection', array( 'fictop_recaptcha_site_key' => '', 'fictop_recaptcha_secret_key' => 'b' ) );
+		$this->assertFalse( Fictop_Settings::get_setting( 'allow_anonymous_comments' ) );
+	}
+
+	public function test_only_wordpress_administrators_open_the_registrations() {
+		update_option( 'users_can_register', 0 );
+		$this->save_options( 'readers', array( 'users_can_register' => '1' ) );
+		$this->assertEquals( 0, get_option( 'users_can_register' ) );
+
+		wp_set_current_user( $this->create_user( 'wpadmin', 'administrator' ) );
+		$this->save_options( 'readers', array( 'users_can_register' => '1' ) );
+		$this->assertEquals( 1, get_option( 'users_can_register' ) );
+	}
+
+	public function test_featured_stories_are_saved_with_the_home_page() {
+		$this->send_form(
+			array( 'Fictop_Settings', 'save_layout_settings' ),
+			array(
+				'fictop_layout_settings_nonce' => wp_create_nonce( 'fictop_save_layout_settings_nonce' ),
+				'fictop_settings'              => array( 'featured_mode' => 'both', 'featured_max_count' => '9', 'maintenance_mode' => '1' ),
+			)
+		);
+		$this->assertSame( 'both', Fictop_Settings::get_setting( 'featured_mode' ) );
+		$this->assertSame( 9, Fictop_Settings::get_setting( 'featured_max_count' ) );
+		$this->assertFalse( Fictop_Settings::get_setting( 'maintenance_mode' ) );
 	}
 }

@@ -6,7 +6,7 @@ This document explains which maintenance jobs run at the user-configured **Daily
 ## Daily Cron Hour Source
 - Setting key: `fictop_settings[cron_hour]`
 - Allowed range: `0-23`
-- Admin UI: General Settings -> **Daily Cron Hour**
+- Admin UI: Settings > Advanced -> **Time of the daily cleanup**
 
 ## Jobs That Run on `cron_hour`
 
@@ -94,4 +94,4 @@ Continuation events are scheduled approximately every 1 minute while work remain
 
 ## Notes
 - WP-Cron runs when traffic hits the site. If the site has low traffic, tasks may run later than exact hour.
-- The "Run Cron Tasks Now" button runs each of the tasks above once, without changing the daily schedule.
+- The "Do the daily cleanup now" button runs each of the tasks above once, without changing the daily schedule.

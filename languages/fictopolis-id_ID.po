@@ -1305,31 +1305,15 @@ msgstr "Daftar cerita"
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: includes/class-fictop-admin.php:123
-#: includes/class-fictop-admin.php:124
-msgid "Layout"
-msgstr "Tampilan"
+#: includes/class-fictop-admin.php:115
+msgid "Help"
+msgstr "Bantuan"
 
 #: includes/class-fictop-admin.php:134
 #: includes/class-fictop-admin.php:135
 #: includes/class-fictop-moderation.php:311
 msgid "Users"
 msgstr "Pengguna"
-
-#: includes/class-fictop-admin.php:145
-#: includes/class-fictop-admin.php:146
-msgid "Taxonomies"
-msgstr "Taksonomi"
-
-#: includes/class-fictop-admin.php:159
-#: includes/class-fictop-admin.php:160
-msgid "Moderation"
-msgstr "Moderasi"
-
-#: includes/class-fictop-admin.php:170
-#: includes/class-fictop-admin.php:171
-msgid "Documentation"
-msgstr "Dokumentasi"
 
 #: includes/class-fictop-admin.php:182
 #: includes/class-fictop-admin.php:183
@@ -1581,6 +1565,10 @@ msgstr "Tambah cerita"
 msgid "Search Stories"
 msgstr "Cari cerita"
 
+#: includes/class-fictop-admin.php:414
+msgid "Export and import"
+msgstr "Ekspor dan impor"
+
 #: includes/class-fictop-admin.php:477
 #: includes/class-fictop-admin.php:558
 #: includes/class-fictop-taxonomies-admin.php:101
@@ -1598,10 +1586,6 @@ msgstr "Statistik dan status"
 #: includes/class-fictop-admin.php:486
 msgid "Cache"
 msgstr "Cache"
-
-#: includes/class-fictop-admin.php:489
-msgid "Import / Export"
-msgstr "Impor / Ekspor"
 
 #: includes/class-fictop-admin.php:492
 msgid "Logs"
@@ -1845,10 +1829,6 @@ msgstr "Fictopolis:"
 #, php-format
 msgid "Waiting for moderation: %s."
 msgstr "Menunggu moderasi: %s."
-
-#: includes/class-fictop-admin.php:1056
-msgid "Open Moderation"
-msgstr "Buka moderasi"
 
 #: includes/class-fictop-ajax-handlers.php:311
 #: includes/class-fictop-ajax-handlers.php:448
@@ -4039,6 +4019,67 @@ msgstr "Dilihat"
 msgid "Chapters"
 msgstr "Bab"
 
+#. translators: %s: number of reports
+#: includes/admin/class-fictop-start-admin.php:82
+#, php-format
+msgid "%s report to see"
+msgid_plural "%s reports to see"
+msgstr[0] "%s laporan untuk dilihat"
+msgstr[1] "%s laporan untuk dilihat"
+
+#: includes/admin/class-fictop-start-admin.php:83
+msgid "Readers say that this content may break the rules."
+msgstr "Pembaca mengatakan bahwa konten ini mungkin melanggar aturan."
+
+#: includes/admin/class-fictop-start-admin.php:84
+#: includes/class-fictop-admin.php:1025
+msgid "See reports"
+msgstr "Lihat laporan"
+
+#. translators: %s: number of messages
+#: includes/admin/class-fictop-start-admin.php:90
+#, php-format
+msgid "%s message from an author"
+msgid_plural "%s messages from authors"
+msgstr[0] "%s pesan dari penulis"
+msgstr[1] "%s pesan dari penulis"
+
+#: includes/admin/class-fictop-start-admin.php:91
+msgid "An author wrote about something that was blocked."
+msgstr "Seorang penulis menulis tentang sesuatu yang diblokir."
+
+#: includes/admin/class-fictop-start-admin.php:92
+msgid "Read messages"
+msgstr "Baca pesan"
+
+#: includes/admin/class-fictop-start-admin.php:99
+msgid "Needs your attention"
+msgstr "Perlu perhatian Anda"
+
+#: includes/admin/class-fictop-start-admin.php:101
+msgid "There are no reports or messages to answer."
+msgstr "Tidak ada laporan atau pesan yang perlu dijawab."
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "The site is closed for works"
+msgstr "Situs ditutup untuk perbaikan"
+
+#: includes/admin/class-fictop-start-admin.php:130
+msgid "Close the site for works"
+msgstr "Tutup situs untuk perbaikan"
+
+#: includes/admin/class-fictop-start-admin.php:131
+msgid "Visitors see a notice that the site will be back soon. Only administrators can still enter."
+msgstr "Pengunjung melihat pemberitahuan bahwa situs akan segera kembali. Hanya administrator yang masih bisa masuk."
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Open the site"
+msgstr "Buka situs"
+
+#: includes/admin/class-fictop-start-admin.php:136
+msgid "Close the site"
+msgstr "Tutup situs"
+
 #: includes/class-fictop-database-setup.php:1361
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:279
 #: templates/template-story-view.php:60
@@ -5207,6 +5248,10 @@ msgstr "Tanpa hak yang dilindungi. Siapa pun boleh memakai, mengubah, atau menye
 #: includes/functions.php:3565
 msgid "Home"
 msgstr "Beranda"
+
+#: includes/class-fictop-admin.php:108
+msgid "Categories"
+msgstr "Kategori"
 
 #: includes/class-fictop-menu.php:75
 #: includes/functions.php:3501
@@ -7024,21 +7069,34 @@ msgstr "Memakai filter “template_include” untuk memilih templat akhir"
 msgid "Authors"
 msgstr "Penulis"
 
+#: includes/admin/class-fictop-options-admin.php:28
+msgid "Protection"
+msgstr "Perlindungan"
+
+#: includes/admin/class-fictop-options-admin.php:29
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "Advanced"
+msgstr "Lanjutan"
+
+#: includes/admin/class-fictop-options-admin.php:64
+msgid "Accounts"
+msgstr "Akun"
+
+#: includes/admin/class-fictop-options-admin.php:69
+msgid "Visitors can create an account"
+msgstr "Pengunjung dapat membuat akun"
+
+#: includes/admin/class-fictop-options-admin.php:70
+msgid "Readers need an account to follow stories, and authors to publish them."
+msgstr "Pembaca perlu akun untuk mengikuti cerita, dan penulis untuk menerbitkannya."
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "React to stories"
+msgstr "Menanggapi cerita"
+
 #: includes/class-fictop-settings.php:1094
 msgid "Readers"
 msgstr "Pembaca"
-
-#: includes/class-fictop-settings.php:1099
-msgid "Pending Reports"
-msgstr "Laporan tertunda"
-
-#: includes/class-fictop-settings.php:1104
-msgid "Suspended Users"
-msgstr "Pengguna yang ditangguhkan"
-
-#: includes/class-fictop-settings.php:1114
-msgid "Platform Snapshot"
-msgstr "Ringkasan platform"
 
 #: includes/class-fictop-settings.php:1167
 msgid "Base slug is enabled. WordPress homepage is independent of fanfiction plugin."
@@ -7180,19 +7238,6 @@ msgstr "Sinkronkan pengaturan beranda"
 msgid "Click this button to synchronize WordPress front page settings with the plugin configuration."
 msgstr "Klik tombol ini untuk menyinkronkan pengaturan beranda WordPress dengan konfigurasi plugin."
 
-#: includes/class-fictop-settings.php:1360
-#: includes/class-fictop-settings.php:2938
-msgid "General Settings"
-msgstr "Pengaturan umum"
-
-#: includes/class-fictop-settings.php:1375
-msgid "Content Actions Features"
-msgstr "Fitur interaksi dengan konten"
-
-#: includes/class-fictop-settings.php:1377
-msgid "Enable or disable specific features for story and chapter interactions."
-msgstr "Aktifkan atau nonaktifkan fitur interaksi dengan cerita dan bab."
-
 #: includes/class-fictop-settings.php:1384
 #: templates/template-chapter-form.php:694
 msgid "Enable Comments"
@@ -7202,45 +7247,41 @@ msgstr "Aktifkan komentar"
 msgid "Allow comments on stories and chapters."
 msgstr "Izinkan komentar di cerita dan bab."
 
-#: includes/class-fictop-settings.php:1399
-msgid "Enable guest comments (requires reCAPTCHA)"
-msgstr "Izinkan komentar tamu (memerlukan reCAPTCHA)"
+#: includes/admin/class-fictop-options-admin.php:85
+msgid "Comments from visitors"
+msgstr "Komentar dari pengunjung"
 
-#: includes/class-fictop-settings.php:1403
-msgid "Configure reCAPTCHA keys below to enable guest comments."
-msgstr "Atur kunci reCAPTCHA di bawah untuk mengizinkan komentar tamu."
-
-#: includes/class-fictop-settings.php:1411
-msgid "Enable Likes"
-msgstr "Aktifkan suka"
+#: includes/admin/class-fictop-options-admin.php:86
+msgid "People without an account can comment too."
+msgstr "Orang tanpa akun juga dapat berkomentar."
 
 #: includes/class-fictop-settings.php:1416
 msgid "Allow users to like stories and chapters."
 msgstr "Izinkan pengguna menyukai cerita dan bab."
 
-#: includes/class-fictop-settings.php:1426
-msgid "Enable Dislikes"
-msgstr "Aktifkan “tidak suka”"
-
-#: includes/class-fictop-settings.php:1433
-msgid "Anonymous Vote Limit"
-msgstr "Batas suara anonim"
-
 #: includes/class-fictop-settings.php:1437
 msgid "How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit."
 msgstr "Berapa banyak pengunjung tanpa akun yang boleh menilai atau menyukai bab yang sama, per hari, dari koneksi internet yang sama. Isi 0 untuk tanpa batas."
 
-#: includes/class-fictop-settings.php:1443
-msgid "Enable Co-Authors"
-msgstr "Aktifkan penulis bersama"
+#: includes/admin/class-fictop-options-admin.php:303
+msgid "visitors per day"
+msgstr "pengunjung per hari"
+
+#: includes/admin/class-fictop-options-admin.php:314
+msgid "Time of the daily cleanup"
+msgstr "Jam pembersihan harian"
+
+#: includes/admin/class-fictop-options-admin.php:315
+msgid "Choose a time with few visits."
+msgstr "Pilih jam dengan sedikit kunjungan."
+
+#: includes/admin/class-fictop-options-admin.php:321
+msgid "Help to improve the plugin"
+msgstr "Bantu menyempurnakan plugin"
 
 #: includes/class-fictop-settings.php:1448
 msgid "Allow authors to invite co-authors."
 msgstr "Izinkan penulis mengundang penulis bersama."
-
-#: includes/class-fictop-settings.php:1455
-msgid "Enable Series"
-msgstr "Aktifkan seri"
 
 #: includes/class-fictop-settings.php:1460
 msgid "Allow authors to put different stories in a reading order."
@@ -7249,6 +7290,10 @@ msgstr "Izinkan penulis menyusun beberapa cerita dalam urutan baca."
 #: includes/class-fictop-settings.php:1462
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Jika dinonaktifkan, seri disembunyikan tetapi tidak dihapus."
+
+#: includes/admin/class-fictop-options-admin.php:199
+msgid "Example: the three books of a trilogy"
+msgstr "Contoh: tiga buku dari sebuah trilogi"
 
 #: includes/class-fictop-settings.php:1467
 msgid "Series Limits"
@@ -7267,10 +7312,6 @@ msgstr "cerita per seri"
 msgid "Use 0 for no limit."
 msgstr "Isi 0 untuk tanpa batas."
 
-#: includes/class-fictop-settings.php:1483
-msgid "Enable Collections"
-msgstr "Aktifkan koleksi"
-
 #: includes/class-fictop-settings.php:1488
 msgid "Allow logged-in users to put stories they like in lists."
 msgstr "Izinkan pengguna yang sudah masuk membuat daftar cerita yang mereka sukai."
@@ -7278,6 +7319,10 @@ msgstr "Izinkan pengguna yang sudah masuk membuat daftar cerita yang mereka suka
 #: includes/class-fictop-settings.php:1490
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Jika dinonaktifkan, koleksi disembunyikan tetapi tidak dihapus."
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Example: \"To read on holiday\""
+msgstr "Contoh: “Untuk dibaca saat liburan”"
 
 #: includes/class-fictop-settings.php:1495
 msgid "Collection Limits"
@@ -7291,41 +7336,45 @@ msgstr "koleksi per pengguna"
 msgid "stories per collection"
 msgstr "cerita per koleksi"
 
-#: includes/class-fictop-settings.php:1511
-msgid "Enable Licence"
-msgstr "Aktifkan lisensi"
-
 #: includes/class-fictop-settings.php:1516
 msgid "Allow authors to set a licence for their stories."
 msgstr "Izinkan penulis menetapkan lisensi untuk ceritanya."
 
-#: includes/class-fictop-settings.php:1523
-msgid "Enable Tags"
-msgstr "Aktifkan tag"
+#: includes/admin/class-fictop-options-admin.php:220
+msgid "Example: anyone can translate the story, if they name the author"
+msgstr "Contoh: siapa pun boleh menerjemahkan cerita, asalkan menyebut penulisnya"
+
+#: includes/admin/class-fictop-options-admin.php:225
+msgid "Images"
+msgstr "Gambar"
+
+#: includes/admin/class-fictop-options-admin.php:229
+msgid "Send images"
+msgstr "Kirim gambar"
+
+#: includes/admin/class-fictop-options-admin.php:230
+msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
+msgstr "Penulis dapat mengirim sampul dan foto profil dari perangkat mereka. Jika nonaktif, mereka hanya dapat memberikan alamat gambar yang ada di situs lain."
 
 #: includes/class-fictop-settings.php:1528
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "Izinkan penulis menambahkan tag terlihat dan tersembunyi pada ceritanya."
 
-#: includes/class-fictop-settings.php:1535
-msgid "Enable Share Button"
-msgstr "Aktifkan tombol bagikan"
-
 #: includes/class-fictop-settings.php:1540
 msgid "Show share button on stories, chapters, and profiles."
 msgstr "Tampilkan tombol bagikan di cerita, bab, dan profil."
 
-#: includes/class-fictop-settings.php:1547
-msgid "Enable Reading Mode"
-msgstr "Aktifkan mode baca"
+#: includes/admin/class-fictop-options-admin.php:133
+msgid "News by RSS"
+msgstr "Kabar lewat RSS"
 
 #: includes/class-fictop-settings.php:1552
 msgid "Show a button on chapters that hides everything except the text."
 msgstr "Tampilkan tombol di bab yang menyembunyikan semuanya kecuali teks."
 
-#: includes/class-fictop-settings.php:1559
-msgid "Enable RSS Feeds"
-msgstr "Aktifkan RSS"
+#: includes/admin/class-fictop-options-admin.php:128
+msgid "Share button"
+msgstr "Tombol berbagi"
 
 #: includes/class-fictop-settings.php:1564
 msgid "Let readers follow new chapters in a feed reader, for the whole site or for one story."
@@ -7337,9 +7386,9 @@ msgstr "Izinkan pembaca mengikuti bab baru lewat pembaca RSS, dari seluruh situs
 msgid "Feed of the site: %s"
 msgstr "RSS situs: %s"
 
-#: includes/class-fictop-settings.php:1577
-msgid "Search in Chapter Text"
-msgstr "Pencarian di teks bab"
+#: includes/admin/class-fictop-options-admin.php:140
+msgid "Search inside the chapters"
+msgstr "Cari di dalam bab"
 
 #: includes/class-fictop-settings.php:1582
 msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
@@ -7349,49 +7398,71 @@ msgstr "Cari juga di teks bab, tidak hanya di judul, ringkasan, penulis, dan tag
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
 msgstr "Memakan sekitar 30 MB di basis data untuk setiap 1000 bab. Jika dinonaktifkan, ruang itu dikosongkan."
 
+#: includes/admin/class-fictop-options-admin.php:147
+msgid "Safety of the readers"
+msgstr "Keamanan pembaca"
+
 #. translators: 1: number of chapters ready, 2: number of visible chapters
 #: includes/class-fictop-settings.php:1590
 #, php-format
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "Bab siap dicari: %1$s dari %2$s."
 
-#: includes/class-fictop-settings.php:1599
-msgid "Enable Content Reporting"
-msgstr "Aktifkan laporan konten"
+#: includes/admin/class-fictop-options-admin.php:513
+msgid "First turn on the protection against robots."
+msgstr "Aktifkan dulu perlindungan dari robot."
+
+#: includes/admin/class-fictop-options-admin.php:514
+msgid "Open Protection"
+msgstr "Buka Perlindungan"
+
+#: includes/admin/class-fictop-options-admin.php:569
+msgid "Unit"
+msgstr "Satuan"
+
+#: includes/admin/class-fictop-options-admin.php:604
+msgid "Do the daily cleanup now"
+msgstr "Lakukan pembersihan harian sekarang"
+
+#: includes/admin/class-fictop-options-admin.php:605
+msgid "Do not wait for the chosen time."
+msgstr "Tidak perlu menunggu jam yang dipilih."
+
+#: includes/admin/class-fictop-options-admin.php:610
+msgid "Clean up"
+msgstr "Bersihkan"
+
+#: includes/admin/class-fictop-options-admin.php:616
+msgid "Go back to the setup wizard"
+msgstr "Kembali ke wisaya pengaturan"
+
+#: includes/admin/class-fictop-options-admin.php:617
+msgid "Repeats the questions of the installation. Your stories are not deleted."
+msgstr "Mengulang pertanyaan saat instalasi. Cerita Anda tidak dihapus."
+
+#: includes/admin/class-fictop-options-admin.php:620
+msgid "Open the wizard"
+msgstr "Buka wisaya"
+
+#: includes/admin/class-fictop-options-admin.php:625
+msgid "Delete everything"
+msgstr "Hapus semuanya"
+
+#: includes/admin/class-fictop-options-admin.php:626
+msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
+msgstr "Menghapus cerita, bab, halaman plugin, dan pengaturan. Akun tetap ada. Tidak bisa dibatalkan."
 
 #: includes/class-fictop-settings.php:1604
 msgid "Allow users to report inappropriate content."
 msgstr "Izinkan pengguna melaporkan konten yang tidak pantas."
 
-#: includes/class-fictop-settings.php:1614
-msgid "Allow guest reports (requires reCAPTCHA)"
-msgstr "Izinkan laporan tamu (memerlukan reCAPTCHA)"
+#: includes/admin/class-fictop-options-admin.php:157
+msgid "Reports from visitors"
+msgstr "Laporan dari pengunjung"
 
-#: includes/class-fictop-settings.php:1618
-msgid "Configure reCAPTCHA keys below to enable guest reports."
-msgstr "Atur kunci reCAPTCHA di bawah untuk mengizinkan laporan tamu."
-
-#: includes/class-fictop-settings.php:1629
-msgid "Taxonomy Management"
-msgstr "Pengelolaan taksonomi"
-
-#: includes/class-fictop-settings.php:1631
-msgid "Warnings & Age Classification, Language, Fandoms, and other taxonomy systems are managed from the Taxonomies submenu."
-msgstr "Peringatan dan rating usia, bahasa, fandom, dan taksonomi lainnya dikelola di submenu “Taksonomi”."
-
-#: includes/class-fictop-settings.php:1638
-msgid "Manage Taxonomies"
-msgstr "Kelola taksonomi"
-
-#. translators: %s: admin page link
-#: includes/class-fictop-settings.php:1645
-#, php-format
-msgid "Custom taxonomies such as Warnings & Age Classification, Language, and Fandoms can be managed in %s."
-msgstr "Taksonomi khusus, seperti peringatan dan rating usia, bahasa, dan fandom, dikelola di %s."
-
-#: includes/class-fictop-settings.php:1646
-msgid "Fictopolis > Taxonomies"
-msgstr "Fictopolis > Taksonomi"
+#: includes/admin/class-fictop-options-admin.php:158
+msgid "People without an account can report too."
+msgstr "Orang tanpa akun juga dapat melapor."
 
 #: includes/class-fictop-settings.php:1662
 msgid "Featured Stories Mode"
@@ -7425,33 +7496,9 @@ msgstr "Batas cerita unggulan"
 msgid "Maximum number of auto-featured stories. Stories with tied scores at the cutoff will all be included. In Both mode, manual picks do not count toward this cap."
 msgstr "Jumlah maksimum cerita unggulan otomatis. Cerita dengan nilai seri di batas akan disertakan semua. Dalam mode “Keduanya”, pilihan manual tidak dihitung dalam batas ini."
 
-#: includes/class-fictop-settings.php:1701
-msgid "Maintenance Mode"
-msgstr "Mode pemeliharaan"
-
-#: includes/class-fictop-settings.php:1706
-msgid "Close the fanfiction pages and show the maintenance page. Administrators can still use them."
-msgstr "Menutup halaman fanfiction dan menampilkan halaman pemeliharaan. Administrator tetap bisa menggunakannya."
-
-#: includes/class-fictop-settings.php:1714
-msgid "Image Uploads"
-msgstr "Unggahan gambar"
-
-#: includes/class-fictop-settings.php:1719
-msgid "Enable users to upload images for story covers and profile avatars"
-msgstr "Izinkan pengguna mengunggah gambar untuk sampul cerita dan avatar"
-
-#: includes/class-fictop-settings.php:1721
-msgid "When disabled, authors can only enter image URLs and their images are not stored on your server. Users with media library access can still pick images from it."
-msgstr "Jika dinonaktifkan, penulis hanya dapat mengisi URL gambar, dan gambar tidak disimpan di server Anda. Pengguna dengan akses ke pustaka media tetap dapat memilih gambar dari sana."
-
 #: includes/class-fictop-settings.php:1729
 msgid "Maximum image size"
 msgstr "Ukuran gambar maksimum"
-
-#: includes/class-fictop-settings.php:1731
-msgid "Image size unit"
-msgstr "Satuan ukuran gambar"
 
 #. translators: %s: server upload limit, e.g. "8 MB"
 #: includes/class-fictop-settings.php:1739
@@ -7459,25 +7506,69 @@ msgstr "Satuan ukuran gambar"
 msgid "Larger images are refused. Your server accepts files up to %s."
 msgstr "Gambar yang lebih besar ditolak. Server Anda menerima berkas hingga %s."
 
-#: includes/class-fictop-settings.php:1750
-msgid "Daily Cron Hour"
-msgstr "Jam tugas harian"
+#: includes/admin/class-fictop-options-admin.php:246
+msgid "Stories without new chapters"
+msgstr "Cerita tanpa bab baru"
 
-#: includes/class-fictop-settings.php:1760
-msgid "Hour of the day (server time) when daily maintenance tasks should run."
-msgstr "Jam (waktu server) saat tugas pemeliharaan harian dijalankan."
+#: includes/admin/class-fictop-options-admin.php:250
+msgid "Mark as \"On Hiatus\""
+msgstr "Tandai sebagai “Hiatus”"
 
-#: includes/class-fictop-settings.php:1770
-msgid "Inactivity Thresholds"
-msgstr "Batas ketidakaktifan"
+#: includes/admin/class-fictop-options-admin.php:251
+msgid "How long an ongoing story can go without changes."
+msgstr "Berapa lama cerita yang sedang berjalan boleh tanpa perubahan."
 
-#: includes/class-fictop-settings.php:1772
-msgid "Control how long a story must be inactive before its status changes automatically."
-msgstr "Tentukan berapa lama cerita harus tidak aktif sebelum statusnya berubah otomatis."
+#: includes/admin/class-fictop-options-admin.php:256
+msgid "Mark as \"Abandoned\""
+msgstr "Tandai sebagai “Ditinggalkan”"
 
-#: includes/class-fictop-settings.php:1787
-msgid "Ongoing → On Hiatus after"
-msgstr "Sedang berjalan → Hiatus setelah"
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "How long a story on hiatus can go without changes."
+msgstr "Berapa lama cerita yang hiatus boleh tanpa perubahan."
+
+#: includes/admin/class-fictop-options-admin.php:272
+msgid "Protection against robots"
+msgstr "Perlindungan dari robot"
+
+#: includes/admin/class-fictop-options-admin.php:273
+msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
+msgstr "Mencegah akun palsu dan iklan di komentar. Menggunakan Google reCAPTCHA v2, yang gratis dan memberi Anda dua kunci."
+
+#: includes/admin/class-fictop-options-admin.php:274
+msgid "Get the keys from Google"
+msgstr "Dapatkan kunci dari Google"
+
+#: includes/admin/class-fictop-options-admin.php:279
+msgid "First key"
+msgstr "Kunci pertama"
+
+#: includes/admin/class-fictop-options-admin.php:280
+msgid "Google calls it \"Site key\"."
+msgstr "Google menyebutnya “Kunci situs”."
+
+#: includes/admin/class-fictop-options-admin.php:285
+msgid "Second key"
+msgstr "Kunci kedua"
+
+#: includes/admin/class-fictop-options-admin.php:286
+msgid "Google calls it \"Secret key\". Do not show it to anyone."
+msgstr "Google menyebutnya “Kunci rahasia”. Jangan tunjukkan kepada siapa pun."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "Ask people with an account too"
+msgstr "Minta juga kepada orang yang punya akun"
+
+#: includes/admin/class-fictop-options-admin.php:291
+msgid "Safer, but less comfortable for your readers."
+msgstr "Lebih aman, tetapi kurang nyaman bagi pembaca Anda."
+
+#: includes/admin/class-fictop-options-admin.php:296
+msgid "Votes"
+msgstr "Suara"
+
+#: includes/admin/class-fictop-options-admin.php:300
+msgid "Votes of visitors without an account"
+msgstr "Suara pengunjung tanpa akun"
 
 #: includes/class-fictop-settings.php:1793
 #: includes/class-fictop-settings.php:1810
@@ -7494,51 +7585,9 @@ msgstr "Minggu"
 msgid "Months"
 msgstr "Bulan"
 
-#: includes/class-fictop-settings.php:1797
-msgid "Default: 4 months of inactivity."
-msgstr "Bawaan: 4 bulan tidak aktif."
-
-#: includes/class-fictop-settings.php:1804
-msgid "On Hiatus → Abandoned after"
-msgstr "Hiatus → Ditinggalkan setelah"
-
-#: includes/class-fictop-settings.php:1814
-msgid "Default: 10 months of inactivity."
-msgstr "Bawaan: 10 bulan tidak aktif."
-
-#: includes/class-fictop-settings.php:1824
-msgid "Google reCAPTCHA v2 Settings"
-msgstr "Pengaturan Google reCAPTCHA v2"
-
-#. translators: %s: URL to Google reCAPTCHA admin page
-#: includes/class-fictop-settings.php:1829
-#, php-format
-msgid "Configure Google reCAPTCHA v2 to protect registration, guest comments and reports from spam and abuse. Get your keys from %s"
-msgstr "Atur Google reCAPTCHA v2 untuk melindungi pendaftaran, komentar tamu, dan laporan dari spam dan penyalahgunaan. Dapatkan kunci Anda di %s"
-
-#: includes/class-fictop-settings.php:1840
-msgid "reCAPTCHA Site Key"
-msgstr "Kunci situs reCAPTCHA"
-
-#: includes/class-fictop-settings.php:1847
-msgid "Enter your reCAPTCHA Site Key (public key)"
-msgstr "Masukkan kunci situs reCAPTCHA (kunci publik)"
-
-#: includes/class-fictop-settings.php:1854
-msgid "reCAPTCHA Secret Key"
-msgstr "Kunci rahasia reCAPTCHA"
-
-#: includes/class-fictop-settings.php:1861
-msgid "Enter your reCAPTCHA Secret Key (private key)"
-msgstr "Masukkan kunci rahasia reCAPTCHA (kunci privat)"
-
-#: includes/class-fictop-settings.php:1868
-msgid "Enable for Logged-in Users"
-msgstr "Aktifkan untuk pengguna yang sudah masuk"
-
-#: includes/class-fictop-settings.php:1873
-msgid "Require reCAPTCHA verification for logged-in users too (recommended for high-security sites)"
-msgstr "Wajibkan verifikasi reCAPTCHA juga untuk pengguna yang sudah masuk (disarankan untuk situs yang perlu keamanan tinggi)"
+#: includes/admin/class-fictop-options-admin.php:358
+msgid "Example: searching for \"dragon\" finds the chapters that speak of dragons"
+msgstr "Contoh: mencari “naga” menemukan bab yang bercerita tentang naga"
 
 #: includes/class-fictop-settings.php:1881
 #: includes/class-fictop-wizard.php:567
@@ -7546,62 +7595,18 @@ msgstr "Wajibkan verifikasi reCAPTCHA juga untuk pengguna yang sudah masuk (disa
 msgid "Usage statistics"
 msgstr "Statistik penggunaan"
 
-#: includes/class-fictop-settings.php:1889
-msgid "Save General Settings"
-msgstr "Simpan pengaturan umum"
-
-#: includes/class-fictop-settings.php:1896
-msgid "Maintenance Actions"
-msgstr "Tindakan pemeliharaan"
-
-#: includes/class-fictop-settings.php:1902
-msgid "Run Cron Now"
-msgstr "Jalankan tugas terjadwal"
-
-#: includes/class-fictop-settings.php:1908
-msgid "Run Cron Tasks Now"
-msgstr "Jalankan tugas terjadwal sekarang"
-
-#: includes/class-fictop-settings.php:1910
-msgid "Manually trigger all scheduled maintenance tasks."
-msgstr "Menjalankan semua tugas pemeliharaan terjadwal secara manual."
-
-#: includes/class-fictop-settings.php:1915
-#: includes/class-fictop-settings.php:1926
-msgid "Run Author Demotion Now"
-msgstr "Perbarui status penulis sekarang"
-
-#. translators: 1: Number of candidates, 2: Total demoted
-#: includes/class-fictop-settings.php:1932
-#, php-format
-msgid "Demote authors with 0 visible stories to Reader role. Current candidates: %1$d. Total auto-demoted: %2$d"
-msgstr "Penulis dengan 0 cerita terlihat menjadi pembaca. Kandidat saat ini: %1$d. Total perubahan otomatis: %2$d"
-
-#: includes/class-fictop-settings.php:1945
-msgid "Re-run Setup Wizard"
-msgstr "Jalankan ulang wisaya pengaturan"
-
 #: includes/class-fictop-settings.php:1949
 #: includes/class-fictop-templates.php:441
 msgid "Run Setup Wizard"
 msgstr "Jalankan wisaya pengaturan"
 
-#: includes/class-fictop-settings.php:1952
-msgid "Re-run the initial setup wizard to reconfigure base settings, paths, and user roles. This will not delete existing pages or content."
-msgstr "Menjalankan ulang wisaya awal untuk mengatur kembali pengaturan dasar, jalur, dan peran pengguna. Halaman dan konten yang ada tidak dihapus."
-
-#: includes/class-fictop-settings.php:1958
-#: includes/class-fictop-settings.php:1964
-msgid "Delete Data"
-msgstr "Hapus data"
-
 #: includes/class-fictop-settings.php:1964
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr "Yakin ingin menghapus semua data fanfiction? Tindakan ini tidak dapat dibatalkan."
 
-#: includes/class-fictop-settings.php:1966
-msgid "Deletes all fanfiction stories, chapters, plugin-created pages, and fictop tables/options (except users and roles), then resets the plugin to the setup wizard."
-msgstr "Menghapus semua cerita, bab, halaman buatan plugin, serta tabel dan opsi fictop (kecuali pengguna dan peran), lalu kembali ke wisaya pengaturan."
+#: includes/admin/class-fictop-start-admin.php:30
+msgid "What happens on your site and what needs your attention."
+msgstr "Apa yang terjadi di situs Anda dan apa yang perlu Anda perhatikan."
 
 #: includes/class-fictop-settings.php:2002
 msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
@@ -7732,16 +7737,6 @@ msgstr "Templat bawaan dipulihkan."
 msgid "Cron tasks have been scheduled to run immediately."
 msgstr "Tugas terjadwal akan segera dijalankan."
 
-#. translators: 1: Number of authors processed, 2: Number of authors demoted
-#: includes/class-fictop-settings.php:2857
-#, php-format
-msgid "Author demotion completed. Processed %1$d authors, demoted %2$d to Reader role."
-msgstr "Pembaruan penulis selesai. Penulis diperiksa: %1$d. Menjadi pembaca: %2$d."
-
-#: includes/class-fictop-settings.php:2871
-msgid "Author demotion failed. Class not found."
-msgstr "Pembaruan penulis gagal. Kelas tidak ditemukan."
-
 #: includes/class-fictop-settings.php:2880
 msgid "Homepage settings synchronized successfully."
 msgstr "Pengaturan beranda disinkronkan."
@@ -7763,12 +7758,6 @@ msgstr "Isi bawaan halaman telah dipulihkan, beserta shortcode wajibnya."
 #: includes/class-fictop-settings.php:2920
 msgid "Failed to restore page content. Please try again or contact support."
 msgstr "Isi halaman tidak dapat dipulihkan. Coba lagi atau hubungi dukungan."
-
-#. translators: %s: URL to settings page
-#: includes/class-fictop-settings.php:2937
-#, php-format
-msgid "Google reCAPTCHA is not configured. Anonymous reports are disabled until keys are added in %s."
-msgstr "Google reCAPTCHA belum dikonfigurasi. Laporan anonim dinonaktifkan sampai kunci ditambahkan di %s."
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -9452,6 +9441,10 @@ msgstr "Slug ini bentrok dengan slug %s yang sudah ada."
 msgid "Send statistics about how the plugin works"
 msgstr "Kirim statistik tentang cara kerja plugin"
 
+#: includes/admin/class-fictop-options-admin.php:329
+msgid "Almost nobody needs to change anything here."
+msgstr "Hampir tidak ada yang perlu mengubah apa pun di sini."
+
 #: includes/class-fictop-usage-statistics.php:329
 msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
 msgstr "Statistik ini menunjukkan kepada pembuat plugin bagaimana plugin digunakan dan apakah ada masalah, serta membantu menyempurnakannya."
@@ -10184,8 +10177,8 @@ msgid "Full access to all plugin features"
 msgstr "Akses penuh ke semua fitur plugin"
 
 #: includes/class-fictop-wizard.php:653
-msgid "No other users found. You can assign roles later from the Users page."
-msgstr "Tidak ada pengguna lain. Anda dapat menetapkan peran nanti di halaman “Pengguna”."
+msgid "No other users found. You can assign roles later from the Members page."
+msgstr "Tidak ada pengguna lain. Anda dapat menetapkan peran nanti di halaman “Anggota”."
 
 #: includes/class-fictop-wizard.php:686
 msgid "Assign as administrator"
@@ -10287,6 +10280,14 @@ msgstr "Memungkinkan penulis menetapkan lisensi untuk ceritanya (hak cipta dilin
 #: includes/class-fictop-wizard.php:1106
 msgid "Dislikes"
 msgstr "Tidak suka"
+
+#: includes/admin/class-fictop-options-admin.php:98
+msgid "Add a button to say that you did not like it."
+msgstr "Menambahkan tombol untuk mengatakan bahwa Anda tidak menyukainya."
+
+#: includes/admin/class-fictop-options-admin.php:103
+msgid "Read and keep"
+msgstr "Baca dan simpan"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13816,7 +13817,7 @@ msgstr "Membangun ulang…"
 msgid "Rebuild failed. Please try again."
 msgstr "Pembangunan ulang gagal. Silakan coba lagi."
 
-#: assets/js/admin/settings-general.js:45
+#: assets/js/admin/options.js:45
 msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
 msgstr "Perhatian: menonaktifkan penulis bersama akan mencabut akses mereka ke cerita. Semua penulis dan penulis bersama yang terdampak menerima notifikasi. Datanya tetap tersimpan dan dipulihkan jika Anda mengaktifkan fitur ini lagi."
 
@@ -14545,8 +14546,8 @@ msgid "Nobody can create an account. The accounts that already exist still work.
 msgstr "Tidak ada yang dapat membuat akun. Akun yang sudah ada tetap berfungsi."
 
 #: includes/class-fictop-individual-mode.php:145
-msgid "Co-authors, invitations to series, content reports and the Moderation and Users screens are hidden."
-msgstr "Penulis bersama, undangan ke seri, laporan konten, serta layar Moderasi dan Pengguna disembunyikan."
+msgid "Co-authors, invitations to series, content reports and the Members and Reports screens are hidden."
+msgstr "Penulis bersama, undangan ke seri, laporan konten, serta layar Anggota dan Laporan disembunyikan."
 
 #: includes/class-fictop-individual-mode.php:146
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
@@ -14561,8 +14562,8 @@ msgid "For a site with the stories of one person, who does not want to open it t
 msgstr "Untuk situs berisi cerita satu orang yang tidak ingin membukanya untuk komunitas. Semua orang dapat membaca, tanpa akun."
 
 #: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in the general settings, and then choose again whether to have comments and likes."
-msgstr "Tidak ada yang dihapus. Anda dapat kembali ke komunitas di pengaturan umum, lalu memilih lagi apakah ingin ada komentar dan suka."
+msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
+msgstr "Tidak ada yang dihapus. Anda dapat kembali ke komunitas di Pengaturan > Penulis, lalu memilih lagi apakah ingin ada komentar dan suka."
 
 #: includes/class-fictop-individual-mode.php:176
 msgid "Individual Use"
@@ -14571,6 +14572,14 @@ msgstr "Penggunaan pribadi"
 #: includes/class-fictop-individual-mode.php:179
 msgid "Only I publish on this site"
 msgstr "Hanya saya yang menerbitkan di situs ini"
+
+#: includes/admin/class-fictop-options-admin.php:188
+msgid "Write"
+msgstr "Menulis"
+
+#: includes/admin/class-fictop-options-admin.php:192
+msgid "Write with other people"
+msgstr "Menulis bersama orang lain"
 
 #. translators: %s: number of accounts
 #: includes/class-fictop-individual-mode.php:187
