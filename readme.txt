@@ -78,14 +78,14 @@ Its scripts and styles load only on its own pages, and on the pages where you pl
 
 1. The home page of the archive, with featured stories, search and the latest updates.
 2. The list of stories, with filters for fandom, genre, language, status, age rating and content warnings.
-3. The page of a story, with its cover, summary, details and chapters.
+3. The page of a story, with its cover, summary, series and chapters, and similar stories on the side.
 4. A chapter on a computer and on a phone.
 5. Reading mode, where the reader sets the size and the width of the text.
 6. Comments under a chapter, with replies from the author.
-7. The dashboard of an author, on the pages of the site.
+7. The dashboard of an author, with tabs for reading, writing, notifications and the account.
 8. The chapter form, with the publication date and the text editor.
 9. A collection of stories made by a reader.
-10. The Appearance screen, where administrators choose colors, fonts, corners and page layouts.
+10. The WordPress Customizer, where administrators choose colors, fonts and page layouts and see the result at once.
 
 == External services ==
 

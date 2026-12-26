@@ -39,7 +39,7 @@ A WordPress plugin that turns a site into a fanfiction archive. Authors write, e
 | ![Comments under a chapter](.wordpress-org/screenshot-6.jpg) | ![Dashboard of an author](.wordpress-org/screenshot-7.jpg) |
 | ![Chapter form](.wordpress-org/screenshot-8.jpg) | ![A collection of stories](.wordpress-org/screenshot-9.jpg) |
 
-![Layout screen, with colors, fonts and page layouts](.wordpress-org/screenshot-10.jpg)
+![The WordPress Customizer, with the page layouts and the live preview](.wordpress-org/screenshot-10.jpg)
 
 ## Requirements
 
