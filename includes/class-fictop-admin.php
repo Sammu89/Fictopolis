@@ -314,14 +314,7 @@ class Fictop_Admin {
 				'banConfirm'          => __( 'Suspend User', 'fictopolis' ),
 				'banCancel'           => __( 'Cancel', 'fictopolis' ),
 				'banSubmitting'       => __( 'Suspending...', 'fictopolis' ),
-				'reportMessageTitle'  => __( 'Report Message', 'fictopolis' ),
-				'reportMessageEmpty'  => __( 'This report does not include a message.', 'fictopolis' ),
-				'reportLoading'       => __( 'Loading message...', 'fictopolis' ),
-				'reportBlockSubmitting'=> __( 'Blocking...', 'fictopolis' ),
-				'reportDismissConfirm'=> __( 'Dismiss this report?', 'fictopolis' ),
-				'reportDeleteConfirm' => __( 'Delete this report?', 'fictopolis' ),
-				'reportCommentBlockConfirm' => __( 'Block this reported comment?', 'fictopolis' ),
-				'blacklistReporterConfirm' => __( 'Blacklist this reporter? They will no longer be able to submit reports.', 'fictopolis' ),
+				'blacklistReporterConfirm' => __( 'Stop accepting reports from this person? You can change it later in Blocks.', 'fictopolis' ),
 				'blacklistMessageSenderConfirm' => __( 'Blacklist this author? They will no longer be able to send moderation messages.', 'fictopolis' ),
 				'unblacklistConfirm' => __( 'Remove this blacklist entry?', 'fictopolis' ),
 				'unblockConfirm' => __( 'Unblock this content?', 'fictopolis' ),
@@ -512,7 +505,8 @@ class Fictop_Admin {
 
 		$reports_table = $wpdb->prefix . 'fictop_reports';
 		if ( Fictop_Database_Setup::table_exists( $reports_table ) ) {
-			$counts['reports'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$reports_table} WHERE status = %s", 'pending' ) );
+			// The same number as the list, which has one row for each content.
+			$counts['reports'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT( DISTINCT reported_item_type, reported_item_id ) FROM {$reports_table} WHERE status = %s", 'pending' ) );
 		}
 
 		if ( class_exists( 'Fictop_Moderation_Messages' ) ) {

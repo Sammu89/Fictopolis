@@ -130,6 +130,7 @@ msgstr "Taxonomie introuvable."
 #: includes/admin/class-fictop-fandoms-admin.php:83
 #: includes/class-fictop-home.php:59
 #: includes/class-fictop-home.php:340
+#: includes/class-fictop-moderation.php:165
 #: includes/shortcodes/class-fictop-shortcodes-search.php:667
 #: includes/shortcodes/class-fictop-shortcodes-search.php:702
 #: includes/shortcodes/class-fictop-shortcodes-search.php:762
@@ -978,9 +979,11 @@ msgstr "Une erreur s’est produite. Veuillez réessayer."
 msgid "Unblock"
 msgstr "Débloquer"
 
-#: includes/class-fictop-admin.php:344
-#: includes/class-fictop-admin.php:361
+#: includes/class-fictop-admin.php:286
+#: includes/class-fictop-admin.php:303
 #: includes/class-fictop-messages-table.php:547
+#: includes/class-fictop-moderation-table.php:169
+#: includes/class-fictop-moderation.php:175
 msgid "Ignore"
 msgstr "Ignorer"
 
@@ -1001,10 +1004,10 @@ msgstr "Chargement de l’examen..."
 msgid "Author Message"
 msgstr "Message de l’auteur"
 
-#: includes/class-fictop-admin.php:350
+#: includes/class-fictop-admin.php:292
+#: includes/class-fictop-moderation-table.php:629
 #: includes/class-fictop-privacy.php:192
 #: includes/class-fictop-privacy.php:244
-#: assets/js/fictopolis-admin.js:1062
 msgid "Message"
 msgstr "Message"
 
@@ -1099,39 +1102,10 @@ msgstr "Choisissez un motif de suspension."
 msgid "Suspending..."
 msgstr "Suspension..."
 
-#: includes/class-fictop-admin.php:375
-msgid "Report Message"
-msgstr "Message du signalement"
-
-#: includes/class-fictop-admin.php:376
-msgid "This report does not include a message."
-msgstr "Ce signalement ne contient pas de message."
-
-#: includes/class-fictop-admin.php:377
-msgid "Loading message..."
-msgstr "Chargement du message..."
-
-#: includes/class-fictop-admin.php:378
-#: includes/class-fictop-core.php:2066
-#: includes/class-fictop-core.php:2079
+#: includes/class-fictop-core.php:2072
+#: includes/class-fictop-core.php:2085
 msgid "Blocking..."
 msgstr "Blocage..."
-
-#: includes/class-fictop-admin.php:379
-msgid "Dismiss this report?"
-msgstr "Ignorer ce signalement ?"
-
-#: includes/class-fictop-admin.php:380
-msgid "Delete this report?"
-msgstr "Supprimer ce signalement ?"
-
-#: includes/class-fictop-admin.php:381
-msgid "Block this reported comment?"
-msgstr "Bloquer ce commentaire signalé ?"
-
-#: includes/class-fictop-admin.php:382
-msgid "Blacklist this reporter? They will no longer be able to submit reports."
-msgstr "Mettre l’auteur du signalement sur liste noire ? Il ne pourra plus envoyer de signalements."
 
 #: includes/class-fictop-admin.php:383
 msgid "Blacklist this author? They will no longer be able to send moderation messages."
@@ -1600,16 +1574,14 @@ msgstr "Vous avez déjà signalé cette version du contenu. Vous pourrez le sign
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "Signalement envoyé. Merci de contribuer à la sécurité de notre communauté."
 
-#: includes/class-fictop-ajax-handlers.php:1549
 #: includes/functions.php:108
-#: assets/js/fictopolis-interactions.js:1944
+#: assets/js/fictopolis-interactions.js:1799
 msgid "Inappropriate Content"
 msgstr "Contenu inapproprié"
 
-#: includes/class-fictop-ajax-handlers.php:1551
 #: includes/functions.php:111
-#: includes/functions.php:5963
-#: assets/js/fictopolis-interactions.js:1948
+#: includes/functions.php:5943
+#: assets/js/fictopolis-interactions.js:1803
 msgid "Other"
 msgstr "Autre"
 
@@ -1894,20 +1866,17 @@ msgstr "Motif de blocage non valide."
 msgid "Additional block details must be 500 characters or fewer."
 msgstr "Les détails supplémentaires du blocage ne doivent pas dépasser 500 caractères."
 
-#: includes/class-fictop-ajax-handlers.php:2195
-#: includes/class-fictop-moderation-table.php:1139
+#: includes/class-fictop-ajax-handlers.php:2206
 msgid "Chapter blocked successfully."
 msgstr "Chapitre bloqué."
 
-#: includes/class-fictop-ajax-handlers.php:2200
-#: includes/class-fictop-core.php:2070
+#: includes/class-fictop-ajax-handlers.php:2211
+#: includes/class-fictop-core.php:2076
 #: includes/class-fictop-messages-table.php:397
-#: includes/class-fictop-moderation-table.php:305
-#: includes/class-fictop-moderation-table.php:754
 #: includes/class-fictop-stories-table.php:323
-#: templates/template-chapter-form.php:438
-#: templates/template-dashboard.php:499
-#: templates/template-dashboard.php:510
+#: templates/template-chapter-form.php:440
+#: templates/template-dashboard.php:500
+#: templates/template-dashboard.php:511
 #: templates/template-story-form.php:404
 #: templates/template-story-form.php:1471
 msgid "Blocked"
@@ -2356,8 +2325,9 @@ msgid "Date"
 msgstr "Date"
 
 #: includes/class-fictop-blocks-table.php:167
-#: includes/class-fictop-comments.php:503
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1145
+#: includes/class-fictop-comments.php:505
+#: includes/class-fictop-moderation-table.php:288
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1142
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:171
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:303
 msgid "Comment"
@@ -2374,18 +2344,16 @@ msgstr "Modéré par"
 
 #: includes/class-fictop-blocks-table.php:176
 #: includes/class-fictop-messages-table.php:121
-#: includes/class-fictop-moderation-table.php:63
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
 #: templates/template-collection-form.php:122
-#: templates/template-dashboard.php:474
-#: templates/template-dashboard.php:643
-#: templates/template-dashboard.php:720
+#: templates/template-dashboard.php:475
+#: templates/template-dashboard.php:644
+#: templates/template-dashboard.php:721
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
 #: templates/template-story-form.php:1486
-#: assets/js/fictopolis-admin.js:264
-#: assets/js/fictopolis-admin.js:1070
+#: assets/js/fictopolis-admin.js:224
 msgid "Title"
 msgstr "Titre"
 
@@ -2438,14 +2406,11 @@ msgstr "Auteur n° %d"
 
 #. translators: %d: user ID
 #: includes/class-fictop-blocks-table.php:491
-#: includes/class-fictop-moderation-table.php:545
 #, php-format
 msgid "User #%d"
 msgstr "Utilisateur n° %d"
 
 #: includes/class-fictop-blocks-table.php:503
-#: includes/class-fictop-moderation-table.php:581
-#: includes/class-fictop-moderation-table.php:937
 msgid "Guest"
 msgstr "Visiteur"
 
@@ -2476,7 +2441,6 @@ msgstr "(Histoire sans titre)"
 
 #. translators: %s: story title
 #: includes/class-fictop-blocks-table.php:533
-#: includes/class-fictop-moderation-table.php:331
 #, php-format
 msgid "Story: %s"
 msgstr "Histoire : %s"
@@ -3176,12 +3140,11 @@ msgstr "Précisez les détails lorsque vous choisissez « Autre »."
 msgid "Reported"
 msgstr "Signalé"
 
-#: includes/class-fictop-core.php:2033
-#: includes/class-fictop-moderation-table.php:49
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:759
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:760
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1160
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1161
+#: includes/class-fictop-core.php:2041
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:757
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1157
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1158
 msgid "Report"
 msgstr "Signaler"
 
@@ -3321,9 +3284,8 @@ msgstr "Afficher plus"
 msgid "Clear all"
 msgstr "Tout effacer"
 
-#: includes/class-fictop-core.php:2114
-#: includes/class-fictop-moderation-table.php:655
-#: templates/template-dashboard.php:852
+#: includes/class-fictop-core.php:2120
+#: templates/template-dashboard.php:853
 #: assets/js/fictopolis-frontend.js:2035
 msgid "Dismiss"
 msgstr "Fermer"
@@ -3372,10 +3334,8 @@ msgstr "Retirer le lien vers la traduction"
 msgid "Remove co-author"
 msgstr "Retirer le coauteur"
 
-#: includes/class-fictop-core.php:2263
-#: includes/class-fictop-moderation-table.php:304
-#: includes/class-fictop-moderation-table.php:753
-#: includes/class-fictop-moderation.php:529
+#: includes/class-fictop-core.php:2269
+#: includes/class-fictop-moderation.php:469
 #: templates/template-story-form.php:810
 #: templates/template-story-form.php:1468
 msgid "Pending"
@@ -4844,8 +4804,6 @@ msgstr "Ajoute « Fanfiction » à la fin du menu choisi, avec les liens vers le
 
 #: includes/class-fictop-messages-table.php:123
 #: includes/class-fictop-messages-table.php:452
-#: includes/class-fictop-moderation-table.php:66
-#: includes/class-fictop-moderation-table.php:591
 msgid "View message"
 msgstr "Voir le message"
 
@@ -4868,14 +4826,10 @@ msgid "(Deleted User)"
 msgstr "(Utilisateur supprimé)"
 
 #: includes/class-fictop-messages-table.php:347
-#: includes/class-fictop-moderation-table.php:551
-#: includes/class-fictop-moderation-table.php:569
 msgid "Blacklisted"
 msgstr "Sur liste noire"
 
 #: includes/class-fictop-messages-table.php:352
-#: includes/class-fictop-moderation-table.php:557
-#: includes/class-fictop-moderation-table.php:574
 msgid "Blacklist"
 msgstr "Liste noire"
 
@@ -4888,12 +4842,10 @@ msgid "Profile chat"
 msgstr "Conversation de profil"
 
 #: includes/class-fictop-messages-table.php:390
-#: includes/class-fictop-moderation-table.php:432
 msgid "Story:"
 msgstr "Histoire :"
 
 #: includes/class-fictop-messages-table.php:390
-#: includes/class-fictop-moderation-table.php:434
 msgid "Chapter:"
 msgstr "Chapitre :"
 
@@ -5067,25 +5019,14 @@ msgstr "Modéré"
 msgid "%s ago"
 msgstr "il y a %s"
 
-#: includes/admin/class-fictop-options-admin.php:151
+#: includes/admin/class-fictop-options-admin.php:301
 #: includes/class-fictop-admin.php:100
 #: includes/class-fictop-admin.php:111
-#: includes/class-fictop-moderation-table.php:50
 #: includes/class-fictop-moderation.php:103
 msgid "Reports"
 msgstr "Signalements"
 
-#: includes/class-fictop-moderation-table.php:64
-#: assets/js/fictopolis-admin.js:1071
-msgid "Reported by"
-msgstr "Signalé par"
-
-#: includes/class-fictop-moderation-table.php:65
-msgid "Report reason"
-msgstr "Motif du signalement"
-
-#: includes/class-fictop-moderation-table.php:67
-#: includes/class-fictop-moderation.php:331
+#: includes/class-fictop-moderation.php:271
 #: includes/class-fictop-privacy.php:255
 msgid "Action"
 msgstr "Action"
@@ -5093,59 +5034,6 @@ msgstr "Action"
 #: includes/class-fictop-moderation-table.php:88
 msgid "No reports found."
 msgstr "Aucun signalement trouvé."
-
-#: includes/class-fictop-moderation-table.php:306
-#: includes/class-fictop-moderation-table.php:755
-msgid "Dismissed"
-msgstr "Ignoré"
-
-#: includes/class-fictop-moderation-table.php:328
-msgid "(Deleted story)"
-msgstr "(Histoire supprimée)"
-
-#: includes/class-fictop-moderation-table.php:341
-msgid "(Deleted chapter)"
-msgstr "(Chapitre supprimé)"
-
-#. translators: %s: chapter title
-#: includes/class-fictop-moderation-table.php:344
-#, php-format
-msgid "Chapter: %s"
-msgstr "Chapitre : %s"
-
-#: includes/class-fictop-moderation-table.php:354
-msgid "(Deleted collection)"
-msgstr "(Collection supprimée)"
-
-#. translators: %s: collection title
-#: includes/class-fictop-moderation-table.php:356
-#, php-format
-msgid "Collection: %s"
-msgstr "Collection : %s"
-
-#: includes/class-fictop-moderation-table.php:365
-#: includes/class-fictop-moderation-table.php:374
-msgid "(Deleted context)"
-msgstr "(Contexte supprimé)"
-
-#. translators: %s: title of the commented content
-#: includes/class-fictop-moderation-table.php:367
-#: includes/class-fictop-moderation-table.php:377
-#, php-format
-msgid "Comment on: %s"
-msgstr "Commentaire sur : %s"
-
-#: includes/class-fictop-moderation-table.php:422
-msgid "View Details"
-msgstr "Voir les détails"
-
-#: includes/class-fictop-moderation-table.php:436
-msgid "Comment on:"
-msgstr "Commentaire sur :"
-
-#: includes/class-fictop-moderation-table.php:438
-msgid "Collection:"
-msgstr "Collection :"
 
 #: includes/class-fictop-moderation-table.php:513
 #: includes/class-fictop-pieces.php:55
@@ -5179,50 +5067,16 @@ msgid_plural "Chapters"
 msgstr[0] "Chapitre"
 msgstr[1] "Chapitres"
 
-#: includes/class-fictop-moderation-table.php:591
-msgid "View comment"
-msgstr "Voir le commentaire"
-
 #. translators: %s: moderator name
 #: includes/class-fictop-moderation-table.php:608
 #, php-format
 msgid "Blocked by %s"
 msgstr "Bloqué par %s"
 
-#. translators: %s: moderator name
-#: includes/class-fictop-moderation-table.php:610
-#, php-format
-msgid "Dismissed by %s"
-msgstr "Ignoré par %s"
-
 #: includes/class-fictop-moderation-table.php:641
 #: templates/template-collection-form.php:40
 msgid "Edit Collection"
 msgstr "Modifier la collection"
-
-#: includes/class-fictop-moderation-table.php:660
-msgid "Delete report"
-msgstr "Supprimer le signalement"
-
-#: includes/class-fictop-moderation-table.php:705
-msgid "Block content"
-msgstr "Bloquer le contenu"
-
-#: includes/class-fictop-moderation-table.php:706
-msgid "Block reason"
-msgstr "Motif du blocage"
-
-#: includes/class-fictop-moderation-table.php:708
-msgid "Internal Note"
-msgstr "Note interne"
-
-#: includes/class-fictop-moderation-table.php:709
-msgid "Send Author Message"
-msgstr "Envoyer un message à l’auteur"
-
-#: includes/class-fictop-moderation-table.php:710
-msgid "Confirm Block"
-msgstr "Confirmer le blocage"
 
 #: includes/class-fictop-moderation-table.php:824
 msgid "All types"
@@ -5262,27 +5116,10 @@ msgstr "Histoires"
 msgid "Collections"
 msgstr "Collections"
 
-#: includes/class-fictop-moderation-table.php:841
-msgid "All registered reporters"
-msgstr "Tous les auteurs de signalement inscrits"
-
-#: includes/class-fictop-moderation-table.php:921
-#: assets/js/fictopolis-admin.js:1066
-msgid "Reporter message"
-msgstr "Message de l’auteur du signalement"
-
-#: includes/class-fictop-moderation-table.php:929
-msgid "Comment content"
-msgstr "Contenu du commentaire"
-
 #: includes/class-fictop-moderation-table.php:1038
 #: includes/class-fictop-taxonomies-admin.php:666
 msgid "Permission denied."
 msgstr "Permission refusée."
-
-#: includes/class-fictop-moderation-table.php:1048
-msgid "Invalid report ID."
-msgstr "Identifiant de signalement non valide."
 
 #: includes/class-fictop-moderation-table.php:1054
 #: includes/class-fictop-moderation-table.php:1168
@@ -5313,48 +5150,9 @@ msgstr "Note interne : %s"
 msgid "Author message: %s"
 msgstr "Message à l’auteur : %s"
 
-#: includes/class-fictop-moderation-table.php:1089
-#: includes/class-fictop-moderation-table.php:1114
-msgid "This report cannot be blocked."
-msgstr "Ce signalement ne peut pas être bloqué."
-
-#: includes/class-fictop-moderation-table.php:1109
-#: includes/class-fictop-moderation-table.php:1110
-msgid "Comment blocked successfully."
-msgstr "Commentaire bloqué."
-
-#: includes/class-fictop-moderation-table.php:1122
-msgid "Failed to block the reported content."
-msgstr "Impossible de bloquer le contenu signalé."
-
-#. translators: 1: content type, 2: content title, 3: moderator message
-#: includes/class-fictop-moderation-table.php:1129
-#, php-format
-msgid "Your %1$s \"%2$s\" has been blocked. Moderator message: %3$s"
-msgstr "Votre contenu (%1$s) « %2$s » a été bloqué. Message du modérateur : %3$s"
-
-#: includes/class-fictop-moderation-table.php:1139
-msgid "Story blocked successfully."
-msgstr "Histoire bloquée."
-
-#: includes/class-fictop-moderation-table.php:1150
-msgid "This report cannot be dismissed."
-msgstr "Ce signalement ne peut pas être ignoré."
-
-#: includes/class-fictop-moderation-table.php:1158
-#: includes/class-fictop-moderation-table.php:1159
-#: includes/class-fictop-moderation.php:629
+#: includes/class-fictop-moderation.php:569
 msgid "Report dismissed successfully."
 msgstr "Signalement ignoré."
-
-#: includes/class-fictop-moderation-table.php:1173
-msgid "Failed to delete the report."
-msgstr "Impossible de supprimer le signalement."
-
-#: includes/class-fictop-moderation-table.php:1178
-#: includes/class-fictop-moderation-table.php:1179
-msgid "Report deleted successfully."
-msgstr "Signalement supprimé."
 
 #: includes/class-fictop-moderation-table.php:1190
 msgid "No reporter data was provided."
@@ -5450,58 +5248,6 @@ msgstr "Messages des auteurs"
 msgid "Log"
 msgstr "Journal"
 
-#: includes/class-fictop-moderation.php:172
-msgid "Review reports from users and decide whether to block the content, dismiss the report, or delete the report entry."
-msgstr "Examinez les signalements des utilisateurs et décidez de bloquer le contenu, d’ignorer le signalement ou de le supprimer."
-
-#. translators: %d: Number of pending reports
-#: includes/class-fictop-moderation.php:181
-#, php-format
-msgid "Pending (%d)"
-msgstr "En attente (%d)"
-
-#. translators: %d: Number of blocked reports
-#: includes/class-fictop-moderation.php:192
-#, php-format
-msgid "Blocked (%d)"
-msgstr "Bloqués (%d)"
-
-#. translators: %d: Number of dismissed reports
-#: includes/class-fictop-moderation.php:203
-#, php-format
-msgid "Dismissed (%d)"
-msgstr "Ignorés (%d)"
-
-#. translators: %d: Total number of reports
-#: includes/class-fictop-moderation.php:214
-#, php-format
-msgid "All (%d)"
-msgstr "Tous (%d)"
-
-#: includes/class-fictop-moderation.php:241
-msgid "Moderation Guidelines"
-msgstr "Consignes de modération"
-
-#: includes/class-fictop-moderation.php:243
-msgid "Review each report carefully before taking action."
-msgstr "Examinez chaque signalement avec attention avant d’agir."
-
-#: includes/class-fictop-moderation.php:244
-msgid "Use Block when the reported content should be restricted or hidden from readers."
-msgstr "Utilisez « Bloquer » lorsque le contenu signalé doit être restreint ou masqué aux lecteurs."
-
-#: includes/class-fictop-moderation.php:245
-msgid "Dismiss reports that are invalid or do not violate community guidelines."
-msgstr "Ignorez les signalements non valides ou qui n’enfreignent pas les règles de la communauté."
-
-#: includes/class-fictop-moderation.php:246
-msgid "Delete report only removes the moderation entry. It does not restore or change the content."
-msgstr "Supprimer un signalement retire seulement l’entrée de modération. Cela ne restaure ni ne modifie le contenu."
-
-#: includes/class-fictop-moderation.php:247
-msgid "All moderation actions are logged with moderator stamps for accountability."
-msgstr "Toutes les actions de modération sont enregistrées avec le nom du modérateur."
-
 #: includes/class-fictop-moderation.php:291
 msgid "View the history of moderation actions including bans, unbans, story/chapter restrictions, blacklist changes, and author-message decisions."
 msgstr "Consultez l’historique des actions de modération : suspensions, restrictions d’histoires et de chapitres, changements de la liste noire et décisions sur les messages des auteurs."
@@ -5532,10 +5278,11 @@ msgstr "Actions sur les messages"
 msgid "All Targets"
 msgstr "Toutes les cibles"
 
-#: includes/class-fictop-moderation.php:333
+#: includes/class-fictop-moderation-table.php:122
+#: includes/class-fictop-moderation-table.php:588
+#: includes/class-fictop-moderation.php:273
 #: includes/class-fictop-privacy.php:230
 #: includes/class-fictop-privacy.php:256
-#: assets/js/fictopolis-admin.js:1072
 msgid "Reason"
 msgstr "Motif"
 
@@ -6471,6 +6218,7 @@ msgstr "Les chiffres dans un seul cadre"
 msgid "Different stories that are read in order"
 msgstr "Des histoires différentes qui se lisent dans l’ordre"
 
+#: includes/class-fictop-moderation-table.php:287
 #: includes/class-fictop-post-types.php:223
 msgid "Collection"
 msgstr "Collection"
@@ -7319,6 +7067,7 @@ msgstr "Voir"
 msgid "Are you sure you want to delete this story and all its chapters?"
 msgstr "Voulez-vous vraiment supprimer cette histoire et tous ses chapitres ?"
 
+#: includes/class-fictop-moderation-table.php:484
 #: includes/class-fictop-stories-table.php:218
 msgid "[Deleted User]"
 msgstr "[Utilisateur supprimé]"
@@ -8188,7 +7937,9 @@ msgstr "Suspendu"
 msgid "%s (me)"
 msgstr "%s (moi)"
 
+#. translators: %s: title of the content
 #. translators: %s: name of a member
+#: includes/class-fictop-moderation-table.php:368
 #: includes/class-fictop-users-admin.php:336
 #, php-format
 msgid "Choose %s"
@@ -13849,3 +13600,238 @@ msgstr "Les messages des erreurs, car ils peuvent contenir des données personne
 #: includes/class-fictop-usage-statistics.php:364
 msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
 msgstr "Quand vous le désactivez, le site demande d’effacer les statistiques qu’il a envoyées. Sinon, elles sont effacées après 24 mois."
+
+#: includes/class-fictop-admin.php:317
+msgid "Stop accepting reports from this person? You can change it later in Blocks."
+msgstr "Ne plus accepter les signalements de cette personne ? Vous pourrez changer cela plus tard dans Blocages."
+
+#: includes/class-fictop-moderation-table.php:77
+msgctxt "reports"
+msgid "To review"
+msgstr "À voir"
+
+#: includes/class-fictop-moderation-table.php:78
+msgctxt "reports"
+msgid "Blocked"
+msgstr "Bloqués"
+
+#: includes/class-fictop-moderation-table.php:79
+msgctxt "reports"
+msgid "Ignored"
+msgstr "Ignorés"
+
+#: includes/class-fictop-moderation-table.php:80
+msgctxt "reports"
+msgid "All"
+msgstr "Tous"
+
+#: includes/class-fictop-moderation-table.php:121
+msgid "What was reported"
+msgstr "Ce qui a été signalé"
+
+#: includes/class-fictop-moderation-table.php:123
+msgid "Who reported it"
+msgstr "Qui l’a signalé"
+
+#: includes/class-fictop-moderation-table.php:124
+msgctxt "date of the last report"
+msgid "Last"
+msgstr "Dernier"
+
+#: includes/class-fictop-moderation-table.php:170
+#: includes/class-fictop-moderation.php:177
+msgid "Delete reports"
+msgstr "Supprimer les signalements"
+
+#. translators: 1: name of who wrote the comment, 2: title of the chapter or story
+#: includes/class-fictop-moderation-table.php:308
+#, php-format
+msgid "Comment by %1$s, on “%2$s”"
+msgstr "Commentaire de %1$s, sur « %2$s »"
+
+#. translators: 1: title of the story, 2: name of the author
+#: includes/class-fictop-moderation-table.php:328
+#, php-format
+msgid "Chapter of “%1$s”, by %2$s"
+msgstr "Chapitre de « %1$s », par %2$s"
+
+#. translators: %s: name of the author
+#: includes/class-fictop-moderation-table.php:331
+#, php-format
+msgid "Story by %s"
+msgstr "Histoire de %s"
+
+#. translators: %s: name of the owner
+#: includes/class-fictop-moderation-table.php:334
+#, php-format
+msgid "Collection by %s"
+msgstr "Collection de %s"
+
+#: includes/class-fictop-moderation-table.php:405
+#: includes/class-fictop-moderation.php:176
+msgid "Write to the author"
+msgstr "Écrire à l’auteur"
+
+#: includes/class-fictop-moderation-table.php:430
+#, php-format
+msgid "Ignored by %s"
+msgstr "Ignoré par %s"
+
+#. translators: %s: number of reports
+#: includes/class-fictop-moderation-table.php:443
+#, php-format
+msgid "Read %s report"
+msgid_plural "Read %s reports"
+msgstr[0] "Lire %s signalement"
+msgstr[1] "Lire %s signalements"
+
+#. translators: %s: number of people
+#: includes/class-fictop-moderation-table.php:461
+#, php-format
+msgid "%s more"
+msgstr "%s de plus"
+
+#. translators: %s: number of visitors without an account
+#: includes/class-fictop-moderation-table.php:465
+#, php-format
+msgid "%s visitor"
+msgid_plural "%s visitors"
+msgstr[0] "%s visiteur"
+msgstr[1] "%s visiteurs"
+
+#: includes/class-fictop-moderation-table.php:480
+msgid "Visitor"
+msgstr "Visiteur"
+
+#: includes/class-fictop-moderation-table.php:519
+msgid "The comment:"
+msgstr "Le commentaire :"
+
+#: includes/class-fictop-moderation-table.php:528
+msgid "Wrote nothing."
+msgstr "N’a rien écrit."
+
+#. translators: %s: number of reports
+#: includes/class-fictop-moderation-table.php:535
+#, php-format
+msgid "And %s older reports."
+msgstr "Et %s signalements plus anciens."
+
+#: includes/class-fictop-moderation-table.php:558
+msgid "Can no longer send reports"
+msgstr "Ne peut plus envoyer de signalements"
+
+#. translators: %s: name of who sent a report
+#: includes/class-fictop-moderation-table.php:567
+#, php-format
+msgid "Stop accepting reports from %s"
+msgstr "Ne plus accepter les signalements de %s"
+
+#: includes/class-fictop-moderation-table.php:567
+msgid "this visitor"
+msgstr "ce visiteur"
+
+#: includes/class-fictop-moderation-table.php:586
+#: includes/class-fictop-moderation.php:174
+msgid "Readers stop seeing it. The author gets the reason, can correct it and ask for it to come back."
+msgstr "Les lecteurs ne le voient plus. L’auteur reçoit la raison, peut corriger et demander son retour."
+
+#: includes/class-fictop-moderation-table.php:596
+msgid "Message to the author (optional)"
+msgstr "Message à l’auteur (facultatif)"
+
+#: includes/class-fictop-moderation-table.php:600
+msgid "Note that only moderators see (optional)"
+msgstr "Note visible seulement par les modérateurs (facultatif)"
+
+#. translators: %s: title of the content
+#: includes/class-fictop-moderation-table.php:624
+#, php-format
+msgid "About “%s”:"
+msgstr "À propos de « %s » :"
+
+#: includes/class-fictop-moderation-table.php:627
+msgid "Nothing changes on the site, and the report stays open. The answer arrives in Author Messages. The author never knows who sent the report."
+msgstr "Rien ne change sur le site et le signalement reste ouvert. La réponse arrive dans Messages des auteurs. L’auteur ne sait jamais qui a envoyé le signalement."
+
+#: includes/class-fictop-moderation-table.php:633
+msgid "Send"
+msgstr "Envoyer"
+
+#: includes/class-fictop-moderation-table.php:647
+msgid "All reasons"
+msgstr "Toutes les raisons"
+
+#. translators: %s: number of stories, chapters and comments
+#: includes/class-fictop-moderation-table.php:796
+#, php-format
+msgid "%s item blocked."
+msgid_plural "%s items blocked."
+msgstr[0] "%s contenu bloqué."
+msgstr[1] "%s contenus bloqués."
+
+#. translators: %s: number of stories, chapters, collections and comments
+#: includes/class-fictop-moderation-table.php:798
+#, php-format
+msgid "Reports of %s item ignored."
+msgid_plural "Reports of %s items ignored."
+msgstr[0] "Signalements de %s contenu ignorés."
+msgstr[1] "Signalements de %s contenus ignorés."
+
+#. translators: %s: number of stories, chapters, collections and comments
+#: includes/class-fictop-moderation-table.php:800
+#, php-format
+msgid "Reports of %s item deleted."
+msgid_plural "Reports of %s items deleted."
+msgstr[0] "Signalements de %s contenu supprimés."
+msgstr[1] "Signalements de %s contenus supprimés."
+
+#. translators: %s: number of stories, chapters, collections and comments
+#: includes/class-fictop-moderation-table.php:806
+#, php-format
+msgid "%s item did not change. Collections and deleted content cannot be blocked."
+msgid_plural "%s items did not change. Collections and deleted content cannot be blocked."
+msgstr[0] "%s contenu n’a pas changé. Les collections et les contenus supprimés ne peuvent pas être bloqués."
+msgstr[1] "%s contenus n’ont pas changé. Les collections et les contenus supprimés ne peuvent pas être bloqués."
+
+#. translators: 1: title of the story or chapter, 2: moderator message
+#: includes/class-fictop-moderation-table.php:919
+#, php-format
+msgid "\"%1$s\" was blocked. Moderator message: %2$s"
+msgstr "« %1$s » a été bloqué. Message du modérateur : %2$s"
+
+#: includes/class-fictop-moderation.php:171
+msgid "What does each action do?"
+msgstr "Que fait chaque action ?"
+
+#: includes/class-fictop-moderation.php:175
+msgid "The reports close and the content stays as it is."
+msgstr "Les signalements se ferment et le contenu reste tel quel."
+
+#: includes/class-fictop-moderation.php:176
+msgid "To ask for a change without blocking anything."
+msgstr "Pour demander un changement sans rien bloquer."
+
+#: includes/class-fictop-moderation.php:177
+msgid "The reports leave the list. The content does not change."
+msgstr "Les signalements quittent la liste. Le contenu ne change pas."
+
+#: includes/class-fictop-moderation.php:188
+msgid "The author never knows who sent the report. What moderators do stays in the Log."
+msgstr "L’auteur ne sait jamais qui a envoyé le signalement. Ce que font les modérateurs reste dans le Journal."
+
+#: assets/js/admin/reports.js:87
+msgid "Message sent."
+msgstr "Message envoyé."
+
+#: assets/js/admin/reports.js:98
+msgid "Choose an action and at least one row."
+msgstr "Choisissez une action et au moins une ligne."
+
+#. translators: %d: number of rows
+#: assets/js/admin/reports.js:104
+#, js-format
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] "%d ligne"
+msgstr[1] "%d lignes"

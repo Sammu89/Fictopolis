@@ -1,10 +1,6 @@
 <?php
 /**
- * Moderation Queue WP_List_Table Implementation
- *
- * Implements WP_List_Table for the moderation queue with filtering,
- * sorting, and action handling capabilities. Displays reported content
- * with detailed information, moderation stamps, and actions.
+ * The list of reports, and the AJAX handlers of moderation
  *
  * @package Fictopolis
  * @subpackage Admin
@@ -22,959 +18,659 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 }
 
 /**
- * Class Fictop_Moderation_Table
- *
- * Extends WP_List_Table to display and manage the moderation queue.
+ * The reports, with one row for each story, chapter, collection or comment.
  *
  * @since 1.0.0
  */
 class Fictop_Moderation_Table extends WP_List_Table {
 
-	/**
-	 * Total number of items
-	 *
-	 * @var int
-	 */
-	private $total_items = 0;
+	const PER_PAGE = 20;
+
+	/** Reports to show of each content. The others are only counted. */
+	const REPORTS_SHOWN = 20;
 
 	/**
-	 * Constructor
+	 * Status on the screen: pending, blocked, dismissed or all.
 	 *
-	 * Sets up the list table and processes actions.
-	 *
-	 * @since 1.0.0
+	 * @var string
 	 */
+	private $status;
+
+	/**
+	 * Reports of the contents of this page, by the key of the row.
+	 *
+	 * @var array<string,array<int,array>>
+	 */
+	private $reports = array();
+
 	public function __construct() {
-		parent::__construct( array(
-			'singular' => __( 'Report', 'fictopolis' ),
-			'plural'   => __( 'Reports', 'fictopolis' ),
-			'ajax'     => false,
-		) );
+		parent::__construct(
+			array(
+				'singular' => 'report',
+				'plural'   => 'reports',
+				'ajax'     => false,
+			)
+		);
+
+		$status       = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
+		$this->status = isset( self::get_statuses()[ $status ] ) ? $status : 'pending';
 	}
 
 	/**
-	 * Get list of columns
+	 * Get the status of the reports on the screen.
 	 *
-	 * @since 1.0.0
-	 * @return array Associative array of column slug => title.
+	 * @since 1.0.78
+	 * @return string
 	 */
-	public function get_columns() {
+	public function get_status() {
+		return $this->status;
+	}
+
+	/**
+	 * Get the statuses that the screen can show, with their names.
+	 *
+	 * @since 1.0.78
+	 * @return array<string,string>
+	 */
+	private static function get_statuses() {
 		return array(
-			'title'        => __( 'Title', 'fictopolis' ),
-			'reported_by'  => __( 'Reported by', 'fictopolis' ),
-			'reason'       => __( 'Report reason', 'fictopolis' ),
-			'view_message' => __( 'View message', 'fictopolis' ),
-			'actions'      => __( 'Action', 'fictopolis' ),
+			'pending'   => _x( 'To review', 'reports', 'fictopolis' ),
+			'blocked'   => _x( 'Blocked', 'reports', 'fictopolis' ),
+			'dismissed' => _x( 'Ignored', 'reports', 'fictopolis' ),
+			'all'       => _x( 'All', 'reports', 'fictopolis' ),
 		);
 	}
 
 	/**
-	 * Get list of sortable columns
+	 * Get the types of content that can be reported.
 	 *
-	 * @since 1.0.0
-	 * @return array Associative array of column slug => array( db field, default sort ).
+	 * @since 1.0.78
+	 * @return array<string,string>
 	 */
-	protected function get_sortable_columns() {
-		return array();
+	private static function get_types() {
+		return array(
+			'fictopolis_story'            => __( 'Stories', 'fictopolis' ),
+			'fictopolis_chapter'          => __( 'Chapters', 'fictopolis' ),
+			Fictop_Collections::POST_TYPE => __( 'Collections', 'fictopolis' ),
+			'comment'                     => __( 'Comments', 'fictopolis' ),
+		);
 	}
 
 	/**
-	 * Display when no items are found
+	 * Count the contents with reports, in each status.
 	 *
-	 * @since 1.0.0
-	 * @return void
+	 * @since 1.0.78
+	 * @return array{pending:int,blocked:int,dismissed:int,all:int}
 	 */
-	public function no_items() {
-		esc_html_e( 'No reports found.', 'fictopolis' );
-	}
-
-	public function single_row( $item ) {
-		$report_id = absint( $item['id'] );
-		$status    = isset( $item['status'] ) ? $item['status'] : 'pending';
-		$context   = self::get_report_target_context_data( $item );
-
-		echo '<tr id="fictop-report-row-' . esc_attr( $report_id ) . '" data-report-id="' . esc_attr( $report_id ) . '" data-status="' . esc_attr( $status ) . '">';
-		$this->single_row_columns( $item );
-		echo '</tr>';
-
-		if ( 'pending' === $status && in_array( $context['target_type'], array( 'story', 'chapter' ), true ) ) {
-			echo '<tr id="fictop-report-panel-row-' . esc_attr( $report_id ) . '" class="fictop-report-detail-row" data-report-id="' . esc_attr( $report_id ) . '" style="display:none;">';
-			echo '<td colspan="' . esc_attr( count( $this->get_columns() ) ) . '">';
-			echo $this->render_block_panel( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-			echo '</td>';
-			echo '</tr>';
-		}
-	}
-
-	/**
-	 * Prepare items for display
-	 *
-	 * Queries the database, handles pagination, and prepares report data.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public function prepare_items() {
-		// Set up columns
-		$columns = $this->get_columns();
-		$hidden = array();
-		$sortable = $this->get_sortable_columns();
-		$this->_column_headers = array( $columns, $hidden, $sortable );
-
-		// Get pagination parameters
-		$per_page = 20;
-		$current_page = $this->get_pagenum();
-		$offset = ( $current_page - 1 ) * $per_page;
-
-		// Get filters from URL
-		$filters = $this->get_filters();
-
-		// Query reports
-		$results = $this->get_reports( $offset, $per_page, $filters );
-		$this->items = $results['items'];
-		$this->total_items = $results['total'];
-
-		// Set up pagination
-		$this->set_pagination_args( array(
-			'total_items' => $this->total_items,
-			'per_page'    => $per_page,
-			'total_pages' => ceil( $this->total_items / $per_page ),
-		) );
-	}
-
-	/**
-	 * Get current filters from URL parameters
-	 *
-	 * @since 1.0.0
-	 * @return array Array of filter parameters.
-	 */
-	private function get_filters() {
-		$filters = array();
-
-		// Status filter. The queue opens on the pending reports.
-		$status = isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : 'pending';
-		if ( 'all' !== $status ) {
-			$filters['status'] = in_array( $status, array( 'blocked', 'dismissed' ), true ) ? $status : 'pending';
-		}
-
-		// Post type filter
-		if ( ! empty( $_GET['post_type_filter'] ) ) {
-			$post_type = sanitize_text_field( wp_unslash( $_GET['post_type_filter'] ) );
-			$allowed_types = array( 'fictopolis_story', 'fictopolis_chapter', Fictop_Collections::POST_TYPE, 'comment' );
-			if ( in_array( $post_type, $allowed_types, true ) ) {
-				$filters['post_type'] = $post_type;
-			}
-		}
-
-		// Reporter filter
-		if ( ! empty( $_GET['reporter_filter'] ) ) {
-			$reporter_id = absint( $_GET['reporter_filter'] );
-			if ( $reporter_id > 0 ) {
-				$filters['reporter_id'] = $reporter_id;
-			}
-		}
-
-		// Date range filter
-		if ( ! empty( $_GET['date_from'] ) ) {
-			$filters['date_from'] = sanitize_text_field( wp_unslash( $_GET['date_from'] ) );
-		}
-		if ( ! empty( $_GET['date_to'] ) ) {
-			$filters['date_to'] = sanitize_text_field( wp_unslash( $_GET['date_to'] ) );
-		}
-
-		// Sorting
-		$filters['orderby'] = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : 'date';
-		$filters['order'] = isset( $_GET['order'] ) && 'asc' === sanitize_key( $_GET['order'] ) ? 'ASC' : 'DESC';
-
-		return $filters;
-	}
-
-	/**
-	 * Query reports from database
-	 *
-	 * Retrieves reports with proper joins, filtering, sorting, and pagination.
-	 *
-	 * @since 1.0.0
-	 * @param int   $offset  Offset for pagination.
-	 * @param int   $per_page Number of items per page.
-	 * @param array $filters Array of filter parameters.
-	 * @return array Array with 'items' and 'total' keys.
-	 */
-	private function get_reports( $offset, $per_page, $filters ) {
+	public static function count_contents() {
 		global $wpdb;
 
-		$reports_table = $wpdb->prefix . 'fictop_reports';
-		$posts_table = $wpdb->posts;
-
-		// Build WHERE clause
-		$where_clauses = array( '1=1' );
-		$where_values = array();
-
-		// Status filter
-		if ( ! empty( $filters['status'] ) ) {
-			$where_clauses[] = 'r.status = %s';
-			$where_values[] = $filters['status'];
+		$counts = array_fill_keys( array( 'pending', 'blocked', 'dismissed', 'all' ), 0 );
+		$rows   = $wpdb->get_results( "SELECT status, COUNT( DISTINCT reported_item_type, reported_item_id ) AS total FROM {$wpdb->prefix}fictop_reports GROUP BY status" );
+		foreach ( $rows as $row ) {
+			$counts[ $row->status ] = (int) $row->total;
+			$counts['all']         += (int) $row->total;
 		}
 
-		// Post type filter
-		if ( ! empty( $filters['post_type'] ) ) {
-			$where_clauses[] = 'r.reported_item_type = %s';
-			$where_values[] = $filters['post_type'];
-		}
+		return $counts;
+	}
 
-		// Reporter filter
-		if ( ! empty( $filters['reporter_id'] ) ) {
-			$where_clauses[] = 'r.reporter_id = %d';
-			$where_values[] = $filters['reporter_id'];
-		}
-
-		// Date range filter
-		if ( ! empty( $filters['date_from'] ) ) {
-			$where_clauses[] = 'DATE(r.created_at) >= %s';
-			$where_values[] = $filters['date_from'];
-		}
-		if ( ! empty( $filters['date_to'] ) ) {
-			$where_clauses[] = 'DATE(r.created_at) <= %s';
-			$where_values[] = $filters['date_to'];
-		}
-
-		$where_sql = implode( ' AND ', $where_clauses );
-
-		// Build ORDER BY clause
-		$allowed_orderby = array( 'date', 'status', 'post_title', 'post_type' );
-		$orderby = in_array( $filters['orderby'], $allowed_orderby, true ) ? $filters['orderby'] : 'date';
-		$order = 'ASC' === $filters['order'] ? 'ASC' : 'DESC';
-
-		// Map orderby to actual column
-		$orderby_map = array(
-			'date'       => 'r.created_at',
-			'status'     => 'r.status',
-			'post_title' => 'p.post_title',
-			'post_type'  => 'r.reported_item_type',
-		);
-		$orderby_column = isset( $orderby_map[ $orderby ] ) ? $orderby_map[ $orderby ] : 'r.created_at';
-
-		// Get total count
-		$count_sql = "SELECT COUNT(*) FROM {$reports_table} r WHERE {$where_sql}";
-		if ( ! empty( $where_values ) ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-			$count_sql = $wpdb->prepare( $count_sql, $where_values );
-		}
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		$total = (int) $wpdb->get_var( $count_sql );
-
-		// Get reports with post data
-		$query = "
-			SELECT
-				r.id,
-				r.reported_item_id,
-				r.reported_item_type,
-				r.reporter_id,
-				r.reporter_ip,
-				r.reason,
-				r.details,
-				r.status,
-				r.moderator_id,
-				r.moderator_notes,
-				r.created_at,
-				r.updated_at,
-				p.post_title,
-				p.post_author
-			FROM {$reports_table} r
-			LEFT JOIN {$posts_table} p ON r.reported_item_id = p.ID
-			WHERE {$where_sql}
-			ORDER BY {$orderby_column} {$order}
-			LIMIT %d OFFSET %d
-		";
-
-		$values = array_merge( $where_values, array( $per_page, $offset ) );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		$prepared_query = $wpdb->prepare( $query, $values );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		$items = $wpdb->get_results( $prepared_query, ARRAY_A );
-
+	public function get_columns() {
 		return array(
-			'items' => $items,
-			'total' => $total,
+			'cb'       => '<input type="checkbox" />',
+			'content'  => __( 'What was reported', 'fictopolis' ),
+			'reason'   => __( 'Reason', 'fictopolis' ),
+			'reporter' => __( 'Who reported it', 'fictopolis' ),
+			'last'     => _x( 'Last', 'date of the last report', 'fictopolis' ),
+		);
+	}
+
+	protected function get_sortable_columns() {
+		return array(
+			'content' => array( 'content', false ),
+			'last'    => array( 'last', true ),
 		);
 	}
 
 	protected function get_default_primary_column_name() {
-		return 'title';
+		return 'content';
 	}
 
-	public static function get_status_label( $status ) {
-		$labels = array(
-			'pending'   => __( 'Pending', 'fictopolis' ),
-			'blocked'   => __( 'Blocked', 'fictopolis' ),
-			'dismissed' => __( 'Dismissed', 'fictopolis' ),
-		);
-
-		return isset( $labels[ $status ] ) ? $labels[ $status ] : ucfirst( (string) $status );
+	protected function get_table_classes() {
+		// Each content has a second row, for its reports, so the stripes come from single_row().
+		return array( 'widefat', 'fixed', 'fictop-reports' );
 	}
 
-	public static function get_report_target_context_data( $report ) {
-		$report_type = isset( $report['reported_item_type'] ) ? (string) $report['reported_item_type'] : '';
-		$target_id   = isset( $report['reported_item_id'] ) ? absint( $report['reported_item_id'] ) : 0;
-		$context     = array(
-			'target_type'   => 'story',
-			'target_id'     => $target_id,
-			'title'         => __( '(Deleted)', 'fictopolis' ),
-			'display_title' => __( '(Deleted)', 'fictopolis' ),
-			'url'           => '',
-			'edit_url'      => '',
-			'author_id'     => 0,
-		);
-
-		if ( 'fictopolis_story' === $report_type ) {
-			$post                     = get_post( $target_id );
-			$context['target_type']   = 'story';
-			$context['title']         = $post ? $post->post_title : __( '(Deleted story)', 'fictopolis' );
-			$context['title']         = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fictopolis' );
-			/* translators: %s: story title */
-			$context['display_title'] = sprintf( __( 'Story: %s', 'fictopolis' ), $context['title'] );
-			$context['url']           = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']      = $context['url'];
-			$context['author_id']     = $post ? absint( $post->post_author ) : 0;
-			return $context;
-		}
-
-		if ( 'fictopolis_chapter' === $report_type ) {
-			$post                     = get_post( $target_id );
-			$context['target_type']   = 'chapter';
-			$context['title']         = $post ? $post->post_title : __( '(Deleted chapter)', 'fictopolis' );
-			$context['title']         = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fictopolis' );
-			/* translators: %s: chapter title */
-			$context['display_title'] = sprintf( __( 'Chapter: %s', 'fictopolis' ), $context['title'] );
-			$context['url']           = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']      = $context['url'];
-			$context['author_id']     = $post ? absint( $post->post_author ) : 0;
-			return $context;
-		}
-
-		if ( Fictop_Collections::POST_TYPE === $report_type ) {
-			$post                     = get_post( $target_id );
-			$context['target_type']   = 'collection';
-			$context['title']         = $post ? $post->post_title : __( '(Deleted collection)', 'fictopolis' );
-			/* translators: %s: collection title */
-			$context['display_title'] = sprintf( __( 'Collection: %s', 'fictopolis' ), $context['title'] );
-			$context['url']           = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']      = $post ? Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $target_id ) : '';
-			$context['author_id']     = $post ? absint( $post->post_author ) : 0;
-			return $context;
-		}
-
-		$comment                   = get_comment( $target_id );
-		$context['target_type']    = 'comment';
-		$context['title']          = __( '(Deleted context)', 'fictopolis' );
-		/* translators: %s: title of the commented content */
-		$context['display_title']  = sprintf( __( 'Comment on: %s', 'fictopolis' ), $context['title'] );
-		$context['url']           = $comment ? get_comment_link( $target_id ) : '';
-		$context['edit_url']       = $context['url'];
-		$context['author_id']      = $comment ? absint( $comment->user_id ) : 0;
-
-		if ( $comment ) {
-			$post = get_post( $comment->comment_post_ID );
-			$context['title'] = $post ? $post->post_title : __( '(Deleted context)', 'fictopolis' );
-			$context['title'] = '' !== $context['title'] ? $context['title'] : __( '(No Title)', 'fictopolis' );
-			/* translators: %s: title of the commented content */
-			$context['display_title'] = sprintf( __( 'Comment on: %s', 'fictopolis' ), $context['title'] );
-		}
-
-		return $context;
-	}
-
-	public static function get_default_block_reason( $report_reason ) {
-		// The report stores the label in the language of the reporter.
-		$reason = array_search( trim( (string) $report_reason ), fictop_get_report_reason_labels(), true );
-
-		return false === $reason ? 'other' : $reason;
-	}
-
-	public static function get_block_reason_options() {
-		return function_exists( 'fictop_get_block_reason_labels' ) ? fictop_get_block_reason_labels() : array();
-	}
-
-	/**
-	 * Render the checkbox column
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Checkbox HTML.
-	 */
-	protected function column_cb( $item ) {
-		return sprintf(
-			'<input type="checkbox" name="reports[]" value="%s" />',
-			esc_attr( $item['id'] )
-		);
-	}
-
-	/**
-	 * Render the "View Report" column
-	 *
-	 * Displays a button to expand report details.
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Column HTML.
-	 */
-	protected function column_view_report( $item ) {
-		$report_id = absint( $item['id'] );
-		return sprintf(
-			'<button type="button" class="button button-small fictop-view-report-button" data-report-id="%d">%s</button>',
-			$report_id,
-			esc_html__( 'View Details', 'fictopolis' )
-		);
-	}
-
-	protected function column_title( $item ) {
-		$context = self::get_report_target_context_data( $item );
-		$link    = ! empty( $context['url'] ) ? $context['url'] : $context['edit_url'];
-		$prefix  = '';
-
-		if ( 'story' === $context['target_type'] ) {
-			$prefix = __( 'Story:', 'fictopolis' );
-		} elseif ( 'chapter' === $context['target_type'] ) {
-			$prefix = __( 'Chapter:', 'fictopolis' );
-		} elseif ( 'comment' === $context['target_type'] ) {
-			$prefix = __( 'Comment on:', 'fictopolis' );
-		} elseif ( 'collection' === $context['target_type'] ) {
-			$prefix = __( 'Collection:', 'fictopolis' );
-		}
-
-		if ( $link ) {
-			return sprintf(
-				'<strong>%1$s</strong> <a href="%2$s" target="_blank" rel="noopener noreferrer"><strong>%3$s</strong></a>',
-				esc_html( $prefix ),
-				esc_url( $link ),
-				esc_html( $context['title'] )
+	protected function get_views() {
+		$views  = array();
+		$counts = self::count_contents();
+		foreach ( self::get_statuses() as $status => $label ) {
+			$views[ $status ] = sprintf(
+				'<a href="%1$s"%2$s>%3$s <span class="count">(%4$s)</span></a>',
+				esc_url( admin_url( 'admin.php?page=fictopolis-moderation&status=' . $status ) ),
+				$status === $this->status ? ' class="current" aria-current="page"' : '',
+				esc_html( $label ),
+				esc_html( number_format_i18n( $counts[ $status ] ) )
 			);
 		}
 
-		if ( $prefix ) {
-			return sprintf(
-				'<strong>%1$s</strong> <strong>%2$s</strong>',
-				esc_html( $prefix ),
-				esc_html( $context['title'] )
-			);
-		}
+		return $views;
+	}
 
-		return sprintf(
-			'<strong>%s</strong>',
-			esc_html( $context['title'] )
+	/**
+	 * Get the actions, with their names.
+	 *
+	 * @since 1.0.78
+	 * @return array<string,string>
+	 */
+	private static function get_action_names() {
+		return array(
+			'block'   => __( 'Block', 'fictopolis' ),
+			'dismiss' => __( 'Ignore', 'fictopolis' ),
+			'delete'  => __( 'Delete reports', 'fictopolis' ),
 		);
 	}
 
-	/**
-	 * Render the "Post Title" column
-	 *
-	 * Displays the reported content title with a link.
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Column HTML.
-	 */
-	protected function column_post_title( $item ) {
-		$post_id = absint( $item['reported_item_id'] );
-		$post_title = ! empty( $item['post_title'] ) ? $item['post_title'] : __( '(No Title)', 'fictopolis' );
+	protected function get_bulk_actions() {
+		$actions = self::get_action_names();
 
-		// Check if post still exists
-		$post = get_post( $post_id );
-		if ( $post ) {
-			$edit_url = get_edit_post_link( $post_id );
-			return sprintf(
-				'<a href="%s" target="_blank"><strong>%s</strong></a>',
-				esc_url( $edit_url ),
-				esc_html( $post_title )
-			);
-		} else {
-			return sprintf(
-				'<span style="color: #d63638;">%s</span> <em>%s</em>',
-				esc_html( $post_title ),
-				esc_html__( '(Deleted)', 'fictopolis' )
-			);
-		}
+		return 'pending' === $this->status ? $actions : array( 'delete' => $actions['delete'] );
 	}
 
-	/**
-	 * Render the "Post Type" column
-	 *
-	 * Displays an icon/label for the post type.
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Column HTML.
-	 */
-	protected function column_post_type( $item ) {
-		$post_type = $item['reported_item_type'];
-
-		if ( 'fictopolis_story' === $post_type ) {
-			return '<span class="dashicons dashicons-book" style="color: #2196F3;"></span> ' .
-			       esc_html__( 'Story', 'fictopolis' );
-		} elseif ( 'fictopolis_chapter' === $post_type ) {
-			return '<span class="dashicons dashicons-media-document" style="color: #4CAF50;"></span> ' .
-			       esc_html__( 'Chapter', 'fictopolis' );
-		}
-
-		return esc_html( $post_type );
+	public function no_items() {
+		esc_html_e( 'No reports found.', 'fictopolis' );
 	}
 
-	/**
-	 * Render the "Reported By" column
-	 *
-	 * Displays reporter username or anonymous indicator with IP if available.
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Column HTML.
-	 */
-	protected function column_reported_by( $item ) {
-		$reporter_id = absint( $item['reporter_id'] );
-		$reporter_ip = isset( $item['reporter_ip'] ) ? sanitize_text_field( (string) $item['reporter_ip'] ) : '';
-
-		if ( $reporter_id > 0 ) {
-			$user = get_userdata( $reporter_id );
-			$output = '';
-
-			if ( $user ) {
-				$output = sprintf(
-					'<a href="%s">%s</a>',
-					esc_url( fictop_get_user_profile_url( $user ) ),
-					esc_html( $user->display_name )
-				);
-			} else {
-				$output = sprintf(
-					'<span>%s</span>',
-					/* translators: %d: user ID */
-					esc_html( sprintf( __( 'User #%d', 'fictopolis' ), $reporter_id ) )
-				);
-			}
-
-			$is_blacklisted = Fictop_Blacklist::is_reporter_blacklisted( $reporter_id );
-			if ( $is_blacklisted ) {
-				$output .= ' <span class="fictop-badge is-muted" data-badge-type="status" data-badge-scope="blacklist-status">' . esc_html__( 'Blacklisted', 'fictopolis' ) . '</span>';
-			} else {
-				$output .= sprintf(
-					' <button type="button" class="button button-small fictop-blacklist-reporter" data-user-id="%1$d" data-ip="%2$s">%3$s</button>',
-					$reporter_id,
-					esc_attr( $reporter_ip ),
-					esc_html__( 'Blacklist', 'fictopolis' )
-				);
-			}
-
-			return $output;
-		}
-
-		if ( '' !== $reporter_ip ) {
-			$output = esc_html( $reporter_ip );
-
-			$is_blacklisted = Fictop_Blacklist::is_reporter_blacklisted_by_ip( $reporter_ip );
-			if ( $is_blacklisted ) {
-				$output .= ' <span class="fictop-badge is-muted" data-badge-type="status" data-badge-scope="blacklist-status">' . esc_html__( 'Blacklisted', 'fictopolis' ) . '</span>';
-			} else {
-				$output .= sprintf(
-					' <button type="button" class="button button-small fictop-blacklist-reporter" data-user-id="0" data-ip="%1$s">%2$s</button>',
-					esc_attr( $reporter_ip ),
-					esc_html__( 'Blacklist', 'fictopolis' )
-				);
-			}
-
-			return $output;
-		}
-
-		return esc_html__( 'Guest', 'fictopolis' );
-	}
-
-	protected function column_reason( $item ) {
-		return esc_html( $item['reason'] );
-	}
-
-	protected function column_view_message( $item ) {
-		$is_comment  = 'comment' === (string) $item['reported_item_type'];
-		$has_message = $is_comment || '' !== trim( (string) $item['details'] );
-		$label       = $is_comment ? __( 'View comment', 'fictopolis' ) : __( 'View message', 'fictopolis' );
-
-		return sprintf(
-			'<button type="button" class="button button-small fictop-report-view-message" data-report-id="%1$d" %2$s>%3$s</button>',
-			absint( $item['id'] ),
-			$has_message ? '' : 'disabled aria-disabled="true"',
-			esc_html( $label )
-		);
-	}
-
-	private function get_handled_action_summary( $item ) {
-		$status          = isset( $item['status'] ) ? (string) $item['status'] : '';
-		$moderator_id    = isset( $item['moderator_id'] ) ? absint( $item['moderator_id'] ) : 0;
-		$moderator       = $moderator_id ? get_userdata( $moderator_id ) : false;
-		$moderator_name  = $moderator && ! empty( $moderator->display_name ) ? $moderator->display_name : __( 'Unknown moderator', 'fictopolis' );
-		$summary_formats = array(
-			/* translators: %s: moderator name */
-			'blocked'   => __( 'Blocked by %s', 'fictopolis' ),
-			/* translators: %s: moderator name */
-			'dismissed' => __( 'Dismissed by %s', 'fictopolis' ),
-		);
-
-		if ( ! isset( $summary_formats[ $status ] ) ) {
-			return esc_html( self::get_status_label( $status ) );
-		}
-
-		return sprintf( $summary_formats[ $status ], esc_html( $moderator_name ) );
-	}
-
-	protected function column_actions( $item ) {
-		$report_id = absint( $item['id'] );
-		$status    = isset( $item['status'] ) ? $item['status'] : 'pending';
-		$context   = self::get_report_target_context_data( $item );
-		$output    = '<div class="fictop-report-action-stack">';
-
-		if ( 'pending' === $status ) {
-			$output .= '<div class="fictop-report-action-buttons">';
-
-			if ( 'comment' === $context['target_type'] ) {
-				$output .= sprintf(
-					'<button type="button" class="button button-primary fictop-report-block-comment" data-report-id="%1$d">%2$s</button>',
-					$report_id,
-					esc_html__( 'Block', 'fictopolis' )
-				);
-			} elseif ( 'collection' === $context['target_type'] ) {
-				// Only the title and the description belong to a collection, so moderators edit or delete it.
-				if ( $context['edit_url'] ) {
-					$output .= sprintf(
-						'<a class="button button-primary" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
-						esc_url( $context['edit_url'] ),
-						esc_html__( 'Edit Collection', 'fictopolis' )
-					);
-				}
-			} else {
-				$output .= sprintf(
-					'<button type="button" class="button button-primary fictop-report-toggle-block" data-report-id="%1$d" aria-expanded="false">%2$s</button>',
-					$report_id,
-					esc_html__( 'Block', 'fictopolis' )
-				);
-			}
-
-			$output .= sprintf(
-				'<button type="button" class="button fictop-report-dismiss" data-report-id="%1$d">%2$s</button>',
-				$report_id,
-				esc_html__( 'Dismiss', 'fictopolis' )
-			);
-			$output .= sprintf(
-				'<button type="button" class="button button-link-delete fictop-report-delete" data-report-id="%1$d">%2$s</button>',
-				$report_id,
-				esc_html__( 'Delete report', 'fictopolis' )
-			);
-			$output .= '</div>';
-		} else {
-			$output .= sprintf(
-				'<span class="fictop-report-action-note status-%1$s">%2$s</span>',
-				esc_attr( $status ),
-				$this->get_handled_action_summary( $item )
-			);
-		}
-
-		$output .= '</div>';
-
-		return $output;
-	}
-
-	private function render_block_panel( $item ) {
-		$report_id      = absint( $item['id'] );
-		$default_reason = self::get_default_block_reason( $item['reason'] );
-		$options_markup = '';
-
-		foreach ( self::get_block_reason_options() as $value => $label ) {
-			$options_markup .= sprintf(
-				'<option value="%1$s" %2$s>%3$s</option>',
-				esc_attr( $value ),
-				selected( $default_reason, $value, false ),
-				esc_html( $label )
-			);
-		}
-
-		return sprintf(
-			'<div class="fictop-report-block-panel" data-report-id="%1$d">' .
-				'<p class="fictop-report-block-panel-title">%2$s</p>' .
-				'<p><label for="fictop-report-reason-%1$d">%3$s</label><select id="fictop-report-reason-%1$d" class="fictop-report-block-reason widefat">%4$s</select></p>' .
-				'<div class="fictop-report-note-grid">' .
-					'<div class="fictop-report-note-field"><label for="fictop-report-note-%1$d">%5$s</label><textarea id="fictop-report-note-%1$d" class="fictop-report-internal-note" rows="4"></textarea></div>' .
-					'<div class="fictop-report-note-field"><label for="fictop-report-message-%1$d">%6$s</label><textarea id="fictop-report-message-%1$d" class="fictop-report-author-message" rows="4"></textarea></div>' .
-				'</div>' .
-				'<div class="fictop-report-panel-actions">' .
-					'<button type="button" class="button button-primary fictop-report-confirm-block" data-report-id="%1$d">%7$s</button>' .
-					'<button type="button" class="button fictop-report-cancel-block" data-report-id="%1$d">%8$s</button>' .
-				'</div>' .
-				'<div class="fictop-report-panel-message" aria-live="polite"></div>' .
-			'</div>',
-			$report_id,
-			esc_html__( 'Block content', 'fictopolis' ),
-			esc_html__( 'Block reason', 'fictopolis' ),
-			$options_markup,
-			esc_html__( 'Internal Note', 'fictopolis' ),
-			esc_html__( 'Send Author Message', 'fictopolis' ),
-			esc_html__( 'Confirm Block', 'fictopolis' ),
-			esc_html__( 'Cancel', 'fictopolis' )
-		);
-	}
-
-	/**
-	 * Render the "Date" column
-	 *
-	 * Displays the report submission date with human-readable time difference.
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Column HTML.
-	 */
-	protected function column_date( $item ) {
-		$date = $item['created_at'];
-		$formatted_date = mysql2date( get_option( 'date_format' ), $date );
-		$formatted_time = mysql2date( get_option( 'time_format' ), $date );
-		$time_diff = human_time_diff( strtotime( $date ), current_time( 'timestamp' ) );
-
-		return sprintf(
-			'<span title="%s %s">%s</span><br><small style="color: #646970;">%s</small>',
-			esc_attr( $formatted_date ),
-			esc_attr( $formatted_time ),
-			esc_html( $formatted_date ),
-			/* translators: %s: time difference, such as "2 hours" */
-			esc_html( sprintf( __( '%s ago', 'fictopolis' ), $time_diff ) )
-		);
-	}
-
-	/**
-	 * Render the "Status" column
-	 *
-	 * Displays a colored badge for the report status.
-	 *
-	 * @since 1.0.0
-	 * @param array $item Report item.
-	 * @return string Column HTML.
-	 */
-	protected function column_status( $item ) {
-		$status = $item['status'];
-
-		$status_labels = array(
-			'pending'   => __( 'Pending', 'fictopolis' ),
-			'blocked'   => __( 'Blocked', 'fictopolis' ),
-			'dismissed' => __( 'Dismissed', 'fictopolis' ),
-		);
-
-		$status_classes = array(
-			'pending'   => 'fictop-badge fictop-badge--status is-warning fictop-status-pending',
-			'blocked'   => 'fictop-badge fictop-badge--status is-danger fictop-status-blocked',
-			'dismissed' => 'fictop-badge fictop-badge--status is-info fictop-status-dismissed',
-		);
-
-		$label = isset( $status_labels[ $status ] ) ? $status_labels[ $status ] : ucfirst( $status );
-		$class = isset( $status_classes[ $status ] ) ? $status_classes[ $status ] : 'fictop-badge fictop-badge--status is-muted fictop-status-unknown';
-
-		return sprintf(
-			'<span class="%s" data-badge-type="status" data-badge-scope="moderation-report-status" data-status="%s">%s</span>',
-			esc_attr( $class ),
-			esc_attr( $status ),
-			esc_html( $label )
-		);
-	}
-
-	/**
-	 * Default column renderer
-	 *
-	 * Handles any columns not specifically defined.
-	 *
-	 * @since 1.0.0
-	 * @param array  $item Report item.
-	 * @param string $column_name Column name.
-	 * @return string Column HTML.
-	 */
-	protected function column_default( $item, $column_name ) {
-		return isset( $item[ $column_name ] ) ? esc_html( $item[ $column_name ] ) : '—';
-	}
-
-	/**
-	 * Generate row actions
-	 *
-	 * Displays action links in the primary column.
-	 *
-	 * @since 1.0.0
-	 * @param array  $item Report item.
-	 * @param string $column_name Column name.
-	 * @param string $primary Primary column name.
-	 * @return string Row actions HTML.
-	 */
-	protected function handle_row_actions( $item, $column_name, $primary ) {
-		return '';
-	}
-
-	/**
-	 * Display extra tablenav
-	 *
-	 * Adds custom filters above the table.
-	 *
-	 * @since 1.0.0
-	 * @param string $which Position: 'top' or 'bottom'.
-	 * @return void
-	 */
-	protected function extra_tablenav( $which ) {
-		if ( 'top' !== $which ) {
-			return;
-		}
-
-		$current_post_type = isset( $_GET['post_type_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['post_type_filter'] ) ) : '';
-		$current_reporter = isset( $_GET['reporter_filter'] ) ? absint( $_GET['reporter_filter'] ) : 0;
-		?>
-		<div class="alignleft actions">
-			<!-- Post Type Filter -->
-			<select name="post_type_filter" id="post-type-filter">
-				<option value=""><?php esc_html_e( 'All types', 'fictopolis' ); ?></option>
-				<option value="fictopolis_story" <?php selected( $current_post_type, 'fictopolis_story' ); ?>>
-					<?php esc_html_e( 'Stories', 'fictopolis' ); ?>
-				</option>
-				<option value="fictopolis_chapter" <?php selected( $current_post_type, 'fictopolis_chapter' ); ?>>
-					<?php esc_html_e( 'Chapters', 'fictopolis' ); ?>
-				</option>
-				<option value="fictop_collection" <?php selected( $current_post_type, 'fictop_collection' ); ?>>
-					<?php esc_html_e( 'Collections', 'fictopolis' ); ?>
-				</option>
-				<option value="comment" <?php selected( $current_post_type, 'comment' ); ?>>
-					<?php esc_html_e( 'Comments', 'fictopolis' ); ?>
-				</option>
-			</select>
-
-			<!-- Reporter Filter -->
-			<select name="reporter_filter" id="reporter-filter">
-				<option value=""><?php esc_html_e( 'All registered reporters', 'fictopolis' ); ?></option>
-				<?php
-				// Get unique reporters
-				$reporters = $this->get_reporters();
-				foreach ( $reporters as $reporter ) {
-					printf(
-						'<option value="%d" %s>%s</option>',
-						absint( $reporter['reporter_id'] ),
-						selected( $current_reporter, $reporter['reporter_id'], false ),
-						esc_html( $reporter['display_name'] )
-					);
-				}
-				?>
-			</select>
-
-			<input type="submit" class="button" value="<?php esc_attr_e( 'Filter', 'fictopolis' ); ?>" />
-		</div>
-		<?php
-	}
-
-	/**
-	 * Get list of unique reporters
-	 *
-	 * Retrieves all users who have submitted reports.
-	 *
-	 * @since 1.0.0
-	 * @return array Array of reporter data.
-	 */
-	private function get_reporters() {
+	public function prepare_items() {
 		global $wpdb;
-		$reports_table = $wpdb->prefix . 'fictop_reports';
-		$users_table = $wpdb->users;
 
-		$query = "
-			SELECT DISTINCT r.reporter_id, u.display_name
-			FROM {$reports_table} r
-			LEFT JOIN {$users_table} u ON r.reporter_id = u.ID
-			WHERE r.reporter_id > 0
-			ORDER BY u.display_name ASC
-		";
+		$this->_column_headers = array( $this->get_columns(), array(), $this->get_sortable_columns(), 'content' );
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		return $wpdb->get_results( $query, ARRAY_A );
+		$where  = array( '1=1' );
+		$having = '';
+		if ( 'all' !== $this->status ) {
+			$where[] = $wpdb->prepare( 'r.status = %s', $this->status );
+		}
+		$type = isset( $_GET['report_type'] ) ? sanitize_key( wp_unslash( $_GET['report_type'] ) ) : '';
+		if ( isset( self::get_types()[ $type ] ) ) {
+			$where[] = $wpdb->prepare( 'r.reported_item_type = %s', $type );
+		}
+		$reason = isset( $_GET['report_reason'] ) ? sanitize_key( wp_unslash( $_GET['report_reason'] ) ) : '';
+		if ( isset( fictop_get_report_reason_labels()[ $reason ] ) ) {
+			$having = $wpdb->prepare( 'HAVING SUM( r.reason = %s ) > 0', $reason );
+		}
+		$search = isset( $_GET['s'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['s'] ) ) ) : '';
+		if ( '' !== $search ) {
+			$like    = '%' . $wpdb->esc_like( $search ) . '%';
+			$where[] = $wpdb->prepare( '( p.post_title LIKE %s OR c.comment_content LIKE %s OR c.comment_author LIKE %s OR u.display_name LIKE %s )', $like, $like, $like, $like );
+		}
+
+		$from = "FROM {$wpdb->prefix}fictop_reports r
+			LEFT JOIN {$wpdb->posts} p ON r.reported_item_type <> 'comment' AND p.ID = r.reported_item_id
+			LEFT JOIN {$wpdb->comments} c ON r.reported_item_type = 'comment' AND c.comment_ID = r.reported_item_id
+			LEFT JOIN {$wpdb->users} u ON u.ID = COALESCE( p.post_author, c.user_id )
+			WHERE " . implode( ' AND ', $where ) . "
+			GROUP BY r.reported_item_type, r.reported_item_id, r.status {$having}";
+
+		$order   = isset( $_GET['order'] ) && 'asc' === sanitize_key( $_GET['order'] ) ? 'ASC' : 'DESC';
+		$orderby = isset( $_GET['orderby'] ) && 'content' === sanitize_key( $_GET['orderby'] ) ? 'MAX( COALESCE( p.post_title, c.comment_content ) )' : 'MAX( r.created_at )';
+
+		// phpcs:disable WordPress.DB.PreparedSQL, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The values went through prepare() above, and the order is one of two fixed texts.
+		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM ( SELECT 1 {$from} ) contents" );
+		$this->set_pagination_args(
+			array(
+				'total_items' => $total,
+				'per_page'    => self::PER_PAGE,
+			)
+		);
+
+		$this->items = $wpdb->get_results(
+			"SELECT r.reported_item_type AS type, r.reported_item_id AS id, r.status, COUNT(*) AS total, MAX( r.created_at ) AS last_at
+			{$from}
+			ORDER BY {$orderby} {$order}, MAX( r.id ) {$order}
+			" . $wpdb->prepare( 'LIMIT %d OFFSET %d', self::PER_PAGE, ( $this->get_pagenum() - 1 ) * self::PER_PAGE ),
+			ARRAY_A
+		);
+		// phpcs:enable
+
+		foreach ( $this->items as $item ) {
+			$this->reports[ self::get_key( $item ) ] = self::get_reports( $item['type'], $item['id'], $item['status'] );
+		}
 	}
 
 	/**
-	 * Get a report row
+	 * Get the reports of a content, the newest first.
 	 *
-	 * @since 1.0.0
-	 * @param int $report_id Report ID.
-	 * @return array|null Report row.
+	 * @since 1.0.78
+	 * @param string $type   Type of the content, as in reported_item_type.
+	 * @param int    $id     Content ID.
+	 * @param string $status Status of the reports.
+	 * @return array<int,array>
 	 */
-	public static function get_report( $report_id ) {
+	public static function get_reports( $type, $id, $status ) {
 		global $wpdb;
-		$reports_table = $wpdb->prefix . 'fictop_reports';
 
-		return $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$reports_table} WHERE id = %d", absint( $report_id ) ),
+		return $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}fictop_reports WHERE reported_item_id = %d AND reported_item_type = %s AND status = %s ORDER BY created_at DESC, id DESC",
+				$id,
+				$type,
+				$status
+			),
 			ARRAY_A
 		);
 	}
 
 	/**
-	 * Get report details by ID
+	 * Get the key of a row, which the actions send back.
 	 *
-	 * Retrieves full report information including related post data.
-	 *
-	 * @since 1.0.0
-	 * @param int $report_id Report ID.
-	 * @return array|null Report data or null if not found.
+	 * @since 1.0.78
+	 * @param array $item Row, with type, id and status.
+	 * @return string
 	 */
-	public static function get_report_details( $report_id ) {
-		$report = self::get_report( $report_id );
-		if ( ! $report ) {
-			return null;
-		}
+	private static function get_key( $item ) {
+		return $item['type'] . ':' . $item['id'] . ':' . $item['status'];
+	}
 
-		$context           = self::get_report_target_context_data( $report );
-		$reporter_id       = absint( $report['reporter_id'] );
-		$reporter          = $reporter_id ? get_userdata( $reporter_id ) : false;
-		$message           = (string) $report['details'];
-		$message_label     = __( 'Reporter message', 'fictopolis' );
-		$secondary_message = '';
+	/**
+	 * Get what is known about a reported content.
+	 *
+	 * @since 1.0.78
+	 * @param string $type Type of the content, as in reported_item_type.
+	 * @param int    $id   Content ID.
+	 * @return array{target_type:string,target_id:int,title:string,text:string,url:string,edit_url:string,author_id:int}
+	 */
+	public static function get_content( $type, $id ) {
+		$names   = array(
+			'fictopolis_story'            => array( 'story', __( 'Story', 'fictopolis' ) ),
+			'fictopolis_chapter'          => array( 'chapter', __( 'Chapter', 'fictopolis' ) ),
+			Fictop_Collections::POST_TYPE => array( 'collection', __( 'Collection', 'fictopolis' ) ),
+			'comment'                     => array( 'comment', __( 'Comment', 'fictopolis' ) ),
+		);
+		$content = array(
+			'target_type' => $names[ $type ][0],
+			'target_id'   => (int) $id,
+			'title'       => __( '(Deleted)', 'fictopolis' ),
+			'text'        => $names[ $type ][1],
+			'url'         => '',
+			'edit_url'    => '',
+			'author_id'   => 0,
+		);
 
-		if ( 'comment' === $context['target_type'] ) {
-			$comment = get_comment( $context['target_id'] );
+		if ( 'comment' === $type ) {
+			$comment = get_comment( $id );
 			if ( $comment ) {
-				$message = (string) $comment->comment_content;
+				$content['title']     = '“' . wp_trim_words( $comment->comment_content, 12 ) . '”';
+				$content['url']       = 'spam' === wp_get_comment_status( $comment ) ? '' : get_comment_link( $comment );
+				$content['author_id'] = (int) $comment->user_id;
+				$content['text']      = sprintf(
+					/* translators: 1: name of who wrote the comment, 2: title of the chapter or story */
+					__( 'Comment by %1$s, on “%2$s”', 'fictopolis' ),
+					$comment->comment_author,
+					get_the_title( $comment->comment_post_ID )
+				);
 			}
-			$message_label     = __( 'Comment content', 'fictopolis' );
-			$secondary_message = (string) $report['details'];
+			return $content;
 		}
 
-		return array(
-			'id'                => absint( $report['id'] ),
-			'title'             => $context['display_title'],
-			'target_type'       => $context['target_type'],
-			'reported_by'       => $reporter ? $reporter->display_name : ( ! empty( $report['reporter_ip'] ) ? $report['reporter_ip'] : __( 'Guest', 'fictopolis' ) ),
-			'reason'            => (string) $report['reason'],
-			'message'           => $message,
-			'message_label'     => $message_label,
-			'secondary_message' => $secondary_message,
-			'status'            => (string) $report['status'],
-			'status_label'      => self::get_status_label( $report['status'] ),
+		$post = get_post( $id );
+		if ( ! $post ) {
+			return $content;
+		}
+
+		$author               = get_the_author_meta( 'display_name', $post->post_author );
+		$content['title']     = '' !== $post->post_title ? $post->post_title : __( '(No Title)', 'fictopolis' );
+		$content['url']       = get_permalink( $post );
+		$content['author_id'] = (int) $post->post_author;
+
+		if ( 'fictopolis_chapter' === $type ) {
+			/* translators: 1: title of the story, 2: name of the author */
+			$content['text'] = sprintf( __( 'Chapter of “%1$s”, by %2$s', 'fictopolis' ), get_the_title( $post->post_parent ), $author );
+		} elseif ( 'fictopolis_story' === $type ) {
+			/* translators: %s: name of the author */
+			$content['text'] = sprintf( __( 'Story by %s', 'fictopolis' ), $author );
+		} else {
+			/* translators: %s: name of the owner */
+			$content['text']     = sprintf( __( 'Collection by %s', 'fictopolis' ), $author );
+			$content['edit_url'] = Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $id );
+		}
+
+		return $content;
+	}
+
+	public function single_row( $item ) {
+		static $row = 0;
+
+		++$row;
+		$key     = self::get_key( $item );
+		$content = self::get_content( $item['type'], $item['id'] );
+		$class   = $row % 2 ? 'fictop-report-row alternate' : 'fictop-report-row';
+
+		$item['content'] = $content;
+		printf( '<tr class="%1$s" data-key="%2$s" data-title="%3$s">', esc_attr( $class ), esc_attr( $key ), esc_attr( $content['title'] ) );
+		$this->single_row_columns( $item );
+		echo '</tr>';
+
+		printf( '<tr class="fictop-report-more %s" hidden><td colspan="%d">', $row % 2 ? 'alternate' : '', count( $this->get_columns() ) );
+		$this->render_reports( $item );
+		if ( 'pending' === $item['status'] ) {
+			$this->render_block_form( $item, 'fictop-report-' . $row );
+			$this->render_message_form( $content, 'fictop-report-' . $row );
+		}
+		echo '</td></tr>';
+	}
+
+	protected function column_cb( $item ) {
+		return sprintf(
+			'<input type="checkbox" name="reports[]" value="%1$s" aria-label="%2$s" />',
+			esc_attr( self::get_key( $item ) ),
+			/* translators: %s: title of the content */
+			esc_attr( sprintf( __( 'Choose %s', 'fictopolis' ), $item['content']['title'] ) )
 		);
 	}
 
-	public static function update_report_status( $report_id, $status, $moderator_id, $moderator_notes = '' ) {
-		global $wpdb;
-		$reports_table = $wpdb->prefix . 'fictop_reports';
+	protected function column_content( $item ) {
+		$content = $item['content'];
+		$title   = '<strong>' . esc_html( $content['title'] ) . '</strong>';
+		if ( $content['url'] ) {
+			$title = sprintf( '<a class="row-title" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>', esc_url( $content['url'] ), esc_html( $content['title'] ) );
+		}
 
-		$result = $wpdb->update(
-			$reports_table,
-			array(
-				'status'          => sanitize_key( $status ),
-				'moderator_id'    => absint( $moderator_id ),
-				'moderator_notes' => sanitize_textarea_field( $moderator_notes ),
-				'updated_at'      => current_time( 'mysql' ),
-			),
-			array( 'id' => absint( $report_id ) ),
-			array( '%s', '%d', '%s', '%s' ),
-			array( '%d' )
-		);
-
-		return false !== $result;
+		return $title . '<p class="fictop-report-about">' . esc_html( $content['text'] ) . '</p>';
 	}
 
-	public static function delete_report_record( $report_id ) {
-		global $wpdb;
-		$reports_table = $wpdb->prefix . 'fictop_reports';
-		$result        = $wpdb->delete( $reports_table, array( 'id' => absint( $report_id ) ), array( '%d' ) );
+	protected function handle_row_actions( $item, $column_name, $primary ) {
+		if ( $primary !== $column_name ) {
+			return '';
+		}
 
-		return ! empty( $result );
+		$content = $item['content'];
+		$names   = self::get_action_names();
+		$button  = static function ( $attribute, $name, $class = '' ) {
+			return sprintf( '<button type="button" class="button-link %1$s" %2$s>%3$s</button>', $class, $attribute, esc_html( $name ) );
+		};
+		$actions = array();
+
+		if ( 'pending' === $item['status'] ) {
+			if ( 'collection' === $content['target_type'] ) {
+				// Only the title and the description belong to a collection, so moderators edit or delete it.
+				if ( $content['edit_url'] ) {
+					$actions['edit'] = sprintf( '<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>', esc_url( $content['edit_url'] ), esc_html__( 'Edit Collection', 'fictopolis' ) );
+				}
+			} elseif ( $content['url'] ) {
+				$actions['block'] = $button( 'comment' === $content['target_type'] ? 'data-fictop-do="block"' : 'data-fictop-panel="block" aria-expanded="false"', $names['block'] );
+			}
+			$actions['dismiss'] = $button( 'data-fictop-do="dismiss"', $names['dismiss'] );
+			if ( $content['author_id'] && get_current_user_id() !== $content['author_id'] ) {
+				$actions['write'] = $button( 'data-fictop-panel="write" aria-expanded="false"', __( 'Write to the author', 'fictopolis' ) );
+			}
+		} else {
+			$actions['done'] = esc_html( self::get_decision( $this->reports[ self::get_key( $item ) ][0] ) );
+		}
+		$actions['delete'] = $button( 'data-fictop-do="delete"', $names['delete'], 'button-link-delete' );
+
+		return $this->row_actions( $actions, true );
+	}
+
+	/**
+	 * Say who closed a report.
+	 *
+	 * @since 1.0.78
+	 * @param array $report Report.
+	 * @return string
+	 */
+	private static function get_decision( $report ) {
+		$moderator = get_userdata( (int) $report['moderator_id'] );
+		$name      = $moderator ? $moderator->display_name : __( 'Unknown moderator', 'fictopolis' );
+
+		return 'blocked' === $report['status']
+			/* translators: %s: moderator name */
+			? sprintf( __( 'Blocked by %s', 'fictopolis' ), $name )
+			/* translators: %s: moderator name */
+			: sprintf( __( 'Ignored by %s', 'fictopolis' ), $name );
+	}
+
+	protected function column_reason( $item ) {
+		$reasons = array();
+		foreach ( $this->reports[ self::get_key( $item ) ] as $report ) {
+			$reasons[ $report['reason'] ] = fictop_get_block_reason_label( $report['reason'] );
+		}
+
+		return sprintf(
+			'%1$s<br><button type="button" class="button-link" data-fictop-panel="reports" aria-expanded="false">%2$s</button>',
+			esc_html( implode( ', ', $reasons ) ),
+			/* translators: %s: number of reports */
+			esc_html( sprintf( _n( 'Read %s report', 'Read %s reports', $item['total'], 'fictopolis' ), number_format_i18n( $item['total'] ) ) )
+		);
+	}
+
+	protected function column_reporter( $item ) {
+		$names    = array();
+		$visitors = 0;
+		foreach ( $this->reports[ self::get_key( $item ) ] as $report ) {
+			if ( $report['reporter_id'] ) {
+				$names[ $report['reporter_id'] ] = self::get_reporter_name( $report );
+			} else {
+				++$visitors;
+			}
+		}
+
+		$people = array_slice( $names, 0, 2 );
+		if ( count( $names ) > 2 ) {
+			/* translators: %s: number of people */
+			$people[] = sprintf( __( '%s more', 'fictopolis' ), number_format_i18n( count( $names ) - 2 ) );
+		}
+		if ( $visitors ) {
+			/* translators: %s: number of visitors without an account */
+			$people[] = sprintf( _n( '%s visitor', '%s visitors', $visitors, 'fictopolis' ), number_format_i18n( $visitors ) );
+		}
+
+		return esc_html( wp_sprintf( '%l', $people ) );
+	}
+
+	/**
+	 * Get the name of who sent a report.
+	 *
+	 * @since 1.0.78
+	 * @param array $report Report.
+	 * @return string
+	 */
+	private static function get_reporter_name( $report ) {
+		if ( ! $report['reporter_id'] ) {
+			return __( 'Visitor', 'fictopolis' );
+		}
+		$user = get_userdata( (int) $report['reporter_id'] );
+
+		return $user ? $user->display_name : __( '[Deleted User]', 'fictopolis' );
+	}
+
+	protected function column_last( $item ) {
+		return self::get_time( $item['last_at'] );
+	}
+
+	/**
+	 * Say how long ago something happened.
+	 *
+	 * @since 1.0.78
+	 * @param string $date Date in the time of the site.
+	 * @return string HTML.
+	 */
+	private static function get_time( $date ) {
+		return sprintf(
+			'<span title="%1$s">%2$s</span>',
+			esc_attr( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date ) ),
+			/* translators: %s: time difference, such as "2 hours" */
+			esc_html( sprintf( __( '%s ago', 'fictopolis' ), human_time_diff( strtotime( $date ), strtotime( current_time( 'mysql' ) ) ) ) )
+		);
+	}
+
+	/**
+	 * Render the reports of a content.
+	 *
+	 * @since 1.0.78
+	 * @param array $item Row.
+	 * @return void
+	 */
+	private function render_reports( $item ) {
+		$reports = $this->reports[ self::get_key( $item ) ];
+		?>
+		<div class="fictop-report-panel" data-panel="reports" hidden>
+			<?php if ( 'comment' === $item['type'] && get_comment( $item['id'] ) ) : ?>
+				<p><strong><?php esc_html_e( 'The comment:', 'fictopolis' ); ?></strong><br><?php echo nl2br( esc_html( get_comment( $item['id'] )->comment_content ) ); ?></p>
+			<?php endif; ?>
+			<?php foreach ( array_slice( $reports, 0, self::REPORTS_SHOWN ) as $report ) : ?>
+				<p>
+					<strong><?php echo esc_html( fictop_get_block_reason_label( $report['reason'] ) ); ?></strong>
+					· <?php echo esc_html( self::get_reporter_name( $report ) ); ?>
+					· <?php echo self::get_time( $report['created_at'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+					<?php $this->render_reporter_button( $report ); ?>
+					<br>
+					<?php echo '' !== trim( (string) $report['details'] ) ? nl2br( esc_html( $report['details'] ) ) : '<em>' . esc_html__( 'Wrote nothing.', 'fictopolis' ) . '</em>'; ?>
+				</p>
+			<?php endforeach; ?>
+			<?php if ( count( $reports ) > self::REPORTS_SHOWN ) : ?>
+				<p>
+					<?php
+					/* translators: %s: number of reports */
+					echo esc_html( sprintf( __( 'And %s older reports.', 'fictopolis' ), number_format_i18n( count( $reports ) - self::REPORTS_SHOWN ) ) );
+					?>
+				</p>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render the button that stops accepting reports of a person.
+	 *
+	 * @since 1.0.78
+	 * @param array $report Report.
+	 * @return void
+	 */
+	private function render_reporter_button( $report ) {
+		$user_id = (int) $report['reporter_id'];
+		$ip      = (string) $report['reporter_ip'];
+		if ( ! $user_id && '' === $ip ) {
+			return;
+		}
+
+		if ( $user_id ? Fictop_Blacklist::is_reporter_blacklisted( $user_id ) : Fictop_Blacklist::is_reporter_blacklisted_by_ip( $ip ) ) {
+			echo '· ' . esc_html__( 'Can no longer send reports', 'fictopolis' );
+			return;
+		}
+
+		printf(
+			'· <button type="button" class="button-link fictop-blacklist-reporter" data-user-id="%1$d" data-ip="%2$s">%3$s</button>',
+			absint( $user_id ),
+			esc_attr( $user_id ? '' : $ip ),
+			/* translators: %s: name of who sent a report */
+			esc_html( sprintf( __( 'Stop accepting reports from %s', 'fictopolis' ), $user_id ? self::get_reporter_name( $report ) : __( 'this visitor', 'fictopolis' ) ) )
+		);
+	}
+
+	/**
+	 * Render the form that blocks a story or a chapter.
+	 *
+	 * @since 1.0.78
+	 * @param array  $item Row.
+	 * @param string $id   Start of the IDs of the fields.
+	 * @return void
+	 */
+	private function render_block_form( $item, $id ) {
+		if ( ! in_array( $item['content']['target_type'], array( 'story', 'chapter' ), true ) ) {
+			return;
+		}
+		$reason = self::get_main_reason( $this->reports[ self::get_key( $item ) ] );
+		?>
+		<div class="fictop-report-panel" data-panel="block" hidden>
+			<p><?php esc_html_e( 'Readers stop seeing it. The author gets the reason, can correct it and ask for it to come back.', 'fictopolis' ); ?></p>
+			<p>
+				<label for="<?php echo esc_attr( $id ); ?>-reason"><?php esc_html_e( 'Reason', 'fictopolis' ); ?></label>
+				<select id="<?php echo esc_attr( $id ); ?>-reason" data-name="block_reason">
+					<?php foreach ( fictop_get_block_reason_labels() as $value => $label ) : ?>
+						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $reason, $value ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			<p>
+				<label for="<?php echo esc_attr( $id ); ?>-author"><?php esc_html_e( 'Message to the author (optional)', 'fictopolis' ); ?></label>
+				<textarea id="<?php echo esc_attr( $id ); ?>-author" data-name="author_message" rows="3"></textarea>
+			</p>
+			<p>
+				<label for="<?php echo esc_attr( $id ); ?>-note"><?php esc_html_e( 'Note that only moderators see (optional)', 'fictopolis' ); ?></label>
+				<textarea id="<?php echo esc_attr( $id ); ?>-note" data-name="internal_note" rows="2"></textarea>
+			</p>
+			<p>
+				<button type="button" class="button button-primary" data-fictop-do="block"><?php esc_html_e( 'Block', 'fictopolis' ); ?></button>
+				<button type="button" class="button" data-fictop-close><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
+			</p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render the form that writes to the author.
+	 *
+	 * @since 1.0.78
+	 * @param array  $content Content, from get_content().
+	 * @param string $id      Start of the ID of the field.
+	 * @return void
+	 */
+	private function render_message_form( $content, $id ) {
+		if ( ! $content['author_id'] || get_current_user_id() === $content['author_id'] ) {
+			return;
+		}
+		/* translators: %s: title of the content */
+		$start = sprintf( __( 'About “%s”:', 'fictopolis' ), trim( $content['title'], '“”' ) ) . ' ';
+		?>
+		<div class="fictop-report-panel" data-panel="write" data-author="<?php echo absint( $content['author_id'] ); ?>" hidden>
+			<p><?php esc_html_e( 'Nothing changes on the site, and the report stays open. The answer arrives in Author Messages. The author never knows who sent the report.', 'fictopolis' ); ?></p>
+			<p>
+				<label for="<?php echo esc_attr( $id ); ?>-message"><?php esc_html_e( 'Message', 'fictopolis' ); ?></label>
+				<textarea id="<?php echo esc_attr( $id ); ?>-message" data-name="message" rows="4" maxlength="1000"><?php echo esc_textarea( $start ); ?></textarea>
+			</p>
+			<p>
+				<button type="button" class="button button-primary" data-fictop-send><?php esc_html_e( 'Send', 'fictopolis' ); ?></button>
+				<button type="button" class="button" data-fictop-close><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
+			</p>
+		</div>
+		<?php
+	}
+
+	protected function extra_tablenav( $which ) {
+		if ( 'top' !== $which ) {
+			return;
+		}
+
+		$filters = array(
+			'report_type'   => array( __( 'All types', 'fictopolis' ), self::get_types() ),
+			'report_reason' => array( __( 'All reasons', 'fictopolis' ), fictop_get_report_reason_labels() ),
+		);
+		echo '<div class="alignleft actions">';
+		foreach ( $filters as $name => list( $all, $options ) ) {
+			$current = isset( $_GET[ $name ] ) ? sanitize_key( wp_unslash( $_GET[ $name ] ) ) : '';
+			printf( '<select name="%1$s" aria-label="%2$s"><option value="">%2$s</option>', esc_attr( $name ), esc_attr( $all ) );
+			foreach ( $options as $value => $label ) {
+				printf( '<option value="%1$s" %2$s>%3$s</option>', esc_attr( $value ), selected( $current, $value, false ), esc_html( $label ) );
+			}
+			echo '</select>';
+		}
+		submit_button( __( 'Filter', 'fictopolis' ), '', '', false );
+		echo '</div>';
+	}
+
+	/**
+	 * Get the reason that most reports give.
+	 *
+	 * @since 1.0.78
+	 * @param array<int,array> $reports Reports.
+	 * @return string Key of fictop_get_block_reason_labels().
+	 */
+	public static function get_main_reason( $reports ) {
+		$reasons = array_count_values( wp_list_pluck( $reports, 'reason' ) );
+		arsort( $reasons );
+
+		return fictop_normalize_block_reason_code( (string) key( $reasons ) );
 	}
 
 	/**
@@ -1025,10 +721,7 @@ class Fictop_Moderation_Table extends WP_List_Table {
 class Fictop_Moderation_Ajax {
 
 	public static function init() {
-		add_action( 'wp_ajax_fictop_get_report_details', array( __CLASS__, 'ajax_get_report_details' ) );
-		add_action( 'wp_ajax_fictop_block_report', array( __CLASS__, 'ajax_block_report' ) );
-		add_action( 'wp_ajax_fictop_dismiss_report', array( __CLASS__, 'ajax_dismiss_report' ) );
-		add_action( 'wp_ajax_fictop_delete_report', array( __CLASS__, 'ajax_delete_report' ) );
+		add_action( 'wp_ajax_fictop_decide_reports', array( __CLASS__, 'ajax_decide_reports' ) );
 		add_action( 'wp_ajax_fictop_blacklist_reporter', array( __CLASS__, 'ajax_blacklist_reporter' ) );
 		add_action( 'wp_ajax_fictop_blacklist_message_sender', array( __CLASS__, 'ajax_blacklist_message_sender' ) );
 		add_action( 'wp_ajax_fictop_remove_blacklist', array( __CLASS__, 'ajax_remove_blacklist' ) );
@@ -1044,31 +737,22 @@ class Fictop_Moderation_Ajax {
 		}
 	}
 
-	public static function ajax_get_report_details() {
-		self::verify_request();
-
-		$report_id = isset( $_POST['report_id'] ) ? absint( $_POST['report_id'] ) : 0;
-
-		if ( ! $report_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid report ID.', 'fictopolis' ) ) );
-		}
-
-		$report = Fictop_Moderation_Table::get_report_details( $report_id );
-
-		if ( ! $report ) {
-			wp_send_json_error( array( 'message' => __( 'Report not found.', 'fictopolis' ) ) );
-		}
-
-		wp_send_json_success( array( 'report' => $report ) );
-	}
-
-	private static function build_log_reason( $report, $block_reason = '', $internal_note = '', $author_message = '' ) {
-		$parts = array();
+	/**
+	 * Say what happened, for the log.
+	 *
+	 * @param array  $reports        Reports of the same content.
+	 * @param string $block_reason   Reason of the block.
+	 * @param string $internal_note  Note for the moderators.
+	 * @param string $author_message Message to the author.
+	 * @return string
+	 */
+	private static function build_log_reason( $reports, $block_reason = '', $internal_note = '', $author_message = '' ) {
+		$reasons = array_map( 'fictop_get_block_reason_label', array_unique( wp_list_pluck( $reports, 'reason' ) ) );
 		/* translators: %s: report reason */
-		$parts[] = sprintf( __( 'Report: %s.', 'fictopolis' ), (string) $report['reason'] );
+		$parts = array( sprintf( __( 'Report: %s.', 'fictopolis' ), implode( ', ', $reasons ) ) );
 		if ( '' !== $block_reason ) {
 			/* translators: %s: block reason */
-			$parts[] = sprintf( __( 'Block: %s.', 'fictopolis' ), function_exists( 'fictop_get_block_reason_label' ) ? fictop_get_block_reason_label( $block_reason ) : $block_reason );
+			$parts[] = sprintf( __( 'Block: %s.', 'fictopolis' ), fictop_get_block_reason_label( $block_reason ) );
 		}
 		if ( '' !== $internal_note ) {
 			/* translators: %s: note text */
@@ -1081,107 +765,170 @@ class Fictop_Moderation_Ajax {
 		return implode( ' ', $parts );
 	}
 
-	public static function ajax_block_report() {
+	/**
+	 * AJAX handler: block, close or delete all the reports of one or more contents.
+	 *
+	 * @since 1.0.78
+	 * @return void
+	 */
+	public static function ajax_decide_reports() {
 		self::verify_request();
-		$report_id = isset( $_POST['report_id'] ) ? absint( $_POST['report_id'] ) : 0;
-		$block_reason   = isset( $_POST['block_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['block_reason'] ) ) : 'other';
-		$internal_note  = isset( $_POST['internal_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['internal_note'] ) ) : '';
-		$author_message = isset( $_POST['author_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['author_message'] ) ) : '';
-		$moderator_id   = get_current_user_id();
-		$report         = Fictop_Moderation_Table::get_report( $report_id );
 
-		if ( ! $report || 'pending' !== $report['status'] ) {
-			wp_send_json_error( array( 'message' => __( 'This report cannot be blocked.', 'fictopolis' ) ) );
-		}
-
-		$context = Fictop_Moderation_Table::get_report_target_context_data( $report );
-		$notes   = '';
-
-		if ( 'comment' === $context['target_type'] ) {
-			$comment = get_comment( $context['target_id'] );
-			if ( ! $comment ) {
-				wp_send_json_error( array( 'message' => __( 'Comment not found.', 'fictopolis' ) ) );
-			}
-			wp_spam_comment( $context['target_id'] );
-			update_comment_meta( $context['target_id'], 'fictop_moderated_at', current_time( 'mysql' ) );
-			update_comment_meta( $context['target_id'], 'fictop_moderated_by', $moderator_id );
-			update_comment_meta( $context['target_id'], 'fictop_moderation_action', 'spam' );
-			$notes = self::build_log_reason( $report );
-			if ( class_exists( 'Fictop_Moderation_Log' ) ) {
-				Fictop_Moderation_Log::insert( $moderator_id, 'comment_blocked', 'comment', $context['target_id'], $notes );
-			}
-			Fictop_Moderation_Table::update_report_status( $report_id, 'blocked', $moderator_id, $notes );
-			Fictop_Moderation_Table::add_admin_notice( 'success', __( 'Comment blocked successfully.', 'fictopolis' ) );
-			wp_send_json_success( array( 'message' => __( 'Comment blocked successfully.', 'fictopolis' ) ) );
-		}
-
-		if ( 'collection' === $context['target_type'] ) {
-			wp_send_json_error( array( 'message' => __( 'This report cannot be blocked.', 'fictopolis' ) ) );
-		}
-
-		$normalized_reason = function_exists( 'fictop_normalize_block_reason_code' ) ? fictop_normalize_block_reason_code( $block_reason, Fictop_Moderation_Table::get_default_block_reason( $report['reason'] ) ) : $block_reason;
-		$result = 'story' === $context['target_type']
-			? ( function_exists( 'fictop_block_story' ) ? fictop_block_story( $context['target_id'], $normalized_reason, $moderator_id, '' ) : false )
-			: ( function_exists( 'fictop_block_chapter' ) ? fictop_block_chapter( $context['target_id'], $normalized_reason, $moderator_id, '' ) : false );
-		if ( ! $result ) {
-			wp_send_json_error( array( 'message' => __( 'Failed to block the reported content.', 'fictopolis' ) ) );
-		}
-		if ( function_exists( 'fictop_set_restriction_reply_message' ) ) {
-			fictop_set_restriction_reply_message( $context['target_type'], $context['target_id'], $author_message );
-		}
-		if ( $author_message && $context['author_id'] > 0 && class_exists( 'Fictop_Notifications' ) ) {
-			/* translators: 1: content type, 2: content title, 3: moderator message */
-			Fictop_Notifications::create_notification( $context['author_id'], Fictop_Notifications::TYPE_MOD_CONTENT_BLOCKED, sprintf( __( 'Your %1$s "%2$s" has been blocked. Moderator message: %3$s', 'fictopolis' ), $context['target_type'], $context['title'], $author_message ), array(), true );
-		}
-		$notes = self::build_log_reason( $report, $normalized_reason, $internal_note, $author_message );
-		if ( class_exists( 'Fictop_Moderation_Log' ) ) {
-			$log_action = 'story' === $context['target_type'] ? 'block_manual' : 'chapter_block_manual';
-			if ( ! Fictop_Moderation_Log::update_latest_reason( $moderator_id, $log_action, $context['target_type'], $context['target_id'], $notes ) ) {
-				Fictop_Moderation_Log::insert( $moderator_id, $log_action, $context['target_type'], $context['target_id'], $notes );
-			}
-		}
-		Fictop_Moderation_Table::update_report_status( $report_id, 'blocked', $moderator_id, $notes );
-		$message = 'story' === $context['target_type'] ? __( 'Story blocked successfully.', 'fictopolis' ) : __( 'Chapter blocked successfully.', 'fictopolis' );
-		Fictop_Moderation_Table::add_admin_notice( 'success', $message );
-		wp_send_json_success( array( 'message' => $message ) );
-	}
-
-	public static function ajax_dismiss_report() {
-		self::verify_request();
-		$report_id    = isset( $_POST['report_id'] ) ? absint( $_POST['report_id'] ) : 0;
-		$moderator_id = get_current_user_id();
-		$report       = Fictop_Moderation_Table::get_report( $report_id );
-		if ( ! $report || 'pending' !== $report['status'] ) {
-			wp_send_json_error( array( 'message' => __( 'This report cannot be dismissed.', 'fictopolis' ) ) );
-		}
-		$context = Fictop_Moderation_Table::get_report_target_context_data( $report );
-		$notes   = self::build_log_reason( $report );
-		Fictop_Moderation_Table::update_report_status( $report_id, 'dismissed', $moderator_id, $notes );
-		if ( class_exists( 'Fictop_Moderation_Log' ) ) {
-			Fictop_Moderation_Log::insert( $moderator_id, 'report_dismissed', $context['target_type'], $context['target_id'], $notes );
-		}
-		Fictop_Moderation_Table::add_admin_notice( 'success', __( 'Report dismissed successfully.', 'fictopolis' ) );
-		wp_send_json_success( array( 'message' => __( 'Report dismissed successfully.', 'fictopolis' ) ) );
-	}
-
-	public static function ajax_delete_report() {
-		self::verify_request();
-		$report_id    = isset( $_POST['report_id'] ) ? absint( $_POST['report_id'] ) : 0;
-		$moderator_id = get_current_user_id();
-		$report       = Fictop_Moderation_Table::get_report( $report_id );
-		if ( ! $report ) {
+		$decision = isset( $_POST['decision'] ) ? sanitize_key( wp_unslash( $_POST['decision'] ) ) : '';
+		$keys     = isset( $_POST['contents'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['contents'] ) ) : array();
+		if ( ! in_array( $decision, array( 'block', 'dismiss', 'delete' ), true ) || ! $keys ) {
 			wp_send_json_error( array( 'message' => __( 'Report not found.', 'fictopolis' ) ) );
 		}
-		$context = Fictop_Moderation_Table::get_report_target_context_data( $report );
-		$notes   = self::build_log_reason( $report );
-		if ( ! Fictop_Moderation_Table::delete_report_record( $report_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Failed to delete the report.', 'fictopolis' ) ) );
+
+		$block = array(
+			'reason'  => isset( $_POST['block_reason'] ) ? sanitize_key( wp_unslash( $_POST['block_reason'] ) ) : '',
+			'note'    => isset( $_POST['internal_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['internal_note'] ) ) : '',
+			'message' => isset( $_POST['author_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['author_message'] ) ) : '',
+		);
+
+		$done = 0;
+		foreach ( $keys as $key ) {
+			$done += (int) self::decide( $decision, $key, $block );
 		}
-		if ( class_exists( 'Fictop_Moderation_Log' ) ) {
-			Fictop_Moderation_Log::insert( $moderator_id, 'report_deleted', $context['target_type'], $context['target_id'], $notes );
+
+		$texts = array(
+			/* translators: %s: number of stories, chapters and comments */
+			'block'   => _n( '%s item blocked.', '%s items blocked.', $done, 'fictopolis' ),
+			/* translators: %s: number of stories, chapters, collections and comments */
+			'dismiss' => _n( 'Reports of %s item ignored.', 'Reports of %s items ignored.', $done, 'fictopolis' ),
+			/* translators: %s: number of stories, chapters, collections and comments */
+			'delete'  => _n( 'Reports of %s item deleted.', 'Reports of %s items deleted.', $done, 'fictopolis' ),
+		);
+		$text   = $done ? sprintf( $texts[ $decision ], number_format_i18n( $done ) ) : '';
+		$failed = count( $keys ) - $done;
+		if ( $failed ) {
+			/* translators: %s: number of stories, chapters, collections and comments */
+			$text .= ' ' . sprintf( _n( '%s item did not change. Collections and deleted content cannot be blocked.', '%s items did not change. Collections and deleted content cannot be blocked.', $failed, 'fictopolis' ), number_format_i18n( $failed ) );
 		}
-		Fictop_Moderation_Table::add_admin_notice( 'success', __( 'Report deleted successfully.', 'fictopolis' ) );
-		wp_send_json_success( array( 'message' => __( 'Report deleted successfully.', 'fictopolis' ) ) );
+		if ( ! $done ) {
+			wp_send_json_error( array( 'message' => trim( $text ) ) );
+		}
+
+		Fictop_Moderation_Table::add_admin_notice( $failed ? 'warning' : 'success', $text );
+		wp_send_json_success( array( 'message' => $text ) );
+	}
+
+	/**
+	 * Do what the moderator decided about the reports of a content.
+	 *
+	 * @since 1.0.78
+	 * @param string $decision block, dismiss or delete.
+	 * @param string $key      Type, ID and status, from the row.
+	 * @param array  $block    Reason, note and message of the block.
+	 * @return bool Whether something changed.
+	 */
+	private static function decide( $decision, $key, $block ) {
+		global $wpdb;
+
+		$parts = explode( ':', $key );
+		if ( 3 !== count( $parts ) ) {
+			return false;
+		}
+		list( $type, $id, $status ) = $parts;
+
+		$reports = Fictop_Moderation_Table::get_reports( $type, absint( $id ), $status );
+		if ( ! $reports || ( 'delete' !== $decision && 'pending' !== $status ) ) {
+			return false;
+		}
+
+		$content      = Fictop_Moderation_Table::get_content( $type, $id );
+		$moderator_id = get_current_user_id();
+		$notes        = self::build_log_reason( $reports );
+		$where        = array(
+			'reported_item_id'   => absint( $id ),
+			'reported_item_type' => $type,
+			'status'             => $status,
+		);
+
+		if ( 'delete' === $decision ) {
+			$wpdb->delete( $wpdb->prefix . 'fictop_reports', $where );
+			Fictop_Moderation_Log::insert( $moderator_id, 'report_deleted', $content['target_type'], $content['target_id'], $notes );
+			return true;
+		}
+
+		if ( 'dismiss' === $decision ) {
+			Fictop_Moderation_Log::insert( $moderator_id, 'report_dismissed', $content['target_type'], $content['target_id'], $notes );
+		} else {
+			$notes = self::block( $content, $reports, $block );
+			if ( '' === $notes ) {
+				return false;
+			}
+		}
+
+		$wpdb->update(
+			$wpdb->prefix . 'fictop_reports',
+			array(
+				'status'          => 'block' === $decision ? 'blocked' : 'dismissed',
+				'moderator_id'    => $moderator_id,
+				'moderator_notes' => $notes,
+				'updated_at'      => current_time( 'mysql' ),
+			),
+			$where
+		);
+
+		return true;
+	}
+
+	/**
+	 * Block a reported content.
+	 *
+	 * @since 1.0.78
+	 * @param array $content Content, from Fictop_Moderation_Table::get_content().
+	 * @param array $reports Reports of the content.
+	 * @param array $block   Reason, note and message. Without a reason, the one of most reports.
+	 * @return string Text for the log. Empty if it was not blocked.
+	 */
+	private static function block( $content, $reports, $block ) {
+		$moderator_id = get_current_user_id();
+		$target_type  = $content['target_type'];
+		$target_id    = $content['target_id'];
+
+		if ( 'comment' === $target_type ) {
+			if ( ! wp_spam_comment( $target_id ) ) {
+				return '';
+			}
+			update_comment_meta( $target_id, 'fictop_moderated_at', current_time( 'mysql' ) );
+			update_comment_meta( $target_id, 'fictop_moderated_by', $moderator_id );
+			update_comment_meta( $target_id, 'fictop_moderation_action', 'spam' );
+			$notes = self::build_log_reason( $reports, '', $block['note'] );
+			Fictop_Moderation_Log::insert( $moderator_id, 'comment_blocked', 'comment', $target_id, $notes );
+			return $notes;
+		}
+
+		if ( ! in_array( $target_type, array( 'story', 'chapter' ), true ) || ! get_post( $target_id ) ) {
+			return '';
+		}
+
+		$reason = fictop_normalize_block_reason_code( $block['reason'], Fictop_Moderation_Table::get_main_reason( $reports ) );
+		$done   = 'story' === $target_type ? fictop_block_story( $target_id, $reason, $moderator_id, '' ) : fictop_block_chapter( $target_id, $reason, $moderator_id, '' );
+		if ( ! $done ) {
+			return '';
+		}
+
+		fictop_set_restriction_reply_message( $target_type, $target_id, $block['message'] );
+		if ( '' !== $block['message'] && $content['author_id'] ) {
+			Fictop_Notifications::create_notification(
+				$content['author_id'],
+				Fictop_Notifications::TYPE_MOD_CONTENT_BLOCKED,
+				/* translators: 1: title of the story or chapter, 2: moderator message */
+				sprintf( __( '"%1$s" was blocked. Moderator message: %2$s', 'fictopolis' ), $content['title'], $block['message'] ),
+				array(),
+				true
+			);
+		}
+
+		$notes  = self::build_log_reason( $reports, $reason, $block['note'], $block['message'] );
+		$action = 'story' === $target_type ? 'block_manual' : 'chapter_block_manual';
+		if ( ! Fictop_Moderation_Log::update_latest_reason( $moderator_id, $action, $target_type, $target_id, $notes ) ) {
+			Fictop_Moderation_Log::insert( $moderator_id, $action, $target_type, $target_id, $notes );
+		}
+
+		return $notes;
 	}
 
 	public static function ajax_blacklist_reporter() {

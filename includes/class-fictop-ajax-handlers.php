@@ -1370,8 +1370,7 @@ class Fictop_AJAX_Handlers {
 		}
 
 		$reason = isset( $params['reason'] ) ? sanitize_key( $params['reason'] ) : 'other';
-		$valid_reasons = array( 'spam', 'harassment', 'inappropriate', 'inappropriate_content', 'copyright', 'rating_mismatch', 'other' );
-		if ( ! in_array( $reason, $valid_reasons, true ) ) {
+		if ( ! isset( fictop_get_report_reason_labels()[ $reason ] ) ) {
 			Fictop_AJAX_Security::send_error_response(
 				'invalid_reason',
 				__( 'Invalid report reason.', 'fictopolis' ),
@@ -1530,8 +1529,6 @@ class Fictop_AJAX_Handlers {
 			);
 		}
 
-		$reason_label = self::get_report_reason_label( $reason );
-
 		$result = $wpdb->insert(
 			$table_name,
 			array(
@@ -1541,7 +1538,7 @@ class Fictop_AJAX_Handlers {
 				'anonymous_uuid'     => $anonymous_uuid,
 				'reporter_ip'        => $reporter_ip,
 				'content_revision'   => $content_revision,
-				'reason'             => $reason_label,
+				'reason'             => $reason,
 				'details'            => $details,
 				'status'             => 'pending',
 				'created_at'         => current_time( 'mysql' ),
@@ -1563,20 +1560,6 @@ class Fictop_AJAX_Handlers {
 			array( 'report_id' => $wpdb->insert_id ),
 			__( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fictopolis' )
 		);
-	}
-
-	/**
-	 * Get human-readable label for report reason.
-	 *
-	 * @since 1.0.16
-	 * @param string $reason Reason code.
-	 * @return string
-	 */
-	private static function get_report_reason_label( $reason ) {
-		$labels = function_exists( 'fictop_get_report_reason_labels' ) ? fictop_get_report_reason_labels() : array();
-		$labels['inappropriate_content'] = isset( $labels['inappropriate'] ) ? $labels['inappropriate'] : __( 'Inappropriate Content', 'fictopolis' );
-
-		return isset( $labels[ $reason ] ) ? $labels[ $reason ] : __( 'Other', 'fictopolis' );
 	}
 
 	/**
