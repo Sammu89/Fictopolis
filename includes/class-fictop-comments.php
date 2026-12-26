@@ -67,6 +67,7 @@ class Fictop_Comments {
 		add_filter( 'preprocess_comment', array( __CLASS__, 'block_banned_user_comment_submission' ) );
 		add_filter( 'preprocess_comment', array( __CLASS__, 'block_comment_on_hidden_content' ) );
 		add_filter( 'preprocess_comment', array( __CLASS__, 'validate_guest_comment_recaptcha' ) );
+		add_action( 'comment_form_after_fields', array( __CLASS__, 'show_recaptcha' ) );
 		add_filter( 'preprocess_comment', array( __CLASS__, 'publish_first_comment' ) );
 	}
 
@@ -502,9 +503,6 @@ class Fictop_Comments {
 		$defaults['cancel_reply_link']    = __( 'Cancel Reply', 'fictopolis' );
 		$defaults['label_submit']         = __( 'Post Comment', 'fictopolis' );
 		$defaults['comment_field']        = '<p class="comment-form-comment"><label for="comment">' . __( 'Comment', 'fictopolis' ) . ' <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true"></textarea></p>';
-		if ( ! is_user_logged_in() && self::guest_comments_enabled() && fictop_has_recaptcha_keys() ) {
-			$defaults['comment_field'] .= '<div class="fictop-comment-recaptcha">' . fictop_get_recaptcha_field() . '</div>';
-		}
 		$defaults['must_log_in']          = '<p class="must-log-in">' . sprintf(
 			/* translators: %s: Login URL */
 			__( 'You must be <a href="%s">logged in</a> to post a comment.', 'fictopolis' ),
@@ -613,6 +611,17 @@ class Fictop_Comments {
 		}
 
 		return $commentdata;
+	}
+
+	/**
+	 * Show reCAPTCHA in the comment form of visitors, whoever prints the form.
+	 *
+	 * @return void
+	 */
+	public static function show_recaptcha() {
+		if ( self::is_fictopolis_comment_post( get_the_ID() ) && self::guest_comments_enabled() && fictop_has_recaptcha_keys() ) {
+			echo '<div class="fictop-comment-recaptcha">' . fictop_get_recaptcha_field() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fictop_get_recaptcha_field() escapes it.
+		}
 	}
 
 	/**

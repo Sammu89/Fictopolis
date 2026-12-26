@@ -346,11 +346,11 @@ class AdminScreensTest extends Fictop_Test_Case {
 	}
 
 	public function test_comments_from_visitors_need_the_recaptcha_keys() {
-		$this->save_options( 'protection', array( 'fictop_recaptcha_site_key' => 'a', 'fictop_recaptcha_secret_key' => 'b' ) );
+		$this->save_options( 'recaptcha', array( 'fictop_recaptcha_site_key' => 'a', 'fictop_recaptcha_secret_key' => 'b' ) );
 		$this->save_options( 'readers', array( 'enable_comments' => '1', 'allow_anonymous_comments' => '1' ) );
 		$this->assertTrue( Fictop_Settings::get_setting( 'allow_anonymous_comments' ) );
 
-		$this->save_options( 'protection', array( 'fictop_recaptcha_site_key' => '', 'fictop_recaptcha_secret_key' => 'b' ) );
+		$this->save_options( 'recaptcha', array( 'fictop_recaptcha_site_key' => '', 'fictop_recaptcha_secret_key' => 'b' ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'allow_anonymous_comments' ) );
 	}
 

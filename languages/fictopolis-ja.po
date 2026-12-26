@@ -3186,10 +3186,6 @@ msgstr "作者向けの短い説明を入力してください。"
 msgid "Open Conversation"
 msgstr "会話を開く"
 
-#: includes/class-fictop-core.php:2015
-msgid "Rating submitted!"
-msgstr "評価を送信しました！"
-
 #: includes/class-fictop-core.php:2016
 msgid "Rating updated!"
 msgstr "評価を更新しました！"
@@ -3202,7 +3198,8 @@ msgstr "登録しました！"
 msgid "Too many requests. Please wait a moment."
 msgstr "リクエストが多すぎます。少しお待ちください。"
 
-#: includes/class-fictop-core.php:2025
+#: includes/class-fictop-ajax-handlers.php:645
+#: includes/class-fictop-core.php:2033
 msgid "You must be logged in to do that."
 msgstr "この操作にはログインが必要です。"
 
@@ -3235,11 +3232,11 @@ msgstr "通報済み"
 msgid "Report"
 msgstr "通報"
 
-#: includes/class-fictop-core.php:2035
+#: includes/functions.php:1761
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "reCAPTCHA を読み込めませんでした。ページを更新してもう一度お試しください。"
 
-#: includes/class-fictop-core.php:2036
+#: includes/functions.php:1762
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "reCAPTCHA の確認を済ませてから、もう一度お試しください。"
 
@@ -6841,10 +6838,6 @@ msgstr "「%1$s」はすでにシリーズ「%2$s」に入っています"
 msgid "Authors"
 msgstr "作者"
 
-#: includes/admin/class-fictop-options-admin.php:28
-msgid "Protection"
-msgstr "保護"
-
 #: includes/admin/class-fictop-options-admin.php:29
 #: includes/admin/class-fictop-options-admin.php:328
 #: includes/class-fictop-url-config.php:43
@@ -7002,14 +6995,6 @@ msgstr "読者の安全"
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "検索できる章：%2$s 章中 %1$s 章。"
 
-#: includes/admin/class-fictop-options-admin.php:513
-msgid "First turn on the protection against robots."
-msgstr "先にロボット対策を有効にしてください。"
-
-#: includes/admin/class-fictop-options-admin.php:514
-msgid "Open Protection"
-msgstr "「保護」を開く"
-
 #: includes/admin/class-fictop-options-admin.php:661
 #: includes/class-fictop-customize-control.php:165
 msgid "Unit"
@@ -7159,10 +7144,6 @@ msgstr "休載中の作品が更新されないままでいられる期間です
 msgid "Protection against robots"
 msgstr "ロボット対策"
 
-#: includes/admin/class-fictop-options-admin.php:273
-msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
-msgstr "偽のアカウントやコメントの広告を防ぎます。無料の Google reCAPTCHA v2 を使用し、2つのキーを取得します。"
-
 #: includes/admin/class-fictop-options-admin.php:274
 msgid "Get the keys from Google"
 msgstr "Google でキーを取得"
@@ -7186,10 +7167,6 @@ msgstr "Google では「シークレットキー」と呼ばれています。�
 #: includes/admin/class-fictop-options-admin.php:290
 msgid "Ask people with an account too"
 msgstr "アカウントを持つ人にも求める"
-
-#: includes/admin/class-fictop-options-admin.php:291
-msgid "Safer, but less comfortable for your readers."
-msgstr "より安全ですが、読者には少し不便になります。"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -9126,13 +9103,14 @@ msgstr[0] "章"
 msgid "%s words"
 msgstr "%s 文字"
 
-#: includes/fictop-story-card.php:1262
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1187
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1236
+#: includes/fictop-story-card.php:1268
+#: includes/functions.php:1760
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1185
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1234
 #: templates/modal-warnings.php:61
-#: assets/js/fictopolis-admin.js:274
-#: assets/js/fictopolis-admin.js:1075
-#: assets/js/fictopolis-admin.js:1309
+#: assets/js/fictopolis-admin.js:234
+#: assets/js/fictopolis-admin.js:929
+#: assets/js/fictopolis-admin.js:1163
 msgid "Close"
 msgstr "閉じる"
 
@@ -9268,7 +9246,8 @@ msgstr "オリジナル作品"
 msgid "Required field"
 msgstr "必須項目"
 
-#: includes/functions.php:1747
+#: includes/class-fictop-ajax-handlers.php:650
+#: includes/functions.php:1790
 msgid "Please complete the reCAPTCHA verification."
 msgstr "reCAPTCHA の確認を済ませてください。"
 
@@ -12985,10 +12964,6 @@ msgstr "共著者、シリーズへの招待、コンテンツの通報、「メ
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
 msgstr "メンバー一覧と、ログインや登録へのリンクは非表示になります。あなたはこれまでどおり、ログインページまたは WordPress の管理画面からログインできます。"
 
-#: includes/class-fictop-individual-mode.php:147
-msgid "Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Comments from visitors need Google reCAPTCHA."
-msgstr "コメントと投票は、最初はオフです。設定でいつでもオンにでき、アカウントのない訪問者にも許可できます。訪問者のコメントには Google reCAPTCHA が必要です。"
-
 #: includes/class-fictop-individual-mode.php:150
 msgid "For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account."
 msgstr "コミュニティに公開せず、一人の作品だけを載せるサイト向けです。アカウントがなくても誰でも読めます。"
@@ -13672,3 +13647,63 @@ msgstr "「{{story_title}}」は打ち切りになりました"
 #: includes/class-fictop-email-templates.php:204
 msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
 msgstr "あなたがフォローしている{{author_name}}さんの作品が打ち切りになりました。新しい章は出ないかもしれません。公開済みの章は引き続き読めます:"
+
+#: includes/admin/class-fictop-options-admin.php:29
+msgid "reCAPTCHA"
+msgstr "reCAPTCHA"
+
+#: includes/admin/class-fictop-options-admin.php:372
+msgid "Robots create false accounts, and fill sites with advertising and false votes. Google reCAPTCHA stops them. It is free up to 10,000 checks a month, and Google receives data about the browser of your visitors. Visitors without an account can only comment, vote and report with it. It also checks new accounts."
+msgstr "ロボットは偽のアカウントを作り、広告や偽の投票でサイトを埋めます。Google reCAPTCHAはそれを防ぎます。月10,000回の確認まで無料で、訪問者のブラウザーの情報がGoogleに送られます。アカウントのない訪問者がコメント、評価、報告をするには必要です。新しいアカウントも確認します。"
+
+#: includes/admin/class-fictop-options-admin.php:390
+msgid "How people are checked"
+msgstr "確認の方法"
+
+#: includes/admin/class-fictop-options-admin.php:394
+msgid "Kind of the keys"
+msgstr "キーの種類"
+
+#: includes/admin/class-fictop-options-admin.php:395
+msgid "Choose the one that you chose in Google. With the other one, nobody can send anything."
+msgstr "Googleで選んだものと同じ種類を選んでください。違うと、誰も何も送信できません。"
+
+#: includes/admin/class-fictop-options-admin.php:397
+msgid "Always visible"
+msgstr "常に表示"
+
+#: includes/admin/class-fictop-options-admin.php:397
+msgid "People tick the box \"I'm not a robot\". In Google: version 2, checkbox."
+msgstr "「私はロボットではありません」にチェックを入れてもらいます。Googleでは:バージョン2、チェックボックス。"
+
+#: includes/admin/class-fictop-options-admin.php:398
+msgid "Invisible"
+msgstr "非表示"
+
+#: includes/admin/class-fictop-options-admin.php:398
+msgid "Google decides alone, and only shows a test when it has doubts. In Google: version 2, invisible. New accounts of Google may no longer have it."
+msgstr "Googleが自動で判断し、疑わしいときだけテストを表示します。Googleでは:バージョン2、非表示。新しいGoogleアカウントでは選べないことがあります。"
+
+#: includes/admin/class-fictop-options-admin.php:406
+msgid "They also tick the box before they report something. Safer, but less comfortable for your readers."
+msgstr "報告する前に、アカウントのある人にもチェックを入れてもらいます。より安全ですが、読者には少し手間です。"
+
+#: includes/admin/class-fictop-options-admin.php:681
+msgid "It needs Google reCAPTCHA, against robots."
+msgstr "ロボット対策のGoogle reCAPTCHAが必要です。"
+
+#: includes/admin/class-fictop-options-admin.php:682
+msgid "Open reCAPTCHA"
+msgstr "reCAPTCHAを開く"
+
+#: includes/class-fictop-individual-mode.php:147
+msgid "Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Visitors need Google reCAPTCHA to comment and vote."
+msgstr "コメントと評価は最初はオフです。設定でいつでもオンにでき、アカウントのない訪問者にも許可できます。訪問者のコメントと評価にはGoogle reCAPTCHAが必要です。"
+
+#: includes/functions.php:1759
+msgid "Confirm that you are a person"
+msgstr "人間であることを確認してください"
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:413
+msgid "Log in to rate"
+msgstr "ログインして評価する"

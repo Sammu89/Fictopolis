@@ -138,14 +138,13 @@
 			nonce: fictopAjax.nonce || '',
 			isLoggedIn: !!fictopAjax.isLoggedIn,
 			allowAnonymousReports: !!fictopAjax.allowAnonymousReports,
-			reportRecaptchaSiteKey: fictopAjax.reportRecaptchaSiteKey || ''
+			needsRecaptcha: !!fictopAjax.needsRecaptcha
 		},
 
 		/**
 		 * Localized strings
 		 */
 		strings: fictopAjax.strings || {
-			ratingSubmitted: 'Rating submitted!',
 			ratingUpdated: 'Rating updated!',
 			liked: 'Liked!',
 			unliked: 'Like removed',
@@ -157,23 +156,15 @@
 			loginRequired: 'You must be logged in to do that.',
 			copiedLink: 'Copied link.',
 			copyThisLinkPrompt: 'Copy this link:',
-			anonymousReportsDisabled: 'Anonymous reports are disabled. Please log in to report content.',
-			recaptchaLoadFailed: 'Could not load reCAPTCHA. Please refresh and try again.',
-			recaptchaRequired: 'Please complete the reCAPTCHA verification and try again.'
+			anonymousReportsDisabled: 'Anonymous reports are disabled. Please log in to report content.'
 		},
 
-		reportRecaptchaWidgetId: null,
-		reportRecaptchaPendingCallback: null,
-		reportRecaptchaPendingErrorCallback: null,
-		reportRecaptchaScriptLoading: false,
-		reportRecaptchaScriptQueue: [],
 
 		/**
 		 * Initialize all interaction handlers
 		 */
 		init: function() {
 			// Rating widgets
-			this.initRatingWidgets();
 
 			// Follow buttons
 			this.initFollowButtons();
@@ -849,76 +840,6 @@
 					$button.prop('disabled', false).text(originalLabel);
 					self.handleAjaxError(xhr, $button);
 				});
-			});
-		},
-
-		/**
-		 * Initialize rating widgets (star clicks and hover preview)
-		 */
-		initRatingWidgets: function() {
-			const self = this;
-
-			// Click handler
-			$(document).on('click', '.fictop-rating-widget .star', function(e) {
-				e.preventDefault();
-
-				const $star = $(this);
-				const $widget = $star.closest('.fictop-rating-widget');
-				const chapterId = $widget.data('chapter-id');
-				const rating = $star.data('rating');
-
-				// Prevent double-click
-				if ($widget.hasClass('loading')) {
-					return;
-				}
-
-				// Get old user rating for optimistic average calculation
-				const oldRating = parseFloat($widget.attr('data-user-rating')) || 0;
-
-				// Optimistic UI update (stars)
-				self.updateRatingDisplay($widget, rating);
-
-				// Optimistic average/count update
-				FictopUnifiedInteractions.optimisticRatingUpdate(oldRating, rating);
-
-				// Submit rating
-				self.submitRating(chapterId, rating, $widget);
-			});
-
-			// Hover preview - show what rating would look like
-			$(document).on('mouseenter', '.fictop-rating-widget .star', function() {
-				const $star = $(this);
-				const $widget = $star.closest('.fictop-rating-widget');
-
-				// Don't show preview if already loading
-				if ($widget.hasClass('loading')) {
-					return;
-				}
-
-				const rating = $star.data('rating');
-
-				// Temporarily show what this rating would look like
-				$widget.find('.star').each(function() {
-					const $s = $(this);
-					const starRating = $s.data('rating');
-
-					if (starRating <= rating) {
-						$s.text('★'); // Filled star
-						$s.addClass('hover-preview');
-					} else {
-						$s.text('☆'); // Empty star
-						$s.removeClass('hover-preview');
-					}
-				});
-			});
-
-			// Remove hover preview when mouse leaves the widget
-			$(document).on('mouseleave', '.fictop-rating-widget', function() {
-				const $widget = $(this);
-				const currentRating = $widget.data('user-rating') || 0;
-
-				// Restore actual rating display
-				self.updateRatingDisplay($widget, currentRating);
 			});
 		},
 
@@ -1671,57 +1592,6 @@
 	},
 
 		/**
-		 * Submit rating to server
-		 */
-		submitRating: function(chapterId, rating, $widget) {
-			const self = this;
-
-			$widget.addClass('loading');
-			const payload = {
-				action: 'fictop_record_interaction',
-				nonce: this.config.nonce,
-				chapter_id: chapterId,
-				type: 'rating',
-				value: rating
-			};
-			if (!this.config.isLoggedIn) {
-				const anonymousUuid = this.getAnonymousUuid();
-				if (anonymousUuid) {
-					payload.anonymous_uuid = anonymousUuid;
-				}
-			}
-
-			$.ajax({
-				url: this.config.ajaxUrl,
-				type: 'POST',
-				data: payload,
-				success: function(response) {
-					if (response.success) {
-						// Update stats from server
-						if (response.data && response.data.data && response.data.data.stats) {
-							self.updateStatsDisplay($widget, {
-								rating_average: response.data.data.stats.rating_avg || 0,
-								rating_count: response.data.data.stats.rating_count || 0
-							});
-						} else if (response.data && response.data.data) {
-							self.updateStatsDisplay($widget, response.data.data);
-						}
-						self.showSuccess($widget, response.data.message || self.strings.ratingSubmitted);
-					} else {
-						// Revert optimistic update
-						self.showError($widget, response.data.message || self.strings.error);
-					}
-				},
-				error: function(xhr) {
-					self.handleAjaxError(xhr, $widget);
-				},
-				complete: function() {
-					$widget.removeClass('loading');
-				}
-			});
-		},
-
-		/**
 		 * Toggle follow on server (supports anonymous via UUID)
 		 */
 		toggleFollow: function(postId, $button, wasFollowed, email, followType) {
@@ -1883,30 +1753,15 @@
 				$('#fictop-report-modal .fictop-report-submit').prop('disabled', false);
 				return;
 			}
+		}
 
-			if (!this.config.reportRecaptchaSiteKey) {
-				self.showReportFormMessage('error', self.strings.recaptchaRequired || self.strings.error);
-				if ($button && $button.length) {
-					$button.removeClass('loading');
-				}
-				$('#fictop-report-modal .fictop-report-submit').prop('disabled', false);
-				return;
-			}
-
-			this.getReportRecaptchaToken(
+		if (this.config.needsRecaptcha) {
+			window.FictopRecaptcha.getToken().then(
 				function(token) {
-					if (!token) {
-						self.showReportFormMessage('error', self.strings.recaptchaRequired || self.strings.error);
-						if ($button && $button.length) {
-							$button.removeClass('loading');
-						}
-						$('#fictop-report-modal .fictop-report-submit').prop('disabled', false);
-						return;
-					}
 					self.submitReportRequest(contentId, reportType, postType, reason, reasonLabel, details, token, $button);
 				},
-				function(message) {
-					self.showReportFormMessage('error', message || self.strings.recaptchaLoadFailed || self.strings.error);
+				function(error) {
+					self.showReportFormMessage('error', error.message);
 					if ($button && $button.length) {
 						$button.removeClass('loading');
 					}
@@ -2030,135 +1885,6 @@
 		});
 	},
 
-	ensureReportRecaptchaScript: function(onReady, onError) {
-		const self = this;
-
-		if (typeof window.grecaptcha !== 'undefined' && typeof window.grecaptcha.render === 'function') {
-			onReady();
-			return;
-		}
-
-		this.reportRecaptchaScriptQueue.push({
-			onReady: onReady,
-			onError: onError
-		});
-
-		if (this.reportRecaptchaScriptLoading) {
-			return;
-		}
-
-		this.reportRecaptchaScriptLoading = true;
-		window.fictopReportRecaptchaOnLoad = function() {
-			self.reportRecaptchaScriptLoading = false;
-			const queue = self.reportRecaptchaScriptQueue.slice(0);
-			self.reportRecaptchaScriptQueue = [];
-			for (let i = 0; i < queue.length; i++) {
-				queue[i].onReady();
-			}
-		};
-
-		const script = document.createElement('script');
-		script.src = 'https://www.google.com/recaptcha/api.js?onload=fictopReportRecaptchaOnLoad&render=explicit';
-		script.async = true;
-		script.defer = true;
-		script.onerror = function() {
-			self.reportRecaptchaScriptLoading = false;
-			const queue = self.reportRecaptchaScriptQueue.slice(0);
-			self.reportRecaptchaScriptQueue = [];
-			for (let i = 0; i < queue.length; i++) {
-				if (typeof queue[i].onError === 'function') {
-					queue[i].onError(self.strings.recaptchaLoadFailed || self.strings.error);
-				}
-			}
-		};
-		document.head.appendChild(script);
-	},
-
-	getReportRecaptchaToken: function(onToken, onError) {
-		const self = this;
-
-		this.ensureReportRecaptchaScript(
-			function() {
-				if (typeof window.grecaptcha === 'undefined' || typeof window.grecaptcha.render !== 'function') {
-					if (typeof onError === 'function') {
-						onError(self.strings.recaptchaLoadFailed || self.strings.error);
-					}
-					return;
-				}
-
-				if (null === self.reportRecaptchaWidgetId) {
-					let $container = $('#fictop-report-recaptcha-container');
-					if (!$container.length) {
-						$container = $('<div id="fictop-report-recaptcha-container" style="position:absolute;left:-9999px;top:-9999px;"></div>');
-						$('body').append($container);
-					}
-
-					self.reportRecaptchaWidgetId = window.grecaptcha.render($container[0], {
-						sitekey: self.config.reportRecaptchaSiteKey,
-						size: 'invisible',
-						callback: function(token) {
-							if (typeof self.reportRecaptchaPendingCallback === 'function') {
-								const callback = self.reportRecaptchaPendingCallback;
-								self.reportRecaptchaPendingCallback = null;
-								self.reportRecaptchaPendingErrorCallback = null;
-								callback(token);
-							}
-						},
-						'error-callback': function() {
-							if (typeof self.reportRecaptchaPendingErrorCallback === 'function') {
-								const errorCallback = self.reportRecaptchaPendingErrorCallback;
-								self.reportRecaptchaPendingCallback = null;
-								self.reportRecaptchaPendingErrorCallback = null;
-								errorCallback(self.strings.recaptchaLoadFailed || self.strings.error);
-							}
-						},
-						'expired-callback': function() {
-							if (typeof self.reportRecaptchaPendingErrorCallback === 'function') {
-								const errorCallback = self.reportRecaptchaPendingErrorCallback;
-								self.reportRecaptchaPendingCallback = null;
-								self.reportRecaptchaPendingErrorCallback = null;
-								errorCallback(self.strings.recaptchaRequired || self.strings.error);
-							}
-						}
-					});
-				}
-
-				self.reportRecaptchaPendingCallback = onToken;
-				self.reportRecaptchaPendingErrorCallback = onError;
-				window.grecaptcha.execute(self.reportRecaptchaWidgetId);
-			},
-			function(message) {
-				if (typeof onError === 'function') {
-					onError(message || self.strings.recaptchaLoadFailed || self.strings.error);
-				}
-			}
-		);
-	},
-
-		/**
-		 * Update rating display (optimistic)
-		 */
-		updateRatingDisplay: function($widget, rating) {
-			$widget.find('.star').each(function() {
-				const $star = $(this);
-				const starRating = $star.data('rating');
-
-				// Remove hover preview class
-				$star.removeClass('hover-preview');
-
-				// Update star character based on rating
-				if (starRating <= rating) {
-					$star.text('★'); // Filled star (U+2605)
-					$star.addClass('filled').removeClass('empty');
-				} else {
-					$star.text('☆'); // Empty star (U+2606)
-					$star.addClass('empty').removeClass('filled');
-				}
-			});
-
-			$widget.attr('data-user-rating', rating);
-		},
-
 		/**
 		 * Update follow display (optimistic)
 		 */
@@ -2264,31 +1990,6 @@
 		},
 
 		/**
-		 * Update stats display from server data
-		 */
-		updateStatsDisplay: function($widget, data) {
-			// Update average rating
-			if (data.rating_average !== undefined) {
-				$widget.find('.fictop-rating-average').text(data.rating_average.toFixed(1));
-				$widget.data('avg', data.rating_average);
-			}
-
-			// Update count display
-			if (data.rating_count !== undefined) {
-				const count = parseInt(data.rating_count);
-				$widget.data('count', count);
-				const $countEl = $widget.find('.fictop-rating-count');
-
-				if (count === 0) {
-					$countEl.text(__('(No ratings yet)', 'fictopolis'));
-				} else {
-					/* translators: %d: number of ratings */
-					$countEl.text(sprintf(_n('(%d rating)', '(%d ratings)', count, 'fictopolis'), count));
-				}
-			}
-		},
-
-		/**
 		 * Optimistically adjust a count element by a delta (+1 or -1)
 		 *
 		 * @param {string}   selector  CSS selector for the count element
@@ -2310,12 +2011,14 @@
 		handleAjaxError: function(xhr, $element) {
 			let message = this.strings.error;
 
-			if (xhr.status === 429) {
+			if (xhr instanceof Error) {
+				message = xhr.message;
+			} else if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
+				message = xhr.responseJSON.data.message;
+			} else if (xhr.status === 429) {
 				message = this.strings.rateLimited;
 			} else if (xhr.status === 401) {
 				message = this.strings.loginRequired;
-			} else if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
-				message = xhr.responseJSON.data.message;
 			}
 
 			this.showError($element, message);
@@ -3403,7 +3106,7 @@
 			).first();
 
 			if ($target.length) {
-				this.handleAjaxError(xhr, $target);
+				FictopInteractions.handleAjaxError(xhr, $target);
 			}
 		},
 
@@ -3459,6 +3162,13 @@
 
 				self.setRatingGlowOrigin($starsEl, $starWrap);
 
+				const restore = function(xhr) {
+					FictopLocalStore.setRating(storyId, chapterId, oldRating || null);
+					self.applyUiFromLocal();
+					self.optimisticRatingUpdate(isRemoveHit ? 0 : parseFloat($hit.data('value')), oldRating);
+					FictopInteractions.handleAjaxError(xhr, $root);
+				};
+
 				// Left half of star 1 = remove rating
 				const isRemoveHit = $hit.hasClass('fictop-star-hit-left') &&
 					$hit.closest('.fictop-star-wrap').data('star') == 1;
@@ -3471,7 +3181,7 @@
 					self.applyUiFromLocal();
 					self.animateRatingGlow(storyId, chapterId);
 					self.optimisticRatingUpdate(oldRating, 0);
-					self.postInteraction('remove_rating', null, chapterId);
+					self.postInteraction('remove_rating', null, chapterId).fail(restore);
 					return;
 				}
 
@@ -3484,7 +3194,7 @@
 				self.applyUiFromLocal();
 				self.animateRatingGlow(storyId, chapterId);
 				self.optimisticRatingUpdate(oldRating, value);
-				self.postInteraction('rating', value, chapterId);
+				self.postInteraction('rating', value, chapterId).fail(restore);
 			});
 		},
 
@@ -3537,7 +3247,20 @@
 			if (value !== undefined && value !== null) {
 				payload.value = value;
 			}
-			return $.post(this.config.ajaxUrl, payload)
+			const send = function() {
+				return $.post(self.config.ajaxUrl, payload);
+			};
+			return send()
+				.then(null, function(xhr) {
+					const data = xhr.responseJSON && xhr.responseJSON.data;
+					if (!data || 'recaptcha_required' !== data.error_code || !window.FictopRecaptcha) {
+						return $.Deferred().reject(xhr);
+					}
+					return window.FictopRecaptcha.getToken().then(function(token) {
+						payload.recaptcha_token = token;
+						return send();
+					});
+				})
 				.done(function(response) {
 					if (!response || !response.success) {
 						self.handleReactionRequestFailure(reactionContext || null, null);

@@ -52,11 +52,11 @@ The first screen of the plugin, for moderators and administrators:
 - Reports and messages from authors that wait for an answer. The menu shows their total next to "Reports".
 - A button that closes and opens the site (maintenance mode), only for who can change the settings. Every fictop-related page shows the Maintenance page, except to administrators. The login page stays open.
 
-### Readers, Authors, Protection and Advanced Tabs (`Fictop_Options_Admin`)
+### Readers, Authors, reCAPTCHA and Advanced Tabs (`Fictop_Options_Admin`)
 `get_sections()` describes each option once: type, name, explanation, example and the option it depends on. The same description draws the screen and says which fields a form may change, so a tab never changes the options of another one.
 - **Readers:** comments, likes, the votes of visitors, collections, reading mode, RSS, search inside the chapters, reports.
 - **Authors:** co-authors, series, tags, licence.
-- **Protection:** reCAPTCHA keys.
+- **reCAPTCHA:** the keys, and their kind (visible or invisible), which must be the one chosen in Google. Visitors without an account cannot comment, vote or report without the keys. `assets/js/recaptcha.js` shows it in the forms and asks before a vote or a report.
 - **Advanced:** hour of the daily cleanup, usage statistics, repair the site. Only WordPress administrators see "Delete everything".
 
 Individual use leaves out the options of a community. They keep their values.
