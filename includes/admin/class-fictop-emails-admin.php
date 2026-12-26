@@ -20,6 +20,7 @@ class Fictop_Emails_Admin {
 	 */
 	public static function init() {
 		add_action( 'admin_post_fictop_save_email', array( __CLASS__, 'save' ) );
+		add_action( 'admin_post_fictop_save_emails_on', array( __CLASS__, 'save_on' ) );
 		add_action( 'wp_ajax_fictop_try_email', array( __CLASS__, 'ajax_try' ) );
 	}
 
@@ -36,7 +37,9 @@ class Fictop_Emails_Admin {
 			Fictop_Notifications::TYPE_CHAPTER_UPDATE      => __( 'To who follows the chapter or the author', 'fictopolis' ),
 			Fictop_Notifications::TYPE_NEW_STORY           => __( 'To who follows the author', 'fictopolis' ),
 			Fictop_Notifications::TYPE_SERIES_STORY        => __( 'To who follows the series', 'fictopolis' ),
-			Fictop_Notifications::TYPE_STORY_STATUS_CHANGE => __( 'To who follows the story. Example: it is now Finished', 'fictopolis' ),
+			Fictop_Notifications::TYPE_STORY_STATUS_CHANGE => __( 'To who follows the story. Example: it is now On Hiatus', 'fictopolis' ),
+			Fictop_Email_Templates::TYPE_FINISHED          => __( 'To who follows the story, when it reaches the end', 'fictopolis' ),
+			Fictop_Email_Templates::TYPE_ABANDONED         => __( 'To who follows the story, when it will not go on', 'fictopolis' ),
 		);
 	}
 
@@ -58,30 +61,42 @@ class Fictop_Emails_Admin {
 			self::render_failed( $failed );
 		}
 		?>
-		<div class="fictop-panel">
-			<div class="fictop-panel-title">
-				<h2><?php esc_html_e( 'Texts of the emails', 'fictopolis' ); ?></h2>
-				<p><?php esc_html_e( 'The site sends these emails by itself. You can change what they say.', 'fictopolis' ); ?></p>
-			</div>
-			<?php foreach ( self::get_receivers() as $type => $receiver ) : ?>
-				<div class="fictop-option">
-					<div class="fictop-option-text">
-						<strong><?php echo esc_html( $types[ $type ] ); ?></strong>
-						<p><?php echo esc_html( $receiver ); ?></p>
-					</div>
-					<div class="fictop-option-control">
-						<?php /* translators: %s: type of email, such as "New Comment" */ ?>
-						<a class="button" href="<?php echo esc_url( self::get_url( $type ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Change: %s', 'fictopolis' ), $types[ $type ] ) ); ?>"><?php esc_html_e( 'Change', 'fictopolis' ); ?></a>
-					</div>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="fictop_save_emails_on">
+			<?php wp_nonce_field( 'fictop_emails_on' ); ?>
+			<div class="fictop-panel">
+				<div class="fictop-panel-title">
+					<h2><?php esc_html_e( 'Emails that the site sends', 'fictopolis' ); ?></h2>
+					<p><?php esc_html_e( 'The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay.', 'fictopolis' ); ?></p>
+					<p>
+						<button type="button" class="button-link" data-fictop-all="1"><?php esc_html_e( 'Turn all on', 'fictopolis' ); ?></button> &nbsp;
+						<button type="button" class="button-link" data-fictop-all=""><?php esc_html_e( 'Turn all off', 'fictopolis' ); ?></button>
+					</p>
 				</div>
-			<?php endforeach; ?>
-		</div>
+				<?php foreach ( self::get_receivers() as $type => $receiver ) : ?>
+					<div class="fictop-option">
+						<div class="fictop-option-text">
+							<label for="fictop-email-<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $types[ $type ] ); ?></label>
+							<p><?php echo esc_html( $receiver ); ?></p>
+						</div>
+						<div class="fictop-option-control fictop-email-controls">
+							<?php /* translators: %s: type of email, such as "New Comment" */ ?>
+							<a class="button" href="<?php echo esc_url( self::get_url( $type ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Change: %s', 'fictopolis' ), $types[ $type ] ) ); ?>"><?php esc_html_e( 'Change', 'fictopolis' ); ?></a>
+							<input type="checkbox" role="switch" class="fictop-switch" id="fictop-email-<?php echo esc_attr( $type ); ?>" name="fictop_on[]" value="<?php echo esc_attr( $type ); ?>" <?php checked( Fictop_Email_Templates::is_on( $type ) ); ?>>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<p><?php esc_html_e( 'The emails that people ask for always go out: a new password, or the confirmation of their address.', 'fictopolis' ); ?></p>
+			<?php submit_button( __( 'Save', 'fictopolis' ) ); ?>
+		</form>
 		<?php
 		if ( ! $failed ) {
 			?>
 			<p><?php esc_html_e( 'All the emails of the last 7 days went out.', 'fictopolis' ); ?></p>
 			<?php
 		}
+		fictop_enqueue_script( 'admin/options', array( 'jquery', 'wp-i18n' ) );
 	}
 
 	/**
@@ -101,7 +116,7 @@ class Fictop_Emails_Admin {
 	 * @return void
 	 */
 	private static function render_failed( $failed ) {
-		$types = Fictop_Notifications::get_notification_types();
+		$types = Fictop_Email_Templates::get_types();
 		?>
 		<div class="fictop-panel fictop-panel--problem">
 			<div class="fictop-panel-title">
@@ -299,6 +314,24 @@ class Fictop_Emails_Admin {
 		}
 
 		wp_safe_redirect( self::get_url( $type ) . '&updated=true' );
+		exit;
+	}
+
+	/**
+	 * Save which emails the site sends.
+	 *
+	 * @return void
+	 */
+	public static function save_on() {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
+		}
+		check_admin_referer( 'fictop_emails_on' );
+
+		$on = isset( $_POST['fictop_on'] ) ? array_map( 'sanitize_key', array_filter( (array) wp_unslash( $_POST['fictop_on'] ), 'is_string' ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_key() cleans each one.
+		update_option( Fictop_Email_Templates::OFF_OPTION, array_values( array_diff( array_keys( Fictop_Email_Templates::get_types() ), $on ) ) );
+
+		wp_safe_redirect( self::get_url() . '&updated=true' );
 		exit;
 	}
 

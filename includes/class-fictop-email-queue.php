@@ -155,7 +155,7 @@ class Fictop_Email_Queue {
 	/**
 	 * Send batch of emails
 	 *
-	 * WP-Cron action handler. Uses the templates edited in Layout > Email Templates.
+	 * WP-Cron action handler. Uses the templates edited in Settings > Emails.
 	 *
 	 * @since 1.0.0
 	 * @param array  $recipients Rows from get_recipients().
@@ -167,6 +167,13 @@ class Fictop_Email_Queue {
 	public static function send_batch( $recipients, $type, $post_id, $series_id = 0 ) {
 		// The content may have been hidden or blocked since the batch was scheduled.
 		if ( ! Fictop_Notifications::can_announce( $post_id ) || ( $series_id && ! Fictop_Series::can_announce( $series_id, $post_id ) ) ) {
+			return;
+		}
+
+		if ( Fictop_Notifications::TYPE_STORY_STATUS_CHANGE === $type ) {
+			$type = Fictop_Email_Templates::get_status_type( $post_id );
+		}
+		if ( ! Fictop_Email_Templates::is_on( $type ) ) {
 			return;
 		}
 

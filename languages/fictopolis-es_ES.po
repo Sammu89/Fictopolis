@@ -387,18 +387,6 @@ msgstr "Para quien sigue al autor"
 msgid "To who follows the series"
 msgstr "Para quien sigue la serie"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "Para quien sigue la historia. Ejemplo: ahora está Terminada"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "Textos de los correos"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "El sitio envía estos correos solo. Puedes cambiar lo que dicen."
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13237,10 +13225,12 @@ msgid "Choose the widgets"
 msgstr "Elegir los widgets"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "Activar todos"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "Desactivar todos"
 
@@ -13697,3 +13687,53 @@ msgstr "Palabras que los autores añaden para ayudar a encontrar la historia. La
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "Ejemplo: «escuela de magia» aparece en la página, y «escuela de májia», con el error, solo ayuda a quien lo escribe así"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "A quien sigue la historia. Ejemplo: ahora está en pausa"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "A quien sigue la historia, cuando llega al final"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "A quien sigue la historia, cuando no va a continuar"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "Correos que envía el sitio"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "El sitio los envía solo. Desactiva los que no quieras y cambia lo que dicen los demás. Cada persona también puede rechazarlos en su panel, y los avisos del panel siguen."
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "Los correos que piden las personas siempre se envían: una contraseña nueva o la confirmación de su dirección."
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "Historia terminada"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "Historia abandonada"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "«{{story_title}}» ha terminado"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "{{author_name}} ha terminado una historia que sigues. Ya puedes leerla hasta el final:"
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "«{{story_title}}» ha sido abandonada"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "Una historia de {{author_name}} que sigues ha sido abandonada y puede que no tenga más capítulos. Aún puedes leer lo que está publicado:"

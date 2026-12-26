@@ -57,8 +57,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 8. Definições > Emails
 
-- [ ] Ligar ou desligar cada email, e todos de uma vez.
-- [ ] Um texto próprio para a história terminada e outro para a abandonada.
+- [x] (1.0.74) Ligar ou desligar cada email, e todos de uma vez.
+- [x] (1.0.74) Um texto próprio para a história terminada e outro para a abandonada.
 
 ## 9. Definições > reCAPTCHA (era Proteção)
 

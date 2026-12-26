@@ -898,30 +898,29 @@ fictop_render_page_header( 'dashboard' );
 				<form method="post" class="fictop-settings-form">
 					<?php wp_nonce_field( 'fictop_notification_settings_' . $current_user->ID, 'fictop_notification_settings_nonce' ); ?>
 
-					<h3><?php esc_html_e( 'Email Notifications', 'fictopolis' ); ?></h3>
-					<div class="fictop-settings-group">
-						<label>
-							<input type="checkbox" name="email_followed_stories" value="1" <?php checked( $notification_settings['email_followed_stories'], true ); ?>>
-							<?php esc_html_e( 'Followed stories: new chapters and status changes', 'fictopolis' ); ?>
-						</label><br>
-						<label>
-							<input type="checkbox" name="email_followed_chapters" value="1" <?php checked( $notification_settings['email_followed_chapters'], true ); ?>>
-							<?php esc_html_e( 'Followed chapters: chapter content updates', 'fictopolis' ); ?>
-						</label><br>
-						<label>
-							<input type="checkbox" name="email_followed_authors" value="1" <?php checked( $notification_settings['email_followed_authors'], true ); ?>>
-							<?php esc_html_e( 'Followed authors: new stories and chapter updates', 'fictopolis' ); ?>
-						</label><br>
-						<?php // Hidden, not removed, when series are off: saving the form must keep the choice. ?>
-						<label<?php echo $series_enabled ? '' : ' hidden'; ?>>
-							<input type="checkbox" name="email_followed_series" value="1" <?php checked( $notification_settings['email_followed_series'], true ); ?>>
-							<?php esc_html_e( 'Followed series: new stories', 'fictopolis' ); ?>
-							<br>
-						</label>
-						<label>
-							<input type="checkbox" name="email_new_comment" value="1" <?php checked( $notification_settings['email_new_comment'], true ); ?>>
-							<?php esc_html_e( 'New comments on my stories and replies to my comments', 'fictopolis' ); ?>
-						</label>
+					<?php
+					// Hidden, not removed, when the site does not send them: saving the form must keep the choice.
+					$email_settings = array(
+						'email_followed_stories'  => __( 'Followed stories: new chapters and status changes', 'fictopolis' ),
+						'email_followed_chapters' => __( 'Followed chapters: chapter content updates', 'fictopolis' ),
+						'email_followed_authors'  => __( 'Followed authors: new stories and chapter updates', 'fictopolis' ),
+						'email_followed_series'   => __( 'Followed series: new stories', 'fictopolis' ),
+						'email_new_comment'       => __( 'New comments on my stories and replies to my comments', 'fictopolis' ),
+					);
+					$offered_emails = array_filter( array_keys( $email_settings ), array( 'Fictop_Notification_Preferences', 'is_offered' ) );
+					if ( ! $series_enabled ) {
+						$offered_emails = array_diff( $offered_emails, array( 'email_followed_series' ) );
+					}
+					?>
+					<h3<?php echo $offered_emails ? '' : ' hidden'; ?>><?php esc_html_e( 'Email Notifications', 'fictopolis' ); ?></h3>
+					<div class="fictop-settings-group"<?php echo $offered_emails ? '' : ' hidden'; ?>>
+						<?php foreach ( $email_settings as $key => $label ) : ?>
+							<label<?php echo in_array( $key, $offered_emails, true ) ? '' : ' hidden'; ?>>
+								<input type="checkbox" name="<?php echo esc_attr( $key ); ?>" value="1" <?php checked( $notification_settings[ $key ], true ); ?>>
+								<?php echo esc_html( $label ); ?>
+								<br>
+							</label>
+						<?php endforeach; ?>
 					</div>
 
 					<h3><?php esc_html_e( 'Dashboard Notifications', 'fictopolis' ); ?></h3>
@@ -938,6 +937,7 @@ fictop_render_page_header( 'dashboard' );
 							<input type="checkbox" name="inapp_author_update" value="1" <?php checked( $notification_settings['inapp_author_update'], true ); ?>>
 							<?php esc_html_e( 'Story update notifications', 'fictopolis' ); ?>
 						</label><br>
+						<?php // Hidden, not removed, when series are off: saving the form must keep the choice. ?>
 						<label<?php echo $series_enabled ? '' : ' hidden'; ?>>
 							<input type="checkbox" name="inapp_series_story" value="1" <?php checked( $notification_settings['inapp_series_story'], true ); ?>>
 							<?php esc_html_e( 'New stories in followed series', 'fictopolis' ); ?>

@@ -34,13 +34,24 @@ class Fictop_Email_Templates {
 	const COLOR_MARKS = array( 'fictop-color-link', 'fictop-color-text', 'fictop-color' );
 
 	/**
+	 * Option with the types of email that the site does not send. New types are sent.
+	 */
+	const OFF_OPTION = 'fictop_emails_off';
+
+	/**
+	 * Emails of a story that is finished or abandoned. The other changes of status share one email.
+	 */
+	const TYPE_FINISHED  = 'story_finished';
+	const TYPE_ABANDONED = 'story_abandoned';
+
+	/**
 	 * Get the editable email types
 	 *
 	 * @since 2.7.0
-	 * @return array<string,string> Labels by notification type.
+	 * @return array<string,string> Labels by type of email.
 	 */
 	public static function get_types() {
-		return array_intersect_key(
+		$types = array_intersect_key(
 			Fictop_Notifications::get_notification_types(),
 			array_flip(
 				array(
@@ -54,6 +65,45 @@ class Fictop_Email_Templates {
 				)
 			)
 		);
+
+		return $types + array(
+			self::TYPE_FINISHED  => __( 'Story Finished', 'fictopolis' ),
+			self::TYPE_ABANDONED => __( 'Story Abandoned', 'fictopolis' ),
+		);
+	}
+
+	/**
+	 * Whether the site sends a type of email
+	 *
+	 * @param string $type Type of email.
+	 * @return bool
+	 */
+	public static function is_on( $type ) {
+		return ! in_array( $type, (array) get_option( self::OFF_OPTION, array() ), true );
+	}
+
+	/**
+	 * Clean the list of emails that the site does not send
+	 *
+	 * @param mixed $types Types of email.
+	 * @return string[]
+	 */
+	public static function sanitize_off( $types ) {
+		return array_values( array_intersect( array_keys( self::get_types() ), is_array( $types ) ? $types : array() ) );
+	}
+
+	/**
+	 * Get the email for the status that a story has now
+	 *
+	 * @param int $story_id Story.
+	 * @return string Type of email.
+	 */
+	public static function get_status_type( $story_id ) {
+		if ( has_term( 'finished', 'fictopolis_status', $story_id ) ) {
+			return self::TYPE_FINISHED;
+		}
+
+		return has_term( 'abandoned', 'fictopolis_status', $story_id ) ? self::TYPE_ABANDONED : Fictop_Notifications::TYPE_STORY_STATUS_CHANGE;
 	}
 
 	/**
@@ -138,6 +188,20 @@ class Fictop_Email_Templates {
 				'body'    => self::get_default_template_body(
 					__( 'Story Status Changed', 'fictopolis' ),
 					__( 'A story you follow by {{author_name}} is now {{story_status}}:', 'fictopolis' )
+				),
+			),
+			self::TYPE_FINISHED => array(
+				'subject' => __( '"{{story_title}}" is finished', 'fictopolis' ),
+				'body'    => self::get_default_template_body(
+					__( 'Story Finished', 'fictopolis' ),
+					__( '{{author_name}} finished a story you follow. You can now read it to the end:', 'fictopolis' )
+				),
+			),
+			self::TYPE_ABANDONED => array(
+				'subject' => __( '"{{story_title}}" was abandoned', 'fictopolis' ),
+				'body'    => self::get_default_template_body(
+					__( 'Story Abandoned', 'fictopolis' ),
+					__( 'A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:', 'fictopolis' )
 				),
 			),
 			Fictop_Notifications::TYPE_NEW_STORY => array(

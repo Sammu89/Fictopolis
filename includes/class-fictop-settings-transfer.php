@@ -107,6 +107,7 @@ class Fictop_Settings_Transfer {
 			Fictop_Layouts::OPTION_NAME         => array( 'Fictop_Layouts', 'sanitize' ),
 			Fictop_Display::OPTION_NAME         => array( __CLASS__, 'sanitize_display' ),
 			Fictop_Email_Templates::OPTION_NAME => array( __CLASS__, 'sanitize_email_templates' ),
+			Fictop_Email_Templates::OFF_OPTION  => array( 'Fictop_Email_Templates', 'sanitize_off' ),
 			'fictop_show_sidebar'               => $sanitize_switch,
 			'fictop_show_breadcrumbs'           => $sanitize_switch,
 			Fictop_Columns::OPTION_NAME         => array( 'Fictop_Columns', 'sanitize' ),
