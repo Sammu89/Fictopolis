@@ -461,43 +461,20 @@ if ( $is_edit_mode ) {
 					</div>
 				<?php endif; ?>
 
-				<!-- Chapter Image -->
-				<div class="fictop-form-field fictop-has-dropzone">
-					<label for="fictop_chapter_image_url"><?php esc_html_e( 'Chapter Cover Image', 'fictopolis' ); ?> <span class="description"><?php esc_html_e( '(Optional)', 'fictopolis' ); ?></span></label>
-
-					<?php if ( fictop_current_user_can_add_images() ) : ?>
-					<!-- Dropzone for choosing or uploading an image -->
-					<div
-						id="fictop_chapter_image_dropzone"
-						class="fictop-image-dropzone"
-						data-target="#fictop_chapter_image_url"
-						data-title="<?php esc_attr_e( 'Select Chapter Cover Image', 'fictopolis' ); ?>"
-						role="button"
-						tabindex="0"
-						aria-label="<?php esc_attr_e( 'Click or drag to upload chapter cover image', 'fictopolis' ); ?>"
-					>
-						<div class="fictop-dropzone-placeholder">
-							<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
-							<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select image', 'fictopolis' ); ?></span>
-							<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
-						</div>
-					</div>
-					<?php endif; ?>
-
-					<!-- Image URL (filled in by the dropzone) -->
-					<input
-						type="url"
-						id="fictop_chapter_image_url"
-						name="fictop_chapter_image_url"
-						class="fictop-input"
-						value="<?php echo esc_attr( $chapter_image_url ); ?>"
-						placeholder="<?php esc_attr_e( 'Image URL will appear here', 'fictopolis' ); ?>"
-						aria-label="<?php esc_attr_e( 'Chapter cover image URL', 'fictopolis' ); ?>"
-					/>
-					<p class="description">
-						<?php echo esc_html( fictop_current_user_can_add_images() ? __( 'Select an image or enter a URL directly.', 'fictopolis' ) : __( 'Enter the URL of an image.', 'fictopolis' ) ); ?>
-					</p>
-				</div>
+				<!-- Chapter Cover -->
+				<?php
+				Fictop_Cover_Maker::render_field(
+					array(
+						'field'       => 'fictop_chapter_image_url',
+						'label'       => __( 'Chapter Cover (Optional)', 'fictopolis' ),
+						'image_url'   => $chapter_image_url,
+						'post_id'     => absint( $chapter_id ),
+						'title_field' => 'fictop_chapter_title',
+						'plain_cover' => '',
+						'empty_text'  => __( 'No cover', 'fictopolis' ),
+					)
+				);
+				?>
 
 				<!-- Chapter Content -->
 				<div class="fictop-form-field">

@@ -16,6 +16,7 @@ $series_id  = get_the_ID();
 $story_ids  = Fictop_Series::get_visible_story_ids( $series_id );
 $can_manage = Fictop_Series::can_manage( $series_id, fictop_get_effective_current_user_id() );
 $cover      = get_post_meta( $series_id, Fictop_Series::COVER_META, true );
+$drawing    = $cover ? '' : Fictop_Cover_Maker::get_html( $series_id );
 $creator    = get_userdata( get_post_field( 'post_author', $series_id ) );
 
 if ( ! $story_ids ) {
@@ -63,6 +64,8 @@ fictop_render_page_header( 'view-series', array( 'series_id' => $series_id ) );
 		<figure class="fictop-story-featured-image">
 			<img src="<?php echo esc_url( $cover ); ?>" class="fictop-story-image" alt="<?php the_title_attribute(); ?>">
 		</figure>
+	<?php elseif ( $drawing ) : ?>
+		<div class="fictop-drawn-cover"><?php echo $drawing; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped when drawn. ?></div>
 	<?php endif; ?>
 
 	<?php if ( '' !== get_post_field( 'post_content', $series_id ) ) : ?>

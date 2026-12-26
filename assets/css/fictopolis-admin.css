@@ -570,6 +570,24 @@ body.fictop-admin-modal-open {
 	vertical-align: top;
 }
 
+.fictop-review-drawing {
+	display: inline-block;
+	width: 120px;
+	vertical-align: top;
+}
+
+.fictop-review-drawing .fictop-auto-cover {
+	display: block;
+	aspect-ratio: 2 / 3;
+	background: var(--fictop-cover-back);
+}
+
+.fictop-review-drawing svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
 .fictop-review del img {
 	border-color: #fbdcda;
 	opacity: 0.6;

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.92**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.93**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.93, capas desenhadas:** aprovado pelo autor a partir de uma maquete. `Fictop_Cover_Maker` trata do campo, da janela de desenhar e do que se guarda (`_fictop_cover_design`: nomes, números e cores, nunca SVG). `Fictop_Auto_Cover` desenha tudo; as cores são propriedades CSS. Uma capa é uma imagem ou um desenho, e guardar uma tira a outra. Só as histórias têm capa automática, lisa ou com moldura. **Falta** ver num WordPress a sério, correr os testes e traduzir.
 - **1.0.91, escrever histórias e capítulos:** aprovado pelo autor a partir de maquetes. As duas colunas da história são fixas no modelo. As alterações por guardar são vistas por `FictopFormChanges` (`assets/js/fictopolis-form-modals.js`), que faz o browser avisar antes de sair; o «Repor» saiu. No capítulo, cada botão diz em `data-chapter-status` em que estados aparece. Publicar o primeiro capítulo mostra a história (`Fictop_Validation::show_story_with_first_chapter()`); se a história já tem outros capítulos visíveis, foi escondida de propósito e continua oculta. Desde a 1.0.92, um primeiro capítulo agendado também a mostra, na data marcada (`publish_future_post`). **Falta** ver num browser, adaptar e correr os testes.
 - **1.0.90, aspeto dos avisos:** aprovado pelo autor a partir de capturas. Nada de caixas com fundo claro de cor nem barras de um só lado. As perguntas do site abrem em `FictopConfirm` (`assets/js/fictopolis-frontend.js`); a administração continua com `confirm()`. A visibilidade na lista de histórias tem ícone, negrito e cor.
 - **1.0.89, nomes dos shortcodes:** `fic-` nos gerais, `fic-story-`, `fic-chapter-` e `fic-author-` nos outros. O prefixo diz de quem são os dados, não em que página o shortcode está. As classificações criadas pelo site usam `Fictop_Custom_Taxonomies::SHORTCODE_PREFIX`. As classes CSS ficaram com os nomes antigos. Widget novo «recently rated stories» no lugar do shortcode, e separador do histórico de leitura no próprio perfil, dentro de `[fic-author-works]`. Os testes foram adaptados, mas **falta** corrê-los e ver tudo num browser.

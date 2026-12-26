@@ -602,6 +602,7 @@ class Fictop_Story_Handler {
 			if ( ! empty( $image_attachment_id ) ) {
 				set_post_thumbnail( $new_story_id, $image_attachment_id );
 			}
+			Fictop_Cover_Maker::save_submitted( $new_story_id, $image_url );
 
 			// Author's Notes
 			$notes_enabled  = isset( $_POST['fictop_author_notes_enabled'] ) ? '1' : '0';
@@ -865,10 +866,13 @@ class Fictop_Story_Handler {
 				update_post_meta( $story_id, '_fictop_featured_image', $image_url );
 			} else {
 				delete_post_meta( $story_id, '_fictop_featured_image' );
+				// The lists would still show it.
+				delete_post_thumbnail( $story_id );
 			}
 			if ( ! empty( $image_attachment_id ) ) {
 				set_post_thumbnail( $story_id, $image_attachment_id );
 			}
+			Fictop_Cover_Maker::save_submitted( $story_id, $image_url );
 
 			// Author's Notes
 			$notes_enabled  = isset( $_POST['fictop_author_notes_enabled'] ) ? '1' : '0';

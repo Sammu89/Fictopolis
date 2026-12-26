@@ -156,3 +156,11 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Aviso do browser ao sair com alterações por guardar, no lugar do «Repor».
 - [x] Primeiro capítulo agendado: a história fica visível nessa data (1.0.92).
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.
+
+## 20. Capas desenhadas (1.0.93)
+
+- [x] Ferramenta com fundo, elementos, cores e título, na história, no capítulo e na série.
+- [x] Ou imagem ou desenho: escolher um tira o outro.
+- [x] Capa automática simples, lisa ou com moldura, só nas histórias.
+- [x] O desenho vai na exportação e na importação, e aparece na revisão de uma história bloqueada.
+- [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.

@@ -679,6 +679,7 @@ class Fictop_Series extends Fictop_Story_List {
 		} else {
 			delete_post_meta( $series_id, self::COVER_META );
 		}
+		Fictop_Cover_Maker::save_submitted( $series_id, $cover );
 
 		return true;
 	}

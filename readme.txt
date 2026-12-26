@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.92
+Stable tag: 1.0.93
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.93 =
+* Authors can draw the cover of a story, chapter or series: 24 backgrounds, 36 figures to drag, and their own colors. No image is stored.
+* A cover is either an image or a drawing. Choosing one removes the other.
+* A story without a cover shows a plain one with the title, with or without a frame.
+* Exports, imports and the review of blocked stories include the drawn covers.
 
 = 1.0.92 =
 * When the first chapter is scheduled, the story becomes visible on that date, together with the chapter.
