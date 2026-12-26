@@ -76,7 +76,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 ### 4. Simplificar os ecrãs de administração
 
 - [ ] Seguir o `TODO.md`: as mudanças que o autor pediu depois de ver as páginas prontas. Onde for diferente do plano, vale o `TODO.md`.
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página), 9 (textos dos emails), 10 (CSS personalizado) e 11 (Membros). A seguir vem a página 12.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página), 9 (textos dos emails), 10 (CSS personalizado) e 11 (Membros). A página 12 (Classificações) também está feita. Faltam Denúncias, Ajuda, O meu painel, O meu perfil e os widgets novos, que esperam a aprovação das maquetes. **A lista de histórias não se refaz:** só mudou o nome, para Histórias.
 
 ## A saber
 
