@@ -125,7 +125,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 16. Listas, aparência e avisos (1.0.88)
 
-- [x] Lista de histórias: a visibilidade é texto simples, sem etiqueta de cor.
+- [x] Lista de histórias: a visibilidade tem um ícone, negrito e cor, sem etiqueta com fundo (1.0.90).
 - [x] Membros: a tabela do WordPress, com pesquisa, ordenação, filtros e ações para várias pessoas.
 - [x] Classificações: sem shortcodes.
 - [x] Nova classificação: os três formatos com explicação, quando usar cada um e um desenho do que o autor vê.
@@ -140,3 +140,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Widget com as histórias classificadas há pouco, em vez do shortcode.
 - [x] Histórico de leitura num separador do perfil, que só a própria pessoa vê.
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.
+
+## 18. Aspeto dos avisos (1.0.90)
+
+- [x] Avisos sem caixas com fundo de cor nem barra à esquerda, no site, na administração e nos emails.
+- [x] As perguntas do site abrem numa janela do plugin.

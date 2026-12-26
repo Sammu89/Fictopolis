@@ -196,7 +196,7 @@ $totals = Fictop_Member_Stats::get_writing_totals( $user_id );
 											<button type="submit" name="fictop_story_visibility" value="<?php echo $is_visible ? 'draft' : 'publish'; ?>"><?php echo $is_visible ? esc_html__( 'Hide', 'fictopolis' ) : esc_html__( 'Make visible', 'fictopolis' ); ?></button>
 										</form>
 										<?php if ( $is_original_author && current_user_can( 'delete_fictopolis_story', $story_id ) ) : ?>
-											<form method="post" onsubmit="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this story and all its chapters? This action cannot be undone.', 'fictopolis' ) ); ?>');">
+											<form method="post" data-fictop-confirm="<?php echo esc_attr( __( 'Are you sure you want to delete this story and all its chapters? This action cannot be undone.', 'fictopolis' ) ); ?>" data-fictop-confirm-label="<?php esc_attr_e( 'Delete', 'fictopolis' ); ?>">
 												<?php wp_nonce_field( 'fictop_delete_story_' . $story_id, 'fictop_delete_story_nonce' ); ?>
 												<input type="hidden" name="fictop_story_id" value="<?php echo esc_attr( $story_id ); ?>">
 												<button type="submit" name="fictop_delete_story_submit" value="1" class="fictop-more-danger"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>

@@ -313,7 +313,7 @@ class Fictop_Email_Templates {
 		foreach ( array(
 			'fictop-color-link' => '(?<![\w-])color:\s*',
 			'fictop-color-text' => '(?<![\w-])color:\s*',
-			'fictop-color'      => '(?:background|background-color|border-left):[^;"]*',
+			'fictop-color'      => '(?:background|background-color):[^;"]*',
 		) as $mark => $property ) {
 			$body = preg_replace( '/(' . $property . ')' . $colors[ $mark ] . '\b/i', '$1' . $mark, $body );
 		}
@@ -418,7 +418,7 @@ class Fictop_Email_Templates {
 		<p><?php echo esc_html( $intro ); ?></p>
 		<h2><a href="{{story_url}}" style="color: fictop-color-link;">{{story_title}}</a></h2>
 		<?php if ( $has_comment ) : ?>
-		<div style="background: #f8f8f8; padding: 15px; border-left: 4px solid fictop-color; margin: 15px 0;">
+		<div style="background: #f8f8f8; padding: 15px; border-radius: 4px; margin: 15px 0;">
 			<strong><?php esc_html_e( 'Comment:', 'fictopolis' ); ?></strong><br>
 			{{comment_text}}
 		</div>

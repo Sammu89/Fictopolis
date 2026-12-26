@@ -619,13 +619,23 @@
 					this.showError(this.strings.chapterBlockReasonRequired || this.strings.error);
 					return;
 				}
-
-				if (!window.confirm(this.strings.chapterBlockConfirm || 'Block this chapter? Authors will be limited to view-only access.')) {
-					return;
-				}
-			} else if (!window.confirm(this.strings.chapterUnblockConfirm || 'Unblock this chapter?')) {
-				return;
 			}
+
+			window.FictopConfirm.open({
+				text: shouldBlock
+					? (this.strings.chapterBlockConfirm || 'Block this chapter? Authors will be limited to view-only access.')
+					: (this.strings.chapterUnblockConfirm || 'Unblock this chapter?'),
+				confirmLabel: originalLabel.trim(),
+				isDanger: shouldBlock,
+				onConfirm: function() {
+					self.sendChapterBlock($button, $controls, chapterId, shouldBlock, blockReason, blockReasonText);
+				}
+			});
+		},
+
+		sendChapterBlock: function($button, $controls, chapterId, shouldBlock, blockReason, blockReasonText) {
+			const self = this;
+			const originalLabel = $button.text();
 
 			$button.prop('disabled', true).text(shouldBlock ? (this.strings.chapterBlocking || 'Blocking...') : (this.strings.chapterUnblocking || 'Unblocking...'));
 
@@ -797,49 +807,57 @@
 					: (self.strings.profileBanConfirm || 'Block this user?');
 				const confirmMessage = targetName ? confirmTemplate.replace('%s', targetName) : confirmTemplate;
 
-				if (!window.confirm(confirmMessage)) {
+				window.FictopConfirm.open({
+					text: confirmMessage,
+					confirmLabel: $button.text().trim(),
+					isDanger: !isBanned,
+					onConfirm: function() {
+						self.sendProfileBan($button, userId, nonce, isBanned);
+					}
+				});
+			});
+		},
+
+		sendProfileBan: function($button, userId, nonce, isBanned) {
+			const self = this;
+			const action = isBanned ? 'fictop_unban_user' : 'fictop_ban_user';
+			const loadingLabel = isBanned
+				? (self.strings.profileUnblocking || 'Unblocking...')
+				: (self.strings.profileBlocking || 'Blocking...');
+			const originalLabel = $button.text();
+
+			$button.prop('disabled', true).text(loadingLabel);
+
+			$.ajax({
+				url: self.config.ajaxUrl,
+				type: 'POST',
+				data: {
+					action: action,
+					user_id: userId,
+					nonce: nonce
+				}
+			}).done(function(response) {
+				if (response && response.success) {
+					const nextBanned = !isBanned;
+					const banLabel = String($button.data('ban-label') || self.strings.profileBlockUser || 'Block User');
+					const unbanLabel = String($button.data('unban-label') || self.strings.profileUnblockUser || 'Unblock User');
+
+					$button
+						.attr('data-is-banned', nextBanned ? '1' : '0')
+						.data('is-banned', nextBanned ? 1 : 0)
+						.toggleClass('is-banned', nextBanned)
+						.prop('disabled', false)
+						.text(nextBanned ? unbanLabel : banLabel);
+
+					self.showSuccess((response.data && response.data.message) || (nextBanned ? __('User blocked.', 'fictopolis') : __('User unblocked.', 'fictopolis')));
 					return;
 				}
 
-				const action = isBanned ? 'fictop_unban_user' : 'fictop_ban_user';
-				const loadingLabel = isBanned
-					? (self.strings.profileUnblocking || 'Unblocking...')
-					: (self.strings.profileBlocking || 'Blocking...');
-				const originalLabel = $button.text();
-
-				$button.prop('disabled', true).text(loadingLabel);
-
-				$.ajax({
-					url: self.config.ajaxUrl,
-					type: 'POST',
-					data: {
-						action: action,
-						user_id: userId,
-						nonce: nonce
-					}
-				}).done(function(response) {
-					if (response && response.success) {
-						const nextBanned = !isBanned;
-						const banLabel = String($button.data('ban-label') || self.strings.profileBlockUser || 'Block User');
-						const unbanLabel = String($button.data('unban-label') || self.strings.profileUnblockUser || 'Unblock User');
-
-						$button
-							.attr('data-is-banned', nextBanned ? '1' : '0')
-							.data('is-banned', nextBanned ? 1 : 0)
-							.toggleClass('is-banned', nextBanned)
-							.prop('disabled', false)
-							.text(nextBanned ? unbanLabel : banLabel);
-
-						self.showSuccess((response.data && response.data.message) || (nextBanned ? __('User blocked.', 'fictopolis') : __('User unblocked.', 'fictopolis')));
-						return;
-					}
-
-					$button.prop('disabled', false).text(originalLabel);
-					self.showError((response && response.data && response.data.message) || self.strings.error);
-				}).fail(function(xhr) {
-					$button.prop('disabled', false).text(originalLabel);
-					self.handleAjaxError(xhr, $button);
-				});
+				$button.prop('disabled', false).text(originalLabel);
+				self.showError((response && response.data && response.data.message) || self.strings.error);
+			}).fail(function(xhr) {
+				$button.prop('disabled', false).text(originalLabel);
+				self.handleAjaxError(xhr, $button);
 			});
 		},
 

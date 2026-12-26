@@ -191,7 +191,7 @@ $part      = 0;
 	<section aria-labelledby="series-delete-heading">
 		<h2 id="series-delete-heading"><?php esc_html_e( 'Delete Series', 'fictopolis' ); ?></h2>
 		<p><?php esc_html_e( 'The stories are not deleted.', 'fictopolis' ); ?></p>
-		<form method="post" action="<?php echo esc_url( $form_url ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this series? This action cannot be undone.', 'fictopolis' ) ); ?>');">
+		<form method="post" action="<?php echo esc_url( $form_url ); ?>" data-fictop-confirm="<?php echo esc_attr( __( 'Are you sure you want to delete this series? This action cannot be undone.', 'fictopolis' ) ); ?>" data-fictop-confirm-label="<?php esc_attr_e( 'Delete Series', 'fictopolis' ); ?>">
 			<?php
 			Fictop_Series::render_form_fields( $series_id );
 			Fictop_Series::render_form_button( 'delete', __( 'Delete Series', 'fictopolis' ), 'dashicons-trash', 'danger' );

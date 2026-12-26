@@ -144,7 +144,7 @@ $form_url   = Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $c
 	<section aria-labelledby="collection-delete-heading">
 		<h2 id="collection-delete-heading"><?php esc_html_e( 'Delete Collection', 'fictopolis' ); ?></h2>
 		<p><?php esc_html_e( 'The stories are not deleted.', 'fictopolis' ); ?></p>
-		<form method="post" action="<?php echo esc_url( $form_url ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this collection? This action cannot be undone.', 'fictopolis' ) ); ?>');">
+		<form method="post" action="<?php echo esc_url( $form_url ); ?>" data-fictop-confirm="<?php echo esc_attr( __( 'Are you sure you want to delete this collection? This action cannot be undone.', 'fictopolis' ) ); ?>" data-fictop-confirm-label="<?php esc_attr_e( 'Delete Collection', 'fictopolis' ); ?>">
 			<?php
 			Fictop_Collections::render_form_fields( $collection_id );
 			Fictop_Collections::render_form_button( 'delete', __( 'Delete Collection', 'fictopolis' ), 'dashicons-trash', 'danger' );

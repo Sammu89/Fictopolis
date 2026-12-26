@@ -191,10 +191,9 @@
 }
 
 .fictop-role-description {
-	background: #f6f7f7;
 	padding: 20px;
+	border: 1px solid #c3c4c7;
 	border-radius: 4px;
-	border-left: 4px solid #2271b1;
 }
 
 .fictop-role-description h4 {
@@ -341,29 +340,26 @@
 
 .fictop-wizard-message {
 	padding: 12px 20px;
+	border: 1px solid #c3c4c7;
 	border-radius: 4px;
+	background: #fff;
+	color: #1d2327;
 	margin-bottom: 10px;
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
 
-.fictop-wizard-message.success {
-	background-color: #edfaed;
-	border-left: 4px solid #46b450;
-	color: #1e4620;
+.fictop-wizard-message.success .dashicons {
+	color: #007017;
 }
 
 .fictop-wizard-message.error {
-	background-color: #fcf0f1;
-	border-left: 4px solid #d63638;
-	color: #3c1f1f;
+	border-color: #d63638;
 }
 
-.fictop-wizard-message.info {
-	background-color: #f0f6fc;
-	border-left: 4px solid #2271b1;
-	color: #1d2327;
+.fictop-wizard-message.error .dashicons {
+	color: #d63638;
 }
 
 .fictop-wizard-message .dashicons {
