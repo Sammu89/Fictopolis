@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'admin/class-fictop-docs-admin.php', 'admin/class-fictop-export-import-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -284,6 +284,45 @@ class AdminScreensTest extends Fictop_Test_Case {
 		wp_set_current_user( $this->create_user( 'mod', 'fictopolis_moderator' ) );
 		$this->assertSame( array( 'fictopolis', 'fictopolis-stories', 'fictopolis-users', 'fictopolis-moderation' ), $this->get_menu() );
 		$this->assertStringNotContainsString( 'maintenance_mode', $this->render( array( 'Fictop_Start_Admin', 'render' ) ) );
+	}
+
+	public function test_help_answers_with_links_and_lists_the_shortcodes() {
+		$this->set_permalink_structure( '/%postname%/' );
+		$html = $this->render( array( 'Fictop_Docs_Admin', 'render_page' ) );
+		$this->assertStringContainsString( 'tab=general#fictop-menu"', $html );
+		$this->assertStringContainsString( 'page=fictopolis-users"', $html );
+		$this->assertStringContainsString( 'tab=recaptcha"', $html );
+
+		// The tabs of the links exist.
+		preg_match_all( '/page=fictopolis-settings&#038;tab=([a-z-]+)/', $html, $tabs );
+		$this->assertNotEmpty( $tabs[1] );
+		foreach ( array_unique( $tabs[1] ) as $tab ) {
+			$_GET['tab'] = $tab;
+			$this->assertMatchesRegularExpression( '/tab=' . $tab . '" class="nav-tab nav-tab-active"/', $this->render( array( 'Fictop_Admin', 'render_settings_page' ) ) );
+		}
+
+		$_GET = array( 'view' => 'shortcodes' );
+		$html = $this->render( array( 'Fictop_Docs_Admin', 'render_page' ) );
+		$this->assertStringContainsString( '<code>[fictop-home]</code>', $html );
+		$this->assertSame( substr_count( file_get_contents( FICTOP_PLUGIN_DIR . 'docs/backend/shortcodes.md' ), "\n| [" ), substr_count( $html, '<code>' ) );
+		$_GET = array();
+
+		Fictop_Individual_Mode::set_active( true );
+		$html = $this->render( array( 'Fictop_Docs_Admin', 'render_page' ) );
+		$this->assertStringNotContainsString( 'page=fictopolis-users"', $html );
+		$this->assertStringContainsString( 'tab=recaptcha"', $html );
+	}
+
+	public function test_first_screen_links_to_the_own_pages() {
+		$this->set_permalink_structure( '/%postname%/' );
+		Fictop_Templates::create_system_pages();
+		Fictop_URL_Manager::get_instance()->flush_cache();
+		wp_set_current_user( $this->create_user( 'mod', 'fictopolis_moderator' ) );
+		$html = $this->render( array( 'Fictop_Start_Admin', 'render' ) );
+		foreach ( array( fictop_get_dashboard_url(), fictop_get_user_profile_url( get_current_user_id() ), fictop_get_create_story_url() ) as $url ) {
+			$this->assertNotSame( '', $url );
+			$this->assertStringContainsString( 'href="' . esc_url( $url ) . '"', $html );
+		}
 	}
 
 	public function test_first_screen_closes_the_site() {

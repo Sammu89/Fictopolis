@@ -33,7 +33,7 @@ A story moves from **On Hiatus** to **Abandoned** if it has not received a meani
 
 Both periods are calculated from the **last content update**, not from the date the status was changed.
 
-You can configure these thresholds under **Fictopolis → Settings → Authors** in the "Stories without new chapters" section.
+You can configure these thresholds under **Fictopolis → Settings → General** in the "Stories without new chapters" section.
 
 
 ---

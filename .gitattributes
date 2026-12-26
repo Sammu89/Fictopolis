@@ -18,7 +18,8 @@
 /database/Fandom.md export-ignore
 /database/movies_tvshows.json export-ignore
 /docs/*.md export-ignore
-/docs/backend/README.md export-ignore
+/docs/backend/*.md export-ignore
+/docs/backend/shortcodes.md -export-ignore
 /package.json export-ignore
 /package-lock.json export-ignore
 /phpunit.xml.dist export-ignore

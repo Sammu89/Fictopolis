@@ -116,8 +116,7 @@ msgstr "您没有访问此页面的权限。"
 msgid "Security check failed."
 msgstr "安全检查失败。"
 
-#: includes/admin/class-fictop-docs-admin.php:139
-#: includes/admin/class-fictop-emails-admin.php:314
+#: includes/admin/class-fictop-emails-admin.php:347
 msgid "Insufficient permissions."
 msgstr "权限不足。"
 
@@ -323,46 +322,9 @@ msgstr "无法更新，请重试。"
 msgid "Failed to delete. Please try again."
 msgstr "无法删除，请重试。"
 
-#: includes/admin/class-fictop-docs-admin.php:58
-msgid "Status Classification System"
-msgstr "状态分类系统"
-
-#: includes/admin/class-fictop-docs-admin.php:62
-msgid "True Update Dates"
-msgstr "实际更新日期"
-
-#: includes/admin/class-fictop-docs-admin.php:66
 #: templates/template-story-form.php:787
 msgid "Co-Authors"
 msgstr "合著者"
-
-#: includes/admin/class-fictop-docs-admin.php:70
-msgid "Translated Stories"
-msgstr "翻译作品"
-
-#: includes/admin/class-fictop-docs-admin.php:74
-msgid "Blocking and Suspensions"
-msgstr "屏蔽与封禁"
-
-#: includes/admin/class-fictop-docs-admin.php:78
-msgid "Shortcode"
-msgstr "短代码"
-
-#: includes/admin/class-fictop-docs-admin.php:87
-msgid "Reference guides for Fictopolis features and systems."
-msgstr "Fictopolis 功能与系统的参考指南。"
-
-#: includes/admin/class-fictop-docs-admin.php:114
-msgid "Loading&hellip;"
-msgstr "正在加载&hellip;"
-
-#: includes/admin/class-fictop-docs-admin.php:146
-msgid "Unknown documentation section."
-msgstr "未知的文档章节。"
-
-#: includes/admin/class-fictop-docs-admin.php:152
-msgid "Documentation file not found."
-msgstr "未找到文档文件。"
 
 #: includes/admin/class-fictop-emails-admin.php:33
 msgid "To the author, when someone comments"
@@ -931,13 +893,11 @@ msgstr "帮助"
 msgid "Users"
 msgstr "用户"
 
-#: includes/class-fictop-admin.php:182
-#: includes/class-fictop-admin.php:183
+#: includes/admin/class-fictop-start-admin.php:131
 msgid "My Dashboard"
 msgstr "我的控制台"
 
-#: includes/class-fictop-admin.php:197
-#: includes/class-fictop-admin.php:198
+#: includes/admin/class-fictop-start-admin.php:132
 msgid "My Profile"
 msgstr "我的个人资料"
 
@@ -1296,7 +1256,9 @@ msgstr "添加到菜单"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "本站的所有菜单都已包含 Fanfiction 项目。"
 
-#: includes/admin/class-fictop-options-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:153
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "People"
 msgstr "人工"
 
@@ -3469,8 +3431,9 @@ msgstr[0] "%s 条举报待查看"
 msgid "Readers say that this content may break the rules."
 msgstr "有读者认为此内容可能违反规则。"
 
-#: includes/admin/class-fictop-start-admin.php:84
-#: includes/class-fictop-admin.php:1025
+#: includes/admin/class-fictop-docs-admin.php:125
+#: includes/admin/class-fictop-start-admin.php:88
+#: includes/class-fictop-admin.php:548
 msgid "See reports"
 msgstr "查看举报"
 
@@ -5066,22 +5029,23 @@ msgstr "编辑合集"
 msgid "All types"
 msgstr "所有类型"
 
-#: includes/admin/class-fictop-start-admin.php:55
-#: includes/class-fictop-admin.php:107
-#: includes/class-fictop-moderation-table.php:830
-#: includes/class-fictop-moderation.php:312
+#: includes/admin/class-fictop-docs-admin.php:100
+#: includes/admin/class-fictop-start-admin.php:56
+#: includes/class-fictop-admin.php:108
+#: includes/class-fictop-moderation-table.php:92
+#: includes/class-fictop-moderation.php:252
 #: includes/class-fictop-pieces.php:192
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
-#: includes/class-fictop-templates.php:459
-#: includes/class-fictop-url-config.php:74
+#: includes/class-fictop-templates.php:480
+#: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3292
-#: includes/functions.php:3312
-#: includes/functions.php:3346
-#: includes/functions.php:3358
-#: includes/functions.php:3432
+#: includes/functions.php:3335
+#: includes/functions.php:3355
+#: includes/functions.php:3389
+#: includes/functions.php:3401
+#: includes/functions.php:3475
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:645
@@ -11922,14 +11886,6 @@ msgstr "文章分页"
 msgid "No posts found."
 msgstr "未找到文章。"
 
-#: assets/js/admin/docs.js:48
-msgid "Failed to load documentation."
-msgstr "无法加载文档。"
-
-#: assets/js/admin/docs.js:56
-msgid "Request failed. Please reload the page and try again."
-msgstr "请求失败。请重新加载页面后重试。"
-
 #: assets/js/admin/emails.js:85
 msgid "Go back to the original text? The one that is saved is deleted."
 msgstr "恢复原始文字?已保存的文字将被删除。"
@@ -12682,7 +12638,8 @@ msgstr "将区块用作首页"
 msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
 msgstr "本站首页有其他内容。精选故事等区块会将其替换。WordPress 会在页面的修订版本中保留之前的内容。"
 
-#: includes/admin/class-fictop-options-admin.php:81
+#: includes/admin/class-fictop-docs-admin.php:92
+#: includes/admin/class-fictop-options-admin.php:88
 msgid "Choose the blocks of the home page"
 msgstr "选择首页的区块"
 
@@ -13177,7 +13134,8 @@ msgstr "用户可以从自己的设备上传封面和头像，这会占用服务
 msgid "The plugin changes the status of these stories by itself, once a day."
 msgstr "插件每天自动更改一次这些故事的状态。"
 
-#: includes/admin/class-fictop-options-admin.php:785
+#: includes/admin/class-fictop-docs-admin.php:85
+#: includes/admin/class-fictop-options-admin.php:798
 msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
 msgstr "链接会自动显示和隐藏。例如，登录链接只对未登录的人显示。"
 
@@ -13347,6 +13305,7 @@ msgstr "他们在举报之前也要勾选。更安全，但读者会觉得不太
 msgid "It needs Google reCAPTCHA, against robots."
 msgstr "需要 Google reCAPTCHA 来防范机器人。"
 
+#: includes/admin/class-fictop-docs-admin.php:135
 #: includes/admin/class-fictop-options-admin.php:682
 msgid "Open reCAPTCHA"
 msgstr "打开 reCAPTCHA"
@@ -13763,3 +13722,207 @@ msgstr "请选择一个操作和至少一行。"
 msgid "%d row"
 msgid_plural "%d rows"
 msgstr[0] "%d 行"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "Search the shortcodes"
+msgstr "搜索短代码"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "What do you want to do?"
+msgstr "您想做什么？"
+
+#: includes/admin/class-fictop-docs-admin.php:45
+msgid "Shortcodes"
+msgstr "短代码"
+
+#: includes/admin/class-fictop-docs-admin.php:47
+msgid "Back to Help"
+msgstr "返回帮助"
+
+#: includes/admin/class-fictop-docs-admin.php:48
+msgid "Codes to write in the text of a page. In their place, the plugin shows what the second column says. Click on a code to select it."
+msgstr "写在页面正文中的代码。插件会在该位置显示第二列所述的内容。点击代码即可选中。"
+
+#: includes/admin/class-fictop-docs-admin.php:50
+msgid "Short answers, with a button that opens the right place."
+msgstr "简短的解答，并附有打开相应位置的按钮。"
+
+#: includes/admin/class-fictop-docs-admin.php:55
+msgid "Nothing found. Try other words."
+msgstr "未找到任何内容。请尝试其他词语。"
+
+#: includes/admin/class-fictop-docs-admin.php:78
+msgid "Start"
+msgstr "入门"
+
+#: includes/admin/class-fictop-docs-admin.php:80
+msgid "How do I show the stories in the menu of the site?"
+msgstr "如何在网站菜单中显示故事？"
+
+#: includes/admin/class-fictop-docs-admin.php:82
+msgid "Open Settings > General and go down to \"Menu\"."
+msgstr "打开“设置 > 常规”，向下找到“菜单”。"
+
+#: includes/admin/class-fictop-docs-admin.php:83
+msgid "Choose a menu that you already have and click \"Add to the menu\"."
+msgstr "选择您已有的菜单，然后点击“添加到菜单”。"
+
+#: includes/admin/class-fictop-docs-admin.php:86
+msgid "Open the menu options"
+msgstr "打开菜单选项"
+
+#: includes/admin/class-fictop-docs-admin.php:89
+msgid "How do I choose what shows on the home page?"
+msgstr "如何选择首页显示的内容？"
+
+#: includes/admin/class-fictop-docs-admin.php:90
+msgid "The home page is made of blocks, such as the featured stories or the last updates. In Appearance, choose the blocks and their order. Visitors only see the changes after you publish them."
+msgstr "首页由多个区块组成，例如精选故事或最近更新。在“外观”中选择区块及其顺序。访客只有在您发布后才能看到更改。"
+
+#: includes/admin/class-fictop-docs-admin.php:94
+msgid "How do I change the colors and the letters?"
+msgstr "如何更改颜色和字体？"
+
+#: includes/admin/class-fictop-docs-admin.php:95
+msgid "In Appearance, with the site next to the options, so that you see each change before you publish it. The choices apply to all the pages of the stories."
+msgstr "在“外观”中更改。网站会显示在选项旁边，您可以在发布前看到每项更改。所做的选择适用于故事的所有页面。"
+
+#: includes/admin/class-fictop-docs-admin.php:96
+msgid "Change the colors"
+msgstr "更改颜色"
+
+#: includes/admin/class-fictop-docs-admin.php:101
+msgid "When does a story become \"On Hiatus\" or \"Abandoned\"?"
+msgstr "故事何时会变为“暂停更新”或“已弃坑”？"
+
+#: includes/admin/class-fictop-docs-admin.php:102
+msgid "When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again."
+msgstr "当故事长时间没有新章节或正文没有较大改动时。时长由您决定。作者发布新章节后，故事会恢复为连载中。"
+
+#: includes/admin/class-fictop-docs-admin.php:103
+msgid "Choose the times"
+msgstr "选择时长"
+
+#: includes/admin/class-fictop-docs-admin.php:106
+msgid "Why did the date not change when I corrected a word?"
+msgstr "为什么我改正一个词后日期没有变化？"
+
+#: includes/admin/class-fictop-docs-admin.php:107
+msgid "The date of a story only changes with a new chapter, or when a good part of a chapter changes: about 10% in a long one. This way, nobody goes back to the top of the list by correcting a comma."
+msgstr "故事的日期只会在发布新章节，或章节有较大改动时变化：长章节约为 10%。这样就不会有人靠改一个逗号回到列表顶部。"
+
+#: includes/admin/class-fictop-docs-admin.php:110
+msgid "How do people write a story together?"
+msgstr "如何多人合写一个故事？"
+
+#: includes/admin/class-fictop-docs-admin.php:111
+msgid "The author edits the story and invites the others in \"Co-Authors\". Each person has to accept. After that, they can change the story and the chapters, but the story stays with its author."
+msgstr "作者编辑故事，在“合著者”中邀请其他人。每个人都需要接受邀请。之后他们可以修改故事和章节，但故事仍属于原作者。"
+
+#: includes/admin/class-fictop-docs-admin.php:112
+msgid "Allow it in the settings"
+msgstr "在设置中允许"
+
+#: includes/admin/class-fictop-docs-admin.php:115
+msgid "How do I link a translation to the original story?"
+msgstr "如何将译文与原故事关联？"
+
+#: includes/admin/class-fictop-docs-admin.php:116
+msgid "The same author publishes both stories, each one with its language, and links them in \"Linked Translations\", in the page that edits the story. Genres, warnings and fandoms become the same in both. The site needs the languages, which you turn on in Classifications."
+msgstr "由同一作者发布两个故事，各自设定语言，并在故事编辑页面的“已关联的翻译”中将它们关联。两者的类型、警告和同人圈会保持一致。网站需要启用语言功能，可在“分类”中开启。"
+
+#: includes/admin/class-fictop-docs-admin.php:117
+msgid "Open Classifications"
+msgstr "打开“分类”"
+
+#: includes/admin/class-fictop-docs-admin.php:122
+msgid "What is the difference between blocking a story and suspending a person?"
+msgstr "屏蔽故事和封停用户有什么区别？"
+
+#: includes/admin/class-fictop-docs-admin.php:123
+msgid "Blocking hides one story or chapter. The author sees the reason, can correct it and ask you to look again. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "屏蔽会隐藏某个故事或章节。作者可以看到原因，修改后请您重新查看。封停针对整个账户：对方可以登录，但不能写作或评论，其所有故事都会被屏蔽。"
+
+#: includes/admin/class-fictop-docs-admin.php:127
+msgid "What can a moderator do?"
+msgstr "版主可以做什么？"
+
+#: includes/admin/class-fictop-docs-admin.php:128
+msgid "Answer the reports and the messages of the authors, edit, hide and block stories, and suspend people. A moderator does not delete stories forever and does not see the settings."
+msgstr "处理举报和作者的消息，编辑、隐藏和屏蔽故事，以及封停用户。版主不能永久删除故事，也看不到设置。"
+
+#: includes/admin/class-fictop-docs-admin.php:129
+msgid "Choose moderators"
+msgstr "选择版主"
+
+#: includes/admin/class-fictop-docs-admin.php:132
+msgid "How do I stop the robots?"
+msgstr "如何阻止机器人？"
+
+#: includes/admin/class-fictop-docs-admin.php:133
+msgid "With reCAPTCHA, a free service of Google. You ask Google for two keys and paste them in the settings."
+msgstr "使用 Google 的免费服务 reCAPTCHA。向 Google 获取两个密钥，并粘贴到设置中。"
+
+#: includes/admin/class-fictop-docs-admin.php:137
+msgid "The site"
+msgstr "网站"
+
+#: includes/admin/class-fictop-docs-admin.php:139
+msgid "A page does not open. What do I do?"
+msgstr "有页面打不开，怎么办？"
+
+#: includes/admin/class-fictop-docs-admin.php:140
+msgid "Click \"Repair\". The plugin clears its temporary copies and puts back the pages that are missing. Your stories do not change. If it does not work, ask a question at the end of this page."
+msgstr "点击“修复”。插件会清除临时副本，并恢复缺失的页面。您的故事不会改变。如果仍无法解决，请在本页末尾提问。"
+
+#: includes/admin/class-fictop-docs-admin.php:141
+msgid "Open the repair"
+msgstr "打开修复"
+
+#: includes/admin/class-fictop-docs-admin.php:144
+msgid "How do I take everything to another site?"
+msgstr "如何将所有内容迁移到另一个网站？"
+
+#: includes/admin/class-fictop-docs-admin.php:145
+msgid "Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place."
+msgstr "保存一份故事副本和一份设置副本。在另一个网站安装插件，并在同一位置导入文件。"
+
+#: includes/admin/class-fictop-docs-admin.php:146
+msgid "Open the copies"
+msgstr "打开副本"
+
+#: includes/admin/class-fictop-docs-admin.php:194
+msgid "For programmers"
+msgstr "面向程序员"
+
+#: includes/admin/class-fictop-docs-admin.php:195
+msgid "The shortcodes, to show parts of the plugin in any page. In English."
+msgstr "短代码，用于在任意页面显示插件的部分内容。仅英文。"
+
+#: includes/admin/class-fictop-docs-admin.php:198
+msgid "See the list"
+msgstr "查看列表"
+
+#: includes/admin/class-fictop-docs-admin.php:203
+msgid "Did not find it?"
+msgstr "没有找到？"
+
+#: includes/admin/class-fictop-docs-admin.php:204
+msgid "Write to the author of the plugin on GitHub. You need an account there, and anyone can read what you write."
+msgstr "在 GitHub 上给插件作者留言。您需要有 GitHub 账户，且任何人都能看到您写的内容。"
+
+#: includes/admin/class-fictop-docs-admin.php:207
+msgid "Ask a question"
+msgstr "提问"
+
+#: includes/admin/class-fictop-start-admin.php:133
+msgid "Write a story"
+msgstr "写故事"
+
+#: includes/admin/class-fictop-start-admin.php:139
+msgid "Do you write here too?"
+msgstr "您也在这里写作吗？"
+
+#: includes/admin/class-fictop-start-admin.php:140
+msgid "Your pages are on the site, like those of any author."
+msgstr "您的页面与其他作者一样都在网站上。"
