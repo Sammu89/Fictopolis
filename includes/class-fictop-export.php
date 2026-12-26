@@ -849,21 +849,22 @@ class Fictop_Export {
 			$this->collect_image( $avatar, $images );
 
 			$data[] = array(
-				'id'             => $user_id,
-				'login'          => $user->user_login,
-				'email'          => $user->user_email,
-				'name'           => $user->display_name,
-				'url'            => $user->user_url,
-				'bio'            => $user->description,
-				'registered'     => $user->user_registered,
+				'id'               => $user_id,
+				'login'            => $user->user_login,
+				'email'            => $user->user_email,
+				'name'             => $user->display_name,
+				'url'              => $user->user_url,
+				'bio'              => $user->description,
+				'registered'       => $user->user_registered,
 				// Rights on this site do not leave it: everyone arrives as author or reader.
-				'is_author'      => (bool) array_diff( $user->roles, array( 'fictopolis_reader', 'subscriber' ) ),
-				'suspended'      => in_array( 'fictopolis_banned_user', $user->roles, true ),
-				'avatar'         => $avatar,
-				'images'         => (object) $images,
-				'notifications'  => Fictop_Notification_Preferences::get_settings( $user_id ),
-				'no_collections' => (bool) get_user_meta( $user_id, Fictop_Collections::OPT_OUT_META, true ),
-				'follows'        => array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT chapter_id FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type = 'follow_author'", $user_id ) ) ),
+				'is_author'        => (bool) array_diff( $user->roles, array( 'fictopolis_reader', 'subscriber' ) ),
+				'suspended'        => in_array( 'fictopolis_banned_user', $user->roles, true ),
+				'avatar'           => $avatar,
+				'images'           => (object) $images,
+				'notifications'    => Fictop_Notification_Preferences::get_settings( $user_id ),
+				'no_collections'   => (bool) get_user_meta( $user_id, Fictop_Collections::OPT_OUT_META, true ),
+				'public_favorites' => (bool) get_user_meta( $user_id, Fictop_Follows::PUBLIC_META, true ),
+				'follows'          => array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT chapter_id FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type = 'follow_author'", $user_id ) ) ),
 			);
 		}
 

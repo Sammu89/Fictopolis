@@ -89,7 +89,7 @@ This list contains every shortcode tag registered in the plugin.
 | [fic-author-avatar] | Shows author avatar image. |
 | [fic-author-member-since] | Shows the author's registration date. |
 | [fic-author-summary] | Shows the numbers of the author and when they joined, in one line. |
-| [fic-author-works] | Shows the stories, series and public collections of the author, each in its tab. On their own profile, a person also sees a tab with their reading history. |
+| [fic-author-works] | Shows the stories, series and public collections of the author, each in its tab. People who choose it in Edit Profile also show a tab with the stories they follow and their favorite chapters. On their own profile, a person always sees that tab, and one with their reading history. |
 | [fic-author-story-count] | Shows number of published stories by the author. |
 | [fic-author-chapter-count] | Shows total published chapters across the author's stories. |
 | [fic-author-word-count] | Shows total estimated words across the author's chapters. |

@@ -157,6 +157,20 @@ do_action( 'fictop_profile_form_messages', $current_user );
 				</div>
 				<?php endif; ?>
 
+				<!-- Favorites -->
+				<div class="fictop-form-field fictop-checkbox-field">
+					<label for="fictop_public_favorites">
+						<input
+							type="checkbox"
+							id="fictop_public_favorites"
+							name="fictop_public_favorites"
+							value="1"
+							<?php checked( (bool) get_user_meta( $current_user->ID, Fictop_Follows::PUBLIC_META, true ) ); ?>
+						/>
+						<?php esc_html_e( 'Show my favorites on my profile', 'fictopolis' ); ?>
+					</label>
+				</div>
+
 				<!-- Avatar Upload -->
 				<div class="fictop-form-field fictop-has-dropzone">
 					<label><?php esc_html_e( 'Avatar Image', 'fictopolis' ); ?></label>

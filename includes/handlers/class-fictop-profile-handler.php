@@ -228,6 +228,13 @@ class Fictop_Profile_Handler {
 			}
 		}
 
+		// Whether others see what this user follows and their favorites.
+		if ( empty( $_POST['fictop_public_favorites'] ) ) {
+			delete_user_meta( $current_user->ID, Fictop_Follows::PUBLIC_META );
+		} else {
+			update_user_meta( $current_user->ID, Fictop_Follows::PUBLIC_META, 1 );
+		}
+
 		// Clear any cached user data
 		clean_user_cache( $current_user->ID );
 

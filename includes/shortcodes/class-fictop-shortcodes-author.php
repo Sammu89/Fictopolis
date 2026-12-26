@@ -583,6 +583,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author works shortcode: the stories, series and public collections, each in its tab.
 	 *
+	 * The tab with the followed stories and favorite chapters shows to others only if the person chose it.
 	 * On their own profile, a person also gets a tab with the last chapters they read. Nobody else sees it.
 	 *
 	 * [fic-author-works]
@@ -611,7 +612,14 @@ class Fictop_Shortcodes_Author {
 			$tabs['collections'][1] = self::get_lists_with_stories( $public, array( 'Fictop_Collections', 'get_visible_story_ids' ) );
 		}
 
-		$history = fictop_get_effective_current_user_id() === $author_id ? Fictop_Shortcodes_User::get_reading_history( $author_id ) : '';
+		$is_own = fictop_get_effective_current_user_id() === $author_id;
+		if ( $is_own || get_user_meta( $author_id, Fictop_Follows::PUBLIC_META, true ) ) {
+			$followed          = Fictop_Follows::get_visible_follow_ids( $author_id, 'story' );
+			$favorites         = Fictop_Follows::get_visible_follow_ids( $author_id, 'chapter' );
+			$tabs['favorites'] = array( __( 'Favorites', 'fictopolis' ), count( $followed ) + count( $favorites ) );
+		}
+
+		$history = $is_own ? Fictop_Shortcodes_User::get_reading_history( $author_id ) : '';
 		if ( '' !== $history ) {
 			$tabs['history'] = array( __( 'Reading history', 'fictopolis' ), $history );
 		}
@@ -639,6 +647,10 @@ class Fictop_Shortcodes_Author {
 			return $html . self::author_story_list( array( 'author_id' => $author_id ) ) . self::author_coauthored_stories( array( 'author_id' => $author_id ) );
 		}
 
+		if ( 'favorites' === $current ) {
+			return $html . self::render_favorites( $followed, $favorites, add_query_arg( 'tab', 'favorites', $url ) );
+		}
+
 		if ( 'history' === $current ) {
 			return $html . $history;
 		}
@@ -652,6 +664,74 @@ class Fictop_Shortcodes_Author {
 		}
 
 		return $html . '</ul>';
+	}
+
+	/**
+	 * Render the followed stories and the favorite chapters of a person.
+	 *
+	 * @since 1.0.98
+	 * @param int[]  $story_ids   Followed stories.
+	 * @param int[]  $chapter_ids Favorite chapters.
+	 * @param string $url         Address of the tab.
+	 * @return string
+	 */
+	private static function render_favorites( $story_ids, $chapter_ids, $url ) {
+		list( $shown_stories, $story_pages )     = self::get_favorites_page( $story_ids, 24, 'stories_page', $url );
+		list( $shown_chapters, $chapter_pages ) = self::get_favorites_page( $chapter_ids, 20, 'chapters_page', $url );
+		fictop_preload_story_card_index_data( array_merge( $shown_stories, array_map( 'wp_get_post_parent_id', $shown_chapters ) ) );
+
+		$html = '';
+		if ( $shown_stories ) {
+			$html .= '<section class="fictop-profile-favorites"><h2>' . esc_html__( 'Followed Stories', 'fictopolis' ) . '</h2><ul class="fictop-cover-grid">';
+			foreach ( $shown_stories as $story_id ) {
+				$html .= '<li><a href="' . esc_url( get_permalink( $story_id ) ) . '"><span class="fictop-cover-grid-cover" aria-hidden="true">' . fictop_get_story_cover_html( $story_id, '160px' ) . '</span>'
+					. '<strong>' . esc_html( get_the_title( $story_id ) ) . '</strong></a><span>' . esc_html( get_the_author_meta( 'display_name', get_post_field( 'post_author', $story_id ) ) ) . '</span></li>';
+			}
+			$html .= '</ul>' . $story_pages . '</section>';
+		}
+
+		if ( $shown_chapters ) {
+			$html .= '<section class="fictop-profile-favorites"><h2>' . esc_html__( 'Favorite Chapters', 'fictopolis' ) . '</h2><ul class="fictop-rows">';
+			foreach ( $shown_chapters as $chapter_id ) {
+				$story_id = wp_get_post_parent_id( $chapter_id );
+				$html    .= '<li class="fictop-row"><span class="fictop-row-cover" aria-hidden="true">' . fictop_get_story_cover_html( $story_id, '44px' ) . '</span>'
+					. '<div class="fictop-row-text"><a href="' . esc_url( get_permalink( $chapter_id ) ) . '">' . esc_html( fictop_get_chapter_notification_label( get_post( $chapter_id ) ) ) . '</a>'
+					. '<p><a href="' . esc_url( get_permalink( $story_id ) ) . '">' . esc_html( get_the_title( $story_id ) ) . '</a> · ' . esc_html( get_the_author_meta( 'display_name', get_post_field( 'post_author', $story_id ) ) ) . '</p></div></li>';
+			}
+			$html .= '</ul>' . $chapter_pages . '</section>';
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Get one page of a list of favorites, and the links to the other pages.
+	 *
+	 * @since 1.0.98
+	 * @param int[]  $ids      All the posts.
+	 * @param int    $per_page Posts per page.
+	 * @param string $param    Name of the page number in the address.
+	 * @param string $url      Address of the tab.
+	 * @return array{0:int[],1:string} Posts of this page, and HTML of the links.
+	 */
+	private static function get_favorites_page( $ids, $per_page, $param, $url ) {
+		$total = (int) ceil( count( $ids ) / $per_page );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+		$page  = isset( $_GET[ $param ] ) ? min( max( 1, absint( $_GET[ $param ] ) ), max( 1, $total ) ) : 1;
+		$links = paginate_links(
+			array(
+				'base'     => add_query_arg( $param, '%#%', $url ),
+				'format'   => '',
+				'current'  => $page,
+				'total'    => $total,
+				'add_args' => false,
+			)
+		);
+
+		return array(
+			array_slice( $ids, ( $page - 1 ) * $per_page, $per_page ),
+			$links ? '<div class="fictop-pagination">' . $links . '</div>' : '',
+		);
 	}
 
 	/**

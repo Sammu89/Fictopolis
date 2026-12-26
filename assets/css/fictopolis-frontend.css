@@ -9502,6 +9502,15 @@ ol.fictop-list-stories {
 	overflow-wrap: anywhere;
 }
 
+.fictop-profile-favorites + .fictop-profile-favorites {
+	margin-top: 36px;
+}
+
+.fictop-page .fictop-profile-favorites h2 {
+	margin: 0 0 14px;
+	font-size: 22px;
+}
+
 /* Tabs with an address each */
 .fictop-tabs {
 	display: flex;

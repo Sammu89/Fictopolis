@@ -281,6 +281,7 @@ class Fictop_Privacy {
 					__( 'Last login', 'fictopolis' ) => $last_login ? wp_date( 'Y-m-d H:i:s', $last_login ) : '',
 					__( 'Notification settings', 'fictopolis' ) => $settings ? wp_json_encode( $settings ) : '',
 					__( 'Stories not allowed in collections', 'fictopolis' ) => get_user_meta( $user->ID, Fictop_Collections::OPT_OUT_META, true ) ? __( 'Yes', 'fictopolis' ) : '',
+					__( 'Favorites shown on the profile', 'fictopolis' ) => get_user_meta( $user->ID, Fictop_Follows::PUBLIC_META, true ) ? __( 'Yes', 'fictopolis' ) : '',
 					__( 'Suspension reason', 'fictopolis' ) => trim( get_user_meta( $user->ID, 'fictop_suspension_reason', true ) . ' ' . get_user_meta( $user->ID, 'fictop_suspension_reason_text', true ) ),
 				)
 			),

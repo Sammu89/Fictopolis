@@ -24,6 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Follows {
 
 	/**
+	 * User meta: the person shows on their profile what they follow and their favorites.
+	 */
+	const PUBLIC_META = 'fictop_public_favorites';
+
+	/**
 	 * In-request cache of what each user follows, by user ID.
 	 *
 	 * @var array<int,array<int,int>>
@@ -252,6 +257,41 @@ class Fictop_Follows {
 		}
 
 		return $results;
+	}
+
+	/**
+	 * Get the followed stories or favorite chapters of a person that the visitor may see, last first.
+	 *
+	 * @since 1.0.98
+	 * @param int    $user_id User ID.
+	 * @param string $type    'story' or 'chapter'.
+	 * @return int[] Post IDs.
+	 */
+	public static function get_visible_follow_ids( $user_id, $type ) {
+		global $wpdb;
+
+		$ids = array_map(
+			'intval',
+			$wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT i.chapter_id
+					FROM {$wpdb->prefix}fictop_interactions i
+					INNER JOIN {$wpdb->posts} p ON p.ID = i.chapter_id
+					WHERE i.user_id = %d AND i.interaction_type = 'follow'
+					AND p.post_type = %s AND p.post_status = 'publish'
+					ORDER BY i.created_at DESC, i.id DESC",
+					$user_id,
+					'fictopolis_' . $type
+				)
+			)
+		);
+
+		_prime_post_caches( $ids, false );
+		if ( 'chapter' === $type ) {
+			_prime_post_caches( array_unique( array_map( 'wp_get_post_parent_id', $ids ) ), false );
+		}
+
+		return array_values( array_filter( $ids, 'fictop_current_user_can_view_post' ) );
 	}
 
 	/**
