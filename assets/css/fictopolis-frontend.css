@@ -172,8 +172,8 @@ body.admin-bar:has(#fictop-suspension-notice) {
 	right: 0;
 	padding: 15px 20px;
 	text-align: center;
-	border-bottom: 1px solid color-mix(in srgb, var(--color-error) 40%, #fff);
-	background: color-mix(in srgb, var(--color-error) 8%, #fff);
+	border-bottom: 1px solid var(--fictop-line-strong);
+	background: #fff;
 	color: var(--color-text);
 	z-index: 99998;
 	animation: fictop-notice-slide-down 0.3s ease-out;
@@ -3362,8 +3362,7 @@ html.fictop-reading-mode-open body {
 .fictop-report-modal,
 .fictop-age-confirmation-modal,
 #fictop-mod-message-modal,
-#fictop-admin-bar-block-modal,
-#fictop-delete-confirm-modal {
+#fictop-admin-bar-block-modal {
 	display: none;
 	position: fixed;
 	top: 0;
@@ -3437,11 +3436,6 @@ html.fictop-reading-mode-open body {
 }
 
 #fictop-admin-bar-block-modal-title {
-	margin: 0 0 20px 0;
-	text-align: center;
-}
-
-#fictop-delete-confirm-modal-title {
 	margin: 0 0 20px 0;
 	text-align: center;
 }
@@ -3683,8 +3677,7 @@ html.fictop-reading-mode-open body {
 	display: flex;
 	gap: var(--space-3);
 	padding: var(--space-3);
-	background: var(--background-soft); /* WordPress admin gray background */
-	border-left: 3px solid var(--accent-dark); /* WordPress admin blue */
+	border: 1px solid var(--color-border);
 	border-radius: var(--radius-md);
 	transition: all 0.2s ease;
 	position: relative;
@@ -4360,8 +4353,7 @@ body.fictop-member-profile .wp-block-post-title {
 .fictop-dashboard-invitations {
 	margin-bottom: 1.5em;
 	padding: 1em;
-	background: #fff9e5;
-	border: 1px solid #ffcc00;
+	border: 1px solid var(--color-border);
 	border-radius: var(--radius-md);
 }
 
@@ -4482,18 +4474,17 @@ body.fictop-member-profile .wp-block-post-title {
 
    A notice about the page (blocked, hidden, no permission) goes at the top of the page and stays.
    An answer to what the person did (saved, failed) goes in .fictop-messages, over the page.
+   No tinted boxes and no bar on one side: the text says what it is.
    ========================================================================== */
 
 .fictop-message,
 .fictop-block-notice {
-	--fictop-notice-color: var(--color-info);
 	box-sizing: border-box;
-	padding: 16px 18px;
-	border: 1px solid color-mix(in srgb, var(--fictop-notice-color) 40%, #fff);
-	border-radius: var(--fictop-radius);
-	background: color-mix(in srgb, var(--fictop-notice-color) 8%, #fff);
+	padding: 16px 0;
+	border: solid var(--fictop-line-strong);
+	border-width: 1px 0;
 	color: var(--color-text);
-	font-size: 15px;
+	font-size: 16px;
 	line-height: 1.5;
 }
 
@@ -4504,19 +4495,6 @@ body.fictop-member-profile .wp-block-post-title {
 	margin-bottom: 26px;
 }
 
-.fictop-message-success {
-	--fictop-notice-color: var(--color-success);
-}
-
-.fictop-message-error,
-.fictop-block-notice {
-	--fictop-notice-color: var(--color-error);
-}
-
-.fictop-message-warning,
-.fictop-block-notice.is-waiting {
-	--fictop-notice-color: #d9a21b;
-}
 
 .fictop-message-content {
 	flex: 1;
@@ -4554,19 +4532,14 @@ body.fictop-member-profile .wp-block-post-title {
 }
 
 .fictop-message .fictop-message-close:is(:hover, :focus-visible) {
-	background: color-mix(in srgb, var(--fictop-notice-color) 20%, transparent);
+	background: color-mix(in srgb, currentcolor 18%, transparent);
 }
 
 /* The answers inside an open window */
 .fictop-form-message,
 .fictop-report-form-message {
-	--fictop-notice-color: var(--color-info);
 	display: none;
 	margin-top: 12px;
-	padding: 10px 14px;
-	border: 1px solid color-mix(in srgb, var(--fictop-notice-color) 40%, #fff);
-	border-radius: var(--fictop-radius);
-	background: color-mix(in srgb, var(--fictop-notice-color) 8%, #fff);
 	color: var(--color-text);
 	font-size: 15px;
 	line-height: 1.5;
@@ -4577,11 +4550,11 @@ body.fictop-member-profile .wp-block-post-title {
 }
 
 :is(.fictop-form-message, .fictop-report-form-message).success {
-	--fictop-notice-color: var(--color-success);
+	color: var(--color-success);
 }
 
 :is(.fictop-form-message, .fictop-report-form-message).error {
-	--fictop-notice-color: var(--color-error);
+	color: var(--color-error);
 }
 
 /* The answers, over the page and over its windows */
@@ -4609,7 +4582,56 @@ body:has(#fictop-suspension-notice) .fictop-messages {
 
 .fictop-messages > .fictop-message {
 	margin: 0;
-	box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+	padding: 14px 18px;
+	border: 0;
+	border-radius: var(--fictop-radius);
+	background: var(--color-text);
+	color: #fff;
+	font-size: 15px;
+}
+
+.fictop-messages > .fictop-message-error {
+	background: var(--color-error);
+}
+
+/* Question before something important */
+.fictop-confirm {
+	box-sizing: border-box;
+	width: min(460px, calc(100vw - 32px));
+	margin: auto;
+	padding: 24px;
+	border: 0;
+	border-radius: var(--fictop-radius);
+	background: #fff;
+	color: var(--color-text);
+	font-family: var(--fictop-font-text);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.fictop-confirm::backdrop {
+	background: rgb(0 0 0 / 0.5);
+}
+
+.fictop-confirm h2 {
+	margin: 0 0 10px;
+	font-size: 20px;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.fictop-confirm p {
+	margin: 0;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.fictop-confirm-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 22px;
 }
 
 /* Message in place of a page: error, maintenance, login needed */
@@ -6296,8 +6318,7 @@ input:checked + .fictop-slider:before {
 	.fictop-report-modal,
 	.fictop-age-confirmation-modal,
 	#fictop-mod-message-modal,
-	#fictop-admin-bar-block-modal,
-	#fictop-delete-confirm-modal {
+	#fictop-admin-bar-block-modal {
 		padding: 12px;
 	}
 
@@ -6325,11 +6346,10 @@ input:checked + .fictop-slider:before {
    ========================================= */
 @media all {
     .fictop-author-notes {
-        background: var(--background-soft);
-        border-left: 3px solid var(--base-color);
-        padding: var(--space-4) var(--space-6);
+        padding: var(--space-4) 0;
         margin: var(--space-6) 0;
-        border-radius: 0 4px 4px 0;
+        border: solid var(--color-border);
+        border-width: 1px 0;
     }
 
     .fictop-author-notes-title {
@@ -8889,11 +8909,9 @@ ol.fictop-list-stories {
 
 .fictop-comment-awaiting-moderation {
 	margin: 10px 0 0;
-	padding: 8px 12px;
-	border-radius: var(--radius-md);
-	background: #fff3cd;
-	color: #6b5200;
+	color: var(--color-text-muted);
 	font-size: 14px;
+	font-style: italic;
 }
 
 .fictop-page main .comment-form-comment textarea {

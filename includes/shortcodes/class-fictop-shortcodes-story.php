@@ -543,7 +543,7 @@ class Fictop_Shortcodes_Story {
 								}
 								?>
 								<?php if ( $is_author && ( ! $owner || $owner->ID !== $user_id ) ) : ?>
-									<form method="post" onsubmit="return confirm('<?php echo esc_js( __( 'Take your story out of this collection? Its owner cannot add it again.', 'fictopolis' ) ); ?>');">
+									<form method="post" data-fictop-confirm="<?php echo esc_attr( __( 'Take your story out of this collection? Its owner cannot add it again.', 'fictopolis' ) ); ?>" data-fictop-confirm-label="<?php esc_attr_e( 'Withdraw Story', 'fictopolis' ); ?>">
 										<?php
 										Fictop_Collections::render_form_fields( $collection_id, $story_id );
 										Fictop_Collections::render_form_button( 'withdraw', __( 'Withdraw Story', 'fictopolis' ), 'dashicons-no-alt', 'small danger' );

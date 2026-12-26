@@ -52,14 +52,19 @@
 					return response.json();
 				})
 				.then(function(data) {
-					var shouldProceed = true;
-					if (data.success && data.data.is_last_chapter) {
-						shouldProceed = confirm(FictopFormLabels.hideChapterLastWarning);
-					}
-
-					if (shouldProceed) {
+					var hideChapter = function() {
 						hideButton.setAttribute('data-hide-confirmed', '1');
 						hideButton.click();
+					};
+
+					if (data.success && data.data.is_last_chapter) {
+						window.FictopConfirm.open({
+							text: FictopFormLabels.hideChapterLastWarning,
+							confirmLabel: hideButton.textContent.trim(),
+							onConfirm: hideChapter
+						});
+					} else {
+						hideChapter();
 					}
 				})
 				.catch(function(error) {

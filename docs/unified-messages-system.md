@@ -1,6 +1,6 @@
 # Notices of the front end
 
-Every notice has the same look (`.fictop-message`). Where it shows depends on what it says.
+Every notice is a `.fictop-message`. Where it shows, and how, depends on what it says.
 
 | What it says | Where | How long |
 | --- | --- | --- |
@@ -9,9 +9,9 @@ Every notice has the same look (`.fictop-message`). Where it shows depends on wh
 | The answer to an action inside an open window (report, write to moderation) | In that window (`.fictop-form-message`, `.fictop-report-form-message`) | While the window is open |
 | A hint about a field | Next to the field, as plain text (`.fictop-field-description`) | Always |
 
-Questions before something that cannot be undone use the `confirm()` of the browser. They are questions, not notices.
+Questions before something important use the window of the plugin (`FictopConfirm.open()`, or `data-fictop-confirm` and `data-fictop-confirm-label` in a form), not the `confirm()` of the browser. The WordPress admin keeps `confirm()`.
 
-The four types are `success`, `error`, `warning` and `info`. Only the color changes (`--fictop-notice-color`).
+The four types are `success`, `error`, `warning` and `info`. The answers are a solid dark bar, red for an error. The state of a page is text between two thin lines. Never use a tinted box or a bar on one side.
 
 ## From PHP
 

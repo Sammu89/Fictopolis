@@ -70,110 +70,89 @@
 	});
 
 	/**
-	 * Delete Confirmation Modal Handler
-	 * Shared by story and chapter edit forms.
+	 * Question before something important, in place of the confirm() of the browser.
+	 *
+	 * A form asks one with data-fictop-confirm (the text) and data-fictop-confirm-label (the button).
 	 */
-	const DeleteConfirmModal = {
-		modalId: 'fictop-delete-confirm-modal',
-		$modal: null,
-		$title: null,
-		$warning: null,
-		$confirm: null,
-		$cancel: null,
-		$close: null,
-		$overlay: null,
-		activeTrigger: null,
-		activeCallback: null,
-		initialized: false,
+	const Confirm = {
+		/**
+		 * @param {Object}   options
+		 * @param {string}   options.title        Question. The text stands alone without it.
+		 * @param {string}   options.text         What happens.
+		 * @param {string}   options.confirmLabel Button that goes ahead.
+		 * @param {boolean}  options.isDanger     Whether something is deleted or blocked.
+		 * @param {Function} options.onConfirm    Runs when the person goes ahead.
+		 */
+		open: function(options) {
+			$('.fictop-confirm').remove();
 
-		init: function() {
-			if (this.initialized) {
-				return;
-			}
-
-			this.$modal = $('#' + this.modalId);
-			if (!this.$modal.length) {
-				return;
-			}
-
-			this.$title = this.$modal.find('#fictop-delete-confirm-modal-title').first();
-			this.$warning = this.$modal.find('.fictop-modal-warning').first();
-			this.$confirm = this.$modal.find('[data-fictop-delete-modal-confirm]').first();
-			this.$cancel = this.$modal.find('[data-fictop-delete-modal-cancel]').first();
-			this.$close = this.$modal.find('.fictop-modal-close').first();
-			this.$overlay = this.$modal.find('.fictop-modal-overlay').first();
-
-			const self = this;
-
-			if (this.$confirm.length) {
-				this.$confirm.on('click', function() {
-					const callback = self.activeCallback;
-					self.close();
-					if (typeof callback === 'function') {
-						callback();
-					}
-				});
-			}
-
-			[this.$cancel, this.$close, this.$overlay].forEach(function($element) {
-				if (!$element || !$element.length) {
-					return;
-				}
-
-				$element.on('click', function(e) {
-					e.preventDefault();
-					self.close();
-				});
+			const $dialog = $('<dialog>', { class: 'fictop-confirm', 'aria-labelledby': 'fictop-confirm-title' });
+			const $cancel = $('<button>', { type: 'button', class: 'fictop-button secondary', text: __('Cancel', 'fictopolis') });
+			const $confirm = $('<button>', {
+				type: 'button',
+				class: 'fictop-button' + (options.isDanger ? ' danger' : ''),
+				text: options.confirmLabel
 			});
 
-			this.initialized = true;
-		},
-
-		open: function(options) {
-			options = options || {};
-			this.init();
-			if (!this.$modal || !this.$modal.length) {
-				return false;
+			if (options.title) {
+				$dialog.append($('<h2>', { id: 'fictop-confirm-title', text: options.title }));
+				$dialog.append($('<p>', { text: options.text }));
+			} else {
+				$dialog.append($('<p>', { id: 'fictop-confirm-title', text: options.text }));
 			}
+			$dialog.append($('<div>', { class: 'fictop-confirm-actions' }).append($cancel, $confirm));
 
-			this.activeTrigger = options.trigger || document.activeElement || null;
-			this.activeCallback = typeof options.onConfirm === 'function' ? options.onConfirm : null;
-
-			if (this.$title.length) {
-				this.$title.text(options.title || '');
-			}
-			if (this.$warning.length) {
-				this.$warning.text(options.warning || '');
-			}
-			if (this.$confirm.length) {
-				this.$confirm.text(options.confirmLabel || __('Delete', 'fictopolis'));
-			}
-
-			this.$modal.attr('aria-hidden', 'false');
-			Modal.open(this.modalId);
-			return true;
-		},
-
-		close: function() {
-			if (!this.$modal || !this.$modal.length) {
-				return;
-			}
-
-			Modal.close(this.modalId);
-			this.$modal.attr('aria-hidden', 'true');
-			this.activeCallback = null;
-
-			if (this.activeTrigger && typeof this.activeTrigger.focus === 'function') {
-				this.activeTrigger.focus();
-			}
-			this.activeTrigger = null;
+			const dialog = $dialog.appendTo(document.body)[0];
+			$cancel.on('click', function() {
+				dialog.close();
+			});
+			$confirm.on('click', function() {
+				dialog.close();
+				options.onConfirm();
+			});
+			// A click outside the box is on the dialog itself.
+			$dialog.on('click', function(e) {
+				const box = dialog.getBoundingClientRect();
+				if (e.target === dialog && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) {
+					dialog.close();
+				}
+			});
+			$dialog.on('close', function() {
+				$dialog.remove();
+			});
+			// Enter must not delete anything by accident.
+			$cancel.attr('autofocus', 'autofocus');
+			dialog.showModal();
 		}
 	};
 
-	window.FictopDeleteConfirmModal = DeleteConfirmModal;
-	$(document).ready(function() {
-		DeleteConfirmModal.init();
-	});
+	window.FictopConfirm = Confirm;
+
+	// Before the other handlers, so that nothing is sent until the person goes ahead.
+	document.addEventListener('submit', function(e) {
+		const form = e.target;
+		const text = form.dataset.fictopConfirm;
+		if (!text) {
+			return;
+		}
+		if (form.dataset.fictopConfirmed) {
+			delete form.dataset.fictopConfirmed;
+			return;
+		}
+
+		const submitter = e.submitter;
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		Confirm.open({
+			text: text,
+			confirmLabel: form.dataset.fictopConfirmLabel,
+			isDanger: true,
+			onConfirm: function() {
+				form.dataset.fictopConfirmed = '1';
+				form.requestSubmit(submitter);
+			}
+		});
+	}, true);
 
 	/**
 	 * Story Delete Action Handler
@@ -270,18 +249,14 @@
 		openConfirm: function(options) {
 			options = options || {};
 
-			if (!window.FictopDeleteConfirmModal) {
-				return false;
-			}
-
 			var storyTitle = String(options.storyTitle || '').trim();
 			var title = __('Delete Story', 'fictopolis');
 
-			window.FictopDeleteConfirmModal.open({
-				trigger: options.trigger || options.buttonElement || null,
+			Confirm.open({
 				title: title + (storyTitle ? ': ' + storyTitle : ''),
-				warning: __('Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.', 'fictopolis'),
+				text: __('Are you sure you want to delete this story? This will permanently delete the story, all chapters, and all comments.', 'fictopolis'),
 				confirmLabel: this.getDeleteButtonLabel(),
+				isDanger: true,
 				onConfirm: function() {
 					StoryDeleteAction.perform(options);
 				}
@@ -378,10 +353,6 @@
 		openConfirm: function(options) {
 			options = options || {};
 
-			if (!window.FictopDeleteConfirmModal) {
-				return false;
-			}
-
 			var chapterId = parseInt(options.chapterId || '0', 10) || 0;
 			var storyEditUrl = String(options.storyEditUrl || options.redirectUrl || '').trim();
 			var ajaxUrl = String(options.ajaxUrl || (window.ajaxurl || '')).trim();
@@ -395,11 +366,11 @@
 			}
 
 			function openModalWithWarning(extraWarning) {
-				window.FictopDeleteConfirmModal.open({
-					trigger: options.trigger || options.buttonElement || null,
+				Confirm.open({
 					title: title + (chapterTitle ? ': ' + chapterTitle : ''),
-					warning: extraWarning || warning,
+					text: extraWarning || warning,
 					confirmLabel: ChapterDeleteAction.getDeleteButtonLabel(),
+					isDanger: true,
 					onConfirm: function() {
 						ChapterDeleteAction.perform({
 							trigger: options.trigger || options.buttonElement || null,
@@ -968,7 +939,14 @@
 			$(document).on('click', '.fictop-comment-delete-button', function(e) {
 				e.preventDefault();
 				const commentId = $(this).data('comment-id');
-				CommentHandler.deleteComment(commentId);
+				Confirm.open({
+					text: fictopComments.confirmDelete,
+					confirmLabel: __('Delete', 'fictopolis'),
+					isDanger: true,
+					onConfirm: function() {
+						CommentHandler.deleteComment(commentId);
+					}
+				});
 			});
 		},
 
@@ -1080,10 +1058,6 @@
 		 * Delete comment via AJAX
 		 */
 		deleteComment: function(commentId) {
-			if (!confirm(fictopComments.confirmDelete)) {
-				return;
-			}
-
 			const $comment = $('#comment-' + commentId);
 
 			$.ajax({

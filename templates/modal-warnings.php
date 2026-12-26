@@ -50,31 +50,6 @@ function fictop_get_validation_error_heading( $type = 'story' ) {
 </div>
 
 <?php
-/**
- * Delete Confirmation Modal
- * Shared across story and chapter edit forms.
- */
-?>
-<div id="fictop-delete-confirm-modal" class="fictop-modal" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="fictop-delete-confirm-modal-title" style="display:none;">
-	<div class="fictop-modal-overlay"></div>
-	<div class="fictop-modal-content">
-		<button type="button" class="fictop-modal-close" aria-label="<?php esc_attr_e( 'Close', 'fictopolis' ); ?>">&times;</button>
-		<div class="fictop-modal-body">
-			<h2 id="fictop-delete-confirm-modal-title"><?php esc_html_e( 'Delete Item', 'fictopolis' ); ?></h2>
-			<p class="fictop-modal-warning"></p>
-			<div class="fictop-modal-actions">
-				<button type="button" class="fictop-button secondary" data-fictop-delete-modal-cancel>
-					<?php esc_html_e( 'Cancel', 'fictopolis' ); ?>
-				</button>
-				<button type="button" class="fictop-button danger" data-fictop-delete-modal-confirm>
-					<?php esc_html_e( 'Delete', 'fictopolis' ); ?>
-				</button>
-			</div>
-		</div>
-	</div>
-</div>
-
-<?php
 fictop_enqueue_script( 'fictopolis-form-modals', array( 'wp-i18n' ), 'fictopFormModals', array(
 	'noncePublishStory' => wp_create_nonce( 'fictop_publish_story' ),
 	'ajaxUrl' => admin_url( 'admin-ajax.php' ),

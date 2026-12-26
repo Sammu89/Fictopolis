@@ -834,81 +834,7 @@
 					var chapterId = this.getAttribute('data-chapter-id');
 					var buttonElement = this;
 
-					// Check if this is the last chapter via AJAX
-				var checkFormData = new FormData();
-				checkFormData.append('action', 'fictop_check_last_chapter');
-				checkFormData.append('chapter_id', chapterId);
-				checkFormData.append('nonce', fictopStoryForm.nonceCheckLastChapter);
-
-				fetch(fictopStoryForm.ajaxUrl, {
-					method: 'POST',
-					credentials: 'same-origin',
-					body: checkFormData
-				})
-				.then(function(response) {
-					return response.json();
-				})
-					.then(function(checkData) {
-						/* translators: %s: chapter title */
-						var confirmMessage = sprintf(__('Are you sure you want to hide "%s"?', 'fictopolis'), chapterTitle);
-
-						// If this is the last chapter, add warning
-						if (checkData.success && checkData.data.is_last_chapter) {
-							confirmMessage += '\n\n' + __('This is the last visible chapter, prologue, or epilogue. Hiding it will hide your story from readers.', 'fictopolis');
-						}
-
-					if (!confirm(confirmMessage)) {
-						return; // User cancelled
-					}
-
-					// User confirmed - proceed with hide
-					buttonElement.disabled = true;
-					buttonElement.textContent = FictopFormLabels.hiding;
-
-					// Prepare AJAX request
-					var formData = new FormData();
-					formData.append('action', 'fictop_hide_chapter');
-					formData.append('chapter_id', chapterId);
-					formData.append('nonce', fictopStoryForm.nonceHideChapter);
-
-					// Send AJAX request
-					fetch(fictopStoryForm.ajaxUrl, {
-						method: 'POST',
-						credentials: 'same-origin',
-						body: formData
-					})
-					.then(function(response) {
-						return response.json();
-					})
-					.then(function(data) {
-						if (data.success) {
-							// Show alert if story was auto-drafted
-							if (data.data.story_auto_drafted) {
-								FictopMessages.queue('warning', FictopFormLabels.hideChapterAutoDraftAlert);
-							}
-							// Reload page to show updated status
-							location.reload();
-						} else {
-							// Re-enable button and show error
-							buttonElement.disabled = false;
-							buttonElement.textContent = FictopFormLabels.hide;
-							FictopMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter);
-						}
-					})
-					.catch(function(error) {
-						// Re-enable button and show error
-						buttonElement.disabled = false;
-						buttonElement.textContent = FictopFormLabels.hide;
-						FictopMessages.show('error', FictopFormLabels.errorHidingChapter);
-						console.error('Error:', error);
-					});
-				})
-				.catch(function(error) {
-					console.error('Error checking last chapter:', error);
-					// Fall back to simple confirmation
-					/* translators: %s: chapter title */
-					if (confirm(sprintf(__('Are you sure you want to hide "%s"?', 'fictopolis'), chapterTitle))) {
-						// Proceed with hide even if check failed
+					var hideChapter = function() {
 						buttonElement.disabled = true;
 						buttonElement.textContent = FictopFormLabels.hiding;
 
@@ -931,14 +857,53 @@
 									FictopMessages.queue('warning', FictopFormLabels.hideChapterAutoDraftAlert);
 								}
 								location.reload();
-							} else {
-								buttonElement.disabled = false;
-								buttonElement.textContent = FictopFormLabels.hide;
-								FictopMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter);
+								return;
 							}
+							buttonElement.disabled = false;
+							buttonElement.textContent = FictopFormLabels.hide;
+							FictopMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter);
+						})
+						.catch(function(error) {
+							buttonElement.disabled = false;
+							buttonElement.textContent = FictopFormLabels.hide;
+							FictopMessages.show('error', FictopFormLabels.errorHidingChapter);
+							console.error('Error:', error);
 						});
-					}
-				});
+					};
+
+					// The question also says when the story is left without visible chapters.
+					var checkFormData = new FormData();
+					checkFormData.append('action', 'fictop_check_last_chapter');
+					checkFormData.append('chapter_id', chapterId);
+					checkFormData.append('nonce', fictopStoryForm.nonceCheckLastChapter);
+
+					fetch(fictopStoryForm.ajaxUrl, {
+						method: 'POST',
+						credentials: 'same-origin',
+						body: checkFormData
+					})
+					.then(function(response) {
+						return response.json();
+					})
+					.then(function(checkData) {
+						return checkData.success && checkData.data.is_last_chapter;
+					})
+					.catch(function(error) {
+						console.error('Error checking last chapter:', error);
+						return false;
+					})
+					.then(function(isLastChapter) {
+						/* translators: %s: chapter title */
+						var text = sprintf(__('Are you sure you want to hide "%s"?', 'fictopolis'), chapterTitle);
+						if (isLastChapter) {
+							text += '\n\n' + __('This is the last visible chapter, prologue, or epilogue. Hiding it will hide your story from readers.', 'fictopolis');
+						}
+						window.FictopConfirm.open({
+							text: text,
+							confirmLabel: FictopFormLabels.hide,
+							onConfirm: hideChapter
+						});
+					});
 			});
 		});
 
@@ -1087,41 +1052,24 @@
 							return response.json();
 						})
 						.then(function(checkData) {
-							var isLastChapter = checkData.success && checkData.data.is_last_chapter;
-						var warning = FictopFormLabels.deleteChapterWarning;
-						if (isLastChapter) {
-							warning += ' ' + FictopFormLabels.deleteChapterLastWarning;
-						}
-
-							if (!window.FictopDeleteConfirmModal) {
-								return;
-							}
-
-							window.FictopDeleteConfirmModal.open({
-								trigger: buttonElement,
-								title: FictopFormLabels.deleteChapterTitle + (chapterTitle ? ': ' + chapterTitle : ''),
-								warning: warning,
-								confirmLabel: FictopFormLabels.delete,
-								onConfirm: function() {
-									performChapterDelete(buttonElement, chapterId, rowElement);
-								}
-							});
+							return checkData.success && checkData.data.is_last_chapter;
 						})
-							.catch(function(error) {
-								console.error('Error checking last chapter:', error);
-								if (window.FictopDeleteConfirmModal) {
-									window.FictopDeleteConfirmModal.open({
-								trigger: buttonElement,
+						.catch(function(error) {
+							console.error('Error checking last chapter:', error);
+							return false;
+						})
+						.then(function(isLastChapter) {
+							window.FictopConfirm.open({
 								title: FictopFormLabels.deleteChapterTitle + (chapterTitle ? ': ' + chapterTitle : ''),
-								warning: FictopFormLabels.deleteChapterWarning,
+								text: FictopFormLabels.deleteChapterWarning + (isLastChapter ? ' ' + FictopFormLabels.deleteChapterLastWarning : ''),
 								confirmLabel: FictopFormLabels.delete,
+								isDanger: true,
 								onConfirm: function() {
 									performChapterDelete(buttonElement, chapterId, rowElement);
-										}
-									});
 								}
 							});
 						});
+					});
 					}
 				});
 
