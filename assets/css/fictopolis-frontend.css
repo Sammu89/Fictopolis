@@ -4700,6 +4700,36 @@ body.fictop-member-profile .wp-block-post-title {
 	flex: none;
 }
 
+.fictop-story-search mark {
+	background: none;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.fictop-story-search .fictop-row form {
+	margin: 0;
+}
+
+.fictop-story-search-status {
+	max-width: 100px;
+	color: var(--color-text-muted);
+	font-size: 14px;
+	text-align: right;
+}
+
+.fictop-story-search-message:empty {
+	display: none;
+}
+
+:is(#fictop, html) .fictop-story-search-more[hidden] {
+	display: none;
+}
+
+.fictop-story-search-more {
+	margin-top: var(--space-5);
+}
+
 .fictop-story-collections {
 	margin: var(--space-3) 0;
 	font-size: 0.9em;

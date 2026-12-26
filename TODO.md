@@ -190,7 +190,14 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Uma só escolha de três em Definições > Geral, em vez de dois interruptores.
 - [ ] No teste final: traduzir os textos novos.
 
-## 25. Favoritos no perfil (1.0.98)
+## 25. Procurar histórias nas coleções e nas séries (1.0.98)
+
+- [x] Procurar por título ou autor em vez de colar o link, com «Mostrar mais».
+- [x] Nas séries, a mesma procura serve para convidar outro autor.
+- [x] A lista das histórias da coleção tem as capas.
+- [ ] No teste final: ver tudo num browser e traduzir os textos novos.
+
+## 26. Favoritos no perfil (1.0.99)
 
 - [x] Separador com as histórias seguidas e os capítulos favoritos. Cada pessoa escolhe em Editar perfil se os outros o veem.
 - [ ] No teste final: ver num browser e traduzir os textos novos.

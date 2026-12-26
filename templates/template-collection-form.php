@@ -45,54 +45,39 @@ $form_url   = Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $c
 		<h2 id="collection-stories-heading"><?php echo esc_html( $is_ordered ? __( 'Stories in reading order', 'fictopolis' ) : __( 'Stories', 'fictopolis' ) ); ?></h2>
 
 		<?php if ( $entries ) : ?>
-			<div class="fictop-stories-table-wrapper">
-				<table class="fictop-stories-table">
-					<thead>
-						<tr>
-							<th><?php esc_html_e( 'Story', 'fictopolis' ); ?></th>
-							<th><?php esc_html_e( 'Actions', 'fictopolis' ); ?></th>
-						</tr>
-					</thead>
-					<tbody>
-						<?php foreach ( $entries as $index => $entry ) : ?>
+			<ul class="fictop-rows">
+				<?php foreach ( $entries as $index => $entry ) : ?>
+					<?php
+					$story_id   = (int) $entry->story_id;
+					$is_visible = in_array( $story_id, $visible, true );
+					$author     = get_userdata( get_post_field( 'post_author', $story_id ) );
+					?>
+					<li class="fictop-row">
+						<span class="fictop-row-cover" aria-hidden="true"><?php echo $is_visible ? fictop_get_story_cover_html( $story_id, '44px' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
+						<div class="fictop-row-text">
+							<?php if ( $is_visible ) : ?>
+								<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php echo esc_html( get_the_title( $story_id ) ); ?></a>
+								<?php if ( $author ) : ?>
+									<p><?php echo esc_html( $author->display_name ); ?></p>
+								<?php endif; ?>
+							<?php else : ?>
+								<?php // The title and the cover of a hidden story stay secret. ?>
+								<em><?php esc_html_e( 'This story is not available at the moment', 'fictopolis' ); ?></em>
+							<?php endif; ?>
+						</div>
+						<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fictop-list-actions">
 							<?php
-							$story_id = (int) $entry->story_id;
-							$author   = get_userdata( get_post_field( 'post_author', $story_id ) );
+							Fictop_Collections::render_form_fields( $collection_id, $story_id );
+							if ( $is_ordered ) {
+								Fictop_Collections::render_form_button( 'move_up', __( 'Up', 'fictopolis' ), 'dashicons-arrow-up-alt2', 'small', 0 === $index );
+								Fictop_Collections::render_form_button( 'move_down', __( 'Down', 'fictopolis' ), 'dashicons-arrow-down-alt2', 'small', count( $entries ) - 1 === $index );
+							}
+							Fictop_Collections::render_form_button( 'remove', __( 'Remove', 'fictopolis' ), '', 'small secondary' );
 							?>
-							<tr>
-								<td>
-									<?php if ( in_array( $story_id, $visible, true ) ) : ?>
-										<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php echo esc_html( get_the_title( $story_id ) ); ?></a>
-										<?php if ( $author ) : ?>
-											<br><small>
-												<?php
-												/* translators: %s: author name */
-												echo esc_html( sprintf( __( 'by %s', 'fictopolis' ), $author->display_name ) );
-												?>
-											</small>
-										<?php endif; ?>
-									<?php else : ?>
-										<?php // The title of a hidden story stays secret. ?>
-										<em><?php esc_html_e( 'This story is not available at the moment', 'fictopolis' ); ?></em>
-									<?php endif; ?>
-								</td>
-								<td>
-									<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fictop-list-actions">
-										<?php
-										Fictop_Collections::render_form_fields( $collection_id, $story_id );
-										if ( $is_ordered ) {
-											Fictop_Collections::render_form_button( 'move_up', __( 'Up', 'fictopolis' ), 'dashicons-arrow-up-alt2', 'small', 0 === $index );
-											Fictop_Collections::render_form_button( 'move_down', __( 'Down', 'fictopolis' ), 'dashicons-arrow-down-alt2', 'small', count( $entries ) - 1 === $index );
-										}
-										Fictop_Collections::render_form_button( 'remove', __( 'Remove', 'fictopolis' ), 'dashicons-no-alt', 'small danger' );
-										?>
-									</form>
-								</td>
-							</tr>
-						<?php endforeach; ?>
-					</tbody>
-				</table>
-			</div>
+						</form>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		<?php else : ?>
 			<p><?php esc_html_e( 'This collection has no stories yet.', 'fictopolis' ); ?></p>
 		<?php endif; ?>
@@ -101,13 +86,7 @@ $form_url   = Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $c
 	<section aria-labelledby="collection-add-heading">
 		<h2 id="collection-add-heading"><?php esc_html_e( 'Add a Story', 'fictopolis' ); ?></h2>
 
-		<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="fictop-form-field fictop-inline-form">
-			<?php Fictop_Collections::render_form_fields( $collection_id ); ?>
-			<label for="fictop_collection_story_url"><?php esc_html_e( 'Link of the story', 'fictopolis' ); ?></label>
-			<input type="url" id="fictop_collection_story_url" name="fictop_collection_story_url" class="fictop-input" placeholder="<?php esc_attr_e( 'Paste the link of the story', 'fictopolis' ); ?>" aria-describedby="fictop-collection-story-url-help" required>
-			<?php Fictop_Collections::render_form_button( 'add', __( 'Add Story', 'fictopolis' ), 'dashicons-plus-alt' ); ?>
-			<p class="description" id="fictop-collection-story-url-help"><?php esc_html_e( 'You can also add a story from its own page, with "Add to a collection".', 'fictopolis' ); ?></p>
-		</form>
+		<?php Fictop_Collections::render_story_search( $collection_id, __( 'Search by title or author', 'fictopolis' ), 'collection-stories' ); ?>
 	</section>
 
 	<section aria-labelledby="collection-details-heading">
