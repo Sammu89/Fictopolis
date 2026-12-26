@@ -2014,6 +2014,18 @@ class Fictop_Core {
 		);
 		wp_set_script_translations( 'fictopolis-interactions', 'fictopolis', FICTOP_PLUGIN_DIR . 'languages' );
 
+		// The chapter of the page. For an account, the server says what the reader did in it.
+		$chapter_data = null;
+		if ( is_singular( 'fictopolis_chapter' ) ) {
+			$chapter_id   = get_queried_object_id();
+			$states       = Fictop_Interactions::get_user_states( fictop_get_effective_current_user_id(), array( $chapter_id ) );
+			$chapter_data = array(
+				'id'      => $chapter_id,
+				'storyId' => wp_get_post_parent_id( $chapter_id ),
+				'state'   => (object) ( $states[ $chapter_id ] ?? array() ),
+			);
+		}
+
 		// Localize script with unified nonce name (same as frontend and likes/rating)
 		wp_localize_script(
 			'fictopolis-interactions',
@@ -2024,7 +2036,8 @@ class Fictop_Core {
 				'isLoggedIn' => fictop_effective_is_user_logged_in(),
 				'allowAnonymousReports' => $allow_anonymous_reports,
 				'needsRecaptcha' => $needs_recaptcha,
-				'needsSync'  => fictop_effective_is_user_logged_in() ? (bool) get_transient( 'fictop_needs_sync_' . fictop_get_effective_current_user_id() ) : false,
+				'userId'     => fictop_get_effective_current_user_id(),
+				'chapter'    => $chapter_data,
 				'enableDislikes' => (bool) Fictop_Settings::get_setting( 'enable_dislikes', false ),
 			'canFeatureStories' => Fictop_Featured_Stories::can_user_feature(),
 				'readTracking' => $read_tracking_config,
@@ -2032,10 +2045,7 @@ class Fictop_Core {
 					'ratingUpdated'     => __( 'Rating updated!', 'fictopolis' ),
 					'liked'             => '', // No message - button text change is enough
 					'unliked'           => '', // No message - button text change is enough
-					'followAdded'     => '', // No message - button text change is enough
-					'followRemoved'   => '', // No message - button text change is enough
 					'markedRead'        => '', // No message - button text change is enough
-					'subscribed'        => __( 'Subscription successful!', 'fictopolis' ),
 					'error'             => __( 'An error occurred. Please try again.', 'fictopolis' ),
 					'rateLimited'       => __( 'Too many requests. Please wait a moment.', 'fictopolis' ),
 					'loginRequired'     => __( 'You must be logged in to do that.', 'fictopolis' ),

@@ -145,7 +145,7 @@ class SeriesTest extends Fictop_Test_Case {
 
 	public function test_followers_hear_once_about_a_visible_story() {
 		Fictop_Follows::toggle_follow( $this->reader_id, $this->series_id );
-		Fictop_Email_Subscriptions::subscribe_from_follow( 'guest@example.org', $this->series_id, 'series' );
+		Fictop_Email_Subscriptions::subscribe( 'guest@example.org', $this->series_id, 'series' );
 		$this->confirm_subscription( 'guest@example.org' );
 		$this->mails = array();
 
@@ -211,7 +211,7 @@ class SeriesTest extends Fictop_Test_Case {
 		$story_id = $this->create_story( $this->other_id );
 		Fictop_Series::add_story( $this->series_id, $story_id, $this->author_id );
 		Fictop_Follows::toggle_follow( $this->reader_id, $this->series_id );
-		Fictop_Email_Subscriptions::subscribe_from_follow( 'guest@example.org', $this->series_id, 'series' );
+		Fictop_Email_Subscriptions::subscribe( 'guest@example.org', $this->series_id, 'series' );
 
 		wp_delete_post( $this->series_id, true );
 

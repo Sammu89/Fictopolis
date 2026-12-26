@@ -29,14 +29,29 @@ class InteractionsTest extends Fictop_Test_Case {
 		$this->assertSame( 0, $this->get_follow_count() );
 	}
 
-	public function test_anonymous_visitors_follow_separately() {
-		Fictop_Interactions::toggle_follow( $this->story_id, 0, 'visitor-one' );
-		Fictop_Interactions::toggle_follow( $this->story_id, 0, 'visitor-two' );
-
-		$this->assertSame( 2, $this->get_follow_count() );
+	public function test_follow_needs_an_account() {
+		$this->assertWPError( Fictop_Interactions::toggle_follow( $this->story_id, 0 ) );
 	}
 
-	public function test_follow_needs_an_identity() {
-		$this->assertWPError( Fictop_Interactions::toggle_follow( $this->story_id, 0, '' ) );
+	public function test_favorite_chapter_does_not_follow_the_story() {
+		$user_id = $this->create_user( 'reader' );
+
+		Fictop_Interactions::toggle_follow( $this->chapter_id, $user_id );
+
+		$this->assertTrue( Fictop_Interactions::has_follow( $this->chapter_id, $user_id ) );
+		$this->assertFalse( Fictop_Interactions::has_follow( $this->story_id, $user_id ) );
+		$this->assertSame( 0, $this->get_follow_count() );
+	}
+
+	public function test_a_new_browser_keeps_what_the_account_did() {
+		$user_id = $this->create_user( 'reader' );
+		Fictop_Interactions::record_like( $this->chapter_id, $user_id );
+		Fictop_Interactions::record_rating( $this->chapter_id, 4, $user_id );
+		$before = Fictop_Interactions::get_user_states( $user_id, array( $this->chapter_id ) );
+
+		Fictop_Interactions::receive_visitor_data( $user_id, array(), 'new-browser' );
+
+		$this->assertSame( $before, Fictop_Interactions::get_user_states( $user_id, array( $this->chapter_id ) ) );
+		$this->assertNotEmpty( $before );
 	}
 }

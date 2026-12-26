@@ -178,33 +178,7 @@ class Fictop_Shortcodes_Stats {
 			return '';
 		}
 
-		$is_logged_in = is_user_logged_in();
-		$user_id = get_current_user_id();
-		$is_followed = false;
-
-		if ( $is_logged_in ) {
-			$is_followed = Fictop_Follows::is_followed( $user_id, $story_id );
-		}
-
-		$follow_class = $is_followed ? 'fictop-button-followed' : 'not-followed';
-		$follow_text = $is_followed
-			? esc_html__( 'Followed', 'fictopolis' )
-			: esc_html__( 'Follow', 'fictopolis' );
-
-		return sprintf(
-			'<button type="button" class="fictop-button fictop-button-follow fictop-follow-button %s" data-post-id="%d" data-story-id="%d" data-chapter-id="0" data-follow-text="%s" data-followed-text="%s" data-action="%s">
-				<span class="fictop-icon">%s</span>
-				<span class="fictop-text follow-text">%s</span>
-			</button>',
-			esc_attr( $follow_class ),
-			absint( $story_id ),
-			absint( $story_id ),
-			esc_attr__( 'Follow', 'fictopolis' ),
-			esc_attr__( 'Followed', 'fictopolis' ),
-			$is_followed ? 'unfollow' : 'follow',
-			$is_followed ? '&#9733;' : '&#9734;',
-			$follow_text
-		);
+		return Fictop_Shortcodes_Buttons::get_story_follow_button( $story_id );
 	}
 
 	/**

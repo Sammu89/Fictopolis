@@ -123,9 +123,8 @@ class Fictop_Shortcodes_Buttons {
 
 		$output .= $share_buttons . '</div>';
 
-		// Render follow email modal once per page (for logged-out users).
-		if ( ! fictop_effective_is_user_logged_in() ) {
-			$output .= self::render_follow_email_modal();
+		if ( in_array( 'subscribe', $available_actions, true ) ) {
+			$output .= self::render_subscribe_modal();
 		}
 		$output .= self::render_report_modal();
 
@@ -239,25 +238,35 @@ class Fictop_Shortcodes_Buttons {
 
 		switch ( $context ) {
 			case 'story':
-				$actions = array( 'follow', 'share', 'rss', 'report' );
+				$actions = array( 'follow', 'subscribe', 'share', 'rss', 'report' );
 				break;
 
 			case 'chapter':
-				$actions = array( 'follow', 'mark-read', 'share', 'report' );
+				$actions = array( 'favorite', 'mark-read', 'share', 'report' );
 				break;
 
 			case 'author':
-				$actions = array( 'follow', 'share', 'report' );
+				$actions = array( 'follow', 'subscribe', 'share', 'report' );
 				break;
 
 			case 'series':
-				$actions = array( 'follow', 'share' );
+				$actions = array( 'follow', 'subscribe', 'share' );
 				break;
 
 			case 'collection':
 				// A private collection has no readers.
 				$actions = 'publish' === get_post_status() ? array( 'share', 'report' ) : array();
 				break;
+		}
+
+		// An account follows and has favorites. A visitor without an account can only receive emails.
+		if ( fictop_effective_is_user_logged_in() ) {
+			$actions = array_diff( $actions, array( 'subscribe' ) );
+		} else {
+			$actions = array_diff( $actions, array( 'follow', 'favorite' ) );
+			if ( ! self::sends_updates( $context ) ) {
+				$actions = array_diff( $actions, array( 'subscribe' ) );
+			}
 		}
 
 		// Apply settings toggles.
@@ -278,6 +287,22 @@ class Fictop_Shortcodes_Buttons {
 		}
 
 		return apply_filters( 'fictop_action_buttons_actions', $actions, $context );
+	}
+
+	/**
+	 * Whether the site sends emails about a story, series or author to the people without an account.
+	 *
+	 * @param string $context Context: 'story', 'series' or 'author'.
+	 * @return bool
+	 */
+	private static function sends_updates( $context ) {
+		$emails = array(
+			'story'  => array( Fictop_Notifications::TYPE_NEW_CHAPTER ),
+			'series' => array( Fictop_Notifications::TYPE_SERIES_STORY ),
+			'author' => array( Fictop_Notifications::TYPE_NEW_STORY, Fictop_Notifications::TYPE_NEW_CHAPTER ),
+		);
+
+		return (bool) array_filter( $emails[ $context ] ?? array(), array( 'Fictop_Email_Templates', 'is_on' ) );
 	}
 
 	/**
@@ -393,6 +418,8 @@ class Fictop_Shortcodes_Buttons {
 		if ( $current_state ) {
 			if ( 'mark-read' === $action ) {
 				$classes[] = 'fictop-button-marked-read';
+			} elseif ( 'favorite' === $action ) {
+				$classes[] = 'fictop-button-followed';
 			} else {
 				$classes[] = 'fictop-button-' . $action . 'ed';
 			}
@@ -423,33 +450,9 @@ class Fictop_Shortcodes_Buttons {
 		}
 
 		// Add action-specific data attributes
-		if ( 'follow' === $action ) {
-			// Add post-id and story-id for follow buttons (localStorage key = story_N_chapter_M)
-			if ( isset( $context_ids['chapter_id'] ) ) {
-				$data_attrs['data-post-id']    = $context_ids['chapter_id'];
-				$data_attrs['data-story-id']   = isset( $context_ids['story_id'] ) ? $context_ids['story_id'] : 0;
-				$data_attrs['data-chapter-id'] = $context_ids['chapter_id'];
-				$data_attrs['data-follow-type'] = 'post';
-			} elseif ( 'author' === $context && isset( $context_ids['author_id'] ) ) {
-				$data_attrs['data-post-id']     = $context_ids['author_id'];
-				$data_attrs['data-story-id']    = 0;
-				$data_attrs['data-chapter-id']  = $context_ids['author_id'];
-				$data_attrs['data-author-id']   = $context_ids['author_id'];
-				$data_attrs['data-follow-type'] = 'author';
-			} elseif ( isset( $context_ids['series_id'] ) ) {
-				// The browser stores a followed series like a followed story, by post ID.
-				$data_attrs['data-post-id']     = $context_ids['series_id'];
-				$data_attrs['data-story-id']    = $context_ids['series_id'];
-				$data_attrs['data-chapter-id']  = 0;
-				$data_attrs['data-follow-type'] = 'series';
-			} elseif ( isset( $context_ids['story_id'] ) ) {
-				$data_attrs['data-post-id']    = $context_ids['story_id'];
-				$data_attrs['data-story-id']   = $context_ids['story_id'];
-				$data_attrs['data-chapter-id'] = 0;
-				$data_attrs['data-follow-type'] = 'post';
-			}
-			// Tell JS whether user is logged in (for follow email modal).
-			$data_attrs['data-user-logged-in'] = $user_id ? '1' : '0';
+		if ( in_array( $action, array( 'follow', 'favorite', 'subscribe' ), true ) ) {
+			$data_attrs['data-post-id']     = $context_ids[ $context . '_id' ];
+			$data_attrs['data-follow-type'] = $context;
 		} elseif ( 'share' === $action ) {
 			$share_data = self::get_share_context_data( $context, $context_ids );
 
@@ -678,36 +681,16 @@ class Fictop_Shortcodes_Buttons {
 
 		switch ( $action ) {
 			case 'follow':
-				$follow_post_id = 0;
-				$context        = isset( $context_ids['context'] ) ? (string) $context_ids['context'] : '';
+			case 'favorite':
+				$post_id = $context_ids[ $context_ids['context'] . '_id' ];
 
-				if ( 'author' === $context ) {
-					$follow_post_id = isset( $context_ids['author_id'] ) ? absint( $context_ids['author_id'] ) : 0;
-
-					if ( ! $follow_post_id || ! class_exists( 'Fictop_Follows' ) ) {
-						return false;
-					}
-
-					return Fictop_Follows::is_author_followed( $user_id, $follow_post_id );
-				}
-
-				if ( isset( $context_ids['chapter_id'] ) && absint( $context_ids['chapter_id'] ) > 0 ) {
-					$follow_post_id = absint( $context_ids['chapter_id'] );
-				} elseif ( isset( $context_ids['series_id'] ) ) {
-					$follow_post_id = absint( $context_ids['series_id'] );
-				} elseif ( isset( $context_ids['story_id'] ) ) {
-					$follow_post_id = absint( $context_ids['story_id'] );
-				}
-
-				if ( ! $follow_post_id || ! class_exists( 'Fictop_Follows' ) ) {
-					return false;
-				}
-
-				return Fictop_Follows::is_followed( $user_id, $follow_post_id );
+				return 'author' === $context_ids['context']
+					? Fictop_Follows::is_author_followed( $user_id, $post_id )
+					: Fictop_Follows::is_followed( $user_id, $post_id );
 
 			case 'like':
 			case 'dislike':
-				// Unified interactions use localStorage as initial UI source-of-truth.
+				// The script shows these, from what the server says in chapterState.
 				return false;
 
 			case 'mark-read':
@@ -743,12 +726,15 @@ class Fictop_Shortcodes_Buttons {
 	private static function get_button_label( $action, $current_state, $context = 'story' ) {
 		$labels = array(
 			'follow' => array(
-				'inactive' => 'chapter' === $context
-					? __( 'Bookmark', 'fictopolis' )
-					: ( 'author' === $context ? __( 'Follow Author', 'fictopolis' ) : __( 'Follow', 'fictopolis' ) ),
-				'active'   => 'chapter' === $context
-					? __( 'Bookmarked', 'fictopolis' )
-					: ( 'author' === $context ? __( 'Following Author', 'fictopolis' ) : __( 'Followed', 'fictopolis' ) ),
+				'inactive' => 'author' === $context ? __( 'Follow Author', 'fictopolis' ) : __( 'Follow', 'fictopolis' ),
+				'active'   => 'author' === $context ? __( 'Following Author', 'fictopolis' ) : __( 'Following', 'fictopolis' ),
+			),
+			'favorite' => array(
+				'inactive' => __( 'Favorite', 'fictopolis' ),
+				'active'   => __( 'In your favorites', 'fictopolis' ),
+			),
+			'subscribe' => array(
+				'inactive' => __( 'Subscribe', 'fictopolis' ),
 			),
 			'like' => array(
 				'inactive' => __( 'Like', 'fictopolis' ),
@@ -799,8 +785,15 @@ class Fictop_Shortcodes_Buttons {
 
 		$icons = array(
 			'follow' => array(
+				'inactive' => '<span class="dashicons dashicons-bell" aria-hidden="true"></span>',
+				'active'   => '<span class="dashicons dashicons-bell" aria-hidden="true"></span>',
+			),
+			'favorite' => array(
 				'inactive' => '<span class="dashicons dashicons-heart" aria-hidden="true"></span>',
 				'active'   => '<span class="dashicons dashicons-heart" aria-hidden="true"></span>',
+			),
+			'subscribe' => array(
+				'inactive' => '<span class="dashicons dashicons-bell" aria-hidden="true"></span>',
 			),
 			'like' => array(
 				'inactive' => '<svg class="fictop-thumb-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="fictop-thumb-bg" d="' . esc_attr( $thumb_up_outline ) . '"/><path class="fictop-thumb-fg" d="' . esc_attr( $thumb_up_filled ) . '"/></svg>',
@@ -865,12 +858,18 @@ class Fictop_Shortcodes_Buttons {
 
 		$labels = array(
 			'follow' => array(
-				'inactive' => 'chapter' === $context
-					? __( 'Bookmark this chapter', 'fictopolis' )
-					: sprintf( /* translators: %s: content type */ __( 'Follow this %s', 'fictopolis' ), $object_type ),
-				'active'   => 'chapter' === $context
-					? __( 'Remove bookmark from this chapter', 'fictopolis' )
-					: sprintf( /* translators: %s: content type */ __( 'Remove follow from this %s', 'fictopolis' ), $object_type ),
+				/* translators: %s: content type */
+				'inactive' => sprintf( __( 'Follow this %s', 'fictopolis' ), $object_type ),
+				/* translators: %s: content type */
+				'active'   => sprintf( __( 'Remove follow from this %s', 'fictopolis' ), $object_type ),
+			),
+			'favorite' => array(
+				'inactive' => __( 'Add this chapter to your favorites', 'fictopolis' ),
+				'active'   => __( 'Remove this chapter from your favorites', 'fictopolis' ),
+			),
+			'subscribe' => array(
+				/* translators: %s: content type */
+				'inactive' => sprintf( __( 'Receive emails about this %s', 'fictopolis' ), $object_type ),
 			),
 			'like' => array(
 				/* translators: %s: content type */
@@ -925,7 +924,8 @@ class Fictop_Shortcodes_Buttons {
 		$text_classes = array(
 			'like'      => 'like-text',
 			'dislike'   => 'dislike-text',
-			'follow'  => 'follow-text',
+			'follow'    => 'follow-text',
+			'favorite'  => 'follow-text',
 			'mark-read' => 'read-text',
 			// 'subscribe' is NOT a toggle button - it opens a subscription form
 		);
@@ -953,6 +953,10 @@ class Fictop_Shortcodes_Buttons {
 				'active'   => 'disliked-text',
 			),
 			'follow' => array(
+				'inactive' => 'follow-text',
+				'active'   => 'followed-text',
+			),
+			'favorite' => array(
 				'inactive' => 'follow-text',
 				'active'   => 'followed-text',
 			),
@@ -1082,11 +1086,11 @@ class Fictop_Shortcodes_Buttons {
 	}
 
 	/**
-	 * Whether the follow email modal has already been rendered on this page.
+	 * Whether the subscribe modal has already been rendered on this page.
 	 *
 	 * @var bool
 	 */
-	private static $follow_modal_rendered = false;
+	private static $subscribe_modal_rendered = false;
 
 	/**
 	 * Whether the report modal has already been rendered on this page.
@@ -1176,55 +1180,63 @@ class Fictop_Shortcodes_Buttons {
 	}
 
 	/**
-	 * Render the follow email modal (once per page).
-	 *
-	 * Shown to logged-out users when they click Follow. Lets them optionally
-	 * provide an email address to receive story update emails.
+	 * Render the window where a visitor without an account asks for email updates (once per page).
 	 *
 	 * @since 1.8.0
-	 * @return string Modal HTML, or empty string if already rendered or if the site sends no such emails.
+	 * @return string Modal HTML, or empty string if already rendered.
 	 */
-	public static function render_follow_email_modal() {
-		$emails = array( Fictop_Notifications::TYPE_NEW_CHAPTER, Fictop_Notifications::TYPE_NEW_STORY, Fictop_Notifications::TYPE_SERIES_STORY );
-		if ( self::$follow_modal_rendered || ! array_filter( $emails, array( 'Fictop_Email_Templates', 'is_on' ) ) ) {
+	private static function render_subscribe_modal() {
+		if ( self::$subscribe_modal_rendered ) {
 			return '';
 		}
-		self::$follow_modal_rendered = true;
+		self::$subscribe_modal_rendered = true;
 
 		ob_start();
 		?>
-		<div id="fictop-follow-email-modal" class="fictop-modal fictop-follow-email-modal" role="dialog" aria-hidden="true" aria-labelledby="fictop-follow-email-modal-title" style="display:none;">
+		<div id="fictop-subscribe-modal" class="fictop-modal fictop-subscribe-modal" role="dialog" aria-hidden="true" aria-labelledby="fictop-subscribe-modal-title" style="display:none;">
 			<div class="fictop-modal-overlay"></div>
 			<div class="fictop-modal-content">
 				<button type="button" class="fictop-modal-close" aria-label="<?php esc_attr_e( 'Close', 'fictopolis' ); ?>">&times;</button>
-				<h2 id="fictop-follow-email-modal-title"><?php esc_html_e( 'Would you like to receive email updates?', 'fictopolis' ); ?></h2>
-				<p id="fictop-follow-email-modal-description"><?php esc_html_e( 'Get notified when new chapters become visible for this story.', 'fictopolis' ); ?></p>
+				<div class="fictop-modal-body">
+					<h2 id="fictop-subscribe-modal-title"><?php esc_html_e( 'Receive updates by email', 'fictopolis' ); ?></h2>
+					<p id="fictop-subscribe-modal-description"></p>
 
-				<div class="form-group">
-					<label for="fictop-follow-email-input">
-						<?php esc_html_e( 'Email Address', 'fictopolis' ); ?>
-					</label>
-					<input
-						type="email"
-						id="fictop-follow-email-input"
-						name="email"
-						placeholder="<?php esc_attr_e( 'your@email.com', 'fictopolis' ); ?>"
-						autocomplete="email"
-					/>
-				</div>
+					<form>
+						<div>
+							<label for="fictop-subscribe-email"><?php esc_html_e( 'Email Address', 'fictopolis' ); ?></label>
+							<input type="email" id="fictop-subscribe-email" name="email" required placeholder="<?php esc_attr_e( 'your@email.com', 'fictopolis' ); ?>" autocomplete="email" />
+						</div>
 
-				<div class="form-actions">
-					<button type="button" id="fictop-follow-subscribe-btn" class="fictop-button">
-						<?php esc_html_e( 'Follow & Subscribe', 'fictopolis' ); ?>
-					</button>
-					<button type="button" id="fictop-follow-only-btn" class="fictop-button secondary">
-						<?php esc_html_e( 'Follow Only', 'fictopolis' ); ?>
-					</button>
+						<div>
+							<button type="submit" class="fictop-button"><?php esc_html_e( 'Subscribe', 'fictopolis' ); ?></button>
+						</div>
+					</form>
 				</div>
 			</div>
 		</div>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * Get only the button to follow a story, or to receive emails about it without an account.
+	 *
+	 * @param int $story_id Story ID.
+	 * @return string
+	 */
+	public static function get_story_follow_button( $story_id ) {
+		$is_logged_in = fictop_effective_is_user_logged_in();
+		if ( ! $is_logged_in && ! self::sends_updates( 'story' ) ) {
+			return '';
+		}
+
+		$context_ids = array(
+			'story_id' => $story_id,
+			'context'  => 'story',
+		);
+
+		return self::render_button( $is_logged_in ? 'follow' : 'subscribe', 'story', $context_ids, wp_create_nonce( 'fictop_ajax_nonce' ) )
+			. ( $is_logged_in ? '' : self::render_subscribe_modal() );
 	}
 
 	/**

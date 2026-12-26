@@ -61,9 +61,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</section>
 <?php endif; ?>
 
-<!-- Bookmarked Chapters -->
+<!-- Favorite Chapters -->
 <section class="fictop-dashboard-widget" aria-labelledby="follows-chapters-heading">
-	<h2 id="follows-chapters-heading"><?php esc_html_e( 'Bookmarked Chapters', 'fictopolis' ); ?></h2>
+	<h2 id="follows-chapters-heading"><?php esc_html_e( 'Favorite Chapters', 'fictopolis' ); ?></h2>
 	<div class="fictop-user-follows" data-user-id="<?php echo absint( get_current_user_id() ); ?>" data-follow-type="chapter" data-current-offset="0">
 		<div class="fictop-follows-list">
 			<?php

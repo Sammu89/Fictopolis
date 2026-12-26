@@ -851,12 +851,7 @@ class Fictop_Shortcodes_Story {
 			return '';
 		}
 
-		if ( ! Fictop_Featured_Stories::is_featured( $story_id ) ) {
-			return '';
-		}
-
-		return Fictop_Featured_Stories::render_star_badge( $story_id ) .
-			'<span class="story-featured-badge" aria-label="' . esc_attr__( 'Featured story', 'fictopolis' ) . '">' . esc_html__( 'Featured', 'fictopolis' ) . '</span>';
+		return Fictop_Featured_Stories::render_badge( $story_id );
 	}
 
 	/**

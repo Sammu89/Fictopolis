@@ -38,19 +38,27 @@ class Fictop_AJAX_Handlers {
 	 * @return void
 	 */
 	public static function init() {
-		// Follow endpoints (public + authenticated)
+		// Follow (authenticated only)
 		Fictop_AJAX_Security::register_ajax_handler(
 			'fictop_toggle_follow',
 			array( __CLASS__, 'ajax_toggle_follow' ),
-			false, // Allow anonymous
+			true, // Require login
 			array(
 				'rate_limit'  => true,
 				'capability'  => 'read',
 			)
 		);
 
-		// Legacy: email subscription handler removed in 1.8.0.
-		// Email subscription is now handled via the follow toggle with optional email param.
+		// Email updates for visitors without an account
+		Fictop_AJAX_Security::register_ajax_handler(
+			'fictop_subscribe_email',
+			array( __CLASS__, 'ajax_subscribe_email' ),
+			false, // Allow anonymous
+			array(
+				'rate_limit'  => true,
+				'capability'  => 'read',
+			)
+		);
 
 		// Batch stats loading (public + authenticated)
 		Fictop_AJAX_Security::register_ajax_handler(
@@ -85,7 +93,7 @@ class Fictop_AJAX_Handlers {
 			)
 		);
 
-		// Sync localStorage interactions on login (authenticated only)
+		// What a visitor did in this browser before logging in (authenticated only)
 		Fictop_AJAX_Security::register_ajax_handler(
 			'fictop_sync_interactions',
 			array( __CLASS__, 'ajax_sync_interactions' ),
@@ -841,7 +849,7 @@ class Fictop_AJAX_Handlers {
 	}
 
 	/**
-	 * AJAX: Sync localStorage interactions with database.
+	 * AJAX: Give the account what its reader did in this browser before logging in.
 	 *
 	 * Authenticated users only.
 	 *
@@ -849,40 +857,20 @@ class Fictop_AJAX_Handlers {
 	 * @return void Sends JSON response.
 	 */
 	public static function ajax_sync_interactions() {
-		$params = Fictop_AJAX_Security::get_ajax_parameters(
-			array(),
-			array( 'local_data', 'anonymous_uuid' )
-		);
+		$params = Fictop_AJAX_Security::get_ajax_parameters( array(), array( 'read_revisions', 'anonymous_uuid', 'chapter_id' ) );
 
-		if ( is_wp_error( $params ) ) {
-			Fictop_AJAX_Security::send_error_response(
-				$params->get_error_code(),
-				$params->get_error_message(),
-				400
-			);
-		}
+		$user_id        = get_current_user_id();
+		$read_revisions = isset( $params['read_revisions'] ) && is_array( $params['read_revisions'] ) ? array_filter( $params['read_revisions'], 'is_string' ) : array();
+		$chapter_id     = absint( $params['chapter_id'] ?? 0 );
 
-		$user_id = get_current_user_id();
-		$local_raw = isset( $params['local_data'] ) ? $params['local_data'] : array();
-		$local_data = array();
+		Fictop_Interactions::receive_visitor_data( $user_id, $read_revisions, (string) ( $params['anonymous_uuid'] ?? '' ) );
 
-		if ( is_string( $local_raw ) && '' !== $local_raw ) {
-			$decoded = json_decode( $local_raw, true );
-			$local_data = is_array( $decoded ) ? $decoded : array();
-		} elseif ( is_array( $local_raw ) ) {
-			$local_data = $local_raw;
-		}
-
-		$anonymous_uuid = isset( $params['anonymous_uuid'] ) ? sanitize_text_field( $params['anonymous_uuid'] ) : '';
-		$result = Fictop_Interactions::sync_on_login( $user_id, $local_data, $anonymous_uuid );
-		Fictop_AJAX_Security::send_success_response(
-			$result,
-			__( 'Interactions synchronized successfully.', 'fictopolis' )
-		);
+		$states = Fictop_Interactions::get_user_states( $user_id, array( $chapter_id ) );
+		Fictop_AJAX_Security::send_success_response( array( 'chapter' => (object) ( $states[ $chapter_id ] ?? array() ) ) );
 	}
 
 	/**
-	 * AJAX: Toggle follow
+	 * AJAX: Follow or unfollow a story, series or author, or change the favorite chapters.
 	 *
 	 * Authenticated users only.
 	 *
@@ -890,121 +878,70 @@ class Fictop_AJAX_Handlers {
 	 * @return void Sends JSON response.
 	 */
 	public static function ajax_toggle_follow() {
-		// Get and validate parameters
-		$params = Fictop_AJAX_Security::get_ajax_parameters(
-			array( 'post_id' ),
-			array( 'follow_type', 'anonymous_uuid', 'email' )
-		);
+		$params = Fictop_AJAX_Security::get_ajax_parameters( array( 'post_id' ), array( 'follow_type' ) );
 
 		if ( is_wp_error( $params ) ) {
-			Fictop_AJAX_Security::send_error_response(
-				$params->get_error_code(),
-				$params->get_error_message(),
-				400
-			);
+			Fictop_AJAX_Security::send_error_response( $params->get_error_code(), $params->get_error_message(), 400 );
 		}
 
-		$post_id        = absint( $params['post_id'] );
-		$user_id        = get_current_user_id();
-		$anonymous_uuid = isset( $params['anonymous_uuid'] ) ? sanitize_text_field( $params['anonymous_uuid'] ) : '';
-		$follow_type    = isset( $params['follow_type'] ) ? sanitize_key( $params['follow_type'] ) : 'post';
+		$post_id   = absint( $params['post_id'] );
+		$is_author = 'author' === ( $params['follow_type'] ?? '' );
+		$result    = $is_author
+			? Fictop_Follows::toggle_author_follow( get_current_user_id(), $post_id )
+			: Fictop_Follows::toggle_follow( get_current_user_id(), $post_id );
 
-		if ( ! in_array( $follow_type, array( 'post', 'author' ), true ) ) {
-			$follow_type = 'post';
+		if ( ! $result['success'] ) {
+			Fictop_AJAX_Security::send_error_response( 'follow_failed', $result['error'], 400 );
 		}
 
-		// Toggle follow
-		if ( 'author' === $follow_type ) {
-			$result = Fictop_Follows::toggle_author_follow( $user_id, $post_id, $anonymous_uuid );
+		if ( 'fictopolis_chapter' === get_post_type( $post_id ) && ! $is_author ) {
+			$message = $result['is_followed'] ? __( 'Added to your favorites.', 'fictopolis' ) : __( 'Removed from your favorites.', 'fictopolis' );
 		} else {
-			$result = Fictop_Follows::toggle_follow( $user_id, $post_id, $anonymous_uuid );
+			$message = $result['is_followed'] ? __( 'Follow added!', 'fictopolis' ) : __( 'Follow removed.', 'fictopolis' );
 		}
 
-		if ( ! isset( $result['success'] ) || ! $result['success'] ) {
-			Fictop_AJAX_Security::send_error_response(
-				'follow_failed',
-				isset( $result['error'] ) ? $result['error'] : __( 'Failed to toggle follow.', 'fictopolis' ),
-				400
-			);
-		}
-
-		// Determine the story ID (for email subscription operations).
-		$post          = 'author' === $follow_type ? null : get_post( $post_id );
-		$story_id      = $post_id;
-		$target_id     = $post_id;
-		$email_type    = 'author' === $follow_type ? 'author' : 'story';
-		$follow_count  = 0;
-
-		if ( 'author' !== $follow_type ) {
-			if ( $post && 'fictopolis_chapter' === $post->post_type && $post->post_parent ) {
-				$story_id = absint( $post->post_parent );
-			}
-			if ( $post && Fictop_Series::POST_TYPE === $post->post_type ) {
-				$email_type = 'series';
-			}
-			$target_id    = $story_id;
-			$follow_count = Fictop_Follows::get_follow_count( $story_id );
-		} else {
-			$follow_count = Fictop_Follows::get_author_follow_count( $post_id );
-		}
-
-		// Handle email subscription based on follow state.
-		$email_message      = '';
-		$email_unsubscribed = false;
-		$unsubscribed_email = '';
-
-		if ( ! empty( $params['email'] ) && class_exists( 'Fictop_Email_Subscriptions' ) ) {
-			$email = sanitize_email( $params['email'] );
-
-			if ( is_email( $email ) ) {
-				if ( $result['is_followed'] ) {
-					// Follow: subscribe email to story updates.
-					$sub_result = Fictop_Email_Subscriptions::subscribe_from_follow( $email, $target_id, $email_type );
-					$email_message = is_wp_error( $sub_result ) ? $sub_result->get_error_message() : $sub_result['message'];
-				} else {
-					// Unfollow: remove email subscription if it exists.
-					$email_unsubscribed = Fictop_Email_Subscriptions::unsubscribe_on_unfollow( $email, $target_id, $email_type );
-					if ( $email_unsubscribed ) {
-						$unsubscribed_email = $email;
-					}
-				}
-			}
-		}
-
-		// Build response message.
-		if ( $result['is_followed'] ) {
-			$message = trim( __( 'Follow added!', 'fictopolis' ) . ' ' . $email_message );
-		} elseif ( $email_unsubscribed ) {
-			$message = sprintf(
-				/* translators: %s: email address */
-				__( 'Unfollow successful. "%s" will no longer receive email alerts.', 'fictopolis' ),
-				$unsubscribed_email
-			);
-		} else {
-			$message = __( 'Follow removed.', 'fictopolis' );
-		}
-
-		// Return success
-		Fictop_AJAX_Security::send_success_response(
-			array(
-				'is_followed'        => $result['is_followed'],
-				'email_unsubscribed' => $email_unsubscribed,
-				'follow_count'       => $follow_count,
-				'story_id'           => $story_id,
-				'follow_type'        => $follow_type,
-			),
-			$message
-		);
+		Fictop_AJAX_Security::send_success_response( array( 'is_followed' => $result['is_followed'] ), $message );
 	}
 
-	// ajax_subscribe_email() removed in 1.8.0 — email subscription
-	// is now handled via the follow toggle with optional email param.
+	/**
+	 * AJAX: Ask for email updates about a story, series or author without an account.
+	 *
+	 * @return void Sends JSON response.
+	 */
+	public static function ajax_subscribe_email() {
+		$params = Fictop_AJAX_Security::get_ajax_parameters( array( 'email', 'target_id', 'target_type' ) );
+
+		if ( is_wp_error( $params ) ) {
+			Fictop_AJAX_Security::send_error_response( $params->get_error_code(), $params->get_error_message(), 400 );
+		}
+
+		$target_id = absint( $params['target_id'] );
+		$types     = array(
+			'fictopolis_story'       => 'story',
+			Fictop_Series::POST_TYPE => 'series',
+		);
+		if ( 'author' === $params['target_type'] ) {
+			$exists = (bool) get_userdata( $target_id );
+		} else {
+			$exists = 'publish' === get_post_status( $target_id ) && ( $types[ get_post_type( $target_id ) ] ?? '' ) === $params['target_type'];
+		}
+		if ( ! $exists ) {
+			Fictop_AJAX_Security::send_error_response( 'not_found', __( 'Post not found', 'fictopolis' ), 404 );
+		}
+
+		$result = Fictop_Email_Subscriptions::subscribe( $params['email'], $target_id, $params['target_type'] );
+		if ( is_wp_error( $result ) ) {
+			Fictop_AJAX_Security::send_error_response( $result->get_error_code(), $result->get_error_message(), 400 );
+		}
+
+		Fictop_AJAX_Security::send_success_response( array( 'status' => $result['status'] ), $result['message'] );
+	}
 
 	/**
 	 * AJAX: Get chapter statistics in batch
 	 *
 	 * Optimized batch loading to prevent N+1 queries.
-	 * Returns ratings, likes, and user-specific states for multiple chapters.
+	 * Returns ratings and likes for multiple chapters.
 	 *
 	 * @since 1.0.15
 	 * @return void Sends JSON response.
@@ -1046,38 +983,10 @@ class Fictop_AJAX_Handlers {
 		}
 
 		$stats = Fictop_Interactions::batch_get_chapter_stats( $chapter_ids );
-		$user_states = array();
-
-		if ( is_user_logged_in() ) {
-			$user_id = get_current_user_id();
-			$all_user_interactions = Fictop_Interactions::get_all_user_interactions( $user_id );
-
-			foreach ( (array) $all_user_interactions as $key => $entry ) {
-				if ( ! is_array( $entry ) || ! preg_match( '/^story_(\d+)_chapter_(\d+)$/', (string) $key, $matches ) ) {
-					continue;
-				}
-
-				$chapter_id = absint( $matches[2] ?? 0 );
-				if ( ! $chapter_id || ! in_array( $chapter_id, $chapter_ids, true ) ) {
-					continue;
-				}
-
-				$user_states[ $chapter_id ] = array(
-					'like'    => ! empty( $entry['like'] ),
-					'dislike' => ! empty( $entry['dislike'] ),
-					'rating'  => isset( $entry['rating'] ) ? floatval( $entry['rating'] ) : null,
-					'read'    => ! empty( $entry['read'] ),
-					'viewed'  => true,
-				);
-			}
-		}
 
 		// Return stats
 		Fictop_AJAX_Security::send_success_response(
-			array(
-				'stats'       => $stats,
-				'user_states' => $user_states,
-			),
+			array( 'stats' => $stats ),
 			__( 'Stats loaded successfully.', 'fictopolis' )
 		);
 	}

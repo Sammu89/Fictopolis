@@ -1754,7 +1754,7 @@ class Fictop_Import {
 
 		$post_ids = implode( ',', array_map( 'intval', array_merge( array( $story_id ), self::get_chapter_ids( $story_id ) ) ) );
 		// phpcs:disable WordPress.DB.PreparedSQL -- The IDs are integers.
-		$follows  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE interaction_type = 'follow' AND chapter_id IN ({$post_ids})" );
+		$follows  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE interaction_type = 'follow' AND chapter_id = " . (int) $story_id );
 		$comments = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = '1' AND comment_post_ID IN ({$post_ids})" );
 		// phpcs:enable
 

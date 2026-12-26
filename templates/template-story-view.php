@@ -37,7 +37,7 @@ function fictop_get_default_story_view_template( $layout ) {
 		<figure class="fictop-story-featured-image">[fic-story-cover]</figure>
 		<header class="fictop-story-header">
 			[fic-story-fandoms]
-			[fic-story-title with-badge dates="false"]
+			[fic-story-title dates="false"]
 			<div class="fictop-story-meta-details">
 				[fic-story-age-badge]
 				<div class="fictop-story-meta-details-left">[fic-story-genres]</div>

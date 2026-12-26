@@ -64,10 +64,9 @@ class Fictop_Email_Subscriptions {
 	 * @param string $email             Email address.
 	 * @param int    $target_id         Story ID or Author ID.
 	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
-	 * @param string $source            Source of subscription: 'form', 'api', 'follow', etc.
 	 * @return array|WP_Error Result array on success, WP_Error on failure.
 	 */
-	public static function subscribe( $email, $target_id, $subscription_type, $source = 'form' ) {
+	public static function subscribe( $email, $target_id, $subscription_type ) {
 		global $wpdb;
 
 		// Validate email
@@ -237,7 +236,7 @@ class Fictop_Email_Subscriptions {
 
 		if ( ! $subscription ) {
 			wp_die(
-				esc_html__( 'This link is no longer valid. Follow the story again to receive a new one.', 'fictopolis' ),
+				esc_html__( 'This link is no longer valid. Subscribe again to receive a new one.', 'fictopolis' ),
 				esc_html__( 'Email updates', 'fictopolis' ),
 				array( 'response' => 404 )
 			);
@@ -276,21 +275,6 @@ class Fictop_Email_Subscriptions {
 				gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - self::PENDING_DAYS * DAY_IN_SECONDS )
 			)
 		);
-	}
-
-	/**
-	 * Subscribe from follow modal (streamlined for follow flow).
-	 *
-	 * Creates an email subscription from the follow modal.
-	 *
-	 * @since 1.8.0
-	 * @param string $email    Email address.
-	 * @param int    $target_id Target ID.
-	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
-	 * @return array|WP_Error Result array on success, WP_Error on failure.
-	 */
-	public static function subscribe_from_follow( $email, $target_id, $subscription_type = 'story' ) {
-		return self::subscribe( $email, $target_id, $subscription_type, 'follow' );
 	}
 
 	/**
@@ -333,49 +317,6 @@ class Fictop_Email_Subscriptions {
 		do_action( 'fictop_email_unsubscribed', $email, $target_id, $subscription_type );
 
 		return true;
-	}
-
-	/**
-	 * Unsubscribe email from a followed target during unfollow (no token required)
-	 *
-	 * Used when a user actively unfollows via the UI.
-	 * Since this is an intentional user action (not an email link), no token is needed.
-	 *
-	 * @since 1.8.0
-	 * @param string $email    Email address.
-	 * @param int    $target_id Target ID.
-	 * @param string $subscription_type Subscription type: 'story', 'author' or 'series'.
-	 * @return bool True if a subscription was removed, false if none existed.
-	 */
-	public static function unsubscribe_on_unfollow( $email, $target_id, $subscription_type = 'story' ) {
-		global $wpdb;
-
-		$email             = sanitize_email( $email );
-		$target_id         = absint( $target_id );
-		$subscription_type = sanitize_key( $subscription_type );
-
-		if ( ! is_email( $email ) || ! $target_id || ! in_array( $subscription_type, array( 'story', 'author', 'series' ), true ) ) {
-			return false;
-		}
-
-		$table_name = $wpdb->prefix . 'fictop_email_subscriptions';
-
-		$result = $wpdb->delete(
-			$table_name,
-			array(
-				'email'             => $email,
-				'target_id'         => $target_id,
-				'subscription_type' => $subscription_type,
-			),
-			array( '%s', '%d', '%s' )
-		);
-
-		if ( $result > 0 ) {
-			do_action( 'fictop_email_unsubscribed', $email, $target_id, $subscription_type );
-			return true;
-		}
-
-		return false;
 	}
 
 	/**

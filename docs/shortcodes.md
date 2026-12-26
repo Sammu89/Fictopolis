@@ -38,7 +38,7 @@ Numbers end in `-count`, dates are `-published` and `-updated`, and lists end in
 
 **Interactive Shortcodes** provide user interaction capabilities:
 - `[fic-chapter-rating-form]` - 1-5 star rating for individual chapters.
-- `[fic-action-buttons]` - Action buttons for the current story, chapter or author profile: follow or bookmark, like, mark as read, share, report, edit.
+- `[fic-action-buttons]` - Action buttons for the current story, chapter or author profile: follow (or subscribe by email, without an account), favorite, like, mark as read, share, report, edit.
 
 **Navigation Shortcodes** provide reading navigation:
 - `[fic-chapter-nav]` - Previous/Next chapter buttons plus dropdown chapter selector.

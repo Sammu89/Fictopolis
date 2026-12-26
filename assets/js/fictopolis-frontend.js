@@ -1312,13 +1312,6 @@
 		 * Update aria attributes with user interactions
 		 */
 		initAriaStateManagement: function() {
-			// Update aria-pressed on toggle buttons
-			$(document).on('click', '.fictop-follow-button', function() {
-				const $button = $(this);
-				const isPressed = $button.attr('aria-pressed') === 'true';
-				$button.attr('aria-pressed', !isPressed);
-			});
-
 			// Set aria-busy on forms during submission
 			$(document).on('submit', 'form', function() {
 				const $form = $(this);

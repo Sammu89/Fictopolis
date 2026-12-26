@@ -100,8 +100,8 @@ class Fictop_Pieces {
 			'buttons'    => array(
 				'label'  => __( 'Buttons and comments', 'fictopolis' ),
 				'pieces' => array(
-					'fic-action-buttons' => array( __( 'Buttons of the page', 'fictopolis' ), __( 'Follow, share, RSS, report', 'fictopolis' ) ),
-					'fic-story-follow-button'       => array( __( 'Follow', 'fictopolis' ), __( 'Only the button to follow', 'fictopolis' ) ),
+					'fic-action-buttons' => array( __( 'Buttons of the page', 'fictopolis' ), __( 'Follow or subscribe, share, RSS, report', 'fictopolis' ) ),
+					'fic-story-follow-button'       => array( __( 'Follow', 'fictopolis' ), __( 'Only the button to follow or subscribe', 'fictopolis' ) ),
 					'fic-story-comments'            => array( __( 'Comments', 'fictopolis' ), __( 'Read and write comments', 'fictopolis' ) ),
 				),
 			),
@@ -140,6 +140,7 @@ class Fictop_Pieces {
 					'fic-chapter-length'           => array( __( 'Words and reading time', 'fictopolis' ), __( 'Example: 1,200 words, 5 min', 'fictopolis' ) ),
 					'fic-chapter-published' => array( __( 'Publication date', 'fictopolis' ), __( 'When it was published', 'fictopolis' ) ),
 					'fic-chapter-updated'   => array( __( 'Last update', 'fictopolis' ), __( 'Only shows if it changed later', 'fictopolis' ) ),
+					'fic-chapter-state'     => array( __( 'Read and favorite', 'fictopolis' ), __( 'Says if the reader read it or has it in the favorites', 'fictopolis' ) ),
 					'fic-chapter-view-count'       => array( __( 'Views', 'fictopolis' ), __( 'How many times it was seen', 'fictopolis' ) ),
 					'fic-chapter-translations'     => array( __( 'Translations', 'fictopolis' ), __( 'The chapter in other languages', 'fictopolis' ) ),
 				),
@@ -158,7 +159,7 @@ class Fictop_Pieces {
 				'pieces' => array(
 					'fic-chapter-rating-form'       => array( __( 'Rate', 'fictopolis' ), __( 'The stars for the reader to vote', 'fictopolis' ) ),
 					'fic-chapter-like-dislike'       => array( __( 'Like and dislike', 'fictopolis' ), __( 'The like buttons', 'fictopolis' ) ),
-					'fic-action-buttons' => array( __( 'Buttons of the page', 'fictopolis' ), __( 'Bookmark, mark as read, share, report', 'fictopolis' ) ),
+					'fic-action-buttons' => array( __( 'Buttons of the page', 'fictopolis' ), __( 'Favorite, mark as read, share, report', 'fictopolis' ) ),
 					'fic-chapter-comments'          => array( __( 'Comments', 'fictopolis' ), __( 'Read and write comments', 'fictopolis' ) ),
 				),
 			),

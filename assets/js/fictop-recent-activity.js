@@ -1,7 +1,7 @@
 /**
  * Fictop Recent Activity - localStorage-based activity tracker
  *
- * Tracks user actions (browse, read, rate, like, bookmark, comment, login, logout)
+ * Tracks user actions (browse, read, rate, like, follow, favorite, comment, login, logout)
  * entirely in localStorage. No server storage. Renders to the dashboard widget.
  *
  * @package Fictopolis
@@ -13,7 +13,8 @@
 
 	const { __, sprintf } = wp.i18n;
 
-	var STORAGE_KEY = 'fictop_recent_activity';
+	// Each account has its own.
+	var STORAGE_KEY = 'fictop_recent_activity' + (Number(fictopAjax.userId) ? '_' + fictopAjax.userId : '');
 	var MAX_ENTRIES = 200;
 	var PAGE_SIZE = 20;
 
@@ -146,21 +147,9 @@
 		return normalized;
 	}
 
-	function getCleanElementText(selector, removeSelectors) {
+	function getElementText(selector) {
 		var el = document.querySelector(selector);
-		if (!el) {
-			return '';
-		}
-
-		var clone = el.cloneNode(true);
-		(removeSelectors || []).forEach(function(removeSelector) {
-			var matches = clone.querySelectorAll(removeSelector);
-			for (var i = 0; i < matches.length; i++) {
-				matches[i].remove();
-			}
-		});
-
-		return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
+		return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
 	}
 
 	function getTargetKey(entry) {
@@ -287,8 +276,8 @@
 			rate:             'dashicons-star-filled',
 			like:             'dashicons-thumbs-up',
 			dislike:          'dashicons-thumbs-down',
-			bookmark_story:   'dashicons-heart',
-			bookmark_chapter: 'dashicons-bookmark',
+			follow:           'dashicons-bell',
+			favorite:         'dashicons-heart',
 			comment:          'dashicons-admin-comments',
 			report:           'dashicons-flag',
 			login:            'dashicons-admin-users',
@@ -347,17 +336,13 @@
 				/* translators: %s: story or chapter */
 				return sprintf(__('You disliked %s', 'fictopolis'), chapterLink || storyLink);
 
-			case 'bookmark_story':
-				/* translators: %s: story or chapter */
-				return sprintf(__('You bookmarked %s', 'fictopolis'), storyLink);
+			case 'follow':
+				/* translators: %s: story, series or author */
+				return sprintf(__('You followed %s', 'fictopolis'), storyLink);
 
-			case 'bookmark_chapter':
-				if (chapterLink && storyLink) {
-					/* translators: 1: chapter, 2: story */
-					return sprintf(__('You bookmarked %1$s of %2$s', 'fictopolis'), chapterLink, storyLink);
-				}
-				/* translators: %s: story or chapter */
-				return sprintf(__('You bookmarked %s', 'fictopolis'), chapterLink || storyLink);
+			case 'favorite':
+				/* translators: %s: chapter */
+				return sprintf(__('You added %s to your favorites', 'fictopolis'), chapterLink);
 
 			case 'comment':
 				if (chapterLink && storyLink) {
@@ -617,11 +602,7 @@
 			// Detect if we're on a chapter page (chapterId > 0) vs story page
 			if (ctx.chapterId > 0) {
 				// Chapter page
-				ctx.chapterTitle = getCleanElementText('.fictop-chapter-title', [
-					'.fictop-badge',
-					'.fictop-read-indicator',
-					'.screen-reader-text'
-				]) || (ctx.shareTitle || document.title || '').replace(/\s*[|\-–]\s.+$/, '');
+				ctx.chapterTitle = getElementText('.fictop-chapter-title') || (ctx.shareTitle || document.title || '').replace(/\s*[|\-–]\s.+$/, '');
 				ctx.chapterUrl = ctx.shareUrl || window.location.href;
 
 				// Try to find the story title from the story title element
@@ -672,11 +653,7 @@
 		}
 
 		if (ctx.chapterId > 0) {
-			ctx.chapterTitle = getCleanElementText('.fictop-chapter-title', [
-				'.fictop-badge',
-				'.fictop-read-indicator',
-				'.screen-reader-text'
-			]) || (ctx.shareTitle || document.title || '').replace(/\s*[|\-–]\s.+$/, '');
+			ctx.chapterTitle = getElementText('.fictop-chapter-title') || (ctx.shareTitle || document.title || '').replace(/\s*[|\-–]\s.+$/, '');
 			ctx.chapterUrl = ctx.shareUrl || window.location.href;
 
 			var storyTitleEl = document.querySelector('.fictop-chapter-story-context a, .fictop-story-title-link, .fictop-chapter-story-context');
@@ -813,28 +790,25 @@
 			}
 		}, true);
 
-		// ----- Follow / Bookmark tracking -----
+		// ----- Follow and favorite tracking -----
 		document.addEventListener('click', function(e) {
-			var followBtn = e.target.closest('.fictop-follow-button, .fictop-button-follow');
+			var followBtn = e.target.closest('.fictop-button-follow, .fictop-button-favorite');
 			if (!followBtn) { return; }
 
-			var fCtx = getContextFromButton(followBtn);
+			// The other handler of the click changes the button first.
 			setTimeout(function() {
-				if (typeof FictopLocalStore !== 'undefined') {
-					var fEntry = FictopLocalStore.getChapter(fCtx.storyId, fCtx.chapterId) || {};
-					if (fEntry.follow) {
-						var isChapter = fCtx.chapterId > 0;
-						var logType = isChapter ? 'bookmark_chapter' : 'bookmark_story';
-						if (shouldLog(logType, fCtx.storyId + ':' + fCtx.chapterId)) {
-							FictopRecentActivity.log(logType, {
-								storyTitle: fCtx.storyTitle || '',
-								storyUrl: fCtx.storyUrl || '',
-								chapterTitle: isChapter ? (fCtx.chapterTitle || '') : '',
-								chapterUrl: isChapter ? (fCtx.chapterUrl || '') : ''
-							});
-						}
-					}
+				var logType = followBtn.dataset.action;
+				if (!followBtn.classList.contains('fictop-button-followed') || !shouldLog(logType, followBtn.dataset.followType + ':' + followBtn.dataset.postId)) {
+					return;
 				}
+
+				var fCtx = getContextFromButton(followBtn);
+				FictopRecentActivity.log(logType, {
+					storyTitle: fCtx.storyTitle || fCtx.shareTitle || '',
+					storyUrl: fCtx.storyUrl || fCtx.shareUrl || '',
+					chapterTitle: fCtx.chapterTitle || '',
+					chapterUrl: fCtx.chapterUrl || ''
+				});
 			}, 50);
 		}, true);
 

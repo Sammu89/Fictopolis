@@ -517,14 +517,11 @@ class Fictop_Featured_Stories {
 	 * @param int $story_id Story post ID.
 	 * @return string HTML or empty string.
 	 */
-	public static function render_star_badge( $story_id ) {
-		if ( ! self::is_featured( $story_id ) ) {
-			return '';
-		}
+	public static function render_badge( $story_id ) {
+		$is_featured = self::is_featured( $story_id );
 
-		return '<span class="fictop-featured-star" aria-label="' . esc_attr__( 'Featured story', 'fictopolis' ) . '" title="' . esc_attr__( 'Featured', 'fictopolis' ) . '">' .
-			'<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' .
-		'</span>';
+		// The button to feature the story shows and hides it.
+		return $is_featured || self::can_user_feature() ? fictop_get_state_html( 'featured', $story_id, $is_featured ) : '';
 	}
 
 	/**
@@ -559,11 +556,11 @@ class Fictop_Featured_Stories {
 			function_exists( 'fictop_get_button_content_markup' )
 				? fictop_get_button_content_markup(
 					$is_featured ? __( 'Featured', 'fictopolis' ) : __( 'Feature', 'fictopolis' ),
-					'dashicons-star-filled'
+					'dashicons-awards'
 				)
 				: fictop_get_button_content_markup(
 					$is_featured ? __( 'Featured', 'fictopolis' ) : __( 'Feature', 'fictopolis' ),
-					'dashicons-star-filled'
+					'dashicons-awards'
 				)
 		);
 	}

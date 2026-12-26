@@ -1107,6 +1107,11 @@ function fictop_get_story_card_html( $story_id ) {
 	$lists_use_rows = Fictop_Layouts::lists_use( 'rows' );
 	$shows_likes    = Fictop_Display::shows( 'list', 'likes' ) && Fictop_Settings::get_setting( 'enable_likes', true );
 
+	$states = Fictop_Featured_Stories::is_featured( $story_id ) ? fictop_get_state_html( 'featured', $story_id, true ) : '';
+	if ( Fictop_Follows::visitor_follows_story( $story_id ) ) {
+		$states .= fictop_get_state_html( 'following', $story_id, true );
+	}
+
 	// The card and the window of its details both start with these
 	ob_start();
 	?>
@@ -1138,11 +1143,6 @@ function fictop_get_story_card_html( $story_id ) {
 		<?php endif; ?>
 
 		<h2 class="fictop-story-card-title search-story-card-title">
-			<?php echo Fictop_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
-			<span class="fictop-badge fictop-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>" title="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>">
-				<span class="dashicons dashicons-heart" aria-hidden="true"></span>
-				<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fictopolis' ); ?></span>
-			</span>
 			<a href="<?php echo esc_url( $story_url ); ?>"><?php echo esc_html( $story_title ); ?></a>
 		</h2>
 
@@ -1163,6 +1163,10 @@ function fictop_get_story_card_html( $story_id ) {
 					<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fictopolis' ), esc_html( Fictop_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
 				<?php endif; ?>
 			</p>
+		<?php endif; ?>
+
+		<?php if ( '' !== $states ) : ?>
+			<p class="search-story-card-states"><?php echo $states; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></p>
 		<?php endif; ?>
 
 		<div class="search-story-card-facts">
@@ -1205,7 +1209,7 @@ function fictop_get_story_card_html( $story_id ) {
 	$numbers = array(
 		'views'     => array( 'visibility', $story_views, $views_help, true ),
 		'likes'     => array( 'thumbs-up', $story_likes, $likes_help, $shows_likes ),
-		'followers' => array( 'heart', $story_follows, $follows_help, true ),
+		'followers' => array( 'bell', $story_follows, $follows_help, true ),
 	);
 	?>
 	<p class="search-story-card-numbers">
