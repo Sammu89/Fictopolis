@@ -124,7 +124,7 @@ class CustomizerTest extends Fictop_Test_Case {
 		wp_set_sidebars_widgets( array( $general => array( 'search-2' ) ) );
 		$this->assertSame( $general, Fictop_Columns::get_area( 'story' ) );
 		$this->assertSame( $general, Fictop_Columns::get_area( '' ) );
-		$this->assertSame( '', Fictop_Columns::get_area( 'chapter' ), 'Chapters start without a column.' );
+		$this->assertSame( $general, Fictop_Columns::get_area( 'chapter' ) );
 
 		wp_set_sidebars_widgets( array( $general => array( 'search-2' ), Fictop_Columns::AREAS['story'] => array( 'search-3' ) ) );
 		$this->assertSame( Fictop_Columns::AREAS['story'], Fictop_Columns::get_area( 'story' ) );
