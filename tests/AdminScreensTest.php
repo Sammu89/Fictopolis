@@ -259,6 +259,17 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertSame( Fictop_Email_Templates::get_default_template( 'new_comment' ), Fictop_Email_Templates::get_template( 'new_comment' ) );
 	}
 
+	public function test_each_email_can_be_turned_off() {
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'fictop_emails_on' );
+		$this->assertStringEndsWith( '&tab=emails&updated=true', $this->send_form( array( 'Fictop_Emails_Admin', 'save_on' ), array( 'fictop_on' => array( 'new_chapter', 'other' ) ) ) );
+		$this->assertTrue( Fictop_Email_Templates::is_on( 'new_chapter' ) );
+		$this->assertFalse( Fictop_Email_Templates::is_on( 'story_finished' ) );
+		$this->assertSame( 1, substr_count( $this->render( array( 'Fictop_Emails_Admin', 'render' ) ), "checked='checked'" ) );
+
+		$this->send_form( array( 'Fictop_Emails_Admin', 'save_on' ), array() );
+		$this->assertFalse( Fictop_Email_Templates::is_on( 'new_chapter' ) );
+	}
+
 	public function test_menu_follows_the_role_and_the_individual_use() {
 		$this->set_permalink_structure( '/%postname%/' );
 		update_option( 'fictop_wizard_completed', true );

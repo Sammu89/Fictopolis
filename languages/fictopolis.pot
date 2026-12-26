@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T04:24:10+00:00\n"
-"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.73\n"
+"POT-Creation-Date: 2026-12-26T04:27:28+00:00\n"
+"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.74\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
 "X-Domain: fictopolis\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -51,15 +51,17 @@ msgid "Search"
 msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:87
-#: includes/admin/class-fictop-emails-admin.php:74
+#: includes/admin/class-fictop-emails-admin.php:84
 #: includes/admin/class-fictop-options-admin.php:872
 msgid "Change"
 msgstr ""
@@ -71,7 +73,8 @@ msgstr ""
 #: includes/admin/class-fictop-classification-list.php:94
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:186
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:269
-#: includes/admin/class-fictop-emails-admin.php:201
+#: includes/admin/class-fictop-emails-admin.php:91
+#: includes/admin/class-fictop-emails-admin.php:216
 #: includes/admin/class-fictop-fandoms-admin.php:216
 #: includes/admin/class-fictop-fandoms-admin.php:240
 #: includes/admin/class-fictop-languages-admin.php:115
@@ -129,7 +132,7 @@ msgstr ""
 #: includes/class-fictop-stories-table.php:834
 #: includes/class-fictop-users-admin.php:413
 #: includes/functions.php:6365
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1260
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1261
 #: templates/modal-warnings.php:67
 #: templates/template-edit-profile.php:254
 #: templates/template-story-form.php:1186
@@ -139,7 +142,7 @@ msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:173
 #: includes/admin/class-fictop-classification-list.php:201
-#: includes/admin/class-fictop-emails-admin.php:291
+#: includes/admin/class-fictop-emails-admin.php:306
 #: includes/admin/class-fictop-fandoms-admin.php:999
 #: includes/class-fictop-ajax-handlers.php:303
 #: includes/class-fictop-ajax-handlers.php:436
@@ -176,7 +179,8 @@ msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:196
 #: includes/admin/class-fictop-docs-admin.php:52
-#: includes/admin/class-fictop-emails-admin.php:285
+#: includes/admin/class-fictop-emails-admin.php:300
+#: includes/admin/class-fictop-emails-admin.php:327
 #: includes/admin/class-fictop-export-import-admin.php:59
 #: includes/admin/class-fictop-export-import-admin.php:250
 #: includes/admin/class-fictop-fandoms-admin.php:54
@@ -406,7 +410,7 @@ msgid "Loading&hellip;"
 msgstr ""
 
 #: includes/admin/class-fictop-docs-admin.php:139
-#: includes/admin/class-fictop-emails-admin.php:314
+#: includes/admin/class-fictop-emails-admin.php:347
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -418,54 +422,66 @@ msgstr ""
 msgid "Documentation file not found."
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:33
+#: includes/admin/class-fictop-emails-admin.php:34
 msgid "To the author, when someone comments"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:34
+#: includes/admin/class-fictop-emails-admin.php:35
 msgid "To who wrote the comment"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:35
+#: includes/admin/class-fictop-emails-admin.php:36
 msgid "To who follows the story or the author"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:36
+#: includes/admin/class-fictop-emails-admin.php:37
 msgid "To who follows the chapter or the author"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:37
+#: includes/admin/class-fictop-emails-admin.php:38
 msgid "To who follows the author"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:38
+#: includes/admin/class-fictop-emails-admin.php:39
 msgid "To who follows the series"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
 msgstr ""
 
 #. translators: %s: type of email, such as "New Comment"
-#: includes/admin/class-fictop-emails-admin.php:74
+#: includes/admin/class-fictop-emails-admin.php:84
 #, php-format
 msgid "Change: %s"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:82
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:96
 msgid "All the emails of the last 7 days went out."
 msgstr ""
 
 #. translators: %s: number of emails
-#: includes/admin/class-fictop-emails-admin.php:109
+#: includes/admin/class-fictop-emails-admin.php:124
 #: includes/admin/class-fictop-health.php:95
 #, php-format
 msgid "%s email did not go out"
@@ -473,107 +489,107 @@ msgid_plural "%s emails did not go out"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-fictop-emails-admin.php:110
+#: includes/admin/class-fictop-emails-admin.php:125
 msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:113
+#: includes/admin/class-fictop-emails-admin.php:128
 msgid "See which"
 msgstr ""
 
 #. translators: %s: name of a person
-#: includes/admin/class-fictop-emails-admin.php:122
+#: includes/admin/class-fictop-emails-admin.php:137
 #, php-format
 msgid "To: %s"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:122
+#: includes/admin/class-fictop-emails-admin.php:137
 msgid "a reader without an account"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:149
+#: includes/admin/class-fictop-emails-admin.php:164
 msgid "Back to the list of emails"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:160
+#: includes/admin/class-fictop-emails-admin.php:175
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:164
+#: includes/admin/class-fictop-emails-admin.php:179
 msgid "Text of the email"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:187
+#: includes/admin/class-fictop-emails-admin.php:202
 msgid "The colors are the ones of the site."
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:188
+#: includes/admin/class-fictop-emails-admin.php:203
 msgid "Change them in Appearance"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:191
+#: includes/admin/class-fictop-emails-admin.php:206
 msgid "Words that fill themselves in"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:192
+#: includes/admin/class-fictop-emails-admin.php:207
 msgid "Tap one to put it in the text, where the cursor is. Example: \"Story title\" becomes \"My story\"."
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:202
+#: includes/admin/class-fictop-emails-admin.php:217
 msgid "See how it looks"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:203
+#: includes/admin/class-fictop-emails-admin.php:218
 msgid "Send me a test"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:204
+#: includes/admin/class-fictop-emails-admin.php:219
 msgid "Go back to the original text"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:209
-#: includes/admin/class-fictop-emails-admin.php:212
+#: includes/admin/class-fictop-emails-admin.php:224
+#: includes/admin/class-fictop-emails-admin.php:227
 msgid "How it looks"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:322
+#: includes/admin/class-fictop-emails-admin.php:355
 msgid "Author Name"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:323
+#: includes/admin/class-fictop-emails-admin.php:356
 msgid "Sample Story Title"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:325
+#: includes/admin/class-fictop-emails-admin.php:358
 #: includes/class-fictop-taxonomies.php:132
 msgid "Finished"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:326
+#: includes/admin/class-fictop-emails-admin.php:359
 msgid "Chapter 5: The Adventure Begins"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:328
+#: includes/admin/class-fictop-emails-admin.php:361
 msgid "Sample Series Title"
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:330
+#: includes/admin/class-fictop-emails-admin.php:363
 msgid "This is a great chapter! I cannot wait to see what happens next."
 msgstr ""
 
 #. translators: %s: subject of an email
-#: includes/admin/class-fictop-emails-admin.php:340
+#: includes/admin/class-fictop-emails-admin.php:373
 #, php-format
 msgid "Test: %s"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/admin/class-fictop-emails-admin.php:343
+#: includes/admin/class-fictop-emails-admin.php:376
 #, php-format
 msgid "The test was sent to %s."
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:345
+#: includes/admin/class-fictop-emails-admin.php:378
 msgid "The test did not go out. Ask the company that hosts your site if it can send emails."
 msgstr ""
 
@@ -1126,7 +1142,7 @@ msgstr ""
 #: includes/admin/class-fictop-log-admin.php:59
 #: includes/class-fictop-privacy.php:231
 #: includes/fictop-story-card.php:1261
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1252
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1253
 msgid "Details"
 msgstr ""
 
@@ -4167,7 +4183,7 @@ msgid "Choose a reason and optional details for the author before blocking this 
 msgstr ""
 
 #: includes/class-fictop-core.php:1735
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1242
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1243
 msgid "Select a reason:"
 msgstr ""
 
@@ -4922,7 +4938,7 @@ msgstr ""
 msgid "Rate and like the chapter"
 msgstr ""
 
-#: includes/class-fictop-email-queue.php:182
+#: includes/class-fictop-email-queue.php:189
 #: includes/class-fictop-users-admin.php:319
 #: includes/class-fictop-users-admin.php:426
 msgid "Reader"
@@ -5035,151 +5051,177 @@ msgstr ""
 msgid "You have been successfully unsubscribed from email updates."
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:107
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:157
 msgid "New comment on \"{{story_title}}\""
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:109
+#: includes/class-fictop-email-templates.php:159
 #: includes/class-fictop-notifications.php:605
 msgid "New Comment"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:110
+#: includes/class-fictop-email-templates.php:160
 msgid "{{author_name}} left a new comment on your story:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:115
+#: includes/class-fictop-email-templates.php:165
 msgid "{{author_name}} replied to your comment on \"{{story_title}}\""
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:117
+#: includes/class-fictop-email-templates.php:167
 msgid "New Reply"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:118
+#: includes/class-fictop-email-templates.php:168
 msgid "{{author_name}} replied to your comment on:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:123
+#: includes/class-fictop-email-templates.php:173
 msgid "New chapter in \"{{story_title}}\": {{chapter_title}}"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:125
+#: includes/class-fictop-email-templates.php:175
 msgid "New Chapter Published"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:126
+#: includes/class-fictop-email-templates.php:176
 msgid "{{author_name}} just published {{chapter_title}} in:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:130
+#: includes/class-fictop-email-templates.php:180
 msgid "Updated chapter in \"{{story_title}}\": {{chapter_title}}"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:132
+#: includes/class-fictop-email-templates.php:182
 msgid "Chapter Updated"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:133
+#: includes/class-fictop-email-templates.php:183
 msgid "{{author_name}} updated {{chapter_title}} in:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:137
+#: includes/class-fictop-email-templates.php:187
 msgid "\"{{story_title}}\" is now {{story_status}}"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:139
+#: includes/class-fictop-email-templates.php:189
 msgid "Story Status Changed"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:140
+#: includes/class-fictop-email-templates.php:190
 msgid "A story you follow by {{author_name}} is now {{story_status}}:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:144
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:208
 msgid "New story: \"{{story_title}}\" by {{author_name}}"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:146
+#: includes/class-fictop-email-templates.php:210
 msgid "New Story Published"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:147
+#: includes/class-fictop-email-templates.php:211
 msgid "{{author_name}} just published a new story:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:151
+#: includes/class-fictop-email-templates.php:215
 msgid "New story in the series \"{{series_title}}\": {{story_title}}"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:153
+#: includes/class-fictop-email-templates.php:217
 #: includes/class-fictop-notifications.php:618
 msgid "New Story in a Series"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:154
+#: includes/class-fictop-email-templates.php:218
 msgid "The series {{series_title}} has a new story by {{author_name}}:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:272
+#: includes/class-fictop-email-templates.php:336
 msgid "Name of who receives it"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:273
+#: includes/class-fictop-email-templates.php:337
 msgid "Name of who commented"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:273
+#: includes/class-fictop-email-templates.php:337
 msgid "Name of the author"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:274
+#: includes/class-fictop-email-templates.php:338
 #: includes/class-fictop-pieces.php:152
 msgid "Story title"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:277
+#: includes/class-fictop-email-templates.php:341
 #: includes/class-fictop-pieces.php:137
 msgid "Chapter title"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:280
+#: includes/class-fictop-email-templates.php:344
 msgid "Comment text"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:283
+#: includes/class-fictop-email-templates.php:347
 msgid "New status"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:286
+#: includes/class-fictop-email-templates.php:350
 msgid "Series title"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:288
+#: includes/class-fictop-email-templates.php:352
 msgid "Site name"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:353
+#: includes/class-fictop-email-templates.php:417
 msgid "Hello {{user_name}},"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:358
+#: includes/class-fictop-email-templates.php:422
 msgid "Comment:"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:363
+#: includes/class-fictop-email-templates.php:427
 msgid "Read Full Comment"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:363
+#: includes/class-fictop-email-templates.php:427
 msgid "Read Now"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:367
+#: includes/class-fictop-email-templates.php:431
 msgid "You received this email because you have notifications enabled for {{site_name}}."
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:368
+#: includes/class-fictop-email-templates.php:432
 msgid "Manage your notification preferences"
 msgstr ""
 
@@ -9881,8 +9923,8 @@ msgid "%s words"
 msgstr ""
 
 #: includes/fictop-story-card.php:1268
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1187
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1236
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1188
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1237
 #: templates/modal-warnings.php:61
 #: assets/js/fictopolis-admin.js:234
 #: assets/js/fictopolis-admin.js:929
@@ -10838,50 +10880,50 @@ msgstr ""
 msgid "Reporting is unavailable"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1188
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1189
 msgid "Would you like to receive email updates?"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1189
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1190
 #: assets/js/fictopolis-interactions.js:1057
 msgid "Get notified when new chapters become visible for this story."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1193
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1194
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:311
 #: templates/template-edit-profile.php:110
 msgid "Email Address"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1199
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1200
 msgid "your@email.com"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1206
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1207
 msgid "Follow & Subscribe"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1209
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1210
 msgid "Follow Only"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1238
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1239
 msgid "Report Content"
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1239
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1240
 msgid "Choose the reason that best matches the problem. Add more detail if needed. Details are required when selecting Other."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1253
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1254
 msgid "Tell the moderators what is wrong with this content."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1254
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1255
 msgid "Optional for all reasons except Other."
 msgstr ""
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1261
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1262
 msgid "Submit Report"
 msgstr ""
 
@@ -12352,40 +12394,40 @@ msgstr ""
 msgid "Notification Settings"
 msgstr ""
 
-#: templates/template-dashboard.php:901
-msgid "Email Notifications"
-msgstr ""
-
-#: templates/template-dashboard.php:905
+#: templates/template-dashboard.php:904
 msgid "Followed stories: new chapters and status changes"
 msgstr ""
 
-#: templates/template-dashboard.php:909
+#: templates/template-dashboard.php:905
 msgid "Followed chapters: chapter content updates"
 msgstr ""
 
-#: templates/template-dashboard.php:913
+#: templates/template-dashboard.php:906
 msgid "Followed authors: new stories and chapter updates"
 msgstr ""
 
-#: templates/template-dashboard.php:918
+#: templates/template-dashboard.php:907
 msgid "Followed series: new stories"
 msgstr ""
 
-#: templates/template-dashboard.php:923
-#: templates/template-dashboard.php:935
+#: templates/template-dashboard.php:908
+#: templates/template-dashboard.php:934
 msgid "New comments on my stories and replies to my comments"
 msgstr ""
 
-#: templates/template-dashboard.php:927
+#: templates/template-dashboard.php:915
+msgid "Email Notifications"
+msgstr ""
+
+#: templates/template-dashboard.php:926
 msgid "Dashboard Notifications"
 msgstr ""
 
-#: templates/template-dashboard.php:931
+#: templates/template-dashboard.php:930
 msgid "New chapter updates"
 msgstr ""
 
-#: templates/template-dashboard.php:939
+#: templates/template-dashboard.php:938
 msgid "Story update notifications"
 msgstr ""
 
@@ -13118,7 +13160,7 @@ msgstr ""
 msgid "Something went wrong. Reload the page and try again."
 msgstr ""
 
-#: assets/js/admin/options.js:18
+#: assets/js/admin/options.js:22
 msgid "Warning: Turning off co-authors will remove all co-author access to their stories. Every affected author and co-author will receive a notification. Co-author data will be preserved and can be restored by re-enabling this feature."
 msgstr ""
 

@@ -1579,6 +1579,12 @@ body.fictop-admin-modal-open {
 	}
 }
 
+.fictop-email-controls {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
 /* Members */
 .fictop-members-search input[type="search"] {
 	width: 100%;

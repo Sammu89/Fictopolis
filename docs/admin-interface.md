@@ -82,7 +82,7 @@ The width, the blocks and the items have several fields each. `Fictop_Customize_
 ## Settings > Emails
 In `includes/admin/class-fictop-emails-admin.php`:
 - The emails that the site could not send in the last 7 days.
-- The seven emails (`Fictop_Email_Templates::get_types()`), who receives each one, and a form to change its subject and text.
+- The emails (`Fictop_Email_Templates::get_types()`), who receives each one, a switch to stop it (`fictop_emails_off` has the ones that are off), and a form to change its subject and text. A finished and an abandoned story have their own email. The other changes of status share one. The notices in the dashboard do not depend on these switches.
 
 The stored templates have variables, such as `{{story_title}}`. The form shows them with common names (`Fictop_Email_Templates::get_words()`). They also have marks in the place of the colors of the site (`COLOR_MARKS`), so the emails follow the colors of the Customizer.
 

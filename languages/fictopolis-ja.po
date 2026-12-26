@@ -387,18 +387,6 @@ msgstr "作者のフォロワーへ"
 msgid "To who follows the series"
 msgstr "シリーズのフォロワーへ"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "作品のフォロワーへ。例: 「完結」になりました"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "メールの文章"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "これらのメールはサイトが自動で送ります。内容は変更できます。"
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13173,10 +13161,12 @@ msgid "Choose the widgets"
 msgstr "ウィジェットを選ぶ"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "すべてオンにする"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "すべてオフにする"
 
@@ -13632,3 +13622,53 @@ msgstr "作品を見つけやすくするために作者が付ける言葉です
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "例:「魔法学校」はページに表示され、入力ミスの「まほう学校」は、そう入力した人の検索にだけ役立ちます"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "作品をフォローしている人へ。例:休止中になった"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "作品をフォローしている人へ、完結したとき"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "作品をフォローしている人へ、続きが出なくなったとき"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "サイトが送るメール"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "サイトが自動で送ります。不要なものはオフにし、残りは文面を変えられます。各自のダッシュボードでも受信を断れます。ダッシュボードの通知は残ります。"
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "新しいパスワードやアドレスの確認など、本人が求めたメールは常に送られます。"
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "作品の完結"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "作品の打ち切り"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "「{{story_title}}」が完結しました"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "{{author_name}}さんが、あなたがフォローしている作品を完結させました。最後まで読めます:"
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "「{{story_title}}」は打ち切りになりました"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "あなたがフォローしている{{author_name}}さんの作品が打ち切りになりました。新しい章は出ないかもしれません。公開済みの章は引き続き読めます:"

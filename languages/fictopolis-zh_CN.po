@@ -387,18 +387,6 @@ msgstr "发给关注作者的人"
 msgid "To who follows the series"
 msgstr "发给关注系列的人"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "发给关注故事的人。示例:现在已完结"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "邮件文字"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "网站会自动发送这些邮件。您可以更改其内容。"
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13173,10 +13161,12 @@ msgid "Choose the widgets"
 msgstr "选择小工具"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "全部开启"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "全部关闭"
 
@@ -13632,3 +13622,53 @@ msgstr "作者添加的词语，方便别人找到故事。可见标签显示在
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "例如：“魔法学校”显示在页面上，而写错的“魔法学笑”只帮助那样输入的人找到故事"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "发给关注该故事的人。例如：现在暂停更新"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "故事完结时，发给关注该故事的人"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "故事不再继续时，发给关注该故事的人"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "网站发送的邮件"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "网站会自动发送。关闭不需要的邮件，并修改其他邮件的内容。每个人也可以在自己的面板中拒收，面板里的通知仍会保留。"
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "用户主动请求的邮件始终会发送：新密码，或确认邮箱地址。"
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "故事完结"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "故事弃坑"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "《{{story_title}}》已完结"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "{{author_name}} 完成了您关注的故事。现在可以读到结局了："
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "《{{story_title}}》已弃坑"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "您关注的 {{author_name}} 的故事已弃坑，可能不会再有新章节。已发布的内容仍可阅读："

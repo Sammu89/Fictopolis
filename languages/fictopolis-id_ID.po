@@ -387,18 +387,6 @@ msgstr "Untuk pengikut penulis"
 msgid "To who follows the series"
 msgstr "Untuk pengikut seri"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "Untuk pengikut cerita. Contoh: sekarang Selesai"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "Teks email"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "Situs mengirim email ini sendiri. Anda bisa mengubah isinya."
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13232,10 +13220,12 @@ msgid "Choose the widgets"
 msgstr "Pilih widget"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "Aktifkan semua"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "Nonaktifkan semua"
 
@@ -13691,3 +13681,53 @@ msgstr "Kata yang ditambahkan penulis agar cerita mudah ditemukan. Yang terlihat
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "Contoh: \"sekolah sihir\" muncul di halaman, dan \"skolah sihir\", dengan salah ketik, hanya membantu orang yang mengetiknya begitu"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "Kepada yang mengikuti cerita. Contoh: kini sedang jeda"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "Kepada yang mengikuti cerita, saat ceritanya tamat"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "Kepada yang mengikuti cerita, saat ceritanya tidak akan dilanjutkan"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "Email yang dikirim situs"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "Situs mengirimnya sendiri. Matikan yang tidak Anda inginkan, dan ubah isi yang lain. Setiap orang juga bisa menolaknya di dasbor mereka, dan pemberitahuan di dasbor tetap ada."
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "Email yang diminta orang selalu dikirim: kata sandi baru, atau konfirmasi alamat mereka."
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "Cerita tamat"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "Cerita ditinggalkan"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "\"{{story_title}}\" sudah tamat"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "{{author_name}} menyelesaikan cerita yang Anda ikuti. Kini Anda bisa membacanya sampai akhir:"
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "\"{{story_title}}\" ditinggalkan"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "Cerita karya {{author_name}} yang Anda ikuti ditinggalkan dan mungkin tidak punya bab baru. Anda masih bisa membaca yang sudah terbit:"

@@ -387,18 +387,6 @@ msgstr "Para quem segue o autor"
 msgid "To who follows the series"
 msgstr "Para quem segue a série"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "Para quem segue a história. Exemplo: passou a Terminada"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "Textos dos emails"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "O site envia estes emails sozinho. Pode mudar o que dizem."
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13237,10 +13225,12 @@ msgid "Choose the widgets"
 msgstr "Escolher os widgets"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "Ligar todos"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "Desligar todos"
 
@@ -13697,3 +13687,53 @@ msgstr "Palavras que os autores juntam para ajudar a encontrar a história. As v
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "Exemplo: «escola de magia» aparece na página, e «escola de majia», com o erro, só ajuda quem escreve assim"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "Para quem segue a história. Exemplo: agora está em pausa"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "Para quem segue a história, quando chega ao fim"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "Para quem segue a história, quando não vai continuar"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "Emails que o site envia"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "O site envia-os sozinho. Desligue os que não quer e mude o que os outros dizem. Cada pessoa também os pode recusar no seu painel, e os avisos do painel continuam."
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "Os emails que as pessoas pedem saem sempre: uma palavra-passe nova ou a confirmação do endereço."
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "História terminada"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "História abandonada"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "«{{story_title}}» chegou ao fim"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "{{author_name}} terminou uma história que segue. Já a pode ler até ao fim:"
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "«{{story_title}}» foi abandonada"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "Uma história de {{author_name}} que segue foi abandonada e pode não ter mais capítulos. Continua a poder ler o que está publicado:"

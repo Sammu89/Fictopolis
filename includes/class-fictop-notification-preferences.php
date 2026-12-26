@@ -94,6 +94,24 @@ class Fictop_Notification_Preferences {
 	}
 
 	/**
+	 * Whether the site sends any of the emails of a setting
+	 *
+	 * @param string $key Settings key of an email.
+	 * @return bool
+	 */
+	public static function is_offered( $key ) {
+		$types = array(
+			'email_followed_stories'  => array( Fictop_Notifications::TYPE_NEW_CHAPTER, Fictop_Notifications::TYPE_STORY_STATUS_CHANGE, Fictop_Email_Templates::TYPE_FINISHED, Fictop_Email_Templates::TYPE_ABANDONED ),
+			'email_followed_chapters' => array( Fictop_Notifications::TYPE_CHAPTER_UPDATE ),
+			'email_followed_authors'  => array( Fictop_Notifications::TYPE_NEW_STORY, Fictop_Notifications::TYPE_NEW_CHAPTER, Fictop_Notifications::TYPE_CHAPTER_UPDATE ),
+			'email_followed_series'   => array( Fictop_Notifications::TYPE_SERIES_STORY ),
+			'email_new_comment'       => array( Fictop_Notifications::TYPE_NEW_COMMENT, Fictop_Notifications::TYPE_COMMENT_REPLY ),
+		);
+
+		return (bool) array_filter( $types[ $key ], array( 'Fictop_Email_Templates', 'is_on' ) );
+	}
+
+	/**
 	 * Check if a comment email should be sent
 	 *
 	 * @since 1.0.0

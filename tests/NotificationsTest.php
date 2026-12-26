@@ -67,6 +67,50 @@ class NotificationsTest extends Fictop_Test_Case {
 		$this->assertSame( array( 'mails' => array(), 'notices' => array() ), $this->run_notifications() );
 	}
 
+	public function test_finished_and_abandoned_stories_have_their_own_email() {
+		$story_id = $this->create_story( $this->author_id, 'Dragons' );
+		$this->create_chapter( $story_id );
+		Fictop_Interactions::toggle_follow( $story_id, $this->follower_id );
+		$this->run_notifications();
+
+		$subjects = array();
+		add_filter(
+			'pre_wp_mail',
+			static function ( $result, $mail ) use ( &$subjects ) {
+				$subjects[] = $mail['subject'];
+				return $result;
+			},
+			20,
+			2
+		);
+		foreach ( array( 'finished', 'ongoing', 'abandoned', 'On Hiatus' ) as $status ) {
+			wp_set_object_terms( $story_id, $status, 'fictopolis_status' );
+			$this->assertSame( array( $this->follower_id => array( 'story_status_change' ) ), $this->run_notifications()['notices'], $status );
+		}
+		$this->assertSame( array( '"Dragons" is finished', '"Dragons" is now Ongoing', '"Dragons" was abandoned', '"Dragons" is now On Hiatus' ), $subjects );
+
+		update_option( Fictop_Email_Templates::OFF_OPTION, array( Fictop_Email_Templates::TYPE_FINISHED ) );
+		wp_set_object_terms( $story_id, 'finished', 'fictopolis_status' );
+		$sent = $this->run_notifications();
+		$this->assertSame( array(), $sent['mails'] );
+		$this->assertSame( array( $this->follower_id => array( 'story_status_change' ) ), $sent['notices'] );
+	}
+
+	public function test_emails_that_are_off_only_leave_the_notice() {
+		update_option( Fictop_Email_Templates::OFF_OPTION, array( 'new_story', 'new_comment' ) );
+		$chapter_id = $this->create_chapter( $this->create_story( $this->author_id ) );
+		$sent       = $this->run_notifications();
+		$this->assertSame( array(), $sent['mails'] );
+		$this->assertSame( array( 'new_story' ), $sent['notices'][ $this->follower_id ] );
+
+		wp_insert_comment( array( 'comment_post_ID' => $chapter_id, 'comment_content' => 'Nice', 'user_id' => $this->follower_id, 'comment_approved' => 1 ) );
+		$this->assertSame( array( 'mails' => array(), 'notices' => array( $this->author_id => array( 'new_comment' ) ) ), $this->run_notifications() );
+		$this->assertTrue( Fictop_Notification_Preferences::is_offered( 'email_new_comment' ), 'Replies still go out.' );
+
+		update_option( Fictop_Email_Templates::OFF_OPTION, array( 'new_comment', 'comment_reply' ) );
+		$this->assertFalse( Fictop_Notification_Preferences::is_offered( 'email_new_comment' ) );
+	}
+
 	public function test_comment_notifies_author_and_reply_notifies_commenter() {
 		$chapter_id = $this->create_chapter( $this->create_story( $this->author_id ) );
 		$this->run_notifications();

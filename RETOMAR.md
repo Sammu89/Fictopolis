@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.73**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.74**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.74, Definições > Emails:** cada email liga-se e desliga-se, ou todos de uma vez (`Fictop_Email_Templates::is_on()`). A história terminada e a abandonada têm o seu email. As opções do painel de cada pessoa escondem-se quando o site não envia nenhum dos emails delas.
 - **1.0.73, Definições > Autores:** textos novos para a escrita a vários, as séries (com a diferença para as coleções) e as etiquetas.
 - **1.0.72, Definições > Leitores:** textos novos para as coleções, o modo de leitura, a pesquisa nos capítulos e as denúncias. O limite de votos de visitantes veio da Proteção.
 - **1.0.71, Definições > Geral:** junta o que é de todo o site: contas e utilização individual, partilhar, imagens, histórias paradas, o menu (com a explicação de onde se escolhe no WordPress) e a volta ao assistente. O plugin destaca as histórias com mais atividade nos últimos 30 dias. O total de sempre vale um décimo, e cada autor tem no máximo duas (`includes/class-fictop-featured-stories.php`). As visualizações não têm data: contam as do mês do calendário.

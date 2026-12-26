@@ -12,6 +12,10 @@ jQuery( function( $ ) {
 		sync();
 	} );
 
+	$( '[data-fictop-all]' ).on( 'click', function() {
+		$( this ).closest( 'form' ).find( '.fictop-switch' ).prop( 'checked', '' !== this.dataset.fictopAll );
+	} );
+
 	const coauthors = document.getElementById( 'enable_coauthors' );
 	if ( coauthors && coauthors.checked ) {
 		$( coauthors ).on( 'change', function() {

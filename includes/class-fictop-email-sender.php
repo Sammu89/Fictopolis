@@ -106,7 +106,7 @@ class Fictop_Email_Sender {
 	 */
 	public static function queue_email( $user_id, $notification_type, $variables = array() ) {
 		$user_id = absint( $user_id );
-		if ( ! $user_id ) {
+		if ( ! $user_id || ! Fictop_Email_Templates::is_on( $notification_type ) ) {
 			return false;
 		}
 

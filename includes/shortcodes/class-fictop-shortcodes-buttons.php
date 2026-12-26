@@ -1171,10 +1171,11 @@ class Fictop_Shortcodes_Buttons {
 	 * provide an email address to receive story update emails.
 	 *
 	 * @since 1.8.0
-	 * @return string Modal HTML, or empty string if already rendered.
+	 * @return string Modal HTML, or empty string if already rendered or if the site sends no such emails.
 	 */
 	public static function render_follow_email_modal() {
-		if ( self::$follow_modal_rendered ) {
+		$emails = array( Fictop_Notifications::TYPE_NEW_CHAPTER, Fictop_Notifications::TYPE_NEW_STORY, Fictop_Notifications::TYPE_SERIES_STORY );
+		if ( self::$follow_modal_rendered || ! array_filter( $emails, array( 'Fictop_Email_Templates', 'is_on' ) ) ) {
 			return '';
 		}
 		self::$follow_modal_rendered = true;

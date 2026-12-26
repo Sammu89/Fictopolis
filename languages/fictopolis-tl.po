@@ -387,18 +387,6 @@ msgstr "Para sa sumusubaybay sa may-akda"
 msgid "To who follows the series"
 msgstr "Para sa sumusubaybay sa serye"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "Para sa sumusubaybay sa kuwento. Halimbawa: Tapos na ito ngayon"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "Mga teksto ng email"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "Kusang ipinapadala ng site ang mga email na ito. Maaari mong baguhin ang sinasabi ng mga ito."
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13237,10 +13225,12 @@ msgid "Choose the widgets"
 msgstr "Piliin ang mga widget"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "I-on lahat"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "I-off lahat"
 
@@ -13697,3 +13687,53 @@ msgstr "Mga salitang idinaragdag ng mga may-akda para madaling mahanap ang kuwen
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "Halimbawa: lumalabas sa pahina ang \"paaralan ng mahika\", at ang \"paralan ng mahika\", na may mali, ay tumutulong lang sa nagta-type nang ganoon"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "Sa mga sumusunod sa kuwento. Halimbawa: nakahinto muna ito ngayon"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "Sa mga sumusunod sa kuwento, kapag natapos na ito"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "Sa mga sumusunod sa kuwento, kapag hindi na ito itutuloy"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "Mga email na ipinapadala ng site"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "Kusang ipinapadala ng site ang mga ito. I-off ang mga ayaw mo, at baguhin ang sinasabi ng iba. Maaari ring tanggihan ng bawat tao ang mga ito sa dashboard nila, at mananatili ang mga abiso sa dashboard."
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "Laging ipinapadala ang mga email na hinihingi ng mga tao: bagong password, o kumpirmasyon ng address nila."
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "Natapos ang kuwento"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "Inabandona ang kuwento"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "Tapos na ang “{{story_title}}”"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "Tinapos ni {{author_name}} ang isang kuwentong sinusundan mo. Mababasa mo na ito hanggang sa wakas:"
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "Inabandona ang “{{story_title}}”"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "Inabandona ang isang kuwento ni {{author_name}} na sinusundan mo, at maaaring wala nang susunod na kabanata. Mababasa mo pa rin ang mga nailathala na:"

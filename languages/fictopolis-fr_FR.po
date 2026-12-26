@@ -387,18 +387,6 @@ msgstr "Aux personnes qui suivent l’auteur"
 msgid "To who follows the series"
 msgstr "Aux personnes qui suivent la série"
 
-#: includes/admin/class-fictop-emails-admin.php:39
-msgid "To who follows the story. Example: it is now Finished"
-msgstr "Aux personnes qui suivent l’histoire. Exemple : elle est maintenant Terminée"
-
-#: includes/admin/class-fictop-emails-admin.php:63
-msgid "Texts of the emails"
-msgstr "Textes des e-mails"
-
-#: includes/admin/class-fictop-emails-admin.php:64
-msgid "The site sends these emails by itself. You can change what they say."
-msgstr "Le site envoie ces e-mails tout seul. Vous pouvez changer ce qu’ils disent."
-
 #. translators: %s: type of email, such as "New Comment"
 #: includes/admin/class-fictop-emails-admin.php:74
 #, php-format
@@ -13237,10 +13225,12 @@ msgid "Choose the widgets"
 msgstr "Choisir les widgets"
 
 #: includes/admin/class-fictop-classification-list.php:66
+#: includes/admin/class-fictop-emails-admin.php:72
 msgid "Turn all on"
 msgstr "Tout activer"
 
 #: includes/admin/class-fictop-classification-list.php:67
+#: includes/admin/class-fictop-emails-admin.php:73
 msgid "Turn all off"
 msgstr "Tout désactiver"
 
@@ -13697,3 +13687,53 @@ msgstr "Des mots que les auteurs ajoutent pour aider à trouver l’histoire. Le
 #: includes/admin/class-fictop-options-admin.php:350
 msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
 msgstr "Exemple : « école de magie » s’affiche sur la page, et « école de majie », avec la faute, aide seulement ceux qui l’écrivent ainsi"
+
+#: includes/admin/class-fictop-emails-admin.php:40
+msgid "To who follows the story. Example: it is now On Hiatus"
+msgstr "À ceux qui suivent l’histoire. Exemple : elle est maintenant en pause"
+
+#: includes/admin/class-fictop-emails-admin.php:41
+msgid "To who follows the story, when it reaches the end"
+msgstr "À ceux qui suivent l’histoire, quand elle arrive à la fin"
+
+#: includes/admin/class-fictop-emails-admin.php:42
+msgid "To who follows the story, when it will not go on"
+msgstr "À ceux qui suivent l’histoire, quand elle ne va pas continuer"
+
+#: includes/admin/class-fictop-emails-admin.php:69
+msgid "Emails that the site sends"
+msgstr "E-mails envoyés par le site"
+
+#: includes/admin/class-fictop-emails-admin.php:70
+msgid "The site sends them by itself. Turn off the ones you do not want, and change what the others say. Each person can also refuse them in their dashboard, and the notices in the dashboard stay."
+msgstr "Le site les envoie tout seul. Désactivez ceux que vous ne voulez pas et changez le texte des autres. Chacun peut aussi les refuser dans son tableau de bord, et les avis du tableau de bord restent."
+
+#: includes/admin/class-fictop-emails-admin.php:90
+msgid "The emails that people ask for always go out: a new password, or the confirmation of their address."
+msgstr "Les e-mails que les personnes demandent partent toujours : un nouveau mot de passe ou la confirmation de leur adresse."
+
+#: includes/class-fictop-email-templates.php:70
+#: includes/class-fictop-email-templates.php:196
+msgid "Story Finished"
+msgstr "Histoire terminée"
+
+#: includes/class-fictop-email-templates.php:71
+#: includes/class-fictop-email-templates.php:203
+msgid "Story Abandoned"
+msgstr "Histoire abandonnée"
+
+#: includes/class-fictop-email-templates.php:194
+msgid "\"{{story_title}}\" is finished"
+msgstr "« {{story_title}} » est terminée"
+
+#: includes/class-fictop-email-templates.php:197
+msgid "{{author_name}} finished a story you follow. You can now read it to the end:"
+msgstr "{{author_name}} a terminé une histoire que vous suivez. Vous pouvez maintenant la lire jusqu’au bout :"
+
+#: includes/class-fictop-email-templates.php:201
+msgid "\"{{story_title}}\" was abandoned"
+msgstr "« {{story_title}} » a été abandonnée"
+
+#: includes/class-fictop-email-templates.php:204
+msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
+msgstr "Une histoire de {{author_name}} que vous suivez a été abandonnée et n’aura peut-être pas d’autres chapitres. Vous pouvez toujours lire ce qui est publié :"
