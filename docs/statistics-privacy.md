@@ -4,7 +4,7 @@ This policy is about the statistics that a site with the Fictopolis plugin can s
 
 **Who receives the data:** Samuel Leça, author of the plugin, on a server of the author at sammu.freeboxos.fr.
 
-**When:** only if an administrator of the site ticks "Send statistics about how the plugin works". The box starts unticked, and the plugin works the same without it. The site then sends a report once a week, and also within about an hour of a fatal error of the plugin.
+**When:** only if an administrator of the site ticks "Send statistics about how the plugin works". The box starts unticked, and the plugin works the same without it. The site then sends a report every two days, and also within about an hour of a fatal error of the plugin.
 
 ## What a report has
 

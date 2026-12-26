@@ -31,6 +31,7 @@ class HomeTest extends Fictop_Test_Case {
 			'search'   => true,
 			'welcome'  => false,
 			'featured' => true,
+			'greeting' => true,
 			'continue' => true,
 			'updated'  => true,
 			'followed' => true,
@@ -64,6 +65,24 @@ class HomeTest extends Fictop_Test_Case {
 
 		wp_set_current_user( $this->author_id );
 		$this->assertStringNotContainsString( 'fictop-home-welcome', do_shortcode( '[fictop-home]' ) );
+	}
+
+	public function test_people_who_are_logged_in_get_their_own_welcome() {
+		$this->assertStringNotContainsString( 'fictop-home-greeting', do_shortcode( '[fictop-home]' ) );
+
+		wp_set_current_user( $this->author_id );
+		$html = do_shortcode( '[fictop-home]' );
+		$this->assertStringContainsString( 'fictop-home-greeting', $html );
+		$this->assertStringContainsString( wp_get_current_user()->display_name, $html );
+
+		$title = fn( $date ) => Fictop_Home::get_greeting( 'Ana', new DateTimeImmutable( $date ) )['title'];
+		$this->assertSame( 'Good morning, Ana!', $title( '2026-03-02 08:00' ) );
+		$this->assertSame( 'Good evening, Ana!', $title( '2026-03-02 02:00' ) );
+		$this->assertSame( 'Merry Christmas, Ana!', $title( '2026-12-25 08:00' ) );
+		$this->assertSame( 'Happy New Year, Ana!', $title( '2027-01-01 08:00' ) );
+
+		update_option( Fictop_Home::OPTION_NAME, array( 'member_title' => 'Hello, {name}' ) );
+		$this->assertSame( 'Hello, Ana', $title( '2026-12-25 08:00' ) );
 	}
 
 	public function test_reader_continues_after_the_last_chapter_read() {

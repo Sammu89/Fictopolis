@@ -64,9 +64,14 @@ class Fictop_Usage_Statistics {
 	const FIELD = 'fictop_share_usage_statistics';
 
 	/**
-	 * Weekly report.
+	 * Report of every two days.
 	 */
 	const SEND_HOOK = 'fictop_send_usage_statistics';
+
+	/**
+	 * Name of the interval of two days, which WordPress does not have.
+	 */
+	const SCHEDULE = 'fictop_two_days';
 
 	/**
 	 * Request to erase the reports of this site.
@@ -85,6 +90,7 @@ class Fictop_Usage_Statistics {
 	 * @return void
 	 */
 	public static function init() {
+		add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval -- Two days.
 		add_action( self::SEND_HOOK, array( __CLASS__, 'send_report' ) );
 		add_action( self::ERASE_HOOK, array( __CLASS__, 'send_erase_request' ), 10, 3 );
 		register_shutdown_function(
@@ -92,6 +98,21 @@ class Fictop_Usage_Statistics {
 				self::record_error( error_get_last() );
 			}
 		);
+	}
+
+	/**
+	 * Add the interval of two days to the ones of WordPress
+	 *
+	 * @param array[] $schedules Intervals.
+	 * @return array[]
+	 */
+	public static function add_schedule( $schedules ) {
+		$schedules[ self::SCHEDULE ] = array(
+			'interval' => 2 * DAY_IN_SECONDS,
+			'display'  => 'Every two days (Fictopolis)',
+		);
+
+		return $schedules;
 	}
 
 	/**
@@ -153,19 +174,21 @@ class Fictop_Usage_Statistics {
 	}
 
 	/**
-	 * Schedule the weekly report, if it is allowed
+	 * Schedule the report of every two days, if it is allowed
 	 *
 	 * @since 2.18.0
 	 * @return void
 	 */
 	public static function schedule_cron() {
 		if ( self::is_allowed() && ! wp_next_scheduled( self::SEND_HOOK ) ) {
-			wp_schedule_event( time() + HOUR_IN_SECONDS, 'weekly', self::SEND_HOOK );
+			// WordPress refuses an interval that it does not know, and activation runs before init().
+			add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval -- Two days.
+			wp_schedule_event( time() + HOUR_IN_SECONDS, self::SCHEDULE, self::SEND_HOOK );
 		}
 	}
 
 	/**
-	 * Stop the weekly report
+	 * Stop the reports
 	 *
 	 * @since 2.18.0
 	 * @return void
@@ -344,24 +367,10 @@ class Fictop_Usage_Statistics {
 	 */
 	public static function render_explanation() {
 		?>
-		<p><strong><?php esc_html_e( 'It sends:', 'fictopolis' ); ?></strong></p>
-		<ul class="ul-disc">
-			<li><?php esc_html_e( 'The address of the site.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'The versions of the plugin, WordPress and PHP.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'The features of the plugin that are on.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'How many stories, chapters, authors, views, likes and comments the site has. Only the totals.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'The errors that stop the plugin: type, file, line, version and how many times. These go within an hour.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'A random key, to be able to erase the statistics of this site later.', 'fictopolis' ); ?></li>
-		</ul>
-		<p><strong><?php esc_html_e( 'It does not send:', 'fictopolis' ); ?></strong></p>
-		<ul class="ul-disc">
-			<li><?php esc_html_e( 'The titles and texts of the stories, chapters and comments.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'The names, emails, passwords and IP addresses of authors and readers.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'What each person reads, writes or votes.', 'fictopolis' ); ?></li>
-			<li><?php esc_html_e( 'The messages of the errors, because they can have personal data.', 'fictopolis' ); ?></li>
-		</ul>
+		<p><?php esc_html_e( 'I make this plugin for free, in my own time, and I give it to everyone. What I ask in return is to know who uses it and how: that is my reward, and what makes me want to continue. Above all, I need to know about the errors, because I can only fix the ones that I know about.', 'fictopolis' ); ?></p>
+		<p><?php esc_html_e( 'If you accept, every two days your site sends me its address, the versions of the plugin, WordPress and PHP, the features that are on, and how many stories, chapters, authors, views, likes and comments it has. When an error stops the plugin, I receive its type, the file and the line within an hour. I never receive the texts of the stories, nor names, emails, passwords or what each person reads and votes.', 'fictopolis' ); ?></p>
 		<p>
-			<?php esc_html_e( 'When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months.', 'fictopolis' ); ?>
+			<?php esc_html_e( 'You can turn it off whenever you want, and your site asks for everything that it sent to be erased. If you do nothing, it is erased after 24 months. Thank you for helping!', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( self::POLICY_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'fictopolis' ); ?></a>
 		</p>
 		<?php

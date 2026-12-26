@@ -14201,3 +14201,309 @@ msgstr "Guardar não mostra a história aos leitores."
 #: assets/js/fictopolis-form-modals.js:44
 msgid "Save your changes before you ask for a new review."
 msgstr "Guarde as mudanças antes de pedir uma nova revisão."
+
+msgid "Show a sidebar"
+msgstr "Mostrar uma sidebar"
+
+msgid "It shows the widgets that you choose in WordPress, in Appearance > Widgets. In the Customizer, each page can have another choice. On phones, the sidebar goes below the text."
+msgstr "Mostra os widgets que escolher no WordPress, em Apresentação > Widgets. No Personalizar, cada página pode ter outra escolha. No telemóvel, a sidebar fica por baixo do texto."
+
+msgid "Side of the sidebar"
+msgstr "Lado da sidebar"
+
+msgid "A button on the chapters that hides the menus, the sidebar and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "Um botão nos capítulos que esconde os menus, a sidebar e os comentários. Só ficam o título, o texto e as ligações entre capítulos. Cada leitor escolhe o tamanho das letras e a largura do texto."
+
+msgid "Stories with quite graphic sexual passages."
+msgstr "Histórias com passagens sexuais bastante gráficas."
+
+msgid "A window opens before the story, for readers to confirm their age."
+msgstr "Antes de a história abrir, aparece uma janela para o leitor confirmar a idade."
+
+msgid "From which age"
+msgstr "A partir de que idade"
+
+msgid "Choose any age. For example, with 14, the window appears in all the stories for 14 years or more."
+msgstr "Escolha a idade que quiser. Por exemplo, com 14, a janela aparece em todas as histórias para 14 anos ou mais."
+
+msgid "When it is off, the forms to create an account disappear and nobody can create one. The collaborative features stay on."
+msgstr "Quando está desligado, os formulários de registo desaparecem e ninguém consegue criar uma conta. As funções colaborativas continuam ligadas."
+
+msgid "Only I use this site"
+msgstr "Só eu utilizo este site"
+
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. When this is on, it also looks inside the text of all the chapters. On a site with many stories and chapters, a simple search then makes the server search the text of the whole site, and a slow server can take long to answer. Turn it off if your hosting is small, slow or shared with other sites. It also takes about 30 MB of the database for each 1,000 chapters."
+msgstr "A pesquisa procura sempre nos títulos, resumos, autores, etiquetas e nomes dos capítulos. Com isto ligado, procura também dentro do texto de todos os capítulos. Num site com muitas histórias e muitos capítulos, uma simples pesquisa obriga então o servidor a procurar no texto do site inteiro, e um servidor lento pode demorar a responder. Desligue se o seu alojamento for pequeno, lento ou partilhado com outros sites. Ocupa também cerca de 30 MB da base de dados por cada 1000 capítulos."
+
+msgid "A series is a saga: stories about the same subject that should be read in a certain order. Not to be confused with collections, which are only custom reading lists and not necessarily a saga."
+msgstr "Uma série é o equivalente a uma saga: histórias sobre o mesmo assunto, que devem ser lidas por uma ordem específica. Não confundir com as coleções, que são simplesmente listas de leitura personalizadas e não forçosamente uma saga."
+
+msgid "Each author can give a story visible tags, which show on its page, and invisible tags, which nobody sees but also help the search to find it."
+msgstr "Cada autor pode definir etiquetas visíveis, que aparecem na página da história, e etiquetas invisíveis, que ninguém vê mas que também ajudam a pesquisa a encontrá-la."
+
+msgid "Example: a story about magic has the visible tag \"magic\", the most obvious one, and the invisible tag \"magic wand\". Whoever searches for \"magic wand\" also finds the story."
+msgstr "Exemplo: uma história sobre magia tem a etiqueta visível «magia», que é a mais óbvia, e a etiqueta invisível «varinha mágica». Quem pesquisar «varinha mágica» também encontra a história."
+
+msgid "Type of reCAPTCHA"
+msgstr "Tipo de reCAPTCHA"
+
+msgid "Choose the same type that you chose in Google when you created the keys. If you choose a different type here, it gives an error."
+msgstr "Escolha o mesmo tipo que escolheu no Google quando criou as chaves. Se se enganar e escolher aqui um tipo diferente, vai dar erro."
+
+msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. Choose a time with few visits."
+msgstr "Uma vez por dia, o plugin apaga dados antigos e imagens sem uso, e atualiza as histórias em destaque, as que não têm capítulos novos e os papéis dos autores. Escolha uma hora com poucas visitas."
+
+msgid "On stories, chapters, series, collections and profiles."
+msgstr "Nas histórias, capítulos, séries, coleções e perfis."
+
+msgid "Which button"
+msgstr "Que botão"
+
+msgid "The one of Fictopolis"
+msgstr "O do Fictopolis"
+
+msgid "It opens the sharing menu of the phone or computer of each person. When there is none, it copies the address."
+msgstr "Abre o menu de partilha do telemóvel ou do computador de cada pessoa. Quando não existe, copia o endereço."
+
+msgid "The buttons of a sharing plugin"
+msgstr "Os botões de um plugin de partilha"
+
+msgid "They take the place of the button, with the networks and the look that you chose in that plugin."
+msgstr "Ficam no lugar do botão, com as redes e o aspeto que escolheu nesse plugin."
+
+msgid "Shortcode of the sharing plugin"
+msgstr "Shortcode do plugin de partilha"
+
+msgid "Only for plugins that Fictopolis does not find by itself. {url} and {title} become the address and the title of each page."
+msgstr "Só para plugins que o Fictopolis não encontra sozinho. {url} e {title} passam a ser o endereço e o título de cada página."
+
+msgid "Example: [my_buttons url=\"{url}\" title=\"{title}\"]"
+msgstr "Exemplo: [os_meus_botoes url=\"{url}\" title=\"{title}\"]"
+
+msgid "Sharing plugin found: %s."
+msgstr "Plugin de partilha encontrado: %s."
+
+msgid "No known sharing plugin is active. Fictopolis finds these by itself: %s."
+msgstr "Nenhum plugin de partilha conhecido está ativo. O Fictopolis encontra estes sozinho: %s."
+
+msgid "The forms to create an account disappear, and so does everything collaborative: co-authors, invitations, reports and the list of members. Everything that lets the public take part, such as comments and votes, starts turned off, but you can turn it on in the settings."
+msgstr "Os formulários de registo desaparecem, e desaparece também tudo o que é colaborativo: coautores, convites, denúncias e a lista de membros. Tudo o que tem a ver com a interação com o público, como os comentários e os votos, começa desligado, mas pode ligá-lo nas definições."
+
+msgid "Everyone can read the stories without an account. You log in on the login page of WordPress."
+msgstr "Todos podem ler as histórias sem conta. Para entrar, use a página de início de sessão do WordPress."
+
+msgid "Fictopolis: general sidebar"
+msgstr "Fictopolis: sidebar geral"
+
+msgid "Fictopolis: story sidebar"
+msgstr "Fictopolis: sidebar da história"
+
+msgid "Fictopolis: chapter sidebar"
+msgstr "Fictopolis: sidebar do capítulo"
+
+msgid "On the page of each story. When it is empty, the general sidebar shows."
+msgstr "Na página de cada história. Quando está vazia, aparece a sidebar geral."
+
+msgid "On the page of each chapter. When it is empty, the general sidebar shows."
+msgstr "Na página de cada capítulo. Quando está vazia, aparece a sidebar geral."
+
+msgid "No sidebar"
+msgstr "Sem sidebar"
+
+msgid "General sidebar"
+msgstr "Sidebar geral"
+
+msgid "Story sidebar"
+msgstr "Sidebar da história"
+
+msgid "Chapter sidebar"
+msgstr "Sidebar do capítulo"
+
+msgid "A sidebar without widgets does not show."
+msgstr "Uma sidebar sem widgets não aparece."
+
+msgid "Sidebar"
+msgstr "Sidebar"
+
+msgid "What is behind the text of the pages."
+msgstr "O que fica por trás do texto das páginas."
+
+msgid "It only exports the stories and the settings of Fictopolis. The theme, your own pages, the other plugins and the passwords stay out. For a full backup, ask the company that hosts your site."
+msgstr "Só exporta as histórias e as definições do Fictopolis. O tema, as suas próprias páginas, os outros plugins e as palavras-passe ficam de fora. Para uma cópia de segurança completa, pergunte à empresa que aloja o seu site."
+
+msgid "Export the stories"
+msgstr "Exportar as histórias"
+
+msgid "Creates a file with the stories, to import on another site or to keep safe. Nothing changes on this site."
+msgstr "Cria um ficheiro com as histórias, para importar noutro site ou para ter em segurança. Nada muda neste site."
+
+msgid "Export the accounts of the readers too"
+msgstr "Exportar também as contas dos leitores"
+
+msgid "Import the stories"
+msgstr "Importar as histórias"
+
+msgid "If the export has several files, choose them all at once: hold Ctrl (or ⌘ on a Mac) and click each one. On a phone, tap and hold the first one, then tap the others. The order does not matter, but none can be missing."
+msgstr "Se a exportação tiver vários ficheiros, escolha-os todos de uma vez: mantenha a tecla Ctrl (ou ⌘ num Mac) premida e clique em cada um. No telemóvel, mantenha o dedo no primeiro e toque depois nos outros. A ordem não importa, mas não pode faltar nenhum."
+
+msgid "See first what will be imported"
+msgstr "Ver primeiro o que vai ser importado"
+
+msgid "Export the settings"
+msgstr "Exportar as definições"
+
+msgid "Import the settings"
+msgstr "Importar as definições"
+
+msgid "There is no way back. Export the settings that you have now first. Images inside the texts of the pages are not in the file: they are still shown from the other site."
+msgstr "Não dá para voltar atrás. Exporte primeiro as definições que tem agora. As imagens dentro dos textos das páginas não estão no ficheiro: continuam a aparecer a partir do outro site."
+
+msgid "Pages of the plugin changed: %1$d. Layouts imported: %2$d."
+msgstr "Páginas do plugin mudadas: %1$d. Modelos importados: %2$d."
+
+msgid "A larger export is split into several files, which are easier to download and to import again when the connection fails. Leave it empty to get a single file."
+msgstr "Uma exportação maior é dividida em vários ficheiros, mais fáceis de descarregar e de voltar a importar quando a ligação falha. Deixe em branco para ter um só ficheiro."
+
+msgid "Export them, or import the ones that you have on another site."
+msgstr "Exporte-as ou importe as que tem noutro site."
+
+msgid "Export the stories and the settings. In the other site, install the plugin and import the files in the same place."
+msgstr "Exporte as histórias e as definições. No outro site, instale o plugin e importe os ficheiros no mesmo sítio."
+
+msgid "Put all the pages under a main address"
+msgstr "Pôr todas as páginas dentro de um endereço principal"
+
+msgid "The first page that visitors see. When the pages have a main address, it is the page that opens there."
+msgstr "A primeira página que os visitantes veem. Se as páginas tiverem um endereço principal, é a que abre nesse endereço."
+
+msgid "All the pages of the plugin become children of one main address. For example, %1$s instead of %2$s. If you change this later, links that people saved may stop working."
+msgstr "Todas as páginas do plugin passam a ser filhas de um endereço principal. Por exemplo, %1$s em vez de %2$s. Se mudar isto mais tarde, as ligações que as pessoas guardaram podem deixar de funcionar."
+
+msgid "Main address"
+msgstr "Endereço principal"
+
+msgid "I make this plugin for free, in my own time, and I give it to everyone. What I ask in return is to know who uses it and how: that is my reward, and what makes me want to continue. Above all, I need to know about the errors, because I can only fix the ones that I know about."
+msgstr "Faço este plugin de graça, no meu tempo livre, e ofereço-o a todos. Em troca, só peço para saber quem o usa e como: é essa a minha recompensa e o que me dá vontade de continuar. Acima de tudo, preciso de saber dos erros, porque só consigo corrigir os que conheço."
+
+msgid "If you accept, every two days your site sends me its address, the versions of the plugin, WordPress and PHP, the features that are on, and how many stories, chapters, authors, views, likes and comments it has. When an error stops the plugin, I receive its type, the file and the line within an hour. I never receive the texts of the stories, nor names, emails, passwords or what each person reads and votes."
+msgstr "Se aceitar, o seu site envia-me de dois em dois dias o endereço, as versões do plugin, do WordPress e do PHP, as funções ligadas e quantas histórias, capítulos, autores, visualizações, gostos e comentários tem. Quando um erro para o plugin, recebo no espaço de uma hora o tipo, o ficheiro e a linha. Nunca recebo os textos das histórias, nem nomes, emails, palavras-passe ou o que cada pessoa lê e vota."
+
+msgid "You can turn it off whenever you want, and your site asks for everything that it sent to be erased. If you do nothing, it is erased after 24 months. Thank you for helping!"
+msgstr "Pode desligar quando quiser, e o seu site pede que tudo o que enviou seja apagado. Se não fizer nada, é apagado ao fim de 24 meses. Obrigado por ajudar!"
+
+msgid "Accept reports"
+msgstr "Aceitar denúncias"
+
+msgid "Welcome with the name"
+msgstr "Boas-vindas com o nome"
+
+msgid "Only for people who are logged in. It changes with the time of day and on festive days."
+msgstr "Só para quem tem sessão iniciada. Muda com a hora do dia e nos dias festivos."
+
+msgid "Merry Christmas, {name}!"
+msgstr "Feliz Natal, {name}!"
+
+msgid "A blanket, something warm to drink and a good story. What else do you need?"
+msgstr "Uma manta, uma bebida quente e uma boa história. O que falta mais?"
+
+msgid "Happy New Year, {name}!"
+msgstr "Feliz Ano Novo, {name}!"
+
+msgid "A new year is a book with blank pages. Which story comes first?"
+msgstr "Um ano novo é um livro com páginas em branco. Que história vem primeiro?"
+
+msgid "Happy World Book Day, {name}!"
+msgstr "Feliz Dia Mundial do Livro, {name}!"
+
+msgid "It is the perfect excuse to read one more chapter."
+msgstr "É a desculpa perfeita para ler mais um capítulo."
+
+msgid "Happy Halloween, {name}!"
+msgstr "Feliz Dia das Bruxas, {name}!"
+
+msgid "Do you dare to read a scary story with the lights off?"
+msgstr "Tem coragem de ler uma história de terror com a luz apagada?"
+
+msgid "Good morning, {name}!"
+msgstr "Bom dia, {name}!"
+
+msgid "Good afternoon, {name}!"
+msgstr "Boa tarde, {name}!"
+
+msgid "Good evening, {name}!"
+msgstr "Boa noite, {name}!"
+
+msgid "It is good to see you again. What are we reading today?"
+msgstr "É bom ver que voltou. O que vamos ler hoje?"
+
+msgid "There is always time for one more chapter."
+msgstr "Há sempre tempo para mais um capítulo."
+
+msgid "Your next favorite story may be on this page."
+msgstr "A sua próxima história preferida pode estar nesta página."
+
+msgid "The characters were asking about you."
+msgstr "As personagens perguntaram por si."
+
+msgid "Make yourself comfortable. The stories are waiting for you."
+msgstr "Ponha-se à vontade. As histórias estão à sua espera."
+
+msgid "Cream"
+msgstr "Creme"
+
+msgid "Another color"
+msgstr "Outra cor"
+
+msgid "Gradient of two colors"
+msgstr "Gradiente de duas cores"
+
+msgid "Old paper"
+msgstr "Papel antigo"
+
+msgid "Lined writing paper"
+msgstr "Papel de escrita com linhas"
+
+msgid "Image"
+msgstr "Imagem"
+
+msgid "A dark color is made lighter, so that the text can always be read."
+msgstr "Uma cor escura é clareada, para o texto se poder ler sempre."
+
+msgid "Color of the background"
+msgstr "Cor do fundo"
+
+msgid "Second color of the gradient"
+msgstr "Segunda cor do gradiente"
+
+msgid "Image of the background"
+msgstr "Imagem do fundo"
+
+msgid "It fills the screen and stays still while the text moves."
+msgstr "Enche o ecrã e fica parada enquanto o texto anda."
+
+msgid "Lighten the image"
+msgstr "Clarear a imagem"
+
+msgid "More to the right, the image is softer and the text is easier to read."
+msgstr "Mais para a direita, a imagem fica mais suave e o texto lê-se melhor."
+
+msgid "Leave it empty to use the text of the plugin."
+msgstr "Deixe em branco para usar o texto do plugin."
+
+msgid "Leave it empty to use the texts of the plugin, which change with the time of day and on festive days, such as Christmas."
+msgstr "Deixe em branco para usar os textos do plugin, que mudam com a hora do dia e nos dias festivos, como o Natal."
+
+msgid "{name} becomes the name of the person."
+msgstr "{name} passa a ser o nome da pessoa."
+
+msgid "Welcome with the name: title"
+msgstr "Boas-vindas com o nome: título"
+
+msgid "Welcome with the name: text"
+msgstr "Boas-vindas com o nome: texto"
+
+msgid "Welcome of visitors: title"
+msgstr "Boas-vindas dos visitantes: título"
+
+msgid "Welcome of visitors: text"
+msgstr "Boas-vindas dos visitantes: texto"

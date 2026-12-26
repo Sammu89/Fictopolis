@@ -82,6 +82,7 @@ class Fictop_Shortcodes_Buttons {
 
 		// The less used actions are in a menu.
 		$menu = '';
+		$share_buttons = '';
 		$menu_actions = in_array( $context, array( 'story', 'chapter' ), true ) ? array( 'share', 'rss', 'report' ) : array();
 
 		foreach ( $available_actions as $action ) {
@@ -100,6 +101,14 @@ class Fictop_Shortcodes_Buttons {
 				continue;
 			}
 
+			if ( 'share' === $action ) {
+				$share_data    = self::get_share_context_data( $context, $context_ids );
+				$share_buttons = Fictop_Share::get_buttons( $share_data['url'], $share_data['title'] );
+				if ( '' !== $share_buttons ) {
+					continue;
+				}
+			}
+
 			if ( in_array( $action, $menu_actions, true ) ) {
 				$menu .= self::render_button( $action, $context, $context_ids, $nonce );
 				continue;
@@ -112,7 +121,7 @@ class Fictop_Shortcodes_Buttons {
 			$output .= '<details class="fictop-actions-menu"><summary aria-label="' . esc_attr__( 'More actions', 'fictopolis' ) . '" title="' . esc_attr__( 'More actions', 'fictopolis' ) . '"><span aria-hidden="true">&hellip;</span></summary><div class="fictop-actions-menu-items">' . $menu . '</div></details>';
 		}
 
-		$output .= '</div>';
+		$output .= $share_buttons . '</div>';
 
 		// Render follow email modal once per page (for logged-out users).
 		if ( ! fictop_effective_is_user_logged_in() ) {

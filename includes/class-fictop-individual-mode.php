@@ -140,51 +140,9 @@ class Fictop_Individual_Mode {
 	 * @return void
 	 */
 	public static function render_explanation() {
-		$changes = array(
-			__( 'Nobody can create an account. The accounts that already exist still work.', 'fictopolis' ),
-			__( 'Co-authors, invitations to series, content reports and the Members and Reports screens are hidden.', 'fictopolis' ),
-			__( 'The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before.', 'fictopolis' ),
-			__( 'Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Visitors need Google reCAPTCHA to comment and vote.', 'fictopolis' ),
-		);
 		?>
-		<p class="description"><?php esc_html_e( 'For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account.', 'fictopolis' ); ?></p>
-		<ul class="description" style="list-style: disc; margin-left: 2em;">
-			<?php foreach ( $changes as $change ) : ?>
-				<li><?php echo esc_html( $change ); ?></li>
-			<?php endforeach; ?>
-		</ul>
-		<p class="description"><?php esc_html_e( 'Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes.', 'fictopolis' ); ?></p>
-		<?php
-	}
-
-	/**
-	 * Explain the option in the settings.
-	 *
-	 * @return void
-	 */
-	public static function render_settings() {
-		$other_accounts = new WP_User_Query(
-			array(
-				'role__in' => array( 'fictopolis_reader', 'fictopolis_author' ),
-				'exclude'  => array( get_current_user_id() ),
-				'number'   => 1,
-				'fields'   => 'ID',
-			)
-		);
-		$total          = $other_accounts->get_total();
-
-		self::render_explanation();
-		?>
-		<?php if ( $total > 0 ) : ?>
-			<p class="description">
-				<strong>
-					<?php
-					/* translators: %s: number of accounts */
-					echo esc_html( sprintf( _n( '%s other account of this site can still log in and publish stories.', '%s other accounts of this site can still log in and publish stories.', $total, 'fictopolis' ), number_format_i18n( $total ) ) );
-					?>
-				</strong>
-			</p>
-		<?php endif; ?>
+		<p class="description"><?php esc_html_e( 'The forms to create an account disappear, and so does everything collaborative: co-authors, invitations, reports and the list of members. Everything that lets the public take part, such as comments and votes, starts turned off, but you can turn it on in the settings.', 'fictopolis' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Everyone can read the stories without an account. You log in on the login page of WordPress.', 'fictopolis' ); ?></p>
 		<?php
 	}
 }

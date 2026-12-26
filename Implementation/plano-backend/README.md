@@ -14,6 +14,7 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **As maquetes que faltavam estão aprovadas** (26 de dezembro de 2026): Denúncias (era Moderação), Ajuda (era Documentação), O meu painel, O meu perfil, os widgets novos e a geral. Estão feitas as Denúncias (1.0.78), a Ajuda e o Início (1.0.80), O meu painel (1.0.81), O meu perfil (1.0.82) e os widgets (1.0.83).
 - **Uma história bloqueada já se corrige** (1.0.84): o autor pede nova revisão e o moderador vê o que mudou.
+- **17 correções do autor às Definições e à Aparência** (1.0.85): estão no ponto 15 do `TODO.md`.
 - **A lista de histórias não se refaz.** O autor só quis mudar o nome, e isso está feito: a página chama-se Histórias. Continua a ser a tabela do WordPress.
 
 ### Como usar
