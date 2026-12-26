@@ -93,7 +93,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 ## 13. Páginas com maquete aprovada
 
 - [x] Denúncias: a tabela do WordPress com uma linha por conteúdo, pesquisa, ordenação e ações para várias linhas. «Ignorar» em vez de «Está tudo bem» (1.0.78).
-- [ ] Histórias: ordenar por «Estado» não ordena nada. Corrigir só isso.
+- [x] Histórias: ordenar por «Estado» não ordenava nada. Corrigido, sem mexer no resto (1.0.79).
 - [ ] Ajuda, e no Início as ligações para O meu painel e O meu perfil, que saem do menu.
 - [ ] O meu painel.
 - [ ] O meu perfil.

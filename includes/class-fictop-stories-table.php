@@ -534,12 +534,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 		}
 
 		// Get stories (without special sorting first)
-		if ( ! in_array( $orderby, array( 'chapter_count', 'publication', 'views', 'average_rating' ), true ) ) {
+		if ( ! in_array( $orderby, array( 'chapter_count', 'status', 'publication', 'views', 'average_rating' ), true ) ) {
 			$query = new WP_Query( $args );
 			$stories = $query->posts;
 			$total_items = $query->found_posts;
 		} else {
-			// For special sorting (chapter_count, publication, views, average_rating), we need custom logic
+			// For special sorting (chapter_count, status, publication, views, average_rating), we need custom logic
 			// First, get all matching stories
 			$args['posts_per_page'] = -1;
 			$args['offset'] = 0;
@@ -571,6 +571,11 @@ class Fictop_Stories_Table extends WP_List_Table {
 			if ( 'chapter_count' === $orderby ) {
 				usort( $all_stories, function( $a, $b ) use ( $order ) {
 					return 'ASC' === $order ? $a->chapter_count - $b->chapter_count : $b->chapter_count - $a->chapter_count;
+				} );
+			} elseif ( 'status' === $orderby ) {
+				usort( $all_stories, function( $a, $b ) use ( $order ) {
+					$result = strcasecmp( remove_accents( $this->column_status( $a ) ), remove_accents( $this->column_status( $b ) ) );
+					return 'ASC' === $order ? $result : -$result;
 				} );
 			} elseif ( 'publication' === $orderby ) {
 				usort( $all_stories, function( $a, $b ) use ( $order ) {
