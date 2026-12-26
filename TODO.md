@@ -207,4 +207,4 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 ## 27. Detalhe das histórias na lista (1.0.103)
 
 - [x] Avaliação, gostos, visualizações e subscritores na mesma linha, por baixo do estado e da classificação etária.
-- [ ] No teste final: ver num browser, em computador e telemóvel.
+- [x] Visto num browser, em computador e telemóvel (1.0.104).
