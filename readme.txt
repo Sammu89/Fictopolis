@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.89
+Stable tag: 1.0.90
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.90 =
+* The list of stories shows with an icon and a color which ones are visible, hidden or blocked.
+* Notices have a plain look: a dark bar for the answers, red for errors, and text between two lines for the state of a page.
+* The questions before deleting, hiding or blocking open in a window of the plugin, not of the browser.
 
 = 1.0.89 =
 * All the shortcodes have names of the same kind: fic- for general ones, and fic-story-, fic-chapter- and fic-author- for what belongs to a story, a chapter or an author. The old names no longer work.

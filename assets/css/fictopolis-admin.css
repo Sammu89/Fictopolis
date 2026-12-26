@@ -120,6 +120,31 @@
 	letter-spacing: normal;
 }
 
+/* Visibility of a story, in the list */
+.fictop-visibility {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.fictop-visibility.is-visible {
+	color: #007017;
+}
+
+.fictop-visibility.is-hidden {
+	color: #646970;
+}
+
+.fictop-visibility.is-blocked {
+	color: #b32d2e;
+}
+
+.fictop-visibility-reason {
+	display: block;
+	margin-top: 2px;
+}
+
 /* Admin Modal Styles */
 .fictop-admin-modal {
 	position: fixed;

@@ -320,18 +320,31 @@ class Fictop_Stories_Table extends WP_List_Table {
 			$reason_labels = self::get_block_reason_labels();
 			$reason_label = isset( $reason_labels[ $block_reason ] ) ? $reason_labels[ $block_reason ] : $block_reason;
 
-			$output = '<strong>' . esc_html__( 'Blocked', 'fictopolis' ) . '</strong>';
+			$output = self::get_visibility_html( 'blocked', 'lock', __( 'Blocked', 'fictopolis' ) );
 			if ( $block_reason ) {
-				$output .= '<br>' . esc_html( $reason_label );
+				$output .= '<span class="fictop-visibility-reason">' . esc_html( $reason_label ) . '</span>';
 			}
 			return $output;
 		}
 
 		if ( 'publish' === $post_status ) {
-			return esc_html__( 'Visible', 'fictopolis' );
+			return self::get_visibility_html( 'visible', 'visibility', __( 'Visible', 'fictopolis' ) );
 		}
 
-		return esc_html__( 'Hidden', 'fictopolis' );
+		return self::get_visibility_html( 'hidden', 'hidden', __( 'Hidden', 'fictopolis' ) );
+	}
+
+	/**
+	 * Get a state of visibility, with its icon.
+	 *
+	 * @since 1.0.90
+	 * @param string $state Visible, hidden or blocked.
+	 * @param string $icon  Name of the Dashicon.
+	 * @param string $label Text.
+	 * @return string HTML.
+	 */
+	private static function get_visibility_html( $state, $icon, $label ) {
+		return '<strong class="fictop-visibility is-' . $state . '"><span class="dashicons dashicons-' . $icon . '" aria-hidden="true"></span>' . esc_html( $label ) . '</strong>';
 	}
 
 	/**
