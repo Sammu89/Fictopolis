@@ -2293,6 +2293,7 @@ msgstr "处理人"
 #: includes/class-fictop-messages-table.php:121
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
+#: includes/widgets/class-fictop-widget.php:138
 #: templates/template-collection-form.php:122
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
@@ -3396,6 +3397,7 @@ msgstr "浏览量"
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
 #: includes/functions.php:1389
+#: includes/widgets/class-fictop-widget-chapters.php:24
 #: templates/template-story-form.php:1382
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
@@ -4094,11 +4096,12 @@ msgstr "尾声"
 msgid "Chapter %s"
 msgstr "第 %s 章"
 
-#: includes/admin/class-fictop-options-admin.php:115
+#: includes/admin/class-fictop-options-admin.php:122
 #: includes/class-fictop-home.php:51
 #: includes/class-fictop-home.php:187
-#: includes/class-fictop-pieces.php:198
-#: includes/shortcodes/class-fictop-shortcodes-author.php:670
+#: includes/class-fictop-pieces.php:200
+#: includes/shortcodes/class-fictop-shortcodes-author.php:801
+#: includes/widgets/class-fictop-widget-featured-stories.php:24
 msgid "Featured stories"
 msgstr "精选作品"
 
@@ -4139,8 +4142,9 @@ msgid "The 8 stories updated last."
 msgstr "最近更新的 8 部作品。"
 
 #: includes/class-fictop-home.php:67
-#: includes/class-fictop-home.php:393
+#: includes/class-fictop-home.php:342
 #: includes/class-fictop-pieces.php:39
+#: includes/widgets/class-fictop-widget-top-stories.php:33
 msgid "Most followed"
 msgstr "关注最多"
 
@@ -4200,18 +4204,20 @@ msgid "Search titles, tags, authors..."
 msgstr "搜索标题、标签、作者..."
 
 #. translators: %s: number of followers
-#: includes/class-fictop-home.php:383
+#: includes/class-fictop-home.php:332
+#: includes/widgets/class-fictop-widget-top-stories.php:67
 #, php-format
 msgid "%s follower"
 msgid_plural "%s followers"
 msgstr[0] "%s 位关注者"
 
-#: includes/class-fictop-home.php:453
+#: includes/class-fictop-home.php:399
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:140
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:178
 #: includes/shortcodes/class-fictop-shortcodes-user.php:134
+#: includes/widgets/class-fictop-widget-reader-panel.php:42
 #: templates/template-chapter-form.php:137
-#: templates/template-dashboard.php:29
+#: templates/template-dashboard.php:25
 #: templates/template-story-form.php:27
 msgid "Log In"
 msgstr "登录"
@@ -5812,8 +5818,7 @@ msgid "Parent Stories:"
 msgstr "父级作品："
 
 #: includes/class-fictop-post-types.php:66
-#: includes/shortcodes/class-fictop-shortcodes-author.php:730
-#: includes/widgets/class-fictop-widget-recent-stories.php:97
+#: includes/shortcodes/class-fictop-shortcodes-author.php:861
 msgid "No stories found."
 msgstr "未找到作品。"
 
@@ -8144,13 +8149,6 @@ msgstr "恐同"
 msgid "Depictions of hate speech, discrimination, or slurs"
 msgstr "对仇恨言论、歧视或侮辱的描写"
 
-#. translators: %d: number of follows
-#: includes/class-fictop-widgets.php:127
-#, php-format
-msgid "%d follow"
-msgid_plural "%d follows"
-msgstr[0] "%d 位关注者"
-
 #: includes/class-fictop-wizard.php:88
 msgid "Welcome to Fictopolis!"
 msgstr "欢迎使用 Fictopolis！"
@@ -9895,6 +9893,7 @@ msgid "Lost your password?"
 msgstr "忘记密码？"
 
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:147
+#: includes/widgets/class-fictop-widget-reader-panel.php:44
 msgid "Create account"
 msgstr "注册账号"
 
@@ -10020,7 +10019,8 @@ msgstr "没有可用的章节。"
 msgid "views"
 msgstr "次浏览"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:355
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:349
+#: includes/widgets/class-fictop-widget-my-readings.php:46
 msgid "words"
 msgstr "字"
 
@@ -10214,8 +10214,7 @@ msgstr "没有最近评分的作品。"
 msgid "Recently Rated"
 msgstr "最近评分"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:359
-#: includes/widgets/class-fictop-widget-most-followed.php:82
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:360
 msgid "No followed stories found."
 msgstr "没有被关注的作品。"
 
@@ -10346,11 +10345,9 @@ msgstr[0] "收录于 %d 个合集"
 
 #. translators: %s: user name
 #. translators: %s: author name
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:604
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:663
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:605
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:664
 #: includes/shortcodes/class-fictop-shortcodes-story.php:542
-#: includes/widgets/class-fictop-widget-featured-stories.php:120
-#: includes/widgets/class-fictop-widget-most-followed.php:122
 #: templates/template-collection-form.php:72
 #: templates/template-series-form.php:77
 #, php-format
@@ -10484,99 +10481,6 @@ msgstr "作品更新"
 msgid "%d unread notification"
 msgid_plural "%d unread notifications"
 msgstr[0] "%d 条未读通知"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:35
-msgid "Featured Fanfiction Stories"
-msgstr "精选同人作品"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:37
-msgid "Display featured fanfiction stories"
-msgstr "显示精选同人作品"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:53
-#: includes/widgets/class-fictop-widget-featured-stories.php:147
-msgid "Featured Stories"
-msgstr "精选作品"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:80
-msgid "No featured stories configured."
-msgstr "没有精选作品。"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:154
-#: includes/widgets/class-fictop-widget-most-followed.php:154
-#: includes/widgets/class-fictop-widget-recent-stories.php:172
-msgid "Title:"
-msgstr "标题："
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:167
-#: includes/widgets/class-fictop-widget-most-followed.php:167
-#: includes/widgets/class-fictop-widget-recent-stories.php:185
-msgid "Number of stories to show:"
-msgstr "显示的作品数："
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:179
-#: includes/widgets/class-fictop-widget-most-followed.php:179
-#: includes/widgets/class-fictop-widget-recent-stories.php:197
-msgid "(5-20)"
-msgstr "（5-20）"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:191
-#: includes/widgets/class-fictop-widget-most-followed.php:208
-#: includes/widgets/class-fictop-widget-recent-stories.php:209
-msgid "Show author name"
-msgstr "显示作者姓名"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:204
-#: includes/widgets/class-fictop-widget-recent-stories.php:222
-msgid "Show publish date"
-msgstr "显示发布日期"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:209
-msgid "Note: Featured stories are determined by the featured mode configured in the plugin settings (manual, automatic, or both)."
-msgstr "注意：精选作品取决于插件设置中的模式（手动、自动或两者兼用）。"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:35
-msgid "Most Followed Stories"
-msgstr "关注最多的作品"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:37
-msgid "Display most followed fanfiction stories"
-msgstr "显示关注最多的同人作品"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:53
-#: includes/widgets/class-fictop-widget-most-followed.php:146
-msgid "Most Followed"
-msgstr "关注最多"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:184
-msgid "Minimum follows:"
-msgstr "最少关注者数："
-
-#: includes/widgets/class-fictop-widget-most-followed.php:196
-msgid "(1-10)"
-msgstr "（1-10）"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:221
-msgid "Show follow count"
-msgstr "显示关注者数量"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:35
-msgid "Recent Fanfiction Stories"
-msgstr "最新同人作品"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:37
-msgid "Display recent visible fanfiction stories"
-msgstr "显示最新公开的同人作品"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:53
-#: includes/widgets/class-fictop-widget-recent-stories.php:165
-msgid "Recent Stories"
-msgstr "最新作品"
-
-#. translators: %s: author name
-#: includes/widgets/class-fictop-widget-recent-stories.php:137
-msgid "by"
-msgstr "作者："
 
 #: templates/fictopolis-page-template.php:215
 msgid "Pages:"
@@ -12227,6 +12131,8 @@ msgstr "没有拖放任何文件"
 
 #. translators: %s: number of views
 #: includes/shortcodes/class-fictop-shortcodes-author.php:572
+#: includes/widgets/class-fictop-widget-my-stories.php:43
+#: includes/widgets/class-fictop-widget-top-stories.php:70
 #: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
 #, js-format,php-format
@@ -13876,6 +13782,7 @@ msgstr "查看我关注的全部内容"
 msgid "When a story or an author that you follow has a new chapter, it shows here."
 msgstr "您关注的故事或作者有新章节时，会显示在这里。"
 
+#: includes/widgets/class-fictop-widget-my-readings.php:24
 #: templates/dashboard/read.php:82
 msgid "My readings"
 msgstr "我的阅读"
@@ -13908,12 +13815,14 @@ msgstr "所有人可见"
 msgid "Create a collection"
 msgstr "创建合集"
 
+#: includes/widgets/class-fictop-widget-my-stories.php:24
 #: templates/dashboard/write.php:128
 msgid "My stories"
 msgstr "我的故事"
 
 #. translators: %s: number of chapters
 #: includes/shortcodes/class-fictop-shortcodes-author.php:570
+#: includes/widgets/class-fictop-widget-same-author.php:47
 #: templates/dashboard/write.php:146
 #, php-format
 msgid "%s chapter"
@@ -13946,6 +13855,7 @@ msgstr "我的数据"
 msgid "visible stories"
 msgstr "可见故事"
 
+#: includes/widgets/class-fictop-widget-my-readings.php:44
 #: templates/dashboard/write.php:266
 msgid "chapters"
 msgstr "章节"
@@ -14029,3 +13939,167 @@ msgstr "此人的作品"
 #: templates/template-profile-view.php:85
 msgid "Only you see this line. The rest is what others see in your profile."
 msgstr "只有您能看到这一行。其余内容就是别人在您的个人资料中看到的。"
+
+#: includes/widgets/class-fictop-widget-chapters.php:22
+msgid "Fictopolis: chapters"
+msgstr "Fictopolis：章节"
+
+#: includes/widgets/class-fictop-widget-chapters.php:23
+msgid "On a story or chapter: the list of chapters, with the ones already read and the one that is open."
+msgstr "在故事或章节页面：章节列表，标出已读章节和当前打开的章节。"
+
+#: includes/widgets/class-fictop-widget-chapters.php:65
+msgid "you are here"
+msgstr "您在这里"
+
+#: includes/widgets/class-fictop-widget-chapters.php:67
+msgid "already read"
+msgstr "已读"
+
+#: includes/widgets/class-fictop-widget-chapters.php:69
+msgid "new"
+msgstr "新"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:22
+msgid "Fictopolis: featured stories"
+msgstr "Fictopolis：精选故事"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:23
+msgid "The stories that the site features."
+msgstr "网站推荐的故事。"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:22
+msgid "Fictopolis: my readings"
+msgstr "Fictopolis：我的阅读"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:23
+msgid "Chapters, stories and words that the person read. It hides from who read nothing yet."
+msgstr "此人已读的章节、故事和字数。尚未阅读任何内容的人看不到。"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:45
+msgid "finished stories"
+msgstr "读完的故事"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:22
+msgid "Fictopolis: my stories"
+msgstr "Fictopolis：我的故事"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:23
+msgid "The stories of the person, from the most to the least read. Only each author sees their own."
+msgstr "此人的故事，按阅读量从高到低排列。每位作者只能看到自己的故事。"
+
+#. translators: %s: number of comments
+#: includes/widgets/class-fictop-widget-my-stories.php:45
+#: includes/widgets/class-fictop-widget-top-stories.php:64
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s 条评论"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:51
+msgid "Write a chapter"
+msgstr "写一章"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:22
+msgid "Fictopolis: reader panel"
+msgstr "Fictopolis：读者面板"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:23
+msgid "Where the person stopped, their new chapters and notifications. For visitors, it offers an account."
+msgstr "显示此人上次读到的位置、新章节和通知。对访客则邀请其创建账号。"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:24
+msgid "My corner"
+msgstr "我的角落"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:41
+msgid "With an account, the site remembers where you stopped and tells you about new chapters."
+msgstr "有了账号，网站会记住您读到哪里，并通知您新章节。"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:54
+#, php-format
+msgid "Continue at %s"
+msgstr "继续阅读：%s"
+
+#. translators: %s: number of chapters
+#: includes/widgets/class-fictop-widget-reader-panel.php:62
+#, php-format
+msgid "%s new chapter"
+msgid_plural "%s new chapters"
+msgstr[0] "%s 个新章节"
+
+#. translators: %s: number of notifications
+#: includes/widgets/class-fictop-widget-reader-panel.php:66
+#, php-format
+msgid "%s notification"
+msgid_plural "%s notifications"
+msgstr[0] "%s 条通知"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:68
+msgid "What I follow"
+msgstr "我的关注"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:22
+msgid "Fictopolis: recent stories"
+msgstr "Fictopolis：最新故事"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:23
+msgid "The newest stories of the site."
+msgstr "网站上最新的故事。"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:24
+msgid "Recent stories"
+msgstr "最新故事"
+
+#: includes/widgets/class-fictop-widget-same-author.php:22
+msgid "Fictopolis: more by this author"
+msgstr "Fictopolis：该作者的更多故事"
+
+#: includes/widgets/class-fictop-widget-same-author.php:23
+msgid "On a story or chapter: the most read stories of the same author, without the one that is open."
+msgstr "在故事或章节页面：同一作者阅读量最高的故事，不含当前打开的故事。"
+
+#: includes/widgets/class-fictop-widget-same-author.php:24
+msgid "More by this author"
+msgstr "该作者的更多故事"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:22
+msgid "Fictopolis: similar stories"
+msgstr "Fictopolis：相似故事"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:23
+msgid "On a story or chapter: the stories with more genres, fandoms and classifications in common."
+msgstr "在故事或章节页面：类型、同人圈和分类相同最多的故事。"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:24
+msgid "Similar stories"
+msgstr "相似故事"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:22
+msgid "Fictopolis: top stories"
+msgstr "Fictopolis：热门故事"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:23
+msgid "The most read, commented, rated or followed stories of the site."
+msgstr "网站上阅读、评论、评分或关注最多的故事。"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:24
+#: includes/widgets/class-fictop-widget-top-stories.php:30
+msgid "Most read"
+msgstr "阅读最多"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:27
+msgid "Which ones"
+msgstr "选择依据"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:31
+msgid "Most commented"
+msgstr "评论最多"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:32
+msgid "Best rated"
+msgstr "评分最高"
+
+#: includes/widgets/class-fictop-widget.php:80
+msgid "How many stories, from 1 to 20"
+msgstr "显示多少个故事（1 至 20）"

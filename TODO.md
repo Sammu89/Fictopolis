@@ -101,7 +101,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 ## 14. Mais tarde
 
 - [x] Três colunas: geral, história e capítulo. As duas últimas só substituem a geral quando têm widgets. O capítulo começa sem coluna (1.0.69).
-- [ ] Widgets novos, com maquete antes do código:
+- [x] Widgets novos (1.0.83). O capítulo continua sem coluna até a escolher:
   - Painel do leitor: continuar a ler, favoritos, histórias que segue com capítulos novos, notificações. Sem sessão, entrar e criar conta.
   - As minhas leituras: capítulos lidos, histórias terminadas, palavras lidas.
   - As minhas histórias, só para o próprio autor: das mais lidas para as menos lidas, com os comentários.

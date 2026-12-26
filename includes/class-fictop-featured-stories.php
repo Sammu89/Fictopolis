@@ -639,9 +639,7 @@ class Fictop_Featured_Stories {
 		$wpdb->query(
 			"DELETE FROM {$wpdb->options}
 			 WHERE option_name LIKE '_transient_fictop_featured_stories_%'
-			    OR option_name LIKE '_transient_timeout_fictop_featured_stories_%'
-			    OR option_name LIKE '_transient_fictop_widget_featured_stories_%'
-			    OR option_name LIKE '_transient_timeout_fictop_widget_featured_stories_%'"
+			    OR option_name LIKE '_transient_timeout_fictop_featured_stories_%'"
 		);
 	}
 }

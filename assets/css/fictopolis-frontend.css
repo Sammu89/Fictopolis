@@ -1561,13 +1561,11 @@ input:disabled,
 /* Comment List */
 .fictop-comment-list,
 .fictop-comment-list ol,
-.fictop-notifications-list,
-.fictop-widget-list {
+.fictop-notifications-list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
-
 /* Individual Comment */
 .fictop-comment-body {
 	background: white;
@@ -2254,15 +2252,13 @@ input:disabled,
 	padding: var(--space-6);
 }
 
-.fictop-notification-setting-group,
-.fictop-widget {
+.fictop-notification-setting-group {
 	background: white;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-md);
 	padding: var(--space-6);
 	margin-bottom: var(--space-6);
 }
-
 .fictop-notification-setting-group h3 {
 	margin: 0 0 15px 0;
 	font-size: 16px;
@@ -2347,64 +2343,6 @@ input:disabled,
 /* Accessibility */
 
 /* ============================================
-   WIDGET STYLES
-   ============================================ */
-
-.fictop-widget .widget-title {
-	margin: 0 0 15px 0;
-	padding-bottom: 10px;
-	border-bottom: 2px solid var(--base-color);
-	font-size: 18px;
-	font-weight: 600;
-	color: var(--color-text);
-}
-
-/* Widget List */
-.fictop-widget-item {
-	padding: 12px 0;
-	border-bottom: 1px solid var(--color-border);
-}
-
-.fictop-widget-item:last-child {
-	border-bottom: none;
-}
-
-.fictop-widget-item:hover {
-	background-color: var(--background-soft);
-	margin-left: -10px;
-	margin-right: -10px;
-	padding-left: 10px;
-	padding-right: 10px;
-	border-radius: var(--radius-md);
-}
-
-/* Widget Links */
-.fictop-widget-link {
-	color: var(--accent-dark);
-	text-decoration: none;
-	font-weight: 500;
-	font-size: 15px;
-	display: block;
-	line-height: 1.4;
-	transition: color 0.2s ease;
-	min-height: 44px;
-	display: flex;
-	align-items: center;
-}
-
-.fictop-widget-link:hover {
-	color: var(--accent-dark);
-	text-decoration: underline;
-}
-
-.fictop-widget-link:focus {
-	outline: 2px solid var(--base-light);
-	outline-offset: 2px;
-	border-radius: 2px;
-}
-
-/* Widget Meta Information */
-.fictop-widget-meta,
 .fictop-card-meta,
 .post-meta {
 	display: flex;
@@ -2415,108 +2353,6 @@ input:disabled,
 	color: var(--color-text-muted); /* 7.6:1 - AA */
 	align-items: center;
 }
-
-.fictop-widget-author,
-.fictop-widget-date {
-	display: inline-block;
-}
-
-.fictop-widget-author {
-	font-style: italic;
-}
-
-.fictop-widget-date {
-	color: var(--color-text-muted);
-}
-
-.fictop-widget-count {
-	display: inline-flex;
-	align-items: center;
-	padding: 3px 8px;
-	background: var(--background-soft);
-	border-radius: var(--radius-lg);
-	font-size: 12px;
-	color: var(--color-text-muted);
-	font-weight: 500;
-}
-
-/* Widget Empty State */
-.fictop-widget-empty {
-	text-align: center;
-	padding: 30px 20px;
-	color: var(--color-text-muted);
-}
-
-.fictop-widget-empty p {
-	margin: 0;
-	font-style: italic;
-	font-size: 14px;
-}
-
-/* Widget Variants - BEM Modifiers */
-.fictop-widget--recent .widget-title::before {
-	content: "📖 ";
-}
-
-.fictop-widget--featured .widget-title::before {
-	content: "⭐ ";
-}
-
-.fictop-widget--followed .widget-title::before {
-	content: "🔖 ";
-}
-
-.fictop-widget--authors .widget-title::before {
-	content: "✍️ ";
-}
-
-/* Widget Author Link Specific Styling */
-.fictop-widget-author-link {
-	font-size: 16px;
-	font-weight: 600;
-}
-
-/* Widget Accessibility - Touch Targets */
-.fictop-widget-link,
-.fictop-widget-author-link {
-	min-height: 44px;
-	min-width: 44px;
-	padding: 4px 0;
-}
-
-/* Widget Focus States */
-.fictop-widget-link:focus-visible,
-.fictop-widget-author-link:focus-visible {
-	outline: 2px solid var(--base-light);
-	outline-offset: 2px;
-	border-radius: 2px;
-}
-
-/* Widget Loading State */
-.fictop-widget-loading {
-	text-align: center;
-	padding: var(--space-6);
-	color: var(--color-text-muted);
-	font-style: italic;
-}
-
-.fictop-widget-loading::after {
-	content: "...";
-	animation: fictop-loading-dots 1.5s infinite;
-}
-
-@keyframes fictop-loading-dots {
-	0%, 20% {
-		content: ".";
-	}
-	40% {
-		content: "..";
-	}
-	60%, 100% {
-		content: "...";
-	}
-}
-
 /* Responsive Design - Mobile */
 
 /* High Contrast Mode Support */
@@ -6328,12 +6164,10 @@ input:checked + .fictop-slider:before {
 
 
 	button,
-	.fictop-card,
-	.fictop-widget {
+	.fictop-card {
 		border-width: 2px;
 		border-color: black;
 	}
-
 	*:focus {
 		outline-width: 3px;
 		outline-color: black;
@@ -6371,14 +6205,6 @@ input:checked + .fictop-slider:before {
 	.fictop-toggle-slider,
 	.fictop-toggle-slider:before {
 		transition: none;
-	}
-	.fictop-widget-link,
-	.fictop-widget-item {
-		transition: none;
-	}
-
-	.fictop-widget-loading::after {
-		animation: none;
 	}
 	.fictop-edit-profile-form .fictop-input,
 	.fictop-edit-profile-form .fictop-textarea,
@@ -6463,30 +6289,6 @@ input:checked + .fictop-slider:before {
 
 	.fictop-notification-setting-group {
 		padding: var(--space-5);
-	}
-	.fictop-widget {
-		padding: var(--space-5);
-	}
-
-	.fictop-widget .widget-title {
-		font-size: 16px;
-	}
-
-	.fictop-widget-link {
-		font-size: 14px;
-	}
-
-	.fictop-widget-meta {
-		flex-direction: column;
-		gap: 6px;
-		align-items: flex-start;
-	}
-
-	.fictop-widget-item:hover {
-		margin-left: 0;
-		margin-right: 0;
-		padding-left: 0;
-		padding-right: 0;
 	}
 	.fictop-author-form-wrapper {
 		padding: 0 15px;
@@ -6661,18 +6463,6 @@ input:checked + .fictop-slider:before {
 		width: 100%;
 		justify-content: center;
 	}
-	.fictop-widget {
-		padding: var(--space-4);
-	}
-
-	.fictop-widget-link {
-		font-size: 13px;
-	}
-
-	.fictop-widget-meta {
-		font-size: 12px;
-	}
-
 	.fictop-form-section h2 {
 		font-size: 20px;
 	}
@@ -6725,22 +6515,6 @@ input:checked + .fictop-slider:before {
 	.fictop-notification-item {
 		border: 2px solid black;
 	}
-	.fictop-widget {
-		border: 2px solid black;
-	}
-
-	.fictop-widget-link {
-		text-decoration: underline;
-	}
-
-	.fictop-widget-item {
-		border-bottom: 2px solid black;
-	}
-
-	.fictop-widget-count {
-		border: 1px solid black;
-	}
-
 	.fictop-edit-profile-form .fictop-input,
 	.fictop-edit-profile-form .fictop-textarea {
 		border: 2px solid black;
@@ -6748,44 +6522,6 @@ input:checked + .fictop-slider:before {
 }
 
 @media (prefers-color-scheme: dark) {
-	.fictop-widget {
-		background: #1a1a1a;
-		border-color: var(--color-text);
-	}
-
-	.fictop-widget .widget-title {
-		color: #e0e0e0;
-		border-bottom-color: var(--accent-dark);
-	}
-
-	.fictop-widget-link {
-		color: var(--accent-dark);
-	}
-
-	.fictop-widget-link:hover {
-		color: var(--accent-dark);
-	}
-
-	.fictop-widget-item {
-		border-bottom-color: var(--color-text);
-	}
-
-	.fictop-widget-item:hover {
-		background-color: #2a2a2a;
-	}
-
-	.fictop-widget-meta {
-		color: var(--color-text-muted);
-	}
-
-	.fictop-widget-count {
-		background: #2a2a2a;
-		color: var(--color-text-muted);
-	}
-
-	.fictop-widget-empty {
-		color: var(--color-text-muted);
-	}
     .fictop-pill {
         background-color: #1e3a5f;
         border-color: var(--accent-dark);
@@ -6806,18 +6542,6 @@ input:checked + .fictop-slider:before {
 }
 
 @media print {
-	.fictop-widget {
-		break-inside: avoid;
-		page-break-inside: avoid;
-	}
-
-	.fictop-widget-link:hover {
-		background: none;
-	}
-
-	.fictop-widget .widget-title::before {
-		content: "";
-	}
 	.fictop-chapter-actions,
 	.fictop-breadcrumb {
 		display: none;
@@ -9562,6 +9286,116 @@ ol.fictop-list-stories {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
+}
+
+/* ============================================
+   WIDGETS
+   ============================================ */
+
+.fictop-widget {
+	font-size: 15px;
+}
+
+.fictop-widget .fictop-rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fictop-widget .fictop-row {
+	flex-wrap: nowrap;
+	padding: 10px 0;
+}
+
+.fictop-widget .fictop-row:last-child {
+	border-bottom: 0;
+}
+
+.fictop-widget .fictop-row-text {
+	flex-basis: 0;
+}
+
+.fictop-widget :is(.fictop-row-text > a, .fictop-widget-chapters a) {
+	color: inherit;
+	text-decoration: none;
+}
+
+.fictop-widget :is(.fictop-row-text > a, .fictop-widget-chapters a):hover {
+	color: var(--accent-dark);
+	text-decoration: underline;
+}
+
+.fictop-widget-place {
+	flex: none;
+	width: 1.2em;
+	color: var(--color-text-muted);
+	font-size: 18px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.fictop-widget-links,
+.fictop-widget-chapters {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fictop-widget-links a {
+	display: block;
+	padding: 6px 0;
+}
+
+.fictop-widget-chapters a {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 9px 8px;
+	border-radius: calc(var(--fictop-radius) * 0.4);
+	font-size: 14px;
+}
+
+.fictop-widget-chapters a[aria-current] {
+	background: var(--background);
+	font-weight: 600;
+}
+
+.fictop-widget-chapters span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fictop-widget-chapters small {
+	flex: none;
+	color: var(--color-text-muted);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.fictop-widget-numbers {
+	display: flex;
+	gap: 12px;
+	margin: 0;
+}
+
+.fictop-widget-numbers > div {
+	display: flex;
+	flex: 1;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+}
+
+.fictop-widget-numbers dt {
+	color: var(--color-text-muted);
+	font-size: 13px;
+}
+
+.fictop-widget-numbers dd {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.3;
 }
 
 /* ============================================

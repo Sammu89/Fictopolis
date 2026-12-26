@@ -2298,6 +2298,7 @@ msgstr "Dimoderasi oleh"
 #: includes/class-fictop-messages-table.php:121
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
+#: includes/widgets/class-fictop-widget.php:138
 #: templates/template-collection-form.php:122
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
@@ -3401,6 +3402,7 @@ msgstr "Dilihat"
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
 #: includes/functions.php:1389
+#: includes/widgets/class-fictop-widget-chapters.php:24
 #: templates/template-story-form.php:1382
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
@@ -4102,11 +4104,12 @@ msgstr "Epilog"
 msgid "Chapter %s"
 msgstr "Bab %s"
 
-#: includes/admin/class-fictop-options-admin.php:115
+#: includes/admin/class-fictop-options-admin.php:122
 #: includes/class-fictop-home.php:51
 #: includes/class-fictop-home.php:187
-#: includes/class-fictop-pieces.php:198
-#: includes/shortcodes/class-fictop-shortcodes-author.php:670
+#: includes/class-fictop-pieces.php:200
+#: includes/shortcodes/class-fictop-shortcodes-author.php:801
+#: includes/widgets/class-fictop-widget-featured-stories.php:24
 msgid "Featured stories"
 msgstr "Cerita unggulan"
 
@@ -4147,8 +4150,9 @@ msgid "The 8 stories updated last."
 msgstr "8 cerita yang terakhir diperbarui."
 
 #: includes/class-fictop-home.php:67
-#: includes/class-fictop-home.php:393
+#: includes/class-fictop-home.php:342
 #: includes/class-fictop-pieces.php:39
+#: includes/widgets/class-fictop-widget-top-stories.php:33
 msgid "Most followed"
 msgstr "Paling banyak diikuti"
 
@@ -4209,19 +4213,21 @@ msgid "Search titles, tags, authors..."
 msgstr "Cari judul, tag, penulis..."
 
 #. translators: %s: number of followers
-#: includes/class-fictop-home.php:383
+#: includes/class-fictop-home.php:332
+#: includes/widgets/class-fictop-widget-top-stories.php:67
 #, php-format
 msgid "%s follower"
 msgid_plural "%s followers"
 msgstr[0] "%s pengikut"
 msgstr[1] "%s pengikut"
 
-#: includes/class-fictop-home.php:453
+#: includes/class-fictop-home.php:399
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:140
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:178
 #: includes/shortcodes/class-fictop-shortcodes-user.php:134
+#: includes/widgets/class-fictop-widget-reader-panel.php:42
 #: templates/template-chapter-form.php:137
-#: templates/template-dashboard.php:29
+#: templates/template-dashboard.php:25
 #: templates/template-story-form.php:27
 msgid "Log In"
 msgstr "Masuk"
@@ -5830,8 +5836,7 @@ msgid "Parent Stories:"
 msgstr "Cerita induk:"
 
 #: includes/class-fictop-post-types.php:66
-#: includes/shortcodes/class-fictop-shortcodes-author.php:730
-#: includes/widgets/class-fictop-widget-recent-stories.php:97
+#: includes/shortcodes/class-fictop-shortcodes-author.php:861
 msgid "No stories found."
 msgstr "Cerita tidak ditemukan."
 
@@ -8175,14 +8180,6 @@ msgstr "Homofobia"
 msgid "Depictions of hate speech, discrimination, or slurs"
 msgstr "Gambaran ujaran kebencian, diskriminasi, atau hinaan"
 
-#. translators: %d: number of follows
-#: includes/class-fictop-widgets.php:127
-#, php-format
-msgid "%d follow"
-msgid_plural "%d follows"
-msgstr[0] "%d pengikut"
-msgstr[1] "%d pengikut"
-
 #: includes/class-fictop-wizard.php:88
 msgid "Welcome to Fictopolis!"
 msgstr "Selamat datang di Fictopolis!"
@@ -9938,6 +9935,7 @@ msgid "Lost your password?"
 msgstr "Lupa kata sandi?"
 
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:147
+#: includes/widgets/class-fictop-widget-reader-panel.php:44
 msgid "Create account"
 msgstr "Buat akun"
 
@@ -10064,7 +10062,8 @@ msgstr "Tidak ada bab yang tersedia."
 msgid "views"
 msgstr "dilihat"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:355
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:349
+#: includes/widgets/class-fictop-widget-my-readings.php:46
 msgid "words"
 msgstr "kata"
 
@@ -10260,8 +10259,7 @@ msgstr "Tidak ada cerita yang baru dinilai."
 msgid "Recently Rated"
 msgstr "Baru dinilai"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:359
-#: includes/widgets/class-fictop-widget-most-followed.php:82
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:360
 msgid "No followed stories found."
 msgstr "Tidak ada cerita dengan pengikut."
 
@@ -10396,11 +10394,9 @@ msgstr[1] "Di %d koleksi"
 
 #. translators: %s: user name
 #. translators: %s: author name
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:604
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:663
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:605
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:664
 #: includes/shortcodes/class-fictop-shortcodes-story.php:542
-#: includes/widgets/class-fictop-widget-featured-stories.php:120
-#: includes/widgets/class-fictop-widget-most-followed.php:122
 #: templates/template-collection-form.php:72
 #: templates/template-series-form.php:77
 #, php-format
@@ -10535,99 +10531,6 @@ msgid "%d unread notification"
 msgid_plural "%d unread notifications"
 msgstr[0] "%d notifikasi belum dibaca"
 msgstr[1] "%d notifikasi belum dibaca"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:35
-msgid "Featured Fanfiction Stories"
-msgstr "Cerita fanfiction unggulan"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:37
-msgid "Display featured fanfiction stories"
-msgstr "Menampilkan cerita fanfiction unggulan"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:53
-#: includes/widgets/class-fictop-widget-featured-stories.php:147
-msgid "Featured Stories"
-msgstr "Cerita unggulan"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:80
-msgid "No featured stories configured."
-msgstr "Tidak ada cerita unggulan."
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:154
-#: includes/widgets/class-fictop-widget-most-followed.php:154
-#: includes/widgets/class-fictop-widget-recent-stories.php:172
-msgid "Title:"
-msgstr "Judul:"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:167
-#: includes/widgets/class-fictop-widget-most-followed.php:167
-#: includes/widgets/class-fictop-widget-recent-stories.php:185
-msgid "Number of stories to show:"
-msgstr "Jumlah cerita yang ditampilkan:"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:179
-#: includes/widgets/class-fictop-widget-most-followed.php:179
-#: includes/widgets/class-fictop-widget-recent-stories.php:197
-msgid "(5-20)"
-msgstr "(5-20)"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:191
-#: includes/widgets/class-fictop-widget-most-followed.php:208
-#: includes/widgets/class-fictop-widget-recent-stories.php:209
-msgid "Show author name"
-msgstr "Tampilkan nama penulis"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:204
-#: includes/widgets/class-fictop-widget-recent-stories.php:222
-msgid "Show publish date"
-msgstr "Tampilkan tanggal terbit"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:209
-msgid "Note: Featured stories are determined by the featured mode configured in the plugin settings (manual, automatic, or both)."
-msgstr "Catatan: cerita unggulan bergantung pada mode yang diatur di pengaturan plugin (manual, otomatis, atau keduanya)."
-
-#: includes/widgets/class-fictop-widget-most-followed.php:35
-msgid "Most Followed Stories"
-msgstr "Cerita paling banyak diikuti"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:37
-msgid "Display most followed fanfiction stories"
-msgstr "Menampilkan cerita fanfiction yang paling banyak diikuti"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:53
-#: includes/widgets/class-fictop-widget-most-followed.php:146
-msgid "Most Followed"
-msgstr "Paling banyak diikuti"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:184
-msgid "Minimum follows:"
-msgstr "Pengikut minimum:"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:196
-msgid "(1-10)"
-msgstr "(1-10)"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:221
-msgid "Show follow count"
-msgstr "Tampilkan jumlah pengikut"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:35
-msgid "Recent Fanfiction Stories"
-msgstr "Cerita fanfiction terbaru"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:37
-msgid "Display recent visible fanfiction stories"
-msgstr "Menampilkan cerita fanfiction terbaru yang terlihat"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:53
-#: includes/widgets/class-fictop-widget-recent-stories.php:165
-msgid "Recent Stories"
-msgstr "Cerita terbaru"
-
-#. translators: %s: author name
-#: includes/widgets/class-fictop-widget-recent-stories.php:137
-msgid "by"
-msgstr "oleh"
 
 #: templates/fictopolis-page-template.php:215
 msgid "Pages:"
@@ -12281,6 +12184,8 @@ msgstr "Tidak ada berkas yang dilepas"
 
 #. translators: %s: number of views
 #: includes/shortcodes/class-fictop-shortcodes-author.php:572
+#: includes/widgets/class-fictop-widget-my-stories.php:43
+#: includes/widgets/class-fictop-widget-top-stories.php:70
 #: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
 #, js-format,php-format
@@ -13934,6 +13839,7 @@ msgstr "Lihat semua yang saya ikuti"
 msgid "When a story or an author that you follow has a new chapter, it shows here."
 msgstr "Saat cerita atau penulis yang Anda ikuti memiliki bab baru, bab itu muncul di sini."
 
+#: includes/widgets/class-fictop-widget-my-readings.php:24
 #: templates/dashboard/read.php:82
 msgid "My readings"
 msgstr "Bacaan saya"
@@ -13966,12 +13872,14 @@ msgstr "semua orang dapat melihatnya"
 msgid "Create a collection"
 msgstr "Buat koleksi"
 
+#: includes/widgets/class-fictop-widget-my-stories.php:24
 #: templates/dashboard/write.php:128
 msgid "My stories"
 msgstr "Cerita saya"
 
 #. translators: %s: number of chapters
 #: includes/shortcodes/class-fictop-shortcodes-author.php:570
+#: includes/widgets/class-fictop-widget-same-author.php:47
 #: templates/dashboard/write.php:146
 #, php-format
 msgid "%s chapter"
@@ -14004,6 +13912,7 @@ msgstr "Angka saya"
 msgid "visible stories"
 msgstr "cerita terlihat"
 
+#: includes/widgets/class-fictop-widget-my-readings.php:44
 #: templates/dashboard/write.php:266
 msgid "chapters"
 msgstr "bab"
@@ -14087,3 +13996,167 @@ msgstr "Karya orang ini"
 #: templates/template-profile-view.php:85
 msgid "Only you see this line. The rest is what others see in your profile."
 msgstr "Hanya Anda yang melihat baris ini. Selebihnya adalah yang dilihat orang lain di profil Anda."
+
+#: includes/widgets/class-fictop-widget-chapters.php:22
+msgid "Fictopolis: chapters"
+msgstr "Fictopolis: bab"
+
+#: includes/widgets/class-fictop-widget-chapters.php:23
+msgid "On a story or chapter: the list of chapters, with the ones already read and the one that is open."
+msgstr "Pada cerita atau bab: daftar bab, dengan yang sudah dibaca dan yang sedang dibuka."
+
+#: includes/widgets/class-fictop-widget-chapters.php:65
+msgid "you are here"
+msgstr "Anda di sini"
+
+#: includes/widgets/class-fictop-widget-chapters.php:67
+msgid "already read"
+msgstr "sudah dibaca"
+
+#: includes/widgets/class-fictop-widget-chapters.php:69
+msgid "new"
+msgstr "baru"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:22
+msgid "Fictopolis: featured stories"
+msgstr "Fictopolis: cerita pilihan"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:23
+msgid "The stories that the site features."
+msgstr "Cerita yang ditampilkan khusus oleh situs."
+
+#: includes/widgets/class-fictop-widget-my-readings.php:22
+msgid "Fictopolis: my readings"
+msgstr "Fictopolis: bacaan saya"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:23
+msgid "Chapters, stories and words that the person read. It hides from who read nothing yet."
+msgstr "Bab, cerita, dan kata yang sudah dibaca. Tidak muncul bagi yang belum membaca apa pun."
+
+#: includes/widgets/class-fictop-widget-my-readings.php:45
+msgid "finished stories"
+msgstr "cerita selesai"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:22
+msgid "Fictopolis: my stories"
+msgstr "Fictopolis: cerita saya"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:23
+msgid "The stories of the person, from the most to the least read. Only each author sees their own."
+msgstr "Cerita orang tersebut, dari yang paling banyak hingga paling sedikit dibaca. Setiap penulis hanya melihat miliknya."
+
+#. translators: %s: number of comments
+#: includes/widgets/class-fictop-widget-my-stories.php:45
+#: includes/widgets/class-fictop-widget-top-stories.php:64
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s komentar"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:51
+msgid "Write a chapter"
+msgstr "Tulis bab"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:22
+msgid "Fictopolis: reader panel"
+msgstr "Fictopolis: panel pembaca"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:23
+msgid "Where the person stopped, their new chapters and notifications. For visitors, it offers an account."
+msgstr "Tempat orang itu berhenti, bab baru, dan notifikasinya. Kepada pengunjung, widget ini menawarkan akun."
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:24
+msgid "My corner"
+msgstr "Sudut saya"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:41
+msgid "With an account, the site remembers where you stopped and tells you about new chapters."
+msgstr "Dengan akun, situs mengingat tempat Anda berhenti dan memberi tahu tentang bab baru."
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:54
+#, php-format
+msgid "Continue at %s"
+msgstr "Lanjutkan di %s"
+
+#. translators: %s: number of chapters
+#: includes/widgets/class-fictop-widget-reader-panel.php:62
+#, php-format
+msgid "%s new chapter"
+msgid_plural "%s new chapters"
+msgstr[0] "%s bab baru"
+
+#. translators: %s: number of notifications
+#: includes/widgets/class-fictop-widget-reader-panel.php:66
+#, php-format
+msgid "%s notification"
+msgid_plural "%s notifications"
+msgstr[0] "%s notifikasi"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:68
+msgid "What I follow"
+msgstr "Yang saya ikuti"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:22
+msgid "Fictopolis: recent stories"
+msgstr "Fictopolis: cerita terbaru"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:23
+msgid "The newest stories of the site."
+msgstr "Cerita terbaru di situs."
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:24
+msgid "Recent stories"
+msgstr "Cerita terbaru"
+
+#: includes/widgets/class-fictop-widget-same-author.php:22
+msgid "Fictopolis: more by this author"
+msgstr "Fictopolis: lainnya dari penulis ini"
+
+#: includes/widgets/class-fictop-widget-same-author.php:23
+msgid "On a story or chapter: the most read stories of the same author, without the one that is open."
+msgstr "Pada cerita atau bab: cerita paling banyak dibaca dari penulis yang sama, tanpa yang sedang dibuka."
+
+#: includes/widgets/class-fictop-widget-same-author.php:24
+msgid "More by this author"
+msgstr "Lainnya dari penulis ini"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:22
+msgid "Fictopolis: similar stories"
+msgstr "Fictopolis: cerita serupa"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:23
+msgid "On a story or chapter: the stories with more genres, fandoms and classifications in common."
+msgstr "Pada cerita atau bab: cerita dengan genre, fandom, dan klasifikasi yang paling banyak sama."
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:24
+msgid "Similar stories"
+msgstr "Cerita serupa"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:22
+msgid "Fictopolis: top stories"
+msgstr "Fictopolis: cerita teratas"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:23
+msgid "The most read, commented, rated or followed stories of the site."
+msgstr "Cerita yang paling banyak dibaca, dikomentari, dinilai, atau diikuti di situs."
+
+#: includes/widgets/class-fictop-widget-top-stories.php:24
+#: includes/widgets/class-fictop-widget-top-stories.php:30
+msgid "Most read"
+msgstr "Paling banyak dibaca"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:27
+msgid "Which ones"
+msgstr "Yang mana"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:31
+msgid "Most commented"
+msgstr "Paling banyak dikomentari"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:32
+msgid "Best rated"
+msgstr "Nilai tertinggi"
+
+#: includes/widgets/class-fictop-widget.php:80
+msgid "How many stories, from 1 to 20"
+msgstr "Berapa cerita, dari 1 sampai 20"

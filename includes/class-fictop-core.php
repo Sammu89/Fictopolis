@@ -1833,7 +1833,7 @@ class Fictop_Core {
 			return;
 		}
 
-		foreach ( array( 'fictop_widget_recent_stories', 'fictop_widget_featured_stories', 'fictop_widget_most_followed' ) as $widget ) {
+		foreach ( array_keys( Fictop_Widgets::WIDGETS ) as $widget ) {
 			if ( is_active_widget( false, false, $widget ) ) {
 				$this->enqueue_frontend_styles();
 				return;
