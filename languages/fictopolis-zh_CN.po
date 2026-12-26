@@ -13840,8 +13840,8 @@ msgid "What is the difference between blocking a story and suspending a person?"
 msgstr "屏蔽故事和封停用户有什么区别？"
 
 #: includes/admin/class-fictop-docs-admin.php:123
-msgid "Blocking hides one story or chapter. The author sees the reason, can correct it and ask you to look again. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
-msgstr "屏蔽会隐藏某个故事或章节。作者可以看到原因，修改后请您重新查看。封停针对整个账户：对方可以登录，但不能写作或评论，其所有故事都会被屏蔽。"
+msgid "Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "屏蔽会隐藏某个故事或章节。作者可以看到原因并给版主写信，但只有解除屏蔽后才能再次编辑。封停针对整个账户：对方可以登录，但不能写作或评论，其所有故事都会被屏蔽。"
 
 #: includes/admin/class-fictop-docs-admin.php:127
 msgid "What can a moderator do?"

@@ -13912,8 +13912,8 @@ msgid "What is the difference between blocking a story and suspending a person?"
 msgstr "Qual é a diferença entre bloquear uma história e suspender uma pessoa?"
 
 #: includes/admin/class-fictop-docs-admin.php:123
-msgid "Blocking hides one story or chapter. The author sees the reason, can correct it and ask you to look again. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
-msgstr "Bloquear esconde uma história ou um capítulo. O autor vê o motivo, pode corrigir e pedir uma nova análise. Suspender é para a conta toda: a pessoa pode entrar, mas não pode escrever nem comentar, e todas as histórias dela ficam bloqueadas."
+msgid "Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "Bloquear esconde uma história ou um capítulo. O autor vê o motivo e pode escrever para os moderadores, mas só volta a editar depois do desbloqueio. Suspender é para a conta toda: a pessoa pode entrar, mas não pode escrever nem comentar, e todas as histórias dela ficam bloqueadas."
 
 #: includes/admin/class-fictop-docs-admin.php:127
 msgid "What can a moderator do?"

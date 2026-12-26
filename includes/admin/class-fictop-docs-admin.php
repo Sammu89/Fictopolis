@@ -120,7 +120,7 @@ class Fictop_Docs_Admin {
 			__( 'People', 'fictopolis' )  => array(
 				array(
 					'question' => __( 'What is the difference between blocking a story and suspending a person?', 'fictopolis' ),
-					'answer'   => __( 'Blocking hides one story or chapter. The author sees the reason, can correct it and ask you to look again. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked.', 'fictopolis' ),
+					'answer'   => __( 'Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked.', 'fictopolis' ),
 					'link'     => array( admin_url( 'admin.php?page=fictopolis-moderation' ), __( 'See reports', 'fictopolis' ) ),
 				),
 				array(
