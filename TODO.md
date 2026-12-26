@@ -197,7 +197,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Procurar por título ou autor em vez de colar o link, com «Mostrar mais».
 - [x] Nas séries, a mesma procura serve para convidar outro autor.
 - [x] A lista das histórias da coleção tem as capas.
-- [ ] No teste final: ver tudo num browser e traduzir os textos novos.
+- [x] Visto num browser, em computador e telemóvel; o campo tem o tamanho dos outros (1.0.104).
+- [ ] No teste final: traduzir os textos novos.
 
 ## 26. Favoritos no perfil (1.0.99)
 
