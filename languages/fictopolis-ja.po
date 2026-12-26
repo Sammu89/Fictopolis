@@ -9092,6 +9092,51 @@ msgstr "作品の本文や、作者と読者の名前、メールアドレス、
 msgid "Privacy policy"
 msgstr "プライバシーポリシー"
 
+#: includes/class-fictop-users-admin.php:107
+msgid "Make moderator"
+msgstr "モデレーターにする"
+
+#: includes/class-fictop-users-admin.php:107
+msgid "Can edit stories, see reports and suspend people"
+msgstr "作品の編集、通報の確認、メンバーの利用停止ができます"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Make administrator"
+msgstr "管理者にする"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Can change everything in Fictopolis"
+msgstr "Fictopolis のすべてを変更できます"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Take the role away"
+msgstr "役割を外す"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Goes back to being a reader or an author"
+msgstr "読者または作者に戻ります"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Suspend"
+msgstr "利用停止にする"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Can log in, but not publish. The stories are hidden, not deleted"
+msgstr "ログインはできますが、公開はできません。作品は非表示になりますが、削除されません"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Lift the suspension"
+msgstr "利用停止を解除する"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Can publish again, and the stories hidden by the suspension come back"
+msgstr "再び公開できるようになり、利用停止で非表示になった作品が元に戻ります"
+
+#: includes/class-fictop-users-admin.php:260
+msgctxt "members"
+msgid "All"
+msgstr "すべて"
+
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:980
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:194
@@ -9111,75 +9156,90 @@ msgstr "表示名"
 msgid "Email"
 msgstr "メールアドレス"
 
-#: includes/class-fictop-users-admin.php:59
-msgid "Role"
-msgstr "権限グループ"
-
-#: includes/class-fictop-users-admin.php:60
-msgid "Story Count"
-msgstr "作品の数"
-
-#: includes/class-fictop-users-admin.php:61
-msgid "Registration Date"
-msgstr "登録日"
-
-#: includes/class-fictop-users-admin.php:62
-msgid "Last Login"
-msgstr "最終ログイン"
-
-#: includes/class-fictop-users-admin.php:92
-msgid "Ban Selected Users"
-msgstr "選択したユーザーを利用停止にする"
-
-#: includes/class-fictop-users-admin.php:93
-msgid "Unban Selected Users"
-msgstr "選択したユーザーの利用停止を解除"
-
-#: includes/class-fictop-users-admin.php:94
-msgid "Remove Fanfiction Roles"
-msgstr "Fanfiction の権限グループを外す"
-
 #: includes/class-fictop-users-admin.php:193
 #: includes/class-fictop-wizard.php:660
 msgid "Administrator"
 msgstr "管理者"
 
-#: includes/class-fictop-users-admin.php:197
-#: includes/class-fictop-users-admin.php:669
-msgid "Banned"
+#: includes/class-fictop-users-admin.php:323
+#: includes/class-fictop-users-admin.php:430
+msgctxt "member"
+msgid "Suspended"
 msgstr "利用停止中"
 
-#: includes/class-fictop-users-admin.php:198
-msgid "WordPress Administrator"
-msgstr "WordPress 管理者"
+#. translators: %s: name of the current user
+#: includes/class-fictop-users-admin.php:330
+#, php-format
+msgid "%s (me)"
+msgstr "%s（自分）"
 
-#: includes/class-fictop-users-admin.php:337
-msgid "Unban User"
-msgstr "利用停止を解除"
+#. translators: %s: name of a member
+#: includes/class-fictop-users-admin.php:336
+#, php-format
+msgid "Choose %s"
+msgstr "%s を選ぶ"
 
-#: includes/class-fictop-users-admin.php:343
-msgid "Ban User"
-msgstr "ユーザーを利用停止にする"
+#: includes/class-fictop-users-admin.php:346
+#, php-format
+msgid "%s hidden story"
+msgid_plural "%s hidden stories"
+msgstr[0] "非表示の作品 %s 件"
 
-#: includes/class-fictop-users-admin.php:349
-msgid "Remove Administrator Role"
-msgstr "管理者の権限を外す"
+#: includes/class-fictop-users-admin.php:348
+#, php-format
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "作品 %s 件"
 
-#: includes/class-fictop-users-admin.php:356
-msgid "Remove Moderator Role"
-msgstr "モデレーターの権限を外す"
+#: includes/class-fictop-users-admin.php:355
+msgid "Has not used Fictopolis yet"
+msgstr "まだ Fictopolis を使っていません"
 
-#: includes/class-fictop-users-admin.php:362
-msgid "Promote to Administrator"
-msgstr "管理者にする"
+#: includes/class-fictop-users-admin.php:360
+msgid "Manage"
+msgstr "管理"
 
-#: includes/class-fictop-users-admin.php:371
-msgid "Promote to Moderator"
-msgstr "モデレーターにする"
+#: includes/class-fictop-users-admin.php:388
+msgid "Joined today"
+msgstr "今日参加"
 
-#: includes/class-fictop-users-admin.php:664
-msgid "All Roles"
-msgstr "すべての権限グループ"
+#: includes/class-fictop-users-admin.php:391
+msgid "Joined yesterday"
+msgstr "昨日参加"
+
+#. translators: %s: time, such as "3 days"
+#: includes/class-fictop-users-admin.php:395
+#, php-format
+msgid "Joined %s ago"
+msgstr "%s前に参加"
+
+#: includes/class-fictop-users-admin.php:407
+msgid "Choose several people"
+msgstr "複数の人を選ぶ"
+
+#: includes/class-fictop-users-admin.php:426
+msgid "Follows stories, rates them and comments."
+msgstr "作品をフォローし、評価やコメントをします。"
+
+#: includes/class-fictop-users-admin.php:427
+msgid "Also publishes stories. Readers become authors by themselves when they publish the first one."
+msgstr "作品の公開もできます。読者は最初の作品を公開すると自動的に作者になります。"
+
+#: includes/class-fictop-users-admin.php:428
+msgid "Also edits the stories of others, sees reports and suspends people."
+msgstr "ほかの人の作品の編集、通報の確認、メンバーの利用停止もできます。"
+
+#: includes/class-fictop-users-admin.php:429
+msgid "Also changes the settings of Fictopolis."
+msgstr "Fictopolis の設定の変更もできます。"
+
+#: includes/class-fictop-users-admin.php:430
+msgid "Can log in, but not publish. The stories are hidden."
+msgstr "ログインはできますが、公開はできません。作品は非表示になります。"
+
+#: includes/class-fictop-users-admin.php:434
+msgid "What can each one do?"
+msgstr "それぞれ何ができますか？"
 
 #: includes/class-fictop-users-admin.php:668
 #: includes/class-fictop-users-admin.php:1009
@@ -9190,175 +9250,11 @@ msgstr "すべての権限グループ"
 msgid "Admin"
 msgstr "管理者"
 
-#: includes/class-fictop-users-admin.php:674
-msgid "All Story Counts"
-msgstr "作品数の指定なし"
-
-#: includes/class-fictop-users-admin.php:675
-msgid "0 Stories"
-msgstr "0 作品"
-
-#: includes/class-fictop-users-admin.php:676
-msgid "1-5 Stories"
-msgstr "1〜5 作品"
-
-#: includes/class-fictop-users-admin.php:677
-msgid "6-10 Stories"
-msgstr "6〜10 作品"
-
-#: includes/class-fictop-users-admin.php:678
-msgid "11+ Stories"
-msgstr "11 作品以上"
-
-#: includes/class-fictop-users-admin.php:682
-msgid "From Date"
-msgstr "開始日"
-
-#: includes/class-fictop-users-admin.php:683
-msgid "To Date"
-msgstr "終了日"
-
-#: includes/class-fictop-users-admin.php:697
-msgid "No users found."
-msgstr "ユーザーが見つかりません。"
-
-#: includes/class-fictop-users-admin.php:862
-msgid "Fanfiction Users"
-msgstr "Fanfiction のユーザー"
-
-#: includes/class-fictop-users-admin.php:866
-msgid "Global Users"
-msgstr "すべてのユーザー"
-
-#: includes/class-fictop-users-admin.php:874
-msgid "Manage fanfiction users: authors, readers, moderators. You can ban, promote, or demote users."
-msgstr "Fanfiction のユーザー（作者、読者、モデレーター）を管理します。利用停止や権限グループの変更ができます。"
-
-#: includes/class-fictop-users-admin.php:886
-msgid "Search Users"
-msgstr "ユーザーを検索"
-
 #: includes/class-fictop-users-admin.php:893
 #: includes/class-fictop-wizard.php:98
 #: includes/class-fictop-wizard.php:1129
 msgid "User Roles"
 msgstr "ユーザーの権限グループ"
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Reader:"
-msgstr "読者："
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Default role for registered users. Can follow stories, rate chapters, comment, and manage their profile."
-msgstr "登録ユーザーの初期の権限グループです。作品のフォロー、章の評価、コメント、自分のプロフィールの管理ができます。"
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Author:"
-msgstr "作者："
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Automatically assigned when a user makes their first story visible (cannot be manually promoted). Can create, edit, and delete their own stories and chapters. Inherits all Reader permissions."
-msgstr "ユーザーが最初の作品を公開すると自動で割り当てられます（手動では割り当てられません）。自分の作品と章を作成、編集、削除できます。読者の権限もすべて持ちます。"
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Moderator:"
-msgstr "モデレーター："
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Can edit any story, access the moderation queue, suspend users, and manage the platform user list. Inherits all Author and Reader permissions."
-msgstr "すべての作品の編集、モデレーション待ちの一覧の利用、ユーザーの利用停止、ユーザー一覧の管理ができます。作者と読者の権限もすべて持ちます。"
-
-#: includes/class-fictop-users-admin.php:898
-msgid "Administrator:"
-msgstr "管理者："
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
-msgstr "プラグインの設定、カスタムタクソノミー、通知テンプレート、URL の設定をすべて利用できます。モデレーターの権限もすべて持ちます。"
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Banned:"
-msgstr "利用停止中："
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Suspended users can log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. A notice displays \"Your account has been suspended.\""
-msgstr "利用停止中のユーザーはログインできますが、コンテンツの作成と編集はできません。作品はブロックされ、一般に公開されません。「アカウントが利用停止になりました。」というお知らせが表示されます。"
-
-#: includes/class-fictop-users-admin.php:901
-msgid "User Management Guidelines"
-msgstr "ユーザー管理の指針"
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Ban:"
-msgstr "利用停止："
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Banned users can still log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. Fanfiction admins cannot ban other admins; moderators cannot ban other moderators."
-msgstr "利用停止中のユーザーはログインできますが、コンテンツの作成と編集はできません。作品はブロックされ、一般に公開されません。Fanfiction の管理者は他の管理者を、モデレーターは他のモデレーターを利用停止にできません。"
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Unban:"
-msgstr "利用停止の解除："
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Restores user role based on visible story count. Users with stories become Authors; users without stories become Readers."
-msgstr "公開中の作品の数に応じて権限グループを戻します。作品があれば作者、なければ読者になります。"
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Promote:"
-msgstr "昇格："
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Reader → Author promotion is automatic when a user makes their first story visible. Only administrators can promote users to Moderator or Administrator roles."
-msgstr "読者は最初の作品を公開すると自動で作者になります。モデレーターや管理者に昇格できるのは管理者だけです。"
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Role:"
-msgstr "権限グループを外す："
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Administrator or Moderator roles. Only WordPress administrators can remove Administrator roles. Only administrators can remove Moderator roles."
-msgstr "管理者またはモデレーターの権限を外します。管理者の権限を外せるのは WordPress の管理者だけです。モデレーターの権限を外せるのは管理者だけです。"
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Auto-Demotion:"
-msgstr "自動変更："
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Authors with 0 visible stories are automatically demoted to Reader role daily via WP-Cron."
-msgstr "公開中の作品が0件の作者は、WP-Cron により毎日自動で読者になります。"
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Content Preservation:"
-msgstr "コンテンツの保持："
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Banning preserves all user content - it just hides stories from public view. Stories remain in the database."
-msgstr "利用停止にしてもユーザーのコンテンツはすべて残り、作品が一般に公開されなくなるだけです。作品はデータベースに残ります。"
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Search and manage WordPress users without fanfiction roles. Promote users to moderator or admin roles for fanfiction management."
-msgstr "Fanfiction の権限グループを持たない WordPress ユーザーを検索・管理します。モデレーターや管理者に昇格させると、Fanfiction を管理できるようになります。"
-
-#: includes/class-fictop-users-admin.php:983
-msgid "Current Roles"
-msgstr "現在の権限グループ"
-
-#: includes/class-fictop-users-admin.php:998
-msgid "No roles"
-msgstr "権限グループなし"
-
-#: includes/class-fictop-users-admin.php:1017
-msgid "No users found without fanfiction roles."
-msgstr "Fanfiction の権限グループを持たないユーザーはいません。"
-
-#: includes/class-fictop-users-admin.php:1028
-msgid "Search users..."
-msgstr "ユーザーを検索..."
-
-#: includes/class-fictop-users-admin.php:1064
-msgid "Cannot ban this user."
-msgstr "このユーザーは利用停止にできません。"
 
 #: includes/class-fictop-ajax-handlers.php:2287
 #: includes/class-fictop-users-admin.php:1069
@@ -9374,89 +9270,13 @@ msgstr "自分と同じか上位の権限グループのユーザーの状態は
 msgid "User banned successfully."
 msgstr "ユーザーを利用停止にしました。"
 
-#: includes/class-fictop-users-admin.php:1104
-msgid "This user is not banned."
-msgstr "このユーザーは利用停止中ではありません。"
-
 #: includes/class-fictop-users-admin.php:1114
 msgid "User unbanned successfully."
 msgstr "ユーザーの利用停止を解除しました。"
 
-#: includes/class-fictop-users-admin.php:1152
-#: includes/class-fictop-users-admin.php:1203
-msgid "Invalid target role."
-msgstr "無効な権限グループです。"
-
-#: includes/class-fictop-users-admin.php:1158
-msgid "Only administrators can promote users to moderator role."
-msgstr "ユーザーをモデレーターにできるのは管理者だけです。"
-
-#: includes/class-fictop-users-admin.php:1163
-msgid "Only administrators can promote users to administrator role."
-msgstr "ユーザーを管理者にできるのは管理者だけです。"
-
-#: includes/class-fictop-users-admin.php:1184
-msgid "User promoted successfully."
-msgstr "ユーザーを昇格しました。"
-
-#: includes/class-fictop-users-admin.php:1229
-msgid "This user already has that role."
-msgstr "このユーザーはすでにその権限グループです。"
-
-#: includes/class-fictop-users-admin.php:1235
-msgid "This user cannot be promoted from the global users table."
-msgstr "このユーザーはすべてのユーザーの表からは昇格できません。"
-
-#: includes/class-fictop-users-admin.php:1250
-msgid "Failed to add role. Role may not exist in the database."
-msgstr "権限グループを追加できませんでした。データベースに存在しない可能性があります。"
-
-#. translators: %s: role name
-#: includes/class-fictop-users-admin.php:1264
-#, php-format
-msgid "User promoted to %s successfully."
-msgstr "ユーザーを%sにしました。"
-
-#: includes/class-fictop-users-admin.php:1305
-msgid "This user does not have the moderator role."
-msgstr "このユーザーはモデレーターではありません。"
-
-#: includes/class-fictop-users-admin.php:1313
-msgid "Only administrators can remove moderator roles."
-msgstr "モデレーターの権限を外せるのは管理者だけです。"
-
-#: includes/class-fictop-users-admin.php:1346
-msgid "Moderator role removed successfully."
-msgstr "モデレーターの権限を外しました。"
-
-#: includes/class-fictop-users-admin.php:1385
-msgid "This user does not have the admin role."
-msgstr "このユーザーは管理者ではありません。"
-
-#: includes/class-fictop-users-admin.php:1417
-msgid "Admin role removed successfully."
-msgstr "管理者の権限を外しました。"
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1605
-#, php-format
-msgid "%d user banned successfully."
-msgid_plural "%d users banned successfully."
-msgstr[0] "%d 人のユーザーを利用停止にしました。"
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1610
-#, php-format
-msgid "%d user unbanned successfully."
-msgid_plural "%d users unbanned successfully."
-msgstr[0] "%d 人のユーザーの利用停止を解除しました。"
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1615
-#, php-format
-msgid "Fanfiction roles removed from %d user."
-msgid_plural "Fanfiction roles removed from %d users."
-msgstr[0] "%d 人のユーザーから Fanfiction の権限グループを外しました。"
+#: includes/class-fictop-users-admin.php:522
+msgid "The role was changed."
+msgstr "役割を変更しました。"
 
 #: includes/class-fictop-validation.php:68
 msgid "Your story must have a title."
@@ -10001,6 +9821,34 @@ msgstr "モデレーター"
 #: includes/class-fictop-wizard.php:1152
 msgid "Administrators"
 msgstr "管理者"
+
+#: includes/class-fictop-users-admin.php:265
+msgid "Suspended people"
+msgstr "利用停止中"
+
+#: includes/class-fictop-users-admin.php:270
+msgid "Everyone with an account on the site."
+msgstr "サイトにアカウントを持つすべての人です。"
+
+#: includes/class-fictop-users-admin.php:275
+msgid "Search by name or email"
+msgstr "名前またはメールで検索"
+
+#: includes/class-fictop-users-admin.php:278
+msgid "Filter the members"
+msgstr "メンバーを絞り込む"
+
+#: includes/class-fictop-users-admin.php:293
+msgid "Nobody was found."
+msgstr "見つかりませんでした。"
+
+#: includes/class-fictop-users-admin.php:298
+msgid "Pages of members"
+msgstr "メンバーのページ"
+
+#: includes/class-fictop-users-admin.php:318
+msgid "WordPress only"
+msgstr "WordPress のみ"
 
 #: includes/class-fictop-wizard.php:1191
 msgid "Setup Already Completed!"
@@ -13463,60 +13311,12 @@ msgstr "ステータスを変更中..."
 msgid "This changes the address of every page of the stories, and links that people saved may stop working. Continue?"
 msgstr "作品のすべてのページのアドレスが変わり、保存されたリンクが使えなくなることがあります。続けますか?"
 
-#: assets/js/admin/users.js:29
-msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."
-msgstr "このユーザーを利用停止にしますか？ログインはできますが、コンテンツの作成と編集はできなくなります。"
-
-#: assets/js/admin/users.js:45
-msgid "Error banning user."
-msgstr "ユーザーの利用停止処理でエラーが発生しました。"
-
-#: assets/js/admin/users.js:57
-msgid "Are you sure you want to unban this user?"
-msgstr "このユーザーの利用停止を解除しますか？"
-
+#. translators: %d: number of people
 #: assets/js/admin/users.js:73
-msgid "Error unbanning user."
-msgstr "利用停止の解除でエラーが発生しました。"
-
-#: assets/js/admin/users.js:86
-msgid "Are you sure you want to promote this user?"
-msgstr "このユーザーを昇格させますか？"
-
-#: assets/js/admin/users.js:103
-#: assets/js/admin/users.js:201
-msgid "Error promoting user."
-msgstr "ユーザーの昇格でエラーが発生しました。"
-
-#: assets/js/admin/users.js:115
-msgid "Are you sure you want to remove the moderator role from this user? They will become an author if they have visible stories, otherwise they will become a reader."
-msgstr "このユーザーからモデレーターの権限を外しますか？公開中の作品があれば作者に、なければ読者になります。"
-
-#: assets/js/admin/users.js:131
-msgid "Error removing moderator role."
-msgstr "モデレーターの権限を外す処理でエラーが発生しました。"
-
-#: assets/js/admin/users.js:146
-msgid "Are you sure you want to remove the admin role from this user? They will become a moderator if they had no previous WordPress role, or revert to their previous role."
-msgstr "このユーザーから管理者の権限を外しますか？WordPress に他の権限グループがなければモデレーターに、あれば以前の権限グループに戻ります。"
-
-#: assets/js/admin/users.js:162
-msgid "Error removing admin role."
-msgstr "管理者の権限を外す処理でエラーが発生しました。"
-
-#. translators: %s: role name
-#: assets/js/admin/users.js:182
 #, js-format
-msgid "Are you sure you want to promote this user to %s?"
-msgstr "このユーザーを%sにしますか？"
-
-#: assets/js/admin/users.js:198
-msgid "User promoted successfully!"
-msgstr "ユーザーを昇格しました！"
-
-#: assets/js/admin/users.js:205
-msgid "An error occurred while promoting the user."
-msgstr "ユーザーの昇格中にエラーが発生しました。"
+msgid "%d person chosen"
+msgid_plural "%d people chosen"
+msgstr[0] "%d 人を選択中"
 
 #: assets/js/admin/warnings.js:69
 msgid "Are you sure you want to delete this warning? This action cannot be undone."

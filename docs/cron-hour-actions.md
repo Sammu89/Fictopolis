@@ -87,11 +87,6 @@ When `fictop_settings` updates and `cron_hour` changes, these jobs re-schedule t
 Continuation hooks are also cleared/reused safely to avoid duplicate workers.
 Continuation events are scheduled approximately every 1 minute while work remains.
 
-## Legacy/Duplicate Cleanup
-- Removed duplicate daily demotion scheduler:
-  - Legacy hook: `fictop_daily_user_role_check`
-  - Demotion is now centralized in `fictop_daily_author_demotion`
-
 ## Notes
 - WP-Cron runs when traffic hits the site. If the site has low traffic, tasks may run later than exact hour.
 - The "Do the daily cleanup now" button runs each of the tasks above once, without changing the daily schedule.

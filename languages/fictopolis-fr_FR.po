@@ -9125,6 +9125,51 @@ msgstr "N’envoie ni le texte des histoires, ni les noms, e-mails, mots de pass
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
+#: includes/class-fictop-users-admin.php:107
+msgid "Make moderator"
+msgstr "Nommer modérateur"
+
+#: includes/class-fictop-users-admin.php:107
+msgid "Can edit stories, see reports and suspend people"
+msgstr "Peut modifier les histoires, voir les signalements et suspendre des personnes"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Make administrator"
+msgstr "Nommer administrateur"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Can change everything in Fictopolis"
+msgstr "Peut tout changer dans Fictopolis"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Take the role away"
+msgstr "Retirer le rôle"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Goes back to being a reader or an author"
+msgstr "Redevient lecteur ou auteur"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Suspend"
+msgstr "Suspendre"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Can log in, but not publish. The stories are hidden, not deleted"
+msgstr "Peut se connecter, mais pas publier. Les histoires sont masquées, pas supprimées"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Lift the suspension"
+msgstr "Lever la suspension"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Can publish again, and the stories hidden by the suspension come back"
+msgstr "Peut de nouveau publier, et les histoires masquées par la suspension reviennent"
+
+#: includes/class-fictop-users-admin.php:260
+msgctxt "members"
+msgid "All"
+msgstr "Tous"
+
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:980
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:194
@@ -9144,75 +9189,92 @@ msgstr "Nom affiché"
 msgid "Email"
 msgstr "E-mail"
 
-#: includes/class-fictop-users-admin.php:59
-msgid "Role"
-msgstr "Rôle"
-
-#: includes/class-fictop-users-admin.php:60
-msgid "Story Count"
-msgstr "Nombre d’histoires"
-
-#: includes/class-fictop-users-admin.php:61
-msgid "Registration Date"
-msgstr "Date d’inscription"
-
-#: includes/class-fictop-users-admin.php:62
-msgid "Last Login"
-msgstr "Dernière connexion"
-
-#: includes/class-fictop-users-admin.php:92
-msgid "Ban Selected Users"
-msgstr "Suspendre les utilisateurs sélectionnés"
-
-#: includes/class-fictop-users-admin.php:93
-msgid "Unban Selected Users"
-msgstr "Lever la suspension des utilisateurs sélectionnés"
-
-#: includes/class-fictop-users-admin.php:94
-msgid "Remove Fanfiction Roles"
-msgstr "Retirer les rôles de fanfiction"
-
 #: includes/class-fictop-users-admin.php:193
 #: includes/class-fictop-wizard.php:660
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: includes/class-fictop-users-admin.php:197
-#: includes/class-fictop-users-admin.php:669
-msgid "Banned"
+#: includes/class-fictop-users-admin.php:323
+#: includes/class-fictop-users-admin.php:430
+msgctxt "member"
+msgid "Suspended"
 msgstr "Suspendu"
 
-#: includes/class-fictop-users-admin.php:198
-msgid "WordPress Administrator"
-msgstr "Admin WordPress"
+#. translators: %s: name of the current user
+#: includes/class-fictop-users-admin.php:330
+#, php-format
+msgid "%s (me)"
+msgstr "%s (moi)"
 
-#: includes/class-fictop-users-admin.php:337
-msgid "Unban User"
-msgstr "Lever la suspension"
+#. translators: %s: name of a member
+#: includes/class-fictop-users-admin.php:336
+#, php-format
+msgid "Choose %s"
+msgstr "Choisir %s"
 
-#: includes/class-fictop-users-admin.php:343
-msgid "Ban User"
-msgstr "Suspendre l’utilisateur"
+#: includes/class-fictop-users-admin.php:346
+#, php-format
+msgid "%s hidden story"
+msgid_plural "%s hidden stories"
+msgstr[0] "%s histoire masquée"
+msgstr[1] "%s histoires masquées"
 
-#: includes/class-fictop-users-admin.php:349
-msgid "Remove Administrator Role"
-msgstr "Retirer le rôle d’administrateur"
+#: includes/class-fictop-users-admin.php:348
+#, php-format
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "%s histoire"
+msgstr[1] "%s histoires"
 
-#: includes/class-fictop-users-admin.php:356
-msgid "Remove Moderator Role"
-msgstr "Retirer le rôle de modérateur"
+#: includes/class-fictop-users-admin.php:355
+msgid "Has not used Fictopolis yet"
+msgstr "N’a pas encore utilisé Fictopolis"
 
-#: includes/class-fictop-users-admin.php:362
-msgid "Promote to Administrator"
-msgstr "Promouvoir administrateur"
+#: includes/class-fictop-users-admin.php:360
+msgid "Manage"
+msgstr "Gérer"
 
-#: includes/class-fictop-users-admin.php:371
-msgid "Promote to Moderator"
-msgstr "Promouvoir modérateur"
+#: includes/class-fictop-users-admin.php:388
+msgid "Joined today"
+msgstr "Arrivé aujourd’hui"
 
-#: includes/class-fictop-users-admin.php:664
-msgid "All Roles"
-msgstr "Tous les rôles"
+#: includes/class-fictop-users-admin.php:391
+msgid "Joined yesterday"
+msgstr "Arrivé hier"
+
+#. translators: %s: time, such as "3 days"
+#: includes/class-fictop-users-admin.php:395
+#, php-format
+msgid "Joined %s ago"
+msgstr "Arrivé il y a %s"
+
+#: includes/class-fictop-users-admin.php:407
+msgid "Choose several people"
+msgstr "Choisir plusieurs personnes"
+
+#: includes/class-fictop-users-admin.php:426
+msgid "Follows stories, rates them and comments."
+msgstr "Suit des histoires, les note et les commente."
+
+#: includes/class-fictop-users-admin.php:427
+msgid "Also publishes stories. Readers become authors by themselves when they publish the first one."
+msgstr "Publie aussi des histoires. Un lecteur devient auteur tout seul en publiant la première."
+
+#: includes/class-fictop-users-admin.php:428
+msgid "Also edits the stories of others, sees reports and suspends people."
+msgstr "Modifie aussi les histoires des autres, voit les signalements et suspend des personnes."
+
+#: includes/class-fictop-users-admin.php:429
+msgid "Also changes the settings of Fictopolis."
+msgstr "Change aussi les réglages de Fictopolis."
+
+#: includes/class-fictop-users-admin.php:430
+msgid "Can log in, but not publish. The stories are hidden."
+msgstr "Peut se connecter, mais pas publier. Les histoires sont masquées."
+
+#: includes/class-fictop-users-admin.php:434
+msgid "What can each one do?"
+msgstr "Que peut faire chacun ?"
 
 #: includes/class-fictop-users-admin.php:668
 #: includes/class-fictop-users-admin.php:1009
@@ -9223,175 +9285,11 @@ msgstr "Tous les rôles"
 msgid "Admin"
 msgstr "Administrateur"
 
-#: includes/class-fictop-users-admin.php:674
-msgid "All Story Counts"
-msgstr "Tous les nombres d’histoires"
-
-#: includes/class-fictop-users-admin.php:675
-msgid "0 Stories"
-msgstr "0 histoire"
-
-#: includes/class-fictop-users-admin.php:676
-msgid "1-5 Stories"
-msgstr "1-5 histoires"
-
-#: includes/class-fictop-users-admin.php:677
-msgid "6-10 Stories"
-msgstr "6-10 histoires"
-
-#: includes/class-fictop-users-admin.php:678
-msgid "11+ Stories"
-msgstr "11+ histoires"
-
-#: includes/class-fictop-users-admin.php:682
-msgid "From Date"
-msgstr "Date de début"
-
-#: includes/class-fictop-users-admin.php:683
-msgid "To Date"
-msgstr "Date de fin"
-
-#: includes/class-fictop-users-admin.php:697
-msgid "No users found."
-msgstr "Aucun utilisateur trouvé."
-
-#: includes/class-fictop-users-admin.php:862
-msgid "Fanfiction Users"
-msgstr "Utilisateurs de fanfiction"
-
-#: includes/class-fictop-users-admin.php:866
-msgid "Global Users"
-msgstr "Utilisateurs globaux"
-
-#: includes/class-fictop-users-admin.php:874
-msgid "Manage fanfiction users: authors, readers, moderators. You can ban, promote, or demote users."
-msgstr "Gérez les utilisateurs de fanfiction : auteurs, lecteurs, modérateurs. Vous pouvez les suspendre ou changer leur rôle."
-
-#: includes/class-fictop-users-admin.php:886
-msgid "Search Users"
-msgstr "Rechercher des utilisateurs"
-
 #: includes/class-fictop-users-admin.php:893
 #: includes/class-fictop-wizard.php:98
 #: includes/class-fictop-wizard.php:1129
 msgid "User Roles"
 msgstr "Rôles des utilisateurs"
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Reader:"
-msgstr "Lecteur :"
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Default role for registered users. Can follow stories, rate chapters, comment, and manage their profile."
-msgstr "Rôle par défaut des utilisateurs inscrits. Peut suivre des histoires, noter des chapitres, commenter et gérer son profil."
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Author:"
-msgstr "Auteur :"
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Automatically assigned when a user makes their first story visible (cannot be manually promoted). Can create, edit, and delete their own stories and chapters. Inherits all Reader permissions."
-msgstr "Attribué automatiquement lorsqu’un utilisateur rend visible sa première histoire (ne peut pas être attribué manuellement). Peut créer, modifier et supprimer ses propres histoires et chapitres. Hérite des droits de lecteur."
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Moderator:"
-msgstr "Modérateur :"
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Can edit any story, access the moderation queue, suspend users, and manage the platform user list. Inherits all Author and Reader permissions."
-msgstr "Peut modifier toutes les histoires, accéder à la file de modération, suspendre des utilisateurs et gérer la liste des utilisateurs. Hérite des droits d’auteur et de lecteur."
-
-#: includes/class-fictop-users-admin.php:898
-msgid "Administrator:"
-msgstr "Administrateur :"
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
-msgstr "Accès complet aux réglages de l’extension, aux taxonomies personnalisées, aux modèles de notification et à la configuration des URL. Hérite des droits de modérateur."
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Banned:"
-msgstr "Suspendu :"
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Suspended users can log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. A notice displays \"Your account has been suspended.\""
-msgstr "Les utilisateurs suspendus peuvent se connecter, mais ne peuvent ni créer ni modifier de contenu. Leurs histoires sont bloquées et masquées au public. L’avis « Votre compte a été suspendu. » s’affiche."
-
-#: includes/class-fictop-users-admin.php:901
-msgid "User Management Guidelines"
-msgstr "Consignes de gestion des utilisateurs"
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Ban:"
-msgstr "Suspendre :"
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Banned users can still log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. Fanfiction admins cannot ban other admins; moderators cannot ban other moderators."
-msgstr "Les utilisateurs suspendus peuvent se connecter, mais ne peuvent ni créer ni modifier de contenu. Leurs histoires sont bloquées et masquées au public. Les administrateurs de fanfiction ne peuvent pas suspendre d’autres administrateurs, ni les modérateurs d’autres modérateurs."
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Unban:"
-msgstr "Lever la suspension :"
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Restores user role based on visible story count. Users with stories become Authors; users without stories become Readers."
-msgstr "Rétablit le rôle de l’utilisateur selon le nombre d’histoires visibles. Avec des histoires, il devient auteur ; sans histoire, il devient lecteur."
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Promote:"
-msgstr "Promouvoir :"
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Reader → Author promotion is automatic when a user makes their first story visible. Only administrators can promote users to Moderator or Administrator roles."
-msgstr "Le passage de lecteur à auteur est automatique lorsqu’un utilisateur rend visible sa première histoire. Seuls les administrateurs peuvent promouvoir au rôle de modérateur ou d’administrateur."
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Role:"
-msgstr "Retirer un rôle :"
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Administrator or Moderator roles. Only WordPress administrators can remove Administrator roles. Only administrators can remove Moderator roles."
-msgstr "Retire les rôles d’administrateur ou de modérateur. Seuls les administrateurs de WordPress peuvent retirer le rôle d’administrateur. Seuls les administrateurs peuvent retirer le rôle de modérateur."
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Auto-Demotion:"
-msgstr "Changement automatique :"
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Authors with 0 visible stories are automatically demoted to Reader role daily via WP-Cron."
-msgstr "Les auteurs avec 0 histoire visible redeviennent automatiquement lecteurs chaque jour, via WP-Cron."
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Content Preservation:"
-msgstr "Conservation du contenu :"
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Banning preserves all user content - it just hides stories from public view. Stories remain in the database."
-msgstr "La suspension conserve tout le contenu de l’utilisateur : elle masque seulement ses histoires au public. Les histoires restent dans la base de données."
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Search and manage WordPress users without fanfiction roles. Promote users to moderator or admin roles for fanfiction management."
-msgstr "Recherchez et gérez les utilisateurs de WordPress sans rôle de fanfiction. Promouvez-les au rôle de modérateur ou d’administrateur pour la gestion des fanfictions."
-
-#: includes/class-fictop-users-admin.php:983
-msgid "Current Roles"
-msgstr "Rôles actuels"
-
-#: includes/class-fictop-users-admin.php:998
-msgid "No roles"
-msgstr "Aucun rôle"
-
-#: includes/class-fictop-users-admin.php:1017
-msgid "No users found without fanfiction roles."
-msgstr "Aucun utilisateur sans rôle de fanfiction."
-
-#: includes/class-fictop-users-admin.php:1028
-msgid "Search users..."
-msgstr "Rechercher des utilisateurs..."
-
-#: includes/class-fictop-users-admin.php:1064
-msgid "Cannot ban this user."
-msgstr "Impossible de suspendre cet utilisateur."
 
 #: includes/class-fictop-ajax-handlers.php:2287
 #: includes/class-fictop-users-admin.php:1069
@@ -9407,92 +9305,13 @@ msgstr "Vous ne pouvez pas changer l’état d’utilisateurs de rang égal ou s
 msgid "User banned successfully."
 msgstr "Utilisateur suspendu."
 
-#: includes/class-fictop-users-admin.php:1104
-msgid "This user is not banned."
-msgstr "Cet utilisateur n’est pas suspendu."
-
 #: includes/class-fictop-users-admin.php:1114
 msgid "User unbanned successfully."
 msgstr "Suspension de l’utilisateur levée."
 
-#: includes/class-fictop-users-admin.php:1152
-#: includes/class-fictop-users-admin.php:1203
-msgid "Invalid target role."
-msgstr "Rôle non valide."
-
-#: includes/class-fictop-users-admin.php:1158
-msgid "Only administrators can promote users to moderator role."
-msgstr "Seuls les administrateurs peuvent promouvoir des utilisateurs au rôle de modérateur."
-
-#: includes/class-fictop-users-admin.php:1163
-msgid "Only administrators can promote users to administrator role."
-msgstr "Seuls les administrateurs peuvent promouvoir des utilisateurs au rôle d’administrateur."
-
-#: includes/class-fictop-users-admin.php:1184
-msgid "User promoted successfully."
-msgstr "Utilisateur promu."
-
-#: includes/class-fictop-users-admin.php:1229
-msgid "This user already has that role."
-msgstr "Cet utilisateur a déjà ce rôle."
-
-#: includes/class-fictop-users-admin.php:1235
-msgid "This user cannot be promoted from the global users table."
-msgstr "Cet utilisateur ne peut pas être promu depuis la table des utilisateurs globaux."
-
-#: includes/class-fictop-users-admin.php:1250
-msgid "Failed to add role. Role may not exist in the database."
-msgstr "Impossible d’ajouter le rôle. Il n’existe peut-être pas dans la base de données."
-
-#. translators: %s: role name
-#: includes/class-fictop-users-admin.php:1264
-#, php-format
-msgid "User promoted to %s successfully."
-msgstr "Utilisateur promu au rôle de %s."
-
-#: includes/class-fictop-users-admin.php:1305
-msgid "This user does not have the moderator role."
-msgstr "Cet utilisateur n’a pas le rôle de modérateur."
-
-#: includes/class-fictop-users-admin.php:1313
-msgid "Only administrators can remove moderator roles."
-msgstr "Seuls les administrateurs peuvent retirer le rôle de modérateur."
-
-#: includes/class-fictop-users-admin.php:1346
-msgid "Moderator role removed successfully."
-msgstr "Rôle de modérateur retiré."
-
-#: includes/class-fictop-users-admin.php:1385
-msgid "This user does not have the admin role."
-msgstr "Cet utilisateur n’a pas le rôle d’administrateur."
-
-#: includes/class-fictop-users-admin.php:1417
-msgid "Admin role removed successfully."
-msgstr "Rôle d’administrateur retiré."
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1605
-#, php-format
-msgid "%d user banned successfully."
-msgid_plural "%d users banned successfully."
-msgstr[0] "%d utilisateur suspendu."
-msgstr[1] "%d utilisateurs suspendus."
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1610
-#, php-format
-msgid "%d user unbanned successfully."
-msgid_plural "%d users unbanned successfully."
-msgstr[0] "Suspension levée pour %d utilisateur."
-msgstr[1] "Suspension levée pour %d utilisateurs."
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1615
-#, php-format
-msgid "Fanfiction roles removed from %d user."
-msgid_plural "Fanfiction roles removed from %d users."
-msgstr[0] "Rôles de fanfiction retirés à %d utilisateur."
-msgstr[1] "Rôles de fanfiction retirés à %d utilisateurs."
+#: includes/class-fictop-users-admin.php:522
+msgid "The role was changed."
+msgstr "Le rôle a été changé."
 
 #: includes/class-fictop-validation.php:68
 msgid "Your story must have a title."
@@ -10038,6 +9857,34 @@ msgstr "Modérateurs"
 #: includes/class-fictop-wizard.php:1152
 msgid "Administrators"
 msgstr "Administrateurs"
+
+#: includes/class-fictop-users-admin.php:265
+msgid "Suspended people"
+msgstr "Suspendus"
+
+#: includes/class-fictop-users-admin.php:270
+msgid "Everyone with an account on the site."
+msgstr "Toutes les personnes ayant un compte sur le site."
+
+#: includes/class-fictop-users-admin.php:275
+msgid "Search by name or email"
+msgstr "Rechercher par nom ou e-mail"
+
+#: includes/class-fictop-users-admin.php:278
+msgid "Filter the members"
+msgstr "Filtrer les membres"
+
+#: includes/class-fictop-users-admin.php:293
+msgid "Nobody was found."
+msgstr "Personne n’a été trouvé."
+
+#: includes/class-fictop-users-admin.php:298
+msgid "Pages of members"
+msgstr "Pages de membres"
+
+#: includes/class-fictop-users-admin.php:318
+msgid "WordPress only"
+msgstr "WordPress seulement"
 
 #: includes/class-fictop-wizard.php:1191
 msgid "Setup Already Completed!"
@@ -13523,60 +13370,13 @@ msgstr "Changement de l’état..."
 msgid "This changes the address of every page of the stories, and links that people saved may stop working. Continue?"
 msgstr "Ceci change l’adresse de toutes les pages des histoires, et les liens enregistrés par les gens peuvent cesser de fonctionner. Continuer ?"
 
-#: assets/js/admin/users.js:29
-msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."
-msgstr "Voulez-vous vraiment suspendre cet utilisateur ? Il pourra toujours se connecter, mais ne pourra ni créer ni modifier de contenu."
-
-#: assets/js/admin/users.js:45
-msgid "Error banning user."
-msgstr "Erreur lors de la suspension de l’utilisateur."
-
-#: assets/js/admin/users.js:57
-msgid "Are you sure you want to unban this user?"
-msgstr "Voulez-vous vraiment lever la suspension de cet utilisateur ?"
-
+#. translators: %d: number of people
 #: assets/js/admin/users.js:73
-msgid "Error unbanning user."
-msgstr "Erreur lors de la levée de la suspension."
-
-#: assets/js/admin/users.js:86
-msgid "Are you sure you want to promote this user?"
-msgstr "Voulez-vous vraiment promouvoir cet utilisateur ?"
-
-#: assets/js/admin/users.js:103
-#: assets/js/admin/users.js:201
-msgid "Error promoting user."
-msgstr "Erreur lors de la promotion de l’utilisateur."
-
-#: assets/js/admin/users.js:115
-msgid "Are you sure you want to remove the moderator role from this user? They will become an author if they have visible stories, otherwise they will become a reader."
-msgstr "Voulez-vous vraiment retirer le rôle de modérateur à cet utilisateur ? Il deviendra auteur s’il a des histoires visibles, sinon lecteur."
-
-#: assets/js/admin/users.js:131
-msgid "Error removing moderator role."
-msgstr "Erreur lors du retrait du rôle de modérateur."
-
-#: assets/js/admin/users.js:146
-msgid "Are you sure you want to remove the admin role from this user? They will become a moderator if they had no previous WordPress role, or revert to their previous role."
-msgstr "Voulez-vous vraiment retirer le rôle d’administrateur à cet utilisateur ? Il deviendra modérateur s’il n’avait pas d’autre rôle WordPress, ou retrouvera son rôle précédent."
-
-#: assets/js/admin/users.js:162
-msgid "Error removing admin role."
-msgstr "Erreur lors du retrait du rôle d’administrateur."
-
-#. translators: %s: role name
-#: assets/js/admin/users.js:182
 #, js-format
-msgid "Are you sure you want to promote this user to %s?"
-msgstr "Voulez-vous vraiment promouvoir cet utilisateur au rôle %s ?"
-
-#: assets/js/admin/users.js:198
-msgid "User promoted successfully!"
-msgstr "Utilisateur promu !"
-
-#: assets/js/admin/users.js:205
-msgid "An error occurred while promoting the user."
-msgstr "Une erreur s’est produite lors de la promotion de l’utilisateur."
+msgid "%d person chosen"
+msgid_plural "%d people chosen"
+msgstr[0] "%d personne choisie"
+msgstr[1] "%d personnes choisies"
 
 #: assets/js/admin/warnings.js:69
 msgid "Are you sure you want to delete this warning? This action cannot be undone."

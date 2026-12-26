@@ -2723,7 +2723,6 @@ class Fictop_Core {
 		Fictop_Usage_Statistics::schedule_cron();
 
 		// Clean up legacy/duplicate cron hooks from older versions.
-		wp_clear_scheduled_hook( 'fictop_daily_user_role_check' );
 		wp_clear_scheduled_hook( 'fictop_daily_author_demotion_continue' );
 		wp_clear_scheduled_hook( 'fictop_cleanup_orphaned_media_continue' );
 		wp_clear_scheduled_hook( 'fictop_anonymize_old_data_continue' );
@@ -2756,7 +2755,6 @@ class Fictop_Core {
 		// Unschedule old cron jobs from previous versions (pre-v2.0)
 		wp_clear_scheduled_hook( 'fictop_daily_sync_anonymous_likes' );
 		wp_unschedule_hook( 'fictop_build_chapter_text_index' );
-		wp_clear_scheduled_hook( 'fictop_daily_user_role_check' );
 		wp_clear_scheduled_hook( 'fictop_daily_author_demotion' );
 		wp_clear_scheduled_hook( 'fictop_daily_author_demotion_continue' );
 		wp_clear_scheduled_hook( 'fictop_cleanup_old_notifications' );

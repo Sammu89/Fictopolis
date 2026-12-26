@@ -129,10 +129,10 @@
 			return $('#' + modalId);
 		}
 
-		function openFromTrigger($trigger) {
+		// Asks for the reason and gives it to onSubmit, for one person or several.
+		function open(onSubmit) {
 			const $modal = getModal();
-			$modal.data('userId', $trigger.data('user-id'));
-			$modal.data('nonce', $trigger.data('nonce'));
+			$modal.data('onSubmit', onSubmit);
 			$modal.find('.fictop-admin-modal-message').empty();
 			$modal.find('#fictop-ban-reason').prop('selectedIndex', 0);
 			$modal.find('#fictop-ban-reason-text').val('');
@@ -166,8 +166,6 @@
 			const strings = fictopolisAdmin.strings || {};
 			const reason = String($modal.find('#fictop-ban-reason').val() || '').trim();
 			const reasonText = String($modal.find('#fictop-ban-reason-text').val() || '').trim();
-			const userId = parseInt($modal.data('userId'), 10) || 0;
-			const nonce = String($modal.data('nonce') || '');
 
 			if (!reason) {
 				$message.html('<p class="error">' + escapeHtml(strings.banReasonRequired || 'Please choose a suspension reason.') + '</p>');
@@ -177,32 +175,11 @@
 			$submit.prop('disabled', true).text(strings.banSubmitting || 'Suspending...');
 			$message.html('');
 
-			$.ajax({
-				url: fictopolisAdmin.ajaxUrl || ajaxurl,
-				type: 'POST',
-				data: {
-					action: 'fictop_ban_user',
-					user_id: userId,
-					nonce: nonce,
-					suspension_reason: reason,
-					suspension_reason_text: reasonText
-				}
-			}).done(function(response) {
-				if (response && response.success) {
-					window.location.reload();
-					return;
-				}
-
-				$message.html('<p class="error">' + escapeHtml((response && response.data && response.data.message) || strings.actionError || 'An error occurred. Please try again.') + '</p>');
-				$submit.prop('disabled', false).text(strings.banConfirm || 'Suspend User');
-			}).fail(function() {
-				$message.html('<p class="error">' + escapeHtml(strings.actionError || 'An error occurred. Please try again.') + '</p>');
-				$submit.prop('disabled', false).text(strings.banConfirm || 'Suspend User');
-			});
+			$modal.data('onSubmit')({ suspension_reason: reason, suspension_reason_text: reasonText });
 		});
 
 		window.FictopAdminBanModal = {
-			openFromTrigger: openFromTrigger
+			open: open
 		};
 	}
 

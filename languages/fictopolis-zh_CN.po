@@ -9092,6 +9092,51 @@ msgstr "不会发送作品正文，也不会发送作者和读者的姓名、邮
 msgid "Privacy policy"
 msgstr "隐私政策"
 
+#: includes/class-fictop-users-admin.php:107
+msgid "Make moderator"
+msgstr "设为版主"
+
+#: includes/class-fictop-users-admin.php:107
+msgid "Can edit stories, see reports and suspend people"
+msgstr "可以编辑作品、查看举报和封禁用户"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Make administrator"
+msgstr "设为管理员"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Can change everything in Fictopolis"
+msgstr "可以更改 Fictopolis 的一切"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Take the role away"
+msgstr "取消角色"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Goes back to being a reader or an author"
+msgstr "恢复为读者或作者"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Suspend"
+msgstr "封禁"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Can log in, but not publish. The stories are hidden, not deleted"
+msgstr "可以登录，但不能发布。作品会隐藏，不会删除"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Lift the suspension"
+msgstr "解除封禁"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Can publish again, and the stories hidden by the suspension come back"
+msgstr "可以重新发布，因封禁而隐藏的作品也会恢复"
+
+#: includes/class-fictop-users-admin.php:260
+msgctxt "members"
+msgid "All"
+msgstr "全部"
+
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:980
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:194
@@ -9111,75 +9156,90 @@ msgstr "显示名称"
 msgid "Email"
 msgstr "邮箱"
 
-#: includes/class-fictop-users-admin.php:59
-msgid "Role"
-msgstr "角色"
-
-#: includes/class-fictop-users-admin.php:60
-msgid "Story Count"
-msgstr "作品数"
-
-#: includes/class-fictop-users-admin.php:61
-msgid "Registration Date"
-msgstr "注册日期"
-
-#: includes/class-fictop-users-admin.php:62
-msgid "Last Login"
-msgstr "上次登录"
-
-#: includes/class-fictop-users-admin.php:92
-msgid "Ban Selected Users"
-msgstr "封禁所选用户"
-
-#: includes/class-fictop-users-admin.php:93
-msgid "Unban Selected Users"
-msgstr "解除封禁所选用户"
-
-#: includes/class-fictop-users-admin.php:94
-msgid "Remove Fanfiction Roles"
-msgstr "移除同人角色"
-
 #: includes/class-fictop-users-admin.php:193
 #: includes/class-fictop-wizard.php:660
 msgid "Administrator"
 msgstr "管理员"
 
-#: includes/class-fictop-users-admin.php:197
-#: includes/class-fictop-users-admin.php:669
-msgid "Banned"
+#: includes/class-fictop-users-admin.php:323
+#: includes/class-fictop-users-admin.php:430
+msgctxt "member"
+msgid "Suspended"
 msgstr "已封禁"
 
-#: includes/class-fictop-users-admin.php:198
-msgid "WordPress Administrator"
-msgstr "WordPress 管理员"
+#. translators: %s: name of the current user
+#: includes/class-fictop-users-admin.php:330
+#, php-format
+msgid "%s (me)"
+msgstr "%s（我）"
 
-#: includes/class-fictop-users-admin.php:337
-msgid "Unban User"
-msgstr "解除封禁"
+#. translators: %s: name of a member
+#: includes/class-fictop-users-admin.php:336
+#, php-format
+msgid "Choose %s"
+msgstr "选择 %s"
 
-#: includes/class-fictop-users-admin.php:343
-msgid "Ban User"
-msgstr "封禁用户"
+#: includes/class-fictop-users-admin.php:346
+#, php-format
+msgid "%s hidden story"
+msgid_plural "%s hidden stories"
+msgstr[0] "%s 部隐藏作品"
 
-#: includes/class-fictop-users-admin.php:349
-msgid "Remove Administrator Role"
-msgstr "移除管理员角色"
+#: includes/class-fictop-users-admin.php:348
+#, php-format
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "%s 部作品"
 
-#: includes/class-fictop-users-admin.php:356
-msgid "Remove Moderator Role"
-msgstr "移除版主角色"
+#: includes/class-fictop-users-admin.php:355
+msgid "Has not used Fictopolis yet"
+msgstr "尚未使用过 Fictopolis"
 
-#: includes/class-fictop-users-admin.php:362
-msgid "Promote to Administrator"
-msgstr "提升为管理员"
+#: includes/class-fictop-users-admin.php:360
+msgid "Manage"
+msgstr "管理"
 
-#: includes/class-fictop-users-admin.php:371
-msgid "Promote to Moderator"
-msgstr "提升为版主"
+#: includes/class-fictop-users-admin.php:388
+msgid "Joined today"
+msgstr "今天加入"
 
-#: includes/class-fictop-users-admin.php:664
-msgid "All Roles"
-msgstr "所有角色"
+#: includes/class-fictop-users-admin.php:391
+msgid "Joined yesterday"
+msgstr "昨天加入"
+
+#. translators: %s: time, such as "3 days"
+#: includes/class-fictop-users-admin.php:395
+#, php-format
+msgid "Joined %s ago"
+msgstr "%s前加入"
+
+#: includes/class-fictop-users-admin.php:407
+msgid "Choose several people"
+msgstr "选择多人"
+
+#: includes/class-fictop-users-admin.php:426
+msgid "Follows stories, rates them and comments."
+msgstr "关注作品、评分和评论。"
+
+#: includes/class-fictop-users-admin.php:427
+msgid "Also publishes stories. Readers become authors by themselves when they publish the first one."
+msgstr "还可以发布作品。读者发布第一部作品后会自动成为作者。"
+
+#: includes/class-fictop-users-admin.php:428
+msgid "Also edits the stories of others, sees reports and suspends people."
+msgstr "还可以编辑他人的作品、查看举报和封禁用户。"
+
+#: includes/class-fictop-users-admin.php:429
+msgid "Also changes the settings of Fictopolis."
+msgstr "还可以更改 Fictopolis 的设置。"
+
+#: includes/class-fictop-users-admin.php:430
+msgid "Can log in, but not publish. The stories are hidden."
+msgstr "可以登录，但不能发布。作品会隐藏。"
+
+#: includes/class-fictop-users-admin.php:434
+msgid "What can each one do?"
+msgstr "每种角色能做什么？"
 
 #: includes/class-fictop-users-admin.php:668
 #: includes/class-fictop-users-admin.php:1009
@@ -9190,175 +9250,11 @@ msgstr "所有角色"
 msgid "Admin"
 msgstr "管理员"
 
-#: includes/class-fictop-users-admin.php:674
-msgid "All Story Counts"
-msgstr "任意作品数"
-
-#: includes/class-fictop-users-admin.php:675
-msgid "0 Stories"
-msgstr "0 部作品"
-
-#: includes/class-fictop-users-admin.php:676
-msgid "1-5 Stories"
-msgstr "1-5 部作品"
-
-#: includes/class-fictop-users-admin.php:677
-msgid "6-10 Stories"
-msgstr "6-10 部作品"
-
-#: includes/class-fictop-users-admin.php:678
-msgid "11+ Stories"
-msgstr "11 部以上作品"
-
-#: includes/class-fictop-users-admin.php:682
-msgid "From Date"
-msgstr "开始日期"
-
-#: includes/class-fictop-users-admin.php:683
-msgid "To Date"
-msgstr "结束日期"
-
-#: includes/class-fictop-users-admin.php:697
-msgid "No users found."
-msgstr "未找到用户。"
-
-#: includes/class-fictop-users-admin.php:862
-msgid "Fanfiction Users"
-msgstr "同人用户"
-
-#: includes/class-fictop-users-admin.php:866
-msgid "Global Users"
-msgstr "全局用户"
-
-#: includes/class-fictop-users-admin.php:874
-msgid "Manage fanfiction users: authors, readers, moderators. You can ban, promote, or demote users."
-msgstr "管理同人用户：作者、读者和版主。您可以封禁用户或更改其角色。"
-
-#: includes/class-fictop-users-admin.php:886
-msgid "Search Users"
-msgstr "搜索用户"
-
 #: includes/class-fictop-users-admin.php:893
 #: includes/class-fictop-wizard.php:98
 #: includes/class-fictop-wizard.php:1129
 msgid "User Roles"
 msgstr "用户角色"
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Reader:"
-msgstr "读者："
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Default role for registered users. Can follow stories, rate chapters, comment, and manage their profile."
-msgstr "注册用户的默认角色。可以关注作品、为章节评分、评论并管理自己的个人资料。"
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Author:"
-msgstr "作者："
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Automatically assigned when a user makes their first story visible (cannot be manually promoted). Can create, edit, and delete their own stories and chapters. Inherits all Reader permissions."
-msgstr "用户公开第一部作品时自动授予（无法手动授予）。可以创建、编辑和删除自己的作品和章节。拥有读者的所有权限。"
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Moderator:"
-msgstr "版主："
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Can edit any story, access the moderation queue, suspend users, and manage the platform user list. Inherits all Author and Reader permissions."
-msgstr "可以编辑任何作品、访问版务队列、封禁用户并管理用户列表。拥有作者和读者的所有权限。"
-
-#: includes/class-fictop-users-admin.php:898
-msgid "Administrator:"
-msgstr "管理员："
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
-msgstr "可完全访问插件设置、自定义分类法、通知模板和 URL 配置。拥有版主的所有权限。"
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Banned:"
-msgstr "已封禁："
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Suspended users can log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. A notice displays \"Your account has been suspended.\""
-msgstr "被封禁的用户可以登录，但无法创建或编辑内容。其作品会被屏蔽并对公众隐藏。系统会显示“您的账号已被封禁。”的提示。"
-
-#: includes/class-fictop-users-admin.php:901
-msgid "User Management Guidelines"
-msgstr "用户管理指南"
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Ban:"
-msgstr "封禁："
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Banned users can still log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. Fanfiction admins cannot ban other admins; moderators cannot ban other moderators."
-msgstr "被封禁的用户可以登录，但无法创建或编辑内容。其作品会被屏蔽并对公众隐藏。同人管理员不能封禁其他管理员，版主不能封禁其他版主。"
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Unban:"
-msgstr "解除封禁："
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Restores user role based on visible story count. Users with stories become Authors; users without stories become Readers."
-msgstr "根据公开作品的数量恢复用户角色。有作品的用户成为作者，没有的成为读者。"
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Promote:"
-msgstr "提升："
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Reader → Author promotion is automatic when a user makes their first story visible. Only administrators can promote users to Moderator or Administrator roles."
-msgstr "用户公开第一部作品时会自动从读者变为作者。只有管理员可以将用户提升为版主或管理员。"
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Role:"
-msgstr "移除角色："
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Administrator or Moderator roles. Only WordPress administrators can remove Administrator roles. Only administrators can remove Moderator roles."
-msgstr "移除管理员或版主角色。只有 WordPress 管理员可以移除管理员角色。只有管理员可以移除版主角色。"
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Auto-Demotion:"
-msgstr "自动更改："
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Authors with 0 visible stories are automatically demoted to Reader role daily via WP-Cron."
-msgstr "公开作品数为 0 的作者每天会通过 WP-Cron 自动变为读者。"
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Content Preservation:"
-msgstr "内容保留："
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Banning preserves all user content - it just hides stories from public view. Stories remain in the database."
-msgstr "封禁会保留用户的所有内容，仅对公众隐藏作品。作品仍保存在数据库中。"
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Search and manage WordPress users without fanfiction roles. Promote users to moderator or admin roles for fanfiction management."
-msgstr "搜索并管理没有同人角色的 WordPress 用户。将其提升为版主或管理员，以便管理同人内容。"
-
-#: includes/class-fictop-users-admin.php:983
-msgid "Current Roles"
-msgstr "当前角色"
-
-#: includes/class-fictop-users-admin.php:998
-msgid "No roles"
-msgstr "没有角色"
-
-#: includes/class-fictop-users-admin.php:1017
-msgid "No users found without fanfiction roles."
-msgstr "没有缺少同人角色的用户。"
-
-#: includes/class-fictop-users-admin.php:1028
-msgid "Search users..."
-msgstr "搜索用户..."
-
-#: includes/class-fictop-users-admin.php:1064
-msgid "Cannot ban this user."
-msgstr "无法封禁此用户。"
 
 #: includes/class-fictop-ajax-handlers.php:2287
 #: includes/class-fictop-users-admin.php:1069
@@ -9374,89 +9270,13 @@ msgstr "您无法更改角色与您相同或更高的用户的状态。"
 msgid "User banned successfully."
 msgstr "用户已封禁。"
 
-#: includes/class-fictop-users-admin.php:1104
-msgid "This user is not banned."
-msgstr "此用户未被封禁。"
-
 #: includes/class-fictop-users-admin.php:1114
 msgid "User unbanned successfully."
 msgstr "已解除对用户的封禁。"
 
-#: includes/class-fictop-users-admin.php:1152
-#: includes/class-fictop-users-admin.php:1203
-msgid "Invalid target role."
-msgstr "角色无效。"
-
-#: includes/class-fictop-users-admin.php:1158
-msgid "Only administrators can promote users to moderator role."
-msgstr "只有管理员可以将用户提升为版主。"
-
-#: includes/class-fictop-users-admin.php:1163
-msgid "Only administrators can promote users to administrator role."
-msgstr "只有管理员可以将用户提升为管理员。"
-
-#: includes/class-fictop-users-admin.php:1184
-msgid "User promoted successfully."
-msgstr "用户已提升。"
-
-#: includes/class-fictop-users-admin.php:1229
-msgid "This user already has that role."
-msgstr "此用户已拥有该角色。"
-
-#: includes/class-fictop-users-admin.php:1235
-msgid "This user cannot be promoted from the global users table."
-msgstr "无法从全局用户表中提升此用户。"
-
-#: includes/class-fictop-users-admin.php:1250
-msgid "Failed to add role. Role may not exist in the database."
-msgstr "无法添加角色。它可能不存在于数据库中。"
-
-#. translators: %s: role name
-#: includes/class-fictop-users-admin.php:1264
-#, php-format
-msgid "User promoted to %s successfully."
-msgstr "用户已提升为%s。"
-
-#: includes/class-fictop-users-admin.php:1305
-msgid "This user does not have the moderator role."
-msgstr "此用户没有版主角色。"
-
-#: includes/class-fictop-users-admin.php:1313
-msgid "Only administrators can remove moderator roles."
-msgstr "只有管理员可以移除版主角色。"
-
-#: includes/class-fictop-users-admin.php:1346
-msgid "Moderator role removed successfully."
-msgstr "版主角色已移除。"
-
-#: includes/class-fictop-users-admin.php:1385
-msgid "This user does not have the admin role."
-msgstr "此用户没有管理员角色。"
-
-#: includes/class-fictop-users-admin.php:1417
-msgid "Admin role removed successfully."
-msgstr "管理员角色已移除。"
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1605
-#, php-format
-msgid "%d user banned successfully."
-msgid_plural "%d users banned successfully."
-msgstr[0] "已封禁 %d 位用户。"
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1610
-#, php-format
-msgid "%d user unbanned successfully."
-msgid_plural "%d users unbanned successfully."
-msgstr[0] "已解除对 %d 位用户的封禁。"
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1615
-#, php-format
-msgid "Fanfiction roles removed from %d user."
-msgid_plural "Fanfiction roles removed from %d users."
-msgstr[0] "已移除 %d 位用户的同人角色。"
+#: includes/class-fictop-users-admin.php:522
+msgid "The role was changed."
+msgstr "角色已更改。"
 
 #: includes/class-fictop-validation.php:68
 msgid "Your story must have a title."
@@ -10001,6 +9821,34 @@ msgstr "版主"
 #: includes/class-fictop-wizard.php:1152
 msgid "Administrators"
 msgstr "管理员"
+
+#: includes/class-fictop-users-admin.php:265
+msgid "Suspended people"
+msgstr "已封禁"
+
+#: includes/class-fictop-users-admin.php:270
+msgid "Everyone with an account on the site."
+msgstr "在本站拥有账号的所有人。"
+
+#: includes/class-fictop-users-admin.php:275
+msgid "Search by name or email"
+msgstr "按名称或邮箱搜索"
+
+#: includes/class-fictop-users-admin.php:278
+msgid "Filter the members"
+msgstr "筛选成员"
+
+#: includes/class-fictop-users-admin.php:293
+msgid "Nobody was found."
+msgstr "没有找到任何人。"
+
+#: includes/class-fictop-users-admin.php:298
+msgid "Pages of members"
+msgstr "成员页码"
+
+#: includes/class-fictop-users-admin.php:318
+msgid "WordPress only"
+msgstr "仅 WordPress"
 
 #: includes/class-fictop-wizard.php:1191
 msgid "Setup Already Completed!"
@@ -13463,60 +13311,12 @@ msgstr "正在更改状态..."
 msgid "This changes the address of every page of the stories, and links that people saved may stop working. Continue?"
 msgstr "这会更改所有故事页面的地址,人们保存的链接可能会失效。要继续吗?"
 
-#: assets/js/admin/users.js:29
-msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."
-msgstr "确定要封禁此用户吗？该用户可以登录，但无法创建或编辑内容。"
-
-#: assets/js/admin/users.js:45
-msgid "Error banning user."
-msgstr "封禁用户时出错。"
-
-#: assets/js/admin/users.js:57
-msgid "Are you sure you want to unban this user?"
-msgstr "确定要解除对此用户的封禁吗？"
-
+#. translators: %d: number of people
 #: assets/js/admin/users.js:73
-msgid "Error unbanning user."
-msgstr "解除用户封禁时出错。"
-
-#: assets/js/admin/users.js:86
-msgid "Are you sure you want to promote this user?"
-msgstr "确定要提升此用户吗？"
-
-#: assets/js/admin/users.js:103
-#: assets/js/admin/users.js:201
-msgid "Error promoting user."
-msgstr "提升用户时出错。"
-
-#: assets/js/admin/users.js:115
-msgid "Are you sure you want to remove the moderator role from this user? They will become an author if they have visible stories, otherwise they will become a reader."
-msgstr "确定要移除此用户的版主角色吗？如有公开作品，该用户会变为作者，否则变为读者。"
-
-#: assets/js/admin/users.js:131
-msgid "Error removing moderator role."
-msgstr "移除版主角色时出错。"
-
-#: assets/js/admin/users.js:146
-msgid "Are you sure you want to remove the admin role from this user? They will become a moderator if they had no previous WordPress role, or revert to their previous role."
-msgstr "确定要移除此用户的管理员角色吗？如果没有其他 WordPress 角色，该用户会变为版主，否则恢复为之前的角色。"
-
-#: assets/js/admin/users.js:162
-msgid "Error removing admin role."
-msgstr "移除管理员角色时出错。"
-
-#. translators: %s: role name
-#: assets/js/admin/users.js:182
 #, js-format
-msgid "Are you sure you want to promote this user to %s?"
-msgstr "确定要将此用户提升为%s吗？"
-
-#: assets/js/admin/users.js:198
-msgid "User promoted successfully!"
-msgstr "用户已提升！"
-
-#: assets/js/admin/users.js:205
-msgid "An error occurred while promoting the user."
-msgstr "提升用户时发生错误。"
+msgid "%d person chosen"
+msgid_plural "%d people chosen"
+msgstr[0] "已选择 %d 人"
 
 #: assets/js/admin/warnings.js:69
 msgid "Are you sure you want to delete this warning? This action cannot be undone."
