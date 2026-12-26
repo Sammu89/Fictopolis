@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.74**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.75**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.75, Definições > reCAPTCHA:** era a Proteção. Escolhe-se o tipo das chaves, sempre visível ou invisível, porque o Google não aceita uma no lugar da outra. Tudo passa por `assets/js/recaptcha.js`. Os votos de visitantes precisam dele, uma vez por dia (`Fictop_AJAX_Handlers::check_anonymous_vote()`). O formulário de comentários dos visitantes não o mostrava, e as denúncias de quem tem conta falhavam com a opção de perguntar também a essas pessoas. **Falta** experimentar com chaves verdadeiras: foi visto com um Google a fingir.
 - **1.0.74, Definições > Emails:** cada email liga-se e desliga-se, ou todos de uma vez (`Fictop_Email_Templates::is_on()`). A história terminada e a abandonada têm o seu email. As opções do painel de cada pessoa escondem-se quando o site não envia nenhum dos emails delas.
 - **1.0.73, Definições > Autores:** textos novos para a escrita a vários, as séries (com a diferença para as coleções) e as etiquetas.
 - **1.0.72, Definições > Leitores:** textos novos para as coleções, o modo de leitura, a pesquisa nos capítulos e as denúncias. O limite de votos de visitantes veio da Proteção.

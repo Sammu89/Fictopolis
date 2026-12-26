@@ -715,10 +715,7 @@ class Fictop_Shortcodes_Buttons {
 	 * @return bool True if login is required.
 	 */
 	private static function action_requires_login( $action ) {
-		// Actions that require login
-		$login_required = array();
-
-		return in_array( $action, $login_required, true );
+		return in_array( $action, array( 'like', 'dislike' ), true ) && ! fictop_current_user_can_vote();
 	}
 
 	/**

@@ -408,7 +408,7 @@ class Fictop_Admin {
 			array_slice( $options_tabs, 0, 3 ),
 			array(
 				'emails'        => __( 'Emails', 'fictopolis' ),
-				'protection'    => $options_tabs['protection'],
+				'recaptcha'     => $options_tabs['recaptcha'],
 				'import-export' => __( 'Export and import', 'fictopolis' ),
 				'advanced'      => $options_tabs['advanced'],
 				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),

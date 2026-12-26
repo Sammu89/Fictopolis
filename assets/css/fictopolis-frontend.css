@@ -3624,7 +3624,12 @@ html.fictop-reading-mode-open body {
 
 /* Print Styles */
 
+.fictop-recaptcha-modal h2 {
+	margin: 0 48px 16px 0;
+}
+
 /* Modal Styles for Follow Email and Report */
+.fictop-recaptcha-modal,
 .fictop-follow-email-modal,
 .fictop-report-modal,
 .fictop-age-confirmation-modal,
@@ -6870,6 +6875,7 @@ input:checked + .fictop-slider:before {
 }
 
 @media screen and (max-width: 600px) {
+	.fictop-recaptcha-modal,
 	.fictop-follow-email-modal,
 	.fictop-report-modal,
 	.fictop-age-confirmation-modal,

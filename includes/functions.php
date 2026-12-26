@@ -1718,21 +1718,64 @@ function fictop_has_recaptcha_keys() {
 }
 
 /**
- * Get the Google reCAPTCHA box, and load its script.
+ * Whether people with an account also confirm that they are not robots before they report.
+ *
+ * With the invisible reCAPTCHA only visitors are checked.
+ *
+ * @return bool
+ */
+function fictop_recaptcha_checks_members() {
+	return fictop_has_recaptcha_keys()
+		&& 'visible' === Fictop_Settings::get_setting( 'recaptcha_type', 'visible' )
+		&& Fictop_Settings::get_setting( 'recaptcha_require_logged_in', false );
+}
+
+/**
+ * Whether the current person can like and rate. Without reCAPTCHA, only people with an account can.
+ *
+ * @return bool
+ */
+function fictop_current_user_can_vote() {
+	return is_user_logged_in() || fictop_has_recaptcha_keys();
+}
+
+/**
+ * Load the script that asks Google whether the person is a robot.
+ *
+ * @return void
+ */
+function fictop_enqueue_recaptcha() {
+	if ( wp_script_is( 'fictopolis-recaptcha' ) ) {
+		return;
+	}
+	wp_enqueue_script( 'fictopolis-recaptcha', FICTOP_PLUGIN_URL . 'assets/js/recaptcha.js', array(), (string) filemtime( FICTOP_PLUGIN_DIR . 'assets/js/recaptcha.js' ), true );
+	wp_localize_script(
+		'fictopolis-recaptcha',
+		'fictopRecaptcha',
+		array(
+			'siteKey' => get_option( 'fictop_recaptcha_site_key', '' ),
+			'type'    => Fictop_Settings::get_setting( 'recaptcha_type', 'visible' ),
+			'strings' => array(
+				'title'      => __( 'Confirm that you are a person', 'fictopolis' ),
+				'close'      => __( 'Close', 'fictopolis' ),
+				'loadFailed' => __( 'Could not load reCAPTCHA. Please refresh and try again.', 'fictopolis' ),
+				'required'   => __( 'Please complete the reCAPTCHA verification and try again.', 'fictopolis' ),
+			),
+		)
+	);
+}
+
+/**
+ * Get the Google reCAPTCHA of a form, and load its script.
  *
  * @since 2.12.0
- * @param string $size Size of the box: 'normal' or 'compact'.
+ * @param string $size Size of the box, if it shows: 'normal' or 'compact'.
  * @return string
  */
 function fictop_get_recaptcha_field( $size = 'normal' ) {
-	// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google serves the current version.
-	wp_enqueue_script( 'google-recaptcha', 'https://www.google.com/recaptcha/api.js', array(), null, true );
+	fictop_enqueue_recaptcha();
 
-	return sprintf(
-		'<div class="g-recaptcha" data-sitekey="%1$s" data-size="%2$s"></div>',
-		esc_attr( get_option( 'fictop_recaptcha_site_key', '' ) ),
-		esc_attr( $size )
-	);
+	return '<div data-fictop-recaptcha="' . esc_attr( $size ) . '"></div>';
 }
 
 /**

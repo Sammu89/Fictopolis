@@ -26,7 +26,7 @@ class Fictop_Options_Admin {
 			'general'    => __( 'General', 'fictopolis' ),
 			'readers'    => __( 'Readers', 'fictopolis' ),
 			'authors'    => __( 'Authors', 'fictopolis' ),
-			'protection' => __( 'Protection', 'fictopolis' ),
+			'recaptcha'  => __( 'reCAPTCHA', 'fictopolis' ),
 			'advanced'   => __( 'Advanced', 'fictopolis' ),
 		);
 	}
@@ -244,12 +244,13 @@ class Fictop_Options_Admin {
 								'text'   => __( 'Add a button to say that you did not like it.', 'fictopolis' ),
 							),
 							'vote_limits'              => array(
-								'type'   => 'numbers',
-								'label'  => __( 'Votes of visitors without an account', 'fictopolis' ),
-								'text'   => __( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fictopolis' ),
-								'fields' => array(
+								'type'     => 'numbers',
+								'label'    => __( 'Votes of visitors without an account', 'fictopolis' ),
+								'text'     => __( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fictopolis' ),
+								'fields'   => array(
 									'anonymous_votes_per_network' => __( 'visitors per day', 'fictopolis' ),
 								),
+								'disabled' => $no_recaptcha,
 							),
 						),
 					),
@@ -364,11 +365,11 @@ class Fictop_Options_Admin {
 				}
 				return $sections;
 
-			case 'protection':
+			case 'recaptcha':
 				return array(
-					'robots'  => array(
+					'keys'  => array(
 						'title'   => __( 'Protection against robots', 'fictopolis' ),
-						'text'    => __( 'Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys.', 'fictopolis' ),
+						'text'    => __( 'Robots create false accounts, and fill sites with advertising and false votes. Google reCAPTCHA stops them. It is free up to 10,000 checks a month, and Google receives data about the browser of your visitors. Visitors without an account can only comment, vote and report with it. It also checks new accounts.', 'fictopolis' ),
 						'link'    => array( 'https://www.google.com/recaptcha/admin', __( 'Get the keys from Google', 'fictopolis' ) ),
 						'options' => array(
 							'fictop_recaptcha_site_key'   => array(
@@ -383,10 +384,26 @@ class Fictop_Options_Admin {
 								'label'  => __( 'Second key', 'fictopolis' ),
 								'text'   => __( 'Google calls it "Secret key". Do not show it to anyone.', 'fictopolis' ),
 							),
+						),
+					),
+					'check' => array(
+						'title'   => __( 'How people are checked', 'fictopolis' ),
+						'options' => array(
+							'recaptcha_type'              => array(
+								'type'    => 'choice',
+								'label'   => __( 'Kind of the keys', 'fictopolis' ),
+								'text'    => __( 'Choose the one that you chose in Google. With the other one, nobody can send anything.', 'fictopolis' ),
+								'choices' => array(
+									'visible'   => array( __( 'Always visible', 'fictopolis' ), __( 'People tick the box "I\'m not a robot". In Google: version 2, checkbox.', 'fictopolis' ) ),
+									'invisible' => array( __( 'Invisible', 'fictopolis' ), __( 'Google decides alone, and only shows a test when it has doubts. In Google: version 2, invisible. New accounts of Google may no longer have it.', 'fictopolis' ) ),
+								),
+							),
 							'recaptcha_require_logged_in' => array(
-								'type'  => 'switch',
-								'label' => __( 'Ask people with an account too', 'fictopolis' ),
-								'text'  => __( 'Safer, but less comfortable for your readers.', 'fictopolis' ),
+								'type'         => 'switch',
+								'parent'       => 'recaptcha_type',
+								'parent_value' => 'visible',
+								'label'        => __( 'Ask people with an account too', 'fictopolis' ),
+								'text'         => __( 'They also tick the box before they report something. Safer, but less comfortable for your readers.', 'fictopolis' ),
 							),
 						),
 					),
@@ -646,7 +663,7 @@ class Fictop_Options_Admin {
 		$is_disabled = ! empty( $option['disabled'] );
 		$has_group   = in_array( $option['type'], array( 'numbers', 'choice' ), true );
 		?>
-		<div class="fictop-option<?php echo isset( $option['parent'] ) ? ' fictop-option--child' : ''; ?>"<?php echo isset( $option['parent'] ) ? ' data-fictop-parent="' . esc_attr( $option['parent'] ) . '"' : ''; ?>>
+		<div class="fictop-option<?php echo isset( $option['parent'] ) ? ' fictop-option--child' : ''; ?>"<?php echo isset( $option['parent'] ) ? ' data-fictop-parent="' . esc_attr( $option['parent'] ) . '" data-fictop-parent-value="' . esc_attr( $option['parent_value'] ?? '1' ) . '"' : ''; ?>>
 			<div class="fictop-option-text">
 				<?php if ( $has_group ) : ?>
 					<strong><?php echo esc_html( $option['label'] ); ?></strong>
@@ -661,8 +678,8 @@ class Fictop_Options_Admin {
 				<?php endif; ?>
 				<?php if ( $is_disabled ) : ?>
 					<p>
-						<?php esc_html_e( 'First turn on the protection against robots.', 'fictopolis' ); ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=protection' ) ); ?>"><?php esc_html_e( 'Open Protection', 'fictopolis' ); ?></a>
+						<?php esc_html_e( 'It needs Google reCAPTCHA, against robots.', 'fictopolis' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=recaptcha' ) ); ?>"><?php esc_html_e( 'Open reCAPTCHA', 'fictopolis' ); ?></a>
 					</p>
 				<?php endif; ?>
 				<?php
@@ -706,7 +723,7 @@ class Fictop_Options_Admin {
 				foreach ( $option['fields'] as $field => $label ) :
 					?>
 					<label>
-						<input type="number" name="fictop_settings[<?php echo esc_attr( $field ); ?>]" value="<?php echo esc_attr( $settings[ $field ] ); ?>" min="0">
+						<input type="number" name="fictop_settings[<?php echo esc_attr( $field ); ?>]" value="<?php echo esc_attr( $settings[ $field ] ); ?>" min="0" <?php disabled( ! empty( $option['disabled'] ) ); ?>>
 						<?php echo esc_html( $label ); ?>
 					</label>
 					<?php

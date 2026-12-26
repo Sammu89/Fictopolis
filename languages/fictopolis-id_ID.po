@@ -3191,10 +3191,6 @@ msgstr "Tulis penjelasan singkat untuk penulis."
 msgid "Open Conversation"
 msgstr "Buka percakapan"
 
-#: includes/class-fictop-core.php:2015
-msgid "Rating submitted!"
-msgstr "Penilaian terkirim!"
-
 #: includes/class-fictop-core.php:2016
 msgid "Rating updated!"
 msgstr "Penilaian diperbarui!"
@@ -3207,7 +3203,8 @@ msgstr "Langganan berhasil!"
 msgid "Too many requests. Please wait a moment."
 msgstr "Terlalu banyak permintaan. Tunggu sebentar."
 
-#: includes/class-fictop-core.php:2025
+#: includes/class-fictop-ajax-handlers.php:645
+#: includes/class-fictop-core.php:2033
 msgid "You must be logged in to do that."
 msgstr "Anda harus masuk untuk melakukannya."
 
@@ -3240,11 +3237,11 @@ msgstr "Dilaporkan"
 msgid "Report"
 msgstr "Laporkan"
 
-#: includes/class-fictop-core.php:2035
+#: includes/functions.php:1761
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "reCAPTCHA tidak dapat dimuat. Segarkan halaman lalu coba lagi."
 
-#: includes/class-fictop-core.php:2036
+#: includes/functions.php:1762
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "Selesaikan verifikasi reCAPTCHA lalu coba lagi."
 
@@ -6859,10 +6856,6 @@ msgstr "“%1$s” sudah ada di seri “%2$s”"
 msgid "Authors"
 msgstr "Penulis"
 
-#: includes/admin/class-fictop-options-admin.php:28
-msgid "Protection"
-msgstr "Perlindungan"
-
 #: includes/admin/class-fictop-options-admin.php:29
 #: includes/admin/class-fictop-options-admin.php:328
 #: includes/class-fictop-url-config.php:43
@@ -7020,14 +7013,6 @@ msgstr "Keamanan pembaca"
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "Bab siap dicari: %1$s dari %2$s."
 
-#: includes/admin/class-fictop-options-admin.php:513
-msgid "First turn on the protection against robots."
-msgstr "Aktifkan dulu perlindungan dari robot."
-
-#: includes/admin/class-fictop-options-admin.php:514
-msgid "Open Protection"
-msgstr "Buka Perlindungan"
-
 #: includes/admin/class-fictop-options-admin.php:661
 #: includes/class-fictop-customize-control.php:165
 msgid "Unit"
@@ -7177,10 +7162,6 @@ msgstr "Berapa lama cerita yang hiatus boleh tanpa perubahan."
 msgid "Protection against robots"
 msgstr "Perlindungan dari robot"
 
-#: includes/admin/class-fictop-options-admin.php:273
-msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
-msgstr "Mencegah akun palsu dan iklan di komentar. Menggunakan Google reCAPTCHA v2, yang gratis dan memberi Anda dua kunci."
-
 #: includes/admin/class-fictop-options-admin.php:274
 msgid "Get the keys from Google"
 msgstr "Dapatkan kunci dari Google"
@@ -7204,10 +7185,6 @@ msgstr "Google menyebutnya “Kunci rahasia”. Jangan tunjukkan kepada siapa pu
 #: includes/admin/class-fictop-options-admin.php:290
 msgid "Ask people with an account too"
 msgstr "Minta juga kepada orang yang punya akun"
-
-#: includes/admin/class-fictop-options-admin.php:291
-msgid "Safer, but less comfortable for your readers."
-msgstr "Lebih aman, tetapi kurang nyaman bagi pembaca Anda."
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -9159,13 +9136,14 @@ msgstr[1] "bab"
 msgid "%s words"
 msgstr "%s kata"
 
-#: includes/fictop-story-card.php:1262
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1187
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1236
+#: includes/fictop-story-card.php:1268
+#: includes/functions.php:1760
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1185
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1234
 #: templates/modal-warnings.php:61
-#: assets/js/fictopolis-admin.js:274
-#: assets/js/fictopolis-admin.js:1075
-#: assets/js/fictopolis-admin.js:1309
+#: assets/js/fictopolis-admin.js:234
+#: assets/js/fictopolis-admin.js:929
+#: assets/js/fictopolis-admin.js:1163
 msgid "Close"
 msgstr "Tutup"
 
@@ -9305,7 +9283,8 @@ msgstr "Karya orisinal"
 msgid "Required field"
 msgstr "Kolom wajib"
 
-#: includes/functions.php:1747
+#: includes/class-fictop-ajax-handlers.php:650
+#: includes/functions.php:1790
 msgid "Please complete the reCAPTCHA verification."
 msgstr "Selesaikan verifikasi reCAPTCHA."
 
@@ -13043,10 +13022,6 @@ msgstr "Penulis bersama, undangan ke seri, laporan konten, serta layar Anggota d
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
 msgstr "Daftar anggota serta tautan untuk masuk dan mendaftar disembunyikan. Anda tetap masuk melalui halaman login atau admin WordPress."
 
-#: includes/class-fictop-individual-mode.php:147
-msgid "Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Comments from visitors need Google reCAPTCHA."
-msgstr "Komentar dan suara awalnya nonaktif. Anda dapat mengaktifkannya kapan saja di pengaturan, juga untuk pengunjung tanpa akun. Komentar dari pengunjung memerlukan Google reCAPTCHA."
-
 #: includes/class-fictop-individual-mode.php:150
 msgid "For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account."
 msgstr "Untuk situs berisi cerita satu orang yang tidak ingin membukanya untuk komunitas. Semua orang dapat membaca, tanpa akun."
@@ -13731,3 +13706,63 @@ msgstr "\"{{story_title}}\" ditinggalkan"
 #: includes/class-fictop-email-templates.php:204
 msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
 msgstr "Cerita karya {{author_name}} yang Anda ikuti ditinggalkan dan mungkin tidak punya bab baru. Anda masih bisa membaca yang sudah terbit:"
+
+#: includes/admin/class-fictop-options-admin.php:29
+msgid "reCAPTCHA"
+msgstr "reCAPTCHA"
+
+#: includes/admin/class-fictop-options-admin.php:372
+msgid "Robots create false accounts, and fill sites with advertising and false votes. Google reCAPTCHA stops them. It is free up to 10,000 checks a month, and Google receives data about the browser of your visitors. Visitors without an account can only comment, vote and report with it. It also checks new accounts."
+msgstr "Robot membuat akun palsu dan memenuhi situs dengan iklan dan suara palsu. Google reCAPTCHA menghentikannya. Gratis hingga 10.000 pemeriksaan per bulan, dan Google menerima data tentang peramban pengunjung Anda. Pengunjung tanpa akun hanya bisa berkomentar, memberi suara, dan melapor dengannya. Akun baru juga diperiksa."
+
+#: includes/admin/class-fictop-options-admin.php:390
+msgid "How people are checked"
+msgstr "Cara memeriksa orang"
+
+#: includes/admin/class-fictop-options-admin.php:394
+msgid "Kind of the keys"
+msgstr "Jenis kunci"
+
+#: includes/admin/class-fictop-options-admin.php:395
+msgid "Choose the one that you chose in Google. With the other one, nobody can send anything."
+msgstr "Pilih yang sama dengan pilihan Anda di Google. Dengan yang lain, tak seorang pun bisa mengirim apa pun."
+
+#: includes/admin/class-fictop-options-admin.php:397
+msgid "Always visible"
+msgstr "Selalu terlihat"
+
+#: includes/admin/class-fictop-options-admin.php:397
+msgid "People tick the box \"I'm not a robot\". In Google: version 2, checkbox."
+msgstr "Orang mencentang kotak \"Saya bukan robot\". Di Google: versi 2, kotak centang."
+
+#: includes/admin/class-fictop-options-admin.php:398
+msgid "Invisible"
+msgstr "Tak terlihat"
+
+#: includes/admin/class-fictop-options-admin.php:398
+msgid "Google decides alone, and only shows a test when it has doubts. In Google: version 2, invisible. New accounts of Google may no longer have it."
+msgstr "Google memutuskan sendiri dan hanya menampilkan tes saat ragu. Di Google: versi 2, tak terlihat. Akun Google baru mungkin tidak memilikinya lagi."
+
+#: includes/admin/class-fictop-options-admin.php:406
+msgid "They also tick the box before they report something. Safer, but less comfortable for your readers."
+msgstr "Mereka juga mencentang kotak sebelum melaporkan sesuatu. Lebih aman, tetapi kurang nyaman bagi pembaca Anda."
+
+#: includes/admin/class-fictop-options-admin.php:681
+msgid "It needs Google reCAPTCHA, against robots."
+msgstr "Memerlukan Google reCAPTCHA, untuk mencegah robot."
+
+#: includes/admin/class-fictop-options-admin.php:682
+msgid "Open reCAPTCHA"
+msgstr "Buka reCAPTCHA"
+
+#: includes/class-fictop-individual-mode.php:147
+msgid "Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Visitors need Google reCAPTCHA to comment and vote."
+msgstr "Komentar dan suara awalnya dimatikan. Anda bisa mengaktifkannya kapan saja di pengaturan, juga untuk pengunjung tanpa akun. Pengunjung memerlukan Google reCAPTCHA untuk berkomentar dan memberi suara."
+
+#: includes/functions.php:1759
+msgid "Confirm that you are a person"
+msgstr "Konfirmasikan bahwa Anda manusia"
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:413
+msgid "Log in to rate"
+msgstr "Masuk untuk memberi nilai"

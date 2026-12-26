@@ -144,7 +144,7 @@ class Fictop_Individual_Mode {
 			__( 'Nobody can create an account. The accounts that already exist still work.', 'fictopolis' ),
 			__( 'Co-authors, invitations to series, content reports and the Members and Reports screens are hidden.', 'fictopolis' ),
 			__( 'The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before.', 'fictopolis' ),
-			__( 'Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Comments from visitors need Google reCAPTCHA.', 'fictopolis' ),
+			__( 'Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Visitors need Google reCAPTCHA to comment and vote.', 'fictopolis' ),
 		);
 		?>
 		<p class="description"><?php esc_html_e( 'For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account.', 'fictopolis' ); ?></p>

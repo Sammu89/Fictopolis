@@ -84,10 +84,41 @@ class RegistrationTest extends Fictop_Test_Case {
 	public function test_form_shows_recaptcha_only_with_keys() {
 		update_option( 'users_can_register', 1 );
 		wp_set_current_user( 0 );
-		$this->assertStringNotContainsString( 'g-recaptcha', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringNotContainsString( 'data-fictop-recaptcha', do_shortcode( '[fictop-register-form]' ) );
 
 		$this->set_recaptcha( true );
-		$this->assertStringContainsString( 'data-sitekey="site"', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringContainsString( 'data-fictop-recaptcha="normal"', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringContainsString( '"siteKey":"site","type":"visible"', wp_scripts()->get_data( 'fictopolis-recaptcha', 'data' ) );
+	}
+
+	public function test_visitors_only_vote_after_recaptcha() {
+		$chapter_id = $this->create_chapter( $this->create_story( $this->create_user( 'author', 'fictopolis_author' ) ) );
+		$vote       = static function ( $uuid, $token = '' ) use ( $chapter_id ) {
+			$result = Fictop_Ajax_Handlers::check_anonymous_vote( $chapter_id, $uuid, $token );
+			return is_wp_error( $result ) ? $result->get_error_code() : $result;
+		};
+		wp_set_current_user( 0 );
+		$this->assertFalse( fictop_current_user_can_vote() );
+		$this->assertSame( 'login_required', $vote( 'visitor-one', 'token' ) );
+
+		Fictop_Settings::update_setting( 'anonymous_votes_per_network', 1 );
+		$this->set_recaptcha( true );
+		$this->assertTrue( fictop_current_user_can_vote() );
+		$this->assertSame( 'recaptcha_required', $vote( 'visitor-one' ) );
+		$this->assertTrue( $vote( 'visitor-one', 'token' ) );
+		$this->assertTrue( $vote( 'visitor-one' ), 'One answer is enough for a day.' );
+		$this->assertCount( 1, $this->requests );
+		$this->assertSame( 'recaptcha_required', $vote( 'visitor-two' ) );
+		$this->assertSame( 'too_many_votes', $vote( 'visitor-two', 'token' ) );
+	}
+
+	public function test_people_with_an_account_are_only_asked_with_the_visible_kind() {
+		Fictop_Settings::update_setting( 'recaptcha_require_logged_in', true );
+		$this->assertFalse( fictop_recaptcha_checks_members() );
+		$this->set_recaptcha( true );
+		$this->assertTrue( fictop_recaptcha_checks_members() );
+		Fictop_Settings::update_setting( 'recaptcha_type', 'invisible' );
+		$this->assertFalse( fictop_recaptcha_checks_members() );
 	}
 
 	public function test_reading_history_lists_the_last_chapters_read() {

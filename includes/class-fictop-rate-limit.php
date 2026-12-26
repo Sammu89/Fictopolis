@@ -442,6 +442,26 @@ class Fictop_Rate_Limit {
 	}
 
 	/**
+	 * Whether reCAPTCHA said, in the last day, that a visitor is not a robot.
+	 *
+	 * @param string $anonymous_uuid Anonymous ID sent by the browser.
+	 * @return bool
+	 */
+	public static function is_known_person( $anonymous_uuid ) {
+		return '' !== $anonymous_uuid && (bool) get_transient( self::get_transient_key( self::get_network_key(), 'person_' . md5( $anonymous_uuid ) ) );
+	}
+
+	/**
+	 * Remember for a day that a visitor is not a robot.
+	 *
+	 * @param string $anonymous_uuid Anonymous ID sent by the browser.
+	 * @return void
+	 */
+	public static function remember_person( $anonymous_uuid ) {
+		set_transient( self::get_transient_key( self::get_network_key(), 'person_' . md5( $anonymous_uuid ) ), 1, DAY_IN_SECONDS );
+	}
+
+	/**
 	 * Check whether an anonymous visitor may vote on a chapter.
 	 *
 	 * The anonymous_votes_per_network setting caps how many different anonymous IDs

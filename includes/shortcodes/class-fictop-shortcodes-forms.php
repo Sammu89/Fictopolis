@@ -393,7 +393,7 @@ class Fictop_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fictop-rating-widget" data-story-id="<?php echo esc_attr( $story_id ); ?>" data-chapter-id="<?php echo esc_attr( $chapter_id ); ?>" data-avg="<?php echo esc_attr( $avg_rating ); ?>" data-count="<?php echo esc_attr( $total_ratings ); ?>">
-			<?php echo Fictop_Interactions::get_stars_html( $avg_rating, true, 'medium' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo Fictop_Interactions::get_stars_html( $avg_rating, fictop_current_user_can_vote(), 'medium' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<div class="fictop-rating-info">
 				<span class="fictop-rating-average"><?php echo esc_html( number_format_i18n( $avg_rating, 1 ) ); ?></span>
 				<span class="fictop-rating-count">
@@ -409,6 +409,9 @@ class Fictop_Shortcodes_Forms {
 					}
 					?>
 				</span>
+				<?php if ( ! fictop_current_user_can_vote() && ! Fictop_Individual_Mode::is_active() ) : ?>
+					<a href="<?php echo esc_url( wp_login_url( fictop_get_current_url() ) ); ?>"><?php esc_html_e( 'Log in to rate', 'fictopolis' ); ?></a>
+				<?php endif; ?>
 			</div>
 		</div>
 		<?php

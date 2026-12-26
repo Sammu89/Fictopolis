@@ -4,7 +4,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 ## Registration
 
-- [ ] In Settings, fill in the two Google reCAPTCHA keys. The box appears in the registration page and on the registration screen of WordPress.
+- [ ] In Settings, fill in the two Google reCAPTCHA keys. The box appears in the registration page and on the registration screen of WordPress. Without an account, like a chapter, report it and comment. Repeat with keys of the other kind (visible and invisible).
 - [ ] Register without solving reCAPTCHA. A message asks for it and no account is created.
 - [ ] Register with a real address. The email arrives, not in the spam folder, and its link opens a page of the site that lets you choose a password.
 - [ ] With that account, open `/wp-admin/`. The dashboard of the site opens, and the WordPress toolbar never shows.
@@ -14,7 +14,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 ## Individual use
 
 - [ ] Run the setup wizard on a new site and choose "Only me". The step about roles is skipped. In the site, no link offers to log in or to register, and the menu has no list of members.
-- [ ] In Settings, turn on "Likes". The stars and the like button show in the chapters, and a visitor without an account can use them.
+- [ ] In Settings, turn on "Likes". The stars and the like button show in the chapters, and a visitor without an account can use them when the reCAPTCHA keys are set.
 - [ ] Turn individual use off. Co-authors, Members and Reports come back.
 
 ## Look

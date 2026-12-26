@@ -3193,10 +3193,6 @@ msgstr "Añade una explicación breve para el autor."
 msgid "Open Conversation"
 msgstr "Abrir conversación"
 
-#: includes/class-fictop-core.php:2015
-msgid "Rating submitted!"
-msgstr "¡Valoración enviada!"
-
 #: includes/class-fictop-core.php:2016
 msgid "Rating updated!"
 msgstr "¡Valoración actualizada!"
@@ -3209,7 +3205,8 @@ msgstr "¡Suscripción completada!"
 msgid "Too many requests. Please wait a moment."
 msgstr "Demasiadas solicitudes. Espera un momento."
 
-#: includes/class-fictop-core.php:2025
+#: includes/class-fictop-ajax-handlers.php:645
+#: includes/class-fictop-core.php:2033
 msgid "You must be logged in to do that."
 msgstr "Debes iniciar sesión para hacer eso."
 
@@ -3242,11 +3239,11 @@ msgstr "Denunciado"
 msgid "Report"
 msgstr "Denunciar"
 
-#: includes/class-fictop-core.php:2035
+#: includes/functions.php:1761
 msgid "Could not load reCAPTCHA. Please refresh and try again."
 msgstr "No se pudo cargar reCAPTCHA. Actualiza la página e inténtalo de nuevo."
 
-#: includes/class-fictop-core.php:2036
+#: includes/functions.php:1762
 msgid "Please complete the reCAPTCHA verification and try again."
 msgstr "Completa la verificación de reCAPTCHA e inténtalo de nuevo."
 
@@ -6861,10 +6858,6 @@ msgstr "«%1$s» ahora está en la serie «%2$s»"
 msgid "Authors"
 msgstr "Autores"
 
-#: includes/admin/class-fictop-options-admin.php:28
-msgid "Protection"
-msgstr "Protección"
-
 #: includes/admin/class-fictop-options-admin.php:29
 #: includes/admin/class-fictop-options-admin.php:328
 #: includes/class-fictop-url-config.php:43
@@ -7022,14 +7015,6 @@ msgstr "Seguridad de los lectores"
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr "Capítulos listos para buscar: %1$s de %2$s."
 
-#: includes/admin/class-fictop-options-admin.php:513
-msgid "First turn on the protection against robots."
-msgstr "Activa primero la protección contra robots."
-
-#: includes/admin/class-fictop-options-admin.php:514
-msgid "Open Protection"
-msgstr "Abrir Protección"
-
 #: includes/admin/class-fictop-options-admin.php:661
 #: includes/class-fictop-customize-control.php:165
 msgid "Unit"
@@ -7179,10 +7164,6 @@ msgstr "Cuánto tiempo puede estar sin cambios una historia en pausa."
 msgid "Protection against robots"
 msgstr "Protección contra robots"
 
-#: includes/admin/class-fictop-options-admin.php:273
-msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
-msgstr "Evita cuentas falsas y publicidad en los comentarios. Usa Google reCAPTCHA v2, que es gratuito y te da dos claves."
-
 #: includes/admin/class-fictop-options-admin.php:274
 msgid "Get the keys from Google"
 msgstr "Obtener las claves en Google"
@@ -7206,10 +7187,6 @@ msgstr "Google la llama «Clave secreta». No se la enseñes a nadie."
 #: includes/admin/class-fictop-options-admin.php:290
 msgid "Ask people with an account too"
 msgstr "Pedirla también a quien tiene cuenta"
-
-#: includes/admin/class-fictop-options-admin.php:291
-msgid "Safer, but less comfortable for your readers."
-msgstr "Más seguro, pero menos cómodo para tus lectores."
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -9163,13 +9140,14 @@ msgstr[1] "capítulos"
 msgid "%s words"
 msgstr "%s palabras"
 
-#: includes/fictop-story-card.php:1262
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1187
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1236
+#: includes/fictop-story-card.php:1268
+#: includes/functions.php:1760
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1185
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1234
 #: templates/modal-warnings.php:61
-#: assets/js/fictopolis-admin.js:274
-#: assets/js/fictopolis-admin.js:1075
-#: assets/js/fictopolis-admin.js:1309
+#: assets/js/fictopolis-admin.js:234
+#: assets/js/fictopolis-admin.js:929
+#: assets/js/fictopolis-admin.js:1163
 msgid "Close"
 msgstr "Cerrar"
 
@@ -9309,7 +9287,8 @@ msgstr "Obra original"
 msgid "Required field"
 msgstr "Campo obligatorio"
 
-#: includes/functions.php:1747
+#: includes/class-fictop-ajax-handlers.php:650
+#: includes/functions.php:1790
 msgid "Please complete the reCAPTCHA verification."
 msgstr "Completa la verificación de reCAPTCHA."
 
@@ -13048,10 +13027,6 @@ msgstr "Se ocultan los coautores, las invitaciones a series, las denuncias de co
 msgid "The list of members and the links to log in and to register are hidden. You log in on the login page or in the WordPress admin, as before."
 msgstr "Se ocultan la lista de miembros y los enlaces para acceder y registrarse. Sigues accediendo desde la página de acceso o la administración de WordPress."
 
-#: includes/class-fictop-individual-mode.php:147
-msgid "Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Comments from visitors need Google reCAPTCHA."
-msgstr "Los comentarios y los votos empiezan desactivados. Puedes activarlos en cualquier momento en los ajustes, también para visitantes sin cuenta. Los comentarios de visitantes necesitan Google reCAPTCHA."
-
 #: includes/class-fictop-individual-mode.php:150
 msgid "For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account."
 msgstr "Para un sitio con las historias de una sola persona, que no quiere abrirlo a una comunidad. Todos pueden leer, sin cuenta."
@@ -13737,3 +13712,63 @@ msgstr "«{{story_title}}» ha sido abandonada"
 #: includes/class-fictop-email-templates.php:204
 msgid "A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:"
 msgstr "Una historia de {{author_name}} que sigues ha sido abandonada y puede que no tenga más capítulos. Aún puedes leer lo que está publicado:"
+
+#: includes/admin/class-fictop-options-admin.php:29
+msgid "reCAPTCHA"
+msgstr "reCAPTCHA"
+
+#: includes/admin/class-fictop-options-admin.php:372
+msgid "Robots create false accounts, and fill sites with advertising and false votes. Google reCAPTCHA stops them. It is free up to 10,000 checks a month, and Google receives data about the browser of your visitors. Visitors without an account can only comment, vote and report with it. It also checks new accounts."
+msgstr "Los robots crean cuentas falsas y llenan los sitios de publicidad y votos falsos. Google reCAPTCHA los detiene. Es gratis hasta 10 000 comprobaciones al mes, y Google recibe datos sobre el navegador de tus visitantes. Los visitantes sin cuenta solo pueden comentar, votar y denunciar con él. También comprueba las cuentas nuevas."
+
+#: includes/admin/class-fictop-options-admin.php:390
+msgid "How people are checked"
+msgstr "Cómo se comprueba a las personas"
+
+#: includes/admin/class-fictop-options-admin.php:394
+msgid "Kind of the keys"
+msgstr "Tipo de las claves"
+
+#: includes/admin/class-fictop-options-admin.php:395
+msgid "Choose the one that you chose in Google. With the other one, nobody can send anything."
+msgstr "Elige el mismo que elegiste en Google. Con el otro, nadie puede enviar nada."
+
+#: includes/admin/class-fictop-options-admin.php:397
+msgid "Always visible"
+msgstr "Siempre visible"
+
+#: includes/admin/class-fictop-options-admin.php:397
+msgid "People tick the box \"I'm not a robot\". In Google: version 2, checkbox."
+msgstr "Las personas marcan la casilla «No soy un robot». En Google: versión 2, casilla."
+
+#: includes/admin/class-fictop-options-admin.php:398
+msgid "Invisible"
+msgstr "Invisible"
+
+#: includes/admin/class-fictop-options-admin.php:398
+msgid "Google decides alone, and only shows a test when it has doubts. In Google: version 2, invisible. New accounts of Google may no longer have it."
+msgstr "Google decide solo y solo muestra una prueba cuando duda. En Google: versión 2, invisible. Puede que las cuentas nuevas de Google ya no lo tengan."
+
+#: includes/admin/class-fictop-options-admin.php:406
+msgid "They also tick the box before they report something. Safer, but less comfortable for your readers."
+msgstr "También marcan la casilla antes de denunciar algo. Más seguro, pero menos cómodo para tus lectores."
+
+#: includes/admin/class-fictop-options-admin.php:681
+msgid "It needs Google reCAPTCHA, against robots."
+msgstr "Necesita Google reCAPTCHA, contra los robots."
+
+#: includes/admin/class-fictop-options-admin.php:682
+msgid "Open reCAPTCHA"
+msgstr "Abrir reCAPTCHA"
+
+#: includes/class-fictop-individual-mode.php:147
+msgid "Comments and votes start turned off. You can turn them on at any time in the settings, also for visitors without an account. Visitors need Google reCAPTCHA to comment and vote."
+msgstr "Los comentarios y los votos empiezan desactivados. Puedes activarlos cuando quieras en los ajustes, también para visitantes sin cuenta. Los visitantes necesitan Google reCAPTCHA para comentar y votar."
+
+#: includes/functions.php:1759
+msgid "Confirm that you are a person"
+msgstr "Confirma que eres una persona"
+
+#: includes/shortcodes/class-fictop-shortcodes-forms.php:413
+msgid "Log in to rate"
+msgstr "Entra para puntuar"

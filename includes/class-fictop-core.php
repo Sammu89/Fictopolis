@@ -1993,7 +1993,10 @@ class Fictop_Core {
 		$interactions_js_version = (string) filemtime( FICTOP_PLUGIN_DIR . 'assets/js/fictopolis-interactions.js' );
 		$read_tracking_config = $this->get_read_tracking_config();
 		$allow_anonymous_reports = (bool) Fictop_Settings::get_setting( 'allow_anonymous_reports', false );
-		$report_recaptcha_site_key = get_option( 'fictop_recaptcha_site_key', '' );
+		$needs_recaptcha = is_user_logged_in() ? fictop_recaptcha_checks_members() : fictop_has_recaptcha_keys();
+		if ( $needs_recaptcha ) {
+			fictop_enqueue_recaptcha();
+		}
 		wp_enqueue_script(
 			'fictopolis-interactions',
 			FICTOP_PLUGIN_URL . 'assets/js/fictopolis-interactions.js',
@@ -2012,13 +2015,12 @@ class Fictop_Core {
 				'nonce'   => wp_create_nonce( 'fictop_ajax_nonce' ),
 				'isLoggedIn' => fictop_effective_is_user_logged_in(),
 				'allowAnonymousReports' => $allow_anonymous_reports,
-				'reportRecaptchaSiteKey' => $report_recaptcha_site_key,
+				'needsRecaptcha' => $needs_recaptcha,
 				'needsSync'  => fictop_effective_is_user_logged_in() ? (bool) get_transient( 'fictop_needs_sync_' . fictop_get_effective_current_user_id() ) : false,
 				'enableDislikes' => (bool) Fictop_Settings::get_setting( 'enable_dislikes', false ),
 			'canFeatureStories' => Fictop_Featured_Stories::can_user_feature(),
 				'readTracking' => $read_tracking_config,
 				'strings' => array(
-					'ratingSubmitted'   => __( 'Rating submitted!', 'fictopolis' ),
 					'ratingUpdated'     => __( 'Rating updated!', 'fictopolis' ),
 					'liked'             => '', // No balloon - button text change is enough
 					'unliked'           => '', // No balloon - button text change is enough
@@ -2038,8 +2040,6 @@ class Fictop_Core {
 					'reportedState'     => __( 'Reported', 'fictopolis' ),
 					'reportLabel'       => __( 'Report', 'fictopolis' ),
 					'reportSubmitted'   => __( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fictopolis' ),
-					'recaptchaLoadFailed' => __( 'Could not load reCAPTCHA. Please refresh and try again.', 'fictopolis' ),
-					'recaptchaRequired'  => __( 'Please complete the reCAPTCHA verification and try again.', 'fictopolis' ),
 					'featureStory'       => __( 'Feature', 'fictopolis' ),
 					'unfeatureStory'     => __( 'Unfeature', 'fictopolis' ),
 					'modMessageSent'     => __( 'Message sent successfully.', 'fictopolis' ),

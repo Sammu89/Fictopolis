@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.74
+Stable tag: 1.0.75
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,9 +91,9 @@ Its scripts and styles load only on its own pages, and on the pages where you pl
 
 = Google reCAPTCHA =
 
-The plugin can use Google reCAPTCHA to stop automated registrations, reports and comments of visitors. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
+The plugin can use Google reCAPTCHA to stop automated registrations, and automated reports, comments and votes of visitors. It is off by default. It works only after an administrator adds reCAPTCHA keys in the settings.
 
-When it is on, the registration form, the report form and the comment form for visitors load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
+When it is on, the registration form, the report form, the comment form for visitors and the votes of visitors load a script from google.com. When a visitor sends one of these forms, the site sends Google the reCAPTCHA answer, the secret key and the IP address of the visitor, and Google replies whether the answer is valid.
 
 This service is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
@@ -116,6 +116,13 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.75 =
+* Settings > reCAPTCHA (it was Protection) explains better what it does, and works with the two kinds of keys of Google: always visible or invisible. Before, each kind only worked in some of the forms.
+* Visitors without an account need reCAPTCHA to like and rate. They confirm once a day. Without the keys, only people with an account vote.
+* The comment form of visitors shows reCAPTCHA. It was missing, so their comments were refused.
+* People with an account can report again when the option to ask them too is on.
+* When a vote is refused, the page says why and puts the vote back as it was.
 
 = 1.0.74 =
 * Settings > Emails turns each email on or off, or all of them at once. The notices in the dashboard stay.

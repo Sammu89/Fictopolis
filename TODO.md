@@ -62,8 +62,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 9. Definições > reCAPTCHA (era Proteção)
 
-- [ ] Nova explicação. É obrigatório para votos e comentários anónimos.
-- [ ] Escolher entre invisível e sempre visível. «Pedir também a quem tem conta» só existe no visível.
+- [x] (1.0.75) Nova explicação. É obrigatório para votos e comentários anónimos.
+- [x] (1.0.75) Escolher entre invisível e sempre visível. «Pedir também a quem tem conta» só existe no visível.
 
 ## 10. Definições > Exportar e importar
 

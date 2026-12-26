@@ -633,6 +633,37 @@ class Fictop_AJAX_Handlers {
 	}
 
 	/**
+	 * Check whether a visitor without an account may vote on a chapter.
+	 *
+	 * @param int    $chapter_id      Chapter ID.
+	 * @param string $anonymous_uuid  Anonymous ID sent by the browser.
+	 * @param string $recaptcha_token Answer of reCAPTCHA. Not needed again during a day.
+	 * @return true|WP_Error The data of the error is the HTTP status.
+	 */
+	public static function check_anonymous_vote( $chapter_id, $anonymous_uuid, $recaptcha_token ) {
+		if ( ! fictop_has_recaptcha_keys() ) {
+			return new WP_Error( 'login_required', __( 'You must be logged in to do that.', 'fictopolis' ), 401 );
+		}
+
+		if ( ! Fictop_Rate_Limit::is_known_person( $anonymous_uuid ) ) {
+			if ( '' === $recaptcha_token ) {
+				return new WP_Error( 'recaptcha_required', __( 'Please complete the reCAPTCHA verification.', 'fictopolis' ), 403 );
+			}
+			$verified = fictop_verify_recaptcha( $recaptcha_token );
+			if ( is_wp_error( $verified ) ) {
+				return new WP_Error( $verified->get_error_code(), $verified->get_error_message(), 400 );
+			}
+			Fictop_Rate_Limit::remember_person( $anonymous_uuid );
+		}
+
+		if ( ! Fictop_Rate_Limit::can_anonymous_vote( $chapter_id, $anonymous_uuid ) ) {
+			return new WP_Error( 'too_many_votes', __( 'Too many votes on this chapter from your network. Log in to vote.', 'fictopolis' ), 429 );
+		}
+
+		return true;
+	}
+
+	/**
 	 * AJAX: Record unified interaction.
 	 *
 	 * Supports: like, remove_like, dislike, remove_dislike, rating, remove_rating, read, remove_read.
@@ -644,7 +675,7 @@ class Fictop_AJAX_Handlers {
 	public static function ajax_record_interaction() {
 		$params = Fictop_AJAX_Security::get_ajax_parameters(
 			array( 'chapter_id', 'type' ),
-			array( 'value', 'anonymous_uuid' )
+			array( 'value', 'anonymous_uuid', 'recaptcha_token' )
 		);
 
 		if ( is_wp_error( $params ) ) {
@@ -686,12 +717,11 @@ class Fictop_AJAX_Handlers {
 			);
 		}
 
-		if ( ! $user_id && in_array( $type, array( 'like', 'dislike', 'rating' ), true ) && ! Fictop_Rate_Limit::can_anonymous_vote( $chapter_id, $anonymous_uuid ) ) {
-			Fictop_AJAX_Security::send_error_response(
-				'too_many_votes',
-				__( 'Too many votes on this chapter from your network. Log in to vote.', 'fictopolis' ),
-				429
-			);
+		if ( ! $user_id && in_array( $type, array( 'like', 'dislike', 'rating' ), true ) ) {
+			$allowed = self::check_anonymous_vote( $chapter_id, $anonymous_uuid, isset( $params['recaptcha_token'] ) ? sanitize_text_field( $params['recaptcha_token'] ) : '' );
+			if ( is_wp_error( $allowed ) ) {
+				Fictop_AJAX_Security::send_error_response( $allowed->get_error_code(), $allowed->get_error_message(), $allowed->get_error_data() );
+			}
 		}
 
 		$result = null;
@@ -1417,11 +1447,7 @@ class Fictop_AJAX_Handlers {
 			);
 		}
 
-		$settings = get_option( 'fictop_settings', array() );
-		$recaptcha_require_logged_in = ! empty( $settings['recaptcha_require_logged_in'] );
-		$should_verify_recaptcha = $is_anonymous || $recaptcha_require_logged_in;
-
-		if ( $should_verify_recaptcha ) {
+		if ( $is_anonymous || fictop_recaptcha_checks_members() ) {
 			if ( ! fictop_has_recaptcha_keys() ) {
 				Fictop_AJAX_Security::send_error_response(
 					'recaptcha_not_configured',

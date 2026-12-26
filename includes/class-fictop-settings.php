@@ -84,6 +84,7 @@ class Fictop_Settings {
 			'maintenance_mode'               => false,
 			'individual_mode'                => false,
 			'cron_hour'                      => 3,
+			'recaptcha_type'                 => 'visible',
 			'recaptcha_require_logged_in'    => false,
 			'enable_likes'                   => true,
 			'enable_dislikes'                => false,
@@ -180,6 +181,8 @@ class Fictop_Settings {
 		// Cron hour (0-23)
 		$cron_hour = isset( $settings['cron_hour'] ) ? absint( $settings['cron_hour'] ) : 3;
 		$sanitized['cron_hour'] = min( 23, max( 0, $cron_hour ) );
+
+		$sanitized['recaptcha_type'] = isset( $settings['recaptcha_type'] ) && 'invisible' === $settings['recaptcha_type'] ? 'invisible' : 'visible';
 
 		// reCAPTCHA require logged in users
 		$sanitized['recaptcha_require_logged_in'] = isset( $settings['recaptcha_require_logged_in'] ) && $settings['recaptcha_require_logged_in'];
