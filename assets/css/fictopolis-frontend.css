@@ -7590,8 +7590,19 @@ a.fictop-botaozinho:hover {
 	font-weight: 500;
 }
 
+/* One line: beside the cover when it fits there, below the cover when it does not */
 .fictop-story-dialog .search-story-card-numbers {
-	margin: 6px 0 10px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	width: max-content;
+	max-width: 100%;
+	margin: 0 0 10px;
+}
+
+.search-story-card-numbers .search-story-card-rating {
+	gap: 0;
 }
 
 .search-story-card-numbers:not(:has([title])) {
@@ -7599,8 +7610,6 @@ a.fictop-botaozinho:hover {
 }
 
 .search-story-card-numbers > span {
-	display: inline-block;
-	margin-right: 16px;
 	font-size: 15px;
 	font-weight: 700;
 	white-space: nowrap;

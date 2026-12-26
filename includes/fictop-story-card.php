@@ -1113,6 +1113,33 @@ function fictop_get_story_card_html( $story_id ) {
 	<?php
 	$cover_html = ob_get_clean();
 
+	ob_start();
+	?>
+	<?php if ( $story_rating_avg > 0 ) : ?>
+		<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
+			<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+			<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
+		</span>
+	<?php endif; ?>
+	<?php
+	$rating_html = ob_get_clean();
+
+	$numbers = array(
+		'likes'     => array( 'thumbs-up', $story_likes, $likes_help, $shows_likes ),
+		'views'     => array( 'visibility', $story_views, $views_help, true ),
+		'followers' => array( 'bell', $story_follows, $follows_help, true ),
+	);
+
+	ob_start();
+	?>
+	<?php foreach ( $numbers as $number_key => list( $icon, $number, $help, $is_enabled ) ) : ?>
+		<?php if ( $is_enabled && Fictop_Display::shows( 'list', $number_key ) ) : ?>
+			<span title="<?php echo esc_attr( $help ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span><span class="screen-reader-text"><?php echo esc_html( $help ); ?></span><span aria-hidden="true"><?php echo esc_html( Fictop_Shortcodes::format_engagement_number( $number ) ); ?></span></span>
+		<?php endif; ?>
+	<?php endforeach; ?>
+	<?php
+	$numbers_html = ob_get_clean();
+
 	// What the card leaves out shows in the window of the details.
 	$head_items = array_keys( Fictop_Display::get_pages()['card']['items'] );
 	$heads      = array();
@@ -1164,13 +1191,11 @@ function fictop_get_story_card_html( $story_id ) {
 				<span class="fictop-status status-<?php echo esc_attr( sanitize_title( $status_slug ) ); ?>"><?php echo esc_html( $status ); ?></span>
 			<?php endif; ?>
 			<?php echo $shows['age'] ? wp_kses_post( $age_badge ) : ''; ?>
-			<?php if ( $story_rating_avg > 0 && $shows['rating'] ) : ?>
-				<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
-					<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-					<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
-				</span>
-			<?php endif; ?>
+			<?php echo 'card' === $place && $shows['rating'] ? $rating_html : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
 		</div>
+		<?php if ( 'details' === $place ) : ?>
+			<p class="search-story-card-numbers"><?php echo ( $shows['rating'] ? $rating_html : '' ) . $numbers_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></p>
+		<?php endif; ?>
 		<?php
 		$heads[ $place ] = ob_get_clean();
 	}
@@ -1195,20 +1220,6 @@ function fictop_get_story_card_html( $story_id ) {
 			<?php endforeach; ?>
 		</p>
 	<?php endif; ?>
-	<?php
-	$numbers = array(
-		'views'     => array( 'visibility', $story_views, $views_help, true ),
-		'likes'     => array( 'thumbs-up', $story_likes, $likes_help, $shows_likes ),
-		'followers' => array( 'bell', $story_follows, $follows_help, true ),
-	);
-	?>
-	<p class="search-story-card-numbers">
-		<?php foreach ( $numbers as $number_key => list( $icon, $number, $help, $is_enabled ) ) : ?>
-			<?php if ( $is_enabled && Fictop_Display::shows( 'list', $number_key ) ) : ?>
-				<span title="<?php echo esc_attr( $help ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span><span class="screen-reader-text"><?php echo esc_html( $help ); ?></span><span aria-hidden="true"><?php echo esc_html( Fictop_Shortcodes::format_engagement_number( $number ) ); ?></span></span>
-			<?php endif; ?>
-		<?php endforeach; ?>
-	</p>
 	<?php if ( ! empty( $visible_tag_items ) && Fictop_Display::shows( 'list', 'tags' ) ) : ?>
 		<p class="search-story-card-labels search-story-card-tags">
 			<span class="screen-reader-text"><?php esc_html_e( 'Tags', 'fictopolis' ); ?>:</span>
@@ -1248,7 +1259,9 @@ function fictop_get_story_card_html( $story_id ) {
 	</dl>
 	<?php
 	$details     = ob_get_clean();
-	$has_details = '' !== trim( wp_strip_all_tags( $details ) ) || $heads['card'] !== $heads['details'];
+	// The rating has another place in the window, so only the words are compared.
+	$head_texts  = preg_replace( '/\s+/', '', array_map( 'wp_strip_all_tags', $heads ) );
+	$has_details = '' !== trim( wp_strip_all_tags( $details ) ) || $head_texts['card'] !== $head_texts['details'];
 
 	ob_start();
 	?>
