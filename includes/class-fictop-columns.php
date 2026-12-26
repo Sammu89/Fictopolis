@@ -35,7 +35,7 @@ class Fictop_Columns {
 	const DEFAULTS = array(
 		'list'    => 'site',
 		'story'   => 'site',
-		'chapter' => 'site',
+		'chapter' => 'none',
 		'profile' => 'site',
 	);
 

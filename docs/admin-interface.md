@@ -77,7 +77,7 @@ The menu item opens the Customizer of WordPress, in the Fictopolis panel (`Ficto
 The width, the blocks and the items have several fields each. `Fictop_Customize_Control` keeps their value as text in one hidden field, filled in by `assets/js/admin/customizer.js`.
 
 ### Sidebar
-`Fictop_Columns` registers three widget areas: general, story and chapter. The last two only take the place of the general one when they have widgets. Chapters start with the general one, like the other pages. Forms, the home page and the pages of the account never have one.
+`Fictop_Columns` registers three widget areas: general, story and chapter. The last two only take the place of the general one when they have widgets. Chapters start without a column. Forms, the home page and the pages of the account never have one.
 
 `Fictop_Widgets::WIDGETS` lists the widgets. They extend `Fictop_Widget`, which draws the title and the settings. A widget with nothing to show hides. When the wizard ends, `Fictop_Widgets::add_defaults()` fills the general and the story columns, once and only if the three are empty.
 
