@@ -87,7 +87,8 @@ class CustomizerTest extends Fictop_Test_Case {
 	public function test_every_control_shows() {
 		$controls = 0;
 		foreach ( $this->get_manager()->controls() as $control ) {
-			if ( 0 !== strpos( $control->section, 'fictop_' ) || $control instanceof WP_Customize_Color_Control ) {
+			// WordPress draws the colors and the images with a script, so there is no HTML to read here.
+			if ( 0 !== strpos( $control->section, 'fictop_' ) || $control instanceof WP_Customize_Color_Control || $control instanceof WP_Customize_Media_Control ) {
 				continue;
 			}
 			++$controls;
@@ -99,7 +100,7 @@ class CustomizerTest extends Fictop_Test_Case {
 				$this->assertStringContainsString( 'data-customize-setting-link="' . esc_attr( $control->setting->id ) . '"', $html );
 			}
 		}
-		$this->assertSame( 20, $controls );
+		$this->assertSame( 25, $controls );
 	}
 
 	public function test_each_section_opens_its_own_page() {
