@@ -28,7 +28,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] (1.0.70) Avisos e classificação etária, Fandoms e Línguas são opcionais e ligam-se ali.
 - [x] (1.0.70) Línguas explica que a mesma história pode ter traduções ligadas entre si, e que se desliga num site com uma só língua.
 - [x] (1.0.70) Classificações personalizadas, com o exemplo dos casais.
-- [x] (1.0.70) Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço de cada um fica nas linhas da página geral. A shortcode saiu na 1.0.87.
+- [x] (1.0.70) Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço de cada um fica nas linhas da página geral. A shortcode saiu na 1.0.88.
 
 ## 5. Definições > Geral (nova)
 
@@ -123,7 +123,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [ ] No fim do plugin: traduzir os textos novos para as outras oito línguas e o autor revê as traduções.
 - [x] Os moderadores aprovam ou recusam os comentários retidos, e as definições dizem onde estão as palavras que o WordPress bloqueia (1.0.86).
 
-## 16. Listas, aparência e avisos (1.0.87)
+## 16. Listas, aparência e avisos (1.0.88)
 
 - [x] Lista de histórias: a visibilidade é texto simples, sem etiqueta de cor.
 - [x] Membros: a tabela do WordPress, com pesquisa, ordenação, filtros e ações para várias pessoas.

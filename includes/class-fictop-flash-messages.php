@@ -30,7 +30,7 @@ class Fictop_Flash_Messages {
 	/**
 	 * Register the hooks.
 	 *
-	 * @since 1.0.87
+	 * @since 1.0.88
 	 * @return void
 	 */
 	public static function init() {
@@ -40,7 +40,7 @@ class Fictop_Flash_Messages {
 	/**
 	 * Add a message for the page that is being built.
 	 *
-	 * @since 1.0.87
+	 * @since 1.0.88
 	 * @param string   $type    Message type (success, error, warning, info).
 	 * @param string   $message The message content.
 	 * @param string[] $items   List below the message, such as the fields to correct.

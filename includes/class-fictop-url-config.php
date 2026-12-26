@@ -245,7 +245,7 @@ class Fictop_URL_Config {
 	/**
 	 * Say at which address the first page opens, and how to make it the front page of the whole site.
 	 *
-	 * @since 1.0.87
+	 * @since 1.0.88
 	 * @return void
 	 */
 	public static function render_first_page_address() {

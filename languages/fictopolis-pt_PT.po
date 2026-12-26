@@ -14253,8 +14253,8 @@ msgstr "Escolha o mesmo tipo que escolheu no Google quando criou as chaves. Se s
 msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. Choose a time with few visits."
 msgstr "Uma vez por dia, o plugin apaga dados antigos e imagens sem uso, e atualiza as histórias em destaque, as que não têm capítulos novos e os papéis dos autores. Escolha uma hora com poucas visitas."
 
-msgid "On stories, chapters, series, collections and profiles."
-msgstr "Nas histórias, capítulos, séries, coleções e perfis."
+msgid "On stories, chapters, series, collections and profiles. Some plugins, such as Jetpack, put their own buttons on the chapters by themselves, if you choose the chapters in their settings. In that case, turn this off, so that there are not two. Jetpack does not put buttons on the page of the story, which is then left without any."
+msgstr "Nas histórias, capítulos, séries, coleções e perfis. Alguns plugins, como o Jetpack, põem sozinhos os seus botões nos capítulos, se escolher os capítulos nas definições deles. Nesse caso, desligue isto, para não ficarem dois. O Jetpack não põe botões na página da história, que fica então sem nenhum."
 
 msgid "Which button"
 msgstr "Que botão"
@@ -14268,14 +14268,14 @@ msgstr "Abre o menu de partilha do telemóvel ou do computador de cada pessoa. Q
 msgid "The buttons of a sharing plugin"
 msgstr "Os botões de um plugin de partilha"
 
-msgid "They take the place of the button, with the networks and the look that you chose in that plugin."
-msgstr "Ficam no lugar do botão, com as redes e o aspeto que escolheu nesse plugin."
+msgid "They take the place of the button, with the networks and the look that you chose in that plugin. Fictopolis finds the best known ones, and for the others you paste their shortcode here."
+msgstr "Ficam no lugar do botão, com as redes e o aspeto que escolheu nesse plugin. O Fictopolis encontra os mais conhecidos, e para os outros cola aqui o shortcode deles."
 
 msgid "Shortcode of the sharing plugin"
 msgstr "Shortcode do plugin de partilha"
 
-msgid "Only for plugins that Fictopolis does not find by itself. {url} and {title} become the address and the title of each page."
-msgstr "Só para plugins que o Fictopolis não encontra sozinho. {url} e {title} passam a ser o endereço e o título de cada página."
+msgid "Paste here the shortcode that your sharing plugin gives you. You find it in the settings or in the help of that plugin. Leave it empty if Fictopolis already found the plugin. If the shortcode accepts an address and a title, write {url} and {title} in their place, and each page fills them in."
+msgstr "Cole aqui o shortcode que o seu plugin de partilha lhe dá. Encontra-o nas definições ou na ajuda desse plugin. Deixe em branco se o Fictopolis já encontrou o plugin. Se o shortcode aceitar um endereço e um título, escreva {url} e {title} no lugar deles, e cada página preenche-os."
 
 msgid "Example: [my_buttons url=\"{url}\" title=\"{title}\"]"
 msgstr "Exemplo: [os_meus_botoes url=\"{url}\" title=\"{title}\"]"

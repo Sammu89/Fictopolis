@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.87
+Stable tag: 1.0.88
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,12 +117,15 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 == Changelog ==
 
-= 1.0.87 =
+= 1.0.88 =
 * Members are a normal WordPress table, with search, sorting, filters and actions for several people. The visibility in the list of stories is plain text.
 * Classifications no longer show shortcodes, and the page of a new classification explains the three formats with examples.
 * The lists have one layout with cards. In the Customizer, the fandoms, the words and other items can stay in Details.
 * The settings explain the four choices for the home page and say at which address it opens. A new block of the home page has a large button to see all the stories.
 * All the notices have the same look, and the answers to what a person does always show at the top of the window.
+
+= 1.0.87 =
+* The share options explain where to paste the shortcode of a sharing plugin, and when to turn the button off, as with Jetpack.
 
 = 1.0.86 =
 * Moderators approve or refuse the comments that WordPress holds, in Reports > Comments.
