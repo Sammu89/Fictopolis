@@ -37,6 +37,7 @@ class Fictop_Shortcodes_Chapter {
 		add_shortcode( 'fic-chapter-content', array( __CLASS__, 'chapter_content' ) );
 		add_shortcode( 'fic-chapter-image', array( __CLASS__, 'fictop_chapter_image' ) );
 		add_shortcode( 'fic-chapter-label', array( __CLASS__, 'chapter_label' ) );
+		add_shortcode( 'fic-chapter-state', array( __CLASS__, 'chapter_state' ) );
 		add_shortcode( 'fic-chapter-length', array( __CLASS__, 'chapter_length' ) );
 		add_shortcode( 'fic-chapter-translations', array( __CLASS__, 'chapter_translations' ) );
 	}
@@ -90,10 +91,8 @@ class Fictop_Shortcodes_Chapter {
 	 * Story title shortcode (for chapter view context)
 	 *
 	 * Displays the parent story title without a link.
-	 * Pass `with-badge` attribute to prepend an inline follow-badge inside the <h1>.
 	 *
 	 * [fic-story-title]
-	 * [fic-story-title with-badge]
 	 * [fic-story-title dates="false"] leaves out the dates of the story.
 	 *
 	 * @since 1.0.13
@@ -112,26 +111,8 @@ class Fictop_Shortcodes_Chapter {
 			return '';
 		}
 
-		// Detect `with-badge` as either a valueless attr ([shortcode with-badge])
-		// or a keyed attr ([shortcode with-badge="1"]).
-		$raw = (array) $atts;
-		$show_badge = isset( $raw['with-badge'] ) || in_array( 'with-badge', $raw, true );
-
-		$badge = '';
-		if ( $show_badge ) {
-			$badge = sprintf(
-				'<span class="fictop-badge fictop-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="%1$d" style="display:none;" aria-label="%2$s" title="%2$s"><span class="dashicons dashicons-heart" aria-hidden="true"></span><span class="screen-reader-text">%3$s</span></span>',
-				absint( $story_id ),
-				esc_attr__( 'Following', 'fictopolis' ),
-				esc_html__( 'Following', 'fictopolis' )
-			);
-		}
-
 		$is_story_view   = is_singular( 'fictopolis_story' );
 		$is_chapter_view = is_singular( 'fictopolis_chapter' );
-
-		$featured_badge = Fictop_Featured_Stories::render_star_badge( $story_id );
-		$title_markup = $featured_badge . $badge . esc_html( $story_title );
 
 		if ( $is_story_view || $is_chapter_view ) {
 			$side_content = self::build_story_title_side_content( $story_id, $is_story_view, $is_chapter_view );
@@ -146,26 +127,34 @@ class Fictop_Shortcodes_Chapter {
 					: '<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>';
 
 				$meta_content = '<div class="fictop-story-meta"><span class="fictop-story-author">' . $avatar_html . ' ' . $author_link . '</span>';
-				if ( ! isset( $raw['dates'] ) || 'false' !== $raw['dates'] ) {
+				$meta_content .= Fictop_Featured_Stories::render_badge( $story_id );
+				if ( fictop_effective_is_user_logged_in() ) {
+					$meta_content .= fictop_get_state_html( 'following', $story_id, Fictop_Follows::visitor_follows_story( $story_id ) );
+				}
+				if ( 'false' !== ( ( (array) $atts )['dates'] ?? '' ) ) {
 					$meta_content .= '<span class="fictop-story-date">' .
 						/* translators: %s: date */
-						sprintf( esc_html__( 'Created on %s', 'fictopolis' ), $publication_date ) . '</span>' .
-						'<span class="fictop-story-date">' .
-						/* translators: %s: date */
-						sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), do_shortcode( '[fic-story-updated]' ) ) . '</span>';
+						sprintf( esc_html__( 'Created on %s', 'fictopolis' ), $publication_date ) . '</span>';
+
+					$updated_date = do_shortcode( '[fic-story-updated]' );
+					if ( '' !== $updated_date ) {
+						$meta_content .= '<span class="fictop-story-date">' .
+							/* translators: %s: date */
+							sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), $updated_date ) . '</span>';
+					}
 				}
 				$meta_content .= '</div>';
 
 				return '<div class="fictop-story-title-row">' .
 					'<div class="fictop-story-title-main">' .
-						'<h1 class="fictop-title fictop-story-title">' . $title_markup . '</h1>' .
+						'<h1 class="fictop-title fictop-story-title">' . esc_html( $story_title ) . '</h1>' .
 						$meta_content .
 					'</div>' .
 					$side_content .
 				'</div>';
 			}
 
-			// In chapter view: render story title as a secondary element (no h1, no badges).
+			// In chapter view: render story title as a secondary element (no h1).
 		// Story title becomes a clickable link back to the story page.
 		$story_url      = get_permalink( $story_id );
 		$author_link_ch = trim( (string) do_shortcode( '[fic-story-author]' ) );
@@ -188,7 +177,7 @@ class Fictop_Shortcodes_Chapter {
 			'</div>';
 		}
 
-		return $title_markup;
+		return esc_html( $story_title );
 	}
 
 	/**
@@ -234,10 +223,8 @@ class Fictop_Shortcodes_Chapter {
 	 *
 	 * Displays the chapter title without a link. If the chapter has no title,
 	 * returns the chapter label instead (e.g., "Prologue", "Chapter 1").
-	 * Pass `with-badge` attribute to prepend an inline bookmarked-badge before the title text.
 	 *
 	 * [fic-chapter-title]
-	 * [fic-chapter-title with-badge]
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -250,33 +237,6 @@ class Fictop_Shortcodes_Chapter {
 			return '';
 		}
 
-		// Detect `with-badge` as either a valueless attr or a keyed attr.
-		$raw = (array) $atts;
-		$show_badge = isset( $raw['with-badge'] ) || in_array( 'with-badge', $raw, true );
-
-		$badges = '';
-		if ( $show_badge ) {
-			$story_id = Fictop_Shortcodes::get_current_story_id();
-			if ( $story_id ) {
-				// Bookmark badge — hidden by default, shown via JS localStorage
-				$badges .= sprintf(
-					'<span class="fictop-badge fictop-badge--icon" data-badge-type="icon" data-badge-icon="bookmarked" data-badge-story-id="%1$d" data-badge-chapter-id="%2$d" style="display:none;" aria-label="%3$s" title="%3$s"><span class="dashicons dashicons-heart" aria-hidden="true"></span><span class="screen-reader-text">%4$s</span></span>',
-					absint( $story_id ),
-					absint( $chapter_id ),
-					esc_attr__( 'Bookmarked', 'fictopolis' ),
-					esc_html__( 'Bookmarked', 'fictopolis' )
-				);
-				// Read indicator — same as chapter nav, opacity 0 until JS marks it read
-				$badges .= sprintf(
-					'<span class="fictop-read-indicator" data-story-id="%1$d" data-chapter-id="%2$d" data-read-revision="%3$s" aria-label="%4$s" title="%4$s"></span>',
-					absint( $story_id ),
-					absint( $chapter_id ),
-					esc_attr( fictop_get_chapter_content_updated_date( $chapter_id ) ),
-					esc_attr__( 'Read', 'fictopolis' )
-				);
-			}
-		}
-
 		$chapter_title = get_the_title( $chapter_id );
 
 		// If no title, return chapter label instead
@@ -285,16 +245,51 @@ class Fictop_Shortcodes_Chapter {
 			$chapter_number = get_post_meta( $chapter_id, '_fictop_chapter_number', true );
 
 			if ( 'prologue' === $chapter_type ) {
-				return $badges . esc_html__( 'Prologue', 'fictopolis' );
+				return esc_html__( 'Prologue', 'fictopolis' );
 			} elseif ( 'epilogue' === $chapter_type ) {
-				return $badges . esc_html__( 'Epilogue', 'fictopolis' );
+				return esc_html__( 'Epilogue', 'fictopolis' );
 			} else {
 				/* translators: %s: chapter number */
-				return $badges . esc_html( sprintf( __( 'Chapter %s', 'fictopolis' ), $chapter_number ) );
+				return esc_html( sprintf( __( 'Chapter %s', 'fictopolis' ), $chapter_number ) );
 			}
 		}
 
-		return $badges . esc_html( $chapter_title );
+		return esc_html( $chapter_title );
+	}
+
+	/**
+	 * Chapter state shortcode: says if the reader read the chapter and has it in the favorites
+	 *
+	 * [fic-chapter-state]
+	 *
+	 * @return string
+	 */
+	public static function chapter_state() {
+		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
+
+		return $chapter_id ? self::get_states( array( $chapter_id ) )[ $chapter_id ] : '';
+	}
+
+	/**
+	 * Get what each chapter is for the reader: read, favorite.
+	 *
+	 * For a visitor without an account, only the browser knows what was read, so the script shows it.
+	 *
+	 * @param int[] $chapter_ids Chapter IDs.
+	 * @return array<int,string> HTML by chapter ID.
+	 */
+	public static function get_states( $chapter_ids ) {
+		$user_id = fictop_get_effective_current_user_id();
+		$states  = Fictop_Interactions::get_user_states( $user_id, $chapter_ids );
+		$html    = array();
+		foreach ( $chapter_ids as $chapter_id ) {
+			$html[ $chapter_id ] = fictop_get_state_html( 'read', $chapter_id, ! empty( $states[ $chapter_id ]['read'] ) );
+			if ( $user_id ) {
+				$html[ $chapter_id ] .= fictop_get_state_html( 'favorite', $chapter_id, ! empty( $states[ $chapter_id ]['follow'] ) );
+			}
+		}
+
+		return $html;
 	}
 
 	/**
@@ -373,7 +368,7 @@ class Fictop_Shortcodes_Chapter {
 	/**
 	 * Chapter updated date shortcode
 	 *
-	 * Displays the chapter last modified date (only if different from published date)
+	 * Displays the chapter last modified date (only if it changed after the day of its publication)
 	 *
 	 * [fic-chapter-updated]
 	 * [fic-chapter-updated with-label] adds "Updated" before the date.
@@ -389,25 +384,18 @@ class Fictop_Shortcodes_Chapter {
 			return '';
 		}
 
-		$published_timestamp = get_post_time( 'U', false, $chapter_id );
-		$updated_datetime    = fictop_get_chapter_content_updated_date( $chapter_id );
-		$modified_timestamp  = $updated_datetime ? strtotime( $updated_datetime ) : false;
-
-		// Only show if modified date is different from published date (more than 1 day difference)
-		if ( false === $modified_timestamp || abs( $modified_timestamp - $published_timestamp ) < DAY_IN_SECONDS ) {
+		$updated_datetime = fictop_get_chapter_content_updated_date( $chapter_id );
+		if ( ! fictop_is_updated_on_a_later_day( (string) get_post_field( 'post_date', $chapter_id ), $updated_datetime ) ) {
 			return '';
 		}
-
-		$modified_date = wp_date( get_option( 'date_format' ), $modified_timestamp );
-		$modified_datetime = gmdate( 'Y-m-d', $modified_timestamp );
 
 		// A shortcode attribute without a value comes as a value of the list.
 		$with_label = in_array( 'with-label', (array) $atts, true );
 
 		$time = sprintf(
 			'<time class="fictop-updated-date" datetime="%s" itemprop="dateModified">%s</time>',
-			esc_attr( $modified_datetime ),
-			esc_html( $modified_date )
+			esc_attr( substr( $updated_datetime, 0, 10 ) ),
+			esc_html( mysql2date( get_option( 'date_format' ), $updated_datetime ) )
 		);
 
 		return $with_label

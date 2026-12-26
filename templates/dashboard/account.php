@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				// Hidden, not removed, when the site does not send them: saving the form must keep the choice.
 				$email_settings = array(
 					'email_followed_stories'  => __( 'Followed stories: new chapters and status changes', 'fictopolis' ),
-					'email_followed_chapters' => __( 'Followed chapters: chapter content updates', 'fictopolis' ),
+					'email_followed_chapters' => __( 'Favorite chapters: chapter content updates', 'fictopolis' ),
 					'email_followed_authors'  => __( 'Followed authors: new stories and chapter updates', 'fictopolis' ),
 					'email_followed_series'   => __( 'Followed series: new stories', 'fictopolis' ),
 					'email_new_comment'       => __( 'New comments on my stories and replies to my comments', 'fictopolis' ),

@@ -62,16 +62,11 @@ This allows immediate anonymous persistence and real-time aggregate updates.
 
 Views remain aggregate-first (`record_view`) and are not deduped through anonymous interaction rows.
 
-## 5. Login Sync and Attribution
+## 5. Accounts and Browsers
 
-`Fictop_Interactions::sync_on_login($user_id, $local_data, $anonymous_uuid)` performs:
+For someone with an account, the database is the only source of truth. The page sends the current state of the chapter (`fictopInteractions.chapter`), and `FictopLocalStore` only keeps a copy of it, under a key of that account (`fictop_interactions_<user id>`). Visitors use `fictop_interactions`.
 
-1. Hash incoming `anonymous_uuid`.
-2. Re-attribute matching anonymous rows to the logged-in `user_id`.
-3. If duplicate chapter/type already exists for user, keep user row and drop anon duplicate.
-4. Continue normal local payload merge for any missing newer local state.
-
-This avoids replaying all anonymous writes as new inserts and prevents sync-time double counting.
+When someone logs in on a browser that holds visitor data, `Fictop_Interactions::receive_visitor_data( $user_id, $read_revisions, $anonymous_uuid )` gives the likes, ratings and read marks of the visitor to the account, and the browser forgets them. What the account already has always wins, and nothing is ever deleted because a browser does not know about it.
 
 ## 6. Public AJAX Actions
 
@@ -85,63 +80,35 @@ Security public-action whitelist includes:
 - `fictop_subscribe_email`
 - `fictop_verify_subscription`
 - `fictop_report_content`
-- `fictop_toggle_follow`
 - `fictop_search`
 
-## 7. Follows
+## 7. Follow, Favorite and Subscribe
 
-Follows live in `wp_fictop_interactions` with `interaction_type = 'follow'`. There is **no separate follows table** — the old `wp_fictop_follows` table was removed entirely.
+| Button | Where | With an account | Without an account |
+| --- | --- | --- | --- |
+| Follow | Story, series, author | Notices on the site and by email | Shown as "Subscribe": asks for an email address |
+| Favorite | Chapter | Listed in the dashboard, and a notice when the chapter changes. Does not follow the story | Not shown |
 
-### 7.1 How `chapter_id` Is Used for Follows
+### 7.1 With an Account
 
-For likes/dislikes/ratings, `chapter_id` always stores a chapter post ID. For follows, `chapter_id` stores the **post ID being followed**, which can be either:
+`fictop_toggle_follow` needs a login. It writes to `wp_fictop_interactions`:
 
-- A `fictopolis_story` post ID (story-level follow, localStorage key: `story_N_chapter_0`)
-- A `fictopolis_chapter` post ID (chapter-level follow, localStorage key: `story_N_chapter_M`)
+- `interaction_type = 'follow'`: `chapter_id` stores the ID of the story, series or chapter. A row with a chapter ID is a favorite.
+- `interaction_type = 'follow_author'`: `chapter_id` stores the user ID of the author.
 
-The post type is determined at query time via `JOIN wp_posts` to distinguish story follows from chapter follows.
+Only stories have a stored counter (`follow_count` in the story search index).
 
-### 7.2 No Aggregate Counters
+### 7.2 Without an Account
 
-Unlike likes/ratings, follows do **not** update any aggregate counter columns in search index tables. Follow counts are computed on-the-fly via `COUNT(*)` queries against the interactions table (with transient caching).
+`fictop_subscribe_email` stores the address in the email subscriptions, unconfirmed, and sends a link to confirm it. No follow is stored, so these people do not count as followers.
 
-### 7.3 Frontend Flow (Same Pattern as Likes)
+### 7.3 States Shown to the Reader
 
-1. User clicks follow button (works for both anonymous and logged-in users).
-2. `FictopLocalStore.toggleFollow(storyId, chapterId)` toggles `entry.follow` in localStorage immediately.
-3. UI updates optimistically via `updateFollowDisplay()`.
-4. AJAX request to `fictop_toggle_follow` with `anonymous_uuid` if not logged in.
-5. On AJAX error: localStorage and UI are reverted via `revertFollowLocal()`.
+Titles have no icons. `fictop_get_state_html()` builds the small grey icon and word (Featured, Following, Favorite, Read) for the line next to or below a title. The page always contains the element, hidden when it is off, so `setState()` in `fictopolis-interactions.js` only shows or hides it.
 
-### 7.4 Button Data Attributes
+### 7.4 Dashboard
 
-Follow buttons carry these attributes (set in `class-fictop-shortcodes-buttons.php`):
-
-- `data-post-id` — the actual post ID sent to AJAX (story ID or chapter ID)
-- `data-story-id` — always the parent story ID (used to build localStorage key)
-- `data-chapter-id` — the chapter ID, or `0` for story-level follows
-
-### 7.5 PHP Class Hierarchy
-
-- **`Fictop_Interactions`** — low-level methods: `record_follow()`, `remove_follow()`, `has_follow()`. These call `upsert_interaction()` / `delete_interaction()` / `has_interaction()` with `type = 'follow'`. Fire `do_action('fictop_follow_added')` / `do_action('fictop_follow_removed')`.
-- **`Fictop_Follows`** — high-level facade: `toggle_follow()`, `is_followed()`, `get_user_follows()`, `get_follow_count()`, render methods for dashboard cards. All queries target `wp_fictop_interactions WHERE interaction_type = 'follow'`.
-
-### 7.6 Login Sync
-
-Follows participate in the same `apply_local_entry_to_db()` sync path as likes:
-
-- If `entry.follow` is truthy in local data → `record_follow()`.
-- If `entry.follow` is absent but a follow row exists in DB → `remove_follow()`.
-- Anonymous follow rows are re-attributed to the user on login (same as likes).
-
-### 7.7 Dashboard Display
-
-The dashboard (`templates/dashboard/follows.php`, opened from the Reading tab) shows two separate follow sections:
-
-- **"Followed Stories"** — `render_user_follows_dashboard($user_id, 'story', 20, 0)`
-- **"Followed Chapters"** — `render_user_follows_dashboard($user_id, 'chapter', 20, 0)`
-
-Each section has its own "Load More" button with `data-follow-type="story"` or `"chapter"`. The AJAX handler `fictop_load_user_follows` requires `follow_type` as a required param ('story' or 'chapter', no 'all').
+`templates/dashboard/follows.php` lists the stories, series and authors that the person follows, and their favorite chapters.
 
 ## 8. Table Size Control (No Aggregate Decrement for Cleanup)
 

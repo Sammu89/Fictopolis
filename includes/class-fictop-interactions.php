@@ -56,7 +56,6 @@ class Fictop_Interactions {
 	 */
 	public static function init() {
 		self::get_instance();
-		add_action( 'wp_login', array( __CLASS__, 'flag_sync_needed' ), 10, 2 );
 		add_action( 'before_delete_post', array( __CLASS__, 'delete_post_interactions' ) );
 	}
 
@@ -89,21 +88,6 @@ class Fictop_Interactions {
 			),
 			array( '%d', '%s' )
 		);
-	}
-
-	/**
-	 * Flag sync needed on login.
-	 *
-	 * @since 1.6.0
-	 * @param string  $user_login Username.
-	 * @param WP_User $user       User object.
-	 * @return void
-	 */
-	public static function flag_sync_needed( $user_login, $user ) {
-		$user_id = isset( $user->ID ) ? absint( $user->ID ) : 0;
-		if ( $user_id > 0 ) {
-			set_transient( 'fictop_needs_sync_' . $user_id, true, HOUR_IN_SECONDS );
-		}
 	}
 
 	/**
@@ -688,14 +672,7 @@ class Fictop_Interactions {
 			return new WP_Error( 'invalid_read_payload', __( 'Invalid chapter or user for read interaction.', 'fictopolis' ) );
 		}
 
-		if ( self::has_interaction( $user_id, $chapter_id, 'read' ) ) {
-			return array(
-				'success' => true,
-				'changed' => false,
-				'stats'   => self::get_chapter_stats( $chapter_id ),
-			);
-		}
-
+		// Also when it was read before: the chapter can have changed since then.
 		$ok = self::upsert_interaction( $user_id, $chapter_id, 'read', null );
 		if ( ! $ok ) {
 			return new WP_Error( 'read_write_failed', __( 'Could not save read interaction.', 'fictopolis' ) );
@@ -714,24 +691,14 @@ class Fictop_Interactions {
 	 * Check whether a chapter is read for its current content version.
 	 *
 	 * @since 2.2.2
-	 * @param int         $user_id        User ID.
-	 * @param int         $chapter_id     Chapter ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
+	 * @param int $user_id    User ID.
+	 * @param int $chapter_id Chapter ID.
 	 * @return bool
 	 */
-	public static function is_chapter_read_current( $user_id, $chapter_id, $anonymous_uuid = '' ) {
-		$chapter_id = absint( $chapter_id );
-		$actor      = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $chapter_id || empty( $actor ) ) {
-			return false;
-		}
+	public static function is_chapter_read_current( $user_id, $chapter_id ) {
+		$states = self::get_user_states( $user_id, array( $chapter_id ) );
 
-		$current = self::get_user_chapter_interactions_raw( $actor['user_id'], $chapter_id, $actor['anonymous_hash'] );
-		if ( empty( $current['read'] ) || ! is_array( $current['read'] ) ) {
-			return false;
-		}
-
-		return self::is_read_interaction_current( $chapter_id, $current['read']['updated_at'] ?? '' );
+		return ! empty( $states[ absint( $chapter_id ) ]['read'] );
 	}
 
 	/**
@@ -770,348 +737,111 @@ class Fictop_Interactions {
 	}
 
 	/**
-	 * Record follow.
+	 * Follow a story or series, or save a chapter as a favorite. If it is already there, take it out.
 	 *
 	 * @since 1.8.0
-	 * @param int         $post_id        Post ID (story or chapter).
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
+	 * @param int $post_id Story, chapter or series ID.
+	 * @param int $user_id User ID.
 	 * @return array|WP_Error
 	 */
-	public static function record_follow( $post_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$post_id = absint( $post_id );
-		$actor   = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $post_id || empty( $actor ) ) {
-			return new WP_Error( 'invalid_follow_payload', __( 'Invalid post or identity for follow.', 'fictopolis' ) );
+	public static function toggle_follow( $post_id, $user_id ) {
+		$post_id     = absint( $post_id );
+		$user_id     = absint( $user_id );
+		$is_followed = self::toggle_follow_row( $post_id, $user_id, 'follow' );
+		if ( is_wp_error( $is_followed ) ) {
+			return $is_followed;
 		}
 
-		if ( self::has_interaction( $actor['user_id'], $post_id, 'follow', $actor['anonymous_hash'] ) ) {
-			return array( 'success' => true, 'changed' => false );
-		}
-
-		$ok = self::upsert_interaction( $actor['user_id'], $post_id, 'follow', null, $actor['anonymous_hash'] );
-		if ( ! $ok ) {
-			return new WP_Error( 'follow_write_failed', __( 'Could not save follow.', 'fictopolis' ) );
-		}
-
-		self::apply_follow_increment( $post_id, 1 );
-		do_action( 'fictop_follow_added', $post_id, $actor['user_id'] );
-
-		return array( 'success' => true, 'changed' => true );
-	}
-
-	/**
-	 * Remove follow.
-	 *
-	 * @since 1.8.0
-	 * @param int         $post_id        Post ID (story or chapter).
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
-	 * @return array|WP_Error
-	 */
-	public static function remove_follow( $post_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$post_id = absint( $post_id );
-		$actor   = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $post_id || empty( $actor ) ) {
-			return new WP_Error( 'invalid_follow_remove_payload', __( 'Invalid post or identity for follow removal.', 'fictopolis' ) );
-		}
-
-		if ( ! self::has_interaction( $actor['user_id'], $post_id, 'follow', $actor['anonymous_hash'] ) ) {
-			return array( 'success' => true, 'changed' => false );
-		}
-
-		self::delete_interaction( $actor['user_id'], $post_id, 'follow', $actor['anonymous_hash'] );
-
-		self::apply_follow_increment( $post_id, -1 );
-		do_action( 'fictop_follow_removed', $post_id, $actor['user_id'] );
-
-		return array( 'success' => true, 'changed' => true );
-	}
-
-	/**
-	 * Toggle follow with minimal queries.
-	 *
-	 * Uses a delete-first strategy:
-	 * - If a follow row existed, delete succeeds and follow is removed.
-	 * - If no row existed, create follow via upsert.
-	 *
-	 * This avoids pre-check + re-check query duplication in toggle flows.
-	 *
-	 * @since 1.8.0
-	 * @param int         $post_id        Post ID (story or chapter).
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
-	 * @return array|WP_Error
-	 */
-	public static function toggle_follow( $post_id, $user_id = 0, $anonymous_uuid = '' ) {
-		global $wpdb;
-
-		$post_id = absint( $post_id );
-		$actor   = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $post_id || empty( $actor ) ) {
-			return new WP_Error( 'invalid_follow_toggle_payload', __( 'Invalid post or identity for follow toggle.', 'fictopolis' ) );
-		}
-
-		$table = $wpdb->prefix . 'fictop_interactions';
-		if ( ! Fictop_Database_Setup::table_exists( $table ) ) {
-			return new WP_Error( 'follow_table_missing', __( 'Follow storage is unavailable.', 'fictopolis' ) );
-		}
-
-		if ( $actor['user_id'] > 0 ) {
-			$deleted = $wpdb->delete(
-				$table,
-				array(
-					'user_id'          => $actor['user_id'],
-					'chapter_id'       => $post_id,
-					'interaction_type' => 'follow',
-				),
-				array( '%d', '%d', '%s' )
-			);
-		} else {
-			$deleted = $wpdb->delete(
-				$table,
-				array(
-					'anon_hash'        => $actor['anonymous_hash'],
-					'chapter_id'       => $post_id,
-					'interaction_type' => 'follow',
-				),
-				array( '%s', '%d', '%s' )
-			);
-		}
-
-		if ( false === $deleted ) {
-			return new WP_Error( 'follow_toggle_delete_failed', __( 'Could not update follow state.', 'fictopolis' ) );
-		}
-
-		// Existing follow removed.
-		if ( $deleted > 0 ) {
-			self::apply_follow_increment( $post_id, -1 );
-			do_action( 'fictop_follow_removed', $post_id, $actor['user_id'] );
-			return array(
-				'success'       => true,
-				'changed'       => true,
-				'is_followed' => false,
-			);
-		}
-
-		// No existing follow: create it.
-		$ok = self::upsert_interaction( $actor['user_id'], $post_id, 'follow', null, $actor['anonymous_hash'] );
-		if ( ! $ok ) {
-			return new WP_Error( 'follow_toggle_insert_failed', __( 'Could not save follow.', 'fictopolis' ) );
-		}
-
-		self::apply_follow_increment( $post_id, 1 );
-		do_action( 'fictop_follow_added', $post_id, $actor['user_id'] );
+		self::apply_follow_increment( $post_id, $is_followed ? 1 : -1 );
+		do_action( $is_followed ? 'fictop_follow_added' : 'fictop_follow_removed', $post_id, $user_id );
 
 		return array(
-			'success'       => true,
-			'changed'       => true,
-			'is_followed' => true,
+			'success'     => true,
+			'is_followed' => $is_followed,
 		);
+	}
+
+	/**
+	 * Create the row of a follow, or delete it if it exists.
+	 *
+	 * @param int    $target_id Story, chapter, series or author ID.
+	 * @param int    $user_id   User ID.
+	 * @param string $type      Interaction type: 'follow' or 'follow_author'.
+	 * @return bool|WP_Error Whether the user follows it now.
+	 */
+	private static function toggle_follow_row( $target_id, $user_id, $type ) {
+		if ( ! $target_id || ! $user_id ) {
+			return new WP_Error( 'invalid_follow', __( 'Invalid parameters', 'fictopolis' ) );
+		}
+
+		$deleted = self::delete_interaction_count( $user_id, $target_id, $type );
+		if ( false === $deleted || ( ! $deleted && ! self::upsert_interaction( $user_id, $target_id, $type ) ) ) {
+			return new WP_Error( 'follow_failed', __( 'Could not save follow.', 'fictopolis' ) );
+		}
+
+		return ! $deleted;
 	}
 
 	/**
 	 * Toggle follow for an author profile.
 	 *
 	 * @since 2.2.0
-	 * @param int         $author_id      Author user ID.
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
+	 * @param int $author_id Author user ID.
+	 * @param int $user_id   User ID.
 	 * @return array|WP_Error
 	 */
-	public static function toggle_author_follow( $author_id, $user_id = 0, $anonymous_uuid = '' ) {
-		global $wpdb;
-
-		$author_id = absint( $author_id );
-		$actor     = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $author_id || empty( $actor ) ) {
-			return new WP_Error( 'invalid_author_follow_toggle_payload', __( 'Invalid author or identity for follow toggle.', 'fictopolis' ) );
+	public static function toggle_author_follow( $author_id, $user_id ) {
+		$author_id   = absint( $author_id );
+		$user_id     = absint( $user_id );
+		$is_followed = self::toggle_follow_row( $author_id, $user_id, 'follow_author' );
+		if ( is_wp_error( $is_followed ) ) {
+			return $is_followed;
 		}
 
-		$table = $wpdb->prefix . 'fictop_interactions';
-		if ( ! Fictop_Database_Setup::table_exists( $table ) ) {
-			return new WP_Error( 'author_follow_table_missing', __( 'Follow storage is unavailable.', 'fictopolis' ) );
-		}
-
-		$interaction_type = 'follow_author';
-		if ( $actor['user_id'] > 0 ) {
-			$deleted = $wpdb->delete(
-				$table,
-				array(
-					'user_id'          => $actor['user_id'],
-					'chapter_id'       => $author_id,
-					'interaction_type' => $interaction_type,
-				),
-				array( '%d', '%d', '%s' )
-			);
-		} else {
-			$deleted = $wpdb->delete(
-				$table,
-				array(
-					'anon_hash'        => $actor['anonymous_hash'],
-					'chapter_id'       => $author_id,
-					'interaction_type' => $interaction_type,
-				),
-				array( '%s', '%d', '%s' )
-			);
-		}
-
-		if ( false === $deleted ) {
-			return new WP_Error( 'author_follow_toggle_delete_failed', __( 'Could not update author follow state.', 'fictopolis' ) );
-		}
-
-		if ( $deleted > 0 ) {
-			do_action( 'fictop_author_follow_removed', $author_id, $actor['user_id'] );
-			return array(
-				'success'     => true,
-				'changed'     => true,
-				'is_followed' => false,
-			);
-		}
-
-		$ok = self::upsert_interaction( $actor['user_id'], $author_id, $interaction_type, null, $actor['anonymous_hash'] );
-		if ( ! $ok ) {
-			return new WP_Error( 'author_follow_toggle_insert_failed', __( 'Could not save author follow.', 'fictopolis' ) );
-		}
-
-		do_action( 'fictop_author_follow_added', $author_id, $actor['user_id'] );
+		do_action( $is_followed ? 'fictop_author_follow_added' : 'fictop_author_follow_removed', $author_id, $user_id );
 
 		return array(
 			'success'     => true,
-			'changed'     => true,
-			'is_followed' => true,
+			'is_followed' => $is_followed,
 		);
 	}
 
 	/**
-	 * Check if follow exists.
+	 * Check if a user follows a story or series, or has a chapter in the favorites.
 	 *
 	 * @since 1.8.0
-	 * @param int         $post_id        Post ID (story or chapter).
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
+	 * @param int $post_id Story, chapter or series ID.
+	 * @param int $user_id User ID.
 	 * @return bool
 	 */
-	public static function has_follow( $post_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$post_id = absint( $post_id );
-		$actor   = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $post_id || empty( $actor ) ) {
-			return false;
-		}
-
-		return self::has_interaction( $actor['user_id'], $post_id, 'follow', $actor['anonymous_hash'] );
+	public static function has_follow( $post_id, $user_id ) {
+		return self::has_interaction( $user_id, $post_id, 'follow' );
 	}
 
 	/**
-	 * Check if an author follow exists.
+	 * Check if a user follows an author.
 	 *
 	 * @since 2.2.0
-	 * @param int         $author_id      Author user ID.
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
+	 * @param int $author_id Author user ID.
+	 * @param int $user_id   User ID.
 	 * @return bool
 	 */
-	public static function has_author_follow( $author_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$author_id = absint( $author_id );
-		$actor     = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $author_id || empty( $actor ) ) {
-			return false;
-		}
-
-		return self::has_interaction( $actor['user_id'], $author_id, 'follow_author', $actor['anonymous_hash'] );
-	}
-
-	/**
-	 * Ensure an author follow exists.
-	 *
-	 * @since 2.2.0
-	 * @param int         $author_id      Author user ID.
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
-	 * @return bool
-	 */
-	public static function upsert_author_follow( $author_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$author_id = absint( $author_id );
-		$actor     = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $author_id || empty( $actor ) ) {
-			return false;
-		}
-
-		if ( self::has_interaction( $actor['user_id'], $author_id, 'follow_author', $actor['anonymous_hash'] ) ) {
-			return true;
-		}
-
-		$ok = self::upsert_interaction( $actor['user_id'], $author_id, 'follow_author', null, $actor['anonymous_hash'] );
-		if ( ! $ok ) {
-			return false;
-		}
-
-		do_action( 'fictop_author_follow_added', $author_id, $actor['user_id'] );
-
-		return true;
+	public static function has_author_follow( $author_id, $user_id ) {
+		return self::has_interaction( $user_id, $author_id, 'follow_author' );
 	}
 
 	/**
 	 * Remove an author follow if it exists.
 	 *
 	 * @since 2.2.0
-	 * @param int         $author_id      Author user ID.
-	 * @param int         $user_id        User ID.
-	 * @param string|null $anonymous_uuid Anonymous UUID.
-	 * @return bool
+	 * @param int $author_id Author user ID.
+	 * @param int $user_id   User ID.
+	 * @return void
 	 */
-	public static function remove_author_follow( $author_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$author_id = absint( $author_id );
-		$actor     = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $author_id || empty( $actor ) ) {
-			return false;
+	public static function remove_author_follow( $author_id, $user_id ) {
+		if ( self::delete_interaction_count( $user_id, $author_id, 'follow_author' ) ) {
+			do_action( 'fictop_author_follow_removed', absint( $author_id ), absint( $user_id ) );
 		}
-
-		$deleted = self::delete_interaction_count( $actor['user_id'], $author_id, 'follow_author', $actor['anonymous_hash'] );
-		if ( false === $deleted ) {
-			return false;
-		}
-
-		if ( $deleted > 0 ) {
-			do_action( 'fictop_author_follow_removed', $author_id, $actor['user_id'] );
-		}
-
-		return true;
-	}
-
-	/**
-	 * Idempotent follow insert (does not remove if already exists).
-	 *
-	 * Used by auto_follow_parent_story to ensure the parent story
-	 * is followed without toggling off an existing follow.
-	 *
-	 * @since 1.8.0
-	 * @param int    $post_id        Post ID (story or chapter).
-	 * @param int    $user_id        User ID.
-	 * @param string $anonymous_uuid Anonymous UUID.
-	 * @return bool True if follow exists after call (new or already existed).
-	 */
-	public static function upsert_follow( $post_id, $user_id = 0, $anonymous_uuid = '' ) {
-		$post_id = absint( $post_id );
-		$actor   = self::resolve_interaction_actor( $user_id, $anonymous_uuid );
-		if ( ! $post_id || empty( $actor ) ) {
-			return false;
-		}
-
-		// Already followed — nothing to do.
-		if ( self::has_interaction( $actor['user_id'], $post_id, 'follow', $actor['anonymous_hash'] ) ) {
-			return true;
-		}
-
-		$ok = self::upsert_interaction( $actor['user_id'], $post_id, 'follow', null, $actor['anonymous_hash'] );
-		if ( ! $ok ) {
-			return false;
-		}
-
-		self::apply_follow_increment( $post_id, 1 );
-		do_action( 'fictop_follow_added', $post_id, $actor['user_id'] );
-
-		return true;
 	}
 
 	/**
@@ -1278,184 +1008,94 @@ class Fictop_Interactions {
 	}
 
 	/**
-	 * Get all user interactions for sync payload.
+	 * Get what a user did with some stories or chapters.
 	 *
-	 * @since 1.6.0
-	 * @param int $user_id User ID.
-	 * @return array<string,array<string,mixed>>
+	 * @param int   $user_id  User ID.
+	 * @param int[] $post_ids Story or chapter IDs.
+	 * @return array<int,array<string,mixed>> By post ID: like, dislike, follow and read (true), rating (number)
+	 *                                        and read_revision. What the user did not do is not there.
 	 */
-	public static function get_all_user_interactions( $user_id ) {
-		$user_id = absint( $user_id );
-		if ( ! $user_id ) {
-			return array();
-		}
-
+	public static function get_user_states( $user_id, $post_ids ) {
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
-		if ( ! Fictop_Database_Setup::table_exists( $table ) ) {
+
+		$user_id  = absint( $user_id );
+		$post_ids = array_filter( array_map( 'absint', $post_ids ) );
+		if ( ! $user_id || ! $post_ids ) {
 			return array();
 		}
 
-		$posts_table = $wpdb->posts;
+		$placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
+		// The clock of the database and the time of the chapters can be in different time zones, so the age is compared.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT i.chapter_id, i.interaction_type, i.`value`, i.updated_at, p.post_parent AS story_id
-				FROM {$table} i
-				LEFT JOIN {$posts_table} p
-					ON p.ID = i.chapter_id
-					AND p.post_type = 'fictopolis_chapter'
-				WHERE i.user_id = %d",
-				$user_id
-			),
-			ARRAY_A
+				"SELECT chapter_id, interaction_type, `value`, TIMESTAMPDIFF( SECOND, updated_at, NOW() ) AS age
+				FROM {$wpdb->prefix}fictop_interactions
+				WHERE user_id = %d AND chapter_id IN ({$placeholders}) AND interaction_type IN ( 'like', 'dislike', 'rating', 'read', 'follow' )",
+				$user_id,
+				...$post_ids
+			)
 		);
 
-		$data = array();
-		foreach ( (array) $rows as $row ) {
-			$chapter_id = absint( $row['chapter_id'] ?? 0 );
-			$story_id   = absint( $row['story_id'] ?? 0 );
-			$type       = sanitize_key( $row['interaction_type'] ?? '' );
-			$updated_at = isset( $row['updated_at'] ) ? strtotime( (string) $row['updated_at'] ) : 0;
-			$timestamp  = $updated_at > 0 ? ( $updated_at * 1000 ) : (int) round( microtime( true ) * 1000 );
-
-			if ( ! $chapter_id || ! $type ) {
-				continue;
-			}
-
-			// Follows: chapter_id is actually a post ID (story or chapter).
-			if ( 'follow' === $type ) {
-				$post      = get_post( $chapter_id );
-				$post_type = $post ? $post->post_type : '';
-				if ( in_array( $post_type, array( 'fictopolis_story', 'fictopolis_series' ), true ) ) {
-					$key = self::build_local_key( $chapter_id, 0 );
-				} elseif ( 'fictopolis_chapter' === $post_type ) {
-					$parent_id = absint( $post->post_parent );
-					$key = self::build_local_key( $parent_id, $chapter_id );
-				} else {
+		$states = array();
+		foreach ( $rows as $row ) {
+			$post_id = (int) $row->chapter_id;
+			$value   = true;
+			if ( 'rating' === $row->interaction_type ) {
+				$value = (float) $row->value;
+			} elseif ( 'read' === $row->interaction_type ) {
+				$revision = fictop_get_chapter_content_updated_date( $post_id );
+				if ( '' === $revision || time() - (int) $row->age < (int) get_gmt_from_date( $revision, 'U' ) ) {
 					continue;
 				}
-				if ( ! isset( $data[ $key ] ) ) {
-					$data[ $key ] = array( 'timestamp' => $timestamp );
-				}
-				if ( $timestamp > absint( $data[ $key ]['timestamp'] ?? 0 ) ) {
-					$data[ $key ]['timestamp'] = $timestamp;
-				}
-				$data[ $key ]['follow'] = true;
-				continue;
+				$states[ $post_id ]['read_revision'] = $revision;
 			}
-
-			if ( 'follow_author' === $type ) {
-				$key = self::build_local_key( 0, $chapter_id );
-				if ( ! isset( $data[ $key ] ) ) {
-					$data[ $key ] = array( 'timestamp' => $timestamp );
-				}
-				if ( $timestamp > absint( $data[ $key ]['timestamp'] ?? 0 ) ) {
-					$data[ $key ]['timestamp'] = $timestamp;
-				}
-				$data[ $key ]['follow'] = true;
-				continue;
-			}
-
-			if ( ! $story_id ) {
-				continue;
-			}
-
-			$key = self::build_local_key( $story_id, $chapter_id );
-			if ( ! isset( $data[ $key ] ) ) {
-				$data[ $key ] = array( 'timestamp' => $timestamp );
-			}
-
-			if ( $timestamp > absint( $data[ $key ]['timestamp'] ?? 0 ) ) {
-				$data[ $key ]['timestamp'] = $timestamp;
-			}
-
-			if ( 'like' === $type ) {
-				$data[ $key ]['like'] = true;
-			} elseif ( 'dislike' === $type ) {
-				$data[ $key ]['dislike'] = true;
-			} elseif ( 'rating' === $type ) {
-				$data[ $key ]['rating'] = round( floatval( $row['value'] ?? 0 ), 1 );
-			} elseif ( 'read' === $type ) {
-				if ( self::is_read_interaction_current( $chapter_id, $row['updated_at'] ?? '' ) ) {
-					$data[ $key ]['read']          = true;
-					$data[ $key ]['read_revision'] = self::get_chapter_read_revision( $chapter_id );
-				}
-			} elseif ( 'view' === $type ) {
-				$data[ $key ]['view'] = true;
-			}
+			$states[ $post_id ][ $row->interaction_type ] = $value;
 		}
 
-		return $data;
+		return $states;
 	}
 
 	/**
-	 * Sync localStorage payload on login.
+	 * Give an account what its reader did in this browser before logging in.
 	 *
-	 * @since 1.6.0
-	 * @param int         $user_id         User ID.
-	 * @param array       $local_data      Local payload.
-	 * @param string|null $anonymous_uuid  Anonymous UUID from client.
-	 * @return array{merged:array<string,array<string,mixed>>}
+	 * What the account already has stays as it is.
+	 *
+	 * @param int                  $user_id        User ID.
+	 * @param array<string,string> $read_revisions Version that the reader read, by chapter ID.
+	 * @param string               $anonymous_uuid Anonymous UUID of the browser.
+	 * @return void
 	 */
-	public static function sync_on_login( $user_id, $local_data, $anonymous_uuid = '' ) {
-		$user_id = absint( $user_id );
-		if ( ! $user_id ) {
-			return array( 'merged' => array() );
+	public static function receive_visitor_data( $user_id, $read_revisions, $anonymous_uuid ) {
+		global $wpdb;
+
+		$read_revisions = array_slice( $read_revisions, -500, null, true );
+		$states         = self::get_user_states( $user_id, array_keys( $read_revisions ) );
+		foreach ( $read_revisions as $chapter_id => $revision ) {
+			if ( empty( $states[ $chapter_id ]['read'] ) && '' !== $revision && fictop_get_chapter_content_updated_date( $chapter_id ) === $revision ) {
+				self::record_read( $chapter_id, $user_id );
+			}
 		}
 
 		$anonymous_hash = self::hash_anonymous_uuid( $anonymous_uuid );
-		if ( ! empty( $anonymous_hash ) ) {
-			self::reattribute_anonymous_rows_to_user( $user_id, $anonymous_hash );
+		if ( ! $anonymous_hash ) {
+			return;
 		}
 
-		$local_data = is_array( $local_data ) ? $local_data : array();
-		$db_data = self::get_all_user_interactions( $user_id );
-		$merged = array();
-
-		$all_keys = array_unique( array_merge( array_keys( $db_data ), array_keys( $local_data ) ) );
-		foreach ( $all_keys as $raw_key ) {
-			$key = sanitize_text_field( (string) $raw_key );
-			$parsed = self::parse_local_key( $key );
-			if ( empty( $parsed ) ) {
-				continue;
-			}
-
-			$story_id   = absint( $parsed['story_id'] );
-			$chapter_id = absint( $parsed['chapter_id'] );
-			$has_local  = isset( $local_data[ $key ] ) && is_array( $local_data[ $key ] );
-			$has_db     = isset( $db_data[ $key ] ) && is_array( $db_data[ $key ] );
-
-			$local_entry = $has_local ? self::sanitize_local_entry( $local_data[ $key ] ) : array();
-			$db_entry    = $has_db ? self::sanitize_local_entry( $db_data[ $key ] ) : array();
-			$local_ts    = absint( $local_entry['timestamp'] ?? 0 );
-			$db_ts       = absint( $db_entry['timestamp'] ?? 0 );
-
-			if ( $has_local && ! $has_db ) {
-				self::apply_local_entry_to_db( $user_id, $chapter_id, $story_id, $local_entry );
-				$merged[ $key ] = $local_entry;
-				continue;
-			}
-
-			if ( ! $has_local && $has_db ) {
-				$merged[ $key ] = $db_entry;
-				continue;
-			}
-
-			if ( ! $has_local || ! $has_db ) {
-				continue;
-			}
-
-			if ( $local_ts > $db_ts ) {
-				self::apply_local_entry_to_db( $user_id, $chapter_id, $story_id, $local_entry );
-				$merged[ $key ] = $local_entry;
-			} else {
-				$merged[ $key ] = $db_entry;
+		$table = $wpdb->prefix . 'fictop_interactions';
+		$votes = $wpdb->get_results( $wpdb->prepare( "SELECT chapter_id, interaction_type FROM {$table} WHERE anon_hash = %s", $anonymous_hash ) );
+		foreach ( $votes as $vote ) {
+			$current = self::get_user_chapter_interactions_raw( $user_id, $vote->chapter_id );
+			if ( 'rating' === $vote->interaction_type && isset( $current['rating'] ) ) {
+				self::remove_rating( $vote->chapter_id, 0, $anonymous_uuid );
+			} elseif ( 'like' === $vote->interaction_type && ( isset( $current['like'] ) || isset( $current['dislike'] ) ) ) {
+				self::remove_like( $vote->chapter_id, 0, $anonymous_uuid );
+			} elseif ( 'dislike' === $vote->interaction_type && ( isset( $current['like'] ) || isset( $current['dislike'] ) ) ) {
+				self::remove_dislike( $vote->chapter_id, 0, $anonymous_uuid );
 			}
 		}
 
-		delete_transient( 'fictop_needs_sync_' . $user_id );
-
-		return array( 'merged' => $merged );
+		// The totals already count the votes that are left.
+		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET user_id = %d, anon_hash = NULL WHERE anon_hash = %s", $user_id, $anonymous_hash ) );
 	}
 
 	/**
@@ -1907,11 +1547,10 @@ class Fictop_Interactions {
 	/**
 	 * Apply follow increment/decrement to story search index.
 	 *
-	 * Follows are tracked at the story level only (chapter follows still
-	 * credit the parent story's follow_count for sort/filter purposes).
+	 * Chapters in the favorites and followed series do not count.
 	 *
 	 * @since 1.9.0
-	 * @param int $post_id Post ID (story or chapter).
+	 * @param int $post_id Story, chapter or series ID.
 	 * @param int $delta   +1 to add, -1 to remove.
 	 * @return void
 	 */
@@ -1924,17 +1563,7 @@ class Fictop_Interactions {
 			return;
 		}
 
-		// Determine the story_id: follows can be on a story or a chapter.
-		$post_type = get_post_type( $post_id );
-		if ( 'fictopolis_story' === $post_type ) {
-			$story_id = $post_id;
-		} elseif ( 'fictopolis_chapter' === $post_type ) {
-			$story_id = absint( wp_get_post_parent_id( $post_id ) );
-		} else {
-			return;
-		}
-
-		if ( ! $story_id ) {
+		if ( 'fictopolis_story' !== get_post_type( $post_id ) ) {
 			return;
 		}
 
@@ -1950,7 +1579,7 @@ class Fictop_Interactions {
 					VALUES (%d, '', 1)
 					ON DUPLICATE KEY UPDATE
 						follow_count = follow_count + 1",
-					$story_id
+					$post_id
 				)
 			);
 		} else {
@@ -1959,7 +1588,7 @@ class Fictop_Interactions {
 					"UPDATE {$story_table}
 					SET follow_count = GREATEST(0, follow_count - 1)
 					WHERE story_id = %d",
-					$story_id
+					$post_id
 				)
 			);
 		}
@@ -2386,193 +2015,6 @@ class Fictop_Interactions {
 	}
 
 	/**
-	 * Re-attribute anonymous rows to user on login.
-	 *
-	 * This method does not touch aggregate counters because anonymous writes already
-	 * contributed to totals when originally recorded.
-	 *
-	 * @since 1.7.0
-	 * @param int    $user_id        User ID.
-	 * @param string $anonymous_hash Binary anonymous hash.
-	 * @return void
-	 */
-	private static function reattribute_anonymous_rows_to_user( $user_id, $anonymous_hash ) {
-		$user_id = absint( $user_id );
-		if ( ! $user_id || empty( $anonymous_hash ) ) {
-			return;
-		}
-
-		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
-		if ( ! Fictop_Database_Setup::table_exists( $table ) ) {
-			return;
-		}
-
-		// If a user row already exists for the same chapter/type, keep user row and drop anon duplicate.
-		$wpdb->query(
-			$wpdb->prepare(
-				"DELETE anon
-				FROM {$table} anon
-				INNER JOIN {$table} usr
-					ON usr.user_id = %d
-					AND usr.chapter_id = anon.chapter_id
-					AND usr.interaction_type = anon.interaction_type
-				WHERE anon.anon_hash = %s
-				  AND anon.user_id IS NULL",
-				$user_id,
-				$anonymous_hash
-			)
-		);
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"UPDATE {$table}
-				SET user_id = %d,
-					anon_hash = NULL
-				WHERE anon_hash = %s
-				  AND user_id IS NULL",
-				$user_id,
-				$anonymous_hash
-			)
-		);
-	}
-
-	/**
-	 * Apply one local entry to DB.
-	 *
-	 * @since 1.6.0
-	 * @param int   $user_id    User ID.
-	 * @param int   $chapter_id Chapter ID.
-	 * @param int   $story_id   Story ID.
-	 * @param array $entry      Entry data.
-	 * @return void
-	 */
-	private static function apply_local_entry_to_db( $user_id, $chapter_id, $story_id, $entry ) {
-		$user_id    = absint( $user_id );
-		$chapter_id = absint( $chapter_id );
-		$story_id   = absint( $story_id );
-		$entry      = self::sanitize_local_entry( $entry );
-
-		if ( ! $user_id || ! $chapter_id ) {
-			return;
-		}
-
-		if ( ! $story_id ) {
-			if ( ! empty( $entry['follow'] ) ) {
-				self::upsert_author_follow( $chapter_id, $user_id );
-			} elseif ( self::has_author_follow( $chapter_id, $user_id ) ) {
-				self::remove_author_follow( $chapter_id, $user_id );
-			}
-			return;
-		}
-
-		$current = self::get_user_chapter_interactions_raw( $user_id, $chapter_id );
-		$active_types = array();
-
-		if ( ! empty( $entry['like'] ) ) {
-			self::record_like( $chapter_id, $user_id );
-			$active_types[] = 'like';
-		} elseif ( isset( $current['like'] ) ) {
-			self::remove_like( $chapter_id, $user_id );
-		}
-
-		if ( ! empty( $entry['dislike'] ) ) {
-			self::record_dislike( $chapter_id, $user_id );
-			$active_types[] = 'dislike';
-		} elseif ( isset( $current['dislike'] ) ) {
-			self::remove_dislike( $chapter_id, $user_id );
-		}
-
-		if ( isset( $entry['rating'] ) && false !== self::normalize_rating( $entry['rating'] ) ) {
-			self::record_rating( $chapter_id, floatval( $entry['rating'] ), $user_id );
-			$active_types[] = 'rating';
-		} elseif ( isset( $current['rating'] ) ) {
-			self::remove_rating( $chapter_id, $user_id );
-		}
-
-		$current_read_revision  = self::get_chapter_read_revision( $chapter_id );
-		$local_read_revision    = isset( $entry['read_revision'] ) ? (string) $entry['read_revision'] : '';
-		$has_current_read_state = ( '' !== $current_read_revision && $current_read_revision === $local_read_revision );
-
-		if ( ! empty( $entry['read'] ) && $has_current_read_state ) {
-			self::record_read( $chapter_id, $user_id );
-			$active_types[] = 'read';
-		} elseif ( ! empty( $entry['read_auto_suppressed'] ) && $has_current_read_state && isset( $current['read'] ) ) {
-			self::delete_interaction( $user_id, $chapter_id, 'read' );
-		}
-
-		// Follow sync: chapter_id=0 means story follow, else chapter follow.
-		if ( ! empty( $entry['follow'] ) ) {
-			$follow_post_id = ( $chapter_id > 0 ) ? $chapter_id : $story_id;
-			self::record_follow( $follow_post_id, $user_id );
-		} else {
-			// Check if DB has a follow for this key and remove it.
-			$follow_post_id = ( $chapter_id > 0 ) ? $chapter_id : $story_id;
-			if ( self::has_interaction( $user_id, $follow_post_id, 'follow' ) ) {
-				self::remove_follow( $follow_post_id, $user_id );
-			}
-		}
-
-		// Entry existence means chapter was viewed.
-		if ( $chapter_id > 0 ) {
-			self::upsert_interaction( $user_id, $chapter_id, 'view', null );
-			$active_types[] = 'view';
-		}
-
-		$timestamp = absint( $entry['timestamp'] ?? 0 );
-		if ( $timestamp > 0 ) {
-			self::apply_entry_timestamp( $user_id, $chapter_id, $active_types, $timestamp );
-		}
-	}
-
-	/**
-	 * Apply timestamp to active interaction rows.
-	 *
-	 * @since 1.6.0
-	 * @param int   $user_id      User ID.
-	 * @param int   $chapter_id   Chapter ID.
-	 * @param array $active_types Types.
-	 * @param int   $timestamp_ms Timestamp in ms.
-	 * @return void
-	 */
-	private static function apply_entry_timestamp( $user_id, $chapter_id, $active_types, $timestamp_ms ) {
-		$user_id      = absint( $user_id );
-		$chapter_id   = absint( $chapter_id );
-		$timestamp_ms = absint( $timestamp_ms );
-		$active_types = array_values( array_filter( array_map( 'sanitize_key', (array) $active_types ) ) );
-
-		if ( ! $user_id || ! $chapter_id || $timestamp_ms < 1 || empty( $active_types ) ) {
-			return;
-		}
-
-		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
-		if ( ! Fictop_Database_Setup::table_exists( $table ) ) {
-			return;
-		}
-
-		$timestamp_s = (int) floor( $timestamp_ms / 1000 );
-		if ( $timestamp_s < 1 ) {
-			return;
-		}
-		$timestamp_mysql = gmdate( 'Y-m-d H:i:s', $timestamp_s );
-
-		$placeholders = implode( ',', array_fill( 0, count( $active_types ), '%s' ) );
-		$args = array_merge( array( $timestamp_mysql, $user_id, $chapter_id ), $active_types );
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"UPDATE {$table}
-				SET updated_at = %s
-				WHERE user_id = %d
-				  AND chapter_id = %d
-				  AND interaction_type IN ({$placeholders})",
-				...$args
-			)
-		);
-	}
-
-	/**
 	 * Normalize period string.
 	 *
 	 * @since 1.6.0
@@ -2628,7 +2070,7 @@ class Fictop_Interactions {
 		}
 
 		$type = sanitize_key( $type );
-		if ( ! in_array( $type, array( 'like', 'dislike', 'rating', 'view', 'read', 'follow', 'follow_author' ), true ) ) {
+		if ( ! in_array( $type, array( 'like', 'dislike', 'rating', 'read', 'follow', 'follow_author' ), true ) ) {
 			return false;
 		}
 
@@ -2894,47 +2336,6 @@ class Fictop_Interactions {
 	}
 
 	/**
-	 * Get the canonical read revision token for a chapter.
-	 *
-	 * @since 2.2.2
-	 * @param int $chapter_id Chapter ID.
-	 * @return string
-	 */
-	private static function get_chapter_read_revision( $chapter_id ) {
-		$chapter_id = absint( $chapter_id );
-		if ( ! $chapter_id ) {
-			return '';
-		}
-
-		return (string) fictop_get_chapter_content_updated_date( $chapter_id );
-	}
-
-	/**
-	 * Check whether a read interaction matches the current chapter version.
-	 *
-	 * @since 2.2.2
-	 * @param int    $chapter_id Chapter ID.
-	 * @param string $read_at    Read interaction datetime.
-	 * @return bool
-	 */
-	private static function is_read_interaction_current( $chapter_id, $read_at ) {
-		$chapter_id       = absint( $chapter_id );
-		$current_revision = self::get_chapter_read_revision( $chapter_id );
-		$read_at          = (string) $read_at;
-		if ( ! $chapter_id || '' === $current_revision || '' === $read_at ) {
-			return false;
-		}
-
-		$revision_ts = strtotime( $current_revision );
-		$read_ts     = strtotime( $read_at );
-		if ( false === $revision_ts || false === $read_ts ) {
-			return false;
-		}
-
-		return $read_ts >= $revision_ts;
-	}
-
-	/**
 	 * Resolve story ID from chapter ID.
 	 *
 	 * @since 1.6.0
@@ -2953,91 +2354,6 @@ class Fictop_Interactions {
 		}
 
 		return absint( $chapter->post_parent );
-	}
-
-	/**
-	 * Build local storage key.
-	 *
-	 * @since 1.6.0
-	 * @param int $story_id   Story ID.
-	 * @param int $chapter_id Chapter ID.
-	 * @return string
-	 */
-	private static function build_local_key( $story_id, $chapter_id ) {
-		return 'story_' . absint( $story_id ) . '_chapter_' . absint( $chapter_id );
-	}
-
-	/**
-	 * Parse local storage key.
-	 *
-	 * @since 1.6.0
-	 * @param string $key Local key.
-	 * @return array<string,int>
-	 */
-	private static function parse_local_key( $key ) {
-		$key = trim( (string) $key );
-		if ( ! preg_match( '/^story_(\d+)_chapter_(\d+)$/', $key, $matches ) ) {
-			return array();
-		}
-
-		return array(
-			'story_id'   => absint( $matches[1] ?? 0 ),
-			'chapter_id' => absint( $matches[2] ?? 0 ),
-		);
-	}
-
-	/**
-	 * Sanitize one local entry.
-	 *
-	 * @since 1.6.0
-	 * @param array $entry Raw entry.
-	 * @return array<string,mixed>
-	 */
-	private static function sanitize_local_entry( $entry ) {
-		$entry = is_array( $entry ) ? $entry : array();
-		$data = array(
-			'timestamp' => absint( $entry['timestamp'] ?? 0 ),
-		);
-
-		if ( ! empty( $entry['like'] ) ) {
-			$data['like'] = true;
-		}
-
-		if ( ! empty( $entry['dislike'] ) ) {
-			$data['dislike'] = true;
-		}
-
-		if ( ! empty( $entry['read'] ) ) {
-			$data['read'] = true;
-		}
-
-		if ( ! empty( $entry['read_auto_suppressed'] ) ) {
-			$data['read_auto_suppressed'] = true;
-		}
-
-		if ( isset( $entry['read_revision'] ) ) {
-			$read_revision = sanitize_text_field( (string) $entry['read_revision'] );
-			if ( '' !== $read_revision ) {
-				$data['read_revision'] = $read_revision;
-			}
-		}
-
-		if ( ! empty( $entry['view'] ) ) {
-			$data['view'] = true;
-		}
-
-		if ( ! empty( $entry['follow'] ) ) {
-			$data['follow'] = true;
-		}
-
-		if ( array_key_exists( 'rating', $entry ) ) {
-			$rating = self::normalize_rating( $entry['rating'] );
-			if ( false !== $rating ) {
-				$data['rating'] = $rating;
-			}
-		}
-
-		return $data;
 	}
 
 	/**

@@ -36,11 +36,12 @@ function fictop_get_default_chapter_view_template( $layout ) {
 			[fic-story-title]
 		</div>
 		[fic-chapter-label]
-		<h1 class="fictop-chapter-title">[fic-chapter-title with-badge]</h1>
+		<h1 class="fictop-chapter-title">[fic-chapter-title]</h1>
 		<div class="fictop-chapter-meta">
 			[fic-chapter-length]
 			<span class="fictop-published"><?php esc_html_e( 'Published', 'fictopolis' ); ?> [fic-chapter-published]</span>
 			[fic-chapter-updated with-label]
+			[fic-chapter-state]
 		</div>
 		[fic-chapter-image]
 		[fic-chapter-translations]

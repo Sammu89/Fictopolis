@@ -266,6 +266,7 @@ class Fictop_Rate_Limit {
 
 			// AJAX endpoint names that mutate state.
 			'fictop_toggle_follow',
+			'fictop_subscribe_email',
 			'fictop_record_interaction',
 			'fictop_sync_interactions',
 			'fictop_report_content',

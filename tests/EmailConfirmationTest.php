@@ -13,7 +13,7 @@ class EmailConfirmationTest extends Fictop_Test_Case {
 	}
 
 	private function subscribe( $email ) {
-		return Fictop_Email_Subscriptions::subscribe_from_follow( $email, $this->story_id, 'story' );
+		return Fictop_Email_Subscriptions::subscribe( $email, $this->story_id, 'story' );
 	}
 
 	private function is_confirmed( $email ) {

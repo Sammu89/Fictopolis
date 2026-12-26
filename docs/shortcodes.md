@@ -27,7 +27,7 @@ Numbers end in `-count`, dates are `-published` and `-updated`, and lists end in
 - `[fic-story-intro]` - Story introduction/description (excerpt field, plain text only).
 - `[fic-story-status]` - Story status badge (Finished/Ongoing/On Hiatus/Abandoned).
 - `[fic-story-published]` - Story publication date with customizable format.
-- `[fic-story-updated]` - Last chapter or metadata update date.
+- `[fic-story-updated]` - Last update of the story or its chapters. Empty when it was on the day of the publication.
 - `[fic-story-word-count]` - Total word count across all chapters.
 - `[fic-story-chapter-count]` - Count of published chapters (excluding prologue/epilogue).
 - `[fic-story-view-count]` - Story view counter (sum of all chapters views on the story).
@@ -38,7 +38,7 @@ Numbers end in `-count`, dates are `-published` and `-updated`, and lists end in
 
 **Interactive Shortcodes** provide user interaction capabilities:
 - `[fic-chapter-rating-form]` - 1-5 star rating for individual chapters.
-- `[fic-action-buttons]` - Action buttons for the current story, chapter or author profile: follow or bookmark, like, mark as read, share, report, edit.
+- `[fic-action-buttons]` - Action buttons for the current story, chapter or author profile: follow (or subscribe by email, without an account), favorite, like, mark as read, share, report, edit.
 
 **Navigation Shortcodes** provide reading navigation:
 - `[fic-chapter-nav]` - Previous/Next chapter buttons plus dropdown chapter selector.

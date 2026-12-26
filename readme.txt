@@ -120,6 +120,15 @@ The plugin stores what members write and what readers do on the site, such as fo
 = 1.0.95 =
 * The + button of the block editor finds every shortcode of the plugin, by its common name or by the shortcode, on any page, post or widget area. They are in four groups: general, story, chapter and author.
 
+= 1.0.94 =
+* One button to follow a story, series or author. Without an account it is called Subscribe and asks for an email address.
+* Bookmark is now Favorite, only for people with an account. It no longer follows the story.
+* No more icons inside the titles. Featured, Following, Favorite and Read appear as a small icon and word next to or below the title.
+* Stories and chapters only show the date of update when it is not the day of the publication.
+* Fixed: opening a chapter in a new browser deleted the like and rating that the account had given.
+* Fixed: after logging out, the next account on the same browser received the follows and bookmarks of the previous one.
+* Fixed: opening the page of a story counted a view of its first chapter.
+
 = 1.0.93 =
 * Authors can draw the cover of a story, chapter or series: 24 backgrounds, 36 figures to drag, and their own colors. No image is stored.
 * A cover is either an image or a drawing. Choosing one removes the other.

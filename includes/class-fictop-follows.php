@@ -17,18 +17,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Class Fictop_Follows
  *
  * Follow system backed by wp_fictop_interactions WHERE interaction_type = 'follow'.
- * Supports story, chapter, and author follows for anonymous and authenticated users.
+ * Supports stories, series and authors that a user follows, and their favorite chapters.
  *
  * @since 1.8.0
  */
 class Fictop_Follows {
 
 	/**
-	 * In-request cache for read chapters by user/story.
+	 * In-request cache of what each user follows, by user ID.
 	 *
-	 * @var array<string,array<int>>
+	 * @var array<int,array<int,int>>
 	 */
-	private static $read_chapters_cache = array();
+	private static $followed_ids_cache = array();
 
 	/**
 	 * In-request cache for latest chapter by story.
@@ -38,38 +38,28 @@ class Fictop_Follows {
 	private static $latest_chapter_cache = array();
 
 	/**
-	 * Toggle follow for a post (story or chapter).
+	 * Follow a story or series, or save a chapter as a favorite. If it is already there, take it out.
 	 *
 	 * @since 1.8.0
-	 * @param int    $user_id        User ID (0 for anonymous).
-	 * @param int    $post_id        Post ID (story or chapter).
-	 * @param string $anonymous_uuid Anonymous UUID (empty for logged-in users).
+	 * @param int $user_id User ID.
+	 * @param int $post_id Story, chapter or series ID.
 	 * @return array Result with is_followed status.
 	 */
-	public static function toggle_follow( $user_id, $post_id, $anonymous_uuid = '' ) {
+	public static function toggle_follow( $user_id, $post_id ) {
 		$user_id = absint( $user_id );
 		$post_id = absint( $post_id );
-
-		if ( ! $post_id && ! $user_id && empty( $anonymous_uuid ) ) {
-			return array( 'success' => false, 'error' => __( 'Invalid parameters', 'fictopolis' ) );
-		}
 
 		$post = get_post( $post_id );
 		if ( ! $post ) {
 			return array( 'success' => false, 'error' => __( 'Post not found', 'fictopolis' ) );
 		}
 
-		$result = Fictop_Interactions::toggle_follow( $post_id, $user_id, $anonymous_uuid );
+		$result = Fictop_Interactions::toggle_follow( $post_id, $user_id );
 		if ( is_wp_error( $result ) ) {
 			return array( 'success' => false, 'error' => $result->get_error_message() );
 		}
 
 		self::clear_follow_cache( $post_id, $user_id );
-
-		// Auto-follow parent story when following a chapter.
-		if ( ! empty( $result['is_followed'] ) && 'fictopolis_chapter' === $post->post_type ) {
-			self::auto_follow_parent_story( $user_id, $post_id, $anonymous_uuid );
-		}
 
 		return array(
 			'success'       => true,
@@ -81,30 +71,25 @@ class Fictop_Follows {
 	 * Toggle follow for an author profile.
 	 *
 	 * @since 2.2.0
-	 * @param int    $user_id        User ID (0 for anonymous).
-	 * @param int    $author_id      Author user ID.
-	 * @param string $anonymous_uuid Anonymous UUID (empty for logged-in users).
+	 * @param int $user_id   User ID.
+	 * @param int $author_id Author user ID.
 	 * @return array Result with is_followed status.
 	 */
-	public static function toggle_author_follow( $user_id, $author_id, $anonymous_uuid = '' ) {
+	public static function toggle_author_follow( $user_id, $author_id ) {
 		$user_id   = absint( $user_id );
 		$author_id = absint( $author_id );
-
-		if ( ! $author_id && ! $user_id && empty( $anonymous_uuid ) ) {
-			return array( 'success' => false, 'error' => __( 'Invalid parameters', 'fictopolis' ) );
-		}
 
 		$author = get_userdata( $author_id );
 		if ( ! $author instanceof WP_User ) {
 			return array( 'success' => false, 'error' => __( 'Author not found', 'fictopolis' ) );
 		}
 
-		$result = Fictop_Interactions::toggle_author_follow( $author_id, $user_id, $anonymous_uuid );
+		$result = Fictop_Interactions::toggle_author_follow( $author_id, $user_id );
 		if ( is_wp_error( $result ) ) {
 			return array( 'success' => false, 'error' => $result->get_error_message() );
 		}
 
-		self::clear_author_follow_cache( $author_id, $user_id );
+		delete_transient( 'fictop_follow_stats' );
 
 		return array(
 			'success'     => true,
@@ -113,54 +98,48 @@ class Fictop_Follows {
 	}
 
 	/**
-	 * Auto-follow parent story when a chapter is followed.
-	 *
-	 * Ensures the parent story is followed (idempotent) and clears caches.
-	 *
-	 * @since 1.8.0
-	 * @param int    $user_id        User ID (0 for anonymous).
-	 * @param int    $chapter_id     Chapter post ID.
-	 * @param string $anonymous_uuid Anonymous UUID.
-	 * @return void
-	 */
-	public static function auto_follow_parent_story( $user_id, $chapter_id, $anonymous_uuid = '' ) {
-		$chapter = get_post( $chapter_id );
-		if ( ! $chapter || 'fictopolis_chapter' !== $chapter->post_type || ! $chapter->post_parent ) {
-			return;
-		}
-
-		$story_id = absint( $chapter->post_parent );
-		$was_new  = Fictop_Interactions::upsert_follow( $story_id, $user_id, $anonymous_uuid );
-
-		if ( $was_new ) {
-			self::clear_follow_cache( $story_id, $user_id );
-		}
-	}
-
-	/**
 	 * Check if post is followed.
 	 *
 	 * @since 1.8.0
-	 * @param int    $user_id        User ID.
-	 * @param int    $post_id        Post ID.
-	 * @param string $anonymous_uuid Anonymous UUID.
+	 * @param int $user_id User ID.
+	 * @param int $post_id Post ID.
 	 * @return bool
 	 */
-	public static function is_followed( $user_id, $post_id, $anonymous_uuid = '' ) {
-		return Fictop_Interactions::has_follow( $post_id, $user_id, $anonymous_uuid );
+	public static function is_followed( $user_id, $post_id ) {
+		return Fictop_Interactions::has_follow( $post_id, $user_id );
+	}
+
+	/**
+	 * Whether the visitor follows a story. For the cards: a list needs one query for all of them.
+	 *
+	 * @param int $story_id Story ID.
+	 * @return bool
+	 */
+	public static function visitor_follows_story( $story_id ) {
+		global $wpdb;
+
+		$user_id = fictop_get_effective_current_user_id();
+		if ( ! $user_id ) {
+			return false;
+		}
+
+		if ( ! isset( self::$followed_ids_cache[ $user_id ] ) ) {
+			self::$followed_ids_cache[ $user_id ] = array_flip( $wpdb->get_col( $wpdb->prepare( "SELECT chapter_id FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type = 'follow'", $user_id ) ) );
+		}
+
+		return isset( self::$followed_ids_cache[ $user_id ][ $story_id ] );
 	}
 
 	/**
 	 * Check if an author is followed.
 	 *
 	 * @since 2.2.0
-	 * @param int    $user_id        User ID.
-	 * @param int    $author_id      Author user ID.
-	 * @param string $anonymous_uuid Anonymous UUID.
+	 * @param int $user_id   User ID.
+	 * @param int $author_id Author user ID.
 	 * @return bool
 	 */
-	public static function is_author_followed( $user_id, $author_id, $anonymous_uuid = '' ) {
-		return Fictop_Interactions::has_author_follow( $author_id, $user_id, $anonymous_uuid );
+	public static function is_author_followed( $user_id, $author_id ) {
+		return Fictop_Interactions::has_author_follow( $author_id, $user_id );
 	}
 
 	/**
@@ -190,41 +169,6 @@ class Fictop_Follows {
 				"SELECT COUNT(*) FROM {$table}
 				WHERE chapter_id = %d AND interaction_type = 'follow'",
 				$post_id
-			)
-		);
-
-		set_transient( $cache_key, $count, 10 * MINUTE_IN_SECONDS );
-
-		return $count;
-	}
-
-	/**
-	 * Get follow count for an author.
-	 *
-	 * @since 2.2.0
-	 * @param int $author_id Author user ID.
-	 * @return int
-	 */
-	public static function get_author_follow_count( $author_id ) {
-		$author_id = absint( $author_id );
-		if ( ! $author_id ) {
-			return 0;
-		}
-
-		$cache_key = 'fictop_author_follow_count_' . $author_id;
-		$cached    = get_transient( $cache_key );
-		if ( false !== $cached ) {
-			return absint( $cached );
-		}
-
-		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
-
-		$count = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table}
-				WHERE chapter_id = %d AND interaction_type = 'follow_author'",
-				$author_id
 			)
 		);
 
@@ -495,7 +439,7 @@ class Fictop_Follows {
 		$output .= '</p>';
 
 		if ( $is_read ) {
-			$output .= '<span class="fictop-badge read">' . esc_html__( '✓ Read', 'fictopolis' ) . '</span>';
+			$output .= fictop_get_state_html( 'read', $chapter->ID, true );
 		}
 
 		$output .= '</div>';
@@ -637,27 +581,8 @@ class Fictop_Follows {
 		}
 
 		// Reset in-request follow rendering caches.
-		self::$read_chapters_cache = array();
+		self::$followed_ids_cache = array();
 		self::$latest_chapter_cache = array();
-	}
-
-	/**
-	 * Clear author-follow cache.
-	 *
-	 * @since 2.2.0
-	 * @param int $author_id Author user ID.
-	 * @param int $user_id User ID.
-	 * @return void
-	 */
-	private static function clear_author_follow_cache( $author_id, $user_id ) {
-		$author_id = absint( $author_id );
-		$user_id   = absint( $user_id );
-
-		delete_transient( 'fictop_author_follow_count_' . $author_id );
-		delete_transient( 'fictop_follow_stats' );
-
-		self::$read_chapters_cache   = array();
-		self::$latest_chapter_cache  = array();
 	}
 
 	/**
