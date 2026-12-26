@@ -19,6 +19,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 ## 3. Menu
 
 - [x] (1.0.69, e o nome Classificações na 1.0.70) Ordem: Início, Definições, Histórias, Membros, Denúncias, e Classificações (era Categorias).
+- [x] (1.0.58) A lista de histórias só muda de nome, para Histórias. A tabela do WordPress fica como está: não se refaz.
 
 ## 4. Classificações (página 12 do plano)
 

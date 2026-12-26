@@ -12,7 +12,8 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 - **A página 12 fez-se na 1.0.70.** A seguir vêm as Definições, pelo `TODO.md`.
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
-- **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
+- **4 páginas esperam a aprovação das maquetes:** Denúncias (era Moderação), Ajuda (era Documentação), O meu painel e O meu perfil. A maquete geral e a dos widgets novos também.
+- **A lista de histórias não se refaz.** O autor só quis mudar o nome, e isso está feito: a página chama-se Histórias. Continua a ser a tabela do WordPress.
 
 ### Como usar
 
@@ -37,7 +38,7 @@ O autor quer que uma pessoa sem conhecimentos de web consiga usar o backend.
 | Menu | Separadores | Vem de |
 |---|---|---|
 | Início | | Novo. Números do site, avisos, fechar o site para obras |
-| Histórias | | Lista de histórias (**por ver**) |
+| Histórias | | Lista de histórias. Só muda o nome: a tabela do WordPress fica como está |
 | Categorias | | Taxonomias |
 | Membros | | Utilizadores |
 | Denúncias | | Moderação (**por ver**) |
@@ -213,9 +214,9 @@ Mostra maquetes ao autor antes de escrever código.
 
 ### Páginas por ver
 
-- [ ] Moderação. Ideia inicial: chamar-lhe Denúncias, com denúncias, mensagens dos autores, bloqueios e histórico.
+- [ ] Moderação. Ideia inicial: chamar-lhe Denúncias, com denúncias, mensagens dos autores, bloqueios e histórico. Fica com a tabela do WordPress, porque pode ter centenas de linhas.
 - [ ] Documentação. Ideia inicial: chamar-lhe Ajuda, com guias curtos.
-- [ ] Lista de histórias.
+- [x] Lista de histórias: não se refaz. Só mudou o nome, para Histórias (1.0.58).
 - [ ] O meu painel e O meu perfil. Ideia inicial: passam a ligações no Início.
 - [ ] Maquete geral com tudo junto, que o autor pediu para o fim.
 
