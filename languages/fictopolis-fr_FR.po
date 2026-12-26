@@ -191,6 +191,7 @@ msgstr "Nom"
 msgid "Slug"
 msgstr "Slug"
 
+#: includes/class-fictop-block-review.php:453
 #: includes/class-fictop-display.php:70
 #: includes/class-fictop-pieces.php:62
 #: includes/class-fictop-privacy.php:204
@@ -200,7 +201,7 @@ msgstr "Slug"
 #: includes/class-fictop-taxonomies.php:242
 #: includes/shortcodes/class-fictop-shortcodes-search.php:421
 #: templates/template-series-form.php:57
-#: templates/template-story-form.php:633
+#: templates/template-story-form.php:637
 #: assets/js/fictop-search-bar-frontend.js:387
 msgid "Status"
 msgstr "État"
@@ -939,19 +940,6 @@ msgstr "Débloquer"
 msgid "Ignore"
 msgstr "Ignorer"
 
-#: includes/class-fictop-admin.php:346
-#: includes/class-fictop-messages-table.php:518
-msgid "Review modifications"
-msgstr "Examiner les modifications"
-
-#: includes/class-fictop-admin.php:347
-msgid "Hide review"
-msgstr "Masquer l’examen"
-
-#: includes/class-fictop-admin.php:348
-msgid "Loading review..."
-msgstr "Chargement de l’examen..."
-
 #: includes/class-fictop-admin.php:349
 msgid "Author Message"
 msgstr "Message de l’auteur"
@@ -1676,62 +1664,11 @@ msgstr "La modération vous a envoyé un message direct : %s"
 msgid "Message sent successfully."
 msgstr "Message envoyé."
 
-#: includes/class-fictop-ajax-handlers.php:1957
-msgid "No cover image"
-msgstr "Pas d’image de couverture"
-
-#: includes/class-fictop-ajax-handlers.php:1963
-msgid "Cover image preview"
-msgstr "Aperçu de l’image de couverture"
-
-#: includes/class-fictop-ajax-handlers.php:1964
-msgid "Open image"
-msgstr "Ouvrir l’image"
-
-#: includes/class-fictop-ajax-handlers.php:1971
 #: includes/class-fictop-stories-table.php:372
 #: includes/class-fictop-wizard.php:1113
 #: includes/class-fictop-wizard.php:1132
 msgid "None"
 msgstr "Aucun"
-
-#: includes/class-fictop-ajax-handlers.php:2005
-msgid "Blocked Story Comparison"
-msgstr "Comparaison de l’histoire bloquée"
-
-#. translators: %s: formatted snapshot date
-#: includes/class-fictop-ajax-handlers.php:2011
-#, php-format
-msgid "Baseline captured on %s."
-msgstr "Version de référence enregistrée le %s."
-
-#: includes/class-fictop-ajax-handlers.php:2018
-msgid "Open WordPress revision comparison"
-msgstr "Ouvrir la comparaison des révisions de WordPress"
-
-#: includes/class-fictop-ajax-handlers.php:2025
-msgid "Field"
-msgstr "Champ"
-
-#: includes/class-fictop-ajax-handlers.php:2026
-msgid "Blocked Snapshot"
-msgstr "Version bloquée"
-
-#: includes/class-fictop-ajax-handlers.php:2027
-msgid "Current Version"
-msgstr "Version actuelle"
-
-#: includes/class-fictop-ajax-handlers.php:2049
-msgid "No text diff output is available for this field."
-msgstr "Aucune comparaison de texte n’est disponible pour ce champ."
-
-#: includes/class-fictop-ajax-handlers.php:2066
-msgid "No changes were detected between the snapshot and the current story state."
-msgstr "Aucun changement détecté entre la version enregistrée et l’état actuel de l’histoire."
-
-#: includes/class-fictop-ajax-handlers.php:2084
-msgid "Invalid message."
-msgstr "Message non valide."
 
 #: includes/class-fictop-ajax-handlers.php:2090
 #: includes/class-fictop-ajax-handlers.php:2236
@@ -1743,18 +1680,6 @@ msgstr "Une erreur s’est produite."
 #: includes/class-fictop-ajax-handlers.php:2239
 msgid "Message not found."
 msgstr "Message introuvable."
-
-#: includes/class-fictop-ajax-handlers.php:2098
-msgid "No blocked-story comparison is available for this message."
-msgstr "Aucune comparaison de l’histoire bloquée n’est disponible pour ce message."
-
-#: includes/class-fictop-ajax-handlers.php:2104
-msgid "No block snapshot was found for this story."
-msgstr "Aucune version enregistrée lors du blocage n’a été trouvée pour cette histoire."
-
-#: includes/class-fictop-ajax-handlers.php:2115
-msgid "No saved modifications were detected yet."
-msgstr "Aucune modification enregistrée n’a encore été détectée."
 
 #: includes/class-fictop-ajax-handlers.php:2139
 #: includes/class-fictop-ajax-handlers.php:2221
@@ -1824,14 +1749,15 @@ msgstr "Les détails supplémentaires du blocage ne doivent pas dépasser 500 ca
 msgid "Chapter blocked successfully."
 msgstr "Chapitre bloqué."
 
-#: includes/class-fictop-ajax-handlers.php:2211
-#: includes/class-fictop-core.php:2076
-#: includes/class-fictop-messages-table.php:397
+#: includes/class-fictop-ajax-handlers.php:2018
+#: includes/class-fictop-core.php:2078
+#: includes/class-fictop-messages-table.php:363
 #: includes/class-fictop-stories-table.php:323
+#: includes/handlers/class-fictop-story-handler.php:920
 #: templates/dashboard/write.php:159
-#: templates/template-chapter-form.php:440
-#: templates/template-story-form.php:404
-#: templates/template-story-form.php:1471
+#: templates/template-chapter-form.php:434
+#: templates/template-story-form.php:408
+#: templates/template-story-form.php:1477
 msgid "Blocked"
 msgstr "Bloqué"
 
@@ -1918,7 +1844,8 @@ msgstr "Un modérateur a répondu au sujet de la suspension de votre compte : %
 msgid "Unread"
 msgstr "Non lu"
 
-#: includes/class-fictop-ajax-handlers.php:2447
+#: includes/class-fictop-ajax-handlers.php:2275
+#: includes/class-fictop-block-review.php:495
 #: templates/dashboard/notifications.php:54
 #: assets/js/fictopolis-admin.js:217
 msgid "Deleted"
@@ -2296,15 +2223,15 @@ msgstr "Sur"
 msgid "Moderated By"
 msgstr "Modéré par"
 
+#: includes/class-fictop-block-review.php:449
 #: includes/class-fictop-blocks-table.php:176
-#: includes/class-fictop-messages-table.php:121
+#: includes/class-fictop-messages-table.php:82
 #: includes/class-fictop-privacy.php:215
-#: includes/functions.php:1386
 #: includes/widgets/class-fictop-widget.php:138
 #: templates/template-collection-form.php:122
 #: templates/template-series-form.php:155
-#: templates/template-story-form.php:1433
-#: templates/template-story-form.php:1486
+#: templates/template-story-form.php:1439
+#: templates/template-story-form.php:1492
 #: assets/js/fictopolis-admin.js:224
 msgid "Title"
 msgstr "Titre"
@@ -2981,20 +2908,18 @@ msgstr "Votre compte a été suspendu."
 msgid "You can view your content but cannot create or edit stories."
 msgstr "Vous pouvez voir votre contenu, mais vous ne pouvez pas créer ni modifier d’histoires."
 
-#: includes/class-fictop-core.php:1602
-#: includes/functions.php:6528
-#: templates/dashboard/write.php:194
+#: includes/class-fictop-block-review.php:703
+#: includes/class-fictop-core.php:1604
+#: includes/functions.php:5780
 msgid "Messaging Unavailable"
 msgstr "Messagerie indisponible"
 
-#: includes/class-fictop-core.php:1613
 #: includes/class-fictop-core.php:1615
-#: includes/class-fictop-core.php:2046
-#: includes/functions.php:6538
-#: includes/functions.php:6540
+#: includes/class-fictop-core.php:1617
+#: includes/class-fictop-core.php:2048
+#: includes/functions.php:5790
+#: includes/functions.php:5792
 #: templates/dashboard/notifications.php:34
-#: templates/dashboard/write.php:203
-#: templates/dashboard/write.php:205
 msgid "Open Moderation Chat"
 msgstr "Ouvrir la conversation avec la modération"
 
@@ -3399,13 +3324,12 @@ msgstr "Vues"
 
 #: includes/admin/class-fictop-start-admin.php:57
 #: includes/class-fictop-moderation-table.php:93
-#: includes/class-fictop-moderation.php:253
+#: includes/class-fictop-moderation.php:254
 #: includes/class-fictop-pieces.php:81
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
-#: includes/functions.php:1389
 #: includes/widgets/class-fictop-widget-chapters.php:24
-#: templates/template-story-form.php:1382
+#: templates/template-story-form.php:1388
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
 msgid "Chapters"
@@ -3530,15 +3454,14 @@ msgstr "Vaut aussi pour les histoires des profils, des séries, des collections 
 msgid "Cover"
 msgstr "Couverture"
 
+#: includes/class-fictop-block-review.php:454
 #: includes/class-fictop-display.php:67
 #: includes/class-fictop-display.php:102
 #: includes/class-fictop-pieces.php:72
-#: includes/class-fictop-taxonomies-admin.php:116
-#: includes/class-fictop-taxonomies-admin.php:779
+#: includes/class-fictop-taxonomies-admin.php:89
 #: includes/fictop-story-card.php:1127
-#: includes/functions.php:1392
-#: includes/functions.php:3790
-#: includes/functions.php:5250
+#: includes/functions.php:3102
+#: includes/functions.php:4545
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:117
 msgid "Fandoms"
 msgstr "Fandoms"
@@ -3577,27 +3500,26 @@ msgstr "Note moyenne"
 msgid "Summary"
 msgstr "Résumé"
 
+#: includes/class-fictop-block-review.php:452
 #: includes/class-fictop-display.php:74
 #: includes/class-fictop-display.php:92
 #: includes/class-fictop-pieces.php:71
-#: includes/class-fictop-taxonomies-admin.php:104
-#: includes/class-fictop-taxonomies-admin.php:543
+#: includes/class-fictop-taxonomies-admin.php:70
 #: includes/class-fictop-taxonomies.php:182
 #: includes/class-fictop-taxonomies.php:184
 #: includes/fictop-story-card.php:1190
-#: includes/functions.php:1390
-#: includes/functions.php:5240
+#: includes/functions.php:4535
 #: includes/shortcodes/class-fictop-shortcodes-search.php:442
-#: templates/template-story-form.php:602
+#: templates/template-story-form.php:606
 msgid "Genres"
 msgstr "Genres"
 
+#: includes/class-fictop-block-review.php:456
 #: includes/class-fictop-display.php:75
 #: includes/class-fictop-display.php:101
 #: includes/class-fictop-pieces.php:74
 #: includes/fictop-story-card.php:1220
-#: includes/functions.php:1393
-#: includes/functions.php:5252
+#: includes/functions.php:4564
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr "Avertissements"
@@ -3607,7 +3529,8 @@ msgstr "Avertissements"
 msgid "Other categories"
 msgstr "Autres catégories"
 
-#: includes/admin/class-fictop-options-admin.php:213
+#: includes/admin/class-fictop-options-admin.php:349
+#: includes/class-fictop-block-review.php:459
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/class-fictop-pieces.php:75
@@ -3615,15 +3538,15 @@ msgstr "Autres catégories"
 msgid "Tags"
 msgstr "Étiquettes"
 
+#: includes/class-fictop-block-review.php:457
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
 #: includes/class-fictop-pieces.php:76
 #: includes/fictop-story-card.php:1230
 #: includes/fictop-story-card.php:1231
-#: includes/functions.php:1394
 #: includes/shortcodes/class-fictop-shortcodes-search.php:470
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:140
-#: templates/template-story-form.php:736
+#: templates/template-story-form.php:740
 #: assets/js/fictop-search-bar-frontend.js:389
 msgid "Language"
 msgstr "Langue"
@@ -3647,11 +3570,11 @@ msgstr "Page de l’histoire"
 msgid "Views, words, likes and rating also leave the list of chapters. The title, the author, the dates, the status, the summary and the chapters always show."
 msgstr "Les vues, les mots, les mentions J’aime et la note disparaissent aussi de la liste des chapitres. Le titre, l’auteur, les dates, le statut, le résumé et les chapitres sont toujours affichés."
 
-#: includes/admin/class-fictop-options-admin.php:218
+#: includes/admin/class-fictop-options-admin.php:355
+#: includes/class-fictop-block-review.php:458
 #: includes/class-fictop-display.php:104
-#: includes/functions.php:1395
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:209
-#: templates/template-story-form.php:505
+#: templates/template-story-form.php:509
 msgid "Licence"
 msgstr "Licence"
 
@@ -4759,10 +4682,6 @@ msgstr "Ajoute « Fanfiction » à la fin du menu choisi, avec les liens vers le
 msgid "View message"
 msgstr "Voir le message"
 
-#: includes/class-fictop-messages-table.php:124
-msgid "Review submitted"
-msgstr "Examen envoyé"
-
 #: includes/class-fictop-messages-table.php:278
 msgid "Internal Note:"
 msgstr "Note interne :"
@@ -4809,30 +4728,28 @@ msgstr "Utilisateur :"
 msgid "Suspended"
 msgstr "Suspendu"
 
-#: includes/class-fictop-messages-table.php:466
+#: includes/class-fictop-block-review.php:532
+#: includes/class-fictop-block-review.php:533
 #: includes/class-fictop-privacy.php:217
 #: includes/class-fictop-privacy.php:283
-#: includes/class-fictop-wizard.php:968
-#: includes/class-fictop-wizard.php:974
-#: includes/class-fictop-wizard.php:1120
-#: includes/functions.php:1441
-#: includes/functions.php:1442
-#: templates/template-story-form.php:537
-#: templates/template-story-form.php:548
-#: templates/template-story-form.php:560
+#: includes/class-fictop-wizard.php:949
+#: includes/class-fictop-wizard.php:955
+#: includes/class-fictop-wizard.php:1087
+#: templates/template-story-form.php:541
+#: templates/template-story-form.php:552
+#: templates/template-story-form.php:564
 msgid "Yes"
 msgstr "Oui"
 
-#: includes/class-fictop-messages-table.php:467
+#: includes/class-fictop-block-review.php:532
+#: includes/class-fictop-block-review.php:533
 #: includes/class-fictop-privacy.php:217
-#: includes/class-fictop-wizard.php:968
-#: includes/class-fictop-wizard.php:974
-#: includes/class-fictop-wizard.php:1121
-#: includes/functions.php:1441
-#: includes/functions.php:1442
-#: templates/template-story-form.php:538
-#: templates/template-story-form.php:549
-#: templates/template-story-form.php:559
+#: includes/class-fictop-wizard.php:949
+#: includes/class-fictop-wizard.php:955
+#: includes/class-fictop-wizard.php:1088
+#: templates/template-story-form.php:542
+#: templates/template-story-form.php:553
+#: templates/template-story-form.php:563
 msgid "No"
 msgstr "Non"
 
@@ -5895,7 +5812,6 @@ msgid "Add New Chapter"
 msgstr "Ajouter un nouveau chapitre"
 
 #: includes/class-fictop-post-types.php:128
-#: templates/template-chapter-form.php:249
 msgid "View Chapter"
 msgstr "Voir le chapitre"
 
@@ -6203,7 +6119,6 @@ msgstr "Type"
 
 #: includes/class-fictop-privacy.php:168
 #: includes/class-fictop-privacy.php:229
-#: includes/functions.php:1388
 msgid "Content"
 msgstr "Contenu"
 
@@ -8823,40 +8738,7 @@ msgstr "Voir en tant que visiteur"
 msgid "See as banned user"
 msgstr "Voir en tant qu’utilisateur suspendu"
 
-#. translators: %d: chapter count
-#: includes/functions.php:1135
-#: includes/functions.php:1142
-#, php-format
-msgid "%d chapter"
-msgid_plural "%d chapters"
-msgstr[0] "%d chapitre"
-msgstr[1] "%d chapitres"
-
-#. translators: %d: number of chapters
-#: includes/functions.php:1149
-#, php-format
-msgid "%d chapter added"
-msgid_plural "%d chapters added"
-msgstr[0] "%d chapitre ajouté"
-msgstr[1] "%d chapitres ajoutés"
-
-#. translators: %d: number of chapters
-#: includes/functions.php:1157
-#, php-format
-msgid "%d chapter removed"
-msgid_plural "%d chapters removed"
-msgstr[0] "%d chapitre retiré"
-msgstr[1] "%d chapitres retirés"
-
-#. translators: %d: number of chapters
-#: includes/functions.php:1165
-#, php-format
-msgid "%d chapter title changed"
-msgid_plural "%d chapter titles changed"
-msgstr[0] "%d titre de chapitre modifié"
-msgstr[1] "%d titres de chapitres modifiés"
-
-#: includes/functions.php:1387
+#: includes/class-fictop-block-review.php:450
 msgid "Introduction"
 msgstr "Introduction"
 
@@ -8865,29 +8747,17 @@ msgstr "Introduction"
 msgid "Statuses"
 msgstr "États"
 
-#: includes/functions.php:1396
-msgid "Age Rating"
-msgstr "Classification par âge"
-
-#: includes/functions.php:1397
+#: includes/class-fictop-block-review.php:451
 msgid "Cover Image"
 msgstr "Image de couverture"
 
-#: includes/functions.php:1398
-msgid "Author Notes Enabled"
-msgstr "Notes de l’auteur activées"
-
-#: includes/functions.php:1399
-msgid "Author Notes Position"
-msgstr "Position des notes de l’auteur"
-
-#: includes/functions.php:1400
+#: includes/class-fictop-block-review.php:460
 msgid "Author Notes"
 msgstr "Notes de l’auteur"
 
-#: includes/functions.php:1401
+#: includes/class-fictop-block-review.php:455
 #: includes/shortcodes/class-fictop-shortcodes-story.php:290
-#: templates/template-story-form.php:660
+#: templates/template-story-form.php:664
 msgid "Original Work"
 msgstr "Œuvre originale"
 
@@ -8999,10 +8869,10 @@ msgstr "Supprimer le chapitre"
 msgid "Add Chapter"
 msgstr "Ajouter un chapitre"
 
-#: includes/functions.php:2770
-#: includes/functions.php:2863
-#: includes/functions.php:2931
-#: templates/dashboard/write.php:190
+#: includes/class-fictop-block-review.php:703
+#: includes/functions.php:2049
+#: includes/functions.php:2142
+#: includes/functions.php:2198
 msgid "Chat Closed"
 msgstr "Conversation fermée"
 
@@ -9200,30 +9070,13 @@ msgstr "Utilisez cette conversation pour communiquer avec l’équipe de modéra
 msgid "Story Blocked"
 msgstr "Histoire bloquée"
 
-#: includes/functions.php:6497
-msgid "Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
-msgstr "Vos modifications restent masquées tant que l’histoire est bloquée. En enregistrant, vous donnez à la modération accès à vos dernières modifications. Pour demander leur examen, envoyez ensuite un message à la modération."
-
-#: includes/functions.php:6499
-msgid "This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
-msgstr "Ce chapitre appartient à une histoire bloquée. En enregistrant, vous donnez à la modération accès à vos dernières modifications. Pour demander leur examen, envoyez ensuite un message à la modération."
-
 #: includes/functions.php:6501
 msgid "You can still view your story, but editing and visibility changes are disabled until the block is lifted."
 msgstr "Vous pouvez toujours voir votre histoire, mais la modification et le changement de visibilité sont désactivés jusqu’à la levée du blocage."
 
-#: includes/functions.php:6503
-#: includes/functions.php:6514
-msgid "Moderation can access your latest saved version. Send a moderation message to prompt review."
-msgstr "La modération peut voir votre dernière version enregistrée. Envoyez-lui un message pour demander l’examen."
-
 #: includes/functions.php:6508
 msgid "Chapter Blocked"
 msgstr "Chapitre bloqué"
-
-#: includes/functions.php:6510
-msgid "This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
-msgstr "Ce chapitre est bloqué. En enregistrant, vous donnez à la modération accès à vos dernières modifications. Pour demander leur examen, envoyez ensuite un message à la modération."
 
 #: includes/functions.php:6512
 msgid "You can still view this chapter, but editing and visibility actions are disabled until the block is lifted."
@@ -14178,3 +14031,173 @@ msgstr "Les mieux notées"
 #: includes/widgets/class-fictop-widget.php:80
 msgid "How many stories, from 1 to 20"
 msgstr "Combien d’histoires, de 1 à 20"
+
+#: includes/class-fictop-admin.php:259
+#: includes/class-fictop-messages-table.php:492
+msgid "Ask for new corrections"
+msgstr "Demander de nouvelles corrections"
+
+#: includes/class-fictop-admin.php:260
+#: includes/class-fictop-block-review.php:185
+msgid "Write to the author what is still missing."
+msgstr "Écrivez à l’auteur ce qu’il manque encore."
+
+#: includes/class-fictop-ajax-handlers.php:2099
+msgid "The author saved more changes after you opened this page. Read the new version before you unblock it."
+msgstr "L’auteur a enregistré d’autres modifications depuis que vous avez ouvert cette page. Lisez la nouvelle version avant de débloquer."
+
+#: includes/class-fictop-block-review.php:132
+msgid "Save a correction before you ask for a new review."
+msgstr "Enregistrez une correction avant de demander un nouvel examen."
+
+#: includes/class-fictop-block-review.php:135
+msgid "I made corrections and ask for a new review."
+msgstr "J’ai fait des corrections et je demande un nouvel examen."
+
+#: includes/class-fictop-block-review.php:182
+msgid "The author has not asked for a new review."
+msgstr "L’auteur n’a pas demandé de nouvel examen."
+
+#. translators: 1: content title, 2: what the moderator wrote
+#: includes/class-fictop-block-review.php:202
+#, php-format
+msgid "The moderators ask for more corrections in \"%1$s\": %2$s"
+msgstr "Les modérateurs demandent d’autres corrections dans « %1$s » : %2$s"
+
+#: includes/class-fictop-block-review.php:461
+msgid "Other classifications"
+msgstr "Autres classifications"
+
+#: includes/class-fictop-block-review.php:525
+msgid "Previous image"
+msgstr "Image précédente"
+
+#: includes/class-fictop-block-review.php:525
+msgid "New image"
+msgstr "Nouvelle image"
+
+#: includes/class-fictop-block-review.php:545
+msgid "Only the formatting changed."
+msgstr "Seule la mise en forme a changé."
+
+#: includes/class-fictop-block-review.php:585
+msgid "What the author changed since the block"
+msgstr "Ce que l’auteur a modifié depuis le blocage"
+
+#: includes/class-fictop-block-review.php:592
+#, php-format
+msgid "%s change. The rest is the same."
+msgid_plural "%s changes. The rest is the same."
+msgstr[0] "%s modification. Le reste est identique."
+msgstr[1] "%s modifications. Le reste est identique."
+
+#: includes/class-fictop-block-review.php:593
+msgid "Nothing changed."
+msgstr "Rien n’a changé."
+
+#: includes/class-fictop-block-review.php:595
+msgid "Open the story"
+msgstr "Ouvrir l’histoire"
+
+#: includes/class-fictop-block-review.php:595
+msgid "Open the chapter"
+msgstr "Ouvrir le chapitre"
+
+#: includes/class-fictop-block-review.php:624
+#: includes/class-fictop-block-review.php:647
+msgid "Waiting for the moderators"
+msgstr "En attente des modérateurs"
+
+#: includes/class-fictop-block-review.php:626
+msgid "Only you see it."
+msgstr "Vous seul la voyez."
+
+#. translators: %s: date and time
+#: includes/class-fictop-block-review.php:649
+#, php-format
+msgid "You asked for a new review on %s. You can keep correcting: the moderators always see the last version you saved."
+msgstr "Vous avez demandé un nouvel examen le %s. Vous pouvez continuer à corriger : les modérateurs voient toujours la dernière version enregistrée."
+
+#: includes/class-fictop-block-review.php:651
+msgid "This story is blocked"
+msgstr "Cette histoire est bloquée"
+
+#: includes/class-fictop-block-review.php:651
+msgid "This chapter is blocked"
+msgstr "Ce chapitre est bloqué"
+
+#: includes/class-fictop-block-review.php:652
+msgid "Reason:"
+msgstr "Motif :"
+
+#: includes/class-fictop-block-review.php:655
+msgid "There is still something to correct"
+msgstr "Il reste quelque chose à corriger"
+
+#: includes/class-fictop-block-review.php:658
+msgid "Answer from the moderators:"
+msgstr "Réponse des modérateurs :"
+
+#: includes/class-fictop-block-review.php:665
+msgid "Readers cannot see it. Correct what is needed and ask for a new review or, if in doubt, write to the moderators."
+msgstr "Les lecteurs ne peuvent pas le voir. Corrigez ce qu’il faut et demandez un nouvel examen ou, en cas de doute, écrivez aux modérateurs."
+
+#: includes/class-fictop-block-review.php:673
+msgid "You can ask for the review after you save a correction."
+msgstr "Vous pourrez demander l’examen après avoir enregistré une correction."
+
+#: includes/class-fictop-block-review.php:679
+msgid "Ask for a new review"
+msgstr "Demander un nouvel examen"
+
+#: includes/class-fictop-block-review.php:682
+msgid "Correct the story"
+msgstr "Corriger l’histoire"
+
+#: includes/class-fictop-block-review.php:682
+#: templates/template-story-form.php:1556
+msgid "Correct the chapter"
+msgstr "Corriger le chapitre"
+
+#: includes/class-fictop-block-review.php:713
+#: includes/class-fictop-block-review.php:715
+msgid "Open the conversation"
+msgstr "Ouvrir la conversation"
+
+#: includes/class-fictop-block-review.php:715
+msgid "Write to the moderators"
+msgstr "Écrire aux modérateurs"
+
+#: includes/class-fictop-messages-table.php:408
+msgid "Asks for a new review"
+msgstr "Demande un nouvel examen"
+
+#: includes/class-fictop-messages-table.php:498
+msgid "See the changes"
+msgstr "Voir les modifications"
+
+#: includes/class-fictop-moderation.php:347
+msgid "Corrections Requested"
+msgstr "Corrections demandées"
+
+#: includes/handlers/class-fictop-chapter-handler.php:818
+#: includes/handlers/class-fictop-story-handler.php:921
+msgid "Correction saved. Readers still do not see it."
+msgstr "Correction enregistrée. Les lecteurs ne la voient pas encore."
+
+#: templates/dashboard/write.php:175
+#: templates/template-story-form.php:1557
+msgid "Correct"
+msgstr "Corriger"
+
+#: templates/template-chapter-form.php:748
+msgid "Saving does not show the chapter to the readers."
+msgstr "Enregistrer ne montre pas le chapitre aux lecteurs."
+
+#: templates/template-story-form.php:1213
+msgid "Saving does not show the story to the readers."
+msgstr "Enregistrer ne montre pas l’histoire aux lecteurs."
+
+#: assets/js/fictopolis-form-modals.js:44
+msgid "Save your changes before you ask for a new review."
+msgstr "Enregistrez vos modifications avant de demander un nouvel examen."

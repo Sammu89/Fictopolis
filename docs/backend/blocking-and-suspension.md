@@ -2,7 +2,7 @@
 
 ## Overview
 
-The system provides three restriction levels for content and accounts, a two-way author/moderator chat workflow for blocked authors, a planned correction flow (not in the code yet) that lets blocked owners fix and resubmit their content, and a moderator compare view to review what changed before deciding whether to unblock.
+The system provides three restriction levels for content and accounts, a two-way author/moderator chat workflow for blocked authors, a correction flow that lets blocked owners fix their content and ask for a new review, and a moderator compare view to review what changed before deciding whether to unblock.
 
 ---
 
@@ -22,7 +22,7 @@ Applies to stories and chapters.
 Freezes content under moderator control while allowing the owner to correct it.
 
 - Readers lose access.
-- The author cannot edit the blocked story or chapter, and can write to the moderators (see Author Correction Flow for the planned change).
+- The author can correct the story or chapter, ask for a new review and write to the moderators (see Author Correction Flow).
 - The author cannot change the post status (cannot force publish or restore visibility).
 - Moderators retain full access.
 
@@ -51,8 +51,8 @@ Applies a restriction to the whole user account.
 | `_fictop_block_reason` | string | Reason code |
 | `_fictop_block_reason_text` | string | Human-readable reason shown to author |
 | `_fictop_blocked_timestamp` | int | Unix timestamp of block time |
-| `_fictop_block_snapshot` | JSON | Snapshot of story state at block time (see Snapshot) |
-| `_fictop_re_review_requested` | `1` / empty | Whether author has an active re-review request pending |
+| `_fictop_block_snapshot` | JSON | Content at block time (see Snapshot) |
+| `_fictop_re_review_requested` | Time / empty | When the author asked for a new review |
 
 ### Chapter block state
 
@@ -77,120 +77,26 @@ Applies a restriction to the whole user account.
 
 ---
 
-## Block Snapshot
-
-When a story is blocked, the system captures a JSON snapshot of the story's full state and stores it in `_fictop_block_snapshot`. This snapshot becomes the authoritative "before correction" baseline used in the moderator compare view.
-
-### Why the snapshot is necessary
-
-WordPress revisions capture the first saved state after a blocked edit — not the original blocked state. The snapshot captures the original blocked state explicitly so the comparison baseline is always accurate.
-
-### Snapshot fields
-
-- `post_title`, `post_content`
-- `genre_ids`, `genre_names`
-- `status_ids`, `status_names`
-- `fandom_ids`, `fandom_labels`
-- `warning_ids`, `warning_names`
-- `language_id`, `language_label`
-- `licence`, `age_rating`
-- `cover_image_id`, `cover_image_url`
-- `author_notes_enabled`, `author_notes_position`, `author_notes`
-- `is_original_work`
-- `snapshot_time`
-
-### Snapshot lifecycle
-
-- **Created**: in `fictop_apply_post_block()` via `fictop_create_block_snapshot()`, for stories only
-- **Deleted**: in `fictop_remove_post_block()` together with `_fictop_re_review_requested`
-
-**Key files**: `includes/functions.php` — `fictop_apply_post_block()`, `fictop_create_block_snapshot()`, `fictop_remove_post_block()`
-
----
-
-## Revision Strategy
-
-Both `fictopolis_story` and `fictopolis_chapter` post types declare `revisions` support. However, the `wp_revisions_to_keep` filter controls when revisions are actually retained:
-
-- Returns `25` when: the story is blocked, the chapter is blocked, or the chapter belongs to a blocked story.
-- Returns `0` for all other story and chapter saves.
-
-This keeps native WordPress revision history available for blocked correction edits without accumulating revision noise for normal publishing activity.
-
-**Key file**: `includes/functions.php` — `fictop_filter_revisions_to_keep()`, registered in `includes/class-fictop-core.php`
-
----
-
 ## Author Correction Flow
 
-> **Not in the code yet:** authors cannot open or edit a blocked story. `fictop_current_user_can_edit()` has no `blocked_edit` context, and the button and the request to submit a re-review do not exist. Today the author only writes to the moderators, and a moderator unblocks. The snapshot and the compare view exist.
+**File**: `includes/class-fictop-block-review.php` (`Fictop_Block_Review`)
 
-When a story is blocked, the owner (and only the owner) is allowed to open the story and chapter edit forms and save changes. The blocked state keeps content non-public regardless of those saves. Banned users cannot access this flow.
+- `can_correct( $post_id )`: the author of the blocked story or chapter, unless the block comes from a suspension (`_fictop_block_type` = `ban`). Co-authors cannot. `fictop_current_user_can_edit()` stays false for blocked content, so everything else (hiding, deleting, new chapters) stays closed.
+- The story and chapter handlers accept the save when `can_correct()` is true. They keep the current status and ignore a change of date.
+- `get_notice()` is the notice that the author reads on the page and in the form: blocked, waiting for the moderators, or something still to correct.
 
-### Permission gate: `fictop_current_user_can_edit()`
+### Snapshot
 
-**File**: `includes/functions.php`
+`save_snapshot()` keeps everything that the author can change, in `_fictop_block_snapshot`. The text of each chapter goes to a revision. `forget()` deletes it all when the block ends.
 
-The function accepts an optional `$context` parameter. When `$context === 'blocked_edit'` and the current user is the content owner, the blocked state does not trigger an early return. All other callers use the default context, which keeps the existing behavior.
+### New review
 
-### Story form template
+`request()` needs a change since the block and since the last refusal. It writes to the moderators in the existing conversation and sets `_fictop_re_review_requested` to the time.
 
-**File**: `templates/template-story-form.php`
+In Author Messages the moderator sees what changed, and:
 
-- If the story is blocked and the current user is NOT the owner: renders a restriction banner and returns early.
-- If the story is blocked and the current user IS the owner: renders a warning banner stating that edits will remain hidden until a moderator unblocks, then renders the full edit form. Shows the re-review button or awaiting badge.
-
-### Chapter form template
-
-**File**: `templates/template-chapter-form.php`
-
-Same pattern:
-- Blocked story with owner: shows warning banner, renders full chapter edit form.
-- Blocked chapter with owner: shows warning banner, renders full chapter edit form.
-- Non-owners: restriction banner and early return.
-
-### Story handler: enforcing status on save
-
-**File**: `includes/handlers/class-fictop-story-handler.php`
-
-Calls `fictop_current_user_can_edit('story', $story_id, 'blocked_edit')`. When a non-moderator saves a blocked story, the handler forces the post status to remain at its current value — blocked content cannot be made visible through the owner edit form.
-
-### Chapter handler: enforcing status on save
-
-**File**: `includes/handlers/class-fictop-chapter-handler.php`
-
-Calls `fictop_current_user_can_edit('chapter', $chapter_id, 'blocked_edit')`. Tracks `$is_blocked_edit` flag. When a non-moderator saves a blocked chapter, the status is preserved. Calls `fictop_refresh_re_review_message()` on blocked saves.
-
----
-
-## Re-review Submission
-
-> **Not in the code yet:** see the note in Author Correction Flow.
-
-Once the author has corrected their blocked story, they can submit it for re-review. The re-review flow reuses the moderation messages table — no separate submission queue or correction tables exist.
-
-### Flow
-
-1. Author clicks "Submit for Re-review" on the blocked story edit form.
-2. Frontend JS sends an AJAX request to `fictop_submit_re_review`.
-3. The endpoint verifies the user owns the blocked story.
-4. It checks that no active unread re-review message already exists (`Fictop_Moderation_Messages::has_active_message()`).
-5. It calls `fictop_build_change_summary($post_id)` to produce a human-readable diff of snapshot vs current state.
-6. It creates a moderation message via `Fictop_Moderation_Messages::create_message()`, prefixed with `[Re-review Request]`.
-7. It sets `_fictop_re_review_requested = 1` on the story.
-8. Frontend swaps the submit button for an "Awaiting Re-review" badge.
-
-### Change summary
-
-**Function**: `fictop_build_change_summary($post_id)` — `includes/functions.php`
-
-Compares `_fictop_block_snapshot` against the current story state field by field, using `fictop_get_block_comparison_rows()`. Returns a human-readable string such as: "Title changed. Genres: added Romance, removed Horror. Cover image changed."
-
-### Duplicate prevention
-
-`has_active_message()` prevents multiple simultaneous re-review requests for the same story. After a moderator ignores or deletes the message, `_fictop_re_review_requested` is cleared, allowing the author to resubmit.
-
-**Key files**: `includes/class-fictop-ajax-handlers.php` — `ajax_submit_re_review()`, `assets/js/fictopolis-interactions.js`
+- unblocks. The page sends the version that the moderator read (`get_version()`). If the author saved something since, the answer is the new comparison and the story stays blocked. The other places that unblock do not check the version;
+- or asks for new corrections, with a text for the author. `_fictop_re_review_refused` keeps the refused version.
 
 ---
 
@@ -347,45 +253,10 @@ Requires `moderate_fictopolis` capability and nonce. Supported actions:
 | Action | Effect |
 |---|---|
 | `unblock` | Calls the canonical unblock/unsuspend path for the target story, chapter, or user. Stores optional moderator note. |
-| `ignore` | Marks message as ignored. For story targets, clears `_fictop_re_review_requested` so author can resubmit. |
-| `delete` | Marks message as deleted. For story targets, clears `_fictop_re_review_requested`. |
+| `ignore` | Marks message as ignored. For stories and chapters, clears `_fictop_re_review_requested` so author can resubmit. |
+| `delete` | Marks message as deleted. For stories and chapters, clears `_fictop_re_review_requested`. |
 
 Ignore/Delete actions write message-specific moderation log entries (`message_ignored`, `message_deleted`). Unblock uses the canonical unblock path for story/chapter/user. It refuses to reinstate a user of equal or higher rank than the moderator (`Fictop_Roles_Caps::can_current_user_change_target_status()`).
-
----
-
-## Moderator Compare View
-
-When a re-review message exists and the blocked story has a snapshot, the moderator can open a comparison view directly from the Messages tab.
-
-### Compare endpoint
-
-**AJAX action**: `fictop_get_block_comparison`
-**Handler**: `ajax_get_block_comparison()` — `includes/class-fictop-ajax-handlers.php`
-
-Requires `moderate_fictopolis` capability. Loads the stored `_fictop_block_snapshot`, reads the current story state, and returns an HTML comparison table.
-
-### Comparison rendering
-
-The comparison table shows one row per tracked field:
-- Changed rows are highlighted (red for old value, green for new value).
-- Unchanged rows are rendered in a muted style.
-- Cover image changes show old and new thumbnails side by side.
-- A link to WordPress's native revision comparison screen is included for detailed title and content diffs.
-
-The snapshot comparison is canonical for taxonomy, image, and meta field changes. The WordPress revision screen is supplemental for title and long-form content diffs.
-
-### Admin JS
-
-**File**: `assets/js/fictopolis-admin.js`
-
-Clicking `.fictop-msg-review-changes` sends a request to `fictop_get_block_comparison`, appends the returned HTML into the expanded message row, and toggles it on subsequent clicks.
-
-### Admin CSS
-
-**File**: `assets/css/fictopolis-admin.css`
-
-Relevant selectors: `.fictop-block-comparison`, `.fictop-comparison-table`, `.snapshot-value`, `.current-value`, `.comparison-row.unchanged`, `.fictop-diff-added`, `.fictop-diff-removed`.
 
 ---
 
@@ -435,18 +306,19 @@ Message ignore/delete actions write dedicated entries, while unblock actions use
 
 | File | Role |
 |---|---|
-| `includes/functions.php` | `fictop_apply_post_block()`, `fictop_remove_post_block()`, `fictop_create_block_snapshot()`, `fictop_build_change_summary()`, `fictop_current_user_can_edit()`, `fictop_filter_revisions_to_keep()`, `fictop_get_restriction_context()` |
+| `includes/functions.php` | `fictop_apply_post_block()`, `fictop_remove_post_block()`, `fictop_current_user_can_edit()`, `fictop_filter_revisions_to_keep()`, `fictop_get_restriction_context()` |
+| `includes/class-fictop-block-review.php` | Correction, new review, snapshot and comparison |
 | `includes/class-fictop-post-types.php` | Declares `revisions` support on both post types |
 | `includes/class-fictop-core.php` | Registers `wp_revisions_to_keep` filter |
 | `includes/class-fictop-moderation-messages.php` | Thread + entries service (chat CRUD + unread flags) |
 | `includes/class-fictop-messages-table.php` | Admin messages list table |
 | `includes/class-fictop-moderation.php` | Moderation page with Messages tab |
-| `includes/class-fictop-ajax-handlers.php` | `fictop_submit_re_review`, `fictop_send_moderation_message`, `fictop_get_moderation_thread`, `fictop_send_moderation_reply`, `fictop_get_block_comparison`, `fictop_mod_message_action` |
+| `includes/class-fictop-ajax-handlers.php` | `fictop_send_moderation_message`, `fictop_get_moderation_thread`, `fictop_send_moderation_reply`, `fictop_mod_message_action` |
 | `includes/class-fictop-database-setup.php` | `wp_fictop_moderation_messages` + `wp_fictop_moderation_message_entries` schema |
 | `includes/class-fictop-users-admin.php` | Suspension reason capture and storage |
 | `includes/handlers/class-fictop-story-handler.php` | Blocked edit save path for stories |
 | `includes/handlers/class-fictop-chapter-handler.php` | Blocked edit save path for chapters |
-| `templates/template-story-form.php` | Owner edit gate + re-review button |
+| `templates/template-story-form.php` | Owner edit gate and notice |
 | `templates/template-chapter-form.php` | Owner edit gate for chapters |
 | `assets/js/fictopolis-interactions.js` | Author moderation chat modal (load thread + send message) |
 | `assets/js/fictopolis-admin.js` | Moderator thread modal, send reply, and comparison toggle |
@@ -463,4 +335,3 @@ The following are explicitly out of scope for this system:
 - Separate correction submission tables
 - A dedicated Corrections moderation tab
 - Approval-time copy-back from shadow content
-- Chapter-only blocked content having its own dedicated snapshot and re-review path (currently story-centric)

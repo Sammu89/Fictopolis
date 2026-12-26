@@ -751,31 +751,7 @@ function fictop_apply_post_block( $post_id, $args = array() ) {
 	}
 	update_post_meta( $post_id, '_fictop_blocked_timestamp', time() );
 
-	if ( 'fictopolis_story' === $post->post_type ) {
-		fictop_create_block_snapshot( $post_id );
-	}
-
-	// Canonical moderation review state keeps only snapshot + current content.
-	fictop_delete_post_revisions( $post_id );
-	fictop_ensure_block_diff_baseline_revision( $post_id );
-
-	if ( 'fictopolis_story' === $post->post_type ) {
-		$chapter_ids = get_posts(
-			array(
-				'post_type'      => 'fictopolis_chapter',
-				'post_parent'    => $post_id,
-				'post_status'    => 'any',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			)
-		);
-		foreach ( array_map( 'absint', $chapter_ids ) as $chapter_id ) {
-			if ( $chapter_id > 0 ) {
-				fictop_delete_post_revisions( $chapter_id );
-				fictop_ensure_block_diff_baseline_revision( $chapter_id );
-			}
-		}
-	}
+	Fictop_Block_Review::save_snapshot( $post_id );
 
 	if ( $args['change_status'] && $current_status && $args['new_status'] !== $current_status ) {
 		wp_update_post(
@@ -838,30 +814,7 @@ function fictop_remove_post_block( $post_id, $args = array() ) {
 	delete_post_meta( $post_id, '_fictop_block_reason_text' );
 	delete_post_meta( $post_id, '_fictop_blocked_timestamp' );
 	delete_post_meta( $post_id, '_fictop_story_blocked_prev_status' );
-	delete_post_meta( $post_id, '_fictop_block_snapshot' );
-	delete_post_meta( $post_id, '_fictop_re_review_requested' );
-	delete_post_meta( $post_id, '_fictop_block_diff_baseline_revision_id' );
-	delete_post_meta( $post_id, '_fictop_block_diff_latest_revision_id' );
-
-	if ( 'fictopolis_story' === $post->post_type ) {
-		$chapter_ids = get_posts(
-			array(
-				'post_type'      => 'fictopolis_chapter',
-				'post_parent'    => $post_id,
-				'post_status'    => 'any',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			)
-		);
-		foreach ( array_map( 'absint', $chapter_ids ) as $chapter_id ) {
-			if ( $chapter_id > 0 ) {
-				delete_post_meta( $chapter_id, '_fictop_block_diff_baseline_revision_id' );
-				delete_post_meta( $chapter_id, '_fictop_block_diff_latest_revision_id' );
-			}
-		}
-	}
-
-	fictop_cleanup_unblocked_revisions( $post_id );
+	Fictop_Block_Review::forget( $post_id );
 
 	if ( 'fictopolis_story' === $post->post_type ) {
 		do_action( 'fictop_story_unblocked', $post_id, (int) $args['actor_id'] );
@@ -873,694 +826,9 @@ function fictop_remove_post_block( $post_id, $args = array() ) {
 }
 
 /**
- * Delete all WordPress revision posts for a fanfiction post.
- *
- * @since 2.3.0
- * @param int $post_id Post ID.
- * @return int Number of deleted revisions.
- */
-function fictop_delete_post_revisions( $post_id ) {
-	$post_id   = absint( $post_id );
-	$revisions = wp_get_post_revisions(
-		$post_id,
-		array(
-			'posts_per_page' => -1,
-		)
-	);
-
-	if ( empty( $revisions ) ) {
-		return 0;
-	}
-
-	$deleted = 0;
-	foreach ( array_map( 'absint', array_keys( $revisions ) ) as $revision_id ) {
-		if ( $revision_id > 0 && wp_delete_post_revision( $revision_id ) ) {
-			$deleted++;
-		}
-	}
-
-	return $deleted;
-}
-
-/**
- * Validate a stored block-diff revision ID for a post.
- *
- * @since 2.3.0
- * @param int    $post_id  Parent post ID.
- * @param string $meta_key Meta key containing revision ID.
- * @return int
- */
-function fictop_get_block_diff_revision_id( $post_id, $meta_key ) {
-	$post_id     = absint( $post_id );
-	$revision_id = absint( get_post_meta( $post_id, $meta_key, true ) );
-	if ( $post_id <= 0 || $revision_id <= 0 ) {
-		return 0;
-	}
-
-	$revision = get_post( $revision_id );
-	if ( ! $revision || 'revision' !== $revision->post_type || (int) $revision->post_parent !== $post_id ) {
-		return 0;
-	}
-
-	return $revision_id;
-}
-
-/**
- * Force-create a revision for a fanfiction post even when default retention is 0.
- *
- * @since 2.3.0
- * @param int $post_id Post ID.
- * @return int Revision ID, or 0 on failure/no-op.
- */
-function fictop_force_create_post_revision( $post_id ) {
-	$post_id = absint( $post_id );
-	$post    = get_post( $post_id );
-	if ( ! $post || ! in_array( $post->post_type, array( 'fictopolis_story', 'fictopolis_chapter' ), true ) ) {
-		return 0;
-	}
-
-	$force_revisions_filter = static function ( $num, $candidate_post ) use ( $post_id ) {
-		$candidate_post = get_post( $candidate_post );
-		if ( $candidate_post && (int) $candidate_post->ID === $post_id ) {
-			return 50;
-		}
-
-		return $num;
-	};
-
-	add_filter( 'wp_revisions_to_keep', $force_revisions_filter, 9999, 2 );
-	$revision_id = wp_save_post_revision( $post_id );
-	remove_filter( 'wp_revisions_to_keep', $force_revisions_filter, 9999 );
-
-	return absint( $revision_id );
-}
-
-/**
- * Ensure the block-time baseline revision exists for diffing.
- *
- * @since 2.3.0
- * @param int $post_id Post ID.
- * @return int Baseline revision ID, or 0.
- */
-function fictop_ensure_block_diff_baseline_revision( $post_id ) {
-	$post_id     = absint( $post_id );
-	$baseline_id = fictop_get_block_diff_revision_id( $post_id, '_fictop_block_diff_baseline_revision_id' );
-	if ( $baseline_id > 0 ) {
-		return $baseline_id;
-	}
-
-	$baseline_id = fictop_force_create_post_revision( $post_id );
-	if ( $baseline_id > 0 ) {
-		update_post_meta( $post_id, '_fictop_block_diff_baseline_revision_id', $baseline_id );
-		update_post_meta( $post_id, '_fictop_block_diff_latest_revision_id', $baseline_id );
-	}
-
-	return $baseline_id;
-}
-
-/**
- * Remove blocked-only retained revisions once content is no longer blocked.
- *
- * Stories lose their own retained revisions immediately on unblock. Child
- * chapter revisions are also removed unless a chapter remains individually
- * blocked. Chapters only lose revisions when neither the chapter nor its
- * parent story is blocked anymore.
- *
- * @since 2.3.0
- * @param int $post_id Post ID being unblocked.
- * @return int Number of deleted revisions.
- */
-function fictop_cleanup_unblocked_revisions( $post_id ) {
-	$post = get_post( $post_id );
-	if ( ! $post ) {
-		return 0;
-	}
-
-	$deleted = 0;
-
-	if ( 'fictopolis_story' === $post->post_type ) {
-		$deleted += fictop_delete_post_revisions( $post->ID );
-
-		$chapter_ids = get_posts(
-			array(
-				'post_type'      => 'fictopolis_chapter',
-				'post_parent'    => $post->ID,
-				'post_status'    => 'any',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			)
-		);
-
-		foreach ( array_map( 'absint', $chapter_ids ) as $chapter_id ) {
-			if ( $chapter_id > 0 && ! fictop_is_chapter_blocked( $chapter_id ) ) {
-				$deleted += fictop_delete_post_revisions( $chapter_id );
-			}
-		}
-
-		return $deleted;
-	}
-
-	if ( 'fictopolis_chapter' === $post->post_type ) {
-		$story_id = (int) $post->post_parent;
-		if ( ! fictop_is_chapter_blocked( $post->ID ) && ! ( $story_id > 0 && fictop_is_story_blocked( $story_id ) ) ) {
-			$deleted += fictop_delete_post_revisions( $post->ID );
-		}
-	}
-
-	return $deleted;
-}
-
-/**
- * Capture a lightweight chapter-structure snapshot for a story.
- *
- * Snapshot contains only chapter IDs and titles to detect:
- * - chapter added
- * - chapter deleted
- * - chapter title changed
- *
- * @since 2.4.1
- * @param int $story_id Story ID.
- * @return array<string,string> Map of chapter_id => chapter_title.
- */
-function fictop_get_story_chapter_structure_state( $story_id ) {
-	$story_id = absint( $story_id );
-	if ( $story_id <= 0 ) {
-		return array();
-	}
-
-	$chapters = get_posts(
-		array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => -1,
-			'orderby'        => 'ID',
-			'order'          => 'ASC',
-		)
-	);
-
-	$structure = array();
-	foreach ( (array) $chapters as $chapter ) {
-		if ( ! ( $chapter instanceof WP_Post ) ) {
-			continue;
-		}
-
-		$chapter_id = absint( $chapter->ID );
-		if ( $chapter_id <= 0 ) {
-			continue;
-		}
-
-		$structure[ (string) $chapter_id ] = trim( (string) $chapter->post_title );
-	}
-
-	ksort( $structure, SORT_NUMERIC );
-	return $structure;
-}
-
-/**
- * Normalize chapter structure snapshot into a stable map.
- *
- * @since 2.4.1
- * @param mixed $value Raw chapter structure value.
- * @return array<string,string>
- */
-function fictop_normalize_story_chapter_structure( $value ) {
-	$normalized = array();
-
-	foreach ( (array) $value as $chapter_id => $chapter_title ) {
-		$chapter_id = absint( $chapter_id );
-		if ( $chapter_id <= 0 ) {
-			continue;
-		}
-
-		$normalized[ (string) $chapter_id ] = trim( (string) $chapter_title );
-	}
-
-	ksort( $normalized, SORT_NUMERIC );
-	return $normalized;
-}
-
-/**
- * Build chapter-structure comparison details for the blocked-story table.
- *
- * @since 2.4.1
- * @param array<string,string> $old_structure Baseline chapter map.
- * @param array<string,string> $new_structure Current chapter map.
- * @return array<string,mixed>
- */
-function fictop_build_story_chapter_structure_comparison( $old_structure, $new_structure ) {
-	$old_structure = fictop_normalize_story_chapter_structure( $old_structure );
-	$new_structure = fictop_normalize_story_chapter_structure( $new_structure );
-
-	$added_ids   = array_diff_key( $new_structure, $old_structure );
-	$removed_ids = array_diff_key( $old_structure, $new_structure );
-	$renamed_ids = array();
-
-	foreach ( array_intersect_key( $new_structure, $old_structure ) as $chapter_id => $current_title ) {
-		$baseline_title = isset( $old_structure[ $chapter_id ] ) ? (string) $old_structure[ $chapter_id ] : '';
-		if ( (string) $current_title !== $baseline_title ) {
-			$renamed_ids[] = $chapter_id;
-		}
-	}
-
-	$added_count   = count( $added_ids );
-	$removed_count = count( $removed_ids );
-	$renamed_count = count( $renamed_ids );
-
-	$old_count = count( $old_structure );
-	$new_count = count( $new_structure );
-
-	$old_display = sprintf(
-		/* translators: %d: chapter count */
-		_n( '%d chapter', '%d chapters', $old_count, 'fictopolis' ),
-		$old_count
-	);
-
-	$new_lines   = array();
-	$new_lines[] = sprintf(
-		/* translators: %d: chapter count */
-		_n( '%d chapter', '%d chapters', $new_count, 'fictopolis' ),
-		$new_count
-	);
-
-	if ( $added_count > 0 ) {
-		$new_lines[] = sprintf(
-			/* translators: %d: number of chapters */
-			_n( '%d chapter added', '%d chapters added', $added_count, 'fictopolis' ),
-			$added_count
-		);
-	}
-
-	if ( $removed_count > 0 ) {
-		$new_lines[] = sprintf(
-			/* translators: %d: number of chapters */
-			_n( '%d chapter removed', '%d chapters removed', $removed_count, 'fictopolis' ),
-			$removed_count
-		);
-	}
-
-	if ( $renamed_count > 0 ) {
-		$new_lines[] = sprintf(
-			/* translators: %d: number of chapters */
-			_n( '%d chapter title changed', '%d chapter titles changed', $renamed_count, 'fictopolis' ),
-			$renamed_count
-		);
-	}
-
-	return array(
-		'changed'        => ( $added_count + $removed_count + $renamed_count ) > 0,
-		'old_normalized' => $old_structure,
-		'new_normalized' => $new_structure,
-		'old_display'    => $old_display,
-		'new_display'    => implode( "\n", $new_lines ),
-	);
-}
-
-/**
- * Build the canonical snapshot state for a blocked story.
- *
- * @since 2.3.0
- * @param int $post_id Story ID.
- * @return array
- */
-function fictop_get_story_block_snapshot_state( $post_id ) {
-	$story = get_post( $post_id );
-	if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
-		return array();
-	}
-
-	$genre_terms  = wp_get_object_terms( $post_id, 'fictopolis_genre' );
-	$status_terms = wp_get_object_terms( $post_id, 'fictopolis_status' );
-	$fandom_ids   = class_exists( 'Fictop_Fandoms' ) && method_exists( 'Fictop_Fandoms', 'get_story_fandom_ids' )
-		? Fictop_Fandoms::get_story_fandom_ids( $post_id )
-		: array();
-	$fandom_rows  = class_exists( 'Fictop_Fandoms' ) && method_exists( 'Fictop_Fandoms', 'get_story_fandom_labels' )
-		? Fictop_Fandoms::get_story_fandom_labels( $post_id )
-		: array();
-	$warning_rows = class_exists( 'Fictop_Warnings' ) && method_exists( 'Fictop_Warnings', 'get_story_warnings' )
-		? Fictop_Warnings::get_story_warnings( $post_id )
-		: array();
-	$language_id  = class_exists( 'Fictop_Languages' ) && method_exists( 'Fictop_Languages', 'get_story_language_id' )
-		? Fictop_Languages::get_story_language_id( $post_id )
-		: null;
-	$language_label = class_exists( 'Fictop_Languages' ) && method_exists( 'Fictop_Languages', 'get_story_language_label' )
-		? Fictop_Languages::get_story_language_label( $post_id, true )
-		: '';
-	$cover_image_id = get_post_thumbnail_id( $post_id );
-	$cover_image_id = $cover_image_id ? absint( $cover_image_id ) : 0;
-	$cover_image_url = $cover_image_id ? wp_get_attachment_image_url( $cover_image_id, 'medium' ) : '';
-
-	$genre_ids = is_wp_error( $genre_terms ) ? array() : array_map( 'absint', wp_list_pluck( $genre_terms, 'term_id' ) );
-	$genre_names = is_wp_error( $genre_terms ) ? array() : array_map( 'strval', wp_list_pluck( $genre_terms, 'name' ) );
-	$status_ids = is_wp_error( $status_terms ) ? array() : array_map( 'absint', wp_list_pluck( $status_terms, 'term_id' ) );
-	$status_names = is_wp_error( $status_terms ) ? array() : array_map( 'strval', wp_list_pluck( $status_terms, 'name' ) );
-	$fandom_ids = array_map( 'absint', (array) $fandom_ids );
-	$fandom_labels = array();
-	foreach ( (array) $fandom_rows as $row ) {
-		if ( is_array( $row ) && ! empty( $row['label'] ) ) {
-			$fandom_labels[] = (string) $row['label'];
-		}
-	}
-
-	$warning_ids = array();
-	$warning_names = array();
-	foreach ( (array) $warning_rows as $row ) {
-		if ( ! empty( $row['id'] ) ) {
-			$warning_ids[] = absint( $row['id'] );
-		}
-		if ( ! empty( $row['name'] ) ) {
-			$warning_names[] = (string) $row['name'];
-		}
-	}
-
-	sort( $genre_ids );
-	sort( $genre_names );
-	sort( $status_ids );
-	sort( $status_names );
-	sort( $fandom_ids );
-	sort( $fandom_labels );
-	sort( $warning_ids );
-	sort( $warning_names );
-
-	return array(
-		'post_title'            => (string) $story->post_title,
-		'post_excerpt'          => (string) $story->post_excerpt,
-		'post_content'          => (string) $story->post_content,
-		'chapter_structure'     => fictop_get_story_chapter_structure_state( $post_id ),
-		'genre_ids'             => $genre_ids,
-		'genre_names'           => $genre_names,
-		'status_ids'            => $status_ids,
-		'status_names'          => $status_names,
-		'fandom_ids'            => $fandom_ids,
-		'fandom_labels'         => $fandom_labels,
-		'warning_ids'           => $warning_ids,
-		'warning_names'         => $warning_names,
-		'language_id'           => $language_id ? absint( $language_id ) : 0,
-		'language_label'        => (string) $language_label,
-		'licence'               => (string) get_post_meta( $post_id, '_fictop_licence', true ),
-		'age_rating'            => (string) get_post_meta( $post_id, '_fictop_age_rating', true ),
-		'cover_image_id'        => $cover_image_id,
-		'cover_image_url'       => $cover_image_url ? (string) $cover_image_url : '',
-		'author_notes_enabled'  => '1' === (string) get_post_meta( $post_id, '_fictop_author_notes_enabled', true ) ? '1' : '0',
-		'author_notes_position' => 'above' === (string) get_post_meta( $post_id, '_fictop_author_notes_position', true ) ? 'above' : 'below',
-		'author_notes'          => (string) get_post_meta( $post_id, '_fictop_author_notes', true ),
-		'is_original_work'      => '1' === (string) get_post_meta( $post_id, '_fictop_is_original_work', true ) ? '1' : '0',
-	);
-}
-
-/**
- * Create the canonical snapshot stored when a story is blocked.
- *
- * @since 2.3.0
- * @param int $post_id Story ID.
- * @return bool
- */
-function fictop_create_block_snapshot( $post_id ) {
-	$snapshot = fictop_get_story_block_snapshot_state( $post_id );
-	if ( empty( $snapshot ) ) {
-		return false;
-	}
-
-	$snapshot['snapshot_time'] = time();
-	return false !== update_post_meta( $post_id, '_fictop_block_snapshot', wp_slash( wp_json_encode( $snapshot ) ) );
-}
-
-/**
- * Get a decoded block snapshot from post meta.
- *
- * @since 2.3.0
- * @param int $post_id Story ID.
- * @return array
- */
-function fictop_get_block_snapshot( $post_id ) {
-	$raw_snapshot = get_post_meta( $post_id, '_fictop_block_snapshot', true );
-
-	if ( is_array( $raw_snapshot ) ) {
-		return fictop_repair_block_snapshot_unicode_sequences( $raw_snapshot );
-	}
-
-	if ( ! is_string( $raw_snapshot ) || '' === $raw_snapshot ) {
-		return array();
-	}
-
-	$decoded = json_decode( $raw_snapshot, true );
-	return is_array( $decoded ) ? fictop_repair_block_snapshot_unicode_sequences( $decoded ) : array();
-}
-
-/**
- * Repair legacy snapshot strings where WordPress stripped JSON unicode slashes.
- *
- * Older snapshots could be stored with bare `uXXXX` sequences like `Romu00e2nu0103`
- * because post meta writes unslash JSON strings. This normalizes those values after
- * decoding so comparison output stays readable.
- *
- * @since 2.3.0
- * @param mixed $value Snapshot value.
- * @return mixed
- */
-function fictop_repair_block_snapshot_unicode_sequences( $value ) {
-	if ( is_array( $value ) ) {
-		foreach ( $value as $key => $item ) {
-			$value[ $key ] = fictop_repair_block_snapshot_unicode_sequences( $item );
-		}
-
-		return $value;
-	}
-
-	if ( ! is_string( $value ) || ! preg_match( '/(?<!\\\\)u[0-9a-fA-F]{4}/', $value ) ) {
-		return $value;
-	}
-
-	$repaired = preg_replace( '/(?<!\\\\)u([0-9a-fA-F]{4})/', '\\\\u$1', $value );
-	if ( ! is_string( $repaired ) || $repaired === $value ) {
-		return $value;
-	}
-
-	$json_string = '"' . str_replace(
-		array( '"', "\n", "\r", "\t", "\f", "\b" ),
-		array( '\"', '\n', '\r', '\t', '\f', '\b' ),
-		$repaired
-	) . '"';
-	$decoded = json_decode( $json_string, true );
-
-	return is_string( $decoded ) ? $decoded : $value;
-}
-
-/**
- * Normalize a list-like snapshot value.
- *
- * @since 2.3.0
- * @param mixed $value Raw list value.
- * @return string[]
- */
-function fictop_normalize_block_snapshot_list( $value ) {
-	$normalized = array();
-
-	foreach ( (array) $value as $item ) {
-		$item = trim( (string) $item );
-		if ( '' !== $item ) {
-			$normalized[] = $item;
-		}
-	}
-
-	sort( $normalized );
-	return array_values( array_unique( $normalized ) );
-}
-
-/**
- * Build normalized comparison rows for a blocked story snapshot.
- *
- * @since 2.3.0
- * @param int $post_id Story ID.
- * @return array<int,array<string,mixed>>
- */
-function fictop_get_block_comparison_rows( $post_id ) {
-	$snapshot = fictop_get_block_snapshot( $post_id );
-	$current  = fictop_get_story_block_snapshot_state( $post_id );
-
-	if ( empty( $snapshot ) || empty( $current ) ) {
-		return array();
-	}
-
-	$field_map = array(
-		'post_title'            => array( 'label' => __( 'Title', 'fictopolis' ), 'type' => 'text' ),
-		'post_excerpt'          => array( 'label' => __( 'Introduction', 'fictopolis' ), 'type' => 'longtext' ),
-		'post_content'          => array( 'label' => __( 'Content', 'fictopolis' ), 'type' => 'longtext' ),
-		'chapter_structure'     => array( 'label' => __( 'Chapters', 'fictopolis' ), 'type' => 'chapter_structure' ),
-		'genre_names'           => array( 'label' => __( 'Genres', 'fictopolis' ), 'type' => 'list' ),
-		'status_names'          => array( 'label' => __( 'Statuses', 'fictopolis' ), 'type' => 'list' ),
-		'fandom_labels'         => array( 'label' => __( 'Fandoms', 'fictopolis' ), 'type' => 'list' ),
-		'warning_names'         => array( 'label' => __( 'Warnings', 'fictopolis' ), 'type' => 'list' ),
-		'language_label'        => array( 'label' => __( 'Language', 'fictopolis' ), 'type' => 'text' ),
-		'licence'               => array( 'label' => __( 'Licence', 'fictopolis' ), 'type' => 'text' ),
-		'age_rating'            => array( 'label' => __( 'Age Rating', 'fictopolis' ), 'type' => 'text' ),
-		'cover_image_url'       => array( 'label' => __( 'Cover Image', 'fictopolis' ), 'type' => 'image', 'id_key' => 'cover_image_id' ),
-		'author_notes_enabled'  => array( 'label' => __( 'Author Notes Enabled', 'fictopolis' ), 'type' => 'boolean' ),
-		'author_notes_position' => array( 'label' => __( 'Author Notes Position', 'fictopolis' ), 'type' => 'text' ),
-		'author_notes'          => array( 'label' => __( 'Author Notes', 'fictopolis' ), 'type' => 'longtext' ),
-		'is_original_work'      => array( 'label' => __( 'Original Work', 'fictopolis' ), 'type' => 'boolean' ),
-	);
-
-	$rows = array();
-
-	foreach ( $field_map as $field_key => $field_config ) {
-		$type = $field_config['type'];
-		$old_value = isset( $snapshot[ $field_key ] ) ? $snapshot[ $field_key ] : '';
-		$new_value = isset( $current[ $field_key ] ) ? $current[ $field_key ] : '';
-
-		switch ( $type ) {
-			case 'chapter_structure':
-				if ( ! array_key_exists( $field_key, $snapshot ) ) {
-					$old_normalized = array();
-					$new_normalized = array();
-					$old_display = '';
-					$new_display = '';
-					$changed = false;
-					break;
-				}
-
-				$chapter_comparison = fictop_build_story_chapter_structure_comparison( $old_value, $new_value );
-				$old_normalized = $chapter_comparison['old_normalized'];
-				$new_normalized = $chapter_comparison['new_normalized'];
-				$old_display = (string) $chapter_comparison['old_display'];
-				$new_display = (string) $chapter_comparison['new_display'];
-				$changed = ! empty( $chapter_comparison['changed'] );
-				break;
-
-			case 'list':
-				$old_normalized = fictop_normalize_block_snapshot_list( $old_value );
-				$new_normalized = fictop_normalize_block_snapshot_list( $new_value );
-				$old_display = empty( $old_normalized ) ? '' : implode( ', ', $old_normalized );
-				$new_display = empty( $new_normalized ) ? '' : implode( ', ', $new_normalized );
-				$changed = $old_normalized !== $new_normalized;
-				break;
-
-			case 'boolean':
-				$old_normalized = '1' === (string) $old_value ? '1' : '0';
-				$new_normalized = '1' === (string) $new_value ? '1' : '0';
-				$old_display = '1' === $old_normalized ? __( 'Yes', 'fictopolis' ) : __( 'No', 'fictopolis' );
-				$new_display = '1' === $new_normalized ? __( 'Yes', 'fictopolis' ) : __( 'No', 'fictopolis' );
-				$changed = $old_normalized !== $new_normalized;
-				break;
-
-			case 'image':
-				$id_key = $field_config['id_key'];
-				$old_id = isset( $snapshot[ $id_key ] ) ? absint( $snapshot[ $id_key ] ) : 0;
-				$new_id = isset( $current[ $id_key ] ) ? absint( $current[ $id_key ] ) : 0;
-				$old_normalized = (string) $old_value;
-				$new_normalized = (string) $new_value;
-				$old_display = $old_normalized;
-				$new_display = $new_normalized;
-				$changed = $old_id !== $new_id || $old_normalized !== $new_normalized;
-				break;
-
-			case 'longtext':
-			case 'text':
-			default:
-				$old_normalized = trim( (string) $old_value );
-				$new_normalized = trim( (string) $new_value );
-				$old_display = $old_normalized;
-				$new_display = $new_normalized;
-				$changed = $old_normalized !== $new_normalized;
-				break;
-		}
-
-		$rows[] = array(
-			'key'            => $field_key,
-			'label'          => $field_config['label'],
-			'type'           => $type,
-			'changed'        => $changed,
-			'old_value'      => $old_display,
-			'new_value'      => $new_display,
-			'old_normalized' => $old_normalized,
-			'new_normalized' => $new_normalized,
-		);
-	}
-
-	return $rows;
-}
-
-/**
- * Determine whether a blocked story has saved modifications versus its snapshot.
- *
- * @since 2.3.0
- * @param int $post_id Story ID.
- * @return bool
- */
-function fictop_story_has_block_snapshot_changes( $post_id ) {
-	$post_id = absint( $post_id );
-	if ( $post_id <= 0 ) {
-		return false;
-	}
-
-	$snapshot = fictop_get_block_snapshot( $post_id );
-	if ( empty( $snapshot ) ) {
-		return false;
-	}
-
-	$rows = fictop_get_block_comparison_rows( $post_id );
-	foreach ( $rows as $row ) {
-		if ( ! empty( $row['changed'] ) ) {
-			return true;
-		}
-	}
-
-	return false;
-}
-
-/**
- * Get the WordPress revision comparison URL for blocked-content baseline/current pair.
- *
- * @since 2.3.0
- * @param int $post_id Post ID.
- * @return string
- */
-function fictop_get_revision_compare_url( $post_id ) {
-	$post_id     = absint( $post_id );
-	$baseline_id = fictop_get_block_diff_revision_id( $post_id, '_fictop_block_diff_baseline_revision_id' );
-	$latest_id   = fictop_get_block_diff_revision_id( $post_id, '_fictop_block_diff_latest_revision_id' );
-
-	if ( $baseline_id <= 0 ) {
-		return '';
-	}
-
-	if ( $latest_id > 0 && $latest_id !== $baseline_id ) {
-		return admin_url(
-			add_query_arg(
-				array(
-					'from' => $baseline_id,
-					'to'   => $latest_id,
-				),
-				'revision.php'
-			)
-		);
-	}
-
-	return admin_url( 'revision.php?revision=' . $baseline_id );
-}
-
-/**
- * Determine whether a blocked story has any moderator-reviewable saved changes.
- *
- * Uses only story snapshot differences (including chapter structure changes).
- *
- * @since 2.4.0
- * @param int $story_id Story ID.
- * @return bool
- */
-function fictop_story_has_reviewable_modifications( $story_id ) {
-	$story_id = absint( $story_id );
-	if ( $story_id <= 0 ) {
-		return false;
-	}
-
-	return fictop_story_has_block_snapshot_changes( $story_id );
-}
-
-/**
  * Disable WordPress revisions for fanfiction stories and chapters.
  *
- * Blocked moderation review uses the block snapshot plus current saved content.
+ * Fictop_Block_Review saves its own revisions while a story or chapter is blocked.
  *
  * @since 2.3.0
  * @param int         $num  Number of revisions to keep.
@@ -2201,18 +1469,29 @@ function fictop_get_dashboard_url( $tab = '' ) {
  * @return string
  */
 function fictop_get_chapter_notification_label( $chapter ) {
-	$type = get_post_meta( $chapter->ID, '_fictop_chapter_type', true );
+	return fictop_get_chapter_label( get_post_meta( $chapter->ID, '_fictop_chapter_type', true ), get_post_meta( $chapter->ID, '_fictop_chapter_number', true ), $chapter->post_title );
+}
 
+/**
+ * Name a chapter by its type, number and title.
+ *
+ * @since 1.0.84
+ * @param string     $type   Chapter type.
+ * @param string|int $number Chapter number.
+ * @param string     $title  Chapter title.
+ * @return string
+ */
+function fictop_get_chapter_label( $type, $number, $title ) {
 	if ( 'prologue' === $type ) {
 		$label = __( 'Prologue', 'fictopolis' );
 	} elseif ( 'epilogue' === $type ) {
 		$label = __( 'Epilogue', 'fictopolis' );
 	} else {
 		/* translators: %s: chapter number */
-		$label = sprintf( __( 'Chapter %s', 'fictopolis' ), get_post_meta( $chapter->ID, '_fictop_chapter_number', true ) );
+		$label = sprintf( __( 'Chapter %s', 'fictopolis' ), $number );
 	}
 
-	return '' === $chapter->post_title ? $label : $label . ': ' . $chapter->post_title;
+	return '' === $title ? $label : $label . ': ' . $title;
 }
 
 /**
@@ -6426,12 +5705,17 @@ function fictop_render_restriction_notice( $target_type, $target_id, $page_conte
 		return;
 	}
 
+	if ( 'user' !== $target_type && Fictop_Block_Review::can_correct( $target_id ) ) {
+		echo Fictop_Block_Review::get_notice( $target_id, $page_context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+		fictop_render_moderation_message_modal();
+		return;
+	}
+
 	$context = fictop_get_restriction_context( $target_type, $target_id );
 	if ( empty( $context['is_restricted'] ) ) {
 		return;
 	}
 
-	$context['page_context'] = $page_context;
 	fictop_render_restriction_banner( $context, $nav_buttons );
 }
 
@@ -6453,9 +5737,6 @@ function fictop_render_restriction_banner( $context, $nav_buttons = array() ) {
 	$has_unread_reply = ! empty( $context['has_unread_moderator_reply'] );
 	$target_type      = esc_attr( $context['target_type'] );
 	$target_id        = absint( $context['target_id'] );
-	$page_context     = isset( $context['page_context'] ) ? sanitize_key( (string) $context['page_context'] ) : '';
-	$current_user_id  = get_current_user_id();
-	$is_owner_view    = $current_user_id > 0 && ! empty( $context['owner_id'] ) && (int) $context['owner_id'] === (int) $current_user_id;
 	$message_blacklisted = is_user_logged_in() && class_exists( 'Fictop_Blacklist' )
 		? Fictop_Blacklist::is_message_sender_blacklisted( get_current_user_id() )
 		: false;
@@ -6463,27 +5744,11 @@ function fictop_render_restriction_banner( $context, $nav_buttons = array() ) {
 	switch ( $restriction_type ) {
 		case 'story_blocked':
 			$title = __( 'Story Blocked', 'fictopolis' );
-			if ( 'edit-story' === $page_context && $is_owner_view ) {
-				$info = __( 'Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving.', 'fictopolis' );
-			} elseif ( 'edit-chapter' === $page_context && $is_owner_view ) {
-				$info = __( 'This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving.', 'fictopolis' );
-			} else {
-				$info = __( 'You can still view your story, but editing and visibility changes are disabled until the block is lifted.', 'fictopolis' );
-				if ( $is_owner_view ) {
-					$info .= ' ' . __( 'Moderation can access your latest saved version. Send a moderation message to prompt review.', 'fictopolis' );
-				}
-			}
+			$info  = __( 'You can still view your story, but editing and visibility changes are disabled until the block is lifted.', 'fictopolis' );
 			break;
 		case 'chapter_blocked':
 			$title = __( 'Chapter Blocked', 'fictopolis' );
-			if ( 'edit-chapter' === $page_context && $is_owner_view ) {
-				$info = __( 'This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving.', 'fictopolis' );
-			} else {
-				$info = __( 'You can still view this chapter, but editing and visibility actions are disabled until the block is lifted.', 'fictopolis' );
-				if ( $is_owner_view ) {
-					$info .= ' ' . __( 'Moderation can access your latest saved version. Send a moderation message to prompt review.', 'fictopolis' );
-				}
-			}
+			$info  = __( 'You can still view this chapter, but editing and visibility actions are disabled until the block is lifted.', 'fictopolis' );
 			break;
 		case 'user_suspended':
 			$title = __( 'Account Suspended', 'fictopolis' );

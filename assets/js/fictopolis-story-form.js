@@ -1474,7 +1474,10 @@
 						statusBadge.textContent = data.status_label;
 					}
 
-					if (data.post_status) {
+					if (data.block_notice) {
+						FictopBlockNotice.replace(data.block_notice);
+						submitter.textContent = originalButtonLabel;
+					} else if (data.post_status) {
 						syncStoryActionButtons(data.post_status, data.edit_url || data.redirect_url || '');
 					}
 					shouldRestoreSubmitterLabel = false;

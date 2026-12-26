@@ -32,32 +32,6 @@ class ModerationTest extends Fictop_Test_Case {
 		parent::tear_down();
 	}
 
-	/**
-	 * Call an AJAX handler and get its answer.
-	 */
-	private function ajax( $callback, $data ) {
-		$_POST    = $data;
-		$_REQUEST = $data;
-		$stop     = static function () {
-			return static function () {
-				throw new WPDieException( 'stop' );
-			};
-		};
-		add_filter( 'wp_doing_ajax', '__return_true' );
-		add_filter( 'wp_die_ajax_handler', $stop );
-		ob_start();
-		try {
-			call_user_func( $callback );
-		} catch ( WPDieException $e ) {
-			unset( $e );
-		}
-		$answer = json_decode( ob_get_clean(), true );
-		remove_filter( 'wp_doing_ajax', '__return_true' );
-		remove_filter( 'wp_die_ajax_handler', $stop );
-
-		return $answer;
-	}
-
 	private function user_action( $action, $user_id, $data = array() ) {
 		return $this->ajax(
 			array( 'Fictop_Users_Admin', "ajax_{$action}_user" ),

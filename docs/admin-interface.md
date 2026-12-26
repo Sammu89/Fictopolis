@@ -131,5 +131,6 @@ The Reports tab is a `WP_List_Table` (`Fictop_Moderation_Table`) with one row fo
 - `Fictop_Moderation_Ajax::ajax_decide_reports()` blocks, ignores or deletes. It takes one or more rows, and works on all the reports of each one. Without a reason, as in the actions for several rows, a block has the reason of most reports.
 - Collections cannot be blocked: moderators edit or delete them.
 - "Write to the author" uses the direct conversation with moderation. The answer arrives in Author Messages.
+- In Author Messages, a story or chapter whose author asks for a new review shows what changed since the block, with "Unblock" and "Ask for new corrections" (`Fictop_Block_Review`).
 
 Everything that moderators decide stays in the Log.

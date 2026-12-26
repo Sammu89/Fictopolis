@@ -658,7 +658,8 @@ class Fictop_Story_Handler {
 			$story = get_post( $story_id );
 
 			// Check permissions
-			if ( ! $story || ! fictop_current_user_can_edit( 'story', $story_id ) ) {
+			$is_correction = $story && ! fictop_current_user_can_edit( 'story', $story_id );
+			if ( ! $story || ( $is_correction && ! Fictop_Block_Review::can_correct( $story_id ) ) ) {
 				if ( $is_ajax ) {
 					wp_send_json_error( array(
 						'message' => __( 'You do not have permission to edit this story.', 'fictopolis' ),
@@ -666,6 +667,12 @@ class Fictop_Story_Handler {
 					) );
 				}
 				wp_die( esc_html__( 'You do not have permission to edit this story.', 'fictopolis' ) );
+			}
+
+			// The correction of a blocked story changes neither its visibility nor its date
+			if ( $is_correction ) {
+				$form_action       = 'update';
+				$publish_date_data = null;
 			}
 
 			// Determine post status based on action
@@ -908,8 +915,14 @@ class Fictop_Story_Handler {
 				$success_message = ( 'add_chapter' === $form_action )
 					? __( 'Story updated. You can now add a chapter.', 'fictopolis' )
 					: __( 'Story updated successfully!', 'fictopolis' );
+				if ( $is_correction ) {
+					$status_class    = 'blocked';
+					$status_label    = __( 'Blocked', 'fictopolis' );
+					$success_message = __( 'Correction saved. Readers still do not see it.', 'fictopolis' );
+				}
 
 				wp_send_json_success( array(
+					'block_notice'    => $is_correction ? Fictop_Block_Review::get_notice( $story_id, 'edit-story' ) : '',
 					'message'         => $success_message,
 					'story_id'        => $story_id,
 					'post_status'     => $final_status,

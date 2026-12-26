@@ -191,6 +191,7 @@ msgstr "名前"
 msgid "Slug"
 msgstr "スラッグ"
 
+#: includes/class-fictop-block-review.php:453
 #: includes/class-fictop-display.php:70
 #: includes/class-fictop-pieces.php:62
 #: includes/class-fictop-privacy.php:204
@@ -200,7 +201,7 @@ msgstr "スラッグ"
 #: includes/class-fictop-taxonomies.php:242
 #: includes/shortcodes/class-fictop-shortcodes-search.php:421
 #: templates/template-series-form.php:57
-#: templates/template-story-form.php:633
+#: templates/template-story-form.php:637
 #: assets/js/fictop-search-bar-frontend.js:387
 msgid "Status"
 msgstr "ステータス"
@@ -937,19 +938,6 @@ msgstr "ブロック解除"
 msgid "Ignore"
 msgstr "却下"
 
-#: includes/class-fictop-admin.php:346
-#: includes/class-fictop-messages-table.php:518
-msgid "Review modifications"
-msgstr "変更を確認"
-
-#: includes/class-fictop-admin.php:347
-msgid "Hide review"
-msgstr "確認を閉じる"
-
-#: includes/class-fictop-admin.php:348
-msgid "Loading review..."
-msgstr "確認内容を読み込み中..."
-
 #: includes/class-fictop-admin.php:349
 msgid "Author Message"
 msgstr "作者からのメッセージ"
@@ -1669,62 +1657,11 @@ msgstr "モデレーションからダイレクトメッセージが届きまし
 msgid "Message sent successfully."
 msgstr "メッセージを送信しました。"
 
-#: includes/class-fictop-ajax-handlers.php:1957
-msgid "No cover image"
-msgstr "表紙画像なし"
-
-#: includes/class-fictop-ajax-handlers.php:1963
-msgid "Cover image preview"
-msgstr "表紙画像のプレビュー"
-
-#: includes/class-fictop-ajax-handlers.php:1964
-msgid "Open image"
-msgstr "画像を開く"
-
-#: includes/class-fictop-ajax-handlers.php:1971
 #: includes/class-fictop-stories-table.php:372
 #: includes/class-fictop-wizard.php:1113
 #: includes/class-fictop-wizard.php:1132
 msgid "None"
 msgstr "なし"
-
-#: includes/class-fictop-ajax-handlers.php:2005
-msgid "Blocked Story Comparison"
-msgstr "ブロックされた作品の比較"
-
-#. translators: %s: formatted snapshot date
-#: includes/class-fictop-ajax-handlers.php:2011
-#, php-format
-msgid "Baseline captured on %s."
-msgstr "%s に保存された基準バージョン。"
-
-#: includes/class-fictop-ajax-handlers.php:2018
-msgid "Open WordPress revision comparison"
-msgstr "WordPress のリビジョン比較を開く"
-
-#: includes/class-fictop-ajax-handlers.php:2025
-msgid "Field"
-msgstr "項目"
-
-#: includes/class-fictop-ajax-handlers.php:2026
-msgid "Blocked Snapshot"
-msgstr "ブロック時のバージョン"
-
-#: includes/class-fictop-ajax-handlers.php:2027
-msgid "Current Version"
-msgstr "現在のバージョン"
-
-#: includes/class-fictop-ajax-handlers.php:2049
-msgid "No text diff output is available for this field."
-msgstr "この項目のテキスト比較はありません。"
-
-#: includes/class-fictop-ajax-handlers.php:2066
-msgid "No changes were detected between the snapshot and the current story state."
-msgstr "保存されたバージョンと現在の作品に違いは見つかりませんでした。"
-
-#: includes/class-fictop-ajax-handlers.php:2084
-msgid "Invalid message."
-msgstr "無効なメッセージです。"
 
 #: includes/class-fictop-ajax-handlers.php:2090
 #: includes/class-fictop-ajax-handlers.php:2236
@@ -1736,18 +1673,6 @@ msgstr "エラーが発生しました。"
 #: includes/class-fictop-ajax-handlers.php:2239
 msgid "Message not found."
 msgstr "メッセージが見つかりません。"
-
-#: includes/class-fictop-ajax-handlers.php:2098
-msgid "No blocked-story comparison is available for this message."
-msgstr "このメッセージに対応するブロック作品の比較はありません。"
-
-#: includes/class-fictop-ajax-handlers.php:2104
-msgid "No block snapshot was found for this story."
-msgstr "この作品のブロック時のバージョンが見つかりません。"
-
-#: includes/class-fictop-ajax-handlers.php:2115
-msgid "No saved modifications were detected yet."
-msgstr "保存された変更はまだありません。"
 
 #: includes/class-fictop-ajax-handlers.php:2139
 #: includes/class-fictop-ajax-handlers.php:2221
@@ -1817,14 +1742,15 @@ msgstr "ブロックの詳細は500文字以内で入力してください。"
 msgid "Chapter blocked successfully."
 msgstr "章をブロックしました。"
 
-#: includes/class-fictop-ajax-handlers.php:2211
-#: includes/class-fictop-core.php:2076
-#: includes/class-fictop-messages-table.php:397
+#: includes/class-fictop-ajax-handlers.php:2018
+#: includes/class-fictop-core.php:2078
+#: includes/class-fictop-messages-table.php:363
 #: includes/class-fictop-stories-table.php:323
+#: includes/handlers/class-fictop-story-handler.php:920
 #: templates/dashboard/write.php:159
-#: templates/template-chapter-form.php:440
-#: templates/template-story-form.php:404
-#: templates/template-story-form.php:1471
+#: templates/template-chapter-form.php:434
+#: templates/template-story-form.php:408
+#: templates/template-story-form.php:1477
 msgid "Blocked"
 msgstr "ブロック済み"
 
@@ -1911,7 +1837,8 @@ msgstr "アカウントの利用停止についてモデレーターから返信
 msgid "Unread"
 msgstr "未読"
 
-#: includes/class-fictop-ajax-handlers.php:2447
+#: includes/class-fictop-ajax-handlers.php:2275
+#: includes/class-fictop-block-review.php:495
 #: templates/dashboard/notifications.php:54
 #: assets/js/fictopolis-admin.js:217
 msgid "Deleted"
@@ -2289,15 +2216,15 @@ msgstr "場所"
 msgid "Moderated By"
 msgstr "モデレーション担当"
 
+#: includes/class-fictop-block-review.php:449
 #: includes/class-fictop-blocks-table.php:176
-#: includes/class-fictop-messages-table.php:121
+#: includes/class-fictop-messages-table.php:82
 #: includes/class-fictop-privacy.php:215
-#: includes/functions.php:1386
 #: includes/widgets/class-fictop-widget.php:138
 #: templates/template-collection-form.php:122
 #: templates/template-series-form.php:155
-#: templates/template-story-form.php:1433
-#: templates/template-story-form.php:1486
+#: templates/template-story-form.php:1439
+#: templates/template-story-form.php:1492
 #: assets/js/fictopolis-admin.js:224
 msgid "Title"
 msgstr "タイトル"
@@ -2974,20 +2901,18 @@ msgstr "アカウントが利用停止になりました。"
 msgid "You can view your content but cannot create or edit stories."
 msgstr "自分のコンテンツは見られますが、作品の作成と編集はできません。"
 
-#: includes/class-fictop-core.php:1602
-#: includes/functions.php:6528
-#: templates/dashboard/write.php:194
+#: includes/class-fictop-block-review.php:703
+#: includes/class-fictop-core.php:1604
+#: includes/functions.php:5780
 msgid "Messaging Unavailable"
 msgstr "メッセージを利用できません"
 
-#: includes/class-fictop-core.php:1613
 #: includes/class-fictop-core.php:1615
-#: includes/class-fictop-core.php:2046
-#: includes/functions.php:6538
-#: includes/functions.php:6540
+#: includes/class-fictop-core.php:1617
+#: includes/class-fictop-core.php:2048
+#: includes/functions.php:5790
+#: includes/functions.php:5792
 #: templates/dashboard/notifications.php:34
-#: templates/dashboard/write.php:203
-#: templates/dashboard/write.php:205
 msgid "Open Moderation Chat"
 msgstr "モデレーションとの会話を開く"
 
@@ -3392,13 +3317,12 @@ msgstr "閲覧数"
 
 #: includes/admin/class-fictop-start-admin.php:57
 #: includes/class-fictop-moderation-table.php:93
-#: includes/class-fictop-moderation.php:253
+#: includes/class-fictop-moderation.php:254
 #: includes/class-fictop-pieces.php:81
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
-#: includes/functions.php:1389
 #: includes/widgets/class-fictop-widget-chapters.php:24
-#: templates/template-story-form.php:1382
+#: templates/template-story-form.php:1388
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
 msgid "Chapters"
@@ -3521,15 +3445,14 @@ msgstr "プロフィール、シリーズ、コレクション、ホームペー
 msgid "Cover"
 msgstr "表紙"
 
+#: includes/class-fictop-block-review.php:454
 #: includes/class-fictop-display.php:67
 #: includes/class-fictop-display.php:102
 #: includes/class-fictop-pieces.php:72
-#: includes/class-fictop-taxonomies-admin.php:116
-#: includes/class-fictop-taxonomies-admin.php:779
+#: includes/class-fictop-taxonomies-admin.php:89
 #: includes/fictop-story-card.php:1127
-#: includes/functions.php:1392
-#: includes/functions.php:3790
-#: includes/functions.php:5250
+#: includes/functions.php:3102
+#: includes/functions.php:4545
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:117
 msgid "Fandoms"
 msgstr "ファンダム"
@@ -3568,27 +3491,26 @@ msgstr "平均評価"
 msgid "Summary"
 msgstr "あらすじ"
 
+#: includes/class-fictop-block-review.php:452
 #: includes/class-fictop-display.php:74
 #: includes/class-fictop-display.php:92
 #: includes/class-fictop-pieces.php:71
-#: includes/class-fictop-taxonomies-admin.php:104
-#: includes/class-fictop-taxonomies-admin.php:543
+#: includes/class-fictop-taxonomies-admin.php:70
 #: includes/class-fictop-taxonomies.php:182
 #: includes/class-fictop-taxonomies.php:184
 #: includes/fictop-story-card.php:1190
-#: includes/functions.php:1390
-#: includes/functions.php:5240
+#: includes/functions.php:4535
 #: includes/shortcodes/class-fictop-shortcodes-search.php:442
-#: templates/template-story-form.php:602
+#: templates/template-story-form.php:606
 msgid "Genres"
 msgstr "ジャンル"
 
+#: includes/class-fictop-block-review.php:456
 #: includes/class-fictop-display.php:75
 #: includes/class-fictop-display.php:101
 #: includes/class-fictop-pieces.php:74
 #: includes/fictop-story-card.php:1220
-#: includes/functions.php:1393
-#: includes/functions.php:5252
+#: includes/functions.php:4564
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr "警告"
@@ -3598,7 +3520,8 @@ msgstr "警告"
 msgid "Other categories"
 msgstr "その他のカテゴリー"
 
-#: includes/admin/class-fictop-options-admin.php:213
+#: includes/admin/class-fictop-options-admin.php:349
+#: includes/class-fictop-block-review.php:459
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/class-fictop-pieces.php:75
@@ -3606,15 +3529,15 @@ msgstr "その他のカテゴリー"
 msgid "Tags"
 msgstr "タグ"
 
+#: includes/class-fictop-block-review.php:457
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
 #: includes/class-fictop-pieces.php:76
 #: includes/fictop-story-card.php:1230
 #: includes/fictop-story-card.php:1231
-#: includes/functions.php:1394
 #: includes/shortcodes/class-fictop-shortcodes-search.php:470
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:140
-#: templates/template-story-form.php:736
+#: templates/template-story-form.php:740
 #: assets/js/fictop-search-bar-frontend.js:389
 msgid "Language"
 msgstr "言語"
@@ -3638,11 +3561,11 @@ msgstr "作品ページ"
 msgid "Views, words, likes and rating also leave the list of chapters. The title, the author, the dates, the status, the summary and the chapters always show."
 msgstr "閲覧数、文字数、いいね、評価は章の一覧からも消えます。タイトル、作者、日付、ステータス、あらすじ、章は常に表示されます。"
 
-#: includes/admin/class-fictop-options-admin.php:218
+#: includes/admin/class-fictop-options-admin.php:355
+#: includes/class-fictop-block-review.php:458
 #: includes/class-fictop-display.php:104
-#: includes/functions.php:1395
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:209
-#: templates/template-story-form.php:505
+#: templates/template-story-form.php:509
 msgid "Licence"
 msgstr "ライセンス"
 
@@ -4745,10 +4668,6 @@ msgstr "選んだメニューの最後に「Fanfiction」を追加し、その�
 msgid "View message"
 msgstr "メッセージを見る"
 
-#: includes/class-fictop-messages-table.php:124
-msgid "Review submitted"
-msgstr "確認結果を送信しました"
-
 #: includes/class-fictop-messages-table.php:278
 msgid "Internal Note:"
 msgstr "内部メモ："
@@ -4795,30 +4714,28 @@ msgstr "ユーザー："
 msgid "Suspended"
 msgstr "利用停止中"
 
-#: includes/class-fictop-messages-table.php:466
+#: includes/class-fictop-block-review.php:532
+#: includes/class-fictop-block-review.php:533
 #: includes/class-fictop-privacy.php:217
 #: includes/class-fictop-privacy.php:283
-#: includes/class-fictop-wizard.php:968
-#: includes/class-fictop-wizard.php:974
-#: includes/class-fictop-wizard.php:1120
-#: includes/functions.php:1441
-#: includes/functions.php:1442
-#: templates/template-story-form.php:537
-#: templates/template-story-form.php:548
-#: templates/template-story-form.php:560
+#: includes/class-fictop-wizard.php:949
+#: includes/class-fictop-wizard.php:955
+#: includes/class-fictop-wizard.php:1087
+#: templates/template-story-form.php:541
+#: templates/template-story-form.php:552
+#: templates/template-story-form.php:564
 msgid "Yes"
 msgstr "はい"
 
-#: includes/class-fictop-messages-table.php:467
+#: includes/class-fictop-block-review.php:532
+#: includes/class-fictop-block-review.php:533
 #: includes/class-fictop-privacy.php:217
-#: includes/class-fictop-wizard.php:968
-#: includes/class-fictop-wizard.php:974
-#: includes/class-fictop-wizard.php:1121
-#: includes/functions.php:1441
-#: includes/functions.php:1442
-#: templates/template-story-form.php:538
-#: templates/template-story-form.php:549
-#: templates/template-story-form.php:559
+#: includes/class-fictop-wizard.php:949
+#: includes/class-fictop-wizard.php:955
+#: includes/class-fictop-wizard.php:1088
+#: templates/template-story-form.php:542
+#: templates/template-story-form.php:553
+#: templates/template-story-form.php:563
 msgid "No"
 msgstr "いいえ"
 
@@ -5875,7 +5792,6 @@ msgid "Add New Chapter"
 msgstr "新しい章を追加"
 
 #: includes/class-fictop-post-types.php:128
-#: templates/template-chapter-form.php:249
 msgid "View Chapter"
 msgstr "章を見る"
 
@@ -6183,7 +6099,6 @@ msgstr "種類"
 
 #: includes/class-fictop-privacy.php:168
 #: includes/class-fictop-privacy.php:229
-#: includes/functions.php:1388
 msgid "Content"
 msgstr "コンテンツ"
 
@@ -8787,36 +8702,7 @@ msgstr "訪問者として表示"
 msgid "See as banned user"
 msgstr "利用停止中のユーザーとして表示"
 
-#. translators: %d: chapter count
-#: includes/functions.php:1135
-#: includes/functions.php:1142
-#, php-format
-msgid "%d chapter"
-msgid_plural "%d chapters"
-msgstr[0] "%d 章"
-
-#. translators: %d: number of chapters
-#: includes/functions.php:1149
-#, php-format
-msgid "%d chapter added"
-msgid_plural "%d chapters added"
-msgstr[0] "追加された章：%d"
-
-#. translators: %d: number of chapters
-#: includes/functions.php:1157
-#, php-format
-msgid "%d chapter removed"
-msgid_plural "%d chapters removed"
-msgstr[0] "削除された章：%d"
-
-#. translators: %d: number of chapters
-#: includes/functions.php:1165
-#, php-format
-msgid "%d chapter title changed"
-msgid_plural "%d chapter titles changed"
-msgstr[0] "タイトルが変わった章：%d"
-
-#: includes/functions.php:1387
+#: includes/class-fictop-block-review.php:450
 msgid "Introduction"
 msgstr "紹介文"
 
@@ -8825,29 +8711,17 @@ msgstr "紹介文"
 msgid "Statuses"
 msgstr "ステータス"
 
-#: includes/functions.php:1396
-msgid "Age Rating"
-msgstr "年齢区分"
-
-#: includes/functions.php:1397
+#: includes/class-fictop-block-review.php:451
 msgid "Cover Image"
 msgstr "表紙画像"
 
-#: includes/functions.php:1398
-msgid "Author Notes Enabled"
-msgstr "作者のメモが有効"
-
-#: includes/functions.php:1399
-msgid "Author Notes Position"
-msgstr "作者のメモの位置"
-
-#: includes/functions.php:1400
+#: includes/class-fictop-block-review.php:460
 msgid "Author Notes"
 msgstr "作者のメモ"
 
-#: includes/functions.php:1401
+#: includes/class-fictop-block-review.php:455
 #: includes/shortcodes/class-fictop-shortcodes-story.php:290
-#: templates/template-story-form.php:660
+#: templates/template-story-form.php:664
 msgid "Original Work"
 msgstr "オリジナル作品"
 
@@ -8959,10 +8833,10 @@ msgstr "章を削除"
 msgid "Add Chapter"
 msgstr "章を追加"
 
-#: includes/functions.php:2770
-#: includes/functions.php:2863
-#: includes/functions.php:2931
-#: templates/dashboard/write.php:190
+#: includes/class-fictop-block-review.php:703
+#: includes/functions.php:2049
+#: includes/functions.php:2142
+#: includes/functions.php:2198
 msgid "Chat Closed"
 msgstr "会話は終了しました"
 
@@ -9160,30 +9034,13 @@ msgstr "この会話でモデレーションチームと話せます。"
 msgid "Story Blocked"
 msgstr "ブロックされた作品"
 
-#: includes/functions.php:6497
-msgid "Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
-msgstr "作品がブロックされている間、変更は公開されません。保存すると、モデレーションが最新の変更を確認できるようになります。確認を依頼するには、保存後にモデレーションへメッセージを送ってください。"
-
-#: includes/functions.php:6499
-msgid "This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
-msgstr "この章はブロックされた作品のものです。保存すると、モデレーションが最新の変更を確認できるようになります。確認を依頼するには、保存後にモデレーションへメッセージを送ってください。"
-
 #: includes/functions.php:6501
 msgid "You can still view your story, but editing and visibility changes are disabled until the block is lifted."
 msgstr "作品は引き続き見られますが、ブロックが解除されるまで編集や公開状態の変更はできません。"
 
-#: includes/functions.php:6503
-#: includes/functions.php:6514
-msgid "Moderation can access your latest saved version. Send a moderation message to prompt review."
-msgstr "モデレーションは最後に保存されたバージョンを確認できます。確認を依頼するには、モデレーションにメッセージを送ってください。"
-
 #: includes/functions.php:6508
 msgid "Chapter Blocked"
 msgstr "ブロックされた章"
-
-#: includes/functions.php:6510
-msgid "This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
-msgstr "この章はブロックされています。保存すると、モデレーションが最新の変更を確認できるようになります。確認を依頼するには、保存後にモデレーションへメッセージを送ってください。"
 
 #: includes/functions.php:6512
 msgid "You can still view this chapter, but editing and visibility actions are disabled until the block is lifted."
@@ -14103,3 +13960,172 @@ msgstr "評価の高い作品"
 #: includes/widgets/class-fictop-widget.php:80
 msgid "How many stories, from 1 to 20"
 msgstr "作品の数（1～20）"
+
+#: includes/class-fictop-admin.php:259
+#: includes/class-fictop-messages-table.php:492
+msgid "Ask for new corrections"
+msgstr "新たな修正を依頼"
+
+#: includes/class-fictop-admin.php:260
+#: includes/class-fictop-block-review.php:185
+msgid "Write to the author what is still missing."
+msgstr "まだ足りない点を作者に書いてください。"
+
+#: includes/class-fictop-ajax-handlers.php:2099
+msgid "The author saved more changes after you opened this page. Read the new version before you unblock it."
+msgstr "このページを開いた後に、作者がさらに変更を保存しました。ブロックを解除する前に新しい版を読んでください。"
+
+#: includes/class-fictop-block-review.php:132
+msgid "Save a correction before you ask for a new review."
+msgstr "再審査を依頼する前に、修正を保存してください。"
+
+#: includes/class-fictop-block-review.php:135
+msgid "I made corrections and ask for a new review."
+msgstr "修正しましたので、再審査をお願いします。"
+
+#: includes/class-fictop-block-review.php:182
+msgid "The author has not asked for a new review."
+msgstr "作者は再審査を依頼していません。"
+
+#. translators: 1: content title, 2: what the moderator wrote
+#: includes/class-fictop-block-review.php:202
+#, php-format
+msgid "The moderators ask for more corrections in \"%1$s\": %2$s"
+msgstr "モデレーターが「%1$s」のさらなる修正を求めています：%2$s"
+
+#: includes/class-fictop-block-review.php:461
+msgid "Other classifications"
+msgstr "その他の分類"
+
+#: includes/class-fictop-block-review.php:525
+msgid "Previous image"
+msgstr "以前の画像"
+
+#: includes/class-fictop-block-review.php:525
+msgid "New image"
+msgstr "新しい画像"
+
+#: includes/class-fictop-block-review.php:545
+msgid "Only the formatting changed."
+msgstr "変わったのは書式だけです。"
+
+#: includes/class-fictop-block-review.php:585
+msgid "What the author changed since the block"
+msgstr "ブロック後に作者が変更した点"
+
+#: includes/class-fictop-block-review.php:592
+#, php-format
+msgid "%s change. The rest is the same."
+msgid_plural "%s changes. The rest is the same."
+msgstr[0] "%s件の変更。それ以外は同じです。"
+
+#: includes/class-fictop-block-review.php:593
+msgid "Nothing changed."
+msgstr "変更はありません。"
+
+#: includes/class-fictop-block-review.php:595
+msgid "Open the story"
+msgstr "作品を開く"
+
+#: includes/class-fictop-block-review.php:595
+msgid "Open the chapter"
+msgstr "章を開く"
+
+#: includes/class-fictop-block-review.php:624
+#: includes/class-fictop-block-review.php:647
+msgid "Waiting for the moderators"
+msgstr "モデレーターの確認待ち"
+
+#: includes/class-fictop-block-review.php:626
+msgid "Only you see it."
+msgstr "あなただけに表示されます。"
+
+#. translators: %s: date and time
+#: includes/class-fictop-block-review.php:649
+#, php-format
+msgid "You asked for a new review on %s. You can keep correcting: the moderators always see the last version you saved."
+msgstr "%sに再審査を依頼しました。引き続き修正できます。モデレーターには常に最後に保存した版が表示されます。"
+
+#: includes/class-fictop-block-review.php:651
+msgid "This story is blocked"
+msgstr "この作品はブロックされています"
+
+#: includes/class-fictop-block-review.php:651
+msgid "This chapter is blocked"
+msgstr "この章はブロックされています"
+
+#: includes/class-fictop-block-review.php:652
+msgid "Reason:"
+msgstr "理由："
+
+#: includes/class-fictop-block-review.php:655
+msgid "There is still something to correct"
+msgstr "まだ修正が必要です"
+
+#: includes/class-fictop-block-review.php:658
+msgid "Answer from the moderators:"
+msgstr "モデレーターからの返信："
+
+#: includes/class-fictop-block-review.php:665
+msgid "Readers cannot see it. Correct what is needed and ask for a new review or, if in doubt, write to the moderators."
+msgstr "読者には表示されません。必要な箇所を修正して再審査を依頼するか、不明な点があればモデレーターに連絡してください。"
+
+#: includes/class-fictop-block-review.php:673
+msgid "You can ask for the review after you save a correction."
+msgstr "修正を保存すると、再審査を依頼できます。"
+
+#: includes/class-fictop-block-review.php:679
+msgid "Ask for a new review"
+msgstr "再審査を依頼"
+
+#: includes/class-fictop-block-review.php:682
+msgid "Correct the story"
+msgstr "作品を修正"
+
+#: includes/class-fictop-block-review.php:682
+#: templates/template-story-form.php:1556
+msgid "Correct the chapter"
+msgstr "章を修正"
+
+#: includes/class-fictop-block-review.php:713
+#: includes/class-fictop-block-review.php:715
+msgid "Open the conversation"
+msgstr "会話を開く"
+
+#: includes/class-fictop-block-review.php:715
+msgid "Write to the moderators"
+msgstr "モデレーターに連絡"
+
+#: includes/class-fictop-messages-table.php:408
+msgid "Asks for a new review"
+msgstr "再審査の依頼"
+
+#: includes/class-fictop-messages-table.php:498
+msgid "See the changes"
+msgstr "変更を見る"
+
+#: includes/class-fictop-moderation.php:347
+msgid "Corrections Requested"
+msgstr "修正を依頼"
+
+#: includes/handlers/class-fictop-chapter-handler.php:818
+#: includes/handlers/class-fictop-story-handler.php:921
+msgid "Correction saved. Readers still do not see it."
+msgstr "修正を保存しました。読者にはまだ表示されません。"
+
+#: templates/dashboard/write.php:175
+#: templates/template-story-form.php:1557
+msgid "Correct"
+msgstr "修正"
+
+#: templates/template-chapter-form.php:748
+msgid "Saving does not show the chapter to the readers."
+msgstr "保存しても、章は読者に表示されません。"
+
+#: templates/template-story-form.php:1213
+msgid "Saving does not show the story to the readers."
+msgstr "保存しても、作品は読者に表示されません。"
+
+#: assets/js/fictopolis-form-modals.js:44
+msgid "Save your changes before you ask for a new review."
+msgstr "再審査を依頼する前に、変更を保存してください。"
