@@ -64,6 +64,8 @@ Individual use leaves out the options of a community. They keep their values.
 ### General Tab
 What opens first, breadcrumbs, the sidebar and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), sexual and pornographic content, the age question, accounts and individual use, the share button or the buttons of a sharing plugin (`Fictop_Share`), images, stories without new chapters, the menu of the plugin, and the way back to the wizard (only for WordPress administrators). When the home page has other content, a switch puts the blocks in its place.
 
+The share options only show what is needed. A known sharing plugin is named and used by itself. When there is none, a box takes its shortcode, where `{url}` and `{title}` are replaced with the ones of each page. When the classic sharing buttons of Jetpack are on for the chapters, in the settings of Jetpack, they win over both choices: Fictopolis also shows them on the page of the story, and hides its own button on stories and chapters. Series, collections and profiles keep the button of Fictopolis.
+
 The plugin features stories once a day (`Fictop_Featured_Stories`). The score uses the comments, ratings, likes and followers of the last 30 days and the views of the calendar month, because views have no date. The totals of all time are worth one tenth. An author has at most two stories, and the ones that people chose count for that limit.
 
 ### Appearance

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.95**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.96**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.96, partilha mais simples e Jetpack:** aprovado pelo autor. As opções só mostram o que é preciso, e a caixa do shortcode só aparece quando nenhum plugin é reconhecido. Com os botões clássicos do Jetpack ligados nos capítulos, `Fictop_Share::get_jetpack_buttons()` também os põe na página da história, e o nosso botão esconde-se nas duas. O bloco de partilha do Jetpack não é tratado: põe-se à mão em «O meu modelo».
 - **1.0.95, shortcodes no editor de blocos:** o botão + encontra todos os shortcodes em qualquer página, artigo ou sidebar, em quatro grupos (`Fictop_Pieces::get_all_groups()`). Um shortcode novo tem de entrar também aí. Em «O meu modelo» continuam só os da página que se edita. **Falta** ver num browser.
 - **1.0.94, seguir, subscrever e favorito:** aprovado pelo autor. Um só botão para histórias, séries e autores: com conta é «Follow», sem conta é «Subscribe» e só pede o email, sem guardar um seguidor. «Bookmark» passou a «Favorite», só com conta, e já não segue a história. Os títulos não têm ícones: os estados saem de `fictop_get_state_html()`. Com conta, a base de dados manda sempre, e o browser guarda uma cópia por conta; o que um visitante fez passa para a conta ao entrar (`Fictop_Interactions::receive_visitor_data()`). Ver `docs/Interaction-Views-Likes-Ratings-follows.md`. Visto num browser. Os testes foram adaptados e correm no GitHub. Nas traduções do fim: Subscrever, Seguir, Favorito e **Classificar** (nunca «dar estrelas»; o «Avaliar» atual muda para «Classificar»).
 - **1.0.93, capas desenhadas:** aprovado pelo autor a partir de uma maquete. `Fictop_Cover_Maker` trata do campo, da janela de desenhar e do que se guarda (`_fictop_cover_design`: nomes, números e cores, nunca SVG). `Fictop_Auto_Cover` desenha tudo; as cores são propriedades CSS. Uma capa é uma imagem ou um desenho, e guardar uma tira a outra. Só as histórias têm capa automática, lisa ou com moldura. **Falta** ver num WordPress a sério, correr os testes e traduzir.

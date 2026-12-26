@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.95
+Stable tag: 1.0.96
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.96 =
+* Shorter texts in the share options. The box for a shortcode only shows when no known sharing plugin is found.
+* When the sharing buttons of Jetpack are on in the chapters, they also show on the page of the story, and the Share button of Fictopolis hides on both.
 
 = 1.0.95 =
 * The + button of the block editor finds every shortcode of the plugin, by its common name or by the shortcode, on any page, post or widget area. They are in four groups: general, story, chapter and author.
