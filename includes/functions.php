@@ -4648,11 +4648,6 @@ function fictop_get_stories_params( $source = null ) {
 	// Normalize age filter
 	$age_filter = fictop_normalize_age_filter( $source['age'] ?? '' );
 
-	// If include warnings are selected, age filter is automatically cleared.
-	if ( ! empty( $include_warnings ) ) {
-		$age_filter = array();
-	}
-
 	// Parse match_all_filters toggle state
 	$match_all_filters = isset( $source['match_all_filters'] ) ? ( '1' === $source['match_all_filters'] ? '1' : '0' ) : '0';
 
@@ -4810,17 +4805,6 @@ function fictop_intersect_story_id_sets( $current, $incoming ) {
 }
 
 /**
- * Get story IDs that contain any of the specified warning slugs.
- *
- * @since 1.2.0
- * @param string[] $warning_slugs Warning slugs to match.
- * @return int[] Story IDs.
- */
-function fictop_get_story_ids_with_warnings( $warning_slugs ) {
-	return fictop_get_story_ids_by_filter_map_facet( 'warning', $warning_slugs, false );
-}
-
-/**
  * Sort and paginate story IDs using the search index table.
  *
  * @since 1.9.0
@@ -4953,9 +4937,8 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	// The words of the search and the excluded warnings always count.
 	$filter_sets = array();
 
-	// Include warnings: keep stories matching at least one selected warning.
 	if ( ! empty( $params['include_warnings'] ) ) {
-		$include_warning_ids = fictop_get_story_ids_with_warnings( $params['include_warnings'] );
+		$include_warning_ids = fictop_get_story_ids_by_filter_map_facet( 'warning', $params['include_warnings'], $match_all_filters );
 		$filter_sets[] = $include_warning_ids;
 	}
 

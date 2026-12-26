@@ -39,4 +39,28 @@ class StoryFiltersTest extends Fictop_Test_Case {
 		$this->assertSame( array( 'Both' ), $this->find( $filters + array( 'match_all_filters' => '1' ) ) );
 		$this->assertCount( 4, $this->find( array() ) );
 	}
+
+	public function test_warnings_and_age_work_together() {
+		global $wpdb;
+
+		$author_id = $this->create_user( 'author', 'fictopolis_author' );
+		$warnings  = $wpdb->get_results( "SELECT id, slug FROM {$wpdb->prefix}fictop_warnings WHERE min_age = 16 ORDER BY id LIMIT 2" );
+		$stories   = array(
+			'Two'  => wp_list_pluck( $warnings, 'id' ),
+			'One'  => array( $warnings[0]->id ),
+			'None' => array(),
+		);
+		foreach ( $stories as $title => $warning_ids ) {
+			$story_id = $this->create_story( $author_id, $title );
+			$this->create_chapter( $story_id );
+			Fictop_Warnings::save_story_warnings( $story_id, $warning_ids );
+			Fictop_Search_Index::update_index( $story_id );
+		}
+		$filters = array( 'warnings_include' => $warnings[0]->slug . ' ' . $warnings[1]->slug );
+		$all     = array( 'match_all_filters' => '1' );
+
+		$this->assertSame( array( 'One', 'Two' ), $this->find( $filters ) );
+		$this->assertSame( array( 'Two' ), $this->find( $filters + $all ) );
+		$this->assertSame( array(), $this->find( $filters + $all + array( 'age' => 'PG' ) ) );
+	}
 }

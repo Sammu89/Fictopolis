@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T03:46:52+00:00\n"
+"POT-Creation-Date: 2026-12-26T03:48:27+00:00\n"
 "Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.68\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
 "X-Domain: fictopolis\n"
@@ -741,7 +741,7 @@ msgstr ""
 #: includes/class-fictop-stories-table.php:834
 #: includes/class-fictop-taxonomies-admin.php:507
 #: includes/class-fictop-users-admin.php:413
-#: includes/functions.php:6382
+#: includes/functions.php:6365
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1260
 #: templates/modal-warnings.php:67
 #: templates/template-edit-profile.php:254
@@ -1521,7 +1521,7 @@ msgstr ""
 #: includes/class-fictop-taxonomies-admin.php:121
 #: includes/class-fictop-taxonomies-admin.php:801
 #: includes/class-fictop-wizard.php:795
-#: includes/functions.php:5254
+#: includes/functions.php:5237
 msgid "Languages"
 msgstr ""
 
@@ -2994,7 +2994,7 @@ msgstr ""
 
 #: includes/class-fictop-ajax-handlers.php:1553
 #: includes/functions.php:111
-#: includes/functions.php:5917
+#: includes/functions.php:5900
 #: assets/js/fictopolis-interactions.js:1948
 msgid "Other"
 msgstr ""
@@ -4425,7 +4425,7 @@ msgid "You are not allowed to block stories."
 msgstr ""
 
 #: includes/class-fictop-core.php:1574
-#: includes/functions.php:6012
+#: includes/functions.php:5995
 msgid "Your account has been suspended."
 msgstr ""
 
@@ -4434,7 +4434,7 @@ msgid "You can view your content but cannot create or edit stories."
 msgstr ""
 
 #: includes/class-fictop-core.php:1598
-#: includes/functions.php:6499
+#: includes/functions.php:6482
 #: templates/template-dashboard.php:560
 msgid "Messaging Unavailable"
 msgstr ""
@@ -4442,8 +4442,8 @@ msgstr ""
 #: includes/class-fictop-core.php:1609
 #: includes/class-fictop-core.php:1611
 #: includes/class-fictop-core.php:2042
-#: includes/functions.php:6509
-#: includes/functions.php:6511
+#: includes/functions.php:6492
+#: includes/functions.php:6494
 #: templates/template-dashboard.php:349
 #: templates/template-dashboard.php:569
 #: templates/template-dashboard.php:571
@@ -4451,7 +4451,7 @@ msgid "Open Moderation Chat"
 msgstr ""
 
 #: includes/class-fictop-core.php:1611
-#: includes/functions.php:6511
+#: includes/functions.php:6494
 msgid "Message Moderation"
 msgstr ""
 
@@ -4605,7 +4605,7 @@ msgid "Preview mode: this account is not actually banned."
 msgstr ""
 
 #: includes/class-fictop-core.php:2054
-#: includes/functions.php:6360
+#: includes/functions.php:6343
 msgid "Moderation Chat"
 msgstr ""
 
@@ -4627,7 +4627,7 @@ msgstr ""
 
 #: includes/class-fictop-core.php:2059
 #: includes/class-fictop-core.php:2060
-#: includes/functions.php:6370
+#: includes/functions.php:6353
 msgid "Send message:"
 msgstr ""
 
@@ -4636,13 +4636,13 @@ msgid "Write your message to moderation..."
 msgstr ""
 
 #: includes/class-fictop-core.php:2062
-#: includes/functions.php:6376
+#: includes/functions.php:6359
 msgid "Write your message..."
 msgstr ""
 
 #: includes/class-fictop-core.php:2063
 #: includes/class-fictop-core.php:2064
-#: includes/functions.php:6385
+#: includes/functions.php:6368
 msgid "Send Message"
 msgstr ""
 
@@ -4884,7 +4884,7 @@ msgstr ""
 #: includes/fictop-story-card.php:1127
 #: includes/functions.php:1392
 #: includes/functions.php:3790
-#: includes/functions.php:5250
+#: includes/functions.php:5233
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:117
 msgid "Fandoms"
 msgstr ""
@@ -4932,7 +4932,7 @@ msgstr ""
 #: includes/class-fictop-taxonomies.php:184
 #: includes/fictop-story-card.php:1190
 #: includes/functions.php:1390
-#: includes/functions.php:5240
+#: includes/functions.php:5223
 #: includes/shortcodes/class-fictop-shortcodes-search.php:442
 #: templates/template-story-form.php:602
 msgid "Genres"
@@ -4944,7 +4944,7 @@ msgstr ""
 #: includes/class-fictop-taxonomies-admin.php:111
 #: includes/fictop-story-card.php:1220
 #: includes/functions.php:1393
-#: includes/functions.php:5269
+#: includes/functions.php:5252
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr ""
@@ -5422,9 +5422,9 @@ msgstr ""
 #. translators: %s: date
 #: includes/class-fictop-follows.php:757
 #: includes/functions.php:47
-#: includes/functions.php:5959
-#: includes/functions.php:6023
-#: includes/functions.php:6312
+#: includes/functions.php:5942
+#: includes/functions.php:6006
+#: includes/functions.php:6295
 #, php-format
 msgid "on %s"
 msgstr ""
@@ -6985,7 +6985,7 @@ msgid "Story Status Change"
 msgstr ""
 
 #: includes/class-fictop-notifications.php:621
-#: includes/functions.php:6473
+#: includes/functions.php:6456
 msgid "Account Suspended"
 msgstr ""
 
@@ -10300,7 +10300,7 @@ msgid "Introduction"
 msgstr ""
 
 #: includes/functions.php:1391
-#: includes/functions.php:5245
+#: includes/functions.php:5228
 msgid "Statuses"
 msgstr ""
 
@@ -10541,139 +10541,139 @@ msgstr ""
 msgid "Leave this page"
 msgstr ""
 
-#: includes/functions.php:5912
+#: includes/functions.php:5895
 msgid "Terms of Service Violation"
 msgstr ""
 
-#: includes/functions.php:5913
+#: includes/functions.php:5896
 msgid "Harassment / Bullying"
 msgstr ""
 
-#: includes/functions.php:5914
+#: includes/functions.php:5897
 msgid "Spam / Advertising"
 msgstr ""
 
-#: includes/functions.php:5915
+#: includes/functions.php:5898
 msgid "Ban Evasion"
 msgstr ""
 
-#: includes/functions.php:5916
+#: includes/functions.php:5899
 msgid "Inappropriate Conduct"
 msgstr ""
 
-#: includes/functions.php:5942
-#: includes/functions.php:5947
+#: includes/functions.php:5925
+#: includes/functions.php:5930
 msgid "This chapter has been blocked by a moderator."
 msgstr ""
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:5968
+#: includes/functions.php:5951
 #, php-format
 msgid "This chapter was blocked%s because the author's account has been suspended."
 msgstr ""
 
 #. translators: 1: " on" and the date, or empty, 2: rule that changed
-#: includes/functions.php:5976
+#: includes/functions.php:5959
 #, php-format
 msgid "This chapter was automatically blocked%1$s because site content rules have changed. %2$s"
 msgstr ""
 
 #. translators: 1: " on" and the date, or empty, 2: block reason
-#: includes/functions.php:5986
+#: includes/functions.php:5969
 #, php-format
 msgid "Your chapter was blocked%1$s because: %2$s"
 msgstr ""
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:5997
+#: includes/functions.php:5980
 #, php-format
 msgid "This chapter was blocked%s. If you believe this is a mistake, please contact the site administrator."
 msgstr ""
 
 #. translators: 1: " on" and the date, or empty, 2: reason
-#: includes/functions.php:6032
+#: includes/functions.php:6015
 #, php-format
 msgid "Your account was suspended%1$s for: %2$s"
 msgstr ""
 
 #. translators: 1: " on" and the date, or empty, 2: reason
-#: includes/functions.php:6045
+#: includes/functions.php:6028
 #, php-format
 msgid "Your account was suspended%1$s. Reason: %2$s"
 msgstr ""
 
 #. translators: %s: " on" and the date, or empty
-#: includes/functions.php:6053
+#: includes/functions.php:6036
 #, php-format
 msgid "Your account was suspended%s."
 msgstr ""
 
-#: includes/functions.php:6263
+#: includes/functions.php:6246
 msgid "Story blocked"
 msgstr ""
 
-#: includes/functions.php:6263
+#: includes/functions.php:6246
 msgid "Chapter blocked"
 msgstr ""
 
-#: includes/functions.php:6289
+#: includes/functions.php:6272
 msgid "Account suspended"
 msgstr ""
 
 #. translators: %s: moderator name
-#: includes/functions.php:6317
+#: includes/functions.php:6300
 #, php-format
 msgid "by %s."
 msgstr ""
 
 #. translators: %s: block reason
-#: includes/functions.php:6333
+#: includes/functions.php:6316
 #, php-format
 msgid "Reason: %s"
 msgstr ""
 
-#: includes/functions.php:6361
+#: includes/functions.php:6344
 msgid "Use this chat to communicate with the moderation team."
 msgstr ""
 
-#: includes/functions.php:6449
+#: includes/functions.php:6432
 msgid "Story Blocked"
 msgstr ""
 
-#: includes/functions.php:6451
+#: includes/functions.php:6434
 msgid "Your edits stay hidden while this story is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr ""
 
-#: includes/functions.php:6453
+#: includes/functions.php:6436
 msgid "This chapter belongs to blocked story content. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr ""
 
-#: includes/functions.php:6455
+#: includes/functions.php:6438
 msgid "You can still view your story, but editing and visibility changes are disabled until the block is lifted."
 msgstr ""
 
-#: includes/functions.php:6457
-#: includes/functions.php:6468
+#: includes/functions.php:6440
+#: includes/functions.php:6451
 msgid "Moderation can access your latest saved version. Send a moderation message to prompt review."
 msgstr ""
 
-#: includes/functions.php:6462
+#: includes/functions.php:6445
 msgid "Chapter Blocked"
 msgstr ""
 
-#: includes/functions.php:6464
+#: includes/functions.php:6447
 msgid "This chapter is blocked. Saving lets moderation access your latest saved modifications. To prompt moderators to review them, send a moderation message after saving."
 msgstr ""
 
-#: includes/functions.php:6466
+#: includes/functions.php:6449
 msgid "You can still view this chapter, but editing and visibility actions are disabled until the block is lifted."
 msgstr ""
 
-#: includes/functions.php:6474
+#: includes/functions.php:6457
 msgid "You can view your content but cannot create or edit stories while suspended."
 msgstr ""
 
-#: includes/functions.php:6477
+#: includes/functions.php:6460
 msgid "Restricted"
 msgstr ""
 

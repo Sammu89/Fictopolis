@@ -1,6 +1,6 @@
 # Mudanças pedidas pelo autor
 
-Lista feita a partir do texto do autor de 25 de dezembro de 2026. O texto original está no histórico deste ficheiro. `[x]` está feito, `[ ]` falta, e **Pergunta** espera pela resposta dele.
+Lista feita a partir do texto do autor de 25 de dezembro de 2026. O texto original está no histórico deste ficheiro. `[x]` está feito e `[ ]` falta. As respostas dele de 26 de dezembro já estão em cada ponto.
 
 ## 1. Páginas
 
@@ -13,21 +13,20 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [ ] **Cores e letra:** cor principal, fundo, tipo de letra, cantos dos botões.
 - [ ] **Largura das páginas.**
 - [ ] Uma sub-aba para o **índice**, a **história**, o **capítulo** e o **autor**. Cada uma abre a sua página, e tem os modelos, «O meu modelo» (menos o índice) e a coluna ao lado do texto: ter ou não, e qual.
-- [ ] **Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
-- [ ] **O que se vê.** **Pergunta:** cada grupo na sub-aba da sua página, ou tudo junto?
+- [ ] **Página inicial:** o que mostrar e por que ordem. O título e o texto de boas-vindas saem: quem quer um texto seu escreve-o na própria página, no editor do WordPress, à volta das shortcodes.
+- [ ] **O que se vê.** Cada grupo de caixas fica na sub-aba da sua página.
 
 ## 3. Menu
 
-- [ ] Ordem: Início, Definições, Histórias, Membros, Denúncias, e Categorias com outro nome.
-- [ ] **Pergunta:** Módulos ou Classificações?
+- [ ] Ordem: Início, Definições, Histórias, Membros, Denúncias, e Classificações (era Categorias).
 
-## 4. Módulos (página 12 do plano)
+## 4. Classificações (página 12 do plano)
 
 - [ ] Uma explicação do que são: classificações que ajudam a arrumar e a procurar as histórias.
 - [ ] Géneros (obrigatório, podem ser vários) e Estado (obrigatório, só um).
 - [ ] Avisos e classificação etária, Fandoms e Línguas são opcionais e ligam-se ali.
 - [ ] Línguas explica que a mesma história pode ter traduções ligadas entre si, e que se desliga num site com uma só língua.
-- [ ] Módulos personalizados, com o exemplo dos casais.
+- [ ] Classificações personalizadas, com o exemplo dos casais.
 - [ ] Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço e a shortcode de cada um ficam nas linhas da página geral.
 
 ## 5. Definições > Geral (nova)
@@ -35,10 +34,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [ ] Breadcrumbs, com este nome.
 - [ ] Colunas do WordPress: ligar ou não e, se o tema não o decidir, à esquerda ou à direita. As sub-abas das quatro páginas podem mudar isto.
 - [ ] Menu automático Fanfiction, ou juntá-lo a um menu que já existe, com a explicação do sítio do WordPress onde se faz.
-- [ ] Histórias em destaque, com as três opções. **Pergunta:** o algoritmo passa a dar vantagem ao que é recente?
+- [ ] Histórias em destaque, com as três opções. O algoritmo passa a dar vantagem ao que teve atividade recente. Antes de o mudar, mostrar ao autor as soluções possíveis.
 - [ ] Conteúdo sexual (algum erotismo) e pornográfico (gráfico), com a diferença explicada. Por baixo, pedir a idade ao leitor.
-- [ ] Contas: os visitantes podem criar conta e, por baixo, a utilização individual. **Pergunta:** com os registos fechados, a página de entrar fica?
-- [ ] Botões de partilhar. **Pergunta:** só escolher o que está nos três pontos, ou também redes sociais?
+- [ ] Contas: os visitantes podem criar conta e, por baixo, a utilização individual. Com os registos fechados, só desaparece o «criar conta». Na utilização individual desaparece também o «entrar», e os comentários usam as contas do WordPress.
+- [ ] Botões de partilhar. Partilhar abre só o que o sistema de cada pessoa oferece, sem botões de redes sociais. Os navegadores só o permitem em https, e o Firefox no computador nunca: aí copia o endereço. Explicar isto na opção.
 - [ ] Multimédia: guardar imagens no site ou só aceitar o endereço de uma imagem.
 - [ ] Autoclassificação das histórias: em pausa e abandonadas.
 - [ ] Voltar ao assistente, no fim.
@@ -47,7 +46,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 - [ ] Reagir às histórias fica como está. Os votos de visitantes sem conta passam para aqui.
 - [ ] «Ler e guardar» passa a Funções avançadas, com novas explicações de Coleções e do Modo de leitura.
-- [ ] Pesquisar dentro dos capítulos, com a explicação do que já se pesquisa e do que custa.
+- [ ] Pesquisar dentro dos capítulos, com a explicação do que já se pesquisa e da vantagem: é mais rápido e mais leve do que a pesquisa normal do WordPress.
 - [ ] Denúncias, com o conselho de as deixar ligadas.
 
 ## 7. Definições > Autores
@@ -81,6 +80,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 ## 12. Lista de histórias e capítulos
 
 - [x] «Cumprir todos os filtros» desligado: basta cumprir um (1.0.68).
+- [x] Lógica dos filtros revista: 390 combinações à sorte dão as histórias certas. A idade era ignorada quando se escolhia um aviso, e «Cumprir todos» aceitava só um dos avisos (1.0.68).
 - [x] A ordem e «ordenar por» têm menos peso do que a pesquisa (1.0.68).
 - [x] A imagem do capítulo fica guardada (1.0.68).
 - [x] O nome da história e o do autor são maiores (1.0.68).
@@ -88,3 +88,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] «Avaliar o capítulo», com o gosto e o não gosto na linha das estrelas (1.0.68).
 - [x] Setas discretas para o capítulo anterior e o seguinte (1.0.68).
 - [x] Marcar, marcar como lido e os três pontos vêm logo depois do texto (1.0.68).
+
+## 13. Mais tarde
+
+- [ ] Rever os widgets para as colunas, quando as colunas funcionarem.

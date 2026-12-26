@@ -119,7 +119,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 = 1.0.68 =
 * The cover image of a chapter is saved.
-* With "Match all filters" off, the story list shows the stories that match any of the filters. The words of the search and the excluded warnings always count.
+* With "Match all filters" off, the story list shows the stories that match any of the filters. The words of the search and the excluded warnings always count. The age filter also works together with the warnings, and with the option on a story must have all the chosen warnings.
 * Chapter page: larger story title, small arrows between chapters, the reading mode is an icon next to the text size, and the likes are next to the stars.
 * The order of the story list no longer looks like a field to fill in.
 
