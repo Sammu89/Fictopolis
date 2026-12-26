@@ -245,10 +245,9 @@ class Fictop_Cache {
 		// Build SQL pattern
 		$pattern = $wpdb->esc_like( '_transient_' . $prefix ) . '%';
 
-		// Count deleted transients for return value
-		$count = $wpdb->get_var(
+		$names = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
+				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
 				$pattern
 			)
 		);
@@ -270,6 +269,9 @@ class Fictop_Cache {
 			)
 		);
 
+		// WordPress keeps the options that it already read, and would still answer with the old values on this page.
+		wp_cache_delete_multiple( array_merge( $names, str_replace( '_transient_', '_transient_timeout_', $names ) ), 'options' );
+
 		// With a persistent object cache, transients live there and not in the options table.
 		if ( self::is_object_cache_active() ) {
 			if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) {
@@ -279,7 +281,7 @@ class Fictop_Cache {
 			}
 		}
 
-		return intval( $count );
+		return count( $names );
 	}
 
 	/**

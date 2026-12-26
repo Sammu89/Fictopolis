@@ -67,15 +67,17 @@ class WidgetsTest extends Fictop_Test_Case {
 	public function test_the_last_story_rated_goes_first() {
 		global $wpdb;
 		$this->assertSame( '', $this->render( 'rated_stories' ), 'Without ratings it hides.' );
-		Fictop_Cache::clear_all();
+		wp_set_current_user( $this->reader_id );
 		foreach ( array( 'Night Train' => 'INTERVAL 2 DAY', 'Slow Boat' => 'INTERVAL 1 HOUR' ) as $title => $age ) {
 			$chapters = Fictop_Shortcodes_Navigation::get_story_chapters( $this->stories[ $title ] );
-			$wpdb->query( "INSERT INTO {$wpdb->prefix}fictop_interactions (user_id, chapter_id, interaction_type, value, updated_at) VALUES ({$this->reader_id}, {$chapters[0]->ID}, 'rating', 4, NOW() - {$age})" ); // phpcs:ignore WordPress.DB.PreparedSQL
-			$wpdb->update( $wpdb->prefix . 'fictop_story_search_index', array( 'rating_avg_total' => 4 ), array( 'story_id' => $this->stories[ $title ] ) );
+			$this->assertNotWPError( Fictop_Interactions::record_rating( $chapters[0]->ID, 4, $this->reader_id ) );
+			$wpdb->query( "UPDATE {$wpdb->prefix}fictop_interactions SET updated_at = NOW() - {$age} WHERE chapter_id = {$chapters[0]->ID} AND interaction_type = 'rating'" ); // phpcs:ignore WordPress.DB.PreparedSQL
 		}
+		Fictop_Cache::clear_all();
 		$html = $this->render( 'rated_stories' );
 		$this->assertStringContainsString( 'Night Train', $html );
 		$this->assertLessThan( strpos( $html, 'Night Train' ), strpos( $html, 'Slow Boat' ) );
+		$this->assertStringContainsString( '★ 4.0', $html );
 	}
 
 	public function test_blocked_and_hidden_stories_do_not_show() {
