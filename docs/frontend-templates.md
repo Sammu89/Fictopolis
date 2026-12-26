@@ -113,7 +113,7 @@ An administrator chooses them in **Fictopolis > Appearance**, in the section of 
   - Publishing it makes it the `custom` layout of the page. Going back to a ready-made one keeps it, and the editor can move it to the trash to start again.
   - Saving takes out scripts, and refuses a chapter layout without `[fic-chapter-content]`.
   - On the page, the parts of the ready-made layout lose the classes of the blocks, so that the theme does not change their spaces.
-- **Pieces** are the shortcodes with common names (see `Fictop_Pieces`). In the editor they are in the + button, as variations of the Shortcode block (`assets/js/admin/layout-pieces.js`). The Layout screen lists them with a button to copy each one.
+- **Pieces** are the shortcodes with common names (see `Fictop_Pieces`). In the editor they are in the + button, as variations of the Shortcode block (`assets/js/admin/layout-pieces.js`). On any other page, post or widget area, the + button offers all of them, in groups that follow their names (`Fictop_Pieces::get_all_groups()`). A new shortcode must also go there. The Layout screen lists them with a button to copy each one.
 - The story lists have only ready-made layouts, one for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
 
 The full list of shortcodes is in `docs/backend/shortcodes.md`.

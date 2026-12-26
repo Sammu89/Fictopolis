@@ -45,6 +45,70 @@ class Fictop_Pieces {
 	}
 
 	/**
+	 * Get every piece, for the pages, posts and widgets that are not a layout.
+	 *
+	 * The groups follow the names of the shortcodes. A piece that needs a story, a chapter or an author says so.
+	 *
+	 * @since 1.0.95
+	 * @return array<string,array{label:string,pieces:array<string,string[]>}> Name and description of each shortcode.
+	 */
+	public static function get_all_groups() {
+		$groups = array(
+			'general' => array(
+				'label'  => __( 'General', 'fictopolis' ),
+				'pieces' => array(
+					'fic-home'                => array( __( 'Home page', 'fictopolis' ), __( 'The blocks chosen for the home page', 'fictopolis' ) ),
+					'fic-search-bar'          => array( __( 'Search and filters', 'fictopolis' ), __( 'The search of the list of stories. Put the results below it', 'fictopolis' ) ),
+					'fic-search-results'      => array( __( 'Search results', 'fictopolis' ), __( 'The stories that the search found, or all of them', 'fictopolis' ) ),
+					'fic-reading-history'     => array( __( 'Reading history', 'fictopolis' ), __( 'The last chapters that the person read. Only they see it', 'fictopolis' ) ),
+					'fic-login-form'          => array( __( 'Login form', 'fictopolis' ), __( 'To enter the site', 'fictopolis' ) ),
+					'fic-register-form'       => array( __( 'Registration form', 'fictopolis' ), __( 'To create an account', 'fictopolis' ) ),
+					'fic-password-reset-form' => array( __( 'Password form', 'fictopolis' ), __( 'To ask for a new password', 'fictopolis' ) ),
+				),
+			),
+			'story'   => array(
+				'label'  => __( 'Story', 'fictopolis' ),
+				'where'  => __( 'For story and chapter pages, and their sidebars.', 'fictopolis' ),
+				'pieces' => array(),
+			),
+			'chapter' => array(
+				'label'  => __( 'Chapter', 'fictopolis' ),
+				'where'  => __( 'For chapter pages, and their sidebar.', 'fictopolis' ),
+				'pieces' => array(),
+			),
+			'author'  => array(
+				'label'  => __( 'Author', 'fictopolis' ),
+				'where'  => __( 'For profile, story and chapter pages, and their sidebars.', 'fictopolis' ),
+				'pieces' => array(),
+			),
+		);
+
+		// The profile goes first, because it has the shortest names for the pieces of an author.
+		foreach ( array( 'profile', 'story', 'chapter' ) as $page ) {
+			foreach ( self::get_groups( $page ) as $page_group ) {
+				foreach ( $page_group['pieces'] as $shortcode => $texts ) {
+					// It is not a shortcode: only the templates put these buttons.
+					if ( 'fic-action-buttons' === $shortcode ) {
+						continue;
+					}
+
+					$key = preg_match( '/^fic-(story|chapter|author)-/', $shortcode, $match ) ? $match[1] : 'general';
+					if ( isset( $groups[ $key ]['pieces'][ $shortcode ] ) ) {
+						continue;
+					}
+					if ( isset( $groups[ $key ]['where'] ) ) {
+						// Several groups have a piece with the same name, such as "Views".
+						$texts = array( $groups[ $key ]['label'] . ': ' . $texts[0], $texts[1] . '. ' . $groups[ $key ]['where'] );
+					}
+					$groups[ $key ]['pieces'][ $shortcode ] = $texts;
+				}
+			}
+		}
+
+		return $groups;
+	}
+
+	/**
 	 * Get the pieces of the story page.
 	 *
 	 * @return array[]

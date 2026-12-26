@@ -173,3 +173,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] A data de atualização só aparece se não for o dia da publicação, nas histórias, nos capítulos e nos cartões.
 - [x] Os gostos e as classificações já não se perdem num browser novo, nem passam de uma conta para outra.
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos («Avaliar» passa a «Classificar»).
+
+## 22. Shortcodes no editor de blocos (1.0.95)
+
+- [x] O botão + encontra todos os shortcodes `fic-` em qualquer página, artigo ou sidebar, por grupos: geral, história, capítulo e autor.
+- [ ] No teste final: ver tudo num browser e traduzir os textos novos.

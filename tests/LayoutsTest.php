@@ -130,6 +130,27 @@ class LayoutsTest extends Fictop_Test_Case {
 		}
 	}
 
+	public function test_the_editor_offers_every_shortcode_on_any_page() {
+		global $shortcode_tags;
+		$known  = array_filter(
+			array_keys( $shortcode_tags ),
+			static function ( $tag ) {
+				return 0 === strpos( $tag, 'fic-' );
+			}
+		);
+		$pieces = array_merge( ...array_values( wp_list_pluck( Fictop_Pieces::get_all_groups(), 'pieces' ) ) );
+		$this->assertEqualsCanonicalizing( array_values( $known ), array_keys( $pieces ) );
+		$this->assertSame( count( $pieces ), count( array_unique( array_column( $pieces, 0 ) ) ), 'No two have the same name.' );
+
+		$GLOBALS['post'] = self::factory()->post->create_and_get( array( 'post_type' => 'page' ) );
+		$slugs           = array_column( get_block_categories( new WP_Block_Editor_Context( array( 'post' => $GLOBALS['post'] ) ) ), 'slug' );
+		foreach ( array( 'general', 'story', 'chapter', 'author' ) as $key ) {
+			$this->assertContains( 'fictop-' . $key, $slugs );
+		}
+		Fictop_Own_Layouts::enqueue_pieces();
+		$this->assertStringContainsString( 'fic-search-bar', wp_scripts()->get_data( 'fictopolis-admin-layout-pieces', 'data' ) );
+	}
+
 	public function test_drawn_cover_is_always_the_same_for_a_story() {
 		$cover = Fictop_Auto_Cover::get_html( 12, 'Title & <b>more</b>' );
 		$this->assertSame( $cover, Fictop_Auto_Cover::get_html( 12, 'Title & <b>more</b>' ) );
