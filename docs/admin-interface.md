@@ -122,7 +122,7 @@ The list of addresses, with the default of each one, is in `Fictop_URL_Schema::g
 What opens first (`Fictop_URL_Config::render_first_page_select()`) is in Settings > General.
 
 ## Reports (`Fictop_Moderation`)
-Four tabs: Reports, Author Messages, Log and Blocks.
+Five tabs: Reports, Comments, Author Messages, Log and Blocks. Comments has the ones of stories and chapters that WordPress holds (`Fictop_Held_Comments_Table`), because moderators cannot open the Comments screen of WordPress.
 
 The Reports tab is a `WP_List_Table` (`Fictop_Moderation_Table`) with one row for each reported story, chapter, collection or comment, and status. It is made for hundreds of rows: 20 on each page, with search (title, text of the comment and author), sorting, and filters by type and reason.
 - "To review", "Blocked", "Ignored" and "All" count contents, and so do the menu and Home (`count_contents()`).

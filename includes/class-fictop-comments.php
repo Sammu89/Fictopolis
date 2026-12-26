@@ -72,6 +72,34 @@ class Fictop_Comments {
 	}
 
 	/**
+	 * Say where the words that hold or refuse comments are. WordPress has the boxes, but they start empty.
+	 *
+	 * @since 1.0.86
+	 * @return void
+	 */
+	public static function render_words_notice() {
+		esc_html_e( 'WordPress can block words in comments. It brings no list: in Settings > Discussion there are two boxes, empty at first, one for the words that hold a comment until it is approved, and another for the words that send it to the trash. They do not apply to stories or chapters.', 'fictopolis' );
+		echo ' ';
+		if ( current_user_can( 'manage_options' ) ) {
+			printf( '<a href="%1$s">%2$s</a>', esc_url( admin_url( 'options-discussion.php#moderation_keys' ) ), esc_html__( 'Write the words', 'fictopolis' ) );
+		} else {
+			esc_html_e( 'Only an administrator of WordPress can write them.', 'fictopolis' );
+		}
+	}
+
+	/**
+	 * Show the notice about the words below an option of the settings.
+	 *
+	 * @since 1.0.86
+	 * @return void
+	 */
+	public static function render_words_option() {
+		echo '<p>';
+		self::render_words_notice();
+		echo '</p>';
+	}
+
+	/**
 	 * Determine whether a post is a fanfiction story/chapter.
 	 *
 	 * @since 1.0.0

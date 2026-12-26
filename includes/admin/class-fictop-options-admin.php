@@ -239,9 +239,10 @@ class Fictop_Options_Admin {
 						'title'   => __( 'React to stories', 'fictopolis' ),
 						'options' => array(
 							'enable_comments'          => array(
-								'type'  => 'switch',
-								'label' => __( 'Comments', 'fictopolis' ),
-								'text'  => __( 'Allow comments on stories and chapters.', 'fictopolis' ),
+								'type'   => 'switch',
+								'label'  => __( 'Comments', 'fictopolis' ),
+								'text'   => __( 'Allow comments on stories and chapters.', 'fictopolis' ),
+								'render' => array( 'Fictop_Comments', 'render_words_option' ),
 							),
 							'allow_anonymous_comments' => array(
 								'type'     => 'switch',

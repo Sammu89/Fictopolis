@@ -14507,3 +14507,57 @@ msgstr "Boas-vindas dos visitantes: título"
 
 msgid "Welcome of visitors: text"
 msgstr "Boas-vindas dos visitantes: texto"
+
+msgid "No comments are waiting for approval."
+msgstr "Nenhum comentário à espera de aprovação."
+
+msgid "Choose the comment of %s"
+msgstr "Escolher o comentário de %s"
+
+msgid "Without an account"
+msgstr "Sem conta"
+
+msgid "Approve"
+msgstr "Aprovar"
+
+msgid "WordPress held these comments, and readers do not see them until you approve them. A comment that you refuse goes to the trash of WordPress."
+msgstr "O WordPress reteve estes comentários, e os leitores só os veem depois de os aprovar. Um comentário recusado vai para o lixo do WordPress."
+
+msgid "Comment Approved"
+msgstr "Comentário aprovado"
+
+msgid "Comment Refused"
+msgstr "Comentário recusado"
+
+msgid "WordPress can block words in comments. It brings no list: in Settings > Discussion there are two boxes, empty at first, one for the words that hold a comment until it is approved, and another for the words that send it to the trash. They do not apply to stories or chapters."
+msgstr "O WordPress tem uma função nativa para bloquear palavras nos comentários. Não traz palavras nenhumas: em Definições > Discussão há duas caixas, vazias de início, uma para as palavras que retêm o comentário até ser aprovado e outra para as que o mandam para o lixo. Não se aplicam às histórias nem aos capítulos."
+
+msgid "Write the words"
+msgstr "Escrever as palavras"
+
+msgid "Only an administrator of WordPress can write them."
+msgstr "Só um administrador do WordPress as pode escrever."
+
+msgid "WordPress held it, and readers do not see it yet."
+msgstr "O WordPress reteve-o, e os leitores ainda não o veem."
+
+msgid "See comments"
+msgstr "Ver comentários"
+
+msgid "There are no reports, comments or messages to answer."
+msgstr "Não há denúncias, comentários nem mensagens à espera."
+
+msgid "%s comment approved."
+msgid_plural "%s comments approved."
+msgstr[0] "%s comentário aprovado."
+msgstr[1] "%s comentários aprovados."
+
+msgid "%s comment refused."
+msgid_plural "%s comments refused."
+msgstr[0] "%s comentário recusado."
+msgstr[1] "%s comentários recusados."
+
+msgid "%s comment to approve"
+msgid_plural "%s comments to approve"
+msgstr[0] "%s comentário para aprovar"
+msgstr[1] "%s comentários para aprovar"
