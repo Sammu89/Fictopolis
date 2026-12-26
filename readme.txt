@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.84
+Stable tag: 1.0.85
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,7 +101,7 @@ This service is provided by Google: [terms of service](https://policies.google.c
 
 An administrator can choose to send statistics about the site to the author of the plugin, Samuel Leça, to show whether the plugin is useful and where it has problems. This is off by default. It works only after an administrator ticks the box in the setup wizard or in Fictopolis > Settings > Advanced.
 
-When it is on, the site sends these data once a week, and also within about an hour of a fatal error of the plugin: its address, the name of the plugin, the versions of the plugin, WordPress and PHP, the features of the plugin that are on, the total number of published stories, chapters, authors, views, likes and comments, the fatal errors of the plugin (type, file, line, version and number of times, without the message), and a random key that lets the site erase its reports. It never sends the text of stories, nor data about authors or readers. When an administrator unticks the box, the reports stop and the site asks the server to erase the ones it has.
+When it is on, the site sends these data every two days, and also within about an hour of a fatal error of the plugin: its address, the name of the plugin, the versions of the plugin, WordPress and PHP, the features of the plugin that are on, the total number of published stories, chapters, authors, views, likes and comments, the fatal errors of the plugin (type, file, line, version and number of times, without the message), and a random key that lets the site erase its reports. It never sends the text of stories, nor data about authors or readers. When an administrator unticks the box, the reports stop and the site asks the server to erase the ones it has.
 
 The data goes to sammu.freeboxos.fr. This service is provided by the author of the plugin: [privacy policy](https://github.com/Sammu89/Fictopolis/blob/main/docs/statistics-privacy.md).
 
@@ -116,6 +116,14 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.85 =
+* The home page greets people who are logged in by their name, with texts that change with the time of day and on festive days. The texts, and those for visitors, can be changed in the Customizer.
+* The background of the pages can be any color, a gradient, an image, old paper or lined writing paper.
+* The share button can give its place to the buttons of a sharing plugin.
+* The Save button is at the end of all the settings, and also saves the choice of the menu.
+* Clearer texts in the settings, and the same words, export and import, everywhere.
+* The statistics, when an administrator allows them, go every two days.
 
 = 1.0.84 =
 * The author of a blocked story or chapter can correct it, while readers still do not see it, and ask for a new review.

@@ -522,7 +522,7 @@ class Fictop_Transfer_Files {
 			<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Largest size of each file, in MB', 'fictopolis' ); ?></label>
 			<input type="number" id="<?php echo esc_attr( $id ); ?>" name="part_size" min="1" step="1" value="<?php echo absint( self::DEFAULT_PART_SIZE ); ?>" class="<?php echo esc_attr( $class ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help">
 		</p>
-		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
+		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger export is split into several files, which are easier to download and to import again when the connection fails. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
 		<?php
 	}
 

@@ -96,7 +96,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<summary class="fictop-row">
 			<span class="fictop-row-text">
 				<strong><?php esc_html_e( 'Take your stories with you', 'fictopolis' ); ?></strong>
-				<span><?php esc_html_e( 'Save a copy, or bring the ones that you have on another site.', 'fictopolis' ); ?></span>
+				<span><?php esc_html_e( 'Export them, or import the ones that you have on another site.', 'fictopolis' ); ?></span>
 			</span>
 			<span class="fictop-button small secondary" aria-hidden="true"><?php esc_html_e( 'Open', 'fictopolis' ); ?></span>
 		</summary>

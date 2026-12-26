@@ -27,6 +27,11 @@ class Fictop_Home {
 	const SHORTCODE = 'fictop-home';
 
 	/**
+	 * Texts that the site can write. While one is empty, the text of the plugin shows.
+	 */
+	const TEXTS = array( 'visitor_title', 'visitor_text', 'member_title', 'member_text' );
+
+	/**
 	 * Most slides in the featured stories.
 	 */
 	const MAX_FEATURED = 10;
@@ -47,6 +52,10 @@ class Fictop_Home {
 	 */
 	public static function get_blocks() {
 		return array(
+			'greeting' => array(
+				'label'       => __( 'Welcome with the name', 'fictopolis' ),
+				'description' => __( 'Only for people who are logged in. It changes with the time of day and on festive days.', 'fictopolis' ),
+			),
 			'featured' => array(
 				'label'       => __( 'Featured stories', 'fictopolis' ),
 				'description' => __( 'The stories marked as featured, one at a time, with arrows to go through them.', 'fictopolis' ),
@@ -81,7 +90,7 @@ class Fictop_Home {
 	/**
 	 * Get the saved settings, with defaults for the missing ones.
 	 *
-	 * @return array{blocks:array<string,bool>}
+	 * @return array Blocks, and the texts of TEXTS.
 	 */
 	public static function get() {
 		return self::sanitize( get_option( self::OPTION_NAME, array() ) );
@@ -91,10 +100,16 @@ class Fictop_Home {
 	 * Clean the settings.
 	 *
 	 * @param mixed $input Settings.
-	 * @return array{blocks:array<string,bool>}
+	 * @return array Blocks, and the texts of TEXTS.
 	 */
 	public static function sanitize( $input ) {
-		return array( 'blocks' => self::sanitize_blocks( is_array( $input ) && isset( $input['blocks'] ) ? $input['blocks'] : array() ) );
+		$input  = is_array( $input ) ? $input : array();
+		$output = array( 'blocks' => self::sanitize_blocks( isset( $input['blocks'] ) ? $input['blocks'] : array() ) );
+		foreach ( self::TEXTS as $key ) {
+			$output[ $key ] = isset( $input[ $key ] ) && is_string( $input[ $key ] ) ? sanitize_textarea_field( $input[ $key ] ) : '';
+		}
+
+		return $output;
 	}
 
 	/**
@@ -134,11 +149,26 @@ class Fictop_Home {
 	}
 
 	/**
-	 * Get the welcome texts.
+	 * Get the welcome of visitors: the text of the site, or the one of the plugin.
 	 *
 	 * @return array{title:string,text:string}
 	 */
 	public static function get_welcome() {
+		$settings = self::get();
+		$welcome  = self::get_default_welcome();
+
+		return array(
+			'title' => '' !== $settings['visitor_title'] ? $settings['visitor_title'] : $welcome['title'],
+			'text'  => '' !== $settings['visitor_text'] ? $settings['visitor_text'] : $welcome['text'],
+		);
+	}
+
+	/**
+	 * Get the welcome of visitors that the plugin has.
+	 *
+	 * @return array{title:string,text:string}
+	 */
+	public static function get_default_welcome() {
 		if ( Fictop_Individual_Mode::is_active() ) {
 			return array(
 				'title' => __( 'Welcome', 'fictopolis' ),
@@ -149,6 +179,80 @@ class Fictop_Home {
 		return array(
 			'title' => __( 'Welcome to the Fanfiction Archive', 'fictopolis' ),
 			'text'  => __( 'Become part of our creative community! Share your own stories, get feedback from readers, and connect with fellow writers.', 'fictopolis' ),
+		);
+	}
+
+	/**
+	 * Get the greeting of a person who is logged in: the text of the site, or the one of the plugin.
+	 *
+	 * @param string                 $name Name of the person.
+	 * @param DateTimeInterface|null $now  Date and time. Now, in the time zone of the site, when empty.
+	 * @return array{title:string,text:string}
+	 */
+	public static function get_greeting( $name, $now = null ) {
+		$settings = self::get();
+		$greeting = self::get_default_greeting( $now ? $now : current_datetime() );
+
+		return array(
+			'title' => str_replace( '{name}', $name, '' !== $settings['member_title'] ? $settings['member_title'] : $greeting['title'] ),
+			'text'  => str_replace( '{name}', $name, '' !== $settings['member_text'] ? $settings['member_text'] : $greeting['text'] ),
+		);
+	}
+
+	/**
+	 * Get the greeting that the plugin has for a moment, with {name} in the place of the name.
+	 *
+	 * @param DateTimeInterface $now Date and time.
+	 * @return array{title:string,text:string}
+	 */
+	private static function get_default_greeting( $now ) {
+		$day = $now->format( 'm-d' );
+		if ( $day >= '12-20' && $day <= '12-26' ) {
+			return array(
+				'title' => __( 'Merry Christmas, {name}!', 'fictopolis' ),
+				'text'  => __( 'A blanket, something warm to drink and a good story. What else do you need?', 'fictopolis' ),
+			);
+		}
+		if ( '12-31' === $day || $day <= '01-02' ) {
+			return array(
+				'title' => __( 'Happy New Year, {name}!', 'fictopolis' ),
+				'text'  => __( 'A new year is a book with blank pages. Which story comes first?', 'fictopolis' ),
+			);
+		}
+		if ( '04-23' === $day ) {
+			return array(
+				'title' => __( 'Happy World Book Day, {name}!', 'fictopolis' ),
+				'text'  => __( 'It is the perfect excuse to read one more chapter.', 'fictopolis' ),
+			);
+		}
+		if ( '10-31' === $day ) {
+			return array(
+				'title' => __( 'Happy Halloween, {name}!', 'fictopolis' ),
+				'text'  => __( 'Do you dare to read a scary story with the lights off?', 'fictopolis' ),
+			);
+		}
+
+		$hour = (int) $now->format( 'G' );
+		if ( $hour >= 5 && $hour < 12 ) {
+			$title = __( 'Good morning, {name}!', 'fictopolis' );
+		} elseif ( $hour >= 12 && $hour < 19 ) {
+			$title = __( 'Good afternoon, {name}!', 'fictopolis' );
+		} else {
+			$title = __( 'Good evening, {name}!', 'fictopolis' );
+		}
+
+		// The sentence is another one each day, and stays the same during the day.
+		$texts = array(
+			__( 'It is good to see you again. What are we reading today?', 'fictopolis' ),
+			__( 'There is always time for one more chapter.', 'fictopolis' ),
+			__( 'Your next favorite story may be on this page.', 'fictopolis' ),
+			__( 'The characters were asking about you.', 'fictopolis' ),
+			__( 'Make yourself comfortable. The stories are waiting for you.', 'fictopolis' ),
+		);
+
+		return array(
+			'title' => $title,
+			'text'  => $texts[ (int) $now->format( 'z' ) % count( $texts ) ],
 		);
 	}
 
@@ -370,6 +474,28 @@ class Fictop_Home {
 		}
 
 		return '<section class="fictop-home-section"><h2>' . esc_html__( 'Popular fandoms', 'fictopolis' ) . '</h2><ul class="fictop-home-fandoms">' . $items . '</ul></section>';
+	}
+
+	/**
+	 * Show the greeting of a person who is logged in.
+	 *
+	 * @return string HTML output.
+	 */
+	private static function render_greeting() {
+		if ( ! is_user_logged_in() ) {
+			return '';
+		}
+
+		$greeting = self::get_greeting( wp_get_current_user()->display_name );
+
+		ob_start();
+		?>
+		<section class="fictop-home-greeting">
+			<h2><?php echo esc_html( $greeting['title'] ); ?></h2>
+			<p><?php echo esc_html( $greeting['text'] ); ?></p>
+		</section>
+		<?php
+		return ob_get_clean();
 	}
 
 	/**

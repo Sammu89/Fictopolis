@@ -1004,8 +1004,8 @@ class Fictop_Wizard {
 						</td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'Folder name', 'fictopolis' ); ?></td>
-						<td><?php echo $use_base_slug ? '<code>' . esc_html( $slugs['base'] ) . '</code>' : esc_html__( 'No folder', 'fictopolis' ); ?></td>
+						<td><?php esc_html_e( 'Main address', 'fictopolis' ); ?></td>
+						<td><?php echo $use_base_slug ? '<code>' . esc_html( $slugs['base'] ) . '</code>' : esc_html__( 'None', 'fictopolis' ); ?></td>
 					</tr>
 					<tr>
 						<td><?php esc_html_e( 'Stories', 'fictopolis' ); ?></td>

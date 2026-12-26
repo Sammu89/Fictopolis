@@ -61,7 +61,6 @@ class Fictop_Menu {
 		add_filter( 'render_block_core/navigation-link', array( __CLASS__, 'filter_block' ), 10, 2 );
 		add_filter( 'render_block_core/navigation-submenu', array( __CLASS__, 'filter_block' ), 10, 2 );
 		add_filter( 'get_pages', array( __CLASS__, 'filter_page_lists' ), 10, 2 );
-		add_action( 'admin_post_fictop_add_to_menu', array( __CLASS__, 'handle_add_to_menu' ) );
 	}
 
 	/**
@@ -374,30 +373,6 @@ class Fictop_Menu {
 		</select>
 		<p class="description"><?php esc_html_e( 'Adds "Fanfiction" to the end of the menu that you choose, with the links to stories, members and account inside it. You can move it or change it later, like any other item.', 'fictopolis' ); ?></p>
 		<?php
-	}
-
-	/**
-	 * Add the submenu to the menu chosen in the settings.
-	 *
-	 * @return void
-	 */
-	public static function handle_add_to_menu() {
-		check_admin_referer( 'fictop_add_to_menu' );
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
-		$menu_id = isset( $_POST['fictop_menu_id'] ) ? absint( $_POST['fictop_menu_id'] ) : 0;
-		$args    = array(
-			'page' => 'fictopolis-settings',
-			'tab'  => 'general',
-		);
-		if ( $menu_id ) {
-			$args['menu_added'] = is_wp_error( self::add_submenu( $menu_id ) ) ? 'false' : 'true';
-		}
-
-		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php' ) ) . '#fictop-menu' );
-		exit;
 	}
 
 	/**

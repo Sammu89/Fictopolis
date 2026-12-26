@@ -52,6 +52,25 @@ class AppearanceTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'background-color', $css );
 	}
 
+	public function test_backgrounds_with_an_image_or_a_dark_color_keep_the_text_readable() {
+		$this->assertSame( '#ffffff', Fictop_Appearance::lighten_until_readable( '#ffffff' ) );
+		$this->assertGreaterThanOrEqual( Fictop_Appearance::TEXT_CONTRAST, Fictop_Appearance::get_contrast( Fictop_Appearance::lighten_until_readable( '#000000' ), Fictop_Appearance::TEXT_COLOR ) );
+
+		update_option(
+			Fictop_Appearance::OPTION_NAME,
+			array(
+				'background'       => 'image',
+				'background_image' => 'https://example.org/a.jpg")}</style>',
+				'background_veil'  => 5,
+			)
+		);
+		$css = Fictop_Appearance::get_css();
+		$this->assertStringContainsString( 'url("https://example.org/a.jpg', $css );
+		$this->assertStringContainsString( 'rgb(255 255 255 / 50%)', $css );
+		$this->assertStringNotContainsString( '</style>', $css );
+		$this->assertStringNotContainsString( 'a.jpg")}', $css );
+	}
+
 	public function test_every_font_file_exists() {
 		foreach ( Fictop_Appearance::get_fonts() as $font ) {
 			foreach ( $font['files'] as $file ) {

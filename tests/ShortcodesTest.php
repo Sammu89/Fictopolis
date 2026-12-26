@@ -7,6 +7,18 @@
 
 class ShortcodesTest extends Fictop_Test_Case {
 
+	public function test_the_buttons_of_a_sharing_plugin_take_the_place_of_the_share_button() {
+		$this->assertSame( '', Fictop_Share::get_buttons( 'https://example.org/', 'Title' ) );
+
+		update_option( Fictop_Settings::OPTION_NAME, array( 'share_buttons' => 'plugin' ) + Fictop_Settings::get_default_settings() );
+		$this->assertSame( '', Fictop_Share::get_buttons( 'https://example.org/', 'Title' ), 'Without a sharing plugin, the button of Fictopolis stays.' );
+
+		add_shortcode( 'addtoany', fn( $atts ) => esc_html( $atts['url'] . '|' . $atts['title'] ) );
+		$html = Fictop_Share::get_buttons( 'https://example.org/', 'A "good" [story]' );
+		remove_shortcode( 'addtoany' );
+		$this->assertStringContainsString( 'https://example.org/|A ”good” (story)', $html );
+	}
+
 	/**
 	 * Get the names of the shortcodes of the plugin.
 	 *

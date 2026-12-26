@@ -62,21 +62,21 @@ The first screen of the plugin, for moderators and administrators:
 Individual use leaves out the options of a community. They keep their values.
 
 ### General Tab
-What opens first, breadcrumbs, the column next to the text and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), sexual and pornographic content, the age question, accounts and individual use, the share button, images, stories without new chapters, the menu of the plugin, and the way back to the wizard (only for WordPress administrators). When the home page has other content, a switch puts the blocks in its place.
+What opens first, breadcrumbs, the sidebar and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), sexual and pornographic content, the age question, accounts and individual use, the share button or the buttons of a sharing plugin (`Fictop_Share`), images, stories without new chapters, the menu of the plugin, and the way back to the wizard (only for WordPress administrators). When the home page has other content, a switch puts the blocks in its place.
 
 The plugin features stories once a day (`Fictop_Featured_Stories`). The score uses the comments, ratings, likes and followers of the last 30 days and the views of the calendar month, because views have no date. The totals of all time are worth one tenth. An author has at most two stories, and the ones that people chose count for that limit.
 
 ### Appearance
 The menu item opens the Customizer of WordPress, in the Fictopolis panel (`Fictop_Customizer`). Opening a section opens its page in the preview. Nothing changes for visitors before "Publish". The Fictopolis Admin role can open the Customizer, and only sees this panel.
 
-- **Colors and letters** (`fictop_appearance`, see `Fictop_Appearance`): main color, background, font and corners. The plugin works out the text colors that can be read on the main color, and darkens it for links when needed. The frontend CSS takes these choices from the `--fictop-*` properties.
+- **Colors and letters** (`fictop_appearance`, see `Fictop_Appearance`): main color, background, font and corners. The background is a ready-made one, any color, a gradient, an image or drawn paper, and `Fictop_Appearance` keeps the text readable on all of them. The plugin works out the text colors that can be read on the main color, and darkens it for links when needed. The frontend CSS takes these choices from the `--fictop-*` properties.
 - **Width of the pages** (`fictop_page_width`): "automatic", pixels or a percentage.
-- **Home page** (`fictop_home`, see `Fictop_Home`): the blocks, and their order. `[fictop-home]` shows them. A block with nothing to show is left out.
+- **Home page** (`fictop_home`, see `Fictop_Home`): the blocks, their order, and the texts of the two welcomes: one for visitors, and one with the name for people who are logged in. While a text is empty, the plugin uses its own. `[fictop-home]` shows them. A block with nothing to show is left out.
 - **Story list, Story page, Chapter page and Profile page:** the layout (`fictop_layouts`, see `Fictop_Layouts` and `docs/frontend-templates.md`), the column (`fictop_columns`) and what shows (`fictop_display_hidden`, see `Fictop_Display`). That option has the hidden items, so new items show. The parts of the page templates are in `Fictop_Display::TEMPLATE_PARTS`.
 
 The width, the blocks and the items have several fields each. `Fictop_Customize_Control` keeps their value as text in one hidden field, filled in by `assets/js/admin/customizer.js`.
 
-### Column next to the text
+### Sidebar
 `Fictop_Columns` registers three widget areas: general, story and chapter. The last two only take the place of the general one when they have widgets. Chapters start without a column. Forms, the home page and the pages of the account never have one.
 
 `Fictop_Widgets::WIDGETS` lists the widgets. They extend `Fictop_Widget`, which draws the title and the settings. A widget with nothing to show hides. When the wizard ends, `Fictop_Widgets::add_defaults()` fills the general and the story columns, once and only if the three are empty.
@@ -113,7 +113,7 @@ Settings > Log has the security events and the technical data. "Download" saves 
 ## Addresses of the pages
 Settings > URLs and names (`admin.php?page=fictopolis-settings&tab=addresses`). The setup wizard shows the same fields (`Fictop_URL_Config::render_fields()`).
 
-- **Put the pages together in a folder:** on by default, with the folder `fanfiction`. Off, the pages are at the root of the site.
+- **Put all the pages under a main address:** on by default, with `fanfiction`. Off, the pages are at the root of the site.
 - **Stories:** stories, series, collections, prologue, chapter and epilogue.
 - **Accounts and notices:** dashboard, members, login, register, password reset, error and maintenance.
 

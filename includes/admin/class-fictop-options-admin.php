@@ -103,14 +103,14 @@ class Fictop_Options_Admin {
 								'type'    => 'switch',
 								'option'  => 'fictop_show_sidebar',
 								'default' => '1',
-								'label'   => __( 'Column next to the text', 'fictopolis' ),
-								'text'    => __( 'It shows the widgets that you choose in WordPress, in Appearance > Widgets. In the Customizer, each page can have another choice. On phones, the column goes below the text.', 'fictopolis' ),
+								'label'   => __( 'Show a sidebar', 'fictopolis' ),
+								'text'    => __( 'It shows the widgets that you choose in WordPress, in Appearance > Widgets. In the Customizer, each page can have another choice. On phones, the sidebar goes below the text.', 'fictopolis' ),
 							),
 							Fictop_Columns::SIDE_OPTION => array(
 								'type'    => 'choice',
 								'option'  => Fictop_Columns::SIDE_OPTION,
 								'default' => 'right',
-								'label'   => __( 'Side of the column', 'fictopolis' ),
+								'label'   => __( 'Side of the sidebar', 'fictopolis' ),
 								'choices' => array(
 									'left'  => array( __( 'Left', 'fictopolis' ) ),
 									'right' => array( __( 'Right', 'fictopolis' ) ),
@@ -148,12 +148,12 @@ class Fictop_Options_Admin {
 								'type'   => 'switch',
 								'option' => 'users_can_register',
 								'label'  => __( 'Visitors can create an account', 'fictopolis' ),
-								'text'   => __( 'Readers need an account to follow stories, and authors to publish them. When it is off, the links to create an account disappear, and people who already have one can still log in.', 'fictopolis' ),
+								'text'   => __( 'When it is off, the forms to create an account disappear and nobody can create one. The collaborative features stay on.', 'fictopolis' ),
 							),
 							'individual_mode'    => array(
 								'type'   => 'switch',
-								'label'  => __( 'Only I publish on this site', 'fictopolis' ),
-								'render' => array( 'Fictop_Individual_Mode', 'render_settings' ),
+								'label'  => __( 'Only I use this site', 'fictopolis' ),
+								'render' => array( 'Fictop_Individual_Mode', 'render_explanation' ),
 							),
 						),
 					),
@@ -163,7 +163,25 @@ class Fictop_Options_Admin {
 							'enable_share' => array(
 								'type'  => 'switch',
 								'label' => __( 'Share button', 'fictopolis' ),
-								'text'  => __( 'On stories, chapters and profiles. It opens the sharing menu of the phone or computer of each person. When there is none, as in Firefox on computers or on sites without https, it copies the address.', 'fictopolis' ),
+								'text'  => __( 'On stories, chapters, series, collections and profiles.', 'fictopolis' ),
+							),
+							'share_buttons' => array(
+								'type'    => 'choice',
+								'parent'  => 'enable_share',
+								'label'   => __( 'Which button', 'fictopolis' ),
+								'text'    => Fictop_Share::get_status(),
+								'choices' => array(
+									'fictopolis' => array( __( 'The one of Fictopolis', 'fictopolis' ), __( 'It opens the sharing menu of the phone or computer of each person. When there is none, it copies the address.', 'fictopolis' ) ),
+									'plugin'     => array( __( 'The buttons of a sharing plugin', 'fictopolis' ), __( 'They take the place of the button, with the networks and the look that you chose in that plugin.', 'fictopolis' ) ),
+								),
+							),
+							'share_code' => array(
+								'type'         => 'text',
+								'parent'       => 'share_buttons',
+								'parent_value' => 'plugin',
+								'label'        => __( 'Shortcode of the sharing plugin', 'fictopolis' ),
+								'text'         => __( 'Only for plugins that Fictopolis does not find by itself. {url} and {title} become the address and the title of each page.', 'fictopolis' ),
+								'example'      => __( 'Example: [my_buttons url="{url}" title="{title}"]', 'fictopolis' ),
 							),
 						),
 					),
@@ -276,7 +294,7 @@ class Fictop_Options_Admin {
 							'enable_reading_mode'        => array(
 								'type'  => 'switch',
 								'label' => __( 'Reading mode', 'fictopolis' ),
-								'text'  => __( 'A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text.', 'fictopolis' ),
+								'text'  => __( 'A button on the chapters that hides the menus, the sidebar and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text.', 'fictopolis' ),
 							),
 							'enable_feeds'               => array(
 								'type'    => 'switch',
@@ -288,17 +306,17 @@ class Fictop_Options_Admin {
 							'enable_chapter_text_search' => array(
 								'type'    => 'switch',
 								'label'   => __( 'Search inside the chapters', 'fictopolis' ),
-								'text'    => __( 'The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time.', 'fictopolis' ) . ' ' . __( 'Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space.', 'fictopolis' ),
+								'text'    => __( 'The search always looks at titles, summaries, authors, tags and names of chapters. When this is on, it also looks inside the text of all the chapters. On a site with many stories and chapters, a simple search then makes the server search the text of the whole site, and a slow server can take long to answer. Turn it off if your hosting is small, slow or shared with other sites. It also takes about 30 MB of the database for each 1,000 chapters.', 'fictopolis' ),
 								'example' => self::get_text_search_example(),
 							),
 						),
 					),
 					'safety'   => array(
-						'title'   => __( 'Safety of the readers', 'fictopolis' ),
+						'title'   => __( 'Reports', 'fictopolis' ),
 						'options' => array(
 							'enable_report'           => array(
 								'type'  => 'switch',
-								'label' => __( 'Reports', 'fictopolis' ),
+								'label' => __( 'Accept reports', 'fictopolis' ),
 								'text'  => __( 'Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice.', 'fictopolis' ),
 							),
 							'allow_anonymous_reports' => array(
@@ -331,7 +349,7 @@ class Fictop_Options_Admin {
 							'enable_series'    => array(
 								'type'    => 'switch',
 								'label'   => __( 'Series', 'fictopolis' ),
-								'text'    => __( 'Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like.', 'fictopolis' ) . ' ' . __( 'When disabled, series are hidden but not deleted.', 'fictopolis' ),
+								'text'    => __( 'A series is a saga: stories about the same subject that should be read in a certain order. Not to be confused with collections, which are only custom reading lists and not necessarily a saga.', 'fictopolis' ) . ' ' . __( 'When disabled, series are hidden but not deleted.', 'fictopolis' ),
 								'example' => __( 'Example: the three books of a trilogy', 'fictopolis' ),
 							),
 							'series_limits'    => array(
@@ -347,8 +365,8 @@ class Fictop_Options_Admin {
 							'enable_tags'      => array(
 								'type'    => 'switch',
 								'label'   => __( 'Tags', 'fictopolis' ),
-								'text'    => __( 'Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search.', 'fictopolis' ),
-								'example' => __( 'Example: "magic school" shows on the page, and "majic school", with the mistake, only helps who types it that way', 'fictopolis' ),
+								'text'    => __( 'Each author can give a story visible tags, which show on its page, and invisible tags, which nobody sees but also help the search to find it.', 'fictopolis' ),
+								'example' => __( 'Example: a story about magic has the visible tag "magic", the most obvious one, and the invisible tag "magic wand". Whoever searches for "magic wand" also finds the story.', 'fictopolis' ),
 							),
 							'enable_licence'   => array(
 								'type'    => 'switch',
@@ -391,8 +409,8 @@ class Fictop_Options_Admin {
 						'options' => array(
 							'recaptcha_type'              => array(
 								'type'    => 'choice',
-								'label'   => __( 'Kind of the keys', 'fictopolis' ),
-								'text'    => __( 'Choose the one that you chose in Google. With the other one, nobody can send anything.', 'fictopolis' ),
+								'label'   => __( 'Type of reCAPTCHA', 'fictopolis' ),
+								'text'    => __( 'Choose the same type that you chose in Google when you created the keys. If you choose a different type here, it gives an error.', 'fictopolis' ),
 								'choices' => array(
 									'visible'   => array( __( 'Always visible', 'fictopolis' ), __( 'People tick the box "I\'m not a robot". In Google: version 2, checkbox.', 'fictopolis' ) ),
 									'invisible' => array( __( 'Invisible', 'fictopolis' ), __( 'Google decides alone, and only shows a test when it has doubts. In Google: version 2, invisible. New accounts of Google may no longer have it.', 'fictopolis' ) ),
@@ -414,14 +432,13 @@ class Fictop_Options_Admin {
 					'cron_hour' => array(
 						'type'  => 'hour',
 						'label' => __( 'Time of the heaviest scripts', 'fictopolis' ),
-						'text'  => __( 'Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits.', 'fictopolis' ),
+						'text'  => __( 'Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. Choose a time with few visits.', 'fictopolis' ),
 					),
 				);
 				if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) {
 					$options['usage_statistics'] = array(
 						'type'   => 'consent',
 						'label'  => __( 'Help to improve the plugin', 'fictopolis' ),
-						'text'   => __( 'Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems.', 'fictopolis' ),
 						'render' => array( 'Fictop_Usage_Statistics', 'render_explanation' ),
 					);
 				}
@@ -466,19 +483,19 @@ class Fictop_Options_Admin {
 				'type'    => 'switch',
 				'parent'  => 'allow_sexual_content',
 				'label'   => __( 'Accept pornographic content', 'fictopolis' ),
-				'text'    => __( 'Graphic stories, where detailed sex is the main purpose.', 'fictopolis' ),
+				'text'    => __( 'Stories with quite graphic sexual passages.', 'fictopolis' ),
 				'example' => __( 'Check if your hosting company allows it.', 'fictopolis' ),
 			),
 			'enable_story_age_confirmation' => array(
 				'type'  => 'switch',
 				'label' => __( 'Ask the age of the reader', 'fictopolis' ),
-				'text'  => __( 'Before the story opens, readers confirm that they are old enough.', 'fictopolis' ),
+				'text'  => __( 'A window opens before the story, for readers to confirm their age.', 'fictopolis' ),
 			),
 			'story_age_confirmation'        => array(
 				'type'   => 'numbers',
 				'parent' => 'enable_story_age_confirmation',
-				'label'  => __( 'In which stories', 'fictopolis' ),
-				'text'   => __( 'With 16, it asks in the stories for 16+ and 18+.', 'fictopolis' ),
+				'label'  => __( 'From which age', 'fictopolis' ),
+				'text'   => __( 'Choose any age. For example, with 14, the window appears in all the stories for 14 years or more.', 'fictopolis' ),
 				'fields' => array(
 					'story_age_confirmation_minimum' => __( 'years or more', 'fictopolis' ),
 				),
@@ -605,7 +622,7 @@ class Fictop_Options_Admin {
 	public static function render( $tab ) {
 		$settings = wp_parse_args( get_option( Fictop_Settings::OPTION_NAME, array() ), Fictop_Settings::get_default_settings() );
 		?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fictop-settings-form">
 			<?php self::render_form_fields( $tab ); ?>
 			<?php foreach ( self::get_sections( $tab ) as $section ) : ?>
 				<div class="fictop-panel"<?php echo isset( $section['id'] ) ? ' id="' . esc_attr( $section['id'] ) . '"' : ''; ?>>
@@ -625,15 +642,19 @@ class Fictop_Options_Admin {
 					?>
 				</div>
 			<?php endforeach; ?>
-			<?php submit_button( __( 'Save', 'fictopolis' ) ); ?>
+			<?php
+			if ( 'general' === $tab ) {
+				self::render_menu();
+				self::render_wizard();
+			}
+			?>
 		</form>
 		<?php
-		if ( 'general' === $tab ) {
-			self::render_menu();
-			self::render_wizard();
-		} elseif ( 'advanced' === $tab ) {
+		if ( 'advanced' === $tab ) {
 			self::render_actions();
 		}
+		// The actions have forms of their own, so the button is outside the form to stay at the end of the page.
+		submit_button( __( 'Save', 'fictopolis' ), 'primary', 'submit', true, array( 'form' => 'fictop-settings-form' ) );
 		fictop_enqueue_script( 'admin/options', array( 'jquery', 'wp-i18n' ) );
 	}
 
@@ -778,13 +799,13 @@ class Fictop_Options_Admin {
 
 			default:
 				?>
-				<input type="<?php echo esc_attr( $option['type'] ); ?>" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( get_option( $option['option'], '' ) ); ?>" autocomplete="off">
+				<input type="<?php echo esc_attr( $option['type'] ); ?>" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( isset( $option['option'] ) ? get_option( $option['option'], '' ) : $settings[ $key ] ); ?>" autocomplete="off">
 				<?php
 		}
 	}
 
 	/**
-	 * Show the menu of the plugin, and add its links to another menu of the site. It is a form of its own.
+	 * Show the menu of the plugin, and add its links to another menu of the site.
 	 *
 	 * @return void
 	 */
@@ -830,13 +851,10 @@ class Fictop_Options_Admin {
 					<?php endif; ?>
 				</div>
 				<?php if ( Fictop_Menu::get_available_menus() ) : ?>
-					<form class="fictop-option-control" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="fictop_add_to_menu">
-						<?php wp_nonce_field( 'fictop_add_to_menu' ); ?>
+					<div class="fictop-option-control">
 						<label class="screen-reader-text" for="fictop_menu_id"><?php esc_html_e( 'Menu', 'fictopolis' ); ?></label>
 						<?php Fictop_Menu::render_menu_select(); ?>
-						<button type="submit" class="button"><?php esc_html_e( 'Add to the menu', 'fictopolis' ); ?></button>
-					</form>
+					</div>
 				<?php endif; ?>
 			</div>
 		</div>

@@ -108,3 +108,16 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
   - As minhas histórias, só para o próprio autor: das mais lidas para as menos lidas, com os comentários.
   - Top de histórias, com o critério à escolha: lidas, comentadas, avaliadas ou seguidas. Substitui o «mais seguidas».
   - Mais deste autor, com as mais lidas dele. Histórias parecidas. Lista de capítulos.
+
+## 15. Correções de 26 de dezembro, às 15:12 (1.0.85)
+
+- [x] Duas boas-vindas na página inicial: uma para visitantes e outra com o nome, para quem tem sessão iniciada, que muda com a hora e nos dias festivos.
+- [x] Fundo das páginas: cor à escolha, cor do tema, gradiente, imagem ou papel de escrita desenhado pelo plugin.
+- [x] «Sidebar» em vez de «coluna ao lado do texto».
+- [x] Textos novos: conteúdo pornográfico, idade do leitor, contas, utilização individual, pesquisa nos capítulos, séries, etiquetas, tipo de reCAPTCHA, endereço principal e hora dos scripts mais pesados.
+- [x] «Segurança dos leitores» passa a «Denúncias».
+- [x] O botão de partilha pode dar lugar aos botões de um plugin de partilha.
+- [x] O botão Guardar fica no fim de todas as definições, e guarda também a escolha do menu.
+- [x] Exportar e importar, sempre com estas palavras.
+- [x] Estatísticas: texto que explica porque são pedidas, e envio de dois em dois dias.
+- [ ] No fim do plugin: traduzir os textos novos para as outras oito línguas e o autor revê as traduções.

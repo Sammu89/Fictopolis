@@ -28,7 +28,7 @@ class Fictop_URL_Schema {
     /**
      * Get the parts of the addresses that can change
      *
-     * The preview has {home}, which is the address of the site with the folder, and the
+     * The preview has {home}, which is the address of the site with the main address of the plugin, and the
      * keys of other parts.
      *
      * @since 1.0.0
@@ -40,7 +40,7 @@ class Fictop_URL_Schema {
         return array(
             'base'           => array(
                 'default' => 'fanfiction',
-                'label'   => __( 'Folder name', 'fictopolis' ),
+                'label'   => __( 'Main address', 'fictopolis' ),
                 'preview' => '{home}',
             ),
             'story_path'     => array(
@@ -167,7 +167,7 @@ class Fictop_URL_Schema {
      *
      * @since 1.0.59
      * @param array<string,string> $slugs         Parts.
-     * @param bool                 $use_base_slug Whether the pages are in a folder.
+     * @param bool                 $use_base_slug Whether the pages are inside a main address.
      * @return string[] Messages. Empty when all is right.
      */
     public static function get_errors( $slugs, $use_base_slug ) {
@@ -209,7 +209,7 @@ class Fictop_URL_Schema {
      *
      * @since 1.0.59
      * @param array<string,string> $slugs         Parts.
-     * @param bool                 $use_base_slug Whether the pages are in a folder.
+     * @param bool                 $use_base_slug Whether the pages are inside a main address.
      * @return void
      */
     public static function save( $slugs, $use_base_slug ) {

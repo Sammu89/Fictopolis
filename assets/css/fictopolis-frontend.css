@@ -7103,6 +7103,11 @@ input:checked + .fictop-slider:before {
 	font-size: 14px;
 }
 
+/* Buttons of a sharing plugin, on a line of their own */
+.fictop-share-buttons {
+	flex-basis: 100%;
+}
+
 /* Share, report and the like are links next to the main buttons */
 .fictop-page-dynamic-actions {
 	margin: 0 0 24px;
@@ -10127,7 +10132,7 @@ ol.fictop-list-stories {
 }
 
 /* Welcome */
-.fictop-home-welcome {
+:is(.fictop-home-welcome, .fictop-home-greeting) {
 	display: grid;
 	gap: 14px;
 	padding: 28px 22px;
@@ -10135,7 +10140,7 @@ ol.fictop-list-stories {
 	background: var(--background);
 }
 
-.fictop-home-welcome p {
+:is(.fictop-home-welcome, .fictop-home-greeting) p {
 	max-width: 65ch;
 }
 
@@ -10160,7 +10165,7 @@ ol.fictop-list-stories {
 		justify-items: start;
 	}
 
-	.fictop-home-welcome {
+	:is(.fictop-home-welcome, .fictop-home-greeting) {
 		padding: 36px 40px;
 	}
 }
