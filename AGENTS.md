@@ -128,7 +128,7 @@ Before writing code:
 - `Fictop_URL_Manager::setup_virtual_pages()` converts this to `member_profile` when a member name is present
 - Profile template: `templates/template-profile-view.php`
 - Profile template logic uses `get_query_var('member_name')` and `get_user_by('login', $member_name)`
-- Admin-configured profile template option: `fictop_shortcode_profile_view`
+- The administrator's own layout of the story, chapter and profile pages: `Fictop_Own_Layouts`, a post of the type `fictop_layout` made in the block editor
 
 ## Template Loading
 - Theme integration wrapper: `templates/fictopolis-page-template.php`
@@ -138,7 +138,7 @@ Before writing code:
 
 ## Profile View Template System
 - Default profile template generator: `fictop_get_default_profile_view_template()` in `templates/template-profile-view.php`
-- Admin edits are stored in `fictop_shortcode_profile_view`
+- The page gets its template from `Fictop_Layouts::get_template( 'profile' )`: the ready-made one, or the administrator's own
 - Rendering flow swaps shortcode placeholders for `user_id` and renders via `do_shortcode()`
 
 ## Admin Settings and URL Config

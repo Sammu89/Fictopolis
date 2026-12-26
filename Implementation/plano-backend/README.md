@@ -7,8 +7,8 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 ## Resumo
 
 - **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
-- **Entre a 1.0.58 e a 1.0.65 construíram-se o menu novo, o Início e as páginas 1 a 8.** Aparência ainda tem no fim o separador antigo Modelos de email, até à página 9.
-- **A seguir vem a página 9.** Depois faltam a 11 e a 12.
+- **Entre a 1.0.58 e a 1.0.66 construíram-se o menu novo, o Início e as páginas 1 a 9.**
+- **A seguir vem a página 11, e depois a 12.**
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
@@ -44,7 +44,7 @@ O autor quer que uma pessoa sem conhecimentos de web consiga usar o backend.
 | Definições | Leitores, Autores, Emails, Proteção, Exportar e importar, Avançado, Log | Definições |
 | Ajuda | | Documentação (**por ver**) |
 
-O menu está feito desde a 1.0.58. O separador Emails (1.0.63) mostra só as falhas, e recebe os textos dos emails com a página 9. «O meu painel» e «O meu perfil» ficam no fim do menu até serem revistos.
+O menu está feito desde a 1.0.58. «O meu painel» e «O meu perfil» ficam no fim do menu até serem revistos.
 
 Os nomes Início, Histórias, Denúncias e Ajuda vêm da proposta geral. O autor não os aprovou um a um.
 
@@ -150,12 +150,14 @@ A divisão em quatro separadores está feita na 1.0.64 (`includes/admin/class-fi
 
 ### 9. Aspeto > Modelos de email
 
-- [ ] Passa para **Definições > Emails**, com uma lista dos 7 emails e quem recebe cada um.
-- [ ] As variáveis aparecem com nome português («Título da história» em vez de `{{story_title}}`) e tocam-se para as pôr no texto.
-- [ ] As cores são as do site. Hoje o azul `#0073aa` está fixo em `class-fictop-email-templates.php`.
+Feita na 1.0.66 (`includes/admin/class-fictop-emails-admin.php`).
+
+- [x] Passa para **Definições > Emails**, com uma lista dos 7 emails e quem recebe cada um.
+- [x] As variáveis aparecem com nome português («Título da história» em vez de `{{story_title}}`) e tocam-se para as pôr no texto.
+- [x] As cores são as do site. Um email já mudado também segue as cores.
 - [x] Guardar, pré-visualizar, enviar um teste e repor já existem e só mudam de nome e de lugar.
-- [ ] Botões, com os nomes novos: Guardar, Ver como fica, Enviar-me um teste, Voltar ao texto original.
-- [ ] Sai o separador de código.
+- [x] Botões, com os nomes novos: Guardar, Ver como fica, Enviar-me um teste, Voltar ao texto original.
+- [x] Sai o separador de código.
 
 ![Lista dos emails](emails-lista.png)
 

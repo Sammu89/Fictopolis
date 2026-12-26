@@ -662,13 +662,55 @@ msgstr "Hindi kilalang seksyon ng dokumentasyon."
 msgid "Documentation file not found."
 msgstr "Hindi nahanap ang file ng dokumentasyon."
 
-#: includes/admin/class-fictop-emails-admin.php:27
-msgid "Emails that did not go out"
-msgstr "Mga email na hindi naipadala"
+#: includes/admin/class-fictop-emails-admin.php:33
+msgid "To the author, when someone comments"
+msgstr "Para sa may-akda, kapag may nagkomento"
+
+#: includes/admin/class-fictop-emails-admin.php:34
+msgid "To who wrote the comment"
+msgstr "Para sa sumulat ng komento"
+
+#: includes/admin/class-fictop-emails-admin.php:35
+msgid "To who follows the story or the author"
+msgstr "Para sa sumusubaybay sa kuwento o sa may-akda"
+
+#: includes/admin/class-fictop-emails-admin.php:36
+msgid "To who follows the chapter or the author"
+msgstr "Para sa sumusubaybay sa kabanata o sa may-akda"
+
+#: includes/admin/class-fictop-emails-admin.php:37
+msgid "To who follows the author"
+msgstr "Para sa sumusubaybay sa may-akda"
+
+#: includes/admin/class-fictop-emails-admin.php:38
+msgid "To who follows the series"
+msgstr "Para sa sumusubaybay sa serye"
+
+#: includes/admin/class-fictop-emails-admin.php:39
+msgid "To who follows the story. Example: it is now Finished"
+msgstr "Para sa sumusubaybay sa kuwento. Halimbawa: Tapos na ito ngayon"
+
+#: includes/admin/class-fictop-emails-admin.php:63
+msgid "Texts of the emails"
+msgstr "Mga teksto ng email"
+
+#: includes/admin/class-fictop-emails-admin.php:64
+msgid "The site sends these emails by itself. You can change what they say."
+msgstr "Kusang ipinapadala ng site ang mga email na ito. Maaari mong baguhin ang sinasabi ng mga ito."
+
+#. translators: %s: type of email, such as "New Comment"
+#: includes/admin/class-fictop-emails-admin.php:74
+#, php-format
+msgid "Change: %s"
+msgstr "Baguhin: %s"
 
 #: includes/admin/class-fictop-emails-admin.php:29
 msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
 msgstr "Hindi naipadala ng site ang mga email na ito sa huling 7 araw. Kung marami, itanong sa kumpanyang nagho-host ng iyong site kung nakakapagpadala ito ng email."
+
+#: includes/admin/class-fictop-emails-admin.php:113
+msgid "See which"
+msgstr "Tingnan kung alin"
 
 #: includes/admin/class-fictop-emails-admin.php:31
 msgid "All the emails of the last 7 days went out."
@@ -683,6 +725,51 @@ msgstr "Para kay: %s"
 #: includes/admin/class-fictop-emails-admin.php:42
 msgid "a reader without an account"
 msgstr "isang mambabasang walang account"
+
+#: includes/admin/class-fictop-emails-admin.php:149
+msgid "Back to the list of emails"
+msgstr "Bumalik sa listahan ng mga email"
+
+#: includes/admin/class-fictop-emails-admin.php:160
+msgid "Subject"
+msgstr "Paksa"
+
+#: includes/admin/class-fictop-emails-admin.php:164
+msgid "Text of the email"
+msgstr "Teksto ng email"
+
+#: includes/admin/class-fictop-emails-admin.php:187
+msgid "The colors are the ones of the site."
+msgstr "Ang mga kulay ay ang sa site."
+
+#: includes/admin/class-fictop-emails-admin.php:188
+msgid "Change them in Appearance"
+msgstr "Baguhin ang mga ito sa Hitsura"
+
+#: includes/admin/class-fictop-emails-admin.php:191
+msgid "Words that fill themselves in"
+msgstr "Mga salitang kusang napupunan"
+
+#: includes/admin/class-fictop-emails-admin.php:192
+msgid "Tap one to put it in the text, where the cursor is. Example: \"Story title\" becomes \"My story\"."
+msgstr "Mag-tap ng isa para ilagay ito sa teksto, kung nasaan ang cursor. Halimbawa: ang "Pamagat ng kuwento" ay nagiging "Ang aking kuwento"."
+
+#: includes/admin/class-fictop-emails-admin.php:202
+msgid "See how it looks"
+msgstr "Tingnan ang itsura"
+
+#: includes/admin/class-fictop-emails-admin.php:203
+msgid "Send me a test"
+msgstr "Padalhan ako ng test"
+
+#: includes/admin/class-fictop-emails-admin.php:204
+msgid "Go back to the original text"
+msgstr "Bumalik sa orihinal na teksto"
+
+#: includes/admin/class-fictop-emails-admin.php:209
+#: includes/admin/class-fictop-emails-admin.php:212
+msgid "How it looks"
+msgstr "Ang itsura"
 
 #: includes/admin/class-fictop-export-import-admin.php:110
 msgid "Choose at least one story."
@@ -1632,11 +1719,6 @@ msgstr "Pangkalahatan"
 msgctxt "settings tab"
 msgid "Log"
 msgstr "Log"
-
-#: includes/class-fictop-admin.php:564
-#: includes/class-fictop-settings.php:2006
-msgid "Email Templates"
-msgstr "Mga template ng email"
 
 #: includes/class-fictop-admin.php:610
 msgid "Appearance"
@@ -4478,65 +4560,41 @@ msgstr "Bagong kuwento sa isang serye"
 msgid "The series {{series_title}} has a new story by {{author_name}}:"
 msgstr "May bagong kuwento ni {{author_name}} ang seryeng {{series_title}}:"
 
+#: includes/class-fictop-email-templates.php:272
+msgid "Name of who receives it"
+msgstr "Pangalan ng tatanggap"
+
+#: includes/class-fictop-email-templates.php:273
+msgid "Name of who commented"
+msgstr "Pangalan ng nagkomento"
+
+#: includes/class-fictop-email-templates.php:273
+msgid "Name of the author"
+msgstr "Pangalan ng may-akda"
+
 #: includes/class-fictop-email-templates.php:225
 msgid "Site name"
 msgstr "Pangalan ng site"
-
-#: includes/class-fictop-email-templates.php:226
-msgid "Site URL"
-msgstr "URL ng site"
-
-#: includes/class-fictop-email-templates.php:227
-msgid "Recipient's display name"
-msgstr "Pangalang ipinapakita ng tatanggap"
-
-#: includes/class-fictop-email-templates.php:228
-msgid "Notification settings URL"
-msgstr "URL ng mga setting ng notipikasyon"
-
-#: includes/class-fictop-email-templates.php:232
-msgid "Story author name"
-msgstr "Pangalan ng may-akda ng kuwento"
 
 #: includes/class-fictop-email-templates.php:233
 msgid "Story title"
 msgstr "Pamagat ng kuwento"
 
-#: includes/class-fictop-email-templates.php:234
-msgid "Story URL"
-msgstr "URL ng kuwento"
-
 #: includes/class-fictop-email-templates.php:237
 msgid "Chapter title"
 msgstr "Pamagat ng kabanata"
 
-#: includes/class-fictop-email-templates.php:238
-msgid "Chapter URL"
-msgstr "URL ng kabanata"
+#: includes/class-fictop-email-templates.php:280
+msgid "Comment text"
+msgstr "Teksto ng komento"
 
-#: includes/class-fictop-email-templates.php:241
-msgid "Comment author name"
-msgstr "Pangalan ng may-akda ng komento"
-
-#: includes/class-fictop-email-templates.php:242
-msgid "Comment URL"
-msgstr "URL ng komento"
-
-#: includes/class-fictop-email-templates.php:243
-msgid "Comment text (truncated)"
-msgstr "Teksto ng komento (pinaikli)"
-
-#: includes/class-fictop-email-templates.php:254
-msgid "New story status"
-msgstr "Bagong status ng kuwento"
+#: includes/class-fictop-email-templates.php:283
+msgid "New status"
+msgstr "Bagong status"
 
 #: includes/class-fictop-email-templates.php:259
 msgid "Series title"
 msgstr "Pamagat ng serye"
-
-#: includes/class-fictop-email-templates.php:260
-msgid "Series URL"
-msgstr "URL ng serye"
 
 #: includes/class-fictop-email-templates.php:333
 msgid "Hello {{user_name}},"
@@ -7808,79 +7866,6 @@ msgstr "Sigurado ka bang gusto mong burahin ang lahat ng datos ng fanfiction? Hi
 msgid "What happens on your site and what needs your attention."
 msgstr "Ang nangyayari sa site mo at ang nangangailangan ng pansin mo."
 
-#: includes/class-fictop-settings.php:2002
-msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
-msgstr "Baguhin ang teksto ng mga email. Ang mga salitang nasa loob ng dobleng brace, gaya ng {{story_title}}, ay pinapalitan ng totoong impormasyon kapag ipinadala ang bawat email."
-
-#: includes/class-fictop-settings.php:2030
-msgid "Email Subject"
-msgstr "Paksa ng email"
-
-#: includes/class-fictop-settings.php:2039
-msgid "Subject line for this email type. You can use the same variables as in the body."
-msgstr "Paksa ng ganitong uri ng email. Magagamit mo ang parehong mga variable gaya ng sa katawan ng mensahe."
-
-#: includes/class-fictop-settings.php:2047
-msgid "Email Body (HTML)"
-msgstr "Katawan ng email (HTML)"
-
-#: includes/class-fictop-settings.php:2067
-msgid "You can use HTML tags and the variables listed below."
-msgstr "Magagamit mo ang mga HTML tag at ang mga variable sa ibaba."
-
-#: includes/class-fictop-settings.php:2075
-msgid "Available Variables"
-msgstr "Mga available na variable"
-
-#: includes/class-fictop-settings.php:2079
-msgid "Use these variables in both subject and body:"
-msgstr "Gamitin ang mga variable na ito sa paksa at katawan:"
-
-#: includes/class-fictop-settings.php:2083
-msgid "Variable"
-msgstr "Variable"
-
-#: includes/class-fictop-settings.php:2104
-msgid "Save Template"
-msgstr "I-save ang template"
-
-#: includes/class-fictop-settings.php:2109
-msgid "Preview Template"
-msgstr "I-preview ang template"
-
-#: includes/class-fictop-settings.php:2116
-#: assets/js/admin/email-templates.js:92
-msgid "Send Test Email to Me"
-msgstr "Padalhan ako ng test email"
-
-#: includes/class-fictop-settings.php:2124
-#: includes/class-fictop-settings.php:2255
-#: includes/class-fictop-settings.php:2289
-#: includes/class-fictop-settings.php:2323
-msgid "Reset to Default"
-msgstr "Ibalik sa default"
-
-#: includes/class-fictop-settings.php:2135
-msgid "Email Preview"
-msgstr "Preview ng email"
-
-#: includes/class-fictop-settings.php:2140
-msgid "Subject:"
-msgstr "Paksa:"
-
-#. translators: %s: email address
-#: includes/class-fictop-settings.php:2151
-#, php-format
-msgid "Send a test email to %s?"
-msgstr "Magpadala ng test email sa %s?"
-
-#: includes/class-fictop-settings.php:2632
-#: includes/class-fictop-settings.php:2970
-#: includes/class-fictop-settings.php:3022
-#: includes/class-fictop-settings.php:3092
-msgid "Invalid template type."
-msgstr "Hindi balidong uri ng template."
-
 #: includes/class-fictop-settings.php:2814
 msgid "Settings saved successfully."
 msgstr "Na-save ang mga setting."
@@ -7892,29 +7877,6 @@ msgstr "Nasa menu na ang Fanfiction."
 #: includes/class-fictop-settings.php:2824
 msgid "Fanfiction could not be added to the menu."
 msgstr "Hindi maidagdag ang Fanfiction sa menu."
-
-#. translators: %s: email address
-#: includes/class-fictop-settings.php:3056
-#, php-format
-msgid "Test email sent successfully to %s!"
-msgstr "Naipadala ang test email sa %s!"
-
-#: includes/class-fictop-settings.php:3064
-msgid "Failed to send test email. Please check your email configuration."
-msgstr "Hindi maipadala ang test email. Suriin ang configuration ng email."
-
-#: includes/class-fictop-settings.php:3101
-msgid "Template reset to default successfully."
-msgstr "Naibalik ang default na template."
-
-#: includes/class-fictop-settings.php:3107
-#: assets/js/admin/email-templates.js:122
-msgid "Failed to reset template."
-msgstr "Hindi maibalik ang template."
-
-#: includes/class-fictop-settings.php:3123
-msgid "Reader Name"
-msgstr "Pangalan ng mambabasa"
 
 #: includes/class-fictop-settings.php:3130
 msgid "Author Name"
@@ -7933,9 +7895,29 @@ msgstr "Tapos na"
 msgid "Chapter 5: The Adventure Begins"
 msgstr "Kabanata 5: Nagsisimula ang pakikipagsapalaran"
 
+#: includes/admin/class-fictop-emails-admin.php:328
+msgid "Sample Series Title"
+msgstr "Halimbawang pamagat ng serye"
+
 #: includes/class-fictop-settings.php:3136
 msgid "This is a great chapter! I cannot wait to see what happens next."
 msgstr "Ang ganda ng kabanata! Hindi na ako makapaghintay sa susunod."
+
+#. translators: %s: subject of an email
+#: includes/admin/class-fictop-emails-admin.php:340
+#, php-format
+msgid "Test: %s"
+msgstr "Test: %s"
+
+#. translators: %s: email address
+#: includes/admin/class-fictop-emails-admin.php:343
+#, php-format
+msgid "The test was sent to %s."
+msgstr "Ipinadala ang test sa %s."
+
+#: includes/admin/class-fictop-emails-admin.php:345
+msgid "The test did not go out. Ask the company that hosts your site if it can send emails."
+msgstr "Hindi naipadala ang test. Itanong sa kumpanyang nagho-host ng iyong site kung makakapagpadala ito ng mga email."
 
 #: includes/class-fictop-settings.php:3152
 msgid "Emails"
@@ -13455,33 +13437,13 @@ msgstr "Hindi ma-load ang dokumentasyon."
 msgid "Request failed. Please reload the page and try again."
 msgstr "Hindi nagtagumpay ang request. I-reload ang pahina at subukan ulit."
 
-#: assets/js/admin/email-templates.js:35
-msgid "Preview failed."
-msgstr "Hindi nagtagumpay ang preview."
+#: assets/js/admin/emails.js:85
+msgid "Go back to the original text? The one that is saved is deleted."
+msgstr "Bumalik sa orihinal na teksto? Mabubura ang naka-save."
 
-#: assets/js/admin/email-templates.js:39
-msgid "Preview request failed."
-msgstr "Hindi nagtagumpay ang request ng preview."
-
-#: assets/js/admin/email-templates.js:83
-msgid "Test email sent successfully!"
-msgstr "Naipadala ang test email!"
-
-#: assets/js/admin/email-templates.js:85
-msgid "Failed to send test email."
-msgstr "Hindi maipadala ang test email."
-
-#: assets/js/admin/email-templates.js:89
-msgid "Test email request failed."
-msgstr "Hindi nagtagumpay ang request ng test email."
-
-#: assets/js/admin/email-templates.js:103
-msgid "Are you sure you want to reset this template to default? This cannot be undone."
-msgstr "Sigurado ka bang gusto mong ibalik sa default ang template na ito? Hindi na ito mababawi."
-
-#: assets/js/admin/email-templates.js:127
-msgid "Reset request failed."
-msgstr "Hindi nagtagumpay ang request na ibalik ang template."
+#: assets/js/admin/emails.js:113
+msgid "Something went wrong. Reload the page and try again."
+msgstr "May nangyaring mali. I-reload ang pahina at subukang muli."
 
 #: assets/js/admin/languages.js:25
 msgid "Are you sure you want to delete this language? Stories using this language will lose their language assignment."

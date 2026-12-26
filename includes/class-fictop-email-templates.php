@@ -29,14 +29,9 @@ class Fictop_Email_Templates {
 	const OPTION_NAME = 'fictop_email_templates';
 
 	/**
-	 * Initialize the email templates class
-	 *
-	 * @since 1.0.0
-	 * @return void
+	 * Marks that stand for the colors of the site in a template, so that the emails follow them.
 	 */
-	public static function init() {
-		// Initialization if needed
-	}
+	const COLOR_MARKS = array( 'fictop-color-link', 'fictop-color-text', 'fictop-color' );
 
 	/**
 	 * Get the editable email types
@@ -170,10 +165,11 @@ class Fictop_Email_Templates {
 	 * @since 1.0.0
 	 * @param string $type      Template type.
 	 * @param array  $variables Associative array of variables to substitute.
+	 * @param array  $template  Template to use instead of the saved one, with 'subject' and 'body' keys.
 	 * @return array Rendered template with 'subject' and 'body' keys.
 	 */
-	public static function render_template( $type, $variables = array() ) {
-		$template = self::get_template( $type );
+	public static function render_template( $type, $variables = array(), $template = null ) {
+		$template = $template ? $template : self::get_template( $type );
 
 		// Default variables
 		$defaults = array(
@@ -209,65 +205,89 @@ class Fictop_Email_Templates {
 
 		return array(
 			'subject' => $subject,
-			'body'    => $body,
+			'body'    => self::add_colors( $body ),
 		);
 	}
 
 	/**
-	 * Get available variables for template type
+	 * Get the colors of the site, for a white background.
 	 *
-	 * @since 1.0.0
-	 * @param string $type Template type.
-	 * @return array Available variables for template type.
+	 * @since 1.0.66
+	 * @return array<string,string> Colors by mark.
 	 */
-	public static function get_available_variables( $type ) {
-		$common = array(
-			'site_name'    => __( 'Site name', 'fictopolis' ),
-			'site_url'     => __( 'Site URL', 'fictopolis' ),
-			'user_name'    => __( 'Recipient\'s display name', 'fictopolis' ),
-			'settings_url' => __( 'Notification settings URL', 'fictopolis' ),
-		);
+	private static function get_colors() {
+		$color = Fictop_Appearance::get()['color'];
 
-		$story = array(
-			'author_name' => __( 'Story author name', 'fictopolis' ),
-			'story_title' => __( 'Story title', 'fictopolis' ),
-			'story_url'   => __( 'Story URL', 'fictopolis' ),
+		return array_combine(
+			self::COLOR_MARKS,
+			array( Fictop_Appearance::darken_until_readable( $color, '#ffffff' ), Fictop_Appearance::get_text_on( $color ), $color )
 		);
-		$chapter = array(
-			'chapter_title' => __( 'Chapter title', 'fictopolis' ),
-			'chapter_url'   => __( 'Chapter URL', 'fictopolis' ),
-		);
-		$comment = array(
-			'author_name'  => __( 'Comment author name', 'fictopolis' ),
-			'chapter_url'  => __( 'Comment URL', 'fictopolis' ),
-			'comment_text' => __( 'Comment text (truncated)', 'fictopolis' ),
-		);
+	}
 
-		$type_specific = array(
-			Fictop_Notifications::TYPE_NEW_COMMENT         => array_merge( $story, $chapter, $comment ),
-			Fictop_Notifications::TYPE_COMMENT_REPLY       => array_merge( $story, $chapter, $comment ),
-			Fictop_Notifications::TYPE_NEW_CHAPTER         => array_merge( $story, $chapter ),
-			Fictop_Notifications::TYPE_CHAPTER_UPDATE      => array_merge( $story, $chapter ),
-			Fictop_Notifications::TYPE_NEW_STORY           => $story,
-			Fictop_Notifications::TYPE_STORY_STATUS_CHANGE => array_merge(
-				$story,
-				array( 'story_status' => __( 'New story status', 'fictopolis' ) )
-			),
-			Fictop_Notifications::TYPE_SERIES_STORY        => array_merge(
-				$story,
-				array(
-					'series_title' => __( 'Series title', 'fictopolis' ),
-					'series_url'   => __( 'Series URL', 'fictopolis' ),
-				)
-			),
-		);
+	/**
+	 * Put the colors of the site in a template.
+	 *
+	 * @since 1.0.66
+	 * @param string $body Template.
+	 * @return string
+	 */
+	public static function add_colors( $body ) {
+		return strtr( $body, self::get_colors() );
+	}
 
-		$variables = $common;
-		if ( isset( $type_specific[ $type ] ) ) {
-			$variables = array_merge( $variables, $type_specific[ $type ] );
+	/**
+	 * Put the marks back in the place of the colors of the site.
+	 *
+	 * The same color can have two marks, so the property tells which one it is.
+	 *
+	 * @since 1.0.66
+	 * @param string $body Template with colors.
+	 * @return string
+	 */
+	public static function remove_colors( $body ) {
+		$colors = self::get_colors();
+		foreach ( array(
+			'fictop-color-link' => '(?<![\w-])color:\s*',
+			'fictop-color-text' => '(?<![\w-])color:\s*',
+			'fictop-color'      => '(?:background|background-color|border-left):[^;"]*',
+		) as $mark => $property ) {
+			$body = preg_replace( '/(' . $property . ')' . $colors[ $mark ] . '\b/i', '$1' . $mark, $body );
 		}
 
-		return $variables;
+		return $body;
+	}
+
+	/**
+	 * Get the words that fill themselves in, with common names
+	 *
+	 * The addresses are not here, because the links and the button of the email already have them.
+	 *
+	 * @since 1.0.66
+	 * @param string $type Template type.
+	 * @return array<string,string> Names by variable.
+	 */
+	public static function get_words( $type ) {
+		$has_comment = in_array( $type, array( Fictop_Notifications::TYPE_NEW_COMMENT, Fictop_Notifications::TYPE_COMMENT_REPLY ), true );
+		$words       = array(
+			'user_name'   => __( 'Name of who receives it', 'fictopolis' ),
+			'author_name' => $has_comment ? __( 'Name of who commented', 'fictopolis' ) : __( 'Name of the author', 'fictopolis' ),
+			'story_title' => __( 'Story title', 'fictopolis' ),
+		);
+		if ( $has_comment || in_array( $type, array( Fictop_Notifications::TYPE_NEW_CHAPTER, Fictop_Notifications::TYPE_CHAPTER_UPDATE ), true ) ) {
+			$words['chapter_title'] = __( 'Chapter title', 'fictopolis' );
+		}
+		if ( $has_comment ) {
+			$words['comment_text'] = __( 'Comment text', 'fictopolis' );
+		}
+		if ( Fictop_Notifications::TYPE_STORY_STATUS_CHANGE === $type ) {
+			$words['story_status'] = __( 'New status', 'fictopolis' );
+		}
+		if ( Fictop_Notifications::TYPE_SERIES_STORY === $type ) {
+			$words['series_title'] = __( 'Series title', 'fictopolis' );
+		}
+		$words['site_name'] = __( 'Site name', 'fictopolis' );
+
+		return $words;
 	}
 
 	/**
@@ -326,26 +346,26 @@ class Fictop_Email_Templates {
 		ob_start();
 		?>
 <div style="max-width: 600px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
-	<div style="background: #0073aa; color: #fff; padding: 20px; text-align: center;">
-		<h1 style="margin: 0; color: #fff;"><?php echo esc_html( $heading ); ?></h1>
+	<div style="background: fictop-color; color: fictop-color-text; padding: 20px; text-align: center;">
+		<h1 style="margin: 0; color: fictop-color-text;"><?php echo esc_html( $heading ); ?></h1>
 	</div>
 	<div style="padding: 30px;">
 		<p><?php esc_html_e( 'Hello {{user_name}},', 'fictopolis' ); ?></p>
 		<p><?php echo esc_html( $intro ); ?></p>
-		<h2><a href="{{story_url}}" style="color: #0073aa;">{{story_title}}</a></h2>
+		<h2><a href="{{story_url}}" style="color: fictop-color-link;">{{story_title}}</a></h2>
 		<?php if ( $has_comment ) : ?>
-		<div style="background: #f8f8f8; padding: 15px; border-left: 4px solid #0073aa; margin: 15px 0;">
+		<div style="background: #f8f8f8; padding: 15px; border-left: 4px solid fictop-color; margin: 15px 0;">
 			<strong><?php esc_html_e( 'Comment:', 'fictopolis' ); ?></strong><br>
 			{{comment_text}}
 		</div>
 		<?php endif; ?>
-		<p style="text-align: center;">
-			<a href="{{chapter_url}}" style="display: inline-block; padding: 12px 24px; background: #0073aa; color: #fff; text-decoration: none; border-radius: 4px;"><?php echo esc_html( $has_comment ? __( 'Read Full Comment', 'fictopolis' ) : __( 'Read Now', 'fictopolis' ) ); ?></a>
+		<p style="text-align: center; margin: 28px 0;">
+			<a href="{{chapter_url}}" style="padding: 12px 24px; background: fictop-color; color: fictop-color-text; text-decoration: none; border-radius: 4px;"><?php echo esc_html( $has_comment ? __( 'Read Full Comment', 'fictopolis' ) : __( 'Read Now', 'fictopolis' ) ); ?></a>
 		</p>
 	</div>
 	<div style="background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666;">
 		<p><?php esc_html_e( 'You received this email because you have notifications enabled for {{site_name}}.', 'fictopolis' ); ?></p>
-		<p><a href="{{settings_url}}" style="color: #0073aa;"><?php esc_html_e( 'Manage your notification preferences', 'fictopolis' ); ?></a></p>
+		<p><a href="{{settings_url}}" style="color: fictop-color-link;"><?php esc_html_e( 'Manage your notification preferences', 'fictopolis' ); ?></a></p>
 	</div>
 </div>
 		<?php

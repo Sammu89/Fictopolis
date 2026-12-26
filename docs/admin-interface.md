@@ -6,8 +6,7 @@ Fanfiction
 ├─ Stories (Admin page listing all stories, when entering the story, the frontend manage story opens, giving the possibility to edit chapters)
 ├─ Settings (Tabbed admin page with all configuration)
 │   ├─ Dashboard (Platform statistics overview)
-│   ├─ General (Transient cleanup settings, Maintenance mode)
-│   └─ Email templates (Email template management)
+│   └─ General (Transient cleanup settings, Maintenance mode)
 ├─ Users (a list of the fanfiction users (readers, authors, mods and admin) each with a story count, and actions to ban, promote or demote
 ├─ Taxonomies (Manage genres, status, and custom taxonomies)
 ├─ Settings > Advanced > Addresses of the pages (folder and address of each page)
@@ -80,17 +79,14 @@ What shows, stored in the `fictop_display_hidden` option (see `Fictop_Display`):
 - Checkboxes for what the story list, the story page and the chapter page show. Everything shows by default. The option has the hidden items, so new items show.
 - The story and chapter pages take the hidden parts out of the page template, also in a layout made by the administrator. The parts are found by the CSS classes and shortcodes in `Fictop_Display::TEMPLATE_PARTS`.
 
-### Email Templates Tab
-Manages email template system:
-- Displays email templates as editable textareas for each notification type:
-  - New Comment Notification.
-  - New Story/Chapter from Followed Author.
-  - New Follower Notification.
-  - New Chapter Notification on followed story.
-  
-Each template shows available variables (e.g., `{{author_name}}`, `{{story_title}}`, `{{user_name}}`) that the system substitutes with actual values when sending.
+## Settings > Emails
+In `includes/admin/class-fictop-emails-admin.php`:
+- The emails that the site could not send in the last 7 days.
+- The seven emails (`Fictop_Email_Templates::get_types()`), who receives each one, and a form to change its subject and text.
 
-Email batch frequency not customizable (every 30 min). No SMS notifications. No per-author notification rules.
+The stored templates have variables, such as `{{story_title}}`. The form shows them with common names (`Fictop_Email_Templates::get_words()`). They also have marks in the place of the colors of the site (`COLOR_MARKS`), so the emails follow Appearance > Colors and letters.
+
+Emails go out in batches every 30 minutes.
 
 ## Categories Page
 Displays a table of all content taxonomies (built-in and custom). See data-models.md for full details.
