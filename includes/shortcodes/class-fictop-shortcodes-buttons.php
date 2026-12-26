@@ -102,6 +102,13 @@ class Fictop_Shortcodes_Buttons {
 			}
 
 			if ( 'share' === $action ) {
+				// Jetpack puts its buttons on the chapters by itself, but not on the stories.
+				$jetpack_buttons = in_array( $context, array( 'story', 'chapter' ), true ) ? Fictop_Share::get_jetpack_buttons( $context_ids[ $context . '_id' ] ?? 0 ) : '';
+				if ( '' !== $jetpack_buttons ) {
+					$share_buttons = 'story' === $context ? '<div class="fictop-share-buttons">' . $jetpack_buttons . '</div>' : '';
+					continue;
+				}
+
 				$share_data    = self::get_share_context_data( $context, $context_ids );
 				$share_buttons = Fictop_Share::get_buttons( $share_data['url'], $share_data['title'] );
 				if ( '' !== $share_buttons ) {

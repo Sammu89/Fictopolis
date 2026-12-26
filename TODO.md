@@ -178,3 +178,9 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 - [x] O botão + encontra todos os shortcodes `fic-` em qualquer página, artigo ou sidebar, por grupos: geral, história, capítulo e autor.
 - [ ] No teste final: ver tudo num browser e traduzir os textos novos.
+
+## 23. Partilha mais simples, com o Jetpack (1.0.96)
+
+- [x] Textos curtos, e a caixa do shortcode só quando nenhum plugin é reconhecido.
+- [x] Com os botões do Jetpack ligados nos capítulos, aparecem também na história, e o nosso esconde-se.
+- [ ] No teste final: traduzir os textos novos.

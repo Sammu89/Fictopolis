@@ -14561,3 +14561,22 @@ msgid "%s comment to approve"
 msgid_plural "%s comments to approve"
 msgstr[0] "%s comentário para aprovar"
 msgstr[1] "%s comentários para aprovar"
+
+msgid "Show the Share button"
+msgstr "Mostrar o botão Partilhar"
+
+msgid "Using the buttons of Jetpack."
+msgstr "A usar os botões do Jetpack."
+
+msgid "Button of Fictopolis"
+msgstr "Botão do Fictopolis"
+
+msgid "Button of my sharing plugin"
+msgstr "Botão do meu plugin de partilha"
+
+#, php-format
+msgid "Found: %s"
+msgstr "Encontrado: %s"
+
+msgid "Paste here the shortcode of your plugin"
+msgstr "Cole aqui o shortcode do seu plugin"

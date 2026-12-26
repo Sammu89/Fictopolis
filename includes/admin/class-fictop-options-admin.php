@@ -160,31 +160,7 @@ class Fictop_Options_Admin {
 					),
 					'share'    => array(
 						'title'   => __( 'Share', 'fictopolis' ),
-						'options' => array(
-							'enable_share' => array(
-								'type'  => 'switch',
-								'label' => __( 'Share button', 'fictopolis' ),
-								'text'  => __( 'On stories, chapters, series, collections and profiles. Some plugins, such as Jetpack, put their own buttons on the chapters by themselves, if you choose the chapters in their settings. In that case, turn this off, so that there are not two. Jetpack does not put buttons on the page of the story, which is then left without any.', 'fictopolis' ),
-							),
-							'share_buttons' => array(
-								'type'    => 'choice',
-								'parent'  => 'enable_share',
-								'label'   => __( 'Which button', 'fictopolis' ),
-								'text'    => Fictop_Share::get_status(),
-								'choices' => array(
-									'fictopolis' => array( __( 'The one of Fictopolis', 'fictopolis' ), __( 'It opens the sharing menu of the phone or computer of each person. When there is none, it copies the address.', 'fictopolis' ) ),
-									'plugin'     => array( __( 'The buttons of a sharing plugin', 'fictopolis' ), __( 'They take the place of the button, with the networks and the look that you chose in that plugin. Fictopolis finds the best known ones, and for the others you paste their shortcode here.', 'fictopolis' ) ),
-								),
-							),
-							'share_code' => array(
-								'type'         => 'text',
-								'parent'       => 'share_buttons',
-								'parent_value' => 'plugin',
-								'label'        => __( 'Shortcode of the sharing plugin', 'fictopolis' ),
-								'text'         => __( 'Paste here the shortcode that your sharing plugin gives you. You find it in the settings or in the help of that plugin. Leave it empty if Fictopolis already found the plugin. If the shortcode accepts an address and a title, write {url} and {title} in their place, and each page fills them in.', 'fictopolis' ),
-								'example'      => __( 'Example: [my_buttons url="{url}" title="{title}"]', 'fictopolis' ),
-							),
-						),
+						'options' => self::get_share_options(),
 					),
 					'images'   => array(
 						'title'   => __( 'Images', 'fictopolis' ),
@@ -716,6 +692,52 @@ class Fictop_Options_Admin {
 			</div>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Get the options of the share button.
+	 *
+	 * @return array[]
+	 */
+	private static function get_share_options() {
+		$options = array(
+			'enable_share' => array(
+				'type'  => 'switch',
+				'label' => __( 'Show the Share button', 'fictopolis' ),
+			),
+		);
+
+		if ( Fictop_Share::has_jetpack_buttons() ) {
+			$options['enable_share']['text'] = __( 'Using the buttons of Jetpack.', 'fictopolis' );
+			return $options;
+		}
+
+		$plugin = Fictop_Share::get_plugin_name();
+
+		$options['share_buttons'] = array(
+			'type'    => 'choice',
+			'parent'  => 'enable_share',
+			'label'   => __( 'Which button', 'fictopolis' ),
+			'choices' => array(
+				'fictopolis' => array( __( 'Button of Fictopolis', 'fictopolis' ) ),
+				'plugin'     => array( __( 'Button of my sharing plugin', 'fictopolis' ) ),
+			),
+		);
+
+		if ( '' !== $plugin ) {
+			/* translators: %s: name of a plugin */
+			$options['share_buttons']['choices']['plugin'][] = sprintf( __( 'Found: %s', 'fictopolis' ), $plugin );
+			return $options;
+		}
+
+		$options['share_code'] = array(
+			'type'         => 'text',
+			'parent'       => 'share_buttons',
+			'parent_value' => 'plugin',
+			'label'        => __( 'Paste here the shortcode of your plugin', 'fictopolis' ),
+		);
+
+		return $options;
 	}
 
 	/**

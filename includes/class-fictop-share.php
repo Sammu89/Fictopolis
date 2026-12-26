@@ -49,19 +49,68 @@ class Fictop_Share {
 	}
 
 	/**
-	 * Say which sharing plugin was found, for the settings.
+	 * Get the name of the sharing plugin that was found, for the settings.
 	 *
-	 * @return string
+	 * @return string Empty when there is none.
 	 */
-	public static function get_status() {
+	public static function get_plugin_name() {
 		$shortcode = self::find_shortcode();
-		if ( '' !== $shortcode ) {
-			/* translators: %s: name of a plugin */
-			return sprintf( __( 'Sharing plugin found: %s.', 'fictopolis' ), self::PLUGINS[ $shortcode ][0] );
+
+		return '' === $shortcode ? '' : self::PLUGINS[ $shortcode ][0];
+	}
+
+	/**
+	 * Tell if the buttons of Jetpack are on in the chapters, in the settings of Jetpack.
+	 *
+	 * Jetpack puts them after the text of the chapters by itself.
+	 *
+	 * @since 1.0.96
+	 * @return bool
+	 */
+	public static function has_jetpack_buttons() {
+		if ( ! function_exists( 'sharing_display' ) || ! class_exists( 'Sharing_Service' ) ) {
+			return false;
 		}
 
-		/* translators: %s: names of plugins */
-		return sprintf( __( 'No known sharing plugin is active. Fictopolis finds these by itself: %s.', 'fictopolis' ), implode( ', ', wp_list_pluck( self::PLUGINS, 0 ) ) );
+		$sharer   = new Sharing_Service();
+		$options  = $sharer->get_global_options();
+		$services = $sharer->get_blog_services();
+
+		return in_array( 'fictopolis_chapter', (array) ( $options['show'] ?? array() ), true ) && ! empty( $services['all'] );
+	}
+
+	/**
+	 * Load the styles and the scripts of Jetpack on the page of a story too.
+	 *
+	 * @since 1.0.96
+	 * @param bool $enqueue If Jetpack loads them on this page.
+	 * @return bool
+	 */
+	public static function load_jetpack_files( $enqueue ) {
+		return $enqueue || ( is_singular( 'fictopolis_story' ) && Fictop_Settings::get_setting( 'enable_share', true ) && self::has_jetpack_buttons() );
+	}
+
+	/**
+	 * Get the buttons of Jetpack for the story or the chapter of the page.
+	 *
+	 * @since 1.0.96
+	 * @param int $post_id Story or chapter.
+	 * @return string Empty when Jetpack does not share this page.
+	 */
+	public static function get_jetpack_buttons( $post_id ) {
+		if ( ! is_singular( array( 'fictopolis_story', 'fictopolis_chapter' ) ) || get_queried_object_id() !== (int) $post_id || ! self::has_jetpack_buttons() ) {
+			return '';
+		}
+
+		// Jetpack reads the post of the page, and only knows about the chapters.
+		$previous        = $GLOBALS['post'] ?? null;
+		$GLOBALS['post'] = get_post( $post_id );
+		add_filter( 'sharing_show', '__return_true' );
+		$html = trim( (string) sharing_display() );
+		remove_filter( 'sharing_show', '__return_true' );
+		$GLOBALS['post'] = $previous;
+
+		return $html;
 	}
 
 	/**
@@ -76,10 +125,8 @@ class Fictop_Share {
 			return '';
 		}
 
-		$code = Fictop_Settings::get_setting( 'share_code', '' );
-		if ( '' === $code ) {
-			$code = self::build_code();
-		}
+		// The settings only ask for a shortcode when no plugin is found.
+		$code = '' === self::find_shortcode() ? Fictop_Settings::get_setting( 'share_code', '' ) : self::build_code();
 
 		// A quotation mark or a bracket would end the attribute or the shortcode.
 		$title = str_replace( array( '"', '[', ']' ), array( '”', '(', ')' ), $title );
@@ -120,3 +167,5 @@ class Fictop_Share {
 			. ']';
 	}
 }
+
+add_filter( 'sharing_enqueue_scripts', array( 'Fictop_Share', 'load_jetpack_files' ) );
