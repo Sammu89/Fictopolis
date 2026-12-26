@@ -222,7 +222,10 @@ if ( $is_edit_mode ) {
 			);
 		}
 	}
-	$featured_image = get_post_meta( $story->ID, '_fictop_featured_image', true );
+	$featured_image = (string) get_post_meta( $story->ID, '_fictop_featured_image', true );
+	if ( '' === $featured_image ) {
+		$featured_image = (string) get_the_post_thumbnail_url( $story->ID, 'full' );
+	}
 	$story_introduction = $story->post_excerpt;
 	$story_publish_date = mysql2date( 'Y-m-d', $story->post_date, false );
 	if ( class_exists( 'Fictop_Licence' ) && Fictop_Licence::is_enabled() ) {
@@ -581,43 +584,20 @@ $image_upload_enabled = ! empty( $image_upload_settings['enabled'] );
 								</div>
 							<?php endif; ?>
 
-							<!-- Featured Image -->
-							<div class="fictop-form-field fictop-has-dropzone">
-								<label for="fictop_story_image"><?php esc_html_e( 'Featured Image', 'fictopolis' ); ?></label>
-
-								<?php if ( fictop_current_user_can_add_images() ) : ?>
-								<!-- Dropzone for choosing or uploading an image -->
-								<div
-									id="fictop_story_image_dropzone"
-									class="fictop-image-dropzone"
-									data-target="#fictop_story_image"
-									data-title="<?php esc_attr_e( 'Select Story Cover Image', 'fictopolis' ); ?>"
-									role="button"
-									tabindex="0"
-									aria-label="<?php esc_attr_e( 'Click or drag to upload story cover image', 'fictopolis' ); ?>"
-								>
-									<div class="fictop-dropzone-placeholder">
-										<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
-										<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select image', 'fictopolis' ); ?></span>
-										<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
-									</div>
-								</div>
-								<?php endif; ?>
-
-								<!-- Image URL (filled in by the dropzone) -->
-								<input
-									type="url"
-									id="fictop_story_image"
-									name="fictop_story_image"
-									class="fictop-input"
-									value="<?php echo isset( $_POST['fictop_story_image'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) ) : ( $is_edit_mode ? esc_attr( $featured_image ) : '' ); ?>"
-									placeholder="<?php esc_attr_e( 'Image URL will appear here', 'fictopolis' ); ?>"
-									aria-label="<?php esc_attr_e( 'Story cover image URL', 'fictopolis' ); ?>"
-								/>
-								<p class="description">
-									<?php echo esc_html( fictop_current_user_can_add_images() ? __( 'Select an image or enter a URL directly.', 'fictopolis' ) : __( 'Enter the URL of an image.', 'fictopolis' ) ); ?>
-								</p>
-							</div>
+							<!-- Cover -->
+							<?php
+							Fictop_Cover_Maker::render_field(
+								array(
+									'field'       => 'fictop_story_image',
+									'label'       => __( 'Cover', 'fictopolis' ),
+									'image_url'   => isset( $_POST['fictop_story_image'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) : (string) $featured_image,
+									'post_id'     => absint( $story_id ),
+									'title_field' => 'fictop_story_title',
+									'plain_cover' => $is_edit_mode ? Fictop_Auto_Cover::draw_plain( $story_id, $story->post_title ) : '',
+									'empty_text'  => __( 'A plain cover with the title', 'fictopolis' ),
+								)
+							);
+							?>
 
 							<!-- Genres -->
 							<div class="fictop-form-field">

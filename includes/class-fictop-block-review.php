@@ -318,6 +318,7 @@ class Fictop_Block_Review {
 			'title'     => $post->post_title,
 			'summary'   => $post->post_excerpt,
 			'cover'     => '' !== $cover ? $cover : (string) get_the_post_thumbnail_url( $post_id, 'medium' ),
+			'drawing'   => Fictop_Cover_Maker::get_design( $post_id ),
 			'genres'    => $names( wp_get_object_terms( $post_id, 'fictopolis_genre', array( 'fields' => 'names' ) ) ),
 			'status'    => $names( wp_get_object_terms( $post_id, 'fictopolis_status', array( 'fields' => 'names' ) ) ),
 			'fandoms'   => $names( wp_list_pluck( Fictop_Fandoms::get_story_fandom_labels( $post_id ), 'label' ) ),
@@ -358,16 +359,17 @@ class Fictop_Block_Review {
 	 *
 	 * @since 1.0.84
 	 * @param WP_Post $chapter Chapter.
-	 * @return array<string,string> The text is only a fingerprint, and the name has no language.
+	 * @return array<string,string|array> The text is only a fingerprint, and the name has no language.
 	 */
 	private static function get_chapter_state( $chapter ) {
 		return array(
-			'type'   => (string) get_post_meta( $chapter->ID, '_fictop_chapter_type', true ),
-			'number' => (string) get_post_meta( $chapter->ID, '_fictop_chapter_number', true ),
-			'title'  => $chapter->post_title,
-			'text'   => md5( $chapter->post_content ),
-			'notes'  => self::get_notes( $chapter->ID ),
-			'image'  => (string) get_post_meta( $chapter->ID, '_fictop_chapter_image_url', true ),
+			'type'    => (string) get_post_meta( $chapter->ID, '_fictop_chapter_type', true ),
+			'number'  => (string) get_post_meta( $chapter->ID, '_fictop_chapter_number', true ),
+			'title'   => $chapter->post_title,
+			'text'    => md5( $chapter->post_content ),
+			'notes'   => self::get_notes( $chapter->ID ),
+			'image'   => (string) get_post_meta( $chapter->ID, '_fictop_chapter_image_url', true ),
+			'drawing' => Fictop_Cover_Maker::get_design( $chapter->ID ),
 		);
 	}
 
@@ -449,6 +451,7 @@ class Fictop_Block_Review {
 			'title'    => __( 'Title', 'fictopolis' ),
 			'summary'  => __( 'Introduction', 'fictopolis' ),
 			'cover'    => __( 'Cover Image', 'fictopolis' ),
+			'drawing'  => __( 'Drawn cover', 'fictopolis' ),
 			'genres'   => __( 'Genres', 'fictopolis' ),
 			'status'   => __( 'Status', 'fictopolis' ),
 			'fandoms'  => __( 'Fandoms', 'fictopolis' ),
@@ -475,7 +478,7 @@ class Fictop_Block_Review {
 
 			$before = $old['chapters'][ $chapter_id ];
 			$html   = self::get_chapter_name( $before ) === self::get_chapter_name( $chapter ) ? '' : self::compare( 'title', self::get_chapter_name( $before ), self::get_chapter_name( $chapter ) );
-			foreach ( array( 'text', 'image', 'notes' ) as $key ) {
+			foreach ( array( 'text', 'image', 'drawing', 'notes' ) as $key ) {
 				if ( $before[ $key ] === $chapter[ $key ] ) {
 					continue;
 				}
@@ -508,6 +511,14 @@ class Fictop_Block_Review {
 	 * @return string HTML.
 	 */
 	private static function compare( $key, $old, $new ) {
+		if ( 'drawing' === $key ) {
+			$html = '';
+			foreach ( array( 'del' => $old, 'ins' => $new ) as $tag => $design ) {
+				$html .= $design ? sprintf( '<%1$s class="fictop-review-drawing">%2$s</%1$s> ', $tag, Fictop_Auto_Cover::draw_design( $design, '' ) ) : '';
+			}
+			return '<p>' . $html . '</p>';
+		}
+
 		if ( is_array( $old ) ) {
 			$parts = array_map( 'esc_html', array_intersect( $old, $new ) );
 			foreach ( array_diff( $old, $new ) as $name ) {

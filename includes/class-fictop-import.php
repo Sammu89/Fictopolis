@@ -854,6 +854,7 @@ class Fictop_Import {
 
 		if ( ! isset( $this->done['current']['classification'] ) ) {
 			$this->import_cover( $story_id, self::get_text( $data, 'cover' ), $author_id );
+			self::import_cover_design( $story_id, $data, 'cover' );
 			$this->import_classification( $story_id, $title, self::get_array( $data, 'classification' ) );
 			$licence = self::get_text( $data, 'licence' );
 			if ( '' !== $licence ) {
@@ -1047,6 +1048,11 @@ class Fictop_Import {
 		$image = self::get_text( $data, 'image' );
 		if ( '' !== $image ) {
 			$meta['_fictop_chapter_image_url'] = esc_url_raw( isset( $images[ $image ] ) ? $images[ $image ] : $image );
+		} else {
+			$design = Fictop_Cover_Maker::sanitize( self::get_array( $data, 'cover_design' ) );
+			if ( $design ) {
+				$meta[ Fictop_Cover_Maker::META_KEY ] = $design;
+			}
 		}
 		if ( $this->is_content() && self::is_on( $data, 'announced' ) ) {
 			$meta[ Fictop_Notifications::ANNOUNCED_META ] = 1;
@@ -1244,6 +1250,21 @@ class Fictop_Import {
 		update_post_meta( $story_id, '_fictop_featured_image', wp_slash( esc_url_raw( $image ? $image['url'] : $url ) ) );
 		if ( $image && $image['attachment_id'] ) {
 			set_post_thumbnail( $story_id, $image['attachment_id'] );
+		}
+	}
+
+	/**
+	 * Set the drawn cover of a story, chapter or series that has no picture
+	 *
+	 * @since 1.0.93
+	 * @param int    $post_id Story, chapter or series ID.
+	 * @param array  $data    Item of the file.
+	 * @param string $image   Key of the picture in the item.
+	 * @return void
+	 */
+	private static function import_cover_design( $post_id, $data, $image ) {
+		if ( '' === self::get_text( $data, $image ) ) {
+			Fictop_Cover_Maker::save( $post_id, Fictop_Cover_Maker::sanitize( self::get_array( $data, 'cover_design' ) ) );
 		}
 	}
 
@@ -1860,6 +1881,7 @@ class Fictop_Import {
 		if ( $cover ) {
 			update_post_meta( $list_id, Fictop_Series::COVER_META, wp_slash( esc_url_raw( isset( $images[ $cover ] ) ? $images[ $cover ] : $cover ) ) );
 		}
+		self::import_cover_design( $list_id, $data, 'cover' );
 		if ( ! $is_series ) {
 			update_post_meta( $list_id, Fictop_Collections::ORDERED_META, self::is_on( $data, 'ordered' ) ? 1 : 0 );
 		}
@@ -1944,6 +1966,7 @@ class Fictop_Import {
 			if ( $cover ) {
 				update_post_meta( $series_id, Fictop_Series::COVER_META, wp_slash( esc_url_raw( isset( $images[ $cover ] ) ? $images[ $cover ] : $cover ) ) );
 			}
+			self::import_cover_design( $series_id, $data, 'cover' );
 		}
 
 		foreach ( $story_ids as $story_id ) {

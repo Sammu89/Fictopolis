@@ -95,7 +95,8 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] In Appearance > Story page, open the layout in the WordPress editor. Move a piece, add one from the + button and publish. The story page changes, and "My layout" is chosen. Go back to the ready-made layout, then choose "My layout" again. Your changes are still there.
 - [ ] Do the same with the chapter page, and take out the text of the chapter. The editor says that the layout was not saved.
 - [ ] Do the same with the profile page, on a phone.
-- [ ] Publish two stories without a cover. Each one gets its own drawing, which stays the same after a reload.
+- [ ] Publish two stories without a cover. Each one gets a plain cover with its title, which stays the same after a reload.
+- [ ] Draw the cover of a story, a chapter and a series. Drag a figure, change the colors, save and open the page. Then send an image: it takes the place of the drawing. Remove it and save: the story shows the plain cover again.
 
 ## Reading mode
 

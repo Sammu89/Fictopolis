@@ -41,7 +41,8 @@
         this.$dropzone = $(dropzoneSelector);
         this.$target = $(targetSelector);
         this.mediaFrame = null;
-        this.hintText = this.$dropzone.find('.fictop-dropzone-placeholder-hint').text();
+        this.$hint = this.$dropzone.data('hint') ? $(this.$dropzone.data('hint')) : this.$dropzone.find('.fictop-dropzone-placeholder-hint');
+        this.hintText = this.$hint.text();
 
         // Validate elements
         if (this.$dropzone.length === 0) {
@@ -116,6 +117,11 @@
          * @param {string} imageUrl - URL of the image to preview
          */
         this.updatePreview = function(imageUrl) {
+            // The field of a cover shows its own picture: see fictopolis-cover-maker.js
+            if (self.$dropzone.hasClass('fictop-cover-field-preview')) {
+                return;
+            }
+
             var $preview = self.$dropzone.find('.fictop-dropzone-preview');
             var $placeholder = self.$dropzone.find('.fictop-dropzone-placeholder');
 
@@ -159,7 +165,7 @@
          */
         this.handleError = function(message) {
             self.$dropzone.addClass('fictop-dropzone-error');
-            self.$dropzone.find('.fictop-dropzone-placeholder-hint').text(message);
+            self.$hint.text(message);
 
             if (typeof self.options.onError === 'function') {
                 self.options.onError(message);
@@ -233,7 +239,6 @@
                 return;
             }
 
-            var $hint = self.$dropzone.find('.fictop-dropzone-placeholder-hint');
             var formData = new FormData();
             formData.append('action', 'fictop_ajax_image_upload');
             formData.append('nonce', fictopUploader.nonce);
@@ -242,7 +247,7 @@
             formData.append('fictop_cover_file', file);
 
             self.$dropzone.removeClass('fictop-dropzone-error').addClass('fictop-dropzone-uploading');
-            $hint.text(fictopUploader.uploading);
+            self.$hint.text(fictopUploader.uploading);
 
             $.ajax({
                 url: fictopUploader.ajaxUrl,
@@ -256,7 +261,7 @@
                     self.handleError(fictopUploader.uploadFailed);
                     return;
                 }
-                $hint.text(self.hintText);
+                self.$hint.text(self.hintText);
                 self.handleImageSelect({ url: url });
             }).fail(function(xhr) {
                 var data = xhr.responseJSON && xhr.responseJSON.data;

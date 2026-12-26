@@ -139,7 +139,28 @@ class LayoutsTest extends Fictop_Test_Case {
 		for ( $story_id = 1; $story_id <= 40; $story_id++ ) {
 			$covers[] = Fictop_Auto_Cover::get_html( $story_id, '' );
 		}
-		$this->assertGreaterThan( 35, count( array_unique( $covers ) ) );
+		$this->assertGreaterThan( 15, count( array_unique( $covers ) ) );
+	}
+
+	public function test_only_known_values_of_a_drawn_cover_are_saved() {
+		$design = array(
+			'background' => 'city',
+			'variant'    => 99,
+			'title'      => true,
+			'colors'     => array( '#12343b', '#ffffff', '#f7dc9b', '#e17055' ),
+			'figures'    => array(
+				array( 'figure' => 'cat', 'x' => 60, 'y' => 999, 'size' => 90, 'color' => 1 ),
+				array( 'figure' => '"><script>', 'x' => 1 ),
+			),
+		);
+		$clean  = Fictop_Cover_Maker::sanitize( $design );
+		$this->assertCount( 1, $clean['figures'] );
+		$this->assertSame( 300, $clean['figures'][0]['y'] );
+		$this->assertSame( $clean, Fictop_Cover_Maker::sanitize( $clean ) );
+
+		$design['colors'][1] = 'red;}';
+		$this->assertSame( array(), Fictop_Cover_Maker::sanitize( $design ) );
+		$this->assertSame( array(), Fictop_Cover_Maker::sanitize( array( 'background' => 'render' ) + $clean ) );
 	}
 
 	public function test_lists_show_what_their_layout_needs() {

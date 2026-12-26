@@ -103,7 +103,7 @@ class Fictop_Chapter_Handler {
 	}
 
 	/**
-	 * Save the image sent by the form, or remove it when the field is empty.
+	 * Save the image or the drawn cover sent by the form, or remove them when the fields are empty.
 	 *
 	 * @since 1.0.68
 	 * @param int $chapter_id Chapter ID.
@@ -120,6 +120,7 @@ class Fictop_Chapter_Handler {
 		} else {
 			update_post_meta( $chapter_id, '_fictop_chapter_image_url', $image_url );
 		}
+		Fictop_Cover_Maker::save_submitted( $chapter_id, $image_url );
 	}
 
 	/**

@@ -165,6 +165,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-pieces.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-columns.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-auto-cover.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-cover-maker.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-homepage-state.php';
@@ -233,6 +234,7 @@ class Fictop_Core {
 		Fictop_Account_Pages::init();
 		Fictop_Flash_Messages::init();
 		Fictop_Individual_Mode::init();
+		Fictop_Cover_Maker::init();
 
 		// Initialize shortcodes
 		Fictop_Shortcodes::init();
@@ -2200,6 +2202,10 @@ class Fictop_Core {
 					'notAnImage'   => __( 'Please choose an image file.', 'fictopolis' ),
 				)
 			);
+		}
+
+		if ( in_array( $current_template, array( 'template-story-form.php', 'template-chapter-form.php', 'template-series-form.php' ), true ) ) {
+			Fictop_Cover_Maker::enqueue();
 		}
 
 		// Fandoms autocomplete for story form

@@ -549,6 +549,7 @@ class Fictop_Export {
 			'date'           => self::get_gmt_date( $story ),
 			'updated'        => self::to_gmt( get_post_meta( $story_id, '_fictop_content_updated_date', true ) ),
 			'cover'          => $cover,
+			'cover_design'   => Fictop_Cover_Maker::get_design( $story_id ),
 			'classification' => $this->get_classification( $story_id ),
 			'licence'        => (string) get_post_meta( $story_id, Fictop_Licence::META_KEY, true ),
 			'notes'          => self::get_notes( $story_id ),
@@ -606,6 +607,7 @@ class Fictop_Export {
 			'date'          => self::get_gmt_date( $chapter ),
 			'updated'       => self::to_gmt( get_post_meta( $chapter->ID, '_fictop_chapter_content_updated_date', true ) ),
 			'image'         => (string) get_post_meta( $chapter->ID, '_fictop_chapter_image_url', true ),
+			'cover_design'  => Fictop_Cover_Maker::get_design( $chapter->ID ),
 			'notes'         => self::get_notes( $chapter->ID ),
 			'comments_open' => '0' !== get_post_meta( $chapter->ID, '_fictop_chapter_comments_enabled', true ),
 		);
@@ -946,14 +948,15 @@ class Fictop_Export {
 			$this->collect_image( $cover, $images );
 
 			$item = array(
-				'id'          => $list_id,
-				'title'       => $post->post_title,
-				'slug'        => $post->post_name,
-				'description' => $post->post_content,
-				'date'        => self::get_gmt_date( $post ),
-				'cover'       => $cover,
-				'images'      => (object) $images,
-				'stories'     => $story_ids,
+				'id'           => $list_id,
+				'title'        => $post->post_title,
+				'slug'         => $post->post_name,
+				'description'  => $post->post_content,
+				'date'         => self::get_gmt_date( $post ),
+				'cover'        => $cover,
+				'cover_design' => Fictop_Cover_Maker::get_design( $list_id ),
+				'images'       => (object) $images,
+				'stories'      => $story_ids,
 			);
 			if ( self::KIND_CONTENT === $this->kind ) {
 				$this->user_ids[ (int) $post->post_author ] = true;

@@ -35,7 +35,7 @@ This list contains every shortcode tag registered in the plugin.
 | [fic-story-view-count] | Shows story total views. |
 | [fic-story-like-count] | Shows story total likes. |
 | [fic-story-featured-badge] | Shows a Featured badge if the story is flagged as featured. |
-| [fic-story-cover] | Shows story image from custom story image field (or featured image fallback). |
+| [fic-story-cover] | Shows the cover of the story: its image, the cover that the author drew, or a plain one with the title. |
 | [fic-story-cover-small] | Shows a small cover that decorates the page, such as the blurred background of the story page. |
 | [fic-story-warnings] | Shows content warnings, optionally including age hints and a None declared state. |
 | [fic-story-tags] | Shows visible story tags as text badges. |

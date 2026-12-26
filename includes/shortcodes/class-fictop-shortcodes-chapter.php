@@ -71,7 +71,8 @@ class Fictop_Shortcodes_Chapter {
 		$image_url = get_post_meta( $chapter_id, '_fictop_chapter_image_url', true );
 
 		if ( empty( $image_url ) ) {
-			return ''; // No image found
+			$cover = Fictop_Cover_Maker::get_html( $chapter_id );
+			return $cover ? '<div class="fictop-drawn-cover">' . $cover . '</div>' : '';
 		}
 
 		wp_enqueue_style( 'fictop-glightbox' );

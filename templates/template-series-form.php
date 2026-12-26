@@ -159,30 +159,19 @@ $part      = 0;
 				<textarea id="fictop_series_description" name="fictop_series_description" class="fictop-textarea" rows="5"><?php echo esc_html( get_post_field( 'post_content', $series_id ) ); ?></textarea>
 			</div>
 
-			<div class="fictop-form-field fictop-has-dropzone">
-				<label for="fictop_series_cover"><?php esc_html_e( 'Cover image', 'fictopolis' ); ?></label>
-				<?php if ( fictop_current_user_can_add_images() ) : ?>
-					<div
-						id="fictop_series_cover_dropzone"
-						class="fictop-image-dropzone"
-						data-target="#fictop_series_cover"
-						data-title="<?php esc_attr_e( 'Select Series Cover Image', 'fictopolis' ); ?>"
-						role="button"
-						tabindex="0"
-						aria-label="<?php esc_attr_e( 'Click or drag to upload series cover image', 'fictopolis' ); ?>"
-					>
-						<div class="fictop-dropzone-placeholder">
-							<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
-							<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select image', 'fictopolis' ); ?></span>
-							<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
-						</div>
-					</div>
-				<?php endif; ?>
-				<input type="url" id="fictop_series_cover" name="fictop_series_cover" class="fictop-input" value="<?php echo esc_attr( get_post_meta( $series_id, Fictop_Series::COVER_META, true ) ); ?>" placeholder="<?php esc_attr_e( 'Image URL will appear here', 'fictopolis' ); ?>">
-				<p class="description">
-					<?php echo esc_html( fictop_current_user_can_add_images() ? __( 'Select an image or enter a URL directly.', 'fictopolis' ) : __( 'Enter the URL of an image.', 'fictopolis' ) ); ?>
-				</p>
-			</div>
+			<?php
+			Fictop_Cover_Maker::render_field(
+				array(
+					'field'       => 'fictop_series_cover',
+					'label'       => __( 'Cover', 'fictopolis' ),
+					'image_url'   => (string) get_post_meta( $series_id, Fictop_Series::COVER_META, true ),
+					'post_id'     => $series_id,
+					'title_field' => 'fictop_series_title',
+					'plain_cover' => '',
+					'empty_text'  => __( 'No cover', 'fictopolis' ),
+				)
+			);
+			?>
 
 			<?php Fictop_Series::render_form_button( 'save', __( 'Save Series', 'fictopolis' ), 'dashicons-saved' ); ?>
 		</form>
