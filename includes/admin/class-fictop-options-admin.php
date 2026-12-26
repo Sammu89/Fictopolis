@@ -23,6 +23,7 @@ class Fictop_Options_Admin {
 	 */
 	public static function get_tabs() {
 		return array(
+			'general'    => __( 'General', 'fictopolis' ),
 			'readers'    => __( 'Readers', 'fictopolis' ),
 			'authors'    => __( 'Authors', 'fictopolis' ),
 			'protection' => __( 'Protection', 'fictopolis' ),
@@ -34,10 +35,11 @@ class Fictop_Options_Admin {
 	 * Get the sections of a tab, with their options.
 	 *
 	 * Keys of an option:
-	 * - type:     switch, numbers, duration, size, text, password, hour or consent.
+	 * - type:     switch, numbers, duration, size, text, password, hour, choice, page or consent.
 	 * - label, text, example: what the person reads.
 	 * - parent:   option that must be on for this one to show.
 	 * - fields:   for numbers, the name after each one.
+	 * - choices:  for choice, the name of each one, and a sentence below it when there is one.
 	 * - option:   WordPress option where the value is, if not in fictop_settings.
 	 * - disabled: whether it cannot be turned on.
 	 *
@@ -54,6 +56,81 @@ class Fictop_Options_Admin {
 					array(
 						'options' => array(
 							'maintenance_mode' => array( 'type' => 'switch' ),
+						),
+					),
+				);
+
+			case 'general':
+				$first_page = array(
+					'first_page' => array(
+						'type'  => 'page',
+						'label' => __( 'Page', 'fictopolis' ),
+					),
+				);
+				if ( ! Fictop_Home::is_in_main_page() ) {
+					$first_page['use_home_blocks'] = array(
+						'type'   => 'switch',
+						'option' => '',
+						'label'  => __( 'Use the blocks as the home page', 'fictopolis' ),
+						'text'   => __( 'The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page.', 'fictopolis' ),
+					);
+				}
+				return array(
+					'first'    => array(
+						'title'   => __( 'What opens first', 'fictopolis' ),
+						'link'    => array( Fictop_Customizer::get_url( 'home' ), __( 'Choose the blocks of the home page', 'fictopolis' ) ),
+						'options' => $first_page,
+					),
+					'pages'    => array(
+						'title'   => __( 'On all the pages', 'fictopolis' ),
+						'options' => array(
+							'fictop_show_breadcrumbs'   => array(
+								'type'    => 'switch',
+								'option'  => 'fictop_show_breadcrumbs',
+								'default' => '1',
+								'label'   => __( 'Breadcrumbs', 'fictopolis' ),
+								'text'    => __( 'A line at the top of the page, with links to go back.', 'fictopolis' ),
+								'example' => __( 'Example: Home > Stories > My story', 'fictopolis' ),
+							),
+							'fictop_show_sidebar'       => array(
+								'type'    => 'switch',
+								'option'  => 'fictop_show_sidebar',
+								'default' => '1',
+								'label'   => __( 'Column next to the text', 'fictopolis' ),
+								'text'    => __( 'It shows the widgets that you choose in WordPress, in Appearance > Widgets. In the Customizer, each page can have another choice. On phones, the column goes below the text.', 'fictopolis' ),
+							),
+							Fictop_Columns::SIDE_OPTION => array(
+								'type'    => 'choice',
+								'option'  => Fictop_Columns::SIDE_OPTION,
+								'default' => 'right',
+								'label'   => __( 'Side of the column', 'fictopolis' ),
+								'choices' => array(
+									'left'  => array( __( 'Left', 'fictopolis' ) ),
+									'right' => array( __( 'Right', 'fictopolis' ) ),
+								),
+							),
+						),
+					),
+					'featured' => array(
+						'title'   => __( 'Featured stories', 'fictopolis' ),
+						'options' => array(
+							'featured_mode'  => array(
+								'type'    => 'choice',
+								'label'   => __( 'Who chooses them', 'fictopolis' ),
+								'choices' => array(
+									'manual'    => array( __( 'People', 'fictopolis' ), __( 'Administrators and moderators choose, with a button on the page of the story.', 'fictopolis' ) ),
+									'automatic' => array( __( 'The plugin', 'fictopolis' ), __( 'Every day it chooses the stories with the best comments, votes, likes, views and followers.', 'fictopolis' ) ),
+									'both'      => array( __( 'Both', 'fictopolis' ), __( 'The choices of people always show, and the plugin adds others.', 'fictopolis' ) ),
+								),
+							),
+							'featured_count' => array(
+								'type'   => 'numbers',
+								'label'  => __( 'How many the plugin chooses', 'fictopolis' ),
+								'text'   => __( 'If the last ones are tied, all of them show. The choices of people do not count.', 'fictopolis' ),
+								'fields' => array(
+									'featured_max_count' => __( 'featured stories', 'fictopolis' ),
+								),
+							),
 						),
 					),
 				);
@@ -387,7 +464,7 @@ class Fictop_Options_Admin {
 	 */
 	public static function merge_submission( $tab, $submitted, $settings ) {
 		foreach ( self::get_options( $tab ) as $key => $option ) {
-			if ( isset( $option['option'] ) || 'consent' === $option['type'] ) {
+			if ( isset( $option['option'] ) || in_array( $option['type'], array( 'consent', 'page' ), true ) ) {
 				continue;
 			}
 
@@ -423,8 +500,21 @@ class Fictop_Options_Admin {
 		foreach ( self::get_options( $tab ) as $key => $option ) {
 			if ( 'consent' === $option['type'] ) {
 				Fictop_Usage_Statistics::set_allowed( ! empty( $submitted[ $key ] ) );
+			} elseif ( 'page' === $option['type'] ) {
+				if ( isset( $submitted[ $key ] ) && is_string( $submitted[ $key ] ) ) {
+					Fictop_URL_Config::save_first_page( sanitize_text_field( $submitted[ $key ] ) );
+				}
+			} elseif ( 'use_home_blocks' === $key ) {
+				// It comes after the first page, so it wins over it.
+				if ( ! empty( $submitted[ $key ] ) ) {
+					Fictop_Home::use_in_main_page();
+				}
 			} elseif ( isset( $option['option'] ) && 'switch' === $option['type'] ) {
-				update_option( $option['option'], empty( $submitted[ $key ] ) ? 0 : 1 );
+				update_option( $option['option'], empty( $submitted[ $key ] ) ? '0' : '1' );
+			} elseif ( isset( $option['option'] ) && 'choice' === $option['type'] ) {
+				if ( isset( $submitted[ $key ] ) && is_string( $submitted[ $key ] ) && isset( $option['choices'][ $submitted[ $key ] ] ) ) {
+					update_option( $option['option'], $submitted[ $key ] );
+				}
 			} elseif ( isset( $option['option'], $submitted[ $key ] ) && is_scalar( $submitted[ $key ] ) ) {
 				update_option( $option['option'], sanitize_text_field( $submitted[ $key ] ) );
 			}
@@ -463,7 +553,9 @@ class Fictop_Options_Admin {
 			<?php submit_button( __( 'Save', 'fictopolis' ) ); ?>
 		</form>
 		<?php
-		if ( 'advanced' === $tab ) {
+		if ( 'general' === $tab ) {
+			self::render_menu();
+		} elseif ( 'advanced' === $tab ) {
 			self::render_actions();
 		}
 		fictop_enqueue_script( 'admin/options', array( 'jquery', 'wp-i18n' ) );
@@ -493,7 +585,7 @@ class Fictop_Options_Admin {
 	 */
 	private static function render_option( $key, $option, $settings ) {
 		$is_disabled = ! empty( $option['disabled'] );
-		$has_group   = 'numbers' === $option['type'];
+		$has_group   = in_array( $option['type'], array( 'numbers', 'choice' ), true );
 		?>
 		<div class="fictop-option<?php echo isset( $option['parent'] ) ? ' fictop-option--child' : ''; ?>"<?php echo isset( $option['parent'] ) ? ' data-fictop-parent="' . esc_attr( $option['parent'] ) . '"' : ''; ?>>
 			<div class="fictop-option-text">
@@ -544,7 +636,7 @@ class Fictop_Options_Admin {
 				if ( 'consent' === $option['type'] ) {
 					$is_on = Fictop_Usage_Statistics::is_allowed();
 				} else {
-					$is_on = isset( $option['option'] ) ? get_option( $option['option'] ) : $settings[ $key ];
+					$is_on = isset( $option['option'] ) ? get_option( $option['option'], isset( $option['default'] ) ? $option['default'] : false ) : $settings[ $key ];
 				}
 				?>
 				<input type="checkbox" role="switch" class="fictop-switch" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $is_on && empty( $option['disabled'] ) ); ?> <?php disabled( ! empty( $option['disabled'] ) ); ?>>
@@ -574,6 +666,30 @@ class Fictop_Options_Admin {
 				<?php
 				break;
 
+			case 'choice':
+				$current = isset( $option['option'] ) ? get_option( $option['option'], $option['default'] ) : $settings[ $key ];
+				?>
+				<fieldset class="fictop-choices">
+					<legend class="screen-reader-text"><?php echo esc_html( $option['label'] ); ?></legend>
+					<?php foreach ( $option['choices'] as $value => $texts ) : ?>
+						<label>
+							<input type="radio" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $current, $value ); ?>>
+							<span>
+								<?php echo esc_html( $texts[0] ); ?>
+								<?php if ( isset( $texts[1] ) ) : ?>
+									<span class="description"><?php echo esc_html( $texts[1] ); ?></span>
+								<?php endif; ?>
+							</span>
+						</label>
+					<?php endforeach; ?>
+				</fieldset>
+				<?php
+				break;
+
+			case 'page':
+				Fictop_URL_Config::render_first_page_select( $name );
+				break;
+
 			case 'hour':
 				?>
 				<select id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>">
@@ -589,6 +705,34 @@ class Fictop_Options_Admin {
 				<input type="<?php echo esc_attr( $option['type'] ); ?>" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( get_option( $option['option'], '' ) ); ?>" autocomplete="off">
 				<?php
 		}
+	}
+
+	/**
+	 * Show the option that adds the links of the plugin to a menu of the site. It is a form of its own.
+	 *
+	 * @return void
+	 */
+	private static function render_menu() {
+		?>
+		<div class="fictop-panel" id="fictop-menu">
+			<div class="fictop-panel-title">
+				<h2><?php esc_html_e( 'Add Fanfiction to my menu', 'fictopolis' ); ?></h2>
+			</div>
+			<form class="fictop-panel-body" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="fictop_add_to_menu">
+				<?php wp_nonce_field( 'fictop_add_to_menu' ); ?>
+				<?php if ( Fictop_Menu::get_available_menus() ) : ?>
+					<label class="screen-reader-text" for="fictop_menu_id"><?php esc_html_e( 'Menu', 'fictopolis' ); ?></label>
+					<?php Fictop_Menu::render_menu_select(); ?>
+					<p><button type="submit" class="button"><?php esc_html_e( 'Add to the menu', 'fictopolis' ); ?></button></p>
+				<?php elseif ( Fictop_Menu::get_site_menus() ) : ?>
+					<p><?php esc_html_e( 'All the menus of this site already have the Fanfiction items.', 'fictopolis' ); ?></p>
+				<?php else : ?>
+					<p><?php esc_html_e( 'This site has no other menus. The theme can use the one that the plugin created, "Fanfiction Automatic Menu".', 'fictopolis' ); ?></p>
+				<?php endif; ?>
+			</form>
+		</div>
+		<?php
 	}
 
 	/**

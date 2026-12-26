@@ -48,7 +48,6 @@ class Fictop_Own_Layouts {
 		add_filter( 'block_categories_all', array( __CLASS__, 'add_categories' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_pieces' ) );
 		add_action( 'admin_post_fictop_open_own_layout', array( __CLASS__, 'open' ) );
-		add_action( 'admin_post_fictop_use_ready_layout', array( __CLASS__, 'use_ready' ) );
 		add_action( 'load-edit.php', array( __CLASS__, 'leave_list' ) );
 	}
 
@@ -149,38 +148,24 @@ class Fictop_Own_Layouts {
 	 * @return void
 	 */
 	public static function open() {
-		$page = self::check_request( 'fictop_open_own_layout' );
+		$page = self::check_request();
 		$post = self::get_post( $page );
 		$id   = $post ? $post->ID : self::create( $page );
 
-		wp_safe_redirect( $id ? get_edit_post_link( $id, 'raw' ) : self::get_screen_url() );
+		wp_safe_redirect( $id ? get_edit_post_link( $id, 'raw' ) : Fictop_Customizer::get_url( $page ) );
 		exit;
 	}
 
 	/**
-	 * Go back to a ready-made layout. The one of the administrator stays saved.
+	 * Check who opens a layout, and get its page.
 	 *
-	 * @return void
-	 */
-	public static function use_ready() {
-		$page = self::check_request( 'fictop_use_ready_layout' );
-		Fictop_Layouts::set( $page, Fictop_Layouts::DEFAULTS[ $page ] );
-
-		wp_safe_redirect( self::get_screen_url() . '&updated=true' );
-		exit;
-	}
-
-	/**
-	 * Check who sends a request, and get its page.
-	 *
-	 * @param string $action Action of the request.
 	 * @return string Page.
 	 */
-	private static function check_request( $action ) {
+	private static function check_request() {
 		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
-		check_admin_referer( $action );
+		check_admin_referer( 'fictop_open_own_layout' );
 
 		$page = isset( $_GET['fictop_page'] ) ? sanitize_key( wp_unslash( $_GET['fictop_page'] ) ) : '';
 		if ( ! in_array( $page, self::PAGES, true ) ) {
@@ -191,23 +176,13 @@ class Fictop_Own_Layouts {
 	}
 
 	/**
-	 * Get the address of the screen where layouts are chosen.
+	 * Get the address that opens the layout of a page in the editor.
 	 *
+	 * @param string $page Page.
 	 * @return string
 	 */
-	private static function get_screen_url() {
-		return admin_url( 'admin.php?page=fictopolis-layout&tab=layout' );
-	}
-
-	/**
-	 * Get the address of an action on the layout of a page.
-	 *
-	 * @param string $action Action: 'fictop_open_own_layout' or 'fictop_use_ready_layout'.
-	 * @param string $page   Page.
-	 * @return string
-	 */
-	public static function get_action_url( $action, $page ) {
-		return wp_nonce_url( admin_url( 'admin-post.php?action=' . $action . '&fictop_page=' . $page ), $action );
+	public static function get_open_url( $page ) {
+		return wp_nonce_url( admin_url( 'admin-post.php?action=fictop_open_own_layout&fictop_page=' . $page ), 'fictop_open_own_layout' );
 	}
 
 	/**
@@ -352,13 +327,13 @@ class Fictop_Own_Layouts {
 	}
 
 	/**
-	 * Go from the list of layouts, where the editor sends people on the way out, to the screen of the plugin.
+	 * Go from the list of layouts, where the editor sends people on the way out, to the Customizer.
 	 *
 	 * @return void
 	 */
 	public static function leave_list() {
 		if ( self::POST_TYPE === get_current_screen()->post_type ) {
-			wp_safe_redirect( self::get_screen_url() );
+			wp_safe_redirect( Fictop_Customizer::get_url() );
 			exit;
 		}
 	}

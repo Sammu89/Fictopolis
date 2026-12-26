@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Home {
 
 	/**
-	 * Option that stores the blocks and the welcome texts.
+	 * Option that stores the blocks.
 	 */
 	const OPTION_NAME = 'fictop_home';
 
@@ -81,56 +81,64 @@ class Fictop_Home {
 	/**
 	 * Get the saved settings, with defaults for the missing ones.
 	 *
-	 * @return array{blocks:array<string,bool>,welcome_title:string,welcome_text:string}
+	 * @return array{blocks:array<string,bool>}
 	 */
 	public static function get() {
 		return self::sanitize( get_option( self::OPTION_NAME, array() ) );
 	}
 
 	/**
-	 * Clean the settings. A block that is missing from them goes last, turned on.
+	 * Clean the settings.
 	 *
 	 * @param mixed $input Settings.
-	 * @return array{blocks:array<string,bool>,welcome_title:string,welcome_text:string}
+	 * @return array{blocks:array<string,bool>}
 	 */
 	public static function sanitize( $input ) {
-		$input  = is_array( $input ) ? $input : array();
-		$known  = array_fill_keys( array_keys( self::get_blocks() ), true );
-		$blocks = isset( $input['blocks'] ) && is_array( $input['blocks'] ) ? $input['blocks'] : array();
-		$title  = isset( $input['welcome_title'] ) && is_string( $input['welcome_title'] ) ? $input['welcome_title'] : '';
-		$text   = isset( $input['welcome_text'] ) && is_string( $input['welcome_text'] ) ? $input['welcome_text'] : '';
-
-		return array(
-			'blocks'        => array_map( 'boolval', array_intersect_key( $blocks, $known ) ) + $known,
-			'welcome_title' => sanitize_text_field( $title ),
-			'welcome_text'  => sanitize_textarea_field( $text ),
-		);
+		return array( 'blocks' => self::sanitize_blocks( is_array( $input ) && isset( $input['blocks'] ) ? $input['blocks'] : array() ) );
 	}
 
 	/**
-	 * Turn the settings form into settings.
+	 * Clean the blocks. A block that is missing goes last, turned on.
 	 *
-	 * @param array $form Unslashed form values: 'order' has the keys of the blocks in order, 'enabled' has those turned on.
-	 * @return array{blocks:array<string,bool>,welcome_title:string,welcome_text:string}
+	 * @param mixed $blocks Blocks in order, turned on or off, or the text of get_blocks_text().
+	 * @return array<string,bool>
 	 */
-	public static function from_form( $form ) {
-		$order   = isset( $form['order'] ) && is_array( $form['order'] ) ? array_filter( $form['order'], 'is_string' ) : array();
-		$enabled = isset( $form['enabled'] ) && is_array( $form['enabled'] ) ? $form['enabled'] : array();
+	public static function sanitize_blocks( $blocks ) {
+		if ( is_string( $blocks ) ) {
+			$keys   = array_filter( explode( ',', $blocks ) );
+			$blocks = array();
+			foreach ( $keys as $key ) {
+				$blocks[ ltrim( $key, '-' ) ] = '-' !== $key[0];
+			}
+		}
+		$known = array_fill_keys( array_keys( self::get_blocks() ), true );
 
-		$form['blocks'] = array();
-		foreach ( $order as $key ) {
-			$form['blocks'][ $key ] = in_array( $key, $enabled, true );
+		return array_map( 'boolval', array_intersect_key( is_array( $blocks ) ? $blocks : array(), $known ) ) + $known;
+	}
+
+	/**
+	 * Write the blocks as text, in order, with "-" before the ones turned off.
+	 *
+	 * The Customizer does not notice when only the order of a list with names changes.
+	 *
+	 * @param mixed $blocks Blocks.
+	 * @return string
+	 */
+	public static function get_blocks_text( $blocks ) {
+		$keys = array();
+		foreach ( self::sanitize_blocks( $blocks ) as $key => $is_shown ) {
+			$keys[] = ( $is_shown ? '' : '-' ) . $key;
 		}
 
-		return self::sanitize( $form );
+		return implode( ',', $keys );
 	}
 
 	/**
-	 * Get the default welcome texts.
+	 * Get the welcome texts.
 	 *
 	 * @return array{title:string,text:string}
 	 */
-	public static function get_default_welcome() {
+	public static function get_welcome() {
 		if ( Fictop_Individual_Mode::is_active() ) {
 			return array(
 				'title' => __( 'Welcome', 'fictopolis' ),
@@ -154,7 +162,7 @@ class Fictop_Home {
 		$output   = '';
 
 		foreach ( array_keys( array_filter( $settings['blocks'] ) ) as $key ) {
-			$output .= call_user_func( array( __CLASS__, 'render_' . $key ), $settings );
+			$output .= call_user_func( array( __CLASS__, 'render_' . $key ) );
 		}
 
 		return '<div class="fictop-home"><h1 class="screen-reader-text">' . esc_html( get_bloginfo( 'name' ) ) . '</h1>' . $output . '</div>';
@@ -426,23 +434,20 @@ class Fictop_Home {
 	/**
 	 * Show the welcome, with links to create an account and to log in.
 	 *
-	 * @param array $settings Settings of the home page.
 	 * @return string HTML output.
 	 */
-	private static function render_welcome( $settings ) {
+	private static function render_welcome() {
 		if ( is_user_logged_in() ) {
 			return '';
 		}
 
-		$default = self::get_default_welcome();
-		$title   = '' !== $settings['welcome_title'] ? $settings['welcome_title'] : $default['title'];
-		$text    = '' !== $settings['welcome_text'] ? $settings['welcome_text'] : $default['text'];
+		$welcome = self::get_welcome();
 
 		ob_start();
 		?>
 		<section class="fictop-home-welcome">
-			<h2><?php echo esc_html( $title ); ?></h2>
-			<p><?php echo nl2br( esc_html( $text ) ); ?></p>
+			<h2><?php echo esc_html( $welcome['title'] ); ?></h2>
+			<p><?php echo esc_html( $welcome['text'] ); ?></p>
 			<div class="fictop-buttons">
 				<?php if ( Fictop_Individual_Mode::is_active() ) : ?>
 					<a class="fictop-button" href="<?php echo esc_url( fictop_get_story_archive_url() ); ?>"><?php esc_html_e( 'All Stories', 'fictopolis' ); ?></a>

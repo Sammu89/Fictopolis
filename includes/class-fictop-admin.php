@@ -104,14 +104,14 @@ class Fictop_Admin {
 		}
 
 		add_submenu_page( 'fictopolis', __( 'Home', 'fictopolis' ), __( 'Home', 'fictopolis' ), 'moderate_fictopolis', 'fictopolis', array( 'Fictop_Start_Admin', 'render' ) );
+		add_submenu_page( 'fictopolis', __( 'Settings', 'fictopolis' ), __( 'Settings', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-settings', array( __CLASS__, 'render_settings_page' ) );
 		add_submenu_page( 'fictopolis', __( 'Stories', 'fictopolis' ), __( 'Stories', 'fictopolis' ), 'moderate_fictopolis', 'fictopolis-stories', array( __CLASS__, 'render_stories_page' ) );
-		add_submenu_page( 'fictopolis', __( 'Categories', 'fictopolis' ), __( 'Categories', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-taxonomies', array( __CLASS__, 'render_taxonomies_page' ) );
 		if ( ! $is_individual ) {
 			add_submenu_page( 'fictopolis', __( 'Members', 'fictopolis' ), __( 'Members', 'fictopolis' ), 'moderate_fictopolis', 'fictopolis-users', array( __CLASS__, 'render_users_page' ) );
 			add_submenu_page( 'fictopolis', __( 'Reports', 'fictopolis' ), $reports_label, 'moderate_fictopolis', 'fictopolis-moderation', array( __CLASS__, 'render_moderation_page' ) );
 		}
-		add_submenu_page( 'fictopolis', __( 'Appearance', 'fictopolis' ), __( 'Appearance', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-layout', array( __CLASS__, 'render_layout_page' ) );
-		add_submenu_page( 'fictopolis', __( 'Settings', 'fictopolis' ), __( 'Settings', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-settings', array( __CLASS__, 'render_settings_page' ) );
+		add_submenu_page( 'fictopolis', __( 'Categories', 'fictopolis' ), __( 'Categories', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-taxonomies', array( __CLASS__, 'render_taxonomies_page' ) );
+		add_submenu_page( 'fictopolis', __( 'Appearance', 'fictopolis' ), __( 'Appearance', 'fictopolis' ), 'manage_fictopolis_settings', 'customize.php?autofocus[panel]=' . Fictop_Customizer::PANEL );
 		add_submenu_page( 'fictopolis', __( 'Help', 'fictopolis' ), __( 'Help', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-docs', array( __CLASS__, 'render_docs_page' ) );
 
 		// Add My Dashboard submenu (links to frontend dashboard - opens in new tab)
@@ -192,8 +192,8 @@ class Fictop_Admin {
 		global $pagenow;
 		$pagenow = is_string( $pagenow ) ? $pagenow : '';
 
-		// Form handlers and the comparison of story revisions check the permissions themselves.
-		if ( in_array( $pagenow, array( 'admin-post.php', 'revision.php' ), true ) ) {
+		// Form handlers, the Customizer and the comparison of story revisions check the permissions themselves.
+		if ( in_array( $pagenow, array( 'admin-post.php', 'customize.php', 'revision.php' ), true ) ) {
 			return;
 		}
 
@@ -405,7 +405,7 @@ class Fictop_Admin {
 		// Get current tab with validation
 		$options_tabs = Fictop_Options_Admin::get_tabs();
 		$tabs         = array_merge(
-			array_slice( $options_tabs, 0, 2 ),
+			array_slice( $options_tabs, 0, 3 ),
 			array(
 				'emails'        => __( 'Emails', 'fictopolis' ),
 				'protection'    => $options_tabs['protection'],
@@ -414,8 +414,8 @@ class Fictop_Admin {
 				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),
 			)
 		);
-		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'readers';
-		$current_tab  = isset( $tabs[ $current_tab ] ) || 'addresses' === $current_tab ? $current_tab : 'readers';
+		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+		$current_tab  = isset( $tabs[ $current_tab ] ) || 'addresses' === $current_tab ? $current_tab : 'general';
 		$active_tab   = 'addresses' === $current_tab ? 'advanced' : $current_tab;
 
 		// Display admin notices
@@ -451,43 +451,6 @@ class Fictop_Admin {
 						break;
 				}
 				?>
-			</div>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Render the Appearance page
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_layout_page() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
-		// Get current tab with validation
-		$tabs        = Fictop_Appearance_Admin::get_tabs();
-		$current_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'colors';
-		$current_tab = isset( $tabs[ $current_tab ] ) ? $current_tab : 'colors';
-
-		// Display admin notices
-		Fictop_Settings::display_admin_notices();
-
-		?>
-		<div class="wrap">
-			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-
-			<nav class="nav-tab-wrapper">
-				<?php foreach ( $tabs as $tab => $label ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-layout&tab=' . $tab ) ); ?>" class="nav-tab<?php echo $current_tab === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $label ); ?></a>
-				<?php endforeach; ?>
-			</nav>
-
-			<div class="tab-content">
-				<?php Fictop_Appearance_Admin::render( $current_tab ); ?>
 			</div>
 		</div>
 		<?php

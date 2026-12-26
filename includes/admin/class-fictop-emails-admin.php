@@ -185,7 +185,7 @@ class Fictop_Emails_Admin {
 					?>
 					<p>
 						<?php esc_html_e( 'The colors are the ones of the site.', 'fictopolis' ); ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-layout&tab=colors' ) ); ?>"><?php esc_html_e( 'Change them in Appearance', 'fictopolis' ); ?></a>
+						<a href="<?php echo esc_url( Fictop_Customizer::get_url( 'colors' ) ); ?>"><?php esc_html_e( 'Change them in Appearance', 'fictopolis' ); ?></a>
 					</p>
 
 					<h3><?php esc_html_e( 'Words that fill themselves in', 'fictopolis' ); ?></h3>

@@ -77,7 +77,7 @@ class Fictop_Health {
 		if ( ! Fictop_Homepage_State::is_wp_front_page_in_sync() ) {
 			$problems[] = array(
 				'label' => __( 'The site opens another page first', 'fictopolis' ),
-				'text'  => __( 'The WordPress settings no longer match "What opens first" in Appearance. The button puts your choice back.', 'fictopolis' ),
+				'text'  => __( 'The WordPress settings no longer match "What opens first" in the settings. The button puts your choice back.', 'fictopolis' ),
 			);
 		}
 

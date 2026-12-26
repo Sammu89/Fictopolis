@@ -12,23 +12,6 @@ jQuery( function( $ ) {
 		sync();
 	} );
 
-	$( '[data-fictop-copy]' ).on( 'click', function() {
-		const button = this;
-		const code = $( button ).prev().find( 'code' )[ 0 ];
-		// Sites without HTTPS have no clipboard: the code stays selected, ready to copy.
-		if ( ! navigator.clipboard ) {
-			window.getSelection().selectAllChildren( code );
-			return;
-		}
-		navigator.clipboard.writeText( button.dataset.fictopCopy ).then( function() {
-			const label = button.textContent;
-			button.textContent = __( 'Copied', 'fictopolis' );
-			window.setTimeout( function() {
-				button.textContent = label;
-			}, 2000 );
-		} );
-	} );
-
 	const coauthors = document.getElementById( 'enable_coauthors' );
 	if ( coauthors && coauthors.checked ) {
 		$( coauthors ).on( 'change', function() {

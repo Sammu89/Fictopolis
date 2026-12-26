@@ -160,6 +160,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-layouts.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-own-layouts.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-pieces.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-columns.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-auto-cover.php';
 
 		// Load Homepage State helper (used by Settings and other classes)
@@ -191,7 +192,6 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-start-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-health.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-log-admin.php';
-			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-appearance-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-emails-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-admin.php';
 		}
@@ -229,6 +229,8 @@ class Fictop_Core {
 		// Initialize shortcodes
 		Fictop_Shortcodes::init();
 		Fictop_Own_Layouts::init();
+		Fictop_Columns::init();
+		Fictop_Customizer::init();
 
 		// Initialize admin interface (only in admin)
 		if ( is_admin() ) {
@@ -236,7 +238,6 @@ class Fictop_Core {
 			Fictop_Settings::init();
 			Fictop_Health::init();
 			Fictop_Log_Admin::init();
-			Fictop_Appearance_Admin::init();
 			Fictop_Emails_Admin::init();
 			Fictop_URL_Config::init();
 			Fictop_Taxonomies_Admin::init();
@@ -1920,7 +1921,7 @@ class Fictop_Core {
 		Fictop_Layouts::enqueue_list_styles();
 
 		// Add inline styles for custom width settings
-		$page_width = get_option( 'fictop_page_width', '1200px' );
+		$page_width = get_option( 'fictop_page_width', Fictop_Customizer::DEFAULT_WIDTH );
 		if ( 'automatic' !== $page_width && preg_match( '/^(\d+)(px|%)$/', $page_width, $matches ) ) {
 			$value = $matches[1];
 			$unit = $matches[2];

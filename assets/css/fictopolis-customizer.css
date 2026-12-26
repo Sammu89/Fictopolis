@@ -1,0 +1,170 @@
+/* Controls of the Customizer */
+.fictop-layouts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.fictop-layouts label {
+	position: relative;
+	display: grid;
+	gap: 6px;
+	align-content: start;
+	flex: 0 0 calc(50% - 4px);
+	box-sizing: border-box;
+	padding: 8px;
+	border: 2px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.fictop-layouts label:has(:checked) {
+	border-color: #2271b1;
+}
+
+.fictop-layouts [type="radio"] {
+	position: absolute;
+	z-index: 1;
+	top: 12px;
+	left: 12px;
+	margin: 0;
+}
+
+/* A small drawing of the layout: <i> elements in the order cover, title, lines */
+.fictop-layout-picture {
+	position: relative;
+	display: block;
+	width: 134px;
+	height: 104px;
+	zoom: 0.8;
+	overflow: hidden;
+	border-radius: 4px;
+	background: #f0f0f1;
+}
+
+.fictop-layout-picture i {
+	position: absolute;
+	border-radius: 2px;
+	background: #b4b9be;
+}
+
+.fictop-layout-picture--cover i:nth-child(1) { inset: 0 0 44px; border-radius: 0; background: #3c434a; }
+.fictop-layout-picture--cover i:nth-child(2) { inset: 8px 62px 60px; background: #72aee6; }
+.fictop-layout-picture--cover i:nth-child(3) { inset: 48px 44px 50px; background: #fff; }
+.fictop-layout-picture--cover i:nth-child(4) { inset: 68px 80px 26px 10px; border-radius: 9px; background: #2271b1; }
+.fictop-layout-picture--cover i:nth-child(5) { inset: 86px 10px 13px; }
+.fictop-layout-picture--cover i:nth-child(6) { inset: 95px 34px 4px 10px; }
+
+.fictop-layout-picture--light i:nth-child(1) { inset: 10px auto 46px 30px; width: 32px; background: #72aee6; }
+.fictop-layout-picture--light i:nth-child(2) { inset: 30px 14px 66px 72px; background: #3c434a; }
+.fictop-layout-picture--light i:nth-child(3) { inset: 44px 40px 55px 72px; }
+.fictop-layout-picture--light i:nth-child(4) { inset: 68px 74px 26px 10px; border-radius: 9px; background: #2271b1; }
+.fictop-layout-picture--light i:nth-child(5) { inset: 86px 10px 13px; }
+.fictop-layout-picture--light i:nth-child(6) { inset: 95px 34px 4px 10px; }
+
+.fictop-layout-picture--centred i:nth-child(1) { inset: 34px 54px 26px; background: #72aee6; }
+.fictop-layout-picture--centred i:nth-child(2) { inset: 10px 40px 86px; background: #3c434a; }
+.fictop-layout-picture--centred i:nth-child(3) { inset: 23px 54px 76px; }
+.fictop-layout-picture--centred i:nth-child(4) { inset: 86px 10px 13px; }
+.fictop-layout-picture--centred i:nth-child(5) { inset: 95px 24px 4px 10px; }
+
+.fictop-layout-picture--strip i:nth-child(1) { inset: 38px 10px 36px; background: #72aee6; }
+.fictop-layout-picture--strip i:nth-child(2) { inset: 12px 44px 84px 30px; background: #3c434a; }
+.fictop-layout-picture--strip i:nth-child(3) { inset: 26px 70px 73px 30px; }
+.fictop-layout-picture--strip i:nth-child(4) { inset: 77px 10px 22px; }
+.fictop-layout-picture--strip i:nth-child(5) { inset: 86px 10px 13px; }
+.fictop-layout-picture--strip i:nth-child(6) { inset: 95px 24px 4px 10px; }
+
+.fictop-layout-picture--standard i:nth-child(1) { inset: 10px auto 62px 12px; width: 32px; border-radius: 50%; background: #72aee6; }
+.fictop-layout-picture--standard i:nth-child(2) { inset: 16px 34px 80px 54px; background: #3c434a; }
+.fictop-layout-picture--standard i:nth-child(3) { inset: 30px 54px 69px 54px; }
+.fictop-layout-picture--standard i:nth-child(n+4) { top: 54px; bottom: 10px; width: 34px; background: #72aee6; }
+.fictop-layout-picture--standard i:nth-child(4) { left: 12px; }
+.fictop-layout-picture--standard i:nth-child(5) { left: 53px; }
+.fictop-layout-picture--standard i:nth-child(6) { left: 94px; }
+
+.fictop-layout-picture--cards i:nth-child(-n+3) { top: 12px; bottom: 42px; width: 34px; background: #72aee6; }
+.fictop-layout-picture--cards i:nth-child(n+4) { top: 68px; width: 34px; height: 24px; }
+.fictop-layout-picture--cards i:nth-child(3n+1) { left: 14px; }
+.fictop-layout-picture--cards i:nth-child(3n+2) { left: 55px; }
+.fictop-layout-picture--cards i:nth-child(3n+3) { left: 96px; }
+
+.fictop-layout-picture--rows i:nth-child(odd) { left: 30px; width: 18px; height: 24px; background: #72aee6; }
+.fictop-layout-picture--rows i:nth-child(even) { left: 56px; right: 14px; height: 24px; }
+.fictop-layout-picture--rows i:nth-child(-n+2) { top: 8px; }
+.fictop-layout-picture--rows i:nth-child(n+3) { top: 40px; }
+.fictop-layout-picture--rows i:nth-child(n+5) { top: 72px; }
+
+.fictop-layout-picture--covers i:nth-child(-n+2) { top: 10px; bottom: 24px; width: 48px; background: #72aee6; }
+.fictop-layout-picture--covers i:nth-child(n+3):nth-child(-n+4) { top: 86px; width: 48px; height: 7px; }
+.fictop-layout-picture--covers i:nth-child(odd) { left: 20px; }
+.fictop-layout-picture--covers i:nth-child(even) { left: 78px; }
+.fictop-layout-picture--covers i:nth-child(n+5) { display: none; }
+
+.fictop-layout-picture--custom i { left: 30px; height: 6px; }
+.fictop-layout-picture--custom i:nth-child(1) { top: 16px; right: 70px; }
+.fictop-layout-picture--custom i:nth-child(2) { top: 30px; left: 44px; right: 30px; background: #72aee6; }
+.fictop-layout-picture--custom i:nth-child(3) { top: 44px; left: 44px; right: 54px; }
+.fictop-layout-picture--custom i:nth-child(4) { top: 58px; left: 44px; right: 20px; }
+.fictop-layout-picture--custom i:nth-child(5) { top: 72px; right: 70px; }
+.fictop-layout-picture--custom i:nth-child(6) { display: none; }
+
+.fictop-items {
+	display: grid;
+	gap: 6px;
+}
+
+.fictop-items label,
+.fictop-blocks label {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 6px;
+}
+
+.fictop-items [type="checkbox"],
+.fictop-blocks [type="checkbox"] {
+	flex: none;
+	margin: 0;
+}
+
+.fictop-blocks {
+	margin: 8px 0 0;
+	list-style: none;
+}
+
+.fictop-blocks li {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.fictop-blocks li + li {
+	border-top: 0;
+}
+
+.fictop-blocks .description {
+	display: block;
+}
+
+.fictop-blocks li:first-child [data-fictop-move="up"],
+.fictop-blocks li:last-child [data-fictop-move="down"] {
+	visibility: hidden;
+}
+
+.fictop-width {
+	display: flex;
+	gap: 8px;
+}
+
+.fictop-width [type="number"] {
+	width: 90px;
+}
+
+.fictop-width [hidden] {
+	display: none;
+}

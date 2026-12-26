@@ -38,13 +38,12 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
-#: includes/admin/class-fictop-appearance-admin.php:32
-#: includes/admin/class-fictop-appearance-admin.php:98
+#: includes/class-fictop-customizer.php:91
 msgid "Colors and letters"
 msgstr "Warna dan huruf"
 
-#: includes/admin/class-fictop-appearance-admin.php:33
-#: includes/class-fictop-own-layouts.php:68
+#: includes/class-fictop-customizer.php:287
+#: includes/class-fictop-own-layouts.php:67
 msgid "Layout"
 msgstr "Tata letak"
 
@@ -57,7 +56,6 @@ msgstr "Tata letak"
 msgid "Loading..."
 msgstr "Memuat..."
 
-#: includes/admin/class-fictop-appearance-admin.php:462
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:92
 #: includes/admin/class-fictop-docs-admin.php:52
 #: includes/admin/class-fictop-emails-admin.php:285
@@ -75,12 +73,11 @@ msgstr "Memuat..."
 #: includes/admin/class-fictop-warnings-admin.php:834
 #: includes/class-fictop-admin.php:364
 #: includes/class-fictop-admin.php:402
-#: includes/class-fictop-admin.php:468
 #: includes/class-fictop-menu.php:387
 #: includes/class-fictop-moderation.php:84
-#: includes/class-fictop-own-layouts.php:181
-#: includes/class-fictop-settings.php:449
-#: includes/class-fictop-settings.php:712
+#: includes/class-fictop-own-layouts.php:166
+#: includes/class-fictop-settings.php:428
+#: includes/class-fictop-settings.php:691
 #: includes/class-fictop-taxonomies-admin.php:61
 #: includes/class-fictop-taxonomies-admin.php:884
 #: includes/class-fictop-url-config.php:153
@@ -88,7 +85,6 @@ msgstr "Memuat..."
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Anda tidak memiliki izin yang cukup untuk mengakses halaman ini."
 
-#: includes/admin/class-fictop-appearance-admin.php:468
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:823
 #: includes/admin/class-fictop-emails-admin.php:291
 #: includes/admin/class-fictop-fandoms-admin.php:1001
@@ -102,13 +98,13 @@ msgstr "Anda tidak memiliki izin yang cukup untuk mengakses halaman ini."
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:317
 #: includes/class-fictop-comments.php:391
-#: includes/class-fictop-core.php:2426
-#: includes/class-fictop-core.php:2476
+#: includes/class-fictop-core.php:2427
+#: includes/class-fictop-core.php:2477
 #: includes/class-fictop-moderation-table.php:1040
-#: includes/class-fictop-own-layouts.php:187
-#: includes/class-fictop-settings.php:455
-#: includes/class-fictop-settings.php:462
-#: includes/class-fictop-settings.php:708
+#: includes/class-fictop-own-layouts.php:172
+#: includes/class-fictop-settings.php:434
+#: includes/class-fictop-settings.php:441
+#: includes/class-fictop-settings.php:687
 #: includes/class-fictop-stories-table.php:900
 #: includes/class-fictop-stories-table.php:938
 #: includes/class-fictop-taxonomies-admin.php:686
@@ -1007,11 +1003,10 @@ msgstr "Tambah fandom (dipisahkan koma)"
 msgid "Optional: add fandom names separated by commas."
 msgstr "Opsional: tambahkan nama fandom yang dipisahkan koma."
 
-#: includes/admin/class-fictop-appearance-admin.php:53
 #: includes/admin/class-fictop-emails-admin.php:201
 #: includes/admin/class-fictop-fandoms-admin.php:218
 #: includes/admin/class-fictop-fandoms-admin.php:242
-#: includes/admin/class-fictop-options-admin.php:463
+#: includes/admin/class-fictop-options-admin.php:553
 #: includes/class-fictop-comments.php:468
 #: includes/class-fictop-url-config.php:57
 #: templates/template-chapter-form.php:726
@@ -1094,10 +1089,6 @@ msgstr "Seseorang menyuntingnya dan menghapus bagian yang diisi oleh plugin. Tom
 #: includes/admin/class-fictop-health.php:78
 msgid "The site opens another page first"
 msgstr "Situs membuka halaman lain lebih dulu"
-
-#: includes/admin/class-fictop-health.php:79
-msgid "The WordPress settings no longer match \"What opens first\" in Appearance. The button puts your choice back."
-msgstr "Pengaturan WordPress tidak lagi sesuai dengan \"Yang terbuka pertama\" di Tampilan. Tombol ini mengembalikan pilihan Anda."
 
 #: includes/admin/class-fictop-health.php:85
 msgid "The place of the categories is missing"
@@ -1399,6 +1390,7 @@ msgstr "Berisi konten pornografi"
 msgid "Edit Warning"
 msgstr "Sunting peringatan"
 
+#: includes/class-fictop-customizer.php:94
 #: includes/class-fictop-display.php:63
 msgid "Story list"
 msgstr "Daftar cerita"
@@ -1669,6 +1661,7 @@ msgstr "Cari cerita"
 msgid "Export and import"
 msgstr "Ekspor dan impor"
 
+#: includes/admin/class-fictop-options-admin.php:26
 #: includes/class-fictop-taxonomies-admin.php:101
 msgid "General"
 msgstr "Umum"
@@ -1682,170 +1675,115 @@ msgstr "Log"
 msgid "Appearance"
 msgstr "Tampilan"
 
-#: includes/admin/class-fictop-appearance-admin.php:101
+#: includes/class-fictop-customizer.php:169
 msgid "Main color"
 msgstr "Warna utama"
 
-#: includes/admin/class-fictop-appearance-admin.php:102
+#: includes/class-fictop-customizer.php:170
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "Dipakai pada tombol, tautan, dan bagian atas setiap cerita. Teks di atasnya otomatis menjadi putih atau gelap agar selalu mudah dibaca."
 
-#: includes/admin/class-fictop-appearance-admin.php:141
-#: includes/admin/class-fictop-appearance-admin.php:247
+#: includes/class-fictop-customizer.php:266
+#: includes/class-fictop-customizer.php:305
 msgid "My layout"
 msgstr "Tata letak saya"
 
-#: includes/admin/class-fictop-appearance-admin.php:142
+#: includes/class-fictop-customizer.php:267
 msgid "The one you made in the WordPress editor."
 msgstr "Yang Anda buat di editor WordPress."
 
-#: includes/admin/class-fictop-appearance-admin.php:168
-msgid "Why can I not make my own list layout?"
-msgstr "Mengapa saya tidak bisa membuat tata letak daftar sendiri?"
-
-#: includes/admin/class-fictop-appearance-admin.php:168
-msgid "In the lists, the order of the information is fixed."
-msgstr "Dalam daftar, urutan informasi sudah tetap."
-
-#: includes/admin/class-fictop-appearance-admin.php:170
-msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
-msgstr "memilih tata letak, warna dan huruf, serta informasi yang tampil, di "Yang ditampilkan"."
-
-#: includes/admin/class-fictop-appearance-admin.php:170
-msgid "change the order of the information, or hide the title and the author."
-msgstr "mengubah urutan informasi, atau menyembunyikan judul dan penulis."
-
-#: includes/admin/class-fictop-appearance-admin.php:92
+#: includes/class-fictop-customizer.php:175
 msgid "Background"
 msgstr "Latar belakang"
 
-#: includes/admin/class-fictop-appearance-admin.php:92
+#: includes/class-fictop-customizer.php:175
 msgid "The color behind the text of the pages."
 msgstr "Warna di belakang teks halaman."
 
-#: includes/admin/class-fictop-appearance-admin.php:93
+#: includes/class-fictop-customizer.php:176
 msgid "Font"
 msgstr "Jenis huruf"
 
-#: includes/admin/class-fictop-appearance-admin.php:93
+#: includes/class-fictop-customizer.php:176
 msgid "The plugin's fonts are served by this site, not by Google."
 msgstr "Huruf plugin disajikan oleh situs ini, bukan oleh Google."
 
-#: includes/admin/class-fictop-appearance-admin.php:94
+#: includes/class-fictop-customizer.php:177
 msgid "Corners"
 msgstr "Sudut"
 
-#: includes/admin/class-fictop-appearance-admin.php:94
+#: includes/class-fictop-customizer.php:177
 msgid "The corners of the buttons and of the boxes."
 msgstr "Sudut tombol dan kotak."
 
-#: includes/admin/class-fictop-appearance-admin.php:98
+#: includes/class-fictop-customizer.php:91
 msgid "They apply to all the pages of the stories."
 msgstr "Berlaku untuk semua halaman cerita."
 
-#: includes/admin/class-fictop-appearance-admin.php:162
+#: includes/admin/class-fictop-options-admin.php:85
 msgid "On all the pages"
 msgstr "Di semua halaman"
 
-#: includes/admin/class-fictop-appearance-admin.php:165
+#: includes/admin/class-fictop-options-admin.php:99
+#: includes/class-fictop-customizer.php:339
 msgid "Column next to the text"
 msgstr "Kolom di samping teks"
 
-#: includes/admin/class-fictop-appearance-admin.php:166
-msgid "A space to show, for example, the recent stories."
-msgstr "Ruang untuk menampilkan, misalnya, cerita terbaru."
-
-#: includes/admin/class-fictop-appearance-admin.php:168
-msgid "Choose what it shows"
-msgstr "Pilih apa yang ditampilkan"
-
-#: includes/admin/class-fictop-appearance-admin.php:177
-msgid "Show where I am"
-msgstr "Tampilkan posisi saya"
-
-#: includes/admin/class-fictop-appearance-admin.php:178
+#: includes/admin/class-fictop-options-admin.php:92
 msgid "A line at the top of the page, with links to go back."
 msgstr "Sebuah baris di bagian atas halaman, dengan tautan untuk kembali."
 
-#: includes/admin/class-fictop-appearance-admin.php:179
+#: includes/admin/class-fictop-options-admin.php:93
 msgid "Example: Home > Stories > My story"
 msgstr "Contoh: Beranda > Cerita > Cerita saya"
 
-#: includes/admin/class-fictop-appearance-admin.php:187
-msgid "Choose the width of the pages"
-msgstr "Pilih lebar halaman"
-
-#: includes/admin/class-fictop-appearance-admin.php:188
-msgid "When it is off, the pages have the width of the theme."
-msgstr "Jika dimatikan, halaman mengikuti lebar tema."
-
-#: includes/admin/class-fictop-appearance-admin.php:196
+#: includes/class-fictop-customize-control.php:170
+#: includes/class-fictop-customizer.php:208
 msgid "Largest width"
 msgstr "Lebar maksimum"
 
-#: includes/admin/class-fictop-appearance-admin.php:197
+#: includes/class-fictop-customizer.php:209
 msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
 msgstr "Di layar kecil halaman menyesuaikan sendiri. Beberapa tema tidak mengizinkan halaman yang lebih lebar."
 
-#: includes/admin/class-fictop-appearance-admin.php:198
-msgid "Example: 1200 px, or 90 % of the screen"
-msgstr "Contoh: 1200 px, atau 90 % dari layar"
-
-#: includes/admin/class-fictop-appearance-admin.php:34
+#: includes/class-fictop-customizer.php:93
 msgid "Home page"
 msgstr "Beranda"
 
-#: includes/admin/class-fictop-appearance-admin.php:35
+#: includes/class-fictop-customizer.php:378
 msgid "What shows"
 msgstr "Yang ditampilkan"
 
-#: includes/admin/class-fictop-appearance-admin.php:355
+#: includes/class-fictop-customize-control.php:121
 msgid "The home page of this site has other content, so these blocks do not show yet."
 msgstr "Beranda situs ini memakai konten lain, jadi blok-blok ini belum ditampilkan."
 
-#: includes/admin/class-fictop-appearance-admin.php:359
-msgid "Use these blocks as the home page"
-msgstr "Gunakan blok ini sebagai beranda"
-
-#: includes/admin/class-fictop-appearance-admin.php:362
-msgid "The blocks replace the content of the page. WordPress keeps the previous content in the revisions of the page."
-msgstr "Blok akan menggantikan isi halaman. WordPress menyimpan isi sebelumnya di revisi halaman."
-
-#: includes/admin/class-fictop-appearance-admin.php:343
-#: includes/admin/class-fictop-appearance-admin.php:345
+#: includes/admin/class-fictop-options-admin.php:80
 #: includes/class-fictop-wizard.php:520
 msgid "What opens first"
 msgstr "Yang terbuka pertama"
 
-#: includes/admin/class-fictop-appearance-admin.php:263
+#: includes/class-fictop-customizer.php:245
 msgid "What to show, and in which order"
 msgstr "Apa yang ditampilkan, dan urutannya"
 
-#: includes/admin/class-fictop-appearance-admin.php:263
+#: includes/class-fictop-customizer.php:246
 msgid "A block with nothing to show stays hidden."
 msgstr "Blok yang tidak memiliki isi tetap tersembunyi."
 
 #. translators: %s: name of a block of the home page
-#: includes/admin/class-fictop-appearance-admin.php:377
+#: includes/class-fictop-customize-control.php:140
 #, php-format
 msgid "Move up: %s"
 msgstr "Naikkan: %s"
 
 #. translators: %s: name of a block of the home page
-#: includes/admin/class-fictop-appearance-admin.php:379
+#: includes/class-fictop-customize-control.php:142
 #, php-format
 msgid "Move down: %s"
 msgstr "Turunkan: %s"
 
-#: includes/admin/class-fictop-appearance-admin.php:390
-msgid "Welcome title"
-msgstr "Judul sambutan"
-
-#: includes/admin/class-fictop-appearance-admin.php:394
-msgid "Welcome text"
-msgstr "Teks sambutan"
-
-#: includes/admin/class-fictop-appearance-admin.php:313
+#: includes/admin/class-fictop-options-admin.php:725
 msgid "Menu"
 msgstr "Menu"
 
@@ -1854,37 +1792,33 @@ msgstr "Menu"
 msgid "Add Fanfiction to a menu"
 msgstr "Tambahkan Fanfiction ke menu"
 
-#: includes/admin/class-fictop-appearance-admin.php:315
+#: includes/admin/class-fictop-options-admin.php:727
 msgid "Add to the menu"
 msgstr "Tambahkan ke menu"
 
-#: includes/admin/class-fictop-appearance-admin.php:317
+#: includes/admin/class-fictop-options-admin.php:729
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "Semua menu di situs ini sudah memiliki item Fanfiction."
 
-#: includes/admin/class-fictop-appearance-admin.php:319
+#: includes/admin/class-fictop-options-admin.php:731
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "Situs ini tidak punya menu lain. Tema dapat memakai menu yang dibuat plugin, \"Fanfiction Automatic Menu\"."
 
-#: includes/admin/class-fictop-appearance-admin.php:249
+#: includes/admin/class-fictop-options-admin.php:121
 msgid "People"
 msgstr "Orang"
 
-#: includes/admin/class-fictop-appearance-admin.php:249
+#: includes/admin/class-fictop-options-admin.php:121
 msgid "Administrators and moderators choose, with a button on the page of the story."
 msgstr "Administrator dan moderator memilih, dengan tombol di halaman cerita."
 
-#: includes/admin/class-fictop-appearance-admin.php:250
+#: includes/admin/class-fictop-options-admin.php:122
 msgid "The plugin"
 msgstr "Plugin"
 
-#: includes/admin/class-fictop-appearance-admin.php:250
+#: includes/admin/class-fictop-options-admin.php:122
 msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
 msgstr "Setiap hari plugin memilih cerita dengan komentar, suara, suka, tayangan, dan pengikut terbaik."
-
-#: includes/admin/class-fictop-appearance-admin.php:434
-msgid "Choose what readers see. Hidden information is not deleted."
-msgstr "Pilih apa yang dilihat pembaca. Informasi yang disembunyikan tidak dihapus."
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -2647,6 +2581,7 @@ msgid "Fun"
 msgstr "Ceria"
 
 #: includes/class-fictop-appearance.php:131
+#: includes/class-fictop-customize-control.php:159
 msgid "Same as the theme"
 msgstr "Sama dengan tema"
 
@@ -4754,23 +4689,23 @@ msgstr "Epilog"
 msgid "Chapter %s"
 msgstr "Bab %s"
 
-#: includes/admin/class-fictop-appearance-admin.php:401
+#: includes/admin/class-fictop-options-admin.php:115
 #: includes/class-fictop-home.php:51
-#: includes/class-fictop-home.php:179
+#: includes/class-fictop-home.php:187
 #: includes/class-fictop-pieces.php:198
 #: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "Cerita unggulan"
 
-#: includes/admin/class-fictop-appearance-admin.php:315
+#: includes/admin/class-fictop-options-admin.php:119
 msgid "Who chooses them"
 msgstr "Siapa yang memilih"
 
-#: includes/admin/class-fictop-appearance-admin.php:328
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "How many the plugin chooses"
 msgstr "Jumlah yang dipilih plugin"
 
-#: includes/admin/class-fictop-appearance-admin.php:329
+#: includes/admin/class-fictop-options-admin.php:129
 msgid "If the last ones are tied, all of them show. The choices of people do not count."
 msgstr "Jika yang terakhir seri, semuanya tampil. Pilihan orang tidak dihitung."
 
@@ -7578,78 +7513,48 @@ msgstr "Aktifkan dulu perlindungan dari robot."
 msgid "Open Protection"
 msgstr "Buka Perlindungan"
 
-#: includes/admin/class-fictop-appearance-admin.php:215
-#: includes/admin/class-fictop-options-admin.php:569
+#: includes/admin/class-fictop-options-admin.php:661
+#: includes/class-fictop-customize-control.php:165
 msgid "Unit"
 msgstr "Satuan"
 
-#: includes/admin/class-fictop-appearance-admin.php:234
+#: includes/class-fictop-customize-control.php:74
 msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
 msgstr "Membuka salinan tata letak siap pakai di editor WordPress, sama seperti untuk halaman. Pindahkan bagian, buang yang tidak Anda inginkan, dan tulis teks Anda. Tidak perlu tahu HTML. Anda bisa kembali ke tata letak siap pakai kapan saja, dan milik Anda tetap tersimpan."
 
-#: includes/admin/class-fictop-appearance-admin.php:236
+#: includes/class-fictop-customize-control.php:76
 msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
 msgstr "Tata letak Anda masih konsep, dan pengunjung tidak melihatnya. Buka dan terbitkan untuk memakainya."
 
-#: includes/admin/class-fictop-appearance-admin.php:238
-msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
-msgstr "Pengunjung melihat tata letak Anda. Jika kembali ke yang siap pakai, milik Anda tetap tersimpan."
-
-#: includes/admin/class-fictop-appearance-admin.php:240
-msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
-msgstr "Tata letak Anda tersimpan, tetapi pengunjung melihat yang siap pakai. Untuk memakai milik Anda, pilih di atas lalu simpan."
-
-#: includes/admin/class-fictop-appearance-admin.php:243
+#: includes/class-fictop-customize-control.php:81
 msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
 msgstr "membuang teks bab (plugin memberi tahu dan tidak menyimpan), atau menambahkan program (JavaScript)."
 
-#: includes/admin/class-fictop-appearance-admin.php:244
+#: includes/class-fictop-customize-control.php:82
 msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
 msgstr "menambahkan program (JavaScript) ke tata letak. Program dibuang saat disimpan, demi keamanan."
 
-#: includes/admin/class-fictop-appearance-admin.php:247
+#: includes/class-fictop-customizer.php:305
 msgid "Make my own layout"
 msgstr "Buat tata letak saya sendiri"
 
-#: includes/admin/class-fictop-appearance-admin.php:250
+#: includes/class-fictop-customize-control.php:85
 msgid "Open in the WordPress editor"
 msgstr "Buka di editor WordPress"
 
-#: includes/admin/class-fictop-appearance-admin.php:252
-msgid "Go back to the ready-made layout"
-msgstr "Kembali ke tata letak siap pakai"
-
-#: includes/admin/class-fictop-appearance-admin.php:255
+#: includes/class-fictop-customize-control.php:86
 msgid "change the order of the pieces, take pieces out and add others, text or pictures."
 msgstr "mengubah urutan bagian, membuang bagian dan menambahkan yang lain, teks atau gambar."
 
-#: includes/admin/class-fictop-appearance-admin.php:257
-msgid "Pieces that you can use"
-msgstr "Bagian yang bisa Anda pakai"
-
-#: includes/admin/class-fictop-appearance-admin.php:258
-msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
-msgstr "Di editor, bagian ini ada di tombol +. Jika lebih suka menulis, salin kode bagian tersebut."
-
-#. translators: %s: name of a piece of the page
-#: includes/admin/class-fictop-appearance-admin.php:272
-#, php-format
-msgid "Copy: %s"
-msgstr "Salin: %s"
-
-#: includes/admin/class-fictop-appearance-admin.php:272
-msgid "Copy"
-msgstr "Salin"
-
-#: includes/admin/class-fictop-appearance-admin.php:294
+#: includes/class-fictop-customize-control.php:86
 msgid "You can:"
 msgstr "Anda bisa:"
 
-#: includes/admin/class-fictop-appearance-admin.php:295
+#: includes/class-fictop-customize-control.php:87
 msgid "You cannot:"
 msgstr "Anda tidak bisa:"
 
-#: includes/admin/class-fictop-appearance-admin.php:220
+#: includes/admin/class-fictop-options-admin.php:719
 msgid "Add Fanfiction to my menu"
 msgstr "Tambahkan Fanfiction ke menu saya"
 
@@ -7720,11 +7625,11 @@ msgstr "Laporan dari pengunjung"
 msgid "People without an account can report too."
 msgstr "Orang tanpa akun juga dapat melapor."
 
-#: includes/admin/class-fictop-appearance-admin.php:339
+#: includes/admin/class-fictop-options-admin.php:123
 msgid "Both"
 msgstr "Keduanya"
 
-#: includes/admin/class-fictop-appearance-admin.php:251
+#: includes/admin/class-fictop-options-admin.php:123
 msgid "The choices of people always show, and the plugin adds others."
 msgstr "Pilihan orang selalu tampil, dan plugin menambahkan yang lain."
 
@@ -13255,10 +13160,6 @@ msgstr "Yakin ingin menghapus bahasa ini? Cerita yang memakainya akan kehilangan
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "Yakin ingin menghapus bahasa yang dipilih?"
 
-#: assets/js/admin/options.js:25
-msgid "Copied"
-msgstr "Disalin"
-
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "Membangun ulang…"
@@ -13915,14 +13816,9 @@ msgstr "Kata sandi saat ini"
 msgid "Fill in the three password fields only to change your password."
 msgstr "Isi ketiga kolom kata sandi hanya untuk mengubah kata sandi Anda."
 
-#: includes/admin/class-fictop-appearance-admin.php:387
-#: includes/class-fictop-home.php:136
+#: includes/class-fictop-home.php:144
 msgid "Welcome"
 msgstr "Selamat datang"
-
-#: includes/admin/class-fictop-appearance-admin.php:299
-msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
-msgstr "Hanya pengunjung yang belum masuk yang melihatnya. Kosongkan untuk memakai teks bawaan."
 
 #: includes/class-fictop-home.php:137
 msgid "Here you can read all my stories, from the first chapter to the latest one."
@@ -14011,3 +13907,127 @@ msgstr "Tampilkan status cerita"
 #: templates/template-chapter-view.php:56
 msgid "Rate this chapter"
 msgstr "Beri nilai bab ini"
+
+#: includes/admin/class-fictop-health.php:80
+msgid "The WordPress settings no longer match \"What opens first\" in the settings. The button puts your choice back."
+msgstr "Pengaturan WordPress tidak lagi cocok dengan \"Yang terbuka pertama\" di pengaturan. Tombol ini mengembalikan pilihan Anda."
+
+#: includes/admin/class-fictop-options-admin.php:67
+msgid "Page"
+msgstr "Halaman"
+
+#: includes/admin/class-fictop-options-admin.php:74
+msgid "Use the blocks as the home page"
+msgstr "Gunakan blok sebagai halaman beranda"
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
+msgstr "Halaman beranda situs ini berisi konten lain. Blok, misalnya cerita unggulan, menggantikannya. WordPress menyimpan konten sebelumnya di revisi halaman."
+
+#: includes/admin/class-fictop-options-admin.php:81
+msgid "Choose the blocks of the home page"
+msgstr "Pilih blok halaman beranda"
+
+#: includes/admin/class-fictop-options-admin.php:91
+msgid "Breadcrumbs"
+msgstr "Breadcrumb"
+
+#: includes/admin/class-fictop-options-admin.php:100
+msgid "It shows the widgets that you choose in WordPress, in Appearance > Widgets. In the Customizer, each page can have another choice. On phones, the column goes below the text."
+msgstr "Menampilkan widget yang Anda pilih di WordPress, di Tampilan > Widget. Di Penyesuai, setiap halaman bisa punya pilihan lain. Di ponsel, kolom berada di bawah teks."
+
+#: includes/admin/class-fictop-options-admin.php:106
+msgid "Side of the column"
+msgstr "Sisi kolom"
+
+#: includes/admin/class-fictop-options-admin.php:108
+msgid "Left"
+msgstr "Kiri"
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Right"
+msgstr "Kanan"
+
+#: includes/admin/class-fictop-options-admin.php:131
+msgid "featured stories"
+msgstr "cerita unggulan"
+
+#: includes/class-fictop-columns.php:67
+msgid "Fictopolis: general column"
+msgstr "Fictopolis: kolom umum"
+
+#: includes/class-fictop-columns.php:67
+msgid "Next to the text, on the pages of the plugin."
+msgstr "Di samping teks, di halaman plugin."
+
+#: includes/class-fictop-columns.php:68
+msgid "Fictopolis: story column"
+msgstr "Fictopolis: kolom cerita"
+
+#: includes/class-fictop-columns.php:68
+msgid "On the page of each story. When it is empty, the general column shows."
+msgstr "Di halaman setiap cerita. Jika kosong, kolom umum yang tampil."
+
+#: includes/class-fictop-columns.php:69
+msgid "Fictopolis: chapter column"
+msgstr "Fictopolis: kolom bab"
+
+#: includes/class-fictop-columns.php:69
+msgid "On the page of each chapter. When it is empty, the general column shows."
+msgstr "Di halaman setiap bab. Jika kosong, kolom umum yang tampil."
+
+#: includes/class-fictop-columns.php:94
+msgid "As in Settings > General"
+msgstr "Seperti di Pengaturan > Umum"
+
+#: includes/class-fictop-columns.php:95
+msgid "No column"
+msgstr "Tanpa kolom"
+
+#: includes/class-fictop-columns.php:96
+msgid "General column"
+msgstr "Kolom umum"
+
+#: includes/class-fictop-columns.php:99
+msgid "Story column"
+msgstr "Kolom cerita"
+
+#: includes/class-fictop-columns.php:101
+msgid "Chapter column"
+msgstr "Kolom bab"
+
+#: includes/class-fictop-customize-control.php:78
+msgid "Your layout is saved. Choose it above to use it, or choose a ready-made one. Yours stays saved."
+msgstr "Tata letak Anda tersimpan. Pilih di atas untuk memakainya, atau pilih yang sudah jadi. Milik Anda tetap tersimpan."
+
+#: includes/class-fictop-customize-control.php:122
+msgid "Change it in the settings"
+msgstr "Ubah di pengaturan"
+
+#: includes/class-fictop-customize-control.php:160
+msgid "In pixels"
+msgstr "Dalam piksel"
+
+#: includes/class-fictop-customize-control.php:161
+msgid "Part of the screen (%)"
+msgstr "Bagian dari layar (%)"
+
+#: includes/class-fictop-customizer.php:83
+msgid "The look of the pages of the stories. Visitors only see the changes after you publish them."
+msgstr "Tampilan halaman cerita. Pengunjung baru melihat perubahan setelah Anda menerbitkannya."
+
+#: includes/class-fictop-customizer.php:92
+msgid "Width of the pages"
+msgstr "Lebar halaman"
+
+#: includes/class-fictop-customizer.php:246
+msgid "To add your own text, open this page in the WordPress editor and write before or after the blocks."
+msgstr "Untuk menambah teks Anda sendiri, buka halaman ini di editor WordPress dan tulis sebelum atau sesudah blok."
+
+#: includes/class-fictop-customizer.php:321
+msgid "A column without widgets does not show."
+msgstr "Kolom tanpa widget tidak tampil."
+
+#: includes/class-fictop-customizer.php:323
+msgid "Choose the widgets"
+msgstr "Pilih widget"

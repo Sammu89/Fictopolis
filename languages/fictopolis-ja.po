@@ -38,13 +38,12 @@ msgstr ""
 msgid "https://github.com/Sammu89"
 msgstr ""
 
-#: includes/admin/class-fictop-appearance-admin.php:32
-#: includes/admin/class-fictop-appearance-admin.php:98
+#: includes/class-fictop-customizer.php:91
 msgid "Colors and letters"
 msgstr "色と文字"
 
-#: includes/admin/class-fictop-appearance-admin.php:33
-#: includes/class-fictop-own-layouts.php:68
+#: includes/class-fictop-customizer.php:287
+#: includes/class-fictop-own-layouts.php:67
 msgid "Layout"
 msgstr "レイアウト"
 
@@ -57,7 +56,6 @@ msgstr "レイアウト"
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: includes/admin/class-fictop-appearance-admin.php:462
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:92
 #: includes/admin/class-fictop-docs-admin.php:52
 #: includes/admin/class-fictop-emails-admin.php:285
@@ -75,12 +73,11 @@ msgstr "読み込み中..."
 #: includes/admin/class-fictop-warnings-admin.php:834
 #: includes/class-fictop-admin.php:364
 #: includes/class-fictop-admin.php:402
-#: includes/class-fictop-admin.php:468
 #: includes/class-fictop-menu.php:387
 #: includes/class-fictop-moderation.php:84
-#: includes/class-fictop-own-layouts.php:181
-#: includes/class-fictop-settings.php:449
-#: includes/class-fictop-settings.php:712
+#: includes/class-fictop-own-layouts.php:166
+#: includes/class-fictop-settings.php:428
+#: includes/class-fictop-settings.php:691
 #: includes/class-fictop-taxonomies-admin.php:61
 #: includes/class-fictop-taxonomies-admin.php:884
 #: includes/class-fictop-url-config.php:153
@@ -88,7 +85,6 @@ msgstr "読み込み中..."
 msgid "You do not have sufficient permissions to access this page."
 msgstr "このページにアクセスする権限がありません。"
 
-#: includes/admin/class-fictop-appearance-admin.php:468
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:823
 #: includes/admin/class-fictop-emails-admin.php:291
 #: includes/admin/class-fictop-fandoms-admin.php:1001
@@ -102,13 +98,13 @@ msgstr "このページにアクセスする権限がありません。"
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:317
 #: includes/class-fictop-comments.php:391
-#: includes/class-fictop-core.php:2426
-#: includes/class-fictop-core.php:2476
+#: includes/class-fictop-core.php:2427
+#: includes/class-fictop-core.php:2477
 #: includes/class-fictop-moderation-table.php:1040
-#: includes/class-fictop-own-layouts.php:187
-#: includes/class-fictop-settings.php:455
-#: includes/class-fictop-settings.php:462
-#: includes/class-fictop-settings.php:708
+#: includes/class-fictop-own-layouts.php:172
+#: includes/class-fictop-settings.php:434
+#: includes/class-fictop-settings.php:441
+#: includes/class-fictop-settings.php:687
 #: includes/class-fictop-stories-table.php:900
 #: includes/class-fictop-stories-table.php:938
 #: includes/class-fictop-taxonomies-admin.php:686
@@ -1007,11 +1003,10 @@ msgstr "ファンダムを追加（コンマ区切り）"
 msgid "Optional: add fandom names separated by commas."
 msgstr "任意：ファンダム名をコンマ区切りで追加します。"
 
-#: includes/admin/class-fictop-appearance-admin.php:53
 #: includes/admin/class-fictop-emails-admin.php:201
 #: includes/admin/class-fictop-fandoms-admin.php:218
 #: includes/admin/class-fictop-fandoms-admin.php:242
-#: includes/admin/class-fictop-options-admin.php:463
+#: includes/admin/class-fictop-options-admin.php:553
 #: includes/class-fictop-comments.php:468
 #: includes/class-fictop-url-config.php:57
 #: templates/template-chapter-form.php:726
@@ -1094,10 +1089,6 @@ msgstr "編集されて、プラグインが表示する部分が消えていま
 #: includes/admin/class-fictop-health.php:78
 msgid "The site opens another page first"
 msgstr "サイトで最初に別のページが開きます"
-
-#: includes/admin/class-fictop-health.php:79
-msgid "The WordPress settings no longer match \"What opens first\" in Appearance. The button puts your choice back."
-msgstr "WordPress の設定が「外観」の「最初に開くページ」と合っていません。ボタンを押すと、選んだ設定に戻ります。"
 
 #: includes/admin/class-fictop-health.php:85
 msgid "The place of the categories is missing"
@@ -1399,6 +1390,7 @@ msgstr "ポルノコンテンツを含む"
 msgid "Edit Warning"
 msgstr "警告を編集"
 
+#: includes/class-fictop-customizer.php:94
 #: includes/class-fictop-display.php:63
 msgid "Story list"
 msgstr "作品一覧"
@@ -1669,6 +1661,7 @@ msgstr "作品を検索"
 msgid "Export and import"
 msgstr "エクスポートとインポート"
 
+#: includes/admin/class-fictop-options-admin.php:26
 #: includes/class-fictop-taxonomies-admin.php:101
 msgid "General"
 msgstr "一般"
@@ -1682,170 +1675,115 @@ msgstr "ログ"
 msgid "Appearance"
 msgstr "外観"
 
-#: includes/admin/class-fictop-appearance-admin.php:101
+#: includes/class-fictop-customizer.php:169
 msgid "Main color"
 msgstr "メインカラー"
 
-#: includes/admin/class-fictop-appearance-admin.php:102
+#: includes/class-fictop-customizer.php:170
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "ボタン、リンク、各作品の上部に使われます。上に載る文字は、常に読みやすいように自動で白か濃い色になります。"
 
-#: includes/admin/class-fictop-appearance-admin.php:141
-#: includes/admin/class-fictop-appearance-admin.php:247
+#: includes/class-fictop-customizer.php:266
+#: includes/class-fictop-customizer.php:305
 msgid "My layout"
 msgstr "自分のレイアウト"
 
-#: includes/admin/class-fictop-appearance-admin.php:142
+#: includes/class-fictop-customizer.php:267
 msgid "The one you made in the WordPress editor."
 msgstr "WordPress のエディターで作ったものです。"
 
-#: includes/admin/class-fictop-appearance-admin.php:168
-msgid "Why can I not make my own list layout?"
-msgstr "一覧のレイアウトを自分で作れないのはなぜですか?"
-
-#: includes/admin/class-fictop-appearance-admin.php:168
-msgid "In the lists, the order of the information is fixed."
-msgstr "一覧では、情報の順番が決まっています。"
-
-#: includes/admin/class-fictop-appearance-admin.php:170
-msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
-msgstr "レイアウト、色と文字、表示する情報(「表示する内容」)を選ぶこと。"
-
-#: includes/admin/class-fictop-appearance-admin.php:170
-msgid "change the order of the information, or hide the title and the author."
-msgstr "情報の順番を変えること、タイトルと作者を隠すこと。"
-
-#: includes/admin/class-fictop-appearance-admin.php:92
+#: includes/class-fictop-customizer.php:175
 msgid "Background"
 msgstr "背景"
 
-#: includes/admin/class-fictop-appearance-admin.php:92
+#: includes/class-fictop-customizer.php:175
 msgid "The color behind the text of the pages."
 msgstr "ページの文章の背景の色です。"
 
-#: includes/admin/class-fictop-appearance-admin.php:93
+#: includes/class-fictop-customizer.php:176
 msgid "Font"
 msgstr "フォント"
 
-#: includes/admin/class-fictop-appearance-admin.php:93
+#: includes/class-fictop-customizer.php:176
 msgid "The plugin's fonts are served by this site, not by Google."
 msgstr "プラグインのフォントは Google ではなく、このサイトから配信されます。"
 
-#: includes/admin/class-fictop-appearance-admin.php:94
+#: includes/class-fictop-customizer.php:177
 msgid "Corners"
 msgstr "角"
 
-#: includes/admin/class-fictop-appearance-admin.php:94
+#: includes/class-fictop-customizer.php:177
 msgid "The corners of the buttons and of the boxes."
 msgstr "ボタンと枠の角の形です。"
 
-#: includes/admin/class-fictop-appearance-admin.php:98
+#: includes/class-fictop-customizer.php:91
 msgid "They apply to all the pages of the stories."
 msgstr "作品のすべてのページに適用されます。"
 
-#: includes/admin/class-fictop-appearance-admin.php:162
+#: includes/admin/class-fictop-options-admin.php:85
 msgid "On all the pages"
 msgstr "すべてのページ"
 
-#: includes/admin/class-fictop-appearance-admin.php:165
+#: includes/admin/class-fictop-options-admin.php:99
+#: includes/class-fictop-customizer.php:339
 msgid "Column next to the text"
 msgstr "文章の横の列"
 
-#: includes/admin/class-fictop-appearance-admin.php:166
-msgid "A space to show, for example, the recent stories."
-msgstr "最近の作品などを表示するスペースです。"
-
-#: includes/admin/class-fictop-appearance-admin.php:168
-msgid "Choose what it shows"
-msgstr "表示する内容を選ぶ"
-
-#: includes/admin/class-fictop-appearance-admin.php:177
-msgid "Show where I am"
-msgstr "現在の位置を表示する"
-
-#: includes/admin/class-fictop-appearance-admin.php:178
+#: includes/admin/class-fictop-options-admin.php:92
 msgid "A line at the top of the page, with links to go back."
 msgstr "ページの上に、戻るためのリンクを 1 行で表示します。"
 
-#: includes/admin/class-fictop-appearance-admin.php:179
+#: includes/admin/class-fictop-options-admin.php:93
 msgid "Example: Home > Stories > My story"
 msgstr "例: ホーム > 作品 > 私の物語"
 
-#: includes/admin/class-fictop-appearance-admin.php:187
-msgid "Choose the width of the pages"
-msgstr "ページの幅を選ぶ"
-
-#: includes/admin/class-fictop-appearance-admin.php:188
-msgid "When it is off, the pages have the width of the theme."
-msgstr "オフのときは、テーマの幅になります。"
-
-#: includes/admin/class-fictop-appearance-admin.php:196
+#: includes/class-fictop-customize-control.php:170
+#: includes/class-fictop-customizer.php:208
 msgid "Largest width"
 msgstr "最大の幅"
 
-#: includes/admin/class-fictop-appearance-admin.php:197
+#: includes/class-fictop-customizer.php:209
 msgid "On small screens the pages shrink by themselves. Some themes do not let the pages be wider."
 msgstr "小さい画面では自動的に縮みます。テーマによっては、ページを広くできないことがあります。"
 
-#: includes/admin/class-fictop-appearance-admin.php:198
-msgid "Example: 1200 px, or 90 % of the screen"
-msgstr "例: 1200 px、または画面の 90 %"
-
-#: includes/admin/class-fictop-appearance-admin.php:34
+#: includes/class-fictop-customizer.php:93
 msgid "Home page"
 msgstr "ホームページ"
 
-#: includes/admin/class-fictop-appearance-admin.php:35
+#: includes/class-fictop-customizer.php:378
 msgid "What shows"
 msgstr "表示する内容"
 
-#: includes/admin/class-fictop-appearance-admin.php:355
+#: includes/class-fictop-customize-control.php:121
 msgid "The home page of this site has other content, so these blocks do not show yet."
 msgstr "このサイトのホームページには別の内容が設定されているため、これらのブロックはまだ表示されません。"
 
-#: includes/admin/class-fictop-appearance-admin.php:359
-msgid "Use these blocks as the home page"
-msgstr "これらのブロックをホームページに使う"
-
-#: includes/admin/class-fictop-appearance-admin.php:362
-msgid "The blocks replace the content of the page. WordPress keeps the previous content in the revisions of the page."
-msgstr "ブロックがページの内容を置き換えます。以前の内容は WordPress のページリビジョンに保存されます。"
-
-#: includes/admin/class-fictop-appearance-admin.php:343
-#: includes/admin/class-fictop-appearance-admin.php:345
+#: includes/admin/class-fictop-options-admin.php:80
 #: includes/class-fictop-wizard.php:520
 msgid "What opens first"
 msgstr "最初に開くページ"
 
-#: includes/admin/class-fictop-appearance-admin.php:263
+#: includes/class-fictop-customizer.php:245
 msgid "What to show, and in which order"
 msgstr "表示する内容と順番"
 
-#: includes/admin/class-fictop-appearance-admin.php:263
+#: includes/class-fictop-customizer.php:246
 msgid "A block with nothing to show stays hidden."
 msgstr "表示するものがないブロックは表示されません。"
 
 #. translators: %s: name of a block of the home page
-#: includes/admin/class-fictop-appearance-admin.php:377
+#: includes/class-fictop-customize-control.php:140
 #, php-format
 msgid "Move up: %s"
 msgstr "上へ移動：%s"
 
 #. translators: %s: name of a block of the home page
-#: includes/admin/class-fictop-appearance-admin.php:379
+#: includes/class-fictop-customize-control.php:142
 #, php-format
 msgid "Move down: %s"
 msgstr "下へ移動：%s"
 
-#: includes/admin/class-fictop-appearance-admin.php:390
-msgid "Welcome title"
-msgstr "ウェルカムの見出し"
-
-#: includes/admin/class-fictop-appearance-admin.php:394
-msgid "Welcome text"
-msgstr "ウェルカムの文章"
-
-#: includes/admin/class-fictop-appearance-admin.php:313
+#: includes/admin/class-fictop-options-admin.php:725
 msgid "Menu"
 msgstr "メニュー"
 
@@ -1854,37 +1792,33 @@ msgstr "メニュー"
 msgid "Add Fanfiction to a menu"
 msgstr "Fanfiction をメニューに追加"
 
-#: includes/admin/class-fictop-appearance-admin.php:315
+#: includes/admin/class-fictop-options-admin.php:727
 msgid "Add to the menu"
 msgstr "メニューに追加"
 
-#: includes/admin/class-fictop-appearance-admin.php:317
+#: includes/admin/class-fictop-options-admin.php:729
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "このサイトのすべてのメニューに、すでに Fanfiction の項目があります。"
 
-#: includes/admin/class-fictop-appearance-admin.php:319
+#: includes/admin/class-fictop-options-admin.php:731
 msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
 msgstr "このサイトに他のメニューはありません。テーマでは、プラグインが作成した \"Fanfiction Automatic Menu\" を使えます。"
 
-#: includes/admin/class-fictop-appearance-admin.php:249
+#: includes/admin/class-fictop-options-admin.php:121
 msgid "People"
 msgstr "人"
 
-#: includes/admin/class-fictop-appearance-admin.php:249
+#: includes/admin/class-fictop-options-admin.php:121
 msgid "Administrators and moderators choose, with a button on the page of the story."
 msgstr "管理者とモデレーターが、作品ページのボタンで選びます。"
 
-#: includes/admin/class-fictop-appearance-admin.php:250
+#: includes/admin/class-fictop-options-admin.php:122
 msgid "The plugin"
 msgstr "プラグイン"
 
-#: includes/admin/class-fictop-appearance-admin.php:250
+#: includes/admin/class-fictop-options-admin.php:122
 msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
 msgstr "コメント、投票、いいね、閲覧数、フォロワーの多い作品を毎日選びます。"
-
-#: includes/admin/class-fictop-appearance-admin.php:434
-msgid "Choose what readers see. Hidden information is not deleted."
-msgstr "読者に表示する内容を選びます。隠した情報は削除されません。"
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -2642,6 +2576,7 @@ msgid "Fun"
 msgstr "ポップ"
 
 #: includes/class-fictop-appearance.php:131
+#: includes/class-fictop-customize-control.php:159
 msgid "Same as the theme"
 msgstr "テーマと同じ"
 
@@ -4746,23 +4681,23 @@ msgstr "エピローグ"
 msgid "Chapter %s"
 msgstr "第%s章"
 
-#: includes/admin/class-fictop-appearance-admin.php:401
+#: includes/admin/class-fictop-options-admin.php:115
 #: includes/class-fictop-home.php:51
-#: includes/class-fictop-home.php:179
+#: includes/class-fictop-home.php:187
 #: includes/class-fictop-pieces.php:198
 #: includes/shortcodes/class-fictop-shortcodes-author.php:670
 msgid "Featured stories"
 msgstr "注目作品"
 
-#: includes/admin/class-fictop-appearance-admin.php:315
+#: includes/admin/class-fictop-options-admin.php:119
 msgid "Who chooses them"
 msgstr "選ぶ人"
 
-#: includes/admin/class-fictop-appearance-admin.php:328
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "How many the plugin chooses"
 msgstr "プラグインが選ぶ数"
 
-#: includes/admin/class-fictop-appearance-admin.php:329
+#: includes/admin/class-fictop-options-admin.php:129
 msgid "If the last ones are tied, all of them show. The choices of people do not count."
 msgstr "最後の作品が同点の場合は、すべて表示されます。人が選んだ作品は数に入りません。"
 
@@ -7560,78 +7495,48 @@ msgstr "先にロボット対策を有効にしてください。"
 msgid "Open Protection"
 msgstr "「保護」を開く"
 
-#: includes/admin/class-fictop-appearance-admin.php:215
-#: includes/admin/class-fictop-options-admin.php:569
+#: includes/admin/class-fictop-options-admin.php:661
+#: includes/class-fictop-customize-control.php:165
 msgid "Unit"
 msgstr "単位"
 
-#: includes/admin/class-fictop-appearance-admin.php:234
+#: includes/class-fictop-customize-control.php:74
 msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
 msgstr "用意されたレイアウトのコピーを、固定ページと同じ WordPress のエディターで開きます。部品を動かし、いらないものを外し、文章を書いてください。HTML の知識は必要ありません。いつでも用意されたレイアウトに戻せて、自分のものは保存されたままです。"
 
-#: includes/admin/class-fictop-appearance-admin.php:236
+#: includes/class-fictop-customize-control.php:76
 msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
 msgstr "自分のレイアウトはまだ下書きで、訪問者には見えません。使うには、開いて公開してください。"
 
-#: includes/admin/class-fictop-appearance-admin.php:238
-msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
-msgstr "訪問者には自分のレイアウトが見えています。用意されたものに戻しても、自分のものは保存されたままです。"
-
-#: includes/admin/class-fictop-appearance-admin.php:240
-msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
-msgstr "自分のレイアウトは保存されていますが、訪問者には用意されたものが見えています。使うには、上で選んで保存してください。"
-
-#: includes/admin/class-fictop-appearance-admin.php:243
+#: includes/class-fictop-customize-control.php:81
 msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
 msgstr "章の本文を外すこと(プラグインが知らせ、保存しません)、プログラム(JavaScript)を入れること。"
 
-#: includes/admin/class-fictop-appearance-admin.php:244
+#: includes/class-fictop-customize-control.php:82
 msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
 msgstr "レイアウトにプログラム(JavaScript)を入れること。安全のため、保存するときに取り除かれます。"
 
-#: includes/admin/class-fictop-appearance-admin.php:247
+#: includes/class-fictop-customizer.php:305
 msgid "Make my own layout"
 msgstr "自分のレイアウトを作る"
 
-#: includes/admin/class-fictop-appearance-admin.php:250
+#: includes/class-fictop-customize-control.php:85
 msgid "Open in the WordPress editor"
 msgstr "WordPress のエディターで開く"
 
-#: includes/admin/class-fictop-appearance-admin.php:252
-msgid "Go back to the ready-made layout"
-msgstr "用意されたレイアウトに戻す"
-
-#: includes/admin/class-fictop-appearance-admin.php:255
+#: includes/class-fictop-customize-control.php:86
 msgid "change the order of the pieces, take pieces out and add others, text or pictures."
 msgstr "部品の順番を変えること、部品を外すこと、ほかの部品や文章、画像を加えること。"
 
-#: includes/admin/class-fictop-appearance-admin.php:257
-msgid "Pieces that you can use"
-msgstr "使える部品"
-
-#: includes/admin/class-fictop-appearance-admin.php:258
-msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
-msgstr "エディターでは、これらの部品は + ボタンの中にあります。自分で書く場合は、部品のコードをコピーしてください。"
-
-#. translators: %s: name of a piece of the page
-#: includes/admin/class-fictop-appearance-admin.php:272
-#, php-format
-msgid "Copy: %s"
-msgstr "コピー: %s"
-
-#: includes/admin/class-fictop-appearance-admin.php:272
-msgid "Copy"
-msgstr "コピー"
-
-#: includes/admin/class-fictop-appearance-admin.php:294
+#: includes/class-fictop-customize-control.php:86
 msgid "You can:"
 msgstr "できること:"
 
-#: includes/admin/class-fictop-appearance-admin.php:295
+#: includes/class-fictop-customize-control.php:87
 msgid "You cannot:"
 msgstr "できないこと:"
 
-#: includes/admin/class-fictop-appearance-admin.php:220
+#: includes/admin/class-fictop-options-admin.php:719
 msgid "Add Fanfiction to my menu"
 msgstr "自分のメニューに Fanfiction を追加する"
 
@@ -7702,11 +7607,11 @@ msgstr "訪問者からの通報"
 msgid "People without an account can report too."
 msgstr "アカウントのない人も通報できます。"
 
-#: includes/admin/class-fictop-appearance-admin.php:339
+#: includes/admin/class-fictop-options-admin.php:123
 msgid "Both"
 msgstr "両方"
 
-#: includes/admin/class-fictop-appearance-admin.php:251
+#: includes/admin/class-fictop-options-admin.php:123
 msgid "The choices of people always show, and the plugin adds others."
 msgstr "人が選んだ作品は必ず表示され、プラグインがほかの作品を加えます。"
 
@@ -13200,10 +13105,6 @@ msgstr "この言語を削除しますか？使っている作品は言語が未
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "選択した言語を削除しますか？"
 
-#: assets/js/admin/options.js:25
-msgid "Copied"
-msgstr "コピーしました"
-
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "再構築中…"
@@ -13857,14 +13758,9 @@ msgstr "現在のパスワード"
 msgid "Fill in the three password fields only to change your password."
 msgstr "パスワードを変更する場合のみ、3つのパスワード欄に入力してください。"
 
-#: includes/admin/class-fictop-appearance-admin.php:387
-#: includes/class-fictop-home.php:136
+#: includes/class-fictop-home.php:144
 msgid "Welcome"
 msgstr "ようこそ"
-
-#: includes/admin/class-fictop-appearance-admin.php:299
-msgid "Only visitors who are not logged in see it. Leave empty to use the default text."
-msgstr "ログインしていない訪問者だけに表示されます。空欄にすると、最初の文章を使います。"
 
 #: includes/class-fictop-home.php:137
 msgid "Here you can read all my stories, from the first chapter to the latest one."
@@ -13952,3 +13848,127 @@ msgstr "作品のステータスを表示"
 #: templates/template-chapter-view.php:56
 msgid "Rate this chapter"
 msgstr "この章を評価"
+
+#: includes/admin/class-fictop-health.php:80
+msgid "The WordPress settings no longer match \"What opens first\" in the settings. The button puts your choice back."
+msgstr "WordPress の設定が、設定の「最初に開くページ」と一致していません。ボタンを押すと選択した内容に戻ります。"
+
+#: includes/admin/class-fictop-options-admin.php:67
+msgid "Page"
+msgstr "ページ"
+
+#: includes/admin/class-fictop-options-admin.php:74
+msgid "Use the blocks as the home page"
+msgstr "ブロックをホームページとして使う"
+
+#: includes/admin/class-fictop-options-admin.php:75
+msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
+msgstr "このサイトのホームページには別の内容があります。注目の作品などのブロックに置き換わります。以前の内容は WordPress のページのリビジョンに残ります。"
+
+#: includes/admin/class-fictop-options-admin.php:81
+msgid "Choose the blocks of the home page"
+msgstr "ホームページのブロックを選ぶ"
+
+#: includes/admin/class-fictop-options-admin.php:91
+msgid "Breadcrumbs"
+msgstr "パンくずリスト"
+
+#: includes/admin/class-fictop-options-admin.php:100
+msgid "It shows the widgets that you choose in WordPress, in Appearance > Widgets. In the Customizer, each page can have another choice. On phones, the column goes below the text."
+msgstr "WordPress の「外観 > ウィジェット」で選んだウィジェットを表示します。カスタマイザーではページごとに別の設定を選べます。スマートフォンでは、カラムは本文の下に表示されます。"
+
+#: includes/admin/class-fictop-options-admin.php:106
+msgid "Side of the column"
+msgstr "カラムの位置"
+
+#: includes/admin/class-fictop-options-admin.php:108
+msgid "Left"
+msgstr "左"
+
+#: includes/admin/class-fictop-options-admin.php:109
+msgid "Right"
+msgstr "右"
+
+#: includes/admin/class-fictop-options-admin.php:131
+msgid "featured stories"
+msgstr "件の注目の作品"
+
+#: includes/class-fictop-columns.php:67
+msgid "Fictopolis: general column"
+msgstr "Fictopolis: 共通カラム"
+
+#: includes/class-fictop-columns.php:67
+msgid "Next to the text, on the pages of the plugin."
+msgstr "プラグインのページで、本文の横に表示します。"
+
+#: includes/class-fictop-columns.php:68
+msgid "Fictopolis: story column"
+msgstr "Fictopolis: 作品カラム"
+
+#: includes/class-fictop-columns.php:68
+msgid "On the page of each story. When it is empty, the general column shows."
+msgstr "各作品のページに表示します。空のときは共通カラムを表示します。"
+
+#: includes/class-fictop-columns.php:69
+msgid "Fictopolis: chapter column"
+msgstr "Fictopolis: 章カラム"
+
+#: includes/class-fictop-columns.php:69
+msgid "On the page of each chapter. When it is empty, the general column shows."
+msgstr "各章のページに表示します。空のときは共通カラムを表示します。"
+
+#: includes/class-fictop-columns.php:94
+msgid "As in Settings > General"
+msgstr "「設定 > 一般」と同じ"
+
+#: includes/class-fictop-columns.php:95
+msgid "No column"
+msgstr "カラムなし"
+
+#: includes/class-fictop-columns.php:96
+msgid "General column"
+msgstr "共通カラム"
+
+#: includes/class-fictop-columns.php:99
+msgid "Story column"
+msgstr "作品カラム"
+
+#: includes/class-fictop-columns.php:101
+msgid "Chapter column"
+msgstr "章カラム"
+
+#: includes/class-fictop-customize-control.php:78
+msgid "Your layout is saved. Choose it above to use it, or choose a ready-made one. Yours stays saved."
+msgstr "あなたのレイアウトは保存されています。使うには上で選んでください。用意されたものを選んでも、あなたのものは残ります。"
+
+#: includes/class-fictop-customize-control.php:122
+msgid "Change it in the settings"
+msgstr "設定で変更する"
+
+#: includes/class-fictop-customize-control.php:160
+msgid "In pixels"
+msgstr "ピクセルで指定"
+
+#: includes/class-fictop-customize-control.php:161
+msgid "Part of the screen (%)"
+msgstr "画面に対する割合 (%)"
+
+#: includes/class-fictop-customizer.php:83
+msgid "The look of the pages of the stories. Visitors only see the changes after you publish them."
+msgstr "作品のページの見た目です。変更は公開するまで訪問者には表示されません。"
+
+#: includes/class-fictop-customizer.php:92
+msgid "Width of the pages"
+msgstr "ページの幅"
+
+#: includes/class-fictop-customizer.php:246
+msgid "To add your own text, open this page in the WordPress editor and write before or after the blocks."
+msgstr "自分の文章を加えるには、このページを WordPress エディターで開き、ブロックの前か後に書いてください。"
+
+#: includes/class-fictop-customizer.php:321
+msgid "A column without widgets does not show."
+msgstr "ウィジェットのないカラムは表示されません。"
+
+#: includes/class-fictop-customizer.php:323
+msgid "Choose the widgets"
+msgstr "ウィジェットを選ぶ"

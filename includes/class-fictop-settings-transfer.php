@@ -109,6 +109,10 @@ class Fictop_Settings_Transfer {
 			Fictop_Email_Templates::OPTION_NAME => array( __CLASS__, 'sanitize_email_templates' ),
 			'fictop_show_sidebar'               => $sanitize_switch,
 			'fictop_show_breadcrumbs'           => $sanitize_switch,
+			Fictop_Columns::OPTION_NAME         => array( 'Fictop_Columns', 'sanitize' ),
+			Fictop_Columns::SIDE_OPTION         => function ( $value ) {
+				return 'left' === $value ? 'left' : 'right';
+			},
 			'fictop_page_width'                 => function ( $value ) {
 				return is_string( $value ) && preg_match( '/^(automatic|theme-default|\d{1,4}(px|%))$/', $value ) ? $value : null;
 			},
@@ -129,9 +133,8 @@ class Fictop_Settings_Transfer {
 	 */
 	public static function sanitize_display( $value ) {
 		$hidden = array();
-		foreach ( Fictop_Display::get_pages() as $page => $settings ) {
-			$items           = isset( $value[ $page ] ) && is_array( $value[ $page ] ) ? $value[ $page ] : array();
-			$hidden[ $page ] = array_values( array_intersect( array_keys( $settings['items'] ), array_filter( $items, 'is_string' ) ) );
+		foreach ( array_keys( Fictop_Display::get_pages() ) as $page ) {
+			$hidden[ $page ] = Fictop_Display::sanitize_items( $page, isset( $value[ $page ] ) ? $value[ $page ] : array() );
 		}
 
 		return $hidden;

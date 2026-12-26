@@ -113,6 +113,15 @@ class Fictop_Templates {
 			}
 		}
 
+		if ( self::is_story_index() ) {
+			$fictop_content_template = 'template-story-index.php';
+
+			$custom_template = self::locate_template( self::TEMPLATE_FILE );
+			if ( $custom_template ) {
+				return $custom_template;
+			}
+		}
+
 		// Check if this is a fanfiction post type
 		if ( is_singular( 'fictopolis_story' ) ) {
 			// Determine which content template to load
@@ -182,6 +191,10 @@ class Fictop_Templates {
 				case 'dashboard':
 					$fictop_content_template = 'template-dashboard.php';
 					break;
+				case 'member_profile':
+					// The form checks who opens it, in the content of the page.
+					$fictop_content_template = 'edit' === $action ? '' : 'template-profile-view.php';
+					break;
 				case 'members':
 					$fictop_content_template = 'template-user-list.php';
 					break;
@@ -220,6 +233,25 @@ class Fictop_Templates {
 		}
 
 		return $template;
+	}
+
+	/**
+	 * Check whether the list of all the stories is open, at its address or as the first page.
+	 *
+	 * @since 1.0.69
+	 * @return bool
+	 */
+	public static function is_story_index() {
+		$page_ids = get_option( 'fictop_system_page_ids', array() );
+		if ( ! empty( $page_ids['stories'] ) && is_page( $page_ids['stories'] ) ) {
+			return true;
+		}
+
+		// The main page stays with its own content when someone wrote in it.
+		return ! empty( $page_ids['main'] )
+			&& 'stories_homepage' === get_option( 'fictop_main_page_mode', 'custom_homepage' )
+			&& is_page( $page_ids['main'] )
+			&& '' === trim( (string) get_post_field( 'post_content', $page_ids['main'] ) );
 	}
 
 	/**
@@ -281,17 +313,6 @@ class Fictop_Templates {
 	 */
 	public static function get_template_identifier() {
 		return self::TEMPLATE_FILE;
-	}
-
-	/**
-	 * Sanitize checkbox value for option storage.
-	 *
-	 * @since 1.0.0
-	 * @param mixed $value Checkbox input value.
-	 * @return string
-	 */
-	public static function sanitize_checkbox_option( $value ) {
-		return ( ! empty( $value ) && '1' === (string) $value ) ? '1' : '0';
 	}
 
 	/**
@@ -359,7 +380,7 @@ class Fictop_Templates {
 			'login'          => array( 'fictop-login-form' ),
 			'register'       => array( 'fictop-register-form' ),
 			'password-reset' => array( 'fictop-password-reset-form' ),
-			'stories'        => array( 'fictop-search-bar', 'fictop-story-archive' ),
+			// 'stories' page no longer uses shortcodes - it loads template-story-index.php directly
 			// 'dashboard' page no longer uses shortcodes - it loads template-dashboard.php directly
 			// 'members' page no longer uses shortcodes - it loads template-user-list.php directly
 			// 'error' page no longer uses shortcodes - it loads template-error.php directly
@@ -838,8 +859,7 @@ class Fictop_Templates {
 			'login'          => '<!-- wp:paragraph --><p>[fictop-login-form]</p><!-- /wp:paragraph -->',
 			'register'       => '<!-- wp:paragraph --><p>[fictop-register-form]</p><!-- /wp:paragraph -->',
 			'password-reset' => '<!-- wp:paragraph --><p>[fictop-password-reset-form]</p><!-- /wp:paragraph -->',
-			'stories'        => '<!-- wp:shortcode -->[fictop-search-bar]<!-- /wp:shortcode -->' . "\n"
-				. '<!-- wp:shortcode -->[fictop-story-archive]<!-- /wp:shortcode -->',
+			'stories'        => '', // Template file handles all content directly
 			'dashboard'      => '', // Template file handles all content directly
 			'members'        => '', // Template file handles all content directly
 			'error'          => '', // Template file handles all content directly

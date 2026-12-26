@@ -389,8 +389,8 @@ class Fictop_Menu {
 
 		$menu_id = isset( $_POST['fictop_menu_id'] ) ? absint( $_POST['fictop_menu_id'] ) : 0;
 		$args    = array(
-			'page' => 'fictopolis-layout',
-			'tab'  => 'layout',
+			'page' => 'fictopolis-settings',
+			'tab'  => 'general',
 		);
 		if ( $menu_id ) {
 			$args['menu_added'] = is_wp_error( self::add_submenu( $menu_id ) ) ? 'false' : 'true';

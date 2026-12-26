@@ -58,7 +58,7 @@ These pages exist as real WordPress pages in `wp_posts` table:
 
 - **Members Page** (`/plugin_base_name/members/`)
   - User profile directory or specific user profile display
-  - Layout chosen in **Appearance > Layout**
+  - Layout chosen in **Appearance** (Customizer)
 
 ### **Dynamic Edit Modes (Query Parameter Based)**
 These do NOT exist as separate WordPress pages. They use `?action=edit` on existing URLs:
@@ -105,7 +105,7 @@ fictop_current_user_can_edit($content_type, $content_id) // $content_type: 'stor
 
 ## Layouts of the story, chapter and profile pages
 
-An administrator chooses them in **Fictopolis > Appearance > Layout**. The option `fictop_layouts` stores the choice (see `Fictop_Layouts`).
+An administrator chooses them in **Fictopolis > Appearance**, in the section of each page. The option `fictop_layouts` stores the choice (see `Fictop_Layouts`).
 
 - **Ready-made layouts** are the functions at the top of `templates/template-story-view.php`, `template-chapter-view.php` and `template-profile-view.php`. They return HTML with shortcodes.
 - **"My layout"** is made in the block editor (see `Fictop_Own_Layouts`). Each page has at most one, a post of the type `fictop_layout`. The option `fictop_own_layouts` stores their IDs.

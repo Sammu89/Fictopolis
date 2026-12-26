@@ -61,37 +61,28 @@ The first screen of the plugin, for moderators and administrators:
 
 Individual use leaves out the options of a community. They keep their values.
 
+### General Tab
+What opens first, breadcrumbs, the column next to the text and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), and the form that adds the links of the plugin to a menu. When the home page has other content, a switch puts the blocks in its place.
+
 ### Appearance
-Four tabs, in `includes/admin/class-fictop-appearance-admin.php`. Each one has its own form, and saves only its own options.
+The menu item opens the Customizer of WordPress, in the Fictopolis panel (`Fictop_Customizer`). Opening a section opens its page in the preview. Nothing changes for visitors before "Publish". The Fictopolis Admin role can open the Customizer, and only sees this panel.
 
-Colors and letters, stored in the `fictop_appearance` option (see `Fictop_Appearance`):
-- Main color: the plugin works out the text colours that can be read on it, and darkens it for links when needed.
-- Background: white, light grey, paper, a light shade of the main colour, or the background of the theme.
-- Fonts: four pairs served from the plugin (no request to other sites), or the font of the theme.
-- Corners: straight, soft or round.
+- **Colors and letters** (`fictop_appearance`, see `Fictop_Appearance`): main color, background, font and corners. The plugin works out the text colors that can be read on the main color, and darkens it for links when needed. The frontend CSS takes these choices from the `--fictop-*` properties.
+- **Width of the pages** (`fictop_page_width`): "automatic", pixels or a percentage.
+- **Home page** (`fictop_home`, see `Fictop_Home`): the blocks, and their order. `[fictop-home]` shows them. A block with nothing to show is left out.
+- **Story list, Story page, Chapter page and Profile page:** the layout (`fictop_layouts`, see `Fictop_Layouts` and `docs/frontend-templates.md`), the column (`fictop_columns`) and what shows (`fictop_display_hidden`, see `Fictop_Display`). That option has the hidden items, so new items show. The parts of the page templates are in `Fictop_Display::TEMPLATE_PARTS`.
 
-The frontend CSS takes these choices from the `--fictop-*` properties.
+The width, the blocks and the items have several fields each. `Fictop_Customize_Control` keeps their value as text in one hidden field, filled in by `assets/js/admin/customizer.js`.
 
-Layout, stored in the `fictop_layouts` option (see `Fictop_Layouts`): one for the story page, one for the chapter page, one for the profile page, and one for the story lists on computers and on phones. For the first three, the administrator can make a layout in the block editor (see `docs/frontend-templates.md`). The same tab has the column next to the text, the line that shows where the reader is, the width of the pages, and the form that adds the links of the plugin to a menu.
-
-Home page, stored in the `fictop_home` option (see `Fictop_Home`):
-- Blocks: featured stories (carousel), continue reading, search, recently updated, most followed, popular fandoms, welcome. Each one can be turned on, turned off and moved up or down.
-- Welcome title and text. Empty means the default text.
-- Who chooses the featured stories, and how many. Stored in `fictop_settings` (`featured_mode`, `featured_max_count`).
-- When the home page has other content, a checkbox puts the blocks in its place.
-
-The `[fictop-home]` shortcode shows the blocks. It is the default content of the main page. A block with nothing to show is left out.
-
-What shows, stored in the `fictop_display_hidden` option (see `Fictop_Display`):
-- Checkboxes for what the story list, the story page and the chapter page show. Everything shows by default. The option has the hidden items, so new items show.
-- The story and chapter pages take the hidden parts out of the page template, also in a layout made by the administrator. The parts are found by the CSS classes and shortcodes in `Fictop_Display::TEMPLATE_PARTS`.
+### Column next to the text
+`Fictop_Columns` registers three widget areas: general, story and chapter. The last two only take the place of the general one when they have widgets. Chapters start without a column. Forms, the home page and the pages of the account never have one.
 
 ## Settings > Emails
 In `includes/admin/class-fictop-emails-admin.php`:
 - The emails that the site could not send in the last 7 days.
 - The seven emails (`Fictop_Email_Templates::get_types()`), who receives each one, and a form to change its subject and text.
 
-The stored templates have variables, such as `{{story_title}}`. The form shows them with common names (`Fictop_Email_Templates::get_words()`). They also have marks in the place of the colors of the site (`COLOR_MARKS`), so the emails follow Appearance > Colors and letters.
+The stored templates have variables, such as `{{story_title}}`. The form shows them with common names (`Fictop_Email_Templates::get_words()`). They also have marks in the place of the colors of the site (`COLOR_MARKS`), so the emails follow the colors of the Customizer.
 
 Emails go out in batches every 30 minutes.
 
@@ -116,7 +107,7 @@ Settings > Log has the security events and the technical data. "Download" saves 
 
 The list of addresses, with the default of each one, is in `Fictop_URL_Schema::get_slug_config()`. An address has 1 to 50 letters, numbers or hyphens, cannot repeat another one and cannot be a word that WordPress uses. If one is wrong, nothing is saved. Old addresses redirect to the new ones for 3 months.
 
-What opens first (`Fictop_URL_Config::render_first_page_select()`) is in Appearance, with the home page.
+What opens first (`Fictop_URL_Config::render_first_page_select()`) is in Settings > General.
 
 ## Moderation Queue Page
 Displays all reported content in a sortable, filterable table. The reports are like messages sent via the report tab.
