@@ -28,6 +28,7 @@ class Fictop_Series extends Fictop_Story_List {
 	const TABLE           = 'fictop_series_stories';
 	const LIST_COLUMN     = 'series_id';
 	const FORM_PREFIX     = 'fictop_series';
+	const EDIT_TYPE       = 'series';
 	const COVER_META      = '_fictop_featured_image';
 	const STATUS_PENDING  = 'pending';
 	const STATUS_ACCEPTED = 'accepted';
@@ -66,6 +67,7 @@ class Fictop_Series extends Fictop_Story_List {
 		}
 
 		add_action( 'template_redirect', array( __CLASS__, 'handle_request' ), 4 );
+		add_action( 'rest_api_init', array( __CLASS__, 'register_search_route' ) );
 		add_action( 'transition_post_status', array( __CLASS__, 'on_story_status_change' ), 10, 3 );
 		add_action( 'fictop_story_unblocked', array( __CLASS__, 'announce_story' ) );
 		add_action( self::ANNOUNCE_HOOK, array( __CLASS__, 'process_announcement' ), 10, 2 );
@@ -356,6 +358,65 @@ class Fictop_Series extends Fictop_Story_List {
 	}
 
 	/**
+	 * Whether the author of a story has to accept before it enters a series.
+	 *
+	 * The creator of the series does not have to accept their own story.
+	 *
+	 * @since 1.0.97
+	 * @param int $series_id Series ID.
+	 * @param int $author_id Author of the story.
+	 * @param int $user_id   Who adds the story.
+	 * @return bool
+	 */
+	private static function needs_consent( $series_id, $author_id, $user_id ) {
+		return (int) $author_id !== (int) $user_id && (int) $author_id !== (int) get_post_field( 'post_author', $series_id );
+	}
+
+	/**
+	 * Leave out the stories whose author refused this series, or that have no author who can accept.
+	 *
+	 * @since 1.0.97
+	 * @param int $series_id Series ID.
+	 * @return string Prepared SQL.
+	 */
+	protected static function get_search_condition( $series_id ) {
+		global $wpdb;
+
+		$table = self::get_table_name();
+
+		return $wpdb->prepare(
+			" AND u.ID IS NOT NULL AND p.ID NOT IN ( SELECT story_id FROM {$table} WHERE series_id = %d AND status = %s )",
+			$series_id,
+			self::STATUS_REFUSED
+		);
+	}
+
+	/**
+	 * Get what the person can do with a story found in the search.
+	 *
+	 * @since 1.0.97
+	 * @param int     $series_id Series ID.
+	 * @param WP_Post $story     Story.
+	 * @return array{status:string,button:string,added:string}
+	 */
+	protected static function get_search_action( $series_id, $story ) {
+		$statuses  = wp_list_pluck( self::get_entries( $series_id ), 'status', 'story_id' );
+		$in_series = __( 'Already in the series', 'fictopolis' );
+		$invited   = __( 'Invited', 'fictopolis' );
+		$status    = '';
+		if ( isset( $statuses[ $story->ID ] ) ) {
+			$status = self::STATUS_PENDING === $statuses[ $story->ID ] ? $invited : $in_series;
+		}
+		$needs_consent = self::needs_consent( $series_id, $story->post_author, get_current_user_id() );
+
+		return array(
+			'status' => $status,
+			'button' => $needs_consent ? __( 'Invite', 'fictopolis' ) : __( 'Add', 'fictopolis' ),
+			'added'  => $needs_consent ? $invited : $in_series,
+		);
+	}
+
+	/**
 	 * Put a story at the end of a series, or invite its author.
 	 *
 	 * @since 2.8.0
@@ -392,8 +453,7 @@ class Fictop_Series extends Fictop_Story_List {
 			return new WP_Error( 'limit', sprintf( __( 'A series can have a maximum of %d stories.', 'fictopolis' ), $max ) );
 		}
 
-		// The creator of the series does not have to accept their own story.
-		$needs_consent = $author_id !== (int) $user_id && $author_id !== (int) get_post_field( 'post_author', $series_id );
+		$needs_consent = self::needs_consent( $series_id, $author_id, $user_id );
 		if ( $needs_consent && ! get_userdata( $author_id ) ) {
 			return new WP_Error( 'no_author', __( 'This story has no author who can accept the invitation.', 'fictopolis' ) );
 		}
@@ -607,9 +667,6 @@ class Fictop_Series extends Fictop_Story_List {
 				self::redirect( $series_id );
 
 			case 'add':
-				if ( ! $story_id && isset( $_POST['fictop_series_story_url'] ) ) {
-					$story_id = self::find_story_by_url( esc_url_raw( wp_unslash( $_POST['fictop_series_story_url'] ) ) );
-				}
 				$result = self::add_story( $series_id, $story_id, $user_id );
 				self::add_result_message(
 					$result,

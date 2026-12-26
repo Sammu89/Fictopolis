@@ -184,3 +184,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Textos curtos, e a caixa do shortcode só quando nenhum plugin é reconhecido.
 - [x] Com os botões do Jetpack ligados nos capítulos, aparecem também na história, e o nosso esconde-se.
 - [ ] No teste final: traduzir os textos novos.
+
+## 24. Procurar histórias nas coleções e nas séries (1.0.97)
+
+- [x] Procurar por título ou autor em vez de colar o link, com «Mostrar mais».
+- [x] Nas séries, a mesma procura serve para convidar outro autor.
+- [x] A lista das histórias da coleção tem as capas.
+- [ ] No teste final: ver tudo num browser e traduzir os textos novos.

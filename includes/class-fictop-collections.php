@@ -32,6 +32,7 @@ class Fictop_Collections extends Fictop_Story_List {
 	const TABLE          = 'fictop_collection_stories';
 	const LIST_COLUMN    = 'collection_id';
 	const FORM_PREFIX    = 'fictop_collection';
+	const EDIT_TYPE      = 'collection';
 	const ORDERED_META   = '_fictop_collection_ordered';
 	const STATUS_LISTED  = 'listed';
 	const STATUS_REMOVED = 'removed';
@@ -57,6 +58,7 @@ class Fictop_Collections extends Fictop_Story_List {
 
 		if ( self::is_enabled() ) {
 			add_action( 'template_redirect', array( __CLASS__, 'handle_request' ), 4 );
+			add_action( 'rest_api_init', array( __CLASS__, 'register_search_route' ) );
 		}
 	}
 
@@ -331,6 +333,47 @@ class Fictop_Collections extends Fictop_Story_List {
 		);
 	}
 
+	/**
+	 * Leave out the stories whose author does not want them in this collection.
+	 *
+	 * @since 1.0.97
+	 * @param int $collection_id Collection ID.
+	 * @return string Prepared SQL.
+	 */
+	protected static function get_search_condition( $collection_id ) {
+		global $wpdb;
+
+		$table = self::get_table_name();
+
+		return $wpdb->prepare(
+			" AND p.ID NOT IN ( SELECT story_id FROM {$table} WHERE collection_id = %d AND status = %s )
+			AND ( p.post_author = %d OR NOT EXISTS ( SELECT 1 FROM {$wpdb->usermeta} o WHERE o.user_id = p.post_author AND o.meta_key = %s AND o.meta_value NOT IN ( '', '0' ) ) )",
+			$collection_id,
+			self::STATUS_REMOVED,
+			get_post_field( 'post_author', $collection_id ),
+			self::OPT_OUT_META
+		);
+	}
+
+	/**
+	 * Get what the person can do with a story found in the search.
+	 *
+	 * @since 1.0.97
+	 * @param int     $collection_id Collection ID.
+	 * @param WP_Post $story         Story.
+	 * @return array{status:string,button:string,added:string}
+	 */
+	protected static function get_search_action( $collection_id, $story ) {
+		$listed = in_array( $story->ID, array_map( 'intval', wp_list_pluck( self::get_entries( $collection_id ), 'story_id' ) ), true );
+		$added  = __( 'Already in the collection', 'fictopolis' );
+
+		return array(
+			'status' => $listed ? $added : '',
+			'button' => __( 'Add', 'fictopolis' ),
+			'added'  => $added,
+		);
+	}
+
 	// ========================================================================
 	// CHANGING
 	// ========================================================================
@@ -545,8 +588,7 @@ class Fictop_Collections extends Fictop_Story_List {
 				self::redirect( $collection_id );
 
 			case 'add':
-				$url = isset( $_POST['fictop_collection_story_url'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_collection_story_url'] ) ) : '';
-				self::add_result_message( self::add_story( $collection_id, self::find_story_by_url( $url ) ), __( 'Story added to the collection.', 'fictopolis' ) );
+				self::add_result_message( self::add_story( $collection_id, $story_id ), __( 'Story added to the collection.', 'fictopolis' ) );
 				break;
 
 			case 'move_up':

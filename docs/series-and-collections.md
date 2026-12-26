@@ -50,6 +50,8 @@ Code: `includes/class-fictop-collections.php`, `templates/template-collection-vi
 
 ## Both
 
+- On both edit pages, a search by title or author finds the stories to add, 8 at a time. It only finds stories that readers can see. The link of a story also works.
+- The search leaves out the stories that an author took out of the collection, refused for the series, or does not allow in collections.
 - Hidden and blocked stories do not show in series or collections.
 - Administrators can turn series and collections on or off separately.
 - Administrators set the maximum number of series per author and of stories per series. Both start at 50, and 0 means no limit.
