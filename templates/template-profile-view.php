@@ -82,7 +82,13 @@ fictop_render_page_header( 'view-profile', array(
 if ( fictop_get_effective_current_user_id() === $user_id ) :
 	?>
 	<div class="fictop-profile-own">
-		<p><?php esc_html_e( 'Only you see this line and your reading history. The rest is what others see in your profile.', 'fictopolis' ); ?></p>
+		<p>
+			<?php
+			echo get_user_meta( $user_id, Fictop_Follows::PUBLIC_META, true )
+				? esc_html__( 'Only you see this line and your reading history.', 'fictopolis' )
+				: esc_html__( 'Only you see this line, your favorites and your reading history.', 'fictopolis' );
+			?>
+		</p>
 		<?php if ( ! fictop_is_user_suspended( $user_id ) ) : ?>
 			<a href="<?php echo esc_url( fictop_get_edit_profile_url( $user_id ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit Profile', 'fictopolis' ); ?></a>
 		<?php endif; ?>

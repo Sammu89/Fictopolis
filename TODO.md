@@ -189,3 +189,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 - [x] Uma só escolha de três em Definições > Geral, em vez de dois interruptores.
 - [ ] No teste final: traduzir os textos novos.
+
+## 25. Favoritos no perfil (1.0.98)
+
+- [x] Separador com as histórias seguidas e os capítulos favoritos. Cada pessoa escolhe em Editar perfil se os outros o veem.
+- [ ] No teste final: ver num browser e traduzir os textos novos.

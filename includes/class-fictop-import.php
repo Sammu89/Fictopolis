@@ -1498,6 +1498,9 @@ class Fictop_Import {
 		if ( self::is_on( $data, 'no_collections' ) ) {
 			update_user_meta( $user_id, Fictop_Collections::OPT_OUT_META, 1 );
 		}
+		if ( self::is_on( $data, 'public_favorites' ) ) {
+			update_user_meta( $user_id, Fictop_Follows::PUBLIC_META, 1 );
+		}
 		$settings = array_intersect_key( self::get_array( $data, 'notifications' ), Fictop_Notification_Preferences::get_defaults() );
 		if ( $settings ) {
 			update_user_meta( $user_id, Fictop_Notification_Preferences::META_KEY, array_map( 'boolval', $settings ) );
