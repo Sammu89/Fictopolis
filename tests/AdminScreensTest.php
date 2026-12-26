@@ -289,10 +289,10 @@ class AdminScreensTest extends Fictop_Test_Case {
 		update_option( 'fictop_settings', $before );
 
 		// Fields of other tabs in the same form are ignored.
-		$this->save_options( 'authors', array( 'enable_series' => '1', 'max_series_per_author' => '7', 'cron_hour' => '9', 'hiatus_threshold_value' => '6', 'hiatus_threshold_unit' => 'weeks' ) );
+		$this->save_options( 'authors', array( 'enable_series' => '1', 'max_series_per_author' => '7', 'cron_hour' => '9' ) );
 		$expected = array_merge(
 			$before,
-			array( 'enable_series' => true, 'max_series_per_author' => 7, 'enable_tags' => false, 'enable_licence' => false, 'enable_coauthors' => false, 'enable_image_uploads' => false, 'hiatus_threshold_value' => 6, 'hiatus_threshold_unit' => 'weeks' )
+			array( 'enable_series' => true, 'max_series_per_author' => 7, 'enable_tags' => false, 'enable_licence' => false, 'enable_coauthors' => false )
 		);
 		$this->assertEqualSetsWithIndex( $expected, get_option( 'fictop_settings' ) );
 
@@ -317,16 +317,17 @@ class AdminScreensTest extends Fictop_Test_Case {
 	public function test_individual_use_hides_options_and_keeps_their_values() {
 		update_option( 'fictop_recaptcha_site_key', 'a' );
 		update_option( 'fictop_recaptcha_secret_key', 'b' );
-		$settings = array_merge( Fictop_Settings::get_default_settings(), array( 'enable_report' => true, 'allow_anonymous_reports' => true, 'enable_comments' => true, 'enable_likes' => true ) );
+		$settings = array_merge( Fictop_Settings::get_default_settings(), array( 'enable_coauthors' => true, 'enable_report' => true, 'allow_anonymous_reports' => true, 'enable_comments' => true, 'enable_likes' => true ) );
 		update_option( 'fictop_settings', $settings );
 
-		$this->save_options( 'authors', array( 'individual_mode' => '1', 'enable_coauthors' => '1' ) );
+		$this->save_options( 'general', array( 'individual_mode' => '1', 'users_can_register' => '1' ) );
 		$this->assertTrue( Fictop_Individual_Mode::is_active() );
 		$this->assertFalse( Fictop_Settings::get_setting( 'enable_comments' ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'enable_likes' ) );
 
 		$this->save_options( 'readers', array( 'enable_comments' => '1' ) );
 		$this->save_options( 'authors', array() );
+		$this->save_options( 'general', array() );
 		$this->assertFalse( Fictop_Individual_Mode::is_active() );
 		foreach ( array( 'enable_comments', 'enable_report', 'allow_anonymous_reports', 'enable_coauthors' ) as $key ) {
 			$this->assertTrue( Fictop_Settings::get_setting( $key ), $key );
@@ -344,20 +345,21 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 	public function test_only_wordpress_administrators_open_the_registrations() {
 		update_option( 'users_can_register', 0 );
-		$this->save_options( 'readers', array( 'users_can_register' => '1' ) );
+		$this->save_options( 'general', array( 'users_can_register' => '1' ) );
 		$this->assertEquals( 0, get_option( 'users_can_register' ) );
 
 		wp_set_current_user( $this->create_user( 'wpadmin', 'administrator' ) );
-		$this->save_options( 'readers', array( 'users_can_register' => '1' ) );
+		$this->save_options( 'general', array( 'users_can_register' => '1' ) );
 		$this->assertEquals( 1, get_option( 'users_can_register' ) );
 	}
 
 	public function test_general_settings_are_saved() {
-		$fields = array( 'first_page' => 'wordpress_archive', 'fictop_show_sidebar' => '1', 'fictop_column_side' => 'left', 'featured_mode' => 'both', 'featured_max_count' => '9', 'maintenance_mode' => '1' );
+		$fields = array( 'first_page' => 'wordpress_archive', 'fictop_show_sidebar' => '1', 'fictop_column_side' => 'left', 'featured_mode' => 'both', 'featured_max_count' => '9', 'enable_share' => '1', 'hiatus_threshold_value' => '6', 'hiatus_threshold_unit' => 'weeks', 'maintenance_mode' => '1' );
 		$this->assertStringEndsWith( '&tab=general&updated=true', $this->save_options( 'general', $fields ) );
 		$this->assertSame( array( '1', '0', 'left' ), array( get_option( 'fictop_show_sidebar' ), get_option( 'fictop_show_breadcrumbs' ), Fictop_Columns::get_side() ) );
 		$this->assertSame( 'wordpress_archive', get_option( 'fictop_homepage_source' ) );
 		$this->assertSame( array( 'both', 9 ), array( Fictop_Settings::get_setting( 'featured_mode' ), Fictop_Settings::get_setting( 'featured_max_count' ) ) );
+		$this->assertSame( array( true, false, 6, 'weeks' ), array_map( array( 'Fictop_Settings', 'get_setting' ), array( 'enable_share', 'enable_image_uploads', 'hiatus_threshold_value', 'hiatus_threshold_unit' ) ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'maintenance_mode' ) );
 
 		// The box to use the blocks wins over the page that opens first.

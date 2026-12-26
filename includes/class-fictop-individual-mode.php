@@ -79,7 +79,7 @@ class Fictop_Individual_Mode {
 		printf(
 			'<div class="notice notice-info"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
 			esc_html__( 'Fictopolis is in individual use, so nobody can create an account, whatever the "Membership" option says.', 'fictopolis' ),
-			esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=authors' ) ),
+			esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=general' ) ),
 			esc_html__( 'Change this in Fictopolis', 'fictopolis' )
 		);
 	}
@@ -153,7 +153,7 @@ class Fictop_Individual_Mode {
 				<li><?php echo esc_html( $change ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p class="description"><?php esc_html_e( 'Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes.', 'fictopolis' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes.', 'fictopolis' ); ?></p>
 		<?php
 	}
 

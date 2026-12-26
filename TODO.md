@@ -33,14 +33,14 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 - [x] Breadcrumbs, com este nome (1.0.69).
 - [x] (1.0.69) Colunas do WordPress: ligar ou não e, se o tema não o decidir, à esquerda ou à direita. As sub-abas das quatro páginas podem mudar isto.
-- [ ] Menu automático Fanfiction, ou juntá-lo a um menu que já existe, com a explicação do sítio do WordPress onde se faz.
-- [ ] Histórias em destaque, com as três opções. O algoritmo passa a dar vantagem ao que teve atividade recente. Decidido: os últimos 30 dias com os pesos de hoje, o total de sempre a valer um décimo, e no máximo duas histórias por autor.
+- [x] (1.0.71) Menu automático Fanfiction, ou juntá-lo a um menu que já existe, com a explicação do sítio do WordPress onde se faz.
+- [x] (1.0.71) Histórias em destaque, com as três opções. O algoritmo passa a dar vantagem ao que teve atividade recente. Decidido: os últimos 30 dias com os pesos de hoje, o total de sempre a valer um décimo, e no máximo duas histórias por autor.
 - [x] (1.0.70) Conteúdo sexual (algum erotismo) e pornográfico (gráfico), com a diferença explicada. Por baixo, pedir a idade ao leitor.
-- [ ] Contas: os visitantes podem criar conta e, por baixo, a utilização individual. Com os registos fechados, só desaparece o «criar conta». Na utilização individual desaparece também o «entrar», e os comentários usam as contas do WordPress.
-- [ ] Botões de partilhar. Partilhar abre só o que o sistema de cada pessoa oferece, sem botões de redes sociais. Os navegadores só o permitem em https, e o Firefox no computador nunca: aí copia o endereço. Explicar isto na opção.
-- [ ] Multimédia: guardar imagens no site ou só aceitar o endereço de uma imagem.
-- [ ] Autoclassificação das histórias: em pausa e abandonadas.
-- [ ] Voltar ao assistente, no fim.
+- [x] (1.0.71) Contas: os visitantes podem criar conta e, por baixo, a utilização individual. Com os registos fechados, só desaparece o «criar conta». Na utilização individual desaparece também o «entrar», e os comentários usam as contas do WordPress.
+- [x] (1.0.71) Botões de partilhar. Partilhar abre só o que o sistema de cada pessoa oferece, sem botões de redes sociais. Os navegadores só o permitem em https, e o Firefox no computador nunca: aí copia o endereço. Explicar isto na opção.
+- [x] (1.0.71) Multimédia: guardar imagens no site ou só aceitar o endereço de uma imagem.
+- [x] (1.0.71) Autoclassificação das histórias: em pausa e abandonadas.
+- [x] (1.0.71) Voltar ao assistente, no fim.
 
 ## 6. Definições > Leitores
 

@@ -1388,10 +1388,6 @@ msgstr "添加到菜单"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "本站的所有菜单都已包含 Fanfiction 项目。"
 
-#: includes/admin/class-fictop-options-admin.php:731
-msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
-msgstr "本站没有其他菜单。主题可以使用插件创建的菜单 \"Fanfiction Automatic Menu\"。"
-
 #: includes/admin/class-fictop-options-admin.php:121
 msgid "People"
 msgstr "人工"
@@ -1403,10 +1399,6 @@ msgstr "管理员和版主通过故事页面上的按钮进行选择。"
 #: includes/admin/class-fictop-options-admin.php:122
 msgid "The plugin"
 msgstr "插件"
-
-#: includes/admin/class-fictop-options-admin.php:122
-msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
-msgstr "每天选出评论、投票、点赞、浏览量和关注者表现最好的故事。"
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4283,10 +4275,6 @@ msgstr "由谁选择"
 msgid "How many the plugin chooses"
 msgstr "插件选择的数量"
 
-#: includes/admin/class-fictop-options-admin.php:129
-msgid "If the last ones are tied, all of them show. The choices of people do not count."
-msgstr "如果最后几个得分相同,则全部显示。人工选择的不计入。"
-
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
 msgstr "设为精选的作品，每次显示一部，可用箭头切换。"
@@ -6883,10 +6871,6 @@ msgstr "账户"
 msgid "Visitors can create an account"
 msgstr "访客可以创建账户"
 
-#: includes/admin/class-fictop-options-admin.php:70
-msgid "Readers need an account to follow stories, and authors to publish them."
-msgstr "读者需要账户才能关注作品，作者需要账户才能发布作品。"
-
 #: includes/admin/class-fictop-options-admin.php:75
 msgid "React to stories"
 msgstr "对作品作出反应"
@@ -7006,21 +6990,9 @@ msgstr "例如：只要注明作者，任何人都可以翻译该作品"
 msgid "Images"
 msgstr "图片"
 
-#: includes/admin/class-fictop-options-admin.php:229
-msgid "Send images"
-msgstr "发送图片"
-
-#: includes/admin/class-fictop-options-admin.php:230
-msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
-msgstr "作者可以从自己的设备发送封面和头像。关闭后，他们只能提供其他网站上图片的地址。"
-
 #: includes/admin/class-fictop-options-admin.php:214
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "允许作者为作品添加可见和不可见的标签。"
-
-#: includes/admin/class-fictop-options-admin.php:129
-msgid "Show share button on stories, chapters, and profiles."
-msgstr "在作品、章节和个人资料中显示分享按钮。"
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -7114,10 +7086,6 @@ msgstr "您可以:"
 #: includes/class-fictop-customize-control.php:87
 msgid "You cannot:"
 msgstr "您不能:"
-
-#: includes/admin/class-fictop-options-admin.php:719
-msgid "Add Fanfiction to my menu"
-msgstr "将 Fanfiction 添加到我的菜单"
 
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
@@ -10070,6 +10038,7 @@ msgstr "标记为已读"
 msgid "Read"
 msgstr "已读"
 
+#: includes/admin/class-fictop-options-admin.php:161
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:755
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
 msgid "Share"
@@ -13072,14 +13041,6 @@ msgstr "评论和投票默认关闭。您可以随时在设置中开启，也可
 msgid "For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account."
 msgstr "适合只发布一个人的作品、不想向社区开放的网站。所有人无需账户即可阅读。"
 
-#: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
-msgstr "不会删除任何内容。您可以在“设置 > 作者”中恢复为社区，然后重新选择是否启用评论和点赞。"
-
-#: includes/admin/class-fictop-options-admin.php:178
-msgid "Individual Use"
-msgstr "个人使用"
-
 #: includes/admin/class-fictop-options-admin.php:182
 msgid "Only I publish on this site"
 msgstr "只有我在此网站发布作品"
@@ -13603,3 +13564,71 @@ msgstr "短代码："
 #, php-format
 msgid "The plugin needs these statuses, and they are missing: %s."
 msgstr "插件需要以下状态，但它们缺失：%s。"
+
+#: includes/admin/class-fictop-options-admin.php:129
+msgid "Every day it chooses the stories with the most comments, votes, likes, views and followers in the last 30 days. What they had before counts a little."
+msgstr "每天选出最近 30 天内评论、评分、点赞、浏览和关注最多的故事。更早的数据只占一小部分。"
+
+#: includes/admin/class-fictop-options-admin.php:136
+msgid "At most two stories of the same author. If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "同一作者最多两个故事。如果最后几个并列，则全部显示。人工选择的不计入数量。"
+
+#: includes/admin/class-fictop-options-admin.php:151
+msgid "Readers need an account to follow stories, and authors to publish them. When it is off, the links to create an account disappear, and people who already have one can still log in."
+msgstr "读者需要账号才能关注故事，作者需要账号才能发布。关闭后，创建账号的链接会消失，已有账号的人仍可登录。"
+
+#: includes/admin/class-fictop-options-admin.php:166
+msgid "On stories, chapters and profiles. It opens the sharing menu of the phone or computer of each person. When there is none, as in Firefox on computers or on sites without https, it copies the address."
+msgstr "显示在故事、章节和个人资料页。它会打开每个人手机或电脑自带的分享菜单。如果没有（例如电脑版 Firefox 或没有 https 的网站），则复制网址。"
+
+#: includes/admin/class-fictop-options-admin.php:175
+msgid "Keep images on this site"
+msgstr "将图片保存在本站"
+
+#: includes/admin/class-fictop-options-admin.php:176
+msgid "People can send covers and profile pictures from their device, and they take space on your server. When it is off, they can only give the address of an image that is on another site."
+msgstr "用户可以从自己的设备上传封面和头像，这会占用服务器空间。关闭后，只能填写其他网站上图片的网址。"
+
+#: includes/admin/class-fictop-options-admin.php:193
+msgid "The plugin changes the status of these stories by itself, once a day."
+msgstr "插件每天自动更改一次这些故事的状态。"
+
+#: includes/admin/class-fictop-options-admin.php:785
+msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
+msgstr "链接会自动显示和隐藏。例如，登录链接只对未登录的人显示。"
+
+#: includes/admin/class-fictop-options-admin.php:789
+msgid "Use the menu of the plugin"
+msgstr "使用插件的菜单"
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:794
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Editor, click on the menu of the site and choose it."
+msgstr "它名为“%s”。在 WordPress 中打开“外观 > 编辑器”，点击网站菜单并选择它。"
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:797
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Menus, choose it and say where your theme shows it."
+msgstr "它名为“%s”。在 WordPress 中打开“外观 > 菜单”，选择它，并指定主题在哪里显示它。"
+
+#: includes/admin/class-fictop-options-admin.php:805
+msgid "Open the menus"
+msgstr "打开菜单"
+
+#: includes/admin/class-fictop-options-admin.php:811
+msgid "Join it to a menu that you already have"
+msgstr "加入已有的菜单"
+
+#: includes/admin/class-fictop-options-admin.php:812
+msgid "Your menu gets a new item, \"Fanfiction\", with the links of the plugin inside. You can move or remove it in WordPress."
+msgstr "您的菜单会多出一项“Fanfiction”，里面是插件的链接。您可以在 WordPress 中移动或删除它。"
+
+#: includes/admin/class-fictop-options-admin.php:814
+msgid "This site has no other menus."
+msgstr "本站没有其他菜单。"
+
+#: includes/class-fictop-individual-mode.php:156
+msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
+msgstr "不会删除任何内容。您可以在“设置 > 常规”中恢复为社区，然后重新选择是否启用评论和点赞。"

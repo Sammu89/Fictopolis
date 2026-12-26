@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.70
+Stable tag: 1.0.71
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.71 =
+* Settings > General has the choices for the whole site: accounts and individual use, the share button, images, stories without new chapters, the menu and the way back to the wizard.
+* The stories that the plugin features are the ones with the most activity in the last 30 days. What they had before counts a little, and an author has at most two.
+* The settings explain where to choose the menu of the plugin in WordPress, and when the share button only copies the address.
 
 = 1.0.70 =
 * Categories is now called Classifications. One page explains each classification, with its number of options, an address and its shortcode, and turns the optional ones on and off.

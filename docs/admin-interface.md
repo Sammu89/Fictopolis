@@ -54,15 +54,17 @@ The first screen of the plugin, for moderators and administrators:
 
 ### Readers, Authors, Protection and Advanced Tabs (`Fictop_Options_Admin`)
 `get_sections()` describes each option once: type, name, explanation, example and the option it depends on. The same description draws the screen and says which fields a form may change, so a tab never changes the options of another one.
-- **Readers:** accounts, comments, likes, collections, reading mode, sharing, RSS, search inside the chapters, reports.
-- **Authors:** individual use, co-authors, series, tags, licence, images, stories without new chapters.
+- **Readers:** comments, likes, collections, reading mode, RSS, search inside the chapters, reports.
+- **Authors:** co-authors, series, tags, licence.
 - **Protection:** reCAPTCHA keys and the votes of visitors.
-- **Advanced:** hour of the daily cleanup, usage statistics, repair the site. Only WordPress administrators see the setup wizard and "Delete everything".
+- **Advanced:** hour of the daily cleanup, usage statistics, repair the site. Only WordPress administrators see "Delete everything".
 
 Individual use leaves out the options of a community. They keep their values.
 
 ### General Tab
-What opens first, breadcrumbs, the column next to the text and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), sexual and pornographic content, the age question, and the form that adds the links of the plugin to a menu. When the home page has other content, a switch puts the blocks in its place.
+What opens first, breadcrumbs, the column next to the text and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), sexual and pornographic content, the age question, accounts and individual use, the share button, images, stories without new chapters, the menu of the plugin, and the way back to the wizard (only for WordPress administrators). When the home page has other content, a switch puts the blocks in its place.
+
+The plugin features stories once a day (`Fictop_Featured_Stories`). The score uses the comments, ratings, likes and followers of the last 30 days and the views of the calendar month, because views have no date. The totals of all time are worth one tenth. An author has at most two stories, and the ones that people chose count for that limit.
 
 ### Appearance
 The menu item opens the Customizer of WordPress, in the Fictopolis panel (`Fictop_Customizer`). Opening a section opens its page in the preview. Nothing changes for visitors before "Publish". The Fictopolis Admin role can open the Customizer, and only sees this panel.
