@@ -330,7 +330,6 @@ class Fictop_Story_Handler {
 
 		// Register AJAX handlers for logged-in users
 		add_action( 'wp_ajax_fictop_submit_story_form', array( __CLASS__, 'handle_unified_story_form' ) );
-		add_action( 'wp_ajax_fictop_publish_story', array( __CLASS__, 'ajax_publish_story' ) );
 	}
 
 	/**
@@ -1114,77 +1113,5 @@ class Fictop_Story_Handler {
 
 		wp_safe_redirect( fictop_get_dashboard_url( 'write' ) );
 		exit;
-	}
-
-	/**
-	 * AJAX handler for publishing a story
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function ajax_publish_story() {
-		// Verify nonce
-		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'fictop_publish_story' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'fictopolis' ) ) );
-		}
-
-		// Check if user is logged in
-		if ( ! is_user_logged_in() ) {
-			wp_send_json_error( array( 'message' => __( 'You must be logged in to make stories visible.', 'fictopolis' ) ) );
-		}
-
-		$story_id = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0;
-
-		if ( ! $story_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid story ID.', 'fictopolis' ) ) );
-		}
-
-		$story = get_post( $story_id );
-
-		// Check if story exists
-		if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
-			wp_send_json_error( array( 'message' => __( 'Story not found.', 'fictopolis' ) ) );
-		}
-
-		// Check permissions.
-		if ( ! fictop_current_user_can_edit( 'story', $story_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to make this story visible.', 'fictopolis' ) ) );
-		}
-
-		// PRE-SAVE VALIDATION: Check if story can be published before saving
-		$validation_result = Fictop_Validation::can_publish_story( $story_id );
-
-		if ( ! $validation_result['can_publish'] ) {
-			wp_send_json_error( array(
-				'message'         => __( 'Cannot make story visible. Missing required fields:', 'fictopolis' ),
-				'missing_fields'  => $validation_result['missing_fields'], // Array of field => message pairs
-				'errors'          => array_values( $validation_result['missing_fields'] ), // Just the messages
-			) );
-		}
-
-		// Update story status to publish
-		$result = wp_update_post( array(
-			'ID'          => $story_id,
-			'post_status' => 'publish',
-		), true ); // true = return WP_Error on failure
-
-		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
-		}
-
-		if ( ! $result || 0 === $result ) {
-			wp_send_json_error( array( 'message' => __( 'Failed to make story visible. Please try again.', 'fictopolis' ) ) );
-		}
-
-		// Clear post cache to ensure fresh data
-		clean_post_cache( $story_id );
-		wp_cache_delete( $story_id, 'posts' );
-		wp_cache_delete( $story_id, 'post_meta' );
-		self::refresh_story_search_index( $story_id );
-
-		wp_send_json_success( array(
-			'message' => __( 'Story is now visible to readers.', 'fictopolis' ),
-			'story_id' => $story_id
-		) );
 	}
 }

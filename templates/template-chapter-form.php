@@ -8,8 +8,6 @@
  * - Edit chapter forms (when on chapter page with ?action=edit)
  * - Chapter type selection (Prologue/Chapter/Epilogue)
  * - Chapter number auto-suggestion
- * - Publish story prompt modal (after first chapter)
- * - Delete confirmation modal (edit mode only)
  *
  * @package Fictopolis
  * @since 1.0.0
@@ -267,33 +265,6 @@ $available_numbers = fictop_template_get_available_chapter_numbers( $story_id, $
 $has_prologue = fictop_template_story_has_prologue( $story_id, $is_edit_mode ? $chapter_id : 0 );
 $has_epilogue = fictop_template_story_has_epilogue( $story_id, $is_edit_mode ? $chapter_id : 0 );
 
-// Prepare data attributes for change detection (edit mode only)
-$data_attrs = '';
-if ( $is_edit_mode ) {
-	$chapter_notes_enabled = get_post_meta( $chapter_id, '_fictop_author_notes_enabled', true );
-	if ( '1' !== $chapter_notes_enabled ) {
-		$chapter_notes_enabled = '0';
-	}
-	$chapter_notes_position = get_post_meta( $chapter_id, '_fictop_author_notes_position', true );
-	if ( 'above' !== $chapter_notes_position ) {
-		$chapter_notes_position = 'below';
-	}
-	$chapter_notes_content = get_post_meta( $chapter_id, '_fictop_author_notes', true );
-
-	$data_attrs = sprintf(
-		'data-original-title="%s" data-original-content="%s" data-original-type="%s" data-original-number="%s" data-original-publish-date="%s" data-original-notes-enabled="%s" data-original-notes-position="%s" data-original-notes-content="%s" data-original-image="%s"',
-		esc_attr( $chapter->post_title ),
-		esc_attr( $chapter->post_content ),
-		esc_attr( $chapter_type ),
-		esc_attr( $chapter_number ),
-		esc_attr( $chapter_publish_date ),
-		esc_attr( $chapter_notes_enabled ),
-		esc_attr( $chapter_notes_position ),
-		esc_attr( $chapter_notes_content ),
-		esc_attr( $chapter_image_url )
-	);
-}
-
 // Pre-fill chapter number for new chapters (create mode)
 if ( ! $is_edit_mode && empty( $chapter_number ) && 'chapter' === $chapter_type ) {
 	// Get the lowest available chapter number
@@ -398,16 +369,13 @@ if ( $is_edit_mode ) {
 				$chapter_badge_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $chapter_badge_class ) : 'is-muted';
 				?>
 				<span class="fictop-badge fictop-badge--status fictop-badge--status-lg <?php echo esc_attr( $chapter_badge_tone_class ); ?> fictop-status-<?php echo esc_attr( $chapter_badge_class ); ?>" data-badge-type="status" data-badge-scope="chapter-form-status" data-status="<?php echo esc_attr( $chapter_badge_class ); ?>">
-					<?php if ( $is_chapter_blocked || $is_correction ) : ?>
-						<span class="dashicons dashicons-lock"></span>
-					<?php elseif ( 'publish' !== $chapter_post_status ) : ?>
-						<span class="dashicons <?php echo 'future' === $chapter_post_status ? 'dashicons-clock' : 'dashicons-hidden'; ?>"></span>
-					<?php endif; ?>
+					<?php $chapter_badge_icons = array( 'blocked' => 'lock', 'published' => 'visibility', 'future' => 'clock', 'draft' => 'hidden' ); ?>
+					<span class="dashicons dashicons-<?php echo esc_attr( $chapter_badge_icons[ $chapter_badge_class ] ); ?>" aria-hidden="true"></span>
 					<?php echo esc_html( $chapter_badge_text ); ?>
 				</span>
 			</div>
 		<?php endif; ?>
-		<form method="post" class="fictop-<?php echo $is_edit_mode ? 'edit' : 'create'; ?>-chapter-form" id="fictop-chapter-form" novalidate <?php echo $data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>>
+		<form method="post" class="fictop-<?php echo $is_edit_mode ? 'edit' : 'create'; ?>-chapter-form" id="fictop-chapter-form" novalidate>
 			<div class="fictop-form-content">
 				<?php
 				if ( $is_edit_mode ) {
@@ -417,55 +385,33 @@ if ( $is_edit_mode ) {
 				}
 				?>
 
-				<!-- Chapter Type -->
-				<div class="fictop-form-field">
-					<label><?php esc_html_e( 'Chapter Type', 'fictopolis' ); ?></label>
-					<div class="fictop-radios">
-						<!-- Prologue -->
-						<label class="fictop-radio-label<?php echo $has_prologue && ( ! $is_edit_mode || $chapter_type !== 'prologue' ) ? ' disabled' : ''; ?>">
-							<input
-								type="radio"
-								name="fictop_chapter_type"
-								value="prologue"
-								class="fictop-chapter-type-input"
-								<?php checked( isset( $_POST['fictop_chapter_type'] ) ? $_POST['fictop_chapter_type'] === 'prologue' : $chapter_type === 'prologue' ); ?>
-								<?php disabled( $has_prologue && ( ! $is_edit_mode || $chapter_type !== 'prologue' ) ); ?>
-							/>
-							<?php esc_html_e( 'Prologue', 'fictopolis' ); ?>
-						</label>
-
-						<!-- Regular Chapter -->
-						<label class="fictop-radio-label">
-							<input
-								type="radio"
-								name="fictop_chapter_type"
-								value="chapter"
-								class="fictop-chapter-type-input"
-								<?php checked( isset( $_POST['fictop_chapter_type'] ) ? $_POST['fictop_chapter_type'] === 'chapter' : $chapter_type === 'chapter' ); ?>
-							/>
-							<?php esc_html_e( 'Chapter', 'fictopolis' ); ?>
-						</label>
-
-						<!-- Epilogue -->
-						<label class="fictop-radio-label<?php echo $has_epilogue && ( ! $is_edit_mode || $chapter_type !== 'epilogue' ) ? ' disabled' : ''; ?>">
-							<input
-								type="radio"
-								name="fictop_chapter_type"
-								value="epilogue"
-								class="fictop-chapter-type-input"
-								<?php checked( isset( $_POST['fictop_chapter_type'] ) ? $_POST['fictop_chapter_type'] === 'epilogue' : $chapter_type === 'epilogue' ); ?>
-								<?php disabled( $has_epilogue && ( ! $is_edit_mode || $chapter_type !== 'epilogue' ) ); ?>
-							/>
-							<?php esc_html_e( 'Epilogue', 'fictopolis' ); ?>
-						</label>
+				<!-- Chapter Type, Number & Title (Row) -->
+				<?php
+				$selected_type = isset( $_POST['fictop_chapter_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_chapter_type'] ) ) : $chapter_type;
+				$chapter_types = array(
+					'chapter'  => __( 'Chapter', 'fictopolis' ),
+					'prologue' => __( 'Prologue', 'fictopolis' ),
+					'epilogue' => __( 'Epilogue', 'fictopolis' ),
+				);
+				// A story has one prologue and one epilogue
+				$taken_types = array(
+					'prologue' => $has_prologue && 'prologue' !== $chapter_type,
+					'epilogue' => $has_epilogue && 'epilogue' !== $chapter_type,
+				);
+				?>
+				<div class="fictop-form-row">
+					<div class="fictop-form-field fictop-chapter-type-field">
+						<label for="fictop_chapter_type"><?php esc_html_e( 'Type', 'fictopolis' ); ?></label>
+						<select id="fictop_chapter_type" name="fictop_chapter_type" class="fictop-select">
+							<?php foreach ( $chapter_types as $type => $type_label ) : ?>
+								<option value="<?php echo esc_attr( $type ); ?>" <?php selected( $selected_type, $type ); ?> <?php disabled( ! empty( $taken_types[ $type ] ) ); ?>><?php echo esc_html( $type_label ); ?></option>
+							<?php endforeach; ?>
+						</select>
 					</div>
-				</div>
 
-				<!-- Chapter Number & Title (Row) -->
-				<div class="fictop-form-row" style="display: flex; gap: 15px;">
 					<!-- Chapter Number -->
-					<div class="fictop-form-field fictop-chapter-number-field" data-field-type="number" style="<?php echo ( isset( $_POST['fictop_chapter_type'] ) ? $_POST['fictop_chapter_type'] === 'chapter' : $chapter_type === 'chapter' ) ? '' : 'display: none;'; ?>; flex: 0 0 120px;">
-						<label for="fictop_chapter_number"><?php esc_html_e( 'Chapter #', 'fictopolis' ); ?></label>
+					<div class="fictop-form-field fictop-chapter-number-field" data-field-type="number"<?php echo 'chapter' === $selected_type ? '' : ' style="display: none;"'; ?>>
+						<label for="fictop_chapter_number"><?php esc_html_e( 'Number', 'fictopolis' ); ?></label>
 						<input
 							type="number"
 							id="fictop_chapter_number"
@@ -481,7 +427,7 @@ if ( $is_edit_mode ) {
 					</div>
 
 					<!-- Chapter Title -->
-					<div class="fictop-form-field" style="flex: 1;">
+					<div class="fictop-form-field fictop-chapter-title-field">
 						<label for="fictop_chapter_title"><?php esc_html_e( 'Chapter Title', 'fictopolis' ); ?> <span class="description"><?php esc_html_e( '(Optional)', 'fictopolis' ); ?></span></label>
 						<input
 							type="text"
@@ -671,75 +617,39 @@ if ( $is_edit_mode ) {
 			<?php endif; ?>
 			<input type="hidden" name="fictop_story_id" value="<?php echo esc_attr( $story_id ); ?>" />
 
-			<!-- Form Actions -->
-			<div class="fictop-form-actions fictop-buttons">
-				<?php if ( ! $is_edit_mode ) : ?>
-					<!-- CREATE MODE -->
-					<button type="submit" name="fictop_chapter_action" value="publish" class="fictop-button">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Save', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
-					</button>
-					<button type="submit" name="fictop_chapter_action" value="publish" class="fictop-button secondary" id="make-chapter-visible-button" disabled aria-disabled="true">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Make Visible', 'fictopolis' ), 'dashicons-visibility' ) ); ?>
-					</button>
-					<a href="#" class="fictop-button secondary is-disabled" data-fictop-chapter-view="1" aria-disabled="true" tabindex="-1">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View', 'fictopolis' ), 'dashicons-external' ) ); ?>
-					</a>
-					<button type="button" class="fictop-button secondary" id="chapter-reset-button" disabled aria-disabled="true">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Reset', 'fictopolis' ), 'dashicons-update' ) ); ?>
-					</button>
-					<a href="<?php echo esc_url( fictop_get_edit_story_url( $story_id ) ); ?>" class="fictop-button secondary">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Back to Story', 'fictopolis' ), 'dashicons-arrow-left' ) ); ?>
-					</a>
-				<?php else : ?>
-					<!-- EDIT MODE -->
-					<?php
-					$current_chapter_status = get_post_status( $chapter_id );
-					$is_chapter_published   = 'publish' === $current_chapter_status;
-					?>
-
-					<!-- Update: saves changes only, disabled until form is dirty -->
-					<button type="submit" name="fictop_chapter_action" value="update" class="fictop-button" id="update-chapter-button" disabled>
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Update', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
-					</button>
-
-					<!-- Visibility toggle -->
-					<?php if ( $is_correction ) : ?>
-						<p class="description"><?php esc_html_e( 'Saving does not show the chapter to the readers.', 'fictopolis' ); ?></p>
-					<?php elseif ( $is_chapter_published ) : ?>
-						<button type="submit" name="fictop_chapter_action" value="draft" class="fictop-button secondary" id="hide-chapter-button" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-story-id="<?php echo absint( $story_id ); ?>">
-							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide Chapter', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
-						</button>
-					<?php elseif ( 'future' === $current_chapter_status ) : ?>
-						<button type="submit" name="fictop_chapter_action" value="draft" class="fictop-button secondary" id="cancel-chapter-schedule-button">
-							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Cancel Scheduling', 'fictopolis' ), 'dashicons-dismiss' ) ); ?>
-						</button>
-					<?php else : ?>
-						<button type="submit" name="fictop_chapter_action" value="publish" class="fictop-button secondary" id="make-chapter-visible-button">
-							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Make Visible', 'fictopolis' ), 'dashicons-visibility' ) ); ?>
-						</button>
-					<?php endif; ?>
-
-					<!-- View link: only when chapter is visible -->
-						<a href="<?php echo esc_url( get_permalink( $chapter_id ) ); ?>" class="fictop-button secondary" target="_blank" rel="noopener noreferrer" data-fictop-chapter-view="1"<?php echo ( ! $is_chapter_published || $is_chapter_blocked ) ? ' hidden' : ''; ?>>
-							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View', 'fictopolis' ), 'dashicons-external' ) ); ?>
-						</a>
-
-					<!-- Reset: reloads the original edit state -->
-					<button type="button" class="fictop-button secondary" id="chapter-reset-button">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Reset', 'fictopolis' ), 'dashicons-update' ) ); ?>
-					</button>
-
-					<!-- Back to Story: always present -->
-					<a href="<?php echo esc_url( fictop_get_edit_story_url( $story_id ) ); ?>" class="fictop-button secondary">
-						<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Back to Story', 'fictopolis' ), 'dashicons-arrow-left' ) ); ?>
-					</a>
-
-					<!-- Delete: for the authors of the story and administrators -->
-					<?php if ( fictop_current_user_can_delete_chapter( $chapter_id ) ) : ?>
-						<button type="button" id="delete-chapter-button" class="fictop-button danger" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( get_the_title( $chapter_id ) ); ?>" data-story-id="<?php echo absint( $story_id ); ?>">
-							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
-						</button>
-					<?php endif; ?>
+			<!-- Form Actions: each button says in which states of the chapter it shows -->
+			<?php
+			$current_status = $is_edit_mode ? get_post_status( $chapter_id ) : 'new';
+			$is_first       = 'draft' === get_post_status( $story_id ) && ! Fictop_Validation::get_published_story_children( $story_id, $chapter_id );
+			$show_in_states = function ( $states ) use ( $current_status, $is_correction ) {
+				printf( 'data-chapter-status="%s"%s', esc_attr( $states ), $is_correction || ! in_array( $current_status, explode( ' ', $states ), true ) ? ' hidden' : '' );
+			};
+			?>
+			<div class="fictop-form-actions">
+				<button type="submit" name="fictop_chapter_action" value="publish" class="fictop-button" id="make-chapter-visible-button" <?php $show_in_states( 'new draft pending' ); ?>>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Publish', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
+				</button>
+				<button type="submit" name="fictop_chapter_action" value="draft" class="fictop-button secondary" <?php $show_in_states( 'new draft pending' ); ?>>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Save Draft', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
+				</button>
+				<!-- Disabled until something changes -->
+				<button type="submit" name="fictop_chapter_action" value="update" class="fictop-button" id="update-chapter-button" disabled <?php $is_correction ? print '' : $show_in_states( 'publish future' ); ?>>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Save', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
+				</button>
+				<button type="submit" name="fictop_chapter_action" value="draft" class="fictop-button secondary" id="hide-chapter-button" data-chapter-id="<?php echo absint( $chapter_id ); ?>" <?php $show_in_states( 'publish' ); ?>>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide Chapter', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
+				</button>
+				<button type="submit" name="fictop_chapter_action" value="draft" class="fictop-button secondary" id="cancel-chapter-schedule-button" <?php $show_in_states( 'future' ); ?>>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Cancel Scheduling', 'fictopolis' ), 'dashicons-dismiss' ) ); ?>
+				</button>
+				<a href="<?php echo esc_url( $is_edit_mode ? get_permalink( $chapter_id ) : '#' ); ?>" class="fictop-button secondary" target="_blank" rel="noopener noreferrer" data-fictop-chapter-view="1" <?php $show_in_states( 'publish' ); ?>>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View', 'fictopolis' ), 'dashicons-external' ) ); ?>
+				</a>
+				<a href="<?php echo esc_url( fictop_get_edit_story_url( $story_id ) ); ?>" class="fictop-form-leave"><?php esc_html_e( 'Back to Story', 'fictopolis' ); ?></a>
+				<?php if ( $is_correction ) : ?>
+					<p class="fictop-form-note"><?php esc_html_e( 'Saving does not show the chapter to the readers.', 'fictopolis' ); ?></p>
+				<?php elseif ( $is_first ) : ?>
+					<p class="fictop-form-note" id="first-chapter-note" <?php $show_in_states( 'new draft pending' ); ?>><?php esc_html_e( 'Publishing the first chapter also makes the story visible to readers.', 'fictopolis' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</form>
@@ -751,14 +661,11 @@ fictop_enqueue_script( 'fictopolis-chapter-form', array( 'fictopolis-form-modals
 	'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 ) );
 
-if ( $is_edit_mode ) {
-	fictop_enqueue_script( 'fictopolis-chapter-actions', array( 'fictopolis-frontend', 'fictopolis-form-modals' ), 'fictopChapterActions', array(
-		'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
-		'editStoryUrl'          => fictop_get_edit_story_url( $story_id ),
-		'nonceDeleteChapter'    => wp_create_nonce( 'fictop_delete_chapter' ),
-		'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
-	) );
-}
+// A new chapter keeps the same page after it is saved, so it needs these too
+fictop_enqueue_script( 'fictopolis-chapter-actions', array( 'fictopolis-frontend', 'fictopolis-form-modals' ), 'fictopChapterActions', array(
+	'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
+	'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
+) );
 ?>
 
 <!-- Breadcrumb Navigation (Bottom) -->

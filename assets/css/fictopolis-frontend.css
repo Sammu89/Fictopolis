@@ -1417,30 +1417,32 @@ input:disabled,
 	margin-left: 6px;
 }
 
-/* Keep warning option rows age-coded in the multiselect list */
-.multi-select__dropdown .fictop-warning-item.fictop-warning-age-3-9 {
-	background: #e8f5e9;
-	color: #2e7d32;
+/* Only the age has a color in the list of warnings, from green to red */
+.multi-select__dropdown .fictop-warning-item + .fictop-warning-item {
+	border-top: 1px solid var(--color-border);
 }
 
-.multi-select__dropdown .fictop-warning-item.fictop-warning-age-10-12 {
-	background: #f1f8e9;
-	color: #558b2f;
+.multi-select__dropdown .fictop-warning-item :is(.fictop-warning-name, .fictop-badge--age) {
+	font-size: 15px;
 }
 
-.multi-select__dropdown .fictop-warning-item.fictop-warning-age-13-15 {
-	background: #fff8e1;
-	color: #ef6c00;
+.multi-select__dropdown .fictop-warning-item .fictop-badge--age {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #9a3b3b;
 }
 
-.multi-select__dropdown .fictop-warning-item.fictop-warning-age-16-17 {
-	background: #fff3e0;
-	color: #e65100;
+.multi-select__dropdown .fictop-warning-age-16-17 .fictop-badge--age {
+	color: #98582a;
 }
 
-.multi-select__dropdown .fictop-warning-item.fictop-warning-age-18-plus {
-	background: #ffebee;
-	color: #c62828;
+.multi-select__dropdown .fictop-warning-age-13-15 .fictop-badge--age {
+	color: #7d6527;
+}
+
+.multi-select__dropdown :is(.fictop-warning-age-3-9, .fictop-warning-age-10-12) .fictop-badge--age {
+	color: #4d6f50;
 }
 
 /* Home icon styling */
@@ -1458,9 +1460,67 @@ input:disabled,
 /* Action Buttons */
 .fictop-form-actions {
 	display: flex;
+	align-items: center;
 	gap: var(--space-3);
-	margin-top: var(--space-6);
+	margin-top: 40px;
 	flex-wrap: wrap;
+}
+
+.fictop-form-actions [hidden] {
+	display: none !important;
+}
+
+.fictop-form-leave {
+	margin-left: auto;
+	color: var(--color-text-muted);
+	text-decoration: underline;
+}
+
+.fictop-form-note {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: 14px;
+}
+
+/* State of the story or chapter: an icon and a word */
+:is(#fictop, html) .fictop-form-header .fictop-badge--status {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: #646970;
+	font-size: 15px;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+:is(#fictop, html) .fictop-form-header .fictop-badge--status.is-success {
+	color: #007017;
+}
+
+:is(#fictop, html) .fictop-form-header .fictop-badge--status.is-danger {
+	color: #b32d2e;
+}
+
+/* Type, number and title of a chapter */
+.fictop-form-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 0 15px;
+}
+
+.fictop-chapter-type-field {
+	flex: 0 0 170px;
+}
+
+.fictop-chapter-number-field {
+	flex: 0 0 90px;
+}
+
+.fictop-chapter-title-field {
+	flex: 1 1 260px;
 }
 
 /* Tables */
@@ -2954,10 +3014,42 @@ color: var(--color-text-muted);
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-4);
+	margin-bottom: var(--space-4);
 }
 
 .fictop-chapters-section .fictop-section-header h2 {
 	margin: 0;
+}
+
+.fictop-chapters-list {
+	border: 1px solid var(--color-border);
+	border-radius: var(--fictop-radius);
+	overflow: hidden;
+}
+
+.fictop-chapters-list .fictop-table {
+	margin: 0;
+	border: 0;
+}
+
+.fictop-chapters-empty {
+	margin: 26px 0 0;
+	color: var(--color-text-muted);
+	text-align: center;
+}
+
+.fictop-add-chapter-row {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 16px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.fictop-add-chapter-row:hover {
+	text-decoration: underline;
 }
 
 .fictop-chapter-move-buttons {
@@ -2972,7 +3064,7 @@ color: var(--color-text-muted);
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
-	margin-top: 20px;
+	padding: 12px 16px;
 }
 
 .fictop-chapter-order-bar p {
@@ -5160,29 +5252,22 @@ body:has(#fictop-suspension-notice) .fictop-messages {
 }
 
 /* ============================================
-   REUSABLE: Auto-Balancing 2-Column Layout
-   ============================================
-   Add .fictop-auto-columns to any container.
-   Direct children auto-distribute top-to-bottom,
-   left-to-right across 2 equal columns.
-   When children are conditionally hidden/removed,
-   remaining items rebalance automatically.
-   Includes a vertical gradient divider between columns.
+   Two columns of the story form, each with its own fields
    ============================================ */
 
-.fictop-auto-columns {
-	columns: 2;
+.fictop-form-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	column-gap: 3rem;
 	position: relative;
 }
 
-/* Each direct child stays whole (never split across columns) */
-.fictop-auto-columns > * {
-	break-inside: avoid;
+.fictop-fandoms-field.is-not-applicable {
+	opacity: 0.5;
 }
 
 /* Vertical fade divider between the 2 columns */
-.fictop-auto-columns::before {
+.fictop-form-columns::before {
 	content: '';
 	position: absolute;
 	top: 0;
@@ -6332,11 +6417,11 @@ input:checked + .fictop-slider:before {
 }
 
 @media (max-width: 900px) {
-	.fictop-auto-columns {
-		columns: 1;
+	.fictop-form-columns {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.fictop-auto-columns::before {
+	.fictop-form-columns::before {
 		display: none;
 	}
 }
@@ -6493,50 +6578,6 @@ input:checked + .fictop-slider:before {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
-}
-
-/* Featured Stories - Toggle Button */
-:is(#fictop, html) .fictop-button.fictop-feature-toggle-btn {
-	background: white;
-	border: 1px solid #f5a623 !important;
-	border-width: 1px !important;
-	border-style: solid !important;
-	border-color: #f5a623 !important;
-	color: #f5a623;
-	transition:
-		background 0.2s ease,
-		color 0.2s ease,
-		transform 0.15s ease;
-}
-
-:is(#fictop, html) .fictop-button.fictop-feature-toggle-btn:hover {
-	background: #fff8ee;
-	color: #f5a623;
-	transform: translateY(-2px);
-	border: 1px solid #f5a623 !important;
-	border-width: 1px !important;
-	border-style: solid !important;
-	border-color: #f5a623 !important;
-	outline: none;
-}
-
-:is(#fictop, html) .fictop-button.fictop-feature-toggle-btn.is-featured {
-	background: #f5a623;
-	border: 1px solid #f5a623 !important;
-	border-width: 1px !important;
-	border-style: solid !important;
-	border-color: #f5a623 !important;
-	color: white;
-}
-
-:is(#fictop, html) .fictop-button.fictop-feature-toggle-btn.is-featured:hover {
-	background: #d4870c;
-	color: white;
-	border: 1px solid #f5a623 !important;
-	border-width: 1px !important;
-	border-style: solid !important;
-	border-color: #f5a623 !important;
-	outline: none;
 }
 
 :is(#fictop, html) .fictop-button.fictop-feature-toggle-btn.fictop-loading {
@@ -6815,6 +6856,37 @@ input:checked + .fictop-slider:before {
 	min-height: 36px;
 	padding: 6px 14px;
 	font-size: 14px;
+}
+
+/* Moderation and deleting: on the right, lighter than the buttons of the author */
+.fictop-page-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 18px;
+	margin-left: auto;
+}
+
+:is(#fictop, html) .fictop-page-moderation-controls .fictop-page-tools .fictop-button {
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--color-text-muted);
+	font-weight: 400;
+}
+
+:is(#fictop, html) .fictop-page-moderation-controls .fictop-page-tools .fictop-button:hover {
+	color: var(--color-text);
+	text-decoration: underline;
+}
+
+:is(#fictop, html) .fictop-page-moderation-controls .fictop-page-tools .fictop-button.danger {
+	color: #b32d2e;
+}
+
+.fictop-page-tools .is-featured .dashicons {
+	color: #b7791f;
 }
 
 /* Buttons of a sharing plugin, on a line of their own */

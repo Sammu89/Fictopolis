@@ -2221,6 +2221,7 @@ class Fictop_Core {
 					'restNonce' => wp_create_nonce( 'wp_rest' ),
 					'maxFandoms' => Fictop_Fandoms::MAX_FANDOMS,
 					'strings'   => array(
+						'notApplicable' => __( 'Does not apply to an original work', 'fictopolis' ),
 						'remove' => __( 'Remove fandom', 'fictopolis' ),
 					),
 				)

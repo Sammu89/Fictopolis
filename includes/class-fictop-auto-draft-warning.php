@@ -183,15 +183,13 @@ class Fictop_Auto_Draft_Warning {
 			wp_send_json_error( array( 'message' => __( 'Failed to make chapter visible.', 'fictopolis' ) ) );
 		}
 
-		// Check if story just became publishable
-		$story_became_publishable = Fictop_Validation::did_story_become_publishable( $story->ID );
+		$story_shown = Fictop_Validation::show_story_with_first_chapter( $chapter_id );
 
 		wp_send_json_success( array(
-			'message'                  => __( 'Chapter is now visible!', 'fictopolis' ),
-			'chapter_url'              => get_permalink( $chapter_id ),
-			'chapter_id'               => $chapter_id,
-			'story_became_publishable' => $story_became_publishable,
-			'story_id'                 => $story->ID,
+			'message'     => $story_shown ? __( 'The chapter and the story are now visible to readers.', 'fictopolis' ) : __( 'Chapter is now visible!', 'fictopolis' ),
+			'chapter_url' => get_permalink( $chapter_id ),
+			'chapter_id'  => $chapter_id,
+			'story_id'    => $story->ID,
 		) );
 	}
 }

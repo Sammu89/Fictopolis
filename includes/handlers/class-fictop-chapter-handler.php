@@ -173,11 +173,12 @@ class Fictop_Chapter_Handler {
 	 * @since 2.1.0
 	 * @param string $base_message Base success message.
 	 * @param int    $story_id Parent story ID.
-	 * @param string $chapter_status Chapter status after save.
+	 * @param int    $chapter_id     Chapter ID.
+	 * @param bool   $story_shown    Whether this chapter made the story visible.
 	 * @return string
 	 */
-	private static function get_chapter_success_message( $base_message, $story_id, $chapter_id ) {
-		$message        = (string) $base_message;
+	private static function get_chapter_success_message( $base_message, $story_id, $chapter_id, $story_shown ) {
+		$message        = $story_shown ? __( 'The chapter and the story are now visible to readers.', 'fictopolis' ) : (string) $base_message;
 		$chapter_status = get_post_status( $chapter_id );
 
 		if ( 'future' === $chapter_status ) {
@@ -434,28 +435,14 @@ class Fictop_Chapter_Handler {
 			}
 		}
 
-		$is_first_published_chapter = false;
-			if ( 'publish' === $chapter_status && 'draft' === $story->post_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
-				// Count published children (excluding the one we just created)
-				$published_chapters = Fictop_Validation::get_published_story_children( $story_id, $chapter_id );
-
-			// If there are no other published chapters, this is the first
-			if ( empty( $published_chapters ) ) {
-				$is_first_published_chapter = true;
-			}
-		}
+		$story_shown = 'publish' === $chapter_status && Fictop_Validation::show_story_with_first_chapter( $chapter_id );
 
 		// Redirect to chapter edit page
 		$chapter_url = get_permalink( $chapter_id );
 		$edit_url = add_query_arg( 'action', 'edit', $chapter_url );
 
-		// Add message if this is first published chapter
-		if ( $is_first_published_chapter && ! $is_ajax ) {
-					Fictop_Flash_Messages::add_message( 'info', __( 'This is your first visible chapter, prologue, or epilogue! Consider making your story visible now.', 'fictopolis' ) );
-		}
-
 		if ( ! $is_ajax ) {
-			$success_message = self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id );
+			$success_message = self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id, $story_shown );
 			Fictop_Flash_Messages::add_message( 'success', $success_message );
 		}
 
@@ -464,7 +451,7 @@ class Fictop_Chapter_Handler {
 			// Return JSON response for AJAX
 			$chapter_edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
 			wp_send_json_success( array(
-				'message'            => self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id ),
+				'message'            => self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id, $story_shown ),
 				'redirect_url'       => $edit_url,
 				'edit_url'           => $chapter_edit_url,
 				'chapter_id'         => $chapter_id,
@@ -474,7 +461,6 @@ class Fictop_Chapter_Handler {
 				'story_status'       => get_post_status( $story_id ),
 				'form_mode'          => 'edit',
 				'edit_nonce'         => wp_create_nonce( 'fictop_edit_chapter_action_' . $chapter_id ),
-				'is_first_published_chapter' => $is_first_published_chapter,
 			) );
 		} else {
 			// Regular form submission - redirect
@@ -761,19 +747,7 @@ class Fictop_Chapter_Handler {
 		// WordPress decides between scheduled and visible by the date.
 		$chapter_status = get_post_status( $chapter_id );
 
-		// Check if this is becoming the first published chapter
-		$is_first_published_chapter = false;
-
-		// Only check if we're publishing a chapter that was not visible and story is draft
-		if ( 'publish' === $chapter_status && 'publish' !== $old_status && 'draft' === $story->post_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
-			// Count other published children
-			$published_chapters = Fictop_Validation::get_published_story_children( $story_id, $chapter_id );
-
-			// If there are no other published chapters, this is the first
-			if ( empty( $published_chapters ) ) {
-				$is_first_published_chapter = true;
-			}
-		}
+		$story_shown = 'publish' !== $old_status && Fictop_Validation::show_story_with_first_chapter( $chapter_id );
 
 			// Check if we're drafting the last published child
 			$was_story_auto_drafted = false;
@@ -793,16 +767,11 @@ class Fictop_Chapter_Handler {
 
 		if ( ! $is_ajax ) {
 			// Add success message
-			Fictop_Flash_Messages::add_message( 'success', self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id ) );
+			Fictop_Flash_Messages::add_message( 'success', self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id, $story_shown ) );
 
 			// Add warning message if story was auto-drafted
 			if ( $was_story_auto_drafted ) {
 				Fictop_Flash_Messages::add_message( 'warning', __( 'Story was automatically set to hidden status because this was its last visible chapter, prologue, or epilogue.', 'fictopolis' ) );
-			}
-
-			// Add info message if this is first published chapter
-			if ( $is_first_published_chapter ) {
-				Fictop_Flash_Messages::add_message( 'info', __( 'This is your first visible chapter, prologue, or epilogue! Consider making your story visible now.', 'fictopolis' ) );
 			}
 		}
 
@@ -815,7 +784,7 @@ class Fictop_Chapter_Handler {
 		if ( $is_ajax ) {
 			$edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
 			wp_send_json_success( array(
-				'message' => $is_correction ? __( 'Correction saved. Readers still do not see it.', 'fictopolis' ) : self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id ),
+				'message' => $is_correction ? __( 'Correction saved. Readers still do not see it.', 'fictopolis' ) : self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id, $story_shown ),
 				'block_notice' => $is_correction ? Fictop_Block_Review::get_notice( Fictop_Block_Review::get_blocked_id( $chapter_id ), 'edit-chapter' ) : '',
 				'chapter_id' => $chapter_id,
 				'chapter_type' => $chapter_type,
@@ -828,7 +797,6 @@ class Fictop_Chapter_Handler {
 				'edit_url' => $edit_url,
 				'form_mode' => 'edit',
 				'edit_nonce' => wp_create_nonce( 'fictop_edit_chapter_action_' . $chapter_id ),
-				'is_first_published_chapter' => $is_first_published_chapter,
 			) );
 		}
 
