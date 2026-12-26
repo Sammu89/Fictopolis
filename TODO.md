@@ -164,3 +164,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Capa automática simples, lisa ou com moldura, só nas histórias.
 - [x] O desenho vai na exportação e na importação, e aparece na revisão de uma história bloqueada.
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.
+
+## 21. Shortcodes no editor de blocos (1.0.95)
+
+- [x] O botão + encontra todos os shortcodes `fic-` em qualquer página, artigo ou sidebar, por grupos: geral, história, capítulo e autor.
+- [ ] No teste final: ver tudo num browser e traduzir os textos novos.

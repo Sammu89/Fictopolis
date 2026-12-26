@@ -346,42 +346,44 @@ class Fictop_Own_Layouts {
 	}
 
 	/**
-	 * Add the groups of pieces to the + button, before the ones of WordPress.
+	 * Add the groups of pieces to the + button: before the ones of WordPress in a layout, and after them elsewhere.
 	 *
 	 * @param array[]                 $categories Groups of blocks.
 	 * @param WP_Block_Editor_Context $context    Editor.
 	 * @return array[]
 	 */
 	public static function add_categories( $categories, $context ) {
-		$page = self::get_edited_page( $context->post );
-		if ( '' === $page ) {
-			return $categories;
-		}
-
+		$page   = self::get_edited_page( $context->post );
 		$groups = array();
-		foreach ( Fictop_Pieces::get_groups( $page ) as $key => $group ) {
+		foreach ( self::get_pieces( $page ) as $key => $group ) {
 			$groups[] = array(
 				'slug'  => 'fictop-' . $key,
-				'title' => $group['label'],
+				'title' => '' === $page ? 'Fictopolis: ' . $group['label'] : $group['label'],
 			);
 		}
 
-		return array_merge( $groups, $categories );
+		return '' === $page ? array_merge( $categories, $groups ) : array_merge( $groups, $categories );
 	}
 
 	/**
-	 * Send the pieces of the page to the editor.
+	 * Get the pieces that the editor offers: the ones of the page in a layout, and all of them elsewhere.
+	 *
+	 * @since 1.0.95
+	 * @param string $page Page of the layout, or an empty string.
+	 * @return array[] Groups.
+	 */
+	private static function get_pieces( $page ) {
+		return '' === $page ? Fictop_Pieces::get_all_groups() : Fictop_Pieces::get_groups( $page );
+	}
+
+	/**
+	 * Send the pieces to the editor.
 	 *
 	 * @return void
 	 */
 	public static function enqueue_pieces() {
-		$page = self::get_edited_page( get_post() );
-		if ( '' === $page ) {
-			return;
-		}
-
 		$pieces = array();
-		foreach ( Fictop_Pieces::get_groups( $page ) as $key => $group ) {
+		foreach ( self::get_pieces( self::get_edited_page( get_post() ) ) as $key => $group ) {
 			foreach ( $group['pieces'] as $shortcode => $texts ) {
 				$pieces[] = array(
 					'name'        => $shortcode,
