@@ -31,7 +31,7 @@ class Fictop_URL_Config {
 	}
 
 	/**
-	 * Show the screen in Settings > Advanced.
+	 * Show the screen in Settings > URLs and names.
 	 *
 	 * @since 1.0.0
 	 * @return void
@@ -40,7 +40,6 @@ class Fictop_URL_Config {
 		$failed = get_transient( self::FAILED_FORM . get_current_user_id() );
 		delete_transient( self::FAILED_FORM . get_current_user_id() );
 		?>
-		<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=advanced' ) ); ?>">&larr; <?php esc_html_e( 'Advanced', 'fictopolis' ); ?></a></p>
 		<?php if ( $failed ) : ?>
 			<div class="notice notice-error inline">
 				<p><strong><?php esc_html_e( 'Nothing was saved. Correct this and save again:', 'fictopolis' ); ?></strong></p>
@@ -53,6 +52,14 @@ class Fictop_URL_Config {
 			<input type="hidden" name="action" value="fictop_save_url_config">
 			<?php
 			wp_nonce_field( 'fictop_save_url_config', 'fictop_url_config_nonce' );
+			?>
+			<div class="fictop-panel">
+				<div class="fictop-panel-title">
+					<h2><?php esc_html_e( 'Addresses of the pages', 'fictopolis' ); ?></h2>
+					<p><?php esc_html_e( 'The URL is the address that appears at the top of the browser. Here you choose the names that it has, for example to have them in your language. The titles of the pages do not change.', 'fictopolis' ); ?></p>
+				</div>
+			</div>
+			<?php
 			self::render_fields( $failed ? $failed['slugs'] : Fictop_URL_Schema::get_current_slugs(), $failed ? $failed['use_base_slug'] : (bool) get_option( 'fictop_use_base_slug', 1 ) );
 			submit_button( __( 'Save', 'fictopolis' ) );
 			?>
@@ -130,7 +137,7 @@ class Fictop_URL_Config {
 		}
 		$id = 'fictop_slug_' . $key;
 		?>
-		<div class="fictop-option<?php echo 'base' === $key ? ' fictop-option--child' : ''; ?>"<?php echo 'base' === $key ? ' data-fictop-parent="fictop_use_base_slug"' : ''; ?>>
+		<div class="fictop-option<?php echo 'base' === $key ? ' fictop-option--child' : ''; ?>"<?php echo 'base' === $key ? ' data-fictop-parent="fictop_use_base_slug" data-fictop-parent-value="1"' : ''; ?>>
 			<div class="fictop-option-text">
 				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $config['label'] ); ?></label>
 				<p class="fictop-option-example" data-fictop-preview="<?php echo esc_attr( $config['preview'] ); ?>" data-fictop-key="<?php echo esc_attr( $key ); ?>"><?php echo wp_kses( strtr( $config['preview'], $parts ), array( 'strong' => array() ) ); ?></p>

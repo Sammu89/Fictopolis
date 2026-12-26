@@ -153,7 +153,7 @@ Example URLs:
 - Plugin pages cannot be permanently deleted by admins (they're automatically recreated if missing).
 - If a user deletes a system page, the plugin detects it on the next load and shows it in the Home screen of the plugin with a "Fix" button.
 - Clicking "Fix" recreates all missing pages using the default templates. The titles and texts of the other pages stay as they are.
-- The plugin page slug (`/plugin_base_name/`) can only be changed in Settings > Advanced > Addresses of the pages (not by directly editing the page).
+- The plugin page slug (`/plugin_base_name/`) can only be changed in Settings > URLs and names (not by directly editing the page).
 
 **User-Editable Content:**
 - Administrators can edit the content of any plugin page directly in the WordPress editor.
@@ -189,7 +189,7 @@ All fanfiction content lives under the plugin page slug (default `/plugin_base_n
 - **Edit Profile:** `/plugin_base_name/members/{username}/?action=edit`
 
 ### **Base Slug Changes**
-When the user changes the folder in Settings > Advanced > Addresses of the pages (e.g., from `/plugin_base_name/` to `/fanfics/`), the plugin:
+When the user changes the folder in Settings > URLs and names (e.g., from `/plugin_base_name/` to `/fanfics/`), the plugin:
 - Updates the slug of the main plugin page
 - Updates all parent posts (stories) and automatically all child posts (chapters) to reflect the new hierarchy (slugs themselves remain untouched; only rewrite rules change)
 - Updates custom post type rewrite rules and flushes WordPress rewrite rules

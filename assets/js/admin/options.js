@@ -4,9 +4,10 @@ jQuery( function( $ ) {
 	// Options that depend on another one only show while it is on.
 	$( '[data-fictop-parent]' ).each( function() {
 		const row = this;
-		const parents = document.getElementsByName( 'fictop_settings[' + row.dataset.fictopParent + ']' );
+		const name = row.dataset.fictopParent;
+		const parents = $( '[name="fictop_settings[' + name + ']"], [name="' + name + '"]' ).get();
 		const sync = function() {
-			row.hidden = ! Array.from( parents ).some( ( field ) => field.checked && field.value === row.dataset.fictopParentValue );
+			row.hidden = ! parents.some( ( field ) => field.checked && field.value === row.dataset.fictopParentValue );
 		};
 		$( parents ).on( 'change', sync );
 		sync();

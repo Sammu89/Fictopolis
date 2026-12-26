@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.76**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.77**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.77, Definições > URL e nomes, e Avançado:** os endereços das páginas têm um separador só deles. O Avançado diz que é para programadores, explica a hora dos scripts mais pesados e o «Reparar o site», e lista tudo o que as estatísticas enviam e não enviam. Acabam aqui as Definições do `TODO.md`.
 - **1.0.76, Definições > Exportar e importar:** diz o que cada cópia leva e não leva, e quando a usar. A cópia das definições leva também os títulos e textos das páginas do plugin e os modelos feitos no editor. Os ficheiros das histórias têm 50 MB, em vez de 100.
 - **1.0.75, Definições > reCAPTCHA:** era a Proteção. Escolhe-se o tipo das chaves, sempre visível ou invisível, porque o Google não aceita uma no lugar da outra. Tudo passa por `assets/js/recaptcha.js`. Os votos de visitantes precisam dele, uma vez por dia (`Fictop_AJAX_Handlers::check_anonymous_vote()`). O formulário de comentários dos visitantes não o mostrava, e as denúncias de quem tem conta falhavam com a opção de perguntar também a essas pessoas. **Falta** experimentar com chaves verdadeiras: foi visto com um Google a fingir.
 - **1.0.74, Definições > Emails:** cada email liga-se e desliga-se, ou todos de uma vez (`Fictop_Email_Templates::is_on()`). A história terminada e a abandonada têm o seu email. As opções do painel de cada pessoa escondem-se quando o site não envia nenhum dos emails delas.

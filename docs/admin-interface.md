@@ -9,7 +9,7 @@ Fanfiction
 │   └─ General (Transient cleanup settings, Maintenance mode)
 ├─ Members (everyone with an account, see below)
 ├─ Classifications (genres, status, warnings, fandoms, languages and the ones that the site creates)
-├─ Settings > Advanced > Addresses of the pages (folder and address of each page)
+├─ Settings > URLs and names (folder and address of each page)
 └─ Moderation Queue (View, approve, or delete reports) Reports are shown in form of entries, telling what was reported, why and by who. And have a check button that saves which admin or mod checked them as treated and what action they did (per writing) for log purposes
 text## Stories Page
 The Stories page displays a sortable, filterable table of all fanfiction stories:
@@ -57,7 +57,7 @@ The first screen of the plugin, for moderators and administrators:
 - **Readers:** comments, likes, the votes of visitors, collections, reading mode, RSS, search inside the chapters, reports.
 - **Authors:** co-authors, series, tags, licence.
 - **reCAPTCHA:** the keys, and their kind (visible or invisible), which must be the one chosen in Google. Visitors without an account cannot comment, vote or report without the keys. `assets/js/recaptcha.js` shows it in the forms and asks before a vote or a report.
-- **Advanced:** hour of the daily cleanup, usage statistics, repair the site. Only WordPress administrators see "Delete everything".
+- **Advanced:** for programmers. Hour of the heaviest scripts, usage statistics, repair the site. Only WordPress administrators see "Delete everything".
 
 Individual use leaves out the options of a community. They keep their values.
 
@@ -109,7 +109,7 @@ Settings > Emails has the emails that did not go out in the last 7 days (`Fictop
 Settings > Log has the security events and the technical data. "Download" saves them, with the newest 100 emails, in a text file in English (`Fictop_Log_Admin::get_file_text()`).
 
 ## Addresses of the pages
-`admin.php?page=fictopolis-settings&tab=addresses`, opened from Settings > Advanced. The setup wizard shows the same fields (`Fictop_URL_Config::render_fields()`).
+Settings > URLs and names (`admin.php?page=fictopolis-settings&tab=addresses`). The setup wizard shows the same fields (`Fictop_URL_Config::render_fields()`).
 
 - **Put the pages together in a folder:** on by default, with the folder `fanfiction`. Off, the pages are at the root of the site.
 - **Stories:** stories, series, collections, prologue, chapter and epilogue.

@@ -6784,9 +6784,8 @@ msgstr "「%1$s」はすでにシリーズ「%2$s」に入っています"
 msgid "Authors"
 msgstr "作者"
 
-#: includes/admin/class-fictop-options-admin.php:29
-#: includes/admin/class-fictop-options-admin.php:328
-#: includes/class-fictop-url-config.php:43
+#: includes/admin/class-fictop-options-admin.php:30
+#: includes/admin/class-fictop-options-admin.php:430
 msgid "Advanced"
 msgstr "詳細設定"
 
@@ -6835,14 +6834,6 @@ msgstr "同じインターネット接続から、アカウントのない訪問
 #: includes/admin/class-fictop-options-admin.php:303
 msgid "visitors per day"
 msgstr "人の訪問者（1日あたり）"
-
-#: includes/admin/class-fictop-options-admin.php:314
-msgid "Time of the daily cleanup"
-msgstr "毎日のクリーンアップの時刻"
-
-#: includes/admin/class-fictop-options-admin.php:315
-msgid "Choose a time with few visits."
-msgstr "訪問者の少ない時刻を選んでください。"
 
 #: includes/admin/class-fictop-options-admin.php:321
 msgid "Help to improve the plugin"
@@ -6982,39 +6973,31 @@ msgstr "できること:"
 msgid "You cannot:"
 msgstr "できないこと:"
 
-#: includes/admin/class-fictop-options-admin.php:604
+#: includes/class-fictop-url-config.php:58
 #: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1012
+#: includes/class-fictop-wizard.php:1003
 msgid "Addresses of the pages"
 msgstr "ページのアドレス"
 
-#. translators: %s: address of a story
 #. translators: %s: names of one or two options
-#: includes/admin/class-fictop-options-admin.php:810
 #: includes/class-fictop-taxonomies-admin.php:373
 #, php-format
 msgid "Example: %s"
 msgstr "例: %s"
 
 #. translators: title of an example story, shown in its address
-#: includes/admin/class-fictop-options-admin.php:608
 #: includes/class-fictop-url-schema.php:39
 msgid "My story"
 msgstr "私の物語"
 
 #: includes/admin/class-fictop-classification-list.php:87
-#: includes/admin/class-fictop-emails-admin.php:74
-#: includes/admin/class-fictop-options-admin.php:815
+#: includes/admin/class-fictop-emails-admin.php:84
 msgid "Change"
 msgstr "変更"
 
 #: includes/admin/class-fictop-options-admin.php:618
 msgid "Repair the site"
 msgstr "サイトを修復する"
-
-#: includes/admin/class-fictop-options-admin.php:619
-msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
-msgstr "ページが開かないときや、古い情報が表示されるときに試してください。足りないページを元に戻し、毎日の整理を行います。作品は変わりません。"
 
 #: includes/admin/class-fictop-options-admin.php:621
 msgid "Repair"
@@ -8089,26 +8072,9 @@ msgstr "作者のダッシュボード"
 msgid "Member profiles"
 msgstr "メンバーのプロフィール"
 
-#: includes/admin/class-fictop-options-admin.php:322
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Send statistics about how the plugin works"
 msgstr "プラグインの動作に関する統計を送信する"
-
-#: includes/admin/class-fictop-options-admin.php:329
-msgid "Almost nobody needs to change anything here."
-msgstr "ここを変更する必要がある人はほとんどいません。"
-
-#: includes/class-fictop-usage-statistics.php:329
-msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
-msgstr "プラグインの作者に、使われ方や問題の有無を伝え、改善に役立てます。"
-
-#: includes/class-fictop-usage-statistics.php:330
-msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
-msgstr "プラグインの致命的なエラー（種類、ファイル、行、バージョン）、サイトのアドレス、プラグイン・WordPress・PHPのバージョン、有効な機能、作品・章・作者・閲覧・いいね・コメントの合計数を送信します。"
-
-#: includes/class-fictop-usage-statistics.php:332
-msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
-msgstr "作品の本文や、作者と読者の名前、メールアドレス、パスワード、行動は送信しません。"
 
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Privacy policy"
@@ -13738,3 +13704,83 @@ msgstr "1ファイルの最大サイズ（MB）"
 #: includes/class-fictop-transfer-files.php:525
 msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
 msgstr "これより大きいコピーは複数のファイルに分かれ、保存や、接続が切れたときの再送が楽になります。空欄にすると1つのファイルになります。"
+
+#: includes/admin/class-fictop-options-admin.php:416
+msgid "Time of the heaviest scripts"
+msgstr "最も重いスクリプトの時刻"
+
+#: includes/admin/class-fictop-options-admin.php:417
+msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits."
+msgstr "1日1回、古いデータと使われていない画像を削除し、注目の作品、新しい章のない作品、作者の権限を更新します。最大1時間かかります。訪問の少ない時刻を選んでください。"
+
+#: includes/admin/class-fictop-options-admin.php:424
+msgid "Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems."
+msgstr "週に1回、プラグインの作者に統計を送ります。使われ方と問題の有無がわかります。"
+
+#: includes/admin/class-fictop-options-admin.php:431
+msgid "Options for programmers. The plugin works well without changing anything here."
+msgstr "プログラマー向けのオプションです。ここを変えなくても、プラグインは問題なく動きます。"
+
+#: includes/admin/class-fictop-options-admin.php:881
+msgid "Clears the cache, the copies of lists and numbers that the plugin keeps to open the pages faster. Try it when a page does not open or shows old information. It also puts back the pages that are missing. Your stories do not change."
+msgstr "キャッシュ（ページを速く開くためにプラグインが保存する一覧や数字のコピー）を消去します。ページが開かないときや、古い情報が表示されるときに試してください。足りないページも元に戻します。作品は変わりません。"
+
+#: includes/class-fictop-admin.php:413
+msgid "URLs and names"
+msgstr "URLと名前"
+
+#: includes/class-fictop-url-config.php:59
+msgid "The URL is the address that appears at the top of the browser. Here you choose the names that it has, for example to have them in your language. The titles of the pages do not change."
+msgstr "URLは、ブラウザーの上部に表示されるアドレスです。ここでは、その中の名前を選べます。たとえば、自分の言語にできます。ページのタイトルは変わりません。"
+
+#: includes/class-fictop-usage-statistics.php:347
+msgid "It sends:"
+msgstr "送るもの："
+
+#: includes/class-fictop-usage-statistics.php:349
+msgid "The address of the site."
+msgstr "サイトのアドレス。"
+
+#: includes/class-fictop-usage-statistics.php:350
+msgid "The versions of the plugin, WordPress and PHP."
+msgstr "プラグイン、WordPress、PHPのバージョン。"
+
+#: includes/class-fictop-usage-statistics.php:351
+msgid "The features of the plugin that are on."
+msgstr "オンになっているプラグインの機能。"
+
+#: includes/class-fictop-usage-statistics.php:352
+msgid "How many stories, chapters, authors, views, likes and comments the site has. Only the totals."
+msgstr "サイトの作品、章、作者、閲覧、いいね、コメントの数。合計だけです。"
+
+#: includes/class-fictop-usage-statistics.php:353
+msgid "The errors that stop the plugin: type, file, line, version and how many times. These go within an hour."
+msgstr "プラグインを止めるエラー：種類、ファイル、行、バージョン、回数。これは1時間以内に送ります。"
+
+#: includes/class-fictop-usage-statistics.php:354
+msgid "A random key, to be able to erase the statistics of this site later."
+msgstr "ランダムなキー。あとでこのサイトの統計を消去するために使います。"
+
+#: includes/class-fictop-usage-statistics.php:356
+msgid "It does not send:"
+msgstr "送らないもの："
+
+#: includes/class-fictop-usage-statistics.php:358
+msgid "The titles and texts of the stories, chapters and comments."
+msgstr "作品、章、コメントのタイトルと文章。"
+
+#: includes/class-fictop-usage-statistics.php:359
+msgid "The names, emails, passwords and IP addresses of authors and readers."
+msgstr "作者と読者の名前、メールアドレス、パスワード、IPアドレス。"
+
+#: includes/class-fictop-usage-statistics.php:360
+msgid "What each person reads, writes or votes."
+msgstr "それぞれの人が読んだもの、書いたもの、評価したもの。"
+
+#: includes/class-fictop-usage-statistics.php:361
+msgid "The messages of the errors, because they can have personal data."
+msgstr "エラーのメッセージ。個人情報が入っている可能性があるためです。"
+
+#: includes/class-fictop-usage-statistics.php:364
+msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
+msgstr "オフにすると、サイトは送った統計の消去を求めます。そのままの場合は、24か月後に消去されます。"

@@ -6802,9 +6802,8 @@ msgstr "“%1$s” sudah ada di seri “%2$s”"
 msgid "Authors"
 msgstr "Penulis"
 
-#: includes/admin/class-fictop-options-admin.php:29
-#: includes/admin/class-fictop-options-admin.php:328
-#: includes/class-fictop-url-config.php:43
+#: includes/admin/class-fictop-options-admin.php:30
+#: includes/admin/class-fictop-options-admin.php:430
 msgid "Advanced"
 msgstr "Lanjutan"
 
@@ -6853,14 +6852,6 @@ msgstr "Berapa banyak pengunjung tanpa akun yang boleh menilai atau menyukai bab
 #: includes/admin/class-fictop-options-admin.php:303
 msgid "visitors per day"
 msgstr "pengunjung per hari"
-
-#: includes/admin/class-fictop-options-admin.php:314
-msgid "Time of the daily cleanup"
-msgstr "Jam pembersihan harian"
-
-#: includes/admin/class-fictop-options-admin.php:315
-msgid "Choose a time with few visits."
-msgstr "Pilih jam dengan sedikit kunjungan."
 
 #: includes/admin/class-fictop-options-admin.php:321
 msgid "Help to improve the plugin"
@@ -7000,39 +6991,31 @@ msgstr "Anda bisa:"
 msgid "You cannot:"
 msgstr "Anda tidak bisa:"
 
-#: includes/admin/class-fictop-options-admin.php:604
+#: includes/class-fictop-url-config.php:58
 #: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1012
+#: includes/class-fictop-wizard.php:1003
 msgid "Addresses of the pages"
 msgstr "Alamat halaman"
 
-#. translators: %s: address of a story
 #. translators: %s: names of one or two options
-#: includes/admin/class-fictop-options-admin.php:810
 #: includes/class-fictop-taxonomies-admin.php:373
 #, php-format
 msgid "Example: %s"
 msgstr "Contoh: %s"
 
 #. translators: title of an example story, shown in its address
-#: includes/admin/class-fictop-options-admin.php:608
 #: includes/class-fictop-url-schema.php:39
 msgid "My story"
 msgstr "Cerita saya"
 
 #: includes/admin/class-fictop-classification-list.php:87
-#: includes/admin/class-fictop-emails-admin.php:74
-#: includes/admin/class-fictop-options-admin.php:815
+#: includes/admin/class-fictop-emails-admin.php:84
 msgid "Change"
 msgstr "Ubah"
 
 #: includes/admin/class-fictop-options-admin.php:618
 msgid "Repair the site"
 msgstr "Perbaiki situs"
-
-#: includes/admin/class-fictop-options-admin.php:619
-msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
-msgstr "Coba ini saat sebuah halaman tidak terbuka atau menampilkan informasi lama. Ini mengembalikan halaman yang hilang dan melakukan pembersihan harian. Cerita Anda tidak berubah."
 
 #: includes/admin/class-fictop-options-admin.php:621
 msgid "Repair"
@@ -8120,26 +8103,9 @@ msgstr "Dasbor penulis"
 msgid "Member profiles"
 msgstr "Profil anggota"
 
-#: includes/admin/class-fictop-options-admin.php:322
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Send statistics about how the plugin works"
 msgstr "Kirim statistik tentang cara kerja plugin"
-
-#: includes/admin/class-fictop-options-admin.php:329
-msgid "Almost nobody needs to change anything here."
-msgstr "Hampir tidak ada yang perlu mengubah apa pun di sini."
-
-#: includes/class-fictop-usage-statistics.php:329
-msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
-msgstr "Statistik ini menunjukkan kepada pembuat plugin bagaimana plugin digunakan dan apakah ada masalah, serta membantu menyempurnakannya."
-
-#: includes/class-fictop-usage-statistics.php:330
-msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
-msgstr "Mengirim kesalahan fatal plugin (jenis, file, baris, dan versi), alamat situs, versi plugin, WordPress, dan PHP, fitur yang aktif, serta jumlah total cerita, bab, penulis, tayangan, suka, dan komentar."
-
-#: includes/class-fictop-usage-statistics.php:332
-msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
-msgstr "Tidak mengirim teks cerita, nama, email, kata sandi, atau aktivitas penulis dan pembaca."
 
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Privacy policy"
@@ -13797,3 +13763,83 @@ msgstr "Ukuran terbesar setiap berkas, dalam MB"
 #: includes/class-fictop-transfer-files.php:525
 msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
 msgstr "Salinan yang lebih besar dibagi menjadi beberapa berkas, yang lebih mudah disimpan dan dikirim ulang saat koneksi gagal. Kosongkan untuk mendapat satu berkas saja."
+
+#: includes/admin/class-fictop-options-admin.php:416
+msgid "Time of the heaviest scripts"
+msgstr "Jam skrip yang paling berat"
+
+#: includes/admin/class-fictop-options-admin.php:417
+msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits."
+msgstr "Sekali sehari, plugin menghapus data lama dan gambar yang tidak dipakai, serta memperbarui cerita unggulan, cerita tanpa bab baru, dan peran penulis. Prosesnya bisa sampai satu jam. Pilih jam dengan sedikit kunjungan."
+
+#: includes/admin/class-fictop-options-admin.php:424
+msgid "Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems."
+msgstr "Seminggu sekali, mengirim statistik kepada pembuat plugin. Statistik ini menunjukkan cara plugin dipakai dan apakah ada masalah."
+
+#: includes/admin/class-fictop-options-admin.php:431
+msgid "Options for programmers. The plugin works well without changing anything here."
+msgstr "Opsi untuk pemrogram. Plugin bekerja dengan baik tanpa mengubah apa pun di sini."
+
+#: includes/admin/class-fictop-options-admin.php:881
+msgid "Clears the cache, the copies of lists and numbers that the plugin keeps to open the pages faster. Try it when a page does not open or shows old information. It also puts back the pages that are missing. Your stories do not change."
+msgstr "Membersihkan cache, yaitu salinan daftar dan angka yang disimpan plugin agar halaman terbuka lebih cepat. Coba saat halaman tidak terbuka atau menampilkan informasi lama. Halaman yang hilang juga dikembalikan. Cerita Anda tidak berubah."
+
+#: includes/class-fictop-admin.php:413
+msgid "URLs and names"
+msgstr "URL dan nama"
+
+#: includes/class-fictop-url-config.php:59
+msgid "The URL is the address that appears at the top of the browser. Here you choose the names that it has, for example to have them in your language. The titles of the pages do not change."
+msgstr "URL adalah alamat yang muncul di bagian atas peramban. Di sini Anda memilih nama yang ada di dalamnya, misalnya agar memakai bahasa Anda. Judul halaman tidak berubah."
+
+#: includes/class-fictop-usage-statistics.php:347
+msgid "It sends:"
+msgstr "Yang dikirim:"
+
+#: includes/class-fictop-usage-statistics.php:349
+msgid "The address of the site."
+msgstr "Alamat situs."
+
+#: includes/class-fictop-usage-statistics.php:350
+msgid "The versions of the plugin, WordPress and PHP."
+msgstr "Versi plugin, WordPress, dan PHP."
+
+#: includes/class-fictop-usage-statistics.php:351
+msgid "The features of the plugin that are on."
+msgstr "Fitur plugin yang aktif."
+
+#: includes/class-fictop-usage-statistics.php:352
+msgid "How many stories, chapters, authors, views, likes and comments the site has. Only the totals."
+msgstr "Jumlah cerita, bab, penulis, tayangan, suka, dan komentar di situs. Hanya totalnya."
+
+#: includes/class-fictop-usage-statistics.php:353
+msgid "The errors that stop the plugin: type, file, line, version and how many times. These go within an hour."
+msgstr "Kesalahan yang menghentikan plugin: jenis, berkas, baris, versi, dan berapa kali. Ini dikirim dalam satu jam."
+
+#: includes/class-fictop-usage-statistics.php:354
+msgid "A random key, to be able to erase the statistics of this site later."
+msgstr "Kunci acak, agar statistik situs ini bisa dihapus nanti."
+
+#: includes/class-fictop-usage-statistics.php:356
+msgid "It does not send:"
+msgstr "Yang tidak dikirim:"
+
+#: includes/class-fictop-usage-statistics.php:358
+msgid "The titles and texts of the stories, chapters and comments."
+msgstr "Judul dan teks cerita, bab, dan komentar."
+
+#: includes/class-fictop-usage-statistics.php:359
+msgid "The names, emails, passwords and IP addresses of authors and readers."
+msgstr "Nama, email, kata sandi, dan alamat IP penulis dan pembaca."
+
+#: includes/class-fictop-usage-statistics.php:360
+msgid "What each person reads, writes or votes."
+msgstr "Apa yang dibaca, ditulis, atau dinilai setiap orang."
+
+#: includes/class-fictop-usage-statistics.php:361
+msgid "The messages of the errors, because they can have personal data."
+msgstr "Pesan kesalahan, karena bisa berisi data pribadi."
+
+#: includes/class-fictop-usage-statistics.php:364
+msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
+msgstr "Saat Anda menonaktifkannya, situs meminta agar statistik yang sudah dikirim dihapus. Jika tidak, statistik dihapus setelah 24 bulan."
