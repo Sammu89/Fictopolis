@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.96
+Stable tag: 1.0.95
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,9 +116,6 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
-
-= 1.0.96 =
-* Chapters show the general sidebar from the start. In the Customizer they can still have none, or one of their own.
 
 = 1.0.95 =
 * The + button of the block editor finds every shortcode of the plugin, by its common name or by the shortcode, on any page, post or widget area. They are in four groups: general, story, chapter and author.
