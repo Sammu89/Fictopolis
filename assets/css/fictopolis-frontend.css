@@ -9524,6 +9524,43 @@ ol.fictop-list-stories {
 	font-size: 22px;
 }
 
+.fictop-page .fictop-profile-favorites .fictop-row-text p a {
+	color: inherit;
+}
+
+.fictop-page .fictop-profile-favorites :is(.fictop-row-text a, .fictop-cover-grid a:hover strong) {
+	text-decoration: none;
+}
+
+.fictop-page .fictop-profile-favorites .fictop-row-text a:hover {
+	color: var(--accent-dark);
+	text-decoration: none;
+}
+
+.fictop-profile-favorites .fictop-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 20px;
+}
+
+.fictop-profile-favorites .page-numbers {
+	padding: 8px 12px;
+}
+
+.fictop-profile-favorites .page-numbers.current {
+	font-weight: 700;
+}
+
+/* Smaller covers on phones, or the chapters would be far below */
+@media (max-width: 600px) {
+	.fictop-profile-favorites .fictop-cover-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 18px 12px;
+		font-size: 14px;
+	}
+}
+
 /* Tabs with an address each */
 .fictop-tabs {
 	display: flex;
