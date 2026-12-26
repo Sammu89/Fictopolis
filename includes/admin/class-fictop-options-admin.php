@@ -163,7 +163,7 @@ class Fictop_Options_Admin {
 							'enable_share' => array(
 								'type'  => 'switch',
 								'label' => __( 'Share button', 'fictopolis' ),
-								'text'  => __( 'On stories, chapters, series, collections and profiles.', 'fictopolis' ),
+								'text'  => __( 'On stories, chapters, series, collections and profiles. Some plugins, such as Jetpack, put their own buttons on the chapters by themselves, if you choose the chapters in their settings. In that case, turn this off, so that there are not two. Jetpack does not put buttons on the page of the story, which is then left without any.', 'fictopolis' ),
 							),
 							'share_buttons' => array(
 								'type'    => 'choice',
@@ -172,7 +172,7 @@ class Fictop_Options_Admin {
 								'text'    => Fictop_Share::get_status(),
 								'choices' => array(
 									'fictopolis' => array( __( 'The one of Fictopolis', 'fictopolis' ), __( 'It opens the sharing menu of the phone or computer of each person. When there is none, it copies the address.', 'fictopolis' ) ),
-									'plugin'     => array( __( 'The buttons of a sharing plugin', 'fictopolis' ), __( 'They take the place of the button, with the networks and the look that you chose in that plugin.', 'fictopolis' ) ),
+									'plugin'     => array( __( 'The buttons of a sharing plugin', 'fictopolis' ), __( 'They take the place of the button, with the networks and the look that you chose in that plugin. Fictopolis finds the best known ones, and for the others you paste their shortcode here.', 'fictopolis' ) ),
 								),
 							),
 							'share_code' => array(
@@ -180,7 +180,7 @@ class Fictop_Options_Admin {
 								'parent'       => 'share_buttons',
 								'parent_value' => 'plugin',
 								'label'        => __( 'Shortcode of the sharing plugin', 'fictopolis' ),
-								'text'         => __( 'Only for plugins that Fictopolis does not find by itself. {url} and {title} become the address and the title of each page.', 'fictopolis' ),
+								'text'         => __( 'Paste here the shortcode that your sharing plugin gives you. You find it in the settings or in the help of that plugin. Leave it empty if Fictopolis already found the plugin. If the shortcode accepts an address and a title, write {url} and {title} in their place, and each page fills them in.', 'fictopolis' ),
 								'example'      => __( 'Example: [my_buttons url="{url}" title="{title}"]', 'fictopolis' ),
 							),
 						),
