@@ -58,21 +58,21 @@ class HomeTest extends Fictop_Test_Case {
 			)
 		);
 
-		$html = do_shortcode( '[fictop-home]' );
+		$html = do_shortcode( '[fic-home]' );
 		$this->assertGreaterThan( strpos( $html, 'fictop-home-welcome' ), strpos( $html, 'fictop-home-featured' ) );
 		$this->assertStringNotContainsString( 'fictop-home-search', $html );
 		$this->assertStringNotContainsString( 'data-fictop-carousel-step', $html, 'One story needs no arrows.' );
 		$this->assertStringNotContainsString( 'fictop-cover-row', $html, 'No story has followers.' );
 
 		wp_set_current_user( $this->author_id );
-		$this->assertStringNotContainsString( 'fictop-home-welcome', do_shortcode( '[fictop-home]' ) );
+		$this->assertStringNotContainsString( 'fictop-home-welcome', do_shortcode( '[fic-home]' ) );
 	}
 
 	public function test_people_who_are_logged_in_get_their_own_welcome() {
-		$this->assertStringNotContainsString( 'fictop-home-greeting', do_shortcode( '[fictop-home]' ) );
+		$this->assertStringNotContainsString( 'fictop-home-greeting', do_shortcode( '[fic-home]' ) );
 
 		wp_set_current_user( $this->author_id );
-		$html = do_shortcode( '[fictop-home]' );
+		$html = do_shortcode( '[fic-home]' );
 		$this->assertStringContainsString( 'fictop-home-greeting', $html );
 		$this->assertStringContainsString( wp_get_current_user()->display_name, $html );
 
@@ -134,7 +134,7 @@ class HomeTest extends Fictop_Test_Case {
 
 		update_option( 'fictop_main_page_mode', 'custom_homepage' );
 		Fictop_Templates::update_main_page_content( $previous );
-		$this->assertStringContainsString( '[fictop-home]', get_post( $page_id )->post_content );
+		$this->assertStringContainsString( '[fic-home]', get_post( $page_id )->post_content );
 
 		$page_id = $this->create_main_page( 'Mine' );
 		Fictop_Templates::update_main_page_content( $previous );
@@ -148,7 +148,7 @@ class HomeTest extends Fictop_Test_Case {
 
 		Fictop_Home::use_in_main_page();
 		$this->assertTrue( Fictop_Home::is_in_main_page() );
-		$this->assertStringContainsString( '[fictop-home]', get_post( $page_id )->post_content );
+		$this->assertStringContainsString( '[fic-home]', get_post( $page_id )->post_content );
 		$this->assertSame( 'custom_homepage', get_option( 'fictop_main_page_mode' ) );
 	}
 
@@ -175,12 +175,12 @@ class HomeTest extends Fictop_Test_Case {
 
 		$page_id = $this->create_main_page( $old );
 		$update->invoke( null );
-		$this->assertStringContainsString( '[fictop-home]', get_post( $page_id )->post_content );
+		$this->assertStringContainsString( '[fic-home]', get_post( $page_id )->post_content );
 
 		foreach ( array( str_replace( 'amazing', 'our', $old ), $old . '<!-- wp:image --><img src="/a.png"><!-- /wp:image -->' ) as $edited ) {
 			$page_id = $this->create_main_page( $edited );
 			$update->invoke( null );
-			$this->assertStringNotContainsString( '[fictop-home]', get_post( $page_id )->post_content );
+			$this->assertStringNotContainsString( '[fic-home]', get_post( $page_id )->post_content );
 		}
 	}
 }

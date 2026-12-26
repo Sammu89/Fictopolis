@@ -24,6 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Custom_Taxonomies {
 
 	/**
+	 * Start of the shortcode of each classification. The slug comes next.
+	 */
+	const SHORTCODE_PREFIX = 'fic-story-custom-';
+
+	/**
 	 * Cache group for custom taxonomies.
 	 *
 	 * @var string
@@ -980,7 +985,7 @@ class Fictop_Custom_Taxonomies {
 		$taxonomies = self::get_active_taxonomies();
 
 		foreach ( $taxonomies as $taxonomy ) {
-			$tag = 'story-' . $taxonomy['slug'];
+			$tag = self::SHORTCODE_PREFIX . $taxonomy['slug'];
 
 			if ( ! shortcode_exists( $tag ) ) {
 				add_shortcode( $tag, array( __CLASS__, 'render_shortcode' ) );
@@ -998,8 +1003,7 @@ class Fictop_Custom_Taxonomies {
 	 * @return string HTML output.
 	 */
 	public static function render_shortcode( $atts, $content, $tag ) {
-		// Extract taxonomy slug from tag (story-{slug}).
-		$taxonomy_slug = str_replace( 'story-', '', $tag );
+		$taxonomy_slug = substr( $tag, strlen( self::SHORTCODE_PREFIX ) );
 		$taxonomy      = self::get_taxonomy_by_slug( $taxonomy_slug );
 
 		if ( ! $taxonomy || ! $taxonomy['is_active'] ) {

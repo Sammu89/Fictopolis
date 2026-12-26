@@ -1164,7 +1164,7 @@ class Fictop_Database_Setup {
 		);
 
 		// The settings could change from the stories to the home page and leave the stories in it.
-		$defaults = array( implode( ' ', $english ), implode( ' ', $translated ), '[fictop-search-bar] [fictop-story-archive]' );
+		$defaults = array( implode( ' ', $english ), implode( ' ', $translated ), '[fic-search-bar] [fic-search-results]' );
 		preg_match_all( '/<!-- wp:([a-z\/-]+)/', $page->post_content, $blocks );
 		if ( ! in_array( $get_text( $page->post_content ), $defaults, true )
 			|| array_diff( $blocks[1], array( 'heading', 'paragraph', 'buttons', 'button', 'shortcode' ) ) ) {

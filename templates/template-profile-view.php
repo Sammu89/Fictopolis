@@ -28,18 +28,18 @@ function fictop_get_default_profile_view_template() {
 <div class="fictop-profile-single">
 	<header class="fictop-profile-header">
 		<div class="fictop-profile-avatar">
-			[author-avatar size="104"]
+			[fic-author-avatar size="104"]
 		</div>
 		<div class="fictop-profile-info">
-			<h1>[author-display-name]</h1>
-			[author-bio]
-			[author-summary]
+			<h1>[fic-author-name]</h1>
+			[fic-author-bio]
+			[fic-author-summary]
 		</div>
 	</header>
 
-	[fictopolis-action-buttons]
+	[fic-action-buttons]
 
-	[author-works]
+	[fic-author-works]
 </div>
 <?php
 	return ob_get_clean();
@@ -82,7 +82,7 @@ fictop_render_page_header( 'view-profile', array(
 if ( fictop_get_effective_current_user_id() === $user_id ) :
 	?>
 	<div class="fictop-profile-own">
-		<p><?php esc_html_e( 'Only you see this line. The rest is what others see in your profile.', 'fictopolis' ); ?></p>
+		<p><?php esc_html_e( 'Only you see this line and your reading history. The rest is what others see in your profile.', 'fictopolis' ); ?></p>
 		<?php if ( ! fictop_is_user_suspended( $user_id ) ) : ?>
 			<a href="<?php echo esc_url( fictop_get_edit_profile_url( $user_id ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit Profile', 'fictopolis' ); ?></a>
 		<?php endif; ?>
@@ -94,5 +94,5 @@ fictop_render_moderation_controls( 'view-profile', array( 'user_id' => $user_id 
 // Process shortcodes in the template
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
-$rendered_template = str_replace( '[fictopolis-action-buttons]', $action_buttons_markup, $rendered_template );
+$rendered_template = str_replace( '[fic-action-buttons]', $action_buttons_markup, $rendered_template );
 echo $rendered_template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

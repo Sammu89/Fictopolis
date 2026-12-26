@@ -10,7 +10,7 @@
 - One hit per IP per day for uniqueness.
 - Transients buffer, synced daily via cron. If cron fails, retry every 15 minutes; if it fails 10 times, alert admin in a red notification in backend. Until that, keep the info on transients.
 - [chapter_views] combines cache + DB.
-- [story-views] is the sum of all chapters views on the story.
+- [fic-story-view-count] is the sum of all chapters views on the story.
 
 ## Notifications
 - Notification system has two components: in-app notifications (optional) and email notifications (primary).
@@ -75,7 +75,7 @@
 ## Reading Mode
 - A button on each chapter hides everything except the title, the text and the chapter navigation.
 - The mode stays on from chapter to chapter of the same story, until the reader exits with the × button or Escape.
-- It works in any theme, and with custom chapter templates that use `[fictop-chapter-content]`.
+- It works in any theme, and with custom chapter templates that use `[fic-chapter-content]`.
 - Admins turn it on or off in Settings > Readers.
 
 ## Text Size and Width

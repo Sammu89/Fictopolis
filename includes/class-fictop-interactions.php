@@ -1640,48 +1640,6 @@ class Fictop_Interactions {
 	}
 
 	/**
-	 * Get recently rated stories.
-	 *
-	 * @since 1.6.0
-	 * @param int $limit Limit.
-	 * @return int[]
-	 */
-	public static function get_recently_rated_stories( $limit = 10 ) {
-		$limit = max( 1, absint( $limit ) );
-
-		global $wpdb;
-		$table_interactions = $wpdb->prefix . 'fictop_interactions';
-		$posts_table        = $wpdb->posts;
-
-		if ( ! Fictop_Database_Setup::table_exists( $table_interactions ) ) {
-			return array();
-		}
-
-		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		$rows = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT p.post_parent AS story_id
-				FROM {$table_interactions} i
-				INNER JOIN {$posts_table} p
-					ON p.ID = i.chapter_id
-				INNER JOIN {$posts_table} s
-					ON s.ID = p.post_parent
-				WHERE i.interaction_type = 'rating'
-				  AND p.post_type = 'fictopolis_chapter'
-				  AND p.post_status = 'publish'
-				  AND s.post_type = 'fictopolis_story'
-				  AND s.post_status = 'publish'
-				GROUP BY p.post_parent
-				ORDER BY MAX(i.updated_at) DESC
-				LIMIT %d",
-				$limit
-			)
-		);
-
-		return array_map( 'absint', (array) $rows );
-	}
-
-	/**
 	 * Get most viewed stories by period.
 	 *
 	 * @since 1.6.0

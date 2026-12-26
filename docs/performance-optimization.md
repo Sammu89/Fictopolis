@@ -2,7 +2,7 @@
 
 ## Database Query Optimization
 **Pagination:**
-All list displays ([story-list], [author-story-list], [chapters-list]) use offset-based pagination with LIMIT:
+All list displays ([story-list], [fic-author-story-list], [fic-story-chapter-list]) use offset-based pagination with LIMIT:
 - Default: 10 items per page.
 - Query structure: `SELECT * FROM posts LIMIT 10 OFFSET 0`.
 - Allows infinite scroll via AJAX by incrementing offset.
@@ -31,7 +31,7 @@ Create on plugin activation for optimal query performance:
 - Cache author info to reduce multiple author queries.
 
 **Lazy Loading (Heavy Shortcodes):**
-Shortcodes like [story-comments] and [story-list] can load via AJAX:
+Shortcodes like [fic-story-comments] and [story-list] can load via AJAX:
 - Initial page load: Button appears ("Load Comments" or "Show More Stories").
 - On user click: AJAX request fetches content via REST endpoint.
 - Response: HTML fragment inserted into page.

@@ -284,7 +284,7 @@ class Fictop_Own_Layouts {
 	 * @return bool
 	 */
 	private static function is_complete( $page, $content ) {
-		return 'chapter' !== $page || preg_match( '/\[fictop-chapter-content[\s\]]/', $content );
+		return 'chapter' !== $page || preg_match( '/\[fic-chapter-content[\s\]]/', $content );
 	}
 
 	/**
@@ -509,7 +509,7 @@ class Fictop_Own_Layouts {
 			'fictop-story-columns'    => __( 'Columns', 'fictopolis' ),
 			'fictop-story-stats'      => __( 'Numbers', 'fictopolis' ),
 			'fictop-story-comments'   => __( 'Comments', 'fictopolis' ),
-			'fictop-chapter-content'  => __( 'Chapter text', 'fictopolis' ),
+			'fic-chapter-content'  => __( 'Chapter text', 'fictopolis' ),
 			'fictop-chapter-comments' => __( 'Comments', 'fictopolis' ),
 		);
 		if ( isset( $names[ $element['class'] ] ) ) {

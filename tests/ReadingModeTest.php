@@ -10,7 +10,7 @@ class ReadingModeTest extends Fictop_Test_Case {
 		$this->create_chapter( $story_id, 2 );
 		$GLOBALS['post'] = get_post( $chapter_id );
 
-		return do_shortcode( '[fictop-chapter-content]' );
+		return do_shortcode( '[fic-chapter-content]' );
 	}
 
 	public function test_chapter_has_reading_mode_by_default() {

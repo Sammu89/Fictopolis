@@ -30,30 +30,30 @@ class Fictop_Shortcodes_Story {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'story-author-link', array( __CLASS__, 'story_author_link' ) );
-		add_shortcode( 'story-intro', array( __CLASS__, 'story_intro' ) );
-		add_shortcode( 'story-genres-pills', array( __CLASS__, 'story_genres_pills' ) );
-		add_shortcode( 'story-fandoms', array( __CLASS__, 'story_fandoms' ) );
-		add_shortcode( 'story-language', array( __CLASS__, 'story_language' ) );
-		add_shortcode( 'story-status', array( __CLASS__, 'story_status' ) );
-		add_shortcode( 'story-publication-date', array( __CLASS__, 'story_publication_date' ) );
-		add_shortcode( 'story-last-updated', array( __CLASS__, 'story_last_updated' ) );
-		add_shortcode( 'story-word-count-estimate', array( __CLASS__, 'story_word_count_estimate' ) );
-		add_shortcode( 'story-chapters', array( __CLASS__, 'story_chapters' ) );
-		add_shortcode( 'story-views', array( __CLASS__, 'story_views' ) );
-		add_shortcode( 'story-likes', array( __CLASS__, 'story_likes' ) );
-		add_shortcode( 'story-is-featured', array( __CLASS__, 'story_is_featured' ) );
-		add_shortcode( 'fictop-story-image', array( __CLASS__, 'fictop_story_image' ) );
-		add_shortcode( 'story-cover-small', array( __CLASS__, 'story_cover_small' ) );
+		add_shortcode( 'fic-story-author', array( __CLASS__, 'story_author_link' ) );
+		add_shortcode( 'fic-story-intro', array( __CLASS__, 'story_intro' ) );
+		add_shortcode( 'fic-story-genres', array( __CLASS__, 'story_genres_pills' ) );
+		add_shortcode( 'fic-story-fandoms', array( __CLASS__, 'story_fandoms' ) );
+		add_shortcode( 'fic-story-language', array( __CLASS__, 'story_language' ) );
+		add_shortcode( 'fic-story-status', array( __CLASS__, 'story_status' ) );
+		add_shortcode( 'fic-story-published', array( __CLASS__, 'story_publication_date' ) );
+		add_shortcode( 'fic-story-updated', array( __CLASS__, 'story_last_updated' ) );
+		add_shortcode( 'fic-story-word-count', array( __CLASS__, 'story_word_count_estimate' ) );
+		add_shortcode( 'fic-story-chapter-count', array( __CLASS__, 'story_chapters' ) );
+		add_shortcode( 'fic-story-view-count', array( __CLASS__, 'story_views' ) );
+		add_shortcode( 'fic-story-like-count', array( __CLASS__, 'story_likes' ) );
+		add_shortcode( 'fic-story-featured-badge', array( __CLASS__, 'story_is_featured' ) );
+		add_shortcode( 'fic-story-cover', array( __CLASS__, 'fictop_story_image' ) );
+		add_shortcode( 'fic-story-cover-small', array( __CLASS__, 'story_cover_small' ) );
 
 		// Phase 4.4: Warnings, tags, and age badges
-		add_shortcode( 'story-warnings', array( __CLASS__, 'story_warnings' ) );
-		add_shortcode( 'story-visible-tags', array( __CLASS__, 'story_visible_tags' ) );
-		add_shortcode( 'story-age-badge', array( __CLASS__, 'story_age_badge' ) );
-		add_shortcode( 'story-translations', array( __CLASS__, 'story_translations' ) );
-		add_shortcode( 'story-series', array( __CLASS__, 'story_series' ) );
-		add_shortcode( 'story-collections', array( __CLASS__, 'story_collections' ) );
-		add_shortcode( 'more-from-author', array( __CLASS__, 'more_from_author' ) );
+		add_shortcode( 'fic-story-warnings', array( __CLASS__, 'story_warnings' ) );
+		add_shortcode( 'fic-story-tags', array( __CLASS__, 'story_visible_tags' ) );
+		add_shortcode( 'fic-story-age-badge', array( __CLASS__, 'story_age_badge' ) );
+		add_shortcode( 'fic-story-translations', array( __CLASS__, 'story_translations' ) );
+		add_shortcode( 'fic-story-series', array( __CLASS__, 'story_series' ) );
+		add_shortcode( 'fic-story-collections', array( __CLASS__, 'story_collections' ) );
+		add_shortcode( 'fic-author-more-stories', array( __CLASS__, 'more_from_author' ) );
 	}
 
 	/**
@@ -77,7 +77,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Custom Story Image shortcode
 	 *
-	 * [fictop-story-image]
+	 * [fic-story-cover]
 	 *
 	 * @since 2.1.0
 	 * @param array $atts Shortcode attributes.
@@ -95,7 +95,7 @@ class Fictop_Shortcodes_Story {
 				'size'  => 'full', // Allow size attribute for thumbnail
 			),
 			$atts,
-			'fictop-story-image'
+			'fic-story-cover'
 		);
 
 		// Sanitize attributes
@@ -129,7 +129,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Small cover shortcode, which decorates a page: the blurred background of a story, or next to a chapter title
 	 *
-	 * [story-cover-small]
+	 * [fic-story-cover-small]
 	 *
 	 * @since 1.0.39
 	 * @return string
@@ -146,7 +146,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story author link shortcode
 	 *
-	 * [story-author-link]
+	 * [fic-story-author]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -189,7 +189,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story introduction shortcode
 	 *
-	 * [story-intro]
+	 * [fic-story-intro]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -227,7 +227,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story genres pills shortcode
 	 *
-	 * [story-genres-pills]
+	 * [fic-story-genres]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -269,7 +269,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story fandoms shortcode
 	 *
-	 * [story-fandoms]
+	 * [fic-story-fandoms]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -321,7 +321,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story language shortcode
 	 *
-	 * [story-language]
+	 * [fic-story-language]
 	 *
 	 * Displays the language associated with the story.
 	 * Always shows label with native name. Returns empty if no language set.
@@ -367,7 +367,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story translations shortcode
 	 *
-	 * [story-translations]
+	 * [fic-story-translations]
 	 *
 	 * Displays available translations as inline link (1 translation)
 	 * or dropdown (2+ translations) with globe icon.
@@ -420,7 +420,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Series of the story, with links to the previous and next story
 	 *
-	 * [story-series]
+	 * [fic-story-series]
 	 *
 	 * @since 2.8.0
 	 * @return string Series HTML.
@@ -460,7 +460,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Other stories by the author of the story, last updated first
 	 *
-	 * [more-from-author]
+	 * [fic-author-more-stories]
 	 *
 	 * @since 1.0.30
 	 * @return string HTML output. Empty when there are no other stories.
@@ -501,7 +501,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Collections of the story, with a form to add the story to one
 	 *
-	 * [story-collections]
+	 * [fic-story-collections]
 	 *
 	 * @since 2.9.0
 	 * @return string Collections HTML.
@@ -594,7 +594,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story status shortcode
 	 *
-	 * [story-status]
+	 * [fic-story-status]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -628,7 +628,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story publication date shortcode
 	 *
-	 * [story-publication-date]
+	 * [fic-story-published]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -640,7 +640,7 @@ class Fictop_Shortcodes_Story {
 			array(
 				'format' => get_option( 'date_format' ),
 			),
-			'story-publication-date'
+			'fic-story-published'
 		);
 
 		$story_id = Fictop_Shortcodes::get_current_story_id();
@@ -657,7 +657,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story last updated shortcode
 	 *
-	 * [story-last-updated]
+	 * [fic-story-updated]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -669,7 +669,7 @@ class Fictop_Shortcodes_Story {
 			array(
 				'format' => get_option( 'date_format' ),
 			),
-			'story-last-updated'
+			'fic-story-updated'
 		);
 
 		$story_id = Fictop_Shortcodes::get_current_story_id();
@@ -692,7 +692,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story word count estimate shortcode
 	 *
-	 * [story-word-count-estimate]
+	 * [fic-story-word-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -739,7 +739,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story chapters count shortcode
 	 *
-	 * [story-chapters]
+	 * [fic-story-chapter-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -777,7 +777,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story views shortcode
 	 *
-	 * [story-views]
+	 * [fic-story-view-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -810,7 +810,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story likes shortcode
 	 *
-	 * [story-likes]
+	 * [fic-story-like-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -838,7 +838,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story is featured shortcode
 	 *
-	 * [story-is-featured]
+	 * [fic-story-featured-badge]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -862,7 +862,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story warnings shortcode
 	 *
-	 * [story-warnings]
+	 * [fic-story-warnings]
 	 *
 	 * Displays content warnings associated with the story.
 	 * Shows "None declared" if no warnings are set.
@@ -880,7 +880,7 @@ class Fictop_Shortcodes_Story {
 				'link'         => 'true',  // Whether warning names are clickable filter links
 			),
 			$atts,
-			'story-warnings'
+			'fic-story-warnings'
 		);
 
 		$story_id = Fictop_Shortcodes::get_current_story_id();
@@ -952,7 +952,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story visible tags shortcode
 	 *
-	 * [story-visible-tags]
+	 * [fic-story-tags]
 	 *
 	 * Displays visible tags associated with the story.
 	 *
@@ -969,7 +969,7 @@ class Fictop_Shortcodes_Story {
 				'format'     => 'text',  // text|pills
 			),
 			$atts,
-			'story-visible-tags'
+			'fic-story-tags'
 		);
 
 		$story_id = Fictop_Shortcodes::get_current_story_id();
@@ -1042,7 +1042,7 @@ class Fictop_Shortcodes_Story {
 	/**
 	 * Story age badge shortcode
 	 *
-	 * [story-age-badge]
+	 * [fic-story-age-badge]
 	 *
 	 * Displays the derived age rating badge based on the story's warnings.
 	 * The age rating is determined by the highest min_age from all warnings.
@@ -1058,7 +1058,7 @@ class Fictop_Shortcodes_Story {
 				'show_label' => 'false',  // Show "Age Rating:" label
 			),
 			$atts,
-			'story-age-badge'
+			'fic-story-age-badge'
 		);
 
 		$story_id = Fictop_Shortcodes::get_current_story_id();

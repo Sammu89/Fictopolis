@@ -24,7 +24,7 @@ class Fictop_Home {
 	/**
 	 * Shortcode that shows the blocks.
 	 */
-	const SHORTCODE = 'fictop-home';
+	const SHORTCODE = 'fic-home';
 
 	/**
 	 * Texts that the site can write. While one is empty, the text of the plugin shows.
@@ -261,7 +261,7 @@ class Fictop_Home {
 	}
 
 	/**
-	 * Show the blocks: [fictop-home]
+	 * Show the blocks: [fic-home]
 	 *
 	 * @return string HTML output. A block with nothing to show is left out.
 	 */

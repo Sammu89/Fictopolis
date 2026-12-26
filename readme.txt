@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.88
+Stable tag: 1.0.89
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,12 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 == Changelog ==
 
+= 1.0.89 =
+* All the shortcodes have names of the same kind: fic- for general ones, and fic-story-, fic-chapter- and fic-author- for what belongs to a story, a chapter or an author. The old names no longer work.
+* The shortcode of a classification that the site created starts with fic-story-custom-, so it never has the name of another shortcode.
+* New widget with the stories that readers rated last. It takes the place of a shortcode.
+* On their own profile, people see a tab with their reading history. Nobody else sees it.
+
 = 1.0.88 =
 * Members are a normal WordPress table, with search, sorting, filters and actions for several people. The visibility in the list of stories is plain text.
 * Classifications no longer show shortcodes, and the page of a new classification explains the three formats with examples.
@@ -152,7 +158,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 = 1.0.82 =
 * The profile has the stories, the series and the public collections in tabs, and the numbers in one line.
 * Your own profile no longer offers to follow or report yourself. A line that only you see has the button to edit it.
-* New shortcodes: [author-summary] and [author-works].
+* New shortcodes: [fic-author-summary] and [fic-author-works].
 
 = 1.0.81 =
 * The dashboard has four tabs: Reading, Writing, Notifications and Account.
@@ -296,7 +302,7 @@ The plugin stores what members write and what readers do on the site, such as fo
 
 = 1.0.53 =
 * 42 shortcodes that repeated others, only printed an address or did not work were removed. The 73 that remain are listed in Documentation.
-* On a profile page, every author shortcode shows the numbers and stories of that member. Several were empty, and [author-stats] could show the numbers of someone else.
+* On a profile page, every author shortcode shows the numbers and stories of that member. Several were empty, and [fic-author-stats] could show the numbers of someone else.
 * The numbers and the list of stories of an author change as soon as something is published or deleted.
 * The number of chapters that visitors see no longer includes drafts.
 * The comment shortcodes show nothing on the wrong page, instead of an error message.

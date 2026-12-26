@@ -45,15 +45,15 @@ class Fictop_Shortcodes_Comments {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'story-comments', array( __CLASS__, 'story_comments' ) );
-		add_shortcode( 'chapter-comments', array( __CLASS__, 'chapter_comments' ) );
+		add_shortcode( 'fic-story-comments', array( __CLASS__, 'story_comments' ) );
+		add_shortcode( 'fic-chapter-comments', array( __CLASS__, 'chapter_comments' ) );
 	}
 
 	/**
 	 * Display story-specific comments section
 	 *
-	 * [story-comments]
-	 * [story-comments story_id="123"]
+	 * [fic-story-comments]
+	 * [fic-story-comments story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -70,7 +70,7 @@ class Fictop_Shortcodes_Comments {
 			array(
 				'story_id' => 0,
 			),
-			'story-comments'
+			'fic-story-comments'
 		);
 
 		// Get story ID
@@ -184,8 +184,8 @@ class Fictop_Shortcodes_Comments {
 	/**
 	 * Display chapter-specific comments section
 	 *
-	 * [chapter-comments]
-	 * [chapter-comments chapter_id="123"]
+	 * [fic-chapter-comments]
+	 * [fic-chapter-comments chapter_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -202,7 +202,7 @@ class Fictop_Shortcodes_Comments {
 			array(
 				'chapter_id' => 0,
 			),
-			'chapter-comments'
+			'fic-chapter-comments'
 		);
 
 		// Get chapter ID

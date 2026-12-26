@@ -25,15 +25,15 @@ These pages exist as real WordPress pages in `wp_posts` table:
 
 - **Login Page** (`/plugin_base_name/login/`)
   - Custom login form with username/email and password fields, password recovery link, CSRF protection
-  - Shortcode: `[fictop-login-form]`
+  - Shortcode: `[fic-login-form]`
 
 - **Register Page** (`/plugin_base_name/register/`)
   - Registration form with username, email and optional profile fields (display name, bio). It uses the registration of WordPress (`register_new_user()`), which emails a link to choose the password. With the Google reCAPTCHA keys set, the form asks for reCAPTCHA. The `register_form` and `registration_errors` hooks of WordPress work, so other captcha plugins do too
-  - Shortcode: `[fictop-register-form]`
+  - Shortcode: `[fic-register-form]`
 
 - **Password Reset Page** (`/plugin_base_name/password-reset/`)
   - Custom password recovery interface (not WordPress default)
-  - Shortcode: `[fictop-password-reset-form]`
+  - Shortcode: `[fic-password-reset-form]`
 
 - **Story Archive** (`/plugin_base_name/`)
   - Searchable, filterable list of all public stories with sorting options
@@ -111,7 +111,7 @@ An administrator chooses them in **Fictopolis > Appearance**, in the section of 
 - **"My layout"** is made in the block editor (see `Fictop_Own_Layouts`). Each page has at most one, a post of the type `fictop_layout`. The option `fictop_own_layouts` stores their IDs.
   - It starts as a draft with a copy of the layout in use. `Fictop_Own_Layouts::to_blocks()` turns the HTML into blocks: a new element or tag in a ready-made layout may need a change there.
   - Publishing it makes it the `custom` layout of the page. Going back to a ready-made one keeps it, and the editor can move it to the trash to start again.
-  - Saving takes out scripts, and refuses a chapter layout without `[fictop-chapter-content]`.
+  - Saving takes out scripts, and refuses a chapter layout without `[fic-chapter-content]`.
   - On the page, the parts of the ready-made layout lose the classes of the blocks, so that the theme does not change their spaces.
 - **Pieces** are the shortcodes with common names (see `Fictop_Pieces`). In the editor they are in the + button, as variations of the Shortcode block (`assets/js/admin/layout-pieces.js`). The Layout screen lists them with a button to copy each one.
 - The story lists have only ready-made layouts, one for computers and another for phones, which are style sheets (`assets/css/list-*.css`).

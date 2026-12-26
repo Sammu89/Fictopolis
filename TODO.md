@@ -133,3 +133,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Página inicial: quatro escolhas explicadas (página do Fictopolis, lista de histórias com a pesquisa avançada, uma página que já existe, artigos do WordPress) e o endereço onde abre. Bloco novo com um botão grande para ver todas as histórias.
 - [x] Avisos do site: o mesmo aspeto em todos. A resposta a uma ação aparece sempre no cimo da janela; o estado de uma página fica no cimo da página.
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.
+
+## 17. Nomes dos shortcodes (1.0.89)
+
+- [x] Todos os shortcodes com nomes uniformes: `fic-`, `fic-story-`, `fic-chapter-` e `fic-author-`.
+- [x] Widget com as histórias classificadas há pouco, em vez do shortcode.
+- [x] Histórico de leitura num separador do perfil, que só a própria pessoa vê.
+- [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.

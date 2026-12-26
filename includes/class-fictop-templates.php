@@ -377,9 +377,9 @@ class Fictop_Templates {
 	 */
 	public static function get_required_shortcodes_for_page( $page_slug ) {
 		$required_shortcodes = array(
-			'login'          => array( 'fictop-login-form' ),
-			'register'       => array( 'fictop-register-form' ),
-			'password-reset' => array( 'fictop-password-reset-form' ),
+			'login'          => array( 'fic-login-form' ),
+			'register'       => array( 'fic-register-form' ),
+			'password-reset' => array( 'fic-password-reset-form' ),
 			// 'stories' page no longer uses shortcodes - it loads template-story-index.php directly
 			// 'dashboard' page no longer uses shortcodes - it loads template-dashboard.php directly
 			// 'members' page no longer uses shortcodes - it loads template-user-list.php directly
@@ -855,10 +855,10 @@ class Fictop_Templates {
 	 */
 	public static function get_default_template_content( $page_slug ) {
 		$templates = array(
-			'main'           => '<!-- wp:shortcode -->[fictop-home]<!-- /wp:shortcode -->',
-			'login'          => '<!-- wp:paragraph --><p>[fictop-login-form]</p><!-- /wp:paragraph -->',
-			'register'       => '<!-- wp:paragraph --><p>[fictop-register-form]</p><!-- /wp:paragraph -->',
-			'password-reset' => '<!-- wp:paragraph --><p>[fictop-password-reset-form]</p><!-- /wp:paragraph -->',
+			'main'           => '<!-- wp:shortcode -->[fic-home]<!-- /wp:shortcode -->',
+			'login'          => '<!-- wp:paragraph --><p>[fic-login-form]</p><!-- /wp:paragraph -->',
+			'register'       => '<!-- wp:paragraph --><p>[fic-register-form]</p><!-- /wp:paragraph -->',
+			'password-reset' => '<!-- wp:paragraph --><p>[fic-password-reset-form]</p><!-- /wp:paragraph -->',
 			'stories'        => '', // Template file handles all content directly
 			'dashboard'      => '', // Template file handles all content directly
 			'members'        => '', // Template file handles all content directly

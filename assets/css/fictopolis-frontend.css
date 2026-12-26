@@ -2166,7 +2166,6 @@ input:disabled,
 
 /* Stat Lists */
 .fictop-top-rated,
-.fictop-recently-rated,
 .fictop-most-followed,
 .fictop-most-viewed,
 .fictop-trending {
@@ -2174,7 +2173,6 @@ input:disabled,
 }
 
 .fictop-top-rated h3,
-.fictop-recently-rated h3,
 .fictop-most-followed h3,
 .fictop-most-viewed h3,
 .fictop-trending h3 {

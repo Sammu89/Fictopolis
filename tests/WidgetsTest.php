@@ -64,6 +64,20 @@ class WidgetsTest extends Fictop_Test_Case {
 		$this->assertSame( '', $this->render( 'top_stories', array( 'order' => 'comment_count' ) ), 'Without comments it hides.' );
 	}
 
+	public function test_the_last_story_rated_goes_first() {
+		global $wpdb;
+		$this->assertSame( '', $this->render( 'rated_stories' ), 'Without ratings it hides.' );
+		Fictop_Cache::clear_all();
+		foreach ( array( 'Night Train' => 'INTERVAL 2 DAY', 'Slow Boat' => 'INTERVAL 1 HOUR' ) as $title => $age ) {
+			$chapters = Fictop_Shortcodes_Navigation::get_story_chapters( $this->stories[ $title ] );
+			$wpdb->query( "INSERT INTO {$wpdb->prefix}fictop_interactions (user_id, chapter_id, interaction_type, value, updated_at) VALUES ({$this->reader_id}, {$chapters[0]->ID}, 'rating', 4, NOW() - {$age})" ); // phpcs:ignore WordPress.DB.PreparedSQL
+			$wpdb->update( $wpdb->prefix . 'fictop_story_search_index', array( 'rating_avg_total' => 4 ), array( 'story_id' => $this->stories[ $title ] ) );
+		}
+		$html = $this->render( 'rated_stories' );
+		$this->assertStringContainsString( 'Night Train', $html );
+		$this->assertLessThan( strpos( $html, 'Night Train' ), strpos( $html, 'Slow Boat' ) );
+	}
+
 	public function test_blocked_and_hidden_stories_do_not_show() {
 		$this->assertStringContainsString( 'Slow Boat', $this->render( 'recent_stories' ) );
 		update_post_meta( $this->stories['Slow Boat'], '_fictop_story_blocked', 1 );

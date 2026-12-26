@@ -11,7 +11,7 @@ The search bar is a comprehensive filtering system that allows users to browse s
 ### 1. Shortcode Output Layer
 **File:** `includes/shortcodes/class-fictop-shortcodes-search.php`
 
-#### Main Shortcode: `[fictop-search-bar]`
+#### Main Shortcode: `[fic-search-bar]`
 Renders the complete search interface with 3 sections:
 
 **Section 1: Header & Title**
@@ -52,7 +52,7 @@ Contains:
 </div>
 ```
 
-#### Secondary Shortcode: `[fictop-story-archive]`
+#### Secondary Shortcode: `[fic-search-results]`
 Renders the story results grid:
 - Query built via `fictop_build_stories_query_args()`
 - Story cards displayed in grid

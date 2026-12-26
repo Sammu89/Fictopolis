@@ -31,13 +31,13 @@ class Fictop_Shortcodes_Buttons {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fictop-like-dislike', array( __CLASS__, 'like_dislike_buttons' ) );
+		add_shortcode( 'fic-chapter-like-dislike', array( __CLASS__, 'like_dislike_buttons' ) );
 	}
 
 	/**
 	 * Context-aware action buttons shortcode
 	 *
-	 * [fictopolis-action-buttons]
+	 * [fic-action-buttons]
 	 *
 	 * @since 2.0.0
 	 * @param array $atts Shortcode attributes.
@@ -135,7 +135,7 @@ class Fictop_Shortcodes_Buttons {
 	/**
 	 * Standalone like/dislike segmented buttons shortcode
 	 *
-	 * [fictop-like-dislike]
+	 * [fic-chapter-like-dislike]
 	 *
 	 * @since 2.0.0
 	 * @param array $atts Shortcode attributes.

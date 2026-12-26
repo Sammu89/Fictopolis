@@ -31,42 +31,42 @@ function fictop_get_default_chapter_view_template( $layout ) {
 <div class="fictop-chapter-page fictop-chapter-page--<?php echo esc_attr( $layout ); ?>">
 	<header class="fictop-chapter-header">
 		<div class="fictop-chapter-story">
-			<?php echo 'strip' === $layout ? '[story-cover-small]' : ''; ?>
+			<?php echo 'strip' === $layout ? '[fic-story-cover-small]' : ''; ?>
 
-			[fictop-story-title]
+			[fic-story-title]
 		</div>
-		[chapter-label]
-		<h1 class="fictop-chapter-title">[fictop-chapter-title with-badge]</h1>
+		[fic-chapter-label]
+		<h1 class="fictop-chapter-title">[fic-chapter-title with-badge]</h1>
 		<div class="fictop-chapter-meta">
-			[chapter-length]
-			<span class="fictop-published"><?php esc_html_e( 'Published', 'fictopolis' ); ?> [fictop-chapter-published]</span>
-			[fictop-chapter-updated with-label]
+			[fic-chapter-length]
+			<span class="fictop-published"><?php esc_html_e( 'Published', 'fictopolis' ); ?> [fic-chapter-published]</span>
+			[fic-chapter-updated with-label]
 		</div>
-		[fictop-chapter-image]
-		[chapter-translations]
+		[fic-chapter-image]
+		[fic-chapter-translations]
 	</header>
 
 	<div class="fictop-chapter-content">
-		[fictop-chapter-content]
+		[fic-chapter-content]
 	</div>
 
-	[fictopolis-action-buttons]
+	[fic-action-buttons]
 
 	<section class="fictop-chapter-rating" aria-labelledby="rating-heading">
 		<h2 id="rating-heading"><?php esc_html_e( 'Rate this chapter', 'fictopolis' ); ?></h2>
 		<div class="fictop-rating-row">
-			[chapter-rating-form]
-			[fictop-like-dislike]
+			[fic-chapter-rating-form]
+			[fic-chapter-like-dislike]
 		</div>
 	</section>
 
 	<div class="fictop-chapter-navigation">
-		[chapters-nav]
+		[fic-chapter-nav]
 	</div>
 
 	<section class="fictop-chapter-comments" aria-labelledby="comments-heading">
 		<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fictopolis' ); ?></h2>
-		[chapter-comments]
+		[fic-chapter-comments]
 	</section>
 </div>
 <?php
@@ -119,7 +119,7 @@ $template = Fictop_Layouts::get_template( 'chapter' );
 
 $enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 if ( ! $enable_comments ) {
-	$template = Fictop_Display::remove_part( (string) $template, 'fictop-chapter-comments', 'chapter-comments' );
+	$template = Fictop_Display::remove_part( (string) $template, 'fictop-chapter-comments', 'fic-chapter-comments' );
 }
 $template = Fictop_Display::filter_template( 'chapter', (string) $template );
 
@@ -227,5 +227,5 @@ fictop_render_moderation_controls( 'view-chapter', array(
 // Process shortcodes in the template
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
-$rendered_template = str_replace( '[fictopolis-action-buttons]', $action_buttons_markup, $rendered_template );
+$rendered_template = str_replace( '[fic-action-buttons]', $action_buttons_markup, $rendered_template );
 echo fictop_wrap_story_age_confirmation_gate( $rendered_template, $parent_story_id, 'chapter' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

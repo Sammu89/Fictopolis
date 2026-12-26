@@ -60,7 +60,7 @@ class DisplayTest extends Fictop_Test_Case {
 			foreach ( $parts as $item => $part ) {
 				if ( 'story' === $page && 'language' === $item ) {
 					// The list of taxonomies has the language, and hides it by itself.
-					$this->assertStringContainsString( '[story-taxonomies', $story );
+					$this->assertStringContainsString( '[fic-story-classifications', $story );
 				} elseif ( 'chapter' !== $page || 'updated' !== $item ) {
 					$this->assertStringContainsString( '' !== $part[0] ? $part[0] : '[' . $part[1], 'story' === $page ? $story : $chapter, "{$page}: {$item}" );
 				}
@@ -69,9 +69,9 @@ class DisplayTest extends Fictop_Test_Case {
 
 		$this->hide( 'story', array( 'views', 'cover' ) );
 		$filtered = Fictop_Display::filter_template( 'story', $story );
-		$this->assertStringNotContainsString( '[story-views]', $filtered );
+		$this->assertStringNotContainsString( '[fic-story-view-count]', $filtered );
 		$this->assertStringNotContainsString( '<figure', $filtered );
-		$this->assertStringContainsString( '[story-chapters]', $filtered );
+		$this->assertStringContainsString( '[fic-story-chapter-count]', $filtered );
 		$this->assertSame( substr_count( $filtered, '<div' ), substr_count( $filtered, '</div>' ) );
 
 		$this->hide( 'story', array( 'views', 'chapters', 'words', 'likes', 'followers', 'rating' ) );
@@ -79,20 +79,20 @@ class DisplayTest extends Fictop_Test_Case {
 
 		$this->hide( 'chapter', array( 'rating' ) );
 		$filtered = Fictop_Display::filter_template( 'chapter', $chapter );
-		$this->assertStringNotContainsString( '[chapter-rating-form]', $filtered );
-		$this->assertStringContainsString( '[chapters-nav]', $filtered );
+		$this->assertStringNotContainsString( '[fic-chapter-rating-form]', $filtered );
+		$this->assertStringContainsString( '[fic-chapter-nav]', $filtered );
 	}
 
 	public function test_more_from_author_lists_other_visible_stories() {
 		$story_id = $this->create_story( $this->author_id, 'This one' );
 		$GLOBALS['post'] = get_post( $story_id );
-		$this->assertSame( '', do_shortcode( '[more-from-author]' ) );
+		$this->assertSame( '', do_shortcode( '[fic-author-more-stories]' ) );
 
 		$this->create_chapter( $this->create_story( $this->author_id, 'Second story' ) );
 		$this->create_story( $this->author_id, 'Hidden story', 'draft' );
 		$this->create_chapter( $this->create_story( $this->create_user( 'other', 'fictopolis_author' ), 'Foreign story' ) );
 
-		$html = do_shortcode( '[more-from-author]' );
+		$html = do_shortcode( '[fic-author-more-stories]' );
 		$this->assertStringContainsString( 'Second story', $html );
 		foreach ( array( 'This one', 'Hidden story', 'Foreign story' ) as $title ) {
 			$this->assertStringNotContainsString( $title, $html );
