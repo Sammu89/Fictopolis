@@ -154,5 +154,5 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Capítulo: tipo em lista, número e título na mesma linha, «Publicar» e «Guardar rascunho», «Voltar à história» à direita.
 - [x] O primeiro capítulo publicado torna a história visível.
 - [x] Aviso do browser ao sair com alterações por guardar, no lugar do «Repor».
-- [ ] Primeiro capítulo agendado: falta o autor dizer se a história fica visível nessa data.
+- [x] Primeiro capítulo agendado: a história fica visível nessa data (1.0.92).
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.

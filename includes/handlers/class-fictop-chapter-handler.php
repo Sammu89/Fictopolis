@@ -190,7 +190,9 @@ class Fictop_Chapter_Handler {
 		}
 
 		if ( in_array( $chapter_status, array( 'publish', 'future' ), true ) && $story_id && function_exists( 'fictop_is_story_publicly_visible' ) && ! fictop_is_story_publicly_visible( $story_id ) ) {
-			$message .= ' ' . __( 'It will become visible to readers when the parent story is made visible.', 'fictopolis' );
+			$message .= ' ' . ( 'future' === $chapter_status && Fictop_Validation::will_story_show_with_chapter( $story_id, $chapter_id )
+				? __( 'The story becomes visible to readers with its first chapter.', 'fictopolis' )
+				: __( 'It will become visible to readers when the parent story is made visible.', 'fictopolis' ) );
 		}
 
 		return $message;
@@ -220,6 +222,9 @@ class Fictop_Chapter_Handler {
 		add_action( 'wp_ajax_fictop_check_last_chapter', array( __CLASS__, 'ajax_check_last_chapter' ) );
 
 		add_action( 'transition_post_status', array( __CLASS__, 'handle_scheduled_chapter_published' ), 5, 3 );
+
+		// After WordPress publishes the scheduled chapter, at priority 10.
+		add_action( 'publish_future_post', array( 'Fictop_Validation', 'show_story_with_first_chapter' ), 20 );
 
 		// Filter chapters by parent story status (hide chapters of draft stories on frontend)
 		add_action( 'pre_get_posts', array( __CLASS__, 'filter_chapters_by_story_status' ) );

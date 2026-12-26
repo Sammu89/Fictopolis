@@ -109,13 +109,9 @@
 				var dateField = document.getElementById('fictop_chapter_publish_date');
 				// Both are times of the site, so the timezone of the browser does not matter.
 				var isFuture = !!dateField && Date.parse(dateField.value + 'Z') > Date.parse(dateField.getAttribute('data-site-time') + 'Z') + performance.now();
-				var firstChapterNote = document.getElementById('first-chapter-note');
 				publishButton.innerHTML = isFuture
 					? getChapterButtonMarkup(__('Schedule', 'fictopolis'), 'dashicons-clock')
 					: getChapterButtonMarkup(__('Publish', 'fictopolis'), 'dashicons-yes-alt');
-				if (firstChapterNote) {
-					firstChapterNote.classList.toggle('screen-reader-text', isFuture);
-				}
 			}
 
 			var schedulingDateField = document.getElementById('fictop_chapter_publish_date');

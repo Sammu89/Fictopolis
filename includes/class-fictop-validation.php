@@ -398,6 +398,24 @@ class Fictop_Validation {
 	}
 
 	/**
+	 * Check if a hidden story becomes visible with its first chapter.
+	 *
+	 * @since 1.0.92
+	 * @param int $story_id   Story ID.
+	 * @param int $chapter_id The first chapter, not yet visible.
+	 * @return bool
+	 */
+	public static function will_story_show_with_chapter( $story_id, $chapter_id ) {
+		$missing_fields = self::can_publish_story( $story_id )['missing_fields'];
+		unset( $missing_fields['published_chapters'] );
+
+		return 'draft' === get_post_status( $story_id )
+			&& ! fictop_is_story_blocked( $story_id )
+			&& ! self::get_published_story_children( $story_id, $chapter_id )
+			&& ! $missing_fields;
+	}
+
+	/**
 	 * Show a hidden story when its first chapter becomes visible.
 	 *
 	 * A story that already has other visible chapters was hidden on purpose, so it stays hidden.
@@ -411,10 +429,7 @@ class Fictop_Validation {
 
 		if (
 			'publish' !== get_post_status( $chapter_id )
-			|| 'draft' !== get_post_status( $story_id )
-			|| fictop_is_story_blocked( $story_id )
-			|| self::get_published_story_children( $story_id, $chapter_id )
-			|| ! self::can_publish_story( $story_id )['can_publish']
+			|| ! self::will_story_show_with_chapter( $story_id, $chapter_id )
 		) {
 			return false;
 		}
