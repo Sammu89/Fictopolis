@@ -154,101 +154,41 @@ class Fictop_Moderation {
 	 * @return void
 	 */
 	private static function render_queue_tab() {
-		global $wpdb;
-
-		// Count reports by status (using standardized status values)
-		$reports_table = $wpdb->prefix . 'fictop_reports';
-		$pending_count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$reports_table} WHERE status = %s", 'pending' ) );
-		$blocked_count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$reports_table} WHERE status = %s", 'blocked' ) );
-		$dismissed_count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$reports_table} WHERE status = %s", 'dismissed' ) );
-		$total_count = $pending_count + $blocked_count + $dismissed_count;
-
-		// Get current status filter (standardized values)
-		$status_filter = isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : 'pending';
-		$allowed_statuses = array( 'all', 'pending', 'blocked', 'dismissed' );
-		$status_filter = in_array( $status_filter, $allowed_statuses, true ) ? $status_filter : 'pending';
-
+		$table = new Fictop_Moderation_Table();
+		$table->prepare_items();
+		$table->views();
 		?>
-		<p><?php esc_html_e( 'Review reports from users and decide whether to block the content, dismiss the report, or delete the report entry.', 'fictopolis' ); ?></p>
-
-		<!-- Status Filter Tabs -->
-		<ul class="subsubsub">
-			<li>
-				<a href="?page=fictopolis-moderation&tab=queue&status=pending" <?php echo 'pending' === $status_filter ? 'class="current"' : ''; ?>>
-					<?php
-					printf(
-						/* translators: %d: Number of pending reports */
-						esc_html__( 'Pending (%d)', 'fictopolis' ),
-						absint( $pending_count )
-					);
-					?>
-				</a> |
-			</li>
-			<li>
-				<a href="?page=fictopolis-moderation&tab=queue&status=blocked" <?php echo 'blocked' === $status_filter ? 'class="current"' : ''; ?>>
-					<?php
-					printf(
-						/* translators: %d: Number of blocked reports */
-						esc_html__( 'Blocked (%d)', 'fictopolis' ),
-						absint( $blocked_count )
-					);
-					?>
-				</a> |
-			</li>
-			<li>
-				<a href="?page=fictopolis-moderation&tab=queue&status=dismissed" <?php echo 'dismissed' === $status_filter ? 'class="current"' : ''; ?>>
-					<?php
-					printf(
-						/* translators: %d: Number of dismissed reports */
-						esc_html__( 'Dismissed (%d)', 'fictopolis' ),
-						absint( $dismissed_count )
-					);
-					?>
-				</a> |
-			</li>
-			<li>
-				<a href="?page=fictopolis-moderation&tab=queue&status=all" <?php echo 'all' === $status_filter ? 'class="current"' : ''; ?>>
-					<?php
-					printf(
-						/* translators: %d: Total number of reports */
-						esc_html__( 'All (%d)', 'fictopolis' ),
-						absint( $total_count )
-					);
-					?>
-				</a>
-			</li>
-		</ul>
-
-		<!-- WP_List_Table Implementation -->
-		<div class="fictop-moderation-table" style="margin-top: 20px; clear: both;">
+		<form method="get" id="fictop-reports-form">
+			<input type="hidden" name="page" value="fictopolis-moderation" />
+			<input type="hidden" name="status" value="<?php echo esc_attr( $table->get_status() ); ?>" />
 			<?php
-			// Create and display the WP_List_Table
-			$moderation_table = new Fictop_Moderation_Table();
-			$moderation_table->prepare_items();
+			$table->search_box( __( 'Search', 'fictopolis' ), 'reports' );
+			$table->display();
 			?>
-			<form method="get">
-				<input type="hidden" name="page" value="fictopolis-moderation" />
-				<input type="hidden" name="tab" value="queue" />
-				<input type="hidden" name="status" value="<?php echo esc_attr( $status_filter ); ?>" />
-				<?php
-				$moderation_table->display();
+		</form>
+
+		<details class="fictop-panel">
+			<summary class="fictop-panel-title"><h2><?php esc_html_e( 'What does each action do?', 'fictopolis' ); ?></h2></summary>
+			<?php
+			$actions = array(
+				__( 'Block', 'fictopolis' )               => __( 'Readers stop seeing it. The author gets the reason, can correct it and ask for it to come back.', 'fictopolis' ),
+				__( 'Ignore', 'fictopolis' )              => __( 'The reports close and the content stays as it is.', 'fictopolis' ),
+				__( 'Write to the author', 'fictopolis' ) => __( 'To ask for a change without blocking anything.', 'fictopolis' ),
+				__( 'Delete reports', 'fictopolis' )      => __( 'The reports leave the list. The content does not change.', 'fictopolis' ),
+			);
+			foreach ( $actions as $action => $text ) :
 				?>
-			</form>
-		</div>
-
-		<!-- Information Box -->
-		<div class="fictop-info-box box-warning" style="background: #e7f3ff; border: 1px solid #2196F3; border-radius: 4px; padding: 20px; margin-top: 30px;">
-			<h3><?php esc_html_e( 'Moderation Guidelines', 'fictopolis' ); ?></h3>
-			<ul style="margin-left: 20px; list-style-type: disc;">
-				<li><?php esc_html_e( 'Review each report carefully before taking action.', 'fictopolis' ); ?></li>
-				<li><?php esc_html_e( 'Use Block when the reported content should be restricted or hidden from readers.', 'fictopolis' ); ?></li>
-				<li><?php esc_html_e( 'Dismiss reports that are invalid or do not violate community guidelines.', 'fictopolis' ); ?></li>
-				<li><?php esc_html_e( 'Delete report only removes the moderation entry. It does not restore or change the content.', 'fictopolis' ); ?></li>
-				<li><?php esc_html_e( 'All moderation actions are logged with moderator stamps for accountability.', 'fictopolis' ); ?></li>
-			</ul>
-		</div>
-
+				<div class="fictop-option">
+					<div class="fictop-option-text">
+						<strong><?php echo esc_html( $action ); ?></strong>
+						<p><?php echo esc_html( $text ); ?></p>
+					</div>
+				</div>
+			<?php endforeach; ?>
+			<div class="fictop-option"><p><?php esc_html_e( 'The author never knows who sent the report. What moderators do stays in the Log.', 'fictopolis' ); ?></p></div>
+		</details>
 		<?php
+		fictop_enqueue_script( 'admin/reports', array( 'jquery', 'wp-i18n', 'fictopolis-admin' ) );
 	}
 
 	/**

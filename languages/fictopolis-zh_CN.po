@@ -130,6 +130,7 @@ msgstr "未找到分类法。"
 #: includes/admin/class-fictop-fandoms-admin.php:83
 #: includes/class-fictop-home.php:59
 #: includes/class-fictop-home.php:340
+#: includes/class-fictop-moderation.php:165
 #: includes/shortcodes/class-fictop-shortcodes-search.php:667
 #: includes/shortcodes/class-fictop-shortcodes-search.php:702
 #: includes/shortcodes/class-fictop-shortcodes-search.php:762
@@ -976,9 +977,11 @@ msgstr "发生错误，请重试。"
 msgid "Unblock"
 msgstr "解除屏蔽"
 
-#: includes/class-fictop-admin.php:344
-#: includes/class-fictop-admin.php:361
+#: includes/class-fictop-admin.php:286
+#: includes/class-fictop-admin.php:303
 #: includes/class-fictop-messages-table.php:547
+#: includes/class-fictop-moderation-table.php:169
+#: includes/class-fictop-moderation.php:175
 msgid "Ignore"
 msgstr "忽略"
 
@@ -999,10 +1002,10 @@ msgstr "正在加载对比..."
 msgid "Author Message"
 msgstr "作者留言"
 
-#: includes/class-fictop-admin.php:350
+#: includes/class-fictop-admin.php:292
+#: includes/class-fictop-moderation-table.php:629
 #: includes/class-fictop-privacy.php:192
 #: includes/class-fictop-privacy.php:244
-#: assets/js/fictopolis-admin.js:1062
 msgid "Message"
 msgstr "消息"
 
@@ -1097,39 +1100,10 @@ msgstr "请选择封禁原因。"
 msgid "Suspending..."
 msgstr "正在封禁..."
 
-#: includes/class-fictop-admin.php:375
-msgid "Report Message"
-msgstr "举报留言"
-
-#: includes/class-fictop-admin.php:376
-msgid "This report does not include a message."
-msgstr "此举报没有附带留言。"
-
-#: includes/class-fictop-admin.php:377
-msgid "Loading message..."
-msgstr "正在加载消息..."
-
-#: includes/class-fictop-admin.php:378
-#: includes/class-fictop-core.php:2066
-#: includes/class-fictop-core.php:2079
+#: includes/class-fictop-core.php:2072
+#: includes/class-fictop-core.php:2085
 msgid "Blocking..."
 msgstr "正在屏蔽..."
-
-#: includes/class-fictop-admin.php:379
-msgid "Dismiss this report?"
-msgstr "忽略此举报？"
-
-#: includes/class-fictop-admin.php:380
-msgid "Delete this report?"
-msgstr "删除此举报？"
-
-#: includes/class-fictop-admin.php:381
-msgid "Block this reported comment?"
-msgstr "屏蔽这条被举报的评论？"
-
-#: includes/class-fictop-admin.php:382
-msgid "Blacklist this reporter? They will no longer be able to submit reports."
-msgstr "将举报人加入黑名单？此人将无法再提交举报。"
 
 #: includes/class-fictop-admin.php:383
 msgid "Blacklist this author? They will no longer be able to send moderation messages."
@@ -1593,16 +1567,14 @@ msgstr "您已举报过此版本的内容。内容有重大更新后，您可以
 msgid "Report submitted successfully. Thank you for helping keep our community safe."
 msgstr "举报已提交。感谢您帮助维护社区安全。"
 
-#: includes/class-fictop-ajax-handlers.php:1549
 #: includes/functions.php:108
-#: assets/js/fictopolis-interactions.js:1944
+#: assets/js/fictopolis-interactions.js:1799
 msgid "Inappropriate Content"
 msgstr "不当内容"
 
-#: includes/class-fictop-ajax-handlers.php:1551
 #: includes/functions.php:111
-#: includes/functions.php:5963
-#: assets/js/fictopolis-interactions.js:1948
+#: includes/functions.php:5943
+#: assets/js/fictopolis-interactions.js:1803
 msgid "Other"
 msgstr "其他"
 
@@ -1887,20 +1859,17 @@ msgstr "屏蔽原因无效。"
 msgid "Additional block details must be 500 characters or fewer."
 msgstr "屏蔽的补充说明不能超过 500 个字符。"
 
-#: includes/class-fictop-ajax-handlers.php:2195
-#: includes/class-fictop-moderation-table.php:1139
+#: includes/class-fictop-ajax-handlers.php:2206
 msgid "Chapter blocked successfully."
 msgstr "章节已屏蔽。"
 
-#: includes/class-fictop-ajax-handlers.php:2200
-#: includes/class-fictop-core.php:2070
+#: includes/class-fictop-ajax-handlers.php:2211
+#: includes/class-fictop-core.php:2076
 #: includes/class-fictop-messages-table.php:397
-#: includes/class-fictop-moderation-table.php:305
-#: includes/class-fictop-moderation-table.php:754
 #: includes/class-fictop-stories-table.php:323
-#: templates/template-chapter-form.php:438
-#: templates/template-dashboard.php:499
-#: templates/template-dashboard.php:510
+#: templates/template-chapter-form.php:440
+#: templates/template-dashboard.php:500
+#: templates/template-dashboard.php:511
 #: templates/template-story-form.php:404
 #: templates/template-story-form.php:1471
 msgid "Blocked"
@@ -2349,8 +2318,9 @@ msgid "Date"
 msgstr "日期"
 
 #: includes/class-fictop-blocks-table.php:167
-#: includes/class-fictop-comments.php:503
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1145
+#: includes/class-fictop-comments.php:505
+#: includes/class-fictop-moderation-table.php:288
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1142
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:171
 #: includes/shortcodes/class-fictop-shortcodes-comments.php:303
 msgid "Comment"
@@ -2367,18 +2337,16 @@ msgstr "处理人"
 
 #: includes/class-fictop-blocks-table.php:176
 #: includes/class-fictop-messages-table.php:121
-#: includes/class-fictop-moderation-table.php:63
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
 #: templates/template-collection-form.php:122
-#: templates/template-dashboard.php:474
-#: templates/template-dashboard.php:643
-#: templates/template-dashboard.php:720
+#: templates/template-dashboard.php:475
+#: templates/template-dashboard.php:644
+#: templates/template-dashboard.php:721
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
 #: templates/template-story-form.php:1486
-#: assets/js/fictopolis-admin.js:264
-#: assets/js/fictopolis-admin.js:1070
+#: assets/js/fictopolis-admin.js:224
 msgid "Title"
 msgstr "标题"
 
@@ -2431,14 +2399,11 @@ msgstr "作者 #%d"
 
 #. translators: %d: user ID
 #: includes/class-fictop-blocks-table.php:491
-#: includes/class-fictop-moderation-table.php:545
 #, php-format
 msgid "User #%d"
 msgstr "用户 #%d"
 
 #: includes/class-fictop-blocks-table.php:503
-#: includes/class-fictop-moderation-table.php:581
-#: includes/class-fictop-moderation-table.php:937
 msgid "Guest"
 msgstr "访客"
 
@@ -2469,7 +2434,6 @@ msgstr "（无作品标题）"
 
 #. translators: %s: story title
 #: includes/class-fictop-blocks-table.php:533
-#: includes/class-fictop-moderation-table.php:331
 #, php-format
 msgid "Story: %s"
 msgstr "作品：%s"
@@ -3169,12 +3133,11 @@ msgstr "选择“其他”时，请提供更多详情。"
 msgid "Reported"
 msgstr "已举报"
 
-#: includes/class-fictop-core.php:2033
-#: includes/class-fictop-moderation-table.php:49
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:759
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:760
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1160
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1161
+#: includes/class-fictop-core.php:2041
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:757
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1157
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1158
 msgid "Report"
 msgstr "举报"
 
@@ -3314,9 +3277,8 @@ msgstr "显示更多"
 msgid "Clear all"
 msgstr "全部清除"
 
-#: includes/class-fictop-core.php:2114
-#: includes/class-fictop-moderation-table.php:655
-#: templates/template-dashboard.php:852
+#: includes/class-fictop-core.php:2120
+#: templates/template-dashboard.php:853
 #: assets/js/fictopolis-frontend.js:2035
 msgid "Dismiss"
 msgstr "关闭"
@@ -3365,10 +3327,8 @@ msgstr "移除翻译链接"
 msgid "Remove co-author"
 msgstr "移除合著者"
 
-#: includes/class-fictop-core.php:2263
-#: includes/class-fictop-moderation-table.php:304
-#: includes/class-fictop-moderation-table.php:753
-#: includes/class-fictop-moderation.php:529
+#: includes/class-fictop-core.php:2269
+#: includes/class-fictop-moderation.php:469
 #: templates/template-story-form.php:810
 #: templates/template-story-form.php:1468
 msgid "Pending"
@@ -4830,8 +4790,6 @@ msgstr "将“Fanfiction”添加到所选菜单的末尾，其中包含作品�
 
 #: includes/class-fictop-messages-table.php:123
 #: includes/class-fictop-messages-table.php:452
-#: includes/class-fictop-moderation-table.php:66
-#: includes/class-fictop-moderation-table.php:591
 msgid "View message"
 msgstr "查看消息"
 
@@ -4854,14 +4812,10 @@ msgid "(Deleted User)"
 msgstr "（用户已删除）"
 
 #: includes/class-fictop-messages-table.php:347
-#: includes/class-fictop-moderation-table.php:551
-#: includes/class-fictop-moderation-table.php:569
 msgid "Blacklisted"
 msgstr "已在黑名单"
 
 #: includes/class-fictop-messages-table.php:352
-#: includes/class-fictop-moderation-table.php:557
-#: includes/class-fictop-moderation-table.php:574
 msgid "Blacklist"
 msgstr "黑名单"
 
@@ -4874,12 +4828,10 @@ msgid "Profile chat"
 msgstr "个人资料对话"
 
 #: includes/class-fictop-messages-table.php:390
-#: includes/class-fictop-moderation-table.php:432
 msgid "Story:"
 msgstr "作品："
 
 #: includes/class-fictop-messages-table.php:390
-#: includes/class-fictop-moderation-table.php:434
 msgid "Chapter:"
 msgstr "章节："
 
@@ -5053,25 +5005,14 @@ msgstr "已处理"
 msgid "%s ago"
 msgstr "%s前"
 
-#: includes/admin/class-fictop-options-admin.php:151
+#: includes/admin/class-fictop-options-admin.php:301
 #: includes/class-fictop-admin.php:100
 #: includes/class-fictop-admin.php:111
-#: includes/class-fictop-moderation-table.php:50
 #: includes/class-fictop-moderation.php:103
 msgid "Reports"
 msgstr "举报"
 
-#: includes/class-fictop-moderation-table.php:64
-#: assets/js/fictopolis-admin.js:1071
-msgid "Reported by"
-msgstr "举报人"
-
-#: includes/class-fictop-moderation-table.php:65
-msgid "Report reason"
-msgstr "举报原因"
-
-#: includes/class-fictop-moderation-table.php:67
-#: includes/class-fictop-moderation.php:331
+#: includes/class-fictop-moderation.php:271
 #: includes/class-fictop-privacy.php:255
 msgid "Action"
 msgstr "操作"
@@ -5079,59 +5020,6 @@ msgstr "操作"
 #: includes/class-fictop-moderation-table.php:88
 msgid "No reports found."
 msgstr "未找到举报。"
-
-#: includes/class-fictop-moderation-table.php:306
-#: includes/class-fictop-moderation-table.php:755
-msgid "Dismissed"
-msgstr "已忽略"
-
-#: includes/class-fictop-moderation-table.php:328
-msgid "(Deleted story)"
-msgstr "（作品已删除）"
-
-#: includes/class-fictop-moderation-table.php:341
-msgid "(Deleted chapter)"
-msgstr "（章节已删除）"
-
-#. translators: %s: chapter title
-#: includes/class-fictop-moderation-table.php:344
-#, php-format
-msgid "Chapter: %s"
-msgstr "章节：%s"
-
-#: includes/class-fictop-moderation-table.php:354
-msgid "(Deleted collection)"
-msgstr "（合集已删除）"
-
-#. translators: %s: collection title
-#: includes/class-fictop-moderation-table.php:356
-#, php-format
-msgid "Collection: %s"
-msgstr "合集：%s"
-
-#: includes/class-fictop-moderation-table.php:365
-#: includes/class-fictop-moderation-table.php:374
-msgid "(Deleted context)"
-msgstr "（所在内容已删除）"
-
-#. translators: %s: title of the commented content
-#: includes/class-fictop-moderation-table.php:367
-#: includes/class-fictop-moderation-table.php:377
-#, php-format
-msgid "Comment on: %s"
-msgstr "评论于：%s"
-
-#: includes/class-fictop-moderation-table.php:422
-msgid "View Details"
-msgstr "查看详情"
-
-#: includes/class-fictop-moderation-table.php:436
-msgid "Comment on:"
-msgstr "评论于："
-
-#: includes/class-fictop-moderation-table.php:438
-msgid "Collection:"
-msgstr "合集："
 
 #: includes/class-fictop-moderation-table.php:513
 #: includes/class-fictop-pieces.php:55
@@ -5163,50 +5051,16 @@ msgid "Chapter"
 msgid_plural "Chapters"
 msgstr[0] "章节"
 
-#: includes/class-fictop-moderation-table.php:591
-msgid "View comment"
-msgstr "查看评论"
-
 #. translators: %s: moderator name
 #: includes/class-fictop-moderation-table.php:608
 #, php-format
 msgid "Blocked by %s"
 msgstr "由 %s 屏蔽"
 
-#. translators: %s: moderator name
-#: includes/class-fictop-moderation-table.php:610
-#, php-format
-msgid "Dismissed by %s"
-msgstr "由 %s 忽略"
-
 #: includes/class-fictop-moderation-table.php:641
 #: templates/template-collection-form.php:40
 msgid "Edit Collection"
 msgstr "编辑合集"
-
-#: includes/class-fictop-moderation-table.php:660
-msgid "Delete report"
-msgstr "删除举报"
-
-#: includes/class-fictop-moderation-table.php:705
-msgid "Block content"
-msgstr "屏蔽内容"
-
-#: includes/class-fictop-moderation-table.php:706
-msgid "Block reason"
-msgstr "屏蔽原因"
-
-#: includes/class-fictop-moderation-table.php:708
-msgid "Internal Note"
-msgstr "内部备注"
-
-#: includes/class-fictop-moderation-table.php:709
-msgid "Send Author Message"
-msgstr "给作者发消息"
-
-#: includes/class-fictop-moderation-table.php:710
-msgid "Confirm Block"
-msgstr "确认屏蔽"
 
 #: includes/class-fictop-moderation-table.php:824
 msgid "All types"
@@ -5246,27 +5100,10 @@ msgstr "作品"
 msgid "Collections"
 msgstr "合集"
 
-#: includes/class-fictop-moderation-table.php:841
-msgid "All registered reporters"
-msgstr "所有已注册的举报人"
-
-#: includes/class-fictop-moderation-table.php:921
-#: assets/js/fictopolis-admin.js:1066
-msgid "Reporter message"
-msgstr "举报人留言"
-
-#: includes/class-fictop-moderation-table.php:929
-msgid "Comment content"
-msgstr "评论内容"
-
 #: includes/class-fictop-moderation-table.php:1038
 #: includes/class-fictop-taxonomies-admin.php:666
 msgid "Permission denied."
 msgstr "权限被拒绝。"
-
-#: includes/class-fictop-moderation-table.php:1048
-msgid "Invalid report ID."
-msgstr "举报 ID 无效。"
 
 #: includes/class-fictop-moderation-table.php:1054
 #: includes/class-fictop-moderation-table.php:1168
@@ -5297,48 +5134,9 @@ msgstr "内部备注：%s"
 msgid "Author message: %s"
 msgstr "给作者的消息：%s"
 
-#: includes/class-fictop-moderation-table.php:1089
-#: includes/class-fictop-moderation-table.php:1114
-msgid "This report cannot be blocked."
-msgstr "无法屏蔽此举报的内容。"
-
-#: includes/class-fictop-moderation-table.php:1109
-#: includes/class-fictop-moderation-table.php:1110
-msgid "Comment blocked successfully."
-msgstr "评论已屏蔽。"
-
-#: includes/class-fictop-moderation-table.php:1122
-msgid "Failed to block the reported content."
-msgstr "无法屏蔽被举报的内容。"
-
-#. translators: 1: content type, 2: content title, 3: moderator message
-#: includes/class-fictop-moderation-table.php:1129
-#, php-format
-msgid "Your %1$s \"%2$s\" has been blocked. Moderator message: %3$s"
-msgstr "您的内容（%1$s）“%2$s”已被屏蔽。版主留言：%3$s"
-
-#: includes/class-fictop-moderation-table.php:1139
-msgid "Story blocked successfully."
-msgstr "作品已屏蔽。"
-
-#: includes/class-fictop-moderation-table.php:1150
-msgid "This report cannot be dismissed."
-msgstr "无法忽略此举报。"
-
-#: includes/class-fictop-moderation-table.php:1158
-#: includes/class-fictop-moderation-table.php:1159
-#: includes/class-fictop-moderation.php:629
+#: includes/class-fictop-moderation.php:569
 msgid "Report dismissed successfully."
 msgstr "举报已忽略。"
-
-#: includes/class-fictop-moderation-table.php:1173
-msgid "Failed to delete the report."
-msgstr "无法删除举报。"
-
-#: includes/class-fictop-moderation-table.php:1178
-#: includes/class-fictop-moderation-table.php:1179
-msgid "Report deleted successfully."
-msgstr "举报已删除。"
 
 #: includes/class-fictop-moderation-table.php:1190
 msgid "No reporter data was provided."
@@ -5434,58 +5232,6 @@ msgstr "作者消息"
 msgid "Log"
 msgstr "日志"
 
-#: includes/class-fictop-moderation.php:172
-msgid "Review reports from users and decide whether to block the content, dismiss the report, or delete the report entry."
-msgstr "审核用户举报，并决定是屏蔽内容、忽略举报还是删除举报。"
-
-#. translators: %d: Number of pending reports
-#: includes/class-fictop-moderation.php:181
-#, php-format
-msgid "Pending (%d)"
-msgstr "待处理（%d）"
-
-#. translators: %d: Number of blocked reports
-#: includes/class-fictop-moderation.php:192
-#, php-format
-msgid "Blocked (%d)"
-msgstr "已屏蔽（%d）"
-
-#. translators: %d: Number of dismissed reports
-#: includes/class-fictop-moderation.php:203
-#, php-format
-msgid "Dismissed (%d)"
-msgstr "已忽略（%d）"
-
-#. translators: %d: Total number of reports
-#: includes/class-fictop-moderation.php:214
-#, php-format
-msgid "All (%d)"
-msgstr "全部（%d）"
-
-#: includes/class-fictop-moderation.php:241
-msgid "Moderation Guidelines"
-msgstr "版务指南"
-
-#: includes/class-fictop-moderation.php:243
-msgid "Review each report carefully before taking action."
-msgstr "处理前请仔细分析每条举报。"
-
-#: includes/class-fictop-moderation.php:244
-msgid "Use Block when the reported content should be restricted or hidden from readers."
-msgstr "当被举报的内容应受限制或对读者隐藏时，请使用“屏蔽”。"
-
-#: includes/class-fictop-moderation.php:245
-msgid "Dismiss reports that are invalid or do not violate community guidelines."
-msgstr "忽略无效或未违反社区规则的举报。"
-
-#: includes/class-fictop-moderation.php:246
-msgid "Delete report only removes the moderation entry. It does not restore or change the content."
-msgstr "删除举报只会移除版务条目，不会恢复或更改内容。"
-
-#: includes/class-fictop-moderation.php:247
-msgid "All moderation actions are logged with moderator stamps for accountability."
-msgstr "所有版务操作都会连同版主姓名一起记录。"
-
 #: includes/class-fictop-moderation.php:291
 msgid "View the history of moderation actions including bans, unbans, story/chapter restrictions, blacklist changes, and author-message decisions."
 msgstr "查看版务操作历史：封禁、作品和章节限制、黑名单变动以及对作者消息的处理。"
@@ -5516,10 +5262,11 @@ msgstr "消息操作"
 msgid "All Targets"
 msgstr "所有目标"
 
-#: includes/class-fictop-moderation.php:333
+#: includes/class-fictop-moderation-table.php:122
+#: includes/class-fictop-moderation-table.php:588
+#: includes/class-fictop-moderation.php:273
 #: includes/class-fictop-privacy.php:230
 #: includes/class-fictop-privacy.php:256
-#: assets/js/fictopolis-admin.js:1072
 msgid "Reason"
 msgstr "原因"
 
@@ -6451,6 +6198,7 @@ msgstr "放在一个框中的数字"
 msgid "Different stories that are read in order"
 msgstr "按顺序阅读的不同作品"
 
+#: includes/class-fictop-moderation-table.php:287
 #: includes/class-fictop-post-types.php:223
 msgid "Collection"
 msgstr "合集"
@@ -7299,6 +7047,7 @@ msgstr "查看"
 msgid "Are you sure you want to delete this story and all its chapters?"
 msgstr "确定要删除此作品及其所有章节吗？"
 
+#: includes/class-fictop-moderation-table.php:484
 #: includes/class-fictop-stories-table.php:218
 msgid "[Deleted User]"
 msgstr "[已删除的用户]"
@@ -8155,7 +7904,9 @@ msgstr "已封禁"
 msgid "%s (me)"
 msgstr "%s（我）"
 
+#. translators: %s: title of the content
 #. translators: %s: name of a member
+#: includes/class-fictop-moderation-table.php:368
 #: includes/class-fictop-users-admin.php:336
 #, php-format
 msgid "Choose %s"
@@ -13784,3 +13535,231 @@ msgstr "错误消息，因为其中可能含有个人数据。"
 #: includes/class-fictop-usage-statistics.php:364
 msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
 msgstr "关闭后，网站会请求删除已发送的统计信息。否则，它们会在 24 个月后删除。"
+
+#: includes/class-fictop-admin.php:317
+msgid "Stop accepting reports from this person? You can change it later in Blocks."
+msgstr "不再接受此人的举报？您以后可以在“屏蔽”中更改。"
+
+#: includes/class-fictop-moderation-table.php:77
+msgctxt "reports"
+msgid "To review"
+msgstr "待处理"
+
+#: includes/class-fictop-moderation-table.php:78
+msgctxt "reports"
+msgid "Blocked"
+msgstr "已屏蔽"
+
+#: includes/class-fictop-moderation-table.php:79
+msgctxt "reports"
+msgid "Ignored"
+msgstr "已忽略"
+
+#: includes/class-fictop-moderation-table.php:80
+msgctxt "reports"
+msgid "All"
+msgstr "全部"
+
+#: includes/class-fictop-moderation-table.php:121
+msgid "What was reported"
+msgstr "被举报的内容"
+
+#: includes/class-fictop-moderation-table.php:123
+msgid "Who reported it"
+msgstr "举报人"
+
+#: includes/class-fictop-moderation-table.php:124
+msgctxt "date of the last report"
+msgid "Last"
+msgstr "最近一次"
+
+#: includes/class-fictop-moderation-table.php:170
+#: includes/class-fictop-moderation.php:177
+msgid "Delete reports"
+msgstr "删除举报"
+
+#. translators: 1: name of who wrote the comment, 2: title of the chapter or story
+#: includes/class-fictop-moderation-table.php:308
+#, php-format
+msgid "Comment by %1$s, on “%2$s”"
+msgstr "%1$s 在《%2$s》的评论"
+
+#. translators: 1: title of the story, 2: name of the author
+#: includes/class-fictop-moderation-table.php:328
+#, php-format
+msgid "Chapter of “%1$s”, by %2$s"
+msgstr "《%1$s》的章节，作者：%2$s"
+
+#. translators: %s: name of the author
+#: includes/class-fictop-moderation-table.php:331
+#, php-format
+msgid "Story by %s"
+msgstr "故事，作者：%s"
+
+#. translators: %s: name of the owner
+#: includes/class-fictop-moderation-table.php:334
+#, php-format
+msgid "Collection by %s"
+msgstr "合集，创建者：%s"
+
+#: includes/class-fictop-moderation-table.php:405
+#: includes/class-fictop-moderation.php:176
+msgid "Write to the author"
+msgstr "写信给作者"
+
+#: includes/class-fictop-moderation-table.php:430
+#, php-format
+msgid "Ignored by %s"
+msgstr "已被 %s 忽略"
+
+#. translators: %s: number of reports
+#: includes/class-fictop-moderation-table.php:443
+#, php-format
+msgid "Read %s report"
+msgid_plural "Read %s reports"
+msgstr[0] "阅读 %s 条举报"
+
+#. translators: %s: number of people
+#: includes/class-fictop-moderation-table.php:461
+#, php-format
+msgid "%s more"
+msgstr "另外 %s 人"
+
+#. translators: %s: number of visitors without an account
+#: includes/class-fictop-moderation-table.php:465
+#, php-format
+msgid "%s visitor"
+msgid_plural "%s visitors"
+msgstr[0] "%s 位访客"
+
+#: includes/class-fictop-moderation-table.php:480
+msgid "Visitor"
+msgstr "访客"
+
+#: includes/class-fictop-moderation-table.php:519
+msgid "The comment:"
+msgstr "评论："
+
+#: includes/class-fictop-moderation-table.php:528
+msgid "Wrote nothing."
+msgstr "没有填写内容。"
+
+#. translators: %s: number of reports
+#: includes/class-fictop-moderation-table.php:535
+#, php-format
+msgid "And %s older reports."
+msgstr "还有 %s 条更早的举报。"
+
+#: includes/class-fictop-moderation-table.php:558
+msgid "Can no longer send reports"
+msgstr "已不能发送举报"
+
+#. translators: %s: name of who sent a report
+#: includes/class-fictop-moderation-table.php:567
+#, php-format
+msgid "Stop accepting reports from %s"
+msgstr "不再接受%s的举报"
+
+#: includes/class-fictop-moderation-table.php:567
+msgid "this visitor"
+msgstr "此访客"
+
+#: includes/class-fictop-moderation-table.php:586
+#: includes/class-fictop-moderation.php:174
+msgid "Readers stop seeing it. The author gets the reason, can correct it and ask for it to come back."
+msgstr "读者将看不到它。作者会收到原因，可以修改并申请恢复。"
+
+#: includes/class-fictop-moderation-table.php:596
+msgid "Message to the author (optional)"
+msgstr "给作者的留言（可选）"
+
+#: includes/class-fictop-moderation-table.php:600
+msgid "Note that only moderators see (optional)"
+msgstr "仅管理人员可见的备注（可选）"
+
+#. translators: %s: title of the content
+#: includes/class-fictop-moderation-table.php:624
+#, php-format
+msgid "About “%s”:"
+msgstr "关于《%s》："
+
+#: includes/class-fictop-moderation-table.php:627
+msgid "Nothing changes on the site, and the report stays open. The answer arrives in Author Messages. The author never knows who sent the report."
+msgstr "网站不会有任何变化，举报仍待处理。回复会出现在“作者消息”中。作者永远不会知道是谁举报的。"
+
+#: includes/class-fictop-moderation-table.php:633
+msgid "Send"
+msgstr "发送"
+
+#: includes/class-fictop-moderation-table.php:647
+msgid "All reasons"
+msgstr "所有原因"
+
+#. translators: %s: number of stories, chapters and comments
+#: includes/class-fictop-moderation-table.php:796
+#, php-format
+msgid "%s item blocked."
+msgid_plural "%s items blocked."
+msgstr[0] "已屏蔽 %s 项内容。"
+
+#. translators: %s: number of stories, chapters, collections and comments
+#: includes/class-fictop-moderation-table.php:798
+#, php-format
+msgid "Reports of %s item ignored."
+msgid_plural "Reports of %s items ignored."
+msgstr[0] "已忽略 %s 项内容的举报。"
+
+#. translators: %s: number of stories, chapters, collections and comments
+#: includes/class-fictop-moderation-table.php:800
+#, php-format
+msgid "Reports of %s item deleted."
+msgid_plural "Reports of %s items deleted."
+msgstr[0] "已删除 %s 项内容的举报。"
+
+#. translators: %s: number of stories, chapters, collections and comments
+#: includes/class-fictop-moderation-table.php:806
+#, php-format
+msgid "%s item did not change. Collections and deleted content cannot be blocked."
+msgid_plural "%s items did not change. Collections and deleted content cannot be blocked."
+msgstr[0] "%s 项内容没有变化。合集和已删除的内容无法屏蔽。"
+
+#. translators: 1: title of the story or chapter, 2: moderator message
+#: includes/class-fictop-moderation-table.php:919
+#, php-format
+msgid "\"%1$s\" was blocked. Moderator message: %2$s"
+msgstr "《%1$s》已被屏蔽。管理人员留言：%2$s"
+
+#: includes/class-fictop-moderation.php:171
+msgid "What does each action do?"
+msgstr "每个操作的作用"
+
+#: includes/class-fictop-moderation.php:175
+msgid "The reports close and the content stays as it is."
+msgstr "举报会关闭，内容保持不变。"
+
+#: includes/class-fictop-moderation.php:176
+msgid "To ask for a change without blocking anything."
+msgstr "无需屏蔽即可请作者修改。"
+
+#: includes/class-fictop-moderation.php:177
+msgid "The reports leave the list. The content does not change."
+msgstr "举报会从列表中消失。内容不变。"
+
+#: includes/class-fictop-moderation.php:188
+msgid "The author never knows who sent the report. What moderators do stays in the Log."
+msgstr "作者永远不会知道是谁举报的。管理人员的操作会保留在日志中。"
+
+#: assets/js/admin/reports.js:87
+msgid "Message sent."
+msgstr "消息已发送。"
+
+#: assets/js/admin/reports.js:98
+msgid "Choose an action and at least one row."
+msgstr "请选择一个操作和至少一行。"
+
+#. translators: %d: number of rows
+#: assets/js/admin/reports.js:104
+#, js-format
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] "%d 行"

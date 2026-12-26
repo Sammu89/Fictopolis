@@ -10,7 +10,7 @@ Fanfiction
 ├─ Members (everyone with an account, see below)
 ├─ Classifications (genres, status, warnings, fandoms, languages and the ones that the site creates)
 ├─ Settings > URLs and names (folder and address of each page)
-└─ Moderation Queue (View, approve, or delete reports) Reports are shown in form of entries, telling what was reported, why and by who. And have a check button that saves which admin or mod checked them as treated and what action they did (per writing) for log purposes
+└─ Reports (what readers reported, messages from authors, log and blocks, see below)
 text## Stories Page
 The Stories page displays a sortable, filterable table of all fanfiction stories:
 
@@ -119,18 +119,15 @@ The list of addresses, with the default of each one, is in `Fictop_URL_Schema::g
 
 What opens first (`Fictop_URL_Config::render_first_page_select()`) is in Settings > General.
 
-## Moderation Queue Page
-Displays all reported content in a sortable, filterable table. The reports are like messages sent via the report tab.
+## Reports (`Fictop_Moderation`)
+Four tabs: Reports, Author Messages, Log and Blocks.
 
-**Columns:**
-- View report.
-- Post Title (linked to view content).
-- Post Type (Story/Chapter icon or label).
-- Reported By (Username if logged in, or "Anonymous (IP: xxx.xxx.xxx.xxx)").
-- Date (when report was submitted).
-- Status (Pending/Reviewed/Dismissed).
+The Reports tab is a `WP_List_Table` (`Fictop_Moderation_Table`) with one row for each reported story, chapter, collection or comment, and status. It is made for hundreds of rows: 20 on each page, with search (title, text of the comment and author), sorting, and filters by type and reason.
+- "To review", "Blocked", "Ignored" and "All" count contents, and so do the menu and Home (`count_contents()`).
+- `fictop_reports.reason` has the key of `fictop_get_report_reason_labels()`, so each moderator reads it in their language.
+- The row after each content has its reports and the forms to block and to write to the author. `assets/js/admin/reports.js` shows them.
+- `Fictop_Moderation_Ajax::ajax_decide_reports()` blocks, ignores or deletes. It takes one or more rows, and works on all the reports of each one. Without a reason, as in the actions for several rows, a block has the reason of most reports.
+- Collections cannot be blocked: moderators edit or delete them.
+- "Write to the author" uses the direct conversation with moderation. The answer arrives in Author Messages.
 
-Statuses: Pending/Reviewed/Dismissed/Deleted (content removed).
-Actions: Resolved (marks reviewed), Dismissed (no action), Delete (removes the report, considered useless; does not remove content + report, just report).
-
-Log: "check button that saves which admin or mod checked them as treated and what action they did (per writing)"—meaning when admin clicks on Reviewed, a pop-up asks what they did exactly in a text field, and that is saved for reference and consultation.
+Everything that moderators decide stays in the Log.

@@ -227,7 +227,7 @@ class Fictop_Privacy {
 				'format' => function ( $row ) {
 					return array(
 						__( 'Content', 'fictopolis' )    => $row['reported_item_type'] . ' ' . $row['reported_item_id'],
-						__( 'Reason', 'fictopolis' )     => $row['reason'],
+						__( 'Reason', 'fictopolis' )     => fictop_get_block_reason_label( $row['reason'] ),
 						__( 'Details', 'fictopolis' )    => $row['details'],
 						__( 'IP address', 'fictopolis' ) => $row['reporter_ip'],
 						__( 'Date', 'fictopolis' )       => $row['created_at'],

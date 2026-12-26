@@ -90,7 +90,15 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Setas discretas para o capítulo anterior e o seguinte (1.0.68).
 - [x] Marcar, marcar como lido e os três pontos vêm logo depois do texto (1.0.68).
 
-## 13. Mais tarde
+## 13. Páginas com maquete aprovada
+
+- [x] Denúncias: a tabela do WordPress com uma linha por conteúdo, pesquisa, ordenação e ações para várias linhas. «Ignorar» em vez de «Está tudo bem» (1.0.78).
+- [ ] Histórias: ordenar por «Estado» não ordena nada. Corrigir só isso.
+- [ ] Ajuda, e no Início as ligações para O meu painel e O meu perfil, que saem do menu.
+- [ ] O meu painel.
+- [ ] O meu perfil.
+
+## 14. Mais tarde
 
 - [x] Três colunas: geral, história e capítulo. As duas últimas só substituem a geral quando têm widgets. O capítulo começa sem coluna (1.0.69).
 - [ ] Widgets novos, com maquete antes do código:

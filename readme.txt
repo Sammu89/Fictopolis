@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.77
+Stable tag: 1.0.78
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.78 =
+* Reports have one row for each story, chapter, collection or comment, with all its reports together. You can search, sort, filter by reason and choose several rows at once.
+* Ignore, instead of dismiss. A moderator can also write to the author from the report, without blocking anything.
+* On phones, the actions of the reports appear. Before, there was no way to reach them.
+* The reason of a report shows in the language of who reads it, not of who sent it.
 
 = 1.0.77 =
 * The addresses of the pages have their own tab, Settings > URLs and names.

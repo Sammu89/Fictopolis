@@ -355,18 +355,114 @@ class ModerationTest extends Fictop_Test_Case {
 		}
 	}
 
-	public function test_block_reason_follows_the_report_in_any_language() {
-		add_filter(
-			'gettext_fictopolis',
-			static function ( $translation, $text ) {
-				return 'Rating / Warning Mismatch' === $text ? 'Classificação errada' : $translation;
-			},
-			10,
-			2
-		);
+	private function report( $type, $id, $data = array() ) {
+		global $wpdb;
 
-		$this->assertSame( 'rating_mismatch', Fictop_Moderation_Table::get_default_block_reason( 'Classificação errada' ) );
-		$this->assertSame( 'harassment', Fictop_Moderation_Table::get_default_block_reason( 'Harassment or Bullying' ) );
-		$this->assertSame( 'other', Fictop_Moderation_Table::get_default_block_reason( 'Something else' ) );
+		$wpdb->insert(
+			$wpdb->prefix . 'fictop_reports',
+			$data + array(
+				'reported_item_id'   => $id,
+				'reported_item_type' => $type,
+				'reason'             => 'spam',
+				'details'            => '',
+				'status'             => 'pending',
+				'created_at'         => current_time( 'mysql' ),
+			)
+		);
+	}
+
+	private function decide( $decision, $contents, $data = array() ) {
+		return $this->ajax(
+			array( 'Fictop_Moderation_Ajax', 'ajax_decide_reports' ),
+			$data + array(
+				'nonce'    => wp_create_nonce( 'fictop_moderation_action' ),
+				'decision' => $decision,
+				'contents' => $contents,
+			)
+		);
+	}
+
+	private function get_reported( $query = array() ) {
+		$_GET     = $query;
+		$_REQUEST = $query;
+		$table    = new Fictop_Moderation_Table();
+		$table->prepare_items();
+
+		return array_map( 'intval', wp_list_pluck( $table->items, 'total', 'id' ) );
+	}
+
+	public function test_reports_have_one_row_for_each_content() {
+		set_current_screen( 'fictopolis' );
+		$first   = $this->create_story( $this->author, 'Apple' );
+		$second  = $this->create_story( $this->author, 'Zebra' );
+		$comment = self::factory()->comment->create( array( 'comment_post_ID' => $this->create_chapter( $first ), 'comment_content' => 'A rude thing', 'comment_author' => 'Juno' ) );
+		$this->report( 'fictopolis_story', $first, array( 'created_at' => '2026-01-03 10:00:00' ) );
+		$this->report( 'fictopolis_story', $first, array( 'created_at' => '2026-01-01 10:00:00', 'reason' => 'copyright' ) );
+		$this->report( 'fictopolis_story', $second, array( 'created_at' => '2026-01-02 10:00:00' ) );
+		$this->report( 'comment', $comment, array( 'created_at' => '2026-01-01 09:00:00', 'reason' => 'harassment' ) );
+		$this->report( 'fictopolis_story', $second, array( 'status' => 'dismissed' ) );
+
+		$this->assertSame( array( $first => 2, $second => 1, $comment => 1 ), $this->get_reported() );
+		$this->assertSame( array( $second => 1 ), $this->get_reported( array( 'status' => 'dismissed' ) ) );
+		$this->assertSame( array( 'pending' => 3, 'blocked' => 0, 'dismissed' => 1, 'all' => 4 ), Fictop_Moderation_Table::count_contents() );
+		$this->assertSame( 3, Fictop_Admin::get_pending_moderation_counts()['reports'] );
+
+		$this->assertSame( array( $second, $first ), array_slice( array_keys( $this->get_reported( array( 'orderby' => 'content', 'order' => 'desc' ) ) ), 0, 2 ) );
+		$this->assertSame( array( $comment => 1 ), $this->get_reported( array( 'report_type' => 'comment' ) ) );
+		$this->assertSame( array( $first => 2 ), $this->get_reported( array( 'report_reason' => 'copyright' ) ) );
+		$this->assertSame( array( $second => 1 ), $this->get_reported( array( 's' => 'zeb' ) ) );
+		$this->assertSame( array( $comment => 1 ), $this->get_reported( array( 's' => 'juno' ) ) );
+		$this->assertCount( 2, $this->get_reported( array( 's' => get_userdata( $this->author )->display_name ) ) );
+	}
+
+	public function test_a_decision_closes_all_the_reports_of_the_content() {
+		$story   = $this->create_story( $this->author );
+		$other   = $this->create_story( $this->author );
+		$chapter = $this->create_chapter( $other );
+		$this->report( 'fictopolis_story', $story );
+		$this->report( 'fictopolis_story', $story, array( 'reason' => 'copyright' ) );
+		$this->report( 'fictopolis_story', $story, array( 'reason' => 'copyright' ) );
+		$this->report( 'fictopolis_story', $other );
+		$this->report( 'fictopolis_chapter', $chapter );
+
+		$this->assertTrue( $this->decide( 'block', array( "fictopolis_story:$story:pending" ), array( 'author_message' => 'Please change it.' ) )['success'] );
+		$this->assertTrue( fictop_is_story_blocked( $story ) );
+		$this->assertSame( 'copyright', get_post_meta( $story, '_fictop_block_reason', true ) );
+		$this->assertCount( 3, Fictop_Moderation_Table::get_reports( 'fictopolis_story', $story, 'blocked' ) );
+
+		$this->assertTrue( $this->decide( 'dismiss', array( "fictopolis_story:$other:pending", "fictopolis_chapter:$chapter:pending" ) )['success'] );
+		$this->assertFalse( fictop_is_story_blocked( $other ) );
+		$this->assertSame( array( 'pending' => 0, 'blocked' => 1, 'dismissed' => 2, 'all' => 3 ), Fictop_Moderation_Table::count_contents() );
+
+		// What is decided does not change again, and only the reports on the screen are deleted.
+		$this->assertFalse( $this->decide( 'block', array( "fictopolis_story:$other:dismissed" ) )['success'] );
+		$this->report( 'fictopolis_story', $other );
+		$this->assertTrue( $this->decide( 'delete', array( "fictopolis_story:$other:dismissed" ) )['success'] );
+		$this->assertCount( 1, Fictop_Moderation_Table::get_reports( 'fictopolis_story', $other, 'pending' ) );
+
+		$actions = array_count_values( $this->get_log_actions() );
+		$this->assertSame( array( 1, 2, 1 ), array( $actions['block_manual'], $actions['report_dismissed'], $actions['report_deleted'] ) );
+	}
+
+	public function test_only_moderators_decide_reports() {
+		$story = $this->create_story( $this->author );
+		$this->report( 'fictopolis_story', $story );
+		wp_set_current_user( $this->author );
+
+		$this->assertFalse( $this->decide( 'dismiss', array( "fictopolis_story:$story:pending" ) )['success'] );
+		$this->assertSame( 1, Fictop_Moderation_Table::count_contents()['pending'] );
+	}
+
+	public function test_the_list_shows_what_was_deleted_and_what_cannot_be_blocked() {
+		set_current_screen( 'fictopolis' );
+		$this->report( 'fictopolis_story', 999999 );
+		$this->assertFalse( $this->decide( 'block', array( 'fictopolis_story:999999:pending' ) )['success'] );
+
+		ob_start();
+		Fictop_Moderation::render();
+		$html = ob_get_clean();
+		$this->assertStringContainsString( '(Deleted)', $html );
+		$this->assertStringContainsString( 'data-fictop-do="dismiss"', $html );
+		$this->assertStringNotContainsString( 'data-fictop-panel="block"', $html );
 	}
 }

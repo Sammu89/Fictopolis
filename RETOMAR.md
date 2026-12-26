@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.77**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.78**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.78, Denúncias:** continua a ser a tabela do WordPress, com uma linha por conteúdo denunciado (`Fictop_Moderation_Table`), pesquisa, ordenação, filtro por motivo e ações para várias linhas. Uma decisão fecha todas as denúncias do conteúdo (`Fictop_Moderation_Ajax::ajax_decide_reports()`). «Ignorar» é o nome escolhido pelo autor. Escrever ao autor usa a conversa direta que já existia. O motivo guarda-se como chave (`spam`, `copyright`…) e não no texto da língua de quem denunciou.
 - **1.0.77, Definições > URL e nomes, e Avançado:** os endereços das páginas têm um separador só deles. O Avançado diz que é para programadores, explica a hora dos scripts mais pesados e o «Reparar o site», e lista tudo o que as estatísticas enviam e não enviam. Acabam aqui as Definições do `TODO.md`.
 - **1.0.76, Definições > Exportar e importar:** diz o que cada cópia leva e não leva, e quando a usar. A cópia das definições leva também os títulos e textos das páginas do plugin e os modelos feitos no editor. Os ficheiros das histórias têm 50 MB, em vez de 100.
 - **1.0.75, Definições > reCAPTCHA:** era a Proteção. Escolhe-se o tipo das chaves, sempre visível ou invisível, porque o Google não aceita uma no lugar da outra. Tudo passa por `assets/js/recaptcha.js`. Os votos de visitantes precisam dele, uma vez por dia (`Fictop_AJAX_Handlers::check_anonymous_vote()`). O formulário de comentários dos visitantes não o mostrava, e as denúncias de quem tem conta falhavam com a opção de perguntar também a essas pessoas. **Falta** experimentar com chaves verdadeiras: foi visto com um Google a fingir.
@@ -76,7 +77,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 ### 4. Simplificar os ecrãs de administração
 
 - [ ] Seguir o `TODO.md`: as mudanças que o autor pediu depois de ver as páginas prontas. Onde for diferente do plano, vale o `TODO.md`.
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página), 9 (textos dos emails), 10 (CSS personalizado) e 11 (Membros). A página 12 (Classificações) também está feita. Faltam Denúncias, Ajuda, O meu painel, O meu perfil e os widgets novos, que esperam a aprovação das maquetes. **A lista de histórias não se refaz:** só mudou o nome, para Histórias.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página), 9 (textos dos emails), 10 (CSS personalizado) e 11 (Membros). A página 12 (Classificações) também está feita. As maquetes estão todas aprovadas (26 de dezembro de 2026). As Denúncias estão feitas. Faltam Ajuda e Início, O meu painel, O meu perfil e os widgets novos. **A lista de histórias não se refaz:** só mudou o nome, para Histórias.
 
 ## A saber
 
