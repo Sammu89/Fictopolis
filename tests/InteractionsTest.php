@@ -44,9 +44,13 @@ class InteractionsTest extends Fictop_Test_Case {
 	}
 
 	public function test_a_new_browser_keeps_what_the_account_did() {
+		global $wpdb;
+
 		$user_id = $this->create_user( 'reader' );
-		Fictop_Interactions::record_like( $this->chapter_id, $user_id );
-		Fictop_Interactions::record_rating( $this->chapter_id, 4, $user_id );
+		// record_like() commits, and the test could not undo it.
+		foreach ( array( 'like' => null, 'rating' => 4 ) as $type => $value ) {
+			$wpdb->insert( $wpdb->prefix . 'fictop_interactions', array( 'user_id' => $user_id, 'chapter_id' => $this->chapter_id, 'interaction_type' => $type, 'value' => $value ) );
+		}
 		$before = Fictop_Interactions::get_user_states( $user_id, array( $this->chapter_id ) );
 
 		Fictop_Interactions::receive_visitor_data( $user_id, array(), 'new-browser' );
