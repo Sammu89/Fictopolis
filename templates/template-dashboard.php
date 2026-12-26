@@ -38,6 +38,7 @@ if ( isset( $_POST['fictop_save_notification_settings'] ) &&
 ) {
 	Fictop_Notification_Preferences::save_from_request( $current_user->ID );
 	$notification_settings_saved = true;
+	Fictop_Flash_Messages::show_now( 'success', __( 'Settings saved successfully!', 'fictopolis' ) );
 }
 
 $notification_settings = Fictop_Notification_Preferences::get_settings( $current_user->ID );
@@ -47,7 +48,6 @@ $notification_settings = Fictop_Notification_Preferences::get_settings( $current
 if ( ! fictop_current_user_has_preview_cap( 'edit_fictopolis_stories' ) && ! $is_banned_user ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content"><?php esc_html_e( 'Access Denied: You do not have permission to view the author dashboard.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
@@ -81,22 +81,9 @@ if ( ! isset( $dashboard_tabs[ $dashboard_tab ] ) ) {
 ?>
 
 <?php
-// Inject flash messages and legacy URL errors into the dashboard alerts zone.
-add_action( 'fictop_page_alerts', function( $context ) {
-	if ( 'dashboard' !== $context ) {
-		return;
-	}
-
-	Fictop_Flash_Messages::render_messages();
-
-	if ( isset( $_GET['error'] ) ) {
-		printf(
-			"<div class='fictop-message fictop-message-error' role='alert'><span class='fictop-message-icon' aria-hidden='true'>&#10007;</span><span class='fictop-message-content'>%s</span><button class='fictop-message-close' aria-label='%s'>&times;</button></div>",
-			esc_html( sanitize_text_field( wp_unslash( $_GET['error'] ) ) ),
-			esc_attr__( 'Dismiss message', 'fictopolis' )
-		);
-	}
-} );
+if ( isset( $_GET['error'] ) ) {
+	Fictop_Flash_Messages::show_now( 'error', sanitize_text_field( wp_unslash( $_GET['error'] ) ) );
+}
 
 fictop_render_page_header( 'dashboard' );
 ?>

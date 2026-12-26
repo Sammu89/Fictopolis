@@ -28,7 +28,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] (1.0.70) Avisos e classificação etária, Fandoms e Línguas são opcionais e ligam-se ali.
 - [x] (1.0.70) Línguas explica que a mesma história pode ter traduções ligadas entre si, e que se desliga num site com uma só língua.
 - [x] (1.0.70) Classificações personalizadas, com o exemplo dos casais.
-- [x] (1.0.70) Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço e a shortcode de cada um ficam nas linhas da página geral.
+- [x] (1.0.70) Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço de cada um fica nas linhas da página geral. A shortcode saiu na 1.0.88.
 
 ## 5. Definições > Geral (nova)
 
@@ -122,3 +122,14 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Estatísticas: texto que explica porque são pedidas, e envio de dois em dois dias.
 - [ ] No fim do plugin: traduzir os textos novos para as outras oito línguas e o autor revê as traduções.
 - [x] Os moderadores aprovam ou recusam os comentários retidos, e as definições dizem onde estão as palavras que o WordPress bloqueia (1.0.86).
+
+## 16. Listas, aparência e avisos (1.0.88)
+
+- [x] Lista de histórias: a visibilidade é texto simples, sem etiqueta de cor.
+- [x] Membros: a tabela do WordPress, com pesquisa, ordenação, filtros e ações para várias pessoas.
+- [x] Classificações: sem shortcodes.
+- [x] Nova classificação: os três formatos com explicação, quando usar cada um e um desenho do que o autor vê.
+- [x] Aparência: um só modelo de cartões. Fandoms, capítulos, palavras, estado, idade e avaliação podem ficar só nos Detalhes.
+- [x] Página inicial: quatro escolhas explicadas (página do Fictopolis, lista de histórias com a pesquisa avançada, uma página que já existe, artigos do WordPress) e o endereço onde abre. Bloco novo com um botão grande para ver todas as histórias.
+- [x] Avisos do site: o mesmo aspeto em todos. A resposta a uma ação aparece sempre no cimo da janela; o estado de uma página fica no cimo da página.
+- [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.

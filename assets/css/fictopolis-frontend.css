@@ -172,9 +172,9 @@ body.admin-bar:has(#fictop-suspension-notice) {
 	right: 0;
 	padding: 15px 20px;
 	text-align: center;
-	background: #dc3232;
-	color: #fff;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	border-bottom: 1px solid color-mix(in srgb, var(--color-error) 40%, #fff);
+	background: color-mix(in srgb, var(--color-error) 8%, #fff);
+	color: var(--color-text);
 	z-index: 99998;
 	animation: fictop-notice-slide-down 0.3s ease-out;
 }
@@ -328,6 +328,11 @@ body.fictop-admin-bar-author-modal-open {
 	transform: none;
 	box-shadow: none;
 	pointer-events: none;
+}
+
+/* A click says that it needs a login */
+:is(#fictop, html) button.fictop-button.requires-login {
+	pointer-events: auto;
 }
 
 :is(#fictop, html) a.fictop-button:disabled,
@@ -2469,10 +2474,6 @@ input:disabled,
 	max-width: 480px;
 }
 
-:is(.fictop-login-form-wrapper, .fictop-register-form-wrapper, .fictop-password-reset-form-wrapper) .fictop-messages-container {
-	margin-bottom: 24px;
-}
-
 .fictop-field-description .char-count {
 	font-weight: 700;
 	color: var(--base-color);
@@ -2517,113 +2518,6 @@ input:disabled,
 /* High Contrast Mode */
 
 /* Reduced Motion */
-
-/* ============================================
-   AJAX NOTIFICATION STYLES
-   ============================================ */
-
-/* Base notification style */
-.fictop-ajax-notice {
-	display: flex;
-	align-items: center;
-	gap: var(--space-4);
-	padding: 16px 20px;
-	margin-bottom: 24px;
-	border-radius: var(--radius-lg);
-	border-left: 4px solid;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-	font-size: 15px;
-	font-weight: 500;
-	line-height: 1.5;
-	animation: slideInDown 0.3s ease-out;
-	position: relative;
-}
-
-/* Success notification */
-.fictop-notice-success {
-	background: var(--color-success);
-	border-left-color: var(--color-success);
-	color: var(--color-success);
-}
-
-/* Error notification */
-.fictop-error-message {
-	background: var(--color-error);
-	border-left-color: var(--color-error);
-	color: var(--color-error);
-}
-
-/* Info notification */
-.fictop-notice-info {
-	background: var(--color-info);
-	border-left-color: #17a2b8;
-	color: #17a2b8;
-}
-
-/* Warning notification */
-.fictop-notice-warning {
-	background: var(--color-warning);
-	border-left-color: var(--color-warning);
-	color: var(--color-warning);
-}
-
-/* Notice icon */
-.fictop-notice-icon {
-	flex-shrink: 0;
-	width: 24px;
-	height: 24px;
-	font-size: 20px;
-	font-weight: bold;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 50%;
-}
-
-/* Notice message */
-.fictop-notice-message {
-	flex: 1;
-}
-
-/* Close button */
-.fictop-notice-close {
-	flex-shrink: 0;
-	background: transparent;
-	border: none;
-	font-size: 24px;
-	line-height: 1;
-	padding: 0;
-	width: 24px;
-	height: 24px;
-	cursor: pointer;
-	opacity: 0.6;
-	transition: opacity 0.2s ease;
-	color: inherit;
-}
-
-.fictop-notice-close:hover,
-.fictop-notice-close:focus {
-	opacity: 1;
-	outline: none;
-}
-
-.fictop-notice-close:focus-visible {
-	outline: 2px solid currentColor;
-	outline-offset: 2px;
-	border-radius: 2px;
-}
-
-/* Slide in animation */
-@keyframes slideInDown {
-	from {
-		opacity: 0;
-		transform: translateY(-20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
 
 /* Responsive adjustments */
 
@@ -3662,28 +3556,6 @@ html.fictop-reading-mode-open body {
 	color: var(--color-text-muted);
 }
 
-.fictop-report-form-message {
-	display: none;
-	margin-top: 12px;
-	padding: 10px 12px;
-	border-radius: var(--radius-md);
-	font-size: 14px;
-}
-
-.fictop-report-form-message.error {
-	display: block;
-	background: #ffebee;
-	color: #b42318;
-	border: 1px solid #f5c2c7;
-}
-
-.fictop-report-form-message.success {
-	display: block;
-	background: #e8f5e9;
-	color: #1e6b34;
-	border: 1px solid #a5d6a7;
-}
-
 .fictop-age-gate-target {
 	position: relative;
 	transition: filter 0.2s ease, opacity 0.2s ease;
@@ -4364,124 +4236,6 @@ html.fictop-reading-mode-open body {
     50% { opacity: 1; }
 }
 
-/* ================================================
-   BALLOON NOTIFICATION SYSTEM
-   Cute cartoon-style balloon notifications that appear
-   above buttons without displacing other elements
-   ================================================ */
-
-.fictop-balloon-notification {
-    position: absolute;
-    bottom: calc(100% + 15px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: white;
-    color: var(--color-text);
-    padding: 10px 15px;
-    border-radius: var(--radius-lg);
-    border: 2px solid var(--accent-dark);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    font-size: 14px;
-    font-weight: 500;
-    white-space: normal;
-    width: max-content;
-    max-width: min(320px, calc(100vw - 32px));
-    margin-left: var(--fictop-balloon-shift, 0px);
-    z-index: 10000;
-    pointer-events: none;
-    opacity: 0;
-    animation: fictop-balloon-show 3s ease-in-out forwards;
-}
-
-/* Speech balloon tail/pointer */
-.fictop-balloon-notification::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: calc(50% - var(--fictop-balloon-shift, 0px));
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid var(--accent-dark);
-}
-
-/* Inner white triangle to create border effect */
-.fictop-balloon-notification::before {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: calc(50% - var(--fictop-balloon-shift, 0px));
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-top: 8px solid white;
-    z-index: 1;
-    margin-top: -2px;
-}
-
-/* Success variant */
-.fictop-balloon-notification.success {
-    border-color: var(--color-success);
-}
-
-.fictop-balloon-notification.success::after {
-    border-top-color: var(--color-success);
-}
-
-/* Error variant */
-.fictop-balloon-notification.error {
-    border-color: var(--color-error);
-    color: var(--color-error);
-}
-
-.fictop-balloon-notification.error::after {
-    border-top-color: var(--color-error);
-}
-
-/* Warning variant */
-.fictop-balloon-notification.warning {
-    border-color: var(--color-warning);
-    color: var(--color-warning);
-}
-
-.fictop-balloon-notification.warning::after {
-    border-top-color: var(--color-warning);
-}
-
-/* Info variant */
-.fictop-balloon-notification.info {
-    border-color: var(--color-teal);
-}
-
-.fictop-balloon-notification.info::after {
-    border-top-color: var(--color-teal);
-}
-
-/* Animation */
-@keyframes fictop-balloon-show {
-    0% {
-        opacity: 0;
-        transform: translateX(-50%) translateY(10px);
-    }
-    10% {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-    }
-    90% {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-    }
-    100% {
-        opacity: 0;
-        transform: translateX(-50%) translateY(-10px);
-    }
-}
-
-/* Mobile Responsive */
 /* Profile view: hide block post title on member profile pages */
 body.fictop-member-profile .wp-block-post-title {
 	display: none;
@@ -4726,160 +4480,138 @@ body.fictop-member-profile .wp-block-post-title {
 }
 
 /* ==========================================================================
-   Unified Messages Container
+   Notices
+
+   A notice about the page (blocked, hidden, no permission) goes at the top of the page and stays.
+   An answer to what the person did (saved, failed) goes in .fictop-messages, over the page.
    ========================================================================== */
 
-/**
- * Main container for all system messages
- * Empty by default, hidden when no messages
- */
-#fictop-messages,
-.fictop-messages-container {
-	margin-top: 20px;
-	min-height: 0;
-}
-
-/* Hide when empty */
-#fictop-messages:empty,
-.fictop-messages-container:empty {
-	display: none;
-}
-
-/**
- * Individual message styling
- */
-.fictop-message {
-	display: flex;
-	align-items: flex-start;
-	gap: var(--space-4);
-	padding: 14px 18px;
-	margin-bottom: 12px;
-	border-radius: var(--radius-md);
-	border-left: 4px solid;
-	background: white;
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-	transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.fictop-message:last-child {
-	margin-bottom: 0;
-}
-
-/* Message icon */
-.fictop-message-icon {
-	flex-shrink: 0;
-	width: 20px;
-	height: 20px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 14px;
-	font-weight: bold;
-}
-
-/* Message content */
-.fictop-message-content {
-	flex: 1;
-	font-size: 14px;
+.fictop-message,
+.fictop-block-notice {
+	--fictop-notice-color: var(--color-info);
+	box-sizing: border-box;
+	padding: 16px 18px;
+	border: 1px solid color-mix(in srgb, var(--fictop-notice-color) 40%, #fff);
+	border-radius: var(--fictop-radius);
+	background: color-mix(in srgb, var(--fictop-notice-color) 8%, #fff);
+	color: var(--color-text);
+	font-size: 15px;
 	line-height: 1.5;
 }
 
-.fictop-message-content p {
-	margin: 0 0 8px 0;
+.fictop-message {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 26px;
 }
 
-.fictop-message-content p:last-child {
-	margin-bottom: 0;
+.fictop-message-success {
+	--fictop-notice-color: var(--color-success);
 }
 
-.fictop-message-content ul {
-	margin: 8px 0 0 0;
+.fictop-message-error,
+.fictop-block-notice {
+	--fictop-notice-color: var(--color-error);
+}
+
+.fictop-message-warning,
+.fictop-block-notice.is-waiting {
+	--fictop-notice-color: #d9a21b;
+}
+
+.fictop-message-content {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fictop-message-content > p {
+	margin: 0;
+	white-space: pre-line;
+}
+
+.fictop-message-content > ul {
+	margin: 0;
 	padding-left: 20px;
 }
 
-.fictop-message-content li {
-	margin: 4px 0;
+.fictop-message-content > p + ul {
+	margin-top: 6px;
 }
 
-/* Close button */
-.fictop-message-close {
-	flex-shrink: 0;
-	background: transparent;
-	border: none;
-	font-size: 20px;
-	line-height: 1;
+.fictop-message .fictop-message-close {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	margin: -5px -8px -5px 0;
 	padding: 0;
-	margin: -4px -4px -4px 8px;
-	cursor: pointer;
-	opacity: 0.5;
-	transition: opacity 0.2s ease;
+	border: 0;
+	border-radius: 50%;
+	background: none;
 	color: inherit;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
 }
 
-.fictop-message-close:hover,
-.fictop-message-close:focus {
-	opacity: 1;
-	outline: none;
+.fictop-message .fictop-message-close:is(:hover, :focus-visible) {
+	background: color-mix(in srgb, var(--fictop-notice-color) 20%, transparent);
 }
 
-.fictop-message-close:focus-visible {
-	outline: 2px solid currentColor;
-	outline-offset: 2px;
-	border-radius: 2px;
+/* The answers inside an open window */
+.fictop-form-message,
+.fictop-report-form-message {
+	--fictop-notice-color: var(--color-info);
+	display: none;
+	margin-top: 12px;
+	padding: 10px 14px;
+	border: 1px solid color-mix(in srgb, var(--fictop-notice-color) 40%, #fff);
+	border-radius: var(--fictop-radius);
+	background: color-mix(in srgb, var(--fictop-notice-color) 8%, #fff);
+	color: var(--color-text);
+	font-size: 15px;
+	line-height: 1.5;
 }
 
-/* Message Types - WCAG compliant colors */
-.fictop-message-success {
-	background-color: #f0fdf4;
-	border-left-color: var(--color-success, #22c55e);
-	color: #166534;
+:is(.fictop-form-message, .fictop-report-form-message):is(.success, .error, .info) {
+	display: block;
 }
 
-.fictop-message-error {
-	background-color: #fef2f2;
-	border-left-color: var(--color-error, #ef4444);
-	color: #991b1b;
+:is(.fictop-form-message, .fictop-report-form-message).success {
+	--fictop-notice-color: var(--color-success);
 }
 
-.fictop-message-warning {
-	background-color: #fffbeb;
-	border-left-color: var(--color-warning, #f59e0b);
-	color: #92400e;
+:is(.fictop-form-message, .fictop-report-form-message).error {
+	--fictop-notice-color: var(--color-error);
 }
 
-.fictop-message-info {
-	background-color: var(--background);
-	border-left-color: var(--color-info, #3b82f6);
-	color: var(--accent-dark);
+/* The answers, over the page and over its windows */
+.fictop-messages {
+	position: fixed;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 16px);
+	left: 50%;
+	z-index: 1000001;
+	display: grid;
+	gap: 8px;
+	width: min(560px, calc(100vw - 32px));
+	max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 32px);
+	overflow-y: auto;
+	transform: translateX(-50%);
+	font-family: var(--fictop-font-text);
 }
 
-/* Blocked notice specific styling */
-.fictop-message-warning h3 {
-	margin: 0 0 8px 0;
-	font-size: 16px;
-	font-weight: 600;
+body:has(#fictop-suspension-notice) .fictop-messages {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 76px);
 }
 
-.fictop-message-warning .fictop-block-info {
-	margin-top: 8px;
-	font-size: 13px;
-	opacity: 0.9;
+.fictop-messages:empty {
+	display: none;
 }
 
-/* Animation classes */
-@keyframes fictop-message-fade-in {
-	from {
-		opacity: 0;
-		transform: translateY(-10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-.fictop-message-entering {
-	animation: fictop-message-fade-in 0.3s ease forwards;
+.fictop-messages > .fictop-message {
+	margin: 0;
+	box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
 }
 
 /* Message in place of a page: error, maintenance, login needed */
@@ -5007,35 +4739,6 @@ body.fictop-member-profile .wp-block-post-title {
 	font-size: 12px;
 	color: var(--color-text-muted, var(--color-text-muted));
 	text-align: right;
-}
-
-.fictop-form-message {
-	display: none;
-	margin-top: 12px;
-	padding: 10px 12px;
-	border-radius: var(--radius-md);
-	font-size: 14px;
-}
-
-.fictop-form-message.error {
-	display: block;
-	background: #ffebee;
-	color: #b42318;
-	border: 1px solid #f5c2c7;
-}
-
-.fictop-form-message.success {
-	display: block;
-	background: #ecfdf3;
-	color: #027a48;
-	border: 1px solid #abefc6;
-}
-
-.fictop-form-message.info {
-	display: block;
-	background: var(--background-soft);
-	color: var(--accent-dark);
-	border: 1px solid #bfdbfe;
 }
 
 .fictop-message-chat-has-unread {
@@ -6211,9 +5914,6 @@ input:checked + .fictop-slider:before {
 	.fictop-avatar-preview img {
 		transition: none;
 	}
-	.fictop-ajax-notice {
-		animation: none;
-	}
 }
 
 @media (max-width: 768px) {
@@ -6557,10 +6257,6 @@ input:checked + .fictop-slider:before {
 }
 
 @media (max-width: 600px) {
-	.fictop-ajax-notice {
-		padding: 12px 16px;
-		font-size: 14px;
-	}
 }
 
 @media (max-width: 1024px) {
@@ -9408,19 +9104,7 @@ ol.fictop-list-stories {
    ============================================ */
 
 .fictop-block-notice {
-	--fictop-notice-color: var(--color-error);
 	margin-bottom: 26px;
-	padding: 16px 18px;
-	border: 1px solid color-mix(in srgb, var(--fictop-notice-color) 40%, transparent);
-	border-radius: var(--fictop-radius);
-	background: color-mix(in srgb, var(--fictop-notice-color) 8%, transparent);
-	color: var(--color-text);
-	font-size: 15px;
-	line-height: 1.5;
-}
-
-.fictop-block-notice.is-waiting {
-	--fictop-notice-color: #d9a21b;
 }
 
 .fictop-block-notice-title {
@@ -10059,6 +9743,9 @@ ol.fictop-list-stories {
 
 .fictop-section-heading a {
 	flex: none;
+}
+
+.fictop-section-heading a:not(.fictop-button) {
 	color: var(--accent-dark);
 	font-weight: 600;
 }
@@ -10129,6 +9816,23 @@ ol.fictop-list-stories {
 .fictop-home-fandoms span {
 	color: var(--color-text-muted);
 	font-weight: 400;
+}
+
+/* All the stories */
+.fictop-home-all {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 32px;
+	padding: 24px 22px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--fictop-radius);
+}
+
+.fictop-home-all p {
+	margin: 4px 0 0;
+	color: var(--color-text-muted);
 }
 
 /* Welcome */

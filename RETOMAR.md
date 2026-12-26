@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.87**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.88**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.88, listas, aparência e avisos:** lista no ponto 16 do `TODO.md`. Os membros são uma tabela do WordPress (`Fictop_Members_Table`). A disposição «Capas» saiu: os Cartões têm caixas para passar fandoms, palavras e outros dados para os Detalhes (`fictop_display_hidden[card]`). A página inicial escolhe-se em `Fictop_URL_Config::render_first_page_choice()`. A regra dos avisos está em `docs/unified-messages-system.md`. Os textos novos só estão em inglês, porque as traduções ficam para o fim. **Falta** ver tudo num browser e correr os testes: foram adaptados, mas não corridos.
 - **1.0.87, texto da partilha:** explica onde colar o shortcode e quando desligar o botão. Experimentado com o Jetpack: ele põe os botões sozinho nos capítulos, se forem escolhidos nas definições dele, mas nunca na página da história.
 - **1.0.86, comentários retidos:** os moderadores aprovam ou recusam em Denúncias > Comentários (`Fictop_Held_Comments_Table`) os comentários de histórias e capítulos que o WordPress retém. Recusar põe no lixo do WordPress. Os comentários do resto do site ficam de fora. Definições > Leitores explica as duas caixas de palavras do WordPress, que começam vazias. **Falta** ver num browser.
 - **1.0.85, correções às Definições e à Aparência:** lista no ponto 15 do `TODO.md`. Boas-vindas com o nome (`Fictop_Home::get_greeting()`), fundos novos (`Fictop_Appearance::get_background()`) e botões de plugins de partilha (`Fictop_Share`). Os textos novos só estão em inglês e em português de Portugal (`.po` e `.mo`). O `.pot` **não** foi gerado de novo: o autor quer as traduções no fim, e o teste das traduções compara o `.pot` com as nove línguas. Quando o plugin estiver acabado, siga `docs/translations.md`. **Falta** ver os ecrãs novos num browser e experimentar um plugin de partilha a sério.

@@ -11,7 +11,7 @@ class ModerationTest extends Fictop_Test_Case {
 	public static function set_up_before_class() {
 		parent::set_up_before_class();
 		require_once ABSPATH . 'wp-admin/includes/admin.php';
-		foreach ( array( 'admin', 'stories-table', 'moderation', 'moderation-table', 'blocks-table', 'messages-table', 'held-comments-table', 'users-admin', 'url-config' ) as $file ) {
+		foreach ( array( 'admin', 'stories-table', 'moderation', 'moderation-table', 'blocks-table', 'messages-table', 'held-comments-table', 'members-table', 'users-admin', 'url-config' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . "class-fictop-$file.php";
 		}
 		require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-export-import-admin.php';

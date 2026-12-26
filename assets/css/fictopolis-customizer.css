@@ -95,12 +95,6 @@
 .fictop-layout-picture--rows i:nth-child(n+3) { top: 40px; }
 .fictop-layout-picture--rows i:nth-child(n+5) { top: 72px; }
 
-.fictop-layout-picture--covers i:nth-child(-n+2) { top: 10px; bottom: 24px; width: 48px; background: #72aee6; }
-.fictop-layout-picture--covers i:nth-child(n+3):nth-child(-n+4) { top: 86px; width: 48px; height: 7px; }
-.fictop-layout-picture--covers i:nth-child(odd) { left: 20px; }
-.fictop-layout-picture--covers i:nth-child(even) { left: 78px; }
-.fictop-layout-picture--covers i:nth-child(n+5) { display: none; }
-
 .fictop-layout-picture--custom i { left: 30px; height: 6px; }
 .fictop-layout-picture--custom i:nth-child(1) { top: 16px; right: 70px; }
 .fictop-layout-picture--custom i:nth-child(2) { top: 30px; left: 44px; right: 30px; background: #72aee6; }

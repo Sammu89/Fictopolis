@@ -1,8 +1,4 @@
 jQuery( function( $ ) {
-	const { _n, sprintf } = wp.i18n;
-	const $members = $( '.fictop-member' );
-	const $chosen = $( '.fictop-members-chosen' );
-
 	// Does the action to each member, one request at a time, and then shows the list again.
 	function run( members, data ) {
 		const strings = window.fictopolisAdmin.strings;
@@ -43,53 +39,19 @@ jQuery( function( $ ) {
 		}
 	}
 
-	$( '.fictop-member-manage' ).on( 'click', function() {
-		const open = 'true' !== this.getAttribute( 'aria-expanded' );
-		$( '.fictop-member-manage' ).attr( 'aria-expanded', 'false' );
-		$( '.fictop-member-actions' ).prop( 'hidden', true );
-		this.setAttribute( 'aria-expanded', String( open ) );
-		$( this ).next().prop( 'hidden', ! open );
-	} );
-
 	$( '[data-fictop-action]' ).on( 'click', function() {
-		start( [ this.closest( '.fictop-member' ) ], this.dataset.fictopAction, $( this ).find( 'strong' ).text() );
+		start( [ this.closest( '.fictop-member' ) ], this.dataset.fictopAction, this.textContent );
 	} );
 
-	function getChosen() {
-		return $members.has( '.fictop-member-choose:checked' ).get();
-	}
-
-	function filterByAction( members, action ) {
-		return members.filter( function( member ) {
-			return member.dataset.actions.split( ' ' ).includes( action );
+	// The bulk action works on the chosen people that can have it.
+	$( '#fictop-members' ).on( 'click', '#doaction, #doaction2', function( event ) {
+		event.preventDefault();
+		const select = this.parentElement.querySelector( 'select' );
+		const members = $( '.fictop-member' ).has( '[name="members[]"]:checked' ).get().filter( function( member ) {
+			return member.dataset.actions.split( ' ' ).includes( select.value );
 		} );
-	}
-
-	// Each button works on the chosen people that can have that action.
-	function showChosen() {
-		const members = getChosen();
-		$chosen.find( 'strong' ).text( sprintf(
-			/* translators: %d: number of people */
-			_n( '%d person chosen', '%d people chosen', members.length, 'fictopolis' ),
-			members.length
-		) );
-		$( '[data-fictop-several]' ).each( function() {
-			this.disabled = ! filterByAction( members, this.dataset.fictopSeveral ).length;
-		} );
-	}
-
-	$( '.fictop-members-several' ).on( 'click', function() {
-		const choosing = $chosen.prop( 'hidden' );
-		$chosen.prop( 'hidden', ! choosing );
-		$( '.fictop-members-several' ).first().parent().prop( 'hidden', choosing );
-		$( '.fictop-member-choose' ).prop( { hidden: ! choosing, checked: false } );
-		showChosen();
-		$( choosing ? '.fictop-member-choose' : '.fictop-members-several' ).first().trigger( 'focus' );
-	} );
-
-	$( '.fictop-member-choose' ).on( 'change', showChosen );
-
-	$( '[data-fictop-several]' ).on( 'click', function() {
-		start( filterByAction( getChosen(), this.dataset.fictopSeveral ), this.dataset.fictopSeveral, this.textContent );
+		if ( members.length ) {
+			start( members, select.value, select.selectedOptions[ 0 ].textContent );
+		}
 	} );
 } );

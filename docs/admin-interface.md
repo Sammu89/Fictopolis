@@ -119,7 +119,7 @@ Settings > URLs and names (`admin.php?page=fictopolis-settings&tab=addresses`). 
 
 The list of addresses, with the default of each one, is in `Fictop_URL_Schema::get_slug_config()`. An address has 1 to 50 letters, numbers or hyphens, cannot repeat another one and cannot be a word that WordPress uses. If one is wrong, nothing is saved. Old addresses redirect to the new ones for 3 months.
 
-What opens first (`Fictop_URL_Config::render_first_page_select()`) is in Settings > General.
+What opens first (`Fictop_URL_Config::render_first_page_choice()`) is in Settings > General.
 
 ## Reports (`Fictop_Moderation`)
 Five tabs: Reports, Comments, Author Messages, Log and Blocks. Comments has the ones of stories and chapters that WordPress holds (`Fictop_Held_Comments_Table`), because moderators cannot open the Comments screen of WordPress.

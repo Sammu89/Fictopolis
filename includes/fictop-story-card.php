@@ -1105,8 +1105,6 @@ function fictop_get_story_card_html( $story_id ) {
 		: fictop_get_user_profile_url( $author_id );
 
 	$lists_use_rows = Fictop_Layouts::lists_use( 'rows' );
-	$shows_chapters = Fictop_Display::shows( 'list', 'chapters' );
-	$shows_words    = Fictop_Display::shows( 'list', 'words' );
 	$shows_likes    = Fictop_Display::shows( 'list', 'likes' ) && Fictop_Settings::get_setting( 'enable_likes', true );
 
 	// The card and the window of its details both start with these
@@ -1120,58 +1118,68 @@ function fictop_get_story_card_html( $story_id ) {
 	<?php
 	$cover_html = ob_get_clean();
 
-	ob_start();
-	?>
-	<?php if ( ! empty( $fandom_items ) && Fictop_Display::shows( 'list', 'fandoms' ) ) : ?>
-		<p class="search-story-card-fandoms">
-			<span class="search-story-card-fandoms-label"><?php echo esc_html( 1 === count( $fandom_items ) ? __( 'Fandom', 'fictopolis' ) : __( 'Fandoms', 'fictopolis' ) ); ?>:</span>
-			<?php foreach ( $fandom_items as $index => $fandom_item ) : ?>
-				<?php echo $index > 0 ? ', ' : ''; ?><a href="<?php echo esc_url( $fandom_item['url'] ); ?>"><?php echo esc_html( $fandom_item['label'] ); ?></a><?php endforeach; ?>
-		</p>
-	<?php endif; ?>
+	// What the card leaves out shows in the window of the details.
+	$head_items = array_keys( Fictop_Display::get_pages()['card']['items'] );
+	$heads      = array();
+	foreach ( array( 'details', 'card' ) as $place ) {
+		$shows = array();
+		foreach ( $head_items as $item ) {
+			$shows[ $item ] = Fictop_Display::shows( 'list', $item ) && ( 'details' === $place || Fictop_Display::shows( 'card', $item ) );
+		}
 
-	<h2 class="fictop-story-card-title search-story-card-title">
-		<?php echo Fictop_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
-		<span class="fictop-badge fictop-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>" title="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>">
-			<span class="dashicons dashicons-heart" aria-hidden="true"></span>
-			<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fictopolis' ); ?></span>
-		</span>
-		<a href="<?php echo esc_url( $story_url ); ?>"><?php echo esc_html( $story_title ); ?></a>
-	</h2>
-
-	<p class="search-story-card-byline">
-		<?php echo fictop_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
-		<?php if ( ! empty( $fandom_items ) && $lists_use_rows && Fictop_Display::shows( 'list', 'fandoms' ) ) : ?>
-			<span class="search-story-card-byline-fandoms"><?php echo fictop_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+		ob_start();
+		?>
+		<?php if ( ! empty( $fandom_items ) && $shows['fandoms'] ) : ?>
+			<p class="search-story-card-fandoms">
+				<span class="search-story-card-fandoms-label"><?php echo esc_html( 1 === count( $fandom_items ) ? __( 'Fandom', 'fictopolis' ) : __( 'Fandoms', 'fictopolis' ) ); ?>:</span>
+				<?php foreach ( $fandom_items as $index => $fandom_item ) : ?>
+					<?php echo $index > 0 ? ', ' : ''; ?><a href="<?php echo esc_url( $fandom_item['url'] ); ?>"><?php echo esc_html( $fandom_item['label'] ); ?></a><?php endforeach; ?>
+			</p>
 		<?php endif; ?>
-	</p>
 
-	<?php if ( $shows_chapters || $shows_words ) : ?>
-		<p class="search-story-card-size">
-			<?php if ( $shows_chapters ) : ?>
-				<span class="search-story-card-chapters"><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fictopolis' ) ); ?></span>
-			<?php endif; ?>
-			<?php if ( $shows_words ) : ?>
-				<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fictopolis' ), esc_html( Fictop_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
-			<?php endif; ?>
-		</p>
-	<?php endif; ?>
-
-	<div class="search-story-card-facts">
-		<?php if ( '' !== $status && Fictop_Display::shows( 'list', 'status' ) ) : ?>
-			<span class="fictop-status status-<?php echo esc_attr( sanitize_title( $status_slug ) ); ?>"><?php echo esc_html( $status ); ?></span>
-		<?php endif; ?>
-		<?php echo Fictop_Display::shows( 'list', 'age' ) ? wp_kses_post( $age_badge ) : ''; ?>
-		<?php if ( $story_rating_avg > 0 && Fictop_Display::shows( 'list', 'rating' ) ) : ?>
-			<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
-				<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-				<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
+		<h2 class="fictop-story-card-title search-story-card-title">
+			<?php echo Fictop_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+			<span class="fictop-badge fictop-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>" title="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>">
+				<span class="dashicons dashicons-heart" aria-hidden="true"></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fictopolis' ); ?></span>
 			</span>
+			<a href="<?php echo esc_url( $story_url ); ?>"><?php echo esc_html( $story_title ); ?></a>
+		</h2>
+
+		<p class="search-story-card-byline">
+			<?php echo fictop_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+			<?php if ( ! empty( $fandom_items ) && $lists_use_rows && $shows['fandoms'] ) : ?>
+				<span class="search-story-card-byline-fandoms"><?php echo fictop_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			<?php endif; ?>
+		</p>
+
+		<?php if ( $shows['chapters'] || $shows['words'] ) : ?>
+			<p class="search-story-card-size">
+				<?php if ( $shows['chapters'] ) : ?>
+					<span class="search-story-card-chapters"><?php echo esc_html( number_format_i18n( $chapters ) . ' ' . _n( 'chapter', 'chapters', $chapters, 'fictopolis' ) ); ?></span>
+				<?php endif; ?>
+				<?php if ( $shows['words'] ) : ?>
+					<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fictopolis' ), esc_html( Fictop_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
+				<?php endif; ?>
+			</p>
 		<?php endif; ?>
-	</div>
-	<?php
-	$head_html = ob_get_clean();
+
+		<div class="search-story-card-facts">
+			<?php if ( '' !== $status && $shows['status'] ) : ?>
+				<span class="fictop-status status-<?php echo esc_attr( sanitize_title( $status_slug ) ); ?>"><?php echo esc_html( $status ); ?></span>
+			<?php endif; ?>
+			<?php echo $shows['age'] ? wp_kses_post( $age_badge ) : ''; ?>
+			<?php if ( $story_rating_avg > 0 && $shows['rating'] ) : ?>
+				<span class="search-story-card-rating" title="<?php echo esc_attr( $rating_help ); ?>">
+					<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+					<span aria-label="<?php echo esc_attr( $rating_help ); ?>"><?php echo esc_html( number_format_i18n( $story_rating_avg, 1 ) ); ?></span>
+				</span>
+			<?php endif; ?>
+		</div>
+		<?php
+		$heads[ $place ] = ob_get_clean();
+	}
 
 	ob_start();
 	?>
@@ -1246,14 +1254,14 @@ function fictop_get_story_card_html( $story_id ) {
 	</dl>
 	<?php
 	$details     = ob_get_clean();
-	$has_details = '' !== trim( wp_strip_all_tags( $details ) );
+	$has_details = '' !== trim( wp_strip_all_tags( $details ) ) || $heads['card'] !== $heads['details'];
 
 	ob_start();
 	?>
 	<article id="story-<?php echo esc_attr( $story_id ); ?>" class="fictop-story-card search-story-card" data-language="<?php echo esc_attr( $language_slug ); ?>" data-translation-group="<?php echo esc_attr( $translation_group_id ); ?>" data-views="<?php echo esc_attr( $story_views ); ?>">
 		<?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
 		<div class="search-story-card-body">
-			<?php echo $head_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+			<?php echo $heads['card']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
 			<?php if ( '' !== $story_excerpt && $lists_use_rows && Fictop_Display::shows( 'list', 'summary' ) ) : ?>
 				<p class="search-story-card-teaser"><?php echo esc_html( wp_trim_words( $story_excerpt, 40, '…' ) ); ?></p>
 			<?php endif; ?>
@@ -1266,7 +1274,7 @@ function fictop_get_story_card_html( $story_id ) {
 		<dialog class="fictop-story-dialog" aria-label="<?php echo esc_attr( $story_title ); ?>">
 			<div class="fictop-story-dialog-page">
 				<button type="button" class="fictop-story-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'fictopolis' ); ?>">&times;</button>
-				<?php echo $cover_html . $head_html . $details; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+				<?php echo $cover_html . $heads['details'] . $details; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
 				<p class="fictop-story-dialog-action"><a class="fictop-button" href="<?php echo esc_url( $story_url ); ?>"><?php esc_html_e( 'See the story', 'fictopolis' ); ?></a></p>
 			</div>
 		</dialog>

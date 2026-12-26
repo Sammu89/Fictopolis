@@ -5761,7 +5761,6 @@ function fictop_render_restriction_banner( $context, $nav_buttons = array() ) {
 
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
 		<span class="fictop-message-content">
 			<strong><?php echo esc_html( $title ); ?></strong><br>
 			<?php echo esc_html( $context['reason_message'] ); ?><br>

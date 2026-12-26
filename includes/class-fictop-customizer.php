@@ -114,6 +114,9 @@ class Fictop_Customizer {
 		foreach ( array( 'list', 'story', 'chapter', 'profile' ) as $page ) {
 			self::add_layouts( $manager, $page );
 			self::add_column( $manager, $page );
+			if ( 'list' === $page ) {
+				self::add_display( $manager, 'card' );
+			}
 			self::add_display( $manager, $page );
 		}
 	}
@@ -470,9 +473,9 @@ class Fictop_Customizer {
 				$manager,
 				$id,
 				array(
-					'section'     => 'fictop_' . $page,
+					'section'     => 'card' === $page ? 'fictop_list' : 'fictop_' . $page,
 					'type'        => 'fictop_items',
-					'label'       => __( 'What shows', 'fictopolis' ),
+					'label'       => 'card' === $page ? $pages[ $page ]['label'] : __( 'What shows', 'fictopolis' ),
 					'description' => $pages[ $page ]['description'],
 					'choices'     => $pages[ $page ]['items'],
 				)

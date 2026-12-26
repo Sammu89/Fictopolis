@@ -802,16 +802,16 @@
 					if (data.success) {
 						// Reload because the links of the chapters have changed.
 						chapterOrderBar.hidden = true;
-						FictopFormMessages.queue('success', data.data.message);
+						FictopMessages.queue('success', data.data.message);
 						location.reload();
 						return;
 					}
 					chapterOrderSave.disabled = false;
-					FictopFormMessages.show('error', (data.data && data.data.message) || errorMessage, true);
+					FictopMessages.show('error', (data.data && data.data.message) || errorMessage);
 				})
 				.catch(function(error) {
 					chapterOrderSave.disabled = false;
-					FictopFormMessages.show('error', errorMessage, true);
+					FictopMessages.show('error', errorMessage);
 					console.error('Error:', error);
 				});
 			});
@@ -884,7 +884,7 @@
 						if (data.success) {
 							// Show alert if story was auto-drafted
 							if (data.data.story_auto_drafted) {
-								FictopFormMessages.queue('warning', FictopFormLabels.hideChapterAutoDraftAlert, true);
+								FictopMessages.queue('warning', FictopFormLabels.hideChapterAutoDraftAlert);
 							}
 							// Reload page to show updated status
 							location.reload();
@@ -892,14 +892,14 @@
 							// Re-enable button and show error
 							buttonElement.disabled = false;
 							buttonElement.textContent = FictopFormLabels.hide;
-							FictopFormMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter, true);
+							FictopMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter);
 						}
 					})
 					.catch(function(error) {
 						// Re-enable button and show error
 						buttonElement.disabled = false;
 						buttonElement.textContent = FictopFormLabels.hide;
-						FictopFormMessages.show('error', FictopFormLabels.errorHidingChapter, true);
+						FictopMessages.show('error', FictopFormLabels.errorHidingChapter);
 						console.error('Error:', error);
 					});
 				})
@@ -928,13 +928,13 @@
 						.then(function(data) {
 							if (data.success) {
 								if (data.data.story_auto_drafted) {
-									FictopFormMessages.queue('warning', FictopFormLabels.hideChapterAutoDraftAlert, true);
+									FictopMessages.queue('warning', FictopFormLabels.hideChapterAutoDraftAlert);
 								}
 								location.reload();
 							} else {
 								buttonElement.disabled = false;
 								buttonElement.textContent = FictopFormLabels.hide;
-								FictopFormMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter, true);
+								FictopMessages.show('error', data.data.message || FictopFormLabels.errorHidingChapter);
 							}
 						});
 					}
@@ -995,9 +995,9 @@
 								errorMessage += '- ' + message + '\n';
 							});
 							errorMessage += '\n' + FictopFormLabels.clickEditToFix;
-							FictopFormMessages.show('error', errorMessage, true);
+							FictopMessages.show('error', errorMessage);
 						} else {
-							FictopFormMessages.show('error', data.data.message || FictopFormLabels.errorPublishingChapter, true);
+							FictopMessages.show('error', data.data.message || FictopFormLabels.errorPublishingChapter);
 						}
 					}
 				})
@@ -1005,7 +1005,7 @@
 					// Re-enable button and show error
 					buttonElement.disabled = false;
 					buttonElement.textContent = FictopFormLabels.publish;
-					FictopFormMessages.show('error', FictopFormLabels.errorPublishingChapter, true);
+					FictopMessages.show('error', FictopFormLabels.errorPublishingChapter);
 					console.error('Error:', error);
 				});
 			});
@@ -1032,7 +1032,7 @@
 				.then(function(data) {
 					if (data.success) {
 						if (data.data.story_auto_drafted) {
-							FictopFormMessages.queue('warning', __('Chapter deleted. Your story has been set to Hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fictopolis'), true);
+							FictopMessages.queue('warning', __('Chapter deleted. Your story has been set to Hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fictopolis'));
 							window.location.reload();
 							return;
 						}
@@ -1054,12 +1054,12 @@
 
 					buttonElement.disabled = false;
 					buttonElement.textContent = FictopFormLabels.delete;
-					FictopFormMessages.show('error', data.data.message || FictopFormLabels.errorDeletingChapter, true);
+					FictopMessages.show('error', data.data.message || FictopFormLabels.errorDeletingChapter);
 				})
 				.catch(function(error) {
 					buttonElement.disabled = false;
 					buttonElement.textContent = FictopFormLabels.delete;
-					FictopFormMessages.show('error', FictopFormLabels.errorDeletingChapter, true);
+					FictopMessages.show('error', FictopFormLabels.errorDeletingChapter);
 					console.error('Error:', error);
 				});
 			}
@@ -1342,7 +1342,7 @@
 
 				if (!titleValue) {
 					e.preventDefault();
-					FictopFormMessages.show('error', __('Story title is required.', 'fictopolis'), true);
+					FictopMessages.show('error', __('Story title is required.', 'fictopolis'));
 					if (titleField) {
 						titleField.scrollIntoView({ behavior: 'smooth', block: 'center' });
 						titleField.focus();
@@ -1353,7 +1353,7 @@
 
 				if (genreCheckboxes.length === 0) {
 					e.preventDefault();
-					FictopFormMessages.show('error', __('Please select at least one genre for your story.', 'fictopolis'), true);
+					FictopMessages.show('error', __('Please select at least one genre for your story.', 'fictopolis'));
 					// Scroll to genres section
 					var genresLabel = document.querySelector('label:has(+ .fictop-checkboxes)');
 					if (!genresLabel) {
@@ -1428,13 +1428,13 @@
 						} else {
 							errorMessage = data.message || __('Failed to save story. Please try again.', 'fictopolis');
 						}
-						FictopFormMessages.show('error', errorMessage, true);
+						FictopMessages.show('error', errorMessage);
 						return;
 					}
 
-					FictopFormMessages.show('success', data.message || __('Story saved successfully.', 'fictopolis'), false);
+					FictopMessages.show('success', data.message || __('Story saved successfully.', 'fictopolis'));
 					if (Array.isArray(data.coauthor_errors) && data.coauthor_errors.length > 0) {
-						FictopFormMessages.show('error', data.coauthor_errors.join(' '), true);
+						FictopMessages.show('error', data.coauthor_errors.join(' '));
 					}
 
 					// Keep form synchronized with the story now being in edit mode.
@@ -1495,7 +1495,7 @@
 				})
 				.catch(function(error) {
 					console.error('Error saving story via AJAX:', error);
-					FictopFormMessages.show('error', __('An unexpected error occurred while saving the story.', 'fictopolis'), true);
+					FictopMessages.show('error', __('An unexpected error occurred while saving the story.', 'fictopolis'));
 				})
 				.finally(function() {
 					allSubmitButtons.forEach(function(button) {

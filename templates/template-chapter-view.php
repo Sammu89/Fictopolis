@@ -207,8 +207,7 @@ add_action( 'fictop_page_alerts', function( $context ) use ( $chapter_post, $is_
 			$text = mb_strtolower( $text, 'UTF-8' );
 			$text = mb_strtoupper( mb_substr( $text, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $text, 1, null, 'UTF-8' );
 			?>
-			<div class="fictop-message fictop-message-warning fictop-draft-warning" role="status" aria-live="polite">
-				<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
+			<div class="fictop-message fictop-message-warning" role="status" aria-live="polite">
 				<span class="fictop-message-content"><?php echo esc_html( $text ); ?></span>
 			</div>
 			<?php

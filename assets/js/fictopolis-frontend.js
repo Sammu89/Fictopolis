@@ -193,9 +193,7 @@
 		},
 
 		reportError: function(message) {
-			if (window.alert) {
-				window.alert(message);
-			}
+			Messages.show('error', message);
 		},
 
 		setButtonState: function(buttonElement, disabled, label) {
@@ -308,29 +306,8 @@
 			return __('Deleting...', 'fictopolis');
 		},
 
-		queueMessage: function(type, content, persistent) {
-			const payload = {
-				type: type || 'success',
-				message: content || '',
-				persistent: !!persistent
-			};
-
-			try {
-				window.sessionStorage.setItem('fictop_pending_form_message', JSON.stringify(payload));
-				return;
-			} catch (storageError) {
-				// Fall through to direct rendering.
-			}
-
-			if (window.alert) {
-				window.alert(payload.message);
-			}
-		},
-
 		reportError: function(message) {
-			if (window.alert) {
-				window.alert(message);
-			}
+			Messages.show('error', message);
 		},
 
 		perform: function(options) {
@@ -365,16 +342,14 @@
 			.then(function(data) {
 				if (data && data.success) {
 					if (data.data && data.data.story_auto_drafted) {
-						ChapterDeleteAction.queueMessage(
+						Messages.queue(
 							'warning',
-							__('Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fictopolis'),
-							true
+							__('Chapter deleted. Your story has been hidden because it no longer has any visible chapters, prologues, or epilogues.', 'fictopolis')
 						);
 					} else {
-						ChapterDeleteAction.queueMessage(
+						Messages.queue(
 							'success',
-							__('Chapter deleted successfully.', 'fictopolis'),
-							false
+							__('Chapter deleted successfully.', 'fictopolis')
 						);
 					}
 
@@ -511,345 +486,84 @@
 	});
 
 	/**
-	 * Unified Messages Handler
-	 * Displays all notifications in a single container (#fictop-messages)
-	 * with fade-in/fade-out transitions
+	 * Answers to what the person did. They all show in the same place, at the top of the window,
+	 * in the element that Fictop_Flash_Messages prints. A good one goes away by itself, and an
+	 * error or a warning stays until the person closes it.
 	 */
 	const Messages = {
-		containerId: 'fictop-messages',
-		defaultDuration: 8000, // Auto-dismiss after 8 seconds (0 = no auto-dismiss)
+		pendingKey: 'fictop_pending_message',
 
 		/**
-		 * Get or create the messages container
+		 * Show a message in place of the previous one
+		 * @param {string} type - 'success', 'error', 'warning' or 'info'
+		 * @param {string} text - The message, without HTML
 		 */
-		getContainer: function() {
-			let $container = $('#' + this.containerId);
-			if (!$container.length) {
-				// Container doesn't exist, create it and prepend to main content area
-				$container = $('<div>', {
-					id: this.containerId,
-					class: 'fictop-messages-container',
-					role: 'region',
-					'aria-label': __('System messages', 'fictopolis'),
-					'aria-live': 'polite'
-				});
-				// Try to find the best place to insert it
-				const $target = $('.fictop-form-wrapper, .fictop-content-primary, main, .fictop-content').first();
-				if ($target.length) {
-					$target.prepend($container);
-				} else {
-					$('body').prepend($container);
-				}
-			}
-			return $container;
-		},
-
-		/**
-		 * Add a message to the container
-		 * @param {string} type - Message type: 'success', 'error', 'warning', 'info'
-		 * @param {string} content - The message content (can include HTML)
-		 * @param {object} options - Optional settings { duration, dismissible, id }
-		 */
-		add: function(type, content, options) {
-			options = options || {};
-			const duration = typeof options.duration !== 'undefined' ? options.duration : this.defaultDuration;
-			const dismissible = typeof options.dismissible !== 'undefined' ? options.dismissible : true;
-			const messageId = options.id || 'fictop-msg-' + Date.now();
-
-			const $container = this.getContainer();
-
-			// Create message element
-			const $message = $('<div>', {
-				id: messageId,
-				class: 'fictop-message fictop-message-' + type,
-				role: type === 'error' ? 'alert' : 'status'
-			});
-
-			// Add icon
-			const icons = {
-				success: '✓',
-				error: '✕',
-				warning: '⚠',
-				info: 'ℹ'
-			};
-			$message.append($('<span>', { class: 'fictop-message-icon', 'aria-hidden': 'true' }).text(icons[type] || icons.info));
-
-			// Add content
-			$message.append($('<span>', { class: 'fictop-message-content' }).html(content));
-
-			// Add close button if dismissible
-			if (dismissible) {
-				const $closeBtn = $('<button>', {
-					class: 'fictop-message-close',
-					'aria-label': __('Dismiss message', 'fictopolis'),
-					type: 'button'
-				}).html('&times;');
-
-				$closeBtn.on('click', () => {
-					this.remove(messageId);
-				});
-
-				$message.append($closeBtn);
-			}
-
-			// Hide initially for animation
-			$message.css({ opacity: 0, transform: 'translateY(-10px)' });
-
-			// Replace any existing flash message so the container stays single-slot.
-			$container.find('.fictop-message').remove();
-
-			// Add to container
-			$container.append($message);
-
-			// Trigger reflow and animate in
-			$message[0].offsetHeight; // Force reflow
-			$message.css({ opacity: 1, transform: 'translateY(0)' });
-
-			// Auto-dismiss if duration > 0
-			if (duration > 0) {
-				setTimeout(() => {
-					this.remove(messageId);
-				}, duration);
-			}
-
-			return messageId;
-		},
-
-		/**
-		 * Remove a message by ID
-		 */
-		remove: function(messageId) {
-			const $message = $('#' + messageId);
-			if ($message.length) {
-				$message.css({ opacity: 0, transform: 'translateY(-10px)' });
-				setTimeout(() => {
-					$message.remove();
-				}, 300);
-			}
-		},
-
-		/**
-		 * Clear all messages
-		 */
-		clear: function() {
-			const $container = $('#' + this.containerId);
-			$container.find('.fictop-message').each((i, el) => {
-				$(el).css({ opacity: 0, transform: 'translateY(-10px)' });
-			});
-			setTimeout(() => {
-				$container.empty();
-			}, 300);
-		},
-
-		/**
-		 * Shorthand methods
-		 */
-		success: function(content, options) {
-			return this.add('success', content, options);
-		},
-		error: function(content, options) {
-			return this.add('error', content, options);
-		},
-		warning: function(content, options) {
-			return this.add('warning', content, options);
-		},
-		info: function(content, options) {
-			return this.add('info', content, options);
-		},
-
-		/**
-		 * Initialize: Move existing page-load messages into the container
-		 */
-		init: function() {
-			const $container = this.getContainer();
-			const self = this;
-
-			// Adopt .fictop-message elements already rendered by PHP
-			// Wire close buttons and schedule auto-dismiss based on message type
-			const typeDurations = { success: 5000, info: 6000, warning: 8000, error: 8000 };
-			$container.find('.fictop-message').each(function() {
-				const $msg = $(this);
-				if ($msg.data('fictop-adopted')) { return; }
-				$msg.data('fictop-adopted', true);
-
-				// Determine type from CSS class
-				let msgType = 'info';
-				['success', 'error', 'warning', 'info'].forEach(function(t) {
-					if ($msg.hasClass('fictop-message-' + t)) { msgType = t; }
-				});
-
-				// Schedule auto-dismiss
-				const duration = typeof typeDurations[msgType] !== 'undefined' ? typeDurations[msgType] : self.defaultDuration;
-				if (duration > 0) {
-					setTimeout(function() {
-						$msg.css({ opacity: 0, transform: 'translateY(-10px)' });
-						setTimeout(function() { $msg.remove(); }, 300);
-					}, duration);
-				}
-			});
-		}
-	};
-
-	// Initialize Messages on document ready
-	$(document).ready(function() {
-		// Only init if a messages container exists or there are existing messages to move
-		if ($('#fictop-messages').length || $('.fictop-info-box').length) {
-			Messages.init();
-		}
-	});
-
-	$(document).on('click', '.fictop-message-close', function() {
-		const $message = $(this).closest('.fictop-message');
-		$message.css({ opacity: 0, transform: 'translateY(-10px)' });
-		setTimeout(function() { $message.remove(); }, 300);
-	});
-
-	// Expose Messages globally
-	window.FictopMessages = Messages;
-
-	/**
-	 * Notice Handler - Enhanced notification system (legacy, uses Messages when available)
-	 */
-	const Notice = {
-		stackId: 'fictop-notice-stack',
-		ensureStack: function() {
-			let $stack = $('#' + this.stackId);
-			if (!$stack.length) {
-				$stack = $('<div>', { id: this.stackId });
-				$('body').append($stack);
-			}
-			return $stack;
-		},
-		attach: function($notice) {
-			const $stack = this.ensureStack();
-			$notice.addClass('fictop-floating-notice').removeClass('fictop-notice-hide');
-			$notice.show();
-			$stack.append($notice);
-
-			setTimeout(() => {
-				$notice.addClass('fictop-notice-hide');
-				setTimeout(() => {
-					$notice.remove();
-				}, 400);
-			}, 10000);
-		},
-		registerExisting: function() {
-			const selector = [
-				'.fictop-info-box.fictop-success',
-				'.fictop-info-box.fictop-error'
-			].join(',');
-
-			$(selector).each((i, el) => {
-				const $notice = $(el);
-				if ($notice.closest('#' + this.stackId).length) {
-					return;
-				}
-				this.attach($notice);
-			});
-		}
-	};
-
-	/**
-	 * Balloon Notification Handler
-	 * Shows cute cartoon-style balloon notifications above buttons
-	 * without displacing other elements on the page
-	 */
-	const BalloonNotification = {
-		/**
-		 * Show a balloon notification above a button or element
-		 *
-		 * @param {jQuery|HTMLElement|string} element - The element to show the balloon above (jQuery object, DOM element, or selector)
-		 * @param {string} message - The message to display in the balloon
-		 * @param {string} type - The type of notification ('success', 'error', 'warning', 'info') - default is 'info'
-		 * @param {number} duration - How long to show the balloon in milliseconds - default is 3000ms (3 seconds)
-		 */
-		show: function(element, message, type, duration) {
-			// Set defaults
-			type = type || 'info';
-			duration = duration || 3000;
-
-			// Convert element to jQuery if needed
-			let $element;
-			if (typeof element === 'string') {
-				$element = $(element);
-			} else if (element instanceof jQuery) {
-				$element = element;
-			} else {
-				$element = $(element);
-			}
-
-			// Check if element exists
-			if (!$element.length) {
-				console.warn('BalloonNotification: Element not found', element);
+		show: function(type, text) {
+			const container = document.getElementById('fictop-messages');
+			if (!container || !text) {
 				return;
 			}
 
-			// Remove any existing balloon on this element
-			$element.find('.fictop-balloon-notification').remove();
+			const $message = $('<div>', {
+				class: 'fictop-message fictop-message-' + type,
+				role: type === 'error' ? 'alert' : 'status'
+			});
+			$message.append(
+				$('<div>', { class: 'fictop-message-content' }).append($('<p>').text(text)),
+				$('<button>', {
+					class: 'fictop-message-close',
+					'aria-label': __('Dismiss message', 'fictopolis'),
+					type: 'button'
+				}).html('&times;')
+			);
+			$(container).empty().append($message);
+			this.closeLater($message);
+		},
 
-			// Create balloon element
-			const $balloon = $('<div>')
-				.addClass('fictop-balloon-notification')
-				.addClass(type)
-				.text(message)
-				.attr('role', type === 'error' ? 'alert' : 'status')
-				.attr('aria-live', 'polite');
-
-			// Append to element
-			$element.append($balloon);
-
-			// Keep the balloon inside the screen
-			const box = $balloon[0].getBoundingClientRect();
-			const edge = document.documentElement.clientWidth - 8;
-			if (box.left < 8) {
-				$balloon[0].style.setProperty('--fictop-balloon-shift', (8 - box.left) + 'px');
-			} else if (box.right > edge) {
-				$balloon[0].style.setProperty('--fictop-balloon-shift', (edge - box.right) + 'px');
+		/**
+		 * Keep a message for the next page
+		 */
+		queue: function(type, text) {
+			try {
+				window.sessionStorage.setItem(this.pendingKey, JSON.stringify({ type: type, text: text }));
+			} catch (storageError) {
+				// Storage is blocked, so the next page says nothing.
 			}
+		},
 
-			// Set animation duration
-			$balloon.css('animation-duration', (duration / 1000) + 's');
-
-			// Remove balloon after animation completes
+		closeLater: function($message) {
+			if ($message.is('.fictop-message-error, .fictop-message-warning')) {
+				return;
+			}
+			const time = Math.max(5000, $message.text().length * 70);
 			setTimeout(function() {
-				$balloon.remove();
-			}, duration);
-
-			// Return the balloon element in case caller needs it
-			return $balloon;
+				$message.remove();
+			}, time);
 		},
 
-		/**
-		 * Show success balloon
-		 */
-		success: function(element, message, duration) {
-			return this.show(element, message, 'success', duration);
-		},
+		init: function() {
+			const self = this;
+			$('#fictop-messages .fictop-message').each(function() {
+				self.closeLater($(this));
+			});
 
-		/**
-		 * Show error balloon
-		 */
-		error: function(element, message, duration) {
-			return this.show(element, message, 'error', duration);
-		},
-
-		/**
-		 * Show warning balloon
-		 */
-		warning: function(element, message, duration) {
-			return this.show(element, message, 'warning', duration);
-		},
-
-		/**
-		 * Show info balloon
-		 */
-		info: function(element, message, duration) {
-			return this.show(element, message, 'info', duration);
+			try {
+				const pending = JSON.parse(window.sessionStorage.getItem(this.pendingKey));
+				window.sessionStorage.removeItem(this.pendingKey);
+				if (pending) {
+					this.show(pending.type, pending.text);
+				}
+			} catch (storageError) {
+				// Storage is blocked, so there is no message to show.
+			}
 		}
 	};
 
-	// Expose BalloonNotification to global scope so other scripts can use it
-	window.BalloonNotification = BalloonNotification;
+	$(document).on('click', '.fictop-message-close', function() {
+		$(this).closest('.fictop-message').remove();
+	});
+
+	window.FictopMessages = Messages;
 
 	/**
 	 * Character Counter
@@ -1213,7 +927,7 @@
 	$(document).ready(function() {
 		// Initialize all modules
 		ThemeBreadcrumbCleanup.init();
-		Notice.registerExisting();
+		Messages.init();
 		CharCounter.init();
 		ModalClose.init();
 		ModalClose.ensureCloseButtons();
@@ -1312,7 +1026,7 @@
 		 */
 		saveComment: function(commentId, newContent) {
 			if (!newContent || newContent.trim() === '') {
-				alert(__('Comment cannot be empty.', 'fictopolis'));
+				Messages.show('error', __('Comment cannot be empty.', 'fictopolis'));
 				return;
 			}
 
@@ -1349,14 +1063,14 @@
 						CommentHandler.cancelEdit(commentId);
 
 						// Show success message
-						alert(response.data.message || 'Comment updated successfully.');
+						Messages.show('success', response.data.message);
 					} else {
-						alert(response.data.message || 'Failed to update comment.');
+						Messages.show('error', response.data.message);
 						$saveBtn.prop('disabled', false).text(fictopComments.saveLabel);
 					}
 				},
 				error: function() {
-					alert(__('An error occurred. Please try again.', 'fictopolis'));
+					Messages.show('error', __('An error occurred. Please try again.', 'fictopolis'));
 					$saveBtn.prop('disabled', false).text(fictopComments.saveLabel);
 				}
 			});
@@ -1388,13 +1102,13 @@
 						});
 
 						// Show success message
-						alert(response.data.message || 'Comment deleted successfully.');
+						Messages.show('success', response.data.message);
 					} else {
-						alert(response.data.message || 'Failed to delete comment.');
+						Messages.show('error', response.data.message);
 					}
 				},
 				error: function() {
-					alert(__('An error occurred. Please try again.', 'fictopolis'));
+					Messages.show('error', __('An error occurred. Please try again.', 'fictopolis'));
 				}
 			});
 		},
@@ -2230,12 +1944,12 @@
 					}
 				} else {
 					console.error('Failed to load follows:', response.message);
-					showFollowsError(__('Failed to load follows. Please try again.', 'fictopolis'));
+					Messages.show('error', __('Failed to load follows. Please try again.', 'fictopolis'));
 				}
 			},
 			error: function(xhr, status, error) {
 				console.error('AJAX error:', error);
-				showFollowsError(__('An error occurred while loading follows. Please try again.', 'fictopolis'));
+				Messages.show('error', __('An error occurred while loading follows. Please try again.', 'fictopolis'));
 			},
 			complete: function() {
 				// Hide loading and re-enable button
@@ -2244,30 +1958,6 @@
 			}
 		});
 	});
-
-	function showFollowsError(message) {
-		// Create error message div
-		var $error = $('<div class="fictop-error-message">')
-			.text(message)
-			.css({
-				'padding': '8px 12px',
-				'margin': '8px 0',
-				'background': '#f8d7da',
-				'color': '#721c24',
-				'border': '1px solid #f5c6cb',
-				'border-radius': '4px'
-			});
-
-		var $container = $('.fictop-user-follows');
-		$container.append($error);
-
-		// Auto-remove error after 5 seconds
-		setTimeout(function() {
-			$error.fadeOut(300, function() {
-				$(this).remove();
-			});
-		}, 5000);
-	}
 
 	/**
 	 * Story view media layout

@@ -59,9 +59,9 @@ class Fictop_Shortcodes_Forms {
 	public static function login_form( $atts ) {
 		// If user is already logged in, show message
 		if ( is_user_logged_in() ) {
-			return '<div class="fictop-info-box fictop-info">' .
+			return '<div class="fictop-message fictop-message-info" role="status"><div class="fictop-message-content">' .
 				esc_html__( 'You are already logged in.', 'fictopolis' ) .
-				'</div>';
+				'</div></div>';
 		}
 
 		$atts = Fictop_Shortcodes::sanitize_atts(
@@ -81,9 +81,6 @@ class Fictop_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fictop-login-form-wrapper">
-			<div class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
-				<?php Fictop_Flash_Messages::render_messages(); ?>
-			</div>
 			<form class="fictop-login-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fictop_login_action', 'fictop_login_nonce' ); ?>
 
@@ -164,9 +161,9 @@ class Fictop_Shortcodes_Forms {
 	public static function register_form( $atts ) {
 		// If user is already logged in, show message
 		if ( is_user_logged_in() ) {
-			return '<div class="fictop-info-box fictop-info">' .
+			return '<div class="fictop-message fictop-message-info" role="status"><div class="fictop-message-content">' .
 				esc_html__( 'You are already registered and logged in.', 'fictopolis' ) .
-				'</div>';
+				'</div></div>';
 		}
 
 		// Check if registration is enabled
@@ -182,10 +179,6 @@ class Fictop_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fictop-register-form-wrapper">
-			<div class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
-				<?php Fictop_Flash_Messages::render_messages(); ?>
-			</div>
-
 			<form class="fictop-register-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fictop_register_action', 'fictop_register_nonce' ); ?>
 
@@ -292,17 +285,14 @@ class Fictop_Shortcodes_Forms {
 
 		// If user is already logged in, show message
 		if ( is_user_logged_in() ) {
-			return '<div class="fictop-info-box fictop-info">' .
+			return '<div class="fictop-message fictop-message-info" role="status"><div class="fictop-message-content">' .
 				esc_html__( 'You are already logged in. If you need to change your password, please use your profile settings.', 'fictopolis' ) .
-				'</div>';
+				'</div></div>';
 		}
 
 		ob_start();
 		?>
 		<div class="fictop-password-reset-form-wrapper">
-			<div class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
-				<?php Fictop_Flash_Messages::render_messages(); ?>
-			</div>
 			<form class="fictop-password-reset-form" method="post" action="" novalidate>
 				<?php wp_nonce_field( 'fictop_password_reset_action', 'fictop_password_reset_nonce' ); ?>
 
@@ -347,9 +337,6 @@ class Fictop_Shortcodes_Forms {
 		ob_start();
 		?>
 		<div class="fictop-password-reset-form-wrapper">
-			<div class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
-				<?php Fictop_Flash_Messages::render_messages(); ?>
-			</div>
 			<form class="fictop-new-password-form" method="post" action="">
 				<?php wp_nonce_field( 'fictop_new_password_action', 'fictop_new_password_nonce' ); ?>
 				<p><?php esc_html_e( 'Choose the password of your account.', 'fictopolis' ); ?></p>

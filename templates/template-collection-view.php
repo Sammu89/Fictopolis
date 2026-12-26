@@ -24,7 +24,6 @@ if ( $is_private || ! $story_ids ) {
 	add_action( 'fictop_page_alerts', function() use ( $is_private ) {
 		?>
 		<div class="fictop-message fictop-message-warning" role="status">
-			<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
 			<span class="fictop-message-content">
 				<?php echo esc_html( $is_private ? __( 'This collection is private. Only its owner and the moderators can see it.', 'fictopolis' ) : __( 'Readers cannot see this collection until it has a visible story.', 'fictopolis' ) ); ?>
 			</span>

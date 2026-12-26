@@ -34,6 +34,7 @@ class HomeTest extends Fictop_Test_Case {
 			'greeting' => true,
 			'continue' => true,
 			'updated'  => true,
+			'all'      => true,
 			'followed' => true,
 			'fandoms'  => true,
 		);

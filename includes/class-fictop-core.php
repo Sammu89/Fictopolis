@@ -185,6 +185,7 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-messages-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-held-comments-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-stamps.php';
+			require_once FICTOP_INCLUDES_DIR . 'class-fictop-members-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-users-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-export-import-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-classification-list.php';
@@ -230,6 +231,7 @@ class Fictop_Core {
 		Fictop_Menu::init();
 		Fictop_System_Pages::init();
 		Fictop_Account_Pages::init();
+		Fictop_Flash_Messages::init();
 		Fictop_Individual_Mode::init();
 
 		// Initialize shortcodes
@@ -2026,11 +2028,11 @@ class Fictop_Core {
 				'readTracking' => $read_tracking_config,
 				'strings' => array(
 					'ratingUpdated'     => __( 'Rating updated!', 'fictopolis' ),
-					'liked'             => '', // No balloon - button text change is enough
-					'unliked'           => '', // No balloon - button text change is enough
-					'followAdded'     => '', // No balloon - button text change is enough
-					'followRemoved'   => '', // No balloon - button text change is enough
-					'markedRead'        => '', // No balloon - button text change is enough
+					'liked'             => '', // No message - button text change is enough
+					'unliked'           => '', // No message - button text change is enough
+					'followAdded'     => '', // No message - button text change is enough
+					'followRemoved'   => '', // No message - button text change is enough
+					'markedRead'        => '', // No message - button text change is enough
 					'subscribed'        => __( 'Subscription successful!', 'fictopolis' ),
 					'error'             => __( 'An error occurred. Please try again.', 'fictopolis' ),
 					'rateLimited'       => __( 'Too many requests. Please wait a moment.', 'fictopolis' ),

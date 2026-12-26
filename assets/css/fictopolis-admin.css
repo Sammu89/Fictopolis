@@ -109,6 +109,17 @@
 	vertical-align: middle;
 }
 
+/* In the tables a state is only text, as WordPress does with "Draft" */
+.wp-list-table .fictop-badge:not(.fictop-badge--count, .fictop-badge--age) {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
 /* Admin Modal Styles */
 .fictop-admin-modal {
 	position: fixed;
@@ -1360,132 +1371,22 @@ body.fictop-admin-modal-open {
 }
 
 /* Members */
-.fictop-members-search input[type="search"] {
-	width: 100%;
-	max-width: 870px;
-	min-height: 40px;
-	margin: 0;
+.fictop-member .column-name img {
+	float: left;
+	margin: 1px 10px 0 0;
 }
 
-.fictop-members-filters {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 12px 0;
+.fictop-member .row-actions {
+	padding-left: 42px;
 }
 
-.fictop-members-filters a {
-	padding: 6px 14px;
-	border: 1px solid #2271b1;
-	border-radius: 999px;
-	background: #f6f7f7;
-	text-decoration: none;
+.fictop-member .row-actions .button-link {
+	font-size: 13px;
+	line-height: 1.5;
 }
 
-.fictop-members-filters a[aria-current] {
-	background: #2271b1;
-	color: #fff;
-}
-
-.fictop-members .fictop-option.fictop-member {
-	flex-flow: row wrap;
-	align-items: center;
-	gap: 8px 16px;
-}
-
-.fictop-member .fictop-option-text {
-	flex: 1;
-}
-
-.fictop-member-role {
-	margin-left: 6px;
-	background: #f0f0f1;
-	color: #50575e;
-}
-
-.fictop-member-role[data-role="reader"] { background: #e0effb; color: #0a4b78; }
-.fictop-member-role[data-role="author"] { background: #edfaef; color: #136333; }
-.fictop-member-role[data-role="moderator"] { background: #f3e6f7; color: #6b2c80; }
-.fictop-member-role[data-role="admin"] { background: #fcf0d6; color: #6e4e00; }
-.fictop-member-role[data-role="suspended"] { background: #fbeaea; color: #8a2424; }
-
-.fictop-member-manage::after {
-	content: " \25BE";
-}
-
-.fictop-member-manage[aria-expanded="true"]::after {
-	content: " \25B4";
-}
-
-.fictop-member-actions {
-	flex: 0 0 100%;
-	box-sizing: border-box;
-	border: 1px solid #c3c4c7;
-	border-radius: 6px;
-	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.fictop-member-actions > p {
-	margin: 0;
-	padding: 10px 14px;
-	color: #50575e;
-	overflow-wrap: anywhere;
-}
-
-.fictop-member-actions > button {
-	display: block;
-	width: 100%;
-	padding: 10px 14px;
-	border: 0;
-	border-top: 1px solid #f0f0f1;
-	background: none;
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
-}
-
-.fictop-member-actions > button:hover {
-	background: #f6f7f7;
-}
-
-.fictop-member-actions > button strong,
-.fictop-member-actions > button span {
-	display: block;
-}
-
-.fictop-member-actions > button span {
-	margin-top: 2px;
-	color: #50575e;
-}
-
-.fictop-member-actions > [data-fictop-action="ban"] strong {
-	color: #b32d2e;
-}
-
-.fictop-members-pages .page-numbers {
-	display: inline-block;
-	padding: 6px 10px;
-}
-
-.fictop-members-chosen {
-	position: sticky;
-	bottom: 0;
-	z-index: 1;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px 12px;
-	max-width: 870px;
-	box-sizing: border-box;
-	padding: 12px 16px;
-	border: 1px solid #c3c4c7;
-	border-radius: 6px;
-	background: #fff;
-}
-
-.fictop-members-chosen[hidden],
-.fictop-member-choose[hidden] {
-	display: none;
+.column-stories {
+	width: 90px;
 }
 
 summary.fictop-panel-title {
@@ -1510,6 +1411,58 @@ summary.fictop-panel-title h2 {
 
 .fictop-choices .description {
 	display: block;
+}
+
+.fictop-first-page-select {
+	margin: 0 0 12px 22px;
+}
+
+/* How the author sees the options of a classification */
+.fictop-choices .fictop-format {
+	margin-bottom: 18px;
+}
+
+.fictop-format-example {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	width: 380px;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin-top: 8px;
+	padding: 12px;
+	border: 1px solid #dcdcde;
+	background: #f6f7f7;
+	color: #50575e;
+}
+
+.fictop-format-field {
+	flex: 1 0 100%;
+	box-sizing: border-box;
+	padding: 5px 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.fictop-format-example--dropdown .fictop-format-field {
+	display: flex;
+	justify-content: space-between;
+}
+
+.fictop-format-chosen {
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #dcdcde;
+}
+
+.fictop-format-found {
+	flex: 1 0 100%;
+	box-sizing: border-box;
+	margin-top: -4px;
+	padding: 5px 8px;
+	border: 1px solid #dcdcde;
+	background: #fff;
 }
 
 /* Classifications */
@@ -1537,7 +1490,7 @@ summary.fictop-panel-title h2 {
 	gap: 12px;
 }
 
-.fictop-option-text .fictop-classification-codes {
+.fictop-option-text .fictop-classification-address {
 	font-size: 12px;
 }
 

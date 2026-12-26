@@ -1,6 +1,9 @@
 <?php
 /**
- * Messages that show on the next page, after a redirect.
+ * Answers to what the person did: saved, failed, sent...
+ *
+ * They all show in the same place, at the top of the window, over the page. The ones of the server come
+ * from here, and the ones of the browser from window.FictopMessages, in fictopolis-frontend.js.
  *
  * @package Fictopolis
  */
@@ -16,6 +19,40 @@ class Fictop_Flash_Messages {
 	 * Cookie that identifies a visitor who has no account.
 	 */
 	const COOKIE = 'fictop_visitor';
+
+	/**
+	 * Messages for the page that is being built.
+	 *
+	 * @var array[]
+	 */
+	private static $now = array();
+
+	/**
+	 * Register the hooks.
+	 *
+	 * @since 1.0.88
+	 * @return void
+	 */
+	public static function init() {
+		add_action( 'wp_footer', array( __CLASS__, 'render_messages' ) );
+	}
+
+	/**
+	 * Add a message for the page that is being built.
+	 *
+	 * @since 1.0.88
+	 * @param string   $type    Message type (success, error, warning, info).
+	 * @param string   $message The message content.
+	 * @param string[] $items   List below the message, such as the fields to correct.
+	 * @return void
+	 */
+	public static function show_now( $type, $message, $items = array() ) {
+		self::$now[] = array(
+			'type'    => $type,
+			'message' => $message,
+			'items'   => $items,
+		);
+	}
 
 	/**
 	 * Add a message for the next page.
@@ -61,28 +98,38 @@ class Fictop_Flash_Messages {
 	}
 
 	/**
-	 * Print all messages and forget them.
+	 * Print the place of the messages, with the ones that wait, and forget them.
 	 *
 	 * @return void
 	 */
 	public static function render_messages() {
-		$icons = array(
-			'success' => '&#10003;',
-			'info'    => '&#10003;',
-			'warning' => '&#9888;',
-			'error'   => '&#10007;',
-		);
-
-		foreach ( self::get_messages() as $message ) {
-			printf(
-				"<div class='fictop-message fictop-message-%1\$s' role='%2\$s'><span class='fictop-message-icon' aria-hidden='true'>%3\$s</span><span class='fictop-message-content'>%4\$s</span><button class='fictop-message-close' aria-label='%5\$s'>&times;</button></div>",
-				esc_attr( $message['type'] ),
-				'error' === $message['type'] ? 'alert' : 'status',
-				esc_html( $icons[ $message['type'] ] ),
-				esc_html( $message['message'] ),
-				esc_attr__( 'Dismiss message', 'fictopolis' )
-			);
+		// Only the pages with the style of the plugin can show them. The others leave them for later.
+		if ( ! wp_style_is( 'fictopolis-frontend' ) ) {
+			return;
 		}
+
+		echo '<div id="fictop-messages" class="fictop-messages" role="region" aria-label="' . esc_attr__( 'System Messages', 'fictopolis' ) . '" aria-live="polite">';
+		foreach ( array_merge( self::get_messages(), self::$now ) as $message ) {
+			?>
+			<div class="fictop-message fictop-message-<?php echo esc_attr( $message['type'] ); ?>" role="<?php echo 'error' === $message['type'] ? 'alert' : 'status'; ?>">
+				<div class="fictop-message-content">
+					<?php if ( '' !== $message['message'] ) : ?>
+						<p><?php echo esc_html( $message['message'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( ! empty( $message['items'] ) ) : ?>
+						<ul>
+							<?php foreach ( $message['items'] as $item ) : ?>
+								<li><?php echo esc_html( $item ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+				<button type="button" class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
+			</div>
+			<?php
+		}
+		echo '</div>';
+		self::$now = array();
 	}
 
 	/**
