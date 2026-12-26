@@ -16,19 +16,15 @@ class DisplayTest extends Fictop_Test_Case {
 	 * Hide items, as the settings form does.
 	 */
 	private function hide( $page, $items ) {
-		$form = array();
-		foreach ( Fictop_Display::get_pages() as $key => $settings ) {
-			$form[ $key ] = $key === $page ? array_diff( array_keys( $settings['items'] ), $items ) : array_keys( $settings['items'] );
-		}
-		update_option( Fictop_Display::OPTION_NAME, Fictop_Display::from_form( $form ) );
+		update_option( Fictop_Display::OPTION_NAME, array( $page => $items ) );
 	}
 
 	public function test_everything_shows_by_default_and_unknown_items_are_ignored() {
 		$this->assertTrue( Fictop_Display::shows( 'list', 'cover' ) );
 
-		$hidden = Fictop_Display::from_form( array( 'chapter' => array( 'cover', 'unknown', array( 'broken' ) ) ) );
-		$this->assertSame( array( 'published', 'updated', 'translations', 'rating' ), $hidden['chapter'] );
-		$this->assertCount( 18, $hidden['list'] );
+		$this->assertSame( array( 'cover', 'rating' ), Fictop_Display::sanitize_items( 'chapter', array( 'rating', 'unknown', array( 'broken' ), 'cover' ) ) );
+		$this->assertSame( array( 'cover' ), Fictop_Display::sanitize_items( 'chapter', 'cover,unknown' ) );
+		$this->assertSame( array(), Fictop_Display::sanitize_items( 'chapter', '' ) );
 	}
 
 	public function test_story_card_hides_items() {

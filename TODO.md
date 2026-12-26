@@ -4,21 +4,21 @@ Lista feita a partir do texto do autor de 25 de dezembro de 2026. O texto origin
 
 ## 1. Páginas
 
-- [ ] O índice de histórias, a página da história, a do capítulo e a do autor são modelos do plugin. O índice deixa de ser uma página publicada com shortcode. As outras páginas ficam como estão.
+- [x] (1.0.69) O índice de histórias, a página da história, a do capítulo e a do autor são modelos do plugin. O índice deixa de ser uma página publicada com shortcode. As outras páginas ficam como estão.
 
 ## 2. Aparência no editor em direto
 
-Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba Fictopolis, com a página à vista enquanto se muda.
+Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba Fictopolis, com a página à vista enquanto se muda. Feito na 1.0.69.
 
-- [ ] **Cores e letra:** cor principal, fundo, tipo de letra, cantos dos botões.
-- [ ] **Largura das páginas.**
-- [ ] Uma sub-aba para o **índice**, a **história**, o **capítulo** e o **autor**. Cada uma abre a sua página, e tem os modelos, «O meu modelo» (menos o índice) e a coluna ao lado do texto: ter ou não, e qual.
-- [ ] **Página inicial:** o que mostrar e por que ordem. O título e o texto de boas-vindas saem: quem quer um texto seu escreve-o na própria página, no editor do WordPress, à volta das shortcodes.
-- [ ] **O que se vê.** Cada grupo de caixas fica na sub-aba da sua página.
+- [x] **Cores e letra:** cor principal, fundo, tipo de letra, cantos dos botões.
+- [x] **Largura das páginas.**
+- [x] Uma sub-aba para o **índice**, a **história**, o **capítulo** e o **autor**. Cada uma abre a sua página, e tem os modelos, «O meu modelo» (menos o índice) e a coluna ao lado do texto: ter ou não, e qual.
+- [x] **Página inicial:** o que mostrar e por que ordem. O título e o texto de boas-vindas saem: quem quer um texto seu escreve-o na própria página, no editor do WordPress, à volta das shortcodes.
+- [x] **O que se vê.** Cada grupo de caixas fica na sub-aba da sua página.
 
 ## 3. Menu
 
-- [ ] Ordem: Início, Definições, Histórias, Membros, Denúncias, e Classificações (era Categorias).
+- [x] (1.0.69; falta o nome Classificações, que vem com a página) Ordem: Início, Definições, Histórias, Membros, Denúncias, e Classificações (era Categorias).
 
 ## 4. Classificações (página 12 do plano)
 
@@ -31,10 +31,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 5. Definições > Geral (nova)
 
-- [ ] Breadcrumbs, com este nome.
-- [ ] Colunas do WordPress: ligar ou não e, se o tema não o decidir, à esquerda ou à direita. As sub-abas das quatro páginas podem mudar isto.
+- [x] Breadcrumbs, com este nome (1.0.69).
+- [x] (1.0.69) Colunas do WordPress: ligar ou não e, se o tema não o decidir, à esquerda ou à direita. As sub-abas das quatro páginas podem mudar isto.
 - [ ] Menu automático Fanfiction, ou juntá-lo a um menu que já existe, com a explicação do sítio do WordPress onde se faz.
-- [ ] Histórias em destaque, com as três opções. O algoritmo passa a dar vantagem ao que teve atividade recente. Antes de o mudar, mostrar ao autor as soluções possíveis.
+- [ ] Histórias em destaque, com as três opções. O algoritmo passa a dar vantagem ao que teve atividade recente. Decidido: os últimos 30 dias com os pesos de hoje, o total de sempre a valer um décimo, e no máximo duas histórias por autor.
 - [ ] Conteúdo sexual (algum erotismo) e pornográfico (gráfico), com a diferença explicada. Por baixo, pedir a idade ao leitor.
 - [ ] Contas: os visitantes podem criar conta e, por baixo, a utilização individual. Com os registos fechados, só desaparece o «criar conta». Na utilização individual desaparece também o «entrar», e os comentários usam as contas do WordPress.
 - [ ] Botões de partilhar. Partilhar abre só o que o sistema de cada pessoa oferece, sem botões de redes sociais. Os navegadores só o permitem em https, e o Firefox no computador nunca: aí copia o endereço. Explicar isto na opção.
@@ -91,4 +91,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 13. Mais tarde
 
-- [ ] Rever os widgets para as colunas, quando as colunas funcionarem.
+- [x] Três colunas: geral, história e capítulo. As duas últimas só substituem a geral quando têm widgets. O capítulo começa sem coluna (1.0.69).
+- [ ] Widgets novos, com maquete antes do código:
+  - Painel do leitor: continuar a ler, favoritos, histórias que segue com capítulos novos, notificações. Sem sessão, entrar e criar conta.
+  - As minhas leituras: capítulos lidos, histórias terminadas, palavras lidas.
+  - As minhas histórias, só para o próprio autor: das mais lidas para as menos lidas, com os comentários.
+  - Top de histórias, com o critério à escolha: lidas, comentadas, avaliadas ou seguidas. Substitui o «mais seguidas».
+  - Mais deste autor, com as mais lidas dele. Histórias parecidas. Lista de capítulos.

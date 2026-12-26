@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.68
+Stable tag: 1.0.69
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ The plugin needs a permalink structure other than "Plain". It shows a notice wit
 
 = Does it work with my theme? =
 
-The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fictopolis > Appearance.
+The plugin shows its pages inside the header and the footer of your theme. You can change its colours, fonts and corners in Fictopolis > Appearance, which opens the WordPress Customizer.
 
 = What happens to the stories if I delete the plugin? =
 
@@ -116,6 +116,13 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.69 =
+* Appearance is now in the WordPress Customizer, in the Fictopolis panel, with the page in sight while you change it. Each page has its own section, with its layouts, its column and what it shows.
+* The column next to the text works. There are three widget areas: a general one, one for stories and one for chapters. The last two only replace the general one when they have widgets.
+* The list of all the stories is a template of the plugin, and has the breadcrumbs.
+* Settings has a General tab: what opens first, breadcrumbs, column, featured stories and the Fanfiction menu.
+* The welcome title and text are no longer settings. Write your own text on the home page, in the WordPress editor.
 
 = 1.0.68 =
 * The cover image of a chapter is saved.

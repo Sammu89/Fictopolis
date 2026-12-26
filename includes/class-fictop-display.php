@@ -134,19 +134,18 @@ class Fictop_Display {
 	}
 
 	/**
-	 * Turn the settings form, which has the items that show, into the hidden items.
+	 * Keep the hidden items that a page has.
 	 *
-	 * @param array $form Unslashed form values: items by page.
-	 * @return array<string,string[]>
+	 * @since 1.0.69
+	 * @param string $page  Page.
+	 * @param mixed  $items List of items, or a text with commas between them.
+	 * @return string[]
 	 */
-	public static function from_form( $form ) {
-		$hidden = array();
-		foreach ( self::get_pages() as $page => $settings ) {
-			$shown           = isset( $form[ $page ] ) && is_array( $form[ $page ] ) ? array_filter( $form[ $page ], 'is_string' ) : array();
-			$hidden[ $page ] = array_values( array_diff( array_keys( $settings['items'] ), $shown ) );
-		}
+	public static function sanitize_items( $page, $items ) {
+		$items = is_string( $items ) ? explode( ',', $items ) : $items;
+		$known = array_keys( self::get_pages()[ $page ]['items'] );
 
-		return $hidden;
+		return array_values( array_intersect( $known, is_array( $items ) ? array_filter( $items, 'is_string' ) : array() ) );
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name: Fictopolis – Fanfiction Archive
  * Plugin URI: https://github.com/Sammu89/Fictopolis
  * Description: A comprehensive WordPress plugin that transforms WordPress into a dedicated fanfiction publishing platform with frontend-only interface for authors and readers.
- * Version: 1.0.68
+ * Version: 1.0.69
  * Author: Samuel Leça
  * Author URI: https://github.com/Sammu89
  * Text Domain: fictopolis
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'FICTOP_VERSION', '1.0.68' );
+define( 'FICTOP_VERSION', '1.0.69' );
 define( 'FICTOP_PLUGIN_FILE', __FILE__ );
 define( 'FICTOP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FICTOP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -34,6 +34,10 @@ require_once FICTOP_INCLUDES_DIR . 'class-fictop-permalinks-check.php';
 
 // Load flash messages handler
 require_once FICTOP_INCLUDES_DIR . 'class-fictop-flash-messages.php';
+
+// WordPress checks who opens the Customizer before the "init" hook, where the rest of the plugin starts
+require_once FICTOP_INCLUDES_DIR . 'class-fictop-customizer.php';
+add_filter( 'map_meta_cap', array( 'Fictop_Customizer', 'let_fictopolis_admins_in' ), 10, 3 );
 
 // Initialize the plugin on 'init' hook (WordPress 6.7+ requires textdomain loading at init or later)
 function fictop_init() {

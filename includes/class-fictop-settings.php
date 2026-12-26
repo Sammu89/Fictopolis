@@ -69,27 +69,6 @@ class Fictop_Settings {
 				'default'           => self::get_default_settings(),
 			)
 		);
-
-		// Register Page Template & Layout Settings (synced with Customizer)
-		register_setting(
-			'fictop_settings_group',
-			'fictop_show_sidebar',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => array( 'Fictop_Templates', 'sanitize_checkbox_option' ),
-				'default'           => '1',
-			)
-		);
-
-		register_setting(
-			'fictop_settings_group',
-			'fictop_page_width',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
-				'default'           => 'theme-default',
-			)
-		);
 	}
 
 	/**

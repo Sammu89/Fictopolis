@@ -3167,60 +3167,32 @@ color: var(--color-text-muted);
  * Typography, colors, and most spacing inherit from the active theme.
  */
 
-/* Template wrapper with optional sidebar - ONLY on fanfiction pages */
-body.fictopolis-page .fictopolis-page-wrapper {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 2rem;
-	margin: 0 auto;
-	width: 100%;
+/* Column next to the text. On small screens it goes below. */
+.fictop-with-column {
+	display: grid;
+	gap: 40px;
 }
 
-/* Main content area - ONLY on fanfiction pages */
-body.fictopolis-page .fictopolis-page-wrapper .fictopolis-page-main {
-	flex: 1 1 0%;
-	min-width: 0; /* Prevent flex item overflow */
+.fictop-with-column > * {
+	min-width: 0;
 }
 
-/* Sidebar - ONLY on fanfiction pages */
-body.fictopolis-page .fictopolis-page-wrapper .fictopolis-sidebar {
-	flex: 0 0 300px;
-	min-width: 250px;
+@media (min-width: 1000px) {
+	.fictop-with-column {
+		grid-template-columns: minmax(0, 1fr) 280px;
+	}
+
+	.fictop-column-left {
+		grid-template-columns: 280px minmax(0, 1fr);
+	}
+
+	.fictop-column-left .fictop-column {
+		order: -1;
+	}
 }
 
-/* No sidebar layout - full width content */
-body.fictopolis-page.fictop-no-sidebar .fictopolis-page-wrapper {
-	display: block;
-}
-
-body.fictopolis-page.fictop-no-sidebar .fictopolis-page-main {
-	max-width: 100%;
-}
-
-/* Custom width applied via inline styles based on user settings */
-/* Pixels use max-width (responsive), percentages use width (exact) */
-
-/* Responsive: Stack sidebar on mobile - ONLY on fanfiction pages */
-
-/* Widget styling - minimal, inherits from theme - ONLY fanfiction sidebar */
-body.fictopolis-page .fictopolis-sidebar .widget {
-	margin-bottom: 1.5rem;
-}
-
-body.fictopolis-page .fictopolis-sidebar .widget:last-child {
-	margin-bottom: 0;
-}
-
-/* Entry content - ensure shortcode content displays properly */
-body.fictopolis-page .entry-content {
-	overflow: visible; /* Prevent theme from cutting off content */
-}
-
-/* Clear floats inside fanfiction content */
-body.fictopolis-page .entry-content::after {
-	content: "";
-	display: table;
-	clear: both;
+.fictop-column .widget {
+	margin: 0 0 32px;
 }
 
 /* TinyMCE Editor - Inherit site font */
@@ -6539,14 +6511,6 @@ input:checked + .fictop-slider:before {
 
 	.fictop-popular-container {
 		grid-template-columns: 1fr;
-	}
-	body.fictopolis-page .fictopolis-page-wrapper {
-		flex-direction: column;
-	}
-	
-	body.fictopolis-page .fictopolis-page-wrapper .fictopolis-sidebar {
-		flex: 1 1 auto;
-		width: 100%;
 	}
 	h1.fictop-story-title {
 		font-size: 1.75rem;

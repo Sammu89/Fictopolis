@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.68**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.69**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.69, Aparência no Personalizar:** a Aparência passou para o Personalizar do WordPress (`includes/class-fictop-customizer.php`), com a página à vista e uma secção para cada página. A coluna ao lado do texto funciona, com três zonas de widgets (`includes/class-fictop-columns.php`). O índice de histórias é um modelo do plugin (`templates/template-story-index.php`): a página do WordPress fica vazia e só guarda o endereço. As Definições têm o separador Geral. Saíram o título e o texto de boas-vindas.
 - **1.0.68, lista e capítulos:** a imagem do capítulo passa a ser guardada (o formulário mostrava-a, mas perdia-se). Com «Cumprir todos os filtros» desligado, basta cumprir um. A página do capítulo tem o nome da história maior e setas pequenas. É o ponto 12 do `TODO.md`.
 - **1.0.67, Membros:** uma só lista com todas as pessoas com conta, com filtros de um toque, pesquisa, um botão «Gerir» que explica cada ação e «Escolher várias pessoas» (`includes/class-fictop-users-admin.php`). Mudar o papel de alguém no plugin já não apaga os outros papéis que tem no site.
 - **1.0.66, Emails:** os textos dos sete emails mudam-se em Definições > Emails, com palavras que se preenchem sozinhas e as cores do site.

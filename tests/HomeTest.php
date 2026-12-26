@@ -26,30 +26,18 @@ class HomeTest extends Fictop_Test_Case {
 		return $page_id;
 	}
 
-	public function test_form_keeps_the_order_and_the_choice_of_blocks() {
-		$settings = Fictop_Home::from_form(
-			array(
-				'order'         => array( 'search', 'welcome', 'unknown', array( 'broken' ), 'featured' ),
-				'enabled'       => array( 'search', 'featured', 'unknown' ),
-				'welcome_title' => 'Hello <script>alert(1)</script>',
-				'welcome_text'  => "One\nTwo",
-			)
+	public function test_blocks_keep_their_order_and_the_missing_ones_go_last() {
+		$expected = array(
+			'search'   => true,
+			'welcome'  => false,
+			'featured' => true,
+			'continue' => true,
+			'updated'  => true,
+			'followed' => true,
+			'fandoms'  => true,
 		);
-
-		$this->assertSame(
-			array(
-				'search'   => true,
-				'welcome'  => false,
-				'featured' => true,
-				'continue' => true,
-				'updated'  => true,
-				'followed' => true,
-				'fandoms'  => true,
-			),
-			$settings['blocks']
-		);
-		$this->assertSame( 'Hello', $settings['welcome_title'] );
-		$this->assertSame( "One\nTwo", $settings['welcome_text'] );
+		$this->assertSame( $expected, Fictop_Home::sanitize_blocks( 'search,-welcome,unknown,featured' ) );
+		$this->assertSame( $expected, Fictop_Home::sanitize_blocks( Fictop_Home::get_blocks_text( $expected ) ) );
 		$this->assertSame( array_keys( Fictop_Home::get_blocks() ), array_keys( Fictop_Home::sanitize( 'broken' )['blocks'] ) );
 	}
 
@@ -60,17 +48,15 @@ class HomeTest extends Fictop_Test_Case {
 		update_option(
 			Fictop_Home::OPTION_NAME,
 			array(
-				'blocks'        => array(
+				'blocks' => array(
 					'welcome'  => true,
 					'featured' => true,
 					'search'   => false,
 				),
-				'welcome_title' => 'Hello & welcome',
 			)
 		);
 
 		$html = do_shortcode( '[fictop-home]' );
-		$this->assertStringContainsString( 'Hello &amp; welcome', $html );
 		$this->assertGreaterThan( strpos( $html, 'fictop-home-welcome' ), strpos( $html, 'fictop-home-featured' ) );
 		$this->assertStringNotContainsString( 'fictop-home-search', $html );
 		$this->assertStringNotContainsString( 'data-fictop-carousel-step', $html, 'One story needs no arrows.' );

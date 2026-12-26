@@ -145,9 +145,9 @@ if ( $use_block_shell ) {
 	}
 }
 
-// Check if we should show sidebar
-$show_sidebar = get_option( 'fictop_show_sidebar', '1' );
-$layout_class = ( '1' === $show_sidebar ) ? 'fictopolis-with-sidebar' : 'fictopolis-no-sidebar';
+$content_template = apply_filters( 'fictop_content_template', '' );
+$column_area      = Fictop_Columns::get_current_area( $content_template );
+$layout_class     = '' === $column_area ? 'fictop-without-column' : 'fictop-with-column fictop-column-' . Fictop_Columns::get_side();
 
 // Decide main tag and attributes
 $main_tag = $has_main ? 'div' : 'main';
@@ -177,9 +177,6 @@ if ( $has_main ) {
             ?>
                 <div class="entry-content">
                     <?php
-                    // Load custom content template via filter (no globals)
-                    $content_template = apply_filters( 'fictop_content_template', '' );
-
                     if ( ! empty( $content_template ) ) {
                         $content_template_path = '';
 
@@ -234,9 +231,9 @@ if ( $has_main ) {
             ?>
         </div>
         
-        <?php if ( '1' === $show_sidebar && is_active_sidebar( 'fictopolis-sidebar' ) ) : ?>
-        <aside id="secondary" class="widget-area fictopolis-sidebar" role="complementary">
-            <?php dynamic_sidebar( 'fictopolis-sidebar' ); ?>
+        <?php if ( '' !== $column_area ) : ?>
+        <aside class="fictop-column">
+            <?php dynamic_sidebar( $column_area ); ?>
         </aside>
         <?php endif; ?>
     </div>

@@ -179,9 +179,10 @@ class Fictop_URL_Config {
 	 * Show the choice of the page that opens first.
 	 *
 	 * @since 1.0.59
+	 * @param string $name Name of the field.
 	 * @return void
 	 */
-	public static function render_first_page_select() {
+	public static function render_first_page_select( $name = 'fictop_first_page' ) {
 		$current = get_option( 'fictop_homepage_source', 'fictopolis_page' );
 		if ( 'stories_homepage' === get_option( 'fictop_main_page_mode', 'custom_homepage' ) ) {
 			$current = 'stories';
@@ -200,7 +201,7 @@ class Fictop_URL_Config {
 			)
 		);
 		?>
-		<select id="fictop_first_page" name="fictop_first_page">
+		<select id="fictop_first_page" name="<?php echo esc_attr( $name ); ?>">
 			<?php foreach ( $choices as $value => $label ) : ?>
 				<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $current, $value ); ?>><?php echo esc_html( $label ); ?></option>
 			<?php endforeach; ?>

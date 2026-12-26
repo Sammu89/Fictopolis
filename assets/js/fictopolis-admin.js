@@ -21,7 +21,6 @@
 		initBanReasonModal();
 		initTaxonomyFilter();
 		initFandomsManager();
-		initHomeBlocks();
 		initStoryPicker();
 
 	}
@@ -68,21 +67,6 @@
 			}
 		});
 		update();
-	}
-
-	/**
-	 * Move the blocks of the home page up and down.
-	 */
-	function initHomeBlocks() {
-		$('.fictop-home-blocks').on('click', '[data-fictop-move]', function() {
-			const item = this.closest('li');
-			if ('up' === this.dataset.fictopMove && item.previousElementSibling) {
-				item.previousElementSibling.before(item);
-			} else if ('down' === this.dataset.fictopMove && item.nextElementSibling) {
-				item.nextElementSibling.after(item);
-			}
-			this.focus();
-		});
 	}
 
 	function initBanReasonModal() {

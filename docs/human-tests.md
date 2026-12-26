@@ -32,7 +32,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] In the settings, turn blocks on and off and change their order. The home page follows.
 - [ ] Mark stories as featured. The carousel moves with a finger, with the arrows and with the keyboard.
 - [ ] Read a chapter with an account and go back to the home page. "Continue reading" shows the next chapter.
-- [ ] In Appearance, change "What opens first". The first page of the site changes.
+- [ ] In Settings > General, change "What opens first". The first page of the site changes.
 - [ ] In Settings > Advanced > Addresses of the pages, change the address of the stories and of the members. The old links open the new pages.
 
 ## Problems of the site
@@ -89,9 +89,10 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 ## Layouts
 
+- [ ] In Appearance > Widgets of WordPress, add a widget to each column of Fictopolis. The story page shows the story column, and the other pages show the general one.
 - [ ] In Appearance, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.
 - [ ] Choose a different list layout for computers and for phones. Each one shows on its screen.
-- [ ] In Appearance > Layout, open the story page in the WordPress editor. Move a piece, add one from the + button and publish. The story page changes, and "My layout" is chosen. Go back to the ready-made layout, then choose "My layout" again. Your changes are still there.
+- [ ] In Appearance > Story page, open the layout in the WordPress editor. Move a piece, add one from the + button and publish. The story page changes, and "My layout" is chosen. Go back to the ready-made layout, then choose "My layout" again. Your changes are still there.
 - [ ] Do the same with the chapter page, and take out the text of the chapter. The editor says that the layout was not saved.
 - [ ] Do the same with the profile page, on a phone.
 - [ ] Publish two stories without a cover. Each one gets its own drawing, which stays the same after a reload.
