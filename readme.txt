@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.97
+Stable tag: 1.0.98
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.98 =
+* Search the stories of the site by title or author to add them to a collection, or to invite their author to a series. The link of a story also works in the same field.
+* The stories of a collection show their covers on its edit page.
 
 = 1.0.97 =
 * One choice in Settings > General says who can have an account: anyone, only the people you add, or only you. It takes the place of two switches.

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.97**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.98**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.98, procurar histórias nas coleções e nas séries:** aprovado pelo autor a partir de uma maquete. A procura por título ou autor está em `Fictop_Story_List` (`render_story_search()` e uma rota REST por tipo de lista) e em `assets/js/fictopolis-story-search.js`. Só mostra histórias visíveis, 8 de cada vez, e aceita também um link. **Falta** ver num browser, correr os testes e traduzir.
 - **1.0.97, contas:** aprovado pelo autor. Uma só escolha em Definições > Geral, «Quem pode ter conta neste site?», em vez de dois interruptores (`Fictop_Individual_Mode::get_accounts_choices()`). Uma conta só do WordPress passa a poder escrever quando recebe a função «Leitor de fanfiction» ou «Autor de fanfiction» no ecrã Utilizadores do WordPress; o ecrã Membros não tem essa ação. O assistente ainda faz a pergunta à maneira antiga.
 - **1.0.96, partilha mais simples e Jetpack:** aprovado pelo autor. As opções só mostram o que é preciso, e a caixa do shortcode só aparece quando nenhum plugin é reconhecido. Com os botões clássicos do Jetpack ligados nos capítulos, `Fictop_Share::get_jetpack_buttons()` também os põe na página da história, e o nosso botão esconde-se nas duas. O bloco de partilha do Jetpack não é tratado: põe-se à mão em «O meu modelo».
 - **1.0.95, shortcodes no editor de blocos:** o botão + encontra todos os shortcodes em qualquer página, artigo ou sidebar, em quatro grupos (`Fictop_Pieces::get_all_groups()`). Um shortcode novo tem de entrar também aí. Em «O meu modelo» continuam só os da página que se edita. **Falta** ver num browser.
