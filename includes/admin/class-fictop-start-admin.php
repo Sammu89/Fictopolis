@@ -89,6 +89,14 @@ class Fictop_Start_Admin {
 				'tab'   => 'queue',
 			),
 			array(
+				'count' => $counts['comments'],
+				/* translators: %s: number of comments */
+				'label' => _n( '%s comment to approve', '%s comments to approve', $counts['comments'], 'fictopolis' ),
+				'text'  => __( 'WordPress held it, and readers do not see it yet.', 'fictopolis' ),
+				'link'  => __( 'See comments', 'fictopolis' ),
+				'tab'   => 'comments',
+			),
+			array(
 				'count' => $counts['messages'],
 				/* translators: %s: number of messages */
 				'label' => _n( '%s message from an author', '%s messages from authors', $counts['messages'], 'fictopolis' ),
@@ -102,7 +110,7 @@ class Fictop_Start_Admin {
 			<div class="fictop-panel-title">
 				<h2><?php esc_html_e( 'Needs your attention', 'fictopolis' ); ?></h2>
 				<?php if ( ! $counts['total'] ) : ?>
-					<p><?php esc_html_e( 'There are no reports or messages to answer.', 'fictopolis' ); ?></p>
+					<p><?php esc_html_e( 'There are no reports, comments or messages to answer.', 'fictopolis' ); ?></p>
 				<?php endif; ?>
 			</div>
 			<?php foreach ( array_filter( $rows, static function ( $row ) { return $row['count'] > 0; } ) as $row ) : ?>

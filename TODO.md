@@ -121,3 +121,4 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Exportar e importar, sempre com estas palavras.
 - [x] Estatísticas: texto que explica porque são pedidas, e envio de dois em dois dias.
 - [ ] No fim do plugin: traduzir os textos novos para as outras oito línguas e o autor revê as traduções.
+- [x] Os moderadores aprovam ou recusam os comentários retidos, e as definições dizem onde estão as palavras que o WordPress bloqueia (1.0.86).

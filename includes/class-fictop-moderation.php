@@ -86,7 +86,7 @@ class Fictop_Moderation {
 		}
 
 		// Get current main tab
-		$allowed_tabs = array( 'queue', 'messages', 'log', 'blocks' );
+		$allowed_tabs = array( 'queue', 'comments', 'messages', 'log', 'blocks' );
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'queue';
 		$current_tab = in_array( $current_tab, $allowed_tabs, true ) ? $current_tab : 'queue';
 
@@ -102,6 +102,15 @@ class Fictop_Moderation {
 			<nav class="nav-tab-wrapper">
 				<a href="?page=fictopolis-moderation&tab=queue" class="nav-tab <?php echo 'queue' === $current_tab ? 'nav-tab-active' : ''; ?>">
 					<?php esc_html_e( 'Reports', 'fictopolis' ); ?>
+				</a>
+				<?php
+				$held_count = Fictop_Held_Comments_Table::count();
+				?>
+				<a href="?page=fictopolis-moderation&tab=comments" class="nav-tab <?php echo 'comments' === $current_tab ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Comments', 'fictopolis' ); ?>
+					<?php if ( $held_count > 0 ) : ?>
+						<span class="fictop-badge fictop-badge--count"><?php echo esc_html( number_format_i18n( $held_count ) ); ?></span>
+					<?php endif; ?>
 				</a>
 				<?php
 				$unread_msg_count = 0;
@@ -133,6 +142,9 @@ class Fictop_Moderation {
 						break;
 					case 'blocks':
 						self::render_blocks_tab();
+						break;
+					case 'comments':
+						self::render_comments_tab();
 						break;
 					case 'messages':
 						self::render_messages_tab();
@@ -346,6 +358,8 @@ class Fictop_Moderation {
 							'message_deleted'      => array( 'label' => __( 'Message Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'corrections_requested' => array( 'label' => __( 'Corrections Requested', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'comment_unblocked'    => array( 'label' => __( 'Unblock', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
+							'comment_approved'     => array( 'label' => __( 'Comment Approved', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
+							'comment_refused'      => array( 'label' => __( 'Comment Refused', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
 							'chat_closed'          => array( 'label' => __( 'End Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'chat_opened'          => array( 'label' => __( 'Enable Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'author_changed'       => array( 'label' => __( 'Change Author', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
@@ -555,6 +569,28 @@ class Fictop_Moderation {
 		<?php
 	}
 
+
+	/**
+	 * Show the comments that wait for approval.
+	 *
+	 * @since 1.0.86
+	 * @return void
+	 */
+	private static function render_comments_tab() {
+		$table = new Fictop_Held_Comments_Table();
+		$table->prepare_items();
+		?>
+		<p>
+			<?php esc_html_e( 'WordPress held these comments, and readers do not see them until you approve them. A comment that you refuse goes to the trash of WordPress.', 'fictopolis' ); ?>
+			<?php Fictop_Comments::render_words_notice(); ?>
+		</p>
+		<form method="get">
+			<input type="hidden" name="page" value="fictopolis-moderation">
+			<input type="hidden" name="tab" value="comments">
+			<?php $table->display(); ?>
+		</form>
+		<?php
+	}
 
 	/**
 	 * Display admin notices

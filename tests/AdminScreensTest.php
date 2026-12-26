@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'admin/class-fictop-docs-admin.php', 'admin/class-fictop-export-import-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-held-comments-table.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'admin/class-fictop-docs-admin.php', 'admin/class-fictop-export-import-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
