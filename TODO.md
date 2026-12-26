@@ -202,9 +202,9 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 ## 26. Favoritos no perfil (1.0.99)
 
 - [x] Separador com as histórias seguidas e os capítulos favoritos. Cada pessoa escolhe em Editar perfil se os outros o veem.
-- [ ] No teste final: ver num browser e traduzir os textos novos.
+- [ ] No teste final: traduzir os textos novos.
 
 ## 27. Detalhe das histórias na lista (1.0.103)
 
 - [x] Avaliação, gostos, visualizações e subscritores na mesma linha, por baixo do estado e da classificação etária.
-- [x] Visto num browser, em computador e telemóvel (1.0.104).
+- [x] Visto num browser, em computador e telemóvel (1.0.105).
