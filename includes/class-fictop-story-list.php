@@ -154,7 +154,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Get what the person can do with a story found in the search.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int     $list_id List ID.
 	 * @param WP_Post $story   Story.
 	 * @return array{status:string,button:string,added:string} The status is empty when the story can be added.
@@ -165,7 +165,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Get the SQL condition that leaves out the stories that cannot enter a list.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int $list_id List ID.
 	 * @return string Prepared SQL. The stories table is "p".
 	 */
@@ -174,7 +174,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Register the REST route that searches stories for a list.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @return void
 	 */
 	public static function register_search_route() {
@@ -203,7 +203,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Whether the current user can search stories for a list.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param WP_REST_Request $request Request.
 	 * @return bool
 	 */
@@ -214,7 +214,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Answer a search with the lines of the stories.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
@@ -246,7 +246,7 @@ abstract class Fictop_Story_List {
 	 *
 	 * Every word has to be in the title or in the name of the author.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int    $list_id List ID.
 	 * @param string $query   Words or link.
 	 * @param int    $offset  Number of stories to skip.
@@ -287,7 +287,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Split a search into words.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param string $query Search.
 	 * @return array<int,string>
 	 */
@@ -298,7 +298,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Escape a text and mark the words of the search in it.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param string $text  Plain text.
 	 * @param string $query Search.
 	 * @return string HTML.
@@ -327,7 +327,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Print the line of a story found in the search.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int    $list_id List ID.
 	 * @param object $row     Row of search_stories().
 	 * @param string $query   Search.
@@ -368,7 +368,7 @@ abstract class Fictop_Story_List {
 	/**
 	 * Print the field that searches stories to add to a list.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int    $list_id    List ID.
 	 * @param string $label      Label of the field.
 	 * @param string $section_id ID of the part of the page with the stories of the list.

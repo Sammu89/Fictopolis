@@ -8,7 +8,7 @@ Only moderators and administrators use the WordPress admin. Readers, authors, su
 
 ## Individual use
 
-For a site where only its owner publishes. It is chosen in the first step of the wizard or in Settings > General. See `includes/class-fictop-individual-mode.php`.
+For a site where only its owner publishes. It is chosen in the first step of the wizard, or in Settings > General with "Who can have an account on this site?" (anyone, only people I add, only me). See `includes/class-fictop-individual-mode.php`.
 
 - Registrations are closed, on the pages of the plugin and on `wp-login.php`. Accounts that already exist still work.
 - Co-authors, invitations to series, content reports, the Members and Reports screens, the list of members and the links to log in and register are hidden.

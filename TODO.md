@@ -185,7 +185,12 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Com os botões do Jetpack ligados nos capítulos, aparecem também na história, e o nosso esconde-se.
 - [ ] No teste final: traduzir os textos novos.
 
-## 24. Procurar histórias nas coleções e nas séries (1.0.97)
+## 24. Quem pode ter conta (1.0.97)
+
+- [x] Uma só escolha de três em Definições > Geral, em vez de dois interruptores.
+- [ ] No teste final: traduzir os textos novos.
+
+## 25. Procurar histórias nas coleções e nas séries (1.0.98)
 
 - [x] Procurar por título ou autor em vez de colar o link, com «Mostrar mais».
 - [x] Nas séries, a mesma procura serve para convidar outro autor.

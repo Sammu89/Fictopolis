@@ -40,6 +40,7 @@ class Fictop_Options_Admin {
 	 * - parent:   option that must be on for this one to show.
 	 * - fields:   for numbers, the name after each one.
 	 * - choices:  for choice, the name of each one, and a sentence below it when there is one.
+	 * - value:    for choice, the current one, if it is not stored as it is.
 	 * - option:   WordPress option where the value is, if not in fictop_settings.
 	 * - disabled: whether it cannot be turned on.
 	 *
@@ -145,16 +146,11 @@ class Fictop_Options_Admin {
 					'accounts' => array(
 						'title'   => __( 'Accounts', 'fictopolis' ),
 						'options' => array(
-							'users_can_register' => array(
-								'type'   => 'switch',
-								'option' => 'users_can_register',
-								'label'  => __( 'Visitors can create an account', 'fictopolis' ),
-								'text'   => __( 'When it is off, the forms to create an account disappear and nobody can create one. The collaborative features stay on.', 'fictopolis' ),
-							),
-							'individual_mode'    => array(
-								'type'   => 'switch',
-								'label'  => __( 'Only I use this site', 'fictopolis' ),
-								'render' => array( 'Fictop_Individual_Mode', 'render_explanation' ),
+							'accounts' => array(
+								'type'    => 'choice',
+								'label'   => __( 'Who can have an account on this site?', 'fictopolis' ),
+								'choices' => Fictop_Individual_Mode::get_accounts_choices(),
+								'value'   => Fictop_Individual_Mode::get_accounts(),
 							),
 						),
 					),
@@ -203,11 +199,6 @@ class Fictop_Options_Admin {
 					),
 				);
 
-				// "Membership" is an option of WordPress, and in a network it belongs to the network.
-				// In individual use it is closed, and what is hidden is not in the form, so its value comes back with the community.
-				if ( $is_individual || is_multisite() || ! current_user_can( 'manage_options' ) ) {
-					unset( $sections['accounts']['options']['users_can_register'] );
-				}
 				return $sections;
 
 			case 'readers':
@@ -538,6 +529,14 @@ class Fictop_Options_Admin {
 				continue;
 			}
 
+			// The registrations are saved in save_other_options().
+			if ( 'accounts' === $key ) {
+				if ( isset( $submitted[ $key ] ) && is_string( $submitted[ $key ] ) && isset( $option['choices'][ $submitted[ $key ] ] ) ) {
+					$settings['individual_mode'] = 'me' === $submitted[ $key ];
+				}
+				continue;
+			}
+
 			if ( 'switch' === $option['type'] ) {
 				$settings[ $key ] = ! empty( $submitted[ $key ] );
 				continue;
@@ -573,6 +572,10 @@ class Fictop_Options_Admin {
 			} elseif ( 'page' === $option['type'] ) {
 				if ( isset( $submitted[ $key ] ) && is_string( $submitted[ $key ] ) ) {
 					Fictop_URL_Config::save_first_page( sanitize_text_field( $submitted[ $key ] ), isset( $submitted['first_page_id'] ) && is_scalar( $submitted['first_page_id'] ) ? absint( $submitted['first_page_id'] ) : 0 );
+				}
+			} elseif ( 'accounts' === $key ) {
+				if ( isset( $submitted[ $key ] ) && is_string( $submitted[ $key ] ) ) {
+					Fictop_Individual_Mode::save_registration( $submitted[ $key ] );
 				}
 			} elseif ( 'use_home_blocks' === $key ) {
 				// It comes after the first page, so it wins over it.
@@ -788,7 +791,7 @@ class Fictop_Options_Admin {
 				break;
 
 			case 'choice':
-				$current = isset( $option['option'] ) ? get_option( $option['option'], $option['default'] ) : $settings[ $key ];
+				$current = $option['value'] ?? ( isset( $option['option'] ) ? get_option( $option['option'], $option['default'] ) : $settings[ $key ] );
 				?>
 				<fieldset class="fictop-choices">
 					<legend class="screen-reader-text"><?php echo esc_html( $option['label'] ); ?></legend>

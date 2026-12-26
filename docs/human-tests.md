@@ -15,7 +15,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] Run the setup wizard on a new site and choose "Only me". The step about roles is skipped. In the site, no link offers to log in or to register, and the menu has no list of members.
 - [ ] In Settings, turn on "Likes". The stars and the like button show in the chapters, and a visitor without an account can use them when the reCAPTCHA keys are set.
-- [ ] Turn individual use off. Co-authors, Members and Reports come back.
+- [ ] In Settings > General, choose "Anyone" or "Only people I add". Co-authors, Members and Reports come back.
 
 ## Look
 

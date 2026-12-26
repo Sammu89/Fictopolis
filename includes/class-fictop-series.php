@@ -362,7 +362,7 @@ class Fictop_Series extends Fictop_Story_List {
 	 *
 	 * The creator of the series does not have to accept their own story.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int $series_id Series ID.
 	 * @param int $author_id Author of the story.
 	 * @param int $user_id   Who adds the story.
@@ -375,7 +375,7 @@ class Fictop_Series extends Fictop_Story_List {
 	/**
 	 * Leave out the stories whose author refused this series, or that have no author who can accept.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int $series_id Series ID.
 	 * @return string Prepared SQL.
 	 */
@@ -394,7 +394,7 @@ class Fictop_Series extends Fictop_Story_List {
 	/**
 	 * Get what the person can do with a story found in the search.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int     $series_id Series ID.
 	 * @param WP_Post $story     Story.
 	 * @return array{status:string,button:string,added:string}

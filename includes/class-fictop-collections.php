@@ -336,7 +336,7 @@ class Fictop_Collections extends Fictop_Story_List {
 	/**
 	 * Leave out the stories whose author does not want them in this collection.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int $collection_id Collection ID.
 	 * @return string Prepared SQL.
 	 */
@@ -358,7 +358,7 @@ class Fictop_Collections extends Fictop_Story_List {
 	/**
 	 * Get what the person can do with a story found in the search.
 	 *
-	 * @since 1.0.97
+	 * @since 1.0.98
 	 * @param int     $collection_id Collection ID.
 	 * @param WP_Post $story         Story.
 	 * @return array{status:string,button:string,added:string}
