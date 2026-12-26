@@ -278,6 +278,21 @@ class ModerationTest extends Fictop_Test_Case {
 		$this->assertSame( 'Gone (author)', Fictop_Moderation_Log::get_logs( array( 'action' => 'story_deleted' ) )[0]['reason'] );
 	}
 
+	public function test_story_list_sorts_by_status() {
+		set_current_screen( 'fictopolis' );
+		foreach ( array( 'Finished', 'Abandoned', 'Ongoing', 'Abandoned' ) as $status ) {
+			wp_set_object_terms( $this->create_story( $this->author ), $status, 'fictopolis_status' );
+		}
+
+		$expected = array( 'Abandoned', 'Abandoned', 'Finished', 'Ongoing' );
+		foreach ( array( 'asc' => $expected, 'desc' => array_reverse( $expected ) ) as $order => $statuses ) {
+			$_REQUEST = array( 'orderby' => 'status', 'order' => $order );
+			$table    = new Fictop_Stories_Table();
+			$table->prepare_items();
+			$this->assertSame( $statuses, array_map( array( $table, 'column_status' ), $table->items ) );
+		}
+	}
+
 	public function test_new_author_also_receives_the_chapters() {
 		$story_id   = $this->create_story( $this->author );
 		$chapter_id = $this->create_chapter( $story_id );
