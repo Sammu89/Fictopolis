@@ -1,19 +1,5 @@
 (function() {
 	document.addEventListener('DOMContentLoaded', function() {
-		var deleteChapterButton = document.getElementById('delete-chapter-button');
-		if (deleteChapterButton) {
-			deleteChapterButton.addEventListener('click', function() {
-				window.FictopChapterDelete.openConfirm({
-					trigger: this,
-					chapterId: this.getAttribute('data-chapter-id'),
-					chapterTitle: this.getAttribute('data-chapter-title'),
-					storyEditUrl: fictopChapterActions.editStoryUrl,
-					ajaxUrl: fictopChapterActions.ajaxUrl,
-					nonce: fictopChapterActions.nonceDeleteChapter
-				});
-			});
-		}
-
 		// Hide chapter confirmation (delegated so it survives dynamic button state changes)
 		var chapterForm = document.getElementById('fictop-chapter-form');
 		if (chapterForm) {

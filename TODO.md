@@ -145,3 +145,14 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 - [x] Avisos sem caixas com fundo de cor nem barra à esquerda, no site, na administração e nos emails.
 - [x] As perguntas do site abrem numa janela do plugin.
+
+## 19. Escrever histórias e capítulos (1.0.91)
+
+- [x] História: colunas fixas, avisos só com a idade a cores, espaço antes dos botões, «Guardar» com a explicação por baixo.
+- [x] «Adicionar capítulo» dentro da caixa dos capítulos, logo depois de guardar.
+- [x] Destacar, bloquear e eliminar à direita, mais leves. Eliminar aparece uma só vez.
+- [x] Capítulo: tipo em lista, número e título na mesma linha, «Publicar» e «Guardar rascunho», «Voltar à história» à direita.
+- [x] O primeiro capítulo publicado torna a história visível.
+- [x] Aviso do browser ao sair com alterações por guardar, no lugar do «Repor».
+- [ ] Primeiro capítulo agendado: falta o autor dizer se a história fica visível nessa data.
+- [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.

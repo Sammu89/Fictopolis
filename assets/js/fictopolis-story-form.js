@@ -295,436 +295,7 @@
 			});
 		});
 
-		function reorderStoryFormFields() {
-			var form = document.getElementById('fictop-story-form');
-			if (!form) {
-				return;
-			}
-
-			var formContent = form.querySelector('.fictop-form-content.fictop-auto-columns');
-			if (!formContent) {
-				return;
-			}
-
-			function getField(selector) {
-				var element = formContent.querySelector(selector);
-				return element ? element.closest('.fictop-form-field') : null;
-			}
-
-			function addUnique(fields, field) {
-				if (field && fields.indexOf(field) === -1) {
-					fields.push(field);
-				}
-			}
-
-			var titleField = getField('#fictop_story_title');
-			var introField = getField('#fictop_story_intro');
-			var statusField = getField('#fictop_story_status');
-			var languageField = getField('#fictop_story_language');
-			var translationsField = formContent.querySelector('.fictop-translations-field');
-			translationsField = translationsField ? translationsField.closest('.fictop-form-field') : null;
-			var coauthorsField = formContent.querySelector('.fictop-coauthors-field');
-			coauthorsField = coauthorsField ? coauthorsField.closest('.fictop-form-field') : null;
-			var featuredImageField = getField('#fictop_story_image');
-			var genresField = null;
-			var genresCheckbox = formContent.querySelector('input[name="fictop_story_genres[]"]');
-			if (genresCheckbox) {
-				genresField = genresCheckbox.closest('.fictop-form-field');
-			}
-			var originalWorkField = getField('input[name="fictop_is_original_work"]');
-			var fandomsField = formContent.querySelector('.fictop-fandoms-field');
-			fandomsField = fandomsField ? fandomsField.closest('.fictop-form-field') : null;
-			var warningsField = null;
-			var warningsCheckbox = formContent.querySelector('input[name="fictop_story_warnings[]"]');
-			if (warningsCheckbox) {
-				warningsField = warningsCheckbox.closest('.fictop-form-field');
-			}
-			var visibleTagsField = getField('#fictop_visible_tags');
-			var hiddenTagsField = getField('#fictop_invisible_tags');
-			var publicationDateField = getField('#fictop_story_publish_date');
-			var authorNotesField = formContent.querySelector('.fictop-author-notes-field');
-
-			var customTaxonomyFields = [];
-			var customTaxonomyInputs = formContent.querySelectorAll('[id^="fictop_custom_"], [name^="fictop_custom_"]');
-			customTaxonomyInputs.forEach(function(input) {
-				var field = input.closest('.fictop-form-field');
-				if (field && customTaxonomyFields.indexOf(field) === -1) {
-					customTaxonomyFields.push(field);
-				}
-			});
-
-			var orderedFields = [];
-			addUnique(orderedFields, titleField);
-			addUnique(orderedFields, introField);
-			addUnique(orderedFields, authorNotesField);
-			addUnique(orderedFields, statusField);
-			addUnique(orderedFields, languageField);
-			addUnique(orderedFields, translationsField);
-			addUnique(orderedFields, coauthorsField);
-			addUnique(orderedFields, featuredImageField);
-			addUnique(orderedFields, genresField);
-			customTaxonomyFields.forEach(function(field) {
-				addUnique(orderedFields, field);
-			});
-			addUnique(orderedFields, originalWorkField);
-			addUnique(orderedFields, fandomsField);
-			addUnique(orderedFields, warningsField);
-			addUnique(orderedFields, visibleTagsField);
-			addUnique(orderedFields, hiddenTagsField);
-			addUnique(orderedFields, publicationDateField);
-
-			Array.prototype.forEach.call(formContent.children, function(child) {
-				if (child.classList && child.classList.contains('fictop-form-field')) {
-					addUnique(orderedFields, child);
-				}
-			});
-
-			orderedFields.forEach(function(field) {
-				formContent.appendChild(field);
-			});
-
-			if (originalWorkField && fandomsField) {
-				originalWorkField.classList.add('fictop-group-original-fandoms');
-				fandomsField.classList.add('fictop-group-original-fandoms');
-			}
-			if (visibleTagsField && hiddenTagsField) {
-				visibleTagsField.classList.add('fictop-group-tags');
-				hiddenTagsField.classList.add('fictop-group-tags');
-			}
-		}
-
-		reorderStoryFormFields();
-
-		function normalizeEditorContent(value) {
-			var html = (typeof value === 'string' ? value : '').replace(/\r\n/g, '\n').trim();
-			if (!html) {
-				return '';
-			}
-
-			var probe = document.createElement('div');
-			probe.innerHTML = html;
-
-			// Treat TinyMCE placeholder markup as empty content.
-			var text = (probe.textContent || '').replace(/\u00a0/g, ' ').trim();
-			var meaningfulNode = probe.querySelector('img,video,audio,iframe,object,embed,hr,table,ul,ol,li,blockquote,pre,code');
-			if (!text && !meaningfulNode) {
-				return '';
-			}
-
-			return html;
-		}
-
-		function normalizeComparableList(value) {
-			var items = (typeof value === 'string' ? value : '')
-				.split(',')
-				.map(function(item) {
-					return item.trim();
-				})
-				.filter(function(item) {
-					return '' !== item;
-				});
-
-			items.sort(function(a, b) {
-				var aNum = /^-?\d+$/.test(a);
-				var bNum = /^-?\d+$/.test(b);
-				if (aNum && bNum) {
-					return parseInt(a, 10) - parseInt(b, 10);
-				}
-				return a.localeCompare(b);
-			});
-
-			return items.join(',');
-		}
-
 		if (fictopStoryForm.isEditMode) {
-		// Change detection for Update buttons
-		var form = document.getElementById('fictop-story-form');
-		if (form) {
-			function getCustomTaxonomyState(container) {
-				var fields = container.querySelectorAll('[name^="fictop_custom_"]');
-				var values = {};
-
-				fields.forEach(function(field) {
-					var name = field.name;
-					if (!name) {
-						return;
-					}
-
-					if (!Object.prototype.hasOwnProperty.call(values, name)) {
-						values[name] = [];
-					}
-
-					if (field.type === 'checkbox' || field.type === 'radio') {
-						if (field.checked) {
-							values[name].push(field.value || '');
-						}
-						return;
-					}
-
-					if (field.tagName === 'SELECT' && field.multiple) {
-						Array.from(field.selectedOptions).forEach(function(option) {
-							values[name].push(option.value || '');
-						});
-						return;
-					}
-
-					values[name] = [field.value || ''];
-				});
-
-				var parts = [];
-				Object.keys(values).sort().forEach(function(name) {
-					var entry = values[name];
-					if (Array.isArray(entry)) {
-						entry = entry.slice().sort();
-					}
-					parts.push(name + '=' + entry.join(','));
-				});
-
-				return parts.join('|');
-			}
-
-			function checkForChanges() {
-				var titleField = document.getElementById('fictop_story_title');
-				var contentField = document.getElementById('fictop_story_intro');
-				var statusField = document.getElementById('fictop_story_status');
-				var imageField = document.getElementById('fictop_story_image');
-				var genreCheckboxes = document.querySelectorAll('input[name="fictop_story_genres[]"]:checked');
-				var warningCheckboxes = document.querySelectorAll('input[name="fictop_story_warnings[]"]:checked');
-				var fandomInputs = document.querySelectorAll('input[name="fictop_story_fandoms[]"]');
-				var translationInputs = document.querySelectorAll('input[name="fictop_story_translations[]"]');
-				var coauthorInputs = document.querySelectorAll('input[name="fictop_story_coauthors[]"]');
-				var originalCheckbox = document.querySelector('input[name="fictop_is_original_work"]');
-				var languageField = document.getElementById('fictop_story_language');
-				var visibleTagsField = document.getElementById('fictop_visible_tags');
-				var invisibleTagsField = document.getElementById('fictop_invisible_tags');
-				var publishDateField = document.getElementById('fictop_story_publish_date');
-				var notesEnabledField = document.querySelector('input[name="fictop_author_notes_enabled"]');
-				var notesPositionField = document.querySelector('select[name="fictop_author_notes_position"]');
-				var notesTextarea = document.querySelector('textarea[name="fictop_author_notes"]');
-				var commentsEnabledField = document.querySelector('input[name="fictop_comments_enabled"][type="checkbox"]');
-
-				var currentTitle = titleField ? titleField.value : '';
-				var currentContent = contentField ? contentField.value : '';
-				var currentStatus = statusField ? statusField.value : '';
-				var currentImage = imageField ? imageField.value : '';
-				var currentGenres = normalizeComparableList(Array.from(genreCheckboxes).map(function(cb) { return cb.value; }).join(','));
-				var currentWarnings = normalizeComparableList(Array.from(warningCheckboxes).map(function(cb) { return cb.value; }).join(','));
-				var currentFandoms = normalizeComparableList(Array.from(fandomInputs).map(function(input) { return input.value; }).join(','));
-				var currentTranslations = normalizeComparableList(Array.from(translationInputs).map(function(input) { return input.value; }).join(','));
-				var currentCoauthors = normalizeComparableList(Array.from(coauthorInputs).map(function(input) { return input.value; }).join(','));
-				var currentOriginal = originalCheckbox && originalCheckbox.checked ? '1' : '0';
-				var currentLanguage = languageField ? languageField.value : '';
-				var currentVisibleTags = visibleTagsField ? visibleTagsField.value : '';
-				var currentInvisibleTags = invisibleTagsField ? invisibleTagsField.value : '';
-				var currentPublishDate = publishDateField ? publishDateField.value : '';
-				var currentNotesEnabled = notesEnabledField && notesEnabledField.checked ? '1' : '0';
-				var currentNotesPosition = notesPositionField ? notesPositionField.value : 'below';
-				var currentCommentsEnabled = commentsEnabledField && commentsEnabledField.checked ? '1' : '0';
-				var currentNotesContent = '';
-				if (typeof tinymce !== 'undefined' && tinymce.get('fictop_story_author_notes')) {
-					currentNotesContent = tinymce.get('fictop_story_author_notes').getContent();
-				} else if (notesTextarea) {
-					currentNotesContent = notesTextarea.value;
-				}
-				currentNotesContent = normalizeEditorContent(currentNotesContent);
-				var currentCustomTaxonomies = getCustomTaxonomyState(form);
-				var originalTitle = form.getAttribute('data-original-title') || '';
-				var originalContent = form.getAttribute('data-original-content') || '';
-				var originalGenres = normalizeComparableList(form.getAttribute('data-original-genres') || '');
-				var originalStatus = form.getAttribute('data-original-status') || '';
-				var originalFandoms = normalizeComparableList(form.getAttribute('data-original-fandoms') || '');
-				var originalOriginal = form.getAttribute('data-original-original') || '0';
-				var originalImage = form.getAttribute('data-original-image') || '';
-				var originalWarnings = normalizeComparableList(form.getAttribute('data-original-warnings') || '');
-				var originalLanguage = form.getAttribute('data-original-language');
-				var originalTranslations = normalizeComparableList(form.getAttribute('data-original-translations') || '');
-				var originalCoauthors = normalizeComparableList(form.getAttribute('data-original-coauthors') || '');
-				var originalVisibleTags = form.getAttribute('data-original-visible-tags');
-				var originalInvisibleTags = form.getAttribute('data-original-invisible-tags');
-				var originalPublishDate = form.getAttribute('data-original-publish-date');
-				var originalCustomTaxonomies = form.getAttribute('data-original-custom-taxonomies');
-				var originalNotesEnabled = form.getAttribute('data-original-notes-enabled');
-				var originalNotesPosition = form.getAttribute('data-original-notes-position');
-				var originalNotesContentAttr = form.getAttribute('data-original-notes-content');
-				var originalNotesContent = normalizeEditorContent(originalNotesContentAttr || '');
-				var originalCommentsEnabled = form.getAttribute('data-original-comments-enabled');
-
-				if (null === form.getAttribute('data-original-warnings')) {
-					form.setAttribute('data-original-warnings', currentWarnings);
-				}
-				if (null === originalLanguage) {
-					originalLanguage = currentLanguage;
-					form.setAttribute('data-original-language', originalLanguage);
-				}
-				if (null === form.getAttribute('data-original-translations')) {
-					form.setAttribute('data-original-translations', currentTranslations);
-				}
-				if (null === form.getAttribute('data-original-coauthors')) {
-					form.setAttribute('data-original-coauthors', currentCoauthors);
-				}
-				if (null === originalVisibleTags) {
-					originalVisibleTags = currentVisibleTags;
-					form.setAttribute('data-original-visible-tags', originalVisibleTags);
-				}
-				if (null === originalInvisibleTags) {
-					originalInvisibleTags = currentInvisibleTags;
-					form.setAttribute('data-original-invisible-tags', originalInvisibleTags);
-				}
-				if (null === originalPublishDate) {
-					originalPublishDate = currentPublishDate;
-					form.setAttribute('data-original-publish-date', originalPublishDate);
-				}
-				if (null === originalCustomTaxonomies) {
-					originalCustomTaxonomies = currentCustomTaxonomies;
-					form.setAttribute('data-original-custom-taxonomies', originalCustomTaxonomies);
-				}
-				if (null === originalNotesEnabled) {
-					originalNotesEnabled = currentNotesEnabled;
-					form.setAttribute('data-original-notes-enabled', originalNotesEnabled);
-				}
-				if (null === originalNotesPosition) {
-					originalNotesPosition = currentNotesPosition;
-					form.setAttribute('data-original-notes-position', originalNotesPosition);
-				}
-				if (null === originalNotesContentAttr) {
-					originalNotesContent = currentNotesContent;
-					form.setAttribute('data-original-notes-content', originalNotesContent);
-				}
-				if (null === originalCommentsEnabled) {
-					originalCommentsEnabled = currentCommentsEnabled;
-					form.setAttribute('data-original-comments-enabled', originalCommentsEnabled);
-				}
-
-				var hasChanges = (currentTitle !== originalTitle) ||
-								(currentContent !== originalContent) ||
-								(currentStatus !== originalStatus) ||
-								(currentImage !== originalImage) ||
-								(currentGenres !== originalGenres) ||
-								(currentWarnings !== originalWarnings) ||
-								(currentFandoms !== originalFandoms) ||
-								(currentOriginal !== originalOriginal) ||
-								(currentLanguage !== originalLanguage) ||
-								(currentTranslations !== originalTranslations) ||
-								(currentCoauthors !== originalCoauthors) ||
-								(currentVisibleTags !== originalVisibleTags) ||
-								(currentInvisibleTags !== originalInvisibleTags) ||
-								(currentPublishDate !== originalPublishDate) ||
-								(currentCustomTaxonomies !== originalCustomTaxonomies) ||
-								(currentNotesEnabled !== originalNotesEnabled) ||
-								(currentNotesPosition !== originalNotesPosition) ||
-								(currentNotesContent !== originalNotesContent) ||
-								(currentCommentsEnabled !== originalCommentsEnabled);
-
-				var liveUpdateBtn = document.getElementById('update-button');
-				if (liveUpdateBtn) {
-					liveUpdateBtn.disabled = !hasChanges;
-				}
-			}
-
-			// Universal field tracking: any field mutation inside the current content
-			// section re-checks dirty state, including dynamically added fields.
-			var formSection = form.closest('.fictop-content-section');
-			var listenerScope = formSection || form;
-
-			function isTrackedStoryField(target) {
-				if (!target || !form.contains(target)) {
-					return false;
-				}
-
-				var tagName = target.tagName ? target.tagName.toLowerCase() : '';
-				if (tagName !== 'input' && tagName !== 'textarea' && tagName !== 'select') {
-					return false;
-				}
-
-				var inputType = (target.type || '').toLowerCase();
-				if (inputType === 'submit' || inputType === 'button' || inputType === 'reset' || inputType === 'file') {
-					return false;
-				}
-
-				return true;
-			}
-
-			function handleUniversalFieldChange(event) {
-				if (!isTrackedStoryField(event.target)) {
-					return;
-				}
-				checkForChanges();
-			}
-
-			listenerScope.addEventListener('input', handleUniversalFieldChange, true);
-			listenerScope.addEventListener('change', handleUniversalFieldChange, true);
-
-			if (typeof tinymce !== 'undefined') {
-				var attachStoryNotesEditorEvents = function(editor) {
-					if (!editor || editor.id !== 'fictop_story_author_notes' || editor.fictopDirtyEventsAttached) {
-						return;
-					}
-					editor.on('init', function() {
-						var initializedContent = normalizeEditorContent(editor.getContent());
-						form.setAttribute('data-original-notes-content', initializedContent);
-						checkForChanges();
-					});
-					editor.on('change keyup paste input NodeChange', function() {
-						checkForChanges();
-					});
-					editor.fictopDirtyEventsAttached = true;
-				};
-
-				tinymce.on('AddEditor', function(e) {
-					attachStoryNotesEditorEvents(e.editor);
-				});
-
-				attachStoryNotesEditorEvents(tinymce.get('fictop_story_author_notes'));
-			}
-
-			// Initial check on page load
-			checkForChanges();
-
-			window.addEventListener('beforeunload', function(e) {
-				if (window.__fictopStoryResetting) {
-					return;
-				}
-				var updateBtn = document.getElementById('update-button');
-				var hasUnsaved = (updateBtn && !updateBtn.disabled);
-				if (hasUnsaved) {
-					e.preventDefault();
-				}
-			});
-		}
-
-		var storyBackButton = document.getElementById('story-back-button');
-		if (storyBackButton) {
-			storyBackButton.addEventListener('click', function(e) {
-				e.preventDefault();
-				window.__fictopStoryResetting = true;
-				window.location.reload();
-			});
-		}
-
-			// Delete story confirmation
-			var deleteStoryButton = document.getElementById('delete-story-button');
-
-			if (deleteStoryButton) {
-				deleteStoryButton.addEventListener('click', function() {
-					var storyId = this.getAttribute('data-story-id');
-					var storyTitle = this.getAttribute('data-story-title') || '';
-
-					if (!window.FictopStoryDelete) {
-						return;
-					}
-
-					window.FictopStoryDelete.openConfirm({
-						trigger: this,
-						buttonElement: deleteStoryButton,
-						storyId: storyId,
-						storyTitle: storyTitle,
-						nonce: fictopStoryForm.nonceDeleteStory,
-						redirectUrl: fictopStoryForm.dashboardUrl,
-						ajaxUrl: fictopStoryForm.ajaxUrl
-					});
-				});
-			}
-
 		// Chapter order: the rows move at once, and "Save Order" stores the result.
 		var chapterOrderBar = document.getElementById('chapter-order-bar');
 
@@ -936,17 +507,8 @@
 				})
 				.then(function(data) {
 					if (data.success) {
-						// Check if story became publishable
-						if (data.data.story_became_publishable) {
-							// Redirect to edit page with publish prompt and success parameters
-							var editUrl = fictopStoryForm.editStoryUrl;
-							// Check if URL already has query parameters
-							var separator = editUrl.indexOf('?') !== -1 ? '&' : '?';
-							window.location.href = editUrl + separator + 'success=true&show_publish_prompt=1';
-						} else {
-							// Just reload to show updated chapter status
-							location.reload();
-						}
+						FictopMessages.queue('success', data.data.message);
+						location.reload();
 					} else {
 						// Re-enable button and show error
 						buttonElement.disabled = false;
@@ -1096,194 +658,15 @@
 				}, 3000);
 			}
 
-			function updateStoryOriginalState() {
-				var titleField = document.getElementById('fictop_story_title');
-				var contentField = document.getElementById('fictop_story_intro');
-				var statusField = document.getElementById('fictop_story_status');
-				var imageField = document.getElementById('fictop_story_image');
-				var genreCheckboxes = document.querySelectorAll('input[name="fictop_story_genres[]"]:checked');
-				var warningCheckboxes = document.querySelectorAll('input[name="fictop_story_warnings[]"]:checked');
-				var fandomInputs = document.querySelectorAll('input[name="fictop_story_fandoms[]"]');
-				var translationInputs = document.querySelectorAll('input[name="fictop_story_translations[]"]');
-				var coauthorInputs = document.querySelectorAll('input[name="fictop_story_coauthors[]"]');
-				var originalCheckbox = document.querySelector('input[name="fictop_is_original_work"]');
-				var languageField = document.getElementById('fictop_story_language');
-				var visibleTagsField = document.getElementById('fictop_visible_tags');
-				var invisibleTagsField = document.getElementById('fictop_invisible_tags');
-				var publishDateField = document.getElementById('fictop_story_publish_date');
-				var notesEnabledField = document.querySelector('input[name="fictop_author_notes_enabled"]');
-				var notesPositionField = document.querySelector('select[name="fictop_author_notes_position"]');
-				var notesTextarea = document.querySelector('textarea[name="fictop_author_notes"]');
-				var customTaxonomyFields = storyForm.querySelectorAll('[name^="fictop_custom_"]');
-				var notesContent = '';
-				if (typeof tinymce !== 'undefined' && tinymce.get('fictop_story_author_notes')) {
-					notesContent = tinymce.get('fictop_story_author_notes').getContent();
-				} else if (notesTextarea) {
-					notesContent = notesTextarea.value;
+			var updateButton = document.getElementById('update-button');
+			var changes = window.FictopFormChanges.watch(storyForm, function(hasChanges) {
+				if (updateButton) {
+					updateButton.disabled = !hasChanges;
 				}
-				notesContent = normalizeEditorContent(notesContent);
-
-				var customTaxonomyValues = {};
-				customTaxonomyFields.forEach(function(field) {
-					var name = field.name;
-					if (!name) {
-						return;
-					}
-
-					if (!Object.prototype.hasOwnProperty.call(customTaxonomyValues, name)) {
-						customTaxonomyValues[name] = [];
-					}
-
-					if (field.type === 'checkbox' || field.type === 'radio') {
-						if (field.checked) {
-							customTaxonomyValues[name].push(field.value || '');
-						}
-						return;
-					}
-
-					if (field.tagName === 'SELECT' && field.multiple) {
-						Array.from(field.selectedOptions).forEach(function(option) {
-							customTaxonomyValues[name].push(option.value || '');
-						});
-						return;
-					}
-
-					customTaxonomyValues[name] = [field.value || ''];
-				});
-
-				var customTaxonomyState = [];
-				Object.keys(customTaxonomyValues).sort().forEach(function(name) {
-					var values = customTaxonomyValues[name];
-					if (Array.isArray(values)) {
-						values = values.slice().sort();
-					}
-					customTaxonomyState.push(name + '=' + values.join(','));
-				});
-
-				storyForm.setAttribute('data-original-title', titleField ? titleField.value : '');
-				storyForm.setAttribute('data-original-content', contentField ? contentField.value : '');
-				storyForm.setAttribute('data-original-status', statusField ? statusField.value : '');
-				storyForm.setAttribute('data-original-image', imageField ? imageField.value : '');
-				storyForm.setAttribute('data-original-genres', Array.from(genreCheckboxes).map(function(cb) { return cb.value; }).sort().join(','));
-				storyForm.setAttribute('data-original-warnings', Array.from(warningCheckboxes).map(function(cb) { return cb.value; }).sort().join(','));
-				storyForm.setAttribute('data-original-fandoms', Array.from(fandomInputs).map(function(input) { return input.value; }).sort().join(','));
-				storyForm.setAttribute('data-original-translations', Array.from(translationInputs).map(function(input) { return input.value; }).sort().join(','));
-				storyForm.setAttribute('data-original-coauthors', Array.from(coauthorInputs).map(function(input) { return input.value; }).sort().join(','));
-				storyForm.setAttribute('data-original-original', originalCheckbox && originalCheckbox.checked ? '1' : '0');
-				storyForm.setAttribute('data-original-language', languageField ? languageField.value : '');
-				storyForm.setAttribute('data-original-visible-tags', visibleTagsField ? visibleTagsField.value : '');
-				storyForm.setAttribute('data-original-invisible-tags', invisibleTagsField ? invisibleTagsField.value : '');
-				storyForm.setAttribute('data-original-publish-date', publishDateField ? publishDateField.value : '');
-				storyForm.setAttribute('data-original-custom-taxonomies', customTaxonomyState.join('|'));
-				storyForm.setAttribute('data-original-notes-enabled', notesEnabledField && notesEnabledField.checked ? '1' : '0');
-				storyForm.setAttribute('data-original-notes-position', notesPositionField ? notesPositionField.value : 'below');
-				storyForm.setAttribute('data-original-notes-content', notesContent);
-			}
-
-			function getViewUrlFromEditUrl(editUrl) {
-				if (!editUrl) {
-					return '';
-				}
-				try {
-					var parsed = new URL(editUrl, window.location.origin);
-					parsed.searchParams.delete('action');
-					var normalized = parsed.toString();
-					if (normalized.slice(-1) === '?') {
-						normalized = normalized.slice(0, -1);
-					}
-					return normalized;
-				} catch (err) {
-					return '';
-				}
-			}
-
-			function getBadgeToneClass(statusClass) {
-				var normalized = String(statusClass || '').toLowerCase();
-				if (['publish', 'published', 'visible', 'active', 'enabled'].indexOf(normalized) !== -1) {
-					return 'is-success';
-				}
-				if (['draft', 'hidden', 'pending'].indexOf(normalized) !== -1) {
-					return 'is-warning';
-				}
-				if (['blocked', 'suspended', 'deleted'].indexOf(normalized) !== -1) {
-					return 'is-danger';
-				}
-				if (['dismissed', 'info'].indexOf(normalized) !== -1) {
-					return 'is-info';
-				}
-				return 'is-muted';
-			}
-
-			function getStoryStatusBadgeClass(statusClass) {
-				var normalized = String(statusClass || '').toLowerCase();
-				var toneClass = getBadgeToneClass(normalized);
-				return 'fictop-badge fictop-badge--status fictop-badge--status-lg ' + toneClass + ' fictop-status-' + normalized;
-			}
-
-			function syncStoryActionButtons(postStatus, editUrl) {
-				var actionsContainer = storyForm.querySelector('.fictop-form-actions');
-				if (!actionsContainer) {
-					return;
-				}
-
-				var actionButtons = actionsContainer.querySelectorAll('button[type="submit"][name="fictop_form_action"]');
-				if (actionButtons.length < 2) {
-					return;
-				}
-
-				var primaryButton = actionButtons[0];
-				var secondaryButton = actionButtons[1];
-				var viewLink = actionsContainer.querySelector('a[data-fictop-story-view="1"]');
-				var viewUrl = getViewUrlFromEditUrl(editUrl);
-
-				// Primary always becomes Update (dirty-tracked, disabled until changes)
-				primaryButton.value = 'update';
-				primaryButton.id = 'update-button';
-				primaryButton.textContent = __('Update', 'fictopolis');
-				primaryButton.disabled = true;
-
-				if (postStatus === 'publish') {
-					// Secondary becomes Hide Story
-					secondaryButton.value = 'save_draft';
-					secondaryButton.id = 'hide-story-button';
-					secondaryButton.textContent = __('Hide Story', 'fictopolis');
-					secondaryButton.disabled = false;
-
-					// Create or update the View link
-					if (!viewLink && viewUrl) {
-						var cancelLink = actionsContainer.querySelector('a.fictop-button:not([data-fictop-story-view])');
-						viewLink = document.createElement('a');
-						viewLink.className = 'fictop-button secondary';
-						viewLink.target = '_blank';
-						viewLink.rel = 'noopener noreferrer';
-						viewLink.setAttribute('data-fictop-story-view', '1');
-						viewLink.textContent = __('View', 'fictopolis');
-						viewLink.href = viewUrl;
-						if (cancelLink) {
-							actionsContainer.insertBefore(viewLink, cancelLink);
-						} else {
-							actionsContainer.appendChild(viewLink);
-						}
-					} else if (viewLink && viewUrl) {
-						viewLink.href = viewUrl;
-					}
-				} else {
-					// Secondary becomes Make Visible
-					secondaryButton.value = 'publish';
-					secondaryButton.id = 'make-visible-button';
-					secondaryButton.textContent = __('Make Visible', 'fictopolis');
-					secondaryButton.disabled = false;
-
-					if (viewLink) {
-						viewLink.remove();
-					}
-				}
-			}
+			});
 
 			storyForm.addEventListener('submit', function(e) {
 				var submitter = e.submitter || document.activeElement;
-				// Kept apart because the buttons are relabelled after a successful save.
-				var submittedAction = submitter ? submitter.value : '';
 				var titleField = document.getElementById('fictop_story_title');
 				var titleValue = titleField ? titleField.value.trim() : '';
 				var genreCheckboxes = document.querySelectorAll('input[name="fictop_story_genres[]"]:checked');
@@ -1324,6 +707,7 @@
 					tinymce.triggerSave();
 				}
 
+				var sentState = changes.getState();
 				var formData = new FormData(storyForm);
 				formData.append('action', 'fictop_submit_story_form');
 				if (submitter && submitter.name && submitter.value) {
@@ -1349,8 +733,7 @@
 				formData.set('fictop_author_notes', notesContent);
 
 				var allSubmitButtons = storyForm.querySelectorAll('button[type="submit"]');
-				var originalButtonLabel = submitter ? submitter.textContent : '';
-				var shouldRestoreSubmitterLabel = true;
+				var originalButtonLabel = submitter ? submitter.innerHTML : '';
 				allSubmitButtons.forEach(function(button) {
 					button.disabled = true;
 				});
@@ -1380,63 +763,28 @@
 						return;
 					}
 
-					FictopMessages.show('success', data.message || __('Story saved successfully.', 'fictopolis'));
-					if (Array.isArray(data.coauthor_errors) && data.coauthor_errors.length > 0) {
-						FictopMessages.show('error', data.coauthor_errors.join(' '));
+					changes.reset(sentState);
+
+					var coauthorErrors = Array.isArray(data.coauthor_errors) ? data.coauthor_errors.join(' ') : '';
+					var messageType = coauthorErrors ? 'error' : 'success';
+					var message = coauthorErrors || data.message || __('Story saved successfully.', 'fictopolis');
+
+					// A new story, and one that was shown or hidden, has other buttons and other parts.
+					if (!submitter || submitter.value !== 'update') {
+						FictopMessages.queue(messageType, message);
+						window.location.href = data.redirect_url;
+						return;
 					}
 
-					// Keep form synchronized with the story now being in edit mode.
-					if (data.story_id) {
-						var storyIdInput = storyForm.querySelector('input[name="fictop_story_id"]');
-						if (!storyIdInput) {
-							storyIdInput = document.createElement('input');
-							storyIdInput.type = 'hidden';
-							storyIdInput.name = 'fictop_story_id';
-							storyForm.appendChild(storyIdInput);
-						}
-						storyIdInput.value = String(data.story_id);
-					}
-
-					var formModeInput = storyForm.querySelector('input[name="fictop_story_form_mode"]');
-					if (formModeInput) {
-						formModeInput.value = 'edit';
+					FictopMessages.show(messageType, message);
+					if (data.block_notice) {
+						FictopBlockNotice.replace(data.block_notice);
 					}
 
 					var nonceInput = storyForm.querySelector('input[name="fictop_story_nonce"]');
 					if (nonceInput && data.edit_nonce) {
 						nonceInput.value = data.edit_nonce;
 					}
-
-					var statusBadge = document.querySelector('[data-badge-type="status"][data-badge-scope="story-form-status"]');
-					var formHeader = document.querySelector('.fictop-form-header');
-					if (!statusBadge && formHeader) {
-						statusBadge = document.createElement('span');
-						statusBadge.className = 'fictop-badge fictop-badge--status fictop-badge--status-lg is-muted';
-						statusBadge.setAttribute('data-badge-type', 'status');
-						statusBadge.setAttribute('data-badge-scope', 'story-form-status');
-						formHeader.appendChild(statusBadge);
-					}
-					if (statusBadge && data.status_class && data.status_label) {
-						statusBadge.className = getStoryStatusBadgeClass(data.status_class);
-						statusBadge.setAttribute('data-status', data.status_class);
-						statusBadge.textContent = data.status_label;
-					}
-
-					if (data.block_notice) {
-						FictopBlockNotice.replace(data.block_notice);
-						submitter.textContent = originalButtonLabel;
-					} else if (data.post_status) {
-						syncStoryActionButtons(data.post_status, data.edit_url || data.redirect_url || '');
-					}
-					shouldRestoreSubmitterLabel = false;
-
-					updateStoryOriginalState();
-
-					if (submittedAction === 'add_chapter' && data.redirect_url) {
-						window.location.href = data.redirect_url;
-						return;
-					}
-
 					if (data.edit_url) {
 						window.history.replaceState({}, '', data.edit_url);
 					}
@@ -1449,14 +797,10 @@
 					allSubmitButtons.forEach(function(button) {
 						button.disabled = false;
 					});
-					if (submitter && shouldRestoreSubmitterLabel) {
-						submitter.textContent = originalButtonLabel;
+					if (submitter) {
+						submitter.innerHTML = originalButtonLabel;
 					}
-					// Only re-disable the dirty-tracked Update button
-					var updateButton = document.getElementById('update-button');
-					if (updateButton) {
-						updateButton.disabled = true;
-					}
+					changes.check();
 				});
 			});
 		}

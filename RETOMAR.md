@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.90**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.91**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.91, escrever histórias e capítulos:** aprovado pelo autor a partir de maquetes. As duas colunas da história são fixas no modelo. As alterações por guardar são vistas por `FictopFormChanges` (`assets/js/fictopolis-form-modals.js`), que faz o browser avisar antes de sair; o «Repor» saiu. No capítulo, cada botão diz em `data-chapter-status` em que estados aparece. Publicar o primeiro capítulo mostra a história (`Fictop_Validation::show_story_with_first_chapter()`); se a história já tem outros capítulos visíveis, foi escondida de propósito e continua oculta. **Falta** o autor dizer se um primeiro capítulo agendado também a mostra, ver num browser, adaptar e correr os testes.
 - **1.0.90, aspeto dos avisos:** aprovado pelo autor a partir de capturas. Nada de caixas com fundo claro de cor nem barras de um só lado. As perguntas do site abrem em `FictopConfirm` (`assets/js/fictopolis-frontend.js`); a administração continua com `confirm()`. A visibilidade na lista de histórias tem ícone, negrito e cor.
 - **1.0.89, nomes dos shortcodes:** `fic-` nos gerais, `fic-story-`, `fic-chapter-` e `fic-author-` nos outros. O prefixo diz de quem são os dados, não em que página o shortcode está. As classificações criadas pelo site usam `Fictop_Custom_Taxonomies::SHORTCODE_PREFIX`. As classes CSS ficaram com os nomes antigos. Widget novo «recently rated stories» no lugar do shortcode, e separador do histórico de leitura no próprio perfil, dentro de `[fic-author-works]`. Os testes foram adaptados, mas **falta** corrê-los e ver tudo num browser.
 - **1.0.88, listas, aparência e avisos:** lista no ponto 16 do `TODO.md`. Os membros são uma tabela do WordPress (`Fictop_Members_Table`). A disposição «Capas» saiu: os Cartões têm caixas para passar fandoms, palavras e outros dados para os Detalhes (`fictop_display_hidden[card]`). A página inicial escolhe-se em `Fictop_URL_Config::render_first_page_choice()`. A regra dos avisos está em `docs/unified-messages-system.md`. Os textos novos só estão em inglês, porque as traduções ficam para o fim. **Falta** ver tudo num browser e correr os testes: foram adaptados, mas não corridos.

@@ -750,9 +750,11 @@
 					return;
 				}
 
-				$actions.find('#hide-chapter-button').prop('hidden', isBlocked || !isPublished);
-				$actions.find('#make-chapter-visible-button, #cancel-chapter-schedule-button').prop('hidden', isBlocked || isPublished);
-				$actions.find('a[data-fictop-chapter-view="1"]').prop('hidden', isBlocked || !isPublished);
+				// Each button says in which states of the chapter it shows
+				$actions.find('[data-chapter-status]').each(function() {
+					this.hidden = isBlocked || this.getAttribute('data-chapter-status').split(' ').indexOf(postStatus) === -1;
+				});
+				$actions.find('#update-chapter-button').prop('hidden', !isBlocked && ['publish', 'future'].indexOf(postStatus) === -1);
 
 				if (!$statusBadge.length) {
 					return;
@@ -768,7 +770,7 @@
 				if (isPublished) {
 					$statusBadge.attr('class', self.getChapterFormStatusBadgeClass('published'));
 					$statusBadge.attr('data-status', 'published');
-					$statusBadge.text(visibleLabel);
+					$statusBadge.html('<span class="dashicons dashicons-visibility"></span>' + visibleLabel);
 				} else if (postStatus === 'future') {
 					$statusBadge.attr('class', self.getChapterFormStatusBadgeClass('future'));
 					$statusBadge.attr('data-status', 'future');

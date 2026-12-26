@@ -189,7 +189,6 @@ $current_status = '';
 $current_fandoms = array();
 $current_fandom_labels = array();
 $current_coauthors = array();
-$original_coauthor_ids = array();
 $is_original_work = false;
 $featured_image = '';
 $story_introduction = '';
@@ -221,7 +220,6 @@ if ( $is_edit_mode ) {
 				'display_name' => isset( $coauthor->display_name ) ? (string) $coauthor->display_name : '',
 				'status'       => isset( $coauthor->status ) ? sanitize_key( $coauthor->status ) : '',
 			);
-			$original_coauthor_ids[] = $coauthor_id;
 		}
 	}
 	$featured_image = get_post_meta( $story->ID, '_fictop_featured_image', true );
@@ -296,47 +294,6 @@ if ( ! $is_edit_mode ) {
 $image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
 $image_upload_enabled = ! empty( $image_upload_settings['enabled'] );
 
-// Prepare data attributes for change detection (edit mode only)
-$data_attrs = '';
-if ( $is_edit_mode ) {
-	$story_notes_enabled = get_post_meta( $story->ID, '_fictop_author_notes_enabled', true );
-	if ( '1' !== $story_notes_enabled ) {
-		$story_notes_enabled = '0';
-	}
-	$story_notes_position = get_post_meta( $story->ID, '_fictop_author_notes_position', true );
-	if ( 'above' !== $story_notes_position ) {
-		$story_notes_position = 'below';
-	}
-	$story_notes_content = get_post_meta( $story->ID, '_fictop_author_notes', true );
-
-	$data_attrs = sprintf(
-		'data-original-title="%s" data-original-content="%s" data-original-genres="%s" data-original-status="%s" data-original-fandoms="%s" data-original-original="%s" data-original-image="%s" data-original-translations="%s" data-original-coauthors="%s" data-original-publish-date="%s" data-original-notes-enabled="%s" data-original-notes-position="%s" data-original-notes-content="%s" data-original-comments-enabled="%s"',
-		esc_attr( $story->post_title ),
-		esc_attr( $story->post_excerpt ),
-		esc_attr( implode( ',', $current_genres ) ),
-		esc_attr( $current_status ),
-		esc_attr( implode( ',', $current_fandoms ) ),
-		$is_original_work ? '1' : '0',
-		esc_attr( $featured_image ),
-		esc_attr(
-			implode(
-				',',
-				wp_list_pluck(
-					class_exists( 'Fictop_Translations' ) && Fictop_Translations::is_enabled()
-						? Fictop_Translations::get_translation_siblings( $story_id, false )
-						: array(),
-					'story_id'
-				)
-			)
-		),
-		esc_attr( implode( ',', array_values( array_unique( array_map( 'absint', $original_coauthor_ids ) ) ) ) ),
-		esc_attr( $story_publish_date ),
-		esc_attr( $story_notes_enabled ),
-		esc_attr( $story_notes_position ),
-		esc_attr( $story_notes_content ),
-		esc_attr( get_post_meta( $story->ID, '_fictop_comments_enabled', true ) ?: '1' )
-	);
-}
 ?>
 
 <!-- Main Content Area -->
@@ -362,14 +319,16 @@ if ( $is_edit_mode ) {
 							$status_text = 'publish' === $post_status ? __( 'Visible', 'fictopolis' ) : __( 'Hidden', 'fictopolis' );
 						}
 						$status_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $status_class ) : 'is-muted';
+						$status_icons      = array( 'blocked' => 'lock', 'published' => 'visibility', 'draft' => 'hidden' );
 						?>
 						<span class="fictop-badge fictop-badge--status fictop-badge--status-lg <?php echo esc_attr( $status_tone_class ); ?> fictop-status-<?php echo esc_attr( $status_class ); ?>" data-badge-type="status" data-badge-scope="story-form-status" data-status="<?php echo esc_attr( $status_class ); ?>">
+							<span class="dashicons dashicons-<?php echo esc_attr( $status_icons[ $status_class ] ); ?>" aria-hidden="true"></span>
 							<?php echo esc_html( $status_text ); ?>
 						</span>
 					<?php endif; ?>
 				</div>
 
-				<form method="post" class="fictop-story-form" id="fictop-story-form" novalidate <?php echo $data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?><?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
+				<form method="post" class="fictop-story-form" id="fictop-story-form" novalidate<?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
 					<?php wp_nonce_field( 'fictop_story_form_action' . ( $is_edit_mode ? '_' . $story_id : '' ), 'fictop_story_nonce' ); ?>
 					<?php
 					$notes_enabled  = $is_edit_mode ? get_post_meta( $story_id, '_fictop_author_notes_enabled', true ) : '0';
@@ -453,670 +412,674 @@ if ( $is_edit_mode ) {
 					<?php
 					$is_cc = 'creative-commons' === $story_licence_type;
 					?>
-					<div class="fictop-form-content fictop-auto-columns">
-						<?php if ( class_exists( 'Fictop_Licence' ) && Fictop_Licence::is_enabled() ) : ?>
-							<div class="fictop-form-field fictop-licence-field">
-								<label><?php esc_html_e( 'Licence', 'fictopolis' ); ?></label>
-								<select id="fictop_story_licence_type" class="fictop-select fictop-licence-select">
-									<option value="all-rights-reserved" <?php selected( $story_licence_type, 'all-rights-reserved' ); ?>><?php esc_html_e( 'All Rights Reserved', 'fictopolis' ); ?></option>
-									<option value="creative-commons" <?php selected( $story_licence_type, 'creative-commons' ); ?>><?php esc_html_e( 'Creative Commons', 'fictopolis' ); ?></option>
-									<option value="public-domain" <?php selected( $story_licence_type, 'public-domain' ); ?>><?php esc_html_e( 'Public Domain / CC0', 'fictopolis' ); ?></option>
+					<!-- Two columns with fixed contents, so a field never moves to the other side -->
+					<div class="fictop-form-content fictop-form-columns">
+						<div class="fictop-form-column">
+							<!-- Status -->
+							<div class="fictop-form-field">
+								<label for="fictop_story_status"><?php esc_html_e( 'Status', 'fictopolis' ); ?><?php fictop_required_field_indicator(); ?></label>
+								<select id="fictop_story_status" name="fictop_story_status" class="fictop-select" required>
+									<option value=""><?php esc_html_e( 'Select a status...', 'fictopolis' ); ?></option>
+									<?php
+									$statuses = get_terms( array(
+										'taxonomy' => 'fictopolis_status',
+										'hide_empty' => false,
+									) );
+
+									foreach ( $statuses as $status ) {
+										$posted_status = isset( $_POST['fictop_story_status'] ) ? absint( $_POST['fictop_story_status'] ) : 0;
+										$is_selected = isset( $_POST['fictop_story_status'] ) ?
+											$posted_status === absint( $status->term_id ) :
+											( $is_edit_mode ? absint( $current_status ) === absint( $status->term_id ) : $default_create_status === absint( $status->term_id ) );
+										?>
+										<option value="<?php echo esc_attr( $status->term_id ); ?>" <?php selected( $is_selected ); ?>>
+											<?php echo esc_html( $status->name ); ?>
+										</option>
+										<?php
+									}
+									?>
 								</select>
-
-								<div class="fictop-licence-details" aria-live="polite">
-									<div class="fictop-licence-detail<?php echo 'all-rights-reserved' === $story_licence_type ? ' is-active' : ''; ?>" data-licence-detail="all-rights-reserved">
-										<h4><?php esc_html_e( 'All Rights Reserved', 'fictopolis' ); ?></h4>
-										<p class="description fictop-licence-explanation"><?php esc_html_e( 'People can read it here, but they cannot repost, translate, adapt, or sell it without asking you first.', 'fictopolis' ); ?></p>
-										<p class="description fictop-licence-warning"><?php esc_html_e( 'Use this when you want to keep full control over reuse.', 'fictopolis' ); ?></p>
-									</div>
-
-									<div class="fictop-licence-detail<?php echo $is_cc ? ' is-active' : ''; ?>" data-licence-detail="creative-commons">
-										<h4><?php esc_html_e( 'Creative Commons', 'fictopolis' ); ?></h4>
-										<p class="description fictop-licence-explanation"><?php esc_html_e( 'You choose what others are allowed to do with your text, and the site maps those choices to the correct CC licence below.', 'fictopolis' ); ?></p>
-
-										<div id="fictop-cc-toggles" class="fictop-cc-toggles" style="display: <?php echo $is_cc ? 'block' : 'none'; ?>;">
-											<div class="fictop-cc-toggle-row">
-												<span class="fictop-cc-toggle-label">
-													<?php esc_html_e( 'Allow reposting / sharing (with credit)', 'fictopolis' ); ?>
-												</span>
-												<span class="fictop-cc-toggle-value fictop-cc-always-on"><?php esc_html_e( 'Always on', 'fictopolis' ); ?></span>
-											</div>
-
-											<div class="fictop-cc-toggle-row">
-												<label for="fictop_cc_commercial">
-													<?php esc_html_e( 'Allow commercial use?', 'fictopolis' ); ?>
-													<span class="fictop-tooltip" title="<?php esc_attr_e( 'Commercial = someone can make money from it. For example: selling it, putting it behind a paywall, printing it, or monetizing videos/audiobooks with ads/sponsors.', 'fictopolis' ); ?>">(?)</span>
-												</label>
-												<select id="fictop_cc_commercial" class="fictop-select fictop-select-inline">
-													<option value="yes"><?php esc_html_e( 'Yes', 'fictopolis' ); ?></option>
-													<option value="no"><?php esc_html_e( 'No', 'fictopolis' ); ?></option>
-												</select>
-											</div>
-
-											<div class="fictop-cc-toggle-row">
-												<label for="fictop_cc_modifications">
-													<?php esc_html_e( 'Allow modifications?', 'fictopolis' ); ?>
-													<span class="fictop-tooltip" title="<?php esc_attr_e( 'This includes translating, rewriting, making an audio version, or using it as a base.', 'fictopolis' ); ?>">(?)</span>
-												</label>
-												<select id="fictop_cc_modifications" class="fictop-select fictop-select-inline">
-													<option value="yes"><?php esc_html_e( 'Yes', 'fictopolis' ); ?></option>
-													<option value="no"><?php esc_html_e( 'No', 'fictopolis' ); ?></option>
-												</select>
-											</div>
-
-											<div class="fictop-cc-toggle-row" id="fictop-cc-sharealike-row">
-												<label for="fictop_cc_sharealike">
-													<?php esc_html_e( 'Require ShareAlike?', 'fictopolis' ); ?>
-													<span class="fictop-tooltip" title="<?php esc_attr_e( 'If someone adapts your work, they must share it under the same rules.', 'fictopolis' ); ?>">(?)</span>
-												</label>
-												<select id="fictop_cc_sharealike" class="fictop-select fictop-select-inline">
-													<option value="no"><?php esc_html_e( 'No', 'fictopolis' ); ?></option>
-													<option value="yes"><?php esc_html_e( 'Yes', 'fictopolis' ); ?></option>
-												</select>
-											</div>
-
-											<p class="description fictop-cc-result">
-												<?php esc_html_e( 'Selected licence:', 'fictopolis' ); ?>
-												<strong id="fictop-cc-result-label">CC BY</strong>
-											</p>
-										</div>
-									</div>
-
-									<div class="fictop-licence-detail<?php echo 'public-domain' === $story_licence_type ? ' is-active' : ''; ?>" data-licence-detail="public-domain">
-										<h4><?php esc_html_e( 'Public Domain / CC0', 'fictopolis' ); ?></h4>
-										<p class="description fictop-licence-explanation"><?php esc_html_e( 'Anyone can copy, remix, repost, translate, and even sell it without asking you first.', 'fictopolis' ); ?></p>
-										<p class="description fictop-licence-warning"><?php esc_html_e( 'Only choose this if you truly do not care how it is used.', 'fictopolis' ); ?></p>
-									</div>
-								</div>
-
-								<input type="hidden" id="fictop_story_licence" name="fictop_story_licence" value="<?php echo esc_attr( $story_licence ); ?>">
-
-								<p class="description fictop-licence-footer"><?php esc_html_e( 'This controls rights over your original text. It doesn\'t give anyone rights over the original fandom/characters.', 'fictopolis' ); ?></p>
-								<p class="description fictop-licence-hint"><?php esc_html_e( 'Not sure? Pick All Rights Reserved.', 'fictopolis' ); ?></p>
 							</div>
-						<?php endif; ?>
 
-						<?php if ( $can_edit_publish_date ) : ?>
-							<div class="fictop-form-field">
-								<label for="fictop_story_publish_date"><?php esc_html_e( 'Publication Date', 'fictopolis' ); ?></label>
-								<input
-									type="date"
-									id="fictop_story_publish_date"
-									name="fictop_story_publish_date"
-									class="fictop-input"
-									max="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>"
-									value="<?php echo esc_attr( $story_publish_date ); ?>"
-								/>
-								<p class="description"><?php esc_html_e( 'Changing this date does not count as a update for inactivity status.', 'fictopolis' ); ?></p>
-							</div>
-						<?php endif; ?>
-
-						<!-- Genres -->
-						<div class="fictop-form-field">
-							<label><?php esc_html_e( 'Genres', 'fictopolis' ); ?><?php fictop_required_field_indicator(); ?></label>
-							<div class="fictop-checkboxes fictop-checkboxes-grid">
+							<?php $current_language_id = 0; ?>
+							<?php if ( class_exists( 'Fictop_Languages' ) && Fictop_Languages::is_enabled() ) : ?>
 								<?php
-								$genres = get_terms( array(
-									'taxonomy' => 'fictopolis_genre',
-									'hide_empty' => false,
-								) );
-
-								foreach ( $genres as $genre ) {
-									$is_checked = isset( $_POST['fictop_story_genres'] ) ?
-										in_array( $genre->term_id, (array) $_POST['fictop_story_genres'] ) :
-										( $is_edit_mode && in_array( $genre->term_id, $current_genres ) );
-									?>
-									<label class="fictop-checkbox-label">
-										<input
-											type="checkbox"
-											name="fictop_story_genres[]"
-											value="<?php echo esc_attr( $genre->term_id ); ?>"
-											class="fictop-checkbox"
-											<?php checked( $is_checked ); ?>
-										/>
-										<?php echo esc_html( $genre->name ); ?>
-									</label>
-									<?php
-								}
-								?>
-							</div>
-						</div>
-
-						<!-- Status -->
-						<div class="fictop-form-field">
-							<label for="fictop_story_status"><?php esc_html_e( 'Status', 'fictopolis' ); ?><?php fictop_required_field_indicator(); ?></label>
-							<select id="fictop_story_status" name="fictop_story_status" class="fictop-select" required>
-								<option value=""><?php esc_html_e( 'Select a status...', 'fictopolis' ); ?></option>
-								<?php
-								$statuses = get_terms( array(
-									'taxonomy' => 'fictopolis_status',
-									'hide_empty' => false,
-								) );
-
-								foreach ( $statuses as $status ) {
-									$posted_status = isset( $_POST['fictop_story_status'] ) ? absint( $_POST['fictop_story_status'] ) : 0;
-									$is_selected = isset( $_POST['fictop_story_status'] ) ?
-										$posted_status === absint( $status->term_id ) :
-										( $is_edit_mode ? absint( $current_status ) === absint( $status->term_id ) : $default_create_status === absint( $status->term_id ) );
-									?>
-									<option value="<?php echo esc_attr( $status->term_id ); ?>" <?php selected( $is_selected ); ?>>
-										<?php echo esc_html( $status->name ); ?>
-									</option>
-									<?php
-								}
-								?>
-							</select>
-						</div>
-
-						<?php if ( class_exists( 'Fictop_Fandoms' ) && Fictop_Fandoms::is_enabled() ) : ?>
-							<!-- Original Work -->
-							<div class="fictop-form-field">
-								<label><?php esc_html_e( 'Original Work', 'fictopolis' ); ?></label>
-								<label class="fictop-checkbox-label">
-									<input
-										type="checkbox"
-										name="fictop_is_original_work"
-										value="1"
-										class="fictop-checkbox"
-										<?php checked( $is_original_work ); ?>
-									/>
-									<?php esc_html_e( 'This story is an original work', 'fictopolis' ); ?>
-								</label>
-								<p class="description"><?php esc_html_e( 'Original works do not use fandom tags.', 'fictopolis' ); ?></p>
-							</div>
-
-							<!-- Fandoms -->
-							<?php
-							echo fictop_render_fandom_multiselect_field( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-								array(
-									'wrapper_class'       => 'fictop-form-field fictop-fandoms-field',
-									'input_id'            => 'fictop_fandom_search',
-									'selected_fandoms'    => $current_fandom_labels,
-									'trigger_placeholder' => __( 'Select Fandoms', 'fictopolis' ),
-									'search_placeholder'  => __( 'Search fandoms...', 'fictopolis' ),
-									'description'         => __( 'Select up to 5 fandoms. Search requires at least 2 characters.', 'fictopolis' ),
-								)
-							);
-							?>
-						<?php endif; ?>
-
-						<?php $current_language_id = 0; ?>
-						<?php if ( class_exists( 'Fictop_Languages' ) && Fictop_Languages::is_enabled() ) : ?>
-							<?php
-							// Get current language for edit mode, or default to WP site language for new stories
-							if ( $is_edit_mode ) {
-								$current_language_id = Fictop_Languages::get_story_language_id( $story_id );
-							} else {
-								// Default to WordPress locale with explicit pt/es/zh fallback priority.
-								$site_locale = strtolower( str_replace( '_', '-', (string) get_locale() ) );
-								$site_locale_base   = strtok( $site_locale, '-' );
-								$candidates = array();
-
-								if ( 'pt' === $site_locale_base ) {
-									$candidates = ( 'pt-br' === $site_locale )
-										? array( 'pt-br', 'pt', 'en' )
-										: array( 'pt', 'pt-br', 'en' );
-								} elseif ( 'es' === $site_locale_base ) {
-									$candidates = ( 'es-es' === $site_locale || 'es' === $site_locale )
-										? array( 'es-es', 'es-419', 'en' )
-										: array( 'es-419', 'es-es', 'en' );
-								} elseif ( 'zh' === $site_locale_base ) {
-									$candidates = in_array( $site_locale, array( 'zh-tw', 'zh-hk' ), true )
-										? array( 'zh-hant', 'zh', 'en' )
-										: array( 'zh-hans', 'zh', 'en' );
-								} elseif ( 'tl' === $site_locale_base ) {
-									$candidates = array( 'fil', 'en' );
+								// Get current language for edit mode, or default to WP site language for new stories
+								if ( $is_edit_mode ) {
+									$current_language_id = Fictop_Languages::get_story_language_id( $story_id );
 								} else {
-									$candidates = array( $site_locale, $site_locale_base, 'en' );
-								}
+									// Default to WordPress locale with explicit pt/es/zh fallback priority.
+									$site_locale = strtolower( str_replace( '_', '-', (string) get_locale() ) );
+									$site_locale_base   = strtok( $site_locale, '-' );
+									$candidates = array();
 
-								$candidates = array_values( array_unique( array_filter( array_map( 'sanitize_title', $candidates ) ) ) );
-								foreach ( $candidates as $candidate_slug ) {
-									$wp_lang = Fictop_Languages::get_by_slug( $candidate_slug );
-									if ( $wp_lang && ! empty( $wp_lang['is_active'] ) ) {
-										$current_language_id = (int) $wp_lang['id'];
-										break;
+									if ( 'pt' === $site_locale_base ) {
+										$candidates = ( 'pt-br' === $site_locale )
+											? array( 'pt-br', 'pt', 'en' )
+											: array( 'pt', 'pt-br', 'en' );
+									} elseif ( 'es' === $site_locale_base ) {
+										$candidates = ( 'es-es' === $site_locale || 'es' === $site_locale )
+											? array( 'es-es', 'es-419', 'en' )
+											: array( 'es-419', 'es-es', 'en' );
+									} elseif ( 'zh' === $site_locale_base ) {
+										$candidates = in_array( $site_locale, array( 'zh-tw', 'zh-hk' ), true )
+											? array( 'zh-hant', 'zh', 'en' )
+											: array( 'zh-hans', 'zh', 'en' );
+									} elseif ( 'tl' === $site_locale_base ) {
+										$candidates = array( 'fil', 'en' );
+									} else {
+										$candidates = array( $site_locale, $site_locale_base, 'en' );
+									}
+
+									$candidates = array_values( array_unique( array_filter( array_map( 'sanitize_title', $candidates ) ) ) );
+									foreach ( $candidates as $candidate_slug ) {
+										$wp_lang = Fictop_Languages::get_by_slug( $candidate_slug );
+										if ( $wp_lang && ! empty( $wp_lang['is_active'] ) ) {
+											$current_language_id = (int) $wp_lang['id'];
+											break;
+										}
 									}
 								}
-							}
-							// Check for POST data
-							if ( isset( $_POST['fictop_story_language'] ) ) {
-								$current_language_id = absint( $_POST['fictop_story_language'] );
-							}
-							$available_languages = Fictop_Languages::get_active_languages();
-							?>
-							<!-- Language -->
-							<div class="fictop-form-field">
-								<label for="fictop_story_language"><?php esc_html_e( 'Language', 'fictopolis' ); ?></label>
-								<select id="fictop_story_language" name="fictop_story_language" class="fictop-select">
-									<option value=""><?php esc_html_e( 'Select a language...', 'fictopolis' ); ?></option>
-									<?php foreach ( $available_languages as $lang ) : ?>
-										<?php
-										$lang_label = esc_html( $lang['name'] );
-										if ( ! empty( $lang['native_name'] ) && $lang['native_name'] !== $lang['name'] ) {
-											$lang_label .= ' (' . esc_html( $lang['native_name'] ) . ')';
-										}
-										?>
-										<option value="<?php echo esc_attr( $lang['id'] ); ?>" <?php selected( $current_language_id, $lang['id'] ); ?>>
-											<?php echo esc_html( $lang_label ); ?>
-										</option>
-									<?php endforeach; ?>
-								</select>
-								<p class="description"><?php esc_html_e( 'Select the language your story is written in.', 'fictopolis' ); ?></p>
-							</div>
-						<?php endif; ?>
+								// Check for POST data
+								if ( isset( $_POST['fictop_story_language'] ) ) {
+									$current_language_id = absint( $_POST['fictop_story_language'] );
+								}
+								$available_languages = Fictop_Languages::get_active_languages();
+								?>
+								<!-- Language -->
+								<div class="fictop-form-field">
+									<label for="fictop_story_language"><?php esc_html_e( 'Language', 'fictopolis' ); ?></label>
+									<select id="fictop_story_language" name="fictop_story_language" class="fictop-select">
+										<option value=""><?php esc_html_e( 'Select a language...', 'fictopolis' ); ?></option>
+										<?php foreach ( $available_languages as $lang ) : ?>
+											<?php
+											$lang_label = esc_html( $lang['name'] );
+											if ( ! empty( $lang['native_name'] ) && $lang['native_name'] !== $lang['name'] ) {
+												$lang_label .= ' (' . esc_html( $lang['native_name'] ) . ')';
+											}
+											?>
+											<option value="<?php echo esc_attr( $lang['id'] ); ?>" <?php selected( $current_language_id, $lang['id'] ); ?>>
+												<?php echo esc_html( $lang_label ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+									<p class="description"><?php esc_html_e( 'Select the language your story is written in.', 'fictopolis' ); ?></p>
+								</div>
+							<?php endif; ?>
 
-						<?php if ( class_exists( 'Fictop_Translations' ) && Fictop_Translations::is_enabled() ) : ?>
-							<?php
-							$current_translation_siblings = $is_edit_mode ? Fictop_Translations::get_translation_siblings( $story_id, false ) : array();
-							?>
-							<!-- Translation Links -->
-							<div class="fictop-form-field fictop-translations-field" data-story-id="<?php echo esc_attr( $story_id ); ?>" data-story-language="<?php echo esc_attr( $current_language_id ); ?>">
-								<label for="fictop_translation_search"><?php esc_html_e( 'Linked Translations', 'fictopolis' ); ?></label>
-								<div class="fictop-pill-input-wrapper">
-									<div class="fictop-selected-translations fictop-pill-values" aria-live="polite">
-										<?php foreach ( $current_translation_siblings as $sibling ) : ?>
-											<span class="fictop-pill-value" data-id="<?php echo esc_attr( $sibling['story_id'] ); ?>">
-												<span class="fictop-pill-value-text"><?php echo esc_html( $sibling['title'] . ' - ' . $sibling['language_label'] ); ?></span>
-												<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove translation link', 'fictopolis' ); ?>">&times;</button>
-												<input type="hidden" name="fictop_story_translations[]" value="<?php echo esc_attr( $sibling['story_id'] ); ?>">
+							<?php if ( class_exists( 'Fictop_Translations' ) && Fictop_Translations::is_enabled() ) : ?>
+								<?php
+								$current_translation_siblings = $is_edit_mode ? Fictop_Translations::get_translation_siblings( $story_id, false ) : array();
+								?>
+								<!-- Translation Links -->
+								<div class="fictop-form-field fictop-translations-field" data-story-id="<?php echo esc_attr( $story_id ); ?>" data-story-language="<?php echo esc_attr( $current_language_id ); ?>">
+									<label for="fictop_translation_search"><?php esc_html_e( 'Linked Translations', 'fictopolis' ); ?></label>
+									<div class="fictop-pill-input-wrapper">
+										<div class="fictop-selected-translations fictop-pill-values" aria-live="polite">
+											<?php foreach ( $current_translation_siblings as $sibling ) : ?>
+												<span class="fictop-pill-value" data-id="<?php echo esc_attr( $sibling['story_id'] ); ?>">
+													<span class="fictop-pill-value-text"><?php echo esc_html( $sibling['title'] . ' - ' . $sibling['language_label'] ); ?></span>
+													<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove translation link', 'fictopolis' ); ?>">&times;</button>
+													<input type="hidden" name="fictop_story_translations[]" value="<?php echo esc_attr( $sibling['story_id'] ); ?>">
+												</span>
+											<?php endforeach; ?>
+										</div>
+										<input
+											type="text"
+											id="fictop_translation_search"
+											class="fictop-input fictop-pill-input"
+											autocomplete="off"
+											placeholder="<?php esc_attr_e( 'Search your stories to link as translation...', 'fictopolis' ); ?>"
+										/>
+									</div>
+									<div class="fictop-translation-results" role="listbox" aria-label="<?php esc_attr_e( 'Translation search results', 'fictopolis' ); ?>"></div>
+									<p class="description"><?php esc_html_e( 'Link other stories you wrote in different languages as translations of this story. Genres, fandoms, and warnings will stay synchronized across linked translations. Changes here will automatically update the sister translated stories, and their changes will update this story as well.', 'fictopolis' ); ?></p>
+								</div>
+							<?php endif; ?>
+
+							<?php if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) : ?>
+								<div class="fictop-form-field fictop-coauthors-field" data-story-id="<?php echo esc_attr( $story_id ); ?>" data-max-coauthors="<?php echo esc_attr( Fictop_Coauthors::MAX_COAUTHORS ); ?>">
+									<label for="fictop_coauthor_search"><?php esc_html_e( 'Co-Authors', 'fictopolis' ); ?></label>
+									<input
+										type="text"
+										id="fictop_coauthor_search"
+										class="fictop-input"
+										autocomplete="off"
+										placeholder="<?php esc_attr_e( 'Search users to invite as co-authors...', 'fictopolis' ); ?>"
+									/>
+									<div class="fictop-coauthor-results" role="listbox" aria-label="<?php esc_attr_e( 'Co-author search results', 'fictopolis' ); ?>"></div>
+									<div class="fictop-selected-coauthors fictop-pill-values" aria-live="polite">
+										<?php foreach ( $current_coauthors as $coauthor ) : ?>
+											<?php
+											$coauthor_id = isset( $coauthor['id'] ) ? absint( $coauthor['id'] ) : 0;
+											$coauthor_name = isset( $coauthor['display_name'] ) ? (string) $coauthor['display_name'] : '';
+											$coauthor_status = isset( $coauthor['status'] ) ? sanitize_key( $coauthor['status'] ) : '';
+											if ( ! $coauthor_id || '' === $coauthor_name ) {
+												continue;
+											}
+											?>
+											<span class="fictop-pill-value" data-id="<?php echo esc_attr( $coauthor_id ); ?>" data-status="<?php echo esc_attr( $coauthor_status ); ?>">
+												<?php echo wp_kses_post( get_avatar( $coauthor_id, 20, '', $coauthor_name, array( 'class' => 'fictop-coauthor-avatar', 'loading' => 'lazy' ) ) ); ?>
+												<span class="fictop-pill-value-text"><?php echo esc_html( $coauthor_name ); ?></span>
+												<?php if ( 'pending' === $coauthor_status ) : ?>
+													<span class="fictop-badge is-muted" data-badge-type="status" data-badge-scope="coauthor-status" data-status="pending"><?php esc_html_e( 'Pending', 'fictopolis' ); ?></span>
+												<?php endif; ?>
+												<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove co-author', 'fictopolis' ); ?>">&times;</button>
+												<input type="hidden" name="fictop_story_coauthors[]" value="<?php echo esc_attr( $coauthor_id ); ?>">
 											</span>
 										<?php endforeach; ?>
 									</div>
-									<input
-										type="text"
-										id="fictop_translation_search"
-										class="fictop-input fictop-pill-input"
-										autocomplete="off"
-										placeholder="<?php esc_attr_e( 'Search your stories to link as translation...', 'fictopolis' ); ?>"
-									/>
-								</div>
-								<div class="fictop-translation-results" role="listbox" aria-label="<?php esc_attr_e( 'Translation search results', 'fictopolis' ); ?>"></div>
-								<p class="description"><?php esc_html_e( 'Link other stories you wrote in different languages as translations of this story. Genres, fandoms, and warnings will stay synchronized across linked translations. Changes here will automatically update the sister translated stories, and their changes will update this story as well.', 'fictopolis' ); ?></p>
-							</div>
-						<?php endif; ?>
-
-						<?php if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) : ?>
-							<div class="fictop-form-field fictop-coauthors-field" data-story-id="<?php echo esc_attr( $story_id ); ?>" data-max-coauthors="<?php echo esc_attr( Fictop_Coauthors::MAX_COAUTHORS ); ?>">
-								<label for="fictop_coauthor_search"><?php esc_html_e( 'Co-Authors', 'fictopolis' ); ?></label>
-								<input
-									type="text"
-									id="fictop_coauthor_search"
-									class="fictop-input"
-									autocomplete="off"
-									placeholder="<?php esc_attr_e( 'Search users to invite as co-authors...', 'fictopolis' ); ?>"
-								/>
-								<div class="fictop-coauthor-results" role="listbox" aria-label="<?php esc_attr_e( 'Co-author search results', 'fictopolis' ); ?>"></div>
-								<div class="fictop-selected-coauthors fictop-pill-values" aria-live="polite">
-									<?php foreach ( $current_coauthors as $coauthor ) : ?>
+									<p class="description">
 										<?php
-										$coauthor_id = isset( $coauthor['id'] ) ? absint( $coauthor['id'] ) : 0;
-										$coauthor_name = isset( $coauthor['display_name'] ) ? (string) $coauthor['display_name'] : '';
-										$coauthor_status = isset( $coauthor['status'] ) ? sanitize_key( $coauthor['status'] ) : '';
-										if ( ! $coauthor_id || '' === $coauthor_name ) {
-											continue;
-										}
-										?>
-										<span class="fictop-pill-value" data-id="<?php echo esc_attr( $coauthor_id ); ?>" data-status="<?php echo esc_attr( $coauthor_status ); ?>">
-											<?php echo wp_kses_post( get_avatar( $coauthor_id, 20, '', $coauthor_name, array( 'class' => 'fictop-coauthor-avatar', 'loading' => 'lazy' ) ) ); ?>
-											<span class="fictop-pill-value-text"><?php echo esc_html( $coauthor_name ); ?></span>
-											<?php if ( 'pending' === $coauthor_status ) : ?>
-												<span class="fictop-badge is-muted" data-badge-type="status" data-badge-scope="coauthor-status" data-status="pending"><?php esc_html_e( 'Pending', 'fictopolis' ); ?></span>
-											<?php endif; ?>
-											<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove co-author', 'fictopolis' ); ?>">&times;</button>
-											<input type="hidden" name="fictop_story_coauthors[]" value="<?php echo esc_attr( $coauthor_id ); ?>">
-										</span>
-									<?php endforeach; ?>
-								</div>
-								<p class="description">
-									<?php
-									printf(
-										/* translators: %d: max co-authors per story. */
-										esc_html__( 'Invite up to %d co-authors. Accepted co-authors can edit story metadata and chapters. Pending users can preview the story until they accept or refuse.', 'fictopolis' ),
-										absint( Fictop_Coauthors::MAX_COAUTHORS )
-									);
-									?>
-								</p>
-							</div>
-						<?php endif; ?>
-
-						<?php
-						// ========================================================================
-						// CUSTOM TAXONOMIES SECTION
-						// ========================================================================
-						if ( class_exists( 'Fictop_Custom_Taxonomies' ) ) :
-							$custom_taxonomies = Fictop_Custom_Taxonomies::get_active_taxonomies();
-							foreach ( $custom_taxonomies as $custom_taxonomy ) :
-								$custom_terms = Fictop_Custom_Taxonomies::get_active_terms( $custom_taxonomy['id'] );
-								if ( empty( $custom_terms ) ) {
-									continue;
-								}
-
-								// Get current values for edit mode
-								$current_term_ids = array();
-								if ( $is_edit_mode ) {
-									$current_term_ids = Fictop_Custom_Taxonomies::get_story_term_ids( $story_id, $custom_taxonomy['id'] );
-								}
-								// Check for POST data
-								$post_key = 'fictop_custom_' . $custom_taxonomy['slug'];
-								if ( isset( $_POST[ $post_key ] ) ) {
-									$current_term_ids = array_map( 'absint', (array) $_POST[ $post_key ] );
-								}
-								?>
-								<?php $ct_display_format = isset( $custom_taxonomy['display_format'] ) ? $custom_taxonomy['display_format'] : 'grid'; ?>
-								<div class="fictop-form-field">
-									<label for="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>"><?php echo esc_html( $custom_taxonomy['name'] ); ?></label>
-									<?php if ( 'single' === $custom_taxonomy['selection_type'] ) : ?>
-										<select id="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>" class="fictop-select">
-											<option value=""><?php esc_html_e( 'Select...', 'fictopolis' ); ?></option>
-											<?php foreach ( $custom_terms as $term ) : ?>
-												<option value="<?php echo esc_attr( $term['id'] ); ?>" <?php selected( in_array( (int) $term['id'], $current_term_ids, true ) ); ?>>
-													<?php echo esc_html( $term['name'] ); ?>
-												</option>
-											<?php endforeach; ?>
-										</select>
-									<?php elseif ( 'dropdown' === $ct_display_format ) : ?>
-										<!-- Multi-select dropdown -->
-										<?php
-										$ct_selected_names = array();
-										foreach ( $custom_terms as $term ) {
-											if ( in_array( (int) $term['id'], $current_term_ids, true ) ) {
-												$ct_selected_names[] = $term['name'];
-											}
-										}
-										$ct_placeholder = sprintf(
-											/* translators: %s: taxonomy name */
-											esc_attr__( 'Select %s...', 'fictopolis' ),
-											esc_attr( strtolower( $custom_taxonomy['name'] ) )
+										printf(
+											/* translators: %d: max co-authors per story. */
+											esc_html__( 'Invite up to %d co-authors. Accepted co-authors can edit story metadata and chapters. Pending users can preview the story until they accept or refuse.', 'fictopolis' ),
+											absint( Fictop_Coauthors::MAX_COAUTHORS )
 										);
 										?>
-										<div class="multi-select fictop-custom-multiselect" data-placeholder="<?php echo esc_attr( $ct_placeholder ); ?>">
-											<button type="button" class="multi-select__trigger" aria-haspopup="listbox">
-												<?php
-												if ( ! empty( $ct_selected_names ) ) {
-													if ( count( $ct_selected_names ) <= 2 ) {
-														echo esc_html( implode( ', ', $ct_selected_names ) );
-													} else {
-														printf(
-															/* translators: %d: number of items selected */
-															esc_html__( '%d selected', 'fictopolis' ),
-															count( $ct_selected_names )
-														);
-													}
-												} else {
-													echo esc_html( $ct_placeholder );
-												}
-												?>
-											</button>
-											<div class="multi-select__dropdown">
-												<?php foreach ( $custom_terms as $term ) : ?>
-													<?php $is_checked = in_array( (int) $term['id'], $current_term_ids, true ); ?>
-													<label>
-														<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>" <?php checked( $is_checked ); ?>>
-														<span class="fictop-custom-term-name"><?php echo esc_html( $term['name'] ); ?></span>
-													</label>
-												<?php endforeach; ?>
-											</div>
-										</div>
-									<?php elseif ( 'search' === $ct_display_format ) : ?>
-										<!-- Searchable field -->
-										<div class="fictop-custom-search-field" data-taxonomy="<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>" data-taxonomy-id="<?php echo esc_attr( $custom_taxonomy['id'] ); ?>">
-											<div class="fictop-pill-input-wrapper">
-												<div class="fictop-selected-custom-terms fictop-pill-values" aria-live="polite">
-													<?php foreach ( $custom_terms as $term ) : ?>
-														<?php if ( in_array( (int) $term['id'], $current_term_ids, true ) ) : ?>
-															<span class="fictop-pill-value" data-id="<?php echo esc_attr( $term['id'] ); ?>">
-																<span class="fictop-pill-value-text"><?php echo esc_html( $term['name'] ); ?></span>
-																<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove', 'fictopolis' ); ?>">&times;</button>
-																<input type="hidden" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>">
-															</span>
-														<?php endif; ?>
-													<?php endforeach; ?>
-												</div>
-												<input
-													type="text"
-													class="fictop-input fictop-pill-input fictop-custom-search-input"
-													autocomplete="off"
-													placeholder="<?php printf( /* translators: %s: taxonomy name */ esc_attr__( 'Search %s...', 'fictopolis' ), esc_attr( strtolower( $custom_taxonomy['name'] ) ) ); ?>"
-												/>
-											</div>
-											<div class="fictop-custom-search-results" role="listbox" aria-label="<?php printf( /* translators: %s: taxonomy name */ esc_attr__( '%s search results', 'fictopolis' ), esc_attr( $custom_taxonomy['name'] ) ); ?>"></div>
-											<p class="description"><?php esc_html_e( 'Type at least 2 characters to search.', 'fictopolis' ); ?></p>
-										</div>
-									<?php else : ?>
-										<!-- Grid (default for multi) -->
-										<div class="fictop-checkboxes fictop-checkboxes-grid">
-											<?php foreach ( $custom_terms as $term ) : ?>
-												<?php $is_checked = in_array( (int) $term['id'], $current_term_ids, true ); ?>
-												<label class="fictop-checkbox-label">
-													<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>" class="fictop-checkbox" <?php checked( $is_checked ); ?>>
-													<?php echo esc_html( $term['name'] ); ?>
-												</label>
-											<?php endforeach; ?>
-										</div>
-									<?php endif; ?>
+									</p>
 								</div>
-								<?php
-							endforeach;
-						endif;
-						?>
+							<?php endif; ?>
 
-						<?php
-						// ========================================================================
-						// WARNINGS AND TAGS SECTION (Phase 4.1)
-						// ========================================================================
-						?>
+							<!-- Featured Image -->
+							<div class="fictop-form-field fictop-has-dropzone">
+								<label for="fictop_story_image"><?php esc_html_e( 'Featured Image', 'fictopolis' ); ?></label>
 
-						<!-- Content Warnings -->
-						<?php
-						$enable_warnings = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
-						$enable_tags     = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_tags', true ) : true;
+								<?php if ( fictop_current_user_can_add_images() ) : ?>
+								<!-- Dropzone for choosing or uploading an image -->
+								<div
+									id="fictop_story_image_dropzone"
+									class="fictop-image-dropzone"
+									data-target="#fictop_story_image"
+									data-title="<?php esc_attr_e( 'Select Story Cover Image', 'fictopolis' ); ?>"
+									role="button"
+									tabindex="0"
+									aria-label="<?php esc_attr_e( 'Click or drag to upload story cover image', 'fictopolis' ); ?>"
+								>
+									<div class="fictop-dropzone-placeholder">
+										<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
+										<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select image', 'fictopolis' ); ?></span>
+										<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
+									</div>
+								</div>
+								<?php endif; ?>
 
-						$available_warnings = array();
-						if ( $enable_warnings && class_exists( 'Fictop_Warnings' ) ) {
-							$available_warnings = Fictop_Warnings::get_available_warnings();
-						}
-						$current_warnings = array();
-						if ( $enable_warnings && $is_edit_mode && class_exists( 'Fictop_Warnings' ) ) {
-							$story_warnings = Fictop_Warnings::get_story_warnings( $story_id );
-							$current_warnings = wp_list_pluck( $story_warnings, 'id' );
-						}
-						?>
-						<?php if ( $enable_warnings && ! empty( $available_warnings ) ) : ?>
-						<div class="fictop-form-field">
-							<label><?php esc_html_e( 'Content Warnings', 'fictopolis' ); ?></label>
-							<div class="multi-select fictop-warnings-multiselect" data-placeholder="<?php esc_attr_e( 'Select warnings...', 'fictopolis' ); ?>">
-								<button type="button" class="multi-select__trigger" aria-haspopup="listbox">
-									<?php esc_html_e( 'Select warnings...', 'fictopolis' ); ?>
-								</button>
-								<div class="multi-select__dropdown">
-									<?php foreach ( $available_warnings as $warning ) : ?>
-										<?php
-										$is_checked = isset( $_POST['fictop_story_warnings'] ) ?
-											in_array( $warning['id'], (array) $_POST['fictop_story_warnings'] ) :
-											( $is_edit_mode && in_array( $warning['id'], $current_warnings ) );
-										$age_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $warning['min_age'], 'fictop-warning-age-' ) : 'fictop-warning-age-18-plus';
-										$age_modifier_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $warning['min_age'] ) : 'is-age-18-plus';
-										$age_label = function_exists( 'fictop_get_age_display_label' ) ? fictop_get_age_display_label( $warning['min_age'], false ) : (string) $warning['min_age'];
-										if ( '' === $age_label ) {
-											$age_label = (string) $warning['min_age'];
-										}
+								<!-- Image URL (filled in by the dropzone) -->
+								<input
+									type="url"
+									id="fictop_story_image"
+									name="fictop_story_image"
+									class="fictop-input"
+									value="<?php echo isset( $_POST['fictop_story_image'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) ) : ( $is_edit_mode ? esc_attr( $featured_image ) : '' ); ?>"
+									placeholder="<?php esc_attr_e( 'Image URL will appear here', 'fictopolis' ); ?>"
+									aria-label="<?php esc_attr_e( 'Story cover image URL', 'fictopolis' ); ?>"
+								/>
+								<p class="description">
+									<?php echo esc_html( fictop_current_user_can_add_images() ? __( 'Select an image or enter a URL directly.', 'fictopolis' ) : __( 'Enter the URL of an image.', 'fictopolis' ) ); ?>
+								</p>
+							</div>
+
+							<!-- Genres -->
+							<div class="fictop-form-field">
+								<label><?php esc_html_e( 'Genres', 'fictopolis' ); ?><?php fictop_required_field_indicator(); ?></label>
+								<div class="fictop-checkboxes fictop-checkboxes-grid">
+									<?php
+									$genres = get_terms( array(
+										'taxonomy' => 'fictopolis_genre',
+										'hide_empty' => false,
+									) );
+
+									foreach ( $genres as $genre ) {
+										$is_checked = isset( $_POST['fictop_story_genres'] ) ?
+											in_array( $genre->term_id, (array) $_POST['fictop_story_genres'] ) :
+											( $is_edit_mode && in_array( $genre->term_id, $current_genres ) );
 										?>
-										<label class="fictop-warning-item <?php echo esc_attr( $age_class ); ?>" title="<?php echo esc_attr( $warning['description'] ); ?>">
+										<label class="fictop-checkbox-label">
 											<input
 												type="checkbox"
-												name="fictop_story_warnings[]"
-												value="<?php echo esc_attr( $warning['id'] ); ?>"
+												name="fictop_story_genres[]"
+												value="<?php echo esc_attr( $genre->term_id ); ?>"
 												class="fictop-checkbox"
 												<?php checked( $is_checked ); ?>
 											/>
-											<span class="fictop-warning-name"><?php echo esc_html( $warning['name'] ); ?></span>
-											<span class="fictop-badge fictop-badge--age <?php echo esc_attr( $age_modifier_class ); ?>"><?php echo esc_html( $age_label ); ?></span>
+											<?php echo esc_html( $genre->name ); ?>
 										</label>
-									<?php endforeach; ?>
+										<?php
+									}
+									?>
 								</div>
 							</div>
-							<p class="description"><?php esc_html_e( 'Select content warnings that apply to your story. Warnings affect the minimum age rating.', 'fictopolis' ); ?></p>
 						</div>
-						<?php endif; ?>
-
-						<!-- Visible Tags -->
-						<?php
-						$current_visible_tags = array();
-						if ( $enable_tags && $is_edit_mode && function_exists( 'fictop_get_visible_tags' ) ) {
-							$current_visible_tags = fictop_get_visible_tags( $story_id );
-						}
-						$visible_tags_value = isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : implode( ', ', $current_visible_tags );
-						?>
-						<?php if ( $enable_tags ) : ?>
-							<div class="fictop-form-field">
-								<label for="fictop_visible_tags_input"><?php esc_html_e( 'Visible Tags', 'fictopolis' ); ?></label>
-								<div class="fictop-tags-input-wrapper">
-									<div class="fictop-pill-values fictop-tags-pills" data-target="fictop_visible_tags" aria-live="polite"></div>
-									<input
-										type="text"
-										id="fictop_visible_tags_input"
-										class="fictop-tags-typing"
-										placeholder="<?php esc_attr_e( 'Type a tag and press Enter or comma...', 'fictopolis' ); ?>"
-										data-max-tags="<?php echo esc_attr( defined( 'FICTOP_MAX_VISIBLE_TAGS' ) ? FICTOP_MAX_VISIBLE_TAGS : 5 ); ?>"
-										data-target="fictop_visible_tags"
-									/>
+						<div class="fictop-form-column">
+							<?php if ( class_exists( 'Fictop_Fandoms' ) && Fictop_Fandoms::is_enabled() ) : ?>
+								<!-- Original Work -->
+								<div class="fictop-form-field fictop-group-original-fandoms">
+									<label><?php esc_html_e( 'Original Work', 'fictopolis' ); ?></label>
+									<label class="fictop-checkbox-label">
+										<input
+											type="checkbox"
+											name="fictop_is_original_work"
+											value="1"
+											class="fictop-checkbox"
+											<?php checked( $is_original_work ); ?>
+										/>
+										<?php esc_html_e( 'This story is an original work', 'fictopolis' ); ?>
+									</label>
+									<p class="description"><?php esc_html_e( 'Original works do not use fandom tags.', 'fictopolis' ); ?></p>
 								</div>
-								<input
-									type="hidden"
-									id="fictop_visible_tags"
-									name="fictop_visible_tags"
-									value="<?php echo esc_attr( $visible_tags_value ); ?>"
-								/>
-								<p class="description">
-									<?php
-									printf(
-										/* translators: %d: Maximum number of visible tags */
-										esc_html__( 'Add up to %d tags to further help classify your story. Press Enter or comma to add each tag.', 'fictopolis' ),
-										absint( FICTOP_MAX_VISIBLE_TAGS )
-									);
+
+								<!-- Fandoms -->
+								<?php
+								echo fictop_render_fandom_multiselect_field( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+									array(
+										'wrapper_class'       => 'fictop-form-field fictop-fandoms-field fictop-group-original-fandoms',
+										'input_id'            => 'fictop_fandom_search',
+										'selected_fandoms'    => $current_fandom_labels,
+										'trigger_placeholder' => __( 'Select Fandoms', 'fictopolis' ),
+										'search_placeholder'  => __( 'Search fandoms...', 'fictopolis' ),
+										'description'         => __( 'Select up to 5 fandoms. Search requires at least 2 characters.', 'fictopolis' ),
+									)
+								);
+								?>
+							<?php endif; ?>
+
+							<?php
+							// ========================================================================
+							// CUSTOM TAXONOMIES SECTION
+							// ========================================================================
+							if ( class_exists( 'Fictop_Custom_Taxonomies' ) ) :
+								$custom_taxonomies = Fictop_Custom_Taxonomies::get_active_taxonomies();
+								foreach ( $custom_taxonomies as $custom_taxonomy ) :
+									$custom_terms = Fictop_Custom_Taxonomies::get_active_terms( $custom_taxonomy['id'] );
+									if ( empty( $custom_terms ) ) {
+										continue;
+									}
+
+									// Get current values for edit mode
+									$current_term_ids = array();
+									if ( $is_edit_mode ) {
+										$current_term_ids = Fictop_Custom_Taxonomies::get_story_term_ids( $story_id, $custom_taxonomy['id'] );
+									}
+									// Check for POST data
+									$post_key = 'fictop_custom_' . $custom_taxonomy['slug'];
+									if ( isset( $_POST[ $post_key ] ) ) {
+										$current_term_ids = array_map( 'absint', (array) $_POST[ $post_key ] );
+									}
 									?>
-								</p>
-							</div>
-						<?php endif; ?>
-
-						<!-- Invisible Tags (for search only) -->
-						<?php
-						$current_invisible_tags = array();
-						if ( $enable_tags && $is_edit_mode && function_exists( 'fictop_get_invisible_tags' ) ) {
-							$current_invisible_tags = fictop_get_invisible_tags( $story_id );
-						}
-						$invisible_tags_value = isset( $_POST['fictop_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_invisible_tags'] ) ) : implode( ', ', $current_invisible_tags );
-						?>
-						<?php if ( $enable_tags ) : ?>
-							<div class="fictop-form-field">
-								<label for="fictop_invisible_tags_input"><?php esc_html_e( 'Search Tags (Hidden)', 'fictopolis' ); ?></label>
-								<div class="fictop-tags-input-wrapper">
-									<div class="fictop-pill-values fictop-tags-pills" data-target="fictop_invisible_tags" aria-live="polite"></div>
-									<input
-										type="text"
-										id="fictop_invisible_tags_input"
-										class="fictop-tags-typing"
-										placeholder="<?php esc_attr_e( 'Type a tag and press Enter or comma...', 'fictopolis' ); ?>"
-										data-max-tags="<?php echo esc_attr( defined( 'FICTOP_MAX_INVISIBLE_TAGS' ) ? FICTOP_MAX_INVISIBLE_TAGS : 10 ); ?>"
-										data-target="fictop_invisible_tags"
-									/>
-								</div>
-								<input
-									type="hidden"
-									id="fictop_invisible_tags"
-									name="fictop_invisible_tags"
-									value="<?php echo esc_attr( $invisible_tags_value ); ?>"
-								/>
-								<p class="description">
+									<?php $ct_display_format = isset( $custom_taxonomy['display_format'] ) ? $custom_taxonomy['display_format'] : 'grid'; ?>
+									<div class="fictop-form-field">
+										<label for="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>"><?php echo esc_html( $custom_taxonomy['name'] ); ?></label>
+										<?php if ( 'single' === $custom_taxonomy['selection_type'] ) : ?>
+											<select id="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>" class="fictop-select">
+												<option value=""><?php esc_html_e( 'Select...', 'fictopolis' ); ?></option>
+												<?php foreach ( $custom_terms as $term ) : ?>
+													<option value="<?php echo esc_attr( $term['id'] ); ?>" <?php selected( in_array( (int) $term['id'], $current_term_ids, true ) ); ?>>
+														<?php echo esc_html( $term['name'] ); ?>
+													</option>
+												<?php endforeach; ?>
+											</select>
+										<?php elseif ( 'dropdown' === $ct_display_format ) : ?>
+											<!-- Multi-select dropdown -->
+											<?php
+											$ct_selected_names = array();
+											foreach ( $custom_terms as $term ) {
+												if ( in_array( (int) $term['id'], $current_term_ids, true ) ) {
+													$ct_selected_names[] = $term['name'];
+												}
+											}
+											$ct_placeholder = sprintf(
+												/* translators: %s: taxonomy name */
+												esc_attr__( 'Select %s...', 'fictopolis' ),
+												esc_attr( strtolower( $custom_taxonomy['name'] ) )
+											);
+											?>
+											<div class="multi-select fictop-custom-multiselect" data-placeholder="<?php echo esc_attr( $ct_placeholder ); ?>">
+												<button type="button" class="multi-select__trigger" aria-haspopup="listbox">
+													<?php
+													if ( ! empty( $ct_selected_names ) ) {
+														if ( count( $ct_selected_names ) <= 2 ) {
+															echo esc_html( implode( ', ', $ct_selected_names ) );
+														} else {
+															printf(
+																/* translators: %d: number of items selected */
+																esc_html__( '%d selected', 'fictopolis' ),
+																count( $ct_selected_names )
+															);
+														}
+													} else {
+														echo esc_html( $ct_placeholder );
+													}
+													?>
+												</button>
+												<div class="multi-select__dropdown">
+													<?php foreach ( $custom_terms as $term ) : ?>
+														<?php $is_checked = in_array( (int) $term['id'], $current_term_ids, true ); ?>
+														<label>
+															<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>" <?php checked( $is_checked ); ?>>
+															<span class="fictop-custom-term-name"><?php echo esc_html( $term['name'] ); ?></span>
+														</label>
+													<?php endforeach; ?>
+												</div>
+											</div>
+										<?php elseif ( 'search' === $ct_display_format ) : ?>
+											<!-- Searchable field -->
+											<div class="fictop-custom-search-field" data-taxonomy="<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>" data-taxonomy-id="<?php echo esc_attr( $custom_taxonomy['id'] ); ?>">
+												<div class="fictop-pill-input-wrapper">
+													<div class="fictop-selected-custom-terms fictop-pill-values" aria-live="polite">
+														<?php foreach ( $custom_terms as $term ) : ?>
+															<?php if ( in_array( (int) $term['id'], $current_term_ids, true ) ) : ?>
+																<span class="fictop-pill-value" data-id="<?php echo esc_attr( $term['id'] ); ?>">
+																	<span class="fictop-pill-value-text"><?php echo esc_html( $term['name'] ); ?></span>
+																	<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove', 'fictopolis' ); ?>">&times;</button>
+																	<input type="hidden" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>">
+																</span>
+															<?php endif; ?>
+														<?php endforeach; ?>
+													</div>
+													<input
+														type="text"
+														class="fictop-input fictop-pill-input fictop-custom-search-input"
+														autocomplete="off"
+														placeholder="<?php printf( /* translators: %s: taxonomy name */ esc_attr__( 'Search %s...', 'fictopolis' ), esc_attr( strtolower( $custom_taxonomy['name'] ) ) ); ?>"
+													/>
+												</div>
+												<div class="fictop-custom-search-results" role="listbox" aria-label="<?php printf( /* translators: %s: taxonomy name */ esc_attr__( '%s search results', 'fictopolis' ), esc_attr( $custom_taxonomy['name'] ) ); ?>"></div>
+												<p class="description"><?php esc_html_e( 'Type at least 2 characters to search.', 'fictopolis' ); ?></p>
+											</div>
+										<?php else : ?>
+											<!-- Grid (default for multi) -->
+											<div class="fictop-checkboxes fictop-checkboxes-grid">
+												<?php foreach ( $custom_terms as $term ) : ?>
+													<?php $is_checked = in_array( (int) $term['id'], $current_term_ids, true ); ?>
+													<label class="fictop-checkbox-label">
+														<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>" class="fictop-checkbox" <?php checked( $is_checked ); ?>>
+														<?php echo esc_html( $term['name'] ); ?>
+													</label>
+												<?php endforeach; ?>
+											</div>
+										<?php endif; ?>
+									</div>
 									<?php
-									printf(
-										/* translators: %d: Maximum number of invisible tags */
-										esc_html__( 'Add up to %d search tags. These will not be visible, but they will help your story appear in search results when someone looks for them. Press Enter or a comma to add each tag.', 'fictopolis' ),
-										absint( FICTOP_MAX_INVISIBLE_TAGS )
-									);
-									?>
-								</p>
-							</div>
-						<?php endif; ?>
+								endforeach;
+							endif;
+							?>
 
-						<!-- Featured Image -->
-						<div class="fictop-form-field fictop-has-dropzone">
-							<label for="fictop_story_image"><?php esc_html_e( 'Featured Image', 'fictopolis' ); ?></label>
+							<?php
+							// ========================================================================
+							// WARNINGS AND TAGS SECTION (Phase 4.1)
+							// ========================================================================
+							?>
 
-							<?php if ( fictop_current_user_can_add_images() ) : ?>
-							<!-- Dropzone for choosing or uploading an image -->
-							<div
-								id="fictop_story_image_dropzone"
-								class="fictop-image-dropzone"
-								data-target="#fictop_story_image"
-								data-title="<?php esc_attr_e( 'Select Story Cover Image', 'fictopolis' ); ?>"
-								role="button"
-								tabindex="0"
-								aria-label="<?php esc_attr_e( 'Click or drag to upload story cover image', 'fictopolis' ); ?>"
-							>
-								<div class="fictop-dropzone-placeholder">
-									<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
-									<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select image', 'fictopolis' ); ?></span>
-									<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
+							<!-- Content Warnings -->
+							<?php
+							$enable_warnings = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
+							$enable_tags     = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_tags', true ) : true;
+
+							$available_warnings = array();
+							if ( $enable_warnings && class_exists( 'Fictop_Warnings' ) ) {
+								$available_warnings = Fictop_Warnings::get_available_warnings();
+							}
+							$current_warnings = array();
+							if ( $enable_warnings && $is_edit_mode && class_exists( 'Fictop_Warnings' ) ) {
+								$story_warnings = Fictop_Warnings::get_story_warnings( $story_id );
+								$current_warnings = wp_list_pluck( $story_warnings, 'id' );
+							}
+							?>
+							<?php if ( $enable_warnings && ! empty( $available_warnings ) ) : ?>
+							<div class="fictop-form-field">
+								<label><?php esc_html_e( 'Content Warnings', 'fictopolis' ); ?></label>
+								<div class="multi-select fictop-warnings-multiselect" data-placeholder="<?php esc_attr_e( 'Select warnings...', 'fictopolis' ); ?>">
+									<button type="button" class="multi-select__trigger" aria-haspopup="listbox">
+										<?php esc_html_e( 'Select warnings...', 'fictopolis' ); ?>
+									</button>
+									<div class="multi-select__dropdown">
+										<?php foreach ( $available_warnings as $warning ) : ?>
+											<?php
+											$is_checked = isset( $_POST['fictop_story_warnings'] ) ?
+												in_array( $warning['id'], (array) $_POST['fictop_story_warnings'] ) :
+												( $is_edit_mode && in_array( $warning['id'], $current_warnings ) );
+											$age_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $warning['min_age'], 'fictop-warning-age-' ) : 'fictop-warning-age-18-plus';
+											$age_modifier_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $warning['min_age'] ) : 'is-age-18-plus';
+											$age_label = function_exists( 'fictop_get_age_display_label' ) ? fictop_get_age_display_label( $warning['min_age'], false ) : (string) $warning['min_age'];
+											if ( '' === $age_label ) {
+												$age_label = (string) $warning['min_age'];
+											}
+											?>
+											<label class="fictop-warning-item <?php echo esc_attr( $age_class ); ?>" title="<?php echo esc_attr( $warning['description'] ); ?>">
+												<input
+													type="checkbox"
+													name="fictop_story_warnings[]"
+													value="<?php echo esc_attr( $warning['id'] ); ?>"
+													class="fictop-checkbox"
+													<?php checked( $is_checked ); ?>
+												/>
+												<span class="fictop-warning-name"><?php echo esc_html( $warning['name'] ); ?></span>
+												<span class="fictop-badge fictop-badge--age <?php echo esc_attr( $age_modifier_class ); ?>"><?php echo esc_html( $age_label ); ?></span>
+											</label>
+										<?php endforeach; ?>
+									</div>
 								</div>
+								<p class="description"><?php esc_html_e( 'Select content warnings that apply to your story. Warnings affect the minimum age rating.', 'fictopolis' ); ?></p>
 							</div>
 							<?php endif; ?>
 
-							<!-- Image URL (filled in by the dropzone) -->
-							<input
-								type="url"
-								id="fictop_story_image"
-								name="fictop_story_image"
-								class="fictop-input"
-								value="<?php echo isset( $_POST['fictop_story_image'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) ) : ( $is_edit_mode ? esc_attr( $featured_image ) : '' ); ?>"
-								placeholder="<?php esc_attr_e( 'Image URL will appear here', 'fictopolis' ); ?>"
-								aria-label="<?php esc_attr_e( 'Story cover image URL', 'fictopolis' ); ?>"
-							/>
-							<p class="description">
-								<?php echo esc_html( fictop_current_user_can_add_images() ? __( 'Select an image or enter a URL directly.', 'fictopolis' ) : __( 'Enter the URL of an image.', 'fictopolis' ) ); ?>
-							</p>
-						</div>
-
-						<!-- Enable Comments -->
-						<?php
-						$comments_enabled = $is_edit_mode ? get_post_meta( $story_id, '_fictop_comments_enabled', true ) : '1';
-						if ( '' === $comments_enabled ) {
-							$comments_enabled = '1';
-						}
-						if ( isset( $_POST['fictop_comments_enabled'] ) ) {
-							$comments_enabled = '1';
-						} elseif ( ! empty( $_POST ) ) {
-							$comments_enabled = '0';
-						}
-						$global_comments = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_comments', true ) : true;
-						?>
-						<div class="fictop-form-field fictop-comment-option">
-							<div class="fictop-comment-toggle-row">
-								<label for="fictop_comments_enabled" class="fictop-comment-toggle-label">
-									<?php esc_html_e( 'Comments', 'fictopolis' ); ?>
-								</label>
-								<label class="fictop-switch fictop-comment-switch<?php echo ! $global_comments ? ' is-disabled' : ''; ?>">
+							<!-- Visible Tags -->
+							<?php
+							$current_visible_tags = array();
+							if ( $enable_tags && $is_edit_mode && function_exists( 'fictop_get_visible_tags' ) ) {
+								$current_visible_tags = fictop_get_visible_tags( $story_id );
+							}
+							$visible_tags_value = isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : implode( ', ', $current_visible_tags );
+							?>
+							<?php if ( $enable_tags ) : ?>
+								<div class="fictop-form-field">
+									<label for="fictop_visible_tags_input"><?php esc_html_e( 'Visible Tags', 'fictopolis' ); ?></label>
+									<div class="fictop-tags-input-wrapper">
+										<div class="fictop-pill-values fictop-tags-pills" data-target="fictop_visible_tags" aria-live="polite"></div>
+										<input
+											type="text"
+											id="fictop_visible_tags_input"
+											class="fictop-tags-typing"
+											placeholder="<?php esc_attr_e( 'Type a tag and press Enter or comma...', 'fictopolis' ); ?>"
+											data-max-tags="<?php echo esc_attr( defined( 'FICTOP_MAX_VISIBLE_TAGS' ) ? FICTOP_MAX_VISIBLE_TAGS : 5 ); ?>"
+											data-target="fictop_visible_tags"
+										/>
+									</div>
 									<input
-										type="checkbox"
-										id="fictop_comments_enabled"
-										name="fictop_comments_enabled"
-										value="1"
-										<?php checked( '1', $comments_enabled ); ?>
-										<?php disabled( ! $global_comments ); ?>
+										type="hidden"
+										id="fictop_visible_tags"
+										name="fictop_visible_tags"
+										value="<?php echo esc_attr( $visible_tags_value ); ?>"
 									/>
-									<span class="fictop-slider round" aria-hidden="true">
-										<span class="fictop-slider-state fictop-slider-state-off"><?php esc_html_e( 'Off', 'fictopolis' ); ?></span>
-										<span class="fictop-slider-state fictop-slider-state-on"><?php esc_html_e( 'On', 'fictopolis' ); ?></span>
-									</span>
-								</label>
-							</div>
-							<?php if ( ! $global_comments ) : ?>
-								<input type="hidden" name="fictop_comments_enabled" value="<?php echo esc_attr( $comments_enabled ); ?>" />
-								<p class="description"><?php esc_html_e( 'Comments are disabled globally by the site administrator.', 'fictopolis' ); ?></p>
-							<?php else : ?>
-								<p class="description"><?php esc_html_e( 'Allow comments on this story and its chapters. You can disable comments on individual chapters.', 'fictopolis' ); ?></p>
+									<p class="description">
+										<?php
+										printf(
+											/* translators: %d: Maximum number of visible tags */
+											esc_html__( 'Add up to %d tags to further help classify your story. Press Enter or comma to add each tag.', 'fictopolis' ),
+											absint( FICTOP_MAX_VISIBLE_TAGS )
+										);
+										?>
+									</p>
+								</div>
 							<?php endif; ?>
+
+							<!-- Invisible Tags (for search only) -->
+							<?php
+							$current_invisible_tags = array();
+							if ( $enable_tags && $is_edit_mode && function_exists( 'fictop_get_invisible_tags' ) ) {
+								$current_invisible_tags = fictop_get_invisible_tags( $story_id );
+							}
+							$invisible_tags_value = isset( $_POST['fictop_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_invisible_tags'] ) ) : implode( ', ', $current_invisible_tags );
+							?>
+							<?php if ( $enable_tags ) : ?>
+								<div class="fictop-form-field">
+									<label for="fictop_invisible_tags_input"><?php esc_html_e( 'Search Tags (Hidden)', 'fictopolis' ); ?></label>
+									<div class="fictop-tags-input-wrapper">
+										<div class="fictop-pill-values fictop-tags-pills" data-target="fictop_invisible_tags" aria-live="polite"></div>
+										<input
+											type="text"
+											id="fictop_invisible_tags_input"
+											class="fictop-tags-typing"
+											placeholder="<?php esc_attr_e( 'Type a tag and press Enter or comma...', 'fictopolis' ); ?>"
+											data-max-tags="<?php echo esc_attr( defined( 'FICTOP_MAX_INVISIBLE_TAGS' ) ? FICTOP_MAX_INVISIBLE_TAGS : 10 ); ?>"
+											data-target="fictop_invisible_tags"
+										/>
+									</div>
+									<input
+										type="hidden"
+										id="fictop_invisible_tags"
+										name="fictop_invisible_tags"
+										value="<?php echo esc_attr( $invisible_tags_value ); ?>"
+									/>
+									<p class="description">
+										<?php
+										printf(
+											/* translators: %d: Maximum number of invisible tags */
+											esc_html__( 'Add up to %d search tags. These will not be visible, but they will help your story appear in search results when someone looks for them. Press Enter or a comma to add each tag.', 'fictopolis' ),
+											absint( FICTOP_MAX_INVISIBLE_TAGS )
+										);
+										?>
+									</p>
+								</div>
+							<?php endif; ?>
+
+							<?php if ( $can_edit_publish_date ) : ?>
+								<div class="fictop-form-field">
+									<label for="fictop_story_publish_date"><?php esc_html_e( 'Publication Date', 'fictopolis' ); ?></label>
+									<input
+										type="date"
+										id="fictop_story_publish_date"
+										name="fictop_story_publish_date"
+										class="fictop-input"
+										max="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>"
+										value="<?php echo esc_attr( $story_publish_date ); ?>"
+									/>
+									<p class="description"><?php esc_html_e( 'Changing this date does not count as a update for inactivity status.', 'fictopolis' ); ?></p>
+								</div>
+							<?php endif; ?>
+
+							<?php if ( class_exists( 'Fictop_Licence' ) && Fictop_Licence::is_enabled() ) : ?>
+								<div class="fictop-form-field fictop-licence-field">
+									<label><?php esc_html_e( 'Licence', 'fictopolis' ); ?></label>
+									<select id="fictop_story_licence_type" class="fictop-select fictop-licence-select">
+										<option value="all-rights-reserved" <?php selected( $story_licence_type, 'all-rights-reserved' ); ?>><?php esc_html_e( 'All Rights Reserved', 'fictopolis' ); ?></option>
+										<option value="creative-commons" <?php selected( $story_licence_type, 'creative-commons' ); ?>><?php esc_html_e( 'Creative Commons', 'fictopolis' ); ?></option>
+										<option value="public-domain" <?php selected( $story_licence_type, 'public-domain' ); ?>><?php esc_html_e( 'Public Domain / CC0', 'fictopolis' ); ?></option>
+									</select>
+
+									<div class="fictop-licence-details" aria-live="polite">
+										<div class="fictop-licence-detail<?php echo 'all-rights-reserved' === $story_licence_type ? ' is-active' : ''; ?>" data-licence-detail="all-rights-reserved">
+											<h4><?php esc_html_e( 'All Rights Reserved', 'fictopolis' ); ?></h4>
+											<p class="description fictop-licence-explanation"><?php esc_html_e( 'People can read it here, but they cannot repost, translate, adapt, or sell it without asking you first.', 'fictopolis' ); ?></p>
+											<p class="description fictop-licence-warning"><?php esc_html_e( 'Use this when you want to keep full control over reuse.', 'fictopolis' ); ?></p>
+										</div>
+
+										<div class="fictop-licence-detail<?php echo $is_cc ? ' is-active' : ''; ?>" data-licence-detail="creative-commons">
+											<h4><?php esc_html_e( 'Creative Commons', 'fictopolis' ); ?></h4>
+											<p class="description fictop-licence-explanation"><?php esc_html_e( 'You choose what others are allowed to do with your text, and the site maps those choices to the correct CC licence below.', 'fictopolis' ); ?></p>
+
+											<div id="fictop-cc-toggles" class="fictop-cc-toggles" style="display: <?php echo $is_cc ? 'block' : 'none'; ?>;">
+												<div class="fictop-cc-toggle-row">
+													<span class="fictop-cc-toggle-label">
+														<?php esc_html_e( 'Allow reposting / sharing (with credit)', 'fictopolis' ); ?>
+													</span>
+													<span class="fictop-cc-toggle-value fictop-cc-always-on"><?php esc_html_e( 'Always on', 'fictopolis' ); ?></span>
+												</div>
+
+												<div class="fictop-cc-toggle-row">
+													<label for="fictop_cc_commercial">
+														<?php esc_html_e( 'Allow commercial use?', 'fictopolis' ); ?>
+														<span class="fictop-tooltip" title="<?php esc_attr_e( 'Commercial = someone can make money from it. For example: selling it, putting it behind a paywall, printing it, or monetizing videos/audiobooks with ads/sponsors.', 'fictopolis' ); ?>">(?)</span>
+													</label>
+													<select id="fictop_cc_commercial" class="fictop-select fictop-select-inline">
+														<option value="yes"><?php esc_html_e( 'Yes', 'fictopolis' ); ?></option>
+														<option value="no"><?php esc_html_e( 'No', 'fictopolis' ); ?></option>
+													</select>
+												</div>
+
+												<div class="fictop-cc-toggle-row">
+													<label for="fictop_cc_modifications">
+														<?php esc_html_e( 'Allow modifications?', 'fictopolis' ); ?>
+														<span class="fictop-tooltip" title="<?php esc_attr_e( 'This includes translating, rewriting, making an audio version, or using it as a base.', 'fictopolis' ); ?>">(?)</span>
+													</label>
+													<select id="fictop_cc_modifications" class="fictop-select fictop-select-inline">
+														<option value="yes"><?php esc_html_e( 'Yes', 'fictopolis' ); ?></option>
+														<option value="no"><?php esc_html_e( 'No', 'fictopolis' ); ?></option>
+													</select>
+												</div>
+
+												<div class="fictop-cc-toggle-row" id="fictop-cc-sharealike-row">
+													<label for="fictop_cc_sharealike">
+														<?php esc_html_e( 'Require ShareAlike?', 'fictopolis' ); ?>
+														<span class="fictop-tooltip" title="<?php esc_attr_e( 'If someone adapts your work, they must share it under the same rules.', 'fictopolis' ); ?>">(?)</span>
+													</label>
+													<select id="fictop_cc_sharealike" class="fictop-select fictop-select-inline">
+														<option value="no"><?php esc_html_e( 'No', 'fictopolis' ); ?></option>
+														<option value="yes"><?php esc_html_e( 'Yes', 'fictopolis' ); ?></option>
+													</select>
+												</div>
+
+												<p class="description fictop-cc-result">
+													<?php esc_html_e( 'Selected licence:', 'fictopolis' ); ?>
+													<strong id="fictop-cc-result-label">CC BY</strong>
+												</p>
+											</div>
+										</div>
+
+										<div class="fictop-licence-detail<?php echo 'public-domain' === $story_licence_type ? ' is-active' : ''; ?>" data-licence-detail="public-domain">
+											<h4><?php esc_html_e( 'Public Domain / CC0', 'fictopolis' ); ?></h4>
+											<p class="description fictop-licence-explanation"><?php esc_html_e( 'Anyone can copy, remix, repost, translate, and even sell it without asking you first.', 'fictopolis' ); ?></p>
+											<p class="description fictop-licence-warning"><?php esc_html_e( 'Only choose this if you truly do not care how it is used.', 'fictopolis' ); ?></p>
+										</div>
+									</div>
+
+									<input type="hidden" id="fictop_story_licence" name="fictop_story_licence" value="<?php echo esc_attr( $story_licence ); ?>">
+
+									<p class="description fictop-licence-footer"><?php esc_html_e( 'This controls rights over your original text. It doesn\'t give anyone rights over the original fandom/characters.', 'fictopolis' ); ?></p>
+									<p class="description fictop-licence-hint"><?php esc_html_e( 'Not sure? Pick All Rights Reserved.', 'fictopolis' ); ?></p>
+								</div>
+							<?php endif; ?>
+
+							<!-- Enable Comments -->
+							<?php
+							$comments_enabled = $is_edit_mode ? get_post_meta( $story_id, '_fictop_comments_enabled', true ) : '1';
+							if ( '' === $comments_enabled ) {
+								$comments_enabled = '1';
+							}
+							if ( isset( $_POST['fictop_comments_enabled'] ) ) {
+								$comments_enabled = '1';
+							} elseif ( ! empty( $_POST ) ) {
+								$comments_enabled = '0';
+							}
+							$global_comments = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_comments', true ) : true;
+							?>
+							<div class="fictop-form-field fictop-comment-option">
+								<div class="fictop-comment-toggle-row">
+									<label for="fictop_comments_enabled" class="fictop-comment-toggle-label">
+										<?php esc_html_e( 'Comments', 'fictopolis' ); ?>
+									</label>
+									<label class="fictop-switch fictop-comment-switch<?php echo ! $global_comments ? ' is-disabled' : ''; ?>">
+										<input
+											type="checkbox"
+											id="fictop_comments_enabled"
+											name="fictop_comments_enabled"
+											value="1"
+											<?php checked( '1', $comments_enabled ); ?>
+											<?php disabled( ! $global_comments ); ?>
+										/>
+										<span class="fictop-slider round" aria-hidden="true">
+											<span class="fictop-slider-state fictop-slider-state-off"><?php esc_html_e( 'Off', 'fictopolis' ); ?></span>
+											<span class="fictop-slider-state fictop-slider-state-on"><?php esc_html_e( 'On', 'fictopolis' ); ?></span>
+										</span>
+									</label>
+								</div>
+								<?php if ( ! $global_comments ) : ?>
+									<input type="hidden" name="fictop_comments_enabled" value="<?php echo esc_attr( $comments_enabled ); ?>" />
+									<p class="description"><?php esc_html_e( 'Comments are disabled globally by the site administrator.', 'fictopolis' ); ?></p>
+								<?php else : ?>
+									<p class="description"><?php esc_html_e( 'Allow comments on this story and its chapters. You can disable comments on individual chapters.', 'fictopolis' ); ?></p>
+								<?php endif; ?>
+							</div>
 						</div>
 					</div>
 
@@ -1129,70 +1092,50 @@ if ( $is_edit_mode ) {
 					<!-- Form Actions -->
 					<div class="fictop-form-actions">
 						<?php if ( ! $is_edit_mode ) : ?>
-							<!-- CREATE MODE -->
 							<button type="submit" name="fictop_form_action" value="add_chapter" class="fictop-button">
-								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Add Chapter', 'fictopolis' ), 'dashicons-plus-alt' ) ); ?>
+								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Add Chapter', 'fictopolis' ), 'dashicons-plus-alt2' ) ); ?>
 							</button>
 							<button type="submit" name="fictop_form_action" value="save_draft" class="fictop-button secondary">
-								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Save as Hidden', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
+								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Save', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
 							</button>
-							<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button secondary">
-								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Cancel', 'fictopolis' ), 'dashicons-no-alt' ) ); ?>
-							</a>
+							<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-form-leave"><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></a>
+							<p class="fictop-form-note"><?php esc_html_e( 'Without chapters, the story is saved but only you see it.', 'fictopolis' ); ?></p>
 						<?php else : ?>
-							<!-- EDIT MODE -->
 							<?php
-							$current_post_status    = get_post_status( $story_id );
-							$is_published           = 'publish' === $current_post_status;
-							$has_published_chapters = ! empty( get_posts( array(
+							$is_published           = 'publish' === get_post_status( $story_id );
+							$has_published_chapters = ! empty( Fictop_Validation::get_published_story_children( $story_id ) );
+							$has_chapters           = $has_published_chapters || ! empty( get_posts( array(
 								'post_type'      => 'fictopolis_chapter',
 								'post_parent'    => $story_id,
-								'post_status'    => 'publish',
+								'post_status'    => array( 'draft', 'pending', 'future' ),
 								'posts_per_page' => 1,
 								'fields'         => 'ids',
 							) ) );
 							?>
 
-							<!-- Update: saves changes only, disabled until form is dirty -->
+							<!-- Disabled until something changes -->
 							<button type="submit" name="fictop_form_action" value="update" class="fictop-button" id="update-button" disabled>
-								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Update', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
+								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Save', 'fictopolis' ), 'dashicons-yes-alt' ) ); ?>
 							</button>
 
-							<!-- Visibility toggle -->
 							<?php if ( $is_correction ) : ?>
-								<p class="description"><?php esc_html_e( 'Saving does not show the story to the readers.', 'fictopolis' ); ?></p>
+								<p class="fictop-form-note"><?php esc_html_e( 'Saving does not show the story to the readers.', 'fictopolis' ); ?></p>
 							<?php elseif ( $is_published ) : ?>
-								<button type="submit" name="fictop_form_action" value="save_draft" class="fictop-button secondary" id="hide-story-button">
+								<button type="submit" name="fictop_form_action" value="save_draft" class="fictop-button secondary">
 									<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide Story', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
 								</button>
-							<?php else : ?>
-								<button type="submit" name="fictop_form_action" value="publish" class="fictop-button secondary" id="make-visible-button">
-									<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Make Visible', 'fictopolis' ), 'dashicons-visibility' ) ); ?>
-								</button>
-							<?php endif; ?>
-
-							<!-- View link: only when story is visible -->
-							<?php if ( $is_published ) : ?>
-								<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>" class="fictop-button secondary" target="_blank" rel="noopener noreferrer" data-fictop-story-view="1">
+								<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>" class="fictop-button secondary" target="_blank" rel="noopener noreferrer">
 									<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View', 'fictopolis' ), 'dashicons-external' ) ); ?>
 								</a>
-							<?php endif; ?>
-
-							<!-- Cancel: always present -->
-							<button type="button" class="fictop-button secondary" id="story-back-button">
-								<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Reset', 'fictopolis' ), 'dashicons-update' ) ); ?>
-							</button>
-
-							<!-- Delete: if user has permission -->
-							<?php if ( current_user_can( 'delete_fictopolis_story', $story_id ) ) : ?>
-								<button type="button" id="delete-story-button" class="fictop-button danger" data-story-id="<?php echo absint( $story_id ); ?>" data-story-title="<?php echo esc_attr( $story_title ); ?>">
-									<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
+							<?php elseif ( $has_published_chapters ) : ?>
+								<button type="submit" name="fictop_form_action" value="publish" class="fictop-button secondary">
+									<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Make Visible', 'fictopolis' ), 'dashicons-visibility' ) ); ?>
 								</button>
-							<?php endif; ?>
-
-							<!-- Warning: shown when story is hidden and has no published chapters -->
-							<?php if ( ! $is_correction && ! $is_published && ! $has_published_chapters ) : ?>
-								<p class="fictop-field-description"><?php esc_html_e( 'To make the story visible, you need to make at least one chapter visible.', 'fictopolis' ); ?></p>
+							<?php else : ?>
+								<p class="fictop-form-note">
+									<span class="dashicons dashicons-hidden" aria-hidden="true"></span>
+									<?php echo $has_chapters ? esc_html__( 'The story is saved, but it is not visible, because none of its chapters is visible yet.', 'fictopolis' ) : esc_html__( 'The story is saved, but it is not visible, because you have not added chapters yet.', 'fictopolis' ); ?>
+								</p>
 							<?php endif; ?>
 						<?php endif; ?>
 					</div>
@@ -1332,11 +1275,6 @@ if ( $is_edit_mode ) {
 	<section class="fictop-content-section fictop-chapters-section" aria-labelledby="chapters-heading">
 		<div class="fictop-section-header">
 			<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?></h2>
-			<?php if ( '' !== $add_chapter_url && ! $is_correction ) : ?>
-				<a href="<?php echo esc_url( $add_chapter_url ); ?>" class="fictop-button fictop-edit-button fictop-add-chapter-button">
-					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Add Chapter', 'fictopolis' ), 'dashicons-plus-alt' ) ); ?>
-				</a>
-			<?php endif; ?>
 		</div>
 
 	<!-- Chapters List -->
@@ -1533,10 +1471,13 @@ if ( $is_edit_mode ) {
 			wp_reset_postdata();
 		else :
 			?>
-			<div class="fictop-empty-state" role="status">
-				<span class="dashicons dashicons-media-document" aria-hidden="true"></span>
-				<p><?php esc_html_e( 'No chapters yet. Add your first chapter to get started!', 'fictopolis' ); ?></p>
-			</div>
+			<p class="fictop-chapters-empty"><?php esc_html_e( 'There are no chapters yet.', 'fictopolis' ); ?></p>
+		<?php endif; ?>
+		<?php if ( '' !== $add_chapter_url && ! $is_correction ) : ?>
+			<a href="<?php echo esc_url( $add_chapter_url ); ?>" class="fictop-add-chapter-row">
+				<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+				<?php esc_html_e( 'Add Chapter', 'fictopolis' ); ?>
+			</a>
 		<?php endif; ?>
 	</div>
 </section>
@@ -1557,15 +1498,12 @@ fictop_enqueue_script( 'fictopolis-story-form', array( 'fictopolis-frontend', 'f
 	'isEditMode' => $is_edit_mode,
 	'termSearchUrl' => rest_url( 'fictopolis/v1/custom-terms/search' ),
 	'nonceWpRest' => wp_create_nonce( 'wp_rest' ),
-	'nonceDeleteStory' => wp_create_nonce( 'fictop_delete_story' ),
-	'dashboardUrl' => fictop_get_dashboard_url(),
 	'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 	'storyId' => $story_id,
 	'nonceReorderChapters' => wp_create_nonce( 'fictop_reorder_chapters' ),
 	'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
 	'nonceHideChapter' => wp_create_nonce( 'fictop_hide_chapter' ),
 	'noncePublishChapter' => wp_create_nonce( 'fictop_publish_chapter' ),
-	'editStoryUrl' => fictop_get_edit_story_url( $story_id ),
 	'nonceDeleteChapter' => wp_create_nonce( 'fictop_delete_chapter' ),
 ) );
 ?>

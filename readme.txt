@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.90
+Stable tag: 1.0.91
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,13 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.91 =
+* Writing a story: the fields stay in their columns, only the age has a color in the list of warnings, and the new chapter is added inside the box of chapters.
+* Writing a chapter: type, number and title on one line, and two clear buttons, Publish and Save Draft.
+* Publishing the first chapter also makes the story visible.
+* The browser warns before a page closes with changes that were not saved. The Reset button is gone.
+* Featuring, blocking and deleting are on the right, apart from the buttons of the author.
 
 = 1.0.90 =
 * The list of stories shows with an icon and a color which ones are visible, hidden or blocked.

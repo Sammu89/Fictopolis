@@ -229,18 +229,18 @@
 			});
 		}
 
+		// The field keeps its place, so nothing else moves in the form.
 		function setOriginalMode(isOriginal) {
+			container.classList.toggle('is-not-applicable', isOriginal);
 			if (isOriginal) {
 				savedFandomHTML = selectedBox.innerHTML;
 				selectedBox.innerHTML = '';
 				searchInput.value = '';
 				searchInput.disabled = true;
-				searchInput.setAttribute('placeholder', '');
+				searchInput.setAttribute('placeholder', fictopFandoms.strings.notApplicable);
 				clearResults();
 				closeDropdown();
-				container.style.display = 'none';
 			} else {
-				container.style.display = '';
 				selectedBox.innerHTML = savedFandomHTML;
 				searchInput.disabled = false;
 				searchInput.setAttribute('placeholder', fictopFandoms.strings.searchPlaceholder || searchInput.getAttribute('data-default-placeholder') || '');

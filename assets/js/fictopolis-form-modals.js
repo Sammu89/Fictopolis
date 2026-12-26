@@ -20,8 +20,6 @@
 		delete: __('Delete', 'fictopolis'),
 		hide: __('Hide', 'fictopolis'),
 		publish: __('Make Visible', 'fictopolis'),
-		publishStoryYes: __('Yes, Make Story Visible', 'fictopolis'),
-		publishingStory: __('Making visible...', 'fictopolis'),
 		clickEditToFix: __('Click Edit to correct these issues.', 'fictopolis')
 	};
 
@@ -43,116 +41,108 @@
 		}
 	});
 
-	// Prompt to make the story visible
-	document.addEventListener('DOMContentLoaded', function() {
-		var publishModal = document.getElementById('publish-prompt-modal');
-		var publishNowButton = document.getElementById('publish-story-now');
-		var keepDraftButton = document.getElementById('keep-as-draft');
+	/**
+	 * What changed in a form since it was saved. The browser warns before the page closes
+	 * with changes that would be lost.
+	 */
+	window.FictopFormChanges = {
+		/**
+		 * @param {HTMLFormElement} form
+		 * @param {function(boolean)} onCheck - Runs after each check, with whether there are changes
+		 * @return {{check: function(), getState: function(), reset: function(Object)}} After a save,
+		 *         reset() takes the state that was sent, so what was written meanwhile still counts.
+		 */
+		watch: function(form, onCheck) {
+			// Fields that the form sends for itself, and that a save can change
+			var ownFields = /nonce$|^_wp|_submit$|^fictop_(story|chapter)_id$/;
+			var saved;
 
-		// Show modal if show_publish_prompt parameter is present
-		var urlParams = new URLSearchParams(window.location.search);
-		if (urlParams.get('show_publish_prompt') === '1' && publishModal) {
-			publishModal.style.display = 'flex';
+			function getState() {
+				var hasEditors = typeof tinymce !== 'undefined';
+				var state = { fields: [], editors: {} };
+				var editorNames = [];
 
-			// Get story ID from URL or data attribute
-			var storyId = urlParams.get('story_id');
-			if (!storyId) {
-				// Try to get from page context
-				var storyIdElement = document.querySelector('[data-story-id]');
-				if (storyIdElement) {
-					storyId = storyIdElement.getAttribute('data-story-id');
+				if (hasEditors) {
+					form.querySelectorAll('textarea.wp-editor-area').forEach(function(textarea) {
+						var editor = tinymce.get(textarea.id);
+						editorNames.push(textarea.name);
+						if (editor && editor.initialized) {
+							state.editors[textarea.id] = editor.getContent();
+						}
+					});
 				}
+
+				new FormData(form).forEach(function(value, name) {
+					if (typeof value === 'string' && !ownFields.test(name) && editorNames.indexOf(name) === -1) {
+						state.fields.push(JSON.stringify([name, value]));
+					}
+				});
+				// The order of the co-authors or fandoms chosen does not count.
+				state.fields = state.fields.sort().join();
+				return state;
 			}
 
-			if (storyId && publishNowButton) {
-				publishNowButton.setAttribute('data-story-id', storyId);
+			function hasChanges() {
+				var current = getState();
+				return current.fields !== saved.fields || Object.keys(saved.editors).some(function(id) {
+					return id in current.editors && current.editors[id] !== saved.editors[id];
+				});
 			}
-		}
 
-		// Handle "Keep as Draft" button
-		if (keepDraftButton) {
-			keepDraftButton.addEventListener('click', function() {
-				publishModal.style.display = 'none';
-				// Remove the parameter from URL without reloading
-				var urlParams = new URLSearchParams(window.location.search);
-				urlParams.delete('show_publish_prompt');
-				urlParams.delete('story_id');
-				var newUrl = window.location.pathname;
-				var queryString = urlParams.toString();
-				if (queryString) {
-					newUrl += '?' + queryString;
-				}
-				window.history.replaceState({}, '', newUrl);
-			});
-		}
+			function check() {
+				onCheck(hasChanges());
+			}
 
-		// Handle "Publish Story Now" button
-		if (publishNowButton) {
-			publishNowButton.addEventListener('click', function() {
-				var storyId = this.getAttribute('data-story-id');
+			function reset(state) {
+				saved = state || getState();
+				check();
+			}
 
-				if (!storyId) {
-					FictopMessages.show('error', __('Story ID not found.', 'fictopolis'));
+			function watchEditor(editor) {
+				if (!editor || !form.contains(document.getElementById(editor.id))) {
 					return;
 				}
+				var start = function() {
+					// The editor rewrites the HTML that it receives, so its own version is the one to compare.
+					saved.editors[editor.id] = editor.getContent();
+					editor.on('change keyup input undo redo', check);
+				};
+				if (editor.initialized) {
+					start();
+				} else {
+					editor.on('init', start);
+				}
+			}
 
-				// Disable button to prevent double-clicks
-				publishNowButton.disabled = true;
-				publishNowButton.textContent = FictopFormLabels.publishingStory;
+			form.addEventListener('input', check);
+			form.addEventListener('change', check);
+			// Fandoms, tags and co-authors are added and removed without an event of the form.
+			new MutationObserver(function(mutations) {
+				if (mutations.some(function(mutation) {
+					return !mutation.target.closest('.fictop-form-actions, .wp-editor-wrap');
+				})) {
+					check();
+				}
+			}).observe(form, { childList: true, subtree: true });
 
-				// Prepare AJAX request
-				var formData = new FormData();
-				formData.append('action', 'fictop_publish_story');
-				formData.append('story_id', storyId);
-				formData.append('nonce', fictopFormModals.noncePublishStory);
-
-				// Send AJAX request
-				var ajaxUrl = fictopFormModals.ajaxUrl;
-				fetch(ajaxUrl, {
-					method: 'POST',
-					credentials: 'same-origin',
-					body: formData
-				})
-				.then(function(response) {
-					return response.json();
-				})
-				.then(function(data) {
-					if (data.success) {
-						// Remove show_publish_prompt from URL and reload to show updated story status
-						var urlParams = new URLSearchParams(window.location.search);
-						urlParams.delete('show_publish_prompt');
-						urlParams.delete('story_id');
-						var newUrl = window.location.pathname;
-						var queryString = urlParams.toString();
-						if (queryString) {
-							newUrl += '?' + queryString;
-						}
-						window.location.href = newUrl;
-					} else {
-						// Re-enable button and show error
-						publishNowButton.disabled = false;
-						publishNowButton.textContent = FictopFormLabels.publishStoryYes;
-						FictopMessages.show('error', data.data.message || __('Failed to make story visible.', 'fictopolis'));
-					}
-				})
-				.catch(function(error) {
-					// Re-enable button and show error
-					publishNowButton.disabled = false;
-					publishNowButton.textContent = FictopFormLabels.publishStoryYes;
-					FictopMessages.show('error', __('An error occurred while making the story visible.', 'fictopolis'));
-					console.error('Error:', error);
-				});
+			window.addEventListener('beforeunload', function(event) {
+				if (hasChanges()) {
+					event.preventDefault();
+					event.returnValue = '';
+				}
 			});
-		}
 
-		// Close modal when clicking overlay
-		if (publishModal) {
-			var overlay = publishModal.querySelector('.fictop-modal-overlay');
-			if (overlay) {
-				overlay.addEventListener('click', function() {
-					publishModal.style.display = 'none';
+			reset();
+			if (typeof tinymce !== 'undefined') {
+				tinymce.on('AddEditor', function(event) {
+					watchEditor(event.editor);
+				});
+				form.querySelectorAll('textarea.wp-editor-area').forEach(function(textarea) {
+					watchEditor(tinymce.get(textarea.id));
 				});
 			}
+
+			return { check: check, getState: getState, reset: reset };
 		}
-	});
+	};
 })();

@@ -1932,7 +1932,7 @@ function fictop_get_chapter_delete_controls_markup( $chapter_id, $story_id = 0 )
 		return '';
 	}
 
-	if ( ! fictop_current_user_has_preview_cap( 'delete_fictopolis_chapter', $chapter_id ) ) {
+	if ( ! fictop_current_user_can_delete_chapter( $chapter_id ) ) {
 		return '';
 	}
 
@@ -1986,6 +1986,8 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 	$is_moderator           = fictop_current_user_can_use_moderation_controls();
 	$is_current_user_banned = fictop_is_user_suspended( $current_user_id );
 	$buttons                = array();
+	// Moderation and deleting, apart from what the author uses every day
+	$tools                  = array();
 	$should_render_message_modal = false;
 	$current_preview_context  = function_exists( 'fictop_get_frontend_preview_context' ) ? fictop_get_frontend_preview_context() : '';
 
@@ -1998,12 +2000,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 		$is_story_blocked = fictop_is_story_blocked( $story_id );
 
 		if ( ! $is_current_user_banned && fictop_current_user_can_edit( 'story', $story_id ) ) {
-			if ( 'edit-story' === $current_preview_context ) {
-				$buttons[] = sprintf(
-					'<button type="button" class="fictop-button fictop-edit-button" disabled aria-disabled="true">%s</button>',
-					fictop_get_button_content_markup( __( 'Edit Story', 'fictopolis' ), 'dashicons-edit' )
-				);
-			} elseif ( 'view-story' === $context ) {
+			if ( 'view-story' === $context && 'edit-story' !== $current_preview_context ) {
 				$buttons[] = sprintf(
 					'<a href="%1$s" class="fictop-button fictop-edit-button">%2$s</a>',
 					esc_url( fictop_get_edit_story_url( $story_id ) ),
@@ -2016,7 +2013,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			$buttons[] = sprintf(
 				'<a href="%1$s" class="fictop-button fictop-edit-button fictop-add-chapter-button">%2$s</a>',
 				esc_url( fictop_get_edit_chapter_url( 0, $story_id ) ),
-				fictop_get_button_content_markup( __( 'Add Chapter', 'fictopolis' ), 'dashicons-plus-alt' )
+				fictop_get_button_content_markup( __( 'Add Chapter', 'fictopolis' ), 'dashicons-plus-alt2' )
 			);
 		}
 
@@ -2044,12 +2041,12 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 					$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
 
 					if ( $is_profile_chat_closed ) {
-						$buttons[] = sprintf(
+						$tools[] = sprintf(
 							'<button type="button" class="fictop-button secondary" disabled aria-disabled="true">%s</button>',
 							fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
 						);
 					} else {
-						$buttons[] = sprintf(
+						$tools[] = sprintf(
 							'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
 							$has_active_direct_thread ? ' fictop-message-chat-active' : '',
 							$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
@@ -2066,19 +2063,19 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			if ( class_exists( 'Fictop_Featured_Stories' ) ) {
 				$feature_button = trim( (string) Fictop_Featured_Stories::render_feature_button( $story_id ) );
 				if ( '' !== $feature_button ) {
-					$buttons[] = $feature_button;
+					$tools[] = $feature_button;
 				}
 			}
 
 			$story_block_controls = fictop_get_story_block_controls_markup( $story_id );
 			if ( '' !== $story_block_controls ) {
-				$buttons[] = $story_block_controls;
+				$tools[] = $story_block_controls;
 			}
 		}
 
 		$story_delete_controls = fictop_get_story_delete_controls_markup( $story_id );
 		if ( '' !== $story_delete_controls ) {
-			$buttons[] = $story_delete_controls;
+			$tools[] = $story_delete_controls;
 		}
 	} elseif ( in_array( $context, array( 'view-chapter', 'edit-chapter' ), true ) ) {
 		$chapter_id = absint( $args['chapter_id'] );
@@ -2091,12 +2088,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 		}
 
 		if ( ! $is_current_user_banned && fictop_current_user_can_edit( 'chapter', $chapter_id ) ) {
-			if ( 'edit-chapter' === $current_preview_context ) {
-				$buttons[] = sprintf(
-					'<button type="button" class="fictop-button fictop-edit-button" disabled aria-disabled="true">%s</button>',
-					fictop_get_button_content_markup( __( 'Edit Chapter', 'fictopolis' ), 'dashicons-edit' )
-				);
-			} elseif ( 'view-chapter' === $context ) {
+			if ( 'view-chapter' === $context && 'edit-chapter' !== $current_preview_context ) {
 				$buttons[] = sprintf(
 					'<a href="%1$s" class="fictop-button fictop-edit-button">%2$s</a>',
 					esc_url( fictop_get_edit_chapter_url( $chapter_id, $story_id ) ),
@@ -2137,12 +2129,12 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 					$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
 
 					if ( $is_profile_chat_closed ) {
-						$buttons[] = sprintf(
+						$tools[] = sprintf(
 							'<button type="button" class="fictop-button secondary" disabled aria-disabled="true">%s</button>',
 							fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
 						);
 					} else {
-						$buttons[] = sprintf(
+						$tools[] = sprintf(
 							'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
 							$has_active_direct_thread ? ' fictop-message-chat-active' : '',
 							$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
@@ -2158,13 +2150,13 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 
 			$chapter_block_controls = fictop_get_chapter_block_controls_markup( $chapter_id );
 			if ( '' !== $chapter_block_controls ) {
-				$buttons[] = $chapter_block_controls;
+				$tools[] = $chapter_block_controls;
 			}
 		}
 
 		$chapter_delete_controls = fictop_get_chapter_delete_controls_markup( $chapter_id, $story_id );
 		if ( '' !== $chapter_delete_controls ) {
-			$buttons[] = $chapter_delete_controls;
+			$tools[] = $chapter_delete_controls;
 		}
 	} elseif ( 'view-profile' === $context ) {
 		$target_user_id = absint( $args['user_id'] );
@@ -2229,7 +2221,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 		}
 	}
 
-	if ( empty( $buttons ) ) {
+	if ( empty( $buttons ) && empty( $tools ) ) {
 		return;
 	}
 	?>
@@ -2239,6 +2231,11 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			<?php foreach ( $buttons as $button ) : ?>
 				<?php echo $button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is escaped at build time. ?>
 			<?php endforeach; ?>
+			<?php if ( $tools ) : ?>
+				<div class="fictop-page-tools">
+					<?php echo implode( '', $tools ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is escaped at build time. ?>
+				</div>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php

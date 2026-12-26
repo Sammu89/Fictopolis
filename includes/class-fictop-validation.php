@@ -398,30 +398,35 @@ class Fictop_Validation {
 	}
 
 	/**
-	 * Check if a story just became publishable after publishing a chapter.
+	 * Show a hidden story when its first chapter becomes visible.
 	 *
-	 * This checks if the story was previously in draft and is now valid
-	 * for publishing, typically called after publishing a chapter.
+	 * A story that already has other visible chapters was hidden on purpose, so it stays hidden.
 	 *
-	 * @since 1.0.8
-	 * @param int $story_id The story post ID.
-	 * @return bool True if story was draft and is now publishable, false otherwise.
+	 * @since 1.0.91
+	 * @param int $chapter_id Chapter that has just become visible.
+	 * @return bool Whether the story became visible.
 	 */
-	public static function did_story_become_publishable( $story_id ) {
-		$story = get_post( $story_id );
+	public static function show_story_with_first_chapter( $chapter_id ) {
+		$story_id = (int) wp_get_post_parent_id( $chapter_id );
 
-		if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
+		if (
+			'publish' !== get_post_status( $chapter_id )
+			|| 'draft' !== get_post_status( $story_id )
+			|| fictop_is_story_blocked( $story_id )
+			|| self::get_published_story_children( $story_id, $chapter_id )
+			|| ! self::can_publish_story( $story_id )['can_publish']
+		) {
 			return false;
 		}
 
-		// Only relevant if story is currently draft
-		if ( 'draft' !== $story->post_status ) {
-			return false;
-		}
+		wp_update_post(
+			array(
+				'ID'          => $story_id,
+				'post_status' => 'publish',
+			)
+		);
+		Fictop_Search_Index::update_index( $story_id );
 
-		// Check if story is now valid for publishing
-		$validation = self::can_publish_story( $story_id );
-
-		return $validation['can_publish'];
+		return true;
 	}
 }
