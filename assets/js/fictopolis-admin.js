@@ -19,7 +19,6 @@
 		initBlacklistActions();
 		initMessageActions();
 		initBanReasonModal();
-		initTaxonomyFilter();
 		initFandomsManager();
 		initStoryPicker();
 
@@ -898,112 +897,6 @@
 			if (e.key === 'Escape' && $('.fictop-admin-modal:visible').length) {
 				closeModal();
 			}
-		});
-	}
-
-	/**
-	 * Initialize taxonomy filter UI
-	 */
-	function initTaxonomyFilter() {
-		var $container = $('.fictop-taxonomies-search');
-		if (!$container.length) {
-			return;
-		}
-
-		var $input = $('#fictop-taxonomy-search');
-		var $results = $container.find('.fictop-taxonomy-results');
-		var $selected = $container.find('.fictop-taxonomy-selected');
-		var $rows = $('.fictop-taxonomies-table tbody tr[data-taxonomy-slug]');
-
-		var items = $rows.map(function() {
-			var $row = $(this);
-			return {
-				name: String($row.data('taxonomy-name') || ''),
-				slug: String($row.data('taxonomy-slug') || ''),
-				row: $row
-			};
-		}).get();
-
-		function getSelectedSlugs() {
-			return $selected.find('[data-slug]').map(function() {
-				return $(this).data('slug');
-			}).get();
-		}
-
-		function updateFilter() {
-			var selected = getSelectedSlugs();
-			if (!selected.length) {
-				$rows.show();
-				return;
-			}
-
-			$rows.each(function() {
-				var slug = String($(this).data('taxonomy-slug') || '');
-				$(this).toggle(selected.indexOf(slug) !== -1);
-			});
-		}
-
-		function renderResults(query) {
-			var q = query.toLowerCase();
-			var selected = getSelectedSlugs();
-			var matches = items.filter(function(item) {
-				if (!q) {
-					return false;
-				}
-				if (selected.indexOf(item.slug) !== -1) {
-					return false;
-				}
-				return item.name.toLowerCase().indexOf(q) !== -1 || item.slug.toLowerCase().indexOf(q) !== -1;
-			});
-
-			$results.empty();
-			if (!matches.length) {
-				return;
-			}
-
-			matches.forEach(function(item) {
-				var $btn = $('<button type="button" class="fictop-taxonomy-result"></button>');
-				$btn.text(item.name + ' (' + item.slug + ')');
-				$btn.attr('data-slug', item.slug);
-				$results.append($btn);
-			});
-		}
-
-		function addSelection(item) {
-			var slug = item.slug;
-			var name = item.name;
-			var $chip = $('<span class="fictop-taxonomy-chip"></span>');
-			$chip.attr('data-slug', slug);
-			$chip.text(name);
-
-			var $remove = $('<button type="button" class="fictop-taxonomy-remove"></button>').attr('aria-label', __('Remove', 'fictopolis'));
-			$remove.text('×');
-			$chip.append($remove);
-			$selected.append($chip);
-			updateFilter();
-		}
-
-		$input.on('input', function() {
-			renderResults($(this).val());
-		});
-
-		$results.on('click', '.fictop-taxonomy-result', function() {
-			var slug = $(this).attr('data-slug');
-			var item = items.find(function(entry) {
-				return entry.slug === slug;
-			});
-
-			if (item) {
-				addSelection(item);
-			}
-
-			$input.val('');
-			$results.empty();
-		});
-
-		$selected.on('click', '.fictop-taxonomy-remove', function() {
-			$(this).closest('.fictop-taxonomy-chip').remove();
-			updateFilter();
 		});
 	}
 

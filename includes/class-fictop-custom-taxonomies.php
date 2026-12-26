@@ -442,7 +442,8 @@ class Fictop_Custom_Taxonomies {
 		// Delete terms.
 		$wpdb->delete( $table_terms, array( 'taxonomy_id' => $id ), array( '%d' ) );
 
-		// Delete taxonomy.
+		// Delete taxonomy. The caches of each one are found by the list, so they go before it leaves.
+		self::clear_cache();
 		$result = $wpdb->delete( $table_taxonomies, array( 'id' => $id ), array( '%d' ) );
 
 		if ( false === $result ) {

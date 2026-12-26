@@ -8,7 +8,7 @@ Fanfiction
 │   ├─ Dashboard (Platform statistics overview)
 │   └─ General (Transient cleanup settings, Maintenance mode)
 ├─ Members (everyone with an account, see below)
-├─ Taxonomies (Manage genres, status, and custom taxonomies)
+├─ Classifications (genres, status, warnings, fandoms, languages and the ones that the site creates)
 ├─ Settings > Advanced > Addresses of the pages (folder and address of each page)
 └─ Moderation Queue (View, approve, or delete reports) Reports are shown in form of entries, telling what was reported, why and by who. And have a check button that saves which admin or mod checked them as treated and what action they did (per writing) for log purposes
 text## Stories Page
@@ -62,7 +62,7 @@ The first screen of the plugin, for moderators and administrators:
 Individual use leaves out the options of a community. They keep their values.
 
 ### General Tab
-What opens first, breadcrumbs, the column next to the text and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), and the form that adds the links of the plugin to a menu. When the home page has other content, a switch puts the blocks in its place.
+What opens first, breadcrumbs, the column next to the text and its side, who chooses the featured stories and how many (`featured_mode`, `featured_max_count`), sexual and pornographic content, the age question, and the form that adds the links of the plugin to a menu. When the home page has other content, a switch puts the blocks in its place.
 
 ### Appearance
 The menu item opens the Customizer of WordPress, in the Fictopolis panel (`Fictop_Customizer`). Opening a section opens its page in the preview. Nothing changes for visitors before "Publish". The Fictopolis Admin role can open the Customizer, and only sees this panel.
@@ -86,8 +86,16 @@ The stored templates have variables, such as `{{story_title}}`. The form shows t
 
 Emails go out in batches every 30 minutes.
 
-## Categories Page
-Displays a table of all content taxonomies (built-in and custom). See data-models.md for full details.
+## Classifications (`Fictop_Taxonomies_Admin`)
+`admin.php?page=fictopolis-taxonomies`. See data-models.md for the data.
+
+- **General:** one row per classification, with what it is, whether it is required, the number of options, an example address and its shortcodes. Warnings, fandoms and languages have a switch, saved by `Fictop_Settings::save_general_settings()` with the tab `classifications`. One that is off has no tab.
+- **Genres and Status:** their tabs are the screens of WordPress (`edit-tags.php`), with the same tabs and an explanation above. `Fictop_Taxonomies::protect_required_statuses()` keeps the four statuses that the plugin needs.
+- **Warnings, Languages and the classifications of the site:** the same list (`Fictop_Classification_List`), with a search, a switch per option, a window to change it, and one "Save". The browser only sends the switches that changed.
+- **Fandoms:** cards by category.
+- **`tab=new`:** the form of a new classification. The same form is below the options of each one.
+
+Sexual and pornographic content, and the age question, are in Settings > General.
 
 ## Problems of the site
 `Fictop_Health::get_problems()` checks the files, the pages, the first page of the site and the tables of the categories. The Home screen shows each problem with a button, or one line that says that everything is working. The other screens of WordPress show one notice with a link to the Home screen.

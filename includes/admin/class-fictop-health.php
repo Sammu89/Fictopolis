@@ -83,7 +83,7 @@ class Fictop_Health {
 
 		if ( ! get_transient( 'fictop_skip_classification' ) && ! Fictop_Database_Setup::classification_tables_exist() ) {
 			$problems[] = array(
-				'label' => __( 'The place of the categories is missing', 'fictopolis' ),
+				'label' => __( 'The place of the classifications is missing', 'fictopolis' ),
 				'text'  => __( 'Fandoms, warnings and languages cannot be saved. The button creates it again.', 'fictopolis' ),
 			);
 		}

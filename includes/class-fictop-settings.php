@@ -251,7 +251,7 @@ class Fictop_Settings {
 
 		// Content restrictions (NEW in 1.2.0)
 		$sanitized['allow_sexual_content']       = isset( $settings['allow_sexual_content'] ) && $settings['allow_sexual_content'];
-		$sanitized['allow_pornographic_content'] = isset( $settings['allow_pornographic_content'] ) && $settings['allow_pornographic_content'];
+		$sanitized['allow_pornographic_content'] = $sanitized['allow_sexual_content'] && ! empty( $settings['allow_pornographic_content'] );
 
 		// Inactivity thresholds
 		$sanitized['hiatus_threshold_value']    = max( 1, absint( $settings['hiatus_threshold_value'] ?? 4 ) );
@@ -437,7 +437,11 @@ class Fictop_Settings {
 		$tab       = isset( $_POST['fictop_tab'] ) ? sanitize_key( wp_unslash( $_POST['fictop_tab'] ) ) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_settings() and save_other_options() sanitize it.
 		$submitted = isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ? wp_unslash( $_POST['fictop_settings'] ) : array();
-		if ( 'home' !== $tab && ! isset( Fictop_Options_Admin::get_tabs()[ $tab ] ) ) {
+		$urls      = array(
+			'home'            => admin_url( 'admin.php?page=fictopolis' ),
+			'classifications' => Fictop_Taxonomies_Admin::get_url(),
+		);
+		if ( ! isset( $urls[ $tab ] ) && ! isset( Fictop_Options_Admin::get_tabs()[ $tab ] ) ) {
 			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 		}
 
@@ -457,7 +461,7 @@ class Fictop_Settings {
 		self::maybe_dispatch_coauthor_toggle_notifications( $was_coauthors_enabled, Fictop_Coauthors::is_enabled() );
 
 		// Redirect with success message
-		wp_safe_redirect( admin_url( 'home' === $tab ? 'admin.php?page=fictopolis&updated=true' : 'admin.php?page=fictopolis-settings&tab=' . $tab . '&updated=true' ) );
+		wp_safe_redirect( add_query_arg( 'updated', 'true', isset( $urls[ $tab ] ) ? $urls[ $tab ] : admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ) );
 		exit;
 	}
 

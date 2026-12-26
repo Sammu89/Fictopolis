@@ -6,10 +6,10 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 
 ## Resumo
 
-- **O autor pediu mais mudanças a 25 de dezembro.** Estão no `TODO.md`, que vale quando for diferente deste plano. As categorias mudam de nome, a Aparência passou para o Personalizar do WordPress (1.0.69) e as Definições arrumam-se de outra forma.
+- **O autor pediu mais mudanças a 25 de dezembro.** Estão no `TODO.md`, que vale quando for diferente deste plano. As categorias passaram a Classificações (1.0.70), a Aparência passou para o Personalizar do WordPress (1.0.69) e as Definições arrumam-se de outra forma.
 - **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
 - **Entre a 1.0.58 e a 1.0.67 construíram-se o menu novo, o Início e as páginas 1 a 9 e 11.**
-- **A seguir vem a página 12.**
+- **A página 12 fez-se na 1.0.70.** A seguir vêm as Definições, pelo `TODO.md`.
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
@@ -185,12 +185,12 @@ Feita na 1.0.67 (`includes/class-fictop-users-admin.php`). O nome de utilizador 
 
 ### 12. Taxonomias
 
-Proposta aprovada pelo autor.
+Proposta aprovada pelo autor. Feita na 1.0.70, com as mudanças do `TODO.md`: a página chama-se **Classificações** e mantém os separadores, Géneros e Estado abrem o ecrã do WordPress, e o conteúdo sexual e a pergunta da idade estão em Definições > Geral.
 
-- [ ] A página passa a **Categorias**, com uma lista em vez de separadores: Géneros, Estado da história, Avisos e idade, Fandoms, Línguas. As opcionais ligam-se e desligam-se ali.
-- [ ] **Avisos e idade** junta os avisos, a pergunta da idade e a permissão de conteúdo sexual e pornográfico. Desde a 1.0.57, a permissão está em Taxonomias > Geral.
-- [ ] «Taxonomias personalizadas» passa a **As suas listas**. Exemplo: Personagens, Casais.
-- [ ] Géneros e Estado abrem logo a lista, em vez de mostrarem um código e um botão.
+- [x] A página passa a **Categorias**, com uma lista em vez de separadores: Géneros, Estado da história, Avisos e idade, Fandoms, Línguas. As opcionais ligam-se e desligam-se ali.
+- [x] **Avisos e idade** junta os avisos, a pergunta da idade e a permissão de conteúdo sexual e pornográfico. Desde a 1.0.57, a permissão está em Taxonomias > Geral.
+- [x] «Taxonomias personalizadas» passa a **As suas listas**. Exemplo: Personagens, Casais.
+- [x] Géneros e Estado abrem logo a lista, em vez de mostrarem um código e um botão.
 
 ![Categorias](categorias.png)
 

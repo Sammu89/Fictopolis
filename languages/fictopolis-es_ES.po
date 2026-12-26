@@ -56,41 +56,33 @@ msgstr "Disposición"
 msgid "Loading..."
 msgstr "Cargando..."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:92
+#: includes/admin/class-fictop-classification-list.php:196
 #: includes/admin/class-fictop-docs-admin.php:52
 #: includes/admin/class-fictop-emails-admin.php:285
 #: includes/admin/class-fictop-export-import-admin.php:59
 #: includes/admin/class-fictop-export-import-admin.php:250
 #: includes/admin/class-fictop-fandoms-admin.php:54
-#: includes/admin/class-fictop-fandoms-admin.php:997
+#: includes/admin/class-fictop-fandoms-admin.php:995
 #: includes/admin/class-fictop-health.php:174
-#: includes/admin/class-fictop-languages-admin.php:49
-#: includes/admin/class-fictop-languages-admin.php:665
 #: includes/admin/class-fictop-log-admin.php:110
 #: includes/admin/class-fictop-start-admin.php:23
-#: includes/admin/class-fictop-warnings-admin.php:51
-#: includes/admin/class-fictop-warnings-admin.php:690
-#: includes/admin/class-fictop-warnings-admin.php:834
 #: includes/class-fictop-admin.php:364
 #: includes/class-fictop-admin.php:402
 #: includes/class-fictop-menu.php:387
 #: includes/class-fictop-moderation.php:84
 #: includes/class-fictop-own-layouts.php:166
 #: includes/class-fictop-settings.php:428
-#: includes/class-fictop-settings.php:691
-#: includes/class-fictop-taxonomies-admin.php:61
-#: includes/class-fictop-taxonomies-admin.php:884
+#: includes/class-fictop-settings.php:695
+#: includes/class-fictop-taxonomies-admin.php:138
 #: includes/class-fictop-url-config.php:153
 #: includes/class-fictop-users-admin.php:236
 msgid "You do not have sufficient permissions to access this page."
 msgstr "No tienes permisos suficientes para acceder a esta página."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:823
+#: includes/admin/class-fictop-classification-list.php:173
+#: includes/admin/class-fictop-classification-list.php:201
 #: includes/admin/class-fictop-emails-admin.php:291
-#: includes/admin/class-fictop-fandoms-admin.php:1001
-#: includes/admin/class-fictop-languages-admin.php:669
-#: includes/admin/class-fictop-warnings-admin.php:695
-#: includes/admin/class-fictop-warnings-admin.php:838
+#: includes/admin/class-fictop-fandoms-admin.php:999
 #: includes/class-fictop-ajax-handlers.php:303
 #: includes/class-fictop-ajax-handlers.php:436
 #: includes/class-fictop-ajax-handlers.php:517
@@ -98,17 +90,16 @@ msgstr "No tienes permisos suficientes para acceder a esta página."
 #: includes/class-fictop-auto-draft-warning.php:117
 #: includes/class-fictop-comments.php:317
 #: includes/class-fictop-comments.php:391
-#: includes/class-fictop-core.php:2427
-#: includes/class-fictop-core.php:2477
+#: includes/class-fictop-core.php:2430
+#: includes/class-fictop-core.php:2480
 #: includes/class-fictop-moderation-table.php:1040
 #: includes/class-fictop-own-layouts.php:172
 #: includes/class-fictop-settings.php:434
-#: includes/class-fictop-settings.php:441
-#: includes/class-fictop-settings.php:687
+#: includes/class-fictop-settings.php:445
+#: includes/class-fictop-settings.php:691
 #: includes/class-fictop-stories-table.php:900
 #: includes/class-fictop-stories-table.php:938
-#: includes/class-fictop-taxonomies-admin.php:686
-#: includes/class-fictop-taxonomies-admin.php:889
+#: includes/class-fictop-taxonomies-admin.php:472
 #: includes/class-fictop-users-admin.php:458
 #: includes/class-fictop-wizard.php:1191
 #: includes/class-fictop-wizard.php:1462
@@ -130,109 +121,42 @@ msgstr "La comprobación de seguridad falló."
 msgid "Insufficient permissions."
 msgstr "Permisos insuficientes."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:99
 #: includes/class-fictop-custom-taxonomies.php:338
 msgid "Taxonomy not found."
 msgstr "Taxonomía no encontrada."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:129
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:305
-#: includes/class-fictop-taxonomies-admin.php:445
-msgid "Edit Taxonomy"
-msgstr "Editar taxonomía"
-
-#. translators: %s: shortcode
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:136
-#, php-format
-msgid "Manage terms for this taxonomy. Use the shortcode %s to display on stories."
-msgstr "Gestiona los términos de esta taxonomía. Usa el shortcode %s para mostrarla en las historias."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:146
-msgid "Add Term"
-msgstr "Añadir término"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:157
-msgid "Search terms"
-msgstr "Buscar términos"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:158
-msgid "Search terms..."
-msgstr "Buscar términos..."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:159
-#: includes/admin/class-fictop-fandoms-admin.php:85
-#: includes/admin/class-fictop-languages-admin.php:102
+#: includes/admin/class-fictop-classification-list.php:60
+#: includes/admin/class-fictop-classification-list.php:61
+#: includes/admin/class-fictop-fandoms-admin.php:83
 #: includes/class-fictop-home.php:59
-#: includes/class-fictop-home.php:332
+#: includes/class-fictop-home.php:340
 #: includes/shortcodes/class-fictop-shortcodes-search.php:667
 #: includes/shortcodes/class-fictop-shortcodes-search.php:702
 #: includes/shortcodes/class-fictop-shortcodes-search.php:762
 msgid "Search"
 msgstr "Buscar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:167
-#: includes/admin/class-fictop-languages-admin.php:110
 #: includes/class-fictop-moderation.php:532
 msgid "All"
 msgstr "Todos"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:172
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:244
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:345
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:382
-#: includes/admin/class-fictop-fandoms-admin.php:275
-#: includes/admin/class-fictop-languages-admin.php:115
-#: includes/admin/class-fictop-languages-admin.php:189
-#: includes/admin/class-fictop-languages-admin.php:296
-#: includes/class-fictop-taxonomies-admin.php:412
-#: includes/class-fictop-taxonomies-admin.php:485
+#: includes/admin/class-fictop-fandoms-admin.php:273
 msgid "Active"
 msgstr "Activo"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:177
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:246
-#: includes/admin/class-fictop-languages-admin.php:120
-#: includes/admin/class-fictop-languages-admin.php:191
-#: includes/class-fictop-taxonomies-admin.php:414
-msgid "Inactive"
-msgstr "Inactivo"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:191
-#: includes/admin/class-fictop-languages-admin.php:132
-msgid "Select bulk action"
-msgstr "Selecciona una acción en lote"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:193
-#: includes/admin/class-fictop-languages-admin.php:134
-#: includes/admin/class-fictop-warnings-admin.php:172
-msgid "Bulk Actions"
-msgstr "Acciones en lote"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:194
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:265
-#: includes/admin/class-fictop-fandoms-admin.php:92
-#: includes/admin/class-fictop-languages-admin.php:135
-#: includes/admin/class-fictop-languages-admin.php:210
+#: includes/admin/class-fictop-fandoms-admin.php:90
 msgid "Activate"
 msgstr "Activar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:195
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:265
-#: includes/admin/class-fictop-fandoms-admin.php:93
-#: includes/admin/class-fictop-languages-admin.php:136
-#: includes/admin/class-fictop-languages-admin.php:210
+#: includes/admin/class-fictop-fandoms-admin.php:91
 msgid "Deactivate"
 msgstr "Desactivar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:196
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:387
-#: includes/admin/class-fictop-fandoms-admin.php:95
-#: includes/admin/class-fictop-fandoms-admin.php:277
-#: includes/admin/class-fictop-languages-admin.php:137
-#: includes/admin/class-fictop-languages-admin.php:301
-#: includes/admin/class-fictop-options-admin.php:641
-#: includes/admin/class-fictop-warnings-admin.php:175
-#: includes/admin/class-fictop-warnings-admin.php:398
+#: includes/admin/class-fictop-classification-list.php:127
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:188
+#: includes/admin/class-fictop-fandoms-admin.php:93
+#: includes/admin/class-fictop-fandoms-admin.php:275
+#: includes/admin/class-fictop-options-admin.php:843
 #: includes/class-fictop-admin.php:287
 #: includes/class-fictop-comments.php:286
 #: includes/class-fictop-messages-table.php:555
@@ -255,64 +179,24 @@ msgstr "Desactivar"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:198
-#: includes/admin/class-fictop-languages-admin.php:139
-#: includes/admin/class-fictop-warnings-admin.php:178
-msgid "Apply"
-msgstr "Aplicar"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:206
-#: includes/admin/class-fictop-languages-admin.php:147
-#: includes/admin/class-fictop-languages-admin.php:221
-msgid "Select all"
-msgstr "Seleccionar todo"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:209
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:235
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:312
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:369
-#: includes/admin/class-fictop-fandoms-admin.php:258
-#: includes/admin/class-fictop-languages-admin.php:150
-#: includes/admin/class-fictop-languages-admin.php:177
-#: includes/admin/class-fictop-languages-admin.php:224
-#: includes/admin/class-fictop-languages-admin.php:244
-#: includes/admin/class-fictop-languages-admin.php:279
-#: includes/admin/class-fictop-warnings-admin.php:189
-#: includes/admin/class-fictop-warnings-admin.php:312
-#: includes/admin/class-fictop-warnings-admin.php:361
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:133
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:279
+#: includes/admin/class-fictop-fandoms-admin.php:256
+#: includes/admin/class-fictop-languages-admin.php:131
+#: includes/admin/class-fictop-warnings-admin.php:145
 #: includes/class-fictop-pieces.php:185
-#: includes/class-fictop-taxonomies-admin.php:314
-#: includes/class-fictop-taxonomies-admin.php:373
-#: includes/class-fictop-taxonomies-admin.php:468
 msgid "Name"
 msgstr "Nombre"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:210
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:239
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:374
-#: includes/admin/class-fictop-fandoms-admin.php:260
-#: includes/admin/class-fictop-languages-admin.php:152
-#: includes/admin/class-fictop-languages-admin.php:184
-#: includes/admin/class-fictop-languages-admin.php:226
-#: includes/admin/class-fictop-languages-admin.php:255
-#: includes/admin/class-fictop-languages-admin.php:289
+#: includes/admin/class-fictop-fandoms-admin.php:258
 msgid "Slug"
 msgstr "Slug"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:211
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:242
-#: includes/admin/class-fictop-languages-admin.php:153
-#: includes/admin/class-fictop-languages-admin.php:187
-#: includes/admin/class-fictop-languages-admin.php:227
-#: includes/admin/class-fictop-warnings-admin.php:192
-#: includes/admin/class-fictop-warnings-admin.php:260
 #: includes/class-fictop-display.php:70
 #: includes/class-fictop-pieces.php:62
 #: includes/class-fictop-privacy.php:204
 #: includes/class-fictop-stories-table.php:70
-#: includes/class-fictop-taxonomies-admin.php:107
-#: includes/class-fictop-taxonomies-admin.php:377
-#: includes/class-fictop-taxonomies-admin.php:426
+#: includes/class-fictop-taxonomies-admin.php:76
 #: includes/class-fictop-taxonomies.php:241
 #: includes/class-fictop-taxonomies.php:242
 #: includes/shortcodes/class-fictop-shortcodes-search.php:421
@@ -324,20 +208,11 @@ msgstr "Slug"
 msgid "Status"
 msgstr "Estado"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:212
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:249
-#: includes/admin/class-fictop-languages-admin.php:154
-#: includes/admin/class-fictop-languages-admin.php:194
-#: includes/admin/class-fictop-languages-admin.php:228
-#: includes/admin/class-fictop-warnings-admin.php:193
-#: includes/admin/class-fictop-warnings-admin.php:267
 #: includes/class-fictop-blocks-table.php:152
 #: includes/class-fictop-blocks-table.php:161
 #: includes/class-fictop-blocks-table.php:171
 #: includes/class-fictop-blocks-table.php:181
 #: includes/class-fictop-messages-table.php:125
-#: includes/class-fictop-taxonomies-admin.php:378
-#: includes/class-fictop-taxonomies-admin.php:433
 #: templates/template-collection-form.php:55
 #: templates/template-dashboard.php:334
 #: templates/template-dashboard.php:480
@@ -350,85 +225,50 @@ msgstr "Estado"
 msgid "Actions"
 msgstr "Acciones"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:218
-msgid "No terms found."
-msgstr "No se encontraron términos."
-
 #. translators: %s: taxonomy or term name
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:231
-#: includes/admin/class-fictop-languages-admin.php:173
 #: includes/shortcodes/class-fictop-shortcodes-search.php:390
 #, php-format
 msgid "Select %s"
 msgstr "Seleccionar %s"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:237
-#: includes/admin/class-fictop-languages-admin.php:179
-msgid "Show more details"
-msgstr "Mostrar más detalles"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:257
-#: includes/admin/class-fictop-languages-admin.php:203
-#: includes/admin/class-fictop-warnings-admin.php:269
-#: includes/class-fictop-comments.php:280
+#: includes/class-fictop-comments.php:281
 #: includes/class-fictop-stories-table.php:170
-#: includes/class-fictop-taxonomies-admin.php:430
-#: includes/functions.php:3281
-#: includes/functions.php:3325
-#: includes/functions.php:3439
-#: includes/functions.php:3455
+#: includes/functions.php:3220
+#: includes/functions.php:3264
+#: includes/functions.php:3378
+#: includes/functions.php:3394
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:763
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:764
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1011
 #: templates/template-collection-view.php:45
-#: templates/template-dashboard.php:544
-#: templates/template-dashboard.php:576
-#: templates/template-dashboard.php:656
-#: templates/template-dashboard.php:735
+#: templates/template-dashboard.php:545
+#: templates/template-dashboard.php:577
+#: templates/template-dashboard.php:657
+#: templates/template-dashboard.php:736
 #: templates/template-series-view.php:41
 #: templates/template-story-form.php:1504
 #: templates/template-story-form.php:1550
 msgid "Edit"
 msgstr "Editar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:280
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:295
-msgid "Add Terms"
-msgstr "Añadir términos"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:288
-msgid "Term Names (comma-separated)"
-msgstr "Nombres de los términos (separados por comas)"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:290
-msgid "Add one or more terms separated by commas."
-msgstr "Añade uno o más términos separados por comas."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:294
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:350
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:388
-#: includes/admin/class-fictop-fandoms-admin.php:178
-#: includes/admin/class-fictop-fandoms-admin.php:197
-#: includes/admin/class-fictop-fandoms-admin.php:217
-#: includes/admin/class-fictop-fandoms-admin.php:241
-#: includes/admin/class-fictop-fandoms-admin.php:280
-#: includes/admin/class-fictop-languages-admin.php:261
-#: includes/admin/class-fictop-languages-admin.php:302
-#: includes/admin/class-fictop-warnings-admin.php:342
-#: includes/admin/class-fictop-warnings-admin.php:402
+#: includes/admin/class-fictop-classification-list.php:129
+#: includes/admin/class-fictop-fandoms-admin.php:176
+#: includes/admin/class-fictop-fandoms-admin.php:195
+#: includes/admin/class-fictop-fandoms-admin.php:215
+#: includes/admin/class-fictop-fandoms-admin.php:239
+#: includes/admin/class-fictop-fandoms-admin.php:278
 #: includes/class-fictop-admin.php:315
 #: includes/class-fictop-comments.php:469
-#: includes/class-fictop-core.php:1692
-#: includes/class-fictop-core.php:1742
+#: includes/class-fictop-core.php:1696
+#: includes/class-fictop-core.php:1746
 #: includes/class-fictop-messages-table.php:309
 #: includes/class-fictop-moderation-table.php:715
 #: includes/class-fictop-stories-table.php:725
 #: includes/class-fictop-stories-table.php:761
 #: includes/class-fictop-stories-table.php:798
 #: includes/class-fictop-stories-table.php:834
-#: includes/class-fictop-taxonomies-admin.php:507
 #: includes/class-fictop-users-admin.php:413
-#: includes/functions.php:6382
+#: includes/functions.php:6365
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:1260
 #: templates/modal-warnings.php:67
 #: templates/template-edit-profile.php:254
@@ -437,128 +277,31 @@ msgstr "Añade uno o más términos separados por comas."
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:317
-#: includes/class-fictop-taxonomies-admin.php:307
-#: includes/class-fictop-taxonomies-admin.php:457
-msgid "Selection Type"
-msgstr "Tipo de selección"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:319
-#: includes/class-fictop-taxonomies-admin.php:311
-#: includes/class-fictop-taxonomies-admin.php:459
-msgid "Single choice"
-msgstr "Opción única"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:320
-#: includes/class-fictop-taxonomies-admin.php:312
-#: includes/class-fictop-taxonomies-admin.php:460
-msgid "Multiple Choice"
-msgstr "Opción múltiple"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:325
-#: includes/class-fictop-taxonomies-admin.php:319
-#: includes/class-fictop-taxonomies-admin.php:465
-msgid "Display on story form as"
-msgstr "Mostrar en el formulario de la historia como"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:327
-#: includes/class-fictop-taxonomies-admin.php:323
-#: includes/class-fictop-taxonomies-admin.php:467
-msgid "Checkbox Grid"
-msgstr "Cuadrícula de casillas"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:328
-#: includes/class-fictop-taxonomies-admin.php:324
-#: includes/class-fictop-taxonomies-admin.php:468
-msgid "Dropdown Multi-Select"
-msgstr "Desplegable de selección múltiple"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:329
-#: includes/class-fictop-taxonomies-admin.php:325
-#: includes/class-fictop-taxonomies-admin.php:469
-msgid "Searchable Field"
-msgstr "Campo con búsqueda"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:331
-#: includes/class-fictop-taxonomies-admin.php:471
-msgid "Grid: checkboxes (small lists). Dropdown: collapsible list (medium lists). Searchable: type-ahead (large lists)."
-msgstr "Cuadrícula: casillas (listas pequeñas). Desplegable: lista plegable (listas medianas). Con búsqueda: sugerencias al escribir (listas grandes)."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:337
-#: includes/class-fictop-taxonomies-admin.php:332
-#: includes/class-fictop-taxonomies-admin.php:477
-msgid "Make searchable"
-msgstr "Permitir buscar"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:339
-#: includes/class-fictop-taxonomies-admin.php:479
-msgid "Show in search filters and on story page."
-msgstr "Mostrar en los filtros de búsqueda y en la página de la historia."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:351
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:389
-#: includes/admin/class-fictop-fandoms-admin.php:281
-#: includes/admin/class-fictop-languages-admin.php:303
-#: includes/admin/class-fictop-warnings-admin.php:404
-#: includes/class-fictop-taxonomies-admin.php:492
-#: templates/template-chapter-form.php:747
+#: includes/admin/class-fictop-fandoms-admin.php:279
+#: templates/template-chapter-form.php:749
 #: templates/template-story-form.php:1204
-#: assets/js/fictopolis-chapter-form.js:432
+#: assets/js/fictopolis-chapter-form.js:442
 #: assets/js/fictopolis-story-form.js:1294
 msgid "Update"
 msgstr "Actualizar"
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:361
-msgid "Edit Term"
-msgstr "Editar término"
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:376
-msgid "Slug cannot be changed after creation."
-msgstr "El slug no se puede cambiar después de crearlo."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:692
-msgid "Taxonomy created successfully."
-msgstr "Taxonomía creada."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:693
-msgid "Taxonomy updated."
-msgstr "Taxonomía actualizada."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:694
-msgid "Term added."
-msgstr "Término añadido."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:695
-msgid "Term updated."
-msgstr "Término actualizado."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:696
-msgid "Term deleted."
-msgstr "Término eliminado."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:700
-#: includes/admin/class-fictop-fandoms-admin.php:775
-#: includes/admin/class-fictop-languages-admin.php:559
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:477
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:478
+#: includes/admin/class-fictop-fandoms-admin.php:773
+#: includes/admin/class-fictop-languages-admin.php:62
+#: includes/admin/class-fictop-warnings-admin.php:66
 msgid "Required fields are missing."
 msgstr "Faltan campos obligatorios."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:701
 #: includes/class-fictop-custom-taxonomies.php:278
 #: includes/class-fictop-custom-taxonomies.php:645
 msgid "Name and slug are required."
 msgstr "El nombre y el slug son obligatorios."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:702
-#: includes/class-fictop-taxonomies-admin.php:276
-msgid "Custom taxonomy tables are missing. Please re-activate the plugin to create database tables."
-msgstr "Faltan las tablas de las taxonomías personalizadas. Reactiva el plugin para crear las tablas de la base de datos."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:703
 #: includes/class-fictop-custom-taxonomies.php:289
 msgid "A taxonomy with this slug already exists."
 msgstr "Ya existe una taxonomía con este slug."
 
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:704
 #: includes/class-fictop-custom-taxonomies.php:284
 msgid "This slug is reserved and cannot be used."
 msgstr "Este slug está reservado y no se puede usar."
@@ -578,10 +321,6 @@ msgstr "No se pudo actualizar. Inténtalo de nuevo."
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:708
 msgid "Failed to delete. Please try again."
 msgstr "No se pudo eliminar. Inténtalo de nuevo."
-
-#: includes/admin/class-fictop-custom-taxonomies-admin.php:819
-msgid "You do not have sufficient permissions."
-msgstr "No tienes permisos suficientes."
 
 #: includes/admin/class-fictop-docs-admin.php:58
 msgid "Status Classification System"
@@ -605,7 +344,6 @@ msgid "Blocking and Suspensions"
 msgstr "Bloqueos y suspensiones"
 
 #: includes/admin/class-fictop-docs-admin.php:78
-#: includes/class-fictop-taxonomies-admin.php:359
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -884,8 +622,7 @@ msgstr "Filtrar por título o autor"
 msgid "Select the ones shown"
 msgstr "Seleccionar las que se muestran"
 
-#: includes/admin/class-fictop-export-import-admin.php:421
-#: includes/admin/class-fictop-warnings-admin.php:155
+#: includes/admin/class-fictop-export-import-admin.php:437
 #: includes/class-fictop-moderation.php:320
 msgid "Clear"
 msgstr "Limpiar"
@@ -910,10 +647,6 @@ msgstr "Oculto"
 #: includes/admin/class-fictop-fandoms-admin.php:62
 msgid "Fandom tables are missing. Please re-activate the plugin to create database tables."
 msgstr "Faltan las tablas de fandoms. Reactiva el plugin para crear las tablas de la base de datos."
-
-#: includes/admin/class-fictop-fandoms-admin.php:78
-msgid "Manage your fandom catalog with category cards, drag-and-drop, and bulk actions."
-msgstr "Gestiona tu catálogo de fandoms con tarjetas de categorías, arrastrar y soltar y acciones en lote."
 
 #: includes/admin/class-fictop-fandoms-admin.php:83
 msgid "Search fandoms"
@@ -1003,11 +736,17 @@ msgstr "Añadir fandoms (separados por comas)"
 msgid "Optional: add fandom names separated by commas."
 msgstr "Opcional: añade nombres de fandoms separados por comas."
 
+#: includes/admin/class-fictop-classification-list.php:94
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:186
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:269
 #: includes/admin/class-fictop-emails-admin.php:201
-#: includes/admin/class-fictop-fandoms-admin.php:218
-#: includes/admin/class-fictop-fandoms-admin.php:242
-#: includes/admin/class-fictop-options-admin.php:553
+#: includes/admin/class-fictop-fandoms-admin.php:216
+#: includes/admin/class-fictop-fandoms-admin.php:240
+#: includes/admin/class-fictop-languages-admin.php:115
+#: includes/admin/class-fictop-options-admin.php:611
+#: includes/admin/class-fictop-warnings-admin.php:129
 #: includes/class-fictop-comments.php:468
+#: includes/class-fictop-taxonomies-admin.php:242
 #: includes/class-fictop-url-config.php:57
 #: templates/template-chapter-form.php:726
 msgid "Save"
@@ -1091,10 +830,6 @@ msgstr "Alguien la editó y quitó la parte que rellena el plugin. El botón sus
 msgid "The site opens another page first"
 msgstr "El sitio abre primero otra página"
 
-#: includes/admin/class-fictop-health.php:85
-msgid "The place of the categories is missing"
-msgstr "Falta el lugar de las categorías"
-
 #: includes/admin/class-fictop-health.php:86
 msgid "Fandoms, warnings and languages cannot be saved. The button creates it again."
 msgstr "No se pueden guardar fandoms, advertencias ni idiomas. El botón lo vuelve a crear."
@@ -1128,7 +863,9 @@ msgstr "Todo funciona"
 msgid "If there is a problem, it shows here with a button to fix it."
 msgstr "Si hay un problema, aparece aquí con un botón para arreglarlo."
 
-#: includes/admin/class-fictop-health.php:228
+#: includes/admin/class-fictop-health.php:246
+#: includes/class-fictop-taxonomies-admin.php:455
+#: assets/js/admin/rebuild-statuses.js:21
 msgid "Fix"
 msgstr "Arreglar"
 
@@ -1136,59 +873,19 @@ msgstr "Arreglar"
 msgid "Language tables are missing. Please re-activate the plugin to create database tables."
 msgstr "Faltan las tablas de idiomas. Reactiva el plugin para crear las tablas de la base de datos."
 
-#: includes/admin/class-fictop-languages-admin.php:73
-#: includes/class-fictop-taxonomies-admin.php:121
-#: includes/class-fictop-taxonomies-admin.php:785
-#: includes/class-fictop-wizard.php:815
-#: includes/functions.php:5302
+#: includes/class-fictop-taxonomies-admin.php:96
+#: includes/class-fictop-wizard.php:795
+#: includes/functions.php:5237
 msgid "Languages"
 msgstr "Idiomas"
-
-#: includes/admin/class-fictop-languages-admin.php:74
-msgid "Manage languages available for story classification. Users can select a language when creating or editing stories."
-msgstr "Gestiona los idiomas disponibles para clasificar las historias. Los usuarios pueden elegir un idioma al crear o editar una historia."
-
-#: includes/admin/class-fictop-languages-admin.php:80
-#: includes/admin/class-fictop-languages-admin.php:238
-#: includes/admin/class-fictop-languages-admin.php:262
-msgid "Add Language"
-msgstr "Añadir idioma"
 
 #: includes/admin/class-fictop-languages-admin.php:87
 msgid "Import Default Languages"
 msgstr "Importar idiomas predeterminados"
 
-#: includes/admin/class-fictop-languages-admin.php:100
-msgid "Search languages"
-msgstr "Buscar idiomas"
-
-#: includes/admin/class-fictop-languages-admin.php:101
-msgid "Search languages..."
-msgstr "Buscar idiomas..."
-
-#: includes/admin/class-fictop-languages-admin.php:151
-#: includes/admin/class-fictop-languages-admin.php:181
-#: includes/admin/class-fictop-languages-admin.php:225
-#: includes/admin/class-fictop-languages-admin.php:249
-#: includes/admin/class-fictop-languages-admin.php:284
-msgid "Native Name"
-msgstr "Nombre nativo"
-
 #: includes/admin/class-fictop-languages-admin.php:160
 msgid "No languages found."
 msgstr "No se encontraron idiomas."
-
-#: includes/admin/class-fictop-languages-admin.php:251
-msgid "The name of the language in its own script."
-msgstr "El nombre del idioma en su propia escritura."
-
-#: includes/admin/class-fictop-languages-admin.php:257
-msgid "URL-friendly identifier (e.g., \"en\" for English). Leave blank to auto-generate."
-msgstr "Identificador para la URL (por ejemplo, «en» para el inglés). Déjalo en blanco para generarlo automáticamente."
-
-#: includes/admin/class-fictop-languages-admin.php:272
-msgid "Edit Language"
-msgstr "Editar idioma"
 
 #: includes/admin/class-fictop-languages-admin.php:540
 msgid "Language added."
@@ -1222,66 +919,14 @@ msgstr "No necesitas esta página en el día a día. Si alguien te ayuda con un 
 msgid "Download"
 msgstr "Descargar"
 
-#: includes/admin/class-fictop-warnings-admin.php:58
-msgid "Warnings are disabled. Enable them in the General tab to manage content warnings."
-msgstr "Las advertencias están desactivadas. Actívalas en la pestaña General para gestionarlas."
-
-#: includes/admin/class-fictop-warnings-admin.php:59
-#: includes/class-fictop-taxonomies-admin.php:747
-#: includes/class-fictop-taxonomies-admin.php:769
-#: includes/class-fictop-taxonomies-admin.php:791
-msgid "Go to General tab"
-msgstr "Ir a la pestaña General"
-
 #: includes/admin/class-fictop-warnings-admin.php:77
 msgid "Warnings tables are unavailable. Please check plugin/database setup."
 msgstr "Las tablas de advertencias no están disponibles. Revisa la instalación del plugin y la base de datos."
 
-#: includes/admin/class-fictop-warnings-admin.php:101
-#: includes/class-fictop-taxonomies-admin.php:741
 #: templates/template-story-form.php:973
 msgid "Content Warnings"
 msgstr "Advertencias de contenido"
 
-#: includes/admin/class-fictop-warnings-admin.php:102
-msgid "Manage content warnings that authors can apply to their stories. Warnings affect the derived age rating of stories."
-msgstr "Gestiona las advertencias de contenido que los autores pueden poner en sus historias. Influyen en la clasificación por edad de las historias."
-
-#: includes/admin/class-fictop-warnings-admin.php:108
-msgid "Content Restrictions Active:"
-msgstr "Restricciones de contenido activas:"
-
-#: includes/admin/class-fictop-warnings-admin.php:110
-msgid "Sexual content warnings are hidden from authors."
-msgstr "Las advertencias de contenido sexual están ocultas para los autores."
-
-#: includes/admin/class-fictop-warnings-admin.php:113
-msgid "Pornographic content warnings are hidden from authors."
-msgstr "Las advertencias de contenido pornográfico están ocultas para los autores."
-
-#: includes/admin/class-fictop-warnings-admin.php:116
-msgid "Change in Settings"
-msgstr "Cambiar en Ajustes"
-
-#: includes/admin/class-fictop-warnings-admin.php:128
-msgid "Search warnings"
-msgstr "Buscar advertencias"
-
-#: includes/admin/class-fictop-warnings-admin.php:129
-msgid "Search warnings..."
-msgstr "Buscar advertencias..."
-
-#: includes/admin/class-fictop-warnings-admin.php:132
-msgid "All Ages"
-msgstr "Todas las edades"
-
-#: includes/admin/class-fictop-warnings-admin.php:148
-msgid "All Status"
-msgstr "Todos los estados"
-
-#: includes/admin/class-fictop-warnings-admin.php:149
-#: includes/admin/class-fictop-warnings-admin.php:262
-#: includes/admin/class-fictop-warnings-admin.php:392
 #: includes/class-fictop-wizard.php:766
 #: includes/class-fictop-wizard.php:778
 #: includes/class-fictop-wizard.php:800
@@ -1294,8 +939,6 @@ msgstr "Todos los estados"
 msgid "Enabled"
 msgstr "Activado"
 
-#: includes/admin/class-fictop-warnings-admin.php:150
-#: includes/admin/class-fictop-warnings-admin.php:264
 #: includes/class-fictop-wizard.php:1027
 #: includes/class-fictop-wizard.php:1037
 #: includes/class-fictop-wizard.php:1047
@@ -1305,65 +948,14 @@ msgstr "Activado"
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: includes/admin/class-fictop-warnings-admin.php:153
 #: includes/class-fictop-moderation-table.php:860
 #: includes/class-fictop-moderation.php:318
 msgid "Filter"
 msgstr "Filtrar"
 
-#: includes/admin/class-fictop-warnings-admin.php:160
-#: includes/admin/class-fictop-warnings-admin.php:306
-#: includes/admin/class-fictop-warnings-admin.php:344
-msgid "Add Warning"
-msgstr "Añadir advertencia"
-
-#: includes/admin/class-fictop-warnings-admin.php:173
-#: includes/admin/class-fictop-warnings-admin.php:274
-msgid "Enable"
-msgstr "Activar"
-
-#: includes/admin/class-fictop-warnings-admin.php:174
-#: includes/admin/class-fictop-warnings-admin.php:274
-msgid "Disable"
-msgstr "Desactivar"
-
-#: includes/admin/class-fictop-warnings-admin.php:177
-msgid "Are you sure you want to perform this action on the selected warnings?"
-msgstr "¿Seguro que quieres aplicar esta acción a las advertencias seleccionadas?"
-
-#: includes/admin/class-fictop-warnings-admin.php:190
-msgid "Min Age"
-msgstr "Edad mín."
-
-#: includes/admin/class-fictop-warnings-admin.php:191
-msgid "Flags"
-msgstr "Marcas"
-
 #: includes/admin/class-fictop-warnings-admin.php:199
 msgid "No warnings found."
 msgstr "No se encontraron advertencias."
-
-#: includes/admin/class-fictop-warnings-admin.php:248
-#: includes/admin/class-fictop-warnings-admin.php:295
-msgid "Sexual Content"
-msgstr "Contenido sexual"
-
-#: includes/admin/class-fictop-warnings-admin.php:251
-#: includes/admin/class-fictop-warnings-admin.php:296
-msgid "Pornographic Content"
-msgstr "Contenido pornográfico"
-
-#: includes/admin/class-fictop-warnings-admin.php:254
-msgid "Restricted by site settings"
-msgstr "Restringido por los ajustes del sitio"
-
-#: includes/admin/class-fictop-warnings-admin.php:293
-msgid "Legend"
-msgstr "Leyenda"
-
-#: includes/admin/class-fictop-warnings-admin.php:297
-msgid "Restricted (hidden from authors due to site settings)"
-msgstr "Restringida (oculta para los autores por los ajustes del sitio)"
 
 #: includes/admin/class-fictop-warnings-admin.php:317
 #: includes/admin/class-fictop-warnings-admin.php:366
@@ -1387,10 +979,6 @@ msgstr "Contiene contenido sexual"
 #: includes/admin/class-fictop-warnings-admin.php:385
 msgid "Contains pornographic content"
 msgstr "Contiene contenido pornográfico"
-
-#: includes/admin/class-fictop-warnings-admin.php:354
-msgid "Edit Warning"
-msgstr "Editar advertencia"
 
 #: includes/class-fictop-customizer.php:94
 #: includes/class-fictop-display.php:63
@@ -4177,10 +3765,9 @@ msgstr "Géneros"
 #: includes/class-fictop-display.php:75
 #: includes/class-fictop-display.php:101
 #: includes/class-fictop-pieces.php:74
-#: includes/class-fictop-taxonomies-admin.php:111
 #: includes/fictop-story-card.php:1220
 #: includes/functions.php:1393
-#: includes/functions.php:5269
+#: includes/functions.php:5252
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:86
 msgid "Warnings"
 msgstr "Advertencias"
@@ -4201,7 +3788,6 @@ msgstr "Etiquetas"
 #: includes/class-fictop-display.php:78
 #: includes/class-fictop-display.php:93
 #: includes/class-fictop-pieces.php:76
-#: includes/class-fictop-taxonomies-admin.php:263
 #: includes/fictop-story-card.php:1230
 #: includes/fictop-story-card.php:1231
 #: includes/functions.php:1394
@@ -5239,11 +4825,6 @@ msgstr "Ningún derecho reservado. Cualquiera puede usar, modificar o distribuir
 #: includes/functions.php:3504
 msgid "Home"
 msgstr "Inicio"
-
-#: includes/class-fictop-admin.php:108
-#: includes/class-fictop-pieces.php:69
-msgid "Categories"
-msgstr "Categorías"
 
 #: includes/class-fictop-menu.php:75
 #: includes/functions.php:3501
@@ -6998,8 +6579,6 @@ msgid "Follows, likes, ratings and views"
 msgstr "Seguimientos, me gusta, valoraciones y visitas"
 
 #: includes/class-fictop-privacy.php:167
-#: includes/class-fictop-taxonomies-admin.php:374
-#: includes/class-fictop-taxonomies-admin.php:393
 msgid "Type"
 msgstr "Tipo"
 
@@ -7567,7 +7146,9 @@ msgid "Addresses of the pages"
 msgstr "Direcciones de las páginas"
 
 #. translators: %s: address of a story
-#: includes/admin/class-fictop-options-admin.php:608
+#. translators: %s: names of one or two options
+#: includes/admin/class-fictop-options-admin.php:810
+#: includes/class-fictop-taxonomies-admin.php:373
 #, php-format
 msgid "Example: %s"
 msgstr "Ejemplo: %s"
@@ -7578,8 +7159,9 @@ msgstr "Ejemplo: %s"
 msgid "My story"
 msgstr "Mi historia"
 
+#: includes/admin/class-fictop-classification-list.php:87
 #: includes/admin/class-fictop-emails-admin.php:74
-#: includes/admin/class-fictop-options-admin.php:613
+#: includes/admin/class-fictop-options-admin.php:815
 msgid "Change"
 msgstr "Cambiar"
 
@@ -8085,317 +7667,34 @@ msgstr[1] "Estado cambiado en %d historias."
 msgid "Please select a status."
 msgstr "Selecciona un estado."
 
-#: includes/class-fictop-taxonomies-admin.php:201
-msgid "Taxonomy choices"
-msgstr "Opciones de taxonomías"
-
-#: includes/class-fictop-taxonomies-admin.php:202
-msgid "Enable or disable taxonomy features for your fanfiction site."
-msgstr "Activa o desactiva las taxonomías de tu sitio de fanfiction."
-
-#: includes/class-fictop-taxonomies-admin.php:211
-msgid "Warnings & Age Classification"
-msgstr "Advertencias y clasificación por edad"
-
-#: includes/class-fictop-taxonomies-admin.php:215
-msgid "Enable warnings and age classification"
-msgstr "Activar las advertencias y la clasificación por edad"
-
-#: includes/class-fictop-taxonomies-admin.php:217
-msgid "Enable content warnings and derived age ratings."
-msgstr "Activar las advertencias de contenido y la clasificación por edad que resulta de ellas."
-
-#: includes/class-fictop-taxonomies-admin.php:225
-msgid "Ask the reader for age confirmation before showing the story"
-msgstr "Pedir al lector que confirme su edad antes de mostrar la historia"
-
-#: includes/class-fictop-taxonomies-admin.php:229
-msgid "Prompt when the story age rating is at or above"
-msgstr "Preguntar cuando la clasificación por edad sea igual o superior a"
-
-#: includes/class-fictop-taxonomies-admin.php:233
-msgid "Example: set this to 16 to require confirmation for 16+ and 18+ stories."
-msgstr "Ejemplo: con 16 se pide confirmación en las historias 16+ y 18+."
-
-#: includes/class-fictop-taxonomies-admin.php:237
-#: includes/class-fictop-wizard.php:781
-#: includes/class-fictop-wizard.php:1055
+#: includes/class-fictop-wizard.php:761
+#: includes/class-fictop-wizard.php:1022
 msgid "Fandom Classification"
 msgstr "Clasificación por fandom"
 
-#: includes/class-fictop-taxonomies-admin.php:241
-msgid "Enable fandom classification"
-msgstr "Activar la clasificación por fandom"
-
-#: includes/class-fictop-taxonomies-admin.php:243
-msgid "Enable the fandom classification system."
-msgstr "Activar el sistema de clasificación por fandom."
-
-#: includes/class-fictop-taxonomies-admin.php:251
-msgid "Enable language choice"
-msgstr "Activar la elección de idioma"
-
-#: includes/class-fictop-taxonomies-admin.php:253
-msgid "Enable the language system for stories. Authors can select the language their story is written in."
-msgstr "Activar el sistema de idiomas de las historias. Los autores pueden elegir el idioma en que está escrita su historia."
-
-#: includes/class-fictop-taxonomies-admin.php:260
-#: templates/template-dashboard.php:947
+#: templates/template-dashboard.php:948
 msgid "Save Settings"
 msgstr "Guardar ajustes"
-
-#: includes/class-fictop-taxonomies-admin.php:285
-msgid "Custom Taxonomies"
-msgstr "Taxonomías personalizadas"
-
-#: includes/class-fictop-taxonomies-admin.php:286
-msgid "Create your own custom taxonomies for classifying stories. Each taxonomy creates a new tab for managing its terms."
-msgstr "Crea tus propias taxonomías para clasificar las historias. Cada una crea una nueva pestaña para gestionar sus términos."
-
-#: includes/class-fictop-taxonomies-admin.php:290
-msgid "Create New Taxonomy"
-msgstr "Crear nueva taxonomía"
-
-#: includes/class-fictop-taxonomies-admin.php:302
-msgid "The display name for this taxonomy (e.g., \"Characters\", \"Pairings\")."
-msgstr "El nombre visible de esta taxonomía (por ejemplo, «Personajes» o «Parejas»)."
-
-#: includes/class-fictop-taxonomies-admin.php:314
-msgid "Single: user selects one term. Multiple: user can select many terms."
-msgstr "Única: el usuario elige un término. Múltiple: el usuario puede elegir varios."
-
-#: includes/class-fictop-taxonomies-admin.php:327
-msgid "Grid: shows all options as checkboxes (best for small lists). Dropdown: collapsible list with checkboxes (best for medium lists). Searchable: type-ahead search field (best for large lists)."
-msgstr "Cuadrícula: muestra todas las opciones como casillas (mejor para listas pequeñas). Desplegable: lista plegable con casillas (mejor para listas medianas). Con búsqueda: campo con sugerencias al escribir (mejor para listas grandes)."
-
-#: includes/class-fictop-taxonomies-admin.php:337
-msgid "Include in search filters and story display"
-msgstr "Incluir en los filtros de búsqueda y en la historia"
-
-#: includes/class-fictop-taxonomies-admin.php:339
-msgid "When enabled, this taxonomy appears in the search bar filters and on the story page. When disabled, it acts like a private tag that does not influence search or story display."
-msgstr "Si se activa, esta taxonomía aparece en los filtros de búsqueda y en la página de la historia. Si se desactiva, funciona como una etiqueta privada que no influye en la búsqueda ni en la historia."
-
-#: includes/class-fictop-taxonomies-admin.php:345
-msgid "Create Taxonomy"
-msgstr "Crear taxonomía"
-
-#: includes/class-fictop-taxonomies-admin.php:353
-msgid "Existing Custom Taxonomies"
-msgstr "Taxonomías personalizadas existentes"
-
-#: includes/class-fictop-taxonomies-admin.php:360
-msgid "Stats"
-msgstr "Estadísticas"
-
-#: includes/class-fictop-taxonomies-admin.php:381
-msgid "Grid"
-msgstr "Cuadrícula"
-
-#: includes/class-fictop-taxonomies-admin.php:382
-msgid "Dropdown"
-msgstr "Desplegable"
-
-#: includes/class-fictop-taxonomies-admin.php:383
-msgid "Searchable"
-msgstr "Con búsqueda"
-
-#. translators: %s: display format (Grid, Dropdown, Searchable)
-#: includes/class-fictop-taxonomies-admin.php:389
-#, php-format
-msgid "Multiple (%s)"
-msgstr "Múltiple (%s)"
-
-#: includes/class-fictop-taxonomies-admin.php:393
-msgid "Single"
-msgstr "Única"
-
-#. translators: 1: term count, 2: story count
-#: includes/class-fictop-taxonomies-admin.php:404
-#, php-format
-msgid "%1$d terms, %2$d stories"
-msgstr "%1$d términos, %2$d historias"
-
-#: includes/class-fictop-taxonomies-admin.php:419
-msgid "Manage Terms"
-msgstr "Gestionar términos"
-
-#: includes/class-fictop-taxonomies-admin.php:490
-msgid "Delete Taxonomy"
-msgstr "Eliminar taxonomía"
-
-#: includes/class-fictop-taxonomies-admin.php:528
-msgid "Manage story genres for categorizing fanfiction by literary genre."
-msgstr "Gestiona los géneros literarios que clasifican las historias."
-
-#: includes/class-fictop-taxonomies-admin.php:533
-#: includes/class-fictop-taxonomies-admin.php:707
-msgid "Taxonomy Slug"
-msgstr "Slug de la taxonomía"
-
-#: includes/class-fictop-taxonomies-admin.php:537
-#: includes/class-fictop-taxonomies-admin.php:711
-msgid "Term Count"
-msgstr "Número de términos"
-
-#: includes/class-fictop-taxonomies-admin.php:541
-#: includes/class-fictop-taxonomies-admin.php:715
-msgid "Shortcodes"
-msgstr "Shortcodes"
-
-#: includes/class-fictop-taxonomies-admin.php:543
-msgid "Display genre links"
-msgstr "Mostrar los enlaces de los géneros"
-
-#: includes/class-fictop-taxonomies-admin.php:551
-msgid "Manage Genre Terms"
-msgstr "Gestionar géneros"
-
-#: includes/class-fictop-taxonomies-admin.php:591
-msgid "this status"
-msgstr "este estado"
-
-#: includes/class-fictop-taxonomies-admin.php:621
-msgid "Deletion blocked."
-msgstr "Eliminación bloqueada."
-
-#. translators: %s: status term name
-#: includes/class-fictop-taxonomies-admin.php:624
-#, php-format
-msgid "\"%s\" is a required plugin status and cannot be deleted. You may rename it, but removing it will break the automation system."
-msgstr "«%s» es un estado obligatorio del plugin y no se puede eliminar. Puedes cambiarle el nombre, pero sin él dejarían de funcionar los cambios automáticos."
-
-#: includes/class-fictop-taxonomies-admin.php:632
-msgid "You can rename and re-slug these status terms freely — the plugin tracks them by ID. However, the four required statuses (Ongoing, Finished, On Hiatus, Abandoned) must not be deleted, as they power the story automation system."
-msgstr "Puedes cambiar libremente el nombre y el slug de estos estados, porque el plugin los reconoce por su ID. Pero los cuatro estados obligatorios (en curso, terminada, en pausa, abandonada) no se deben eliminar, porque los cambios automáticos dependen de ellos."
-
-#. translators: %s: comma-separated list of missing status slugs
-#: includes/class-fictop-taxonomies-admin.php:644
-#, php-format
-msgid "The following required status terms are missing and must be restored: %s."
-msgstr "Faltan estos estados obligatorios y hay que restaurarlos: %s."
-
-#: includes/class-fictop-taxonomies-admin.php:651
-#: assets/js/admin/rebuild-statuses.js:21
-msgid "Rebuild Status Terms"
-msgstr "Reconstruir los estados"
-
-#: includes/class-fictop-taxonomies-admin.php:674
-msgid "Taxonomies class not available."
-msgstr "La clase de taxonomías no está disponible."
 
 #: includes/class-fictop-taxonomies-admin.php:678
 msgid "Status terms rebuilt successfully."
 msgstr "Estados reconstruidos."
 
-#: includes/class-fictop-taxonomies-admin.php:694
-#: includes/class-fictop-taxonomies.php:228
+#: includes/class-fictop-taxonomies.php:240
 msgid "Story Status"
 msgstr "Estado de la historia"
 
-#: includes/class-fictop-taxonomies-admin.php:695
-msgid "Manage story status options (e.g., In Progress, Complete, On Hiatus)."
-msgstr "Gestiona los estados de las historias (por ejemplo, en curso, terminada, en pausa)."
-
-#: includes/class-fictop-taxonomies-admin.php:699
-msgid "Important:"
-msgstr "Importante:"
-
-#: includes/class-fictop-taxonomies-admin.php:700
-msgid "You are free to rename or re-slug any status term — the plugin tracks them by ID. However, the four required terms (Ongoing, Finished, On Hiatus, Abandoned) must never be deleted, as they drive the story automation system."
-msgstr "Puedes cambiar libremente el nombre y el slug de cualquier estado, porque el plugin los reconoce por su ID. Pero los cuatro estados obligatorios (en curso, terminada, en pausa, abandonada) no se deben eliminar nunca, porque los cambios automáticos dependen de ellos."
-
-#: includes/class-fictop-taxonomies-admin.php:725
-msgid "Manage Status Terms"
-msgstr "Gestionar estados"
-
-#: includes/class-fictop-taxonomies-admin.php:742
-msgid "Content warnings and age classifications are not enabled."
-msgstr "Las advertencias de contenido y la clasificación por edad no están activadas."
-
-#: includes/class-fictop-taxonomies-admin.php:746
-msgid "Enable warnings in the General tab to manage content warnings."
-msgstr "Activa las advertencias en la pestaña General para gestionarlas."
-
-#: includes/class-fictop-taxonomies-admin.php:764
-msgid "Fandom classification is not enabled."
-msgstr "La clasificación por fandom no está activada."
-
-#: includes/class-fictop-taxonomies-admin.php:768
-msgid "Enable fandom classification in the General tab to manage fandoms."
-msgstr "Activa la clasificación por fandom en la pestaña General para gestionar los fandoms."
-
-#: includes/class-fictop-taxonomies-admin.php:786
-msgid "Language classification is not enabled."
-msgstr "La clasificación por idioma no está activada."
-
-#: includes/class-fictop-taxonomies-admin.php:790
-msgid "Enable language classification in the General tab to manage languages."
-msgstr "Activa la clasificación por idioma en la pestaña General para gestionar los idiomas."
-
-#: includes/class-fictop-taxonomies-admin.php:811
-msgid "Custom taxonomy added successfully. Shortcodes have been generated automatically."
-msgstr "Taxonomía personalizada añadida. Los shortcodes se crearon automáticamente."
-
-#: includes/class-fictop-taxonomies-admin.php:812
-msgid "Custom taxonomy deleted successfully. All terms have been removed from stories."
-msgstr "Taxonomía personalizada eliminada. Todos sus términos se quitaron de las historias."
-
-#: includes/class-fictop-taxonomies-admin.php:813
-msgid "Fandom classification settings saved."
-msgstr "Ajustes de clasificación por fandom guardados."
-
-#: includes/class-fictop-taxonomies-admin.php:814
-msgid "Taxonomy settings saved successfully."
-msgstr "Ajustes de taxonomías guardados."
-
-#: includes/class-fictop-taxonomies-admin.php:815
+#: includes/admin/class-fictop-warnings-admin.php:63
 msgid "Warning added successfully."
 msgstr "Advertencia añadida."
 
-#: includes/class-fictop-taxonomies-admin.php:816
+#: includes/admin/class-fictop-warnings-admin.php:64
 msgid "Warning updated successfully."
 msgstr "Advertencia actualizada."
 
-#: includes/class-fictop-taxonomies-admin.php:817
+#: includes/admin/class-fictop-warnings-admin.php:65
 msgid "Warning deleted successfully."
 msgstr "Advertencia eliminada."
-
-#: includes/class-fictop-taxonomies-admin.php:833
-msgid "Error: Taxonomy name is required."
-msgstr "Error: el nombre de la taxonomía es obligatorio."
-
-#: includes/class-fictop-taxonomies-admin.php:834
-msgid "Error: Taxonomy name must be 50 characters or less."
-msgstr "Error: el nombre de la taxonomía debe tener 50 caracteres como máximo."
-
-#: includes/class-fictop-taxonomies-admin.php:835
-msgid "Error: Taxonomy slug must be 50 characters or less."
-msgstr "Error: el slug de la taxonomía debe tener 50 caracteres como máximo."
-
-#: includes/class-fictop-taxonomies-admin.php:836
-msgid "Error: Taxonomy slug cannot be empty."
-msgstr "Error: el slug de la taxonomía no puede estar vacío."
-
-#: includes/class-fictop-taxonomies-admin.php:837
-#: includes/class-fictop-taxonomies-admin.php:838
-#: includes/class-fictop-taxonomies-admin.php:839
-msgid "Error: Taxonomy slug already exists."
-msgstr "Error: el slug de la taxonomía ya existe."
-
-#. translators: %d: Maximum number of custom taxonomies
-#: includes/class-fictop-taxonomies-admin.php:842
-#, php-format
-msgid "Error: Maximum %d custom taxonomies allowed."
-msgstr "Error: se permite un máximo de %d taxonomías personalizadas."
-
-#: includes/class-fictop-taxonomies-admin.php:845
-msgid "Error: Invalid taxonomy slug provided."
-msgstr "Error: slug de taxonomía no válido."
-
-#: includes/class-fictop-taxonomies-admin.php:846
-msgid "Error: Custom taxonomy not found."
-msgstr "Error: taxonomía personalizada no encontrada."
 
 #: includes/class-fictop-taxonomies.php:31
 msgid "Romance"
@@ -9104,6 +8403,8 @@ msgstr[1] "%s historias"
 msgid "Has not used Fictopolis yet"
 msgstr "Aún no ha usado Fictopolis"
 
+#: includes/class-fictop-taxonomies-admin.php:236
+#: includes/class-fictop-taxonomies-admin.php:267
 #: includes/class-fictop-users-admin.php:360
 msgid "Manage"
 msgstr "Gestionar"
@@ -9573,19 +8874,13 @@ msgstr "Sistema de advertencias y edad"
 msgid "Lets users choose warnings for story content, enabling the auto age-rating system."
 msgstr "Permite que los usuarios elijan advertencias sobre el contenido y activa la clasificación automática por edad."
 
-#: includes/class-fictop-taxonomies-admin.php:227
 #: includes/class-fictop-wizard.php:784
 msgid "Allow sexual content"
 msgstr "Permitir contenido sexual"
 
-#: includes/class-fictop-taxonomies-admin.php:231
 #: includes/class-fictop-wizard.php:788
 msgid "Allow pornographic content"
 msgstr "Permitir contenido pornográfico"
-
-#: includes/class-fictop-taxonomies-admin.php:234
-msgid "Authors can choose the warnings about this content only when it is allowed."
-msgstr "Los autores solo pueden elegir los avisos sobre este contenido cuando está permitido."
 
 #: includes/class-fictop-wizard.php:822
 msgid "Lets users choose story language and enables linking between versions of the same story in different languages."
@@ -11674,7 +10969,6 @@ msgstr "Clasificación por edad:"
 #: templates/template-collection-form.php:89
 #: templates/template-series-form.php:99
 #: templates/template-story-form.php:916
-#: assets/js/fictopolis-admin.js:1018
 #: assets/js/fictopolis-story-form.js:212
 msgid "Remove"
 msgstr "Quitar"
@@ -12342,7 +11636,7 @@ msgstr "Mensaje directo de moderación"
 msgid "Account suspension"
 msgstr "Suspensión de la cuenta"
 
-#: templates/template-dashboard.php:365
+#: templates/template-dashboard.php:366
 msgid "Open"
 msgstr "Abrir"
 
@@ -13128,18 +12422,6 @@ msgstr "Paginación de entradas"
 msgid "No posts found."
 msgstr "No se encontraron entradas."
 
-#: assets/js/admin/custom-taxonomies.js:47
-msgid "Are you sure you want to delete this taxonomy? All terms and story associations will be permanently deleted. This cannot be undone."
-msgstr "¿Seguro que quieres eliminar esta taxonomía? Todos sus términos y su relación con las historias se eliminarán para siempre. Esto no se puede deshacer."
-
-#: assets/js/admin/custom-taxonomy-terms.js:51
-msgid "Are you sure you want to delete this term? Stories using this term will lose their assignment."
-msgstr "¿Seguro que quieres eliminar este término? Las historias que lo usan lo perderán."
-
-#: assets/js/admin/custom-taxonomy-terms.js:71
-msgid "Are you sure you want to delete the selected terms?"
-msgstr "¿Seguro que quieres eliminar los términos seleccionados?"
-
 #: assets/js/admin/docs.js:48
 msgid "Failed to load documentation."
 msgstr "No se pudo cargar la documentación."
@@ -13156,13 +12438,9 @@ msgstr "¿Volver al texto original? El que está guardado se borra."
 msgid "Something went wrong. Reload the page and try again."
 msgstr "Algo salió mal. Recarga la página e inténtalo de nuevo."
 
-#: assets/js/admin/languages.js:25
+#: includes/admin/class-fictop-languages-admin.php:118
 msgid "Are you sure you want to delete this language? Stories using this language will lose their language assignment."
 msgstr "¿Seguro que quieres eliminar este idioma? Las historias que lo usan se quedarán sin idioma."
-
-#: assets/js/admin/languages.js:46
-msgid "Are you sure you want to delete the selected languages?"
-msgstr "¿Seguro que quieres eliminar los idiomas seleccionados?"
 
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
@@ -13238,7 +12516,7 @@ msgid_plural "%d people chosen"
 msgstr[0] "%d persona elegida"
 msgstr[1] "%d personas elegidas"
 
-#: assets/js/admin/warnings.js:69
+#: includes/admin/class-fictop-warnings-admin.php:132
 msgid "Are you sure you want to delete this warning? This action cannot be undone."
 msgstr "¿Seguro que quieres eliminar esta advertencia? Esta acción no se puede deshacer."
 
@@ -13905,10 +13183,6 @@ msgstr "Varias personas publican historias, se siguen y trabajan juntas, y los m
 msgid "Only me (individual use)"
 msgstr "Solo yo (uso individual)"
 
-#: includes/class-fictop-taxonomies-admin.php:717
-msgid "Display story status"
-msgstr "Mostrar el estado de la historia"
-
 #: templates/template-chapter-view.php:56
 msgid "Rate this chapter"
 msgstr "Valora este capítulo"
@@ -14036,3 +13310,361 @@ msgstr "Una columna sin widgets no aparece."
 #: includes/class-fictop-customizer.php:323
 msgid "Choose the widgets"
 msgstr "Elegir los widgets"
+
+#: includes/admin/class-fictop-classification-list.php:66
+msgid "Turn all on"
+msgstr "Activar todos"
+
+#: includes/admin/class-fictop-classification-list.php:67
+msgid "Turn all off"
+msgstr "Desactivar todos"
+
+#: includes/admin/class-fictop-classification-list.php:91
+msgid "Nothing found."
+msgstr "No se encontró nada."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:90
+#: includes/class-fictop-taxonomies-admin.php:83
+#: includes/class-fictop-taxonomies-admin.php:90
+msgid "Optional. The author can choose several."
+msgstr "Opcional. El autor puede elegir varias."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:90
+#: includes/class-fictop-taxonomies-admin.php:97
+msgid "Optional. The author chooses only one."
+msgstr "Opcional. El autor elige solo una."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:103
+msgid "New classification"
+msgstr "Nueva clasificación"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:120
+msgid "Boxes to tick (few options)"
+msgstr "Casillas para marcar (pocas opciones)"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:121
+msgid "A list that opens (some options)"
+msgstr "Una lista que se abre (algunas opciones)"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:122
+msgid "A search field (many options)"
+msgstr "Un campo de búsqueda (muchas opciones)"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:134
+msgid "Example: Couples, Characters, Historical period"
+msgstr "Ejemplo: Parejas, Personajes, Época"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:142
+msgid "The author can choose"
+msgstr "El autor puede elegir"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:145
+msgid "Several options"
+msgstr "Varias opciones"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:145
+msgid "Example: Couples"
+msgstr "Ejemplo: Parejas"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:149
+msgid "Only one"
+msgstr "Solo una"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:149
+msgid "Example: Historical period"
+msgstr "Ejemplo: Época"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:155
+msgid "How the author sees them"
+msgstr "Cómo las ve el autor"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:167
+msgid "Show to readers"
+msgstr "Mostrar a los lectores"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:168
+msgid "On the page of the story and in the search. When it is off, only authors see it."
+msgstr "En la página de la historia y en la búsqueda. Si se desactiva, solo la ven los autores."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:177
+msgid "Use this classification"
+msgstr "Usar esta clasificación"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:178
+msgid "When it is off, neither authors nor readers see it. Nothing is deleted."
+msgstr "Si se desactiva, no la ven ni los autores ni los lectores. No se borra nada."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:186
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:250
+#: includes/admin/class-fictop-languages-admin.php:105
+#: includes/admin/class-fictop-warnings-admin.php:119
+msgid "Create"
+msgstr "Crear"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:193
+msgid "Are you sure you want to delete this classification? All its options leave the stories too. This cannot be undone."
+msgstr "¿Seguro que quieres borrar esta clasificación? Todas sus opciones también salen de las historias. No se puede deshacer."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:236
+msgid "+ New option"
+msgstr "+ Nueva opción"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:237
+msgid "It has no options yet. Authors only see it after you create one."
+msgstr "Todavía no tiene opciones. Los autores solo la ven cuando crees una."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:242
+msgid "About this classification"
+msgstr "Sobre esta clasificación"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:249
+msgid "New options"
+msgstr "Nuevas opciones"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:259
+msgid "Names, with commas between them"
+msgstr "Nombres, separados por comas"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:268
+msgid "Change option"
+msgstr "Cambiar opción"
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:275
+msgid "Are you sure you want to delete this option? It leaves the stories that have it."
+msgstr "¿Seguro que quieres borrar esta opción? Sale de las historias que la tienen."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:471
+msgid "Classification created. Now add its options."
+msgstr "Clasificación creada. Ahora añade sus opciones."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:472
+msgid "Classification saved."
+msgstr "Clasificación guardada."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:473
+msgid "Classification deleted."
+msgstr "Clasificación borrada."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:474
+msgid "Options created."
+msgstr "Opciones creadas."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:475
+msgid "Option saved."
+msgstr "Opción guardada."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:476
+msgid "Option deleted."
+msgstr "Opción borrada."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:479
+msgid "There is already one with this name."
+msgstr "Ya hay una con este nombre."
+
+#: includes/admin/class-fictop-custom-taxonomies-admin.php:480
+msgid "The plugin already uses this name. Choose another one."
+msgstr "El plugin ya usa este nombre. Elige otro."
+
+#: includes/admin/class-fictop-health.php:86
+msgid "The place of the classifications is missing"
+msgstr "Falta el lugar de las clasificaciones"
+
+#: includes/admin/class-fictop-languages-admin.php:97
+msgid "+ New language"
+msgstr "+ Nuevo idioma"
+
+#: includes/admin/class-fictop-languages-admin.php:104
+msgid "New language"
+msgstr "Nuevo idioma"
+
+#: includes/admin/class-fictop-languages-admin.php:114
+msgid "Change language"
+msgstr "Cambiar idioma"
+
+#: includes/admin/class-fictop-languages-admin.php:134
+msgid "Name in the language itself"
+msgstr "Nombre en el propio idioma"
+
+#: includes/admin/class-fictop-languages-admin.php:136
+msgid "Example: \"Deutsch\" for German"
+msgstr "Ejemplo: «Deutsch» para el alemán"
+
+#: includes/admin/class-fictop-languages-admin.php:138
+msgid "Word in the address"
+msgstr "Palabra en la dirección"
+
+#: includes/admin/class-fictop-languages-admin.php:140
+msgid "Example: \"de\" for German. If you leave it empty, it is made from the name."
+msgstr "Ejemplo: «de» para el alemán. Si lo dejas vacío, se crea a partir del nombre."
+
+#: includes/admin/class-fictop-options-admin.php:431
+msgid "Content for adults"
+msgstr "Contenido para adultos"
+
+#: includes/admin/class-fictop-options-admin.php:435
+msgid "These options need the warnings, which are off."
+msgstr "Estas opciones necesitan las advertencias, que están desactivadas."
+
+#: includes/admin/class-fictop-options-admin.php:436
+msgid "Turn on the warnings in Classifications"
+msgstr "Activar las advertencias en Clasificaciones"
+
+#: includes/admin/class-fictop-options-admin.php:440
+msgid "Authors say what the story has with the warnings. They can only choose the ones about content that you accept here."
+msgstr "Los autores dicen lo que tiene la historia con las advertencias. Solo pueden elegir las del contenido que aceptes aquí."
+
+#: includes/admin/class-fictop-options-admin.php:444
+msgid "Accept sexual content"
+msgstr "Aceptar contenido sexual"
+
+#: includes/admin/class-fictop-options-admin.php:445
+msgid "Stories with some eroticism, where sex is only a part of the story."
+msgstr "Historias con algo de erotismo, donde el sexo es solo una parte de la historia."
+
+#: includes/admin/class-fictop-options-admin.php:446
+msgid "Example: a romance with love scenes"
+msgstr "Ejemplo: un romance con escenas de amor"
+
+#: includes/admin/class-fictop-options-admin.php:451
+msgid "Accept pornographic content"
+msgstr "Aceptar contenido pornográfico"
+
+#: includes/admin/class-fictop-options-admin.php:452
+msgid "Graphic stories, where detailed sex is the main purpose."
+msgstr "Historias gráficas, donde el sexo con detalle es el objetivo principal."
+
+#: includes/admin/class-fictop-options-admin.php:453
+msgid "Check if your hosting company allows it."
+msgstr "Comprueba si tu empresa de alojamiento lo permite."
+
+#: includes/admin/class-fictop-options-admin.php:457
+msgid "Ask the age of the reader"
+msgstr "Preguntar la edad al lector"
+
+#: includes/admin/class-fictop-options-admin.php:458
+msgid "Before the story opens, readers confirm that they are old enough."
+msgstr "Antes de abrirse la historia, los lectores confirman que tienen la edad suficiente."
+
+#: includes/admin/class-fictop-options-admin.php:463
+msgid "In which stories"
+msgstr "En qué historias"
+
+#: includes/admin/class-fictop-options-admin.php:464
+msgid "With 16, it asks in the stories for 16+ and 18+."
+msgstr "Con 16, pregunta en las historias para 16+ y 18+."
+
+#: includes/admin/class-fictop-options-admin.php:466
+msgid "years or more"
+msgstr "años o más"
+
+#: includes/admin/class-fictop-warnings-admin.php:76
+msgid "Authors do not see it, because the site does not accept pornographic content."
+msgstr "Los autores no la ven, porque el sitio no acepta contenido pornográfico."
+
+#: includes/admin/class-fictop-warnings-admin.php:78
+msgid "Authors do not see it, because the site does not accept sexual content."
+msgstr "Los autores no la ven, porque el sitio no acepta contenido sexual."
+
+#: includes/admin/class-fictop-warnings-admin.php:103
+msgid "Accept or refuse sexual content, and ask the age of the reader"
+msgstr "Aceptar o rechazar contenido sexual, y preguntar la edad al lector"
+
+#: includes/admin/class-fictop-warnings-admin.php:111
+msgid "+ New warning"
+msgstr "+ Nueva advertencia"
+
+#: includes/admin/class-fictop-warnings-admin.php:118
+msgid "New warning"
+msgstr "Nueva advertencia"
+
+#: includes/admin/class-fictop-warnings-admin.php:128
+msgid "Change warning"
+msgstr "Cambiar advertencia"
+
+#: includes/class-fictop-admin.php:113
+#: includes/class-fictop-pieces.php:69
+#: includes/class-fictop-taxonomies-admin.php:179
+msgid "Classifications"
+msgstr "Clasificaciones"
+
+#: includes/class-fictop-taxonomies-admin.php:71
+msgid "Required. The author can choose several."
+msgstr "Obligatorio. El autor puede elegir varios."
+
+#: includes/class-fictop-taxonomies-admin.php:72
+msgid "The kind of story."
+msgstr "El tipo de historia."
+
+#: includes/class-fictop-taxonomies-admin.php:77
+msgid "Required. The author chooses only one."
+msgstr "Obligatorio. El autor elige solo uno."
+
+#: includes/class-fictop-taxonomies-admin.php:78
+msgid "It says if the story is still being written."
+msgstr "Dice si la historia todavía se está escribiendo."
+
+#: includes/class-fictop-taxonomies-admin.php:82
+msgid "Warnings and age rating"
+msgstr "Advertencias y edad recomendada"
+
+#: includes/class-fictop-taxonomies-admin.php:84
+msgid "They tell readers what they will find. The age of the story is the one of its highest warning: a warning for 16+ makes the story 16+."
+msgstr "Dicen a los lectores lo que van a encontrar. La edad de la historia es la de su advertencia más alta: una advertencia de 16+ hace que la historia sea 16+."
+
+#: includes/class-fictop-taxonomies-admin.php:91
+msgid "The book, series, film or game that the story comes from. Turn it off if your site only has original stories."
+msgstr "El libro, la serie, la película o el juego de donde viene la historia. Desactívalo si tu sitio solo tiene historias originales."
+
+#: includes/class-fictop-taxonomies-admin.php:98
+msgid "The language of the story. The same story can have translations, with links between them. Turn it off if your site has only one language."
+msgstr "El idioma de la historia. La misma historia puede tener traducciones, con enlaces entre ellas. Desactívalo si tu sitio solo tiene un idioma."
+
+#: includes/class-fictop-taxonomies-admin.php:190
+msgid "You can change all the names, but the plugin needs these four and they cannot be deleted: Ongoing, Finished, On Hiatus and Abandoned."
+msgstr "Puedes cambiar todos los nombres, pero el plugin necesita estos cuatro y no se pueden borrar: En curso, Terminada, En pausa y Abandonada."
+
+#: includes/class-fictop-taxonomies-admin.php:208
+msgid "Classifications help to organize the stories, and help readers to find them. The author chooses them in the form of the story."
+msgstr "Las clasificaciones ayudan a ordenar las historias y a que los lectores las encuentren. El autor las elige en el formulario de la historia."
+
+#: includes/class-fictop-taxonomies-admin.php:247
+msgid "Your own classifications"
+msgstr "Tus propias clasificaciones"
+
+#: includes/class-fictop-taxonomies-admin.php:248
+msgid "Create the ones that your site needs."
+msgstr "Crea las que tu sitio necesite."
+
+#: includes/class-fictop-taxonomies-admin.php:249
+msgid "Example: \"Couples\", with the options \"Romeo and Juliet\" and \"Elizabeth and Darcy\""
+msgstr "Ejemplo: «Parejas», con las opciones «Romeo y Julieta» y «Elizabeth y Darcy»"
+
+#: includes/class-fictop-taxonomies-admin.php:260
+msgid "It is off: neither authors nor readers see it."
+msgstr "Está desactivada: no la ven ni los autores ni los lectores."
+
+#: includes/class-fictop-taxonomies-admin.php:272
+msgid "+ New classification"
+msgstr "+ Nueva clasificación"
+
+#. translators: %s: number of options
+#: includes/class-fictop-taxonomies-admin.php:370
+#, php-format
+msgid "%s option."
+msgid_plural "%s options."
+msgstr[0] "%s opción."
+msgstr[1] "%s opciones."
+
+#: includes/class-fictop-taxonomies-admin.php:379
+msgid "Address:"
+msgstr "Dirección:"
+
+#: includes/class-fictop-taxonomies-admin.php:382
+msgid "Shortcode:"
+msgstr "Shortcode:"
+
+#. translators: %s: names of the missing statuses
+#: includes/class-fictop-taxonomies-admin.php:452
+#, php-format
+msgid "The plugin needs these statuses, and they are missing: %s."
+msgstr "El plugin necesita estos estados, y faltan: %s."

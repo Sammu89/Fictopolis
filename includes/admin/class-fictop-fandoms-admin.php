@@ -73,13 +73,11 @@ class Fictop_Fandoms_Admin {
 		$search_results = '' !== $search ? self::search_fandoms( $search ) : array();
 
 		?>
-		<div class="wrap">
-			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-			<p><?php esc_html_e( 'Manage your fandom catalog with category cards, drag-and-drop, and bulk actions.', 'fictopolis' ); ?></p>
-
+		<div>
 			<div class="fictop-fandoms-manager">
 				<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="fictop-fandoms-search">
-					<input type="hidden" name="page" value="fictopolis-fandoms">
+					<input type="hidden" name="page" value="fictopolis-taxonomies">
+					<input type="hidden" name="tab" value="fandoms">
 					<label class="screen-reader-text" for="fictop-fandom-search"><?php esc_html_e( 'Search fandoms', 'fictopolis' ); ?></label>
 					<input type="search" id="fictop-fandom-search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search fandoms...', 'fictopolis' ); ?>">
 					<button type="submit" class="button"><?php esc_html_e( 'Search', 'fictopolis' ); ?></button>
@@ -1014,7 +1012,8 @@ class Fictop_Fandoms_Admin {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'    => 'fictopolis-fandoms',
+					'page'    => 'fictopolis-taxonomies',
+					'tab'     => 'fandoms',
 					$type     => $code,
 				),
 				admin_url( 'admin.php' )
