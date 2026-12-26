@@ -54,9 +54,9 @@ The first screen of the plugin, for moderators and administrators:
 
 ### Readers, Authors, Protection and Advanced Tabs (`Fictop_Options_Admin`)
 `get_sections()` describes each option once: type, name, explanation, example and the option it depends on. The same description draws the screen and says which fields a form may change, so a tab never changes the options of another one.
-- **Readers:** comments, likes, collections, reading mode, RSS, search inside the chapters, reports.
+- **Readers:** comments, likes, the votes of visitors, collections, reading mode, RSS, search inside the chapters, reports.
 - **Authors:** co-authors, series, tags, licence.
-- **Protection:** reCAPTCHA keys and the votes of visitors.
+- **Protection:** reCAPTCHA keys.
 - **Advanced:** hour of the daily cleanup, usage statistics, repair the site. Only WordPress administrators see "Delete everything".
 
 Individual use leaves out the options of a community. They keep their values.

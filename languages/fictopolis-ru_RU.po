@@ -6995,10 +6995,6 @@ msgid "Use 0 for no limit."
 msgstr "0 — без ограничений."
 
 #: includes/admin/class-fictop-options-admin.php:108
-msgid "Allow logged-in users to put stories they like in lists."
-msgstr "Разрешить вошедшим пользователям собирать понравившиеся истории в списки."
-
-#: includes/admin/class-fictop-options-admin.php:108
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Когда функция выключена, сборники скрыты, но не удалены."
 
@@ -7038,10 +7034,6 @@ msgstr "Разрешить авторам добавлять к историям
 msgid "News by RSS"
 msgstr "Новости по RSS"
 
-#: includes/admin/class-fictop-options-admin.php:124
-msgid "Show a button on chapters that hides everything except the text."
-msgstr "Показывать в главах кнопку, которая скрывает всё, кроме текста."
-
 #: includes/admin/class-fictop-options-admin.php:128
 msgid "Share button"
 msgstr "Кнопка «Поделиться»"
@@ -7059,10 +7051,6 @@ msgstr "RSS сайта: %s"
 #: includes/admin/class-fictop-options-admin.php:140
 msgid "Search inside the chapters"
 msgstr "Поиск внутри глав"
-
-#: includes/admin/class-fictop-options-admin.php:141
-msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
-msgstr "Искать и в тексте глав, а не только в названиях, кратком содержании, авторах и метках."
 
 #: includes/admin/class-fictop-options-admin.php:141
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
@@ -7185,10 +7173,6 @@ msgstr "Удалить всё"
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr "Удаляет истории, главы, страницы плагина и настройки. Учётные записи остаются. Вернуть всё назад нельзя."
 
-#: includes/admin/class-fictop-options-admin.php:152
-msgid "Allow users to report inappropriate content."
-msgstr "Разрешить пользователям жаловаться на недопустимое содержание."
-
 #: includes/admin/class-fictop-options-admin.php:157
 msgid "Reports from visitors"
 msgstr "Жалобы от посетителей"
@@ -7270,10 +7254,6 @@ msgstr "Проверять и тех, у кого есть учётная зап
 #: includes/admin/class-fictop-options-admin.php:291
 msgid "Safer, but less comfortable for your readers."
 msgstr "Безопаснее, но менее удобно для читателей."
-
-#: includes/admin/class-fictop-options-admin.php:296
-msgid "Votes"
-msgstr "Голоса"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -8925,10 +8905,6 @@ msgstr "Дизлайк"
 #: includes/admin/class-fictop-options-admin.php:98
 msgid "Add a button to say that you did not like it."
 msgstr "Добавляет кнопку, чтобы сказать, что вам не понравилось."
-
-#: includes/admin/class-fictop-options-admin.php:103
-msgid "Read and keep"
-msgstr "Чтение и подборки"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13762,3 +13738,23 @@ msgstr "На этом сайте нет других меню."
 #: includes/class-fictop-individual-mode.php:156
 msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr "Ничего не удаляется. В разделе «Настройки > Общие» можно вернуться к сообществу, а затем снова выбрать, нужны ли комментарии и лайки."
+
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "Advanced features"
+msgstr "Дополнительные возможности"
+
+#: includes/admin/class-fictop-options-admin.php:262
+msgid "Lists that each person makes with the stories they like, from any author. They can be public or private."
+msgstr "Списки, которые каждый составляет из понравившихся историй любых авторов. Они могут быть открытыми или личными."
+
+#: includes/admin/class-fictop-options-admin.php:278
+msgid "A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "Кнопка на страницах глав, которая скрывает меню, колонку и комментарии. Остаются только название, текст и ссылки между главами. Каждый читатель выбирает размер букв и ширину текста."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time."
+msgstr "Поиск всегда смотрит названия, описания, авторов, метки и названия глав. Включите, чтобы искать и в тексте глав. Плагин хранит слова наготове, поэтому это быстрее и легче, чем обычный поиск WordPress, который каждый раз заново читает все тексты."
+
+#: includes/admin/class-fictop-options-admin.php:301
+msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
+msgstr "Читатели сообщают о материалах, нарушающих правила. Оставьте включённым: прочитать всё невозможно, а они замечают первыми."

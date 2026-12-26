@@ -6955,10 +6955,6 @@ msgid "Use 0 for no limit."
 msgstr "设为 0 表示不限制。"
 
 #: includes/admin/class-fictop-options-admin.php:108
-msgid "Allow logged-in users to put stories they like in lists."
-msgstr "允许已登录的用户将喜欢的作品整理成列表。"
-
-#: includes/admin/class-fictop-options-admin.php:108
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "停用后，合集会被隐藏，但不会被删除。"
 
@@ -6998,10 +6994,6 @@ msgstr "允许作者为作品添加可见和不可见的标签。"
 msgid "News by RSS"
 msgstr "RSS 更新通知"
 
-#: includes/admin/class-fictop-options-admin.php:124
-msgid "Show a button on chapters that hides everything except the text."
-msgstr "在章节中显示一个按钮，可隐藏除正文以外的所有内容。"
-
 #: includes/admin/class-fictop-options-admin.php:128
 msgid "Share button"
 msgstr "分享按钮"
@@ -7019,10 +7011,6 @@ msgstr "网站 RSS：%s"
 #: includes/admin/class-fictop-options-admin.php:140
 msgid "Search inside the chapters"
 msgstr "在章节正文中搜索"
-
-#: includes/admin/class-fictop-options-admin.php:141
-msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
-msgstr "除标题、简介、作者和标签外，也搜索章节正文。"
 
 #: includes/admin/class-fictop-options-admin.php:141
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
@@ -7145,10 +7133,6 @@ msgstr "全部删除"
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr "删除作品、章节、插件页面和设置。账户会保留。此操作无法撤销。"
 
-#: includes/admin/class-fictop-options-admin.php:152
-msgid "Allow users to report inappropriate content."
-msgstr "允许用户举报不当内容。"
-
 #: includes/admin/class-fictop-options-admin.php:157
 msgid "Reports from visitors"
 msgstr "访客举报"
@@ -7230,10 +7214,6 @@ msgstr "也要求有账户的人验证"
 #: includes/admin/class-fictop-options-admin.php:291
 msgid "Safer, but less comfortable for your readers."
 msgstr "更安全，但对读者来说不太方便。"
-
-#: includes/admin/class-fictop-options-admin.php:296
-msgid "Votes"
-msgstr "投票"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -8853,10 +8833,6 @@ msgstr "点踩"
 #: includes/admin/class-fictop-options-admin.php:98
 msgid "Add a button to say that you did not like it."
 msgstr "添加一个表示不喜欢的按钮。"
-
-#: includes/admin/class-fictop-options-admin.php:103
-msgid "Read and keep"
-msgstr "阅读和收藏"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13632,3 +13608,23 @@ msgstr "本站没有其他菜单。"
 #: includes/class-fictop-individual-mode.php:156
 msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr "不会删除任何内容。您可以在“设置 > 常规”中恢复为社区，然后重新选择是否启用评论和点赞。"
+
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "Advanced features"
+msgstr "高级功能"
+
+#: includes/admin/class-fictop-options-admin.php:262
+msgid "Lists that each person makes with the stories they like, from any author. They can be public or private."
+msgstr "每个人用自己喜欢的故事（不限作者）建立的列表，可以公开，也可以私密。"
+
+#: includes/admin/class-fictop-options-admin.php:278
+msgid "A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "章节页上的按钮，可隐藏菜单、侧栏和评论，只保留标题、正文和章节之间的链接。每位读者可以选择字号和正文宽度。"
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time."
+msgstr "搜索始终会查找标题、简介、作者、标签和章节名称。开启后还会查找章节正文。插件会预先准备好词语，因此比每次都重新读取所有正文的 WordPress 普通搜索更快、更轻。"
+
+#: includes/admin/class-fictop-options-admin.php:301
+msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
+msgstr "读者会向您举报违反规则的内容。建议保持开启：您不可能读完所有内容，而读者总是最先发现问题。"

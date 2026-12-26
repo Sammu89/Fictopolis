@@ -6955,10 +6955,6 @@ msgid "Use 0 for no limit."
 msgstr "0 にすると無制限です。"
 
 #: includes/admin/class-fictop-options-admin.php:108
-msgid "Allow logged-in users to put stories they like in lists."
-msgstr "ログイン中のユーザーが、好きな作品をリストにまとめられるようにします。"
-
-#: includes/admin/class-fictop-options-admin.php:108
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "無効にすると、コレクションは非表示になりますが削除はされません。"
 
@@ -6998,10 +6994,6 @@ msgstr "作者が作品に、表示されるタグと表示されないタグを
 msgid "News by RSS"
 msgstr "RSS で更新を知らせる"
 
-#: includes/admin/class-fictop-options-admin.php:124
-msgid "Show a button on chapters that hides everything except the text."
-msgstr "章に、本文以外をすべて隠すボタンを表示します。"
-
 #: includes/admin/class-fictop-options-admin.php:128
 msgid "Share button"
 msgstr "共有ボタン"
@@ -7019,10 +7011,6 @@ msgstr "サイトの RSS：%s"
 #: includes/admin/class-fictop-options-admin.php:140
 msgid "Search inside the chapters"
 msgstr "章の本文を検索"
-
-#: includes/admin/class-fictop-options-admin.php:141
-msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
-msgstr "タイトル、あらすじ、作者、タグだけでなく、章の本文も検索します。"
 
 #: includes/admin/class-fictop-options-admin.php:141
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
@@ -7145,10 +7133,6 @@ msgstr "すべて削除"
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr "作品、章、プラグインのページ、設定を削除します。アカウントは残ります。元に戻すことはできません。"
 
-#: includes/admin/class-fictop-options-admin.php:152
-msgid "Allow users to report inappropriate content."
-msgstr "ユーザーが不適切なコンテンツを通報できるようにします。"
-
 #: includes/admin/class-fictop-options-admin.php:157
 msgid "Reports from visitors"
 msgstr "訪問者からの通報"
@@ -7230,10 +7214,6 @@ msgstr "アカウントを持つ人にも求める"
 #: includes/admin/class-fictop-options-admin.php:291
 msgid "Safer, but less comfortable for your readers."
 msgstr "より安全ですが、読者には少し不便になります。"
-
-#: includes/admin/class-fictop-options-admin.php:296
-msgid "Votes"
-msgstr "投票"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -8853,10 +8833,6 @@ msgstr "よくないね"
 #: includes/admin/class-fictop-options-admin.php:98
 msgid "Add a button to say that you did not like it."
 msgstr "気に入らなかったことを伝えるボタンを追加します。"
-
-#: includes/admin/class-fictop-options-admin.php:103
-msgid "Read and keep"
-msgstr "読む・保存する"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13632,3 +13608,23 @@ msgstr "このサイトには他のメニューがありません。"
 #: includes/class-fictop-individual-mode.php:156
 msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr "何も削除されません。「設定 > 一般」でいつでもコミュニティに戻せます。その際、コメントといいねを使うかどうかを選び直してください。"
+
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "Advanced features"
+msgstr "高度な機能"
+
+#: includes/admin/class-fictop-options-admin.php:262
+msgid "Lists that each person makes with the stories they like, from any author. They can be public or private."
+msgstr "作者を問わず、各自が好きな作品を集めて作るリストです。公開にも非公開にもできます。"
+
+#: includes/admin/class-fictop-options-admin.php:278
+msgid "A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "章に表示されるボタンで、メニュー、カラム、コメントを隠します。タイトル、本文、章を移動するリンクだけが残ります。文字の大きさと本文の幅は読者が選べます。"
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time."
+msgstr "検索は常にタイトル、あらすじ、作者、タグ、章の名前を対象にします。オンにすると、章の本文も対象になります。単語をあらかじめ用意しておくため、毎回すべての本文を読み直すWordPressの通常の検索より速く、負荷も軽くなります。"
+
+#: includes/admin/class-fictop-options-admin.php:301
+msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
+msgstr "読者がルールに反する内容を知らせてくれます。オンのままにしてください。すべてを読むことはできず、最初に気づくのは読者です。"
