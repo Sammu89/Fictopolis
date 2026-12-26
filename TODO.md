@@ -178,3 +178,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 - [x] O botão + encontra todos os shortcodes `fic-` em qualquer página, artigo ou sidebar, por grupos: geral, história, capítulo e autor.
 - [ ] No teste final: ver tudo num browser e traduzir os textos novos.
+
+## 23. Sidebar dos capítulos (1.0.96)
+
+- [x] De origem, os capítulos mostram a sidebar geral. Quem quiser pode dar-lhes uma própria ou nenhuma.
