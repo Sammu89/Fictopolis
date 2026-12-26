@@ -66,7 +66,6 @@ $user = get_user_by( 'login', $member_name );
 if ( ! $user ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content"><?php esc_html_e( 'User not found.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
@@ -81,7 +80,6 @@ fictop_render_page_header( 'view-profile', array(
 	'username' => $user->display_name,
 ) );
 if ( fictop_get_effective_current_user_id() === $user_id ) :
-	Fictop_Flash_Messages::render_messages();
 	?>
 	<div class="fictop-profile-own">
 		<p><?php esc_html_e( 'Only you see this line. The rest is what others see in your profile.', 'fictopolis' ); ?></p>

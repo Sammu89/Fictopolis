@@ -871,13 +871,13 @@ class Fictop_URL_Manager {
 			$user = $member_name ? get_user_by( 'login', $member_name ) : false;
 
 			if ( ! $user ) {
-				return '<div class="fictop-message fictop-message-error" role="alert"><span class="fictop-message-icon" aria-hidden="true">&#10007;</span><span class="fictop-message-content">' .
+				return '<div class="fictop-message fictop-message-error" role="alert"><span class="fictop-message-content">' .
 					esc_html__( 'User not found.', 'fictopolis' ) .
 				'</span></div>';
 			}
 
 			if ( ! function_exists( 'fictop_current_user_can_edit' ) || ! fictop_current_user_can_edit( 'profile', $user->ID ) ) {
-				return '<div class="fictop-message fictop-message-error" role="alert"><span class="fictop-message-icon" aria-hidden="true">&#10007;</span><span class="fictop-message-content">' .
+				return '<div class="fictop-message fictop-message-error" role="alert"><span class="fictop-message-content">' .
 					esc_html__( 'You do not have permission to edit this profile.', 'fictopolis' ) .
 				'</span></div>';
 			}

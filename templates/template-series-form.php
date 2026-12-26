@@ -20,14 +20,12 @@ $user_id   = fictop_get_effective_current_user_id();
 if ( ! Fictop_Series::can_manage( $series_id, $user_id ) ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content"><?php esc_html_e( 'You do not have permission to edit this series.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
 	return;
 }
 
-add_action( 'fictop_page_alerts', array( 'Fictop_Flash_Messages', 'render_messages' ) );
 fictop_render_page_header( 'edit-series', array( 'series_id' => $series_id ) );
 
 $entries   = Fictop_Series::get_entries( $series_id );

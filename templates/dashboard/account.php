@@ -31,11 +31,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<span class="fictop-button small secondary" aria-hidden="true"><?php esc_html_e( 'Choose', 'fictopolis' ); ?></span>
 		</summary>
 		<div class="fictop-dashboard-account-body" id="notification-settings">
-			<?php if ( $notification_settings_saved ) : ?>
-				<div class="fictop-notice fictop-notice-success" role="status">
-					<p><?php esc_html_e( 'Settings saved successfully!', 'fictopolis' ); ?></p>
-				</div>
-			<?php endif; ?>
 			<form method="post" class="fictop-settings-form">
 				<?php wp_nonce_field( 'fictop_notification_settings_' . $current_user->ID, 'fictop_notification_settings_nonce' ); ?>
 

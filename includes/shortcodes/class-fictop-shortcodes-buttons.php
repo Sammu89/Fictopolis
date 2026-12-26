@@ -484,9 +484,9 @@ class Fictop_Shortcodes_Buttons {
 			$output .= ' data-' . esc_attr( $data_attr_names['active'] ) . '="' . esc_attr( $active_label ) . '"';
 		}
 
-		// Add disabled attribute and login message for login-required buttons
+		// Not the disabled attribute: a click has to show the message.
 		if ( $is_disabled ) {
-			$output .= ' disabled';
+			$output .= ' aria-disabled="true"';
 			$output .= ' data-login-message="' . esc_attr__( 'You must be logged in to use this feature', 'fictopolis' ) . '"';
 		}
 

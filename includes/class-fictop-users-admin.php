@@ -30,8 +30,6 @@ class Fictop_Users_Admin {
 		'reader'    => array( 'fictopolis_reader' ),
 	);
 
-	const PER_PAGE = 20;
-
 	/**
 	 * Initialize the users admin class
 	 *
@@ -51,7 +49,7 @@ class Fictop_Users_Admin {
 	 * @param WP_User $user User object.
 	 * @return string Key of ROLES, or an empty string for someone who only has a role of the site.
 	 */
-	private static function get_role( $user ) {
+	public static function get_role( $user ) {
 		foreach ( self::ROLES as $key => $roles ) {
 			if ( array_intersect( $roles, $user->roles ) ) {
 				return $key;
@@ -102,7 +100,7 @@ class Fictop_Users_Admin {
 	 * @since 1.0.67
 	 * @return array
 	 */
-	private static function get_action_texts() {
+	public static function get_action_texts() {
 		return array(
 			'moderator' => array( __( 'Make moderator', 'fictopolis' ), __( 'Can edit stories, see reports and suspend people', 'fictopolis' ) ),
 			'admin'     => array( __( 'Make administrator', 'fictopolis' ), __( 'Can change everything in Fictopolis', 'fictopolis' ) ),
@@ -196,18 +194,24 @@ class Fictop_Users_Admin {
 	 * Get the members of a filter.
 	 *
 	 * @since 1.0.67
-	 * @param string $filter Key of ROLES, or an empty string for everyone.
-	 * @param string $search Part of a name or email.
-	 * @param int    $page   Page of the list.
+	 * @param string $filter  Key of ROLES, or an empty string for everyone.
+	 * @param string $search  Part of a name or email.
+	 * @param int    $page    Page of the list.
+	 * @param string $orderby Order: 'name', 'email' or 'joined'.
+	 * @param string $order   ASC or DESC.
 	 * @return WP_User_Query
 	 */
-	public static function get_members( $filter = '', $search = '', $page = 1 ) {
-		$args = array(
-			'number'  => self::PER_PAGE,
+	public static function get_members( $filter = '', $search = '', $page = 1, $orderby = 'joined', $order = 'DESC' ) {
+		$fields = array(
+			'name'  => 'display_name',
+			'email' => 'user_email',
+		);
+		$args   = array(
+			'number'  => Fictop_Members_Table::PER_PAGE,
 			'paged'   => $page,
 			'orderby' => array(
-				'registered' => 'DESC',
-				'ID'         => 'DESC',
+				isset( $fields[ $orderby ] ) ? $fields[ $orderby ] : 'registered' => $order,
+				'ID' => $order,
 			),
 		);
 
@@ -236,183 +240,25 @@ class Fictop_Users_Admin {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only chooses what the list shows.
-		$filter = isset( $_GET['role'] ) ? sanitize_key( wp_unslash( $_GET['role'] ) ) : '';
-		$filter = isset( self::ROLES[ $filter ] ) ? $filter : '';
-		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-		// phpcs:enable
-
-		$url     = admin_url( 'admin.php?page=fictopolis-users' );
-		$url     = '' === $search ? $url : add_query_arg( 's', rawurlencode( $search ), $url );
-		$members = self::get_members( $filter, $search, $page );
-		$users   = $members->get_results();
-		$stories = $users ? count_many_users_posts( wp_list_pluck( $users, 'ID' ), 'fictopolis_story', true ) : array();
-		$pages   = paginate_links(
-			array(
-				'base'    => add_query_arg( 'paged', '%#%', $filter ? add_query_arg( 'role', $filter, $url ) : $url ),
-				'format'  => '',
-				'current' => $page,
-				'total'   => (int) ceil( $members->get_total() / self::PER_PAGE ),
-			)
-		);
-		$filters = array(
-			''          => _x( 'All', 'members', 'fictopolis' ),
-			'reader'    => __( 'Readers', 'fictopolis' ),
-			'author'    => __( 'Authors', 'fictopolis' ),
-			'moderator' => __( 'Moderators', 'fictopolis' ),
-			'admin'     => __( 'Administrators', 'fictopolis' ),
-			'suspended' => __( 'Suspended people', 'fictopolis' ),
-		);
+		$table = new Fictop_Members_Table();
+		$table->prepare_items();
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Members', 'fictopolis' ); ?></h1>
 			<p><?php esc_html_e( 'Everyone with an account on the site.', 'fictopolis' ); ?></p>
-
-			<form method="get" class="fictop-members-search" role="search">
+			<?php $table->views(); ?>
+			<form method="get" id="fictop-members">
 				<input type="hidden" name="page" value="fictopolis-users" />
-				<input type="hidden" name="role" value="<?php echo esc_attr( $filter ); ?>" />
-				<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search by name or email', 'fictopolis' ); ?>" aria-label="<?php esc_attr_e( 'Search by name or email', 'fictopolis' ); ?>" />
-			</form>
-
-			<nav class="fictop-members-filters" aria-label="<?php esc_attr_e( 'Filter the members', 'fictopolis' ); ?>">
-				<?php foreach ( $filters as $key => $label ) : ?>
-					<a href="<?php echo esc_url( $key ? add_query_arg( 'role', $key, $url ) : $url ); ?>"<?php echo $key === $filter ? ' aria-current="page"' : ''; ?>>
-						<?php echo esc_html( $label . ' ' . number_format_i18n( $key === $filter ? $members->get_total() : self::get_members( $key, $search )->get_total() ) ); ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-
-			<div class="fictop-panel fictop-members">
+				<input type="hidden" name="role" value="<?php echo esc_attr( $table->get_role() ); ?>" />
 				<?php
-				foreach ( $users as $user ) {
-					self::render_member( $user, (int) $stories[ $user->ID ] );
-				}
+				$table->search_box( __( 'Search by name or email', 'fictopolis' ), 'fictop-members' );
+				$table->display();
 				?>
-				<?php if ( ! $users ) : ?>
-					<div class="fictop-option"><?php esc_html_e( 'Nobody was found.', 'fictopolis' ); ?></div>
-				<?php endif; ?>
-			</div>
-
-			<?php if ( $pages ) : ?>
-				<nav class="fictop-members-pages" aria-label="<?php esc_attr_e( 'Pages of members', 'fictopolis' ); ?>"><?php echo wp_kses_post( $pages ); ?></nav>
-			<?php endif; ?>
-
-			<?php self::render_several(); ?>
+			</form>
 			<?php self::render_help(); ?>
 		</div>
 		<?php
-		fictop_enqueue_script( 'admin/users', array( 'jquery', 'wp-i18n', 'fictopolis-admin' ) );
-	}
-
-	/**
-	 * Render a member of the list.
-	 *
-	 * @since 1.0.67
-	 * @param WP_User $user    User object.
-	 * @param int     $stories Number of published stories.
-	 * @return void
-	 */
-	private static function render_member( $user, $stories ) {
-		$badges  = array(
-			''          => __( 'WordPress only', 'fictopolis' ),
-			'reader'    => __( 'Reader', 'fictopolis' ),
-			'author'    => __( 'Author', 'fictopolis' ),
-			'moderator' => __( 'Moderator', 'fictopolis' ),
-			'admin'     => __( 'Administrator', 'fictopolis' ),
-			'suspended' => _x( 'Suspended', 'member', 'fictopolis' ),
-		);
-		$role    = self::get_role( $user );
-		$actions = self::get_actions( $user );
-		$name    = $user->display_name;
-		if ( get_current_user_id() === $user->ID ) {
-			/* translators: %s: name of the current user */
-			$name = sprintf( __( '%s (me)', 'fictopolis' ), $name );
-		}
-		?>
-		<div class="fictop-option fictop-member" data-user-id="<?php echo absint( $user->ID ); ?>" data-name="<?php echo esc_attr( $user->display_name ); ?>" data-actions="<?php echo esc_attr( implode( ' ', $actions ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'fictop_user_action_' . $user->ID ) ); ?>">
-			<?php if ( $actions ) : ?>
-				<?php /* translators: %s: name of a member */ ?>
-				<input type="checkbox" class="fictop-member-choose" aria-label="<?php echo esc_attr( sprintf( __( 'Choose %s', 'fictopolis' ), $user->display_name ) ); ?>" hidden />
-			<?php endif; ?>
-			<div class="fictop-option-text">
-				<strong><a href="<?php echo esc_url( fictop_get_user_profile_url( $user ) ); ?>"><?php echo esc_html( $name ); ?></a></strong>
-				<span class="fictop-badge fictop-member-role" data-role="<?php echo esc_attr( $role ); ?>"><?php echo esc_html( $badges[ $role ] ); ?></span>
-				<p>
-					<?php
-					if ( $stories ) {
-						$text = 'suspended' === $role
-							/* translators: %s: number of stories */
-							? _n( '%s hidden story', '%s hidden stories', $stories, 'fictopolis' )
-							/* translators: %s: number of stories */
-							: _n( '%s story', '%s stories', $stories, 'fictopolis' );
-						printf(
-							'<a href="%s">%s</a> · ',
-							esc_url( admin_url( 'admin.php?page=fictopolis-stories&author_filter=' . $user->ID ) ),
-							esc_html( sprintf( $text, number_format_i18n( $stories ) ) )
-						);
-					}
-					echo esc_html( $role ? self::get_joined_text( $user ) : __( 'Has not used Fictopolis yet', 'fictopolis' ) );
-					?>
-				</p>
-			</div>
-			<?php if ( $actions ) : ?>
-				<button type="button" class="button fictop-member-manage" aria-expanded="false" aria-controls="fictop-member-<?php echo absint( $user->ID ); ?>"><?php esc_html_e( 'Manage', 'fictopolis' ); ?></button>
-				<div class="fictop-member-actions" id="fictop-member-<?php echo absint( $user->ID ); ?>" hidden>
-					<p><?php echo esc_html( $user->user_login . ' · ' . $user->user_email ); ?></p>
-					<?php foreach ( $actions as $action ) : ?>
-						<?php list( $label, $text ) = self::get_action_texts()[ $action ]; ?>
-						<button type="button" data-fictop-action="<?php echo esc_attr( $action ); ?>">
-							<strong><?php echo esc_html( $label ); ?></strong>
-							<span><?php echo esc_html( $text ); ?></span>
-						</button>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Say when a person joined the site.
-	 *
-	 * @since 1.0.67
-	 * @param WP_User $user User object.
-	 * @return string
-	 */
-	private static function get_joined_text( $user ) {
-		$time = strtotime( $user->user_registered . ' UTC' );
-		$day  = wp_date( 'Y-m-d', $time );
-
-		if ( wp_date( 'Y-m-d' ) === $day ) {
-			return __( 'Joined today', 'fictopolis' );
-		}
-		if ( wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ) === $day ) {
-			return __( 'Joined yesterday', 'fictopolis' );
-		}
-
-		/* translators: %s: time, such as "3 days" */
-		return sprintf( __( 'Joined %s ago', 'fictopolis' ), human_time_diff( $time ) );
-	}
-
-	/**
-	 * Render the actions for several people at once.
-	 *
-	 * @since 1.0.67
-	 * @return void
-	 */
-	private static function render_several() {
-		$actions = current_user_can( 'manage_fictopolis_settings' ) ? array( 'ban', 'unban', 'remove' ) : array( 'ban', 'unban' );
-		?>
-		<p><button type="button" class="button-link fictop-members-several"><?php esc_html_e( 'Choose several people', 'fictopolis' ); ?></button></p>
-		<div class="fictop-members-chosen" hidden>
-			<strong aria-live="polite"></strong>
-			<?php foreach ( $actions as $action ) : ?>
-				<button type="button" class="button" data-fictop-several="<?php echo esc_attr( $action ); ?>" disabled><?php echo esc_html( self::get_action_texts()[ $action ][0] ); ?></button>
-			<?php endforeach; ?>
-			<button type="button" class="button-link fictop-members-several"><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
-		</div>
-		<?php
+		fictop_enqueue_script( 'admin/users', array( 'jquery', 'fictopolis-admin' ) );
 	}
 
 	/**

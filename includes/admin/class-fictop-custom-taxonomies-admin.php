@@ -117,9 +117,9 @@ class Fictop_Custom_Taxonomies_Admin {
 		$is_multi = ! $taxonomy || 'multi' === $taxonomy['selection_type'];
 		$format   = $taxonomy ? $taxonomy['display_format'] : 'grid';
 		$formats  = array(
-			'grid'     => __( 'Boxes to tick (few options)', 'fictopolis' ),
-			'dropdown' => __( 'A list that opens (some options)', 'fictopolis' ),
-			'search'   => __( 'A search field (many options)', 'fictopolis' ),
+			'grid'     => array( __( 'Boxes to tick', 'fictopolis' ), __( 'All the options are in sight, and the author ticks the ones they want. Best with up to about 15 options: with more, the form gets very long.', 'fictopolis' ) ),
+			'dropdown' => array( __( 'A list that opens', 'fictopolis' ), __( 'It takes one line of the form. The author clicks on it, the options open below, and they tick the ones they want. Best with about 15 to 50 options.', 'fictopolis' ) ),
+			'search'   => array( __( 'A search field', 'fictopolis' ), __( 'The author types at least 2 letters, and only the options with those letters show. Each one they choose stays in the field. Best with more than 50 options, such as the names of characters.', 'fictopolis' ) ),
 		);
 		?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -151,16 +151,22 @@ class Fictop_Custom_Taxonomies_Admin {
 				</fieldset>
 			</div>
 			<div class="fictop-option" id="fictop-display-format"<?php echo $is_multi ? '' : ' hidden'; ?>>
-				<div class="fictop-option-text">
-					<label for="taxonomy_display_format"><?php esc_html_e( 'How the author sees them', 'fictopolis' ); ?></label>
-				</div>
-				<div class="fictop-option-control">
-					<select id="taxonomy_display_format" name="taxonomy_display_format">
-						<?php foreach ( $formats as $value => $label ) : ?>
-							<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $format, $value ); ?>><?php echo esc_html( $label ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</div>
+				<fieldset class="fictop-choices">
+					<legend>
+						<strong><?php esc_html_e( 'How the author sees them', 'fictopolis' ); ?></strong>
+						<span class="description"><?php esc_html_e( 'In the form where they write the story. Readers do not notice the difference.', 'fictopolis' ); ?></span>
+					</legend>
+					<?php foreach ( $formats as $value => $texts ) : ?>
+						<label class="fictop-format">
+							<input type="radio" name="taxonomy_display_format" value="<?php echo esc_attr( $value ); ?>" <?php checked( $format, $value ); ?>>
+							<span>
+								<?php echo esc_html( $texts[0] ); ?>
+								<span class="description"><?php echo esc_html( $texts[1] ); ?></span>
+								<?php self::render_format_example( $value ); ?>
+							</span>
+						</label>
+					<?php endforeach; ?>
+				</fieldset>
 			</div>
 			<div class="fictop-option">
 				<div class="fictop-option-text">
@@ -197,6 +203,30 @@ class Fictop_Custom_Taxonomies_Admin {
 			</form>
 			<?php
 		endif;
+	}
+
+	/**
+	 * Draw how the author sees the options.
+	 *
+	 * @param string $format Format: 'grid', 'dropdown' or 'search'.
+	 * @return void
+	 */
+	private static function render_format_example( $format ) {
+		$names = array( __( 'Romeo and Juliet', 'fictopolis' ), __( 'Elizabeth and Darcy', 'fictopolis' ), __( 'Tristan and Isolde', 'fictopolis' ) );
+		?>
+		<span class="fictop-format-example fictop-format-example--<?php echo esc_attr( $format ); ?>" aria-hidden="true">
+			<?php if ( 'grid' === $format ) : ?>
+				<span>☑ <?php echo esc_html( $names[0] ); ?></span>
+				<span>☐ <?php echo esc_html( $names[1] ); ?></span>
+				<span>☑ <?php echo esc_html( $names[2] ); ?></span>
+			<?php elseif ( 'dropdown' === $format ) : ?>
+				<span class="fictop-format-field"><?php echo esc_html( $names[0] . ', ' . $names[2] ); ?> <span>▾</span></span>
+			<?php else : ?>
+				<span class="fictop-format-field"><span class="fictop-format-chosen"><?php echo esc_html( $names[0] ); ?> ×</span> <?php echo esc_html( mb_strtolower( mb_substr( $names[2], 0, 3 ) ) ); ?>|</span>
+				<span class="fictop-format-found"><?php echo esc_html( $names[2] ); ?></span>
+			<?php endif; ?>
+		</span>
+		<?php
 	}
 
 	/**

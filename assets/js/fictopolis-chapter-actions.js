@@ -64,7 +64,7 @@
 				})
 				.catch(function(error) {
 					console.error('Error checking last chapter:', error);
-					FictopFormMessages.show('error', FictopFormLabels.errorCheckingLastChapter, true);
+					FictopMessages.show('error', FictopFormLabels.errorCheckingLastChapter);
 				});
 			});
 		}

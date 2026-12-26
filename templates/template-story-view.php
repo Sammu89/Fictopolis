@@ -136,7 +136,6 @@ $story_post       = get_post();
 $is_story_author  = $story_post && fictop_effective_is_user_logged_in() && function_exists( 'fictop_user_is_story_author_or_coauthor' ) && fictop_user_is_story_author_or_coauthor( $story_post->ID, fictop_get_effective_current_user_id() );
 $is_story_blocked = $story_post && fictop_is_story_blocked( $story_post->ID );
 
-add_action( 'fictop_page_alerts', array( 'Fictop_Flash_Messages', 'render_messages' ) );
 add_action( 'fictop_page_alerts', function( $context ) use ( $story_post, $is_story_author, $is_story_blocked ) {
 	if ( 'view-story' !== $context || ! $story_post || 'fictopolis_story' !== $story_post->post_type ) {
 		return;
@@ -147,8 +146,7 @@ add_action( 'fictop_page_alerts', function( $context ) use ( $story_post, $is_st
 		) );
 	} elseif ( 'publish' !== $story_post->post_status ) {
 		?>
-		<div class="fictop-message fictop-message-warning fictop-draft-warning" role="status" aria-live="polite">
-			<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
+		<div class="fictop-message fictop-message-warning" role="status" aria-live="polite">
 			<span class="fictop-message-content">
 				<?php esc_html_e( 'This story is hidden from the public.', 'fictopolis' ); ?>
 			</span>

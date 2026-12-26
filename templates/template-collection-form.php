@@ -19,14 +19,12 @@ $collection_id = get_the_ID();
 if ( ! Fictop_Collections::can_manage( $collection_id, fictop_get_effective_current_user_id() ) ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content"><?php esc_html_e( 'You do not have permission to edit this collection.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
 	return;
 }
 
-add_action( 'fictop_page_alerts', array( 'Fictop_Flash_Messages', 'render_messages' ) );
 fictop_render_page_header( 'edit-collection', array( 'collection_id' => $collection_id ) );
 
 $entries    = Fictop_Collections::get_entries( $collection_id );

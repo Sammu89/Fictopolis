@@ -63,6 +63,10 @@ class Fictop_Home {
 				'label'       => __( 'Recently updated', 'fictopolis' ),
 				'description' => __( 'The 8 stories updated last.', 'fictopolis' ),
 			),
+			'all'      => array(
+				'label'       => __( 'See all the stories', 'fictopolis' ),
+				'description' => __( 'A large button that opens the list of all the stories, with the advanced search.', 'fictopolis' ),
+			),
 			'followed' => array(
 				'label'       => __( 'Most followed', 'fictopolis' ),
 				'description' => __( 'The 10 stories with the most followers, in a row.', 'fictopolis' ),
@@ -318,6 +322,27 @@ class Fictop_Home {
 	}
 
 	/**
+	 * Show the button to the list of all the stories.
+	 *
+	 * @return string HTML output.
+	 */
+	private static function render_all() {
+		$total = fictop_sort_story_ids_via_index( null, array(), 'updated', 1, 1 )['total'];
+		if ( ! $total ) {
+			return '';
+		}
+
+		return sprintf(
+			'<section class="fictop-home-all"><div><h2>%1$s</h2><p>%2$s</p></div><a class="fictop-button" href="%3$s">%4$s</a></section>',
+			/* translators: %s: number of stories */
+			esc_html( sprintf( _n( '%s story to read', '%s stories to read', $total, 'fictopolis' ), number_format_i18n( $total ) ) ),
+			esc_html__( 'Search by genre, status, age and much more.', 'fictopolis' ),
+			esc_url( fictop_get_story_archive_url() ),
+			esc_html__( 'See all the stories', 'fictopolis' )
+		);
+	}
+
+	/**
 	 * Show the stories with the most followers.
 	 *
 	 * @return string HTML output.
@@ -427,7 +452,7 @@ class Fictop_Home {
 	 */
 	private static function render_heading( $title, $sort ) {
 		return sprintf(
-			'<div class="fictop-section-heading"><h2>%1$s</h2><a href="%2$s">%3$s<span class="screen-reader-text">: %1$s</span></a></div>',
+			'<div class="fictop-section-heading"><h2>%1$s</h2><a class="fictop-button small secondary" href="%2$s">%3$s<span class="screen-reader-text">: %1$s</span></a></div>',
 			esc_html( $title ),
 			esc_url( add_query_arg( 'sort', $sort, fictop_get_story_archive_url() ) ),
 			esc_html__( 'See all', 'fictopolis' )

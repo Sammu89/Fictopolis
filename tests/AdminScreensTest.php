@@ -221,8 +221,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$_GET['s'] = get_userdata( $people['author'] )->user_email;
 		$html      = $this->render( array( 'Fictop_Users_Admin', 'render' ) );
 		$this->assertSame( 1, substr_count( $html, 'data-user-id=' ) );
-		$this->assertStringContainsString( '>1 story</a>', $html );
-		$this->assertStringContainsString( 'Joined today', $html );
+		$this->assertStringContainsString( '>1</a>', $html );
 		$this->assertStringContainsString( 'data-actions="moderator admin ban"', $html );
 	}
 
@@ -460,10 +459,14 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$draft   = self::factory()->post->create( array( 'post_type' => 'page', 'post_status' => 'draft' ) );
 		foreach ( array( 'stories', "page:$page_id", "page:$draft", 'other', 'wordpress_archive', 'fictopolis_page' ) as $value ) {
-			Fictop_URL_Config::save_first_page( $value );
-			$html     = $this->render( array( 'Fictop_URL_Config', 'render_first_page_select' ) );
-			$expected = in_array( $value, array( "page:$draft", 'other' ), true ) ? "page:$page_id" : $value;
-			$this->assertMatchesRegularExpression( '/value="' . $expected . '"\s+selected/', $html );
+			list( $choice, $chosen_page ) = array_pad( explode( ':', $value ), 2, 0 );
+			Fictop_URL_Config::save_first_page( $choice, (int) $chosen_page );
+			$html     = $this->render( array( 'Fictop_URL_Config', 'render_first_page_choice' ) );
+			$expected = in_array( $value, array( "page:$page_id", "page:$draft", 'other' ), true ) ? 'page' : $value;
+			$this->assertMatchesRegularExpression( '/value="' . $expected . '"\s+checked/', $html );
+			if ( 'page' === $expected ) {
+				$this->assertMatchesRegularExpression( '/value="' . $page_id . '"\s+selected/', $html );
+			}
 		}
 	}
 

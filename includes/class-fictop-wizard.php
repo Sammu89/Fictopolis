@@ -517,8 +517,8 @@ class Fictop_Wizard {
 	private function render_welcome_step() {
 		?>
 		<form id="fictop-wizard-form-step-1" class="fictop-wizard-form">
-			<h3><label for="fictop_first_page"><?php esc_html_e( 'What opens first', 'fictopolis' ); ?></label></h3>
-			<?php Fictop_URL_Config::render_first_page_select(); ?>
+			<h3><?php esc_html_e( 'What opens first', 'fictopolis' ); ?></h3>
+			<?php Fictop_URL_Config::render_first_page_choice(); ?>
 			<?php if ( Fictop_Menu::get_available_menus() ) : ?>
 				<?php $draft = get_option( 'fictop_wizard_draft', array() ); ?>
 				<h3><label for="fictop_menu_id"><?php esc_html_e( 'Add Fanfiction to a menu', 'fictopolis' ); ?></label></h3>
@@ -1252,7 +1252,7 @@ class Fictop_Wizard {
 
 		// Page that opens first
 		if ( isset( $_POST['fictop_first_page'] ) ) {
-			$step_data = Fictop_URL_Config::parse_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ) );
+			$step_data = Fictop_URL_Config::parse_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ), isset( $_POST['fictop_first_page_id'] ) ? absint( $_POST['fictop_first_page_id'] ) : 0 );
 		}
 
 		// Menu that receives the Fanfiction submenu

@@ -23,11 +23,7 @@
 	}
 
 	function showError(message) {
-		if (window.FictopMessages && typeof window.FictopMessages.error === 'function') {
-			window.FictopMessages.error(message);
-			return;
-		}
-		window.alert(message);
+		window.FictopMessages.show('error', message);
 	}
 
 	function handleInvitationResponse(button, response) {

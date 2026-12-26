@@ -309,7 +309,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 * @since 1.0.0
 	 * @since 1.2.0 Added block reason display
 	 * @param object $item Story item
-	 * @return string Publication status badge with icon
+	 * @return string Visible, Hidden, or Blocked with the reason
 	 */
 	public function column_publication( $item ) {
 		$post_status = $item->post_status;
@@ -320,18 +320,18 @@ class Fictop_Stories_Table extends WP_List_Table {
 			$reason_labels = self::get_block_reason_labels();
 			$reason_label = isset( $reason_labels[ $block_reason ] ) ? $reason_labels[ $block_reason ] : $block_reason;
 
-			$output = '<span class="fictop-badge fictop-badge--status is-danger fictop-status-blocked" data-badge-type="status" data-badge-scope="stories-table-status" data-status="blocked"><span class="dashicons dashicons-lock"></span> ' . __( 'Blocked', 'fictopolis' ) . '</span>';
+			$output = '<strong>' . esc_html__( 'Blocked', 'fictopolis' ) . '</strong>';
 			if ( $block_reason ) {
-				$output .= '<br><small class="block-reason" title="' . esc_attr( $reason_label ) . '">' . esc_html( $reason_label ) . '</small>';
+				$output .= '<br>' . esc_html( $reason_label );
 			}
 			return $output;
 		}
 
 		if ( 'publish' === $post_status ) {
-			return '<span class="fictop-badge fictop-badge--status is-success fictop-status-visible" data-badge-type="status" data-badge-scope="stories-table-status" data-status="visible"><span class="dashicons dashicons-yes-alt"></span> ' . __( 'Visible', 'fictopolis' ) . '</span>';
+			return esc_html__( 'Visible', 'fictopolis' );
 		}
 
-		return '<span class="fictop-badge fictop-badge--status is-muted fictop-status-hidden" data-badge-type="status" data-badge-scope="stories-table-status" data-status="hidden"><span class="dashicons dashicons-edit"></span> ' . __( 'Hidden', 'fictopolis' ) . '</span>';
+		return esc_html__( 'Hidden', 'fictopolis' );
 	}
 
 	/**

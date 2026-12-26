@@ -15,7 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! is_user_logged_in() ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content">
 			<?php esc_html_e( 'Please log in to edit your profile.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( wp_login_url( fictop_get_current_url() ) ); ?>" class="fictop-button"><?php esc_html_e( 'Login', 'fictopolis' ); ?></a>
@@ -40,34 +39,15 @@ $image_upload_enabled = ! empty( $image_upload_settings['enabled'] );
 <?php fictop_render_page_header( 'edit-profile' ); ?>
 
 <?php
-// Capture status messages to display below the form buttons.
-ob_start();
-// Success message from URL
-if ( isset( $_GET['updated'] ) && 'success' === $_GET['updated'] ) : ?>
-	<div class="fictop-message fictop-message-success" role="status">
-		<span class="fictop-message-icon" aria-hidden="true">✓</span>
-		<span class="fictop-message-content"><?php esc_html_e( 'Profile updated successfully.', 'fictopolis' ); ?></span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-<?php endif;
+if ( isset( $_GET['updated'] ) && 'success' === $_GET['updated'] ) {
+	Fictop_Flash_Messages::show_now( 'success', __( 'Profile updated successfully.', 'fictopolis' ) );
+}
 
 // Validation errors from transient
 $errors = get_transient( 'fictop_profile_errors_' . $current_user->ID );
 if ( $errors ) {
 	delete_transient( 'fictop_profile_errors_' . $current_user->ID );
-	?>
-	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">✕</span>
-		<span class="fictop-message-content">
-			<ul>
-				<?php foreach ( $errors as $error ) : ?>
-					<li><?php echo esc_html( $error ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		</span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-	<?php
+	Fictop_Flash_Messages::show_now( 'error', '', $errors );
 }
 
 /**
@@ -77,7 +57,6 @@ if ( $errors ) {
  * @param WP_User $current_user The current user object.
  */
 do_action( 'fictop_profile_form_messages', $current_user );
-$fictop_profile_messages_markup = ob_get_clean();
 ?>
 
 <p><?php esc_html_e( 'Update your author profile information.', 'fictopolis' ); ?></p>
@@ -255,8 +234,6 @@ $fictop_profile_messages_markup = ob_get_clean();
 				</a>
 			</div>
 		</form>
-		<!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
-		<?php echo $fictop_profile_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 	</div>
 </section>
 

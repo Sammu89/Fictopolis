@@ -70,8 +70,9 @@ class Fictop_Options_Admin {
 			case 'general':
 				$first_page = array(
 					'first_page' => array(
-						'type'  => 'page',
-						'label' => __( 'Page', 'fictopolis' ),
+						'type'   => 'page',
+						'label'  => __( 'The first page that visitors see', 'fictopolis' ),
+						'render' => array( 'Fictop_URL_Config', 'render_first_page_address' ),
 					),
 				);
 				if ( ! Fictop_Home::is_in_main_page() ) {
@@ -84,7 +85,7 @@ class Fictop_Options_Admin {
 				}
 				$sections = array(
 					'first'    => array(
-						'title'   => __( 'What opens first', 'fictopolis' ),
+						'title'   => __( 'Home page', 'fictopolis' ),
 						'link'    => array( Fictop_Customizer::get_url( 'home' ), __( 'Choose the blocks of the home page', 'fictopolis' ) ),
 						'options' => $first_page,
 					),
@@ -577,7 +578,7 @@ class Fictop_Options_Admin {
 				Fictop_Usage_Statistics::set_allowed( ! empty( $submitted[ $key ] ) );
 			} elseif ( 'page' === $option['type'] ) {
 				if ( isset( $submitted[ $key ] ) && is_string( $submitted[ $key ] ) ) {
-					Fictop_URL_Config::save_first_page( sanitize_text_field( $submitted[ $key ] ) );
+					Fictop_URL_Config::save_first_page( sanitize_text_field( $submitted[ $key ] ), isset( $submitted['first_page_id'] ) && is_scalar( $submitted['first_page_id'] ) ? absint( $submitted['first_page_id'] ) : 0 );
 				}
 			} elseif ( 'use_home_blocks' === $key ) {
 				// It comes after the first page, so it wins over it.
@@ -661,7 +662,7 @@ class Fictop_Options_Admin {
 	 */
 	private static function render_option( $key, $option, $settings ) {
 		$is_disabled = ! empty( $option['disabled'] );
-		$has_group   = in_array( $option['type'], array( 'numbers', 'choice' ), true );
+		$has_group   = in_array( $option['type'], array( 'numbers', 'choice', 'page' ), true );
 		?>
 		<div class="fictop-option<?php echo isset( $option['parent'] ) ? ' fictop-option--child' : ''; ?>"<?php echo isset( $option['parent'] ) ? ' data-fictop-parent="' . esc_attr( $option['parent'] ) . '" data-fictop-parent-value="' . esc_attr( $option['parent_value'] ?? '1' ) . '"' : ''; ?>>
 			<div class="fictop-option-text">
@@ -763,7 +764,7 @@ class Fictop_Options_Admin {
 				break;
 
 			case 'page':
-				Fictop_URL_Config::render_first_page_select( $name );
+				Fictop_URL_Config::render_first_page_choice( $name, 'fictop_settings[first_page_id]' );
 				break;
 
 			case 'hour':

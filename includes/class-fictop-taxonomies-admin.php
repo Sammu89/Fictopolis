@@ -60,44 +60,39 @@ class Fictop_Taxonomies_Admin {
 	/**
 	 * Get the classifications that the plugin brings.
 	 *
-	 * Keys: label, rule, text, option (setting that turns it on, if it is optional) and shortcodes.
+	 * Keys: label, rule, text and option (setting that turns it on, if it is optional).
 	 *
 	 * @return array<string,array>
 	 */
 	private static function get_classifications() {
 		return array(
 			'genres'    => array(
-				'label'      => __( 'Genres', 'fictopolis' ),
-				'rule'       => __( 'Required. The author can choose several.', 'fictopolis' ),
-				'text'       => __( 'The kind of story.', 'fictopolis' ),
-				'shortcodes' => array( 'story-genres-pills' ),
+				'label'  => __( 'Genres', 'fictopolis' ),
+				'rule'   => __( 'Required. The author can choose several.', 'fictopolis' ),
+				'text'   => __( 'The kind of story.', 'fictopolis' ),
 			),
 			'status'    => array(
-				'label'      => __( 'Status', 'fictopolis' ),
-				'rule'       => __( 'Required. The author chooses only one.', 'fictopolis' ),
-				'text'       => __( 'It says if the story is still being written.', 'fictopolis' ),
-				'shortcodes' => array( 'story-status' ),
+				'label'  => __( 'Status', 'fictopolis' ),
+				'rule'   => __( 'Required. The author chooses only one.', 'fictopolis' ),
+				'text'   => __( 'It says if the story is still being written.', 'fictopolis' ),
 			),
 			'warnings'  => array(
-				'label'      => __( 'Warnings and age rating', 'fictopolis' ),
-				'rule'       => __( 'Optional. The author can choose several.', 'fictopolis' ),
-				'text'       => __( 'They tell readers what they will find. The age of the story is the one of its highest warning: a warning for 16+ makes the story 16+.', 'fictopolis' ),
-				'option'     => 'enable_warnings',
-				'shortcodes' => array( 'story-warnings', 'story-age-badge' ),
+				'label'  => __( 'Warnings and age rating', 'fictopolis' ),
+				'rule'   => __( 'Optional. The author can choose several.', 'fictopolis' ),
+				'text'   => __( 'They tell readers what they will find. The age of the story is the one of its highest warning: a warning for 16+ makes the story 16+.', 'fictopolis' ),
+				'option' => 'enable_warnings',
 			),
 			'fandoms'   => array(
-				'label'      => __( 'Fandoms', 'fictopolis' ),
-				'rule'       => __( 'Optional. The author can choose several.', 'fictopolis' ),
-				'text'       => __( 'The book, series, film or game that the story comes from. Turn it off if your site only has original stories.', 'fictopolis' ),
-				'option'     => 'enable_fandom_classification',
-				'shortcodes' => array( 'story-fandoms' ),
+				'label'  => __( 'Fandoms', 'fictopolis' ),
+				'rule'   => __( 'Optional. The author can choose several.', 'fictopolis' ),
+				'text'   => __( 'The book, series, film or game that the story comes from. Turn it off if your site only has original stories.', 'fictopolis' ),
+				'option' => 'enable_fandom_classification',
 			),
 			'languages' => array(
-				'label'      => __( 'Languages', 'fictopolis' ),
-				'rule'       => __( 'Optional. The author chooses only one.', 'fictopolis' ),
-				'text'       => __( 'The language of the story. The same story can have translations, with links between them. Turn it off if your site has only one language.', 'fictopolis' ),
-				'option'     => 'enable_language_classification',
-				'shortcodes' => array( 'story-language' ),
+				'label'  => __( 'Languages', 'fictopolis' ),
+				'rule'   => __( 'Optional. The author chooses only one.', 'fictopolis' ),
+				'text'   => __( 'The language of the story. The same story can have translations, with links between them. Turn it off if your site has only one language.', 'fictopolis' ),
+				'option' => 'enable_language_classification',
 			),
 		);
 	}
@@ -224,7 +219,7 @@ class Fictop_Taxonomies_Admin {
 							<p><?php echo esc_html( $classification['text'] . ' ' . $classification['rule'] ); ?></p>
 							<?php
 							if ( $is_on ) {
-								self::render_details( self::get_details( $tab ), $classification['shortcodes'] );
+								self::render_details( self::get_details( $tab ) );
 							}
 							?>
 						</div>
@@ -261,7 +256,7 @@ class Fictop_Taxonomies_Admin {
 							}
 							?>
 						</p>
-						<?php self::render_details( self::get_details( $tab, $taxonomy ), array( 'story-' . $taxonomy['slug'] ) ); ?>
+						<?php self::render_details( self::get_details( $tab, $taxonomy ) ); ?>
 					</div>
 					<div class="fictop-option-control">
 						<a class="button" href="<?php echo esc_url( self::get_url( $tab ) ); ?>"><?php esc_html_e( 'Manage', 'fictopolis' ); ?><span class="screen-reader-text"> <?php echo esc_html( $taxonomy['name'] ); ?></span></a>
@@ -356,13 +351,12 @@ class Fictop_Taxonomies_Admin {
 	}
 
 	/**
-	 * Show the number of options, the address and the shortcodes of a classification.
+	 * Show the number of options and the address of a classification.
 	 *
-	 * @param array    $details    Details, from get_details().
-	 * @param string[] $shortcodes Shortcodes.
+	 * @param array $details Details, from get_details().
 	 * @return void
 	 */
-	private static function render_details( $details, $shortcodes ) {
+	private static function render_details( $details ) {
 		?>
 		<p class="fictop-option-example">
 			<?php
@@ -374,16 +368,12 @@ class Fictop_Taxonomies_Admin {
 			}
 			?>
 		</p>
-		<p class="fictop-classification-codes">
-			<?php if ( $details['url'] ) : ?>
+		<?php if ( $details['url'] ) : ?>
+			<p class="fictop-classification-address">
 				<?php esc_html_e( 'Address:', 'fictopolis' ); ?>
-				<a href="<?php echo esc_url( $details['url'] ); ?>" target="_blank"><?php echo esc_html( urldecode( $details['url'] ) ); ?></a><br>
-			<?php endif; ?>
-			<?php esc_html_e( 'Shortcode:', 'fictopolis' ); ?>
-			<?php foreach ( $shortcodes as $shortcode ) : ?>
-				<code>[<?php echo esc_html( $shortcode ); ?>]</code>
-			<?php endforeach; ?>
-		</p>
+				<a href="<?php echo esc_url( $details['url'] ); ?>" target="_blank"><?php echo esc_html( urldecode( $details['url'] ) ); ?></a>
+			</p>
+		<?php endif; ?>
 		<?php
 	}
 

@@ -241,7 +241,7 @@
 		openModerationMessageModal: function($button) {
 			const $modal = $('#fictop-mod-message-modal');
 			if (!$modal.length) {
-				this.showError($button, this.strings.modMessageError || this.strings.error);
+				this.showError(this.strings.modMessageError || this.strings.error);
 				return;
 			}
 
@@ -610,13 +610,13 @@
 			const originalLabel = $button.text();
 
 			if (!chapterId) {
-				this.showError($controls, this.strings.error);
+				this.showError(this.strings.error);
 				return;
 			}
 
 			if (shouldBlock) {
 				if (!blockReason) {
-					this.showError($controls, this.strings.chapterBlockReasonRequired || this.strings.error);
+					this.showError(this.strings.chapterBlockReasonRequired || this.strings.error);
 					return;
 				}
 
@@ -642,11 +642,11 @@
 			}).done(function(response) {
 				if (response && response.success) {
 					self.applyChapterBlockState(chapterId, response.data || {});
-					self.showSuccess($controls, (response.data && response.data.message) || self.strings.modMessageSent || 'Success');
+					self.showSuccess((response.data && response.data.message) || self.strings.modMessageSent || 'Success');
 					return;
 				}
 
-				self.showError($controls, (response && response.data && response.data.message) || self.strings.error);
+				self.showError((response && response.data && response.data.message) || self.strings.error);
 				$button.prop('disabled', false).text(originalLabel);
 			}).fail(function(xhr) {
 				self.handleAjaxError(xhr, $controls);
@@ -788,7 +788,7 @@
 				const targetName = String($button.data('target-name') || '').trim();
 
 				if (!userId || !nonce) {
-					self.showError($button, self.strings.error);
+					self.showError(self.strings.error);
 					return;
 				}
 
@@ -830,12 +830,12 @@
 							.prop('disabled', false)
 							.text(nextBanned ? unbanLabel : banLabel);
 
-						self.showSuccess($button, (response.data && response.data.message) || (nextBanned ? __('User blocked.', 'fictopolis') : __('User unblocked.', 'fictopolis')));
+						self.showSuccess((response.data && response.data.message) || (nextBanned ? __('User blocked.', 'fictopolis') : __('User unblocked.', 'fictopolis')));
 						return;
 					}
 
 					$button.prop('disabled', false).text(originalLabel);
-					self.showError($button, (response && response.data && response.data.message) || self.strings.error);
+					self.showError((response && response.data && response.data.message) || self.strings.error);
 				}).fail(function(xhr) {
 					$button.prop('disabled', false).text(originalLabel);
 					self.handleAjaxError(xhr, $button);
@@ -934,7 +934,7 @@
 				const email = $modal.find('#fictop-follow-email-input').val().trim();
 
 				if (!self.validateEmail(email)) {
-					self.showError($modal.find('.fictop-modal-content'), __('Please enter a valid email address.', 'fictopolis'));
+					self.showError(__('Please enter a valid email address.', 'fictopolis'));
 					return;
 				}
 
@@ -1332,7 +1332,7 @@
 
 			if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
 				navigator.clipboard.writeText(url).then(function() {
-					self.showSuccess($button, self.strings.copiedLink || 'Copied link.');
+					self.showSuccess(self.strings.copiedLink || 'Copied link.');
 				}).catch(function(err) {
 					self.showPromptCopy(url, $button);
 				});
@@ -1364,14 +1364,14 @@
 			try {
 				copied = document.execCommand('copy');
 				if (copied) {
-					this.showSuccess($button, this.strings.copiedLink || 'Copied link.');
+					this.showSuccess(this.strings.copiedLink || 'Copied link.');
 				}
 			} catch (err) {
 			}
 
 			if (!copied) {
 				const promptText = this.strings.copyThisLinkPrompt || 'Copy this link:';
-				alert(promptText + '\n\n' + url);
+				window.FictopMessages.show('info', promptText + '\n' + url);
 			}
 
 			$temp.remove();
@@ -1398,12 +1398,12 @@
 			}
 
 			if (!contentId || !reportType) {
-				self.showError($button, self.strings.error);
+				self.showError(self.strings.error);
 				return;
 			}
 
 			if (self.isReportLocked($button)) {
-				self.showError($button, self.strings.reportAlreadySubmitted || self.strings.error);
+				self.showError(self.strings.reportAlreadySubmitted || self.strings.error);
 				self.applyReportButtonState($button);
 				return;
 			}
@@ -1514,7 +1514,7 @@
 	openReportModal: function(contentId, reportType, $button) {
 		const $modal = $('#fictop-report-modal');
 		if (!$modal.length) {
-			this.showError($button, this.strings.error);
+			this.showError(this.strings.error);
 			return;
 		}
 
@@ -1563,32 +1563,19 @@
 	},
 
 	/**
-	 * Initialize login-required buttons (show balloon on hover)
+	 * Say why a button that needs an account does nothing
 	 */
 	initLoginRequiredButtons: function() {
-		// Show balloon on mouseenter for disabled buttons with login message
-		$(document).on('mouseenter', '.fictop-button.requires-login', function() {
-			const $button = $(this);
-			const message = $button.data('login-message');
-
-			if (message && typeof BalloonNotification !== 'undefined') {
-				BalloonNotification.show(message, 'info');
+		// Before every other click handler: the button must do nothing else.
+		document.addEventListener('click', function(e) {
+			const button = e.target.closest('.fictop-button.requires-login');
+			if (!button) {
+				return;
 			}
-		});
-
-		// Hide balloon on mouseleave
-		$(document).on('mouseleave', '.fictop-button.requires-login', function() {
-			if (typeof BalloonNotification !== 'undefined') {
-				BalloonNotification.hide();
-			}
-		});
-
-		// Prevent click on disabled buttons
-		$(document).on('click', '.fictop-button.requires-login', function(e) {
 			e.preventDefault();
-			e.stopPropagation();
-			return false;
-		});
+			e.stopImmediatePropagation();
+			window.FictopMessages.show('info', button.dataset.loginMessage);
+		}, true);
 	},
 
 		/**
@@ -1635,12 +1622,12 @@
 							});
 						}
 
-						self.showSuccess($button, response.data.message || (isFollowed ? self.strings.followAdded : self.strings.followRemoved));
+						self.showSuccess(response.data.message || (isFollowed ? self.strings.followAdded : self.strings.followRemoved));
 					} else {
 						// Revert optimistic update + localStorage
 						self.revertFollowLocal($button, wasFollowed);
 						self.updateBadges();
-						self.showError($button, response.data.message || self.strings.error);
+						self.showError(response.data.message || self.strings.error);
 					}
 				},
 				error: function(xhr) {
@@ -1863,7 +1850,7 @@
 					}
 					self.closeReportModal();
 					if ($button && $button.length) {
-						self.showSuccess($button, response.data.message || self.strings.reportSubmitted || 'Report submitted successfully. Thank you!');
+						self.showSuccess(response.data.message || self.strings.reportSubmitted || 'Report submitted successfully. Thank you!');
 					}
 				} else {
 					self.showReportFormMessage('error', response.data.message || self.strings.error);
@@ -2021,52 +2008,22 @@
 				message = this.strings.loginRequired;
 			}
 
-			this.showError($element, message);
+			this.showError(message);
 		},
 
 		/**
 		 * Show success message
 		 */
-		showSuccess: function($element, message) {
-			this.showNotification($element, message, 'success');
+		showSuccess: function(message) {
+			window.FictopMessages.show('success', message);
 		},
 
 		/**
 		 * Show error message
 		 */
-		showError: function($element, message) {
-			this.showNotification($element, message, 'error');
+		showError: function(message) {
+			window.FictopMessages.show('error', message);
 		},
-
-		/**
-		 * Show notification (success or error)
-		 */
-	showNotification: function($element, message, type) {
-		// Use BalloonNotification if available (from fictopolis-frontend.js)
-		if (typeof window.BalloonNotification !== 'undefined') {
-			window.BalloonNotification.show($element, message, type, Math.max(3000, message.length * 60));
-		} else {
-			// Fallback: Create inline notification (old behavior)
-			// Remove existing notifications
-			$element.find('.fictop-notification').remove();
-
-			// Create notification
-			const $notification = $('<div></div>')
-				.addClass('fictop-notification')
-				.addClass('fictop-notification-' + type)
-				.text(message);
-
-			// Insert after element
-			$element.after($notification);
-
-			// Auto-hide after 3 seconds
-			setTimeout(function() {
-				$notification.fadeOut(300, function() {
-					$(this).remove();
-				});
-			}, 3000);
-		}
-	},
 
 		/**
 		 * Validate email address
@@ -3603,12 +3560,12 @@
 						}
 					} else {
 						var msg = response.data && response.data.message ? response.data.message : (fictopAjax.strings.error || 'An error occurred.');
-						FictopInteractions.showError($btn, msg);
+						FictopInteractions.showError(msg);
 					}
 				},
 				error: function() {
 					$btn.removeClass('fictop-loading');
-					FictopInteractions.showError($btn, fictopAjax.strings.error || 'An error occurred.');
+					FictopInteractions.showError(fictopAjax.strings.error || 'An error occurred.');
 				}
 			});
 		}

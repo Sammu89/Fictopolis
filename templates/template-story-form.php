@@ -20,7 +20,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! is_user_logged_in() ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content">
 			<?php esc_html_e( 'You must be logged in to create or edit stories.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( wp_login_url( fictop_get_current_url() ) ); ?>" class="fictop-button">
@@ -36,7 +35,6 @@ $fictop_story_form_user = wp_get_current_user();
 if ( in_array( 'fictopolis_banned_user', (array) $fictop_story_form_user->roles, true ) ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content">
 			<?php esc_html_e( 'Your account is suspended. You can view your stories, but you cannot create or edit them.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button">
@@ -68,7 +66,6 @@ if ( $is_edit_mode ) {
 	if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
 		?>
 		<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-			<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 			<span class="fictop-message-content">
 				<?php esc_html_e( 'Story not found.', 'fictopolis' ); ?>
 				<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button">
@@ -84,7 +81,6 @@ if ( $is_edit_mode ) {
 	if ( ! current_user_can( 'edit_fictopolis_story', $story_id ) ) {
 		?>
 		<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-			<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 			<span class="fictop-message-content">
 				<?php esc_html_e( 'Access Denied: You do not have permission to edit this story.', 'fictopolis' ); ?>
 				<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button">
@@ -117,7 +113,6 @@ if ( $is_edit_mode ) {
 	if ( ! current_user_can( 'edit_fictopolis_stories' ) ) {
 		?>
 		<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-			<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 			<span class="fictop-message-content"><?php esc_html_e( 'Access Denied: You do not have permission to create stories.', 'fictopolis' ); ?></span>
 		</div>
 		<?php
@@ -146,68 +141,27 @@ fictop_render_page_header( 'edit-story', array(
 ) );
 ?>
 
-<?php ob_start(); ?>
-<!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
-<div id="fictop-messages" class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
 <?php
-// Messages from the previous request.
-Fictop_Flash_Messages::render_messages();
+if ( isset( $_GET['success'] ) && 'true' === $_GET['success'] ) {
+	Fictop_Flash_Messages::show_now( 'success', __( 'Story updated successfully!', 'fictopolis' ) );
+}
 
-// Success message from URL
-if ( isset( $_GET['success'] ) && $_GET['success'] === 'true' ) : ?>
-	<div class="fictop-message fictop-message-success" role="status">
-		<span class="fictop-message-icon" aria-hidden="true">✓</span>
-		<span class="fictop-message-content"><?php esc_html_e( 'Story updated successfully!', 'fictopolis' ); ?></span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-<?php endif;
-
-// Error message from URL
-if ( isset( $_GET['error'] ) ) : ?>
-	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">✕</span>
-		<span class="fictop-message-content"><?php echo esc_html( sanitize_text_field( wp_unslash( $_GET['error'] ) ) ); ?></span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-<?php endif;
+if ( isset( $_GET['error'] ) ) {
+	Fictop_Flash_Messages::show_now( 'error', sanitize_text_field( wp_unslash( $_GET['error'] ) ) );
+}
 
 // Validation errors from transient
 $errors = get_transient( 'fictop_story_errors_' . get_current_user_id() );
 if ( $errors ) {
 	delete_transient( 'fictop_story_errors_' . get_current_user_id() );
-	?>
-	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">✕</span>
-		<span class="fictop-message-content">
-			<ul>
-				<?php foreach ( $errors as $error ) : ?>
-					<li><?php echo esc_html( $error ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		</span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-	<?php
+	Fictop_Flash_Messages::show_now( 'error', '', $errors );
 }
 
 // Pre-save validation errors
 $validation_errors = $is_edit_mode ? get_transient( 'fictop_story_validation_errors_' . get_current_user_id() . '_' . $story_id ) : false;
 if ( $validation_errors ) {
 	delete_transient( 'fictop_story_validation_errors_' . get_current_user_id() . '_' . $story_id );
-	?>
-	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">✕</span>
-		<span class="fictop-message-content">
-			<p><strong><?php echo esc_html( fictop_get_validation_error_heading( 'story' ) ); ?></strong></p>
-			<ul>
-				<?php foreach ( $validation_errors as $error ) : ?>
-					<li><?php echo esc_html( $error ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		</span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-	<?php
+	Fictop_Flash_Messages::show_now( 'error', fictop_get_validation_error_heading( 'story' ), $validation_errors );
 }
 
 /**
@@ -218,10 +172,6 @@ if ( $validation_errors ) {
  * @param bool $is_edit_mode Whether we're in edit mode.
  */
 do_action( 'fictop_story_form_messages', $story_id, $is_edit_mode );
-?>
-</div>
-<?php
-$fictop_story_messages_markup = ob_get_clean();
 ?>
 <?php
 if ( $is_edit_mode ) {
@@ -1242,14 +1192,10 @@ if ( $is_edit_mode ) {
 
 							<!-- Warning: shown when story is hidden and has no published chapters -->
 							<?php if ( ! $is_correction && ! $is_published && ! $has_published_chapters ) : ?>
-								<div class="fictop-message fictop-message-warning">
-									<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
-									<span class="fictop-message-content"><?php esc_html_e( 'To make the story visible, you need to make at least one chapter visible.', 'fictopolis' ); ?></span>
-								</div>
+								<p class="fictop-field-description"><?php esc_html_e( 'To make the story visible, you need to make at least one chapter visible.', 'fictopolis' ); ?></p>
 							<?php endif; ?>
 						<?php endif; ?>
 					</div>
-					<?php echo $fictop_story_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 				</form>
 			</div>
 		</section>

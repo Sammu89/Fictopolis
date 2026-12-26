@@ -43,17 +43,13 @@ class Fictop_Layouts {
 	 */
 	public static function get_pages() {
 		$list_layouts = array(
-			'cards'  => array(
+			'cards' => array(
 				'label'       => __( 'Cards', 'fictopolis' ),
-				'description' => __( 'Covers side by side, with the main information below.', 'fictopolis' ),
+				'description' => __( 'Covers side by side, with the main information below. Further down you choose what stays only in Details.', 'fictopolis' ),
 			),
-			'rows'   => array(
+			'rows'  => array(
 				'label'       => __( 'Rows', 'fictopolis' ),
 				'description' => __( 'One story per row, with a small cover and the summary.', 'fictopolis' ),
-			),
-			'covers' => array(
-				'label'       => __( 'Covers', 'fictopolis' ),
-				'description' => __( 'Large covers with little text. The fandoms and the words move to Details.', 'fictopolis' ),
 			),
 		);
 

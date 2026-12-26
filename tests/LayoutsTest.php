@@ -12,7 +12,7 @@ class LayoutsTest extends Fictop_Test_Case {
 				'story'      => 'light',
 				'chapter'    => 'custom',
 				'list'       => array( 'rows' ),
-				'list_phone' => 'covers',
+				'list_phone' => 'rows',
 				'other'      => 'rows',
 			)
 		);
@@ -22,7 +22,7 @@ class LayoutsTest extends Fictop_Test_Case {
 				'chapter'    => 'centred',
 				'profile'    => 'standard',
 				'list'       => 'cards',
-				'list_phone' => 'covers',
+				'list_phone' => 'rows',
 			),
 			$layouts
 		);
@@ -151,8 +151,5 @@ class LayoutsTest extends Fictop_Test_Case {
 
 		Fictop_Layouts::set( 'list_phone', 'rows' );
 		$this->assertStringContainsString( 'search-story-card-teaser', fictop_get_story_card_html( $story_id ) );
-
-		Fictop_Layouts::set( 'list_phone', 'covers' );
-		$this->assertStringNotContainsString( 'search-story-card-teaser', fictop_get_story_card_html( $story_id ) );
 	}
 }

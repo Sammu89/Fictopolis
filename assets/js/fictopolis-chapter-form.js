@@ -544,7 +544,7 @@
 
 				if (textContent.length === 0) {
 					e.preventDefault();
-					FictopFormMessages.show('error', __('Please enter content for your chapter.', 'fictopolis'), true);
+					FictopMessages.show('error', __('Please enter content for your chapter.', 'fictopolis'));
 					// Try to focus the editor
 					if (typeof tinymce !== 'undefined' && tinymce.get('fictop_chapter_content')) {
 						tinymce.get('fictop_chapter_content').focus();
@@ -605,11 +605,11 @@
 						} else {
 							errorMessage = data.message || __('Failed to save chapter. Please try again.', 'fictopolis');
 						}
-						FictopFormMessages.show('error', errorMessage, true);
+						FictopMessages.show('error', errorMessage);
 						return;
 					}
 
-					FictopFormMessages.show('success', data.message || __('Chapter saved successfully.', 'fictopolis'), false);
+					FictopMessages.show('success', data.message || __('Chapter saved successfully.', 'fictopolis'));
 
 					if (!isEditMode && data.chapter_id) {
 						moveChapterFormToEditMode(data.chapter_id, data.edit_nonce || '');
@@ -669,16 +669,16 @@
 					}
 
 					if (data.story_auto_drafted) {
-						FictopFormMessages.show('error', __('Story was automatically hidden because this was its last visible chapter, prologue, or epilogue.', 'fictopolis'), true);
+						FictopMessages.show('warning', __('Story was automatically hidden because this was its last visible chapter, prologue, or epilogue.', 'fictopolis'));
 					}
 
 					if (data.is_first_published_chapter) {
-						FictopFormMessages.show('success', __('This is your first visible chapter, prologue, or epilogue. You can now make your story visible.', 'fictopolis'), false);
+						FictopMessages.show('success', __('This is your first visible chapter, prologue, or epilogue. You can now make your story visible.', 'fictopolis'));
 					}
 				})
 				.catch(function(error) {
 					console.error('Error saving chapter via AJAX:', error);
-					FictopFormMessages.show('error', __('An unexpected error occurred while saving the chapter.', 'fictopolis'), true);
+					FictopMessages.show('error', __('An unexpected error occurred while saving the chapter.', 'fictopolis'));
 				})
 				.finally(function() {
 					allSubmitButtons.forEach(function(button) {

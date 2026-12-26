@@ -183,55 +183,97 @@ class Fictop_URL_Config {
 	}
 
 	/**
-	 * Show the choice of the page that opens first.
+	 * Show the choice of the page that opens first, with the address where it opens.
 	 *
 	 * @since 1.0.59
-	 * @param string $name Name of the field.
+	 * @param string $name      Name of the field.
+	 * @param string $page_name Name of the field with the page, for "Another page".
 	 * @return void
 	 */
-	public static function render_first_page_select( $name = 'fictop_first_page' ) {
+	public static function render_first_page_choice( $name = 'fictop_first_page', $page_name = 'fictop_first_page_id' ) {
 		$current = get_option( 'fictop_homepage_source', 'fictopolis_page' );
+		$page_id = 0;
 		if ( 'stories_homepage' === get_option( 'fictop_main_page_mode', 'custom_homepage' ) ) {
 			$current = 'stories';
 		} elseif ( 'existing_page' === $current ) {
-			$current = 'page:' . (int) get_option( 'fictop_homepage_source_id', 0 );
+			$current = 'page';
+			$page_id = (int) get_option( 'fictop_homepage_source_id', 0 );
 		}
-		$choices = array(
-			'fictopolis_page'   => __( 'The home page of the stories', 'fictopolis' ),
-			'stories'           => __( 'The list of all the stories', 'fictopolis' ),
-			'wordpress_archive' => __( 'The posts of WordPress', 'fictopolis' ),
-		);
 		$pages   = get_pages(
 			array(
 				'exclude'     => array_values( get_option( 'fictop_system_page_ids', array() ) ),
 				'sort_column' => 'post_title',
 			)
 		);
+		$choices = array(
+			'fictopolis_page'   => array( __( 'The home page of Fictopolis', 'fictopolis' ), __( 'Made of blocks: featured stories, recently updated, most followed, a search and a button to see all the stories. You choose the blocks and their order.', 'fictopolis' ) ),
+			'stories'           => array( __( 'The list of all the stories', 'fictopolis' ), __( 'Visitors go straight to the list, with the advanced search at the top.', 'fictopolis' ) ),
+			'page'              => array( __( 'A page that you already have', 'fictopolis' ), __( 'One that you wrote in WordPress. To show the blocks of Fictopolis in it, write [fictop-home] where you want them.', 'fictopolis' ) ),
+			'wordpress_archive' => array( __( 'The posts of WordPress', 'fictopolis' ), __( 'For a site that is mostly a blog. The stories stay one click away, in the menu.', 'fictopolis' ) ),
+		);
+		if ( ! $pages ) {
+			unset( $choices['page'] );
+		}
 		?>
-		<select id="fictop_first_page" name="<?php echo esc_attr( $name ); ?>">
-			<?php foreach ( $choices as $value => $label ) : ?>
-				<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $current, $value ); ?>><?php echo esc_html( $label ); ?></option>
+		<fieldset class="fictop-choices">
+			<legend class="screen-reader-text"><?php esc_html_e( 'What opens first', 'fictopolis' ); ?></legend>
+			<?php foreach ( $choices as $value => $texts ) : ?>
+				<label>
+					<input type="radio" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $current, $value ); ?>>
+					<span>
+						<?php echo esc_html( $texts[0] ); ?>
+						<span class="description"><?php echo esc_html( $texts[1] ); ?></span>
+					</span>
+				</label>
+				<?php if ( 'page' === $value ) : ?>
+					<select class="fictop-first-page-select" name="<?php echo esc_attr( $page_name ); ?>" aria-label="<?php echo esc_attr( $texts[0] ); ?>">
+						<?php foreach ( $pages as $page ) : ?>
+							<option value="<?php echo esc_attr( $page->ID ); ?>" <?php selected( $page_id, $page->ID ); ?>><?php echo esc_html( get_the_title( $page ) ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				<?php endif; ?>
 			<?php endforeach; ?>
-			<?php if ( $pages ) : ?>
-				<optgroup label="<?php esc_attr_e( 'Another page of the site', 'fictopolis' ); ?>">
-					<?php foreach ( $pages as $page ) : ?>
-						<option value="page:<?php echo esc_attr( $page->ID ); ?>" <?php selected( $current, 'page:' . $page->ID ); ?>><?php echo esc_html( get_the_title( $page ) ); ?></option>
-					<?php endforeach; ?>
-				</optgroup>
-			<?php endif; ?>
-		</select>
-		<p class="description"><?php esc_html_e( 'The first page that visitors see. When the pages of the stories are in a folder, it is the first page of that folder.', 'fictopolis' ); ?></p>
+		</fieldset>
 		<?php
+	}
+
+	/**
+	 * Say at which address the first page opens, and how to make it the front page of the whole site.
+	 *
+	 * @since 1.0.86
+	 * @return void
+	 */
+	public static function render_first_page_address() {
+		$is_in_folder = (bool) get_option( 'fictop_use_base_slug', 1 );
+		$url          = $is_in_folder ? fictop_get_main_url() : home_url( '/' );
+		if ( '' === (string) $url ) {
+			return;
+		}
+		?>
+		<p>
+			<?php esc_html_e( 'It opens at:', 'fictopolis' ); ?>
+			<a href="<?php echo esc_url( $url ); ?>" target="_blank"><?php echo esc_html( urldecode( $url ) ); ?></a>
+		</p>
+		<?php if ( $is_in_folder ) : ?>
+			<p>
+				<?php esc_html_e( 'The pages of the stories are in a folder, so the front page of your site stays as it is. To open the stories as soon as someone enters the site, take the folder out of the addresses.', 'fictopolis' ); ?>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=addresses' ) ); ?>"><?php esc_html_e( 'Open the addresses', 'fictopolis' ); ?></a>
+			</p>
+		<?php else : ?>
+			<p><?php esc_html_e( 'It is the front page of the whole site. Saving here also changes the one that is in WordPress, in Settings > Reading.', 'fictopolis' ); ?></p>
+			<?php
+		endif;
 	}
 
 	/**
 	 * Read the choice of the page that opens first.
 	 *
 	 * @since 1.0.59
-	 * @param string $value Choice.
+	 * @param string $value   Choice.
+	 * @param int    $page_id Page, when the choice is 'page'.
 	 * @return array Mode, source and page. Empty when there is no such choice.
 	 */
-	public static function parse_first_page( $value ) {
+	public static function parse_first_page( $value, $page_id = 0 ) {
 		$choice = array(
 			'main_page_mode'     => 'stories' === $value ? 'stories_homepage' : 'custom_homepage',
 			'homepage_source'    => 'fictopolis_page',
@@ -239,12 +281,12 @@ class Fictop_URL_Config {
 		);
 		if ( 'wordpress_archive' === $value ) {
 			$choice['homepage_source'] = 'wordpress_archive';
-		} elseif ( preg_match( '/^page:(\d+)$/', $value, $matches ) ) {
-			if ( 'page' !== get_post_type( (int) $matches[1] ) || 'publish' !== get_post_status( (int) $matches[1] ) ) {
+		} elseif ( 'page' === $value ) {
+			if ( ! $page_id || 'page' !== get_post_type( $page_id ) || 'publish' !== get_post_status( $page_id ) ) {
 				return array();
 			}
 			$choice['homepage_source']    = 'existing_page';
-			$choice['homepage_source_id'] = (int) $matches[1];
+			$choice['homepage_source_id'] = $page_id;
 		} elseif ( ! in_array( $value, array( 'stories', 'fictopolis_page' ), true ) ) {
 			return array();
 		}
@@ -255,12 +297,13 @@ class Fictop_URL_Config {
 	 * Save the page that opens first.
 	 *
 	 * @since 1.0.59
-	 * @param string $value Choice.
+	 * @param string $value   Choice.
+	 * @param int    $page_id Page, when the choice is 'page'.
 	 * @return void
 	 */
-	public static function save_first_page( $value ) {
+	public static function save_first_page( $value, $page_id = 0 ) {
 		$previous_content = Fictop_Templates::get_main_page_content();
-		foreach ( self::parse_first_page( $value ) as $key => $choice ) {
+		foreach ( self::parse_first_page( $value, $page_id ) as $key => $choice ) {
 			update_option( 'fictop_' . $key, $choice );
 		}
 		Fictop_Templates::update_main_page_content( $previous_content );

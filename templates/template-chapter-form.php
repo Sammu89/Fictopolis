@@ -130,7 +130,6 @@ function fictop_template_get_available_chapter_numbers( $story_id, $exclude_chap
 if ( ! is_user_logged_in() ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content">
 			<?php esc_html_e( 'You must be logged in to manage chapters.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( wp_login_url( fictop_get_current_url() ) ); ?>" class="fictop-button">
@@ -146,7 +145,6 @@ $fictop_chapter_form_user = wp_get_current_user();
 if ( in_array( 'fictopolis_banned_user', (array) $fictop_chapter_form_user->roles, true ) ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content">
 			<?php esc_html_e( 'Your account is suspended. You can view your stories and chapters, but you cannot create or edit chapters.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button">
@@ -175,7 +173,6 @@ if ( $is_edit_mode ) {
 	if ( ! $chapter || 'fictopolis_chapter' !== $chapter->post_type ) {
 		?>
 		<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-			<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 			<span class="fictop-message-content"><?php esc_html_e( 'Chapter not found.', 'fictopolis' ); ?></span>
 		</div>
 		<?php
@@ -192,7 +189,6 @@ if ( $is_edit_mode ) {
 	// Invalid context
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content"><?php esc_html_e( 'Invalid context for chapter form.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
@@ -203,7 +199,6 @@ if ( $is_edit_mode ) {
 if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content"><?php esc_html_e( 'Story not found.', 'fictopolis' ); ?></span>
 	</div>
 	<?php
@@ -214,7 +209,6 @@ if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
 if ( ! current_user_can( 'edit_fictopolis_story', $story_id ) ) {
 	?>
 	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-		<span class="fictop-message-icon" aria-hidden="true">&#10007;</span>
 		<span class="fictop-message-content">
 			<?php esc_html_e( 'You do not have permission to manage chapters for this story.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( fictop_get_dashboard_url() ); ?>" class="fictop-button">
@@ -360,53 +354,18 @@ fictop_render_page_header( 'edit-chapter', array(
 ) );
 ?>
 
-<?php ob_start(); ?>
-<!-- [STATUS MESSAGES] Zone for form save/error feedback. Do not use for cross-page alerts. -->
-<div id="fictop-messages" class="fictop-messages-container" role="region" aria-label="<?php esc_attr_e( 'System Messages', 'fictopolis' ); ?>" aria-live="polite">
 <?php
-// Messages from the previous request.
-Fictop_Flash_Messages::render_messages();
-
 // General form errors from chapter handler.
 if ( ! empty( $errors ) && is_array( $errors ) ) {
-	?>
-	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">✕</span>
-		<span class="fictop-message-content">
-			<ul>
-				<?php foreach ( $errors as $error ) : ?>
-					<li><?php echo esc_html( $error ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		</span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-	<?php
+	Fictop_Flash_Messages::show_now( 'error', '', $errors );
 }
 
 // Validation errors from transient (specific to chapter forms)
 $validation_errors_transient = $is_edit_mode ? get_transient( 'fictop_chapter_validation_errors_' . get_current_user_id() . '_' . $chapter_id ) : false;
 if ( $validation_errors_transient && is_array( $validation_errors_transient ) ) {
 	delete_transient( 'fictop_chapter_validation_errors_' . get_current_user_id() . '_' . $chapter_id );
-	?>
-	<div class="fictop-message fictop-message-error" role="alert">
-		<span class="fictop-message-icon" aria-hidden="true">✕</span>
-		<span class="fictop-message-content">
-			<p><strong><?php echo esc_html( fictop_get_validation_error_heading( 'chapter' ) ); ?></strong></p>
-			<ul>
-				<?php foreach ( $validation_errors_transient as $error ) : ?>
-					<li><?php echo esc_html( $error ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		</span>
-		<button class="fictop-message-close" aria-label="<?php esc_attr_e( 'Dismiss message', 'fictopolis' ); ?>">&times;</button>
-	</div>
-	<?php
+	Fictop_Flash_Messages::show_now( 'error', fictop_get_validation_error_heading( 'chapter' ), $validation_errors_transient );
 }
-?>
-</div>
-<?php
-$fictop_chapter_messages_markup = ob_get_clean();
 ?>
 <?php
 if ( $is_edit_mode ) {
@@ -783,7 +742,6 @@ if ( $is_edit_mode ) {
 					<?php endif; ?>
 				<?php endif; ?>
 			</div>
-			<?php echo $fictop_chapter_messages_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		</form>
 	</div>
 </section>

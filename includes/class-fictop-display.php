@@ -61,7 +61,7 @@ class Fictop_Display {
 		return array(
 			'list'    => array(
 				'label'       => __( 'Story list', 'fictopolis' ),
-				'description' => __( 'Also for the stories in profiles, series, collections and the home page. The title and the author always show.', 'fictopolis' ),
+				'description' => __( 'What you turn off here does not show in the list or in Details. Also for the stories in profiles, series, collections and the home page. The title and the author always show.', 'fictopolis' ),
 				'items'       => array(
 					'cover'        => __( 'Cover', 'fictopolis' ),
 					'fandoms'      => __( 'Fandoms', 'fictopolis' ),
@@ -81,6 +81,18 @@ class Fictop_Display {
 					'likes'        => __( 'Likes', 'fictopolis' ),
 					'followers'    => __( 'Followers', 'fictopolis' ),
 					'date'         => __( 'Date', 'fictopolis' ),
+				),
+			),
+			'card'    => array(
+				'label'       => __( 'In sight in the list', 'fictopolis' ),
+				'description' => __( 'What you turn off here leaves the card, and readers still find it when they open Details.', 'fictopolis' ),
+				'items'       => array(
+					'fandoms'  => __( 'Fandoms', 'fictopolis' ),
+					'chapters' => __( 'Number of chapters', 'fictopolis' ),
+					'words'    => __( 'Number of words', 'fictopolis' ),
+					'status'   => __( 'Status', 'fictopolis' ),
+					'age'      => __( 'Age rating', 'fictopolis' ),
+					'rating'   => __( 'Average rating', 'fictopolis' ),
 				),
 			),
 			'story'   => array(
@@ -123,7 +135,7 @@ class Fictop_Display {
 	/**
 	 * Check whether a page shows an item.
 	 *
-	 * @param string $page Page: 'list', 'story' or 'chapter'.
+	 * @param string $page Page: 'list', 'card', 'story' or 'chapter'. 'card' is what the list shows before the reader opens Details.
 	 * @param string $item Item.
 	 * @return bool
 	 */

@@ -1,8 +1,6 @@
 (function() {
 	const { __ } = wp.i18n;
 
-	const pendingMessageKey = 'fictop_pending_form_message';
-
 	// Texts shared by the story and chapter forms
 	window.FictopFormLabels = {
 		deleteChapterLastWarning: __('If this is the last visible chapter, prologue, or epilogue, deleting it will hide your story from readers.', 'fictopolis'),
@@ -41,82 +39,12 @@
 		var updateButton = document.querySelector('#update-button, #update-chapter-button');
 		if (e.target.matches('.fictop-request-review') && updateButton && !updateButton.disabled) {
 			e.preventDefault();
-			window.FictopFormMessages.show('error', __('Save your changes before you ask for a new review.', 'fictopolis'), true);
+			window.FictopMessages.show('error', __('Save your changes before you ask for a new review.', 'fictopolis'));
 		}
 	});
 
-	// Plain text messages shared by the story and chapter forms
-	window.FictopFormMessages = {
-		show: function(type, message, persistent) {
-			if (!message) {
-				return;
-			}
-
-			var container = document.getElementById('fictop-messages');
-			if (!container) {
-				var target = document.querySelector('.fictop-content-primary, .fictop-form-wrapper, .fictop-content-section, main') || document.body;
-				container = document.createElement('div');
-				container.id = 'fictop-messages';
-				container.className = 'fictop-messages-container';
-				container.setAttribute('role', 'region');
-				container.setAttribute('aria-label', __('System Messages', 'fictopolis'));
-				container.setAttribute('aria-live', 'polite');
-				target.insertBefore(container, target.firstChild);
-			}
-
-			var normalizedType = (type === 'error' || type === 'warning') ? type : 'success';
-			var icon = normalizedType === 'error' ? '&#10007;' : (normalizedType === 'warning' ? '&#9888;' : '&#10003;');
-			var notice = document.createElement('div');
-			notice.className = 'fictop-message fictop-message-' + normalizedType;
-			notice.setAttribute('role', normalizedType === 'error' ? 'alert' : 'status');
-			notice.innerHTML = '<span class="fictop-message-icon" aria-hidden="true">' + icon + '</span><span class="fictop-message-content"></span><button type="button" class="fictop-message-close">&times;</button>';
-			notice.querySelector('.fictop-message-content').textContent = message;
-			notice.querySelector('.fictop-message-content').style.whiteSpace = 'pre-line';
-			notice.querySelector('.fictop-message-close').setAttribute('aria-label', __('Close message', 'fictopolis'));
-			container.replaceChildren(notice);
-
-			var adminBar = document.getElementById('wpadminbar');
-			var top = container.getBoundingClientRect().top + window.pageYOffset - (adminBar ? adminBar.offsetHeight : 0) - 16;
-			window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
-
-			if (!persistent && normalizedType !== 'error') {
-				setTimeout(function() {
-					notice.remove();
-				}, 5000);
-			}
-		},
-
-		// Keep a message for the next page
-		queue: function(type, message, persistent) {
-			try {
-				sessionStorage.setItem(pendingMessageKey, JSON.stringify({
-					type: type,
-					message: message,
-					persistent: !!persistent
-				}));
-			} catch (storageError) {
-				this.show(type, message, persistent);
-			}
-		},
-
-		// Show the message that the previous page kept
-		showQueued: function() {
-			try {
-				var pending = JSON.parse(sessionStorage.getItem(pendingMessageKey));
-				sessionStorage.removeItem(pendingMessageKey);
-				if (pending) {
-					this.show(pending.type, pending.message, pending.persistent);
-				}
-			} catch (storageError) {
-				// Storage is blocked, so there is no message to show.
-			}
-		}
-	};
-
 	// Prompt to make the story visible
 	document.addEventListener('DOMContentLoaded', function() {
-		FictopFormMessages.showQueued();
-
 		var publishModal = document.getElementById('publish-prompt-modal');
 		var publishNowButton = document.getElementById('publish-story-now');
 		var keepDraftButton = document.getElementById('keep-as-draft');
@@ -164,7 +92,7 @@
 				var storyId = this.getAttribute('data-story-id');
 
 				if (!storyId) {
-					FictopFormMessages.show('error', __('Story ID not found.', 'fictopolis'), true);
+					FictopMessages.show('error', __('Story ID not found.', 'fictopolis'));
 					return;
 				}
 
@@ -204,14 +132,14 @@
 						// Re-enable button and show error
 						publishNowButton.disabled = false;
 						publishNowButton.textContent = FictopFormLabels.publishStoryYes;
-						FictopFormMessages.show('error', data.data.message || __('Failed to make story visible.', 'fictopolis'), true);
+						FictopMessages.show('error', data.data.message || __('Failed to make story visible.', 'fictopolis'));
 					}
 				})
 				.catch(function(error) {
 					// Re-enable button and show error
 					publishNowButton.disabled = false;
 					publishNowButton.textContent = FictopFormLabels.publishStoryYes;
-					FictopFormMessages.show('error', __('An error occurred while making the story visible.', 'fictopolis'), true);
+					FictopMessages.show('error', __('An error occurred while making the story visible.', 'fictopolis'));
 					console.error('Error:', error);
 				});
 			});

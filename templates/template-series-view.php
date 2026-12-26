@@ -22,7 +22,6 @@ if ( ! $story_ids ) {
 	add_action( 'fictop_page_alerts', function() {
 		?>
 		<div class="fictop-message fictop-message-warning" role="status">
-			<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
 			<span class="fictop-message-content"><?php esc_html_e( 'Readers cannot see this series until it has a visible story.', 'fictopolis' ); ?></span>
 		</div>
 		<?php
