@@ -185,12 +185,14 @@ class Fictop_Pieces {
 					'author-display-name'       => array( __( 'Name', 'fictopolis' ), __( 'The name that others see', 'fictopolis' ) ),
 					'author-bio'                => array( __( 'About me', 'fictopolis' ), __( 'The text that the person wrote', 'fictopolis' ) ),
 					'author-registration-date'  => array( __( 'Member since', 'fictopolis' ), __( 'When the account was created', 'fictopolis' ) ),
+					'author-summary'            => array( __( 'Numbers in one line', 'fictopolis' ), __( 'Example: 7 stories · 32 chapters · here since May 2026', 'fictopolis' ) ),
 					'fictopolis-action-buttons' => array( __( 'Buttons of the page', 'fictopolis' ), __( 'Follow the author, share, report', 'fictopolis' ) ),
 				),
 			),
 			'stories' => array(
 				'label'  => __( 'Stories', 'fictopolis' ),
 				'pieces' => array(
+					'author-works'              => array( __( 'Stories, series and collections', 'fictopolis' ), __( 'Each one in its tab', 'fictopolis' ) ),
 					'author-story-list'         => array( __( 'All the stories', 'fictopolis' ), __( 'The stories of the person', 'fictopolis' ) ),
 					'author-coauthored-stories' => array( __( 'Stories with others', 'fictopolis' ), __( 'The ones written with another person', 'fictopolis' ) ),
 					'author-ongoing-stories'    => array( __( 'Ongoing stories', 'fictopolis' ), __( 'Only the ones that have not ended', 'fictopolis' ) ),

@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.81**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.82**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.82, O meu perfil:** os números numa linha (`[author-summary]`) e as histórias, séries e coleções públicas em separadores (`[author-works]`). As duas são peças de «O meu modelo». No próprio perfil há uma linha que só a pessoa vê, com o botão de editar, e já não aparecem seguir, denunciar nem os botões de moderador.
 - **1.0.81, O meu painel:** quatro separadores com endereço próprio (`?tab=read`, `write`, `notifications`, `account`), cada um no seu ficheiro em `templates/dashboard/`. Os números de quem lê e de quem escreve vêm de `Fictop_Member_Stats`, feita para os widgets a usarem também. Ocultar e tornar visível faz-se na lista (`Fictop_Story_Handler::handle_visibility()`). As palavras de cada capítulo guardam-se em `_fictop_word_count` quando a história é indexada.
 - **1.0.80, Ajuda e Início:** a Ajuda tem perguntas curtas em `Fictop_Docs_Admin::get_questions()`, traduzidas, com pesquisa e um botão para o sítio certo. A lista de shortcodes (em inglês, para programadores) lê `docs/backend/shortcodes.md`. Os outros documentos dessa pasta deixaram de ir no pacote. O meu painel, O meu perfil e Escrever uma história estão no Início; os dois primeiros saíram do menu.
 - **1.0.79, Histórias:** ordenar por «Estado» funciona. O resto da lista fica como estava.

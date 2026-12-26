@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.81
+Stable tag: 1.0.82
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.82 =
+* The profile has the stories, the series and the public collections in tabs, and the numbers in one line.
+* Your own profile no longer offers to follow or report yourself. A line that only you see has the button to edit it.
+* New shortcodes: [author-summary] and [author-works].
 
 = 1.0.81 =
 * The dashboard has four tabs: Reading, Writing, Notifications and Account.

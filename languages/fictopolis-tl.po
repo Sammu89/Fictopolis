@@ -2922,10 +2922,10 @@ msgstr "Palitan ang may-akda ng kuwento"
 
 #: includes/class-fictop-core.php:1327
 #: includes/class-fictop-menu.php:111
-#: includes/functions.php:2907
-#: includes/functions.php:3330
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
+#: includes/functions.php:3317
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1023
 #: templates/template-edit-profile.php:88
+#: templates/template-profile-view.php:87
 msgid "Edit Profile"
 msgstr "I-edit ang profile"
 
@@ -5034,31 +5034,32 @@ msgstr "Lahat ng uri"
 #: includes/class-fictop-admin.php:108
 #: includes/class-fictop-moderation-table.php:92
 #: includes/class-fictop-moderation.php:252
-#: includes/class-fictop-pieces.php:192
+#: includes/class-fictop-pieces.php:193
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
 #: includes/class-fictop-templates.php:480
 #: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3338
-#: includes/functions.php:3358
-#: includes/functions.php:3392
-#: includes/functions.php:3404
-#: includes/functions.php:3478
+#: includes/functions.php:3325
+#: includes/functions.php:3345
+#: includes/functions.php:3379
+#: includes/functions.php:3391
+#: includes/functions.php:3465
+#: includes/shortcodes/class-fictop-shortcodes-author.php:599
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
-#: templates/template-profile-view.php:53
 msgid "Stories"
 msgstr "Mga kuwento"
 
-#: includes/admin/class-fictop-options-admin.php:107
-#: includes/class-fictop-moderation-table.php:836
-#: includes/class-fictop-moderation.php:314
+#: includes/admin/class-fictop-options-admin.php:262
+#: includes/class-fictop-moderation-table.php:94
+#: includes/class-fictop-moderation.php:254
 #: includes/class-fictop-pieces.php:113
 #: includes/class-fictop-post-types.php:222
 #: includes/class-fictop-privacy.php:210
 #: includes/class-fictop-url-schema.php:58
+#: includes/shortcodes/class-fictop-shortcodes-author.php:601
 msgid "Collections"
 msgstr "Mga koleksyon"
 
@@ -5944,6 +5945,7 @@ msgstr "Mga kabanata ng mga kuwentong fanfiction"
 #: includes/admin/class-fictop-options-admin.php:333
 #: includes/class-fictop-post-types.php:187
 #: includes/class-fictop-url-schema.php:53
+#: includes/shortcodes/class-fictop-shortcodes-author.php:600
 msgid "Series"
 msgstr "Mga serye"
 
@@ -7901,6 +7903,8 @@ msgstr[1] "%s nakatagong kuwento"
 
 #. translators: %s: number of stories
 #: includes/class-fictop-users-admin.php:348
+#: includes/shortcodes/class-fictop-shortcodes-author.php:568
+#: includes/shortcodes/class-fictop-shortcodes-author.php:637
 #: templates/dashboard/read.php:105
 #: templates/dashboard/write.php:291
 #, php-format
@@ -9484,10 +9488,6 @@ msgstr "Hindi maipakita ang kuwento. Subukan ulit."
 #: includes/handlers/class-fictop-story-handler.php:1133
 msgid "Story is now visible to readers."
 msgstr "Nakikita na ng mga mambabasa ang kuwento."
-
-#: includes/shortcodes/class-fictop-shortcodes-author.php:128
-msgid "No biography available."
-msgstr "Walang talambuhay."
 
 #: includes/shortcodes/class-fictop-shortcodes-author.php:131
 msgid "Author biography"
@@ -11295,18 +11295,6 @@ msgstr "Babalik kami agad"
 msgid "The archive is closed for maintenance. The stories are safe and will be here when we open again."
 msgstr "Nakasara ang archive para sa maintenance. Ligtas ang mga kuwento at narito pa rin ang mga ito pagbukas namin ulit."
 
-#: templates/template-profile-view.php:38
-msgid "Joined:"
-msgstr "Miyembro mula noong:"
-
-#: templates/template-profile-view.php:41
-msgid "Stories:"
-msgstr "Mga kuwento:"
-
-#: templates/template-profile-view.php:48
-msgid "About"
-msgstr "Tungkol"
-
 #: templates/template-series-form.php:41
 msgid "Edit Series"
 msgstr "I-edit ang serye"
@@ -12297,6 +12285,7 @@ msgid "No files were dropped"
 msgstr "Walang na-drop na file"
 
 #. translators: %s: number of views
+#: includes/shortcodes/class-fictop-shortcodes-author.php:572
 #: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
 #, js-format,php-format
@@ -13995,6 +13984,7 @@ msgid "My stories"
 msgstr "Ang mga kuwento ko"
 
 #. translators: %s: number of chapters
+#: includes/shortcodes/class-fictop-shortcodes-author.php:570
 #: templates/dashboard/write.php:146
 #, php-format
 msgid "%s chapter"
@@ -14032,6 +14022,7 @@ msgstr "nakikitang kuwento"
 msgid "chapters"
 msgstr "kabanata"
 
+#: includes/shortcodes/class-fictop-shortcodes-author.php:574
 #: templates/dashboard/write.php:270
 msgid "average rating"
 msgstr "karaniwang rating"
@@ -14081,3 +14072,33 @@ msgstr "Sumulat sa iyo ang mga moderator."
 #: templates/template-dashboard.php:145
 msgid "Read the message"
 msgstr "Basahin ang mensahe"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Numbers in one line"
+msgstr "Mga bilang sa isang linya"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Example: 7 stories · 32 chapters · here since May 2026"
+msgstr "Halimbawa: 7 kuwento · 32 kabanata · narito mula Mayo 2026"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories, series and collections"
+msgstr "Mga kuwento, serye at koleksyon"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Each one in its tab"
+msgstr "Bawat isa sa sarili nitong tab"
+
+#. translators: %s: month and year
+#: includes/shortcodes/class-fictop-shortcodes-author.php:578
+#, php-format
+msgid "here since %s"
+msgstr "narito mula %s"
+
+#: includes/shortcodes/class-fictop-shortcodes-author.php:619
+msgid "What this person made"
+msgstr "Ang mga gawa ng taong ito"
+
+#: templates/template-profile-view.php:85
+msgid "Only you see this line. The rest is what others see in your profile."
+msgstr "Ikaw lang ang nakakakita sa linyang ito. Ang iba pa ay ang nakikita ng iba sa profile mo."

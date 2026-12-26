@@ -2922,10 +2922,10 @@ msgstr "Changer l’auteur de l’histoire"
 
 #: includes/class-fictop-core.php:1327
 #: includes/class-fictop-menu.php:111
-#: includes/functions.php:2907
-#: includes/functions.php:3330
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
+#: includes/functions.php:3317
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1023
 #: templates/template-edit-profile.php:88
+#: templates/template-profile-view.php:87
 msgid "Edit Profile"
 msgstr "Modifier le profil"
 
@@ -5034,31 +5034,32 @@ msgstr "Tous les types"
 #: includes/class-fictop-admin.php:108
 #: includes/class-fictop-moderation-table.php:92
 #: includes/class-fictop-moderation.php:252
-#: includes/class-fictop-pieces.php:192
+#: includes/class-fictop-pieces.php:193
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
 #: includes/class-fictop-templates.php:480
 #: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3338
-#: includes/functions.php:3358
-#: includes/functions.php:3392
-#: includes/functions.php:3404
-#: includes/functions.php:3478
+#: includes/functions.php:3325
+#: includes/functions.php:3345
+#: includes/functions.php:3379
+#: includes/functions.php:3391
+#: includes/functions.php:3465
+#: includes/shortcodes/class-fictop-shortcodes-author.php:599
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
-#: templates/template-profile-view.php:53
 msgid "Stories"
 msgstr "Histoires"
 
-#: includes/admin/class-fictop-options-admin.php:107
-#: includes/class-fictop-moderation-table.php:836
-#: includes/class-fictop-moderation.php:314
+#: includes/admin/class-fictop-options-admin.php:262
+#: includes/class-fictop-moderation-table.php:94
+#: includes/class-fictop-moderation.php:254
 #: includes/class-fictop-pieces.php:113
 #: includes/class-fictop-post-types.php:222
 #: includes/class-fictop-privacy.php:210
 #: includes/class-fictop-url-schema.php:58
+#: includes/shortcodes/class-fictop-shortcodes-author.php:601
 msgid "Collections"
 msgstr "Collections"
 
@@ -5944,6 +5945,7 @@ msgstr "Chapitres d’histoires de fanfiction"
 #: includes/admin/class-fictop-options-admin.php:333
 #: includes/class-fictop-post-types.php:187
 #: includes/class-fictop-url-schema.php:53
+#: includes/shortcodes/class-fictop-shortcodes-author.php:600
 msgid "Series"
 msgstr "Séries"
 
@@ -7901,6 +7903,8 @@ msgstr[1] "%s histoires masquées"
 
 #. translators: %s: number of stories
 #: includes/class-fictop-users-admin.php:348
+#: includes/shortcodes/class-fictop-shortcodes-author.php:568
+#: includes/shortcodes/class-fictop-shortcodes-author.php:637
 #: templates/dashboard/read.php:105
 #: templates/dashboard/write.php:291
 #, php-format
@@ -9484,10 +9488,6 @@ msgstr "Impossible de rendre l’histoire visible. Veuillez réessayer."
 #: includes/handlers/class-fictop-story-handler.php:1133
 msgid "Story is now visible to readers."
 msgstr "L’histoire est maintenant visible pour les lecteurs."
-
-#: includes/shortcodes/class-fictop-shortcodes-author.php:128
-msgid "No biography available."
-msgstr "Aucune biographie disponible."
 
 #: includes/shortcodes/class-fictop-shortcodes-author.php:131
 msgid "Author biography"
@@ -11295,18 +11295,6 @@ msgstr "Nous revenons bientôt"
 msgid "The archive is closed for maintenance. The stories are safe and will be here when we open again."
 msgstr "L’archive est fermée pour maintenance. Les histoires sont en sécurité et vous attendront à la réouverture."
 
-#: templates/template-profile-view.php:38
-msgid "Joined:"
-msgstr "Membre depuis :"
-
-#: templates/template-profile-view.php:41
-msgid "Stories:"
-msgstr "Histoires :"
-
-#: templates/template-profile-view.php:48
-msgid "About"
-msgstr "À propos"
-
 #: templates/template-series-form.php:41
 msgid "Edit Series"
 msgstr "Modifier la série"
@@ -12297,6 +12285,7 @@ msgid "No files were dropped"
 msgstr "Aucun fichier déposé"
 
 #. translators: %s: number of views
+#: includes/shortcodes/class-fictop-shortcodes-author.php:572
 #: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
 #, js-format,php-format
@@ -13995,6 +13984,7 @@ msgid "My stories"
 msgstr "Mes histoires"
 
 #. translators: %s: number of chapters
+#: includes/shortcodes/class-fictop-shortcodes-author.php:570
 #: templates/dashboard/write.php:146
 #, php-format
 msgid "%s chapter"
@@ -14032,6 +14022,7 @@ msgstr "histoires visibles"
 msgid "chapters"
 msgstr "chapitres"
 
+#: includes/shortcodes/class-fictop-shortcodes-author.php:574
 #: templates/dashboard/write.php:270
 msgid "average rating"
 msgstr "note moyenne"
@@ -14081,3 +14072,33 @@ msgstr "Les modérateurs vous ont écrit."
 #: templates/template-dashboard.php:145
 msgid "Read the message"
 msgstr "Lire le message"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Numbers in one line"
+msgstr "Les chiffres sur une ligne"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Example: 7 stories · 32 chapters · here since May 2026"
+msgstr "Exemple : 7 histoires · 32 chapitres · ici depuis mai 2026"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories, series and collections"
+msgstr "Histoires, séries et collections"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Each one in its tab"
+msgstr "Chacune dans son onglet"
+
+#. translators: %s: month and year
+#: includes/shortcodes/class-fictop-shortcodes-author.php:578
+#, php-format
+msgid "here since %s"
+msgstr "ici depuis %s"
+
+#: includes/shortcodes/class-fictop-shortcodes-author.php:619
+msgid "What this person made"
+msgstr "Ce que cette personne a créé"
+
+#: templates/template-profile-view.php:85
+msgid "Only you see this line. The rest is what others see in your profile."
+msgstr "Vous seul voyez cette ligne. Le reste est ce que les autres voient sur votre profil."
