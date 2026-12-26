@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.103**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.104**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.104, favoritos no telemóvel:** três capas por linha e páginas com mais espaço. O perfil, a aba Favoritos e a opção em Editar perfil foram vistos num browser, no computador e no telemóvel.
 - **1.0.103, números no detalhe da história:** pedido do autor. Avaliação, gostos, visualizações e subscritores numa só linha, por baixo do estado e da idade (`includes/fictop-story-card.php`). No cartão fechado a avaliação fica onde estava. **Falta** ver num browser.
 - **1.0.102, sem linhas ao clicar:** o contorno de foco só aparece a quem usa o teclado (`:focus-visible`), nunca depois de um clique, a pedido do autor.
 - **1.0.101, botões sem linha no hover:** o autor não quer linhas no hover dos botões. Uma só regra em `fictopolis-frontend.css`, na secção BUTTONS, também vence o tema. Um botão novo muda de cor ou de fundo, nunca ganha sublinhado.
