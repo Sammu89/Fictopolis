@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.75
+Stable tag: 1.0.76
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.76 =
+* Settings > Export and import says what each copy has, what it does not have and when to use it, and how to choose several files at once.
+* The copy of the settings also takes the titles and texts of the pages of the plugin, and the layouts that you made.
+* A copy of the stories is split into files of 50 MB, instead of 100 MB, unless you choose another size.
 
 = 1.0.75 =
 * Settings > reCAPTCHA (it was Protection) explains better what it does, and works with the two kinds of keys of Google: always visible or invisible. Before, each kind only worked in some of the forms.

@@ -2,7 +2,7 @@
 /**
  * Settings Transfer Class
  *
- * Copies the settings and the classification lists of the plugin to another site.
+ * Copies the settings, the pages, the layouts and the classification lists of the plugin to another site.
  *
  * @package Fictopolis
  * @since 2.15.0
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Class Fictop_Settings_Transfer
  *
  * The file is JSON. It never has the reCAPTCHA keys, which belong to one
- * domain, nor page addresses, which depend on the pages of the site.
+ * domain, nor the addresses of the pages, which belong to each site.
  *
  * @since 2.15.0
  */
@@ -47,6 +47,8 @@ class Fictop_Settings_Transfer {
 
 		return Fictop_Export::get_manifest( self::KIND ) + array(
 			'settings' => $settings,
+			'pages'    => self::get_pages(),
+			'layouts'  => Fictop_Own_Layouts::export(),
 			'lists'    => self::get_lists(),
 		);
 	}
@@ -58,9 +60,13 @@ class Fictop_Settings_Transfer {
 	 *
 	 * @since 2.15.0
 	 * @param array $data Content of the file.
-	 * @return array{settings:int,added:int,updated:int}
+	 * @return array{settings:int,pages:int,layouts:int,added:int,updated:int}
 	 */
 	public static function import( $data ) {
+		// Before the settings, which can only choose a layout that exists.
+		$layouts = Fictop_Own_Layouts::import( isset( $data['layouts'] ) ? $data['layouts'] : array() );
+		$pages   = self::import_pages( isset( $data['pages'] ) ? $data['pages'] : array() );
+
 		$values = isset( $data['settings'] ) && is_array( $data['settings'] ) ? $data['settings'] : array();
 		$count  = 0;
 
@@ -78,7 +84,74 @@ class Fictop_Settings_Transfer {
 		$lists = self::import_lists( isset( $data['lists'] ) && is_array( $data['lists'] ) ? $data['lists'] : array(), true );
 		Fictop_Cache::clear_all();
 
-		return array( 'settings' => $count ) + $lists;
+		return array(
+			'settings' => $count,
+			'pages'    => $pages,
+			'layouts'  => $layouts,
+		) + $lists;
+	}
+
+	/**
+	 * Get the titles and the texts of the pages of the plugin
+	 *
+	 * @since 1.0.76
+	 * @return array<string,array{title:string,content:string}>
+	 */
+	private static function get_pages() {
+		$pages = array();
+		foreach ( self::get_page_posts() as $key => $post ) {
+			$pages[ $key ] = array(
+				'title'   => $post->post_title,
+				'content' => $post->post_content,
+			);
+		}
+
+		return $pages;
+	}
+
+	/**
+	 * Get the pages of the plugin on this site
+	 *
+	 * @since 1.0.76
+	 * @return array<string,WP_Post>
+	 */
+	private static function get_page_posts() {
+		$ids = array_intersect_key( (array) get_option( 'fictop_system_page_ids', array() ), array_flip( Fictop_Templates::REQUIRED_PAGES ) );
+
+		return array_filter( array_map( 'get_post', array_filter( $ids ) ) );
+	}
+
+	/**
+	 * Replace the titles and the texts of the pages of the plugin. Their addresses stay.
+	 *
+	 * @since 1.0.76
+	 * @param mixed $pages Pages, from get_pages().
+	 * @return int Number of pages changed.
+	 */
+	private static function import_pages( $pages ) {
+		$count = 0;
+		foreach ( self::get_page_posts() as $key => $post ) {
+			if ( ! isset( $pages[ $key ]['title'], $pages[ $key ]['content'] ) || ! is_string( $pages[ $key ]['title'] ) || ! is_string( $pages[ $key ]['content'] ) ) {
+				continue;
+			}
+			$title   = sanitize_text_field( $pages[ $key ]['title'] );
+			$content = wp_kses_post( $pages[ $key ]['content'] );
+			if ( '' === $title || ( $title === $post->post_title && $content === $post->post_content ) ) {
+				continue;
+			}
+			$result = wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $post->ID,
+						'post_title'   => $title,
+						'post_content' => $content,
+					)
+				)
+			);
+			$count += $result ? 1 : 0;
+		}
+
+		return $count;
 	}
 
 	/**

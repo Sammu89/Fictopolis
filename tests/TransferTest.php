@@ -790,6 +790,37 @@ class TransferTest extends Fictop_Test_Case {
 		$this->assertSame( 12, (int) Fictop_Warnings::get_by_id( $warning_id )['min_age'] );
 	}
 
+	public function test_settings_take_the_pages_and_the_layouts() {
+		$page_ids = (array) get_option( 'fictop_system_page_ids', array() );
+		$login    = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Come in', 'post_name' => 'enter', 'post_content' => 'It\'s "us" [fictop-login-form]' ) );
+		update_option( 'fictop_system_page_ids', array( 'login' => $login ) + $page_ids );
+		$layout  = Fictop_Own_Layouts::create( 'chapter' );
+		$content = get_post( $layout )->post_content;
+		wp_publish_post( $layout );
+		$this->assertSame( 'custom', Fictop_Layouts::get( 'chapter' ) );
+		$data = json_decode( wp_json_encode( Fictop_Settings_Transfer::export() ), true );
+
+		// A site without layouts, with other texts and another address.
+		wp_delete_post( $layout, true );
+		Fictop_Layouts::set( 'chapter', Fictop_Layouts::DEFAULTS['chapter'] );
+		wp_update_post( array( 'ID' => $login, 'post_title' => 'Login', 'post_name' => 'login-here', 'post_content' => '[fictop-login-form]' ) );
+		$count = Fictop_Settings_Transfer::import( $data );
+
+		$this->assertSame( array( 1, 1 ), array( $count['pages'], $count['layouts'] ) );
+		$this->assertSame( array( 'Come in', 'It\'s "us" [fictop-login-form]', 'login-here' ), array( get_post( $login )->post_title, get_post( $login )->post_content, get_post( $login )->post_name ) );
+		$this->assertSame( $content, Fictop_Own_Layouts::get_post( 'chapter' )->post_content );
+		$this->assertSame( 'custom', Fictop_Layouts::get( 'chapter' ) );
+
+		// The second time, the same layout changes, and one without the text of the chapter stays out.
+		$layout = Fictop_Own_Layouts::get_post( 'chapter' )->ID;
+		$this->assertSame( array( 0, 1 ), array_values( array_intersect_key( Fictop_Settings_Transfer::import( $data ), array( 'pages' => 0, 'layouts' => 0 ) ) ) );
+		$this->assertSame( $layout, Fictop_Own_Layouts::get_post( 'chapter' )->ID );
+		$data['layouts']['chapter']['content'] = 'Nothing';
+		$data['pages']                         = 'wrong';
+		$this->assertSame( 0, Fictop_Settings_Transfer::import( $data )['layouts'] );
+		$this->assertSame( $content, Fictop_Own_Layouts::get_post( 'chapter' )->post_content );
+	}
+
 	public function test_saving_a_story_keeps_its_counters() {
 		$story_id = $this->create_full_story();
 		wp_update_post( array( 'ID' => $story_id, 'post_excerpt' => 'New introduction' ) );

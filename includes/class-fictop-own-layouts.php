@@ -200,11 +200,26 @@ class Fictop_Own_Layouts {
 			restore_previous_locale();
 		}
 
+		return self::save( $page, $title, $content, 'draft' );
+	}
+
+	/**
+	 * Save the layout of a page, in the one that exists or in a new one.
+	 *
+	 * @param string $page    Page.
+	 * @param string $title   Title.
+	 * @param string $content Blocks.
+	 * @param string $status  Post status.
+	 * @return int Post ID, or 0.
+	 */
+	private static function save( $page, $title, $content, $status ) {
+		$post    = self::get_post( $page );
 		$post_id = wp_insert_post(
 			wp_slash(
 				array(
+					'ID'           => $post ? $post->ID : 0,
 					'post_type'    => self::POST_TYPE,
-					'post_status'  => 'draft',
+					'post_status'  => $status,
 					'post_title'   => $title,
 					'post_content' => $content,
 				)
@@ -217,6 +232,59 @@ class Fictop_Own_Layouts {
 		}
 
 		return $post_id;
+	}
+
+	/**
+	 * Get the layouts that exist, to take them to another site.
+	 *
+	 * @return array<string,array{title:string,content:string,published:bool}>
+	 */
+	public static function export() {
+		$layouts = array();
+		foreach ( self::PAGES as $page ) {
+			$post = self::get_post( $page );
+			if ( $post ) {
+				$layouts[ $page ] = array(
+					'title'     => $post->post_title,
+					'content'   => $post->post_content,
+					'published' => 'publish' === $post->post_status,
+				);
+			}
+		}
+
+		return $layouts;
+	}
+
+	/**
+	 * Save the layouts of another site. Pages without one in the file keep the layout of this site.
+	 *
+	 * @param mixed $layouts Layouts, from export().
+	 * @return int Number of layouts saved.
+	 */
+	public static function import( $layouts ) {
+		$count = 0;
+		foreach ( self::PAGES as $page ) {
+			if ( ! isset( $layouts[ $page ]['title'], $layouts[ $page ]['content'] ) || ! is_string( $layouts[ $page ]['title'] ) || ! is_string( $layouts[ $page ]['content'] ) ) {
+				continue;
+			}
+			$content = wp_kses_post( $layouts[ $page ]['content'] );
+			if ( self::is_complete( $page, $content ) && self::save( $page, sanitize_text_field( $layouts[ $page ]['title'] ), $content, empty( $layouts[ $page ]['published'] ) ? 'draft' : 'publish' ) ) {
+				$count++;
+			}
+		}
+
+		return $count;
+	}
+
+	/**
+	 * Check that a chapter layout has the text of the chapter.
+	 *
+	 * @param string $page    Page.
+	 * @param string $content Blocks.
+	 * @return bool
+	 */
+	private static function is_complete( $page, $content ) {
+		return 'chapter' !== $page || preg_match( '/\[fictop-chapter-content[\s\]]/', $content );
 	}
 
 	/**
@@ -245,7 +313,7 @@ class Fictop_Own_Layouts {
 		}
 
 		$prepared_post->post_content = wp_kses_post( $prepared_post->post_content );
-		if ( isset( $prepared_post->ID ) && 'chapter' === self::get_page( $prepared_post->ID ) && ! preg_match( '/\[fictop-chapter-content[\s\]]/', $prepared_post->post_content ) ) {
+		if ( isset( $prepared_post->ID ) && ! self::is_complete( self::get_page( $prepared_post->ID ), $prepared_post->post_content ) ) {
 			return new WP_Error(
 				'fictop_no_chapter_text',
 				__( 'The layout was not saved, because it does not have the text of the chapter. Add the piece "Chapter text" with the + button.', 'fictopolis' ),

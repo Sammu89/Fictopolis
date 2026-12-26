@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T04:33:52+00:00\n"
-"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.75\n"
+"POT-Creation-Date: 2026-12-26T04:38:11+00:00\n"
+"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.76\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
 "X-Domain: fictopolis\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -182,7 +182,7 @@ msgstr ""
 #: includes/admin/class-fictop-emails-admin.php:300
 #: includes/admin/class-fictop-emails-admin.php:327
 #: includes/admin/class-fictop-export-import-admin.php:59
-#: includes/admin/class-fictop-export-import-admin.php:250
+#: includes/admin/class-fictop-export-import-admin.php:252
 #: includes/admin/class-fictop-fandoms-admin.php:54
 #: includes/admin/class-fictop-fandoms-admin.php:995
 #: includes/admin/class-fictop-health.php:174
@@ -609,146 +609,177 @@ msgstr ""
 msgid "Settings imported."
 msgstr ""
 
-#. translators: 1: number of added items, 2: number of changed items
+#. translators: 1: number of pages, 2: number of layouts
 #: includes/admin/class-fictop-export-import-admin.php:210
 #, php-format
-msgid "Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d changed."
+msgid "Pages of the plugin changed: %1$d. Layouts brought: %2$d."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:258
+#. translators: 1: number of added items, 2: number of changed items
+#: includes/admin/class-fictop-export-import-admin.php:212
+#, php-format
+msgid "Classifications: %1$d added, %2$d changed."
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:260
 msgid "This is not a full backup of the site."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:259
-msgid "It saves the stories and the settings of Fictopolis. The theme, the other pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
+#: includes/admin/class-fictop-export-import-admin.php:261
+msgid "It saves the stories and the settings of Fictopolis. The theme, your own pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:265
+#: includes/admin/class-fictop-export-import-admin.php:267
 msgid "The stories"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:268
+#: includes/admin/class-fictop-export-import-admin.php:270
 msgid "Save a copy of the stories"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:269
-msgid "The file has the stories, hidden ones too, with their chapters, images, categories, series, authors, comments and votes."
+#: includes/admin/class-fictop-export-import-admin.php:271
+msgid "Use it to take the stories to another site, or to keep them safe. Nothing changes on this site."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:275
-msgid "Save the accounts of the readers too"
+#: includes/admin/class-fictop-export-import-admin.php:273
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "It has:"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:278
-msgid "With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out."
+#: includes/admin/class-fictop-export-import-admin.php:273
+msgid "the stories, hidden ones too, with their chapters, images, classifications, series, comments, votes and views, and the accounts of the authors, with their email addresses."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:279
-msgid "The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks."
+#: includes/admin/class-fictop-export-import-admin.php:274
+msgid "It never has:"
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:274
+msgid "passwords, IP addresses, reports and blocks."
 msgstr ""
 
 #: includes/admin/class-fictop-export-import-admin.php:281
-#: includes/admin/class-fictop-export-import-admin.php:313
-msgid "Save a copy"
+msgid "Take the accounts of the readers too"
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:284
+msgid "On: the readers get an account on the other site, with their name and email address, and keep their comments, votes, collections and the stories they follow. They ask for a new password there. Off: the comments keep only the name, the votes only count for the total, and the rest of the readers stays out."
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:285
+msgid "Keep the file in a safe place, because it has email addresses."
 msgstr ""
 
 #: includes/admin/class-fictop-export-import-admin.php:287
+#: includes/admin/class-fictop-export-import-admin.php:322
+msgid "Save a copy"
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:293
 msgid "Bring stories from a copy"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:288
+#: includes/admin/class-fictop-export-import-admin.php:294
 msgid "Adds the stories of the file to this site. Stories that are already here are not repeated or changed."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:289
-msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
-msgstr ""
-
-#: includes/admin/class-fictop-export-import-admin.php:291
-msgid "File with the stories (.zip)"
-msgstr ""
-
-#: includes/admin/class-fictop-export-import-admin.php:291
-msgid "If the copy has several files, choose them all at the same time."
-msgstr ""
-
 #: includes/admin/class-fictop-export-import-admin.php:295
+msgid "People are recognized by their email address. Those who do not have an account here get one, and nobody gets an email."
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:297
+msgid "Files with the stories"
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:297
+msgid "If the copy has several files, choose them all at once: hold Ctrl (or ⌘ on a Mac) and click each one. On a phone, tap and hold the first one, then tap the others. The order does not matter, but none can be missing."
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:301
 msgid "See first what will come in"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:298
+#: includes/admin/class-fictop-export-import-admin.php:304
 msgid "Shows what the file has, and changes nothing."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:299
+#: includes/admin/class-fictop-export-import-admin.php:305
 msgid "Bring the stories"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:306
+#: includes/admin/class-fictop-export-import-admin.php:312
 msgid "The settings"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:309
+#: includes/admin/class-fictop-export-import-admin.php:315
 msgid "Save a copy of the settings"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:310
-msgid "The file has the options, the appearance, the home page, the texts of the emails and the lists of categories."
-msgstr ""
-
-#: includes/admin/class-fictop-export-import-admin.php:311
-msgid "The keys of the protection against robots, the pages and the addresses are left out, because they are different on each site."
+#: includes/admin/class-fictop-export-import-admin.php:316
+msgid "Use it to start another site like this one, to try changes on a test site first, or to be able to go back before you change many things."
 msgstr ""
 
 #: includes/admin/class-fictop-export-import-admin.php:318
-msgid "Use the settings of a copy"
+msgid "the options, the appearance, the titles and texts of the pages of the plugin, the layouts that you made, the texts of the emails and the classifications."
 msgstr ""
 
 #: includes/admin/class-fictop-export-import-admin.php:319
-msgid "Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them."
+msgid "It does not have:"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:320
-msgid "There is no way back. First save a copy of the settings that you have now."
+#: includes/admin/class-fictop-export-import-admin.php:319
+msgid "the reCAPTCHA keys and the addresses of the pages, because they are different on each site, and the widgets and menus, because they belong to WordPress."
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:322
+#: includes/admin/class-fictop-export-import-admin.php:327
+msgid "Use the settings of a copy"
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:328
+msgid "Replaces the settings, the pages of the plugin and the layouts of this site with the ones in the file. Classifications that are missing here are added, and none is deleted."
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:329
+msgid "There is no way back. First save a copy of the settings that you have now. Images inside the texts of the pages do not come in the file: they are still shown from the other site."
+msgstr ""
+
+#: includes/admin/class-fictop-export-import-admin.php:331
 msgid "File with the settings (.json)"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:323
+#: includes/admin/class-fictop-export-import-admin.php:332
 msgid "Use these settings"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:417
+#: includes/admin/class-fictop-export-import-admin.php:426
 msgid "Stories to export"
 msgstr ""
 
 #. translators: %s: number of stories
-#: includes/admin/class-fictop-export-import-admin.php:423
+#: includes/admin/class-fictop-export-import-admin.php:432
 #, php-format
 msgid "All stories (%s)"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:428
+#: includes/admin/class-fictop-export-import-admin.php:437
 msgid "Only the stories I choose"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:433
-#: includes/admin/class-fictop-export-import-admin.php:434
+#: includes/admin/class-fictop-export-import-admin.php:442
+#: includes/admin/class-fictop-export-import-admin.php:443
 msgid "Filter by title or author"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:436
+#: includes/admin/class-fictop-export-import-admin.php:445
 msgid "Select the ones shown"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:437
+#: includes/admin/class-fictop-export-import-admin.php:446
 #: includes/class-fictop-moderation.php:320
 msgid "Clear"
 msgstr ""
 
-#: includes/admin/class-fictop-export-import-admin.php:450
+#: includes/admin/class-fictop-export-import-admin.php:459
 #: includes/class-fictop-ajax-handlers.php:2188
 #: includes/class-fictop-core.php:2078
 #: includes/class-fictop-stories-table.php:334
@@ -1366,8 +1397,8 @@ msgstr ""
 #: includes/admin/class-fictop-options-admin.php:225
 #: includes/class-fictop-moderation-table.php:839
 #: includes/class-fictop-moderation.php:315
-#: includes/class-fictop-own-layouts.php:443
-#: includes/class-fictop-own-layouts.php:445
+#: includes/class-fictop-own-layouts.php:511
+#: includes/class-fictop-own-layouts.php:513
 #: includes/class-fictop-pieces.php:105
 #: includes/class-fictop-pieces.php:162
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:282
@@ -7042,27 +7073,27 @@ msgstr ""
 msgid "Layouts"
 msgstr ""
 
-#: includes/class-fictop-own-layouts.php:251
+#: includes/class-fictop-own-layouts.php:319
 msgid "The layout was not saved, because it does not have the text of the chapter. Add the piece \"Chapter text\" with the + button."
 msgstr ""
 
-#: includes/class-fictop-own-layouts.php:438
-#: includes/class-fictop-own-layouts.php:439
-#: includes/class-fictop-own-layouts.php:440
+#: includes/class-fictop-own-layouts.php:506
+#: includes/class-fictop-own-layouts.php:507
+#: includes/class-fictop-own-layouts.php:508
 msgid "Top"
 msgstr ""
 
-#: includes/class-fictop-own-layouts.php:441
+#: includes/class-fictop-own-layouts.php:509
 msgid "Columns"
 msgstr ""
 
-#: includes/class-fictop-own-layouts.php:442
+#: includes/class-fictop-own-layouts.php:510
 #: includes/class-fictop-pieces.php:90
 #: includes/class-fictop-pieces.php:202
 msgid "Numbers"
 msgstr ""
 
-#: includes/class-fictop-own-layouts.php:444
+#: includes/class-fictop-own-layouts.php:512
 #: includes/class-fictop-pieces.php:136
 msgid "Chapter text"
 msgstr ""
@@ -8760,11 +8791,11 @@ msgid "This file is no longer available. Export again to get new files."
 msgstr ""
 
 #: includes/class-fictop-transfer-files.php:522
-msgid "Largest size of each file, in MB (optional)"
+msgid "Largest size of each file, in MB"
 msgstr ""
 
 #: includes/class-fictop-transfer-files.php:525
-msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
+msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
 msgstr ""
 
 #. translators: %d: number of files

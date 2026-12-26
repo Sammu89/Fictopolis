@@ -61,7 +61,7 @@ class Fictop_Transfer_Files {
 	/**
 	 * Size of the parts that the form proposes, in MB. Smaller exports have a single file.
 	 */
-	const DEFAULT_PART_SIZE = 100;
+	const DEFAULT_PART_SIZE = 50;
 
 	/**
 	 * Least seconds of work in one request, after the server stopped some.
@@ -519,10 +519,10 @@ class Fictop_Transfer_Files {
 	public static function render_size_field( $id, $class = '' ) {
 		?>
 		<p class="fictop-part-size">
-			<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Largest size of each file, in MB (optional)', 'fictopolis' ); ?></label>
+			<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Largest size of each file, in MB', 'fictopolis' ); ?></label>
 			<input type="number" id="<?php echo esc_attr( $id ); ?>" name="part_size" min="1" step="1" value="<?php echo absint( self::DEFAULT_PART_SIZE ); ?>" class="<?php echo esc_attr( $class ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help">
 		</p>
-		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
+		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
 		<?php
 	}
 
