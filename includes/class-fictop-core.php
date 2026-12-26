@@ -146,6 +146,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-log.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-messages.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-blacklist.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-block-review.php';
 		require_once FICTOP_INCLUDES_DIR . 'functions.php';
 		require_once FICTOP_INCLUDES_DIR . 'fictop-story-card.php';
 
@@ -268,6 +269,7 @@ class Fictop_Core {
 
 		// Initialize auto-draft warning system
 		Fictop_Auto_Draft_Warning::init();
+		Fictop_Block_Review::init();
 
 		// Initialize URL Manager (handles rewrite rules, dynamic pages, URL building)
 		Fictop_URL_Manager::get_instance();

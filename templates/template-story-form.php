@@ -58,6 +58,9 @@ $story_id = $is_edit_mode ? get_the_ID() : 0;
 $story = null;
 $story_title = '';
 
+// The author of a blocked story only corrects it
+$is_correction = false;
+
 // For edit mode, validate story exists and user has permission
 if ( $is_edit_mode ) {
 	$story = get_post( $story_id );
@@ -102,9 +105,10 @@ if ( $is_edit_mode ) {
 				array( 'label' => __( 'View Story', 'fictopolis' ), 'url' => get_permalink( $story_id ), 'class' => 'secondary' ),
 			) );
 		}
-		if ( ! $is_moderator_view ) {
+		if ( ! $is_moderator_view && ! Fictop_Block_Review::can_correct( $story_id ) ) {
 			return;
 		}
+		$is_correction = ! $is_moderator_view;
 	}
 
 	$story_title = $story->post_title;
@@ -1205,7 +1209,9 @@ if ( $is_edit_mode ) {
 							</button>
 
 							<!-- Visibility toggle -->
-							<?php if ( $is_published ) : ?>
+							<?php if ( $is_correction ) : ?>
+								<p class="description"><?php esc_html_e( 'Saving does not show the story to the readers.', 'fictopolis' ); ?></p>
+							<?php elseif ( $is_published ) : ?>
 								<button type="submit" name="fictop_form_action" value="save_draft" class="fictop-button secondary" id="hide-story-button">
 									<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide Story', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
 								</button>
@@ -1235,7 +1241,7 @@ if ( $is_edit_mode ) {
 							<?php endif; ?>
 
 							<!-- Warning: shown when story is hidden and has no published chapters -->
-							<?php if ( ! $is_published && ! $has_published_chapters ) : ?>
+							<?php if ( ! $is_correction && ! $is_published && ! $has_published_chapters ) : ?>
 								<div class="fictop-message fictop-message-warning">
 									<span class="fictop-message-icon" aria-hidden="true">&#9888;</span>
 									<span class="fictop-message-content"><?php esc_html_e( 'To make the story visible, you need to make at least one chapter visible.', 'fictopolis' ); ?></span>
@@ -1380,7 +1386,7 @@ if ( $is_edit_mode ) {
 	<section class="fictop-content-section fictop-chapters-section" aria-labelledby="chapters-heading">
 		<div class="fictop-section-header">
 			<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?></h2>
-			<?php if ( '' !== $add_chapter_url ) : ?>
+			<?php if ( '' !== $add_chapter_url && ! $is_correction ) : ?>
 				<a href="<?php echo esc_url( $add_chapter_url ); ?>" class="fictop-button fictop-edit-button fictop-add-chapter-button">
 					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Add Chapter', 'fictopolis' ), 'dashicons-plus-alt' ) ); ?>
 				</a>
@@ -1472,7 +1478,7 @@ if ( $is_edit_mode ) {
 						$status_class = $is_chapter_blocked ? 'blocked' : $status;
 						$status_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $status_class ) : 'is-muted';
 						?>
-						<?php $is_movable = ! in_array( $chapter_type, array( 'prologue', 'epilogue' ), true ); ?>
+						<?php $is_movable = ! $is_correction && ! in_array( $chapter_type, array( 'prologue', 'epilogue' ), true ); ?>
 						<tr class="fictop-chapter-row<?php echo $is_movable ? ' fictop-chapter-movable' : ''; ?>" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-post-status="<?php echo esc_attr( $status ); ?>">
 							<td data-label="<?php esc_attr_e( 'Chapter #', 'fictopolis' ); ?>">
 								<strong class="fictop-chapter-label"><?php echo esc_html( $display_number ); ?></strong>
@@ -1545,7 +1551,13 @@ if ( $is_edit_mode ) {
 												<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Delete', 'fictopolis' ), 'dashicons-trash' ) ); ?>
 											</button>
 										<?php endif; ?>
-									<?php elseif ( ! $is_chapter_blocked ) : ?>
+									<?php elseif ( $is_correction || $is_chapter_blocked ) : ?>
+										<?php if ( Fictop_Block_Review::can_correct( $chapter_id ) ) : ?>
+											<a href="<?php echo esc_url( fictop_get_edit_chapter_url( $chapter_id ) ); ?>" class="fictop-button small fictop-edit-button" aria-label="<?php esc_attr_e( 'Correct the chapter', 'fictopolis' ); ?>">
+												<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Correct', 'fictopolis' ), 'dashicons-edit' ) ); ?>
+											</a>
+										<?php endif; ?>
+									<?php else : ?>
 										<a href="<?php echo esc_url( fictop_get_edit_chapter_url( $chapter_id ) ); ?>" class="fictop-button small fictop-edit-button" aria-label="<?php esc_attr_e( 'Edit chapter', 'fictopolis' ); ?>">
 											<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Edit', 'fictopolis' ), 'dashicons-edit' ) ); ?>
 										</a>

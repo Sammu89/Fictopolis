@@ -88,6 +88,32 @@ abstract class Fictop_Test_Case extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Call an AJAX handler and get its answer.
+	 */
+	protected function ajax( $callback, $data ) {
+		$_POST    = $data;
+		$_REQUEST = $data;
+		$stop     = static function () {
+			return static function () {
+				throw new WPDieException( 'stop' );
+			};
+		};
+		add_filter( 'wp_doing_ajax', '__return_true' );
+		add_filter( 'wp_die_ajax_handler', $stop );
+		ob_start();
+		try {
+			call_user_func( $callback );
+		} catch ( WPDieException $e ) {
+			unset( $e );
+		}
+		$answer = json_decode( ob_get_clean(), true );
+		remove_filter( 'wp_doing_ajax', '__return_true' );
+		remove_filter( 'wp_die_ajax_handler', $stop );
+
+		return $answer;
+	}
+
+	/**
 	 * Open the newest confirmation link sent to an address.
 	 *
 	 * @return string Page shown.

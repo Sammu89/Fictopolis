@@ -228,16 +228,6 @@ class Fictop_AJAX_Handlers {
 		);
 
 		Fictop_AJAX_Security::register_ajax_handler(
-			'fictop_get_block_comparison',
-			array( __CLASS__, 'ajax_get_block_comparison' ),
-			true, // Require login
-			array(
-				'rate_limit' => true,
-				'capability' => 'moderate_fictopolis',
-			)
-		);
-
-		Fictop_AJAX_Security::register_ajax_handler(
 			'fictop_toggle_chapter_block_ajax',
 			array( __CLASS__, 'ajax_toggle_chapter_block' ),
 			true, // Require login
@@ -1952,189 +1942,6 @@ class Fictop_AJAX_Handlers {
 	}
 
 	/**
-	 * Render a comparison cell value.
-	 *
-	 * @since 2.3.0
-	 * @param array  $row Row definition from fictop_get_block_comparison_rows().
-	 * @param string $side Either old or new.
-	 * @return string
-	 */
-	private static function render_block_comparison_cell( $row, $side ) {
-		$value_key = 'old' === $side ? 'old_value' : 'new_value';
-		$value     = isset( $row[ $value_key ] ) ? (string) $row[ $value_key ] : '';
-
-		if ( 'image' === $row['type'] ) {
-			if ( '' === $value ) {
-				return '<span class="fictop-comparison-empty">' . esc_html__( 'No cover image', 'fictopolis' ) . '</span>';
-			}
-
-			return sprintf(
-				'<div class="fictop-comparison-cover"><img src="%1$s" alt="%2$s"></div><div class="fictop-comparison-url"><a href="%1$s" target="_blank" rel="noopener noreferrer">%3$s</a></div>',
-				esc_url( $value ),
-				esc_attr__( 'Cover image preview', 'fictopolis' ),
-				esc_html__( 'Open image', 'fictopolis' )
-			);
-		}
-
-		if ( '' === $value ) {
-			return '<span class="fictop-comparison-empty">' . esc_html__( 'None', 'fictopolis' ) . '</span>';
-		}
-
-		if ( 'longtext' === $row['type'] ) {
-			return '<div class="fictop-comparison-text">' . nl2br( esc_html( $value ) ) . '</div>';
-		}
-
-		return '<span>' . esc_html( $value ) . '</span>';
-	}
-
-	/**
-	 * Build the moderator comparison HTML for a blocked story.
-	 *
-	 * @since 2.3.0
-	 * @param int $story_id Story ID.
-	 * @return string
-	 */
-	private static function build_block_comparison_html( $story_id ) {
-		$rows         = function_exists( 'fictop_get_block_comparison_rows' ) ? fictop_get_block_comparison_rows( $story_id ) : array();
-		$snapshot     = function_exists( 'fictop_get_block_snapshot' ) ? fictop_get_block_snapshot( $story_id ) : array();
-		$revision_url = function_exists( 'fictop_get_revision_compare_url' ) ? fictop_get_revision_compare_url( $story_id ) : '';
-		$changed_rows = array_values(
-			array_filter(
-				$rows,
-				static function ( $row ) {
-					return ! empty( $row['changed'] );
-				}
-			)
-		);
-
-		$changed_count = count( $changed_rows );
-
-		ob_start();
-		?>
-		<div class="fictop-block-comparison">
-			<div class="fictop-block-comparison-header">
-				<h4><?php esc_html_e( 'Blocked Story Comparison', 'fictopolis' ); ?></h4>
-				<?php if ( ! empty( $snapshot['snapshot_time'] ) ) : ?>
-					<p class="description">
-						<?php
-						printf(
-							/* translators: %s: formatted snapshot date */
-							esc_html__( 'Baseline captured on %s.', 'fictopolis' ),
-							esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $snapshot['snapshot_time'] ) )
-						);
-						?>
-					</p>
-				<?php endif; ?>
-				<?php if ( $revision_url ) : ?>
-					<p><a href="<?php echo esc_url( $revision_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open WordPress revision comparison', 'fictopolis' ); ?></a></p>
-				<?php endif; ?>
-			</div>
-
-			<table class="widefat striped fictop-comparison-table">
-				<thead>
-					<tr>
-						<th><?php esc_html_e( 'Field', 'fictopolis' ); ?></th>
-						<th><?php esc_html_e( 'Blocked Snapshot', 'fictopolis' ); ?></th>
-						<th><?php esc_html_e( 'Current Version', 'fictopolis' ); ?></th>
-					</tr>
-				</thead>
-				<tbody>
-					<?php foreach ( $changed_rows as $row ) : ?>
-						<?php
-						$row_class = 'changed';
-						$old_class = 'snapshot-value';
-						$new_class = 'current-value';
-						$show_native_diff = isset( $row['key'] ) && 'post_excerpt' === $row['key'];
-						?>
-						<?php if ( $show_native_diff ) : ?>
-							<?php
-							$native_diff = wp_text_diff( (string) $row['old_value'], (string) $row['new_value'] );
-							?>
-							<tr class="comparison-row <?php echo esc_attr( $row_class ); ?> fictop-native-diff-row">
-								<th scope="row"><?php echo esc_html( $row['label'] ); ?></th>
-								<td colspan="2" class="fictop-native-diff-cell">
-									<?php
-									if ( $native_diff ) {
-										echo wp_kses_post( $native_diff );
-									} else {
-										echo '<p class="description">' . esc_html__( 'No text diff output is available for this field.', 'fictopolis' ) . '</p>';
-									}
-									?>
-								</td>
-							</tr>
-						<?php else : ?>
-							<tr class="comparison-row <?php echo esc_attr( $row_class ); ?>">
-								<th scope="row"><?php echo esc_html( $row['label'] ); ?></th>
-								<td class="<?php echo esc_attr( $old_class ); ?>"><?php echo wp_kses_post( self::render_block_comparison_cell( $row, 'old' ) ); ?></td>
-								<td class="<?php echo esc_attr( $new_class ); ?>"><?php echo wp_kses_post( self::render_block_comparison_cell( $row, 'new' ) ); ?></td>
-							</tr>
-						<?php endif; ?>
-					<?php endforeach; ?>
-				</tbody>
-			</table>
-
-			<?php if ( 0 === $changed_count ) : ?>
-				<p class="description"><?php esc_html_e( 'No changes were detected between the snapshot and the current story state.', 'fictopolis' ); ?></p>
-			<?php endif; ?>
-		</div>
-		<?php
-
-		return ob_get_clean();
-	}
-
-	/**
-	 * Handle loading the blocked-story comparison for moderators.
-	 *
-	 * @since 2.3.0
-	 * @return void
-	 */
-	public static function ajax_get_block_comparison() {
-		$message_id = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0;
-
-		if ( ! $message_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid message.', 'fictopolis' ) ) );
-		}
-
-		if ( ! class_exists( 'Fictop_Moderation_Messages' ) ) {
-			wp_send_json_error( array( 'message' => __( 'An error occurred.', 'fictopolis' ) ) );
-		}
-
-		$message = Fictop_Moderation_Messages::get_message( $message_id );
-		if ( ! $message ) {
-			wp_send_json_error( array( 'message' => __( 'Message not found.', 'fictopolis' ) ) );
-		}
-
-		$story_id = absint( $message['target_id'] );
-		if ( 'story' !== $message['target_type'] || ! $story_id ) {
-			wp_send_json_error( array( 'message' => __( 'No blocked-story comparison is available for this message.', 'fictopolis' ) ) );
-		}
-
-		$snapshot_rows = function_exists( 'fictop_get_block_snapshot' ) ? fictop_get_block_snapshot( $story_id ) : array();
-
-		if ( empty( $snapshot_rows ) ) {
-			wp_send_json_error( array( 'message' => __( 'No block snapshot was found for this story.', 'fictopolis' ) ) );
-		}
-
-		$has_reviewable_changes = false;
-		if ( function_exists( 'fictop_story_has_reviewable_modifications' ) ) {
-			$has_reviewable_changes = fictop_story_has_reviewable_modifications( $story_id );
-		} elseif ( function_exists( 'fictop_story_has_block_snapshot_changes' ) ) {
-			$has_reviewable_changes = fictop_story_has_block_snapshot_changes( $story_id );
-		}
-
-		if ( ! $has_reviewable_changes ) {
-			wp_send_json_error( array( 'message' => __( 'No saved modifications were detected yet.', 'fictopolis' ) ) );
-		}
-
-		wp_send_json_success(
-			array(
-				'message_id' => $message_id,
-				'html'       => self::build_block_comparison_html( $story_id ),
-			)
-		);
-	}
-
-	/**
 	 * Handle moderator blocking or unblocking a chapter from frontend controls.
 	 *
 	 * @since 2.3.0
@@ -2236,7 +2043,7 @@ class Fictop_AJAX_Handlers {
 			wp_send_json_error( array( 'message' => __( 'Invalid message ID.', 'fictopolis' ) ) );
 		}
 
-		$valid_actions = array( 'unblock', 'ignore', 'delete' );
+		$valid_actions = array( 'unblock', 'corrections', 'ignore', 'delete' );
 		if ( ! in_array( $action_type, $valid_actions, true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid action.', 'fictopolis' ) ) );
 		}
@@ -2281,6 +2088,19 @@ class Fictop_AJAX_Handlers {
 
 				if ( ! $is_restricted ) {
 					wp_send_json_error( array( 'message' => __( 'This target is already unblocked.', 'fictopolis' ) ) );
+				}
+
+				// The approval counts only for the version that the moderator read.
+				if ( in_array( $target_type, array( 'story', 'chapter' ), true ) && Fictop_Block_Review::has_changes( $target_id ) ) {
+					$version = isset( $_POST['version'] ) ? sanitize_key( wp_unslash( $_POST['version'] ) ) : '';
+					if ( Fictop_Block_Review::get_version( $target_id ) !== $version ) {
+						wp_send_json_error(
+							array(
+								'message' => __( 'The author saved more changes after you opened this page. Read the new version before you unblock it.', 'fictopolis' ),
+								'changes' => Fictop_Block_Review::get_changes_html( $target_id ),
+							)
+						);
+					}
 				}
 
 				// Unblock the target.
@@ -2334,6 +2154,14 @@ class Fictop_AJAX_Handlers {
 				}
 				break;
 
+			case 'corrections':
+				$asked = Fictop_Block_Review::ask_for_corrections( $msg, $mod_id, $author_reply );
+				if ( is_wp_error( $asked ) ) {
+					wp_send_json_error( array( 'message' => $asked->get_error_message() ) );
+				}
+				Fictop_Moderation_Log::insert( $mod_id, 'corrections_requested', $target_type, $target_id, $author_reply );
+				break;
+
 			case 'ignore':
 				if ( 'ignored' === $msg['status'] ) {
 					wp_send_json_error( array( 'message' => __( 'This message is already ignored.', 'fictopolis' ) ) );
@@ -2344,8 +2172,8 @@ class Fictop_AJAX_Handlers {
 					fictop_set_restriction_reply_message( $target_type, $target_id, $author_reply );
 				}
 				$new_status = 'ignored';
-				if ( 'restriction' === $thread_context && 'story' === $target_type ) {
-					delete_post_meta( $target_id, '_fictop_re_review_requested' );
+				if ( in_array( $target_type, array( 'story', 'chapter' ), true ) ) {
+					delete_post_meta( $target_id, Fictop_Block_Review::REQUESTED_META );
 				}
 
 				// Notify author.
@@ -2397,8 +2225,8 @@ class Fictop_AJAX_Handlers {
 					fictop_set_restriction_reply_message( $target_type, $target_id, $author_reply );
 				}
 				$new_status = 'deleted';
-				if ( 'restriction' === $thread_context && 'story' === $target_type ) {
-					delete_post_meta( $target_id, '_fictop_re_review_requested' );
+				if ( in_array( $target_type, array( 'story', 'chapter' ), true ) ) {
+					delete_post_meta( $target_id, Fictop_Block_Review::REQUESTED_META );
 				}
 
 				if ( $author_reply && class_exists( 'Fictop_Notifications' ) ) {

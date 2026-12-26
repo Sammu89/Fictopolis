@@ -34,64 +34,25 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 class Fictop_Messages_Table extends WP_List_Table {
 
 	/**
-	 * Cache reviewable-change checks per target to avoid repeated comparisons.
+	 * Check whether a message is about a story or chapter that is still blocked.
 	 *
-	 * @since 2.3.0
-	 * @var array<string,bool>
-	 */
-	private $reviewable_changes_cache = array();
-
-	/**
-	 * Whether a message target has a stored blocked-story snapshot.
-	 *
-	 * @since 2.3.0
-	 * @param string $target_type Target type.
-	 * @param int    $target_id Target ID.
+	 * @since 1.0.84
+	 * @param array $item Message row.
 	 * @return bool
 	 */
-	private function target_has_block_snapshot( $target_type, $target_id ) {
-		$target_id = absint( $target_id );
-		if ( 'story' !== $target_type || $target_id <= 0 ) {
-			return false;
-		}
-
-		if ( ! empty( get_post_meta( $target_id, '_fictop_block_snapshot', true ) ) ) {
-			return true;
-		}
-
-		return false;
+	private function is_about_blocked_content( $item ) {
+		return in_array( $item['target_type'], array( 'story', 'chapter' ), true ) && fictop_is_post_blocked( absint( $item['target_id'] ) );
 	}
 
 	/**
-	 * Whether a target has reviewable saved modifications vs snapshot.
+	 * Check whether the author asks for a new review in a message.
 	 *
-	 * @since 2.3.0
-	 * @param string $target_type Target type.
-	 * @param int    $target_id Target ID.
+	 * @since 1.0.84
+	 * @param array $item Message row.
 	 * @return bool
 	 */
-	private function target_has_reviewable_modifications( $target_type, $target_id ) {
-		$target_id = absint( $target_id );
-		$cache_key = sanitize_key( $target_type ) . ':' . $target_id;
-
-		if ( isset( $this->reviewable_changes_cache[ $cache_key ] ) ) {
-			return (bool) $this->reviewable_changes_cache[ $cache_key ];
-		}
-
-		$has_changes = false;
-		if (
-			'story' === $target_type
-			&& $target_id > 0
-		) {
-			if ( function_exists( 'fictop_story_has_reviewable_modifications' ) ) {
-				$has_changes = fictop_story_has_reviewable_modifications( $target_id );
-			} elseif ( function_exists( 'fictop_story_has_block_snapshot_changes' ) ) {
-				$has_changes = fictop_story_has_block_snapshot_changes( $target_id );
-			}
-		}
-
-		$this->reviewable_changes_cache[ $cache_key ] = (bool) $has_changes;
-		return (bool) $has_changes;
+	private function is_review_requested( $item ) {
+		return 'unread' === $item['status'] && $this->is_about_blocked_content( $item ) && Fictop_Block_Review::is_requested( absint( $item['target_id'] ) );
 	}
 
 	/**
@@ -117,12 +78,11 @@ class Fictop_Messages_Table extends WP_List_Table {
 	 */
 	public function get_columns() {
 		return array(
-			'date'             => __( 'Date', 'fictopolis' ),
-			'title'            => __( 'Title', 'fictopolis' ),
-			'author'           => __( 'Author', 'fictopolis' ),
-			'view_message'     => __( 'View message', 'fictopolis' ),
-			'review_submitted' => __( 'Review submitted', 'fictopolis' ),
-			'actions'          => __( 'Actions', 'fictopolis' ),
+			'date'         => __( 'Date', 'fictopolis' ),
+			'title'        => __( 'Title', 'fictopolis' ),
+			'author'       => __( 'Author', 'fictopolis' ),
+			'view_message' => __( 'View message', 'fictopolis' ),
+			'actions'      => __( 'Actions', 'fictopolis' ),
 		);
 	}
 
@@ -247,7 +207,7 @@ class Fictop_Messages_Table extends WP_List_Table {
 		<tr class="fictop-message-detail-row"
 			id="fictop-msg-detail-<?php echo esc_attr( $message_id ); ?>"
 			data-message-id="<?php echo esc_attr( $message_id ); ?>"
-			style="display:none;">
+<?php echo $this->is_review_requested( $item ) ? '' : ' style="display:none;"'; ?>>
 			<td colspan="<?php echo esc_attr( count( $this->get_columns() ) ); ?>">
 				<div class="fictop-message-detail-inner">
 
@@ -268,6 +228,14 @@ class Fictop_Messages_Table extends WP_List_Table {
 							<?php esc_html_e( 'This target is already unblocked. Unblock is unavailable, but the message remains for review.', 'fictopolis' ); ?>
 						</p>
 					<?php endif; ?>
+
+					<div class="fictop-review-container">
+						<?php
+						if ( $this->is_about_blocked_content( $item ) ) {
+							echo Fictop_Block_Review::get_changes_html( $target_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+						}
+						?>
+					</div>
 
 					<div class="fictop-message-action-prompt<?php echo $fields_readonly ? ' is-readonly' : ''; ?>" data-message-id="<?php echo esc_attr( $message_id ); ?>" style="display:none;">
 						<p class="fictop-message-action-prompt-title"></p>
@@ -309,8 +277,6 @@ class Fictop_Messages_Table extends WP_List_Table {
 							<button type="button" class="button fictop-msg-cancel-action" data-message-id="<?php echo esc_attr( $message_id ); ?>"><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
 						</div>
 					</div>
-
-					<div class="fictop-block-comparison-container" data-message-id="<?php echo esc_attr( $message_id ); ?>"></div>
 
 				</div>
 			</td>
@@ -438,6 +404,10 @@ class Fictop_Messages_Table extends WP_List_Table {
 			$output .= ' <span class="' . esc_attr( $context['badge_class'] ) . '" data-badge-type="status" data-badge-scope="restriction-status">' . esc_html( $context['badge_label'] ) . '</span>';
 		}
 
+		if ( $this->is_review_requested( $item ) ) {
+			$output .= ' <span class="fictop-badge is-warning">' . esc_html__( 'Asks for a new review', 'fictopolis' ) . '</span>';
+		}
+
 		return $output;
 	}
 
@@ -451,20 +421,6 @@ class Fictop_Messages_Table extends WP_List_Table {
 			$has_message ? '' : 'disabled aria-disabled="true"',
 			esc_html__( 'View message', 'fictopolis' )
 		);
-	}
-
-	protected function column_review_submitted( $item ) {
-		$target_type = isset( $item['target_type'] ) ? $item['target_type'] : '';
-		$target_id   = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
-		$thread_context = isset( $item['thread_context'] ) ? sanitize_key( $item['thread_context'] ) : 'restriction';
-
-		if ( 'restriction' !== $thread_context || 'story' !== $target_type ) {
-			return '—';
-		}
-
-		return $this->target_has_reviewable_modifications( $target_type, $target_id )
-			? esc_html__( 'Yes', 'fictopolis' )
-			: esc_html__( 'No', 'fictopolis' );
 	}
 
 	/**
@@ -504,20 +460,9 @@ class Fictop_Messages_Table extends WP_List_Table {
 		$status      = isset( $item['status'] ) ? $item['status'] : '';
 		$thread_context = isset( $item['thread_context'] ) ? sanitize_key( $item['thread_context'] ) : 'restriction';
 		$is_restricted = false;
-		$has_snapshot = ( 'restriction' === $thread_context ) ? $this->target_has_block_snapshot( $target_type, $target_id ) : false;
-		$has_reviewable_modifications = ( 'restriction' === $thread_context ) ? $this->target_has_reviewable_modifications( $target_type, $target_id ) : false;
 		$is_chat_closed = function_exists( 'fictop_is_mod_chat_closed' ) ? fictop_is_mod_chat_closed( $target_type, $target_id ) : false;
 
 		$actions = array();
-
-		if ( $has_snapshot ) {
-			$actions[] = sprintf(
-				'<button type="button" class="button fictop-msg-review-changes" data-message-id="%d" %s>%s</button>',
-				$message_id,
-				$has_reviewable_modifications ? '' : 'disabled aria-disabled="true"',
-				esc_html__( 'Review modifications', 'fictopolis' )
-			);
-		}
 
 		if ( 'restriction' === $thread_context ) {
 			if ( 'story' === $target_type ) {
@@ -540,7 +485,21 @@ class Fictop_Messages_Table extends WP_List_Table {
 			);
 		}
 
-		if ( ! in_array( $status, array( 'ignored', 'resolved', 'deleted' ), true ) ) {
+		if ( $this->is_review_requested( $item ) ) {
+			$actions[] = sprintf(
+				'<button type="button" class="button fictop-msg-action-corrections" data-message-id="%d">%s</button>',
+				$message_id,
+				esc_html__( 'Ask for new corrections', 'fictopolis' )
+			);
+		} elseif ( $this->is_about_blocked_content( $item ) && 'unread' === $status && Fictop_Block_Review::has_changes( $target_id ) ) {
+			$actions[] = sprintf(
+				'<button type="button" class="button fictop-msg-review-changes" data-message-id="%d" aria-expanded="false">%s</button>',
+				$message_id,
+				esc_html__( 'See the changes', 'fictopolis' )
+			);
+		}
+
+		if ( ! in_array( $status, array( 'ignored', 'resolved', 'deleted' ), true ) && ! $this->is_review_requested( $item ) ) {
 			$actions[] = sprintf(
 				'<button type="button" class="button fictop-msg-action-ignore" data-message-id="%d">%s</button>',
 				$message_id,

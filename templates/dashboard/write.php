@@ -166,44 +166,22 @@ $totals = Fictop_Member_Stats::get_writing_totals( $user_id );
 						<?php if ( ! $is_original_author ) : ?>
 							<span class="fictop-badge is-info fictop-badge-coauthor"><?php esc_html_e( 'Co-author', 'fictopolis' ); ?></span>
 						<?php endif; ?>
-						<p><?php echo esc_html( $is_blocked ? fictop_get_blocked_story_message( $story_id ) : implode( ' · ', $details ) ); ?></p>
+						<p><?php echo esc_html( $is_blocked ? Fictop_Block_Review::get_summary( $story_id ) : implode( ' · ', $details ) ); ?></p>
 					</div>
 					<?php if ( ! $is_banned_user ) : ?>
 						<div class="fictop-row-actions">
 							<?php if ( $is_blocked ) : ?>
-								<?php
-								$has_active_message = class_exists( 'Fictop_Moderation_Messages' )
-									? Fictop_Moderation_Messages::has_active_message( $current_user->ID, 'story', $story_id )
-									: false;
-								$has_unread_reply = ( class_exists( 'Fictop_Moderation_Messages' ) && method_exists( 'Fictop_Moderation_Messages', 'active_thread_has_unread_for_author' ) )
-									? Fictop_Moderation_Messages::active_thread_has_unread_for_author( $current_user->ID, 'story', $story_id )
-									: false;
-								$message_blacklisted = class_exists( 'Fictop_Blacklist' )
-									? Fictop_Blacklist::is_message_sender_blacklisted( $current_user->ID )
-									: false;
-								$is_story_chat_closed = function_exists( 'fictop_is_mod_chat_closed' )
-									? fictop_is_mod_chat_closed( 'story', $story_id )
-									: false;
-								?>
-								<?php if ( $is_story_chat_closed ) : ?>
-									<button type="button" class="fictop-button small secondary" disabled aria-disabled="true">
-										<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' ) ); ?>
-									</button>
-								<?php elseif ( $message_blacklisted && ! $has_active_message ) : ?>
-									<button type="button" class="fictop-button small secondary" disabled aria-disabled="true">
-										<?php esc_html_e( 'Messaging Unavailable', 'fictopolis' ); ?>
-									</button>
-								<?php else : ?>
-									<button
-										type="button"
-										class="fictop-button small secondary fictop-message-mod-btn<?php echo $has_active_message ? ' fictop-message-chat-active' : ''; ?><?php echo $has_unread_reply ? ' fictop-message-chat-has-unread' : ''; ?>"
-										data-target-type="story"
-										data-target-id="<?php echo esc_attr( $story_id ); ?>"
-										data-thread-context="restriction"
-										data-open-label="<?php echo esc_attr( __( 'Open Moderation Chat', 'fictopolis' ) ); ?>"
-										data-has-unread="<?php echo $has_unread_reply ? '1' : '0'; ?>">
-										<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Open Moderation Chat', 'fictopolis' ), 'dashicons-email-alt' ) ); ?>
-									</button>
+								<?php if ( Fictop_Block_Review::can_correct( $story_id ) ) : ?>
+									<a href="<?php echo esc_url( fictop_get_edit_story_url( $story_id ) ); ?>" class="fictop-button small"><?php esc_html_e( 'Correct', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></a>
+									<details class="fictop-more">
+										<summary class="fictop-button small secondary"><?php esc_html_e( 'More', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></summary>
+										<div class="fictop-actions-menu-items">
+											<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php esc_html_e( 'View', 'fictopolis' ); ?></a>
+											<?php echo Fictop_Block_Review::get_chat_button( $story_id, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
+										</div>
+									</details>
+								<?php elseif ( $is_original_author ) : ?>
+									<?php echo Fictop_Block_Review::get_chat_button( $story_id, 'fictop-button small secondary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 								<?php endif; ?>
 							<?php else : ?>
 								<a href="<?php echo esc_url( fictop_get_edit_chapter_url( 0, $story_id ) ); ?>" class="fictop-button small"><?php esc_html_e( 'New chapter', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></a>

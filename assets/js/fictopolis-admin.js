@@ -280,7 +280,7 @@
 		}
 
 		function setBusyState(messageId, isBusy) {
-			$('[data-message-id="' + messageId + '"].fictop-msg-action-unblock, [data-message-id="' + messageId + '"].fictop-msg-action-ignore, [data-message-id="' + messageId + '"].fictop-msg-action-delete')
+			$('[data-message-id="' + messageId + '"].fictop-msg-action-unblock, [data-message-id="' + messageId + '"].fictop-msg-action-corrections, [data-message-id="' + messageId + '"].fictop-msg-action-ignore, [data-message-id="' + messageId + '"].fictop-msg-action-delete')
 				.toggleClass('is-busy', isBusy)
 				.attr('aria-disabled', isBusy ? 'true' : 'false')
 				.prop('disabled', isBusy);
@@ -306,21 +306,25 @@
 
 			$prompt.removeAttr('data-action-type').hide();
 
-			if (!rows.$detailRow.find('.fictop-block-comparison-container').is(':visible')) {
+			if (!rows.$detailRow.find('.fictop-review').length) {
 				rows.$detailRow.stop(true, true).slideUp(150);
 			}
 		}
 
 		function openMessagePrompt(messageId, actionType) {
 			const $prompt = getMessagePrompt(messageId);
-			const actionLabel = actionType === 'unblock'
-				? (strings.unblockPromptLabel || 'Unblock')
-				: (strings.ignorePromptLabel || 'Ignore');
+			const actionLabel = {
+				unblock: strings.unblockPromptLabel || 'Unblock',
+				corrections: strings.correctionsLabel || 'Ask for new corrections',
+				ignore: strings.ignorePromptLabel || 'Ignore'
+			}[actionType];
 
 			ensureDetailRowVisible(messageId);
 			$prompt.attr('data-action-type', actionType);
 			$prompt.find('.fictop-message-action-prompt-title').text((strings.messagePromptTitle || 'Before continuing, add moderator notes for:') + ' ' + actionLabel);
-			$prompt.find('.fictop-msg-confirm-action').text((strings.confirmActionPrefix || 'Confirm') + ' ' + actionLabel);
+			$prompt.find('.fictop-msg-confirm-action').text(actionType === 'corrections' ? actionLabel : (strings.confirmActionPrefix || 'Confirm') + ' ' + actionLabel);
+			$prompt.find('.fictop-message-action-prompt-title').toggle(actionType !== 'corrections');
+			$prompt.find('.fictop-message-detail-note-field').first().toggle(actionType !== 'corrections');
 			$prompt.stop(true, true).slideDown(150);
 		}
 
@@ -328,6 +332,12 @@
 			const $detailRow = $('#fictop-msg-detail-' + messageId);
 			const internalNote = $detailRow.find('.fictop-msg-internal-note-input').val() || '';
 			const authorReply = $detailRow.find('.fictop-msg-author-reply-input').val() || '';
+
+			if (actionType === 'corrections' && !authorReply.trim()) {
+				window.alert(strings.correctionsEmpty || 'Write to the author what is still missing.');
+				$detailRow.find('.fictop-msg-author-reply-input').trigger('focus');
+				return;
+			}
 
 			setBusyState(messageId, true);
 			if ($busyTarget && $busyTarget.length) {
@@ -343,11 +353,16 @@
 					message_id: messageId,
 					action_type: actionType,
 					internal_note: internalNote,
-					author_reply: authorReply
+					author_reply: authorReply,
+					version: $detailRow.find('.fictop-review').attr('data-version') || ''
 				}
 			}).done(function(response) {
 				if (response && response.success) {
 					const data = response.data || {};
+					if (actionType === 'corrections') {
+						window.location.reload();
+						return;
+					}
 					if (!data.is_restricted) {
 						ensureAlreadyUnblockedNote(getMessageRows(messageId).$detailRow);
 					}
@@ -355,7 +370,15 @@
 					return;
 				}
 
-				window.alert((response && response.data && response.data.message) || (strings.actionError || 'An error occurred. Please try again.'));
+				if (response && response.data && response.data.changes) {
+					$detailRow.find('.fictop-review-container')
+						.html(response.data.changes)
+						.prepend($('<div class="notice notice-warning inline" role="alert"></div>').append($('<p></p>').text(response.data.message)));
+					closeMessagePrompt(messageId);
+					$detailRow.find('.fictop-review-container')[0].scrollIntoView({ block: 'center' });
+				} else {
+					window.alert((response && response.data && response.data.message) || (strings.actionError || 'An error occurred. Please try again.'));
+				}
 				setBusyState(messageId, false);
 				if ($busyTarget && $busyTarget.length) {
 					$busyTarget.prop('disabled', false);
@@ -424,62 +447,15 @@
 			});
 		});
 
-		$(document).on('click', '.fictop-msg-review-changes', function(e) {
-			e.preventDefault();
+		$(document).on('click', '.fictop-msg-review-changes', function() {
+			const $detailRow = getMessageRows(parseInt($(this).data('message-id'), 10) || 0).$detailRow;
+			const show = !$detailRow.is(':visible');
 
-			const $button = $(this);
-			if ($button.hasClass('is-busy')) {
-				return;
-			}
-
-			const messageId = parseInt($button.data('message-id'), 10) || 0;
-			const rows = getMessageRows(messageId);
-			const $container = rows.$detailRow.find('.fictop-block-comparison-container').first();
-			const compareLabel = strings.reviewChangesLabel || 'Review modifications';
-			const hideCompareLabel = strings.hideReviewLabel || 'Hide review';
-
-			if (!$container.length) {
-				return;
-			}
-
-			ensureDetailRowVisible(messageId);
-
-			if ($container.data('loaded')) {
-				const isVisible = $container.is(':visible');
-				$container.stop(true, true).slideToggle(150);
-				rows.$mainRow.add(rows.$detailRow).find('.fictop-msg-review-changes[data-message-id="' + messageId + '"]').text(isVisible ? compareLabel : hideCompareLabel);
-				return;
-			}
-
-			$button.addClass('is-busy').prop('disabled', true).text(strings.reviewLoading || 'Loading review...');
-
-			$.ajax({
-				url: fictopolisAdmin.ajaxUrl || ajaxurl,
-				type: 'POST',
-				data: {
-					action: 'fictop_get_block_comparison',
-					nonce: fictopolisAdmin.nonce || '',
-					message_id: messageId
-				}
-			}).done(function(response) {
-				if (response && response.success && response.data && response.data.html) {
-					$container.html(response.data.html).data('loaded', true).hide().slideDown(150);
-					rows.$mainRow.add(rows.$detailRow).find('.fictop-msg-review-changes[data-message-id="' + messageId + '"]').text(hideCompareLabel);
-					return;
-				}
-
-				window.alert((response && response.data && response.data.message) || (strings.actionError || 'An error occurred. Please try again.'));
-			}).fail(function() {
-				window.alert(strings.actionError || 'An error occurred. Please try again.');
-			}).always(function() {
-				$button.removeClass('is-busy').prop('disabled', false);
-				if (!$container.data('loaded')) {
-					rows.$mainRow.add(rows.$detailRow).find('.fictop-msg-review-changes[data-message-id="' + messageId + '"]').text(compareLabel);
-				}
-			});
+			$detailRow.toggle(show);
+			$(this).attr('aria-expanded', show ? 'true' : 'false');
 		});
 
-		$(document).on('click', '.fictop-msg-action-unblock, .fictop-msg-action-ignore, .fictop-msg-action-delete', function(e) {
+		$(document).on('click', '.fictop-msg-action-unblock, .fictop-msg-action-corrections, .fictop-msg-action-ignore, .fictop-msg-action-delete', function(e) {
 			e.preventDefault();
 
 			const $button = $(this);
@@ -493,6 +469,8 @@
 				actionType = 'delete';
 			} else if ($button.hasClass('fictop-msg-action-unblock')) {
 				actionType = 'unblock';
+			} else if ($button.hasClass('fictop-msg-action-corrections')) {
+				actionType = 'corrections';
 			}
 
 			if ('delete' === actionType && !window.confirm((fictopolisAdmin.strings && fictopolisAdmin.strings.confirmDelete) || 'Delete this moderation message?')) {

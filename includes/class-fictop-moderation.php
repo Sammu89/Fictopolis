@@ -52,6 +52,7 @@ class Fictop_Moderation {
 				return array(
 					'message_ignored',
 					'message_deleted',
+					'corrections_requested',
 				);
 			case 'blacklist':
 				return array(
@@ -343,6 +344,7 @@ class Fictop_Moderation {
 							'report_deleted'       => array( 'label' => __( 'Report Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'message_ignored'      => array( 'label' => __( 'Message Ignored', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'message_deleted'      => array( 'label' => __( 'Message Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
+							'corrections_requested' => array( 'label' => __( 'Corrections Requested', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'comment_unblocked'    => array( 'label' => __( 'Unblock', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
 							'chat_closed'          => array( 'label' => __( 'End Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
 							'chat_opened'          => array( 'label' => __( 'Enable Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),

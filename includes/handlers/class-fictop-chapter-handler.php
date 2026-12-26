@@ -555,7 +555,8 @@ class Fictop_Chapter_Handler {
 		}
 
 		// Check permissions
-		if ( ! $chapter || 'fictopolis_chapter' !== $chapter->post_type || $story_id <= 0 || ! fictop_current_user_can_edit( 'chapter', $chapter_id ) ) {
+		$is_correction = $chapter && ! fictop_current_user_can_edit( 'chapter', $chapter_id );
+		if ( ! $chapter || 'fictopolis_chapter' !== $chapter->post_type || $story_id <= 0 || ( $is_correction && ! Fictop_Block_Review::can_correct( $chapter_id ) ) ) {
 			if ( $is_ajax ) {
 				wp_send_json_error( array(
 					'message' => __( 'You do not have permission to edit this chapter.', 'fictopolis' ),
@@ -570,7 +571,8 @@ class Fictop_Chapter_Handler {
 		// Get and sanitize form data
 		$chapter_action = isset( $_POST['fictop_chapter_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_action'] ) ) : 'publish';
 		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
-		if ( 'update' === $chapter_action ) {
+		// The correction of a blocked chapter changes neither its visibility nor its date
+		if ( 'update' === $chapter_action || $is_correction ) {
 			$chapter_status = $chapter->post_status;
 		}
 		$chapter_type = self::get_submitted_chapter_type();
@@ -578,7 +580,7 @@ class Fictop_Chapter_Handler {
 		$content = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : '';
 		$publish_date_raw = isset( $_POST['fictop_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) ) : '';
 		$publish_date_data = null;
-		if ( '' !== $publish_date_raw && self::user_can_edit_publish_date( get_current_user_id() ) ) {
+		if ( '' !== $publish_date_raw && ! $is_correction && self::user_can_edit_publish_date( get_current_user_id() ) ) {
 			$publish_date_data = self::parse_publication_date_input( $publish_date_raw, $errors );
 
 			// The form has no seconds, so the same minute is not a change.
@@ -813,7 +815,8 @@ class Fictop_Chapter_Handler {
 		if ( $is_ajax ) {
 			$edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
 			wp_send_json_success( array(
-				'message' => self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id ),
+				'message' => $is_correction ? __( 'Correction saved. Readers still do not see it.', 'fictopolis' ) : self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id ),
+				'block_notice' => $is_correction ? Fictop_Block_Review::get_notice( Fictop_Block_Review::get_blocked_id( $chapter_id ), 'edit-chapter' ) : '',
 				'chapter_id' => $chapter_id,
 				'chapter_type' => $chapter_type,
 				'chapter_number' => $chapter_number,

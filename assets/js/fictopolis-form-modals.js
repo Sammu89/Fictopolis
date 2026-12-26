@@ -27,6 +27,24 @@
 		clickEditToFix: __('Click Edit to correct these issues.', 'fictopolis')
 	};
 
+	// Notice of a blocked story or chapter, after its author saves a correction
+	window.FictopBlockNotice = {
+		replace: function(html) {
+			var notice = document.getElementById('fictop-block-notice');
+			if (notice) {
+				notice.outerHTML = html;
+			}
+		}
+	};
+
+	document.addEventListener('submit', function(e) {
+		var updateButton = document.querySelector('#update-button, #update-chapter-button');
+		if (e.target.matches('.fictop-request-review') && updateButton && !updateButton.disabled) {
+			e.preventDefault();
+			window.FictopFormMessages.show('error', __('Save your changes before you ask for a new review.', 'fictopolis'), true);
+		}
+	});
+
 	// Plain text messages shared by the story and chapter forms
 	window.FictopFormMessages = {
 		show: function(type, message, persistent) {

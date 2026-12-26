@@ -97,6 +97,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Ajuda, e no Início as ligações para O meu painel e O meu perfil, que saíram do menu (1.0.80).
 - [x] O meu painel (1.0.81).
 - [x] O meu perfil (1.0.82).
+- [x] Corrigir uma história bloqueada e pedir nova revisão (1.0.84).
 
 ## 14. Mais tarde
 

@@ -652,7 +652,10 @@
 					var commentsEnabledField = document.getElementById('fictop_chapter_comments_enabled');
 					chapterForm.setAttribute('data-original-comments-enabled', commentsEnabledField && commentsEnabledField.checked ? '1' : '0');
 
-					if (data.chapter_status) {
+					if (data.block_notice) {
+						FictopBlockNotice.replace(data.block_notice);
+						submitter.textContent = originalButtonLabel;
+					} else if (data.chapter_status) {
 						var storyIdInput = chapterForm.querySelector('input[name="fictop_story_id"]');
 						var storyId = storyIdInput ? storyIdInput.value : '';
 						syncChapterActionButtons(data.chapter_status, data.chapter_id || '', data.story_id || storyId, data.edit_url || data.redirect_url || '');

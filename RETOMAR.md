@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.83**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.84**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.84, Corrigir uma história bloqueada:** o autor corrige a história ou o capítulo bloqueado e pede nova revisão, e os leitores continuam sem ver. Tudo passa por `Fictop_Block_Review` (`includes/class-fictop-block-review.php`). Nas Mensagens dos autores, o moderador vê o que mudou e desbloqueia ou pede novas correções. Desbloquear nas mensagens só vale para a versão que o moderador leu. Desbloquear na lista de histórias, nos Bloqueios ou na própria página não faz essa verificação.
 - **1.0.83, Widgets:** nove widgets, com a lista em `Fictop_Widgets::WIDGETS` e uma base comum (`includes/widgets/class-fictop-widget.php`) que trata do título e das opções. Um widget sem nada para mostrar esconde-se. «Top de histórias» substitui «Mais seguidas». Ao acabar o assistente, as colunas vazias recebem os primeiros widgets (`add_defaults()`), uma só vez.
 - **1.0.82, O meu perfil:** os números numa linha (`[author-summary]`) e as histórias, séries e coleções públicas em separadores (`[author-works]`). As duas são peças de «O meu modelo». No próprio perfil há uma linha que só a pessoa vê, com o botão de editar, e já não aparecem seguir, denunciar nem os botões de moderador.
 - **1.0.81, O meu painel:** quatro separadores com endereço próprio (`?tab=read`, `write`, `notifications`, `account`), cada um no seu ficheiro em `templates/dashboard/`. Os números de quem lê e de quem escreve vêm de `Fictop_Member_Stats`, feita para os widgets a usarem também. Ocultar e tornar visível faz-se na lista (`Fictop_Story_Handler::handle_visibility()`). As palavras de cada capítulo guardam-se em `_fictop_word_count` quando a história é indexada.

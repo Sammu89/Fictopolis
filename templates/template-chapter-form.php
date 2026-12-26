@@ -226,31 +226,25 @@ if ( ! current_user_can( 'edit_fictopolis_story', $story_id ) ) {
 	return;
 }
 
-$is_blocked = fictop_is_story_blocked( $story_id );
-if ( $is_blocked ) {
-	$is_moderator_view = function_exists( 'fictop_current_user_can_use_moderation_controls' ) && fictop_current_user_can_use_moderation_controls();
-	if ( ! $is_moderator_view && function_exists( 'fictop_render_restriction_notice' ) ) {
-		fictop_render_restriction_notice( 'story', $story_id, 'edit-chapter', array(
-			array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
-			array( 'label' => __( 'View Story', 'fictopolis' ), 'url' => get_permalink( $story_id ), 'class' => 'secondary' ),
-		) );
-	}
-	if ( ! $is_moderator_view ) {
-		return;
-	}
-}
-
-$is_chapter_blocked = $is_edit_mode ? fictop_is_chapter_blocked( $chapter_id ) : false;
-if ( $is_chapter_blocked ) {
-	$is_moderator_view = function_exists( 'fictop_current_user_can_use_moderation_controls' ) && fictop_current_user_can_use_moderation_controls();
-	if ( ! $is_moderator_view && function_exists( 'fictop_render_restriction_notice' ) ) {
-		fictop_render_restriction_notice( 'chapter', $chapter_id, 'edit-chapter', array(
-			array( 'label' => __( 'Back to Story', 'fictopolis' ), 'url' => get_permalink( $story_id ) ),
-			array( 'label' => __( 'View Chapter', 'fictopolis' ), 'url' => get_permalink( $chapter_id ), 'class' => 'secondary' ),
-		) );
-	}
-	if ( ! $is_moderator_view ) {
-		return;
+$is_chapter_blocked = $is_edit_mode && fictop_is_chapter_blocked( $chapter_id );
+$is_correction      = false;
+if ( $is_chapter_blocked || fictop_is_story_blocked( $story_id ) ) {
+	if ( ! fictop_current_user_can_use_moderation_controls() ) {
+		$blocked_story_id = fictop_is_story_blocked( $story_id ) ? $story_id : 0;
+		$is_correction    = $is_edit_mode && Fictop_Block_Review::can_correct( $chapter_id );
+		fictop_render_restriction_notice(
+			$blocked_story_id ? 'story' : 'chapter',
+			$blocked_story_id ? $blocked_story_id : $chapter_id,
+			// There are no new chapters while the story is blocked
+			$is_edit_mode ? 'edit-chapter' : 'view-story',
+			array(
+				array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
+				array( 'label' => __( 'View Story', 'fictopolis' ), 'url' => get_permalink( $story_id ), 'class' => 'secondary' ),
+			)
+		);
+		if ( ! $is_correction ) {
+			return;
+		}
 	}
 }
 
@@ -435,7 +429,7 @@ if ( $is_edit_mode ) {
 			<div class="fictop-form-header">
 				<?php
 				$chapter_post_status = get_post_status( $chapter_id );
-				if ( $is_chapter_blocked ) {
+				if ( $is_chapter_blocked || $is_correction ) {
 					$chapter_badge_class = 'blocked';
 					$chapter_badge_text  = __( 'Blocked', 'fictopolis' );
 				} else {
@@ -445,7 +439,7 @@ if ( $is_edit_mode ) {
 				$chapter_badge_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $chapter_badge_class ) : 'is-muted';
 				?>
 				<span class="fictop-badge fictop-badge--status fictop-badge--status-lg <?php echo esc_attr( $chapter_badge_tone_class ); ?> fictop-status-<?php echo esc_attr( $chapter_badge_class ); ?>" data-badge-type="status" data-badge-scope="chapter-form-status" data-status="<?php echo esc_attr( $chapter_badge_class ); ?>">
-					<?php if ( $is_chapter_blocked ) : ?>
+					<?php if ( $is_chapter_blocked || $is_correction ) : ?>
 						<span class="dashicons dashicons-lock"></span>
 					<?php elseif ( 'publish' !== $chapter_post_status ) : ?>
 						<span class="dashicons <?php echo 'future' === $chapter_post_status ? 'dashicons-clock' : 'dashicons-hidden'; ?>"></span>
@@ -750,7 +744,9 @@ if ( $is_edit_mode ) {
 					</button>
 
 					<!-- Visibility toggle -->
-					<?php if ( $is_chapter_published ) : ?>
+					<?php if ( $is_correction ) : ?>
+						<p class="description"><?php esc_html_e( 'Saving does not show the chapter to the readers.', 'fictopolis' ); ?></p>
+					<?php elseif ( $is_chapter_published ) : ?>
 						<button type="submit" name="fictop_chapter_action" value="draft" class="fictop-button secondary" id="hide-chapter-button" data-chapter-id="<?php echo absint( $chapter_id ); ?>" data-story-id="<?php echo absint( $story_id ); ?>">
 							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide Chapter', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
 						</button>
