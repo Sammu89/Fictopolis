@@ -175,7 +175,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 		update_option( Fictop_Appearance::OPTION_NAME, array( 'color' => '#ffd700' ) );
 		$email = Fictop_Email_Templates::render_template( 'new_comment', array( 'story_title' => 'A & B' ) );
 		$this->assertSame( 'About A & B', $email['subject'] );
-		$this->assertStringContainsString( 'background: #ffd700; color: ' . Fictop_Appearance::TEXT_COLOR, $email['body'] );
+		$this->assertStringContainsString( 'background: #ffd700;color: ' . Fictop_Appearance::TEXT_COLOR, $email['body'] );
 		$this->assertStringContainsString( 'color: ' . Fictop_Appearance::darken_until_readable( '#ffd700', '#ffffff' ), $email['body'] );
 		$this->assertStringNotContainsString( 'fictop-color', $email['body'] );
 
