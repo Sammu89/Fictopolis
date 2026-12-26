@@ -2972,7 +2972,7 @@ color: var(--color-text-muted);
 }
 
 .fictop-add-chapter-row:hover {
-	text-decoration: underline;
+	background: var(--background);
 }
 
 .fictop-chapter-move-buttons {
@@ -3961,7 +3961,7 @@ html.fictop-reading-mode-open body {
 }
 
 :is(#fictop, html) .fictop-cover-field-remove:hover {
-	text-decoration: underline;
+	color: var(--color-text);
 }
 
 /* The window where people draw */
@@ -6960,6 +6960,11 @@ input:checked + .fictop-slider:before {
 	color: #fff;
 }
 
+/* No line under a button on hover, even when the theme underlines every link */
+:is(#fictop, html) :is(.fictop-button, .fictop-add-chapter-row, .fictop-cover-field-remove, a.fictop-botaozinho, .chapter-nav-prev, .chapter-nav-next, .fictop-tabs a):is(:hover, :focus, :active) {
+	text-decoration: none !important;
+}
+
 :is(#fictop, html) .fictop-button:focus-visible {
 	outline: 3px solid var(--accent-dark);
 	outline-offset: 2px;
@@ -7044,11 +7049,14 @@ input:checked + .fictop-slider:before {
 
 :is(#fictop, html) .fictop-page-moderation-controls .fictop-page-tools .fictop-button:hover {
 	color: var(--color-text);
-	text-decoration: underline;
 }
 
 :is(#fictop, html) .fictop-page-moderation-controls .fictop-page-tools .fictop-button.danger {
 	color: #b32d2e;
+}
+
+:is(#fictop, html) .fictop-page-moderation-controls .fictop-page-tools .fictop-button.danger:hover {
+	color: #7a1a1b;
 }
 
 .fictop-page-tools .is-featured .dashicons {
@@ -7110,7 +7118,10 @@ input:checked + .fictop-slider:before {
 	text-decoration: none;
 }
 
-a.fictop-botaozinho:hover,
+a.fictop-botaozinho:hover {
+	color: var(--accent-dark);
+}
+
 .fictop-botaozinho a:hover {
 	text-decoration: underline;
 }
