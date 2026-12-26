@@ -55,6 +55,78 @@ class Fictop_Individual_Mode {
 	}
 
 	/**
+	 * Check whether the current user can open or close the registrations.
+	 *
+	 * "Membership" is an option of WordPress, and in a network it belongs to the network.
+	 *
+	 * @return bool
+	 */
+	private static function can_change_registration() {
+		return ! is_multisite() && current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Get who can have an account when the mode is off.
+	 *
+	 * @return string 'everyone' or 'added'.
+	 */
+	private static function get_community_accounts() {
+		// While the mode is on, close_registration() hides the stored value.
+		remove_filter( 'pre_option_users_can_register', array( __CLASS__, 'close_registration' ) );
+		$is_open = get_option( 'users_can_register' );
+		add_filter( 'pre_option_users_can_register', array( __CLASS__, 'close_registration' ) );
+
+		return $is_open ? 'everyone' : 'added';
+	}
+
+	/**
+	 * Get who can have an account on the site.
+	 *
+	 * @since 1.0.97
+	 * @return string Key of get_accounts_choices().
+	 */
+	public static function get_accounts() {
+		return self::is_active() ? 'me' : self::get_community_accounts();
+	}
+
+	/**
+	 * Get the choices about the accounts that the current user can make.
+	 *
+	 * @since 1.0.97
+	 * @return array[] Name and explanation of each one.
+	 */
+	public static function get_accounts_choices() {
+		$choices = array(
+			'everyone' => array( __( 'Anyone', 'fictopolis' ), __( 'Visitors can register.', 'fictopolis' ) ),
+			'added'    => array( __( 'Only people I add', 'fictopolis' ), __( 'The plugin has no registration. You can let the accounts that already exist in your WordPress write.', 'fictopolis' ) ),
+			'me'       => array( __( 'Only me', 'fictopolis' ), __( 'Personal site. Comments and votes are turned off, but you can turn them on.', 'fictopolis' ) ),
+		);
+		if ( ! self::can_change_registration() ) {
+			unset( $choices[ 'everyone' === self::get_community_accounts() ? 'added' : 'everyone' ] );
+		}
+
+		return $choices;
+	}
+
+	/**
+	 * Open or close the registrations, after a choice about the accounts.
+	 *
+	 * @since 1.0.97
+	 * @param string $accounts Key of get_accounts_choices().
+	 * @return void
+	 */
+	public static function save_registration( $accounts ) {
+		if ( ! in_array( $accounts, array( 'everyone', 'added' ), true ) || ! self::can_change_registration() ) {
+			return;
+		}
+
+		// With the filter, WordPress would take the value for closed and not store the change.
+		remove_filter( 'pre_option_users_can_register', array( __CLASS__, 'close_registration' ) );
+		update_option( 'users_can_register', 'everyone' === $accounts ? 1 : 0 );
+		add_filter( 'pre_option_users_can_register', array( __CLASS__, 'close_registration' ) );
+	}
+
+	/**
 	 * Send who opens the list of members to the stories. Profiles stay open.
 	 *
 	 * @return void
