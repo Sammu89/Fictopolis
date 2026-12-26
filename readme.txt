@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.67
+Stable tag: 1.0.68
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.68 =
+* The cover image of a chapter is saved.
+* With "Match all filters" off, the story list shows the stories that match any of the filters. The words of the search and the excluded warnings always count. The age filter also works together with the warnings, and with the option on a story must have all the chosen warnings.
+* Chapter page: larger story title, small arrows between chapters, the reading mode is an icon next to the text size, and the likes are next to the stars.
+* The order of the story list no longer looks like a field to fill in.
 
 = 1.0.67 =
 * Members is one list with everyone who has an account. Each person has a Manage button that explains each action. Filter by role with one tap, search by name or email, and choose several people at once.

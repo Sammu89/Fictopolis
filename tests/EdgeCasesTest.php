@@ -59,6 +59,18 @@ class EdgeCasesTest extends Fictop_Test_Case {
 		);
 	}
 
+	public function test_chapter_keeps_the_image_of_the_form() {
+		$story_id = $this->create_story( $this->author_id );
+		$image    = 'https://example.com/cover.jpg';
+
+		$answer     = $this->send_new_chapter( $story_id, array( 'fictop_chapter_image_url' => $image ) );
+		$chapter_id = $answer['data']['chapter_id'];
+		$this->assertSame( $image, get_post_meta( $chapter_id, '_fictop_chapter_image_url', true ) );
+
+		$this->send_chapter( $chapter_id, array( 'fictop_chapter_image_url' => '' ) );
+		$this->assertSame( '', get_post_meta( $chapter_id, '_fictop_chapter_image_url', true ) );
+	}
+
 	private function send_chapter( $chapter_id, $fields = array() ) {
 		return $this->send(
 			array( 'Fictop_Chapter_Handler', 'handle_edit_chapter_submission' ),

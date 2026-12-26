@@ -103,6 +103,26 @@ class Fictop_Chapter_Handler {
 	}
 
 	/**
+	 * Save the image sent by the form, or remove it when the field is empty.
+	 *
+	 * @since 1.0.68
+	 * @param int $chapter_id Chapter ID.
+	 * @return void
+	 */
+	private static function save_submitted_image( $chapter_id ) {
+		if ( ! isset( $_POST['fictop_chapter_image_url'] ) ) {
+			return;
+		}
+
+		$image_url = esc_url_raw( trim( wp_unslash( $_POST['fictop_chapter_image_url'] ) ) );
+		if ( '' === $image_url ) {
+			delete_post_meta( $chapter_id, '_fictop_chapter_image_url' );
+		} else {
+			update_post_meta( $chapter_id, '_fictop_chapter_image_url', $image_url );
+		}
+	}
+
+	/**
 	 * Use the same line breaks as the saved content, because browsers send others.
 	 *
 	 * @since 2.8.1
@@ -363,6 +383,7 @@ class Fictop_Chapter_Handler {
 		// Set chapter metadata
 		update_post_meta( $chapter_id, '_fictop_chapter_number', $chapter_number );
 		update_post_meta( $chapter_id, '_fictop_chapter_type', $chapter_type );
+		self::save_submitted_image( $chapter_id );
 
 		// Author's Notes
 		$notes_enabled  = isset( $_POST['fictop_author_notes_enabled'] ) ? '1' : '0';
@@ -693,6 +714,7 @@ class Fictop_Chapter_Handler {
 		// Update chapter metadata
 		update_post_meta( $chapter_id, '_fictop_chapter_number', $chapter_number );
 		update_post_meta( $chapter_id, '_fictop_chapter_type', $chapter_type );
+		self::save_submitted_image( $chapter_id );
 
 		// Author's Notes
 		$notes_enabled  = isset( $_POST['fictop_author_notes_enabled'] ) ? '1' : '0';

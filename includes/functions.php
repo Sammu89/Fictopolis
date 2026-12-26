@@ -4648,11 +4648,6 @@ function fictop_get_stories_params( $source = null ) {
 	// Normalize age filter
 	$age_filter = fictop_normalize_age_filter( $source['age'] ?? '' );
 
-	// If include warnings are selected, age filter is automatically cleared.
-	if ( ! empty( $include_warnings ) ) {
-		$age_filter = array();
-	}
-
 	// Parse match_all_filters toggle state
 	$match_all_filters = isset( $source['match_all_filters'] ) ? ( '1' === $source['match_all_filters'] ? '1' : '0' ) : '0';
 
@@ -4810,17 +4805,6 @@ function fictop_intersect_story_id_sets( $current, $incoming ) {
 }
 
 /**
- * Get story IDs that contain any of the specified warning slugs.
- *
- * @since 1.2.0
- * @param string[] $warning_slugs Warning slugs to match.
- * @return int[] Story IDs.
- */
-function fictop_get_story_ids_with_warnings( $warning_slugs ) {
-	return fictop_get_story_ids_by_filter_map_facet( 'warning', $warning_slugs, false );
-}
-
-/**
  * Sort and paginate story IDs using the search index table.
  *
  * @since 1.9.0
@@ -4949,10 +4933,13 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 		}
 	}
 
-	// Include warnings: keep stories matching at least one selected warning.
+	// Each filter gives a set of stories. All of them must match, or only one, as the reader chose.
+	// The words of the search and the excluded warnings always count.
+	$filter_sets = array();
+
 	if ( ! empty( $params['include_warnings'] ) ) {
-		$include_warning_ids = fictop_get_story_ids_with_warnings( $params['include_warnings'] );
-		$post__in = fictop_intersect_story_id_sets( $post__in, $include_warning_ids );
+		$include_warning_ids = fictop_get_story_ids_by_filter_map_facet( 'warning', $params['include_warnings'], $match_all_filters );
+		$filter_sets[] = $include_warning_ids;
 	}
 
 	// Exclude warnings: remove any story that has a selected warning.
@@ -4971,7 +4958,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 			$params['genres'],
 			$match_all_filters
 		);
-		$post__in = fictop_intersect_story_id_sets( $post__in, $genre_ids );
+		$filter_sets[] = $genre_ids;
 	}
 
 	if ( ! empty( $params['statuses'] ) ) {
@@ -4980,7 +4967,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 			$params['statuses'],
 			false
 		);
-		$post__in = fictop_intersect_story_id_sets( $post__in, $status_ids );
+		$filter_sets[] = $status_ids;
 	}
 
 	if ( ! empty( $params['fandoms'] ) ) {
@@ -4989,7 +4976,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 			$params['fandoms'],
 			$match_all_filters
 		);
-		$post__in = fictop_intersect_story_id_sets( $post__in, $fandom_ids );
+		$filter_sets[] = $fandom_ids;
 	}
 
 	if ( ! empty( $params['languages'] ) ) {
@@ -4998,7 +4985,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 			$params['languages'],
 			false
 		);
-		$post__in = fictop_intersect_story_id_sets( $post__in, $language_ids );
+		$filter_sets[] = $language_ids;
 	}
 
 	if ( ! empty( $params['age'] ) ) {
@@ -5007,7 +4994,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 			$params['age'],
 			false
 		);
-		$post__in = fictop_intersect_story_id_sets( $post__in, $age_ids );
+		$filter_sets[] = $age_ids;
 	}
 
 	if ( ! empty( $params['custom'] ) && class_exists( 'Fictop_Custom_Taxonomies' ) ) {
@@ -5030,8 +5017,15 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 				$term_slugs,
 				$require_all_custom
 			);
-			$post__in = fictop_intersect_story_id_sets( $post__in, $custom_ids );
+			$filter_sets[] = $custom_ids;
 		}
+	}
+
+	if ( $filter_sets && ! $match_all_filters ) {
+		$filter_sets = array( array_merge( ...$filter_sets ) );
+	}
+	foreach ( $filter_sets as $filter_set ) {
+		$post__in = fictop_intersect_story_id_sets( $post__in, $filter_set );
 	}
 
 	if ( is_array( $post__in ) ) {

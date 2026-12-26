@@ -50,8 +50,10 @@ function fictop_get_default_chapter_view_template( $layout ) {
 		[fictop-chapter-content]
 	</div>
 
+	[fictopolis-action-buttons]
+
 	<section class="fictop-chapter-rating" aria-labelledby="rating-heading">
-		<h2 id="rating-heading"><?php esc_html_e( 'Did you like this chapter?', 'fictopolis' ); ?></h2>
+		<h2 id="rating-heading"><?php esc_html_e( 'Rate this chapter', 'fictopolis' ); ?></h2>
 		<div class="fictop-rating-row">
 			[chapter-rating-form]
 			[fictop-like-dislike]
@@ -59,10 +61,8 @@ function fictop_get_default_chapter_view_template( $layout ) {
 	</section>
 
 	<div class="fictop-chapter-navigation">
-		[chapters-nav with-title]
+		[chapters-nav]
 	</div>
-
-	[fictopolis-action-buttons]
 
 	<section class="fictop-chapter-comments" aria-labelledby="comments-heading">
 		<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fictopolis' ); ?></h2>

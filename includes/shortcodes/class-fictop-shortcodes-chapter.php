@@ -482,9 +482,8 @@ class Fictop_Shortcodes_Chapter {
 		<div class="fictop-reading-tools">
 			<?php self::render_reading_steps( 'size' ); ?>
 			<?php if ( $has_reading_mode ) : ?>
-			<button type="button" class="fictop-button secondary" data-fictop-reading-mode-open>
+			<button type="button" class="fictop-reading-mode-open" data-fictop-reading-mode-open aria-label="<?php esc_attr_e( 'Reading mode', 'fictopolis' ); ?>" title="<?php esc_attr_e( 'Reading mode', 'fictopolis' ); ?>">
 				<span class="dashicons dashicons-book-alt" aria-hidden="true"></span>
-				<?php esc_html_e( 'Reading mode', 'fictopolis' ); ?>
 			</button>
 			<?php endif; ?>
 		</div>

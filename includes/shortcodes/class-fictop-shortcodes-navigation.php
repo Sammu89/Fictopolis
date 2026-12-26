@@ -126,19 +126,15 @@ class Fictop_Shortcodes_Navigation {
 			return '';
 		}
 
-		// A shortcode attribute without a value comes as a value of the list.
-		$with_title = in_array( 'with-title', (array) $atts, true );
-
 		$output = '<nav class="chapters-navigation" role="navigation" aria-label="' . esc_attr__( 'Chapter navigation', 'fictopolis' ) . '">';
 
 		// Previous button
 		if ( $current_index > 0 ) {
 			$prev_chapter = $chapters[ $current_index - 1 ];
 			$output .= sprintf(
-				'<a href="%s" class="chapter-nav-prev" rel="prev" aria-label="%s">&larr; %s</a>',
+				'<a href="%1$s" class="chapter-nav-prev" rel="prev" aria-label="%2$s" title="%2$s"><span aria-hidden="true">&larr;</span></a>',
 				esc_url( get_permalink( $prev_chapter->ID ) ),
-				esc_attr__( 'Previous chapter', 'fictopolis' ),
-				esc_html__( 'Previous', 'fictopolis' )
+				esc_attr__( 'Previous chapter', 'fictopolis' )
 			);
 		}
 
@@ -164,11 +160,9 @@ class Fictop_Shortcodes_Navigation {
 		if ( $current_index < count( $chapters ) - 1 ) {
 			$next_chapter = $chapters[ $current_index + 1 ];
 			$output .= sprintf(
-				$with_title ? '<a href="%1$s" class="chapter-nav-next" rel="next"><span class="chapter-nav-text">%2$s<strong>%4$s</strong></span> <span aria-hidden="true">&rarr;</span></a>' : '<a href="%1$s" class="chapter-nav-next" rel="next" aria-label="%2$s">%3$s &rarr;</a>',
+				'<a href="%1$s" class="chapter-nav-next" rel="next" aria-label="%2$s" title="%2$s"><span aria-hidden="true">&rarr;</span></a>',
 				esc_url( get_permalink( $next_chapter->ID ) ),
-				esc_html__( 'Next chapter', 'fictopolis' ),
-				esc_html__( 'Next', 'fictopolis' ),
-				esc_html( self::get_chapter_display_title( $next_chapter->ID, $next_chapter->post_title ) )
+				esc_attr__( 'Next chapter', 'fictopolis' )
 			);
 		}
 

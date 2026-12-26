@@ -73,6 +73,9 @@
 				var notesTextarea = document.querySelector('textarea[name="fictop_author_notes"]');
 				var commentsEnabledField = document.getElementById('fictop_chapter_comments_enabled');
 
+				var imageField = document.getElementById('fictop_chapter_image_url');
+
+				var currentImage = imageField ? imageField.value.trim() : '';
 				var currentTitle = titleField ? titleField.value : '';
 				var currentType = typeRadios.length > 0 ? typeRadios[0].value : '';
 				var currentNumber = (numberField && numberField.style.display !== 'none') ? numberField.value : '';
@@ -146,6 +149,12 @@
 					form.setAttribute('data-original-notes-content', originalNotesContent);
 				}
 
+				var originalImage = form.getAttribute('data-original-image');
+				if (null === originalImage) {
+					originalImage = currentImage;
+					form.setAttribute('data-original-image', originalImage);
+				}
+
 				var originalCommentsEnabled = form.getAttribute('data-original-comments-enabled');
 				if (null === originalCommentsEnabled) {
 					originalCommentsEnabled = currentCommentsEnabled;
@@ -168,7 +177,8 @@
 								(currentNotesEnabled !== originalNotesEnabled) ||
 								(currentNotesPosition !== originalNotesPosition) ||
 								(currentNotesContent !== originalNotesContent) ||
-								(currentCommentsEnabled !== originalCommentsEnabled);
+								(currentCommentsEnabled !== originalCommentsEnabled) ||
+								(currentImage !== originalImage);
 
 				var liveUpdateBtn = document.getElementById('update-chapter-button');
 				if (liveUpdateBtn) {

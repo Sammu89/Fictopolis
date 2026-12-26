@@ -6,6 +6,7 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 
 ## Resumo
 
+- **O autor pediu mais mudanças a 25 de dezembro.** Estão no `TODO.md`, que vale quando for diferente deste plano. As categorias mudam de nome, a Aparência passa para o editor em direto e as Definições arrumam-se de outra forma.
 - **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
 - **Entre a 1.0.58 e a 1.0.67 construíram-se o menu novo, o Início e as páginas 1 a 9 e 11.**
 - **A seguir vem a página 12.**
