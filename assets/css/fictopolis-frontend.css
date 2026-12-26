@@ -940,6 +940,7 @@ a:focus-visible {
 .fictop-form-field input[type="password"],
 .fictop-form-field input[type="number"],
 .fictop-form-field input[type="url"],
+.fictop-form-field input[type="search"],
 .fictop-form-field input[type="date"],
 .fictop-form-field input[type="datetime-local"],
 .fictop-form-field input[type="file"],
