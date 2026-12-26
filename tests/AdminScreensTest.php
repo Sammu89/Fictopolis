@@ -90,17 +90,6 @@ class AdminScreensTest extends Fictop_Test_Case {
 		return array_values( preg_grep( '/^fictopolis/', wp_list_pluck( $submenu['fictopolis'] ?? array(), 2 ) ) );
 	}
 
-	/**
-	 * Get the logins that the users list shows with a story filter, and the total.
-	 */
-	private function filter_by_stories( $filter ) {
-		$_GET['story_count_filter'] = $filter;
-		$table                      = new Fictop_Users_List_Table();
-		$table->prepare_items();
-
-		return array( wp_list_pluck( $table->items, 'user_login' ), $table->get_pagination_arg( 'total_items' ) );
-	}
-
 	public function test_sexual_content_is_allowed_in_the_taxonomies() {
 		$this->save_taxonomy_settings( array( 'enable_warnings' => '1' ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'allow_sexual_content' ) );
@@ -127,27 +116,34 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertStringContainsString( 'name="allow_pornographic_content"', $html );
 	}
 
-	public function test_users_are_filtered_by_number_of_stories() {
-		$this->create_story( $this->create_user( 'one', 'fictopolis_author' ) );
-		$this->create_story( $this->create_user( 'draft', 'fictopolis_author' ), 'Draft', 'draft' );
-		$many = $this->create_user( 'many', 'fictopolis_author' );
-		for ( $i = 0; $i < 6; $i++ ) {
-			$this->create_story( $many, "Story $i" );
+	public function test_members_are_one_list_with_filters_and_search() {
+		$people = array(
+			'reader'    => $this->create_user( 'ana', 'fictopolis_reader' ),
+			'author'    => $this->create_user( 'bia', 'fictopolis_author' ),
+			'moderator' => $this->create_user( 'caio', 'fictopolis_moderator' ),
+			'admin'     => $this->create_user( 'duda', 'fictopolis_admin' ),
+			'suspended' => $this->create_user( 'eva', 'fictopolis_banned_user' ),
+		);
+		$site   = $this->create_user( 'only-site' );
+		// The highest role is the one that counts.
+		get_userdata( $people['moderator'] )->add_role( 'fictopolis_author' );
+		$this->create_story( $people['author'] );
+		$this->create_story( $people['author'], 'Draft', 'draft' );
+
+		foreach ( $people as $filter => $user_id ) {
+			$found = wp_list_pluck( Fictop_Users_Admin::get_members( $filter )->get_results(), 'ID' );
+			$this->assertSame( array( $user_id ), array_values( array_intersect( $found, $people ) ), $filter );
+			$this->assertNotContains( $site, $found );
 		}
+		$this->assertContains( $site, wp_list_pluck( Fictop_Users_Admin::get_members()->get_results(), 'ID' ) );
+		$this->assertSame( 0, Fictop_Users_Admin::get_members( 'reader', 'bia' )->get_total() );
 
-		list( $everyone, $total ) = $this->filter_by_stories( '' );
-		$this->assertContains( 'one', $everyone );
-
-		list( $none, $total_none ) = $this->filter_by_stories( '0' );
-		$this->assertContains( 'draft', $none );
-		$this->assertContains( 'boss', $none );
-		$this->assertNotContains( 'one', $none );
-		$this->assertNotContains( 'many', $none );
-		$this->assertSame( $total - 2, $total_none );
-
-		$this->assertSame( array( array( 'one' ), 1 ), $this->filter_by_stories( '1-5' ) );
-		$this->assertSame( array( array( 'many' ), 1 ), $this->filter_by_stories( '6-10' ) );
-		$this->assertSame( array( array(), 0 ), $this->filter_by_stories( '11+' ) );
+		$_GET['s'] = get_userdata( $people['author'] )->user_email;
+		$html      = $this->render( array( 'Fictop_Users_Admin', 'render' ) );
+		$this->assertSame( 1, substr_count( $html, 'data-user-id=' ) );
+		$this->assertStringContainsString( '>1 story</a>', $html );
+		$this->assertStringContainsString( 'Joined today', $html );
+		$this->assertStringContainsString( 'data-actions="moderator admin ban"', $html );
 	}
 
 	public function test_emails_show_common_names_and_follow_the_colors_of_the_site() {

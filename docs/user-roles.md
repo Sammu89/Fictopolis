@@ -39,7 +39,7 @@ For a site where only its owner publishes. It is chosen in the first step of the
 **Fictop_Mod**
 - Can view and edit any story or chapter on the platform (with edit stamps showing who modified what).
 - Can access the moderation queue to review, approve, or delete reported content (WordPress backend).
-- Can suspend or unsuspend users (by changing their role to Fictop_Banned_Users) via the user profile with "Ban user" link.
+- Can suspend or unsuspend users (by changing their role to Fictop_Banned_Users) in Fictopolis > Members or on their profile page.
 - Can view author profiles and manage platform user list. Cannot appoint moderators, or suspend or reinstate someone of equal or higher rank. Editors of the WordPress site rank like moderators.
 - Can block, hide and feature stories, and change their genre and status. Cannot delete the stories and chapters of other people, or change the author of a story.
 - Has no rights over the pages, posts, media and categories of the WordPress site.

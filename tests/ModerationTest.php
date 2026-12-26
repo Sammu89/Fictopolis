@@ -63,9 +63,15 @@ class ModerationTest extends Fictop_Test_Case {
 			array( 'Fictop_Users_Admin', "ajax_{$action}_user" ),
 			$data + array(
 				'user_id' => $user_id,
-				'nonce'   => wp_create_nonce( ( 'promote_global' === $action ? 'fictop_promote_' : 'fictop_user_action_' ) . $user_id ),
+				'nonce'   => wp_create_nonce( 'fictop_user_action_' . $user_id ),
 			)
 		);
+	}
+
+	private function change_role( $user_id, $change ) {
+		$data = array( 'user_id' => $user_id, 'change' => $change, 'nonce' => wp_create_nonce( 'fictop_user_action_' . $user_id ) );
+
+		return $this->ajax( array( 'Fictop_Users_Admin', 'ajax_change_role' ), $data )['success'];
 	}
 
 	private function get_log_actions() {
@@ -168,12 +174,32 @@ class ModerationTest extends Fictop_Test_Case {
 	public function test_moderators_cannot_appoint_moderators() {
 		$user_id = $this->create_user( 'reader' );
 
-		$this->assertFalse( $this->user_action( 'promote_global', $user_id, array( 'target_role' => 'fictopolis_moderator' ) )['success'] );
-		$this->assertFalse( $this->user_action( 'promote', $user_id, array( 'target_role' => 'fictopolis_moderator' ) )['success'] );
+		$this->assertFalse( $this->change_role( $user_id, 'moderator' ) );
 		$this->assertSame( array( 'subscriber' ), get_userdata( $user_id )->roles );
+		$this->assertSame( array( 'ban' ), Fictop_Users_Admin::get_actions( get_userdata( $user_id ) ) );
 
 		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );
-		$this->assertTrue( $this->user_action( 'promote_global', $user_id, array( 'target_role' => 'fictopolis_moderator' ) )['success'] );
+		$this->assertTrue( $this->change_role( $user_id, 'moderator' ) );
+	}
+
+	public function test_roles_are_given_and_taken_without_touching_the_ones_of_the_site() {
+		get_userdata( $this->author )->add_role( 'contributor' );
+		$story_id = $this->create_story( $this->author );
+		$this->create_chapter( $story_id );
+		$this->set_status( $story_id, 'publish' );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+
+		foreach ( array( 'moderator' => 'fictopolis_moderator', 'admin' => 'fictopolis_admin', 'remove' => 'fictopolis_author' ) as $change => $role ) {
+			$this->assertTrue( $this->change_role( $this->author, $change ), $change );
+			$this->assertEqualSets( array( 'contributor', $role ), get_userdata( $this->author )->roles );
+		}
+		// There is no role left to take away, and nobody changes their own role.
+		$this->assertFalse( $this->change_role( $this->author, 'remove' ) );
+		$this->assertFalse( $this->change_role( get_current_user_id(), 'remove' ) );
+
+		$this->user_action( 'ban', $this->author );
+		$this->assertFalse( $this->change_role( $this->author, 'admin' ) );
+		$this->assertSame( array( 'unban' ), Fictop_Users_Admin::get_actions( get_userdata( $this->author ) ) );
 	}
 
 	public function test_moderators_cannot_suspend_their_equals() {

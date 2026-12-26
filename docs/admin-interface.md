@@ -7,7 +7,7 @@ Fanfiction
 ├─ Settings (Tabbed admin page with all configuration)
 │   ├─ Dashboard (Platform statistics overview)
 │   └─ General (Transient cleanup settings, Maintenance mode)
-├─ Users (a list of the fanfiction users (readers, authors, mods and admin) each with a story count, and actions to ban, promote or demote
+├─ Members (everyone with an account, see below)
 ├─ Taxonomies (Manage genres, status, and custom taxonomies)
 ├─ Settings > Advanced > Addresses of the pages (folder and address of each page)
 └─ Moderation Queue (View, approve, or delete reports) Reports are shown in form of entries, telling what was reported, why and by who. And have a check button that saves which admin or mod checked them as treated and what action they did (per writing) for log purposes
@@ -36,6 +36,13 @@ The Stories page displays a sortable, filterable table of all fanfiction stories
 
 **Child Chapter Display:**
 When an admin clicks "Edit" on a story, they are prompted in a new window to the specific story management page in frontend. It's the same page authors use to manage their story, but it's also accessible to admins and mods.
+
+## Members (`Fictop_Users_Admin`)
+One list with everyone who has an account on the site, newest first.
+- The highest role of a person is the one that counts, in the badge and in the filters (`ROLES`). "WordPress only" is someone without a role of the plugin.
+- `get_actions()` says what the current user can do to each person. The Manage button and the AJAX handlers use the same answer.
+- Changing a role only replaces the roles of the plugin. Taking the role away leaves the person as author or reader, depending on their published stories.
+- "Choose several people" sends the same requests, one person at a time.
 
 ## Settings Pages (Tabbed Interface)
 

@@ -7,8 +7,8 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 ## Resumo
 
 - **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
-- **Entre a 1.0.58 e a 1.0.66 construíram-se o menu novo, o Início e as páginas 1 a 9.**
-- **A seguir vem a página 11, e depois a 12.**
+- **Entre a 1.0.58 e a 1.0.67 construíram-se o menu novo, o Início e as páginas 1 a 9 e 11.**
+- **A seguir vem a página 12.**
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
@@ -171,12 +171,14 @@ Feita na 1.0.66 (`includes/admin/class-fictop-emails-admin.php`).
 
 ### 11. Utilizadores
 
-- [ ] A página passa a **Membros**, com uma só lista em vez dos separadores «Utilizadores de fanfiction» e «Utilizadores globais».
-- [ ] Cada pessoa tem um botão **Gerir**, com a explicação de cada ação: tornar moderador, tornar administrador, retirar o papel, suspender, levantar a suspensão. Respeita as permissões das versões 1.0.52 e 1.0.56.
-- [ ] Filtros de um toque: Leitores, Autores, Moderadores, Administradores, Suspensos. Pesquisa por nome ou email.
-- [ ] «Escolher várias pessoas» substitui as ações em massa.
-- [ ] Os textos de ajuda passam a cinco linhas, fechadas em «O que pode fazer cada um?».
-- [ ] Saem os filtros por data de registo e por número de histórias.
+Feita na 1.0.67 (`includes/class-fictop-users-admin.php`). O nome de utilizador e o email veem-se ao abrir «Gerir». Retirar o papel a um administrador faz dele leitor ou autor, e não moderador.
+
+- [x] A página passa a **Membros**, com uma só lista em vez dos separadores «Utilizadores de fanfiction» e «Utilizadores globais».
+- [x] Cada pessoa tem um botão **Gerir**, com a explicação de cada ação: tornar moderador, tornar administrador, retirar o papel, suspender, levantar a suspensão. Respeita as permissões das versões 1.0.52 e 1.0.56.
+- [x] Filtros de um toque: Leitores, Autores, Moderadores, Administradores, Suspensos. Pesquisa por nome ou email.
+- [x] «Escolher várias pessoas» substitui as ações em massa.
+- [x] Os textos de ajuda passam a cinco linhas, fechadas em «O que pode fazer cada um?».
+- [x] Saem os filtros por data de registo e por número de histórias.
 
 ![Membros](membros.png)
 
@@ -223,7 +225,7 @@ Não se conhece nenhum por corrigir. Os seis que restavam na 1.0.56 foram repeti
 ### Já corrigidos
 
 - [x] **CSS personalizado:** a página não fazia nada e saiu (1.0.57).
-- [x] **Utilizadores, filtro pelo número de histórias:** «0 histórias» mostrava toda a gente, e os outros só procuravam na página aberta da lista (1.0.57). O filtro sai com a página 11.
+- [x] **Utilizadores, filtro pelo número de histórias:** «0 histórias» mostrava toda a gente, e os outros só procuravam na página aberta da lista (1.0.57). O filtro saiu com a página 11.
 - [x] **Cortes a 390 e 600 px:** botões dos modelos de email, «Informações em cada página», «Utilizadores globais», «Gerir termos» e a lista de avisos (1.0.57). As tabelas usam as classes do WordPress `column-primary` e `is-expanded` e o atributo `data-colname`.
 - [x] **Conteúdo sexual e pornográfico:** escolhe-se em Taxonomias > Geral, e a ligação dos avisos leva lá (1.0.57).
 - [x] **Modelos de email:** a explicação dá um exemplo verdadeiro em vez de `{{double_braces}}` (1.0.57).

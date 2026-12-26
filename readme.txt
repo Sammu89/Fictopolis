@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.66
+Stable tag: 1.0.67
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.67 =
+* Members is one list with everyone who has an account. Each person has a Manage button that explains each action. Filter by role with one tap, search by name or email, and choose several people at once.
+* Making someone a moderator or an administrator keeps their other roles on the site.
 
 = 1.0.66 =
 * The texts of the emails are in Settings > Emails. The form shows common names, such as "Story title", that go into the text with a tap. The emails have the colors of the site.

@@ -9125,6 +9125,51 @@ msgstr "Hindi ipinapadala ang teksto ng mga kuwento, o ang mga pangalan, email, 
 msgid "Privacy policy"
 msgstr "Patakaran sa privacy"
 
+#: includes/class-fictop-users-admin.php:107
+msgid "Make moderator"
+msgstr "Gawing moderator"
+
+#: includes/class-fictop-users-admin.php:107
+msgid "Can edit stories, see reports and suspend people"
+msgstr "Makakapag-edit ng mga kuwento, makakakita ng mga report at makakapagsuspinde ng mga tao"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Make administrator"
+msgstr "Gawing administrator"
+
+#: includes/class-fictop-users-admin.php:108
+msgid "Can change everything in Fictopolis"
+msgstr "Mababago ang lahat sa Fictopolis"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Take the role away"
+msgstr "Alisin ang tungkulin"
+
+#: includes/class-fictop-users-admin.php:109
+msgid "Goes back to being a reader or an author"
+msgstr "Babalik sa pagiging mambabasa o may-akda"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Suspend"
+msgstr "Suspendihin"
+
+#: includes/class-fictop-users-admin.php:110
+msgid "Can log in, but not publish. The stories are hidden, not deleted"
+msgstr "Makakapag-log in, pero hindi makakapag-publish. Nakatago ang mga kuwento, hindi binura"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Lift the suspension"
+msgstr "Alisin ang suspensyon"
+
+#: includes/class-fictop-users-admin.php:111
+msgid "Can publish again, and the stories hidden by the suspension come back"
+msgstr "Makakapag-publish ulit, at babalik ang mga kuwentong itinago ng suspensyon"
+
+#: includes/class-fictop-users-admin.php:260
+msgctxt "members"
+msgid "All"
+msgstr "Lahat"
+
 #: includes/class-fictop-users-admin.php:56
 #: includes/class-fictop-users-admin.php:980
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:194
@@ -9144,75 +9189,92 @@ msgstr "Pangalang ipinapakita"
 msgid "Email"
 msgstr "Email"
 
-#: includes/class-fictop-users-admin.php:59
-msgid "Role"
-msgstr "Role"
-
-#: includes/class-fictop-users-admin.php:60
-msgid "Story Count"
-msgstr "Bilang ng kuwento"
-
-#: includes/class-fictop-users-admin.php:61
-msgid "Registration Date"
-msgstr "Petsa ng pagrehistro"
-
-#: includes/class-fictop-users-admin.php:62
-msgid "Last Login"
-msgstr "Huling pag-login"
-
-#: includes/class-fictop-users-admin.php:92
-msgid "Ban Selected Users"
-msgstr "Suspendihin ang mga napiling user"
-
-#: includes/class-fictop-users-admin.php:93
-msgid "Unban Selected Users"
-msgstr "Alisin ang suspensyon ng mga napiling user"
-
-#: includes/class-fictop-users-admin.php:94
-msgid "Remove Fanfiction Roles"
-msgstr "Alisin ang mga role sa fanfiction"
-
 #: includes/class-fictop-users-admin.php:193
 #: includes/class-fictop-wizard.php:660
 msgid "Administrator"
 msgstr "Administrator"
 
-#: includes/class-fictop-users-admin.php:197
-#: includes/class-fictop-users-admin.php:669
-msgid "Banned"
+#: includes/class-fictop-users-admin.php:323
+#: includes/class-fictop-users-admin.php:430
+msgctxt "member"
+msgid "Suspended"
 msgstr "Suspendido"
 
-#: includes/class-fictop-users-admin.php:198
-msgid "WordPress Administrator"
-msgstr "Admin ng WordPress"
+#. translators: %s: name of the current user
+#: includes/class-fictop-users-admin.php:330
+#, php-format
+msgid "%s (me)"
+msgstr "%s (ako)"
 
-#: includes/class-fictop-users-admin.php:337
-msgid "Unban User"
-msgstr "Alisin ang suspensyon"
+#. translators: %s: name of a member
+#: includes/class-fictop-users-admin.php:336
+#, php-format
+msgid "Choose %s"
+msgstr "Piliin si %s"
 
-#: includes/class-fictop-users-admin.php:343
-msgid "Ban User"
-msgstr "Suspendihin ang user"
+#: includes/class-fictop-users-admin.php:346
+#, php-format
+msgid "%s hidden story"
+msgid_plural "%s hidden stories"
+msgstr[0] "%s nakatagong kuwento"
+msgstr[1] "%s nakatagong kuwento"
 
-#: includes/class-fictop-users-admin.php:349
-msgid "Remove Administrator Role"
-msgstr "Alisin ang role na administrator"
+#: includes/class-fictop-users-admin.php:348
+#, php-format
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "%s kuwento"
+msgstr[1] "%s kuwento"
 
-#: includes/class-fictop-users-admin.php:356
-msgid "Remove Moderator Role"
-msgstr "Alisin ang role na moderator"
+#: includes/class-fictop-users-admin.php:355
+msgid "Has not used Fictopolis yet"
+msgstr "Hindi pa nagagamit ang Fictopolis"
 
-#: includes/class-fictop-users-admin.php:362
-msgid "Promote to Administrator"
-msgstr "Gawing administrator"
+#: includes/class-fictop-users-admin.php:360
+msgid "Manage"
+msgstr "Pamahalaan"
 
-#: includes/class-fictop-users-admin.php:371
-msgid "Promote to Moderator"
-msgstr "Gawing moderator"
+#: includes/class-fictop-users-admin.php:388
+msgid "Joined today"
+msgstr "Sumali ngayong araw"
 
-#: includes/class-fictop-users-admin.php:664
-msgid "All Roles"
-msgstr "Lahat ng role"
+#: includes/class-fictop-users-admin.php:391
+msgid "Joined yesterday"
+msgstr "Sumali kahapon"
+
+#. translators: %s: time, such as "3 days"
+#: includes/class-fictop-users-admin.php:395
+#, php-format
+msgid "Joined %s ago"
+msgstr "Sumali %s ang nakalipas"
+
+#: includes/class-fictop-users-admin.php:407
+msgid "Choose several people"
+msgstr "Pumili ng ilang tao"
+
+#: includes/class-fictop-users-admin.php:426
+msgid "Follows stories, rates them and comments."
+msgstr "Sumusubaybay sa mga kuwento, nagbibigay ng rating at nagkokomento."
+
+#: includes/class-fictop-users-admin.php:427
+msgid "Also publishes stories. Readers become authors by themselves when they publish the first one."
+msgstr "Naglalathala rin ng mga kuwento. Kusang nagiging may-akda ang mambabasa kapag nailathala ang una."
+
+#: includes/class-fictop-users-admin.php:428
+msgid "Also edits the stories of others, sees reports and suspends people."
+msgstr "Nag-e-edit din ng kuwento ng iba, nakakakita ng mga report at nagsususpinde ng mga tao."
+
+#: includes/class-fictop-users-admin.php:429
+msgid "Also changes the settings of Fictopolis."
+msgstr "Nagbabago rin ng mga setting ng Fictopolis."
+
+#: includes/class-fictop-users-admin.php:430
+msgid "Can log in, but not publish. The stories are hidden."
+msgstr "Makakapag-log in, pero hindi makakapag-publish. Nakatago ang mga kuwento."
+
+#: includes/class-fictop-users-admin.php:434
+msgid "What can each one do?"
+msgstr "Ano ang magagawa ng bawat isa?"
 
 #: includes/class-fictop-users-admin.php:668
 #: includes/class-fictop-users-admin.php:1009
@@ -9223,175 +9285,11 @@ msgstr "Lahat ng role"
 msgid "Admin"
 msgstr "Administrator"
 
-#: includes/class-fictop-users-admin.php:674
-msgid "All Story Counts"
-msgstr "Kahit ilang kuwento"
-
-#: includes/class-fictop-users-admin.php:675
-msgid "0 Stories"
-msgstr "0 kuwento"
-
-#: includes/class-fictop-users-admin.php:676
-msgid "1-5 Stories"
-msgstr "1-5 kuwento"
-
-#: includes/class-fictop-users-admin.php:677
-msgid "6-10 Stories"
-msgstr "6-10 kuwento"
-
-#: includes/class-fictop-users-admin.php:678
-msgid "11+ Stories"
-msgstr "11+ kuwento"
-
-#: includes/class-fictop-users-admin.php:682
-msgid "From Date"
-msgstr "Petsa ng simula"
-
-#: includes/class-fictop-users-admin.php:683
-msgid "To Date"
-msgstr "Petsa ng pagtatapos"
-
-#: includes/class-fictop-users-admin.php:697
-msgid "No users found."
-msgstr "Walang nahanap na user."
-
-#: includes/class-fictop-users-admin.php:862
-msgid "Fanfiction Users"
-msgstr "Mga user ng fanfiction"
-
-#: includes/class-fictop-users-admin.php:866
-msgid "Global Users"
-msgstr "Mga global na user"
-
-#: includes/class-fictop-users-admin.php:874
-msgid "Manage fanfiction users: authors, readers, moderators. You can ban, promote, or demote users."
-msgstr "Pamahalaan ang mga user ng fanfiction: mga may-akda, mambabasa at moderator. Maaari mo silang suspendihin o palitan ng role."
-
-#: includes/class-fictop-users-admin.php:886
-msgid "Search Users"
-msgstr "Maghanap ng user"
-
 #: includes/class-fictop-users-admin.php:893
 #: includes/class-fictop-wizard.php:98
 #: includes/class-fictop-wizard.php:1129
 msgid "User Roles"
 msgstr "Mga role ng user"
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Reader:"
-msgstr "Mambabasa:"
-
-#: includes/class-fictop-users-admin.php:895
-msgid "Default role for registered users. Can follow stories, rate chapters, comment, and manage their profile."
-msgstr "Default na role ng mga rehistradong user. Makasusunod ng mga kuwento, makapagbibigay ng rating sa mga kabanata, makapagkokomento at mapamamahalaan ang sariling profile."
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Author:"
-msgstr "May-akda:"
-
-#: includes/class-fictop-users-admin.php:896
-msgid "Automatically assigned when a user makes their first story visible (cannot be manually promoted). Can create, edit, and delete their own stories and chapters. Inherits all Reader permissions."
-msgstr "Awtomatikong ibinibigay kapag ipinakita ng user ang una niyang kuwento (hindi maibibigay nang mano-mano). Makagagawa, makapag-e-edit at makapagbubura ng sariling mga kuwento at kabanata. May lahat ng pahintulot ng mambabasa."
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Moderator:"
-msgstr "Moderator:"
-
-#: includes/class-fictop-users-admin.php:897
-msgid "Can edit any story, access the moderation queue, suspend users, and manage the platform user list. Inherits all Author and Reader permissions."
-msgstr "Makapag-e-edit ng kahit anong kuwento, mabubuksan ang pila ng moderasyon, makapagsususpinde ng mga user at mapamamahalaan ang listahan ng mga user. May lahat ng pahintulot ng may-akda at mambabasa."
-
-#: includes/class-fictop-users-admin.php:898
-msgid "Administrator:"
-msgstr "Administrator:"
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Full access to plugin settings, custom taxonomies, notification templates, and URL configuration. Inherits all Moderator permissions."
-msgstr "Buong access sa mga setting ng plugin, custom na taxonomy, template ng notipikasyon at configuration ng URL. May lahat ng pahintulot ng moderator."
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Banned:"
-msgstr "Suspendido:"
-
-#: includes/class-fictop-users-admin.php:899
-msgid "Suspended users can log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. A notice displays \"Your account has been suspended.\""
-msgstr "Makapagla-login ang mga suspendidong user, pero hindi makagagawa o makapag-e-edit ng nilalaman. Naka-block at nakatago sa publiko ang mga kuwento nila. Ipapakita ang abisong “Sinuspinde ang account mo.”"
-
-#: includes/class-fictop-users-admin.php:901
-msgid "User Management Guidelines"
-msgstr "Mga gabay sa pamamahala ng user"
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Ban:"
-msgstr "Suspendihin:"
-
-#: includes/class-fictop-users-admin.php:903
-msgid "Banned users can still log in but cannot create/edit content. Their stories are marked as blocked and hidden from public view. Fanfiction admins cannot ban other admins; moderators cannot ban other moderators."
-msgstr "Makapagla-login ang mga suspendidong user, pero hindi makagagawa o makapag-e-edit ng nilalaman. Naka-block at nakatago sa publiko ang mga kuwento nila. Hindi masususpinde ng mga administrator ng fanfiction ang ibang administrator, at hindi masususpinde ng mga moderator ang ibang moderator."
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Unban:"
-msgstr "Alisin ang suspensyon:"
-
-#: includes/class-fictop-users-admin.php:904
-msgid "Restores user role based on visible story count. Users with stories become Authors; users without stories become Readers."
-msgstr "Ibinabalik ang role ng user batay sa bilang ng nakikitang kuwento. Nagiging may-akda ang may mga kuwento; nagiging mambabasa ang wala."
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Promote:"
-msgstr "Itaas ang role:"
-
-#: includes/class-fictop-users-admin.php:905
-msgid "Reader → Author promotion is automatic when a user makes their first story visible. Only administrators can promote users to Moderator or Administrator roles."
-msgstr "Awtomatikong nagiging may-akda ang mambabasa kapag ipinakita niya ang una niyang kuwento. Mga administrator lang ang makapagtataas ng role sa moderator o administrator."
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Role:"
-msgstr "Alisin ang role:"
-
-#: includes/class-fictop-users-admin.php:906
-msgid "Remove Administrator or Moderator roles. Only WordPress administrators can remove Administrator roles. Only administrators can remove Moderator roles."
-msgstr "Inaalis ang mga role na administrator o moderator. Mga administrator ng WordPress lang ang makapag-aalis ng role na administrator. Mga administrator lang ang makapag-aalis ng role na moderator."
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Auto-Demotion:"
-msgstr "Awtomatikong pagbabago:"
-
-#: includes/class-fictop-users-admin.php:907
-msgid "Authors with 0 visible stories are automatically demoted to Reader role daily via WP-Cron."
-msgstr "Awtomatikong nagiging mambabasa araw-araw, sa pamamagitan ng WP-Cron, ang mga may-akdang may 0 nakikitang kuwento."
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Content Preservation:"
-msgstr "Pagpapanatili ng nilalaman:"
-
-#: includes/class-fictop-users-admin.php:908
-msgid "Banning preserves all user content - it just hides stories from public view. Stories remain in the database."
-msgstr "Pinananatili ng suspensyon ang lahat ng nilalaman ng user, itinatago lang sa publiko ang mga kuwento. Nasa database pa rin ang mga kuwento."
-
-#: includes/class-fictop-users-admin.php:917
-msgid "Search and manage WordPress users without fanfiction roles. Promote users to moderator or admin roles for fanfiction management."
-msgstr "Hanapin at pamahalaan ang mga user ng WordPress na walang role sa fanfiction. Gawin silang moderator o administrator para mapamahalaan nila ang fanfiction."
-
-#: includes/class-fictop-users-admin.php:983
-msgid "Current Roles"
-msgstr "Mga kasalukuyang role"
-
-#: includes/class-fictop-users-admin.php:998
-msgid "No roles"
-msgstr "Walang role"
-
-#: includes/class-fictop-users-admin.php:1017
-msgid "No users found without fanfiction roles."
-msgstr "Walang user na walang role sa fanfiction."
-
-#: includes/class-fictop-users-admin.php:1028
-msgid "Search users..."
-msgstr "Maghanap ng user..."
-
-#: includes/class-fictop-users-admin.php:1064
-msgid "Cannot ban this user."
-msgstr "Hindi masususpinde ang user na ito."
 
 #: includes/class-fictop-ajax-handlers.php:2287
 #: includes/class-fictop-users-admin.php:1069
@@ -9407,92 +9305,13 @@ msgstr "Hindi mo mababago ang status ng mga user na kapantay o mas mataas ang ro
 msgid "User banned successfully."
 msgstr "Sinuspinde ang user."
 
-#: includes/class-fictop-users-admin.php:1104
-msgid "This user is not banned."
-msgstr "Hindi suspendido ang user na ito."
-
 #: includes/class-fictop-users-admin.php:1114
 msgid "User unbanned successfully."
 msgstr "Inalis ang suspensyon ng user."
 
-#: includes/class-fictop-users-admin.php:1152
-#: includes/class-fictop-users-admin.php:1203
-msgid "Invalid target role."
-msgstr "Hindi balidong role."
-
-#: includes/class-fictop-users-admin.php:1158
-msgid "Only administrators can promote users to moderator role."
-msgstr "Mga administrator lang ang makapagtatalaga ng moderator."
-
-#: includes/class-fictop-users-admin.php:1163
-msgid "Only administrators can promote users to administrator role."
-msgstr "Mga administrator lang ang makapagtatalaga ng administrator."
-
-#: includes/class-fictop-users-admin.php:1184
-msgid "User promoted successfully."
-msgstr "Naitaas ang role ng user."
-
-#: includes/class-fictop-users-admin.php:1229
-msgid "This user already has that role."
-msgstr "Nasa user na ito na ang role na iyan."
-
-#: includes/class-fictop-users-admin.php:1235
-msgid "This user cannot be promoted from the global users table."
-msgstr "Hindi maitataas ang role ng user na ito mula sa table ng mga global na user."
-
-#: includes/class-fictop-users-admin.php:1250
-msgid "Failed to add role. Role may not exist in the database."
-msgstr "Hindi maidagdag ang role. Maaaring wala ito sa database."
-
-#. translators: %s: role name
-#: includes/class-fictop-users-admin.php:1264
-#, php-format
-msgid "User promoted to %s successfully."
-msgstr "Ginawang %s ang user."
-
-#: includes/class-fictop-users-admin.php:1305
-msgid "This user does not have the moderator role."
-msgstr "Walang role na moderator ang user na ito."
-
-#: includes/class-fictop-users-admin.php:1313
-msgid "Only administrators can remove moderator roles."
-msgstr "Mga administrator lang ang makapag-aalis ng role na moderator."
-
-#: includes/class-fictop-users-admin.php:1346
-msgid "Moderator role removed successfully."
-msgstr "Inalis ang role na moderator."
-
-#: includes/class-fictop-users-admin.php:1385
-msgid "This user does not have the admin role."
-msgstr "Walang role na administrator ang user na ito."
-
-#: includes/class-fictop-users-admin.php:1417
-msgid "Admin role removed successfully."
-msgstr "Inalis ang role na administrator."
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1605
-#, php-format
-msgid "%d user banned successfully."
-msgid_plural "%d users banned successfully."
-msgstr[0] "%d user ang sinuspinde."
-msgstr[1] "%d user ang sinuspinde."
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1610
-#, php-format
-msgid "%d user unbanned successfully."
-msgid_plural "%d users unbanned successfully."
-msgstr[0] "Inalis ang suspensyon ng %d user."
-msgstr[1] "Inalis ang suspensyon ng %d user."
-
-#. translators: %d: Number of users
-#: includes/class-fictop-users-admin.php:1615
-#, php-format
-msgid "Fanfiction roles removed from %d user."
-msgid_plural "Fanfiction roles removed from %d users."
-msgstr[0] "Inalis ang mga role sa fanfiction ng %d user."
-msgstr[1] "Inalis ang mga role sa fanfiction ng %d user."
+#: includes/class-fictop-users-admin.php:522
+msgid "The role was changed."
+msgstr "Nabago ang tungkulin."
 
 #: includes/class-fictop-validation.php:68
 msgid "Your story must have a title."
@@ -10038,6 +9857,34 @@ msgstr "Mga moderator"
 #: includes/class-fictop-wizard.php:1152
 msgid "Administrators"
 msgstr "Mga administrator"
+
+#: includes/class-fictop-users-admin.php:265
+msgid "Suspended people"
+msgstr "Mga suspendido"
+
+#: includes/class-fictop-users-admin.php:270
+msgid "Everyone with an account on the site."
+msgstr "Lahat ng may account sa site."
+
+#: includes/class-fictop-users-admin.php:275
+msgid "Search by name or email"
+msgstr "Maghanap ayon sa pangalan o email"
+
+#: includes/class-fictop-users-admin.php:278
+msgid "Filter the members"
+msgstr "I-filter ang mga miyembro"
+
+#: includes/class-fictop-users-admin.php:293
+msgid "Nobody was found."
+msgstr "Walang nahanap."
+
+#: includes/class-fictop-users-admin.php:298
+msgid "Pages of members"
+msgstr "Mga pahina ng mga miyembro"
+
+#: includes/class-fictop-users-admin.php:318
+msgid "WordPress only"
+msgstr "WordPress lang"
 
 #: includes/class-fictop-wizard.php:1191
 msgid "Setup Already Completed!"
@@ -13523,60 +13370,13 @@ msgstr "Pinapalitan ang status..."
 msgid "This changes the address of every page of the stories, and links that people saved may stop working. Continue?"
 msgstr "Babaguhin nito ang address ng bawat pahina ng mga kuwento, at maaaring hindi na gumana ang mga link na na-save ng mga tao. Magpatuloy?"
 
-#: assets/js/admin/users.js:29
-msgid "Are you sure you want to ban this user? They will still be able to log in but cannot create or edit content."
-msgstr "Sigurado ka bang gusto mong suspendihin ang user na ito? Makapagla-login siya, pero hindi makagagawa o makapag-e-edit ng nilalaman."
-
-#: assets/js/admin/users.js:45
-msgid "Error banning user."
-msgstr "Error sa pagsuspinde ng user."
-
-#: assets/js/admin/users.js:57
-msgid "Are you sure you want to unban this user?"
-msgstr "Sigurado ka bang gusto mong alisin ang suspensyon ng user na ito?"
-
+#. translators: %d: number of people
 #: assets/js/admin/users.js:73
-msgid "Error unbanning user."
-msgstr "Error sa pag-aalis ng suspensyon ng user."
-
-#: assets/js/admin/users.js:86
-msgid "Are you sure you want to promote this user?"
-msgstr "Sigurado ka bang gusto mong itaas ang role ng user na ito?"
-
-#: assets/js/admin/users.js:103
-#: assets/js/admin/users.js:201
-msgid "Error promoting user."
-msgstr "Error sa pagtataas ng role ng user."
-
-#: assets/js/admin/users.js:115
-msgid "Are you sure you want to remove the moderator role from this user? They will become an author if they have visible stories, otherwise they will become a reader."
-msgstr "Sigurado ka bang gusto mong alisin ang role na moderator ng user na ito? Magiging may-akda siya kung may nakikitang kuwento; kung wala, magiging mambabasa siya."
-
-#: assets/js/admin/users.js:131
-msgid "Error removing moderator role."
-msgstr "Error sa pag-aalis ng role na moderator."
-
-#: assets/js/admin/users.js:146
-msgid "Are you sure you want to remove the admin role from this user? They will become a moderator if they had no previous WordPress role, or revert to their previous role."
-msgstr "Sigurado ka bang gusto mong alisin ang role na administrator ng user na ito? Magiging moderator siya kung wala siyang ibang role sa WordPress, o babalik sa dati niyang role."
-
-#: assets/js/admin/users.js:162
-msgid "Error removing admin role."
-msgstr "Error sa pag-aalis ng role na administrator."
-
-#. translators: %s: role name
-#: assets/js/admin/users.js:182
 #, js-format
-msgid "Are you sure you want to promote this user to %s?"
-msgstr "Gusto mo ba talagang gawing %s ang user na ito?"
-
-#: assets/js/admin/users.js:198
-msgid "User promoted successfully!"
-msgstr "Naitaas ang role ng user!"
-
-#: assets/js/admin/users.js:205
-msgid "An error occurred while promoting the user."
-msgstr "Nagkaroon ng error sa pagtataas ng role ng user."
+msgid "%d person chosen"
+msgid_plural "%d people chosen"
+msgstr[0] "%d tao ang napili"
+msgstr[1] "%d tao ang napili"
 
 #: assets/js/admin/warnings.js:69
 msgid "Are you sure you want to delete this warning? This action cannot be undone."
