@@ -62,7 +62,7 @@ class Fictop_Pieces {
 					'fic-story-status'           => array( __( 'Status', 'fictopolis' ), __( 'Example: Ongoing', 'fictopolis' ) ),
 					'fic-story-featured-badge'      => array( __( 'Featured badge', 'fictopolis' ), __( 'Only shows on featured stories', 'fictopolis' ) ),
 					'fic-story-published' => array( __( 'Publication date', 'fictopolis' ), __( 'When it was published', 'fictopolis' ) ),
-					'fic-story-updated'     => array( __( 'Last update', 'fictopolis' ), __( 'When it last changed', 'fictopolis' ) ),
+					'fic-story-updated'     => array( __( 'Last update', 'fictopolis' ), __( 'Only shows if it changed later', 'fictopolis' ) ),
 				),
 			),
 			'categories' => array(

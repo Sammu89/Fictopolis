@@ -5127,6 +5127,19 @@ function fictop_get_chapter_content_updated_date( $chapter_id ) {
 }
 
 /**
+ * Check if a date of update is worth showing next to the date of publication.
+ *
+ * An update on the day of the publication does not count.
+ *
+ * @param string $published MySQL datetime.
+ * @param string $updated   MySQL datetime, in the same time zone.
+ * @return bool
+ */
+function fictop_is_updated_on_a_later_day( $published, $updated ) {
+	return substr( $updated, 0, 10 ) > substr( $published, 0, 10 );
+}
+
+/**
  * Get the canonical updated datetime for supported content.
  *
  * @since 2.2.2

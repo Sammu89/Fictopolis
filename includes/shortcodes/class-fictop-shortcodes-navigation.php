@@ -306,9 +306,8 @@ class Fictop_Shortcodes_Navigation {
 
 			// Updated date.
 			$updated_datetime  = fictop_get_chapter_content_updated_date( $chapter_id );
-			$updated_timestamp = $updated_datetime ? strtotime( $updated_datetime ) : false;
-			$modified_datetime = $updated_timestamp ? gmdate( 'c', $updated_timestamp ) : '';
-			$modified_date     = $updated_timestamp ? wp_date( $date_format, $updated_timestamp ) : '';
+			$modified_datetime = (string) mysql2date( 'c', $updated_datetime, false );
+			$modified_date     = (string) mysql2date( $date_format, $updated_datetime );
 
 			// Rating display.
 			if ( $stats['rating_count'] > 0 ) {

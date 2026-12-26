@@ -80,7 +80,7 @@ function fictop_get_default_story_view_template( $layout ) {
 			<div class="fictop-story-taxonomies-group">
 				<div class="fictop-story-taxonomy-row fictop-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fictopolis' ); ?>:</strong> [fic-story-follow-count]</div>
 				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fictopolis' ); ?>:</strong> [fic-story-published]</div>
-				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Updated', 'fictopolis' ); ?>:</strong> [fic-story-updated]</div>
+				[fic-story-updated with-label]
 			</div>
 			[fic-story-translations]
 			<div class="fictop-story-tags-row">

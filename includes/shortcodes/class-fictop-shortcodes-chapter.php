@@ -134,10 +134,14 @@ class Fictop_Shortcodes_Chapter {
 				if ( 'false' !== ( ( (array) $atts )['dates'] ?? '' ) ) {
 					$meta_content .= '<span class="fictop-story-date">' .
 						/* translators: %s: date */
-						sprintf( esc_html__( 'Created on %s', 'fictopolis' ), $publication_date ) . '</span>' .
-						'<span class="fictop-story-date">' .
-						/* translators: %s: date */
-						sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), do_shortcode( '[fic-story-updated]' ) ) . '</span>';
+						sprintf( esc_html__( 'Created on %s', 'fictopolis' ), $publication_date ) . '</span>';
+
+					$updated_date = do_shortcode( '[fic-story-updated]' );
+					if ( '' !== $updated_date ) {
+						$meta_content .= '<span class="fictop-story-date">' .
+							/* translators: %s: date */
+							sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), $updated_date ) . '</span>';
+					}
 				}
 				$meta_content .= '</div>';
 
@@ -364,7 +368,7 @@ class Fictop_Shortcodes_Chapter {
 	/**
 	 * Chapter updated date shortcode
 	 *
-	 * Displays the chapter last modified date (only if different from published date)
+	 * Displays the chapter last modified date (only if it changed after the day of its publication)
 	 *
 	 * [fic-chapter-updated]
 	 * [fic-chapter-updated with-label] adds "Updated" before the date.
@@ -380,25 +384,18 @@ class Fictop_Shortcodes_Chapter {
 			return '';
 		}
 
-		$published_timestamp = get_post_time( 'U', false, $chapter_id );
-		$updated_datetime    = fictop_get_chapter_content_updated_date( $chapter_id );
-		$modified_timestamp  = $updated_datetime ? strtotime( $updated_datetime ) : false;
-
-		// Only show if modified date is different from published date (more than 1 day difference)
-		if ( false === $modified_timestamp || abs( $modified_timestamp - $published_timestamp ) < DAY_IN_SECONDS ) {
+		$updated_datetime = fictop_get_chapter_content_updated_date( $chapter_id );
+		if ( ! fictop_is_updated_on_a_later_day( (string) get_post_field( 'post_date', $chapter_id ), $updated_datetime ) ) {
 			return '';
 		}
-
-		$modified_date = wp_date( get_option( 'date_format' ), $modified_timestamp );
-		$modified_datetime = gmdate( 'Y-m-d', $modified_timestamp );
 
 		// A shortcode attribute without a value comes as a value of the list.
 		$with_label = in_array( 'with-label', (array) $atts, true );
 
 		$time = sprintf(
 			'<time class="fictop-updated-date" datetime="%s" itemprop="dateModified">%s</time>',
-			esc_attr( $modified_datetime ),
-			esc_html( $modified_date )
+			esc_attr( substr( $updated_datetime, 0, 10 ) ),
+			esc_html( mysql2date( get_option( 'date_format' ), $updated_datetime ) )
 		);
 
 		return $with_label

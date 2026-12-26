@@ -447,17 +447,12 @@ function fictop_story_card_format_index_date( $mysql_datetime ) {
 		return '';
 	}
 
-	$timestamp = mysql2date( 'U', $mysql_datetime, false );
-	if ( ! $timestamp ) {
-		return '';
-	}
-
 	$date_format = get_option( 'date_format' );
 	if ( '' === $date_format ) {
 		$date_format = 'F j, Y';
 	}
 
-	return wp_date( $date_format, $timestamp );
+	return (string) mysql2date( $date_format, $mysql_datetime );
 }
 
 /**
@@ -822,11 +817,6 @@ function fictop_get_story_card_html( $story_id ) {
 	}
 	$published_raw = trim( (string) $card_index_data['published_date'] );
 	$updated_raw = trim( (string) $card_index_data['updated_date'] );
-	$published_timestamp = $published_raw ? (int) mysql2date( 'U', $published_raw, false ) : 0;
-	$updated_timestamp = $updated_raw ? (int) mysql2date( 'U', $updated_raw, false ) : 0;
-	if ( ! $published_timestamp && ! empty( $story->post_date ) ) {
-		$published_timestamp = (int) mysql2date( 'U', $story->post_date, false );
-	}
 
 	$story_date = fictop_story_card_format_index_date( $published_raw );
 	if ( '' === $story_date ) {
@@ -837,7 +827,7 @@ function fictop_get_story_card_html( $story_id ) {
 	if ( '' !== $story_date ) {
 		$dates[] = array( 'calendar-alt', __( 'Posted', 'fictopolis' ), $story_date );
 	}
-	if ( '' !== $updated_date && $updated_date !== $story_date && $updated_timestamp > $published_timestamp ) {
+	if ( '' !== $updated_date && fictop_is_updated_on_a_later_day( $published_raw ? $published_raw : $story->post_date, $updated_raw ) ) {
 		$dates[] = array( 'update', __( 'Updated', 'fictopolis' ), $updated_date );
 	}
 	$story_excerpt = trim( (string) $card_index_data['story_summary'] );

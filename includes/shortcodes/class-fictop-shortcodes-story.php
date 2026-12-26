@@ -658,12 +658,16 @@ class Fictop_Shortcodes_Story {
 	 * Story last updated shortcode
 	 *
 	 * [fic-story-updated]
+	 * [fic-story-updated with-label] adds "Updated:" before the date.
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
-	 * @return string Last updated date.
+	 * @return string Last updated date, or empty if it did not change after the day of its publication.
 	 */
 	public static function story_last_updated( $atts ) {
+		// A shortcode attribute without a value comes as a value of the list.
+		$with_label = in_array( 'with-label', (array) $atts, true );
+
 		$atts = Fictop_Shortcodes::sanitize_atts(
 			$atts,
 			array(
@@ -679,14 +683,17 @@ class Fictop_Shortcodes_Story {
 		}
 
 		$updated_datetime = fictop_get_story_content_updated_date( $story_id );
-		$updated_timestamp = $updated_datetime ? strtotime( $updated_datetime ) : false;
-		if ( false === $updated_timestamp ) {
+		if ( ! fictop_is_updated_on_a_later_day( (string) get_post_field( 'post_date', $story_id ), $updated_datetime ) ) {
 			return '';
 		}
 
-		return '<time class="story-last-updated" datetime="' . esc_attr( mysql2date( 'c', $updated_datetime, false ) ) . '">' .
-			esc_html( wp_date( $atts['format'], $updated_timestamp ) ) .
+		$time = '<time class="story-last-updated" datetime="' . esc_attr( mysql2date( 'c', $updated_datetime, false ) ) . '">' .
+			esc_html( mysql2date( $atts['format'], $updated_datetime ) ) .
 			'</time>';
+
+		return $with_label
+			? '<div class="fictop-story-taxonomy-row"><strong>' . esc_html__( 'Updated', 'fictopolis' ) . ':</strong> ' . $time . '</div>'
+			: $time;
 	}
 
 	/**

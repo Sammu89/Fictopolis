@@ -11,7 +11,7 @@ This list contains every shortcode tag registered in the plugin.
 | [fic-story-title] | Shows the parent story title. On story/chapter pages it can also include the author/date meta and edit/status area. |
 | [fic-chapter-title] | Shows the chapter title, or falls back to Prologue/Chapter N/Epilogue when no custom title exists. |
 | [fic-chapter-published] | Shows the chapter publish date. |
-| [fic-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
+| [fic-chapter-updated] | Shows the chapter last-updated date (only when it changed after the day of its publication). |
 | [fic-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
 | [fic-chapter-image] | Shows the chapter image if one is set. |
 | [fic-chapter-label] | Shows "Chapter 1", "Prologue" or "Epilogue" when the chapter also has a title. |
@@ -30,7 +30,7 @@ This list contains every shortcode tag registered in the plugin.
 | [fic-story-language] | Shows the story language label. |
 | [fic-story-status] | Shows a status badge (for example Ongoing/Completed, depending on taxonomy terms). |
 | [fic-story-published] | Shows story publication date. |
-| [fic-story-updated] | Shows story last modified date. |
+| [fic-story-updated] | Shows the date of the last update of the story, only when it changed after the day of its publication. |
 | [fic-story-word-count] | Shows total estimated words across published chapters. |
 | [fic-story-chapter-count] | Shows number of published chapters. |
 | [fic-story-view-count] | Shows story total views. |
