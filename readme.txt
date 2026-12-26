@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.91
+Stable tag: 1.0.92
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.92 =
+* When the first chapter is scheduled, the story becomes visible on that date, together with the chapter.
 
 = 1.0.91 =
 * Writing a story: the fields stay in their columns, only the age has a color in the list of warnings, and the new chapter is added inside the box of chapters.

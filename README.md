@@ -68,7 +68,7 @@ Usage statistics are off by default and are sent only if an administrator ticks 
 
 ## Development
 
-Current version: 1.0.91. The changes of each version are in [readme.txt](readme.txt), which is also the text of the WordPress.org page.
+Current version: 1.0.92. The changes of each version are in [readme.txt](readme.txt), which is also the text of the WordPress.org page.
 
 | Folder | Content |
 |---|---|

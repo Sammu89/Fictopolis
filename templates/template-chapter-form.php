@@ -649,7 +649,7 @@ if ( $is_edit_mode ) {
 				<?php if ( $is_correction ) : ?>
 					<p class="fictop-form-note"><?php esc_html_e( 'Saving does not show the chapter to the readers.', 'fictopolis' ); ?></p>
 				<?php elseif ( $is_first ) : ?>
-					<p class="fictop-form-note" id="first-chapter-note" <?php $show_in_states( 'new draft pending' ); ?>><?php esc_html_e( 'Publishing the first chapter also makes the story visible to readers.', 'fictopolis' ); ?></p>
+					<p class="fictop-form-note" <?php $show_in_states( 'new draft pending future' ); ?>><?php esc_html_e( 'The story becomes visible to readers with its first chapter.', 'fictopolis' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</form>
