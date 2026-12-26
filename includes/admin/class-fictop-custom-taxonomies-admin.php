@@ -20,6 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Custom_Taxonomies_Admin {
 
 	/**
+	 * Tab with the form of a new classification.
+	 */
+	const NEW_TAB = 'new';
+
+	/**
 	 * Initialize admin hooks
 	 *
 	 * @since 1.4.0
@@ -34,9 +39,7 @@ class Fictop_Custom_Taxonomies_Admin {
 		// Register action handlers for terms.
 		add_action( 'admin_post_fictop_add_custom_term', array( __CLASS__, 'handle_add_term' ) );
 		add_action( 'admin_post_fictop_update_custom_term', array( __CLASS__, 'handle_update_term' ) );
-		add_action( 'admin_post_fictop_toggle_custom_term', array( __CLASS__, 'handle_toggle_term' ) );
 		add_action( 'admin_post_fictop_delete_custom_term', array( __CLASS__, 'handle_delete_term' ) );
-		add_action( 'admin_post_fictop_bulk_custom_terms', array( __CLASS__, 'handle_bulk_terms' ) );
 	}
 
 	/**
@@ -77,329 +80,208 @@ class Fictop_Custom_Taxonomies_Admin {
 	public static function get_taxonomy_slug_from_tab( $tab ) {
 		return str_replace( 'custom-', '', $tab );
 	}
-
-
+	/**
+	 * Get the sentence that says how many options the author can choose.
+	 *
+	 * @param array $taxonomy Classification.
+	 * @return string
+	 */
+	public static function get_rule( $taxonomy ) {
+		return 'multi' === $taxonomy['selection_type'] ? __( 'Optional. The author can choose several.', 'fictopolis' ) : __( 'Optional. The author chooses only one.', 'fictopolis' );
+	}
 
 	/**
-	 * Render terms management page for a custom taxonomy.
+	 * Show the page of a new classification.
+	 *
+	 * @return void
+	 */
+	public static function render_new_page() {
+		self::display_notices();
+		fictop_enqueue_script( 'admin/classification-list', array( 'jquery' ) );
+		?>
+		<div class="fictop-panel">
+			<div class="fictop-panel-title"><h2><?php esc_html_e( 'New classification', 'fictopolis' ); ?></h2></div>
+			<?php self::render_form(); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show the form of a classification.
+	 *
+	 * @param array|null $taxonomy Classification, or null for a new one.
+	 * @return void
+	 */
+	private static function render_form( $taxonomy = null ) {
+		$action   = $taxonomy ? 'fictop_update_custom_taxonomy' : 'fictop_create_custom_taxonomy';
+		$is_multi = ! $taxonomy || 'multi' === $taxonomy['selection_type'];
+		$format   = $taxonomy ? $taxonomy['display_format'] : 'grid';
+		$formats  = array(
+			'grid'     => __( 'Boxes to tick (few options)', 'fictopolis' ),
+			'dropdown' => __( 'A list that opens (some options)', 'fictopolis' ),
+			'search'   => __( 'A search field (many options)', 'fictopolis' ),
+		);
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="<?php echo esc_attr( $action ); ?>">
+			<?php wp_nonce_field( $action, $action . '_nonce' ); ?>
+			<?php if ( $taxonomy ) : ?>
+				<input type="hidden" name="taxonomy_id" value="<?php echo esc_attr( $taxonomy['id'] ); ?>">
+			<?php endif; ?>
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<label for="taxonomy_name"><?php esc_html_e( 'Name', 'fictopolis' ); ?></label>
+					<p class="fictop-option-example"><?php esc_html_e( 'Example: Couples, Characters, Historical period', 'fictopolis' ); ?></p>
+				</div>
+				<div class="fictop-option-control">
+					<input type="text" id="taxonomy_name" name="taxonomy_name" value="<?php echo esc_attr( $taxonomy ? $taxonomy['name'] : '' ); ?>" required>
+				</div>
+			</div>
+			<div class="fictop-option">
+				<fieldset class="fictop-choices">
+					<legend><strong><?php esc_html_e( 'The author can choose', 'fictopolis' ); ?></strong></legend>
+					<label>
+						<input type="radio" name="taxonomy_selection_type" value="multi" <?php checked( $is_multi ); ?>>
+						<span><?php esc_html_e( 'Several options', 'fictopolis' ); ?> <span class="description"><?php esc_html_e( 'Example: Couples', 'fictopolis' ); ?></span></span>
+					</label>
+					<label>
+						<input type="radio" name="taxonomy_selection_type" value="single" <?php checked( ! $is_multi ); ?>>
+						<span><?php esc_html_e( 'Only one', 'fictopolis' ); ?> <span class="description"><?php esc_html_e( 'Example: Historical period', 'fictopolis' ); ?></span></span>
+					</label>
+				</fieldset>
+			</div>
+			<div class="fictop-option" id="fictop-display-format"<?php echo $is_multi ? '' : ' hidden'; ?>>
+				<div class="fictop-option-text">
+					<label for="taxonomy_display_format"><?php esc_html_e( 'How the author sees them', 'fictopolis' ); ?></label>
+				</div>
+				<div class="fictop-option-control">
+					<select id="taxonomy_display_format" name="taxonomy_display_format">
+						<?php foreach ( $formats as $value => $label ) : ?>
+							<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $format, $value ); ?>><?php echo esc_html( $label ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+			</div>
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<label for="taxonomy_is_searchable"><?php esc_html_e( 'Show to readers', 'fictopolis' ); ?></label>
+					<p><?php esc_html_e( 'On the page of the story and in the search. When it is off, only authors see it.', 'fictopolis' ); ?></p>
+				</div>
+				<div class="fictop-option-control">
+					<input type="checkbox" role="switch" class="fictop-switch" id="taxonomy_is_searchable" name="taxonomy_is_searchable" value="1" <?php checked( ! $taxonomy || ! empty( $taxonomy['is_searchable'] ) ); ?>>
+				</div>
+			</div>
+			<?php if ( $taxonomy ) : ?>
+				<div class="fictop-option">
+					<div class="fictop-option-text">
+						<label for="taxonomy_is_active"><?php esc_html_e( 'Use this classification', 'fictopolis' ); ?></label>
+						<p><?php esc_html_e( 'When it is off, neither authors nor readers see it. Nothing is deleted.', 'fictopolis' ); ?></p>
+					</div>
+					<div class="fictop-option-control">
+						<input type="checkbox" role="switch" class="fictop-switch" id="taxonomy_is_active" name="taxonomy_is_active" value="1" <?php checked( ! empty( $taxonomy['is_active'] ) ); ?>>
+					</div>
+				</div>
+			<?php endif; ?>
+			<div class="fictop-option fictop-classification-buttons">
+				<button type="submit" class="button button-primary"><?php echo esc_html( $taxonomy ? __( 'Save', 'fictopolis' ) : __( 'Create', 'fictopolis' ) ); ?></button>
+				<?php if ( $taxonomy ) : ?>
+					<button type="submit" form="fictop-delete-taxonomy" class="button danger"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
+				<?php endif; ?>
+			</div>
+		</form>
+		<?php if ( $taxonomy ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fictop-delete-taxonomy" data-fictop-confirm="<?php esc_attr_e( 'Are you sure you want to delete this classification? All its options leave the stories too. This cannot be undone.', 'fictopolis' ); ?>">
+				<input type="hidden" name="action" value="fictop_delete_custom_taxonomy">
+				<input type="hidden" name="taxonomy_id" value="<?php echo esc_attr( $taxonomy['id'] ); ?>">
+				<?php wp_nonce_field( 'fictop_delete_custom_taxonomy', 'fictop_delete_custom_taxonomy_nonce' ); ?>
+			</form>
+			<?php
+		endif;
+	}
+
+	/**
+	 * Show a classification that the site created: its options, and then what it is.
 	 *
 	 * @since 1.4.0
-	 * @param string $taxonomy_slug Taxonomy slug.
+	 * @param string $taxonomy_slug Slug.
 	 * @return void
 	 */
 	public static function render_terms_page( $taxonomy_slug ) {
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
+		self::display_notices();
 		$taxonomy = Fictop_Custom_Taxonomies::get_taxonomy_by_slug( $taxonomy_slug );
 		if ( ! $taxonomy ) {
-			?>
-			<div class="notice error-message">
-				<p><?php esc_html_e( 'Taxonomy not found.', 'fictopolis' ); ?></p>
-			</div>
-			<?php
 			return;
 		}
 
-		self::display_notices();
-
-		$search        = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-		$filter_status = isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : '';
-
-		$terms         = self::get_filtered_terms( $taxonomy['id'], $search, $filter_status );
-		$total_count   = self::count_terms( $taxonomy['id'], '', '' );
-		$active_count  = self::count_terms( $taxonomy['id'], '', 'active' );
-		$inactive_count = self::count_terms( $taxonomy['id'], '', 'inactive' );
-
-		$base_url = admin_url( 'admin.php?page=fictopolis-taxonomies&tab=custom-' . $taxonomy_slug );
+		$items = array();
+		foreach ( Fictop_Custom_Taxonomies::get_taxonomy_terms( $taxonomy['id'] ) as $term ) {
+			$items[] = array(
+				'id'     => $term['id'],
+				'name'   => $term['name'],
+				'is_on'  => ! empty( $term['is_active'] ),
+				'fields' => array(
+					'term_id'   => $term['id'],
+					'term_name' => $term['name'],
+				),
+			);
+		}
 		?>
-		<div class="wrap">
-			<h2><?php echo esc_html( $taxonomy['name'] ); ?></h2>
-			<div class="fictop-terms-actions">
-				<button type="button"
-					class="button button-secondary fictop-edit-taxonomy-btn"
-					data-id="<?php echo esc_attr( $taxonomy['id'] ); ?>"
-					data-name="<?php echo esc_attr( $taxonomy['name'] ); ?>"
-					data-selection-type="<?php echo esc_attr( $taxonomy['selection_type'] ); ?>"
-					data-display-format="<?php echo esc_attr( isset( $taxonomy['display_format'] ) ? $taxonomy['display_format'] : 'grid' ); ?>"
-					data-searchable="<?php echo ! empty( $taxonomy['is_searchable'] ) ? '1' : '0'; ?>"
-					data-active="<?php echo ! empty( $taxonomy['is_active'] ) ? '1' : '0'; ?>"
-					data-nonce="<?php echo esc_attr( wp_create_nonce( 'fictop_update_custom_taxonomy_' . $taxonomy['id'] ) ); ?>">
-					<?php esc_html_e( 'Edit Taxonomy', 'fictopolis' ); ?>
-				</button>
-			</div>
-			<p class="description">
-				<?php
-				printf(
-					/* translators: %s: shortcode */
-					esc_html__( 'Manage terms for this taxonomy. Use the shortcode %s to display on stories.', 'fictopolis' ),
-					'<code>[story-' . esc_html( $taxonomy_slug ) . ']</code>'
-				);
-				?>
-			</p>
-
-			<!-- Actions Bar -->
-			<div class="fictop-terms-actions tablenav top">
-				<div class="alignleft actions">
-					<button type="button" class="button button-primary" id="fictop-add-term-btn">
-						<?php esc_html_e( 'Add Term', 'fictopolis' ); ?>
-					</button>
-				</div>
-
-				<!-- Search -->
-				<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="search-form alignright">
-					<input type="hidden" name="page" value="fictopolis-taxonomies">
-					<input type="hidden" name="tab" value="custom-<?php echo esc_attr( $taxonomy_slug ); ?>">
-					<?php if ( $filter_status ) : ?>
-						<input type="hidden" name="status" value="<?php echo esc_attr( $filter_status ); ?>">
-					<?php endif; ?>
-					<label class="screen-reader-text" for="fictop-term-search"><?php esc_html_e( 'Search terms', 'fictopolis' ); ?></label>
-					<input type="search" id="fictop-term-search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search terms...', 'fictopolis' ); ?>">
-					<button type="submit" class="button"><?php esc_html_e( 'Search', 'fictopolis' ); ?></button>
-				</form>
-			</div>
-
-			<!-- Filter Links -->
-			<ul class="subsubsub">
-				<li class="all">
-					<a href="<?php echo esc_url( $base_url ); ?>" <?php echo '' === $filter_status ? 'class="current"' : ''; ?>>
-						<?php esc_html_e( 'All', 'fictopolis' ); ?> <span class="count">(<?php echo esc_html( $total_count ); ?>)</span>
-					</a> |
-				</li>
-				<li class="active">
-					<a href="<?php echo esc_url( $base_url . '&status=active' ); ?>" <?php echo 'active' === $filter_status ? 'class="current"' : ''; ?>>
-						<?php esc_html_e( 'Active', 'fictopolis' ); ?> <span class="count">(<?php echo esc_html( $active_count ); ?>)</span>
-					</a> |
-				</li>
-				<li class="inactive">
-					<a href="<?php echo esc_url( $base_url . '&status=inactive' ); ?>" <?php echo 'inactive' === $filter_status ? 'class="current"' : ''; ?>>
-						<?php esc_html_e( 'Inactive', 'fictopolis' ); ?> <span class="count">(<?php echo esc_html( $inactive_count ); ?>)</span>
-					</a>
-				</li>
-			</ul>
-
-			<!-- Terms Table -->
-			<form id="fictop-terms-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fictop_bulk_custom_terms">
-				<input type="hidden" name="taxonomy_id" value="<?php echo esc_attr( $taxonomy['id'] ); ?>">
-				<input type="hidden" name="taxonomy_slug" value="<?php echo esc_attr( $taxonomy_slug ); ?>">
-				<?php wp_nonce_field( 'fictop_bulk_custom_terms', 'fictop_bulk_custom_terms_nonce' ); ?>
-
-				<div class="tablenav top">
-					<div class="alignleft actions bulkactions">
-						<label for="bulk-action-selector-top" class="screen-reader-text"><?php esc_html_e( 'Select bulk action', 'fictopolis' ); ?></label>
-						<select name="bulk_action" id="bulk-action-selector-top">
-							<option value=""><?php esc_html_e( 'Bulk Actions', 'fictopolis' ); ?></option>
-							<option value="activate"><?php esc_html_e( 'Activate', 'fictopolis' ); ?></option>
-							<option value="deactivate"><?php esc_html_e( 'Deactivate', 'fictopolis' ); ?></option>
-							<option value="delete"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></option>
-						</select>
-						<button type="submit" class="button action"><?php esc_html_e( 'Apply', 'fictopolis' ); ?></button>
-					</div>
-				</div>
-
-				<table class="wp-list-table widefat fixed striped fictop-terms-table">
-					<thead>
-						<tr>
-							<td class="manage-column column-cb check-column">
-								<label class="screen-reader-text" for="cb-select-all-1"><?php esc_html_e( 'Select all', 'fictopolis' ); ?></label>
-								<input id="cb-select-all-1" type="checkbox">
-							</td>
-							<th scope="col" class="manage-column column-name column-primary"><?php esc_html_e( 'Name', 'fictopolis' ); ?></th>
-							<th scope="col" class="manage-column column-slug"><?php esc_html_e( 'Slug', 'fictopolis' ); ?></th>
-							<th scope="col" class="manage-column column-status"><?php esc_html_e( 'Status', 'fictopolis' ); ?></th>
-							<th scope="col" class="manage-column column-actions"><?php esc_html_e( 'Actions', 'fictopolis' ); ?></th>
-						</tr>
-					</thead>
-					<tbody>
-						<?php if ( empty( $terms ) ) : ?>
-							<tr>
-								<td colspan="5"><?php esc_html_e( 'No terms found.', 'fictopolis' ); ?></td>
-							</tr>
-						<?php else : ?>
-							<?php foreach ( $terms as $term ) : ?>
-								<?php
-								$is_active    = ! empty( $term['is_active'] );
-								$edit_nonce   = wp_create_nonce( 'fictop_update_custom_term_' . $term['id'] );
-								$delete_nonce = wp_create_nonce( 'fictop_delete_custom_term_' . $term['id'] );
-								$toggle_nonce = wp_create_nonce( 'fictop_toggle_custom_term_' . $term['id'] );
-								?>
-								<tr data-id="<?php echo esc_attr( $term['id'] ); ?>">
-									<th scope="row" class="check-column">
-										<label class="screen-reader-text" for="cb-select-<?php echo esc_attr( $term['id'] ); ?>">
-											<?php echo esc_html( sprintf( /* translators: %s: taxonomy or term name */ __( 'Select %s', 'fictopolis' ), $term['name'] ) ); ?>
-										</label>
-										<input id="cb-select-<?php echo esc_attr( $term['id'] ); ?>" type="checkbox" name="term_ids[]" value="<?php echo esc_attr( $term['id'] ); ?>">
-									</th>
-									<td class="column-name column-primary" data-colname="<?php esc_attr_e( 'Name', 'fictopolis' ); ?>">
-										<strong><?php echo esc_html( $term['name'] ); ?></strong>
-										<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'fictopolis' ); ?></span></button>
-									</td>
-									<td class="column-slug" data-colname="<?php esc_attr_e( 'Slug', 'fictopolis' ); ?>">
-										<code><?php echo esc_html( $term['slug'] ); ?></code>
-									</td>
-									<td class="column-status" data-colname="<?php esc_attr_e( 'Status', 'fictopolis' ); ?>">
-										<?php if ( $is_active ) : ?>
-											<span class="fictop-badge fictop-badge--status is-success fictop-status-active" data-badge-type="status" data-badge-scope="admin-custom-taxonomy-status" data-status="active"><?php esc_html_e( 'Active', 'fictopolis' ); ?></span>
-										<?php else : ?>
-											<span class="fictop-badge fictop-badge--status is-muted fictop-status-inactive" data-badge-type="status" data-badge-scope="admin-custom-taxonomy-status" data-status="inactive"><?php esc_html_e( 'Inactive', 'fictopolis' ); ?></span>
-										<?php endif; ?>
-									</td>
-									<td class="column-actions" data-colname="<?php esc_attr_e( 'Actions', 'fictopolis' ); ?>">
-										<button type="button" class="button button-small fictop-edit-term-btn"
-											data-id="<?php echo esc_attr( $term['id'] ); ?>"
-											data-name="<?php echo esc_attr( $term['name'] ); ?>"
-											data-slug="<?php echo esc_attr( $term['slug'] ); ?>"
-											data-active="<?php echo $is_active ? '1' : '0'; ?>"
-											data-nonce="<?php echo esc_attr( $edit_nonce ); ?>"
-											data-delete-nonce="<?php echo esc_attr( $delete_nonce ); ?>">
-											<?php esc_html_e( 'Edit', 'fictopolis' ); ?>
-										</button>
-										<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline;">
-											<input type="hidden" name="action" value="fictop_toggle_custom_term">
-											<input type="hidden" name="term_id" value="<?php echo esc_attr( $term['id'] ); ?>">
-											<input type="hidden" name="taxonomy_slug" value="<?php echo esc_attr( $taxonomy_slug ); ?>">
-											<input type="hidden" name="fictop_toggle_custom_term_nonce" value="<?php echo esc_attr( $toggle_nonce ); ?>">
-											<button type="submit" class="button button-small">
-												<?php echo $is_active ? esc_html__( 'Deactivate', 'fictopolis' ) : esc_html__( 'Activate', 'fictopolis' ); ?>
-											</button>
-										</form>
-									</td>
-								</tr>
-							<?php endforeach; ?>
-						<?php endif; ?>
-					</tbody>
-				</table>
-			</form>
-
-			<!-- Add Term Modal -->
-			<div class="fictop-admin-modal" id="fictop-add-term-modal" aria-hidden="true">
-				<div class="fictop-admin-modal-overlay"></div>
-				<div class="fictop-admin-modal-content">
-					<h2><?php esc_html_e( 'Add Terms', 'fictopolis' ); ?></h2>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fictop-admin-modal-form">
-						<input type="hidden" name="action" value="fictop_add_custom_term">
-						<input type="hidden" name="taxonomy_id" value="<?php echo esc_attr( $taxonomy['id'] ); ?>">
-						<input type="hidden" name="taxonomy_slug" value="<?php echo esc_attr( $taxonomy_slug ); ?>">
-						<?php wp_nonce_field( 'fictop_add_custom_term', 'fictop_add_custom_term_nonce' ); ?>
-
-						<p>
-							<label for="fictop-add-term-names"><?php esc_html_e( 'Term Names (comma-separated)', 'fictopolis' ); ?> <span class="required">*</span></label>
-							<textarea id="fictop-add-term-names" name="term_names" rows="4" required></textarea>
-							<span class="description"><?php esc_html_e( 'Add one or more terms separated by commas.', 'fictopolis' ); ?></span>
-						</p>
-
-						<div class="fictop-admin-modal-actions">
-							<button type="button" class="button fictop-modal-cancel"><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
-							<button type="submit" class="button button-primary"><?php esc_html_e( 'Add Terms', 'fictopolis' ); ?></button>
-						</div>
-					</form>
-				</div>
-			</div>
-
-			<!-- Edit Taxonomy Modal -->
-			<div class="fictop-admin-modal" id="fictop-edit-taxonomy-modal" aria-hidden="true">
-				<div class="fictop-admin-modal-overlay"></div>
-				<div class="fictop-admin-modal-content">
-					<h2><?php esc_html_e( 'Edit Taxonomy', 'fictopolis' ); ?></h2>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fictop-admin-modal-form" id="fictop-edit-taxonomy-form">
-						<input type="hidden" name="action" value="fictop_update_custom_taxonomy">
-						<input type="hidden" name="taxonomy_id" id="fictop-edit-taxonomy-id" value="">
-						<input type="hidden" name="fictop_update_custom_taxonomy_nonce" id="fictop-edit-taxonomy-nonce" value="">
-
-						<p>
-							<label for="fictop-edit-taxonomy-name"><?php esc_html_e( 'Name', 'fictopolis' ); ?> <span class="required">*</span></label>
-							<input type="text" id="fictop-edit-taxonomy-name" name="taxonomy_name" class="regular-text" required>
-						</p>
-
-						<p>
-							<label for="fictop-edit-taxonomy-selection-type"><?php esc_html_e( 'Selection Type', 'fictopolis' ); ?> <span class="required">*</span></label>
-							<select id="fictop-edit-taxonomy-selection-type" name="taxonomy_selection_type" required>
-								<option value="single"><?php esc_html_e( 'Single choice', 'fictopolis' ); ?></option>
-								<option value="multi"><?php esc_html_e( 'Multiple Choice', 'fictopolis' ); ?></option>
-							</select>
-						</p>
-
-						<p id="fictop-edit-taxonomy-display-format-row" style="display: none;">
-							<label for="fictop-edit-taxonomy-display-format"><?php esc_html_e( 'Display on story form as', 'fictopolis' ); ?></label>
-							<select id="fictop-edit-taxonomy-display-format" name="taxonomy_display_format">
-								<option value="grid"><?php esc_html_e( 'Checkbox Grid', 'fictopolis' ); ?></option>
-								<option value="dropdown"><?php esc_html_e( 'Dropdown Multi-Select', 'fictopolis' ); ?></option>
-								<option value="search"><?php esc_html_e( 'Searchable Field', 'fictopolis' ); ?></option>
-							</select>
-							<span class="description"><?php esc_html_e( 'Grid: checkboxes (small lists). Dropdown: collapsible list (medium lists). Searchable: type-ahead (large lists).', 'fictopolis' ); ?></span>
-						</p>
-
-						<p>
-							<label>
-								<input type="checkbox" name="taxonomy_is_searchable" id="fictop-edit-taxonomy-searchable" value="1">
-								<?php esc_html_e( 'Make searchable', 'fictopolis' ); ?>
-							</label>
-							<span class="description"><?php esc_html_e( 'Show in search filters and on story page.', 'fictopolis' ); ?></span>
-						</p>
-
-						<p>
-							<label>
-								<input type="checkbox" name="taxonomy_is_active" id="fictop-edit-taxonomy-active" value="1">
-								<?php esc_html_e( 'Active', 'fictopolis' ); ?>
-							</label>
-						</p>
-
-						<div class="fictop-admin-modal-actions">
-							<button type="button" class="button fictop-modal-cancel"><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
-							<button type="submit" class="button button-primary"><?php esc_html_e( 'Update', 'fictopolis' ); ?></button>
-						</div>
-					</form>
-				</div>
-			</div>
-
-			<!-- Edit Term Modal -->
-			<div class="fictop-admin-modal" id="fictop-edit-term-modal" aria-hidden="true">
-				<div class="fictop-admin-modal-overlay"></div>
-				<div class="fictop-admin-modal-content">
-					<h2><?php esc_html_e( 'Edit Term', 'fictopolis' ); ?></h2>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fictop-admin-modal-form" id="fictop-edit-term-form">
-						<input type="hidden" name="action" value="fictop_update_custom_term">
-						<input type="hidden" name="term_id" id="fictop-edit-term-id" value="">
-						<input type="hidden" name="taxonomy_slug" value="<?php echo esc_attr( $taxonomy_slug ); ?>">
-						<input type="hidden" name="fictop_update_custom_term_nonce" id="fictop-edit-term-nonce" value="">
-
-						<p>
-							<label for="fictop-edit-term-name"><?php esc_html_e( 'Name', 'fictopolis' ); ?> <span class="required">*</span></label>
-							<input type="text" id="fictop-edit-term-name" name="term_name" class="regular-text" required>
-						</p>
-
-						<p>
-							<label for="fictop-edit-term-slug"><?php esc_html_e( 'Slug', 'fictopolis' ); ?></label>
-							<input type="text" id="fictop-edit-term-slug" name="term_slug" class="regular-text" readonly>
-							<span class="description"><?php esc_html_e( 'Slug cannot be changed after creation.', 'fictopolis' ); ?></span>
-						</p>
-
-						<p>
-							<label>
-								<input type="checkbox" name="term_is_active" id="fictop-edit-term-active" value="1">
-								<?php esc_html_e( 'Active', 'fictopolis' ); ?>
-							</label>
-						</p>
-
-						<div class="fictop-admin-modal-actions">
-							<button type="button" class="button danger fictop-delete-term-btn"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
-							<button type="button" class="button fictop-modal-cancel"><?php esc_html_e( 'Cancel', 'fictopolis' ); ?></button>
-							<button type="submit" class="button button-primary"><?php esc_html_e( 'Update', 'fictopolis' ); ?></button>
-						</div>
-					</form>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fictop-delete-term-form" style="display: none;">
-						<input type="hidden" name="action" value="fictop_delete_custom_term">
-						<input type="hidden" name="term_id" id="fictop-delete-term-id" value="">
-						<input type="hidden" name="taxonomy_slug" value="<?php echo esc_attr( $taxonomy_slug ); ?>">
-						<input type="hidden" name="fictop_delete_custom_term_nonce" id="fictop-delete-term-nonce" value="">
-					</form>
-				</div>
-			</div>
+		<p class="fictop-classification-intro"><?php echo esc_html( self::get_rule( $taxonomy ) ); ?></p>
+		<?php
+		Fictop_Classification_List::render(
+			'term',
+			'custom-' . $taxonomy_slug,
+			$items,
+			array(
+				'add'   => __( '+ New option', 'fictopolis' ),
+				'empty' => __( 'It has no options yet. Authors only see it after you create one.', 'fictopolis' ),
+			)
+		);
+		?>
+		<div class="fictop-panel">
+			<div class="fictop-panel-title"><h2><?php esc_html_e( 'About this classification', 'fictopolis' ); ?></h2></div>
+			<?php self::render_form( $taxonomy ); ?>
 		</div>
 		<?php
-		fictop_enqueue_script( 'admin/custom-taxonomy-terms', array( 'jquery', 'wp-i18n' ) );
+		Fictop_Classification_List::render_modal(
+			array(
+				'id'     => 'fictop-add-modal',
+				'title'  => __( 'New options', 'fictopolis' ),
+				'submit' => __( 'Create', 'fictopolis' ),
+				'action' => 'fictop_add_custom_term',
+				'hidden' => array(
+					'taxonomy_id'   => $taxonomy['id'],
+					'taxonomy_slug' => $taxonomy_slug,
+				),
+			),
+			static function () {
+				?>
+				<label><?php esc_html_e( 'Names, with commas between them', 'fictopolis' ); ?>
+					<textarea name="term_names" rows="4" required></textarea>
+				</label>
+				<?php
+			}
+		);
+		Fictop_Classification_List::render_modal(
+			array(
+				'id'     => 'fictop-edit-modal',
+				'title'  => __( 'Change option', 'fictopolis' ),
+				'submit' => __( 'Save', 'fictopolis' ),
+				'action' => 'fictop_update_custom_term',
+				'hidden' => array(
+					'term_id'       => '',
+					'taxonomy_slug' => $taxonomy_slug,
+				),
+				'delete' => array( 'fictop_delete_custom_term', __( 'Are you sure you want to delete this option? It leaves the stories that have it.', 'fictopolis' ) ),
+			),
+			static function () {
+				?>
+				<label><?php esc_html_e( 'Name', 'fictopolis' ); ?>
+					<input type="text" name="term_name" required>
+				</label>
+				<?php
+			}
+		);
 	}
 
 	// =========================================================================
@@ -407,77 +289,68 @@ class Fictop_Custom_Taxonomies_Admin {
 	// =========================================================================
 
 	/**
-	 * Handle create taxonomy.
+	 * Get what the form of a classification has.
+	 *
+	 * @return array
+	 */
+	private static function get_submitted_taxonomy() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- check_form() runs before.
+		$type = isset( $_POST['taxonomy_selection_type'] ) && 'multi' === $_POST['taxonomy_selection_type'] ? 'multi' : 'single';
+		$data = array(
+			'name'           => isset( $_POST['taxonomy_name'] ) ? ucfirst( sanitize_text_field( wp_unslash( $_POST['taxonomy_name'] ) ) ) : '',
+			'selection_type' => $type,
+			'is_searchable'  => ! empty( $_POST['taxonomy_is_searchable'] ),
+		);
+		if ( 'multi' === $type && isset( $_POST['taxonomy_display_format'] ) ) {
+			$data['display_format'] = sanitize_key( wp_unslash( $_POST['taxonomy_display_format'] ) );
+		}
+		// phpcs:enable
+		return $data;
+	}
+
+	/**
+	 * Create a classification, and open it.
 	 *
 	 * @since 1.4.0
 	 * @return void
 	 */
 	public static function handle_create_taxonomy() {
-		self::check_admin_nonce( 'fictop_create_custom_taxonomy', 'fictop_create_custom_taxonomy_nonce' );
+		Fictop_Classification_List::check_form( 'fictop_create_custom_taxonomy' );
 
-		$name           = isset( $_POST['taxonomy_name'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_name'] ) ) : '';
-		$selection_type = isset( $_POST['taxonomy_selection_type'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_selection_type'] ) ) : 'single';
-		$display_format = isset( $_POST['taxonomy_display_format'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_display_format'] ) ) : 'grid';
-		$is_searchable  = isset( $_POST['taxonomy_is_searchable'] ) ? 1 : 0;
-		$name           = '' !== $name ? ucfirst( $name ) : '';
-
-		if ( '' === $name ) {
-			self::redirect_with_message( 'general', 'error', 'missing_fields' );
-		}
-
-		$result = Fictop_Custom_Taxonomies::create_taxonomy(
-			array(
-				'name'           => $name,
-				'selection_type' => $selection_type,
-				'display_format' => $display_format,
-				'is_searchable'  => $is_searchable,
-			)
-		);
-
+		$result = Fictop_Custom_Taxonomies::create_taxonomy( self::get_submitted_taxonomy() );
 		if ( is_wp_error( $result ) ) {
-			self::redirect_with_message( 'general', 'error', $result->get_error_code() );
+			Fictop_Classification_List::redirect( self::NEW_TAB, 'error', $result->get_error_code() );
 		}
 
-		self::redirect_with_message( 'general', 'success', 'taxonomy_created' );
+		Fictop_Classification_List::redirect( 'custom-' . Fictop_Custom_Taxonomies::get_taxonomy_by_id( $result )['slug'], 'success', 'taxonomy_created' );
 	}
 
 	/**
-	 * Handle update taxonomy.
+	 * Save a classification.
 	 *
 	 * @since 1.4.0
 	 * @return void
 	 */
 	public static function handle_update_taxonomy() {
-		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0;
-		self::check_admin_nonce( 'fictop_update_custom_taxonomy_' . $taxonomy_id, 'fictop_update_custom_taxonomy_nonce' );
+		Fictop_Classification_List::check_form( 'fictop_update_custom_taxonomy' );
 
-		$name           = isset( $_POST['taxonomy_name'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_name'] ) ) : '';
-		$name           = '' !== $name ? ucfirst( $name ) : '';
-		$selection_type = isset( $_POST['taxonomy_selection_type'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_selection_type'] ) ) : 'single';
-		$display_format = isset( $_POST['taxonomy_display_format'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_display_format'] ) ) : 'grid';
-		$is_searchable  = isset( $_POST['taxonomy_is_searchable'] ) ? 1 : 0;
-		$is_active      = isset( $_POST['taxonomy_is_active'] ) ? 1 : 0;
-
-		if ( ! $taxonomy_id || '' === $name ) {
-			self::redirect_with_message( 'general', 'error', 'missing_fields' );
+		$taxonomy = Fictop_Custom_Taxonomies::get_taxonomy_by_id( isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0 );
+		if ( ! $taxonomy ) {
+			Fictop_Classification_List::redirect( 'general', 'error', 'not_found' );
 		}
 
-		$result = Fictop_Custom_Taxonomies::update_taxonomy(
-			$taxonomy_id,
-			array(
-				'name'           => $name,
-				'selection_type' => $selection_type,
-				'display_format' => $display_format,
-				'is_searchable'  => $is_searchable,
-				'is_active'      => $is_active,
-			)
-		);
+		$tab  = 'custom-' . $taxonomy['slug'];
+		$data = self::get_submitted_taxonomy();
+		if ( '' === $data['name'] ) {
+			Fictop_Classification_List::redirect( $tab, 'error', 'missing_fields' );
+		}
 
+		$result = Fictop_Custom_Taxonomies::update_taxonomy( $taxonomy['id'], $data + array( 'is_active' => ! empty( $_POST['taxonomy_is_active'] ) ) );
 		if ( is_wp_error( $result ) ) {
-			self::redirect_with_message( 'general', 'error', $result->get_error_code() );
+			Fictop_Classification_List::redirect( $tab, 'error', $result->get_error_code() );
 		}
 
-		self::redirect_with_message( 'general', 'success', 'taxonomy_updated' );
+		Fictop_Classification_List::redirect( $tab, 'success', 'taxonomy_updated' );
 	}
 
 	/**
@@ -487,21 +360,21 @@ class Fictop_Custom_Taxonomies_Admin {
 	 * @return void
 	 */
 	public static function handle_delete_taxonomy() {
-		self::check_admin_nonce( 'fictop_delete_custom_taxonomy', 'fictop_delete_custom_taxonomy_nonce' );
+		Fictop_Classification_List::check_form( 'fictop_delete_custom_taxonomy' );
 
 		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0;
 
 		if ( ! $taxonomy_id ) {
-			self::redirect_with_message( 'general', 'error', 'missing_fields' );
+			Fictop_Classification_List::redirect( 'general', 'error', 'missing_fields' );
 		}
 
 		$result = Fictop_Custom_Taxonomies::delete_taxonomy( $taxonomy_id );
 
 		if ( is_wp_error( $result ) ) {
-			self::redirect_with_message( 'general', 'error', $result->get_error_code() );
+			Fictop_Classification_List::redirect( 'general', 'error', $result->get_error_code() );
 		}
 
-		self::redirect_with_message( 'general', 'success', 'taxonomy_deleted' );
+		Fictop_Classification_List::redirect( 'general', 'success', 'taxonomy_deleted' );
 	}
 
 	// =========================================================================
@@ -509,42 +382,30 @@ class Fictop_Custom_Taxonomies_Admin {
 	// =========================================================================
 
 	/**
-	 * Handle add term.
+	 * Create options. The ones that already exist stay as they are.
 	 *
 	 * @since 1.4.0
 	 * @return void
 	 */
 	public static function handle_add_term() {
-		self::check_admin_nonce( 'fictop_add_custom_term', 'fictop_add_custom_term_nonce' );
+		Fictop_Classification_List::check_form( 'fictop_add_custom_term' );
 
-		$taxonomy_id   = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0;
-		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
-		$raw_names     = isset( $_POST['term_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['term_names'] ) ) : '';
-		$name          = isset( $_POST['term_name'] ) ? sanitize_text_field( wp_unslash( $_POST['term_name'] ) ) : '';
-		$slug          = isset( $_POST['term_slug'] ) ? sanitize_title( wp_unslash( $_POST['term_slug'] ) ) : '';
-
-		$names = self::split_names( $raw_names );
-		if ( empty( $names ) && '' !== $name ) {
-			$names = array( $name );
+		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0;
+		$tab         = 'custom-' . ( isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '' );
+		$names       = isset( $_POST['term_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['term_names'] ) ) : '';
+		$names       = array_filter( array_map( 'trim', preg_split( '/[,\r\n]+/', $names ) ), 'strlen' );
+		if ( ! $taxonomy_id || ! $names ) {
+			Fictop_Classification_List::redirect( $tab, 'error', 'missing_fields' );
 		}
 
-		if ( ! $taxonomy_id || empty( $names ) ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
-		}
-
-		foreach ( $names as $term_name ) {
-			$term_data = array( 'name' => $term_name );
-			if ( 1 === count( $names ) && '' !== $slug ) {
-				$term_data['slug'] = $slug;
-			}
-
-			$result = Fictop_Custom_Taxonomies::create_term( $taxonomy_id, $term_data );
-			if ( is_wp_error( $result ) ) {
-				self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', $result->get_error_code() );
+		foreach ( $names as $name ) {
+			$result = Fictop_Custom_Taxonomies::create_term( $taxonomy_id, array( 'name' => $name ) );
+			if ( is_wp_error( $result ) && ( 'duplicate_slug' !== $result->get_error_code() || 1 === count( $names ) ) ) {
+				Fictop_Classification_List::redirect( $tab, 'error', $result->get_error_code() );
 			}
 		}
 
-		self::redirect_with_message( 'custom-' . $taxonomy_slug, 'success', 'term_added' );
+		Fictop_Classification_List::redirect( $tab, 'success', 'term_added' );
 	}
 
 	/**
@@ -555,56 +416,22 @@ class Fictop_Custom_Taxonomies_Admin {
 	 */
 	public static function handle_update_term() {
 		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0;
-		self::check_admin_nonce( 'fictop_update_custom_term_' . $term_id, 'fictop_update_custom_term_nonce' );
+		Fictop_Classification_List::check_form( 'fictop_update_custom_term' );
 
 		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
 		$name          = isset( $_POST['term_name'] ) ? sanitize_text_field( wp_unslash( $_POST['term_name'] ) ) : '';
-		$is_active     = isset( $_POST['term_is_active'] ) ? 1 : 0;
 
 		if ( ! $term_id || '' === $name ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
+			Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
 		}
 
-		$result = Fictop_Custom_Taxonomies::update_term(
-			$term_id,
-			array(
-				'name'      => $name,
-				'is_active' => $is_active,
-			)
-		);
+		$result = Fictop_Custom_Taxonomies::update_term( $term_id, array( 'name' => $name ) );
 
 		if ( is_wp_error( $result ) ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', $result->get_error_code() );
+			Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'error', $result->get_error_code() );
 		}
 
-		self::redirect_with_message( 'custom-' . $taxonomy_slug, 'success', 'term_updated' );
-	}
-
-	/**
-	 * Handle toggle term.
-	 *
-	 * @since 1.4.0
-	 * @return void
-	 */
-	public static function handle_toggle_term() {
-		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0;
-		self::check_admin_nonce( 'fictop_toggle_custom_term_' . $term_id, 'fictop_toggle_custom_term_nonce' );
-
-		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
-
-		if ( ! $term_id ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
-		}
-
-		$term = Fictop_Custom_Taxonomies::get_term_by_id( $term_id );
-		if ( ! $term ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'not_found' );
-		}
-
-		$new_status = empty( $term['is_active'] ) ? 1 : 0;
-		Fictop_Custom_Taxonomies::update_term( $term_id, array( 'is_active' => $new_status ) );
-
-		self::redirect_with_message( 'custom-' . $taxonomy_slug, 'success', 'term_updated' );
+		Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'success', 'term_updated' );
 	}
 
 	/**
@@ -615,235 +442,47 @@ class Fictop_Custom_Taxonomies_Admin {
 	 */
 	public static function handle_delete_term() {
 		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0;
-		self::check_admin_nonce( 'fictop_delete_custom_term_' . $term_id, 'fictop_delete_custom_term_nonce' );
+		Fictop_Classification_List::check_form( 'fictop_delete_custom_term' );
 
 		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
 
 		if ( ! $term_id ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
+			Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
 		}
 
 		$result = Fictop_Custom_Taxonomies::delete_term( $term_id );
 
 		if ( is_wp_error( $result ) ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', $result->get_error_code() );
+			Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'error', $result->get_error_code() );
 		}
 
-		self::redirect_with_message( 'custom-' . $taxonomy_slug, 'success', 'term_deleted' );
+		Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'success', 'term_deleted' );
 	}
 
 	/**
-	 * Handle bulk terms.
-	 *
-	 * @since 1.4.0
-	 * @return void
-	 */
-	public static function handle_bulk_terms() {
-		self::check_admin_nonce( 'fictop_bulk_custom_terms', 'fictop_bulk_custom_terms_nonce' );
-
-		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
-		$action        = isset( $_POST['bulk_action'] ) ? sanitize_text_field( wp_unslash( $_POST['bulk_action'] ) ) : '';
-		$term_ids      = isset( $_POST['term_ids'] ) ? array_map( 'absint', (array) $_POST['term_ids'] ) : array();
-
-		if ( empty( $term_ids ) || '' === $action ) {
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
-		}
-
-		if ( 'activate' === $action || 'deactivate' === $action ) {
-			$is_active = 'activate' === $action ? 1 : 0;
-			foreach ( $term_ids as $term_id ) {
-				Fictop_Custom_Taxonomies::update_term( $term_id, array( 'is_active' => $is_active ) );
-			}
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'success', 'term_updated' );
-		}
-
-		if ( 'delete' === $action ) {
-			foreach ( $term_ids as $term_id ) {
-				Fictop_Custom_Taxonomies::delete_term( $term_id );
-			}
-			self::redirect_with_message( 'custom-' . $taxonomy_slug, 'success', 'term_deleted' );
-		}
-
-		self::redirect_with_message( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
-	}
-
-	// =========================================================================
-	// Helpers
-	// =========================================================================
-
-	/**
-	 * Display admin notices.
-	 *
-	 * @since 1.4.0
-	 * @return void
-	 */
-	// =========================================================================
-	// Helpers
-	// =========================================================================
-
-	/**
-	 * Display admin notices.
+	 * Show the answer to the last form.
 	 *
 	 * @since 1.4.0
 	 * @return void
 	 */
 	public static function display_notices() {
-		$success_messages = array(
-			'taxonomy_created' => __( 'Taxonomy created successfully.', 'fictopolis' ),
-			'taxonomy_updated' => __( 'Taxonomy updated.', 'fictopolis' ),
-			'term_added'       => __( 'Term added.', 'fictopolis' ),
-			'term_updated'     => __( 'Term updated.', 'fictopolis' ),
-			'term_deleted'     => __( 'Term deleted.', 'fictopolis' ),
-		);
-
-		$error_messages = array(
-			'missing_fields'  => __( 'Required fields are missing.', 'fictopolis' ),
-			'invalid_data'    => __( 'Name and slug are required.', 'fictopolis' ),
-			'tables_not_ready' => __( 'Custom taxonomy tables are missing. Please re-activate the plugin to create database tables.', 'fictopolis' ),
-			'duplicate_slug'  => __( 'A taxonomy with this slug already exists.', 'fictopolis' ),
-			'reserved_slug'   => __( 'This slug is reserved and cannot be used.', 'fictopolis' ),
-			'not_found'       => __( 'Item not found.', 'fictopolis' ),
-			'insert_failed'   => __( 'Failed to save. Please try again.', 'fictopolis' ),
-			'update_failed'   => __( 'Failed to update. Please try again.', 'fictopolis' ),
-			'delete_failed'   => __( 'Failed to delete. Please try again.', 'fictopolis' ),
-		);
-
-		if ( isset( $_GET['success'] ) ) {
-			$code = sanitize_text_field( wp_unslash( $_GET['success'] ) );
-			if ( isset( $success_messages[ $code ] ) ) {
-				?>
-				<div class="notice notice-success is-dismissible">
-					<p><?php echo esc_html( $success_messages[ $code ] ); ?></p>
-				</div>
-				<?php
-			}
-		}
-
-		if ( isset( $_GET['error'] ) ) {
-			$code = sanitize_text_field( wp_unslash( $_GET['error'] ) );
-			if ( isset( $error_messages[ $code ] ) ) {
-				?>
-				<div class="notice error-message is-dismissible">
-					<p><?php echo esc_html( $error_messages[ $code ] ); ?></p>
-				</div>
-				<?php
-			}
-		}
-	}
-	
-	private static function get_filtered_terms( $taxonomy_id, $search = '', $status = '' ) {
-		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
-
-		$where = array( 'taxonomy_id = %d' );
-		$args  = array( $taxonomy_id );
-
-		if ( '' !== $search ) {
-			$where[] = 'name LIKE %s';
-			$args[]  = '%' . $wpdb->esc_like( $search ) . '%';
-		}
-
-		if ( 'active' === $status ) {
-			$where[] = 'is_active = 1';
-		} elseif ( 'inactive' === $status ) {
-			$where[] = 'is_active = 0';
-		}
-
-		$sql = "SELECT * FROM {$table} WHERE " . implode( ' AND ', $where ) . ' ORDER BY sort_order ASC, name ASC';
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		return $wpdb->get_results( $wpdb->prepare( $sql, $args ), ARRAY_A );
-	}
-
-	/**
-	 * Split comma-separated names.
-	 *
-	 * @since 1.4.0
-	 * @param string $names Raw list.
-	 * @return string[]
-	 */
-	private static function split_names( $names ) {
-		if ( '' === $names ) {
-			return array();
-		}
-		$parts = array_map( 'trim', explode( ',', $names ) );
-		$parts = array_filter( $parts, function( $value ) {
-			return '' !== $value;
-		} );
-		return array_values( $parts );
-	}
-
-	/**
-	 * Count terms.
-	 *
-	 * @since 1.4.0
-	 * @param int    $taxonomy_id Taxonomy ID.
-	 * @param string $search      Search query.
-	 * @param string $status      Filter status.
-	 * @return int
-	 */
-	private static function count_terms( $taxonomy_id, $search = '', $status = '' ) {
-		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
-
-		$where = array( 'taxonomy_id = %d' );
-		$args  = array( $taxonomy_id );
-
-		if ( '' !== $search ) {
-			$where[] = 'name LIKE %s';
-			$args[]  = '%' . $wpdb->esc_like( $search ) . '%';
-		}
-
-		if ( 'active' === $status ) {
-			$where[] = 'is_active = 1';
-		} elseif ( 'inactive' === $status ) {
-			$where[] = 'is_active = 0';
-		}
-
-		$sql = "SELECT COUNT(*) FROM {$table} WHERE " . implode( ' AND ', $where );
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $args ) );
-	}
-
-	/**
-	 * Check admin nonce and permissions.
-	 *
-	 * @since 1.4.0
-	 * @param string $action Nonce action.
-	 * @param string $field  Nonce field.
-	 * @return void
-	 */
-	private static function check_admin_nonce( $action, $field ) {
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions.', 'fictopolis' ) );
-		}
-
-		if ( ! isset( $_POST[ $field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), $action ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-	}
-
-	/**
-	 * Redirect with message.
-	 *
-	 * @since 1.4.0
-	 * @param string $tab  Tab slug.
-	 * @param string $type success|error.
-	 * @param string $code Message code.
-	 * @return void
-	 */
-	private static function redirect_with_message( $tab, $type, $code ) {
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page' => 'fictopolis-taxonomies',
-					'tab'  => $tab,
-					$type  => $code,
-				),
-				admin_url( 'admin.php' )
+		Fictop_Classification_List::display_notices(
+			array(
+				'taxonomy_created' => __( 'Classification created. Now add its options.', 'fictopolis' ),
+				'taxonomy_updated' => __( 'Classification saved.', 'fictopolis' ),
+				'taxonomy_deleted' => __( 'Classification deleted.', 'fictopolis' ),
+				'term_added'       => __( 'Options created.', 'fictopolis' ),
+				'term_updated'     => __( 'Option saved.', 'fictopolis' ),
+				'term_deleted'     => __( 'Option deleted.', 'fictopolis' ),
+				'missing_fields'   => __( 'Required fields are missing.', 'fictopolis' ),
+				'invalid_data'     => __( 'Required fields are missing.', 'fictopolis' ),
+				'duplicate_slug'   => __( 'There is already one with this name.', 'fictopolis' ),
+				'reserved_slug'    => __( 'The plugin already uses this name. Choose another one.', 'fictopolis' ),
+				'not_found'        => __( 'Item not found.', 'fictopolis' ),
+				'insert_failed'    => __( 'Failed to save. Please try again.', 'fictopolis' ),
+				'update_failed'    => __( 'Failed to update. Please try again.', 'fictopolis' ),
+				'delete_failed'    => __( 'Failed to delete. Please try again.', 'fictopolis' ),
 			)
 		);
-		exit;
 	}
 }

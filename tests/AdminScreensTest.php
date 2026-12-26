@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-warnings-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -35,16 +35,6 @@ class AdminScreensTest extends Fictop_Test_Case {
 		ob_start();
 		call_user_func( $callback );
 		return ob_get_clean();
-	}
-
-	/**
-	 * Send the form of Taxonomies > General.
-	 */
-	private function save_taxonomy_settings( $fields ) {
-		$this->send_form(
-			array( 'Fictop_Taxonomies_Admin', 'save_taxonomy_settings' ),
-			$fields + array( 'fictop_save_taxonomy_settings_nonce' => wp_create_nonce( 'fictop_save_taxonomy_settings' ) )
-		);
 	}
 
 	/**
@@ -90,30 +80,120 @@ class AdminScreensTest extends Fictop_Test_Case {
 		return array_values( preg_grep( '/^fictopolis/', wp_list_pluck( $submenu['fictopolis'] ?? array(), 2 ) ) );
 	}
 
-	public function test_sexual_content_is_allowed_in_the_taxonomies() {
-		$this->save_taxonomy_settings( array( 'enable_warnings' => '1' ) );
+	public function test_content_for_adults_is_in_the_general_settings() {
+		$fields = array( 'allow_pornographic_content' => '1', 'enable_story_age_confirmation' => '1', 'story_age_confirmation_minimum' => '16' );
+		$this->save_options( 'general', $fields );
 		$this->assertFalse( Fictop_Settings::get_setting( 'allow_sexual_content' ) );
-		$this->assertFalse( Fictop_Settings::get_setting( 'allow_pornographic_content' ) );
+		$this->assertFalse( Fictop_Settings::get_setting( 'allow_pornographic_content' ), 'It needs sexual content.' );
+		$this->assertTrue( Fictop_Settings::get_setting( 'enable_story_age_confirmation' ) );
+		$this->assertSame( 16, Fictop_Settings::get_setting( 'story_age_confirmation_minimum' ) );
 
-		$this->save_taxonomy_settings( array( 'enable_warnings' => '1', 'allow_sexual_content' => '1' ) );
-		$this->assertTrue( Fictop_Settings::get_setting( 'allow_sexual_content' ) );
-		$this->assertFalse( Fictop_Settings::get_setting( 'allow_pornographic_content' ) );
-
-		// The browser does not send the disabled box of sexual content.
-		$this->save_taxonomy_settings( array( 'enable_warnings' => '1', 'allow_pornographic_content' => '1' ) );
-		$this->assertTrue( Fictop_Settings::get_setting( 'allow_sexual_content' ) );
+		$this->save_options( 'general', $fields + array( 'allow_sexual_content' => '1' ) );
 		$this->assertTrue( Fictop_Settings::get_setting( 'allow_pornographic_content' ) );
+
+		// Without the warnings, the options do not show and keep their values.
+		$this->assertStringEndsWith( 'page=fictopolis-taxonomies&tab=general&updated=true', $this->save_options( 'classifications', array() ) );
+		$html = $this->render( static function () { Fictop_Options_Admin::render( 'general' ); } );
+		$this->assertStringContainsString( 'id="fictop-adult"', $html );
+		$this->assertStringNotContainsString( 'allow_sexual_content', $html );
+		$this->save_options( 'general', array() );
+		$this->assertTrue( Fictop_Settings::get_setting( 'allow_sexual_content' ) );
 	}
 
-	public function test_warnings_link_to_the_page_with_the_permission() {
-		$link = 'page=fictopolis-taxonomies&#038;tab=general#fictop-content-permission-row';
-		$this->assertStringContainsString( $link, $this->render( array( 'Fictop_Warnings_Admin', 'render' ) ) );
-
-		$_GET['tab'] = 'general';
+	/**
+	 * Open a tab of the classifications.
+	 */
+	private function render_classifications( $tab = 'general' ) {
+		$_GET['tab'] = $tab;
 		$html        = $this->render( array( 'Fictop_Taxonomies_Admin', 'render' ) );
-		$this->assertStringContainsString( 'id="fictop-content-permission-row"', $html );
-		$this->assertStringContainsString( 'name="allow_sexual_content"', $html );
-		$this->assertStringContainsString( 'name="allow_pornographic_content"', $html );
+		unset( $_GET['tab'] );
+		return $html;
+	}
+
+	/**
+	 * Send a form of the classifications, and get the address where it goes after.
+	 */
+	private function send_classification_form( $handler, $action, $fields ) {
+		return $this->send_form( $handler, $fields + array( $action . '_nonce' => wp_create_nonce( $action ) ) );
+	}
+
+	public function test_classifications_are_turned_on_in_the_general_page() {
+		$this->save_options( 'classifications', array( 'enable_warnings' => '1' ) );
+		$html = $this->render_classifications();
+		foreach ( array( '[story-genres-pills]', '[story-status]', '[story-warnings]', 'taxonomy=fictopolis_genre', 'taxonomy=fictopolis_status', 'tab=warnings', 'name="fictop_settings[enable_language_classification]"' ) as $text ) {
+			$this->assertStringContainsString( $text, $html );
+		}
+		$this->assertStringNotContainsString( '[story-fandoms]', $html );
+		$this->assertStringNotContainsString( 'tab=languages', $html );
+		// The tab of one that is off opens the general page.
+		$this->assertStringContainsString( 'name="fictop_settings[enable_language_classification]"', $this->render_classifications( 'languages' ) );
+
+		$this->save_options( 'classifications', array( 'enable_fandom_classification' => '1', 'enable_language_classification' => '1' ) );
+		$html = $this->render_classifications();
+		$this->assertStringContainsString( '[story-fandoms]', $html );
+		$this->assertStringContainsString( 'tab=languages', $html );
+		$this->assertStringNotContainsString( '[story-warnings]', $html );
+	}
+
+	public function test_the_lists_of_options_save_only_what_they_receive() {
+		global $wpdb;
+		Fictop_Warnings::maybe_seed_warnings();
+		$ids    = $wpdb->get_col( "SELECT id FROM {$wpdb->prefix}fictop_warnings ORDER BY id LIMIT 2" );
+		$get    = static function () use ( $wpdb, $ids ) {
+			return $wpdb->get_col( "SELECT enabled FROM {$wpdb->prefix}fictop_warnings WHERE id IN (" . implode( ',', $ids ) . ') ORDER BY id' );
+		};
+		$fields = array( 'fictop_type' => 'warning', 'fictop_tab' => 'warnings', 'fictop_items' => array( $ids[0] => '0' ), 'fictop_classification_list_nonce' => wp_create_nonce( 'fictop_save_classification_list' ) );
+		$this->assertStringEndsWith( 'tab=warnings&updated=true', $this->send_form( array( 'Fictop_Classification_List', 'save' ), $fields ) );
+		$this->assertSame( array( '0', '1' ), $get() );
+
+		$html = $this->render_classifications( 'warnings' );
+		$this->assertStringContainsString( 'name="fictop_items[' . $ids[0] . ']" value="1" >', $html );
+		$this->assertStringContainsString( 'page=fictopolis-settings&#038;tab=general#fictop-adult', $html );
+
+		// "Change" keeps the switch as it is.
+		$this->send_classification_form( array( 'Fictop_Warnings_Admin', 'handle_update_warning' ), 'fictop_update_warning', array( 'warning_id' => $ids[0], 'warning_name' => 'Ghosts', 'warning_min_age' => '16' ) );
+		$this->assertSame( array( '0', '1' ), $get() );
+		$this->assertStringContainsString( 'Ghosts', $this->render_classifications( 'warnings' ) );
+	}
+
+	public function test_the_site_creates_its_own_classifications() {
+		$class    = 'Fictop_Custom_Taxonomies_Admin';
+		$location = $this->send_classification_form( array( $class, 'handle_create_taxonomy' ), 'fictop_create_custom_taxonomy', array( 'taxonomy_name' => 'couples', 'taxonomy_selection_type' => 'multi', 'taxonomy_display_format' => 'search', 'taxonomy_is_searchable' => '1' ) );
+		$this->assertStringEndsWith( 'tab=custom-couples&success=taxonomy_created', $location );
+		$taxonomy = Fictop_Custom_Taxonomies::get_taxonomy_by_slug( 'couples' );
+		$this->assertSame( array( 'Couples', 'search' ), array( $taxonomy['name'], $taxonomy['display_format'] ) );
+
+		// Repeated names do not stop the others.
+		$fields = array( 'taxonomy_id' => $taxonomy['id'], 'taxonomy_slug' => 'couples' );
+		$this->send_classification_form( array( $class, 'handle_add_term' ), 'fictop_add_custom_term', $fields + array( 'term_names' => "Romeo and Juliet, Romeo and Juliet\nElizabeth and Darcy" ) );
+		$this->assertSame( array( 'Elizabeth and Darcy', 'Romeo and Juliet' ), wp_list_pluck( Fictop_Custom_Taxonomies::get_taxonomy_terms( $taxonomy['id'] ), 'name' ) );
+		$this->assertStringContainsString( 'Elizabeth and Darcy', $this->render_classifications( 'custom-couples' ) );
+		$html = $this->render_classifications();
+		$this->assertStringContainsString( '[story-couples]', $html );
+		$this->assertStringContainsString( 'couples=elizabeth-and-darcy', $html );
+
+		// The name changes and the address stays. With one choice, there is only one way to show it.
+		$this->assertStringEndsWith( 'tab=custom-couples&success=taxonomy_updated', $this->send_classification_form( array( $class, 'handle_update_taxonomy' ), 'fictop_update_custom_taxonomy', $fields + array( 'taxonomy_name' => 'Pairs', 'taxonomy_selection_type' => 'single' ) ) );
+		$taxonomy = Fictop_Custom_Taxonomies::get_taxonomy_by_slug( 'couples' );
+		$this->assertSame( array( 'Pairs', 'single', 'grid', 0 ), array( $taxonomy['name'], $taxonomy['selection_type'], $taxonomy['display_format'], (int) $taxonomy['is_active'] ) );
+
+		$this->send_classification_form( array( $class, 'handle_delete_taxonomy' ), 'fictop_delete_custom_taxonomy', $fields );
+		$this->assertEmpty( Fictop_Custom_Taxonomies::get_taxonomy_by_slug( 'couples' ) );
+	}
+
+	public function test_fandoms_go_back_to_their_tab() {
+		$location = $this->send_classification_form( array( 'Fictop_Fandoms_Admin', 'handle_bulk_add_fandoms' ), 'fictop_bulk_add_fandoms', array( 'fandom_names' => 'My saga', 'fandom_category' => 'literature' ) );
+		$this->assertStringContainsString( 'page=fictopolis-taxonomies&tab=fandoms&success=', $location );
+	}
+
+	public function test_the_statuses_of_the_plugin_cannot_be_deleted() {
+		Fictop_Taxonomies::ensure_default_statuses();
+		$ongoing = get_term_by( 'slug', 'ongoing', 'fictopolis_status' );
+		$mine    = self::factory()->term->create( array( 'taxonomy' => 'fictopolis_status' ) );
+		wp_update_term( $ongoing->term_id, 'fictopolis_status', array( 'name' => 'Writing', 'slug' => 'writing' ) );
+		$this->assertFalse( current_user_can( 'delete_term', $ongoing->term_id ) );
+		$this->assertTrue( current_user_can( 'edit_term', $ongoing->term_id ) );
+		$this->assertTrue( current_user_can( 'delete_term', $mine ) );
 	}
 
 	public function test_members_are_one_list_with_filters_and_search() {

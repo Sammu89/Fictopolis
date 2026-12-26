@@ -66,7 +66,7 @@ class Fictop_Pieces {
 				),
 			),
 			'categories' => array(
-				'label'  => __( 'Categories', 'fictopolis' ),
+				'label'  => __( 'Classifications', 'fictopolis' ),
 				'pieces' => array(
 					'story-genres-pills' => array( __( 'Genres', 'fictopolis' ), __( 'Example: Romance, Mystery', 'fictopolis' ) ),
 					'story-fandoms'      => array( __( 'Fandoms', 'fictopolis' ), __( 'Example: Harry Potter', 'fictopolis' ) ),

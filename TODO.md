@@ -18,16 +18,16 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 3. Menu
 
-- [x] (1.0.69; falta o nome Classificações, que vem com a página) Ordem: Início, Definições, Histórias, Membros, Denúncias, e Classificações (era Categorias).
+- [x] (1.0.69, e o nome Classificações na 1.0.70) Ordem: Início, Definições, Histórias, Membros, Denúncias, e Classificações (era Categorias).
 
 ## 4. Classificações (página 12 do plano)
 
-- [ ] Uma explicação do que são: classificações que ajudam a arrumar e a procurar as histórias.
-- [ ] Géneros (obrigatório, podem ser vários) e Estado (obrigatório, só um).
-- [ ] Avisos e classificação etária, Fandoms e Línguas são opcionais e ligam-se ali.
-- [ ] Línguas explica que a mesma história pode ter traduções ligadas entre si, e que se desliga num site com uma só língua.
-- [ ] Classificações personalizadas, com o exemplo dos casais.
-- [ ] Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço e a shortcode de cada um ficam nas linhas da página geral.
+- [x] (1.0.70) Uma explicação do que são: classificações que ajudam a arrumar e a procurar as histórias.
+- [x] (1.0.70) Géneros (obrigatório, podem ser vários) e Estado (obrigatório, só um).
+- [x] (1.0.70) Avisos e classificação etária, Fandoms e Línguas são opcionais e ligam-se ali.
+- [x] (1.0.70) Línguas explica que a mesma história pode ter traduções ligadas entre si, e que se desliga num site com uma só língua.
+- [x] (1.0.70) Classificações personalizadas, com o exemplo dos casais.
+- [x] (1.0.70) Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço e a shortcode de cada um ficam nas linhas da página geral.
 
 ## 5. Definições > Geral (nova)
 
@@ -35,7 +35,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] (1.0.69) Colunas do WordPress: ligar ou não e, se o tema não o decidir, à esquerda ou à direita. As sub-abas das quatro páginas podem mudar isto.
 - [ ] Menu automático Fanfiction, ou juntá-lo a um menu que já existe, com a explicação do sítio do WordPress onde se faz.
 - [ ] Histórias em destaque, com as três opções. O algoritmo passa a dar vantagem ao que teve atividade recente. Decidido: os últimos 30 dias com os pesos de hoje, o total de sempre a valer um décimo, e no máximo duas histórias por autor.
-- [ ] Conteúdo sexual (algum erotismo) e pornográfico (gráfico), com a diferença explicada. Por baixo, pedir a idade ao leitor.
+- [x] (1.0.70) Conteúdo sexual (algum erotismo) e pornográfico (gráfico), com a diferença explicada. Por baixo, pedir a idade ao leitor.
 - [ ] Contas: os visitantes podem criar conta e, por baixo, a utilização individual. Com os registos fechados, só desaparece o «criar conta». Na utilização individual desaparece também o «entrar», e os comentários usam as contas do WordPress.
 - [ ] Botões de partilhar. Partilhar abre só o que o sistema de cada pessoa oferece, sem botões de redes sociais. Os navegadores só o permitem em https, e o Firefox no computador nunca: aí copia o endereço. Explicar isto na opção.
 - [ ] Multimédia: guardar imagens no site ou só aceitar o endereço de uma imagem.

@@ -585,6 +585,33 @@ class Fictop_Taxonomies {
 	}
 
 	/**
+	 * Nobody can delete the four statuses that the plugin needs.
+	 *
+	 * @param string[] $caps    Capabilities that the action needs.
+	 * @param string   $cap     Capability asked for.
+	 * @param int      $user_id User.
+	 * @param array    $args    Arguments. The first one is the term.
+	 * @return string[]
+	 */
+	public static function protect_required_statuses( $caps, $cap, $user_id, $args ) {
+		if ( 'delete_term' !== $cap || empty( $args[0] ) ) {
+			return $caps;
+		}
+
+		$term = get_term( (int) $args[0] );
+		if ( ! $term instanceof WP_Term || 'fictopolis_status' !== $term->taxonomy ) {
+			return $caps;
+		}
+
+		// The ids still work after someone changes the name or the address.
+		$ids = array_map( 'absint', (array) get_option( 'fictop_default_status_term_ids', array() ) );
+		if ( in_array( $term->term_id, $ids, true ) || isset( self::get_default_statuses()[ $term->slug ] ) ) {
+			$caps[] = 'do_not_allow';
+		}
+		return $caps;
+	}
+
+	/**
 	 * Return slugs of required status terms that are currently missing.
 	 *
 	 * @return string[] Associative array of slug => label for each missing term.

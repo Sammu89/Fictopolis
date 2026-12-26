@@ -183,6 +183,7 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-stamps.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-users-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-export-import-admin.php';
+			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-classification-list.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-fandoms-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-warnings-admin.php';
 			require_once FICTOP_INCLUDES_DIR . 'admin/class-fictop-languages-admin.php';
@@ -211,6 +212,7 @@ class Fictop_Core {
 
 		// Initialize taxonomies
 		add_action( 'init', array( 'Fictop_Taxonomies', 'register' ) );
+		add_filter( 'map_meta_cap', array( 'Fictop_Taxonomies', 'protect_required_statuses' ), 10, 4 );
 		add_filter( 'wp_revisions_to_keep', 'fictop_filter_revisions_to_keep', 10, 2 );
 
 		// Initialize roles and capabilities filter
@@ -241,6 +243,7 @@ class Fictop_Core {
 			Fictop_Emails_Admin::init();
 			Fictop_URL_Config::init();
 			Fictop_Taxonomies_Admin::init();
+			Fictop_Classification_List::init();
 			Fictop_Fandoms_Admin::init();
 			Fictop_Warnings_Admin::init();
 			Fictop_Languages_Admin::init();

@@ -60,6 +60,13 @@ class Fictop_Options_Admin {
 					),
 				);
 
+			case 'classifications':
+				return array(
+					array(
+						'options' => array_fill_keys( array( 'enable_warnings', 'enable_fandom_classification', 'enable_language_classification' ), array( 'type' => 'switch' ) ),
+					),
+				);
+
 			case 'general':
 				$first_page = array(
 					'first_page' => array(
@@ -133,6 +140,7 @@ class Fictop_Options_Admin {
 							),
 						),
 					),
+					'adult'    => self::get_adult_section(),
 				);
 
 			case 'readers':
@@ -413,6 +421,56 @@ class Fictop_Options_Admin {
 	}
 
 	/**
+	 * Get the section about sexual content. It works with the warnings, so it needs them.
+	 *
+	 * @return array
+	 */
+	private static function get_adult_section() {
+		$section = array(
+			'id'      => 'fictop-adult',
+			'title'   => __( 'Content for adults', 'fictopolis' ),
+			'options' => array(),
+		);
+		if ( ! Fictop_Settings::get_setting( 'enable_warnings', true ) ) {
+			$section['text'] = __( 'These options need the warnings, which are off.', 'fictopolis' );
+			$section['link'] = array( Fictop_Taxonomies_Admin::get_url(), __( 'Turn on the warnings in Classifications', 'fictopolis' ) );
+			return $section;
+		}
+
+		$section['text']    = __( 'Authors say what the story has with the warnings. They can only choose the ones about content that you accept here.', 'fictopolis' );
+		$section['options'] = array(
+			'allow_sexual_content'          => array(
+				'type'    => 'switch',
+				'label'   => __( 'Accept sexual content', 'fictopolis' ),
+				'text'    => __( 'Stories with some eroticism, where sex is only a part of the story.', 'fictopolis' ),
+				'example' => __( 'Example: a romance with love scenes', 'fictopolis' ),
+			),
+			'allow_pornographic_content'    => array(
+				'type'    => 'switch',
+				'parent'  => 'allow_sexual_content',
+				'label'   => __( 'Accept pornographic content', 'fictopolis' ),
+				'text'    => __( 'Graphic stories, where detailed sex is the main purpose.', 'fictopolis' ),
+				'example' => __( 'Check if your hosting company allows it.', 'fictopolis' ),
+			),
+			'enable_story_age_confirmation' => array(
+				'type'  => 'switch',
+				'label' => __( 'Ask the age of the reader', 'fictopolis' ),
+				'text'  => __( 'Before the story opens, readers confirm that they are old enough.', 'fictopolis' ),
+			),
+			'story_age_confirmation'        => array(
+				'type'   => 'numbers',
+				'parent' => 'enable_story_age_confirmation',
+				'label'  => __( 'In which stories', 'fictopolis' ),
+				'text'   => __( 'With 16, it asks in the stories for 16+ and 18+.', 'fictopolis' ),
+				'fields' => array(
+					'story_age_confirmation_minimum' => __( 'years or more', 'fictopolis' ),
+				),
+			),
+		);
+		return $section;
+	}
+
+	/**
 	 * Get the units of a duration.
 	 *
 	 * @return array<string,string>
@@ -533,7 +591,7 @@ class Fictop_Options_Admin {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php self::render_form_fields( $tab ); ?>
 			<?php foreach ( self::get_sections( $tab ) as $section ) : ?>
-				<div class="fictop-panel">
+				<div class="fictop-panel"<?php echo isset( $section['id'] ) ? ' id="' . esc_attr( $section['id'] ) . '"' : ''; ?>>
 					<div class="fictop-panel-title">
 						<h2><?php echo esc_html( $section['title'] ); ?></h2>
 						<?php if ( isset( $section['text'] ) ) : ?>

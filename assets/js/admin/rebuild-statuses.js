@@ -18,7 +18,7 @@
 			} else {
 				alert(data.data && data.data.message ? data.data.message : __('Rebuild failed. Please try again.', 'fictopolis'));
 				btn.disabled = false;
-				btn.textContent = __('Rebuild Status Terms', 'fictopolis');
+				btn.textContent = __('Fix', 'fictopolis');
 			}
 		});
 	});

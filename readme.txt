@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.69
+Stable tag: 1.0.70
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,15 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.70 =
+* Categories is now called Classifications. One page explains each classification, with its number of options, an address and its shortcode, and turns the optional ones on and off.
+* Genres and Status open the page where you change them, without a second step.
+* Warnings, languages and your own classifications have the same simple list: search, one switch per option, and one Save button.
+* Your own classifications have a page with an easier form. Several options can be created at once, and repeated names no longer stop the others.
+* Sexual and pornographic content, and the age question, are in Settings > General, with the difference explained.
+* Changes to the fandoms are saved without ending in an error page, and the search of the fandoms works.
+* The four statuses that the plugin needs can no longer be deleted.
 
 = 1.0.69 =
 * Appearance is now in the WordPress Customizer, in the Fictopolis panel, with the page in sight while you change it. Each page has its own section, with its layouts, its column and what it shows.
