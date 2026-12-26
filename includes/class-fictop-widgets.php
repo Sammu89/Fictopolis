@@ -154,6 +154,8 @@ class Fictop_Widgets {
 	/**
 	 * Get the stories with more genres, fandoms and other classifications in common.
 	 *
+	 * The stories of the same author stay out, because they have their own widget.
+	 *
 	 * @since 1.0.83
 	 * @param int $story_id Story ID.
 	 * @param int $count    Number of stories.
@@ -170,12 +172,13 @@ class Fictop_Widgets {
 						"SELECT o.story_id
 						FROM {$wpdb->prefix}fictop_story_filter_map m
 						INNER JOIN {$wpdb->prefix}fictop_story_filter_map o ON o.facet_type = m.facet_type AND o.facet_value = m.facet_value AND o.story_id <> m.story_id
-						INNER JOIN {$wpdb->prefix}fictop_story_search_index i ON i.story_id = o.story_id AND i.story_status = 'publish'
+						INNER JOIN {$wpdb->prefix}fictop_story_search_index i ON i.story_id = o.story_id AND i.story_status = 'publish' AND i.author_id <> %d
 						LEFT JOIN {$wpdb->postmeta} b ON b.post_id = o.story_id AND b.meta_key = '_fictop_story_blocked' AND b.meta_value NOT IN ( '', '0' )
 						WHERE m.story_id = %d AND b.meta_id IS NULL AND ( m.facet_type IN ( 'genre', 'fandom' ) OR m.facet_type LIKE %s )
 						GROUP BY o.story_id, i.view_count
 						ORDER BY COUNT(*) DESC, i.view_count DESC, o.story_id DESC
 						LIMIT %d",
+						(int) get_post_field( 'post_author', $story_id ),
 						$story_id,
 						$wpdb->esc_like( 'custom:' ) . '%',
 						$count

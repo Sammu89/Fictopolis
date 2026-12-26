@@ -2,7 +2,7 @@
 
 ## Overview
 
-The system provides three restriction levels for content and accounts, a two-way author/moderator chat workflow for blocked authors, a correction flow that lets blocked owners fix and resubmit their content, and a moderator compare view to review what changed before deciding whether to unblock.
+The system provides three restriction levels for content and accounts, a two-way author/moderator chat workflow for blocked authors, a planned correction flow (not in the code yet) that lets blocked owners fix and resubmit their content, and a moderator compare view to review what changed before deciding whether to unblock.
 
 ---
 
@@ -22,7 +22,7 @@ Applies to stories and chapters.
 Freezes content under moderator control while allowing the owner to correct it.
 
 - Readers lose access.
-- The author can open and edit the blocked story or chapter (see Correction Flow).
+- The author cannot edit the blocked story or chapter, and can write to the moderators (see Author Correction Flow for the planned change).
 - The author cannot change the post status (cannot force publish or restore visibility).
 - Moderators retain full access.
 
@@ -123,6 +123,8 @@ This keeps native WordPress revision history available for blocked correction ed
 
 ## Author Correction Flow
 
+> **Not in the code yet:** authors cannot open or edit a blocked story. `fictop_current_user_can_edit()` has no `blocked_edit` context, and the button and the request to submit a re-review do not exist. Today the author only writes to the moderators, and a moderator unblocks. The snapshot and the compare view exist.
+
 When a story is blocked, the owner (and only the owner) is allowed to open the story and chapter edit forms and save changes. The blocked state keeps content non-public regardless of those saves. Banned users cannot access this flow.
 
 ### Permission gate: `fictop_current_user_can_edit()`
@@ -162,6 +164,8 @@ Calls `fictop_current_user_can_edit('chapter', $chapter_id, 'blocked_edit')`. Tr
 ---
 
 ## Re-review Submission
+
+> **Not in the code yet:** see the note in Author Correction Flow.
 
 Once the author has corrected their blocked story, they can submit it for re-review. The re-review flow reuses the moderation messages table — no separate submission queue or correction tables exist.
 

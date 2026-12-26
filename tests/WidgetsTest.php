@@ -107,11 +107,23 @@ class WidgetsTest extends Fictop_Test_Case {
 		$this->assertSame( '', $this->render( 'same_author' ) . $this->render( 'similar_stories' ) . $this->render( 'chapters' ), 'They only show on a story.' );
 
 		$GLOBALS['post'] = get_post( $this->stories['Night Train'] );
-		foreach ( array( 'same_author', 'similar_stories' ) as $name ) {
-			$html = $this->render( $name );
-			$this->assertStringContainsString( 'Slow Boat', $html, $name );
-			$this->assertStringNotContainsString( 'Night Train', $html, $name );
-		}
+		$html            = $this->render( 'same_author' );
+		$this->assertStringContainsString( 'Slow Boat', $html );
+		$this->assertStringNotContainsString( 'Night Train', $html );
+		$this->assertSame( '', $this->render( 'similar_stories' ), 'The stories of the same author have their own widget.' );
+
+		wp_update_post(
+			array(
+				'ID'          => $this->stories['Slow Boat'],
+				'post_author' => $this->reader_id,
+			)
+		);
+		Fictop_Search_Index::update_index( $this->stories['Slow Boat'] );
+		Fictop_Cache::clear_all();
+		wp_cache_flush();
+		$html = $this->render( 'similar_stories' );
+		$this->assertStringContainsString( 'Slow Boat', $html );
+		$this->assertStringNotContainsString( 'Night Train', $html );
 	}
 
 	public function test_first_widgets_only_go_to_empty_columns_and_once() {
