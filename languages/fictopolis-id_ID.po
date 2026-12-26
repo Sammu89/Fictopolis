@@ -6939,14 +6939,6 @@ msgstr "Pilih jam dengan sedikit kunjungan."
 msgid "Help to improve the plugin"
 msgstr "Bantu menyempurnakan plugin"
 
-#: includes/admin/class-fictop-options-admin.php:193
-msgid "Allow authors to invite co-authors."
-msgstr "Izinkan penulis mengundang penulis bersama."
-
-#: includes/admin/class-fictop-options-admin.php:198
-msgid "Allow authors to put different stories in a reading order."
-msgstr "Izinkan penulis menyusun beberapa cerita dalam urutan baca."
-
 #: includes/admin/class-fictop-options-admin.php:198
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Jika dinonaktifkan, seri disembunyikan tetapi tidak dihapus."
@@ -7003,10 +6995,6 @@ msgstr "Contoh: siapa pun boleh menerjemahkan cerita, asalkan menyebut penulisny
 #: includes/admin/class-fictop-options-admin.php:225
 msgid "Images"
 msgstr "Gambar"
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Allow authors to add visible and invisible tags to their stories."
-msgstr "Izinkan penulis menambahkan tag terlihat dan tersembunyi pada ceritanya."
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -13687,3 +13675,19 @@ msgstr "Pencarian selalu memeriksa judul, ringkasan, penulis, tag, dan nama bab.
 #: includes/admin/class-fictop-options-admin.php:301
 msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
 msgstr "Pembaca memberi tahu Anda tentang konten yang melanggar aturan. Biarkan aktif: Anda tidak bisa membaca semuanya, dan merekalah yang pertama menyadarinya."
+
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "An author can invite other people to write the same story. Each person has to accept."
+msgstr "Penulis bisa mengundang orang lain untuk menulis cerita yang sama. Setiap orang harus menyetujuinya."
+
+#: includes/admin/class-fictop-options-admin.php:333
+msgid "Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like."
+msgstr "Penulis menyusun beberapa cerita sesuai urutan membacanya. Koleksi berbeda: itu daftar yang dibuat pembaca mana pun dari cerita yang mereka suka."
+
+#: includes/admin/class-fictop-options-admin.php:349
+msgid "Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search."
+msgstr "Kata yang ditambahkan penulis agar cerita mudah ditemukan. Yang terlihat muncul di halamannya. Yang tak terlihat hanya bekerja dalam pencarian."
+
+#: includes/admin/class-fictop-options-admin.php:350
+msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
+msgstr "Contoh: \"sekolah sihir\" muncul di halaman, dan \"skolah sihir\", dengan salah ketik, hanya membantu orang yang mengetiknya begitu"

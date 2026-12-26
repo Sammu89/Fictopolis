@@ -6961,14 +6961,6 @@ msgstr "Выберите время, когда посетителей мало.
 msgid "Help to improve the plugin"
 msgstr "Помочь улучшить плагин"
 
-#: includes/admin/class-fictop-options-admin.php:193
-msgid "Allow authors to invite co-authors."
-msgstr "Разрешить авторам приглашать соавторов."
-
-#: includes/admin/class-fictop-options-admin.php:198
-msgid "Allow authors to put different stories in a reading order."
-msgstr "Разрешить авторам выстраивать разные истории в порядке чтения."
-
 #: includes/admin/class-fictop-options-admin.php:198
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Когда функция выключена, серии скрыты, но не удалены."
@@ -7025,10 +7017,6 @@ msgstr "Пример: любой может перевести историю, �
 #: includes/admin/class-fictop-options-admin.php:225
 msgid "Images"
 msgstr "Изображения"
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Allow authors to add visible and invisible tags to their stories."
-msgstr "Разрешить авторам добавлять к историям видимые и скрытые метки."
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -13758,3 +13746,19 @@ msgstr "Поиск всегда смотрит названия, описани�
 #: includes/admin/class-fictop-options-admin.php:301
 msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
 msgstr "Читатели сообщают о материалах, нарушающих правила. Оставьте включённым: прочитать всё невозможно, а они замечают первыми."
+
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "An author can invite other people to write the same story. Each person has to accept."
+msgstr "Автор может пригласить других людей писать ту же историю. Каждый должен согласиться."
+
+#: includes/admin/class-fictop-options-admin.php:333
+msgid "Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like."
+msgstr "Авторы ставят разные истории в том порядке, в котором их нужно читать. Подборки — другое: это списки, которые любой читатель составляет из понравившихся историй."
+
+#: includes/admin/class-fictop-options-admin.php:349
+msgid "Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search."
+msgstr "Слова, которые авторы добавляют, чтобы историю было легче найти. Видимые показываются на её странице. Невидимые работают только в поиске."
+
+#: includes/admin/class-fictop-options-admin.php:350
+msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
+msgstr "Пример: «школа магии» показывается на странице, а «школа магеи» с ошибкой помогает только тем, кто так набирает"

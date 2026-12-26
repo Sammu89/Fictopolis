@@ -51,9 +51,9 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 7. Definições > Autores
 
-- [ ] Permitir escrita colaborativa.
-- [ ] Permitir séries, com a diferença para as coleções.
-- [ ] Etiquetas visíveis e invisíveis, com exemplo. A licença fica como está.
+- [x] (1.0.73) Permitir escrita colaborativa.
+- [x] (1.0.73) Permitir séries, com a diferença para as coleções.
+- [x] (1.0.73) Etiquetas visíveis e invisíveis, com exemplo. A licença fica como está.
 
 ## 8. Definições > Emails
 

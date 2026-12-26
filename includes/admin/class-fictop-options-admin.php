@@ -325,12 +325,12 @@ class Fictop_Options_Admin {
 							'enable_coauthors' => array(
 								'type'  => 'switch',
 								'label' => __( 'Write with other people', 'fictopolis' ),
-								'text'  => __( 'Allow authors to invite co-authors.', 'fictopolis' ),
+								'text'  => __( 'An author can invite other people to write the same story. Each person has to accept.', 'fictopolis' ),
 							),
 							'enable_series'    => array(
 								'type'    => 'switch',
 								'label'   => __( 'Series', 'fictopolis' ),
-								'text'    => __( 'Allow authors to put different stories in a reading order.', 'fictopolis' ) . ' ' . __( 'When disabled, series are hidden but not deleted.', 'fictopolis' ),
+								'text'    => __( 'Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like.', 'fictopolis' ) . ' ' . __( 'When disabled, series are hidden but not deleted.', 'fictopolis' ),
 								'example' => __( 'Example: the three books of a trilogy', 'fictopolis' ),
 							),
 							'series_limits'    => array(
@@ -344,9 +344,10 @@ class Fictop_Options_Admin {
 								),
 							),
 							'enable_tags'      => array(
-								'type'  => 'switch',
-								'label' => __( 'Tags', 'fictopolis' ),
-								'text'  => __( 'Allow authors to add visible and invisible tags to their stories.', 'fictopolis' ),
+								'type'    => 'switch',
+								'label'   => __( 'Tags', 'fictopolis' ),
+								'text'    => __( 'Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search.', 'fictopolis' ),
+								'example' => __( 'Example: "magic school" shows on the page, and "majic school", with the mistake, only helps who types it that way', 'fictopolis' ),
 							),
 							'enable_licence'   => array(
 								'type'    => 'switch',

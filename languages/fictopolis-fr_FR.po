@@ -6941,14 +6941,6 @@ msgstr "Choisissez une heure avec peu de visites."
 msgid "Help to improve the plugin"
 msgstr "Aider à améliorer l’extension"
 
-#: includes/admin/class-fictop-options-admin.php:193
-msgid "Allow authors to invite co-authors."
-msgstr "Permettre aux auteurs d’inviter des coauteurs."
-
-#: includes/admin/class-fictop-options-admin.php:198
-msgid "Allow authors to put different stories in a reading order."
-msgstr "Permettre aux auteurs de mettre des histoires différentes dans un ordre de lecture."
-
 #: includes/admin/class-fictop-options-admin.php:198
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Si cette option est désactivée, les séries sont masquées, mais pas supprimées."
@@ -7005,10 +6997,6 @@ msgstr "Exemple : tout le monde peut traduire l’histoire, à condition de cite
 #: includes/admin/class-fictop-options-admin.php:225
 msgid "Images"
 msgstr "Images"
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Allow authors to add visible and invisible tags to their stories."
-msgstr "Permettre aux auteurs d’ajouter des étiquettes visibles et invisibles à leurs histoires."
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -13693,3 +13681,19 @@ msgstr "La recherche regarde toujours les titres, les résumés, les auteurs, le
 #: includes/admin/class-fictop-options-admin.php:301
 msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
 msgstr "Les lecteurs vous signalent le contenu qui ne respecte pas les règles. Laissez cette option activée : vous ne pouvez pas tout lire, et ils sont les premiers à s’en apercevoir."
+
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "An author can invite other people to write the same story. Each person has to accept."
+msgstr "Un auteur peut inviter d’autres personnes à écrire la même histoire. Chaque personne doit accepter."
+
+#: includes/admin/class-fictop-options-admin.php:333
+msgid "Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like."
+msgstr "Les auteurs mettent différentes histoires dans leur ordre de lecture. Les collections sont autre chose : des listes que tout lecteur fait avec les histoires qu’il aime."
+
+#: includes/admin/class-fictop-options-admin.php:349
+msgid "Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search."
+msgstr "Des mots que les auteurs ajoutent pour aider à trouver l’histoire. Les visibles s’affichent sur sa page. Les invisibles ne servent que dans la recherche."
+
+#: includes/admin/class-fictop-options-admin.php:350
+msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
+msgstr "Exemple : « école de magie » s’affiche sur la page, et « école de majie », avec la faute, aide seulement ceux qui l’écrivent ainsi"
