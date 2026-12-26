@@ -44,10 +44,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 6. Definições > Leitores
 
-- [ ] Reagir às histórias fica como está. Os votos de visitantes sem conta passam para aqui.
-- [ ] «Ler e guardar» passa a Funções avançadas, com novas explicações de Coleções e do Modo de leitura.
-- [ ] Pesquisar dentro dos capítulos, com a explicação do que já se pesquisa e da vantagem: é mais rápido e mais leve do que a pesquisa normal do WordPress.
-- [ ] Denúncias, com o conselho de as deixar ligadas.
+- [x] (1.0.72) Reagir às histórias fica como está. Os votos de visitantes sem conta passam para aqui.
+- [x] (1.0.72) «Ler e guardar» passa a Funções avançadas, com novas explicações de Coleções e do Modo de leitura.
+- [x] (1.0.72) Pesquisar dentro dos capítulos, com a explicação do que já se pesquisa e da vantagem: é mais rápido e mais leve do que a pesquisa normal do WordPress.
+- [x] (1.0.72) Denúncias, com o conselho de as deixar ligadas.
 
 ## 7. Definições > Autores
 

@@ -243,15 +243,23 @@ class Fictop_Options_Admin {
 								'label'  => __( 'Dislikes', 'fictopolis' ),
 								'text'   => __( 'Add a button to say that you did not like it.', 'fictopolis' ),
 							),
+							'vote_limits'              => array(
+								'type'   => 'numbers',
+								'label'  => __( 'Votes of visitors without an account', 'fictopolis' ),
+								'text'   => __( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'anonymous_votes_per_network' => __( 'visitors per day', 'fictopolis' ),
+								),
+							),
 						),
 					),
 					'keep'     => array(
-						'title'   => __( 'Read and keep', 'fictopolis' ),
+						'title'   => __( 'Advanced features', 'fictopolis' ),
 						'options' => array(
 							'enable_collections'         => array(
 								'type'    => 'switch',
 								'label'   => __( 'Collections', 'fictopolis' ),
-								'text'    => __( 'Allow logged-in users to put stories they like in lists.', 'fictopolis' ) . ' ' . __( 'When disabled, collections are hidden but not deleted.', 'fictopolis' ),
+								'text'    => __( 'Lists that each person makes with the stories they like, from any author. They can be public or private.', 'fictopolis' ) . ' ' . __( 'When disabled, collections are hidden but not deleted.', 'fictopolis' ),
 								'example' => __( 'Example: "To read on holiday"', 'fictopolis' ),
 							),
 							'collection_limits'          => array(
@@ -267,7 +275,7 @@ class Fictop_Options_Admin {
 							'enable_reading_mode'        => array(
 								'type'  => 'switch',
 								'label' => __( 'Reading mode', 'fictopolis' ),
-								'text'  => __( 'Show a button on chapters that hides everything except the text.', 'fictopolis' ),
+								'text'  => __( 'A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text.', 'fictopolis' ),
 							),
 							'enable_feeds'               => array(
 								'type'    => 'switch',
@@ -279,7 +287,7 @@ class Fictop_Options_Admin {
 							'enable_chapter_text_search' => array(
 								'type'    => 'switch',
 								'label'   => __( 'Search inside the chapters', 'fictopolis' ),
-								'text'    => __( 'Also search in the text of the chapters, and not only in titles, summaries, authors and tags.', 'fictopolis' ) . ' ' . __( 'Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space.', 'fictopolis' ),
+								'text'    => __( 'The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time.', 'fictopolis' ) . ' ' . __( 'Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space.', 'fictopolis' ),
 								'example' => self::get_text_search_example(),
 							),
 						),
@@ -290,7 +298,7 @@ class Fictop_Options_Admin {
 							'enable_report'           => array(
 								'type'  => 'switch',
 								'label' => __( 'Reports', 'fictopolis' ),
-								'text'  => __( 'Allow users to report inappropriate content.', 'fictopolis' ),
+								'text'  => __( 'Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice.', 'fictopolis' ),
 							),
 							'allow_anonymous_reports' => array(
 								'type'     => 'switch',
@@ -378,19 +386,6 @@ class Fictop_Options_Admin {
 								'type'  => 'switch',
 								'label' => __( 'Ask people with an account too', 'fictopolis' ),
 								'text'  => __( 'Safer, but less comfortable for your readers.', 'fictopolis' ),
-							),
-						),
-					),
-					'votes'   => array(
-						'title'   => __( 'Votes', 'fictopolis' ),
-						'options' => array(
-							'vote_limits' => array(
-								'type'   => 'numbers',
-								'label'  => __( 'Votes of visitors without an account', 'fictopolis' ),
-								'text'   => __( 'How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit.', 'fictopolis' ),
-								'fields' => array(
-									'anonymous_votes_per_network' => __( 'visitors per day', 'fictopolis' ),
-								),
 							),
 						),
 					),

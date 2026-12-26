@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.71**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.72**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.72, Definições > Leitores:** textos novos para as coleções, o modo de leitura, a pesquisa nos capítulos e as denúncias. O limite de votos de visitantes veio da Proteção.
 - **1.0.71, Definições > Geral:** junta o que é de todo o site: contas e utilização individual, partilhar, imagens, histórias paradas, o menu (com a explicação de onde se escolhe no WordPress) e a volta ao assistente. O plugin destaca as histórias com mais atividade nos últimos 30 dias. O total de sempre vale um décimo, e cada autor tem no máximo duas (`includes/class-fictop-featured-stories.php`). As visualizações não têm data: contam as do mês do calendário.
 - **1.0.70, Classificações:** a página Categorias mudou de nome e explica cada classificação, com o endereço e a shortcode (`includes/class-fictop-taxonomies-admin.php`). Os avisos, as línguas e as classificações do próprio site usam a mesma lista (`includes/admin/class-fictop-classification-list.php`). O conteúdo sexual e a pergunta da idade passaram para Definições > Geral. Guardar um fandom acabava numa página de erro, porque o endereço já não existia. Os quatro estados do plugin já não se podem apagar.
 - **1.0.69, Aparência no Personalizar:** a Aparência passou para o Personalizar do WordPress (`includes/class-fictop-customizer.php`), com a página à vista e uma secção para cada página. A coluna ao lado do texto funciona, com três zonas de widgets (`includes/class-fictop-columns.php`). O índice de histórias é um modelo do plugin (`templates/template-story-index.php`): a página do WordPress fica vazia e só guarda o endereço. As Definições têm o separador Geral. Saíram o título e o texto de boas-vindas.

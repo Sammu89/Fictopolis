@@ -6973,10 +6973,6 @@ msgid "Use 0 for no limit."
 msgstr "Isi 0 untuk tanpa batas."
 
 #: includes/admin/class-fictop-options-admin.php:108
-msgid "Allow logged-in users to put stories they like in lists."
-msgstr "Izinkan pengguna yang sudah masuk membuat daftar cerita yang mereka sukai."
-
-#: includes/admin/class-fictop-options-admin.php:108
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Jika dinonaktifkan, koleksi disembunyikan tetapi tidak dihapus."
 
@@ -7016,10 +7012,6 @@ msgstr "Izinkan penulis menambahkan tag terlihat dan tersembunyi pada ceritanya.
 msgid "News by RSS"
 msgstr "Kabar lewat RSS"
 
-#: includes/admin/class-fictop-options-admin.php:124
-msgid "Show a button on chapters that hides everything except the text."
-msgstr "Tampilkan tombol di bab yang menyembunyikan semuanya kecuali teks."
-
 #: includes/admin/class-fictop-options-admin.php:128
 msgid "Share button"
 msgstr "Tombol berbagi"
@@ -7037,10 +7029,6 @@ msgstr "RSS situs: %s"
 #: includes/admin/class-fictop-options-admin.php:140
 msgid "Search inside the chapters"
 msgstr "Cari di dalam bab"
-
-#: includes/admin/class-fictop-options-admin.php:141
-msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
-msgstr "Cari juga di teks bab, tidak hanya di judul, ringkasan, penulis, dan tag."
 
 #: includes/admin/class-fictop-options-admin.php:141
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
@@ -7163,10 +7151,6 @@ msgstr "Hapus semuanya"
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr "Menghapus cerita, bab, halaman plugin, dan pengaturan. Akun tetap ada. Tidak bisa dibatalkan."
 
-#: includes/admin/class-fictop-options-admin.php:152
-msgid "Allow users to report inappropriate content."
-msgstr "Izinkan pengguna melaporkan konten yang tidak pantas."
-
 #: includes/admin/class-fictop-options-admin.php:157
 msgid "Reports from visitors"
 msgstr "Laporan dari pengunjung"
@@ -7248,10 +7232,6 @@ msgstr "Minta juga kepada orang yang punya akun"
 #: includes/admin/class-fictop-options-admin.php:291
 msgid "Safer, but less comfortable for your readers."
 msgstr "Lebih aman, tetapi kurang nyaman bagi pembaca Anda."
-
-#: includes/admin/class-fictop-options-admin.php:296
-msgid "Votes"
-msgstr "Suara"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -8885,10 +8865,6 @@ msgstr "Tidak suka"
 #: includes/admin/class-fictop-options-admin.php:98
 msgid "Add a button to say that you did not like it."
 msgstr "Menambahkan tombol untuk mengatakan bahwa Anda tidak menyukainya."
-
-#: includes/admin/class-fictop-options-admin.php:103
-msgid "Read and keep"
-msgstr "Baca dan simpan"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13691,3 +13667,23 @@ msgstr "Situs ini tidak punya menu lain."
 #: includes/class-fictop-individual-mode.php:156
 msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr "Tidak ada yang dihapus. Anda dapat kembali ke komunitas di Pengaturan > Umum, lalu memilih lagi apakah ingin ada komentar dan suka."
+
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "Advanced features"
+msgstr "Fitur lanjutan"
+
+#: includes/admin/class-fictop-options-admin.php:262
+msgid "Lists that each person makes with the stories they like, from any author. They can be public or private."
+msgstr "Daftar yang dibuat setiap orang berisi cerita yang mereka suka, dari penulis mana pun. Bisa publik atau pribadi."
+
+#: includes/admin/class-fictop-options-admin.php:278
+msgid "A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "Tombol pada bab yang menyembunyikan menu, kolom, dan komentar. Yang tersisa hanya judul, teks, dan tautan antarbab. Setiap pembaca memilih ukuran huruf dan lebar teks."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time."
+msgstr "Pencarian selalu memeriksa judul, ringkasan, penulis, tag, dan nama bab. Aktifkan ini untuk memeriksa teks bab juga. Plugin menyiapkan kata-katanya, jadi lebih cepat dan ringan daripada pencarian WordPress biasa, yang membaca ulang semua teks setiap kali."
+
+#: includes/admin/class-fictop-options-admin.php:301
+msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
+msgstr "Pembaca memberi tahu Anda tentang konten yang melanggar aturan. Biarkan aktif: Anda tidak bisa membaca semuanya, dan merekalah yang pertama menyadarinya."

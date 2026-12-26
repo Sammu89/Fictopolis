@@ -6975,10 +6975,6 @@ msgid "Use 0 for no limit."
 msgstr "Usa 0 para no poner límite."
 
 #: includes/admin/class-fictop-options-admin.php:108
-msgid "Allow logged-in users to put stories they like in lists."
-msgstr "Permitir que los usuarios con la sesión iniciada pongan en listas las historias que les gustan."
-
-#: includes/admin/class-fictop-options-admin.php:108
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Al desactivarlas, las colecciones se ocultan pero no se eliminan."
 
@@ -7018,10 +7014,6 @@ msgstr "Permitir que los autores añadan etiquetas visibles e invisibles a sus h
 msgid "News by RSS"
 msgstr "Novedades por RSS"
 
-#: includes/admin/class-fictop-options-admin.php:124
-msgid "Show a button on chapters that hides everything except the text."
-msgstr "Mostrar en los capítulos un botón que oculta todo menos el texto."
-
 #: includes/admin/class-fictop-options-admin.php:128
 msgid "Share button"
 msgstr "Botón de compartir"
@@ -7039,10 +7031,6 @@ msgstr "Canal del sitio: %s"
 #: includes/admin/class-fictop-options-admin.php:140
 msgid "Search inside the chapters"
 msgstr "Buscar dentro de los capítulos"
-
-#: includes/admin/class-fictop-options-admin.php:141
-msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
-msgstr "Buscar también en el texto de los capítulos, y no solo en títulos, resúmenes, autores y etiquetas."
 
 #: includes/admin/class-fictop-options-admin.php:141
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
@@ -7165,10 +7153,6 @@ msgstr "Borrar todo"
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr "Borra las historias, los capítulos, las páginas del plugin y los ajustes. Las cuentas se quedan. No hay vuelta atrás."
 
-#: includes/admin/class-fictop-options-admin.php:152
-msgid "Allow users to report inappropriate content."
-msgstr "Permitir que los usuarios denuncien contenido inapropiado."
-
 #: includes/admin/class-fictop-options-admin.php:157
 msgid "Reports from visitors"
 msgstr "Denuncias de visitantes"
@@ -7250,10 +7234,6 @@ msgstr "Pedirla también a quien tiene cuenta"
 #: includes/admin/class-fictop-options-admin.php:291
 msgid "Safer, but less comfortable for your readers."
 msgstr "Más seguro, pero menos cómodo para tus lectores."
-
-#: includes/admin/class-fictop-options-admin.php:296
-msgid "Votes"
-msgstr "Votos"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -8889,10 +8869,6 @@ msgstr "No me gusta"
 #: includes/admin/class-fictop-options-admin.php:98
 msgid "Add a button to say that you did not like it."
 msgstr "Añade un botón para decir que no te gustó."
-
-#: includes/admin/class-fictop-options-admin.php:103
-msgid "Read and keep"
-msgstr "Leer y guardar"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13697,3 +13673,23 @@ msgstr "Este sitio no tiene otros menús."
 #: includes/class-fictop-individual-mode.php:156
 msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr "No se borra nada. Puedes volver a tener una comunidad en Ajustes > General y, entonces, elegir de nuevo si quieres comentarios y me gusta."
+
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "Advanced features"
+msgstr "Funciones avanzadas"
+
+#: includes/admin/class-fictop-options-admin.php:262
+msgid "Lists that each person makes with the stories they like, from any author. They can be public or private."
+msgstr "Listas que cada persona hace con las historias que le gustan, de cualquier autor. Pueden ser públicas o privadas."
+
+#: includes/admin/class-fictop-options-admin.php:278
+msgid "A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "Un botón en los capítulos que oculta los menús, la columna y los comentarios. Solo quedan el título, el texto y los enlaces entre capítulos. Cada lector elige el tamaño de la letra y el ancho del texto."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time."
+msgstr "La búsqueda siempre mira títulos, resúmenes, autores, etiquetas y nombres de capítulos. Actívalo para mirar también el texto de los capítulos. El plugin tiene las palabras preparadas, así que es más rápida y ligera que la búsqueda normal de WordPress, que vuelve a leer todos los textos cada vez."
+
+#: includes/admin/class-fictop-options-admin.php:301
+msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
+msgstr "Los lectores te avisan del contenido que no cumple las normas. Déjalo activado: no puedes leerlo todo, y ellos son los primeros en darse cuenta."

@@ -6975,10 +6975,6 @@ msgid "Use 0 for no limit."
 msgstr "Gamitin ang 0 para walang limitasyon."
 
 #: includes/admin/class-fictop-options-admin.php:108
-msgid "Allow logged-in users to put stories they like in lists."
-msgstr "Payagan ang mga naka-login na user na ilagay sa mga listahan ang mga kuwentong gusto nila."
-
-#: includes/admin/class-fictop-options-admin.php:108
 msgid "When disabled, collections are hidden but not deleted."
 msgstr "Kapag naka-off, nakatago ang mga koleksyon pero hindi nabubura."
 
@@ -7018,10 +7014,6 @@ msgstr "Payagan ang mga may-akda na magdagdag ng mga nakikita at nakatagong tag 
 msgid "News by RSS"
 msgstr "Balita sa RSS"
 
-#: includes/admin/class-fictop-options-admin.php:124
-msgid "Show a button on chapters that hides everything except the text."
-msgstr "Magpakita sa mga kabanata ng button na nagtatago ng lahat maliban sa teksto."
-
 #: includes/admin/class-fictop-options-admin.php:128
 msgid "Share button"
 msgstr "Button na ibahagi"
@@ -7039,10 +7031,6 @@ msgstr "RSS ng site: %s"
 #: includes/admin/class-fictop-options-admin.php:140
 msgid "Search inside the chapters"
 msgstr "Maghanap sa loob ng mga kabanata"
-
-#: includes/admin/class-fictop-options-admin.php:141
-msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
-msgstr "Maghanap din sa teksto ng mga kabanata, hindi lang sa mga pamagat, buod, may-akda at tag."
 
 #: includes/admin/class-fictop-options-admin.php:141
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
@@ -7165,10 +7153,6 @@ msgstr "Burahin ang lahat"
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr "Binubura ang mga kuwento, ang mga kabanata, ang mga pahina ng plugin at ang mga setting. Mananatili ang mga account. Hindi na ito mababawi."
 
-#: includes/admin/class-fictop-options-admin.php:152
-msgid "Allow users to report inappropriate content."
-msgstr "Payagan ang mga user na mag-report ng hindi angkop na nilalaman."
-
 #: includes/admin/class-fictop-options-admin.php:157
 msgid "Reports from visitors"
 msgstr "Mga report mula sa mga bisita"
@@ -7250,10 +7234,6 @@ msgstr "Hingin din sa mga taong may account"
 #: includes/admin/class-fictop-options-admin.php:291
 msgid "Safer, but less comfortable for your readers."
 msgstr "Mas ligtas, pero hindi gaanong maginhawa para sa mga mambabasa mo."
-
-#: includes/admin/class-fictop-options-admin.php:296
-msgid "Votes"
-msgstr "Mga boto"
 
 #: includes/admin/class-fictop-options-admin.php:300
 msgid "Votes of visitors without an account"
@@ -8889,10 +8869,6 @@ msgstr "Dislike"
 #: includes/admin/class-fictop-options-admin.php:98
 msgid "Add a button to say that you did not like it."
 msgstr "Nagdaragdag ng button para sabihing hindi mo ito nagustuhan."
-
-#: includes/admin/class-fictop-options-admin.php:103
-msgid "Read and keep"
-msgstr "Magbasa at magtabi"
 
 #: includes/class-fictop-wizard.php:857
 msgid "Enable dislike interactions"
@@ -13697,3 +13673,23 @@ msgstr "Walang ibang menu ang site na ito."
 #: includes/class-fictop-individual-mode.php:156
 msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr "Walang mabubura. Makakabalik ka sa komunidad sa Mga setting > Pangkalahatan, at saka mapipili muli kung magkakaroon ng mga komento at like."
+
+#: includes/admin/class-fictop-options-admin.php:257
+msgid "Advanced features"
+msgstr "Mga advanced na feature"
+
+#: includes/admin/class-fictop-options-admin.php:262
+msgid "Lists that each person makes with the stories they like, from any author. They can be public or private."
+msgstr "Mga listahan na ginagawa ng bawat tao mula sa mga kuwentong gusto nila, ng kahit sinong may-akda. Maaaring pampubliko o pribado."
+
+#: includes/admin/class-fictop-options-admin.php:278
+msgid "A button on the chapters that hides the menus, the column and the comments. Only the title, the text and the links between chapters stay. Each reader chooses the size of the letters and the width of the text."
+msgstr "Isang button sa mga kabanata na nagtatago ng mga menu, column at komento. Ang pamagat, teksto at mga link sa pagitan ng mga kabanata lang ang natitira. Pinipili ng bawat mambabasa ang laki ng titik at lapad ng teksto."
+
+#: includes/admin/class-fictop-options-admin.php:290
+msgid "The search always looks at titles, summaries, authors, tags and names of chapters. Turn this on to look at the text of the chapters too. The plugin keeps the words ready, so it is faster and lighter than the normal WordPress search, which reads all the texts again every time."
+msgstr "Laging tinitingnan ng paghahanap ang mga pamagat, buod, may-akda, tag at pangalan ng kabanata. I-on ito para tingnan din ang teksto ng mga kabanata. Inihahanda ng plugin ang mga salita, kaya mas mabilis at mas magaan ito kaysa sa karaniwang paghahanap ng WordPress, na muling binabasa ang lahat ng teksto sa bawat pagkakataon."
+
+#: includes/admin/class-fictop-options-admin.php:301
+msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
+msgstr "Sinasabi sa iyo ng mga mambabasa ang nilalamang lumalabag sa mga patakaran. Hayaan itong naka-on: hindi mo mababasa ang lahat, at sila ang unang nakakapansin."
