@@ -46,6 +46,11 @@ class Fictop_Widget_Reader_Panel extends Fictop_Widget {
 			return $html . '</div>';
 		}
 
+		// The dashboard already shows all this.
+		if ( 'dashboard' === get_query_var( 'fictop_page' ) ) {
+			return '';
+		}
+
 		$html = '';
 		foreach ( Fictop_Member_Stats::get_unfinished( $user_id ) as $next ) {
 			$html = '<div class="fictop-row"><span class="fictop-row-cover" aria-hidden="true">' . fictop_get_story_cover_html( $next['story_id'], '44px' ) . '</span>'

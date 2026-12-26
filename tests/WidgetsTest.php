@@ -93,6 +93,8 @@ class WidgetsTest extends Fictop_Test_Case {
 		);
 		$this->assertStringContainsString( '<dd>1</dd>', $this->render( 'my_readings' ) );
 		$this->assertStringContainsString( 'Continue at Chapter 2', $this->render( 'reader_panel' ) );
+		set_query_var( 'fictop_page', 'dashboard' );
+		$this->assertSame( '', $this->render( 'reader_panel' ), 'The dashboard already shows it.' );
 
 		$this->go_to( get_permalink( $chapters[1] ) );
 		$GLOBALS['post'] = $chapters[1];
