@@ -124,7 +124,7 @@ Follow buttons carry these attributes (set in `class-fictop-shortcodes-buttons.p
 ### 7.5 PHP Class Hierarchy
 
 - **`Fictop_Interactions`** — low-level methods: `record_follow()`, `remove_follow()`, `has_follow()`. These call `upsert_interaction()` / `delete_interaction()` / `has_interaction()` with `type = 'follow'`. Fire `do_action('fictop_follow_added')` / `do_action('fictop_follow_removed')`.
-- **`Fictop_Follows`** — high-level facade: `toggle_follow()`, `is_followed()`, `get_user_follows()`, `get_follow_count()`, `get_most_followed_stories()`, render methods for dashboard cards. All queries target `wp_fictop_interactions WHERE interaction_type = 'follow'`.
+- **`Fictop_Follows`** — high-level facade: `toggle_follow()`, `is_followed()`, `get_user_follows()`, `get_follow_count()`, render methods for dashboard cards. All queries target `wp_fictop_interactions WHERE interaction_type = 'follow'`.
 
 ### 7.6 Login Sync
 

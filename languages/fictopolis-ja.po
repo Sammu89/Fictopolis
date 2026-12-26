@@ -2293,6 +2293,7 @@ msgstr "モデレーション担当"
 #: includes/class-fictop-messages-table.php:121
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
+#: includes/widgets/class-fictop-widget.php:138
 #: templates/template-collection-form.php:122
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
@@ -3396,6 +3397,7 @@ msgstr "閲覧数"
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
 #: includes/functions.php:1389
+#: includes/widgets/class-fictop-widget-chapters.php:24
 #: templates/template-story-form.php:1382
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
@@ -4094,11 +4096,12 @@ msgstr "エピローグ"
 msgid "Chapter %s"
 msgstr "第%s章"
 
-#: includes/admin/class-fictop-options-admin.php:115
+#: includes/admin/class-fictop-options-admin.php:122
 #: includes/class-fictop-home.php:51
 #: includes/class-fictop-home.php:187
-#: includes/class-fictop-pieces.php:198
-#: includes/shortcodes/class-fictop-shortcodes-author.php:670
+#: includes/class-fictop-pieces.php:200
+#: includes/shortcodes/class-fictop-shortcodes-author.php:801
+#: includes/widgets/class-fictop-widget-featured-stories.php:24
 msgid "Featured stories"
 msgstr "注目作品"
 
@@ -4139,8 +4142,9 @@ msgid "The 8 stories updated last."
 msgstr "最近更新された8作品です。"
 
 #: includes/class-fictop-home.php:67
-#: includes/class-fictop-home.php:393
+#: includes/class-fictop-home.php:342
 #: includes/class-fictop-pieces.php:39
+#: includes/widgets/class-fictop-widget-top-stories.php:33
 msgid "Most followed"
 msgstr "フォローの多い作品"
 
@@ -4200,18 +4204,20 @@ msgid "Search titles, tags, authors..."
 msgstr "タイトル、タグ、作者を検索..."
 
 #. translators: %s: number of followers
-#: includes/class-fictop-home.php:383
+#: includes/class-fictop-home.php:332
+#: includes/widgets/class-fictop-widget-top-stories.php:67
 #, php-format
 msgid "%s follower"
 msgid_plural "%s followers"
 msgstr[0] "フォロワー %s 人"
 
-#: includes/class-fictop-home.php:453
+#: includes/class-fictop-home.php:399
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:140
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:178
 #: includes/shortcodes/class-fictop-shortcodes-user.php:134
+#: includes/widgets/class-fictop-widget-reader-panel.php:42
 #: templates/template-chapter-form.php:137
-#: templates/template-dashboard.php:29
+#: templates/template-dashboard.php:25
 #: templates/template-story-form.php:27
 msgid "Log In"
 msgstr "ログイン"
@@ -5812,8 +5818,7 @@ msgid "Parent Stories:"
 msgstr "親作品："
 
 #: includes/class-fictop-post-types.php:66
-#: includes/shortcodes/class-fictop-shortcodes-author.php:730
-#: includes/widgets/class-fictop-widget-recent-stories.php:97
+#: includes/shortcodes/class-fictop-shortcodes-author.php:861
 msgid "No stories found."
 msgstr "作品が見つかりません。"
 
@@ -8144,13 +8149,6 @@ msgstr "同性愛嫌悪"
 msgid "Depictions of hate speech, discrimination, or slurs"
 msgstr "ヘイトスピーチ、差別、侮辱の描写"
 
-#. translators: %d: number of follows
-#: includes/class-fictop-widgets.php:127
-#, php-format
-msgid "%d follow"
-msgid_plural "%d follows"
-msgstr[0] "フォロワー %d 人"
-
 #: includes/class-fictop-wizard.php:88
 msgid "Welcome to Fictopolis!"
 msgstr "Fictopolis へようこそ！"
@@ -9895,6 +9893,7 @@ msgid "Lost your password?"
 msgstr "パスワードをお忘れですか？"
 
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:147
+#: includes/widgets/class-fictop-widget-reader-panel.php:44
 msgid "Create account"
 msgstr "アカウントを作成"
 
@@ -10020,7 +10019,8 @@ msgstr "章がありません。"
 msgid "views"
 msgstr "閲覧"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:355
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:349
+#: includes/widgets/class-fictop-widget-my-readings.php:46
 msgid "words"
 msgstr "文字"
 
@@ -10214,8 +10214,7 @@ msgstr "最近評価された作品はありません。"
 msgid "Recently Rated"
 msgstr "最近評価された作品"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:359
-#: includes/widgets/class-fictop-widget-most-followed.php:82
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:360
 msgid "No followed stories found."
 msgstr "フォロワーのいる作品はありません。"
 
@@ -10346,11 +10345,9 @@ msgstr[0] "%d 件のコレクションに収録"
 
 #. translators: %s: user name
 #. translators: %s: author name
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:604
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:663
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:605
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:664
 #: includes/shortcodes/class-fictop-shortcodes-story.php:542
-#: includes/widgets/class-fictop-widget-featured-stories.php:120
-#: includes/widgets/class-fictop-widget-most-followed.php:122
 #: templates/template-collection-form.php:72
 #: templates/template-series-form.php:77
 #, php-format
@@ -10484,99 +10481,6 @@ msgstr "作品の更新"
 msgid "%d unread notification"
 msgid_plural "%d unread notifications"
 msgstr[0] "未読の通知 %d 件"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:35
-msgid "Featured Fanfiction Stories"
-msgstr "注目の二次創作作品"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:37
-msgid "Display featured fanfiction stories"
-msgstr "注目の二次創作作品を表示します"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:53
-#: includes/widgets/class-fictop-widget-featured-stories.php:147
-msgid "Featured Stories"
-msgstr "注目作品"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:80
-msgid "No featured stories configured."
-msgstr "注目作品はありません。"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:154
-#: includes/widgets/class-fictop-widget-most-followed.php:154
-#: includes/widgets/class-fictop-widget-recent-stories.php:172
-msgid "Title:"
-msgstr "タイトル："
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:167
-#: includes/widgets/class-fictop-widget-most-followed.php:167
-#: includes/widgets/class-fictop-widget-recent-stories.php:185
-msgid "Number of stories to show:"
-msgstr "表示する作品の数："
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:179
-#: includes/widgets/class-fictop-widget-most-followed.php:179
-#: includes/widgets/class-fictop-widget-recent-stories.php:197
-msgid "(5-20)"
-msgstr "（5〜20）"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:191
-#: includes/widgets/class-fictop-widget-most-followed.php:208
-#: includes/widgets/class-fictop-widget-recent-stories.php:209
-msgid "Show author name"
-msgstr "作者名を表示"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:204
-#: includes/widgets/class-fictop-widget-recent-stories.php:222
-msgid "Show publish date"
-msgstr "公開日を表示"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:209
-msgid "Note: Featured stories are determined by the featured mode configured in the plugin settings (manual, automatic, or both)."
-msgstr "注意：注目作品は、プラグインの設定で選んだモード（手動、自動、両方）によって決まります。"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:35
-msgid "Most Followed Stories"
-msgstr "フォローの多い作品"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:37
-msgid "Display most followed fanfiction stories"
-msgstr "フォローの多い二次創作作品を表示します"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:53
-#: includes/widgets/class-fictop-widget-most-followed.php:146
-msgid "Most Followed"
-msgstr "フォローの多い作品"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:184
-msgid "Minimum follows:"
-msgstr "最低フォロワー数："
-
-#: includes/widgets/class-fictop-widget-most-followed.php:196
-msgid "(1-10)"
-msgstr "（1〜10）"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:221
-msgid "Show follow count"
-msgstr "フォロワー数を表示"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:35
-msgid "Recent Fanfiction Stories"
-msgstr "最近の二次創作作品"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:37
-msgid "Display recent visible fanfiction stories"
-msgstr "最近公開された二次創作作品を表示します"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:53
-#: includes/widgets/class-fictop-widget-recent-stories.php:165
-msgid "Recent Stories"
-msgstr "最近の作品"
-
-#. translators: %s: author name
-#: includes/widgets/class-fictop-widget-recent-stories.php:137
-msgid "by"
-msgstr "作者："
 
 #: templates/fictopolis-page-template.php:215
 msgid "Pages:"
@@ -12227,6 +12131,8 @@ msgstr "ファイルがドロップされていません"
 
 #. translators: %s: number of views
 #: includes/shortcodes/class-fictop-shortcodes-author.php:572
+#: includes/widgets/class-fictop-widget-my-stories.php:43
+#: includes/widgets/class-fictop-widget-top-stories.php:70
 #: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
 #, js-format,php-format
@@ -13876,6 +13782,7 @@ msgstr "フォロー中をすべて見る"
 msgid "When a story or an author that you follow has a new chapter, it shows here."
 msgstr "フォロー中の作品や作者の新しい章がここに表示されます。"
 
+#: includes/widgets/class-fictop-widget-my-readings.php:24
 #: templates/dashboard/read.php:82
 msgid "My readings"
 msgstr "読書の記録"
@@ -13908,12 +13815,14 @@ msgstr "全員に表示"
 msgid "Create a collection"
 msgstr "コレクションを作成"
 
+#: includes/widgets/class-fictop-widget-my-stories.php:24
 #: templates/dashboard/write.php:128
 msgid "My stories"
 msgstr "マイ作品"
 
 #. translators: %s: number of chapters
 #: includes/shortcodes/class-fictop-shortcodes-author.php:570
+#: includes/widgets/class-fictop-widget-same-author.php:47
 #: templates/dashboard/write.php:146
 #, php-format
 msgid "%s chapter"
@@ -13946,6 +13855,7 @@ msgstr "マイ統計"
 msgid "visible stories"
 msgstr "公開中の作品"
 
+#: includes/widgets/class-fictop-widget-my-readings.php:44
 #: templates/dashboard/write.php:266
 msgid "chapters"
 msgstr "章"
@@ -14029,3 +13939,167 @@ msgstr "この人の作品"
 #: templates/template-profile-view.php:85
 msgid "Only you see this line. The rest is what others see in your profile."
 msgstr "この行はあなただけに表示されています。それ以外は、他の人が見るプロフィールと同じです。"
+
+#: includes/widgets/class-fictop-widget-chapters.php:22
+msgid "Fictopolis: chapters"
+msgstr "Fictopolis：章の一覧"
+
+#: includes/widgets/class-fictop-widget-chapters.php:23
+msgid "On a story or chapter: the list of chapters, with the ones already read and the one that is open."
+msgstr "作品や章のページで、既読の章と開いている章がわかる一覧を表示します。"
+
+#: includes/widgets/class-fictop-widget-chapters.php:65
+msgid "you are here"
+msgstr "現在の章"
+
+#: includes/widgets/class-fictop-widget-chapters.php:67
+msgid "already read"
+msgstr "既読"
+
+#: includes/widgets/class-fictop-widget-chapters.php:69
+msgid "new"
+msgstr "新着"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:22
+msgid "Fictopolis: featured stories"
+msgstr "Fictopolis：注目の作品"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:23
+msgid "The stories that the site features."
+msgstr "サイトが注目作品として紹介している作品です。"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:22
+msgid "Fictopolis: my readings"
+msgstr "Fictopolis：読書の記録"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:23
+msgid "Chapters, stories and words that the person read. It hides from who read nothing yet."
+msgstr "読んだ章、作品、単語の数です。まだ何も読んでいない人には表示されません。"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:45
+msgid "finished stories"
+msgstr "読み終えた作品"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:22
+msgid "Fictopolis: my stories"
+msgstr "Fictopolis：マイ作品"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:23
+msgid "The stories of the person, from the most to the least read. Only each author sees their own."
+msgstr "本人の作品を、よく読まれている順に表示します。各作者には自分の作品だけが見えます。"
+
+#. translators: %s: number of comments
+#: includes/widgets/class-fictop-widget-my-stories.php:45
+#: includes/widgets/class-fictop-widget-top-stories.php:64
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "コメント%s件"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:51
+msgid "Write a chapter"
+msgstr "章を書く"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:22
+msgid "Fictopolis: reader panel"
+msgstr "Fictopolis：読者パネル"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:23
+msgid "Where the person stopped, their new chapters and notifications. For visitors, it offers an account."
+msgstr "続きの章、新しい章、通知を表示します。ログインしていない人にはアカウント作成を案内します。"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:24
+msgid "My corner"
+msgstr "マイコーナー"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:41
+msgid "With an account, the site remembers where you stopped and tells you about new chapters."
+msgstr "アカウントがあると、続きの場所が保存され、新しい章のお知らせが届きます。"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:54
+#, php-format
+msgid "Continue at %s"
+msgstr "続き：%s"
+
+#. translators: %s: number of chapters
+#: includes/widgets/class-fictop-widget-reader-panel.php:62
+#, php-format
+msgid "%s new chapter"
+msgid_plural "%s new chapters"
+msgstr[0] "新しい章%s件"
+
+#. translators: %s: number of notifications
+#: includes/widgets/class-fictop-widget-reader-panel.php:66
+#, php-format
+msgid "%s notification"
+msgid_plural "%s notifications"
+msgstr[0] "通知%s件"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:68
+msgid "What I follow"
+msgstr "フォロー中"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:22
+msgid "Fictopolis: recent stories"
+msgstr "Fictopolis：新着作品"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:23
+msgid "The newest stories of the site."
+msgstr "サイトの新しい作品です。"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:24
+msgid "Recent stories"
+msgstr "新着作品"
+
+#: includes/widgets/class-fictop-widget-same-author.php:22
+msgid "Fictopolis: more by this author"
+msgstr "Fictopolis：この作者の他の作品"
+
+#: includes/widgets/class-fictop-widget-same-author.php:23
+msgid "On a story or chapter: the most read stories of the same author, without the one that is open."
+msgstr "作品や章のページで、同じ作者のよく読まれている作品を、開いている作品を除いて表示します。"
+
+#: includes/widgets/class-fictop-widget-same-author.php:24
+msgid "More by this author"
+msgstr "この作者の他の作品"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:22
+msgid "Fictopolis: similar stories"
+msgstr "Fictopolis：似ている作品"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:23
+msgid "On a story or chapter: the stories with more genres, fandoms and classifications in common."
+msgstr "作品や章のページで、ジャンル、ファンダム、分類の共通点が多い作品を表示します。"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:24
+msgid "Similar stories"
+msgstr "似ている作品"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:22
+msgid "Fictopolis: top stories"
+msgstr "Fictopolis：人気作品ランキング"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:23
+msgid "The most read, commented, rated or followed stories of the site."
+msgstr "サイトでよく読まれている、コメントが多い、評価が高い、フォローが多い作品です。"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:24
+#: includes/widgets/class-fictop-widget-top-stories.php:30
+msgid "Most read"
+msgstr "よく読まれている作品"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:27
+msgid "Which ones"
+msgstr "表示する順"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:31
+msgid "Most commented"
+msgstr "コメントの多い作品"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:32
+msgid "Best rated"
+msgstr "評価の高い作品"
+
+#: includes/widgets/class-fictop-widget.php:80
+msgid "How many stories, from 1 to 20"
+msgstr "作品の数（1～20）"

@@ -361,47 +361,6 @@ class Fictop_Follows {
 	}
 
 	/**
-	 * Get most followed stories.
-	 *
-	 * @since 1.8.0
-	 * @param int $limit         Limit.
-	 * @param int $min_follows Minimum follows.
-	 * @return array
-	 */
-	public static function get_most_followed_stories( $limit = 10, $min_follows = 1 ) {
-		$cache_key = 'fictop_most_followed_stories_' . $limit . '_' . $min_follows;
-		$cached    = get_transient( $cache_key );
-		if ( false !== $cached ) {
-			return $cached;
-		}
-
-		global $wpdb;
-		$table       = $wpdb->prefix . 'fictop_interactions';
-		$posts_table = $wpdb->posts;
-
-		$results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT i.chapter_id AS story_id, COUNT(*) AS follow_count
-				FROM {$table} i
-				INNER JOIN {$posts_table} p ON p.ID = i.chapter_id
-				WHERE i.interaction_type = 'follow'
-				  AND p.post_type = 'fictopolis_story'
-				  AND p.post_status = 'publish'
-				GROUP BY i.chapter_id
-				HAVING follow_count >= %d
-				ORDER BY follow_count DESC
-				LIMIT %d",
-				absint( $min_follows ),
-				absint( $limit )
-			)
-		);
-
-		set_transient( $cache_key, $results, 30 * MINUTE_IN_SECONDS );
-
-		return $results;
-	}
-
-	/**
 	 * Render user follows dashboard for one type.
 	 *
 	 * @since 1.8.0

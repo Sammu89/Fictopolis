@@ -2300,6 +2300,7 @@ msgstr "Moderado por"
 #: includes/class-fictop-messages-table.php:121
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
+#: includes/widgets/class-fictop-widget.php:138
 #: templates/template-collection-form.php:122
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
@@ -3403,6 +3404,7 @@ msgstr "Visitas"
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
 #: includes/functions.php:1389
+#: includes/widgets/class-fictop-widget-chapters.php:24
 #: templates/template-story-form.php:1382
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
@@ -4104,11 +4106,12 @@ msgstr "Epílogo"
 msgid "Chapter %s"
 msgstr "Capítulo %s"
 
-#: includes/admin/class-fictop-options-admin.php:115
+#: includes/admin/class-fictop-options-admin.php:122
 #: includes/class-fictop-home.php:51
 #: includes/class-fictop-home.php:187
-#: includes/class-fictop-pieces.php:198
-#: includes/shortcodes/class-fictop-shortcodes-author.php:670
+#: includes/class-fictop-pieces.php:200
+#: includes/shortcodes/class-fictop-shortcodes-author.php:801
+#: includes/widgets/class-fictop-widget-featured-stories.php:24
 msgid "Featured stories"
 msgstr "Historias destacadas"
 
@@ -4149,8 +4152,9 @@ msgid "The 8 stories updated last."
 msgstr "Las 8 últimas historias actualizadas."
 
 #: includes/class-fictop-home.php:67
-#: includes/class-fictop-home.php:393
+#: includes/class-fictop-home.php:342
 #: includes/class-fictop-pieces.php:39
+#: includes/widgets/class-fictop-widget-top-stories.php:33
 msgid "Most followed"
 msgstr "Más seguidas"
 
@@ -4211,19 +4215,21 @@ msgid "Search titles, tags, authors..."
 msgstr "Buscar títulos, etiquetas, autores..."
 
 #. translators: %s: number of followers
-#: includes/class-fictop-home.php:383
+#: includes/class-fictop-home.php:332
+#: includes/widgets/class-fictop-widget-top-stories.php:67
 #, php-format
 msgid "%s follower"
 msgid_plural "%s followers"
 msgstr[0] "%s seguidor"
 msgstr[1] "%s seguidores"
 
-#: includes/class-fictop-home.php:453
+#: includes/class-fictop-home.php:399
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:140
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:178
 #: includes/shortcodes/class-fictop-shortcodes-user.php:134
+#: includes/widgets/class-fictop-widget-reader-panel.php:42
 #: templates/template-chapter-form.php:137
-#: templates/template-dashboard.php:29
+#: templates/template-dashboard.php:25
 #: templates/template-story-form.php:27
 msgid "Log In"
 msgstr "Iniciar sesión"
@@ -5832,8 +5838,7 @@ msgid "Parent Stories:"
 msgstr "Historias superiores:"
 
 #: includes/class-fictop-post-types.php:66
-#: includes/shortcodes/class-fictop-shortcodes-author.php:730
-#: includes/widgets/class-fictop-widget-recent-stories.php:97
+#: includes/shortcodes/class-fictop-shortcodes-author.php:861
 msgid "No stories found."
 msgstr "No se encontraron historias."
 
@@ -8179,14 +8184,6 @@ msgstr "Homofobia"
 msgid "Depictions of hate speech, discrimination, or slurs"
 msgstr "Representación de discursos de odio, discriminación o insultos"
 
-#. translators: %d: number of follows
-#: includes/class-fictop-widgets.php:127
-#, php-format
-msgid "%d follow"
-msgid_plural "%d follows"
-msgstr[0] "%d seguimiento"
-msgstr[1] "%d seguimientos"
-
 #: includes/class-fictop-wizard.php:88
 msgid "Welcome to Fictopolis!"
 msgstr "¡Te damos la bienvenida a Fictopolis!"
@@ -9942,6 +9939,7 @@ msgid "Lost your password?"
 msgstr "¿Olvidaste tu contraseña?"
 
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:147
+#: includes/widgets/class-fictop-widget-reader-panel.php:44
 msgid "Create account"
 msgstr "Crear cuenta"
 
@@ -10068,7 +10066,8 @@ msgstr "No hay capítulos disponibles."
 msgid "views"
 msgstr "visitas"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:355
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:349
+#: includes/widgets/class-fictop-widget-my-readings.php:46
 msgid "words"
 msgstr "palabras"
 
@@ -10264,8 +10263,7 @@ msgstr "No hay historias valoradas hace poco."
 msgid "Recently Rated"
 msgstr "Valoradas hace poco"
 
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:359
-#: includes/widgets/class-fictop-widget-most-followed.php:82
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:360
 msgid "No followed stories found."
 msgstr "No hay historias seguidas."
 
@@ -10400,11 +10398,9 @@ msgstr[1] "En %d colecciones"
 
 #. translators: %s: user name
 #. translators: %s: author name
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:604
-#: includes/shortcodes/class-fictop-shortcodes-stats.php:663
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:605
+#: includes/shortcodes/class-fictop-shortcodes-stats.php:664
 #: includes/shortcodes/class-fictop-shortcodes-story.php:542
-#: includes/widgets/class-fictop-widget-featured-stories.php:120
-#: includes/widgets/class-fictop-widget-most-followed.php:122
 #: templates/template-collection-form.php:72
 #: templates/template-series-form.php:77
 #, php-format
@@ -10539,99 +10535,6 @@ msgid "%d unread notification"
 msgid_plural "%d unread notifications"
 msgstr[0] "%d notificación sin leer"
 msgstr[1] "%d notificaciones sin leer"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:35
-msgid "Featured Fanfiction Stories"
-msgstr "Historias de fanfiction destacadas"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:37
-msgid "Display featured fanfiction stories"
-msgstr "Muestra las historias de fanfiction destacadas"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:53
-#: includes/widgets/class-fictop-widget-featured-stories.php:147
-msgid "Featured Stories"
-msgstr "Historias destacadas"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:80
-msgid "No featured stories configured."
-msgstr "No hay historias destacadas configuradas."
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:154
-#: includes/widgets/class-fictop-widget-most-followed.php:154
-#: includes/widgets/class-fictop-widget-recent-stories.php:172
-msgid "Title:"
-msgstr "Título:"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:167
-#: includes/widgets/class-fictop-widget-most-followed.php:167
-#: includes/widgets/class-fictop-widget-recent-stories.php:185
-msgid "Number of stories to show:"
-msgstr "Número de historias que se muestran:"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:179
-#: includes/widgets/class-fictop-widget-most-followed.php:179
-#: includes/widgets/class-fictop-widget-recent-stories.php:197
-msgid "(5-20)"
-msgstr "(5-20)"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:191
-#: includes/widgets/class-fictop-widget-most-followed.php:208
-#: includes/widgets/class-fictop-widget-recent-stories.php:209
-msgid "Show author name"
-msgstr "Mostrar el nombre del autor"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:204
-#: includes/widgets/class-fictop-widget-recent-stories.php:222
-msgid "Show publish date"
-msgstr "Mostrar la fecha de publicación"
-
-#: includes/widgets/class-fictop-widget-featured-stories.php:209
-msgid "Note: Featured stories are determined by the featured mode configured in the plugin settings (manual, automatic, or both)."
-msgstr "Nota: las historias destacadas dependen del modo elegido en los ajustes del plugin (manual, automático o ambos)."
-
-#: includes/widgets/class-fictop-widget-most-followed.php:35
-msgid "Most Followed Stories"
-msgstr "Historias más seguidas"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:37
-msgid "Display most followed fanfiction stories"
-msgstr "Muestra las historias de fanfiction más seguidas"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:53
-#: includes/widgets/class-fictop-widget-most-followed.php:146
-msgid "Most Followed"
-msgstr "Más seguidas"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:184
-msgid "Minimum follows:"
-msgstr "Mínimo de seguimientos:"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:196
-msgid "(1-10)"
-msgstr "(1-10)"
-
-#: includes/widgets/class-fictop-widget-most-followed.php:221
-msgid "Show follow count"
-msgstr "Mostrar el número de seguimientos"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:35
-msgid "Recent Fanfiction Stories"
-msgstr "Historias de fanfiction recientes"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:37
-msgid "Display recent visible fanfiction stories"
-msgstr "Muestra las historias visibles más recientes"
-
-#: includes/widgets/class-fictop-widget-recent-stories.php:53
-#: includes/widgets/class-fictop-widget-recent-stories.php:165
-msgid "Recent Stories"
-msgstr "Historias recientes"
-
-#. translators: %s: author name
-#: includes/widgets/class-fictop-widget-recent-stories.php:137
-msgid "by"
-msgstr "de"
 
 #: templates/fictopolis-page-template.php:215
 msgid "Pages:"
@@ -12286,6 +12189,8 @@ msgstr "No se soltó ningún archivo"
 
 #. translators: %s: number of views
 #: includes/shortcodes/class-fictop-shortcodes-author.php:572
+#: includes/widgets/class-fictop-widget-my-stories.php:43
+#: includes/widgets/class-fictop-widget-top-stories.php:70
 #: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
 #, js-format,php-format
@@ -13947,6 +13852,7 @@ msgstr "Ver todo lo que sigo"
 msgid "When a story or an author that you follow has a new chapter, it shows here."
 msgstr "Cuando una historia o un autor que sigues tiene un capítulo nuevo, aparece aquí."
 
+#: includes/widgets/class-fictop-widget-my-readings.php:24
 #: templates/dashboard/read.php:82
 msgid "My readings"
 msgstr "Mis lecturas"
@@ -13979,12 +13885,14 @@ msgstr "todos pueden verla"
 msgid "Create a collection"
 msgstr "Crear una colección"
 
+#: includes/widgets/class-fictop-widget-my-stories.php:24
 #: templates/dashboard/write.php:128
 msgid "My stories"
 msgstr "Mis historias"
 
 #. translators: %s: number of chapters
 #: includes/shortcodes/class-fictop-shortcodes-author.php:570
+#: includes/widgets/class-fictop-widget-same-author.php:47
 #: templates/dashboard/write.php:146
 #, php-format
 msgid "%s chapter"
@@ -14018,6 +13926,7 @@ msgstr "Mis cifras"
 msgid "visible stories"
 msgstr "historias visibles"
 
+#: includes/widgets/class-fictop-widget-my-readings.php:44
 #: templates/dashboard/write.php:266
 msgid "chapters"
 msgstr "capítulos"
@@ -14102,3 +14011,170 @@ msgstr "Lo que ha hecho esta persona"
 #: templates/template-profile-view.php:85
 msgid "Only you see this line. The rest is what others see in your profile."
 msgstr "Solo tú ves esta línea. El resto es lo que los demás ven en tu perfil."
+
+#: includes/widgets/class-fictop-widget-chapters.php:22
+msgid "Fictopolis: chapters"
+msgstr "Fictopolis: capítulos"
+
+#: includes/widgets/class-fictop-widget-chapters.php:23
+msgid "On a story or chapter: the list of chapters, with the ones already read and the one that is open."
+msgstr "En una historia o un capítulo: la lista de capítulos, con los ya leídos y el que está abierto."
+
+#: includes/widgets/class-fictop-widget-chapters.php:65
+msgid "you are here"
+msgstr "estás aquí"
+
+#: includes/widgets/class-fictop-widget-chapters.php:67
+msgid "already read"
+msgstr "leído"
+
+#: includes/widgets/class-fictop-widget-chapters.php:69
+msgid "new"
+msgstr "nuevo"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:22
+msgid "Fictopolis: featured stories"
+msgstr "Fictopolis: historias destacadas"
+
+#: includes/widgets/class-fictop-widget-featured-stories.php:23
+msgid "The stories that the site features."
+msgstr "Las historias que el sitio destaca."
+
+#: includes/widgets/class-fictop-widget-my-readings.php:22
+msgid "Fictopolis: my readings"
+msgstr "Fictopolis: mis lecturas"
+
+#: includes/widgets/class-fictop-widget-my-readings.php:23
+msgid "Chapters, stories and words that the person read. It hides from who read nothing yet."
+msgstr "Capítulos, historias y palabras que ha leído la persona. No aparece a quien todavía no ha leído nada."
+
+#: includes/widgets/class-fictop-widget-my-readings.php:45
+msgid "finished stories"
+msgstr "historias terminadas"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:22
+msgid "Fictopolis: my stories"
+msgstr "Fictopolis: mis historias"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:23
+msgid "The stories of the person, from the most to the least read. Only each author sees their own."
+msgstr "Las historias de la persona, de la más leída a la menos leída. Cada autor solo ve las suyas."
+
+#. translators: %s: number of comments
+#: includes/widgets/class-fictop-widget-my-stories.php:45
+#: includes/widgets/class-fictop-widget-top-stories.php:64
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s comentario"
+msgstr[1] "%s comentarios"
+
+#: includes/widgets/class-fictop-widget-my-stories.php:51
+msgid "Write a chapter"
+msgstr "Escribir un capítulo"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:22
+msgid "Fictopolis: reader panel"
+msgstr "Fictopolis: panel del lector"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:23
+msgid "Where the person stopped, their new chapters and notifications. For visitors, it offers an account."
+msgstr "Dónde se quedó la persona, sus capítulos nuevos y avisos. A los visitantes les ofrece una cuenta."
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:24
+msgid "My corner"
+msgstr "Mi rincón"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:41
+msgid "With an account, the site remembers where you stopped and tells you about new chapters."
+msgstr "Con una cuenta, el sitio recuerda dónde te quedaste y te avisa de los capítulos nuevos."
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:54
+#, php-format
+msgid "Continue at %s"
+msgstr "Continuar en %s"
+
+#. translators: %s: number of chapters
+#: includes/widgets/class-fictop-widget-reader-panel.php:62
+#, php-format
+msgid "%s new chapter"
+msgid_plural "%s new chapters"
+msgstr[0] "%s capítulo nuevo"
+msgstr[1] "%s capítulos nuevos"
+
+#. translators: %s: number of notifications
+#: includes/widgets/class-fictop-widget-reader-panel.php:66
+#, php-format
+msgid "%s notification"
+msgid_plural "%s notifications"
+msgstr[0] "%s aviso"
+msgstr[1] "%s avisos"
+
+#: includes/widgets/class-fictop-widget-reader-panel.php:68
+msgid "What I follow"
+msgstr "Lo que sigo"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:22
+msgid "Fictopolis: recent stories"
+msgstr "Fictopolis: historias recientes"
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:23
+msgid "The newest stories of the site."
+msgstr "Las historias más nuevas del sitio."
+
+#: includes/widgets/class-fictop-widget-recent-stories.php:24
+msgid "Recent stories"
+msgstr "Historias recientes"
+
+#: includes/widgets/class-fictop-widget-same-author.php:22
+msgid "Fictopolis: more by this author"
+msgstr "Fictopolis: más de este autor"
+
+#: includes/widgets/class-fictop-widget-same-author.php:23
+msgid "On a story or chapter: the most read stories of the same author, without the one that is open."
+msgstr "En una historia o un capítulo: las historias más leídas del mismo autor, sin la que está abierta."
+
+#: includes/widgets/class-fictop-widget-same-author.php:24
+msgid "More by this author"
+msgstr "Más de este autor"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:22
+msgid "Fictopolis: similar stories"
+msgstr "Fictopolis: historias parecidas"
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:23
+msgid "On a story or chapter: the stories with more genres, fandoms and classifications in common."
+msgstr "En una historia o un capítulo: las historias con más géneros, fandoms y clasificaciones en común."
+
+#: includes/widgets/class-fictop-widget-similar-stories.php:24
+msgid "Similar stories"
+msgstr "Historias parecidas"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:22
+msgid "Fictopolis: top stories"
+msgstr "Fictopolis: historias más populares"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:23
+msgid "The most read, commented, rated or followed stories of the site."
+msgstr "Las historias más leídas, comentadas, valoradas o seguidas del sitio."
+
+#: includes/widgets/class-fictop-widget-top-stories.php:24
+#: includes/widgets/class-fictop-widget-top-stories.php:30
+msgid "Most read"
+msgstr "Más leídas"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:27
+msgid "Which ones"
+msgstr "Cuáles"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:31
+msgid "Most commented"
+msgstr "Más comentadas"
+
+#: includes/widgets/class-fictop-widget-top-stories.php:32
+msgid "Best rated"
+msgstr "Mejor valoradas"
+
+#: includes/widgets/class-fictop-widget.php:80
+msgid "How many stories, from 1 to 20"
+msgstr "Cuántas historias, de 1 a 20"

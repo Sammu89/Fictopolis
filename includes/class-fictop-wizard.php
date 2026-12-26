@@ -1666,6 +1666,7 @@ class Fictop_Wizard {
 		}
 
 		update_option( 'fictop_wizard_completed', true );
+		Fictop_Widgets::add_defaults();
 		delete_option( 'fictop_show_wizard' );
 
 		// Clean up temporary wizard data
