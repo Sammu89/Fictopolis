@@ -149,7 +149,7 @@ class Fictop_Security {
 			'fictop_record_interaction',
 			'fictop_record_view',
 			'fictop_report_content',
-			'fictop_toggle_follow',
+			'fictop_subscribe_email',
 		);
 
 		return in_array( $action, $public_actions, true );

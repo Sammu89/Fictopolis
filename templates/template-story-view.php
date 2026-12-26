@@ -37,7 +37,7 @@ function fictop_get_default_story_view_template( $layout ) {
 		<figure class="fictop-story-featured-image">[fic-story-cover]</figure>
 		<header class="fictop-story-header">
 			[fic-story-fandoms]
-			[fic-story-title with-badge dates="false"]
+			[fic-story-title dates="false"]
 			<div class="fictop-story-meta-details">
 				[fic-story-age-badge]
 				<div class="fictop-story-meta-details-left">[fic-story-genres]</div>
@@ -80,7 +80,7 @@ function fictop_get_default_story_view_template( $layout ) {
 			<div class="fictop-story-taxonomies-group">
 				<div class="fictop-story-taxonomy-row fictop-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fictopolis' ); ?>:</strong> [fic-story-follow-count]</div>
 				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fictopolis' ); ?>:</strong> [fic-story-published]</div>
-				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Updated', 'fictopolis' ); ?>:</strong> [fic-story-updated]</div>
+				[fic-story-updated with-label]
 			</div>
 			[fic-story-translations]
 			<div class="fictop-story-tags-row">

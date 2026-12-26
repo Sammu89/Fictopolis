@@ -164,3 +164,12 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Capa automática simples, lisa ou com moldura, só nas histórias.
 - [x] O desenho vai na exportação e na importação, e aparece na revisão de uma história bloqueada.
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.
+
+## 21. Seguir, subscrever e favorito (1.0.94)
+
+- [x] Um só botão: «Subscrever» sem conta, por email, e «Seguir» com conta.
+- [x] «Marcar» passa a «Favorito», só com conta, e não segue a história.
+- [x] Títulos sem ícones: destaque, a seguir, favorito e lido com ícone e palavra na linha do título ou por baixo.
+- [x] A data de atualização só aparece se não for o dia da publicação, nas histórias, nos capítulos e nos cartões.
+- [x] Os gostos e as classificações já não se perdem num browser novo, nem passam de uma conta para outra.
+- [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos («Avaliar» passa a «Classificar»).

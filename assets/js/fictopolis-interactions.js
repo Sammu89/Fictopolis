@@ -4,7 +4,8 @@
  * Unified interaction handling for all user actions:
  * - Ratings (1-5 stars)
  * - Likes (toggle)
- * - Follows (toggle) with optional email subscription
+ * - Follows and favorites (toggle), for accounts
+ * - Email updates, for visitors without an account
  * - Reading progress
  *
  * Features:
@@ -148,8 +149,6 @@
 			ratingUpdated: 'Rating updated!',
 			liked: 'Liked!',
 			unliked: 'Like removed',
-			followAdded: 'Follow added!',
-			followRemoved: 'Follow removed',
 			markedRead: 'Marked as read',
 			error: 'An error occurred. Please try again.',
 			rateLimited: 'Too many requests. Please wait a moment.',
@@ -164,14 +163,10 @@
 		 * Initialize all interaction handlers
 		 */
 		init: function() {
-			// Rating widgets
-
-			// Follow buttons
+			// Follow, favorite and subscribe buttons
 			this.initFollowButtons();
-			this.hydrateFollowButtonsFromLocal();
-
-			// Follow email modal handlers
-			this.initFollowEmailModal();
+			this.initSubscribe();
+			this.showReadChapters();
 
 			// Reading progress
 			this.initReadingProgress();
@@ -864,266 +859,140 @@
 		},
 
 		/**
-		 * Initialize follow buttons (localStorage-first, anonymous-capable)
+		 * Show or hide the word that says what a story or chapter is for the reader, such as "Following"
+		 */
+		setState: function(state, postId, isOn) {
+			$('.fictop-state[data-state="' + state + '"][data-post-id="' + postId + '"]').prop('hidden', !isOn);
+		},
+
+		/**
+		 * Initialize the buttons to follow and to add to the favorites
 		 */
 		initFollowButtons: function() {
 			const self = this;
 
-			$(document).on('click', '.fictop-follow-button, .fictop-button-follow', function(e) {
-				e.preventDefault();
-
+			$(document).on('click', '.fictop-button-follow, .fictop-button-favorite', function() {
 				const $button = $(this);
-				const postId = parseInt($button.data('post-id'), 10);
-				const storyId = parseInt($button.data('story-id'), 10) || 0;
-				const chapterId = parseInt($button.data('chapter-id'), 10) || 0;
-				const followType = String($button.data('follow-type') || 'post');
-				const isLoggedIn = !!parseInt($button.data('user-logged-in'), 10);
-
-				// Prevent double-click
 				if ($button.hasClass('loading')) {
 					return;
 				}
 
-				// Toggle in localStorage immediately
-				const entry = FictopLocalStore.toggleFollow(storyId, chapterId);
-				const isNowFollowed = !!entry.follow;
-
-				// Auto-follow parent story when following a chapter
-				if (isNowFollowed && chapterId > 0 && storyId > 0) {
-					FictopLocalStore.setFollow(storyId, 0, true);
-					// Update any story-level follow buttons on page
-					self.updateStoryFollowButtons(storyId, true);
-					self.updateBadges();
+				const wasFollowed = $button.hasClass('fictop-button-followed');
+				self.showFollowed($button, !wasFollowed);
+				if (!wasFollowed) {
+					self.animateFollow($button);
 				}
+				$button.addClass('loading');
 
-				// Optimistic UI update
-				self.updateFollowDisplay($button, isNowFollowed, { animate: true });
-				self.updateBadges();
-
-				// Optimistic follow count update
-				self.adjustCount('.fictop-follow-count', isNowFollowed ? 1 : -1, function(count) {
-					return fictopFormatCompactMetricCount(count);
+				$.post(self.config.ajaxUrl, {
+					action: 'fictop_toggle_follow',
+					nonce: self.config.nonce,
+					post_id: $button.data('post-id'),
+					follow_type: $button.data('follow-type')
+				}).done(function(response) {
+					self.showFollowed($button, response.data.data.is_followed);
+					self.showSuccess(response.data.message);
+				}).fail(function(xhr) {
+					self.showFollowed($button, wasFollowed);
+					self.handleAjaxError(xhr, $button);
+				}).always(function() {
+					$button.removeClass('loading');
 				});
-
-				// For logged-out users following (not unfollowing), show email modal
-				if (!isLoggedIn && isNowFollowed) {
-					self._pendingFollowData = { postId: postId, $button: $button, wasFollowed: !isNowFollowed, storyId: storyId, chapterId: chapterId, followType: followType };
-					self.showFollowEmailModal();
-					return;
-				}
-
-				// For logged-out users unfollowing, pass saved email so server can unsubscribe
-				var unfollowEmail = null;
-				if (!isLoggedIn && !isNowFollowed) {
-					try {
-						unfollowEmail = window.localStorage.getItem('fictop_user_email') || null;
-					} catch (err) {}
-				}
-
-				// AJAX to server
-				self.toggleFollow(postId, $button, !isNowFollowed, unfollowEmail, followType);
 			});
 		},
 
 		/**
-		 * Initialize follow email modal handlers
+		 * Show, in every place of the page, if the reader follows a story or has a chapter in the favorites
 		 */
-		initFollowEmailModal: function() {
+		showFollowed: function($button, isFollowed) {
 			const self = this;
-			const $modal = $('#fictop-follow-email-modal');
+			const action = $button.data('action');
+			const postId = $button.data('post-id');
+			const type = $button.data('follow-type');
+			const wasFollowed = $button.hasClass('fictop-button-followed');
 
-			if (!$modal.length) {
-				return;
+			$('.fictop-button-' + action + '[data-post-id="' + postId + '"][data-follow-type="' + type + '"]').each(function() {
+				const text = isFollowed ? $(this).data('followed-text') : $(this).data('follow-text');
+				$(this).toggleClass('fictop-button-followed', isFollowed).find('.follow-text').text(text);
+			});
+
+			if (type === 'chapter') {
+				self.setState('favorite', postId, isFollowed);
+			} else if (type === 'story') {
+				self.setState('following', postId, isFollowed);
+				if (wasFollowed !== isFollowed) {
+					self.adjustCount('.fictop-follow-count[data-story-id="' + postId + '"]', isFollowed ? 1 : -1, fictopFormatCompactMetricCount);
+				}
 			}
-
-			// Close modal handlers
-			$modal.on('click', '.fictop-modal-overlay, .fictop-modal-close', function(e) {
-				e.preventDefault();
-				self.closeFollowEmailModal('follow_only');
-			});
-
-			// "Follow Only" button
-			$modal.on('click', '#fictop-follow-only-btn', function(e) {
-				e.preventDefault();
-				self.closeFollowEmailModal('follow_only');
-			});
-
-			// "Follow & Subscribe" button
-			$modal.on('click', '#fictop-follow-subscribe-btn', function(e) {
-				e.preventDefault();
-				const email = $modal.find('#fictop-follow-email-input').val().trim();
-
-				if (!self.validateEmail(email)) {
-					self.showError(__('Please enter a valid email address.', 'fictopolis'));
-					return;
-				}
-
-				// Store email for future use
-				try {
-					window.localStorage.setItem('fictop_user_email', email);
-				} catch (err) {}
-
-				self.closeFollowEmailModal('follow_subscribe', email);
-			});
-
-			// Close on Escape key
-			$(document).on('keydown', function(e) {
-				if (e.key === 'Escape' && $modal.is(':visible')) {
-					self.closeFollowEmailModal('follow_only');
-				}
-			});
 		},
 
 		/**
-		 * Show the follow email modal for logged-out users
+		 * Initialize the window where a visitor without an account asks for email updates
 		 */
-		showFollowEmailModal: function() {
-			const $modal = $('#fictop-follow-email-modal');
-			if (!$modal.length) {
-				// No modal on page — just send AJAX without email
-				if (this._pendingFollowData) {
-					this.toggleFollow(this._pendingFollowData.postId, this._pendingFollowData.$button, this._pendingFollowData.wasFollowed, null, this._pendingFollowData.followType || 'post');
-					this._pendingFollowData = null;
-				}
-				return;
-			}
+		initSubscribe: function() {
+			const self = this;
+			const $modal = $('#fictop-subscribe-modal');
+			const $form = $modal.find('form');
+			const descriptions = {
+				story: __('Get an email when this story has a new chapter.', 'fictopolis'),
+				author: __('Get an email when this author publishes a new story or chapter.', 'fictopolis'),
+				series: __('Get an email when a story enters this series.', 'fictopolis')
+			};
+			let $opener = null;
 
-			// Pre-fill email from localStorage
-			var savedEmail = '';
-			try {
-				savedEmail = window.localStorage.getItem('fictop_user_email') || '';
-			} catch (err) {}
-			$modal.find('#fictop-follow-email-input').val(savedEmail);
-			const followType = this._pendingFollowData ? this._pendingFollowData.followType : 'post';
-			let description = __('Get notified when new chapters become visible for this story.', 'fictopolis');
-			if (followType === 'author') {
-				description = __('Get notified when this author publishes a new story or updates a chapter.', 'fictopolis');
-			} else if (followType === 'series') {
-				description = __('Get notified when a story enters this series.', 'fictopolis');
-			}
-			$modal.find('#fictop-follow-email-modal-description').text(description);
-
-			// Show modal
-			$modal.fadeIn(200);
-		},
-
-		/**
-		 * Close follow email modal and send AJAX
-		 */
-		closeFollowEmailModal: function(action, email) {
-			$('#fictop-follow-email-modal').fadeOut(200);
-
-			if (!this._pendingFollowData) {
-				return;
-			}
-
-			var data = this._pendingFollowData;
-			this._pendingFollowData = null;
-
-			// Send AJAX with or without email
-			this.toggleFollow(data.postId, data.$button, data.wasFollowed, email || null, data.followType || 'post');
-		},
-
-		/**
-		 * Update all story-level follow buttons on the page
-		 */
-		updateStoryFollowButtons: function(storyId, isFollowed) {
-			var self = this;
-			$('.fictop-follow-button[data-story-id="' + storyId + '"][data-chapter-id="0"], .fictop-button-follow[data-story-id="' + storyId + '"][data-chapter-id="0"]').each(function() {
-				self.updateFollowDisplay($(this), isFollowed);
-			});
-		},
-
-		/**
-		 * Hydrate follow buttons from localStorage on initial page load.
-		 *
-		 * If a button is already server-rendered as followed and localStorage has no
-		 * explicit follow flag for that key yet, seed localStorage from server state.
-		 */
-		hydrateFollowButtonsFromLocal: function() {
-			var self = this;
-
-			$('.fictop-follow-button, .fictop-button-follow').each(function() {
-				var $button = $(this);
-				var storyId = parseInt($button.data('story-id'), 10) || 0;
-				var chapterIdRaw = parseInt($button.data('chapter-id'), 10);
-				var chapterId = Number.isFinite(chapterIdRaw) ? chapterIdRaw : 0;
-				var followType = String($button.data('follow-type') || 'post');
-
-				if (followType !== 'author' && !storyId) {
-					return;
-				}
-
-				var entry = FictopLocalStore.getChapter(storyId, chapterId);
-				var hasLocalFollowFlag = !!(entry && Object.prototype.hasOwnProperty.call(entry, 'follow'));
-				var isServerFollowed = $button.hasClass('fictop-button-followed');
-
-				// Seed local state from server-rendered follow state when needed.
-				if (!hasLocalFollowFlag && isServerFollowed) {
-					FictopLocalStore.setFollow(storyId, chapterId, true);
-				}
-
-				var isFollowed = FictopLocalStore.isFollowed(storyId, chapterId);
-				if (!hasLocalFollowFlag && !isServerFollowed) {
-					isFollowed = false;
-				}
-
-				self.updateFollowDisplay($button, isFollowed);
-			});
-
-			self.updateBadges();
-		},
-
-		/**
-		 * Update badge visibility from localStorage
-		 */
-		updateBadges: function() {
-			// Following badges (story-level: chapter_id = 0)
-			$('.fictop-badge--icon[data-badge-icon="following"][data-badge-story-id]').each(function() {
-				var storyId = parseInt($(this).data('badge-story-id'), 10);
-				var entry = FictopLocalStore.getChapter(storyId, 0);
-				$(this).toggle(!!(entry && entry.follow));
-			});
-
-			this.updateChapterIndicators();
-		},
-
-		/**
-		 * Update chapter-scoped indicators from localStorage in one pass:
-		 * - read indicator (entry.read)
-		 * - bookmarked badge visibility (entry.follow)
-		 */
-		updateChapterIndicators: function() {
-			var entryCache = {};
-			var getEntry = function(storyId, chapterId) {
-				var key = String(storyId) + ':' + String(chapterId);
-				if (!Object.prototype.hasOwnProperty.call(entryCache, key)) {
-					entryCache[key] = FictopLocalStore.getChapter(storyId, chapterId) || null;
-				}
-				return entryCache[key];
+			const close = function() {
+				$modal.fadeOut(200).attr('aria-hidden', 'true');
+				$opener.trigger('focus');
 			};
 
-			$('.fictop-read-indicator[data-story-id][data-chapter-id], .fictop-badge--icon[data-badge-icon="bookmarked"][data-badge-story-id][data-badge-chapter-id]').each(function() {
-				var $node = $(this);
-				var isReadIndicator = $node.hasClass('fictop-read-indicator');
-				var storyId = isReadIndicator
-					? (parseInt($node.data('story-id'), 10) || 0)
-					: (parseInt($node.data('badge-story-id'), 10) || 0);
-				var chapterId = isReadIndicator
-					? (parseInt($node.data('chapter-id'), 10) || 0)
-					: (parseInt($node.data('badge-chapter-id'), 10) || 0);
+			$(document).on('click', '.fictop-button-subscribe', function() {
+				$opener = $(this);
+				$modal.find('#fictop-subscribe-modal-description').text(descriptions[$opener.data('follow-type')]);
+				$modal.attr('aria-hidden', 'false').fadeIn(200).css('display', 'flex');
+				$modal.find('input').trigger('focus');
+			});
 
-				if (!storyId || !chapterId) {
-					return;
+			$modal.on('click', '.fictop-modal-overlay, .fictop-modal-close', close);
+			$(document).on('keydown', function(e) {
+				if (e.key === 'Escape' && $modal.is(':visible')) {
+					close();
 				}
+			});
 
-				var entry = getEntry(storyId, chapterId);
+			$form.on('submit', function(e) {
+				e.preventDefault();
+				const $submit = $form.find('[type="submit"]').prop('disabled', true);
 
-				if (isReadIndicator) {
-					$node.toggleClass('fictop-read-indicator-read', !!(entry && entry.read));
-				} else {
-					$node.toggle(!!(entry && entry.follow));
-				}
+				$.post(self.config.ajaxUrl, {
+					action: 'fictop_subscribe_email',
+					nonce: self.config.nonce,
+					email: $form.find('input').val(),
+					target_id: $opener.data('post-id'),
+					target_type: $opener.data('follow-type')
+				}).done(function(response) {
+					close();
+					self.showSuccess(response.data.message);
+				}).fail(function(xhr) {
+					self.handleAjaxError(xhr, $submit);
+				}).always(function() {
+					$submit.prop('disabled', false);
+				});
+			});
+		},
+
+		/**
+		 * Show which chapters a visitor without an account read. For an account, the server already shows it.
+		 */
+		showReadChapters: function() {
+			const self = this;
+			if (this.config.isLoggedIn) {
+				return;
+			}
+
+			$('.fictop-state[data-state="read"]').each(function() {
+				const chapterId = $(this).data('post-id');
+				const storyId = $('[data-story-id][data-chapter-id="' + chapterId + '"]').data('story-id');
+				self.setState('read', chapterId, !!(FictopLocalStore.getChapter(storyId, chapterId) || {}).read);
 			});
 		},
 
@@ -1133,7 +1002,7 @@
 		initReadingProgress: function() {
 			const self = this;
 
-			$(document).on('click', '.fictop-mark-read-button, .fictop-button-mark-read', function(e) {
+			$(document).on('click', '.fictop-button-mark-read', function(e) {
 				e.preventDefault();
 
 				const $button = $(this);
@@ -1146,12 +1015,7 @@
 					return;
 				}
 
-				// Support legacy and current read-state classes.
-				const isCurrentlyRead = $button.hasClass('fictop-button-marked-read') ||
-					$button.hasClass('fictop-button-mark-readed') ||
-					$button.hasClass('marked-read') ||
-					$button.hasClass('is-markredd') ||
-					$button.hasClass('read');
+				const isCurrentlyRead = $button.hasClass('fictop-button-marked-read');
 
 				// Optimistic UI update (toggle)
 				self.updateReadDisplay($button, !isCurrentlyRead, { animate: true });
@@ -1599,82 +1463,7 @@
 	},
 
 		/**
-		 * Toggle follow on server (supports anonymous via UUID)
-		 */
-		toggleFollow: function(postId, $button, wasFollowed, email, followType) {
-			const self = this;
-
-			$button.addClass('loading');
-
-			const payload = {
-				action: 'fictop_toggle_follow',
-				nonce: this.config.nonce,
-				post_id: postId,
-				follow_type: followType || String($button.data('follow-type') || 'post')
-			};
-			if (!this.config.isLoggedIn) {
-				const anonymousUuid = FictopLocalStore.getAnonymousUuid();
-				if (anonymousUuid) {
-					payload.anonymous_uuid = anonymousUuid;
-				}
-			}
-			if (email) {
-				payload.email = email;
-			}
-
-			$.ajax({
-				url: this.config.ajaxUrl,
-				type: 'POST',
-				data: payload,
-				success: function(response) {
-					if (response.success) {
-						const isFollowed = response.data.data.is_followed;
-						self.updateFollowDisplay($button, isFollowed);
-						self.updateBadges();
-
-						// Server-authoritative follow count correction
-						if (response.data.data.follow_count !== undefined) {
-							$('.fictop-follow-count').each(function() {
-								var $el = $(this);
-								var count = parseInt(response.data.data.follow_count, 10);
-								$el.data('count', count);
-								$el.text(fictopFormatCompactMetricCount(count));
-							});
-						}
-
-						self.showSuccess(response.data.message || (isFollowed ? self.strings.followAdded : self.strings.followRemoved));
-					} else {
-						// Revert optimistic update + localStorage
-						self.revertFollowLocal($button, wasFollowed);
-						self.updateBadges();
-						self.showError(response.data.message || self.strings.error);
-					}
-				},
-				error: function(xhr) {
-					// Revert optimistic update + localStorage
-					self.revertFollowLocal($button, wasFollowed);
-					self.handleAjaxError(xhr, $button);
-				},
-				complete: function() {
-					$button.removeClass('loading');
-				}
-			});
-		},
-
-		/**
-		 * Revert follow in localStorage and UI on error
-		 */
-		revertFollowLocal: function($button, wasFollowed) {
-			const storyId = parseInt($button.data('story-id'), 10) || 0;
-			const chapterId = parseInt($button.data('chapter-id'), 10) || 0;
-			// Toggle back to previous state
-			FictopLocalStore.toggleFollow(storyId, chapterId);
-			this.updateFollowDisplay($button, wasFollowed);
-		},
-
-		/**
 		 * Persist chapter read status to unified interactions endpoint.
-		 * Local state remains the source of truth; sync is best-effort.
 		 */
 		markAsRead: function(storyId, chapterNumber, chapterId, $button, wasRead) {
 			const self = this;
@@ -1893,42 +1682,13 @@
 	},
 
 		/**
-		 * Update follow display (optimistic)
+		 * Play a heartbeat on the icon when the reader follows or adds to the favorites
 		 */
-		updateFollowDisplay: function($button, isFollowed, options) {
-			var settings = options || {};
-			var shouldAnimate = !!settings.animate;
-			var wasFollowed = $button.hasClass('fictop-button-followed');
-
-			if (isFollowed) {
-				$button.addClass('fictop-button-followed');
-				$button.find('.follow-text').text($button.data('followed-text') || 'Followed');
-			} else {
-				$button.removeClass('fictop-button-followed');
-				$button.find('.follow-text').text($button.data('follow-text') || 'Follow');
-			}
-
-			if (shouldAnimate && !wasFollowed && isFollowed) {
-				this.animateBookmarkHeart($button);
-			}
-		},
-
-		/**
-		 * Play a heartbeat animation when a follow/bookmark is activated.
-		 */
-		animateBookmarkHeart: function($button) {
-			var $hearts = $button.find('.fictop-button-icon .dashicons-heart, .fictop-icon .dashicons-heart');
-			// Fallback for templates that use a non-dashicon symbol (for example, legacy star icons).
-			var $targets = $hearts.length ? $hearts : $button.find('.fictop-button-icon, .fictop-icon').first();
-			if (!$targets.length) {
-				return;
-			}
-
-			$targets.each(function() {
-				var icon = this;
-				icon.classList.remove('fictop-heart-beat');
-				void icon.offsetWidth;
-				icon.classList.add('fictop-heart-beat');
+		animateFollow: function($button) {
+			$button.find('.dashicons').each(function() {
+				this.classList.remove('fictop-heart-beat');
+				void this.offsetWidth;
+				this.classList.add('fictop-heart-beat');
 			});
 		},
 
@@ -1942,23 +1702,18 @@
 		updateReadDisplay: function($button, isRead, options) {
 			var settings = options || {};
 			var shouldAnimate = !!settings.animate;
-			var wasRead = $button.hasClass('fictop-button-marked-read') ||
-				$button.hasClass('fictop-button-mark-readed') ||
-				$button.hasClass('marked-read') ||
-				$button.hasClass('is-markredd') ||
-				$button.hasClass('read');
+			var wasRead = $button.hasClass('fictop-button-marked-read');
 			var $icon = $button.find('.fictop-button-icon, .fictop-icon').first();
 			var hasCheckIcon = $icon.find('.fictop-read-check').length > 0;
 
 			if (isRead) {
-				$button.addClass('fictop-button-marked-read marked-read is-markredd read');
-				$button.removeClass('fictop-button-mark-readed');
+				$button.addClass('fictop-button-marked-read');
 				$button.find('.read-text').text($button.data('read-text') || 'Read');
 				if (!hasCheckIcon) {
 					$icon.html(this.getReadIconHtml());
 				}
 			} else {
-				$button.removeClass('fictop-button-marked-read fictop-button-mark-readed marked-read is-markredd read');
+				$button.removeClass('fictop-button-marked-read');
 				$button.find('.read-text').text($button.data('unread-text') || 'Mark as Read');
 				if (hasCheckIcon || $icon.contents().length) {
 					$icon.html('');
@@ -2043,32 +1798,36 @@
 		 */
 		showError: function(message) {
 			window.FictopMessages.show('error', message);
-		},
-
-		/**
-		 * Validate email address
-		 */
-		validateEmail: function(email) {
-			const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-			return regex.test(email);
 		}
 	};
 
+	/**
+	 * What the reader did, kept in the browser. Each account has its own, apart from the visitors without an account.
+	 */
 	const FictopLocalStore = {
-		key: 'fictop_interactions',
+		visitorKey: 'fictop_interactions',
+		key: 'fictop_interactions' + (Number(fictopAjax.userId) ? '_' + fictopAjax.userId : ''),
 		uuidKey: 'fictop_anonymous_uuid',
 
-		getAll: function() {
+		read: function(key) {
 			try {
-				const raw = window.localStorage.getItem(this.key);
-				if (!raw) {
-					return {};
-				}
-				const parsed = JSON.parse(raw);
+				const parsed = JSON.parse(window.localStorage.getItem(key));
 				return parsed && typeof parsed === 'object' ? parsed : {};
 			} catch (e) {
 				return {};
 			}
+		},
+
+		getAll: function() {
+			return this.read(this.key);
+		},
+
+		getVisitorData: function() {
+			return this.read(this.visitorKey);
+		},
+
+		forgetVisitorData: function() {
+			window.localStorage.removeItem(this.visitorKey);
 		},
 
 		saveAll: function(data) {
@@ -2183,7 +1942,6 @@
 
 		recordView: function(storyId, chapterId) {
 			const entry = this.getChapter(storyId, chapterId) || {};
-			entry.timestamp = Date.now();
 			entry.view = true;
 			this.setChapter(storyId, chapterId, entry);
 			return entry;
@@ -2199,7 +1957,6 @@
 			if (!next) {
 				delete entry.like;
 			}
-			entry.timestamp = Date.now();
 			this.setChapter(storyId, chapterId, entry);
 			return entry;
 		},
@@ -2214,7 +1971,6 @@
 			if (!next) {
 				delete entry.dislike;
 			}
-			entry.timestamp = Date.now();
 			this.setChapter(storyId, chapterId, entry);
 			return entry;
 		},
@@ -2226,7 +1982,6 @@
 			} else {
 				entry.rating = parseFloat(rating);
 			}
-			entry.timestamp = Date.now();
 			this.setChapter(storyId, chapterId, entry);
 			return entry;
 		},
@@ -2245,7 +2000,6 @@
 					delete entry.read_revision;
 				}
 			}
-			entry.timestamp = Date.now();
 			this.setChapter(storyId, chapterId, entry);
 			return entry;
 		},
@@ -2264,77 +2018,27 @@
 					delete entry.read_revision;
 				}
 			}
-			entry.timestamp = Date.now();
 			this.setChapter(storyId, chapterId, entry);
 			return entry;
 		},
 
-		isReadAutoSuppressed: function(storyId, chapterId) {
-			const entry = this.getChapter(storyId, chapterId) || {};
-			return !!entry.read_auto_suppressed;
-		},
-
-		toggleFollow: function(storyId, chapterId) {
-			const entry = this.getChapter(storyId, chapterId) || {};
-			if (entry.follow) {
-				delete entry.follow;
-			} else {
-				entry.follow = true;
+		/**
+		 * For an account, start from what the server says about this chapter
+		 *
+		 * The browser only adds what the server does not keep: if the view was counted, and if the reader said
+		 * that the chapter is not read.
+		 */
+		setFromServer: function(storyId, chapterId, state) {
+			const local = this.getChapter(storyId, chapterId) || {};
+			const entry = Object.assign({}, state);
+			if (local.view) {
+				entry.view = true;
 			}
-			entry.timestamp = Date.now();
+			if (local.read_auto_suppressed && !entry.read) {
+				entry.read_auto_suppressed = true;
+				entry.read_revision = local.read_revision;
+			}
 			this.setChapter(storyId, chapterId, entry);
-			return entry;
-		},
-
-		setFollow: function(storyId, chapterId, followed) {
-			const entry = this.getChapter(storyId, chapterId) || {};
-			if (followed) {
-				entry.follow = true;
-			} else {
-				delete entry.follow;
-			}
-			entry.timestamp = Date.now();
-			this.setChapter(storyId, chapterId, entry);
-			return entry;
-		},
-
-		isFollowed: function(storyId, chapterId) {
-			const entry = this.getChapter(storyId, chapterId);
-			return !!(entry && entry.follow);
-		},
-
-		mergeFromServer: function(merged, preserveSinceTs) {
-			if (!merged || typeof merged !== 'object') {
-				return;
-			}
-
-			const serverData = merged;
-			const hasPreserveTs = Number.isFinite(preserveSinceTs) && preserveSinceTs > 0;
-
-			if (!hasPreserveTs) {
-				this.saveAll(serverData);
-				return;
-			}
-
-			const localData = this.getAll();
-			const finalData = Object.assign({}, serverData);
-
-			Object.keys(localData).forEach(function(key) {
-				const localEntry = localData[key];
-				if (!localEntry || typeof localEntry !== 'object') {
-					return;
-				}
-
-				const localTs = parseInt(localEntry.timestamp, 10) || 0;
-				const serverHasKey = Object.prototype.hasOwnProperty.call(serverData, key);
-
-				// Keep local entries created/updated after sync started to avoid stale overwrite.
-				if (!serverHasKey || localTs >= preserveSinceTs) {
-					finalData[key] = localEntry;
-				}
-			});
-
-			this.saveAll(finalData);
 		}
 	};
 
@@ -2408,19 +2112,24 @@
 				ajaxUrl: fictopAjax.ajaxUrl || '/wp-admin/admin-ajax.php',
 				nonce: fictopAjax.nonce || '',
 				isLoggedIn: !!fictopAjax.isLoggedIn,
-				needsSync: !!fictopAjax.needsSync,
 				enableDislikes: !!fictopAjax.enableDislikes,
 				readTracking: fictopAjax.readTracking || {}
 			};
 			this.interactionLocks = {};
 			this.likeDislikeLockMinMs = 700;
 			this.likeDislikeLockMaxMs = 5000;
-			this._readDebugLastHiddenLogAt = 0;
-			this.context = this.detectChapterContext();
+			this.context = fictopAjax.chapter ? { storyId: Number(fictopAjax.chapter.storyId), chapterId: Number(fictopAjax.chapter.id) } : null;
 			this.readTiming = this.getReadTimingConfig();
 			this.activeReadSeconds = 0;
 			this.readTimer = null;
 			this.anonymousUuid = FictopLocalStore.getAnonymousUuid();
+
+			if (this.config.isLoggedIn) {
+				if (this.context) {
+					FictopLocalStore.setFromServer(this.context.storyId, this.context.chapterId, fictopAjax.chapter.state);
+				}
+				this.sendVisitorData();
+			}
 
 			if (!this.context) {
 				return;
@@ -2431,27 +2140,7 @@
 			this.bindRating();
 			this.initViewTracking();
 			this.initReadTracking();
-			this.initSyncOnLogin();
 			this.bindCrossTabSync();
-		},
-
-		detectChapterContext: function() {
-			const $allNodes = $('[data-story-id][data-chapter-id]');
-			const $chapterNode = $allNodes.filter(function() {
-				const storyId = parseInt($(this).data('story-id'), 10);
-				const chapterId = parseInt($(this).data('chapter-id'), 10);
-				return !!storyId && !!chapterId;
-			}).first();
-			const $node = $chapterNode.length ? $chapterNode : $allNodes.first();
-			if (!$node.length) {
-				return null;
-			}
-			const storyId = parseInt($node.data('story-id'), 10);
-			const chapterId = parseInt($node.data('chapter-id'), 10);
-			if (!storyId || !chapterId) {
-				return null;
-			}
-			return { storyId, chapterId };
 		},
 
 		/**
@@ -2567,15 +2256,9 @@
 			const self = this;
 			this.readTimer = window.setInterval(function() {
 				if (document.hidden) {
-					const now = Date.now();
-					if (!self._readDebugLastHiddenLogAt || (now - self._readDebugLastHiddenLogAt) >= 5000) {
-						self._readDebugLastHiddenLogAt = now;
-					}
 					return;
 				}
 				self.activeReadSeconds += 1;
-				if (self.activeReadSeconds === 1 || self.activeReadSeconds % 10 === 0 || self.activeReadSeconds >= Math.max(1, thresholdSeconds - 5)) {
-				}
 				if (self.activeReadSeconds < thresholdSeconds) {
 					return;
 				}
@@ -3254,26 +2937,33 @@
 				});
 		},
 
-		initSyncOnLogin: function() {
+		/**
+		 * Give the account what its reader did in this browser before logging in, and forget it here
+		 */
+		sendVisitorData: function() {
 			const self = this;
-			if (!this.config.isLoggedIn) {
+			const visitorData = FictopLocalStore.getVisitorData();
+			if (!Object.keys(visitorData).length) {
 				return;
 			}
-			const syncStartedAt = Date.now();
-			const localData = FictopLocalStore.getAll();
-			const shouldSync = this.config.needsSync || (localData && Object.keys(localData).length > 0);
-			if (!shouldSync) {
-				return;
-			}
+
+			const readRevisions = {};
+			Object.keys(visitorData).slice(-500).forEach(function(key) {
+				if (visitorData[key].read && visitorData[key].read_revision) {
+					readRevisions[key.split('_').pop()] = visitorData[key].read_revision;
+				}
+			});
+
 			$.post(this.config.ajaxUrl, {
 				action: 'fictop_sync_interactions',
 				nonce: this.config.nonce,
-				local_data: JSON.stringify(localData),
-				anonymous_uuid: this.anonymousUuid || ''
+				read_revisions: readRevisions,
+				anonymous_uuid: this.anonymousUuid,
+				chapter_id: this.context ? this.context.chapterId : 0
 			}).done(function(response) {
-				const merged = response && response.data && response.data.data ? response.data.data.merged : null;
-				if (merged && typeof merged === 'object') {
-					FictopLocalStore.mergeFromServer(merged, syncStartedAt);
+				FictopLocalStore.forgetVisitorData();
+				if (self.context) {
+					FictopLocalStore.setFromServer(self.context.storyId, self.context.chapterId, response.data.data.chapter);
 					self.applyUiFromLocal();
 				}
 			});
@@ -3403,15 +3093,6 @@
 				});
 			}
 
-			if (stats.follow_count !== undefined) {
-				$('.fictop-follow-count').each(function() {
-					var $el = $(this);
-					var count = parseInt(stats.follow_count, 10);
-					$el.data('count', count);
-					$el.text(fictopFormatCompactMetricCount(count));
-				});
-			}
-
 			if (stats.rating_avg !== undefined && stats.rating_count !== undefined) {
 				var avg = parseFloat(stats.rating_avg) || 0;
 				var rCount = parseInt(stats.rating_count, 10) || 0;
@@ -3439,82 +3120,20 @@
 			const storyId = this.context.storyId;
 			const chapterId = this.context.chapterId;
 			const entry = FictopLocalStore.getChapter(storyId, chapterId) || {};
-			const hasLocalRead = Object.prototype.hasOwnProperty.call(entry, 'read');
-			const hasLocalReadSuppressed = !!entry.read_auto_suppressed;
 
 			$('.fictop-like-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fictop-button-like[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').toggleClass('fictop-button-liked', !!entry.like);
 			$('.fictop-dislike-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fictop-button-dislike[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').toggleClass('fictop-button-disliked', !!entry.dislike);
 
-			const $readButtons = $('.fictop-mark-read-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fictop-button-mark-read[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]');
-			$readButtons.each(function(index) {
-				const $btn = $(this);
-				const wasRead = $btn.hasClass('fictop-button-marked-read') ||
-					$btn.hasClass('fictop-button-mark-readed') ||
-					$btn.hasClass('marked-read') ||
-					$btn.hasClass('is-markredd') ||
-					$btn.hasClass('read');
-				const serverRead = wasRead;
-				let isRead = false;
-				if (hasLocalRead) {
-					isRead = !!entry.read;
-				} else if (hasLocalReadSuppressed) {
-					isRead = false;
-				} else {
-					isRead = serverRead;
-				}
-				const $icon = $btn.find('.fictop-button-icon, .fictop-icon').first();
-				const hasCheckIcon = $icon.find('.fictop-read-check').length > 0;
-
-				if (isRead) {
-					$btn.addClass('fictop-button-marked-read marked-read is-markredd read');
-					$btn.removeClass('fictop-button-mark-readed');
-					$btn.find('.read-text').text($btn.data('read-text') || 'Read');
-					if (!hasCheckIcon) {
-						$icon.html('<span class="fictop-read-check" aria-hidden="true">&#10003;</span>');
-					}
-				} else {
-					$btn.removeClass('fictop-button-marked-read fictop-button-mark-readed marked-read is-markredd read');
-					$btn.find('.read-text').text($btn.data('unread-text') || 'Mark as Read');
-					if (hasCheckIcon || $icon.contents().length) {
-						$icon.html('');
-					}
-				}
-
-				if (animateRead && !wasRead && isRead) {
-					FictopInteractions.animateReadConfirm($btn);
-				}
-
-				if (index === 0) {
-				}
+			$('.fictop-button-mark-read[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').each(function() {
+				FictopInteractions.updateReadDisplay($(this), !!entry.read, { animate: animateRead });
 			});
-			const effectiveReadState = (hasLocalRead ? !!entry.read : (!hasLocalReadSuppressed && $readButtons.first().hasClass('fictop-button-marked-read')));
-			$('.fictop-read-indicator[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').toggleClass('fictop-read-indicator-read', effectiveReadState);
+			FictopInteractions.setState('read', chapterId, !!entry.read);
 
 			const rating = entry.rating ? parseFloat(entry.rating) : 0;
 			$('.fictop-rating-widget[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"] .fictop-rating-stars-half').each(function() {
 				fictopPreviewStars($(this), rating);
 				$(this).attr('data-rating', rating);
 			});
-
-			// Apply follow state for chapter-level follow button
-			$('.fictop-follow-button[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"], .fictop-button-follow[data-story-id="' + storyId + '"][data-chapter-id="' + chapterId + '"]').each(function() {
-				const $btn = $(this);
-				const isFollowed = !!entry.follow;
-				$btn.toggleClass('fictop-button-followed', isFollowed);
-				$btn.find('.follow-text').text(isFollowed ? ($btn.data('followed-text') || 'Followed') : ($btn.data('follow-text') || 'Follow'));
-			});
-
-			// Apply follow state for story-level follow button (chapter_id=0)
-			const storyEntry = FictopLocalStore.getChapter(storyId, 0) || {};
-			$('.fictop-follow-button[data-story-id="' + storyId + '"][data-chapter-id="0"], .fictop-button-follow[data-story-id="' + storyId + '"][data-chapter-id="0"]').each(function() {
-				const $btn = $(this);
-				const isFollowed = !!storyEntry.follow;
-				$btn.toggleClass('fictop-button-followed', isFollowed);
-				$btn.find('.follow-text').text(isFollowed ? ($btn.data('followed-text') || 'Followed') : ($btn.data('follow-text') || 'Follow'));
-			});
-
-			// Update badges
-			FictopInteractions.updateBadges();
 		}
 	};
 
@@ -3565,19 +3184,7 @@
 						$btn.attr('aria-label', isFeatured ? __('Unfeature story', 'fictopolis') : __('Feature story', 'fictopolis'));
 						$btn.attr('title', isFeatured ? __('Unfeature story', 'fictopolis') : __('Feature story', 'fictopolis'));
 
-						// Update star badge in the title
-						var $title = $btn.closest('.fictop-story-title-row').find('.fictop-story-title');
-						if ( isFeatured ) {
-							if ( ! $title.find('.fictop-featured-star').length ) {
-								$title.prepend('<span class="fictop-featured-star"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span></span>');
-						$title.find('.fictop-featured-star').attr({
-							'aria-label': __('Featured story', 'fictopolis'),
-							title: __('Featured', 'fictopolis')
-						});
-							}
-						} else {
-							$title.find('.fictop-featured-star').remove();
-						}
+						FictopInteractions.setState('featured', storyId, isFeatured);
 					} else {
 						var msg = response.data && response.data.message ? response.data.message : (fictopAjax.strings.error || 'An error occurred.');
 						FictopInteractions.showError(msg);

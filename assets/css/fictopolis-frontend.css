@@ -411,19 +411,7 @@ body.fictop-admin-bar-author-modal-open {
 
 /* --- Like / Dislike / Share — Tonal --- */
 
-/* Bookmark heart beat animation (chapter bookmarked state) */
-.fictop-button-icon .dashicons-heart,
-.fictop-icon .dashicons-heart {
-	display: inline-block;
-	transform-origin: center;
-}
-
-.fictop-button-icon.fictop-heart-beat,
-.fictop-icon.fictop-heart-beat {
-	display: inline-block;
-	transform-origin: center;
-}
-
+/* The icon beats when the reader follows or adds to the favorites */
 @keyframes fictop-heart-beat-3s {
 	0%   { transform: scale(1); filter: drop-shadow(0 0 0 rgb(185 48 48 / 0)); }
 	7%   { transform: scale(1.22); filter: drop-shadow(0 0 2px rgb(185 48 48 / 0.35)); }
@@ -441,15 +429,10 @@ body.fictop-admin-bar-author-modal-open {
 	100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(185 48 48 / 0)); }
 }
 
-.dashicons-heart.fictop-heart-beat {
-	animation: fictop-heart-beat-3s 3s cubic-bezier(0.22, 0.61, 0.36, 1);
-	will-change: transform, filter;
-}
-
-.fictop-button-icon.fictop-heart-beat,
-.fictop-icon.fictop-heart-beat {
-	animation: fictop-heart-beat-3s 3s cubic-bezier(0.22, 0.61, 0.36, 1);
-	will-change: transform, filter;
+@media (prefers-reduced-motion: no-preference) {
+	.fictop-button-icon .fictop-heart-beat {
+		animation: fictop-heart-beat-3s 3s cubic-bezier(0.22, 0.61, 0.36, 1);
+	}
 }
 
 /* Read confirm animation (check pop + subtle ring) */
@@ -2114,38 +2097,6 @@ input:disabled,
 	font-style: italic;
 }
 
-/* Action Buttons (Follow) */
-.fictop-follow-button {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 8px 16px;
-	border: 2px solid currentColor;
-	border-radius: var(--radius-md);
-	cursor: pointer;
-	font-size: 14px;
-	font-weight: 600;
-	transition: all 0.3s ease;
-}
-
-.fictop-follow-button:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 4px 8px color-mix(in srgb, var(--base-color) 20%, transparent);
-}
-
-.fictop-follow-button:active {
-	transform: translateY(0);
-}
-
-.fictop-follow-button:disabled {
-	opacity: 0.6;
-	cursor: not-allowed;
-}
-
-.fictop-follow-button .fictop-icon {
-	font-size: 16px;
-}
-
 /* Story Search Cards */
 .fictop-story-cards,
 .fictop-author-cards {
@@ -2713,54 +2664,26 @@ color: var(--color-text-muted);
 	flex-shrink: 0;
 }
 
-/* Read indicator — green checkmark, hidden until JS marks chapter as read */
-.fictop-read-indicator {
-	display: inline-block;
-	width: 14px;
-	height: 14px;
-	vertical-align: middle;
-	margin-right: 5px;
-	flex-shrink: 0;
-	opacity: 0;
-	transition: opacity 0.2s;
-	position: relative;
-	top: -5px;
-}
-
-.fictop-read-indicator::before {
-	content: '\2713';
-	font-size: 13px;
-	font-weight: 700;
-	line-height: 1;
-	color: var(--color-success);
-}
-
-.fictop-read-indicator.fictop-read-indicator-read {
-	opacity: 1;
-}
-
-/* Bookmarked badge inline in table */
-.fictop-badge-table {
-	display: inline-block;
-	font-size: 11px;
-	font-weight: 600;
-	padding: 1px 6px;
-	border-radius: var(--radius-lg);
-	background: var(--base-lighter);
-	color: var(--color-text-muted);
-	vertical-align: middle;
-	margin-left: 4px;
+/* What a story or chapter is for the reader: read, favorite, following, featured. */
+.fictop-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	color: inherit;
+	font-size: inherit;
+	font-weight: 400;
 	white-space: nowrap;
 }
 
-/* Follow/bookmarked heart icon inside chapter table — scale with the link text, no nudge needed (flex handles alignment) */
-.fictop-badge--icon.fictop-badge-table {
-	font-size: 1.45em;
-	top: 0;
-	background: transparent;
-	padding: 0;
-	border-radius: 0;
-	margin-left: 0;
+.fictop-state[hidden] {
+	display: none;
+}
+
+.fictop-state .dashicons {
+	width: 1.1em;
+	height: 1.1em;
+	font-size: 1.1em;
+	line-height: 1;
 }
 
 /* ============================================
@@ -3275,10 +3198,6 @@ html.fictop-reading-mode-open body {
 	line-height: 1;
 }
 
-:is(#fictop, html) .fictop-content-actions .fictop-button .fictop-text {
-	white-space: nowrap;
-}
-
 /* Separator */
 .fictop-actions-separator {
 	width: 2px;
@@ -3290,10 +3209,6 @@ html.fictop-reading-mode-open body {
 /* Shared tone map for content actions */
 .fictop-edit-button {
 	--fictop-content-action-tone: var(--accent-dark);
-}
-
-.fictop-follow-button {
-	--fictop-content-action-tone: var(--color-warning);
 }
 
 .fictop-like-button {
@@ -3312,7 +3227,6 @@ html.fictop-reading-mode-open body {
 	--fictop-content-action-tone: var(--color-error);
 }
 
-.fictop-follow-button,
 .fictop-like-button,
 .fictop-read-list-button,
 :is(#fictop, html) .fictop-mark-read-button,
@@ -3322,12 +3236,10 @@ html.fictop-reading-mode-open body {
 	border-color: var(--fictop-content-action-tone);
 }
 
-.fictop-follow-button:hover,
 .fictop-like-button:hover,
 .fictop-read-list-button:hover,
 :is(#fictop, html) .fictop-mark-read-button:hover,
 .fictop-report-button:hover,
-.fictop-follow-button.followed,
 .fictop-like-button.liked,
 .fictop-read-list-button.in-read-list,
 :is(#fictop, html) .fictop-mark-read-button.marked-read {
@@ -3448,9 +3360,9 @@ html.fictop-reading-mode-open body {
 	margin: 0 48px 16px 0;
 }
 
-/* Modal Styles for Follow Email and Report */
+/* Modal styles */
 .fictop-recaptcha-modal,
-.fictop-follow-email-modal,
+.fictop-subscribe-modal,
 .fictop-report-modal,
 .fictop-age-confirmation-modal,
 #fictop-mod-message-modal,
@@ -4461,103 +4373,6 @@ html.fictop-reading-mode-open body {
 	border-radius: var(--radius-lg);
 }
 
-.fictop-badge.read {
-	background: var(--color-success);
-	border-color: var(--color-success);
-	color: #fff;
-}
-
-/* Following + bookmarked badges (icon-only) */
-.fictop-badge--icon {
-    display: none;
-    background: transparent;
-    border: 0;
-    color: #b06c6c;
-    padding: 0;
-    margin-top: 0;
-    border-radius: 0;
-    font-size: 0.7em;
-    font-weight: 400;
-    line-height: 1;
-    vertical-align: middle;
-    position: relative;
-    top: -0.1em;
-}
-
-.fictop-badge--icon .dashicons {
-    width: 1em;
-    height: 1em;
-    font-size: 1em;
-    color: #b93030;
-    vertical-align: middle;
-}
-
-/* Story title icon alignment + spacing (featured + followed) */
-.fictop-story-title .fictop-featured-star,
-.fictop-story-title [data-badge-icon="following"] {
-	line-height: 1;
-	vertical-align: middle;
-}
-
-.fictop-story-title .fictop-featured-star {
-	margin-right: 0.28em;
-}
-
-.fictop-story-title [data-badge-icon="following"] {
-	font-size: 1em;
-	top: 0;
-	margin-right: 0.28em;
-}
-
-.fictop-story-title .fictop-featured-star .dashicons,
-.fictop-story-title [data-badge-icon="following"] .dashicons {
-	width: 1em;
-	height: 1em;
-	font-size: 1em;
-	line-height: 1;
-	vertical-align: middle;
-}
-
-/* Chapter header h1: flex layout so badges align perfectly with title text */
-
-.fictop-chapter-header .fictop-chapter-title [data-badge-icon="bookmarked"] {
-	flex-shrink: 0;
-	position: static;
-	top: auto;
-	margin-right: 0;
-	vertical-align: unset;
-	font-size: 0.65em;
-}
-
-.fictop-chapter-header .fictop-chapter-title [data-badge-icon="bookmarked"] .dashicons {
-	width: 1em;
-	height: 1em;
-	font-size: 1em;
-	vertical-align: middle;
-}
-
-.fictop-chapter-header .fictop-chapter-title .fictop-read-indicator {
-	flex-shrink: 0;
-	position: static;
-	top: auto;
-	width: auto;
-	height: auto;
-	margin-right: 0;
-	vertical-align: unset;
-	opacity: 0;
-}
-
-.fictop-chapter-header .fictop-chapter-title .fictop-read-indicator.fictop-read-indicator-read {
-	opacity: 1;
-}
-
-.fictop-chapter-header .fictop-chapter-title .fictop-read-indicator::before {
-	font-size: 0.65em;
-	line-height: 1;
-	position: relative;
-	top: -5px;
-}
-
 /* Story title link in chapter view — no underline, inherits color */
 .fictop-chapter-story-context {
 	margin: 0.15em 0 0;
@@ -4573,14 +4388,6 @@ html.fictop-reading-mode-open body {
 .fictop-story-title-link:hover,
 .fictop-story-title-link:focus {
 	text-decoration: underline;
-}
-
-/* Follow email modal description text */
-.fictop-follow-email-modal .fictop-modal-description {
-    margin: 0 0 16px;
-    color: var(--color-text-muted);
-    font-size: 14px;
-    line-height: 1.5;
 }
 
 .fictop-load-more-follows {
@@ -6362,8 +6169,7 @@ input:checked + .fictop-slider:before {
 	.comment-form-comment textarea {
 		transition: none;
 	}
-	.fictop-star,
-	.fictop-follow-button {
+	.fictop-star {
 		transition: none;
 	}
 	.fictop-notification-item,
@@ -6623,10 +6429,6 @@ input:checked + .fictop-slider:before {
 		grid-template-columns: 1fr;
 	}
 
-	.fictop-follow-button {
-		width: 100%;
-		justify-content: center;
-	}
 	.fictop-form-section h2 {
 		font-size: 20px;
 	}
@@ -6673,9 +6475,6 @@ input:checked + .fictop-slider:before {
 		border: 2px solid black;
 	}
 
-	.fictop-follow-button {
-		border: 2px solid black;
-	}
 	.fictop-notification-item {
 		border: 2px solid black;
 	}
@@ -6758,7 +6557,7 @@ input:checked + .fictop-slider:before {
 
 @media screen and (max-width: 600px) {
 	.fictop-recaptcha-modal,
-	.fictop-follow-email-modal,
+	.fictop-subscribe-modal,
 	.fictop-report-modal,
 	.fictop-age-confirmation-modal,
 	#fictop-mod-message-modal,
@@ -6910,29 +6709,7 @@ input:checked + .fictop-slider:before {
 	cursor: help;
 }
 
-/* Featured Stories - Star Badge */
-.fictop-featured-star {
-	display: inline-flex;
-	align-items: center;
-	color: #f5a623;
-	margin-right: 4px;
-	vertical-align: middle;
-}
-
-.fictop-featured-star .dashicons {
-	font-size: 1em;
-	width: 1em;
-	height: 1em;
-	line-height: 1;
-}
-
-.fictop-story-card-title .fictop-featured-star .dashicons {
-	font-size: 0.9em;
-	width: 0.9em;
-	height: 0.9em;
-}
-
-/* Star icon in the toggle button inherits button text color */
+/* Icon in the toggle button inherits button text color */
 .fictop-feature-toggle-btn .dashicons {
 	font-size: 16px;
 	width: 16px;
@@ -7174,14 +6951,14 @@ input:checked + .fictop-slider:before {
 }
 
 :is(#fictop, html) .fictop-button.secondary,
-:is(#fictop, html) .fictop-button:is(.fictop-button-follow, .fictop-button-share, .fictop-button-rss, .fictop-button-mark-read, .fictop-button-read-list, .fictop-button-like, .fictop-button-dislike, .fictop-report-button) {
+:is(#fictop, html) .fictop-button:is(.fictop-button-follow, .fictop-button-favorite, .fictop-button-subscribe, .fictop-button-share, .fictop-button-rss, .fictop-button-mark-read, .fictop-button-like, .fictop-button-dislike, .fictop-report-button) {
 	border-color: var(--fictop-line-strong);
 	background: transparent;
 	color: var(--color-text);
 }
 
 :is(#fictop, html) .fictop-button.secondary:hover,
-:is(#fictop, html) .fictop-button:is(.fictop-button-follow, .fictop-button-share, .fictop-button-rss, .fictop-button-mark-read, .fictop-button-read-list, .fictop-button-like, .fictop-button-dislike, .fictop-report-button):hover {
+:is(#fictop, html) .fictop-button:is(.fictop-button-follow, .fictop-button-favorite, .fictop-button-subscribe, .fictop-button-share, .fictop-button-rss, .fictop-button-mark-read, .fictop-button-like, .fictop-button-dislike, .fictop-report-button):hover {
 	border-color: var(--accent-dark);
 	background: var(--background);
 	color: var(--color-text);
@@ -7482,17 +7259,11 @@ a.fictop-botaozinho:hover,
 	overflow-wrap: anywhere;
 }
 
-.search-story-card-title [data-badge-icon="following"] {
-	position: static;
-	margin-right: 0.2em;
-	font-size: 1em;
-}
-
 .search-story-card-byline .fictop-story-author-avatar {
 	margin-right: 2px;
 }
 
-.search-story-card :is(.search-story-card-byline, .search-story-card-size) {
+.search-story-card :is(.search-story-card-byline, .search-story-card-size, .search-story-card-states) {
 	color: var(--color-text-muted);
 }
 
@@ -7504,6 +7275,12 @@ a.fictop-botaozinho:hover,
 
 .search-story-card-size span + span::before {
 	content: "· ";
+}
+
+.search-story-card-states {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 10px;
 }
 
 .search-story-card-facts {
@@ -7641,17 +7418,17 @@ a.fictop-botaozinho:hover,
 	font-weight: 600;
 }
 
-.fictop-story-dialog :is(.search-story-card-byline, .search-story-card-size) {
+.fictop-story-dialog :is(.search-story-card-byline, .search-story-card-size, .search-story-card-states) {
 	color: var(--color-text-muted);
 }
 
 /* Lines, because a flex box would stay beside the cover */
-.fictop-story-dialog :is(.search-story-card-size, .search-story-card-facts) {
+.fictop-story-dialog :is(.search-story-card-size, .search-story-card-states, .search-story-card-facts) {
 	display: block;
 	margin-bottom: 8px;
 }
 
-.fictop-story-dialog .search-story-card-facts > * {
+.fictop-story-dialog :is(.search-story-card-states, .search-story-card-facts) > * {
 	margin-right: 8px;
 }
 
@@ -7994,10 +7771,6 @@ ol.fictop-list-stories {
 	color: inherit;
 }
 
-.fictop-story-single .fictop-story-header :is(.fictop-badge--icon, .fictop-featured-star, .fictop-badge--icon .dashicons) {
-	color: inherit;
-}
-
 .fictop-story-header .fictop-botaozinho.status::before {
 	background: currentColor;
 }
@@ -8039,7 +7812,7 @@ ol.fictop-list-stories {
 	padding-inline: 28px;
 }
 
-.fictop-story-actions .fictop-page-dynamic-actions .fictop-button-follow {
+.fictop-story-actions .fictop-page-dynamic-actions :is(.fictop-button-follow, .fictop-button-subscribe) {
 	min-height: 50px;
 }
 
@@ -8199,10 +7972,6 @@ ol.fictop-list-stories {
 	.fictop-story-stats {
 		grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
 	}
-}
-
-.fictop-read-indicator:not(.fictop-read-indicator-read) {
-	display: none;
 }
 
 /* ============================================
@@ -8540,10 +8309,6 @@ ol.fictop-list-stories {
 	color: inherit;
 }
 
-.fictop-story-page--cover .fictop-story-header :is(.fictop-badge--icon, .fictop-badge--icon .dashicons) {
-	color: inherit;
-}
-
 .fictop-story-page--cover .fictop-badge--age {
 	border-color: #fff;
 	background: #fff;
@@ -8719,8 +8484,11 @@ ol.fictop-list-stories {
 
 .fictop-cht-cell {
 	display: flex;
-	align-items: center;
-	gap: 6px;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 10px;
+	color: var(--color-text-muted);
+	font-size: 14px;
 }
 
 .fictop-cht-link {
@@ -9025,9 +8793,20 @@ ol.fictop-list-stories {
 	font-size: 15px;
 }
 
-.fictop-chapter-meta > :not(:last-child)::after {
+.fictop-chapter-meta > * + *::before {
 	content: "\B7";
 	margin-inline: 7px;
+}
+
+/* The line wraps on phones, and a dot would start each new line. */
+@media (max-width: 600px) {
+	.fictop-chapter-page .fictop-chapter-meta {
+		gap: 2px 14px;
+	}
+
+	.fictop-chapter-meta > * + *::before {
+		content: none;
+	}
 }
 
 .fictop-chapter-page .fictop-lightbox-trigger {

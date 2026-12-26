@@ -11,11 +11,12 @@ This list contains every shortcode tag registered in the plugin.
 | [fic-story-title] | Shows the parent story title. On story/chapter pages it can also include the author/date meta and edit/status area. |
 | [fic-chapter-title] | Shows the chapter title, or falls back to Prologue/Chapter N/Epilogue when no custom title exists. |
 | [fic-chapter-published] | Shows the chapter publish date. |
-| [fic-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
+| [fic-chapter-updated] | Shows the chapter last-updated date (only when it changed after the day of its publication). |
 | [fic-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
 | [fic-chapter-image] | Shows the chapter image if one is set. |
 | [fic-chapter-label] | Shows "Chapter 1", "Prologue" or "Epilogue" when the chapter also has a title. |
 | [fic-chapter-length] | Shows the number of words and the reading time of the chapter. |
+| [fic-chapter-state] | Shows the words Read and Favorite, with an icon, when they are true for the current reader. |
 | [fic-chapter-translations] | Shows available translated versions of the current chapter (single link or language dropdown). |
 
 ## Story Metadata and Presentation
@@ -29,12 +30,12 @@ This list contains every shortcode tag registered in the plugin.
 | [fic-story-language] | Shows the story language label. |
 | [fic-story-status] | Shows a status badge (for example Ongoing/Completed, depending on taxonomy terms). |
 | [fic-story-published] | Shows story publication date. |
-| [fic-story-updated] | Shows story last modified date. |
+| [fic-story-updated] | Shows the date of the last update of the story, only when it changed after the day of its publication. |
 | [fic-story-word-count] | Shows total estimated words across published chapters. |
 | [fic-story-chapter-count] | Shows number of published chapters. |
 | [fic-story-view-count] | Shows story total views. |
 | [fic-story-like-count] | Shows story total likes. |
-| [fic-story-featured-badge] | Shows a Featured badge if the story is flagged as featured. |
+| [fic-story-featured-badge] | Shows the word Featured, with an icon, if the story is featured. |
 | [fic-story-cover] | Shows the cover of the story: its image, the cover that the author drew, or a plain one with the title. |
 | [fic-story-cover-small] | Shows a small cover that decorates the page, such as the blurred background of the story page. |
 | [fic-story-warnings] | Shows content warnings, optionally including age hints and a None declared state. |
@@ -104,7 +105,7 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fic-action-buttons] | Shows a context-aware action bar (for example follow/bookmark, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
+| [fic-action-buttons] | Shows a context-aware action bar (for example follow, or subscribe by email without an account, favorite on chapters, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
 | [fic-chapter-like-dislike] | Shows the like and dislike buttons on a chapter page. |
 
 ## Rankings, Counts, and Leaderboards
@@ -113,7 +114,7 @@ This list contains every shortcode tag registered in the plugin.
 | --- | --- |
 | [fic-story-rating] | Shows compact story average rating with vote count (or No ratings yet). |
 | [fic-top-rated-stories] | Shows Top Rated Stories cards list. |
-| [fic-story-follow-button] | Shows follow/unfollow button for a story. |
+| [fic-story-follow-button] | Shows the button to follow a story. Without an account it is a button to receive its new chapters by email. |
 | [fic-story-follow-count] | Shows follow count text for a story. |
 | [fic-most-followed-stories] | Shows leaderboard of most-followed stories. |
 | [fic-chapter-view-count] | Shows chapter views count text. |

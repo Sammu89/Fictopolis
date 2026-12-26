@@ -225,7 +225,7 @@ class Fictop_Shortcodes_Navigation {
 	 * Chapters list shortcode
 	 *
 	 * Renders a table of chapters with stats: views, words, rating, likes,
-	 * comments, and updated date. Badges (read, bookmarked) are driven by JS.
+	 * comments, and updated date. After the title, what the chapter is for the reader (read, favorite).
 	 *
 	 * [fic-story-chapter-list]
 	 *
@@ -252,6 +252,7 @@ class Fictop_Shortcodes_Navigation {
 			? Fictop_Interactions::batch_get_chapter_stats( $chapter_ids )
 			: array();
 
+		$states      = Fictop_Shortcodes_Chapter::get_states( $chapter_ids );
 		$date_format = get_option( 'date_format' );
 		$enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
 		$enable_likes = $enable_likes && Fictop_Display::shows( 'story', 'likes' );
@@ -305,9 +306,8 @@ class Fictop_Shortcodes_Navigation {
 
 			// Updated date.
 			$updated_datetime  = fictop_get_chapter_content_updated_date( $chapter_id );
-			$updated_timestamp = $updated_datetime ? strtotime( $updated_datetime ) : false;
-			$modified_datetime = $updated_timestamp ? gmdate( 'c', $updated_timestamp ) : '';
-			$modified_date     = $updated_timestamp ? wp_date( $date_format, $updated_timestamp ) : '';
+			$modified_datetime = (string) mysql2date( 'c', $updated_datetime, false );
+			$modified_date     = (string) mysql2date( $date_format, $updated_datetime );
 
 			// Rating display.
 			if ( $stats['rating_count'] > 0 ) {
@@ -318,28 +318,14 @@ class Fictop_Shortcodes_Navigation {
 
 			$output .= '<tr class="fictop-chapter-row">';
 
-			// Chapter title + inline badges (read checkmark + bookmarked, JS-driven).
-			$output .= '<td class="fictop-col-chapter"><div class="fictop-cht-cell">';
-			$output .= sprintf(
-				'<span class="fictop-badge fictop-badge--icon fictop-badge-table" data-badge-type="icon" data-badge-icon="bookmarked" data-badge-story-id="%1$d" data-badge-chapter-id="%2$d" style="display:none;" aria-label="%3$s" title="%3$s"><span class="dashicons dashicons-heart" aria-hidden="true"></span><span class="screen-reader-text">%4$s</span></span>',
-				absint( $story_id ),
-				absint( $chapter_id ),
-				esc_attr__( 'Bookmarked', 'fictopolis' ),
-				esc_html__( 'Bookmarked', 'fictopolis' )
-			);
+			// The version of the text, because a reader without an account read one of them.
+			$output .= sprintf( '<td class="fictop-col-chapter"><div class="fictop-cht-cell" data-story-id="%1$d" data-chapter-id="%2$d" data-read-revision="%3$s">', absint( $story_id ), absint( $chapter_id ), esc_attr( $updated_datetime ) );
 			$output .= sprintf(
 				'<a href="%s" class="fictop-cht-link">%s</a>',
 				esc_url( $permalink ),
 				esc_html( $display_title )
 			);
-			$output .= sprintf(
-				'<span class="fictop-read-indicator" data-story-id="%1$d" data-chapter-id="%2$d" data-read-revision="%3$s" aria-label="%4$s" title="%4$s"></span>',
-				absint( $story_id ),
-				absint( $chapter_id ),
-				esc_attr( fictop_get_chapter_content_updated_date( $chapter_id ) ),
-				esc_attr__( 'Read', 'fictopolis' )
-			);
-			$output .= '</div></td>';
+			$output .= $states[ $chapter_id ] . '</div></td>';
 
 			// Stats columns.
 			if ( Fictop_Display::shows( 'story', 'views' ) ) {

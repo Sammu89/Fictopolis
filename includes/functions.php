@@ -1384,6 +1384,35 @@ function fictop_get_button_content_markup( $label, $icon_class = '' ) {
 }
 
 /**
+ * Get the word that says what a story or chapter is for the reader, such as "Following", with a discreet icon.
+ *
+ * It goes in the line under the title, never inside the title. The button that changes it shows and hides it.
+ *
+ * @param string $state   State: 'featured', 'following', 'favorite' or 'read'.
+ * @param int    $post_id Story or chapter ID.
+ * @param bool   $is_on   Whether it shows now.
+ * @return string
+ */
+function fictop_get_state_html( $state, $post_id, $is_on ) {
+	$states = array(
+		'featured'  => array( 'awards', __( 'Featured', 'fictopolis' ) ),
+		'following' => array( 'bell', __( 'Following', 'fictopolis' ) ),
+		'favorite'  => array( 'heart', __( 'Favorite', 'fictopolis' ) ),
+		'read'      => array( 'yes', __( 'Read', 'fictopolis' ) ),
+	);
+	list( $icon, $label ) = $states[ $state ];
+
+	return sprintf(
+		'<span class="fictop-state" data-state="%1$s" data-post-id="%2$d"%3$s><span class="dashicons dashicons-%4$s" aria-hidden="true"></span>%5$s</span>',
+		esc_attr( $state ),
+		absint( $post_id ),
+		$is_on ? '' : ' hidden',
+		esc_attr( $icon ),
+		esc_html( $label )
+	);
+}
+
+/**
  * Get URL for the story archive (all stories)
  *
  * @return string The story archive URL.
@@ -5095,6 +5124,19 @@ function fictop_get_chapter_content_updated_date( $chapter_id ) {
 
 	$content_updated = (string) get_post_meta( $chapter_id, '_fictop_chapter_content_updated_date', true );
 	return $content_updated;
+}
+
+/**
+ * Check if a date of update is worth showing next to the date of publication.
+ *
+ * An update on the day of the publication does not count.
+ *
+ * @param string $published MySQL datetime.
+ * @param string $updated   MySQL datetime, in the same time zone.
+ * @return bool
+ */
+function fictop_is_updated_on_a_later_day( $published, $updated ) {
+	return substr( $updated, 0, 10 ) > substr( $published, 0, 10 );
 }
 
 /**

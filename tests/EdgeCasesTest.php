@@ -174,6 +174,13 @@ class EdgeCasesTest extends Fictop_Test_Case {
 		$this->assertSame( '2020-01-01 00:00:00', get_post_meta( $story_id, '_fictop_content_updated_date', true ) );
 	}
 
+	public function test_update_on_the_day_of_publication_does_not_count() {
+		$this->assertFalse( fictop_is_updated_on_a_later_day( '2026-05-01 08:00:00', '2026-05-01 23:59:00' ) );
+		$this->assertTrue( fictop_is_updated_on_a_later_day( '2026-05-01 23:59:00', '2026-05-02 00:01:00' ) );
+		$this->assertFalse( fictop_is_updated_on_a_later_day( '2026-05-01 08:00:00', '2026-04-01 08:00:00' ) );
+		$this->assertFalse( fictop_is_updated_on_a_later_day( '2026-05-01 08:00:00', '' ) );
+	}
+
 	public function test_story_needs_a_visible_chapter() {
 		$story_id   = $this->create_story( $this->author_id, 'Story', 'draft' );
 		$chapter_id = $this->create_chapter( $story_id, 1, 'draft' );

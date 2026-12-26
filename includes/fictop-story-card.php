@@ -447,17 +447,12 @@ function fictop_story_card_format_index_date( $mysql_datetime ) {
 		return '';
 	}
 
-	$timestamp = mysql2date( 'U', $mysql_datetime, false );
-	if ( ! $timestamp ) {
-		return '';
-	}
-
 	$date_format = get_option( 'date_format' );
 	if ( '' === $date_format ) {
 		$date_format = 'F j, Y';
 	}
 
-	return wp_date( $date_format, $timestamp );
+	return (string) mysql2date( $date_format, $mysql_datetime );
 }
 
 /**
@@ -822,11 +817,6 @@ function fictop_get_story_card_html( $story_id ) {
 	}
 	$published_raw = trim( (string) $card_index_data['published_date'] );
 	$updated_raw = trim( (string) $card_index_data['updated_date'] );
-	$published_timestamp = $published_raw ? (int) mysql2date( 'U', $published_raw, false ) : 0;
-	$updated_timestamp = $updated_raw ? (int) mysql2date( 'U', $updated_raw, false ) : 0;
-	if ( ! $published_timestamp && ! empty( $story->post_date ) ) {
-		$published_timestamp = (int) mysql2date( 'U', $story->post_date, false );
-	}
 
 	$story_date = fictop_story_card_format_index_date( $published_raw );
 	if ( '' === $story_date ) {
@@ -837,7 +827,7 @@ function fictop_get_story_card_html( $story_id ) {
 	if ( '' !== $story_date ) {
 		$dates[] = array( 'calendar-alt', __( 'Posted', 'fictopolis' ), $story_date );
 	}
-	if ( '' !== $updated_date && $updated_date !== $story_date && $updated_timestamp > $published_timestamp ) {
+	if ( '' !== $updated_date && fictop_is_updated_on_a_later_day( $published_raw ? $published_raw : $story->post_date, $updated_raw ) ) {
 		$dates[] = array( 'update', __( 'Updated', 'fictopolis' ), $updated_date );
 	}
 	$story_excerpt = trim( (string) $card_index_data['story_summary'] );
@@ -1107,6 +1097,11 @@ function fictop_get_story_card_html( $story_id ) {
 	$lists_use_rows = Fictop_Layouts::lists_use( 'rows' );
 	$shows_likes    = Fictop_Display::shows( 'list', 'likes' ) && Fictop_Settings::get_setting( 'enable_likes', true );
 
+	$states = Fictop_Featured_Stories::is_featured( $story_id ) ? fictop_get_state_html( 'featured', $story_id, true ) : '';
+	if ( Fictop_Follows::visitor_follows_story( $story_id ) ) {
+		$states .= fictop_get_state_html( 'following', $story_id, true );
+	}
+
 	// The card and the window of its details both start with these
 	ob_start();
 	?>
@@ -1138,11 +1133,6 @@ function fictop_get_story_card_html( $story_id ) {
 		<?php endif; ?>
 
 		<h2 class="fictop-story-card-title search-story-card-title">
-			<?php echo Fictop_Featured_Stories::render_star_badge( $story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
-			<span class="fictop-badge fictop-badge--icon" data-badge-type="icon" data-badge-icon="following" data-badge-story-id="<?php echo esc_attr( $story_id ); ?>" style="display:none;" aria-label="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>" title="<?php esc_attr_e( 'Following', 'fictopolis' ); ?>">
-				<span class="dashicons dashicons-heart" aria-hidden="true"></span>
-				<span class="screen-reader-text"><?php esc_html_e( 'Following', 'fictopolis' ); ?></span>
-			</span>
 			<a href="<?php echo esc_url( $story_url ); ?>"><?php echo esc_html( $story_title ); ?></a>
 		</h2>
 
@@ -1163,6 +1153,10 @@ function fictop_get_story_card_html( $story_id ) {
 					<span class="search-story-card-words" title="<?php echo esc_attr( $word_count_help ); ?>"><?php printf( /* translators: %s: number of words */ esc_html__( '%s words', 'fictopolis' ), esc_html( Fictop_Shortcodes::format_engagement_number( $word_count ) ) ); ?></span>
 				<?php endif; ?>
 			</p>
+		<?php endif; ?>
+
+		<?php if ( '' !== $states ) : ?>
+			<p class="search-story-card-states"><?php echo $states; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></p>
 		<?php endif; ?>
 
 		<div class="search-story-card-facts">
@@ -1205,7 +1199,7 @@ function fictop_get_story_card_html( $story_id ) {
 	$numbers = array(
 		'views'     => array( 'visibility', $story_views, $views_help, true ),
 		'likes'     => array( 'thumbs-up', $story_likes, $likes_help, $shows_likes ),
-		'followers' => array( 'heart', $story_follows, $follows_help, true ),
+		'followers' => array( 'bell', $story_follows, $follows_help, true ),
 	);
 	?>
 	<p class="search-story-card-numbers">
