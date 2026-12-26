@@ -6941,14 +6941,6 @@ msgstr "Pumili ng oras na kaunti ang bumibisita."
 msgid "Help to improve the plugin"
 msgstr "Tumulong na pagandahin ang plugin"
 
-#: includes/admin/class-fictop-options-admin.php:193
-msgid "Allow authors to invite co-authors."
-msgstr "Payagan ang mga may-akda na mag-imbita ng mga kasamang may-akda."
-
-#: includes/admin/class-fictop-options-admin.php:198
-msgid "Allow authors to put different stories in a reading order."
-msgstr "Payagan ang mga may-akda na pagsunod-sunurin ang iba't ibang kuwento ayon sa ayos ng pagbasa."
-
 #: includes/admin/class-fictop-options-admin.php:198
 msgid "When disabled, series are hidden but not deleted."
 msgstr "Kapag naka-off, nakatago ang mga serye pero hindi nabubura."
@@ -7005,10 +6997,6 @@ msgstr "Halimbawa: puwedeng isalin ng kahit sino ang kuwento, basta’t babanggi
 #: includes/admin/class-fictop-options-admin.php:225
 msgid "Images"
 msgstr "Mga larawan"
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Allow authors to add visible and invisible tags to their stories."
-msgstr "Payagan ang mga may-akda na magdagdag ng mga nakikita at nakatagong tag sa kanilang mga kuwento."
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -13693,3 +13681,19 @@ msgstr "Laging tinitingnan ng paghahanap ang mga pamagat, buod, may-akda, tag at
 #: includes/admin/class-fictop-options-admin.php:301
 msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
 msgstr "Sinasabi sa iyo ng mga mambabasa ang nilalamang lumalabag sa mga patakaran. Hayaan itong naka-on: hindi mo mababasa ang lahat, at sila ang unang nakakapansin."
+
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "An author can invite other people to write the same story. Each person has to accept."
+msgstr "Maaaring mag-imbita ang may-akda ng ibang tao para isulat ang parehong kuwento. Kailangang tanggapin ito ng bawat isa."
+
+#: includes/admin/class-fictop-options-admin.php:333
+msgid "Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like."
+msgstr "Inaayos ng mga may-akda ang iba’t ibang kuwento ayon sa dapat na pagkakasunod ng pagbasa. Iba ang mga koleksyon: mga listahan iyon na ginagawa ng sinumang mambabasa mula sa mga kuwentong gusto nila."
+
+#: includes/admin/class-fictop-options-admin.php:349
+msgid "Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search."
+msgstr "Mga salitang idinaragdag ng mga may-akda para madaling mahanap ang kuwento. Lumalabas sa pahina nito ang mga nakikita. Sa paghahanap lang gumagana ang mga hindi nakikita."
+
+#: includes/admin/class-fictop-options-admin.php:350
+msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
+msgstr "Halimbawa: lumalabas sa pahina ang \"paaralan ng mahika\", at ang \"paralan ng mahika\", na may mali, ay tumutulong lang sa nagta-type nang ganoon"

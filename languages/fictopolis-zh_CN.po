@@ -6921,14 +6921,6 @@ msgstr "请选择访问量较少的时间。"
 msgid "Help to improve the plugin"
 msgstr "帮助改进插件"
 
-#: includes/admin/class-fictop-options-admin.php:193
-msgid "Allow authors to invite co-authors."
-msgstr "允许作者邀请合著者。"
-
-#: includes/admin/class-fictop-options-admin.php:198
-msgid "Allow authors to put different stories in a reading order."
-msgstr "允许作者将不同的作品按阅读顺序排列。"
-
 #: includes/admin/class-fictop-options-admin.php:198
 msgid "When disabled, series are hidden but not deleted."
 msgstr "停用后，系列会被隐藏，但不会被删除。"
@@ -6985,10 +6977,6 @@ msgstr "例如：只要注明作者，任何人都可以翻译该作品"
 #: includes/admin/class-fictop-options-admin.php:225
 msgid "Images"
 msgstr "图片"
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Allow authors to add visible and invisible tags to their stories."
-msgstr "允许作者为作品添加可见和不可见的标签。"
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -13628,3 +13616,19 @@ msgstr "搜索始终会查找标题、简介、作者、标签和章节名称。
 #: includes/admin/class-fictop-options-admin.php:301
 msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
 msgstr "读者会向您举报违反规则的内容。建议保持开启：您不可能读完所有内容，而读者总是最先发现问题。"
+
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "An author can invite other people to write the same story. Each person has to accept."
+msgstr "作者可以邀请其他人共同写同一个故事。每个人都需要接受邀请。"
+
+#: includes/admin/class-fictop-options-admin.php:333
+msgid "Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like."
+msgstr "作者把不同的故事按阅读顺序排列。收藏集则不同：那是任何读者用自己喜欢的故事建立的列表。"
+
+#: includes/admin/class-fictop-options-admin.php:349
+msgid "Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search."
+msgstr "作者添加的词语，方便别人找到故事。可见标签显示在故事页面上，不可见标签只在搜索中起作用。"
+
+#: includes/admin/class-fictop-options-admin.php:350
+msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
+msgstr "例如：“魔法学校”显示在页面上，而写错的“魔法学笑”只帮助那样输入的人找到故事"

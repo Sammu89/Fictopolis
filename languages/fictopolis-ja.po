@@ -6921,14 +6921,6 @@ msgstr "訪問者の少ない時刻を選んでください。"
 msgid "Help to improve the plugin"
 msgstr "プラグインの改善に協力する"
 
-#: includes/admin/class-fictop-options-admin.php:193
-msgid "Allow authors to invite co-authors."
-msgstr "作者が共著者を招待できるようにします。"
-
-#: includes/admin/class-fictop-options-admin.php:198
-msgid "Allow authors to put different stories in a reading order."
-msgstr "作者が複数の作品を読む順に並べられるようにします。"
-
 #: includes/admin/class-fictop-options-admin.php:198
 msgid "When disabled, series are hidden but not deleted."
 msgstr "無効にすると、シリーズは非表示になりますが削除はされません。"
@@ -6985,10 +6977,6 @@ msgstr "例：作者名を示せば、誰でも作品を翻訳できる"
 #: includes/admin/class-fictop-options-admin.php:225
 msgid "Images"
 msgstr "画像"
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Allow authors to add visible and invisible tags to their stories."
-msgstr "作者が作品に、表示されるタグと表示されないタグを追加できるようにします。"
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -13628,3 +13616,19 @@ msgstr "検索は常にタイトル、あらすじ、作者、タグ、章の名
 #: includes/admin/class-fictop-options-admin.php:301
 msgid "Readers tell you about content that breaks the rules. Keep it on: you cannot read everything, and they are the first to notice."
 msgstr "読者がルールに反する内容を知らせてくれます。オンのままにしてください。すべてを読むことはできず、最初に気づくのは読者です。"
+
+#: includes/admin/class-fictop-options-admin.php:328
+msgid "An author can invite other people to write the same story. Each person has to accept."
+msgstr "作者は他の人を招待して、同じ作品を一緒に書けます。招待された人の承認が必要です。"
+
+#: includes/admin/class-fictop-options-admin.php:333
+msgid "Authors put different stories in the order in which they should be read. Collections are another thing: lists that any reader makes with the stories they like."
+msgstr "作者が複数の作品を読む順番に並べます。コレクションとは別のもので、そちらは読者が好きな作品を集めて作るリストです。"
+
+#: includes/admin/class-fictop-options-admin.php:349
+msgid "Words that authors add to help people find the story. The visible ones show on its page. The invisible ones only work in the search."
+msgstr "作品を見つけやすくするために作者が付ける言葉です。表示タグは作品のページに出ます。非表示タグは検索でだけ使われます。"
+
+#: includes/admin/class-fictop-options-admin.php:350
+msgid "Example: \"magic school\" shows on the page, and \"majic school\", with the mistake, only helps who types it that way"
+msgstr "例:「魔法学校」はページに表示され、入力ミスの「まほう学校」は、そう入力した人の検索にだけ役立ちます"
