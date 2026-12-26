@@ -155,6 +155,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] O primeiro capítulo publicado torna a história visível.
 - [x] Aviso do browser ao sair com alterações por guardar, no lugar do «Repor».
 - [x] Primeiro capítulo agendado: a história fica visível nessa data (1.0.92).
+- [x] Botões sem linha por baixo no hover (1.0.101).
 - [ ] No teste final: ver tudo num browser, correr os testes e traduzir os textos novos.
 
 ## 20. Capas desenhadas (1.0.93)

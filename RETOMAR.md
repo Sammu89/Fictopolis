@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.100**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.101**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.101, botões sem linha no hover:** o autor não quer linhas no hover dos botões. Uma só regra em `fictopolis-frontend.css`, na secção BUTTONS, também vence o tema. Um botão novo muda de cor ou de fundo, nunca ganha sublinhado.
 - **1.0.100, aviso no próprio perfil:** saiu, a pedido do autor. Fica só o botão de editar.
 - **1.0.99, favoritos no perfil:** aprovado pelo autor a partir de uma maquete. Separador «Favoritos» dentro de `[fic-author-works]`, com as histórias seguidas e os capítulos favoritos. Só a própria pessoa o vê, a não ser que ligue «Show my favorites on my profile» em Editar perfil (`Fictop_Follows::PUBLIC_META`). **Falta** ver num browser.
 - **1.0.98, procurar histórias nas coleções e nas séries:** aprovado pelo autor a partir de uma maquete. A procura por título ou autor está em `Fictop_Story_List` (`render_story_search()` e uma rota REST por tipo de lista) e em `assets/js/fictopolis-story-search.js`. Só mostra histórias visíveis, 8 de cada vez, e aceita também um link. **Falta** ver num browser, correr os testes e traduzir.
