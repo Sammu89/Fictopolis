@@ -60,6 +60,14 @@ class Fictop_Featured_Stories {
 	);
 
 	/**
+	 * Days that count as recent, how much the total of a story weighs next to them,
+	 * and how many stories of the same author can be featured.
+	 */
+	const RECENT_DAYS    = 30;
+	const TOTAL_WEIGHT   = 0.1;
+	const MAX_PER_AUTHOR = 2;
+
+	/**
 	 * Initialize hooks.
 	 *
 	 * @since 2.3.0
@@ -201,54 +209,95 @@ class Fictop_Featured_Stories {
 	}
 
 	/**
-	 * Calculate scores for all published stories from the search index.
+	 * Calculate the score of every published story: the last days, and a small part for all that it had before.
 	 *
 	 * @since 2.3.0
-	 * @return array Associative array of story_id => score.
+	 * @return array<int,float> Scores, by story.
 	 */
 	public static function calculate_scores() {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'fictop_story_search_index';
-		$weights = self::get_active_weights();
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$rows = $wpdb->get_results(
-			"SELECT story_id, comment_count, rating_avg_total, rating_count_total,
-					likes_total, view_count, follow_count
-			 FROM {$table}
+		$totals = $wpdb->get_results(
+			"SELECT story_id, comment_count AS comments, rating_avg_total AS average, rating_count_total AS ratings,
+					likes_total AS likes, view_count AS views, follow_count AS follows, views_month, views_month_stamp
+			 FROM {$wpdb->prefix}fictop_story_search_index
 			 WHERE story_status = 'publish'",
-			OBJECT
+			ARRAY_A
 		);
 
-		if ( empty( $rows ) ) {
-			return array();
-		}
+		$weights = self::get_active_weights();
+		$recent  = self::get_recent_numbers();
+		$month   = (int) wp_date( 'Ym' );
+		$scores  = array();
+		foreach ( $totals as $total ) {
+			$story_id = (int) $total['story_id'];
+			$numbers  = isset( $recent[ $story_id ] ) ? $recent[ $story_id ] : array();
+			// Views have no date. The plugin only counts them by month.
+			$numbers['views'] = $month === (int) $total['views_month_stamp'] ? $total['views_month'] : 0;
 
-		$scores = array();
-		foreach ( $rows as $row ) {
-			$score = 0;
-
-			if ( isset( $weights['comments'] ) ) {
-				$score += $weights['comments'] * log( 1 + (int) $row->comment_count, 2 );
-			}
-			if ( isset( $weights['ratings'] ) ) {
-				$score += $weights['ratings'] * (float) $row->rating_avg_total * log( 1 + (int) $row->rating_count_total, 2 );
-			}
-			if ( isset( $weights['likes'] ) ) {
-				$score += $weights['likes'] * log( 1 + (int) $row->likes_total, 2 );
-			}
-			if ( isset( $weights['views'] ) ) {
-				$score += $weights['views'] * log( 1 + (int) $row->view_count, 2 );
-			}
-			if ( isset( $weights['follows'] ) ) {
-				$score += $weights['follows'] * log( 1 + (int) $row->follow_count, 2 );
-			}
-
-			$scores[ (int) $row->story_id ] = $score;
+			$scores[ $story_id ] = self::get_score( $numbers, $weights ) + self::TOTAL_WEIGHT * self::get_score( $total, $weights );
 		}
 
 		return $scores;
+	}
+
+	/**
+	 * Get the comments, ratings, likes and followers of the last days.
+	 *
+	 * @return array<int,array<string,float>> Numbers, by story.
+	 */
+	private static function get_recent_numbers() {
+		global $wpdb;
+
+		$rows = array_merge(
+			$wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT IF( p.post_type = 'fictopolis_story', p.ID, p.post_parent ) AS story_id, i.interaction_type AS type, COUNT(*) AS number, AVG( i.value ) AS average
+					 FROM {$wpdb->prefix}fictop_interactions i
+					 INNER JOIN {$wpdb->posts} p ON p.ID = i.chapter_id
+					 WHERE i.interaction_type IN ( 'like', 'rating', 'follow' ) AND i.created_at >= DATE_SUB( NOW(), INTERVAL %d DAY )
+					 GROUP BY story_id, type",
+					self::RECENT_DAYS
+				),
+				ARRAY_A
+			),
+			$wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT IF( p.post_type = 'fictopolis_story', p.ID, p.post_parent ) AS story_id, 'comment' AS type, COUNT(*) AS number, 0 AS average
+					 FROM {$wpdb->comments} c
+					 INNER JOIN {$wpdb->posts} p ON p.ID = c.comment_post_ID
+					 WHERE p.post_type IN ( 'fictopolis_story', 'fictopolis_chapter' ) AND c.comment_approved = '1' AND c.comment_date_gmt >= %s
+					 GROUP BY story_id",
+					gmdate( 'Y-m-d H:i:s', time() - self::RECENT_DAYS * DAY_IN_SECONDS )
+				),
+				ARRAY_A
+			)
+		);
+
+		$numbers = array();
+		foreach ( $rows as $row ) {
+			$numbers[ (int) $row['story_id'] ][ $row['type'] . 's' ] = $row['number'];
+			if ( 'rating' === $row['type'] ) {
+				$numbers[ (int) $row['story_id'] ]['average'] = $row['average'];
+			}
+		}
+		return $numbers;
+	}
+
+	/**
+	 * Get the score of some numbers.
+	 *
+	 * @param array<string,float> $numbers Comments, ratings, average, likes, views and follows.
+	 * @param array<string,float> $weights Weights.
+	 * @return float
+	 */
+	private static function get_score( $numbers, $weights ) {
+		$score = 0;
+		foreach ( $weights as $key => $weight ) {
+			$points = $weight * log( 1 + (float) ( $numbers[ $key ] ?? 0 ), 2 );
+			$score += 'ratings' === $key ? $points * (float) ( $numbers['average'] ?? 0 ) : $points;
+		}
+		return $score;
 	}
 
 	/**
@@ -299,47 +348,51 @@ class Fictop_Featured_Stories {
 	}
 
 	/**
-	 * Select top stories by score, handling tie overflow at the cutoff.
+	 * Choose the stories with the best score, with a limit for each author.
+	 *
+	 * The ones tied with the last also enter.
 	 *
 	 * @since 2.3.0
-	 * @param array $scores      Associative array of story_id => score.
-	 * @param int   $max         Maximum auto slots.
-	 * @param array $exclude_ids Story IDs to exclude (manual picks).
-	 * @return array Array of story IDs to auto-feature.
+	 * @param array<int,float> $scores     Scores, by story.
+	 * @param int              $max        How many.
+	 * @param int[]            $manual_ids Stories that people chose. They count for the limit of their author.
+	 * @return int[] Stories.
 	 */
-	public static function select_top_stories( $scores, $max, $exclude_ids = array() ) {
-		// Remove excluded stories.
-		foreach ( $exclude_ids as $id ) {
-			unset( $scores[ $id ] );
-		}
-
-		if ( empty( $scores ) ) {
-			return array();
-		}
-
-		// If total published stories <= max, all are auto-featured.
-		if ( count( $scores ) <= $max ) {
-			return array_keys( $scores );
-		}
-
-		// Sort by score descending.
+	public static function select_top_stories( $scores, $max, $manual_ids = array() ) {
+		$scores = array_diff_key( $scores, array_flip( $manual_ids ) );
 		arsort( $scores );
+		_prime_post_caches( array_merge( array_keys( $scores ), $manual_ids ), false, false );
 
-		$sorted_ids    = array_keys( $scores );
-		$selected      = array_slice( $sorted_ids, 0, $max );
-		$cutoff_score  = $scores[ end( $selected ) ];
-
-		// Include any tied stories at the cutoff score.
-		foreach ( $sorted_ids as $story_id ) {
-			if ( in_array( $story_id, $selected, true ) ) {
+		$by_author = array_count_values( array_map( array( __CLASS__, 'get_author_id' ), $manual_ids ) );
+		$selected  = array();
+		$last      = 0;
+		foreach ( $scores as $story_id => $score ) {
+			if ( count( $selected ) >= $max && $last - $score >= 0.0001 ) {
+				break;
+			}
+			$author_id = self::get_author_id( $story_id );
+			$number    = isset( $by_author[ $author_id ] ) ? $by_author[ $author_id ] : 0;
+			if ( $number >= self::MAX_PER_AUTHOR ) {
 				continue;
 			}
-			if ( abs( $scores[ $story_id ] - $cutoff_score ) < 0.0001 ) {
-				$selected[] = $story_id;
+			$by_author[ $author_id ] = $number + 1;
+			$selected[]              = $story_id;
+			if ( count( $selected ) <= $max ) {
+				$last = $score;
 			}
 		}
 
 		return $selected;
+	}
+
+	/**
+	 * Get the author of a story.
+	 *
+	 * @param int $story_id Story.
+	 * @return int
+	 */
+	private static function get_author_id( $story_id ) {
+		return (int) get_post_field( 'post_author', $story_id );
 	}
 
 	/**

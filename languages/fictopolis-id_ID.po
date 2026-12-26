@@ -1388,10 +1388,6 @@ msgstr "Tambahkan ke menu"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "Semua menu di situs ini sudah memiliki item Fanfiction."
 
-#: includes/admin/class-fictop-options-admin.php:731
-msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
-msgstr "Situs ini tidak punya menu lain. Tema dapat memakai menu yang dibuat plugin, \"Fanfiction Automatic Menu\"."
-
 #: includes/admin/class-fictop-options-admin.php:121
 msgid "People"
 msgstr "Orang"
@@ -1403,10 +1399,6 @@ msgstr "Administrator dan moderator memilih, dengan tombol di halaman cerita."
 #: includes/admin/class-fictop-options-admin.php:122
 msgid "The plugin"
 msgstr "Plugin"
-
-#: includes/admin/class-fictop-options-admin.php:122
-msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
-msgstr "Setiap hari plugin memilih cerita dengan komentar, suara, suka, tayangan, dan pengikut terbaik."
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4291,10 +4283,6 @@ msgstr "Siapa yang memilih"
 msgid "How many the plugin chooses"
 msgstr "Jumlah yang dipilih plugin"
 
-#: includes/admin/class-fictop-options-admin.php:129
-msgid "If the last ones are tied, all of them show. The choices of people do not count."
-msgstr "Jika yang terakhir seri, semuanya tampil. Pilihan orang tidak dihitung."
-
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
 msgstr "Cerita yang dijadikan unggulan, satu per satu, dengan panah untuk berpindah."
@@ -6901,10 +6889,6 @@ msgstr "Akun"
 msgid "Visitors can create an account"
 msgstr "Pengunjung dapat membuat akun"
 
-#: includes/admin/class-fictop-options-admin.php:70
-msgid "Readers need an account to follow stories, and authors to publish them."
-msgstr "Pembaca perlu akun untuk mengikuti cerita, dan penulis untuk menerbitkannya."
-
 #: includes/admin/class-fictop-options-admin.php:75
 msgid "React to stories"
 msgstr "Menanggapi cerita"
@@ -7024,21 +7008,9 @@ msgstr "Contoh: siapa pun boleh menerjemahkan cerita, asalkan menyebut penulisny
 msgid "Images"
 msgstr "Gambar"
 
-#: includes/admin/class-fictop-options-admin.php:229
-msgid "Send images"
-msgstr "Kirim gambar"
-
-#: includes/admin/class-fictop-options-admin.php:230
-msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
-msgstr "Penulis dapat mengirim sampul dan foto profil dari perangkat mereka. Jika nonaktif, mereka hanya dapat memberikan alamat gambar yang ada di situs lain."
-
 #: includes/admin/class-fictop-options-admin.php:214
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "Izinkan penulis menambahkan tag terlihat dan tersembunyi pada ceritanya."
-
-#: includes/admin/class-fictop-options-admin.php:129
-msgid "Show share button on stories, chapters, and profiles."
-msgstr "Tampilkan tombol bagikan di cerita, bab, dan profil."
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -7132,10 +7104,6 @@ msgstr "Anda bisa:"
 #: includes/class-fictop-customize-control.php:87
 msgid "You cannot:"
 msgstr "Anda tidak bisa:"
-
-#: includes/admin/class-fictop-options-admin.php:719
-msgid "Add Fanfiction to my menu"
-msgstr "Tambahkan Fanfiction ke menu saya"
 
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
@@ -10109,6 +10077,7 @@ msgstr "Tandai sudah dibaca"
 msgid "Read"
 msgstr "Sudah dibaca"
 
+#: includes/admin/class-fictop-options-admin.php:161
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:755
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
 msgid "Share"
@@ -13130,14 +13099,6 @@ msgstr "Komentar dan suara awalnya nonaktif. Anda dapat mengaktifkannya kapan sa
 msgid "For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account."
 msgstr "Untuk situs berisi cerita satu orang yang tidak ingin membukanya untuk komunitas. Semua orang dapat membaca, tanpa akun."
 
-#: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
-msgstr "Tidak ada yang dihapus. Anda dapat kembali ke komunitas di Pengaturan > Penulis, lalu memilih lagi apakah ingin ada komentar dan suka."
-
-#: includes/admin/class-fictop-options-admin.php:178
-msgid "Individual Use"
-msgstr "Penggunaan pribadi"
-
 #: includes/admin/class-fictop-options-admin.php:182
 msgid "Only I publish on this site"
 msgstr "Hanya saya yang menerbitkan di situs ini"
@@ -13662,3 +13623,71 @@ msgstr "Shortcode:"
 #, php-format
 msgid "The plugin needs these statuses, and they are missing: %s."
 msgstr "Plugin memerlukan status ini, tetapi tidak ada: %s."
+
+#: includes/admin/class-fictop-options-admin.php:129
+msgid "Every day it chooses the stories with the most comments, votes, likes, views and followers in the last 30 days. What they had before counts a little."
+msgstr "Setiap hari plugin memilih cerita dengan komentar, suara, suka, tampilan, dan pengikut terbanyak dalam 30 hari terakhir. Yang didapat sebelumnya dihitung sedikit."
+
+#: includes/admin/class-fictop-options-admin.php:136
+msgid "At most two stories of the same author. If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "Paling banyak dua cerita dari penulis yang sama. Jika yang terakhir seri, semuanya ditampilkan. Pilihan orang tidak dihitung."
+
+#: includes/admin/class-fictop-options-admin.php:151
+msgid "Readers need an account to follow stories, and authors to publish them. When it is off, the links to create an account disappear, and people who already have one can still log in."
+msgstr "Pembaca perlu akun untuk mengikuti cerita, dan penulis untuk menerbitkannya. Jika dimatikan, tautan untuk membuat akun hilang, dan orang yang sudah punya akun tetap bisa masuk."
+
+#: includes/admin/class-fictop-options-admin.php:166
+msgid "On stories, chapters and profiles. It opens the sharing menu of the phone or computer of each person. When there is none, as in Firefox on computers or on sites without https, it copies the address."
+msgstr "Pada cerita, bab, dan profil. Tombol ini membuka menu berbagi di ponsel atau komputer setiap orang. Jika tidak ada, seperti di Firefox pada komputer atau di situs tanpa https, alamatnya disalin."
+
+#: includes/admin/class-fictop-options-admin.php:175
+msgid "Keep images on this site"
+msgstr "Simpan gambar di situs ini"
+
+#: includes/admin/class-fictop-options-admin.php:176
+msgid "People can send covers and profile pictures from their device, and they take space on your server. When it is off, they can only give the address of an image that is on another site."
+msgstr "Orang bisa mengirim sampul dan foto profil dari perangkat mereka, dan gambar itu memakai ruang di server Anda. Jika dimatikan, mereka hanya bisa memberi alamat gambar yang ada di situs lain."
+
+#: includes/admin/class-fictop-options-admin.php:193
+msgid "The plugin changes the status of these stories by itself, once a day."
+msgstr "Plugin mengubah status cerita ini sendiri, sekali sehari."
+
+#: includes/admin/class-fictop-options-admin.php:785
+msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
+msgstr "Tautan muncul dan hilang sendiri. Misalnya, tautan masuk hanya untuk orang yang belum masuk."
+
+#: includes/admin/class-fictop-options-admin.php:789
+msgid "Use the menu of the plugin"
+msgstr "Gunakan menu plugin"
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:794
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Editor, click on the menu of the site and choose it."
+msgstr "Namanya \"%s\". Di WordPress, buka Tampilan > Editor, klik menu situs, lalu pilih menu ini."
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:797
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Menus, choose it and say where your theme shows it."
+msgstr "Namanya \"%s\". Di WordPress, buka Tampilan > Menu, pilih menu ini, lalu tentukan di mana tema menampilkannya."
+
+#: includes/admin/class-fictop-options-admin.php:805
+msgid "Open the menus"
+msgstr "Buka menu"
+
+#: includes/admin/class-fictop-options-admin.php:811
+msgid "Join it to a menu that you already have"
+msgstr "Gabungkan ke menu yang sudah ada"
+
+#: includes/admin/class-fictop-options-admin.php:812
+msgid "Your menu gets a new item, \"Fanfiction\", with the links of the plugin inside. You can move or remove it in WordPress."
+msgstr "Menu Anda mendapat item baru, \"Fanfiction\", berisi tautan plugin. Anda bisa memindahkan atau menghapusnya di WordPress."
+
+#: includes/admin/class-fictop-options-admin.php:814
+msgid "This site has no other menus."
+msgstr "Situs ini tidak punya menu lain."
+
+#: includes/class-fictop-individual-mode.php:156
+msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
+msgstr "Tidak ada yang dihapus. Anda dapat kembali ke komunitas di Pengaturan > Umum, lalu memilih lagi apakah ingin ada komentar dan suka."

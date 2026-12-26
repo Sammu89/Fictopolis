@@ -82,7 +82,7 @@ class Fictop_Options_Admin {
 						'text'   => __( 'The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page.', 'fictopolis' ),
 					);
 				}
-				return array(
+				$sections = array(
 					'first'    => array(
 						'title'   => __( 'What opens first', 'fictopolis' ),
 						'link'    => array( Fictop_Customizer::get_url( 'home' ), __( 'Choose the blocks of the home page', 'fictopolis' ) ),
@@ -126,14 +126,14 @@ class Fictop_Options_Admin {
 								'label'   => __( 'Who chooses them', 'fictopolis' ),
 								'choices' => array(
 									'manual'    => array( __( 'People', 'fictopolis' ), __( 'Administrators and moderators choose, with a button on the page of the story.', 'fictopolis' ) ),
-									'automatic' => array( __( 'The plugin', 'fictopolis' ), __( 'Every day it chooses the stories with the best comments, votes, likes, views and followers.', 'fictopolis' ) ),
+									'automatic' => array( __( 'The plugin', 'fictopolis' ), __( 'Every day it chooses the stories with the most comments, votes, likes, views and followers in the last 30 days. What they had before counts a little.', 'fictopolis' ) ),
 									'both'      => array( __( 'Both', 'fictopolis' ), __( 'The choices of people always show, and the plugin adds others.', 'fictopolis' ) ),
 								),
 							),
 							'featured_count' => array(
 								'type'   => 'numbers',
 								'label'  => __( 'How many the plugin chooses', 'fictopolis' ),
-								'text'   => __( 'If the last ones are tied, all of them show. The choices of people do not count.', 'fictopolis' ),
+								'text'   => __( 'At most two stories of the same author. If the last ones are tied, all of them show. The choices of people do not count.', 'fictopolis' ),
 								'fields' => array(
 									'featured_max_count' => __( 'featured stories', 'fictopolis' ),
 								),
@@ -141,10 +141,6 @@ class Fictop_Options_Admin {
 						),
 					),
 					'adult'    => self::get_adult_section(),
-				);
-
-			case 'readers':
-				$sections = array(
 					'accounts' => array(
 						'title'   => __( 'Accounts', 'fictopolis' ),
 						'options' => array(
@@ -152,10 +148,75 @@ class Fictop_Options_Admin {
 								'type'   => 'switch',
 								'option' => 'users_can_register',
 								'label'  => __( 'Visitors can create an account', 'fictopolis' ),
-								'text'   => __( 'Readers need an account to follow stories, and authors to publish them.', 'fictopolis' ),
+								'text'   => __( 'Readers need an account to follow stories, and authors to publish them. When it is off, the links to create an account disappear, and people who already have one can still log in.', 'fictopolis' ),
+							),
+							'individual_mode'    => array(
+								'type'   => 'switch',
+								'label'  => __( 'Only I publish on this site', 'fictopolis' ),
+								'render' => array( 'Fictop_Individual_Mode', 'render_settings' ),
 							),
 						),
 					),
+					'share'    => array(
+						'title'   => __( 'Share', 'fictopolis' ),
+						'options' => array(
+							'enable_share' => array(
+								'type'  => 'switch',
+								'label' => __( 'Share button', 'fictopolis' ),
+								'text'  => __( 'On stories, chapters and profiles. It opens the sharing menu of the phone or computer of each person. When there is none, as in Firefox on computers or on sites without https, it copies the address.', 'fictopolis' ),
+							),
+						),
+					),
+					'images'   => array(
+						'title'   => __( 'Images', 'fictopolis' ),
+						'options' => array(
+							'enable_image_uploads' => array(
+								'type'  => 'switch',
+								'label' => __( 'Keep images on this site', 'fictopolis' ),
+								'text'  => __( 'People can send covers and profile pictures from their device, and they take space on your server. When it is off, they can only give the address of an image that is on another site.', 'fictopolis' ),
+							),
+							'image_upload_max'     => array(
+								'type'   => 'size',
+								'parent' => 'enable_image_uploads',
+								'label'  => __( 'Maximum image size', 'fictopolis' ),
+								/* translators: %s: server upload limit, e.g. "8 MB" */
+								'text'   => sprintf( __( 'Larger images are refused. Your server accepts files up to %s.', 'fictopolis' ), size_format( wp_max_upload_size() ) ),
+								'units'  => array(
+									'kb' => 'KB',
+									'mb' => 'MB',
+								),
+							),
+						),
+					),
+					'inactive' => array(
+						'title'   => __( 'Stories without new chapters', 'fictopolis' ),
+						'text'    => __( 'The plugin changes the status of these stories by itself, once a day.', 'fictopolis' ),
+						'options' => array(
+							'hiatus_threshold'    => array(
+								'type'  => 'duration',
+								'label' => __( 'Mark as "On Hiatus"', 'fictopolis' ),
+								'text'  => __( 'How long an ongoing story can go without changes.', 'fictopolis' ),
+								'units' => self::get_time_units(),
+							),
+							'abandoned_threshold' => array(
+								'type'  => 'duration',
+								'label' => __( 'Mark as "Abandoned"', 'fictopolis' ),
+								'text'  => __( 'How long a story on hiatus can go without changes.', 'fictopolis' ),
+								'units' => self::get_time_units(),
+							),
+						),
+					),
+				);
+
+				// "Membership" is an option of WordPress, and in a network it belongs to the network.
+				// In individual use it is closed, and what is hidden is not in the form, so its value comes back with the community.
+				if ( $is_individual || is_multisite() || ! current_user_can( 'manage_options' ) ) {
+					unset( $sections['accounts']['options']['users_can_register'] );
+				}
+				return $sections;
+
+			case 'readers':
+				$sections = array(
 					'react'    => array(
 						'title'   => __( 'React to stories', 'fictopolis' ),
 						'options' => array(
@@ -208,11 +269,6 @@ class Fictop_Options_Admin {
 								'label' => __( 'Reading mode', 'fictopolis' ),
 								'text'  => __( 'Show a button on chapters that hides everything except the text.', 'fictopolis' ),
 							),
-							'enable_share'               => array(
-								'type'  => 'switch',
-								'label' => __( 'Share button', 'fictopolis' ),
-								'text'  => __( 'Show share button on stories, chapters, and profiles.', 'fictopolis' ),
-							),
 							'enable_feeds'               => array(
 								'type'    => 'switch',
 								'label'   => __( 'News by RSS', 'fictopolis' ),
@@ -249,26 +305,12 @@ class Fictop_Options_Admin {
 
 				// What is hidden is not in the form either, so its value comes back with the community.
 				if ( $is_individual ) {
-					unset( $sections['accounts'], $sections['safety'] );
-				}
-				// "Membership" is an option of WordPress, and in a network it belongs to the network.
-				if ( is_multisite() || ! current_user_can( 'manage_options' ) ) {
-					unset( $sections['accounts'] );
+					unset( $sections['safety'] );
 				}
 				return $sections;
 
 			case 'authors':
 				$sections = array(
-					'individual' => array(
-						'title'   => __( 'Individual Use', 'fictopolis' ),
-						'options' => array(
-							'individual_mode' => array(
-								'type'   => 'switch',
-								'label'  => __( 'Only I publish on this site', 'fictopolis' ),
-								'render' => array( 'Fictop_Individual_Mode', 'render_settings' ),
-							),
-						),
-					),
 					'write'      => array(
 						'title'   => __( 'Write', 'fictopolis' ),
 						'options' => array(
@@ -303,44 +345,6 @@ class Fictop_Options_Admin {
 								'label'   => __( 'Licence', 'fictopolis' ),
 								'text'    => __( 'Allow authors to set a licence for their stories.', 'fictopolis' ),
 								'example' => __( 'Example: anyone can translate the story, if they name the author', 'fictopolis' ),
-							),
-						),
-					),
-					'images'     => array(
-						'title'   => __( 'Images', 'fictopolis' ),
-						'options' => array(
-							'enable_image_uploads' => array(
-								'type'  => 'switch',
-								'label' => __( 'Send images', 'fictopolis' ),
-								'text'  => __( 'Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site.', 'fictopolis' ),
-							),
-							'image_upload_max'     => array(
-								'type'   => 'size',
-								'parent' => 'enable_image_uploads',
-								'label'  => __( 'Maximum image size', 'fictopolis' ),
-								/* translators: %s: server upload limit, e.g. "8 MB" */
-								'text'   => sprintf( __( 'Larger images are refused. Your server accepts files up to %s.', 'fictopolis' ), size_format( wp_max_upload_size() ) ),
-								'units'  => array(
-									'kb' => 'KB',
-									'mb' => 'MB',
-								),
-							),
-						),
-					),
-					'inactive'   => array(
-						'title'   => __( 'Stories without new chapters', 'fictopolis' ),
-						'options' => array(
-							'hiatus_threshold'    => array(
-								'type'  => 'duration',
-								'label' => __( 'Mark as "On Hiatus"', 'fictopolis' ),
-								'text'  => __( 'How long an ongoing story can go without changes.', 'fictopolis' ),
-								'units' => self::get_time_units(),
-							),
-							'abandoned_threshold' => array(
-								'type'  => 'duration',
-								'label' => __( 'Mark as "Abandoned"', 'fictopolis' ),
-								'text'  => __( 'How long a story on hiatus can go without changes.', 'fictopolis' ),
-								'units' => self::get_time_units(),
 							),
 						),
 					),
@@ -613,6 +617,7 @@ class Fictop_Options_Admin {
 		<?php
 		if ( 'general' === $tab ) {
 			self::render_menu();
+			self::render_wizard();
 		} elseif ( 'advanced' === $tab ) {
 			self::render_actions();
 		}
@@ -766,35 +771,91 @@ class Fictop_Options_Admin {
 	}
 
 	/**
-	 * Show the option that adds the links of the plugin to a menu of the site. It is a form of its own.
+	 * Show the menu of the plugin, and add its links to another menu of the site. It is a form of its own.
 	 *
 	 * @return void
 	 */
 	private static function render_menu() {
+		$is_block_theme = wp_is_block_theme();
+		$menus_url      = $is_block_theme ? admin_url( 'site-editor.php?path=/navigation' ) : admin_url( 'nav-menus.php' );
 		?>
 		<div class="fictop-panel" id="fictop-menu">
 			<div class="fictop-panel-title">
-				<h2><?php esc_html_e( 'Add Fanfiction to my menu', 'fictopolis' ); ?></h2>
+				<h2><?php esc_html_e( 'Menu', 'fictopolis' ); ?></h2>
+				<p><?php esc_html_e( 'The links show and hide by themselves. For example, "Login" is only for people who are not logged in.', 'fictopolis' ); ?></p>
 			</div>
-			<form class="fictop-panel-body" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fictop_add_to_menu">
-				<?php wp_nonce_field( 'fictop_add_to_menu' ); ?>
-				<?php if ( Fictop_Menu::get_available_menus() ) : ?>
-					<label class="screen-reader-text" for="fictop_menu_id"><?php esc_html_e( 'Menu', 'fictopolis' ); ?></label>
-					<?php Fictop_Menu::render_menu_select(); ?>
-					<p><button type="submit" class="button"><?php esc_html_e( 'Add to the menu', 'fictopolis' ); ?></button></p>
-				<?php elseif ( Fictop_Menu::get_site_menus() ) : ?>
-					<p><?php esc_html_e( 'All the menus of this site already have the Fanfiction items.', 'fictopolis' ); ?></p>
-				<?php else : ?>
-					<p><?php esc_html_e( 'This site has no other menus. The theme can use the one that the plugin created, "Fanfiction Automatic Menu".', 'fictopolis' ); ?></p>
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Use the menu of the plugin', 'fictopolis' ); ?></strong>
+					<p>
+						<?php
+						if ( $is_block_theme ) {
+							/* translators: %s: name of the menu */
+							$text = __( 'It is called "%s". In WordPress, open Appearance > Editor, click on the menu of the site and choose it.', 'fictopolis' );
+						} else {
+							/* translators: %s: name of the menu */
+							$text = __( 'It is called "%s". In WordPress, open Appearance > Menus, choose it and say where your theme shows it.', 'fictopolis' );
+						}
+						echo esc_html( sprintf( $text, Fictop_Menu::NAME ) );
+						?>
+					</p>
+				</div>
+				<?php if ( current_user_can( 'edit_theme_options' ) ) : ?>
+					<div class="fictop-option-control">
+						<a href="<?php echo esc_url( $menus_url ); ?>" class="button"><?php esc_html_e( 'Open the menus', 'fictopolis' ); ?></a>
+					</div>
 				<?php endif; ?>
-			</form>
+			</div>
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Join it to a menu that you already have', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'Your menu gets a new item, "Fanfiction", with the links of the plugin inside. You can move or remove it in WordPress.', 'fictopolis' ); ?></p>
+					<?php if ( ! Fictop_Menu::get_site_menus() ) : ?>
+						<p><?php esc_html_e( 'This site has no other menus.', 'fictopolis' ); ?></p>
+					<?php elseif ( ! Fictop_Menu::get_available_menus() ) : ?>
+						<p><?php esc_html_e( 'All the menus of this site already have the Fanfiction items.', 'fictopolis' ); ?></p>
+					<?php endif; ?>
+				</div>
+				<?php if ( Fictop_Menu::get_available_menus() ) : ?>
+					<form class="fictop-option-control" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="fictop_add_to_menu">
+						<?php wp_nonce_field( 'fictop_add_to_menu' ); ?>
+						<label class="screen-reader-text" for="fictop_menu_id"><?php esc_html_e( 'Menu', 'fictopolis' ); ?></label>
+						<?php Fictop_Menu::render_menu_select(); ?>
+						<button type="submit" class="button"><?php esc_html_e( 'Add to the menu', 'fictopolis' ); ?></button>
+					</form>
+				<?php endif; ?>
+			</div>
 		</div>
 		<?php
 	}
 
 	/**
-	 * Show the actions of the advanced tab. Only WordPress administrators repeat the wizard or delete everything.
+	 * Show the way back to the wizard. Only WordPress administrators repeat it.
+	 *
+	 * @return void
+	 */
+	private static function render_wizard() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		?>
+		<div class="fictop-panel">
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Go back to the setup wizard', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'Repeats the questions of the installation. Your stories are not deleted.', 'fictopolis' ); ?></p>
+				</div>
+				<div class="fictop-option-control">
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictop-setup-wizard' ) ); ?>" class="button"><?php esc_html_e( 'Open the wizard', 'fictopolis' ); ?></a>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show the actions of the advanced tab. Only WordPress administrators delete everything.
 	 *
 	 * @return void
 	 */
@@ -823,15 +884,6 @@ class Fictop_Options_Admin {
 				<?php Fictop_Health::render_button( __( 'Repair', 'fictopolis' ) ); ?>
 			</div>
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
-				<div class="fictop-option">
-					<div class="fictop-option-text">
-						<strong><?php esc_html_e( 'Go back to the setup wizard', 'fictopolis' ); ?></strong>
-						<p><?php esc_html_e( 'Repeats the questions of the installation. Your stories are not deleted.', 'fictopolis' ); ?></p>
-					</div>
-					<div class="fictop-option-control">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictop-setup-wizard' ) ); ?>" class="button"><?php esc_html_e( 'Open the wizard', 'fictopolis' ); ?></a>
-					</div>
-				</div>
 				<div class="fictop-option fictop-option--danger">
 					<div class="fictop-option-text">
 						<strong><?php esc_html_e( 'Delete everything', 'fictopolis' ); ?></strong>

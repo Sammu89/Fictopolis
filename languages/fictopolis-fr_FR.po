@@ -1390,10 +1390,6 @@ msgstr "Ajouter au menu"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "Tous les menus de ce site contiennent déjà les éléments Fanfiction."
 
-#: includes/admin/class-fictop-options-admin.php:731
-msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
-msgstr "Ce site n’a pas d’autre menu. Le thème peut utiliser celui que l’extension a créé, « Fanfiction Automatic Menu »."
-
 #: includes/admin/class-fictop-options-admin.php:121
 msgid "People"
 msgstr "Des personnes"
@@ -1405,10 +1401,6 @@ msgstr "Les administrateurs et les modérateurs choisissent, avec un bouton sur 
 #: includes/admin/class-fictop-options-admin.php:122
 msgid "The plugin"
 msgstr "L’extension"
-
-#: includes/admin/class-fictop-options-admin.php:122
-msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
-msgstr "Chaque jour, elle choisit les histoires avec les meilleurs commentaires, votes, mentions J’aime, vues et abonnés."
 
 #. translators: %d: pending reports count.
 #: includes/class-fictop-admin.php:1032
@@ -4293,10 +4285,6 @@ msgstr "Qui les choisit"
 msgid "How many the plugin chooses"
 msgstr "Combien l’extension en choisit"
 
-#: includes/admin/class-fictop-options-admin.php:129
-msgid "If the last ones are tied, all of them show. The choices of people do not count."
-msgstr "Si les dernières sont à égalité, elles s’affichent toutes. Les choix des personnes ne comptent pas."
-
 #: includes/class-fictop-home.php:52
 msgid "The stories marked as featured, one at a time, with arrows to go through them."
 msgstr "Les histoires mises en avant, une à la fois, avec des flèches pour passer de l’une à l’autre."
@@ -6903,10 +6891,6 @@ msgstr "Comptes"
 msgid "Visitors can create an account"
 msgstr "Les visiteurs peuvent créer un compte"
 
-#: includes/admin/class-fictop-options-admin.php:70
-msgid "Readers need an account to follow stories, and authors to publish them."
-msgstr "Les lecteurs ont besoin d’un compte pour suivre des histoires, et les auteurs pour les publier."
-
 #: includes/admin/class-fictop-options-admin.php:75
 msgid "React to stories"
 msgstr "Réagir aux histoires"
@@ -7026,21 +7010,9 @@ msgstr "Exemple : tout le monde peut traduire l’histoire, à condition de cite
 msgid "Images"
 msgstr "Images"
 
-#: includes/admin/class-fictop-options-admin.php:229
-msgid "Send images"
-msgstr "Envoyer des images"
-
-#: includes/admin/class-fictop-options-admin.php:230
-msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
-msgstr "Les auteurs peuvent envoyer des couvertures et des photos de profil depuis leur appareil. Si l’option est désactivée, ils peuvent seulement donner l’adresse d’une image qui se trouve sur un autre site."
-
 #: includes/admin/class-fictop-options-admin.php:214
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr "Permettre aux auteurs d’ajouter des étiquettes visibles et invisibles à leurs histoires."
-
-#: includes/admin/class-fictop-options-admin.php:129
-msgid "Show share button on stories, chapters, and profiles."
-msgstr "Afficher le bouton de partage sur les histoires, les chapitres et les profils."
 
 #: includes/admin/class-fictop-options-admin.php:133
 msgid "News by RSS"
@@ -7134,10 +7106,6 @@ msgstr "Vous pouvez :"
 #: includes/class-fictop-customize-control.php:87
 msgid "You cannot:"
 msgstr "Vous ne pouvez pas :"
-
-#: includes/admin/class-fictop-options-admin.php:719
-msgid "Add Fanfiction to my menu"
-msgstr "Ajouter Fanfiction à mon menu"
 
 #: includes/admin/class-fictop-options-admin.php:604
 #: includes/class-fictop-wizard.php:93
@@ -10113,6 +10081,7 @@ msgstr "Marquer comme lu"
 msgid "Read"
 msgstr "Lu"
 
+#: includes/admin/class-fictop-options-admin.php:161
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:755
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
 msgid "Share"
@@ -13135,14 +13104,6 @@ msgstr "Les commentaires et les votes sont désactivés au départ. Vous pouvez 
 msgid "For a site with the stories of one person, who does not want to open it to a community. Everyone can read, without an account."
 msgstr "Pour un site qui contient les histoires d’une seule personne, qui ne veut pas l’ouvrir à une communauté. Tout le monde peut lire, sans compte."
 
-#: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
-msgstr "Rien n’est supprimé. Vous pouvez revenir à une communauté dans Réglages > Auteurs, puis choisir à nouveau d’avoir ou non les commentaires et les « j’aime »."
-
-#: includes/admin/class-fictop-options-admin.php:178
-msgid "Individual Use"
-msgstr "Utilisation individuelle"
-
 #: includes/admin/class-fictop-options-admin.php:182
 msgid "Only I publish on this site"
 msgstr "Je suis la seule personne à publier sur ce site"
@@ -13668,3 +13629,71 @@ msgstr "Shortcode :"
 #, php-format
 msgid "The plugin needs these statuses, and they are missing: %s."
 msgstr "L’extension a besoin de ces états, et ils manquent : %s."
+
+#: includes/admin/class-fictop-options-admin.php:129
+msgid "Every day it chooses the stories with the most comments, votes, likes, views and followers in the last 30 days. What they had before counts a little."
+msgstr "Chaque jour, elle choisit les histoires avec le plus de commentaires, de votes, de mentions J’aime, de vues et d’abonnés des 30 derniers jours. Ce qu’elles avaient avant compte un peu."
+
+#: includes/admin/class-fictop-options-admin.php:136
+msgid "At most two stories of the same author. If the last ones are tied, all of them show. The choices of people do not count."
+msgstr "Au maximum deux histoires du même auteur. Si les dernières sont à égalité, elles s’affichent toutes. Les choix des personnes ne comptent pas."
+
+#: includes/admin/class-fictop-options-admin.php:151
+msgid "Readers need an account to follow stories, and authors to publish them. When it is off, the links to create an account disappear, and people who already have one can still log in."
+msgstr "Les lecteurs ont besoin d’un compte pour suivre des histoires, et les auteurs pour les publier. Si l’option est désactivée, les liens pour créer un compte disparaissent, et ceux qui en ont déjà un peuvent toujours se connecter."
+
+#: includes/admin/class-fictop-options-admin.php:166
+msgid "On stories, chapters and profiles. It opens the sharing menu of the phone or computer of each person. When there is none, as in Firefox on computers or on sites without https, it copies the address."
+msgstr "Sur les histoires, les chapitres et les profils. Il ouvre le menu de partage du téléphone ou de l’ordinateur de chaque personne. Quand il n’y en a pas, comme dans Firefox sur ordinateur ou sur les sites sans https, il copie l’adresse."
+
+#: includes/admin/class-fictop-options-admin.php:175
+msgid "Keep images on this site"
+msgstr "Conserver les images sur ce site"
+
+#: includes/admin/class-fictop-options-admin.php:176
+msgid "People can send covers and profile pictures from their device, and they take space on your server. When it is off, they can only give the address of an image that is on another site."
+msgstr "Chacun peut envoyer des couvertures et des photos de profil depuis son appareil, et elles prennent de la place sur votre serveur. Si l’option est désactivée, on peut seulement donner l’adresse d’une image qui se trouve sur un autre site."
+
+#: includes/admin/class-fictop-options-admin.php:193
+msgid "The plugin changes the status of these stories by itself, once a day."
+msgstr "L’extension change elle-même le statut de ces histoires, une fois par jour."
+
+#: includes/admin/class-fictop-options-admin.php:785
+msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
+msgstr "Les liens s’affichent et se masquent tout seuls. Par exemple, celui pour se connecter n’est visible que par les personnes non connectées."
+
+#: includes/admin/class-fictop-options-admin.php:789
+msgid "Use the menu of the plugin"
+msgstr "Utiliser le menu de l’extension"
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:794
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Editor, click on the menu of the site and choose it."
+msgstr "Il s’appelle « %s ». Dans WordPress, ouvrez Apparence > Éditeur, cliquez sur le menu du site et choisissez-le."
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:797
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Menus, choose it and say where your theme shows it."
+msgstr "Il s’appelle « %s ». Dans WordPress, ouvrez Apparence > Menus, choisissez-le et indiquez où votre thème l’affiche."
+
+#: includes/admin/class-fictop-options-admin.php:805
+msgid "Open the menus"
+msgstr "Ouvrir les menus"
+
+#: includes/admin/class-fictop-options-admin.php:811
+msgid "Join it to a menu that you already have"
+msgstr "L’ajouter à un menu que vous avez déjà"
+
+#: includes/admin/class-fictop-options-admin.php:812
+msgid "Your menu gets a new item, \"Fanfiction\", with the links of the plugin inside. You can move or remove it in WordPress."
+msgstr "Votre menu reçoit un nouvel élément, « Fanfiction », avec les liens de l’extension à l’intérieur. Vous pouvez le déplacer ou le retirer dans WordPress."
+
+#: includes/admin/class-fictop-options-admin.php:814
+msgid "This site has no other menus."
+msgstr "Ce site n’a pas d’autres menus."
+
+#: includes/class-fictop-individual-mode.php:156
+msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
+msgstr "Rien n’est supprimé. Vous pouvez revenir à une communauté dans Réglages > Général, puis choisir à nouveau d’avoir ou non les commentaires et les « j’aime »."

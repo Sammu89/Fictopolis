@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T04:16:09+00:00\n"
-"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.70\n"
+"POT-Creation-Date: 2026-12-26T04:22:00+00:00\n"
+"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.71\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
 "X-Domain: fictopolis\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -60,7 +60,7 @@ msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:87
 #: includes/admin/class-fictop-emails-admin.php:74
-#: includes/admin/class-fictop-options-admin.php:815
+#: includes/admin/class-fictop-options-admin.php:876
 msgid "Change"
 msgstr ""
 
@@ -75,7 +75,7 @@ msgstr ""
 #: includes/admin/class-fictop-fandoms-admin.php:216
 #: includes/admin/class-fictop-fandoms-admin.php:240
 #: includes/admin/class-fictop-languages-admin.php:115
-#: includes/admin/class-fictop-options-admin.php:611
+#: includes/admin/class-fictop-options-admin.php:615
 #: includes/admin/class-fictop-warnings-admin.php:129
 #: includes/class-fictop-comments.php:468
 #: includes/class-fictop-taxonomies-admin.php:242
@@ -88,7 +88,7 @@ msgstr ""
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:188
 #: includes/admin/class-fictop-fandoms-admin.php:93
 #: includes/admin/class-fictop-fandoms-admin.php:275
-#: includes/admin/class-fictop-options-admin.php:843
+#: includes/admin/class-fictop-options-admin.php:895
 #: includes/class-fictop-admin.php:287
 #: includes/class-fictop-comments.php:286
 #: includes/class-fictop-messages-table.php:555
@@ -1156,7 +1156,7 @@ msgid "Protection"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:30
-#: includes/admin/class-fictop-options-admin.php:413
+#: includes/admin/class-fictop-options-admin.php:417
 #: includes/class-fictop-url-config.php:43
 msgid "Advanced"
 msgstr ""
@@ -1244,7 +1244,7 @@ msgid "The plugin"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:129
-msgid "Every day it chooses the stories with the best comments, votes, likes, views and followers."
+msgid "Every day it chooses the stories with the most comments, votes, likes, views and followers in the last 30 days. What they had before counts a little."
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:130
@@ -1260,30 +1260,94 @@ msgid "How many the plugin chooses"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:136
-msgid "If the last ones are tied, all of them show. The choices of people do not count."
+msgid "At most two stories of the same author. If the last ones are tied, all of them show. The choices of people do not count."
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:138
 msgid "featured stories"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:149
+#: includes/admin/class-fictop-options-admin.php:145
 msgid "Accounts"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:154
+#: includes/admin/class-fictop-options-admin.php:150
 msgid "Visitors can create an account"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:155
-msgid "Readers need an account to follow stories, and authors to publish them."
+#: includes/admin/class-fictop-options-admin.php:151
+msgid "Readers need an account to follow stories, and authors to publish them. When it is off, the links to create an account disappear, and people who already have one can still log in."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:160
+#: includes/admin/class-fictop-options-admin.php:155
+msgid "Only I publish on this site"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:161
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:755
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
+msgid "Share"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:165
+msgid "Share button"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:166
+msgid "On stories, chapters and profiles. It opens the sharing menu of the phone or computer of each person. When there is none, as in Firefox on computers or on sites without https, it copies the address."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:171
+msgid "Images"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:175
+msgid "Keep images on this site"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:176
+msgid "People can send covers and profile pictures from their device, and they take space on your server. When it is off, they can only give the address of an image that is on another site."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:181
+msgid "Maximum image size"
+msgstr ""
+
+#. translators: %s: server upload limit, e.g. "8 MB"
+#: includes/admin/class-fictop-options-admin.php:183
+#, php-format
+msgid "Larger images are refused. Your server accepts files up to %s."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:192
+msgid "Stories without new chapters"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:193
+msgid "The plugin changes the status of these stories by itself, once a day."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:197
+msgid "Mark as \"On Hiatus\""
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:198
+msgid "How long an ongoing story can go without changes."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:203
+msgid "Mark as \"Abandoned\""
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:204
+msgid "How long a story on hiatus can go without changes."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:221
 msgid "React to stories"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:164
+#: includes/admin/class-fictop-options-admin.php:225
 #: includes/class-fictop-moderation-table.php:839
 #: includes/class-fictop-moderation.php:315
 #: includes/class-fictop-own-layouts.php:443
@@ -1298,19 +1362,19 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:165
+#: includes/admin/class-fictop-options-admin.php:226
 msgid "Allow comments on stories and chapters."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:170
+#: includes/admin/class-fictop-options-admin.php:231
 msgid "Comments from visitors"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:171
+#: includes/admin/class-fictop-options-admin.php:232
 msgid "People without an account can comment too."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:176
+#: includes/admin/class-fictop-options-admin.php:237
 #: includes/class-fictop-display.php:81
 #: includes/class-fictop-display.php:98
 #: includes/class-fictop-pieces.php:95
@@ -1320,25 +1384,25 @@ msgstr ""
 msgid "Likes"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:177
+#: includes/admin/class-fictop-options-admin.php:238
 msgid "Allow users to like stories and chapters."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:182
+#: includes/admin/class-fictop-options-admin.php:243
 #: includes/class-fictop-wizard.php:832
 #: includes/class-fictop-wizard.php:1073
 msgid "Dislikes"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:183
+#: includes/admin/class-fictop-options-admin.php:244
 msgid "Add a button to say that you did not like it."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:188
+#: includes/admin/class-fictop-options-admin.php:249
 msgid "Read and keep"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:192
+#: includes/admin/class-fictop-options-admin.php:253
 #: includes/class-fictop-moderation-table.php:836
 #: includes/class-fictop-moderation.php:314
 #: includes/class-fictop-pieces.php:113
@@ -1348,83 +1412,75 @@ msgstr ""
 msgid "Collections"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:193
+#: includes/admin/class-fictop-options-admin.php:254
 msgid "Allow logged-in users to put stories they like in lists."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:193
+#: includes/admin/class-fictop-options-admin.php:254
 msgid "When disabled, collections are hidden but not deleted."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:194
+#: includes/admin/class-fictop-options-admin.php:255
 msgid "Example: \"To read on holiday\""
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:199
+#: includes/admin/class-fictop-options-admin.php:260
 msgid "Collection Limits"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:200
-#: includes/admin/class-fictop-options-admin.php:290
+#: includes/admin/class-fictop-options-admin.php:261
+#: includes/admin/class-fictop-options-admin.php:332
 msgid "Use 0 for no limit."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:202
+#: includes/admin/class-fictop-options-admin.php:263
 msgid "collections per user"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:203
+#: includes/admin/class-fictop-options-admin.php:264
 msgid "stories per collection"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:208
+#: includes/admin/class-fictop-options-admin.php:269
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:485
 msgid "Reading mode"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:209
+#: includes/admin/class-fictop-options-admin.php:270
 msgid "Show a button on chapters that hides everything except the text."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:213
-msgid "Share button"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:214
-msgid "Show share button on stories, chapters, and profiles."
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:218
+#: includes/admin/class-fictop-options-admin.php:274
 msgid "News by RSS"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:219
+#: includes/admin/class-fictop-options-admin.php:275
 msgid "Let readers follow new chapters in a feed reader, for the whole site or for one story."
 msgstr ""
 
 #. translators: %s: address of the feed
-#: includes/admin/class-fictop-options-admin.php:221
+#: includes/admin/class-fictop-options-admin.php:277
 #, php-format
 msgid "Feed of the site: %s"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:225
+#: includes/admin/class-fictop-options-admin.php:281
 msgid "Search inside the chapters"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:226
+#: includes/admin/class-fictop-options-admin.php:282
 msgid "Also search in the text of the chapters, and not only in titles, summaries, authors and tags."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:226
+#: includes/admin/class-fictop-options-admin.php:282
 msgid "Takes about 30 MB of the database for each 1,000 chapters. Turning it off frees the space."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:232
+#: includes/admin/class-fictop-options-admin.php:288
 msgid "Safety of the readers"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:236
+#: includes/admin/class-fictop-options-admin.php:292
 #: includes/class-fictop-admin.php:100
 #: includes/class-fictop-admin.php:111
 #: includes/class-fictop-moderation-table.php:50
@@ -1432,70 +1488,62 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:237
+#: includes/admin/class-fictop-options-admin.php:293
 msgid "Allow users to report inappropriate content."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:242
+#: includes/admin/class-fictop-options-admin.php:298
 msgid "Reports from visitors"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:243
+#: includes/admin/class-fictop-options-admin.php:299
 msgid "People without an account can report too."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:263
-msgid "Individual Use"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:267
-msgid "Only I publish on this site"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:273
+#: includes/admin/class-fictop-options-admin.php:315
 msgid "Write"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:277
+#: includes/admin/class-fictop-options-admin.php:319
 msgid "Write with other people"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:278
+#: includes/admin/class-fictop-options-admin.php:320
 msgid "Allow authors to invite co-authors."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:282
+#: includes/admin/class-fictop-options-admin.php:324
 #: includes/class-fictop-post-types.php:187
 #: includes/class-fictop-url-schema.php:53
 #: templates/template-dashboard.php:684
 msgid "Series"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:283
+#: includes/admin/class-fictop-options-admin.php:325
 msgid "Allow authors to put different stories in a reading order."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:283
+#: includes/admin/class-fictop-options-admin.php:325
 msgid "When disabled, series are hidden but not deleted."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:284
+#: includes/admin/class-fictop-options-admin.php:326
 msgid "Example: the three books of a trilogy"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:289
+#: includes/admin/class-fictop-options-admin.php:331
 msgid "Series Limits"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:292
+#: includes/admin/class-fictop-options-admin.php:334
 msgid "series per author"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:293
+#: includes/admin/class-fictop-options-admin.php:335
 msgid "stories per series"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:298
+#: includes/admin/class-fictop-options-admin.php:340
 #: includes/class-fictop-display.php:76
 #: includes/class-fictop-display.php:105
 #: includes/class-fictop-pieces.php:75
@@ -1503,11 +1551,11 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:299
+#: includes/admin/class-fictop-options-admin.php:341
 msgid "Allow authors to add visible and invisible tags to their stories."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:303
+#: includes/admin/class-fictop-options-admin.php:345
 #: includes/class-fictop-display.php:104
 #: includes/functions.php:1395
 #: includes/shortcodes/class-fictop-shortcodes-taxonomy.php:209
@@ -1515,245 +1563,244 @@ msgstr ""
 msgid "Licence"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:304
+#: includes/admin/class-fictop-options-admin.php:346
 msgid "Allow authors to set a licence for their stories."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:305
+#: includes/admin/class-fictop-options-admin.php:347
 msgid "Example: anyone can translate the story, if they name the author"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:310
-msgid "Images"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:314
-msgid "Send images"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:315
-msgid "Authors can send covers and profile pictures from their device. When it is off, they can only give the address of an image that is on another site."
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:320
-msgid "Maximum image size"
-msgstr ""
-
-#. translators: %s: server upload limit, e.g. "8 MB"
-#: includes/admin/class-fictop-options-admin.php:322
-#, php-format
-msgid "Larger images are refused. Your server accepts files up to %s."
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:331
-msgid "Stories without new chapters"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:335
-msgid "Mark as \"On Hiatus\""
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:336
-msgid "How long an ongoing story can go without changes."
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:341
-msgid "Mark as \"Abandoned\""
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:342
-msgid "How long a story on hiatus can go without changes."
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:357
+#: includes/admin/class-fictop-options-admin.php:361
 msgid "Protection against robots"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:358
+#: includes/admin/class-fictop-options-admin.php:362
 msgid "Prevents false accounts and advertising in the comments. It uses Google reCAPTCHA v2, which is free and gives you two keys."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:359
+#: includes/admin/class-fictop-options-admin.php:363
 msgid "Get the keys from Google"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:364
+#: includes/admin/class-fictop-options-admin.php:368
 msgid "First key"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:365
+#: includes/admin/class-fictop-options-admin.php:369
 msgid "Google calls it \"Site key\"."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:370
+#: includes/admin/class-fictop-options-admin.php:374
 msgid "Second key"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:371
+#: includes/admin/class-fictop-options-admin.php:375
 msgid "Google calls it \"Secret key\". Do not show it to anyone."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:375
+#: includes/admin/class-fictop-options-admin.php:379
 msgid "Ask people with an account too"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:376
+#: includes/admin/class-fictop-options-admin.php:380
 msgid "Safer, but less comfortable for your readers."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:381
+#: includes/admin/class-fictop-options-admin.php:385
 msgid "Votes"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:385
+#: includes/admin/class-fictop-options-admin.php:389
 msgid "Votes of visitors without an account"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:386
+#: includes/admin/class-fictop-options-admin.php:390
 msgid "How many different visitors without an account can rate or like the same chapter per day from one internet connection. Use 0 for no limit."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:388
+#: includes/admin/class-fictop-options-admin.php:392
 msgid "visitors per day"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:399
+#: includes/admin/class-fictop-options-admin.php:403
 msgid "Time of the daily cleanup"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:400
+#: includes/admin/class-fictop-options-admin.php:404
 msgid "Choose a time with few visits."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:406
+#: includes/admin/class-fictop-options-admin.php:410
 msgid "Help to improve the plugin"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:407
+#: includes/admin/class-fictop-options-admin.php:411
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Send statistics about how the plugin works"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:414
+#: includes/admin/class-fictop-options-admin.php:418
 msgid "Almost nobody needs to change anything here."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:431
+#: includes/admin/class-fictop-options-admin.php:435
 msgid "Content for adults"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:435
+#: includes/admin/class-fictop-options-admin.php:439
 msgid "These options need the warnings, which are off."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:436
+#: includes/admin/class-fictop-options-admin.php:440
 msgid "Turn on the warnings in Classifications"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:440
+#: includes/admin/class-fictop-options-admin.php:444
 msgid "Authors say what the story has with the warnings. They can only choose the ones about content that you accept here."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:444
+#: includes/admin/class-fictop-options-admin.php:448
 msgid "Accept sexual content"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:445
+#: includes/admin/class-fictop-options-admin.php:449
 msgid "Stories with some eroticism, where sex is only a part of the story."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:446
+#: includes/admin/class-fictop-options-admin.php:450
 msgid "Example: a romance with love scenes"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:451
+#: includes/admin/class-fictop-options-admin.php:455
 msgid "Accept pornographic content"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:452
+#: includes/admin/class-fictop-options-admin.php:456
 msgid "Graphic stories, where detailed sex is the main purpose."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:453
+#: includes/admin/class-fictop-options-admin.php:457
 msgid "Check if your hosting company allows it."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:457
+#: includes/admin/class-fictop-options-admin.php:461
 msgid "Ask the age of the reader"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:458
+#: includes/admin/class-fictop-options-admin.php:462
 msgid "Before the story opens, readers confirm that they are old enough."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:463
+#: includes/admin/class-fictop-options-admin.php:467
 msgid "In which stories"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:464
+#: includes/admin/class-fictop-options-admin.php:468
 msgid "With 16, it asks in the stories for 16+ and 18+."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:466
+#: includes/admin/class-fictop-options-admin.php:470
 msgid "years or more"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:480
+#: includes/admin/class-fictop-options-admin.php:484
 msgid "Days"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:481
+#: includes/admin/class-fictop-options-admin.php:485
 msgid "Weeks"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:482
+#: includes/admin/class-fictop-options-admin.php:486
 msgid "Months"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:493
+#: includes/admin/class-fictop-options-admin.php:497
 msgid "Example: searching for \"dragon\" finds the chapters that speak of dragons"
 msgstr ""
 
 #. translators: 1: number of chapters ready, 2: number of visible chapters
-#: includes/admin/class-fictop-options-admin.php:498
+#: includes/admin/class-fictop-options-admin.php:502
 #, php-format
 msgid "Chapters ready to search: %1$s of %2$s."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:663
+#: includes/admin/class-fictop-options-admin.php:668
 msgid "First turn on the protection against robots."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:664
+#: includes/admin/class-fictop-options-admin.php:669
 msgid "Open Protection"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:719
+#: includes/admin/class-fictop-options-admin.php:724
 #: includes/class-fictop-customize-control.php:165
 msgid "Unit"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:777
-msgid "Add Fanfiction to my menu"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:783
+#: includes/admin/class-fictop-options-admin.php:784
+#: includes/admin/class-fictop-options-admin.php:823
 msgid "Menu"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:785
-msgid "Add to the menu"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:787
-msgid "All the menus of this site already have the Fanfiction items."
+msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:789
-msgid "This site has no other menus. The theme can use the one that the plugin created, \"Fanfiction Automatic Menu\"."
+msgid "Use the menu of the plugin"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:806
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:794
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Editor, click on the menu of the site and choose it."
+msgstr ""
+
+#. translators: %s: name of the menu
+#: includes/admin/class-fictop-options-admin.php:797
+#, php-format
+msgid "It is called \"%s\". In WordPress, open Appearance > Menus, choose it and say where your theme shows it."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:805
+msgid "Open the menus"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:811
+msgid "Join it to a menu that you already have"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:812
+msgid "Your menu gets a new item, \"Fanfiction\", with the links of the plugin inside. You can move or remove it in WordPress."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:814
+msgid "This site has no other menus."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:816
+msgid "All the menus of this site already have the Fanfiction items."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:825
+msgid "Add to the menu"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:846
+msgid "Go back to the setup wizard"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:847
+msgid "Repeats the questions of the installation. Your stories are not deleted."
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:850
+msgid "Open the wizard"
+msgstr ""
+
+#: includes/admin/class-fictop-options-admin.php:867
 #: includes/class-fictop-wizard.php:93
 #: includes/class-fictop-wizard.php:1003
 msgid "Addresses of the pages"
@@ -1761,51 +1808,39 @@ msgstr ""
 
 #. translators: %s: address of a story
 #. translators: %s: names of one or two options
-#: includes/admin/class-fictop-options-admin.php:810
+#: includes/admin/class-fictop-options-admin.php:871
 #: includes/class-fictop-taxonomies-admin.php:373
 #, php-format
 msgid "Example: %s"
 msgstr ""
 
 #. translators: title of an example story, shown in its address
-#: includes/admin/class-fictop-options-admin.php:810
+#: includes/admin/class-fictop-options-admin.php:871
 #: includes/class-fictop-url-schema.php:39
 msgid "My story"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:820
+#: includes/admin/class-fictop-options-admin.php:881
 msgid "Repair the site"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:821
+#: includes/admin/class-fictop-options-admin.php:882
 msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:823
+#: includes/admin/class-fictop-options-admin.php:884
 msgid "Repair"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:828
-msgid "Go back to the setup wizard"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:829
-msgid "Repeats the questions of the installation. Your stories are not deleted."
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:832
-msgid "Open the wizard"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:837
+#: includes/admin/class-fictop-options-admin.php:889
 msgid "Delete everything"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:838
+#: includes/admin/class-fictop-options-admin.php:890
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:840
+#: includes/admin/class-fictop-options-admin.php:892
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr ""
 
@@ -4212,8 +4247,8 @@ msgid "Please complete the reCAPTCHA verification and try again."
 msgstr ""
 
 #: includes/class-fictop-core.php:2043
-#: includes/class-fictop-featured-stories.php:508
-#: includes/class-fictop-featured-stories.php:512
+#: includes/class-fictop-featured-stories.php:561
+#: includes/class-fictop-featured-stories.php:565
 #: includes/class-fictop-stories-table.php:109
 #: includes/class-fictop-stories-table.php:629
 msgid "Feature"
@@ -5170,28 +5205,28 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: includes/class-fictop-featured-stories.php:472
+#: includes/class-fictop-featured-stories.php:525
 #: includes/shortcodes/class-fictop-shortcodes-story.php:859
 #: assets/js/fictopolis-interactions.js:3874
 msgid "Featured story"
 msgstr ""
 
-#: includes/class-fictop-featured-stories.php:472
-#: includes/class-fictop-featured-stories.php:508
-#: includes/class-fictop-featured-stories.php:512
+#: includes/class-fictop-featured-stories.php:525
+#: includes/class-fictop-featured-stories.php:561
+#: includes/class-fictop-featured-stories.php:565
 #: includes/class-fictop-home.php:200
 #: includes/shortcodes/class-fictop-shortcodes-story.php:859
 #: assets/js/fictopolis-interactions.js:3875
 msgid "Featured"
 msgstr ""
 
-#: includes/class-fictop-featured-stories.php:497
+#: includes/class-fictop-featured-stories.php:550
 #: assets/js/fictopolis-interactions.js:3865
 #: assets/js/fictopolis-interactions.js:3866
 msgid "Unfeature story"
 msgstr ""
 
-#: includes/class-fictop-featured-stories.php:498
+#: includes/class-fictop-featured-stories.php:551
 #: assets/js/fictopolis-interactions.js:3865
 #: assets/js/fictopolis-interactions.js:3866
 msgid "Feature story"
@@ -5582,7 +5617,7 @@ msgid "For a site with the stories of one person, who does not want to open it t
 msgstr ""
 
 #: includes/class-fictop-individual-mode.php:156
-msgid "Nothing is deleted. You can go back to a community in Settings > Authors, and then choose again whether to have comments and likes."
+msgid "Nothing is deleted. You can go back to a community in Settings > General, and then choose again whether to have comments and likes."
 msgstr ""
 
 #. translators: %s: number of accounts
@@ -10697,11 +10732,6 @@ msgstr ""
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:274
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:340
 msgid "Read"
-msgstr ""
-
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:755
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:756
-msgid "Share"
 msgstr ""
 
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:833

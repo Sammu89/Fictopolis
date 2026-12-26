@@ -1468,6 +1468,7 @@ body.fictop-admin-modal-open {
 
 .fictop-option-control {
 	flex-shrink: 0;
+	max-width: 65%;
 }
 
 .fictop-option-control > label {
@@ -1566,6 +1567,10 @@ body.fictop-admin-modal-open {
 	.fictop-option:not(:has(.fictop-switch)) {
 		flex-direction: column;
 		align-items: flex-start;
+	}
+
+	.fictop-option-control {
+		max-width: 100%;
 	}
 
 	.fictop-option-control input[type="text"],

@@ -59,7 +59,7 @@ Estas duas maquetes são as primeiras que se fizeram. Valem pelo estilo, não pe
 
 ### 1. Definições > Geral
 
-Feita na 1.0.58. A página desapareceu e as opções dividem-se assim:
+Feita na 1.0.58. A página desapareceu e as opções dividem-se assim. O `TODO.md` trouxe-a de volta: desde a 1.0.71, as contas, a utilização individual, a partilha, as imagens, as histórias paradas, os destaques, o menu e a volta ao assistente estão em Definições > Geral.
 
 - [x] **Início:** números do site, fechar o site para obras (modo de manutenção).
 - [x] **Definições > Leitores:** comentários, comentários de visitantes, gostos, «não gosto», coleções e máximo de coleções, partilha, modo de leitura, RSS, pesquisar dentro dos capítulos, denúncias, denúncias de visitantes.
