@@ -172,7 +172,7 @@ Those are applied later at page creation/commit time.
 
 ### 5.2 Step 2 (Addresses of the pages)
 
-Shows the same fields as Settings > Advanced > Addresses of the pages (`Fictop_URL_Config::render_fields()`). Next validates them with `Fictop_URL_Schema::get_errors()` and keeps them in the draft. Complete saves all of them with `Fictop_URL_Schema::save()`.
+Shows the same fields as Settings > URLs and names (`Fictop_URL_Config::render_fields()`). Next validates them with `Fictop_URL_Schema::get_errors()` and keeps them in the draft. Complete saves all of them with `Fictop_URL_Schema::save()`.
 
 ### 5.3 Step 3 (User Roles)
 

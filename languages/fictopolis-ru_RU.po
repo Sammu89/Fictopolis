@@ -6824,9 +6824,8 @@ msgstr "«%1$s» уже в серии «%2$s»"
 msgid "Authors"
 msgstr "Авторы"
 
-#: includes/admin/class-fictop-options-admin.php:29
-#: includes/admin/class-fictop-options-admin.php:328
-#: includes/class-fictop-url-config.php:43
+#: includes/admin/class-fictop-options-admin.php:30
+#: includes/admin/class-fictop-options-admin.php:430
 msgid "Advanced"
 msgstr "Дополнительно"
 
@@ -6875,14 +6874,6 @@ msgstr "Сколько разных посетителей без учётной
 #: includes/admin/class-fictop-options-admin.php:303
 msgid "visitors per day"
 msgstr "посетителей в день"
-
-#: includes/admin/class-fictop-options-admin.php:314
-msgid "Time of the daily cleanup"
-msgstr "Время ежедневной очистки"
-
-#: includes/admin/class-fictop-options-admin.php:315
-msgid "Choose a time with few visits."
-msgstr "Выберите время, когда посетителей мало."
 
 #: includes/admin/class-fictop-options-admin.php:321
 msgid "Help to improve the plugin"
@@ -7022,39 +7013,31 @@ msgstr "Можно:"
 msgid "You cannot:"
 msgstr "Нельзя:"
 
-#: includes/admin/class-fictop-options-admin.php:604
+#: includes/class-fictop-url-config.php:58
 #: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1012
+#: includes/class-fictop-wizard.php:1003
 msgid "Addresses of the pages"
 msgstr "Адреса страниц"
 
-#. translators: %s: address of a story
 #. translators: %s: names of one or two options
-#: includes/admin/class-fictop-options-admin.php:810
 #: includes/class-fictop-taxonomies-admin.php:373
 #, php-format
 msgid "Example: %s"
 msgstr "Пример: %s"
 
 #. translators: title of an example story, shown in its address
-#: includes/admin/class-fictop-options-admin.php:608
 #: includes/class-fictop-url-schema.php:39
 msgid "My story"
 msgstr "Моя история"
 
 #: includes/admin/class-fictop-classification-list.php:87
-#: includes/admin/class-fictop-emails-admin.php:74
-#: includes/admin/class-fictop-options-admin.php:815
+#: includes/admin/class-fictop-emails-admin.php:84
 msgid "Change"
 msgstr "Изменить"
 
 #: includes/admin/class-fictop-options-admin.php:618
 msgid "Repair the site"
 msgstr "Починить сайт"
-
-#: includes/admin/class-fictop-options-admin.php:619
-msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
-msgstr "Попробуйте это, если страница не открывается или показывает старые данные. Недостающие страницы вернутся, и будет выполнена ежедневная очистка. Ваши истории не изменятся."
 
 #: includes/admin/class-fictop-options-admin.php:621
 msgid "Repair"
@@ -8155,26 +8138,9 @@ msgstr "Панель автора"
 msgid "Member profiles"
 msgstr "Профили участников"
 
-#: includes/admin/class-fictop-options-admin.php:322
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Send statistics about how the plugin works"
 msgstr "Отправлять статистику о работе плагина"
-
-#: includes/admin/class-fictop-options-admin.php:329
-msgid "Almost nobody needs to change anything here."
-msgstr "Почти никому не нужно ничего здесь менять."
-
-#: includes/class-fictop-usage-statistics.php:329
-msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
-msgstr "Она показывает автору плагина, как его используют и есть ли проблемы, и помогает его улучшать."
-
-#: includes/class-fictop-usage-statistics.php:330
-msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
-msgstr "Отправляются критические ошибки плагина (тип, файл, строка и версия), адрес сайта, версии плагина, WordPress и PHP, включённые функции и общее число историй, глав, авторов, просмотров, лайков и комментариев."
-
-#: includes/class-fictop-usage-statistics.php:332
-msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
-msgstr "Не отправляются тексты историй, а также имена, адреса эл. почты, пароли и действия авторов и читателей."
 
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Privacy policy"
@@ -13868,3 +13834,83 @@ msgstr "Наибольший размер каждого файла, в МБ"
 #: includes/class-fictop-transfer-files.php:525
 msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
 msgstr "Копия большего размера делится на несколько файлов, которые проще сохранить и отправить снова при сбое связи. Оставьте пустым, чтобы получить один файл."
+
+#: includes/admin/class-fictop-options-admin.php:416
+msgid "Time of the heaviest scripts"
+msgstr "Время самых тяжёлых скриптов"
+
+#: includes/admin/class-fictop-options-admin.php:417
+msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits."
+msgstr "Раз в день плагин удаляет старые данные и неиспользуемые изображения, обновляет избранные истории, истории без новых глав и роли авторов. Это занимает до часа. Выберите время, когда посетителей мало."
+
+#: includes/admin/class-fictop-options-admin.php:424
+msgid "Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems."
+msgstr "Раз в неделю отправляет статистику автору плагина. Она показывает, как плагин используется и есть ли в нём проблемы."
+
+#: includes/admin/class-fictop-options-admin.php:431
+msgid "Options for programmers. The plugin works well without changing anything here."
+msgstr "Параметры для программистов. Плагин хорошо работает и без изменений здесь."
+
+#: includes/admin/class-fictop-options-admin.php:881
+msgid "Clears the cache, the copies of lists and numbers that the plugin keeps to open the pages faster. Try it when a page does not open or shows old information. It also puts back the pages that are missing. Your stories do not change."
+msgstr "Очищает кэш — копии списков и чисел, которые плагин хранит, чтобы страницы открывались быстрее. Попробуйте, если страница не открывается или показывает старые сведения. Также возвращает недостающие страницы. Ваши истории не меняются."
+
+#: includes/class-fictop-admin.php:413
+msgid "URLs and names"
+msgstr "URL и названия"
+
+#: includes/class-fictop-url-config.php:59
+msgid "The URL is the address that appears at the top of the browser. Here you choose the names that it has, for example to have them in your language. The titles of the pages do not change."
+msgstr "URL — это адрес, который виден вверху браузера. Здесь вы выбираете названия в нём, например на своём языке. Заголовки страниц не меняются."
+
+#: includes/class-fictop-usage-statistics.php:347
+msgid "It sends:"
+msgstr "Отправляется:"
+
+#: includes/class-fictop-usage-statistics.php:349
+msgid "The address of the site."
+msgstr "Адрес сайта."
+
+#: includes/class-fictop-usage-statistics.php:350
+msgid "The versions of the plugin, WordPress and PHP."
+msgstr "Версии плагина, WordPress и PHP."
+
+#: includes/class-fictop-usage-statistics.php:351
+msgid "The features of the plugin that are on."
+msgstr "Включённые функции плагина."
+
+#: includes/class-fictop-usage-statistics.php:352
+msgid "How many stories, chapters, authors, views, likes and comments the site has. Only the totals."
+msgstr "Сколько на сайте историй, глав, авторов, просмотров, отметок «нравится» и комментариев. Только общее число."
+
+#: includes/class-fictop-usage-statistics.php:353
+msgid "The errors that stop the plugin: type, file, line, version and how many times. These go within an hour."
+msgstr "Ошибки, которые останавливают плагин: тип, файл, строка, версия и сколько раз. Они отправляются в течение часа."
+
+#: includes/class-fictop-usage-statistics.php:354
+msgid "A random key, to be able to erase the statistics of this site later."
+msgstr "Случайный ключ, чтобы потом можно было стереть статистику этого сайта."
+
+#: includes/class-fictop-usage-statistics.php:356
+msgid "It does not send:"
+msgstr "Не отправляется:"
+
+#: includes/class-fictop-usage-statistics.php:358
+msgid "The titles and texts of the stories, chapters and comments."
+msgstr "Заголовки и тексты историй, глав и комментариев."
+
+#: includes/class-fictop-usage-statistics.php:359
+msgid "The names, emails, passwords and IP addresses of authors and readers."
+msgstr "Имена, адреса почты, пароли и IP-адреса авторов и читателей."
+
+#: includes/class-fictop-usage-statistics.php:360
+msgid "What each person reads, writes or votes."
+msgstr "Что каждый человек читает, пишет и как голосует."
+
+#: includes/class-fictop-usage-statistics.php:361
+msgid "The messages of the errors, because they can have personal data."
+msgstr "Сообщения ошибок, потому что в них могут быть личные данные."
+
+#: includes/class-fictop-usage-statistics.php:364
+msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
+msgstr "Когда вы это выключаете, сайт просит стереть отправленную статистику. Иначе она стирается через 24 месяца."

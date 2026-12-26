@@ -413,22 +413,22 @@ class Fictop_Options_Admin {
 				$options = array(
 					'cron_hour' => array(
 						'type'  => 'hour',
-						'label' => __( 'Time of the daily cleanup', 'fictopolis' ),
-						'text'  => __( 'Choose a time with few visits.', 'fictopolis' ),
+						'label' => __( 'Time of the heaviest scripts', 'fictopolis' ),
+						'text'  => __( 'Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits.', 'fictopolis' ),
 					),
 				);
 				if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) {
 					$options['usage_statistics'] = array(
 						'type'   => 'consent',
 						'label'  => __( 'Help to improve the plugin', 'fictopolis' ),
-						'text'   => __( 'Send statistics about how the plugin works', 'fictopolis' ),
+						'text'   => __( 'Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems.', 'fictopolis' ),
 						'render' => array( 'Fictop_Usage_Statistics', 'render_explanation' ),
 					);
 				}
 				return array(
 					'advanced' => array(
 						'title'   => __( 'Advanced', 'fictopolis' ),
-						'text'    => __( 'Almost nobody needs to change anything here.', 'fictopolis' ),
+						'text'    => __( 'Options for programmers. The plugin works well without changing anything here.', 'fictopolis' ),
 						'options' => $options,
 					),
 				);
@@ -877,22 +877,8 @@ class Fictop_Options_Admin {
 		<div class="fictop-panel">
 			<div class="fictop-option">
 				<div class="fictop-option-text">
-					<strong><?php esc_html_e( 'Addresses of the pages', 'fictopolis' ); ?></strong>
-					<p class="fictop-option-example">
-						<?php
-						/* translators: %s: address of a story */
-						echo esc_html( sprintf( __( 'Example: %s', 'fictopolis' ), trailingslashit( fictop_get_story_archive_url() ) . sanitize_title( __( 'My story', 'fictopolis' ) ) . '/' ) );
-						?>
-					</p>
-				</div>
-				<div class="fictop-option-control">
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=addresses' ) ); ?>" class="button"><?php esc_html_e( 'Change', 'fictopolis' ); ?></a>
-				</div>
-			</div>
-			<div class="fictop-option">
-				<div class="fictop-option-text">
 					<strong><?php esc_html_e( 'Repair the site', 'fictopolis' ); ?></strong>
-					<p><?php esc_html_e( 'Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change.', 'fictopolis' ); ?></p>
+					<p><?php esc_html_e( 'Clears the cache, the copies of lists and numbers that the plugin keeps to open the pages faster. Try it when a page does not open or shows old information. It also puts back the pages that are missing. Your stories do not change.', 'fictopolis' ); ?></p>
 				</div>
 				<?php Fictop_Health::render_button( __( 'Repair', 'fictopolis' ) ); ?>
 			</div>

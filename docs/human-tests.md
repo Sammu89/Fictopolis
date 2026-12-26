@@ -33,7 +33,7 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Mark stories as featured. The carousel moves with a finger, with the arrows and with the keyboard.
 - [ ] Read a chapter with an account and go back to the home page. "Continue reading" shows the next chapter.
 - [ ] In Settings > General, change "What opens first". The first page of the site changes.
-- [ ] In Settings > Advanced > Addresses of the pages, change the address of the stories and of the members. The old links open the new pages.
+- [ ] In Settings > URLs and names, change the address of the stories and of the members. The old links open the new pages.
 
 ## Problems of the site
 

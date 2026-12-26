@@ -74,8 +74,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 11. Definições > URL e nomes (nova) e Avançado
 
-- [ ] Os endereços das páginas têm uma aba própria.
-- [ ] Avançado: são opções para programadores. Dizer tudo o que as estatísticas enviam e não enviam, a hora dos scripts mais pesados, e «Reparar o site» explicado como limpeza da cache.
+- [x] Os endereços das páginas têm uma aba própria (1.0.77).
+- [x] Avançado: são opções para programadores. Dizer tudo o que as estatísticas enviam e não enviam, a hora dos scripts mais pesados, e «Reparar o site» explicado como limpeza da cache (1.0.77).
 
 ## 12. Lista de histórias e capítulos
 

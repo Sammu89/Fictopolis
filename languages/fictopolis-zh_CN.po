@@ -6784,9 +6784,8 @@ msgstr "“%1$s”已在系列“%2$s”中"
 msgid "Authors"
 msgstr "作者"
 
-#: includes/admin/class-fictop-options-admin.php:29
-#: includes/admin/class-fictop-options-admin.php:328
-#: includes/class-fictop-url-config.php:43
+#: includes/admin/class-fictop-options-admin.php:30
+#: includes/admin/class-fictop-options-admin.php:430
 msgid "Advanced"
 msgstr "高级"
 
@@ -6835,14 +6834,6 @@ msgstr "同一网络连接每天可有多少位无账号的不同访客为同一
 #: includes/admin/class-fictop-options-admin.php:303
 msgid "visitors per day"
 msgstr "位访客（每天）"
-
-#: includes/admin/class-fictop-options-admin.php:314
-msgid "Time of the daily cleanup"
-msgstr "每日清理的时间"
-
-#: includes/admin/class-fictop-options-admin.php:315
-msgid "Choose a time with few visits."
-msgstr "请选择访问量较少的时间。"
 
 #: includes/admin/class-fictop-options-admin.php:321
 msgid "Help to improve the plugin"
@@ -6982,39 +6973,31 @@ msgstr "您可以:"
 msgid "You cannot:"
 msgstr "您不能:"
 
-#: includes/admin/class-fictop-options-admin.php:604
+#: includes/class-fictop-url-config.php:58
 #: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1012
+#: includes/class-fictop-wizard.php:1003
 msgid "Addresses of the pages"
 msgstr "页面地址"
 
-#. translators: %s: address of a story
 #. translators: %s: names of one or two options
-#: includes/admin/class-fictop-options-admin.php:810
 #: includes/class-fictop-taxonomies-admin.php:373
 #, php-format
 msgid "Example: %s"
 msgstr "示例:%s"
 
 #. translators: title of an example story, shown in its address
-#: includes/admin/class-fictop-options-admin.php:608
 #: includes/class-fictop-url-schema.php:39
 msgid "My story"
 msgstr "我的故事"
 
 #: includes/admin/class-fictop-classification-list.php:87
-#: includes/admin/class-fictop-emails-admin.php:74
-#: includes/admin/class-fictop-options-admin.php:815
+#: includes/admin/class-fictop-emails-admin.php:84
 msgid "Change"
 msgstr "更改"
 
 #: includes/admin/class-fictop-options-admin.php:618
 msgid "Repair the site"
 msgstr "修复网站"
-
-#: includes/admin/class-fictop-options-admin.php:619
-msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
-msgstr "当页面无法打开或显示旧信息时,请尝试此操作。它会恢复缺少的页面并执行每日清理。您的故事不会改变。"
 
 #: includes/admin/class-fictop-options-admin.php:621
 msgid "Repair"
@@ -8089,26 +8072,9 @@ msgstr "作者的仪表盘"
 msgid "Member profiles"
 msgstr "成员资料"
 
-#: includes/admin/class-fictop-options-admin.php:322
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Send statistics about how the plugin works"
 msgstr "发送有关插件运行情况的统计数据"
-
-#: includes/admin/class-fictop-options-admin.php:329
-msgid "Almost nobody needs to change anything here."
-msgstr "几乎没有人需要更改这里的内容。"
-
-#: includes/class-fictop-usage-statistics.php:329
-msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
-msgstr "这些数据让插件作者了解插件的使用情况以及是否存在问题，并帮助改进插件。"
-
-#: includes/class-fictop-usage-statistics.php:330
-msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
-msgstr "发送插件的致命错误（类型、文件、行号和版本）、网站地址、插件、WordPress 和 PHP 的版本、已启用的功能，以及作品、章节、作者、浏览量、点赞和评论的总数。"
-
-#: includes/class-fictop-usage-statistics.php:332
-msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
-msgstr "不会发送作品正文，也不会发送作者和读者的姓名、邮箱、密码或活动。"
 
 #: includes/class-fictop-usage-statistics.php:333
 msgid "Privacy policy"
@@ -13738,3 +13704,83 @@ msgstr "每个文件的最大大小（MB）"
 #: includes/class-fictop-transfer-files.php:525
 msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
 msgstr "较大的副本会分成多个文件，更便于保存，也便于在连接中断时重新发送。留空则只生成一个文件。"
+
+#: includes/admin/class-fictop-options-admin.php:416
+msgid "Time of the heaviest scripts"
+msgstr "最耗资源脚本的运行时间"
+
+#: includes/admin/class-fictop-options-admin.php:417
+msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits."
+msgstr "插件每天一次删除旧数据和未使用的图片，并更新推荐故事、没有新章节的故事以及作者的角色。最长需要一小时。请选择访问量少的时间。"
+
+#: includes/admin/class-fictop-options-admin.php:424
+msgid "Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems."
+msgstr "每周一次向插件作者发送统计信息，说明插件的使用情况以及是否有问题。"
+
+#: includes/admin/class-fictop-options-admin.php:431
+msgid "Options for programmers. The plugin works well without changing anything here."
+msgstr "面向程序员的选项。这里无需更改，插件也能正常工作。"
+
+#: includes/admin/class-fictop-options-admin.php:881
+msgid "Clears the cache, the copies of lists and numbers that the plugin keeps to open the pages faster. Try it when a page does not open or shows old information. It also puts back the pages that are missing. Your stories do not change."
+msgstr "清除缓存，即插件为更快打开页面而保存的列表和数字副本。当页面打不开或显示旧信息时，可以试试。它还会恢复缺失的页面。您的故事不会改变。"
+
+#: includes/class-fictop-admin.php:413
+msgid "URLs and names"
+msgstr "URL 和名称"
+
+#: includes/class-fictop-url-config.php:59
+msgid "The URL is the address that appears at the top of the browser. Here you choose the names that it has, for example to have them in your language. The titles of the pages do not change."
+msgstr "URL 是显示在浏览器顶部的地址。您可以在这里选择其中的名称，例如改成您的语言。页面标题不会改变。"
+
+#: includes/class-fictop-usage-statistics.php:347
+msgid "It sends:"
+msgstr "发送："
+
+#: includes/class-fictop-usage-statistics.php:349
+msgid "The address of the site."
+msgstr "网站地址。"
+
+#: includes/class-fictop-usage-statistics.php:350
+msgid "The versions of the plugin, WordPress and PHP."
+msgstr "插件、WordPress 和 PHP 的版本。"
+
+#: includes/class-fictop-usage-statistics.php:351
+msgid "The features of the plugin that are on."
+msgstr "已开启的插件功能。"
+
+#: includes/class-fictop-usage-statistics.php:352
+msgid "How many stories, chapters, authors, views, likes and comments the site has. Only the totals."
+msgstr "网站的故事、章节、作者、浏览、点赞和评论数量。只有总数。"
+
+#: includes/class-fictop-usage-statistics.php:353
+msgid "The errors that stop the plugin: type, file, line, version and how many times. These go within an hour."
+msgstr "使插件停止运行的错误：类型、文件、行号、版本和次数。这些会在一小时内发送。"
+
+#: includes/class-fictop-usage-statistics.php:354
+msgid "A random key, to be able to erase the statistics of this site later."
+msgstr "一个随机密钥，用于以后删除本网站的统计信息。"
+
+#: includes/class-fictop-usage-statistics.php:356
+msgid "It does not send:"
+msgstr "不发送："
+
+#: includes/class-fictop-usage-statistics.php:358
+msgid "The titles and texts of the stories, chapters and comments."
+msgstr "故事、章节和评论的标题与文字。"
+
+#: includes/class-fictop-usage-statistics.php:359
+msgid "The names, emails, passwords and IP addresses of authors and readers."
+msgstr "作者和读者的姓名、电子邮件、密码和 IP 地址。"
+
+#: includes/class-fictop-usage-statistics.php:360
+msgid "What each person reads, writes or votes."
+msgstr "每个人阅读、撰写或投票的内容。"
+
+#: includes/class-fictop-usage-statistics.php:361
+msgid "The messages of the errors, because they can have personal data."
+msgstr "错误消息，因为其中可能含有个人数据。"
+
+#: includes/class-fictop-usage-statistics.php:364
+msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
+msgstr "关闭后，网站会请求删除已发送的统计信息。否则，它们会在 24 个月后删除。"

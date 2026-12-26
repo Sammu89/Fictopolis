@@ -410,13 +410,13 @@ class Fictop_Admin {
 				'emails'        => __( 'Emails', 'fictopolis' ),
 				'recaptcha'     => $options_tabs['recaptcha'],
 				'import-export' => __( 'Export and import', 'fictopolis' ),
+				'addresses'     => __( 'URLs and names', 'fictopolis' ),
 				'advanced'      => $options_tabs['advanced'],
 				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),
 			)
 		);
 		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
-		$current_tab  = isset( $tabs[ $current_tab ] ) || 'addresses' === $current_tab ? $current_tab : 'general';
-		$active_tab   = 'addresses' === $current_tab ? 'advanced' : $current_tab;
+		$current_tab  = isset( $tabs[ $current_tab ] ) ? $current_tab : 'general';
 
 		// Display admin notices
 		Fictop_Settings::display_admin_notices();
@@ -427,7 +427,7 @@ class Fictop_Admin {
 
 			<nav class="nav-tab-wrapper">
 				<?php foreach ( $tabs as $tab => $label ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ); ?>" class="nav-tab<?php echo $active_tab === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $label ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ); ?>" class="nav-tab<?php echo $current_tab === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</nav>
 

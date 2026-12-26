@@ -344,10 +344,24 @@ class Fictop_Usage_Statistics {
 	 */
 	public static function render_explanation() {
 		?>
-		<p class="description"><?php esc_html_e( 'They show the author of the plugin how it is used and whether it has problems, and help to improve it.', 'fictopolis' ); ?></p>
-		<p class="description"><?php esc_html_e( 'Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments.', 'fictopolis' ); ?></p>
-		<p class="description">
-			<?php esc_html_e( 'Does not send the text of stories, nor names, emails, passwords or activity of authors and readers.', 'fictopolis' ); ?>
+		<p><strong><?php esc_html_e( 'It sends:', 'fictopolis' ); ?></strong></p>
+		<ul class="ul-disc">
+			<li><?php esc_html_e( 'The address of the site.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'The versions of the plugin, WordPress and PHP.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'The features of the plugin that are on.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'How many stories, chapters, authors, views, likes and comments the site has. Only the totals.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'The errors that stop the plugin: type, file, line, version and how many times. These go within an hour.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'A random key, to be able to erase the statistics of this site later.', 'fictopolis' ); ?></li>
+		</ul>
+		<p><strong><?php esc_html_e( 'It does not send:', 'fictopolis' ); ?></strong></p>
+		<ul class="ul-disc">
+			<li><?php esc_html_e( 'The titles and texts of the stories, chapters and comments.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'The names, emails, passwords and IP addresses of authors and readers.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'What each person reads, writes or votes.', 'fictopolis' ); ?></li>
+			<li><?php esc_html_e( 'The messages of the errors, because they can have personal data.', 'fictopolis' ); ?></li>
+		</ul>
+		<p>
+			<?php esc_html_e( 'When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months.', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( self::POLICY_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'fictopolis' ); ?></a>
 		</p>
 		<?php

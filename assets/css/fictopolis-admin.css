@@ -1449,6 +1449,11 @@ body.fictop-admin-modal-open {
 	padding-left: 40px;
 }
 
+/* Beside a list, the switch stays with the name of the option. */
+.fictop-option:has(ul) {
+	align-items: flex-start;
+}
+
 .fictop-option-text {
 	min-width: 0;
 	overflow-wrap: anywhere;

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T04:38:11+00:00\n"
-"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.76\n"
+"POT-Creation-Date: 2026-12-26T04:40:51+00:00\n"
+"Project-Id-Version: Fictopolis – Fanfiction Archive 1.0.77\n"
 "Report-Msgid-Bugs-To: https://github.com/Sammu89/Fictopolis/issues\n"
 "X-Domain: fictopolis\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -62,7 +62,6 @@ msgstr ""
 
 #: includes/admin/class-fictop-classification-list.php:87
 #: includes/admin/class-fictop-emails-admin.php:84
-#: includes/admin/class-fictop-options-admin.php:889
 msgid "Change"
 msgstr ""
 
@@ -82,7 +81,7 @@ msgstr ""
 #: includes/admin/class-fictop-warnings-admin.php:129
 #: includes/class-fictop-comments.php:469
 #: includes/class-fictop-taxonomies-admin.php:242
-#: includes/class-fictop-url-config.php:57
+#: includes/class-fictop-url-config.php:64
 #: templates/template-chapter-form.php:726
 msgid "Save"
 msgstr ""
@@ -91,7 +90,7 @@ msgstr ""
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:188
 #: includes/admin/class-fictop-fandoms-admin.php:93
 #: includes/admin/class-fictop-fandoms-admin.php:275
-#: includes/admin/class-fictop-options-admin.php:908
+#: includes/admin/class-fictop-options-admin.php:894
 #: includes/class-fictop-admin.php:287
 #: includes/class-fictop-comments.php:287
 #: includes/class-fictop-messages-table.php:555
@@ -196,7 +195,7 @@ msgstr ""
 #: includes/class-fictop-settings.php:431
 #: includes/class-fictop-settings.php:698
 #: includes/class-fictop-taxonomies-admin.php:138
-#: includes/class-fictop-url-config.php:153
+#: includes/class-fictop-url-config.php:160
 #: includes/class-fictop-users-admin.php:236
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
@@ -1204,7 +1203,6 @@ msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:30
 #: includes/admin/class-fictop-options-admin.php:430
-#: includes/class-fictop-url-config.php:43
 msgid "Advanced"
 msgstr ""
 
@@ -1699,11 +1697,11 @@ msgid "They also tick the box before they report something. Safer, but less comf
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:416
-msgid "Time of the daily cleanup"
+msgid "Time of the heaviest scripts"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:417
-msgid "Choose a time with few visits."
+msgid "Once a day, the plugin deletes old data and unused images, and updates the featured stories, the stories without new chapters and the roles of the authors. It takes up to an hour. Choose a time with few visits."
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:423
@@ -1711,12 +1709,11 @@ msgid "Help to improve the plugin"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:424
-#: includes/class-fictop-usage-statistics.php:333
-msgid "Send statistics about how the plugin works"
+msgid "Once a week, sends statistics to the author of the plugin. They show how it is used and whether it has problems."
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:431
-msgid "Almost nobody needs to change anything here."
+msgid "Options for programmers. The plugin works well without changing anything here."
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:448
@@ -1876,46 +1873,26 @@ msgid "Open the wizard"
 msgstr ""
 
 #: includes/admin/class-fictop-options-admin.php:880
-#: includes/class-fictop-wizard.php:93
-#: includes/class-fictop-wizard.php:1003
-msgid "Addresses of the pages"
-msgstr ""
-
-#. translators: %s: address of a story
-#. translators: %s: names of one or two options
-#: includes/admin/class-fictop-options-admin.php:884
-#: includes/class-fictop-taxonomies-admin.php:373
-#, php-format
-msgid "Example: %s"
-msgstr ""
-
-#. translators: title of an example story, shown in its address
-#: includes/admin/class-fictop-options-admin.php:884
-#: includes/class-fictop-url-schema.php:39
-msgid "My story"
-msgstr ""
-
-#: includes/admin/class-fictop-options-admin.php:894
 msgid "Repair the site"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:895
-msgid "Try this when a page does not open or shows old information. It puts back the pages that are missing and does the daily cleanup. Your stories do not change."
+#: includes/admin/class-fictop-options-admin.php:881
+msgid "Clears the cache, the copies of lists and numbers that the plugin keeps to open the pages faster. Try it when a page does not open or shows old information. It also puts back the pages that are missing. Your stories do not change."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:897
+#: includes/admin/class-fictop-options-admin.php:883
 msgid "Repair"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:902
+#: includes/admin/class-fictop-options-admin.php:888
 msgid "Delete everything"
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:903
+#: includes/admin/class-fictop-options-admin.php:889
 msgid "Deletes the stories, the chapters, the pages of the plugin and the settings. Accounts stay. There is no way back."
 msgstr ""
 
-#: includes/admin/class-fictop-options-admin.php:905
+#: includes/admin/class-fictop-options-admin.php:891
 msgid "Are you sure you want to delete all fanfiction data? This cannot be undone."
 msgstr ""
 
@@ -1931,7 +1908,7 @@ msgstr ""
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
 #: includes/class-fictop-templates.php:480
-#: includes/class-fictop-url-config.php:74
+#: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
 #: includes/functions.php:3335
@@ -2403,7 +2380,11 @@ msgstr ""
 msgid "Export and import"
 msgstr ""
 
-#: includes/class-fictop-admin.php:414
+#: includes/class-fictop-admin.php:413
+msgid "URLs and names"
+msgstr ""
+
+#: includes/class-fictop-admin.php:415
 msgctxt "settings tab"
 msgid "Log"
 msgstr ""
@@ -8377,6 +8358,12 @@ msgid_plural "%s options."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: names of one or two options
+#: includes/class-fictop-taxonomies-admin.php:373
+#, php-format
+msgid "Example: %s"
+msgstr ""
+
 #: includes/class-fictop-taxonomies-admin.php:379
 msgid "Address:"
 msgstr ""
@@ -8900,43 +8887,53 @@ msgstr ""
 msgid "A story in this language already exists in this translation group."
 msgstr ""
 
-#: includes/class-fictop-url-config.php:46
+#: includes/class-fictop-url-config.php:45
 msgid "Nothing was saved. Correct this and save again:"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:75
+#: includes/class-fictop-url-config.php:58
+#: includes/class-fictop-wizard.php:93
+#: includes/class-fictop-wizard.php:1003
+msgid "Addresses of the pages"
+msgstr ""
+
+#: includes/class-fictop-url-config.php:59
+msgid "The URL is the address that appears at the top of the browser. Here you choose the names that it has, for example to have them in your language. The titles of the pages do not change."
+msgstr ""
+
+#: includes/class-fictop-url-config.php:82
 msgid "Use one word, or more words with hyphens. Old addresses go to the new ones for 3 months."
 msgstr ""
 
-#: includes/class-fictop-url-config.php:79
+#: includes/class-fictop-url-config.php:86
 msgid "Accounts and notices"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:87
+#: includes/class-fictop-url-config.php:94
 msgid "Put the pages together in a folder"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:88
+#: includes/class-fictop-url-config.php:95
 msgid "Keeps the pages of the stories apart from the other pages of your site. If you change this later, links that people saved may stop working."
 msgstr ""
 
-#: includes/class-fictop-url-config.php:193
+#: includes/class-fictop-url-config.php:200
 msgid "The home page of the stories"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:194
+#: includes/class-fictop-url-config.php:201
 msgid "The list of all the stories"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:195
+#: includes/class-fictop-url-config.php:202
 msgid "The posts of WordPress"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:209
+#: includes/class-fictop-url-config.php:216
 msgid "Another page of the site"
 msgstr ""
 
-#: includes/class-fictop-url-config.php:216
+#: includes/class-fictop-url-config.php:223
 msgid "The first page that visitors see. When the pages of the stories are in a folder, it is the first page of that folder."
 msgstr ""
 
@@ -8946,6 +8943,11 @@ msgstr ""
 
 #: includes/class-fictop-url-manager.php:881
 msgid "You do not have permission to edit this profile."
+msgstr ""
+
+#. translators: title of an example story, shown in its address
+#: includes/class-fictop-url-schema.php:39
+msgid "My story"
 msgstr ""
 
 #: includes/class-fictop-url-schema.php:43
@@ -8987,19 +8989,63 @@ msgstr ""
 msgid "%1$s: WordPress already uses \"%2$s\". Choose another word."
 msgstr ""
 
-#: includes/class-fictop-usage-statistics.php:347
-msgid "They show the author of the plugin how it is used and whether it has problems, and help to improve it."
+#: includes/class-fictop-usage-statistics.php:333
+msgid "Send statistics about how the plugin works"
 msgstr ""
 
-#: includes/class-fictop-usage-statistics.php:348
-msgid "Sends the fatal errors of the plugin (type, file, line and version), the address of the site, the versions of the plugin, WordPress and PHP, the features that are on, and the total number of stories, chapters, authors, views, likes and comments."
+#: includes/class-fictop-usage-statistics.php:347
+msgid "It sends:"
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:349
+msgid "The address of the site."
 msgstr ""
 
 #: includes/class-fictop-usage-statistics.php:350
-msgid "Does not send the text of stories, nor names, emails, passwords or activity of authors and readers."
+msgid "The versions of the plugin, WordPress and PHP."
 msgstr ""
 
 #: includes/class-fictop-usage-statistics.php:351
+msgid "The features of the plugin that are on."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:352
+msgid "How many stories, chapters, authors, views, likes and comments the site has. Only the totals."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:353
+msgid "The errors that stop the plugin: type, file, line, version and how many times. These go within an hour."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:354
+msgid "A random key, to be able to erase the statistics of this site later."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:356
+msgid "It does not send:"
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:358
+msgid "The titles and texts of the stories, chapters and comments."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:359
+msgid "The names, emails, passwords and IP addresses of authors and readers."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:360
+msgid "What each person reads, writes or votes."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:361
+msgid "The messages of the errors, because they can have personal data."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:364
+msgid "When you turn it off, the site asks for the statistics that it sent to be erased. Otherwise, they are erased after 24 months."
+msgstr ""
+
+#: includes/class-fictop-usage-statistics.php:365
 msgid "Privacy policy"
 msgstr ""
 

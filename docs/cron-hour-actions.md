@@ -6,7 +6,7 @@ This document explains which maintenance jobs run at the user-configured **Daily
 ## Daily Cron Hour Source
 - Setting key: `fictop_settings[cron_hour]`
 - Allowed range: `0-23`
-- Admin UI: Settings > Advanced -> **Time of the daily cleanup**
+- Admin UI: Settings > Advanced -> **Time of the heaviest scripts**
 
 ## Jobs That Run on `cron_hour`
 
