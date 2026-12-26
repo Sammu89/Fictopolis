@@ -476,19 +476,9 @@ msgstr "Новые учётные записи не получили писем.
 msgid "Settings imported."
 msgstr "Настройки импортированы."
 
-#. translators: 1: number of added items, 2: number of changed items
-#: includes/admin/class-fictop-export-import-admin.php:210
-#, php-format
-msgid "Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d changed."
-msgstr "Жанры, фандомы, предупреждения, языки и другие списки: добавлено %1$d, изменено %2$d."
-
 #: includes/admin/class-fictop-export-import-admin.php:258
 msgid "This is not a full backup of the site."
 msgstr "Это не полная резервная копия сайта."
-
-#: includes/admin/class-fictop-export-import-admin.php:259
-msgid "It saves the stories and the settings of Fictopolis. The theme, the other pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
-msgstr "Сохраняются истории и настройки Fictopolis. Тема, другие страницы, другие плагины и пароли не входят. Чтобы сохранить всё, обратитесь в компанию, где размещён ваш сайт."
 
 #: includes/admin/class-fictop-export-import-admin.php:265
 msgid "The stories"
@@ -497,22 +487,6 @@ msgstr "Истории"
 #: includes/admin/class-fictop-export-import-admin.php:268
 msgid "Save a copy of the stories"
 msgstr "Сохранить копию историй"
-
-#: includes/admin/class-fictop-export-import-admin.php:269
-msgid "The file has the stories, hidden ones too, with their chapters, images, categories, series, authors, comments and votes."
-msgstr "В файле есть истории, в том числе скрытые, с главами, изображениями, категориями, сериями, авторами, комментариями и голосами."
-
-#: includes/admin/class-fictop-export-import-admin.php:275
-msgid "Save the accounts of the readers too"
-msgstr "Сохранить также аккаунты читателей"
-
-#: includes/admin/class-fictop-export-import-admin.php:268
-msgid "With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out."
-msgstr "С ними у каждого комментария, голоса, подписки и сборника остаётся владелец. Без них у комментариев остаётся только имя, голоса превращаются в общие числа, а подписки и сборники читателей не попадают в файл."
-
-#: includes/admin/class-fictop-export-import-admin.php:269
-msgid "The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks."
-msgstr "В файле всегда есть адреса эл. почты авторов. Храните его в надёжном месте. В нём никогда нет паролей, IP-адресов, жалоб и блокировок."
 
 #: includes/admin/class-fictop-export-import-admin.php:281
 #: includes/admin/class-fictop-export-import-admin.php:313
@@ -526,18 +500,6 @@ msgstr "Взять истории из копии"
 #: includes/admin/class-fictop-export-import-admin.php:288
 msgid "Adds the stories of the file to this site. Stories that are already here are not repeated or changed."
 msgstr "Добавляет истории из файла на этот сайт. Истории, которые уже здесь есть, не повторяются и не меняются."
-
-#: includes/admin/class-fictop-export-import-admin.php:279
-msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
-msgstr "Авторы распознаются по адресу эл. почты. Если у автора нет учётной записи, она создаётся, и никто не получает писем."
-
-#: includes/admin/class-fictop-export-import-admin.php:291
-msgid "File with the stories (.zip)"
-msgstr "Файл с историями (.zip)"
-
-#: includes/admin/class-fictop-export-import-admin.php:291
-msgid "If the copy has several files, choose them all at the same time."
-msgstr "Если копия состоит из нескольких файлов, выберите их все сразу."
 
 #: includes/admin/class-fictop-export-import-admin.php:295
 msgid "See first what will come in"
@@ -559,25 +521,9 @@ msgstr "Настройки"
 msgid "Save a copy of the settings"
 msgstr "Сохранить копию настроек"
 
-#: includes/admin/class-fictop-export-import-admin.php:310
-msgid "The file has the options, the appearance, the home page, the texts of the emails and the lists of categories."
-msgstr "В файле есть параметры, внешний вид, главная страница, тексты писем и списки категорий."
-
-#: includes/admin/class-fictop-export-import-admin.php:311
-msgid "The keys of the protection against robots, the pages and the addresses are left out, because they are different on each site."
-msgstr "Ключи защиты от роботов, страницы и адреса не входят, потому что на каждом сайте они разные."
-
 #: includes/admin/class-fictop-export-import-admin.php:318
 msgid "Use the settings of a copy"
 msgstr "Использовать настройки из копии"
-
-#: includes/admin/class-fictop-export-import-admin.php:303
-msgid "Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them."
-msgstr "Заменяет настройки этого сайта настройками из файла. Списки дополняются, из них ничего не удаляется."
-
-#: includes/admin/class-fictop-export-import-admin.php:320
-msgid "There is no way back. First save a copy of the settings that you have now."
-msgstr "Вернуть прежнее нельзя. Сначала сохраните копию текущих настроек."
 
 #: includes/admin/class-fictop-export-import-admin.php:322
 msgid "File with the settings (.json)"
@@ -8024,10 +7970,6 @@ msgstr "Чтобы использовать любые ярлыки без ко�
 msgid "This file is no longer available. Export again to get new files."
 msgstr "Этот файл больше недоступен. Выполните экспорт ещё раз, чтобы получить новые файлы."
 
-#: includes/class-fictop-transfer-files.php:522
-msgid "Largest size of each file, in MB (optional)"
-msgstr "Наибольший размер каждого файла, в МБ (необязательно)"
-
 #. translators: %d: number of files
 #: includes/class-fictop-transfer-files.php:547
 #, php-format
@@ -12968,10 +12910,6 @@ msgstr "Проверка файлов…"
 msgid "The server no longer has this export, or you started another one. Export again."
 msgstr "На сервере больше нет этого экспорта, или вы начали другой. Выполните экспорт ещё раз."
 
-#: includes/class-fictop-transfer-files.php:525
-msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
-msgstr "Более крупный экспорт делится на несколько файлов такого размера, или большего, если их было бы больше 200. Оставьте поле пустым, чтобы получить один файл."
-
 #: includes/class-fictop-transfer-files.php:554
 msgid "Download it within a day."
 msgstr "Скачайте его в течение суток."
@@ -13837,3 +13775,96 @@ msgstr "Подтвердите, что вы человек"
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:413
 msgid "Log in to rate"
 msgstr "Войдите, чтобы оценить"
+
+#. translators: 1: number of pages, 2: number of layouts
+#: includes/admin/class-fictop-export-import-admin.php:210
+#, php-format
+msgid "Pages of the plugin changed: %1$d. Layouts brought: %2$d."
+msgstr "Изменено страниц плагина: %1$d. Перенесено макетов: %2$d."
+
+#. translators: 1: number of added items, 2: number of changed items
+#: includes/admin/class-fictop-export-import-admin.php:212
+#, php-format
+msgid "Classifications: %1$d added, %2$d changed."
+msgstr "Классификации: добавлено %1$d, изменено %2$d."
+
+#: includes/admin/class-fictop-export-import-admin.php:261
+msgid "It saves the stories and the settings of Fictopolis. The theme, your own pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
+msgstr "Сохраняются истории и настройки Fictopolis. Тема, ваши собственные страницы, другие плагины и пароли не входят. Чтобы сохранить всё, обратитесь в компанию, где размещён ваш сайт."
+
+#: includes/admin/class-fictop-export-import-admin.php:271
+msgid "Use it to take the stories to another site, or to keep them safe. Nothing changes on this site."
+msgstr "Используйте её, чтобы перенести истории на другой сайт или сохранить их на всякий случай. На этом сайте ничего не изменится."
+
+#: includes/admin/class-fictop-export-import-admin.php:273
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "It has:"
+msgstr "В ней есть:"
+
+#: includes/admin/class-fictop-export-import-admin.php:273
+msgid "the stories, hidden ones too, with their chapters, images, classifications, series, comments, votes and views, and the accounts of the authors, with their email addresses."
+msgstr "истории, в том числе скрытые, с главами, изображениями, классификациями, сериями, комментариями, голосами и просмотрами, и учётные записи авторов с адресами почты."
+
+#: includes/admin/class-fictop-export-import-admin.php:274
+msgid "It never has:"
+msgstr "В ней никогда нет:"
+
+#: includes/admin/class-fictop-export-import-admin.php:274
+msgid "passwords, IP addresses, reports and blocks."
+msgstr "паролей, IP-адресов, жалоб и блокировок."
+
+#: includes/admin/class-fictop-export-import-admin.php:281
+msgid "Take the accounts of the readers too"
+msgstr "Перенести и учётные записи читателей"
+
+#: includes/admin/class-fictop-export-import-admin.php:284
+msgid "On: the readers get an account on the other site, with their name and email address, and keep their comments, votes, collections and the stories they follow. They ask for a new password there. Off: the comments keep only the name, the votes only count for the total, and the rest of the readers stays out."
+msgstr "Включено: у читателей будет учётная запись на другом сайте с именем и адресом почты, и у них останутся комментарии, голоса, сборники и отслеживаемые истории. Новый пароль они запросят там. Выключено: у комментариев останется только имя, голоса войдут только в общий итог, а остальное о читателях не переносится."
+
+#: includes/admin/class-fictop-export-import-admin.php:285
+msgid "Keep the file in a safe place, because it has email addresses."
+msgstr "Храните файл в надёжном месте, потому что в нём есть адреса почты."
+
+#: includes/admin/class-fictop-export-import-admin.php:295
+msgid "People are recognized by their email address. Those who do not have an account here get one, and nobody gets an email."
+msgstr "Люди определяются по адресу почты. Тем, у кого здесь нет учётной записи, она создаётся, и никто не получает писем."
+
+#: includes/admin/class-fictop-export-import-admin.php:297
+msgid "Files with the stories"
+msgstr "Файлы с историями"
+
+#: includes/admin/class-fictop-export-import-admin.php:297
+msgid "If the copy has several files, choose them all at once: hold Ctrl (or ⌘ on a Mac) and click each one. On a phone, tap and hold the first one, then tap the others. The order does not matter, but none can be missing."
+msgstr "Если копия состоит из нескольких файлов, выберите их все сразу: удерживайте Ctrl (или ⌘ на Mac) и щёлкните каждый. На телефоне нажмите и удерживайте первый, затем коснитесь остальных. Порядок не важен, но должны быть все файлы."
+
+#: includes/admin/class-fictop-export-import-admin.php:316
+msgid "Use it to start another site like this one, to try changes on a test site first, or to be able to go back before you change many things."
+msgstr "Используйте её, чтобы создать ещё один такой же сайт, сначала проверить изменения на тестовом сайте или иметь возможность вернуться назад перед большими изменениями."
+
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "the options, the appearance, the titles and texts of the pages of the plugin, the layouts that you made, the texts of the emails and the classifications."
+msgstr "параметры, внешний вид, заголовки и тексты страниц плагина, созданные вами макеты, тексты писем и классификации."
+
+#: includes/admin/class-fictop-export-import-admin.php:319
+msgid "It does not have:"
+msgstr "В ней нет:"
+
+#: includes/admin/class-fictop-export-import-admin.php:319
+msgid "the reCAPTCHA keys and the addresses of the pages, because they are different on each site, and the widgets and menus, because they belong to WordPress."
+msgstr "ключей reCAPTCHA и адресов страниц, потому что на каждом сайте они свои, а также виджетов и меню, потому что они относятся к WordPress."
+
+#: includes/admin/class-fictop-export-import-admin.php:328
+msgid "Replaces the settings, the pages of the plugin and the layouts of this site with the ones in the file. Classifications that are missing here are added, and none is deleted."
+msgstr "Заменяет настройки, страницы плагина и макеты этого сайта на те, что в файле. Недостающие здесь классификации добавляются, и ни одна не удаляется."
+
+#: includes/admin/class-fictop-export-import-admin.php:329
+msgid "There is no way back. First save a copy of the settings that you have now. Images inside the texts of the pages do not come in the file: they are still shown from the other site."
+msgstr "Отменить это нельзя. Сначала сохраните копию нынешних настроек. Изображения внутри текстов страниц не входят в файл: они по-прежнему показываются с другого сайта."
+
+#: includes/class-fictop-transfer-files.php:522
+msgid "Largest size of each file, in MB"
+msgstr "Наибольший размер каждого файла, в МБ"
+
+#: includes/class-fictop-transfer-files.php:525
+msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
+msgstr "Копия большего размера делится на несколько файлов, которые проще сохранить и отправить снова при сбое связи. Оставьте пустым, чтобы получить один файл."

@@ -476,19 +476,9 @@ msgstr "新账号没有收到任何邮件。每位用户可通过登录页面上
 msgid "Settings imported."
 msgstr "设置已导入。"
 
-#. translators: 1: number of added items, 2: number of changed items
-#: includes/admin/class-fictop-export-import-admin.php:210
-#, php-format
-msgid "Genres, fandoms, warnings, languages and other lists: %1$d added, %2$d changed."
-msgstr "类型、同人圈、预警、语言及其他列表：新增 %1$d 项，更改 %2$d 项。"
-
 #: includes/admin/class-fictop-export-import-admin.php:258
 msgid "This is not a full backup of the site."
 msgstr "这不是网站的完整备份。"
-
-#: includes/admin/class-fictop-export-import-admin.php:259
-msgid "It saves the stories and the settings of Fictopolis. The theme, the other pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
-msgstr "它保存 Fictopolis 的故事和设置。主题、其他页面、其他插件和密码不包含在内。要保存全部内容,请咨询您的网站托管公司。"
 
 #: includes/admin/class-fictop-export-import-admin.php:265
 msgid "The stories"
@@ -497,22 +487,6 @@ msgstr "故事"
 #: includes/admin/class-fictop-export-import-admin.php:268
 msgid "Save a copy of the stories"
 msgstr "保存故事副本"
-
-#: includes/admin/class-fictop-export-import-admin.php:269
-msgid "The file has the stories, hidden ones too, with their chapters, images, categories, series, authors, comments and votes."
-msgstr "文件包含故事(包括隐藏的故事)及其章节、图片、分类、系列、作者、评论和投票。"
-
-#: includes/admin/class-fictop-export-import-admin.php:275
-msgid "Save the accounts of the readers too"
-msgstr "同时保存读者的账户"
-
-#: includes/admin/class-fictop-export-import-admin.php:268
-msgid "With them, each comment, vote, follow and collection keeps its owner. Without them, comments keep only the name, votes stay as totals, and follows and collections of readers are left out."
-msgstr "包含后，每条评论、投票、关注和合集都会保留其所有者。不包含时，评论只保留名字，投票只保留总数，读者的关注和合集则不会导出。"
-
-#: includes/admin/class-fictop-export-import-admin.php:269
-msgid "The file always has the email addresses of the authors. Keep it in a safe place. It never has passwords, IP addresses, reports or blocks."
-msgstr "文件中始终包含作者的邮箱地址，请妥善保管。文件中绝不包含密码、IP 地址、举报或屏蔽记录。"
 
 #: includes/admin/class-fictop-export-import-admin.php:281
 #: includes/admin/class-fictop-export-import-admin.php:313
@@ -526,18 +500,6 @@ msgstr "从副本导入故事"
 #: includes/admin/class-fictop-export-import-admin.php:288
 msgid "Adds the stories of the file to this site. Stories that are already here are not repeated or changed."
 msgstr "将文件中的故事添加到此网站。已有的故事不会重复,也不会更改。"
-
-#: includes/admin/class-fictop-export-import-admin.php:279
-msgid "Authors are recognized by their email address. An account is created for those who do not have one, and nobody gets an email."
-msgstr "通过邮箱地址识别作者。没有账号的作者会自动创建账号，且不会向任何人发送邮件。"
-
-#: includes/admin/class-fictop-export-import-admin.php:291
-msgid "File with the stories (.zip)"
-msgstr "故事文件 (.zip)"
-
-#: includes/admin/class-fictop-export-import-admin.php:291
-msgid "If the copy has several files, choose them all at the same time."
-msgstr "如果副本有多个文件,请同时选择所有文件。"
 
 #: includes/admin/class-fictop-export-import-admin.php:295
 msgid "See first what will come in"
@@ -559,25 +521,9 @@ msgstr "设置"
 msgid "Save a copy of the settings"
 msgstr "保存设置副本"
 
-#: includes/admin/class-fictop-export-import-admin.php:310
-msgid "The file has the options, the appearance, the home page, the texts of the emails and the lists of categories."
-msgstr "文件包含选项、外观、首页、电子邮件文字和分类列表。"
-
-#: includes/admin/class-fictop-export-import-admin.php:311
-msgid "The keys of the protection against robots, the pages and the addresses are left out, because they are different on each site."
-msgstr "防机器人保护的密钥、页面和地址不包含在内,因为每个网站都不同。"
-
 #: includes/admin/class-fictop-export-import-admin.php:318
 msgid "Use the settings of a copy"
 msgstr "使用副本中的设置"
-
-#: includes/admin/class-fictop-export-import-admin.php:303
-msgid "Replaces the settings of this site with the ones in the file. The lists are completed, and nothing is deleted from them."
-msgstr "用文件中的设置替换本站的设置。列表会被补全，不会删除任何条目。"
-
-#: includes/admin/class-fictop-export-import-admin.php:320
-msgid "There is no way back. First save a copy of the settings that you have now."
-msgstr "此操作无法撤销。请先保存当前设置的副本。"
 
 #: includes/admin/class-fictop-export-import-admin.php:322
 msgid "File with the settings (.json)"
@@ -7962,10 +7908,6 @@ msgstr "如需使用任意别名而不产生冲突，请在插件的 URL 设置�
 msgid "This file is no longer available. Export again to get new files."
 msgstr "此文件已不可用。请重新导出以获取新文件。"
 
-#: includes/class-fictop-transfer-files.php:522
-msgid "Largest size of each file, in MB (optional)"
-msgstr "每个文件的最大大小（MB，可选）"
-
 #. translators: %d: number of files
 #: includes/class-fictop-transfer-files.php:547
 #, php-format
@@ -12842,10 +12784,6 @@ msgstr "正在检查文件…"
 msgid "The server no longer has this export, or you started another one. Export again."
 msgstr "服务器上已没有此导出，或者您已开始另一个导出。请重新导出。"
 
-#: includes/class-fictop-transfer-files.php:525
-msgid "A larger export is split into several files of this size, or larger when there would be more than 200. Leave it empty to get a single file."
-msgstr "较大的导出会按此大小拆分为多个文件；如果会超过 200 个，则每个文件会更大。留空则只生成一个文件。"
-
 #: includes/class-fictop-transfer-files.php:554
 msgid "Download it within a day."
 msgstr "请在一天内下载。"
@@ -13707,3 +13645,96 @@ msgstr "请确认您是真人"
 #: includes/shortcodes/class-fictop-shortcodes-forms.php:413
 msgid "Log in to rate"
 msgstr "登录后评分"
+
+#. translators: 1: number of pages, 2: number of layouts
+#: includes/admin/class-fictop-export-import-admin.php:210
+#, php-format
+msgid "Pages of the plugin changed: %1$d. Layouts brought: %2$d."
+msgstr "已更改的插件页面：%1$d。已导入的布局：%2$d。"
+
+#. translators: 1: number of added items, 2: number of changed items
+#: includes/admin/class-fictop-export-import-admin.php:212
+#, php-format
+msgid "Classifications: %1$d added, %2$d changed."
+msgstr "分类：新增 %1$d 个，更改 %2$d 个。"
+
+#: includes/admin/class-fictop-export-import-admin.php:261
+msgid "It saves the stories and the settings of Fictopolis. The theme, your own pages, the other plugins and the passwords stay out. To save everything, ask the company that hosts your site."
+msgstr "它保存 Fictopolis 的故事和设置。主题、您自己的页面、其他插件和密码不包括在内。要保存全部内容，请咨询您网站的托管公司。"
+
+#: includes/admin/class-fictop-export-import-admin.php:271
+msgid "Use it to take the stories to another site, or to keep them safe. Nothing changes on this site."
+msgstr "用它把故事带到另一个网站，或妥善保存故事。本网站不会有任何变化。"
+
+#: includes/admin/class-fictop-export-import-admin.php:273
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "It has:"
+msgstr "包括："
+
+#: includes/admin/class-fictop-export-import-admin.php:273
+msgid "the stories, hidden ones too, with their chapters, images, classifications, series, comments, votes and views, and the accounts of the authors, with their email addresses."
+msgstr "故事（包括隐藏的）及其章节、图片、分类、系列、评论、投票和浏览量，以及作者的账号和电子邮件地址。"
+
+#: includes/admin/class-fictop-export-import-admin.php:274
+msgid "It never has:"
+msgstr "绝不包括："
+
+#: includes/admin/class-fictop-export-import-admin.php:274
+msgid "passwords, IP addresses, reports and blocks."
+msgstr "密码、IP 地址、举报和屏蔽。"
+
+#: includes/admin/class-fictop-export-import-admin.php:281
+msgid "Take the accounts of the readers too"
+msgstr "同时带上读者的账号"
+
+#: includes/admin/class-fictop-export-import-admin.php:284
+msgid "On: the readers get an account on the other site, with their name and email address, and keep their comments, votes, collections and the stories they follow. They ask for a new password there. Off: the comments keep only the name, the votes only count for the total, and the rest of the readers stays out."
+msgstr "开启：读者在另一个网站上会有账号，保留姓名、电子邮件地址、评论、投票、合集和关注的故事。他们需要在那里申请新密码。关闭：评论只保留姓名，投票只计入总数，读者的其他内容不包括在内。"
+
+#: includes/admin/class-fictop-export-import-admin.php:285
+msgid "Keep the file in a safe place, because it has email addresses."
+msgstr "请把文件保存在安全的地方，因为其中有电子邮件地址。"
+
+#: includes/admin/class-fictop-export-import-admin.php:295
+msgid "People are recognized by their email address. Those who do not have an account here get one, and nobody gets an email."
+msgstr "系统通过电子邮件地址识别用户。在这里没有账号的人会获得一个账号，不会有人收到电子邮件。"
+
+#: includes/admin/class-fictop-export-import-admin.php:297
+msgid "Files with the stories"
+msgstr "故事文件"
+
+#: includes/admin/class-fictop-export-import-admin.php:297
+msgid "If the copy has several files, choose them all at once: hold Ctrl (or ⌘ on a Mac) and click each one. On a phone, tap and hold the first one, then tap the others. The order does not matter, but none can be missing."
+msgstr "如果副本有多个文件，请一次全部选中：按住 Ctrl（Mac 上按 ⌘）并逐个点击。在手机上，长按第一个文件，再点选其他文件。顺序无关紧要，但一个都不能少。"
+
+#: includes/admin/class-fictop-export-import-admin.php:316
+msgid "Use it to start another site like this one, to try changes on a test site first, or to be able to go back before you change many things."
+msgstr "用它建立另一个与此相同的网站，先在测试网站上试验更改，或在大量更改之前留一条退路。"
+
+#: includes/admin/class-fictop-export-import-admin.php:318
+msgid "the options, the appearance, the titles and texts of the pages of the plugin, the layouts that you made, the texts of the emails and the classifications."
+msgstr "选项、外观、插件页面的标题和文字、您制作的布局、电子邮件文字和分类。"
+
+#: includes/admin/class-fictop-export-import-admin.php:319
+msgid "It does not have:"
+msgstr "不包括："
+
+#: includes/admin/class-fictop-export-import-admin.php:319
+msgid "the reCAPTCHA keys and the addresses of the pages, because they are different on each site, and the widgets and menus, because they belong to WordPress."
+msgstr "reCAPTCHA 密钥和页面地址（每个网站都不同），以及小工具和菜单（它们属于 WordPress）。"
+
+#: includes/admin/class-fictop-export-import-admin.php:328
+msgid "Replaces the settings, the pages of the plugin and the layouts of this site with the ones in the file. Classifications that are missing here are added, and none is deleted."
+msgstr "用文件中的内容替换本网站的设置、插件页面和布局。这里缺少的分类会被添加，不会删除任何分类。"
+
+#: includes/admin/class-fictop-export-import-admin.php:329
+msgid "There is no way back. First save a copy of the settings that you have now. Images inside the texts of the pages do not come in the file: they are still shown from the other site."
+msgstr "此操作无法撤销。请先保存一份当前设置的副本。页面文字中的图片不在文件中：它们仍从另一个网站显示。"
+
+#: includes/class-fictop-transfer-files.php:522
+msgid "Largest size of each file, in MB"
+msgstr "每个文件的最大大小（MB）"
+
+#: includes/class-fictop-transfer-files.php:525
+msgid "A larger copy is split into several files, which are easier to save and to send again when the connection fails. Leave it empty to get a single file."
+msgstr "较大的副本会分成多个文件，更便于保存，也便于在连接中断时重新发送。留空则只生成一个文件。"

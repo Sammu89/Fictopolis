@@ -1255,6 +1255,11 @@ body.fictop-admin-modal-open {
 	font-size: 14px;
 }
 
+.fictop-story-choice > p label {
+	display: block;
+	padding: 4px 0;
+}
+
 .fictop-transfer-block input[type="file"] {
 	max-width: 100%;
 }

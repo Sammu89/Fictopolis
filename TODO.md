@@ -67,10 +67,10 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 
 ## 10. Definições > Exportar e importar
 
-- [ ] Exportar uma cópia das histórias: explicar o que leva e o que acontece com as contas dos leitores.
-- [ ] Tamanho de cada ficheiro mais baixo do que 100 MB.
-- [ ] Importar histórias: explicar que se escolhem todos os ficheiros de uma vez.
-- [ ] A cópia das definições leva também as páginas e os modelos do plugin, e explica quando a usar.
+- [x] Exportar uma cópia das histórias: explicar o que leva e o que acontece com as contas dos leitores (1.0.76).
+- [x] Tamanho de cada ficheiro mais baixo do que 100 MB (1.0.76).
+- [x] Importar histórias: explicar que se escolhem todos os ficheiros de uma vez (1.0.76).
+- [x] A cópia das definições leva também as páginas e os modelos do plugin, e explica quando a usar (1.0.76).
 
 ## 11. Definições > URL e nomes (nova) e Avançado
 
