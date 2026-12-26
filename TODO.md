@@ -184,3 +184,8 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Textos curtos, e a caixa do shortcode só quando nenhum plugin é reconhecido.
 - [x] Com os botões do Jetpack ligados nos capítulos, aparecem também na história, e o nosso esconde-se.
 - [ ] No teste final: traduzir os textos novos.
+
+## 24. Quem pode ter conta (1.0.97)
+
+- [x] Uma só escolha de três em Definições > Geral, em vez de dois interruptores.
+- [ ] No teste final: traduzir os textos novos.

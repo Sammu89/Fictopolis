@@ -14580,3 +14580,24 @@ msgstr "Encontrado: %s"
 
 msgid "Paste here the shortcode of your plugin"
 msgstr "Cole aqui o shortcode do seu plugin"
+
+msgid "Who can have an account on this site?"
+msgstr "Quem pode ter conta neste site?"
+
+msgid "Anyone"
+msgstr "Qualquer pessoa"
+
+msgid "Visitors can register."
+msgstr "Os visitantes podem registar-se."
+
+msgid "Only people I add"
+msgstr "Só quem eu adicionar"
+
+msgid "The plugin has no registration. You can let the accounts that already exist in your WordPress write."
+msgstr "Não há registo pelo plugin. Pode dar permissão de escrita às contas que já existem no seu WordPress."
+
+msgid "Only me"
+msgstr "Só eu"
+
+msgid "Personal site. Comments and votes are turned off, but you can turn them on."
+msgstr "Site pessoal. Os comentários e os votos ficam desligados, mas pode ligá-los."

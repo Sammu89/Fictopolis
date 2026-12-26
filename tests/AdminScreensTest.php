@@ -369,14 +369,14 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$settings = array_merge( Fictop_Settings::get_default_settings(), array( 'enable_coauthors' => true, 'enable_report' => true, 'allow_anonymous_reports' => true, 'enable_comments' => true, 'enable_likes' => true ) );
 		update_option( 'fictop_settings', $settings );
 
-		$this->save_options( 'general', array( 'individual_mode' => '1', 'users_can_register' => '1' ) );
+		$this->save_options( 'general', array( 'accounts' => 'me' ) );
 		$this->assertTrue( Fictop_Individual_Mode::is_active() );
 		$this->assertFalse( Fictop_Settings::get_setting( 'enable_comments' ) );
 		$this->assertFalse( Fictop_Settings::get_setting( 'enable_likes' ) );
 
 		$this->save_options( 'readers', array( 'enable_comments' => '1' ) );
 		$this->save_options( 'authors', array() );
-		$this->save_options( 'general', array() );
+		$this->save_options( 'general', array( 'accounts' => 'added' ) );
 		$this->assertFalse( Fictop_Individual_Mode::is_active() );
 		foreach ( array( 'enable_comments', 'enable_report', 'allow_anonymous_reports', 'enable_coauthors' ) as $key ) {
 			$this->assertTrue( Fictop_Settings::get_setting( $key ), $key );
@@ -394,12 +394,19 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 	public function test_only_wordpress_administrators_open_the_registrations() {
 		update_option( 'users_can_register', 0 );
-		$this->save_options( 'general', array( 'users_can_register' => '1' ) );
+		$this->save_options( 'general', array( 'accounts' => 'everyone' ) );
 		$this->assertEquals( 0, get_option( 'users_can_register' ) );
 
 		wp_set_current_user( $this->create_user( 'wpadmin', 'administrator' ) );
-		$this->save_options( 'general', array( 'users_can_register' => '1' ) );
+		$this->save_options( 'general', array( 'accounts' => 'everyone' ) );
 		$this->assertEquals( 1, get_option( 'users_can_register' ) );
+
+		// Leaving the individual use also closes registrations that were open before it.
+		$this->save_options( 'general', array( 'accounts' => 'me' ) );
+		$this->assertSame( 'me', Fictop_Individual_Mode::get_accounts() );
+		$this->save_options( 'general', array( 'accounts' => 'added' ) );
+		$this->assertSame( 'added', Fictop_Individual_Mode::get_accounts() );
+		$this->assertEquals( 0, get_option( 'users_can_register' ) );
 	}
 
 	public function test_general_settings_are_saved() {
