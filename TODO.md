@@ -1,48 +1,90 @@
-Coisas a mudar em termos de páginas, para o index de historias (o arquivo), a página geral das historias, a página dos capiutlos e a pagina dos autores. Estas paginas deverao ser templates do wordpress associadas ao plugin. As restantes que ja existem como paginas publicadas normais com shortcode continuam. Mas estas tres passam, se possivel, para este esquema. 
-	O menu "Aparencia", tudo deve estar na barra nativa do editor do wordpress, que permite ver as modificaçoes em directo, num aba Fictopolis. Nao sei se o editor permite abrir a pagina correspondente ao mudar as definiçoes.
-	O cor principal, o fundo, o tipo de letra, os cantos dos botoes, na sub-aba Cores e letra do editor. Uma sub-abe que diz largura das páginas. E passamos para aí a lógica de escolher a largura das páginas.
-	Sub-abas proprias para mudar os modelos do index de historias, historias individuais, capitulos e artigos. Cada sub-aba permite escolher os templates (e a pagina muda para poderem ser visto em live), e a opçao de construir o proprio modelo (em html ou guttemberg, utilizando os shortcodes proprios de cada pagina). Sei que no index de historias (que se chama actualmente modelo de lista, nao é ossivel criar templates personalizados e aceito). Cada uma desta abas tem a opçao de: Escolher ter uma coluna com a pagina (ou nao!), e dar par escolher a coluna, 
-	Nas Definiçoes Do back end., criamos uma aba geral, e colocamos: Activar ou desativar breadcrumbs E em vez de dizer mostrar onde estou, dizemos mesmo o nome breadcrumbs., activar ou desactivar sidebars do wordpress (talvez poder decidir se a esquerda ou ha direita, excepto se iisto ja for controlado pelo tema, que neste caso prefiro que o tema controle - apenas as sidebars das paginas do index de historias, historia individual, capitulo e autor podem ser overridem nas suas proprias opçoes que ja vimos acima). nas definições aba geral. Colocamos também menu automático fanfiction. E colocamos aí a lógica de poder acrescentar ou não o menu do fanfiction. nesse sítio ou fazer um novo menu e explicamos o paciente que para o utilizador que para isso ele pode usar o sítio nativo do WordPress para o fazer.
-	Passamos a lógica toda, da página inicial que está em aparências para A barra de personalização no front-end do WordPress, onde já está a ser codificada a lógica. Do index de histórias, penso que isto seja para um indexo de histórias.
-	O texto de Boas-vindas não percebi onde é que ele aparece. Se me pudesse explicar, agradecia.
-	Histórias em destaque podem estar em definições geral. Podes rever comigo o algoritmo automático que o plugin faz. Mas estou de acordo com estas três opções.
-	Não percebo absolutamente nada do que é a aba o que se vê na aparência. Se me puderes explicar, agradecia para eu decidir onde é que quero colocar isto.
-	No backend, o menu Fictopolis deve começar com início. Definições Histórias, Membros, Denúncias e categorias passa para módulos. É mais interessante chamar-lhe módulos.
-	No menu categorias que se chama agora Módulos, vamos colocar opções de módulos.
-	Por definição, ainda pode ser alterado: temos os géneros, o estado. Explicamos das opções de taxonomia que se vão chamar opções dos módulos. Que módulos são classificações. Que podem ajudar a categorizar as fotos de maneira bastante complexa. Um gênero é um módulo. Obrigatório, por exemplo, e uma FIC pode ter vários tipos de género. O Estado, por exemplo, é um módulo também obrigatório, mas só pode ter um. É o que diz: se a fita ainda está a ser escrita. Está abandonada, etc. Todos os outros módulos são opcionais e podes criar módulos personalizados. E aqui podes criar, por exemplo, um exemplo bastante comum de módulos que alguém faz numa fanfic, não sei, casais. E obtém-se aqui uma classificação pelas fanfix através do seu sistema. Os users podem adicionar. Os vários casais que existem nesta fanfic e cria-se todo um sistema de procurar. Automatizado. O segundo módulo que aparece na página geral é Avisos e classificação etária. Uma história erótica não terá, obviamente, uma classificação abrangente de idade. Isto pode ser ligado, desligado, ou modificado.
-	As opções permitir conteúdo sexual e permitir conteúdo pornográfico temos que diferenciar. Conteúdo sexual pode ser uma história com algum erotismo, conteúdo pornográfico e algo de gráfico. E muda-se isto para. O as definição geral.   Da mesma maneira, pedir ao leitor com confirmidade toda essa lógica vai para baixo, destas duas opções acima, também, no definições em geral. Classificação por fandom também está ativa. E a língua? Ativar a escolha da língua pode ser ativar o sistema. De idiomas de histórias, é o que temos que dizer, que permite que a mesma história possa ser traduzida para outras línguas e ligada internamente, de maneira simples. Desativar quando o site é monolink. As abas género, estado, avisos, fandom, etc. levam diretamente à página. Que o botão gerir estados leve neste momento. Não quero um duplo passo. Quero que abra logo. Na página da gestão e a explicação. E o Slug e o shortcode de cada uma podem ficar nas linhas da página geral. Não sei se me estou a fazer entender. Pergunta-me, se não encontrares. Logica. Na página definições, leitores. Vamos mudar isto tudo. Criamos definições geral contas. Os visitantes podem criar uma conta a exatamente a mesma lógica do."Utilização individual" Nos autores. Ou, se não é, podemos colocar tudo no mesmo sítio. Podemos Criar uma só categoria, onde podemos ativar ou desativar o facto dos visitantes poderem criar uma conta. E isto faz desaparecer completamente a página dos logins. Mas não faz desaparecer o resto. E por baixo temos uma linha. Utilizar o site. De maneira individual e explica que, neste modo, o site. Os utilizadores não vão encontrar um sítio para criar conta, desaparece completamente a lógica dos coautores. Dos ecrass de login, a lógica de denunciar. Uma pessoa no entanto pode registrar-se no WordPress. Através da sua função nativa, e, se a história estiver aberta a comentários, pode comentar, mas utilizará o sistema nativo do WordPress. E não uma conta do plugin. Certo? tens alguma dúvida?
-	Depois, na aba dos leitores. Onde diz reagir às histórias, guardamos o que ja existe.  Ler e guardar passa para funções avançadas. Coleições.Explica que são listas Feitas pelos utilizadores, onde eles adicionam as histórias que querem. No fundo, é uma lista de favoritos que é pública e podem ter vários. Gols, como, por exemplo, Histórias para ler na praia. Histórias que me relaxam, etc. Se esta opção for desativada e já existirem coleções, elas ficam ocultas, mas não desaparecem da memória. E voltam a ser recuperadas quando ativares novamente. Modo de leitura diz que é um modo que mete em evidência o texto e deixa o ecrã mais limpo para a pessoa ler de maneira tranquila. 
-	
-	A linha de escolher partilhar as histórias tem que estar em definições geral. E temos que controlar aqui que tipo de botões queremos acrescentar na barra de partilhar. Atualmente, esta barra aparece dentro dos três pontos. Me diz partilhar Fid Rss. Y denunciar.
-	Há a opção de procurar por capítulos? Tens que explicar muito melhor. Dizes que, por definição, uma história. Quando um user procura uma história, as strings são pesquisadas no título. No título principal da história. No título capítulous. E no resumo, se ele existir, procurar uma palavra em todos os Capítulos do site exige. uma capacidade de indexação e de potência de servidor que poderá ser demasiado para servidores mais lentos. Os autores podem colocar tags para facilitar a pesquisa das suas. Histórias, porque as tags também são pesquisadas. Podes no entanto ativar esta opção sabendo que mais espaço no disco será consumido e mais recursos do servidor. E depois vais-me explicar a mim, diretamente, qual é a diferença entre isto e um site normal WordPress com milhares de artigos. Alguém pesquisa uma palavra e está a pesquisar os artigos de outros, certo? Não entendo porque é que a minha história é diferente.
-	Definições: leitores, podes colocar uma parte que diz denúncias, mas não precisas de dizer que é segurança dos leitores. É denúncias. E aconselhas a estarem ativas. Porque há um site com vários autores, vai ter, mais cedo ou mais tarde, problemas e é preciso que o site seja moderado. Definições, Autores Кулкамзаки. Permitir escrita colaborativa sim ou não, e a legenda é permitir que os autores convidem outros autores para escrever a mesma história.
-	
-	Permitir séries. Explicas que séries são um conjunto de histórias relacionadas. Por exemplo, três histórias podem fazer a trilogia de uma série com determinado nome. Difere-se das coleções, porque coleções são feitas por qualquer pessoa. Sem uma organização especial, são listas privadas. Uma série é uma organização maior de um conjunto de histórias. E muda a maneira como elas são apresentadas.
-	Depois, noutra coisa à parte, nos autores. Etiquetas - Permitir aos autores, adicionar etiquetas visíveis e invisíveis às suas fotos. As etiquetas visíveis aparecem. No resumo da foto, os invisíveis são palavras-chave. Que não aparecem, mas podem ajudar. A história a ser descoberta se alguém procurar por essa palavra paz. Por exemplo, uma fanfic. The Harry Potter. Podemos. Acrescentar uma tag invisível chamada private Drive, para o utilizador encontrar a história. Mas sem a colocar em destaque, como nas tags visíveis. E depois a parte da licença não precisas de mudar.
-	
-	Nas definições gerais multimédia. Permitir aos utilizadores de gravarem as imagens no teu site. Ativando, os utilizadores podem usar a memória do site WordPress para colocarem as suas capas e fotografias de perfil. Desativado apenas lhes deixa colocar um URL externo.
-	
-	Também em definições gerais numa. Caixa que se chama Autoclassificação das Histórias. Escreves histórias em pausa. Autoclassifica uma história como em pausa, quando não existem. Modificações durante x-espaço de tempo. E fazes a mesma coisa com o abandonado.
-	Na aba dos e-mails deixamos tudo como está, simplesmente acrescentamos um botão para Permitir para cada e-mail que o autor decida ativar ou desativar o envio. Podemos colocar também em cima, ativar todos ou desativar todos.
-	Na notificação de mudança de estado, podemos distinguir aqui duas coisas muito importantes. Uma mudança de estado geral, uma específica mudança de estado para terminada, significa que a história terminou. E a notificação deve ser diferente. Podemos dizer e com pena, mas também com orgulho que. Te anunciamos que a história X finalmente acabou. Não percas. O desfecho no site, lê já, e depois abandonada. Pode ser no mesmo estilo, mas triste. Lamentamos dizer que, após meses de ausência, consideramos que esta história está abandonada. Por que não procurares outras histórias do género para levantar a tua moral?
-	
-	O resto fica igual.
-	
-	A barra proteção vai chamar-se. Recapture e diz que É uma proteção acrescida no site para evitar. Falsos votos e comentários e contas de spam é grátis e deves obter as chaves Google. É obrigatório para quando abres votos anónimos e comentários anónimos. Onde diz pedir também a quem tem conta. Se for um captcha invisível, este não tem que existir. Se o captá for sempre visível, diz que é mais seguro, mas aparece uma caixa para os leitores para confirmar antes de postar. A parte dos votos de visitantes sem conta, pode ir. Para a secção, onde já tínhamos definido dos votos dos visitantes, não precisamos de ter uma coisa à parte.
-	Na parte do exportar e importar, colocamos uma parte que diz exportar uma cópia das histórias. E explica que o fecheiro tem todas as histórias, mesmo as que foram ocultas, os capítulos, as imagens. e todas as classificações que estão associadas. Se a opção guardar também as contas dos leitores estiver. Checked. É possível recriar as contas dos autores. Que interagiram com as histórias e os comentários não ficam órfãos. Não sei se 100 MB é um limite razoável para um servidor fraco. Talvez devia ser menos. E caso seja menos, ele genera vários fecheiros, é isso? Trazer histórias de uma cópia. Podemos colocar. Dizia simplesmente importar histórias. Istieje walisz wszel. Não se percebi se podem ser todos ao mesmo tempo, ou têm que ser em várias chunks, porque, como já me tínhamos visto, há servidores que tenham limites ridículos. pequenos de upload.
-	
-	
-	Na parte exportar uma cópia das definições, dizemos exportar uma cópia das definições do site e diz que este fecheiro tem as opções do site, a aparência, a página inicial. As páginas de histórias, capítulos, etc., os textos dos emils. E os módulos personalizados.. Gostaria que incluísse também todas as páginas. E templates que estão relacionados com o plugin. E que explica ao utilizador o que fazer caso nós tenhamos tido vários fecheiros diferentes, 1, 2, 3, 4, 5 exportados, como é que os podemos importar corretamente? E que é a opção a escolher quando instalaste o plugin num site diferente. E queres recuperar tudo o que tinhas criado até então. 
-	
-	A parte do avançado dizemos que são opções para programador. Colocamos o quê, ajudar a melhorar o plugin. E aqui vais ser verdadeiro, vais dizer tudo o que o site envia ou não envia, mas que, ao enviar as estatísticas, está a ajudar imensamente. Quem criou este plugin de maneira gratuita e para continuar a melhorar de cada vez, sem estatísticas, não consigo saber o que é que o site. E os utilizadores precisam. Hora da limpeza diária diz Hora para executar os scripts mais pesados. It is cool plugin executa várias ações de otimização a determinadas horas. E é melhor escolher uma hora onde existam poucos visitantes.
-	Outra parte são as definições gerais do plugin. Exportar uma cópia das definições. Está escrito que guarda as opções gerais, a aparência do plugin. No template da página inicial, hostei os e-mails.E todos os módulos personalizados.
-	
-	Na parte do endereço das páginas e toda a lógica que acontece quando carregas a mudar, quero que ganhe. Uma aba própria nas definições. Quero que escrevas URL e nomes e vai tudo para lá. Reparar o site não sei o que é que significa, mas podes mudar. Algo para esvaziar a caixa. Explicas. Em que é que isto pode mudar quando o site está a falhar de alguma maneira? Voltar a correr o wizard. É importante e pode estar no fim das definições aba geral.
-	
-	Cumprir todos os filtros
-NãoSim
-Se estiver ligado, os resultados têm de cumprir todos os filtros selecionados. Se estiver desligado, basta cumprirem um deles. Na barra da pesquisa das histórias, se eu colocar vários filtros e dizer que não. Comprei dos filtros estiver desligado. Ele ignora. Ele continua a não encontrar as histórias. Supostamente, bastava encontrar uma história. Que compri-se um filtro para ela aparecer, certo? Ou estou enganado nesta lógica. Os botões onde se escolha. A ordem e ordenar por estão iguais aos campos de texto. Têm que ter muito menos peso visual.
+# Mudanças pedidas pelo autor
 
+Lista feita a partir do texto do autor de 25 de dezembro de 2026. O texto original está no histórico deste ficheiro. `[x]` está feito, `[ ]` falta, e **Pergunta** espera pela resposta dele.
 
-Ao adicionar uma imagem a um capítulo eu faço o upload, seleciono-Ordle aparece, mas quando vou ver o capítulo ela não está lá.
-Ainda nos capítulos, o peso visual está. Mal, e tem que ser alterado. Primeiramente, o título da história e o título do autor estão pequeníssimos relativamente ao título do capítulo. Eu estou completamente de acordo com que o título do capítulo tem que ter muito maior destaque. Mas o nome da história está com um peso visual demasiado baixo.O modo de leitura devia estar mais discreto à beira do a dos controles de texto há menos há mais, mais pequeno e não em forma de texto. O gostaste deste capítulo podia ser avaliar capítulo? Colocar talvez o gosto ao lado das estrelas. E caso o dislike também exista, seria colocado ao lado do gosto, mas não gosto muito de ver esta forma de botão. E por último, o pior para mim são os botões seguinte e anterior dos capítulos, que estão enormes, cada um ocupam uma linha, deviam ser muito mais discretos em formas de seta clicáveis. Neste momento, têm exatamente o mesmo peso visual do índice dos capítulos. Creio que a barra marcar lido e dos três botões devia estar. Depois do texto, e antes do gostaste deste capítulo.
+## 1. Páginas
+
+- [ ] O índice de histórias, a página da história, a do capítulo e a do autor são modelos do plugin. O índice deixa de ser uma página publicada com shortcode. As outras páginas ficam como estão.
+
+## 2. Aparência no editor em direto
+
+Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba Fictopolis, com a página à vista enquanto se muda.
+
+- [ ] **Cores e letra:** cor principal, fundo, tipo de letra, cantos dos botões.
+- [ ] **Largura das páginas.**
+- [ ] Uma sub-aba para o **índice**, a **história**, o **capítulo** e o **autor**. Cada uma abre a sua página, e tem os modelos, «O meu modelo» (menos o índice) e a coluna ao lado do texto: ter ou não, e qual.
+- [ ] **Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
+- [ ] **O que se vê.** **Pergunta:** cada grupo na sub-aba da sua página, ou tudo junto?
+
+## 3. Menu
+
+- [ ] Ordem: Início, Definições, Histórias, Membros, Denúncias, e Categorias com outro nome.
+- [ ] **Pergunta:** Módulos ou Classificações?
+
+## 4. Módulos (página 12 do plano)
+
+- [ ] Uma explicação do que são: classificações que ajudam a arrumar e a procurar as histórias.
+- [ ] Géneros (obrigatório, podem ser vários) e Estado (obrigatório, só um).
+- [ ] Avisos e classificação etária, Fandoms e Línguas são opcionais e ligam-se ali.
+- [ ] Línguas explica que a mesma história pode ter traduções ligadas entre si, e que se desliga num site com uma só língua.
+- [ ] Módulos personalizados, com o exemplo dos casais.
+- [ ] Cada separador abre logo a página de gestão, com a explicação, sem um segundo passo. O endereço e a shortcode de cada um ficam nas linhas da página geral.
+
+## 5. Definições > Geral (nova)
+
+- [ ] Breadcrumbs, com este nome.
+- [ ] Colunas do WordPress: ligar ou não e, se o tema não o decidir, à esquerda ou à direita. As sub-abas das quatro páginas podem mudar isto.
+- [ ] Menu automático Fanfiction, ou juntá-lo a um menu que já existe, com a explicação do sítio do WordPress onde se faz.
+- [ ] Histórias em destaque, com as três opções. **Pergunta:** o algoritmo passa a dar vantagem ao que é recente?
+- [ ] Conteúdo sexual (algum erotismo) e pornográfico (gráfico), com a diferença explicada. Por baixo, pedir a idade ao leitor.
+- [ ] Contas: os visitantes podem criar conta e, por baixo, a utilização individual. **Pergunta:** com os registos fechados, a página de entrar fica?
+- [ ] Botões de partilhar. **Pergunta:** só escolher o que está nos três pontos, ou também redes sociais?
+- [ ] Multimédia: guardar imagens no site ou só aceitar o endereço de uma imagem.
+- [ ] Autoclassificação das histórias: em pausa e abandonadas.
+- [ ] Voltar ao assistente, no fim.
+
+## 6. Definições > Leitores
+
+- [ ] Reagir às histórias fica como está. Os votos de visitantes sem conta passam para aqui.
+- [ ] «Ler e guardar» passa a Funções avançadas, com novas explicações de Coleções e do Modo de leitura.
+- [ ] Pesquisar dentro dos capítulos, com a explicação do que já se pesquisa e do que custa.
+- [ ] Denúncias, com o conselho de as deixar ligadas.
+
+## 7. Definições > Autores
+
+- [ ] Permitir escrita colaborativa.
+- [ ] Permitir séries, com a diferença para as coleções.
+- [ ] Etiquetas visíveis e invisíveis, com exemplo. A licença fica como está.
+
+## 8. Definições > Emails
+
+- [ ] Ligar ou desligar cada email, e todos de uma vez.
+- [ ] Um texto próprio para a história terminada e outro para a abandonada.
+
+## 9. Definições > reCAPTCHA (era Proteção)
+
+- [ ] Nova explicação. É obrigatório para votos e comentários anónimos.
+- [ ] Escolher entre invisível e sempre visível. «Pedir também a quem tem conta» só existe no visível.
+
+## 10. Definições > Exportar e importar
+
+- [ ] Exportar uma cópia das histórias: explicar o que leva e o que acontece com as contas dos leitores.
+- [ ] Tamanho de cada ficheiro mais baixo do que 100 MB.
+- [ ] Importar histórias: explicar que se escolhem todos os ficheiros de uma vez.
+- [ ] A cópia das definições leva também as páginas e os modelos do plugin, e explica quando a usar.
+
+## 11. Definições > URL e nomes (nova) e Avançado
+
+- [ ] Os endereços das páginas têm uma aba própria.
+- [ ] Avançado: são opções para programadores. Dizer tudo o que as estatísticas enviam e não enviam, a hora dos scripts mais pesados, e «Reparar o site» explicado como limpeza da cache.
+
+## 12. Lista de histórias e capítulos
+
+- [x] «Cumprir todos os filtros» desligado: basta cumprir um (1.0.68).
+- [x] A ordem e «ordenar por» têm menos peso do que a pesquisa (1.0.68).
+- [x] A imagem do capítulo fica guardada (1.0.68).
+- [x] O nome da história e o do autor são maiores (1.0.68).
+- [x] O modo de leitura é um ícone ao lado do tamanho do texto (1.0.68).
+- [x] «Avaliar o capítulo», com o gosto e o não gosto na linha das estrelas (1.0.68).
+- [x] Setas discretas para o capítulo anterior e o seguinte (1.0.68).
+- [x] Marcar, marcar como lido e os três pontos vêm logo depois do texto (1.0.68).

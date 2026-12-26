@@ -49,7 +49,7 @@ This list contains every shortcode tag registered in the plugin.
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [chapters-nav] | Shows previous/next chapter controls plus a chapter jump dropdown. With `with-title`, the next chapter shows its title. |
+| [chapters-nav] | Shows previous/next chapter controls plus a chapter jump dropdown. |
 | [chapters-list] | Shows a chapter table with chapter links and key stats (views, words, rating, likes, comments, updated date). |
 | [first-chapter] | Shows a Start Reading link to the first chapter. |
 | [latest-chapter] | Shows a link to the most recent chapter. |

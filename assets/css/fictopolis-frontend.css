@@ -3352,20 +3352,6 @@ html.fictop-reading-mode-open body {
 	outline: none;
 }
 
-.fictop-reading-mode .fictop-chapter-navigation .chapters-navigation {
-	grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
-.fictop-reading-mode .fictop-chapter-navigation .chapter-selector {
-	min-width: 0;
-	max-width: 100%;
-}
-
-.fictop-reading-mode .chapter-nav-prev,
-.fictop-reading-mode .chapter-nav-next {
-	white-space: nowrap;
-}
-
 .fictop-reading-mode-title {
 	margin: 0 0 32px;
 	color: var(--color-text);
@@ -3387,6 +3373,25 @@ html.fictop-reading-mode-open body {
 	.fictop-reading-steps-width {
 		display: none;
 	}
+}
+
+.fictop-reading-mode-open {
+	display: inline-grid;
+	place-items: center;
+	width: var(--touch-target-min);
+	height: var(--touch-target-min);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	/* Themes style every button, often with very specific selectors. */
+	background: none !important;
+	color: var(--color-text-muted) !important;
+	cursor: pointer;
+}
+
+.fictop-reading-mode-open:is(:hover, :focus-visible) {
+	background: var(--base-lighter) !important;
+	color: var(--color-text) !important;
 }
 
 :is(#fictop, html) .fictop-reading-mode-close {
@@ -9015,59 +9020,60 @@ ol.fictop-list-stories {
 	background: #fff;
 }
 
-.fictop-chapter-navigation .chapters-navigation {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 10px;
+@media (max-width: 480px) {
+	.fictop-buttons-chapter {
+		gap: 6px;
+	}
+
+	:is(#fictop, html) .fictop-buttons-chapter > .fictop-button {
+		padding-inline: 14px;
+		font-size: 15px;
+	}
 }
 
-.chapters-navigation :is(.chapter-nav-prev, .chapter-nav-next, .chapter-selector) {
-	box-sizing: border-box;
+.chapters-navigation {
+	display: grid;
+	grid-template-columns: var(--touch-target-min) minmax(0, 1fr) var(--touch-target-min);
+	align-items: center;
+	gap: 8px;
+	max-width: 480px;
+	margin-inline: auto;
 }
 
 .chapters-navigation :is(.chapter-nav-prev, .chapter-nav-next) {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 50px;
-	padding: 8px 18px;
-	border: 1px solid var(--fictop-line-strong);
-	border-radius: var(--fictop-radius-button);
-	color: var(--color-text);
-	font-weight: 700;
-	text-align: center;
+	display: grid;
+	place-items: center;
+	height: var(--touch-target-min);
+	border-radius: 50%;
+	color: var(--accent-dark);
+	font-size: 22px;
+	line-height: 1;
 	text-decoration: none;
 }
 
 .chapters-navigation :is(.chapter-nav-prev, .chapter-nav-next):hover {
-	border-color: var(--accent-dark);
 	background: var(--background);
 }
 
 .chapters-navigation .chapter-nav-next {
-	grid-column: 2;
-	border-color: transparent;
-	background: var(--base-color);
-	color: var(--fictop-on-accent);
-}
-
-.chapters-navigation .chapter-nav-next:hover {
-	background: var(--accent-dark);
-	color: #fff;
+	grid-column: 3;
 }
 
 .chapters-navigation .chapter-selector {
-	grid-column: 1 / -1;
-	order: 1;
+	grid-column: 2;
+	grid-row: 1;
+	box-sizing: border-box;
 	width: 100%;
 	min-width: 0;
-	min-height: 48px;
-	padding: 8px 14px;
-	border: 1px solid var(--color-input-border);
+	min-height: var(--touch-target-min);
+	padding: 6px 12px;
+	border: 1px solid var(--color-border);
 	border-radius: min(var(--fictop-radius), 12px);
 	background: #fff;
 	color: var(--color-text);
 	font: inherit;
+	font-size: 15px;
+	text-overflow: ellipsis;
 }
 
 .fictop-chapter-navigation {
@@ -9122,7 +9128,7 @@ ol.fictop-list-stories {
 
 .fictop-chapter-story .fictop-story-cover-small {
 	flex: none;
-	width: 42px;
+	width: 52px;
 	aspect-ratio: 2 / 3;
 	overflow: hidden;
 	border-radius: calc(var(--fictop-radius) * 0.3);
@@ -9142,6 +9148,13 @@ ol.fictop-list-stories {
 
 .fictop-chapter-story .fictop-chapter-story-context {
 	color: inherit;
+	font-size: clamp(20px, 3vw, 24px);
+	font-weight: 700;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+.fictop-chapter-story .fictop-story-meta {
 	font-size: 16px;
 }
 
@@ -9200,46 +9213,43 @@ ol.fictop-list-stories {
 }
 
 .fictop-chapter-page .fictop-rating-row {
-	flex-direction: column;
 	justify-content: center;
+	gap: 8px 20px;
+}
+
+/* The like and the dislike are part of the line of the stars, without the shape of a button */
+:is(#fictop, html) .fictop-chapter-rating :is(.fictop-button-like, .fictop-button-dislike),
+:is(#fictop, html) .fictop-chapter-rating :is(.fictop-button-like, .fictop-button-dislike):hover {
+	width: auto;
+	min-width: var(--touch-target-min);
+	min-height: var(--touch-target-min);
+	padding: 0 6px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--color-text);
+	font-size: 15px;
+}
+
+:is(#fictop, html) .fictop-chapter-rating :is(.fictop-button-like, .fictop-button-dislike):hover {
+	color: var(--accent-dark);
+}
+
+.fictop-chapter-rating .fictop-segmented-like-dislike {
+	align-self: center;
+}
+
+:is(#fictop, html) .fictop-chapter-rating .fictop-segmented-like-dislike .fictop-action-btn {
+	gap: 6px;
+}
+
+.fictop-chapter-rating .fictop-segmented-like-dislike .fictop-segmented-start::after {
+	content: none;
 }
 
 /* Nobody voted: the empty stars say it */
 .fictop-chapter-page .fictop-rating-widget[data-count="0"] .fictop-rating-info {
 	display: none;
-}
-
-.chapters-navigation .chapter-nav-next:has(.chapter-nav-text) {
-	grid-column: 1 / -1;
-	grid-row: 1;
-	justify-content: space-between;
-	min-height: 64px;
-	padding-inline: 22px;
-	border-radius: var(--fictop-radius);
-	text-align: left;
-}
-
-.chapter-nav-text {
-	display: grid;
-	font-size: 14px;
-	font-weight: 400;
-	line-height: 1.3;
-}
-
-.chapter-nav-text strong {
-	font-size: 17px;
-}
-
-.chapters-navigation:has(.chapter-nav-text) .chapter-selector {
-	grid-column: 2;
-}
-
-.chapters-navigation:has(.chapter-nav-text):not(:has(.chapter-nav-prev)) .chapter-selector {
-	grid-column: 1 / -1;
-}
-
-.fictop-chapter-page .chapters-navigation:not(:has(.chapter-nav-next)) .chapter-nav-prev {
-	grid-column: 1 / -1;
 }
 
 /* Some themes add a large space around every section */
@@ -9307,10 +9317,11 @@ ol.fictop-list-stories {
 }
 
 .fictop-search-toolbar__controls {
-	flex: 1 1 280px;
-	display: grid;
-	grid-template-columns: 1fr 1fr auto;
-	gap: 8px;
+	flex: 0 1 auto;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
 }
 
 :is(#fictop, html) .fictop-search-toolbar :is(input[type="text"], select, .fictop-button) {
@@ -9323,6 +9334,27 @@ ol.fictop-list-stories {
 .fictop-search-toolbar :is(input[type="text"], select) {
 	width: 100%;
 	min-width: 0;
+}
+
+/* The order is a small choice next to the search, not one more field to fill in */
+:is(#fictop, html) .fictop-search-toolbar__controls select {
+	width: auto;
+	max-width: 100%;
+	min-height: var(--touch-target-min);
+	padding: 4px 26px 4px 6px;
+	border: 0;
+	border-radius: 6px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23666' stroke-width='1.8'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 8px center / 11px;
+	box-shadow: none;
+	color: var(--color-text-muted);
+	font-size: 15px;
+	appearance: none;
+	cursor: pointer;
+}
+
+:is(#fictop, html) .fictop-search-toolbar__controls select:hover {
+	background-color: var(--background);
+	color: var(--color-text);
 }
 
 :is(#fictop, html) .fictop-search-toolbar .fictop-button {

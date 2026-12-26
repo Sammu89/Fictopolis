@@ -264,6 +264,7 @@ $chapter_publish_date = current_time( 'Y-m-d\TH:i' );
 if ( $is_edit_mode ) {
 	$chapter_number = get_post_meta( $chapter_id, '_fictop_chapter_number', true );
 	$chapter_type = get_post_meta( $chapter_id, '_fictop_chapter_type', true );
+	$chapter_image_url = (string) get_post_meta( $chapter_id, '_fictop_chapter_image_url', true );
 	$chapter_publish_date = mysql2date( 'Y-m-d\TH:i', $chapter->post_date, false );
 	if ( empty( $chapter_type ) ) {
 		$chapter_type = 'chapter';
@@ -292,7 +293,7 @@ if ( $is_edit_mode ) {
 	$chapter_notes_content = get_post_meta( $chapter_id, '_fictop_author_notes', true );
 
 	$data_attrs = sprintf(
-		'data-original-title="%s" data-original-content="%s" data-original-type="%s" data-original-number="%s" data-original-publish-date="%s" data-original-notes-enabled="%s" data-original-notes-position="%s" data-original-notes-content="%s"',
+		'data-original-title="%s" data-original-content="%s" data-original-type="%s" data-original-number="%s" data-original-publish-date="%s" data-original-notes-enabled="%s" data-original-notes-position="%s" data-original-notes-content="%s" data-original-image="%s"',
 		esc_attr( $chapter->post_title ),
 		esc_attr( $chapter->post_content ),
 		esc_attr( $chapter_type ),
@@ -300,7 +301,8 @@ if ( $is_edit_mode ) {
 		esc_attr( $chapter_publish_date ),
 		esc_attr( $chapter_notes_enabled ),
 		esc_attr( $chapter_notes_position ),
-		esc_attr( $chapter_notes_content )
+		esc_attr( $chapter_notes_content ),
+		esc_attr( $chapter_image_url )
 	);
 }
 

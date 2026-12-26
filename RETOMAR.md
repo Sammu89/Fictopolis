@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 25 de dezembro de 2026, versão **1.0.67**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.68**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.68, lista e capítulos:** a imagem do capítulo passa a ser guardada (o formulário mostrava-a, mas perdia-se). Com «Cumprir todos os filtros» desligado, basta cumprir um. A página do capítulo tem o nome da história maior e setas pequenas. É o ponto 12 do `TODO.md`.
 - **1.0.67, Membros:** uma só lista com todas as pessoas com conta, com filtros de um toque, pesquisa, um botão «Gerir» que explica cada ação e «Escolher várias pessoas» (`includes/class-fictop-users-admin.php`). Mudar o papel de alguém no plugin já não apaga os outros papéis que tem no site.
 - **1.0.66, Emails:** os textos dos sete emails mudam-se em Definições > Emails, com palavras que se preenchem sozinhas e as cores do site.
 - **1.0.65, O meu modelo:** o administrador faz o seu modelo da história, do capítulo e do perfil no editor do WordPress, com as shortcodes como peças com nome comum. O separador Modelos de página saiu. Ver `docs/frontend-templates.md`.
@@ -65,6 +66,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 4. Simplificar os ecrãs de administração
 
+- [ ] Seguir o `TODO.md`: as mudanças que o autor pediu depois de ver as páginas prontas. Onde for diferente do plano, vale o `TODO.md`.
 - [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página), 9 (textos dos emails), 10 (CSS personalizado) e 11 (Membros). A seguir vem a página 12.
 
 ## A saber

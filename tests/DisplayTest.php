@@ -84,7 +84,7 @@ class DisplayTest extends Fictop_Test_Case {
 		$this->hide( 'chapter', array( 'rating' ) );
 		$filtered = Fictop_Display::filter_template( 'chapter', $chapter );
 		$this->assertStringNotContainsString( '[chapter-rating-form]', $filtered );
-		$this->assertStringContainsString( '[chapters-nav with-title]', $filtered );
+		$this->assertStringContainsString( '[chapters-nav]', $filtered );
 	}
 
 	public function test_more_from_author_lists_other_visible_stories() {
