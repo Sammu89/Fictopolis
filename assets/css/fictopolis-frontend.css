@@ -812,7 +812,7 @@ body.fictop-admin-bar-author-modal-open {
    ============================================ */
 
 /* Universal Focus Indicators - WCAG 2.4.7 */
-*:focus {
+*:focus-visible {
 	outline: 1px solid var(--base-light);
 	outline-offset: 2px;
 }
@@ -868,9 +868,14 @@ a:hover {
 	color: var(--color-link-hover);
 }
 
-a:focus {
+a:focus-visible {
 	outline: 2px solid var(--base-light);
 	outline-offset: 2px;
+}
+
+/* No outline after a click, even when the theme has one: it is for the keyboard */
+:is(#fictop, html) [class*="fictop"] :is(a, button, summary, [role="button"]):focus:not(:focus-visible) {
+	outline: none !important;
 }
 
 /* Links in dark containers */
@@ -2042,7 +2047,7 @@ input:disabled,
 	cursor: pointer;
 }
 
-.fictop-rating-interactive:focus {
+.fictop-rating-interactive:focus-visible {
 	outline: 2px solid var(--base-light);
 	outline-offset: 4px;
 	border-radius: var(--radius-md);
@@ -3765,7 +3770,7 @@ html.fictop-reading-mode-open body {
 	color: var(--color-error);
 }
 
-:is(#fictop, html) .fictop-notification-dismiss:focus {
+:is(#fictop, html) .fictop-notification-dismiss:focus-visible {
 	outline: 2px solid var(--base-light);
 	outline-offset: 1px
 }
@@ -5152,7 +5157,7 @@ body:has(#fictop-suspension-notice) .fictop-messages {
 	box-shadow: 0 2px 8px var(--shadow-light);
 }
 
-.fictop-image-dropzone:focus {
+.fictop-image-dropzone:focus-visible {
 	outline: 2px solid var(--accent-color, var(--accent-dark));
 	outline-offset: 2px;
 }
@@ -5264,7 +5269,7 @@ body:has(#fictop-suspension-notice) .fictop-messages {
 	transform: scale(1.1);
 }
 
-.fictop-dropzone-remove:focus {
+.fictop-dropzone-remove:focus-visible {
 	outline: 2px solid var(--color-error, #dc3545);
 	outline-offset: 2px;
 }
@@ -5774,7 +5779,7 @@ body:has(#fictop-suspension-notice) .fictop-messages {
 }
 
 /* Accessibility */
-:is(#fictop, html) .fictop-pill-value-remove:focus {
+:is(#fictop, html) .fictop-pill-value-remove:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -2px;
 }
@@ -6172,7 +6177,7 @@ input:checked + .fictop-slider:before {
 		border-width: 2px;
 		border-color: black;
 	}
-	*:focus {
+	*:focus-visible {
 		outline-width: 3px;
 		outline-color: black;
 	}
@@ -9527,6 +9532,11 @@ ol.fictop-list-stories {
 	color: var(--color-text-muted);
 	font-weight: 600;
 	text-decoration: none;
+}
+
+/* Inside the tab, because the row hides what is outside of it */
+.fictop-page .fictop-tabs a:focus-visible {
+	outline-offset: -3px;
 }
 
 .fictop-page .fictop-tabs a:hover {
