@@ -4,7 +4,7 @@
  *
  * @package Fictopolis
  * @subpackage Admin
- * @since 1.0.86
+ * @since 1.0.87
  */
 
 // Exit if accessed directly
@@ -22,7 +22,7 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
  *
  * What each person can do comes from Fictop_Users_Admin. The actions run in assets/js/admin/users.js.
  *
- * @since 1.0.86
+ * @since 1.0.87
  */
 class Fictop_Members_Table extends WP_List_Table {
 

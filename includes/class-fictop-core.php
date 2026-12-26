@@ -183,6 +183,7 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-blocks-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-messages-table.php';
+			require_once FICTOP_INCLUDES_DIR . 'class-fictop-held-comments-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-stamps.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-members-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-users-admin.php';

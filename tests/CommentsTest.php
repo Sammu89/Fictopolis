@@ -7,6 +7,14 @@
 
 class CommentsTest extends Fictop_Test_Case {
 
+	public static function set_up_before_class() {
+		parent::set_up_before_class();
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+		foreach ( array( 'admin', 'held-comments-table' ) as $file ) {
+			require_once FICTOP_INCLUDES_DIR . "class-fictop-$file.php";
+		}
+	}
+
 	/**
 	 * Post a comment as a reader who never commented, and get its status.
 	 */
@@ -48,6 +56,33 @@ class CommentsTest extends Fictop_Test_Case {
 
 		update_option( 'comment_moderation', '1' );
 		$this->assertSame( 'unapproved', $this->comment_status( $story_id ) );
+	}
+
+	public function test_moderators_approve_and_refuse_the_held_comments_of_the_archive() {
+		$story_id = $this->create_story( $this->create_user( 'writer', 'fictopolis_author' ) );
+		$held     = static fn( $post_id ) => self::factory()->comment->create( array( 'comment_post_ID' => $post_id, 'comment_approved' => '0' ) );
+		$first    = $held( $story_id );
+		$second   = $held( $this->create_chapter( $story_id ) );
+		$other    = $held( self::factory()->post->create() );
+		wp_set_current_user( $this->create_user( 'moderator', 'fictopolis_moderator' ) );
+
+		$this->assertSame( 2, Fictop_Held_Comments_Table::count() );
+		$this->assertSame( 2, Fictop_Admin::get_pending_moderation_counts()['comments'] );
+		$this->assertTrue( Fictop_Held_Comments_Table::decide( $first, 'approve' ) );
+		$this->assertTrue( Fictop_Held_Comments_Table::decide( $second, 'refuse' ) );
+		$this->assertFalse( Fictop_Held_Comments_Table::decide( $other, 'approve' ), 'The comments of the rest of the site are not of the moderators.' );
+		$this->assertFalse( Fictop_Held_Comments_Table::decide( $first, 'refuse' ), 'It is no longer held.' );
+		$this->assertSame( array( 'approved', 'trash', 'unapproved' ), array_map( 'wp_get_comment_status', array( $first, $second, $other ) ) );
+
+		$held( $story_id );
+		set_current_screen( 'fictopolis' );
+		ob_start();
+		$table = new Fictop_Held_Comments_Table();
+		$table->prepare_items();
+		$table->display();
+		$html = ob_get_clean();
+		$this->assertStringContainsString( 'action=approve', $html );
+		$this->assertStringContainsString( 'name="comments[]"', $html );
 	}
 
 	public function test_comment_form_of_visitors_has_recaptcha() {

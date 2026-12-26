@@ -100,7 +100,7 @@ class CustomizerTest extends Fictop_Test_Case {
 				$this->assertStringContainsString( 'data-customize-setting-link="' . esc_attr( $control->setting->id ) . '"', $html );
 			}
 		}
-		$this->assertSame( 25, $controls );
+		$this->assertSame( 26, $controls );
 	}
 
 	public function test_each_section_opens_its_own_page() {

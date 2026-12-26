@@ -9,7 +9,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		// The plugin loads these files only in the admin area.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'admin/class-fictop-docs-admin.php', 'admin/class-fictop-export-import-admin.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
+		foreach ( array( 'class-fictop-wizard.php', 'class-fictop-admin.php', 'class-fictop-held-comments-table.php', 'class-fictop-url-config.php', 'admin/class-fictop-health.php', 'admin/class-fictop-log-admin.php', 'admin/class-fictop-emails-admin.php', 'admin/class-fictop-options-admin.php', 'admin/class-fictop-start-admin.php', 'admin/class-fictop-docs-admin.php', 'admin/class-fictop-export-import-admin.php', 'class-fictop-members-table.php', 'class-fictop-users-admin.php', 'class-fictop-taxonomies-admin.php', 'admin/class-fictop-classification-list.php', 'admin/class-fictop-warnings-admin.php', 'admin/class-fictop-languages-admin.php', 'admin/class-fictop-fandoms-admin.php', 'admin/class-fictop-custom-taxonomies-admin.php' ) as $file ) {
 			require_once FICTOP_INCLUDES_DIR . $file;
 		}
 	}
@@ -120,19 +120,20 @@ class AdminScreensTest extends Fictop_Test_Case {
 	public function test_classifications_are_turned_on_in_the_general_page() {
 		$this->save_options( 'classifications', array( 'enable_warnings' => '1' ) );
 		$html = $this->render_classifications();
-		foreach ( array( '[story-genres-pills]', '[story-status]', '[story-warnings]', 'taxonomy=fictopolis_genre', 'taxonomy=fictopolis_status', 'tab=warnings', 'name="fictop_settings[enable_language_classification]"' ) as $text ) {
+		foreach ( array( 'taxonomy=fictopolis_genre', 'taxonomy=fictopolis_status', 'tab=warnings', 'name="fictop_settings[enable_language_classification]"' ) as $text ) {
 			$this->assertStringContainsString( $text, $html );
 		}
-		$this->assertStringNotContainsString( '[story-fandoms]', $html );
+		$this->assertStringNotContainsString( 'tab=fandoms', $html );
 		$this->assertStringNotContainsString( 'tab=languages', $html );
+		$this->assertStringNotContainsString( '[story-', $html );
 		// The tab of one that is off opens the general page.
 		$this->assertStringContainsString( 'name="fictop_settings[enable_language_classification]"', $this->render_classifications( 'languages' ) );
 
 		$this->save_options( 'classifications', array( 'enable_fandom_classification' => '1', 'enable_language_classification' => '1' ) );
 		$html = $this->render_classifications();
-		$this->assertStringContainsString( '[story-fandoms]', $html );
+		$this->assertStringContainsString( 'tab=fandoms', $html );
 		$this->assertStringContainsString( 'tab=languages', $html );
-		$this->assertStringNotContainsString( '[story-warnings]', $html );
+		$this->assertStringNotContainsString( 'tab=warnings', $html );
 	}
 
 	public function test_the_lists_of_options_save_only_what_they_receive() {
@@ -169,7 +170,6 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertSame( array( 'Elizabeth and Darcy', 'Romeo and Juliet' ), wp_list_pluck( Fictop_Custom_Taxonomies::get_taxonomy_terms( $taxonomy['id'] ), 'name' ) );
 		$this->assertStringContainsString( 'Elizabeth and Darcy', $this->render_classifications( 'custom-couples' ) );
 		$html = $this->render_classifications();
-		$this->assertStringContainsString( '[story-couples]', $html );
 		$this->assertStringContainsString( 'couples=elizabeth-and-darcy', $html );
 
 		// The name changes and the address stays. With one choice, there is only one way to show it.

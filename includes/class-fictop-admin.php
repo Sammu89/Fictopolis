@@ -459,16 +459,17 @@ class Fictop_Admin {
 	}
 
 	/**
-	 * Get pending moderation counts for reports and author messages.
+	 * Get pending moderation counts for reports, held comments and author messages.
 	 *
 	 * @since 2.3.0
-	 * @return array{reports:int,messages:int,total:int}
+	 * @return array{reports:int,comments:int,messages:int,total:int}
 	 */
 	public static function get_pending_moderation_counts() {
 		global $wpdb;
 
 		$counts = array(
 			'reports'  => 0,
+			'comments' => Fictop_Held_Comments_Table::count(),
 			'messages' => 0,
 			'total'    => 0,
 		);
@@ -485,7 +486,7 @@ class Fictop_Admin {
 				: (int) Fictop_Moderation_Messages::count_messages( array( 'status' => 'unread' ) );
 		}
 
-		$counts['total'] = $counts['reports'] + $counts['messages'];
+		$counts['total'] = $counts['reports'] + $counts['comments'] + $counts['messages'];
 		return $counts;
 	}
 
@@ -514,7 +515,8 @@ class Fictop_Admin {
 			return;
 		}
 
-		$moderation_url = admin_url( 'admin.php?page=fictopolis-moderation' );
+		$first          = array_key_first( array_filter( $counts ) );
+		$moderation_url = admin_url( 'admin.php?page=fictopolis-moderation&tab=' . ( 'reports' === $first ? 'queue' : $first ) );
 		$summary_parts  = array();
 
 		if ( $counts['reports'] > 0 ) {
@@ -522,6 +524,14 @@ class Fictop_Admin {
 				/* translators: %d: pending reports count. */
 				_n( '%d pending report', '%d pending reports', absint( $counts['reports'] ), 'fictopolis' ),
 				absint( $counts['reports'] )
+			);
+		}
+
+		if ( $counts['comments'] > 0 ) {
+			$summary_parts[] = sprintf(
+				/* translators: %s: number of comments that wait for approval. */
+				_n( '%s comment to approve', '%s comments to approve', $counts['comments'], 'fictopolis' ),
+				number_format_i18n( $counts['comments'] )
 			);
 		}
 
@@ -533,9 +543,7 @@ class Fictop_Admin {
 			);
 		}
 
-		$summary_text = 2 === count( $summary_parts )
-			? sprintf( /* translators: 1: number of pending reports, 2: number of unread messages */ __( '%1$s and %2$s', 'fictopolis' ), $summary_parts[0], $summary_parts[1] )
-			: $summary_parts[0];
+		$summary_text = wp_sprintf( '%l', $summary_parts );
 		?>
 		<div class="notice notice-warning">
 			<p>
