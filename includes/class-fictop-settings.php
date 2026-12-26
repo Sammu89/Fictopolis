@@ -89,6 +89,8 @@ class Fictop_Settings {
 			'enable_likes'                   => true,
 			'enable_dislikes'                => false,
 			'enable_share'                   => true,
+			'share_buttons'                  => 'fictopolis',
+			'share_code'                     => '',
 			'enable_reading_mode'            => true,
 			'enable_feeds'                   => true,
 			'enable_chapter_text_search'     => false,
@@ -209,6 +211,8 @@ class Fictop_Settings {
 		$sanitized['enable_likes']     = isset( $settings['enable_likes'] ) && $settings['enable_likes'];
 		$sanitized['enable_dislikes']  = isset( $settings['enable_dislikes'] ) && $settings['enable_dislikes'];
 		$sanitized['enable_share']     = isset( $settings['enable_share'] ) && $settings['enable_share'];
+		$sanitized['share_buttons']    = isset( $settings['share_buttons'] ) && 'plugin' === $settings['share_buttons'] ? 'plugin' : 'fictopolis';
+		$sanitized['share_code']       = isset( $settings['share_code'] ) ? sanitize_text_field( $settings['share_code'] ) : '';
 		$sanitized['enable_reading_mode'] = isset( $settings['enable_reading_mode'] ) ? (bool) $settings['enable_reading_mode'] : true;
 		$sanitized['enable_feeds'] = isset( $settings['enable_feeds'] ) ? (bool) $settings['enable_feeds'] : true;
 		$sanitized['enable_chapter_text_search'] = ! empty( $settings['enable_chapter_text_search'] );
@@ -463,8 +467,14 @@ class Fictop_Settings {
 		Fictop_Individual_Mode::sync_ratings( $old_settings, $settings );
 		self::maybe_dispatch_coauthor_toggle_notifications( $was_coauthors_enabled, Fictop_Coauthors::is_enabled() );
 
+		$args    = array( 'updated' => 'true' );
+		$menu_id = isset( $_POST['fictop_menu_id'] ) ? absint( $_POST['fictop_menu_id'] ) : 0;
+		if ( 'general' === $tab && $menu_id ) {
+			$args['menu_added'] = is_wp_error( Fictop_Menu::add_submenu( $menu_id ) ) ? 'false' : 'true';
+		}
+
 		// Redirect with success message
-		wp_safe_redirect( add_query_arg( 'updated', 'true', isset( $urls[ $tab ] ) ? $urls[ $tab ] : admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ) );
+		wp_safe_redirect( add_query_arg( $args, isset( $urls[ $tab ] ) ? $urls[ $tab ] : admin_url( 'admin.php?page=fictopolis-settings&tab=' . $tab ) ) );
 		exit;
 	}
 

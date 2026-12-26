@@ -155,6 +155,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-appearance.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-member-stats.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-home.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-share.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-display.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-system-pages.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-account-pages.php';

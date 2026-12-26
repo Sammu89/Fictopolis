@@ -142,8 +142,8 @@ class Fictop_Docs_Admin {
 				),
 				array(
 					'question' => __( 'How do I take everything to another site?', 'fictopolis' ),
-					'answer'   => __( 'Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place.', 'fictopolis' ),
-					'link'     => array( $settings . 'import-export', __( 'Open the copies', 'fictopolis' ) ),
+					'answer'   => __( 'Export the stories and the settings. In the other site, install the plugin and import the files in the same place.', 'fictopolis' ),
+					'link'     => array( $settings . 'import-export', __( 'Export and import', 'fictopolis' ) ),
 				),
 			),
 		);

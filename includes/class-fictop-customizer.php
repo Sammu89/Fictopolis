@@ -175,13 +175,29 @@ class Fictop_Customizer {
 			)
 		);
 		$lists = array(
-			'background' => array( __( 'Background', 'fictopolis' ), __( 'The color behind the text of the pages.', 'fictopolis' ), Fictop_Appearance::get_backgrounds() ),
-			'font'       => array( __( 'Font', 'fictopolis' ), __( "The plugin's fonts are served by this site, not by Google.", 'fictopolis' ), wp_list_pluck( Fictop_Appearance::get_fonts(), 'label' ) ),
-			'corners'    => array( __( 'Corners', 'fictopolis' ), __( 'The corners of the buttons and of the boxes.', 'fictopolis' ), wp_list_pluck( Fictop_Appearance::get_corners(), 'label' ) ),
+			'background' => array( __( 'Background', 'fictopolis' ), __( 'What is behind the text of the pages.', 'fictopolis' ), Fictop_Appearance::get_backgrounds() ),
 		);
+		self::add_lists( $manager, $lists );
+		self::add_background( $manager );
+
+		$lists = array(
+			'font'    => array( __( 'Font', 'fictopolis' ), __( "The plugin's fonts are served by this site, not by Google.", 'fictopolis' ), wp_list_pluck( Fictop_Appearance::get_fonts(), 'label' ) ),
+			'corners' => array( __( 'Corners', 'fictopolis' ), __( 'The corners of the buttons and of the boxes.', 'fictopolis' ), wp_list_pluck( Fictop_Appearance::get_corners(), 'label' ) ),
+		);
+		self::add_lists( $manager, $lists );
+	}
+
+	/**
+	 * Add lists of choices of the appearance.
+	 *
+	 * @param WP_Customize_Manager $manager Customizer.
+	 * @param array[]              $lists   Label, description and choices of each option.
+	 * @return void
+	 */
+	private static function add_lists( $manager, $lists ) {
 		foreach ( $lists as $key => $list ) {
 			$manager->add_control(
-				"{$option}[$key]",
+				Fictop_Appearance::OPTION_NAME . "[$key]",
 				array(
 					'section'     => 'fictop_colors',
 					'type'        => 'select',
@@ -191,6 +207,62 @@ class Fictop_Customizer {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Add the colors and the image of the background. The script shows only the ones of the background that is chosen.
+	 *
+	 * @param WP_Customize_Manager $manager Customizer.
+	 * @return void
+	 */
+	private static function add_background( $manager ) {
+		$option = Fictop_Appearance::OPTION_NAME;
+		$manager->add_control(
+			new WP_Customize_Color_Control(
+				$manager,
+				$option . '[background_color]',
+				array(
+					'section'     => 'fictop_colors',
+					'label'       => __( 'Color of the background', 'fictopolis' ),
+					'description' => __( 'A dark color is made lighter, so that the text can always be read.', 'fictopolis' ),
+				)
+			)
+		);
+		$manager->add_control(
+			new WP_Customize_Color_Control(
+				$manager,
+				$option . '[background_end]',
+				array(
+					'section' => 'fictop_colors',
+					'label'   => __( 'Second color of the gradient', 'fictopolis' ),
+				)
+			)
+		);
+		$manager->add_control(
+			new WP_Customize_Image_Control(
+				$manager,
+				$option . '[background_image]',
+				array(
+					'section'     => 'fictop_colors',
+					'label'       => __( 'Image of the background', 'fictopolis' ),
+					'description' => __( 'It fills the screen and stays still while the text moves.', 'fictopolis' ),
+				)
+			)
+		);
+		$manager->add_control(
+			$option . '[background_veil]',
+			array(
+				'section'     => 'fictop_colors',
+				'type'        => 'range',
+				'label'       => __( 'Lighten the image', 'fictopolis' ),
+				'description' => __( 'More to the right, the image is softer and the text is easier to read.', 'fictopolis' ),
+				'input_attrs' => array(
+					'min'  => 50,
+					'max'  => 95,
+					'step' => 5,
+				),
+			)
+		);
 	}
 
 	/**
@@ -236,7 +308,8 @@ class Fictop_Customizer {
 	 * @return void
 	 */
 	private static function add_home( $manager ) {
-		$id = Fictop_Home::OPTION_NAME . '[blocks]';
+		$option = Fictop_Home::OPTION_NAME;
+		$id     = $option . '[blocks]';
 		self::add_setting( $manager, $id, array(), array( 'Fictop_Home', 'sanitize_blocks' ), array( 'Fictop_Home', 'get_blocks_text' ) );
 		$manager->add_control(
 			new Fictop_Customize_Control(
@@ -250,6 +323,30 @@ class Fictop_Customizer {
 				)
 			)
 		);
+
+		$welcome = Fictop_Home::get_default_welcome();
+		$empty   = __( 'Leave it empty to use the text of the plugin.', 'fictopolis' );
+		$changes = __( 'Leave it empty to use the texts of the plugin, which change with the time of day and on festive days, such as Christmas.', 'fictopolis' );
+		$name    = __( '{name} becomes the name of the person.', 'fictopolis' );
+		$texts   = array(
+			'member_title'  => array( 'text', __( 'Welcome with the name: title', 'fictopolis' ), $name . ' ' . $changes, __( 'Good morning, {name}!', 'fictopolis' ) ),
+			'member_text'   => array( 'textarea', __( 'Welcome with the name: text', 'fictopolis' ), $changes, '' ),
+			'visitor_title' => array( 'text', __( 'Welcome of visitors: title', 'fictopolis' ), $empty, $welcome['title'] ),
+			'visitor_text'  => array( 'textarea', __( 'Welcome of visitors: text', 'fictopolis' ), $empty, $welcome['text'] ),
+		);
+		foreach ( $texts as $key => $text ) {
+			self::add_setting( $manager, "{$option}[$key]", '', 'sanitize_textarea_field' );
+			$manager->add_control(
+				"{$option}[$key]",
+				array(
+					'section'     => 'fictop_home',
+					'type'        => $text[0],
+					'label'       => $text[1],
+					'description' => $text[2],
+					'input_attrs' => array( 'placeholder' => $text[3] ),
+				)
+			);
+		}
 	}
 
 	/**
@@ -321,7 +418,7 @@ class Fictop_Customizer {
 	 */
 	private static function add_column( $manager, $page ) {
 		$id   = Fictop_Columns::OPTION_NAME . "[$page]";
-		$text = esc_html__( 'A column without widgets does not show.', 'fictopolis' );
+		$text = esc_html__( 'A sidebar without widgets does not show.', 'fictopolis' );
 		if ( current_user_can( 'edit_theme_options' ) ) {
 			$text .= sprintf( ' <a href="%1$s" target="_blank">%2$s</a>', esc_url( admin_url( 'widgets.php' ) ), esc_html__( 'Choose the widgets', 'fictopolis' ) );
 		}
@@ -339,7 +436,7 @@ class Fictop_Customizer {
 			array(
 				'section'     => 'fictop_' . $page,
 				'type'        => 'select',
-				'label'       => __( 'Column next to the text', 'fictopolis' ),
+				'label'       => __( 'Sidebar', 'fictopolis' ),
 				'description' => $text,
 				'choices'     => Fictop_Columns::get_choices( $page ),
 			)

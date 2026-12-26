@@ -38,6 +38,25 @@
 		setValue( box, number.hidden ? unit : number.value + unit );
 	} );
 
+	// Each background has its own colors or image.
+	const backgroundControls = {
+		background_color: [ 'color', 'gradient' ],
+		background_end: [ 'gradient' ],
+		background_image: [ 'image' ],
+		background_veil: [ 'image' ],
+	};
+	Object.keys( backgroundControls ).forEach( function( key ) {
+		api( 'fictop_appearance[background]', function( setting ) {
+			api.control( 'fictop_appearance[' + key + ']', function( control ) {
+				const show = ( background ) => control.active.set( backgroundControls[ key ].includes( background ) );
+				// The preview says which controls are active each time it loads.
+				control.active.validate = () => backgroundControls[ key ].includes( setting.get() );
+				setting.bind( show );
+				show( setting.get() );
+			} );
+		} );
+	} );
+
 	// Each section shows its own page.
 	api.bind( 'ready', function() {
 		Object.keys( fictopCustomizer.pages ).forEach( function( id ) {

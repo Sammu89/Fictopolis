@@ -64,9 +64,9 @@ class Fictop_Columns {
 	 */
 	public static function register_areas() {
 		$areas = array(
-			'general' => array( __( 'Fictopolis: general column', 'fictopolis' ), __( 'Next to the text, on the pages of the plugin.', 'fictopolis' ) ),
-			'story'   => array( __( 'Fictopolis: story column', 'fictopolis' ), __( 'On the page of each story. When it is empty, the general column shows.', 'fictopolis' ) ),
-			'chapter' => array( __( 'Fictopolis: chapter column', 'fictopolis' ), __( 'On the page of each chapter. When it is empty, the general column shows.', 'fictopolis' ) ),
+			'general' => array( __( 'Fictopolis: general sidebar', 'fictopolis' ), __( 'Next to the text, on the pages of the plugin.', 'fictopolis' ) ),
+			'story'   => array( __( 'Fictopolis: story sidebar', 'fictopolis' ), __( 'On the page of each story. When it is empty, the general sidebar shows.', 'fictopolis' ) ),
+			'chapter' => array( __( 'Fictopolis: chapter sidebar', 'fictopolis' ), __( 'On the page of each chapter. When it is empty, the general sidebar shows.', 'fictopolis' ) ),
 		);
 		foreach ( $areas as $key => $texts ) {
 			register_sidebar(
@@ -92,13 +92,13 @@ class Fictop_Columns {
 	public static function get_choices( $page ) {
 		$choices = array(
 			'site'    => __( 'As in Settings > General', 'fictopolis' ),
-			'none'    => __( 'No column', 'fictopolis' ),
-			'general' => __( 'General column', 'fictopolis' ),
+			'none'    => __( 'No sidebar', 'fictopolis' ),
+			'general' => __( 'General sidebar', 'fictopolis' ),
 		);
 		if ( 'story' === $page ) {
-			$choices['own'] = __( 'Story column', 'fictopolis' );
+			$choices['own'] = __( 'Story sidebar', 'fictopolis' );
 		} elseif ( 'chapter' === $page ) {
-			$choices['own'] = __( 'Chapter column', 'fictopolis' );
+			$choices['own'] = __( 'Chapter sidebar', 'fictopolis' );
 		}
 
 		return $choices;

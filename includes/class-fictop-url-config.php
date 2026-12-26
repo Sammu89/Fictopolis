@@ -72,7 +72,7 @@ class Fictop_URL_Config {
 	 *
 	 * @since 1.0.59
 	 * @param array<string,string> $slugs         Parts of the addresses.
-	 * @param bool                 $use_base_slug Whether the pages are in a folder.
+	 * @param bool                 $use_base_slug Whether the pages are inside a main address.
 	 * @return void
 	 */
 	public static function render_fields( $slugs, $use_base_slug ) {
@@ -91,8 +91,13 @@ class Fictop_URL_Config {
 		<div class="fictop-panel">
 			<div class="fictop-option">
 				<div class="fictop-option-text">
-					<label for="fictop_use_base_slug"><?php esc_html_e( 'Put the pages together in a folder', 'fictopolis' ); ?></label>
-					<p><?php esc_html_e( 'Keeps the pages of the stories apart from the other pages of your site. If you change this later, links that people saved may stop working.', 'fictopolis' ); ?></p>
+					<label for="fictop_use_base_slug"><?php esc_html_e( 'Put all the pages under a main address', 'fictopolis' ); ?></label>
+					<p>
+						<?php
+						/* translators: 1: address inside the main one, 2: address without it */
+						echo esc_html( sprintf( __( 'All the pages of the plugin become children of one main address. For example, %1$s instead of %2$s. If you change this later, links that people saved may stop working.', 'fictopolis' ), home_url( '/' . $slugs['base'] . '/' . $slugs['story_path'] . '/' ), home_url( '/' . $slugs['story_path'] . '/' ) ) );
+						?>
+					</p>
 				</div>
 				<div class="fictop-option-control">
 					<input type="checkbox" role="switch" class="fictop-switch" id="fictop_use_base_slug" name="fictop_use_base_slug" value="1" <?php checked( $use_base_slug ); ?>>
@@ -126,7 +131,7 @@ class Fictop_URL_Config {
 	 * @since 1.0.59
 	 * @param string               $key           Part of the addresses.
 	 * @param array<string,string> $slugs         All the parts.
-	 * @param bool                 $use_base_slug Whether the pages are in a folder.
+	 * @param bool                 $use_base_slug Whether the pages are inside a main address.
 	 * @return void
 	 */
 	private static function render_field( $key, $slugs, $use_base_slug ) {
@@ -244,8 +249,8 @@ class Fictop_URL_Config {
 	 * @return void
 	 */
 	public static function render_first_page_address() {
-		$is_in_folder = (bool) get_option( 'fictop_use_base_slug', 1 );
-		$url          = $is_in_folder ? fictop_get_main_url() : home_url( '/' );
+		$has_main_address = (bool) get_option( 'fictop_use_base_slug', 1 );
+		$url              = $has_main_address ? fictop_get_main_url() : home_url( '/' );
 		if ( '' === (string) $url ) {
 			return;
 		}
@@ -254,9 +259,9 @@ class Fictop_URL_Config {
 			<?php esc_html_e( 'It opens at:', 'fictopolis' ); ?>
 			<a href="<?php echo esc_url( $url ); ?>" target="_blank"><?php echo esc_html( urldecode( $url ) ); ?></a>
 		</p>
-		<?php if ( $is_in_folder ) : ?>
+		<?php if ( $has_main_address ) : ?>
 			<p>
-				<?php esc_html_e( 'The pages of the stories are in a folder, so the front page of your site stays as it is. To open the stories as soon as someone enters the site, take the folder out of the addresses.', 'fictopolis' ); ?>
+				<?php esc_html_e( 'The pages of the stories have a main address of their own, so the front page of your site stays as it is. To open the stories as soon as someone enters the site, turn off the main address.', 'fictopolis' ); ?>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=addresses' ) ); ?>"><?php esc_html_e( 'Open the addresses', 'fictopolis' ); ?></a>
 			</p>
 		<?php else : ?>
