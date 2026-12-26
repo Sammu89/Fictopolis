@@ -116,8 +116,7 @@ msgstr "У вас недостаточно прав для доступа к э�
 msgid "Security check failed."
 msgstr "Проверка безопасности не пройдена."
 
-#: includes/admin/class-fictop-docs-admin.php:139
-#: includes/admin/class-fictop-emails-admin.php:314
+#: includes/admin/class-fictop-emails-admin.php:347
 msgid "Insufficient permissions."
 msgstr "Недостаточно прав."
 
@@ -323,46 +322,9 @@ msgstr "Не удалось обновить. Попробуйте ещё раз
 msgid "Failed to delete. Please try again."
 msgstr "Не удалось удалить. Попробуйте ещё раз."
 
-#: includes/admin/class-fictop-docs-admin.php:58
-msgid "Status Classification System"
-msgstr "Система классификации по статусам"
-
-#: includes/admin/class-fictop-docs-admin.php:62
-msgid "True Update Dates"
-msgstr "Реальные даты обновления"
-
-#: includes/admin/class-fictop-docs-admin.php:66
 #: templates/template-story-form.php:787
 msgid "Co-Authors"
 msgstr "Соавторы"
-
-#: includes/admin/class-fictop-docs-admin.php:70
-msgid "Translated Stories"
-msgstr "Переведённые истории"
-
-#: includes/admin/class-fictop-docs-admin.php:74
-msgid "Blocking and Suspensions"
-msgstr "Блокировки и приостановки"
-
-#: includes/admin/class-fictop-docs-admin.php:78
-msgid "Shortcode"
-msgstr "Шорткод"
-
-#: includes/admin/class-fictop-docs-admin.php:87
-msgid "Reference guides for Fictopolis features and systems."
-msgstr "Справочные руководства по функциям и системам Fictopolis."
-
-#: includes/admin/class-fictop-docs-admin.php:114
-msgid "Loading&hellip;"
-msgstr "Загрузка&hellip;"
-
-#: includes/admin/class-fictop-docs-admin.php:146
-msgid "Unknown documentation section."
-msgstr "Неизвестный раздел документации."
-
-#: includes/admin/class-fictop-docs-admin.php:152
-msgid "Documentation file not found."
-msgstr "Файл документации не найден."
 
 #: includes/admin/class-fictop-emails-admin.php:33
 msgid "To the author, when someone comments"
@@ -935,13 +897,11 @@ msgstr "Помощь"
 msgid "Users"
 msgstr "Пользователи"
 
-#: includes/class-fictop-admin.php:182
-#: includes/class-fictop-admin.php:183
+#: includes/admin/class-fictop-start-admin.php:131
 msgid "My Dashboard"
 msgstr "Моя панель"
 
-#: includes/class-fictop-admin.php:197
-#: includes/class-fictop-admin.php:198
+#: includes/admin/class-fictop-start-admin.php:132
 msgid "My Profile"
 msgstr "Мой профиль"
 
@@ -1300,7 +1260,9 @@ msgstr "Добавить в меню"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "Во всех меню этого сайта уже есть пункты Fanfiction."
 
-#: includes/admin/class-fictop-options-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:153
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "People"
 msgstr "Люди"
 
@@ -3485,8 +3447,9 @@ msgstr[2] "%s жалоб на рассмотрении"
 msgid "Readers say that this content may break the rules."
 msgstr "Читатели сообщают, что это содержание может нарушать правила."
 
-#: includes/admin/class-fictop-start-admin.php:84
-#: includes/class-fictop-admin.php:1025
+#: includes/admin/class-fictop-docs-admin.php:125
+#: includes/admin/class-fictop-start-admin.php:88
+#: includes/class-fictop-admin.php:548
 msgid "See reports"
 msgstr "Посмотреть жалобы"
 
@@ -5098,22 +5061,23 @@ msgstr "Изменить сборник"
 msgid "All types"
 msgstr "Все типы"
 
-#: includes/admin/class-fictop-start-admin.php:55
-#: includes/class-fictop-admin.php:107
-#: includes/class-fictop-moderation-table.php:830
-#: includes/class-fictop-moderation.php:312
+#: includes/admin/class-fictop-docs-admin.php:100
+#: includes/admin/class-fictop-start-admin.php:56
+#: includes/class-fictop-admin.php:108
+#: includes/class-fictop-moderation-table.php:92
+#: includes/class-fictop-moderation.php:252
 #: includes/class-fictop-pieces.php:192
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
-#: includes/class-fictop-templates.php:459
-#: includes/class-fictop-url-config.php:74
+#: includes/class-fictop-templates.php:480
+#: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3292
-#: includes/functions.php:3312
-#: includes/functions.php:3346
-#: includes/functions.php:3358
-#: includes/functions.php:3432
+#: includes/functions.php:3335
+#: includes/functions.php:3355
+#: includes/functions.php:3389
+#: includes/functions.php:3401
+#: includes/functions.php:3475
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:645
@@ -12040,14 +12004,6 @@ msgstr "Страницы записей"
 msgid "No posts found."
 msgstr "Записи не найдены."
 
-#: assets/js/admin/docs.js:48
-msgid "Failed to load documentation."
-msgstr "Не удалось загрузить документацию."
-
-#: assets/js/admin/docs.js:56
-msgid "Request failed. Please reload the page and try again."
-msgstr "Запрос не выполнен. Перезагрузите страницу и попробуйте ещё раз."
-
 #: assets/js/admin/emails.js:85
 msgid "Go back to the original text? The one that is saved is deleted."
 msgstr "Вернуться к исходному тексту? Сохранённый будет удалён."
@@ -12810,7 +12766,8 @@ msgstr "Использовать блоки как главную страниц
 msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
 msgstr "На главной странице этого сайта другое содержимое. Блоки, например избранные истории, заменят его. WordPress сохранит прежнее содержимое в редакциях страницы."
 
-#: includes/admin/class-fictop-options-admin.php:81
+#: includes/admin/class-fictop-docs-admin.php:92
+#: includes/admin/class-fictop-options-admin.php:88
 msgid "Choose the blocks of the home page"
 msgstr "Выбрать блоки главной страницы"
 
@@ -13307,7 +13264,8 @@ msgstr "Люди могут загружать обложки и фото про
 msgid "The plugin changes the status of these stories by itself, once a day."
 msgstr "Плагин сам меняет статус этих историй раз в день."
 
-#: includes/admin/class-fictop-options-admin.php:785
+#: includes/admin/class-fictop-docs-admin.php:85
+#: includes/admin/class-fictop-options-admin.php:798
 msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
 msgstr "Ссылки появляются и скрываются сами. Например, ссылка для входа видна только тем, кто не вошёл."
 
@@ -13477,6 +13435,7 @@ msgstr "Они тоже ставят галочку перед жалобой. �
 msgid "It needs Google reCAPTCHA, against robots."
 msgstr "Нужна Google reCAPTCHA для защиты от роботов."
 
+#: includes/admin/class-fictop-docs-admin.php:135
 #: includes/admin/class-fictop-options-admin.php:682
 msgid "Open reCAPTCHA"
 msgstr "Открыть reCAPTCHA"
@@ -13907,3 +13866,207 @@ msgid_plural "%d rows"
 msgstr[0] "%d строка"
 msgstr[1] "%d строки"
 msgstr[2] "%d строк"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "Search the shortcodes"
+msgstr "Искать среди шорткодов"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "What do you want to do?"
+msgstr "Что вы хотите сделать?"
+
+#: includes/admin/class-fictop-docs-admin.php:45
+msgid "Shortcodes"
+msgstr "Шорткоды"
+
+#: includes/admin/class-fictop-docs-admin.php:47
+msgid "Back to Help"
+msgstr "Назад к справке"
+
+#: includes/admin/class-fictop-docs-admin.php:48
+msgid "Codes to write in the text of a page. In their place, the plugin shows what the second column says. Click on a code to select it."
+msgstr "Коды, которые пишут в тексте страницы. На их месте плагин показывает то, что указано во втором столбце. Нажмите на код, чтобы выделить его."
+
+#: includes/admin/class-fictop-docs-admin.php:50
+msgid "Short answers, with a button that opens the right place."
+msgstr "Короткие ответы с кнопкой, которая открывает нужное место."
+
+#: includes/admin/class-fictop-docs-admin.php:55
+msgid "Nothing found. Try other words."
+msgstr "Ничего не найдено. Попробуйте другие слова."
+
+#: includes/admin/class-fictop-docs-admin.php:78
+msgid "Start"
+msgstr "Начало"
+
+#: includes/admin/class-fictop-docs-admin.php:80
+msgid "How do I show the stories in the menu of the site?"
+msgstr "Как показать истории в меню сайта?"
+
+#: includes/admin/class-fictop-docs-admin.php:82
+msgid "Open Settings > General and go down to \"Menu\"."
+msgstr "Откройте «Настройки > Общие» и прокрутите до раздела «Меню»."
+
+#: includes/admin/class-fictop-docs-admin.php:83
+msgid "Choose a menu that you already have and click \"Add to the menu\"."
+msgstr "Выберите меню, которое у вас уже есть, и нажмите «Добавить в меню»."
+
+#: includes/admin/class-fictop-docs-admin.php:86
+msgid "Open the menu options"
+msgstr "Открыть настройки меню"
+
+#: includes/admin/class-fictop-docs-admin.php:89
+msgid "How do I choose what shows on the home page?"
+msgstr "Как выбрать, что показывать на главной странице?"
+
+#: includes/admin/class-fictop-docs-admin.php:90
+msgid "The home page is made of blocks, such as the featured stories or the last updates. In Appearance, choose the blocks and their order. Visitors only see the changes after you publish them."
+msgstr "Главная страница состоит из блоков, например избранных историй или последних обновлений. В разделе «Внешний вид» выберите блоки и их порядок. Посетители увидят изменения только после публикации."
+
+#: includes/admin/class-fictop-docs-admin.php:94
+msgid "How do I change the colors and the letters?"
+msgstr "Как изменить цвета и шрифт?"
+
+#: includes/admin/class-fictop-docs-admin.php:95
+msgid "In Appearance, with the site next to the options, so that you see each change before you publish it. The choices apply to all the pages of the stories."
+msgstr "В разделе «Внешний вид»: сайт виден рядом с настройками, и каждое изменение можно увидеть до публикации. Выбор действует на всех страницах историй."
+
+#: includes/admin/class-fictop-docs-admin.php:96
+msgid "Change the colors"
+msgstr "Изменить цвета"
+
+#: includes/admin/class-fictop-docs-admin.php:101
+msgid "When does a story become \"On Hiatus\" or \"Abandoned\"?"
+msgstr "Когда история получает статус «На паузе» или «Заброшена»?"
+
+#: includes/admin/class-fictop-docs-admin.php:102
+msgid "When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again."
+msgstr "Когда долго нет новых глав или больших изменений текста. Срок выбираете вы. Когда автор публикует главу, история снова считается продолжающейся."
+
+#: includes/admin/class-fictop-docs-admin.php:103
+msgid "Choose the times"
+msgstr "Выбрать сроки"
+
+#: includes/admin/class-fictop-docs-admin.php:106
+msgid "Why did the date not change when I corrected a word?"
+msgstr "Почему дата не изменилась, когда я исправил(а) слово?"
+
+#: includes/admin/class-fictop-docs-admin.php:107
+msgid "The date of a story only changes with a new chapter, or when a good part of a chapter changes: about 10% in a long one. This way, nobody goes back to the top of the list by correcting a comma."
+msgstr "Дата истории меняется только с новой главой или когда изменилась заметная часть главы: около 10% в длинной. Так никто не поднимется в начало списка, исправив запятую."
+
+#: includes/admin/class-fictop-docs-admin.php:110
+msgid "How do people write a story together?"
+msgstr "Как писать историю вместе?"
+
+#: includes/admin/class-fictop-docs-admin.php:111
+msgid "The author edits the story and invites the others in \"Co-Authors\". Each person has to accept. After that, they can change the story and the chapters, but the story stays with its author."
+msgstr "Автор открывает историю для редактирования и приглашает других в поле «Соавторы». Каждый должен согласиться. После этого они могут менять историю и главы, но история остаётся за своим автором."
+
+#: includes/admin/class-fictop-docs-admin.php:112
+msgid "Allow it in the settings"
+msgstr "Разрешить в настройках"
+
+#: includes/admin/class-fictop-docs-admin.php:115
+msgid "How do I link a translation to the original story?"
+msgstr "Как связать перевод с оригинальной историей?"
+
+#: includes/admin/class-fictop-docs-admin.php:116
+msgid "The same author publishes both stories, each one with its language, and links them in \"Linked Translations\", in the page that edits the story. Genres, warnings and fandoms become the same in both. The site needs the languages, which you turn on in Classifications."
+msgstr "Один и тот же автор публикует обе истории, каждую со своим языком, и связывает их в поле «Связанные переводы» на странице редактирования. Жанры, предупреждения и фандомы становятся одинаковыми. Сайту нужны языки: их включают в разделе «Классификации»."
+
+#: includes/admin/class-fictop-docs-admin.php:117
+msgid "Open Classifications"
+msgstr "Открыть «Классификации»"
+
+#: includes/admin/class-fictop-docs-admin.php:122
+msgid "What is the difference between blocking a story and suspending a person?"
+msgstr "Чем отличается блокировка истории от приостановки аккаунта?"
+
+#: includes/admin/class-fictop-docs-admin.php:123
+msgid "Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "Блокировка скрывает одну историю или главу. Автор видит причину и может написать модераторам, но снова редактировать сможет только после разблокировки. Приостановка касается всего аккаунта: человек может войти, но не может писать и комментировать, а все его истории заблокированы."
+
+#: includes/admin/class-fictop-docs-admin.php:127
+msgid "What can a moderator do?"
+msgstr "Что может делать модератор?"
+
+#: includes/admin/class-fictop-docs-admin.php:128
+msgid "Answer the reports and the messages of the authors, edit, hide and block stories, and suspend people. A moderator does not delete stories forever and does not see the settings."
+msgstr "Отвечать на жалобы и сообщения авторов, редактировать, скрывать и блокировать истории, приостанавливать аккаунты. Модератор не удаляет истории навсегда и не видит настройки."
+
+#: includes/admin/class-fictop-docs-admin.php:129
+msgid "Choose moderators"
+msgstr "Выбрать модераторов"
+
+#: includes/admin/class-fictop-docs-admin.php:132
+msgid "How do I stop the robots?"
+msgstr "Как остановить роботов?"
+
+#: includes/admin/class-fictop-docs-admin.php:133
+msgid "With reCAPTCHA, a free service of Google. You ask Google for two keys and paste them in the settings."
+msgstr "С помощью reCAPTCHA, бесплатного сервиса Google. Получите у Google два ключа и вставьте их в настройки."
+
+#: includes/admin/class-fictop-docs-admin.php:137
+msgid "The site"
+msgstr "Сайт"
+
+#: includes/admin/class-fictop-docs-admin.php:139
+msgid "A page does not open. What do I do?"
+msgstr "Страница не открывается. Что делать?"
+
+#: includes/admin/class-fictop-docs-admin.php:140
+msgid "Click \"Repair\". The plugin clears its temporary copies and puts back the pages that are missing. Your stories do not change. If it does not work, ask a question at the end of this page."
+msgstr "Нажмите «Починить». Плагин очистит временные копии и вернёт недостающие страницы. Ваши истории не изменятся. Если не поможет, задайте вопрос в конце этой страницы."
+
+#: includes/admin/class-fictop-docs-admin.php:141
+msgid "Open the repair"
+msgstr "Открыть починку"
+
+#: includes/admin/class-fictop-docs-admin.php:144
+msgid "How do I take everything to another site?"
+msgstr "Как перенести всё на другой сайт?"
+
+#: includes/admin/class-fictop-docs-admin.php:145
+msgid "Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place."
+msgstr "Сохраните копию историй и копию настроек. На другом сайте установите плагин и загрузите файлы в том же разделе."
+
+#: includes/admin/class-fictop-docs-admin.php:146
+msgid "Open the copies"
+msgstr "Открыть копии"
+
+#: includes/admin/class-fictop-docs-admin.php:194
+msgid "For programmers"
+msgstr "Для программистов"
+
+#: includes/admin/class-fictop-docs-admin.php:195
+msgid "The shortcodes, to show parts of the plugin in any page. In English."
+msgstr "Шорткоды, чтобы показывать части плагина на любой странице. На английском."
+
+#: includes/admin/class-fictop-docs-admin.php:198
+msgid "See the list"
+msgstr "Посмотреть список"
+
+#: includes/admin/class-fictop-docs-admin.php:203
+msgid "Did not find it?"
+msgstr "Не нашли?"
+
+#: includes/admin/class-fictop-docs-admin.php:204
+msgid "Write to the author of the plugin on GitHub. You need an account there, and anyone can read what you write."
+msgstr "Напишите автору плагина на GitHub. Там нужен аккаунт, и написанное сможет прочитать любой."
+
+#: includes/admin/class-fictop-docs-admin.php:207
+msgid "Ask a question"
+msgstr "Задать вопрос"
+
+#: includes/admin/class-fictop-start-admin.php:133
+msgid "Write a story"
+msgstr "Написать историю"
+
+#: includes/admin/class-fictop-start-admin.php:139
+msgid "Do you write here too?"
+msgstr "Вы тоже здесь пишете?"
+
+#: includes/admin/class-fictop-start-admin.php:140
+msgid "Your pages are on the site, like those of any author."
+msgstr "Ваши страницы находятся на сайте, как у любого автора."

@@ -116,8 +116,7 @@ msgstr "Anda tidak memiliki izin yang cukup untuk mengakses halaman ini."
 msgid "Security check failed."
 msgstr "Pemeriksaan keamanan gagal."
 
-#: includes/admin/class-fictop-docs-admin.php:139
-#: includes/admin/class-fictop-emails-admin.php:314
+#: includes/admin/class-fictop-emails-admin.php:347
 msgid "Insufficient permissions."
 msgstr "Izin tidak cukup."
 
@@ -323,46 +322,9 @@ msgstr "Tidak dapat memperbarui. Silakan coba lagi."
 msgid "Failed to delete. Please try again."
 msgstr "Tidak dapat menghapus. Silakan coba lagi."
 
-#: includes/admin/class-fictop-docs-admin.php:58
-msgid "Status Classification System"
-msgstr "Sistem klasifikasi status"
-
-#: includes/admin/class-fictop-docs-admin.php:62
-msgid "True Update Dates"
-msgstr "Tanggal pembaruan sebenarnya"
-
-#: includes/admin/class-fictop-docs-admin.php:66
 #: templates/template-story-form.php:787
 msgid "Co-Authors"
 msgstr "Penulis bersama"
-
-#: includes/admin/class-fictop-docs-admin.php:70
-msgid "Translated Stories"
-msgstr "Cerita terjemahan"
-
-#: includes/admin/class-fictop-docs-admin.php:74
-msgid "Blocking and Suspensions"
-msgstr "Blokir dan penangguhan"
-
-#: includes/admin/class-fictop-docs-admin.php:78
-msgid "Shortcode"
-msgstr "Shortcode"
-
-#: includes/admin/class-fictop-docs-admin.php:87
-msgid "Reference guides for Fictopolis features and systems."
-msgstr "Panduan referensi untuk fitur dan sistem Fictopolis."
-
-#: includes/admin/class-fictop-docs-admin.php:114
-msgid "Loading&hellip;"
-msgstr "Memuat&hellip;"
-
-#: includes/admin/class-fictop-docs-admin.php:146
-msgid "Unknown documentation section."
-msgstr "Bagian dokumentasi tidak dikenal."
-
-#: includes/admin/class-fictop-docs-admin.php:152
-msgid "Documentation file not found."
-msgstr "Berkas dokumentasi tidak ditemukan."
 
 #: includes/admin/class-fictop-emails-admin.php:33
 msgid "To the author, when someone comments"
@@ -931,13 +893,11 @@ msgstr "Bantuan"
 msgid "Users"
 msgstr "Pengguna"
 
-#: includes/class-fictop-admin.php:182
-#: includes/class-fictop-admin.php:183
+#: includes/admin/class-fictop-start-admin.php:131
 msgid "My Dashboard"
 msgstr "Dasbor saya"
 
-#: includes/class-fictop-admin.php:197
-#: includes/class-fictop-admin.php:198
+#: includes/admin/class-fictop-start-admin.php:132
 msgid "My Profile"
 msgstr "Profil saya"
 
@@ -1296,7 +1256,9 @@ msgstr "Tambahkan ke menu"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "Semua menu di situs ini sudah memiliki item Fanfiction."
 
-#: includes/admin/class-fictop-options-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:153
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "People"
 msgstr "Orang"
 
@@ -3475,8 +3437,9 @@ msgstr[1] "%s laporan untuk dilihat"
 msgid "Readers say that this content may break the rules."
 msgstr "Pembaca mengatakan bahwa konten ini mungkin melanggar aturan."
 
-#: includes/admin/class-fictop-start-admin.php:84
-#: includes/class-fictop-admin.php:1025
+#: includes/admin/class-fictop-docs-admin.php:125
+#: includes/admin/class-fictop-start-admin.php:88
+#: includes/class-fictop-admin.php:548
 msgid "See reports"
 msgstr "Lihat laporan"
 
@@ -5080,22 +5043,23 @@ msgstr "Sunting koleksi"
 msgid "All types"
 msgstr "Semua jenis"
 
-#: includes/admin/class-fictop-start-admin.php:55
-#: includes/class-fictop-admin.php:107
-#: includes/class-fictop-moderation-table.php:830
-#: includes/class-fictop-moderation.php:312
+#: includes/admin/class-fictop-docs-admin.php:100
+#: includes/admin/class-fictop-start-admin.php:56
+#: includes/class-fictop-admin.php:108
+#: includes/class-fictop-moderation-table.php:92
+#: includes/class-fictop-moderation.php:252
 #: includes/class-fictop-pieces.php:192
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
-#: includes/class-fictop-templates.php:459
-#: includes/class-fictop-url-config.php:74
+#: includes/class-fictop-templates.php:480
+#: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3292
-#: includes/functions.php:3312
-#: includes/functions.php:3346
-#: includes/functions.php:3358
-#: includes/functions.php:3432
+#: includes/functions.php:3335
+#: includes/functions.php:3355
+#: includes/functions.php:3389
+#: includes/functions.php:3401
+#: includes/functions.php:3475
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:645
@@ -11977,14 +11941,6 @@ msgstr "Penomoran halaman pos"
 msgid "No posts found."
 msgstr "Pos tidak ditemukan."
 
-#: assets/js/admin/docs.js:48
-msgid "Failed to load documentation."
-msgstr "Dokumentasi tidak dapat dimuat."
-
-#: assets/js/admin/docs.js:56
-msgid "Request failed. Please reload the page and try again."
-msgstr "Permintaan gagal. Muat ulang halaman lalu coba lagi."
-
 #: assets/js/admin/emails.js:85
 msgid "Go back to the original text? The one that is saved is deleted."
 msgstr "Kembali ke teks asli? Teks yang tersimpan akan dihapus."
@@ -12741,7 +12697,8 @@ msgstr "Gunakan blok sebagai halaman beranda"
 msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
 msgstr "Halaman beranda situs ini berisi konten lain. Blok, misalnya cerita unggulan, menggantikannya. WordPress menyimpan konten sebelumnya di revisi halaman."
 
-#: includes/admin/class-fictop-options-admin.php:81
+#: includes/admin/class-fictop-docs-admin.php:92
+#: includes/admin/class-fictop-options-admin.php:88
 msgid "Choose the blocks of the home page"
 msgstr "Pilih blok halaman beranda"
 
@@ -13236,7 +13193,8 @@ msgstr "Orang bisa mengirim sampul dan foto profil dari perangkat mereka, dan ga
 msgid "The plugin changes the status of these stories by itself, once a day."
 msgstr "Plugin mengubah status cerita ini sendiri, sekali sehari."
 
-#: includes/admin/class-fictop-options-admin.php:785
+#: includes/admin/class-fictop-docs-admin.php:85
+#: includes/admin/class-fictop-options-admin.php:798
 msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
 msgstr "Tautan muncul dan hilang sendiri. Misalnya, tautan masuk hanya untuk orang yang belum masuk."
 
@@ -13406,6 +13364,7 @@ msgstr "Mereka juga mencentang kotak sebelum melaporkan sesuatu. Lebih aman, tet
 msgid "It needs Google reCAPTCHA, against robots."
 msgstr "Memerlukan Google reCAPTCHA, untuk mencegah robot."
 
+#: includes/admin/class-fictop-docs-admin.php:135
 #: includes/admin/class-fictop-options-admin.php:682
 msgid "Open reCAPTCHA"
 msgstr "Buka reCAPTCHA"
@@ -13822,3 +13781,207 @@ msgstr "Pilih tindakan dan minimal satu baris."
 msgid "%d row"
 msgid_plural "%d rows"
 msgstr[0] "%d baris"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "Search the shortcodes"
+msgstr "Cari shortcode"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "What do you want to do?"
+msgstr "Apa yang ingin Anda lakukan?"
+
+#: includes/admin/class-fictop-docs-admin.php:45
+msgid "Shortcodes"
+msgstr "Shortcode"
+
+#: includes/admin/class-fictop-docs-admin.php:47
+msgid "Back to Help"
+msgstr "Kembali ke Bantuan"
+
+#: includes/admin/class-fictop-docs-admin.php:48
+msgid "Codes to write in the text of a page. In their place, the plugin shows what the second column says. Click on a code to select it."
+msgstr "Kode untuk ditulis di teks halaman. Di tempatnya, plugin menampilkan apa yang tertulis di kolom kedua. Klik kode untuk memilihnya."
+
+#: includes/admin/class-fictop-docs-admin.php:50
+msgid "Short answers, with a button that opens the right place."
+msgstr "Jawaban singkat, dengan tombol yang membuka tempat yang tepat."
+
+#: includes/admin/class-fictop-docs-admin.php:55
+msgid "Nothing found. Try other words."
+msgstr "Tidak ada yang ditemukan. Coba kata lain."
+
+#: includes/admin/class-fictop-docs-admin.php:78
+msgid "Start"
+msgstr "Mulai"
+
+#: includes/admin/class-fictop-docs-admin.php:80
+msgid "How do I show the stories in the menu of the site?"
+msgstr "Bagaimana cara menampilkan cerita di menu situs?"
+
+#: includes/admin/class-fictop-docs-admin.php:82
+msgid "Open Settings > General and go down to \"Menu\"."
+msgstr "Buka Pengaturan > Umum dan turun ke \"Menu\"."
+
+#: includes/admin/class-fictop-docs-admin.php:83
+msgid "Choose a menu that you already have and click \"Add to the menu\"."
+msgstr "Pilih menu yang sudah Anda miliki dan klik \"Tambahkan ke menu\"."
+
+#: includes/admin/class-fictop-docs-admin.php:86
+msgid "Open the menu options"
+msgstr "Buka opsi menu"
+
+#: includes/admin/class-fictop-docs-admin.php:89
+msgid "How do I choose what shows on the home page?"
+msgstr "Bagaimana cara memilih apa yang tampil di beranda?"
+
+#: includes/admin/class-fictop-docs-admin.php:90
+msgid "The home page is made of blocks, such as the featured stories or the last updates. In Appearance, choose the blocks and their order. Visitors only see the changes after you publish them."
+msgstr "Beranda terdiri dari blok, seperti cerita unggulan atau pembaruan terakhir. Di Tampilan, pilih blok dan urutannya. Pengunjung baru melihat perubahan setelah Anda menerbitkannya."
+
+#: includes/admin/class-fictop-docs-admin.php:94
+msgid "How do I change the colors and the letters?"
+msgstr "Bagaimana cara mengubah warna dan huruf?"
+
+#: includes/admin/class-fictop-docs-admin.php:95
+msgid "In Appearance, with the site next to the options, so that you see each change before you publish it. The choices apply to all the pages of the stories."
+msgstr "Di Tampilan, dengan situs di samping opsinya, sehingga Anda melihat setiap perubahan sebelum menerbitkannya. Pilihan ini berlaku untuk semua halaman cerita."
+
+#: includes/admin/class-fictop-docs-admin.php:96
+msgid "Change the colors"
+msgstr "Ubah warna"
+
+#: includes/admin/class-fictop-docs-admin.php:101
+msgid "When does a story become \"On Hiatus\" or \"Abandoned\"?"
+msgstr "Kapan cerita menjadi \"Hiatus\" atau \"Ditinggalkan\"?"
+
+#: includes/admin/class-fictop-docs-admin.php:102
+msgid "When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again."
+msgstr "Ketika lama tanpa bab baru atau perubahan besar pada teks. Anda yang menentukan berapa lama. Ketika penulis menerbitkan bab, cerita kembali berlanjut."
+
+#: includes/admin/class-fictop-docs-admin.php:103
+msgid "Choose the times"
+msgstr "Pilih waktunya"
+
+#: includes/admin/class-fictop-docs-admin.php:106
+msgid "Why did the date not change when I corrected a word?"
+msgstr "Mengapa tanggalnya tidak berubah saat saya memperbaiki satu kata?"
+
+#: includes/admin/class-fictop-docs-admin.php:107
+msgid "The date of a story only changes with a new chapter, or when a good part of a chapter changes: about 10% in a long one. This way, nobody goes back to the top of the list by correcting a comma."
+msgstr "Tanggal cerita hanya berubah dengan bab baru, atau ketika sebagian besar isi bab berubah: sekitar 10% pada bab yang panjang. Dengan begitu, tidak ada yang kembali ke atas daftar hanya karena memperbaiki koma."
+
+#: includes/admin/class-fictop-docs-admin.php:110
+msgid "How do people write a story together?"
+msgstr "Bagaimana cara menulis cerita bersama?"
+
+#: includes/admin/class-fictop-docs-admin.php:111
+msgid "The author edits the story and invites the others in \"Co-Authors\". Each person has to accept. After that, they can change the story and the chapters, but the story stays with its author."
+msgstr "Penulis mengedit cerita dan mengundang yang lain di \"Penulis bersama\". Setiap orang harus menerima. Setelah itu, mereka dapat mengubah cerita dan babnya, tetapi cerita tetap milik penulisnya."
+
+#: includes/admin/class-fictop-docs-admin.php:112
+msgid "Allow it in the settings"
+msgstr "Izinkan di pengaturan"
+
+#: includes/admin/class-fictop-docs-admin.php:115
+msgid "How do I link a translation to the original story?"
+msgstr "Bagaimana cara menautkan terjemahan ke cerita aslinya?"
+
+#: includes/admin/class-fictop-docs-admin.php:116
+msgid "The same author publishes both stories, each one with its language, and links them in \"Linked Translations\", in the page that edits the story. Genres, warnings and fandoms become the same in both. The site needs the languages, which you turn on in Classifications."
+msgstr "Penulis yang sama menerbitkan kedua cerita, masing-masing dengan bahasanya, lalu menautkannya di \"Terjemahan yang ditautkan\", di halaman edit cerita. Genre, peringatan, dan fandom menjadi sama di keduanya. Situs memerlukan bahasa, yang diaktifkan di Klasifikasi."
+
+#: includes/admin/class-fictop-docs-admin.php:117
+msgid "Open Classifications"
+msgstr "Buka Klasifikasi"
+
+#: includes/admin/class-fictop-docs-admin.php:122
+msgid "What is the difference between blocking a story and suspending a person?"
+msgstr "Apa bedanya memblokir cerita dan menangguhkan seseorang?"
+
+#: includes/admin/class-fictop-docs-admin.php:123
+msgid "Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "Memblokir menyembunyikan satu cerita atau bab. Penulis melihat alasannya dan bisa menulis kepada moderator, tetapi baru bisa mengeditnya lagi setelah blokir dibuka. Menangguhkan berlaku untuk seluruh akun: orang itu bisa masuk, tetapi tidak bisa menulis atau berkomentar, dan semua ceritanya diblokir."
+
+#: includes/admin/class-fictop-docs-admin.php:127
+msgid "What can a moderator do?"
+msgstr "Apa yang bisa dilakukan moderator?"
+
+#: includes/admin/class-fictop-docs-admin.php:128
+msgid "Answer the reports and the messages of the authors, edit, hide and block stories, and suspend people. A moderator does not delete stories forever and does not see the settings."
+msgstr "Menanggapi laporan dan pesan penulis, mengedit, menyembunyikan, dan memblokir cerita, serta menangguhkan orang. Moderator tidak menghapus cerita selamanya dan tidak melihat pengaturan."
+
+#: includes/admin/class-fictop-docs-admin.php:129
+msgid "Choose moderators"
+msgstr "Pilih moderator"
+
+#: includes/admin/class-fictop-docs-admin.php:132
+msgid "How do I stop the robots?"
+msgstr "Bagaimana cara menghentikan robot?"
+
+#: includes/admin/class-fictop-docs-admin.php:133
+msgid "With reCAPTCHA, a free service of Google. You ask Google for two keys and paste them in the settings."
+msgstr "Dengan reCAPTCHA, layanan gratis dari Google. Mintalah dua kunci kepada Google dan tempelkan di pengaturan."
+
+#: includes/admin/class-fictop-docs-admin.php:137
+msgid "The site"
+msgstr "Situs"
+
+#: includes/admin/class-fictop-docs-admin.php:139
+msgid "A page does not open. What do I do?"
+msgstr "Sebuah halaman tidak terbuka. Apa yang harus saya lakukan?"
+
+#: includes/admin/class-fictop-docs-admin.php:140
+msgid "Click \"Repair\". The plugin clears its temporary copies and puts back the pages that are missing. Your stories do not change. If it does not work, ask a question at the end of this page."
+msgstr "Klik \"Perbaiki\". Plugin membersihkan salinan sementaranya dan mengembalikan halaman yang hilang. Cerita Anda tidak berubah. Jika tidak berhasil, ajukan pertanyaan di akhir halaman ini."
+
+#: includes/admin/class-fictop-docs-admin.php:141
+msgid "Open the repair"
+msgstr "Buka perbaikan"
+
+#: includes/admin/class-fictop-docs-admin.php:144
+msgid "How do I take everything to another site?"
+msgstr "Bagaimana cara memindahkan semuanya ke situs lain?"
+
+#: includes/admin/class-fictop-docs-admin.php:145
+msgid "Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place."
+msgstr "Simpan salinan cerita dan salinan pengaturan. Di situs lain, pasang plugin dan masukkan berkasnya di tempat yang sama."
+
+#: includes/admin/class-fictop-docs-admin.php:146
+msgid "Open the copies"
+msgstr "Buka salinan"
+
+#: includes/admin/class-fictop-docs-admin.php:194
+msgid "For programmers"
+msgstr "Untuk pemrogram"
+
+#: includes/admin/class-fictop-docs-admin.php:195
+msgid "The shortcodes, to show parts of the plugin in any page. In English."
+msgstr "Shortcode, untuk menampilkan bagian plugin di halaman mana pun. Dalam bahasa Inggris."
+
+#: includes/admin/class-fictop-docs-admin.php:198
+msgid "See the list"
+msgstr "Lihat daftarnya"
+
+#: includes/admin/class-fictop-docs-admin.php:203
+msgid "Did not find it?"
+msgstr "Tidak menemukannya?"
+
+#: includes/admin/class-fictop-docs-admin.php:204
+msgid "Write to the author of the plugin on GitHub. You need an account there, and anyone can read what you write."
+msgstr "Tulis kepada pembuat plugin di GitHub. Anda memerlukan akun di sana, dan siapa pun bisa membaca tulisan Anda."
+
+#: includes/admin/class-fictop-docs-admin.php:207
+msgid "Ask a question"
+msgstr "Ajukan pertanyaan"
+
+#: includes/admin/class-fictop-start-admin.php:133
+msgid "Write a story"
+msgstr "Tulis cerita"
+
+#: includes/admin/class-fictop-start-admin.php:139
+msgid "Do you write here too?"
+msgstr "Anda juga menulis di sini?"
+
+#: includes/admin/class-fictop-start-admin.php:140
+msgid "Your pages are on the site, like those of any author."
+msgstr "Halaman Anda ada di situs, seperti halaman penulis lain."

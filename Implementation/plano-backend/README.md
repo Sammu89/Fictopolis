@@ -12,7 +12,7 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 - **A página 12 fez-se na 1.0.70.** A seguir vêm as Definições, pelo `TODO.md`.
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
-- **As maquetes que faltavam estão aprovadas** (26 de dezembro de 2026): Denúncias (era Moderação), Ajuda (era Documentação), O meu painel, O meu perfil, os widgets novos e a geral. As Denúncias estão feitas (1.0.78).
+- **As maquetes que faltavam estão aprovadas** (26 de dezembro de 2026): Denúncias (era Moderação), Ajuda (era Documentação), O meu painel, O meu perfil, os widgets novos e a geral. Estão feitas as Denúncias (1.0.78), a Ajuda e o Início (1.0.80).
 - **A lista de histórias não se refaz.** O autor só quis mudar o nome, e isso está feito: a página chama-se Histórias. Continua a ser a tabela do WordPress.
 
 ### Como usar
@@ -44,7 +44,7 @@ O autor quer que uma pessoa sem conhecimentos de web consiga usar o backend.
 | Denúncias | Denúncias, Mensagens dos autores, Registo, Bloqueios | Moderação |
 | Aparência | Cores e letra, Disposição, Página inicial, O que se vê | Aspeto |
 | Definições | Leitores, Autores, Emails, Proteção, Exportar e importar, Avançado, Log | Definições |
-| Ajuda | | Documentação (**por ver**) |
+| Ajuda | | Documentação |
 
 O menu está feito desde a 1.0.58. «O meu painel» e «O meu perfil» ficam no fim do menu até serem revistos.
 
@@ -215,7 +215,7 @@ Mostra maquetes ao autor antes de escrever código.
 ### Páginas por ver
 
 - [x] Moderação, agora Denúncias (1.0.78). Fica com a tabela do WordPress, porque pode ter centenas de linhas: uma linha por conteúdo, com Bloquear, Ignorar, Escrever ao autor e Apagar denúncias. Mensagens dos autores, Registo e Bloqueios ficam como estavam.
-- [ ] Documentação. Ideia inicial: chamar-lhe Ajuda, com guias curtos.
+- [x] Documentação, agora Ajuda (1.0.80): perguntas curtas com um botão para o sítio certo, pesquisa e a lista de shortcodes.
 - [x] Lista de histórias: não se refaz. Só mudou o nome, para Histórias (1.0.58).
 - [ ] O meu painel e O meu perfil. Ideia inicial: passam a ligações no Início.
 - [x] Maquete geral com tudo junto, que o autor pediu para o fim.

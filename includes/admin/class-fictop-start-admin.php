@@ -36,6 +36,7 @@ class Fictop_Start_Admin {
 			if ( ! Fictop_Individual_Mode::is_active() ) {
 				self::render_pending();
 			}
+			self::render_own_pages();
 			if ( current_user_can( 'manage_fictopolis_settings' ) ) {
 				self::render_maintenance();
 			}
@@ -115,6 +116,34 @@ class Fictop_Start_Admin {
 					</div>
 				</div>
 			<?php endforeach; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show the pages of the site where the person writes.
+	 *
+	 * @return void
+	 */
+	private static function render_own_pages() {
+		$links = array_filter(
+			array(
+				__( 'My Dashboard', 'fictopolis' )  => fictop_get_dashboard_url(),
+				__( 'My Profile', 'fictopolis' )    => fictop_get_user_profile_url( get_current_user_id() ),
+				__( 'Write a story', 'fictopolis' ) => fictop_get_create_story_url(),
+			)
+		);
+		?>
+		<div class="fictop-panel">
+			<div class="fictop-panel-title">
+				<h2><?php esc_html_e( 'Do you write here too?', 'fictopolis' ); ?></h2>
+				<p><?php esc_html_e( 'Your pages are on the site, like those of any author.', 'fictopolis' ); ?></p>
+			</div>
+			<div class="fictop-option fictop-option--buttons">
+				<?php foreach ( $links as $label => $url ) : ?>
+					<a class="button" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
+			</div>
 		</div>
 		<?php
 	}

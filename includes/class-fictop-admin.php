@@ -113,35 +113,6 @@ class Fictop_Admin {
 		add_submenu_page( 'fictopolis', __( 'Classifications', 'fictopolis' ), __( 'Classifications', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-taxonomies', array( __CLASS__, 'render_taxonomies_page' ) );
 		add_submenu_page( 'fictopolis', __( 'Appearance', 'fictopolis' ), __( 'Appearance', 'fictopolis' ), 'manage_fictopolis_settings', 'customize.php?autofocus[panel]=' . Fictop_Customizer::PANEL );
 		add_submenu_page( 'fictopolis', __( 'Help', 'fictopolis' ), __( 'Help', 'fictopolis' ), 'manage_fictopolis_settings', 'fictopolis-docs', array( __CLASS__, 'render_docs_page' ) );
-
-		// Add My Dashboard submenu (links to frontend dashboard - opens in new tab)
-		$dashboard_url = fictop_get_dashboard_url();
-		if ( $dashboard_url ) {
-			add_submenu_page(
-				'fictopolis',
-				__( 'My Dashboard', 'fictopolis' ),
-				__( 'My Dashboard', 'fictopolis' ),
-				'read',
-				$dashboard_url,
-				''
-			);
-		}
-
-		// Add My Profile submenu (links to frontend profile page - opens in new tab)
-		$current_user = wp_get_current_user();
-		if ( $current_user && $current_user->ID ) {
-			$profile_url = fictop_get_user_profile_url( $current_user->ID );
-			if ( $profile_url ) {
-				add_submenu_page(
-					'fictopolis',
-					__( 'My Profile', 'fictopolis' ),
-					__( 'My Profile', 'fictopolis' ),
-					'read',
-					$profile_url,
-					''
-				);
-			}
-		}
 	}
 
 	/**
@@ -581,7 +552,7 @@ class Fictop_Admin {
 	}
 
 	/**
-	 * Render the Documentation admin page.
+	 * Render the Help page.
 	 *
 	 * @since 2.2.0
 	 * @return void

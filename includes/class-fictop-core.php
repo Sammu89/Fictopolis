@@ -252,7 +252,6 @@ class Fictop_Core {
 			Fictop_Moderation_Stamps::init();
 			Fictop_Users_Admin::init();
 			Fictop_Export_Import_Admin::init();
-			Fictop_Docs_Admin::init();
 			Fictop_Admin::init();
 		}
 

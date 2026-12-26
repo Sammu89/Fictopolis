@@ -116,8 +116,7 @@ msgstr "このページにアクセスする権限がありません。"
 msgid "Security check failed."
 msgstr "セキュリティチェックに失敗しました。"
 
-#: includes/admin/class-fictop-docs-admin.php:139
-#: includes/admin/class-fictop-emails-admin.php:314
+#: includes/admin/class-fictop-emails-admin.php:347
 msgid "Insufficient permissions."
 msgstr "権限が不足しています。"
 
@@ -323,46 +322,9 @@ msgstr "更新できませんでした。もう一度お試しください。"
 msgid "Failed to delete. Please try again."
 msgstr "削除できませんでした。もう一度お試しください。"
 
-#: includes/admin/class-fictop-docs-admin.php:58
-msgid "Status Classification System"
-msgstr "ステータス分類の仕組み"
-
-#: includes/admin/class-fictop-docs-admin.php:62
-msgid "True Update Dates"
-msgstr "実際の更新日"
-
-#: includes/admin/class-fictop-docs-admin.php:66
 #: templates/template-story-form.php:787
 msgid "Co-Authors"
 msgstr "共著者"
-
-#: includes/admin/class-fictop-docs-admin.php:70
-msgid "Translated Stories"
-msgstr "翻訳された作品"
-
-#: includes/admin/class-fictop-docs-admin.php:74
-msgid "Blocking and Suspensions"
-msgstr "ブロックと利用停止"
-
-#: includes/admin/class-fictop-docs-admin.php:78
-msgid "Shortcode"
-msgstr "ショートコード"
-
-#: includes/admin/class-fictop-docs-admin.php:87
-msgid "Reference guides for Fictopolis features and systems."
-msgstr "Fictopolis の機能と仕組みのリファレンスガイドです。"
-
-#: includes/admin/class-fictop-docs-admin.php:114
-msgid "Loading&hellip;"
-msgstr "読み込み中&hellip;"
-
-#: includes/admin/class-fictop-docs-admin.php:146
-msgid "Unknown documentation section."
-msgstr "不明なドキュメントのセクションです。"
-
-#: includes/admin/class-fictop-docs-admin.php:152
-msgid "Documentation file not found."
-msgstr "ドキュメントのファイルが見つかりません。"
 
 #: includes/admin/class-fictop-emails-admin.php:33
 msgid "To the author, when someone comments"
@@ -931,13 +893,11 @@ msgstr "ヘルプ"
 msgid "Users"
 msgstr "ユーザー"
 
-#: includes/class-fictop-admin.php:182
-#: includes/class-fictop-admin.php:183
+#: includes/admin/class-fictop-start-admin.php:131
 msgid "My Dashboard"
 msgstr "マイダッシュボード"
 
-#: includes/class-fictop-admin.php:197
-#: includes/class-fictop-admin.php:198
+#: includes/admin/class-fictop-start-admin.php:132
 msgid "My Profile"
 msgstr "マイプロフィール"
 
@@ -1296,7 +1256,9 @@ msgstr "メニューに追加"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "このサイトのすべてのメニューに、すでに Fanfiction の項目があります。"
 
-#: includes/admin/class-fictop-options-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:153
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "People"
 msgstr "人"
 
@@ -3469,8 +3431,9 @@ msgstr[0] "確認する通報 %s 件"
 msgid "Readers say that this content may break the rules."
 msgstr "このコンテンツは規約に違反している可能性があると、読者から連絡がありました。"
 
-#: includes/admin/class-fictop-start-admin.php:84
-#: includes/class-fictop-admin.php:1025
+#: includes/admin/class-fictop-docs-admin.php:125
+#: includes/admin/class-fictop-start-admin.php:88
+#: includes/class-fictop-admin.php:548
 msgid "See reports"
 msgstr "通報を見る"
 
@@ -5066,22 +5029,23 @@ msgstr "コレクションを編集"
 msgid "All types"
 msgstr "すべての種類"
 
-#: includes/admin/class-fictop-start-admin.php:55
-#: includes/class-fictop-admin.php:107
-#: includes/class-fictop-moderation-table.php:830
-#: includes/class-fictop-moderation.php:312
+#: includes/admin/class-fictop-docs-admin.php:100
+#: includes/admin/class-fictop-start-admin.php:56
+#: includes/class-fictop-admin.php:108
+#: includes/class-fictop-moderation-table.php:92
+#: includes/class-fictop-moderation.php:252
 #: includes/class-fictop-pieces.php:192
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
-#: includes/class-fictop-templates.php:459
-#: includes/class-fictop-url-config.php:74
+#: includes/class-fictop-templates.php:480
+#: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3292
-#: includes/functions.php:3312
-#: includes/functions.php:3346
-#: includes/functions.php:3358
-#: includes/functions.php:3432
+#: includes/functions.php:3335
+#: includes/functions.php:3355
+#: includes/functions.php:3389
+#: includes/functions.php:3401
+#: includes/functions.php:3475
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:645
@@ -11922,14 +11886,6 @@ msgstr "投稿のページ送り"
 msgid "No posts found."
 msgstr "投稿が見つかりません。"
 
-#: assets/js/admin/docs.js:48
-msgid "Failed to load documentation."
-msgstr "ドキュメントを読み込めませんでした。"
-
-#: assets/js/admin/docs.js:56
-msgid "Request failed. Please reload the page and try again."
-msgstr "リクエストに失敗しました。ページを再読み込みしてもう一度お試しください。"
-
 #: assets/js/admin/emails.js:85
 msgid "Go back to the original text? The one that is saved is deleted."
 msgstr "元の文章に戻しますか?保存されている文章は削除されます。"
@@ -12682,7 +12638,8 @@ msgstr "ブロックをホームページとして使う"
 msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
 msgstr "このサイトのホームページには別の内容があります。注目の作品などのブロックに置き換わります。以前の内容は WordPress のページのリビジョンに残ります。"
 
-#: includes/admin/class-fictop-options-admin.php:81
+#: includes/admin/class-fictop-docs-admin.php:92
+#: includes/admin/class-fictop-options-admin.php:88
 msgid "Choose the blocks of the home page"
 msgstr "ホームページのブロックを選ぶ"
 
@@ -13177,7 +13134,8 @@ msgstr "表紙やプロフィール画像を各自の端末から送信でき、
 msgid "The plugin changes the status of these stories by itself, once a day."
 msgstr "プラグインが1日1回、これらの作品の状態を自動で変更します。"
 
-#: includes/admin/class-fictop-options-admin.php:785
+#: includes/admin/class-fictop-docs-admin.php:85
+#: includes/admin/class-fictop-options-admin.php:798
 msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
 msgstr "リンクは自動で表示・非表示になります。たとえば、ログインのリンクはログインしていない人だけに表示されます。"
 
@@ -13347,6 +13305,7 @@ msgstr "報告する前に、アカウントのある人にもチェックを入
 msgid "It needs Google reCAPTCHA, against robots."
 msgstr "ロボット対策のGoogle reCAPTCHAが必要です。"
 
+#: includes/admin/class-fictop-docs-admin.php:135
 #: includes/admin/class-fictop-options-admin.php:682
 msgid "Open reCAPTCHA"
 msgstr "reCAPTCHAを開く"
@@ -13763,3 +13722,207 @@ msgstr "操作と、1行以上を選んでください。"
 msgid "%d row"
 msgid_plural "%d rows"
 msgstr[0] "%d行"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "Search the shortcodes"
+msgstr "ショートコードを検索"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "What do you want to do?"
+msgstr "何をしたいですか？"
+
+#: includes/admin/class-fictop-docs-admin.php:45
+msgid "Shortcodes"
+msgstr "ショートコード"
+
+#: includes/admin/class-fictop-docs-admin.php:47
+msgid "Back to Help"
+msgstr "ヘルプに戻る"
+
+#: includes/admin/class-fictop-docs-admin.php:48
+msgid "Codes to write in the text of a page. In their place, the plugin shows what the second column says. Click on a code to select it."
+msgstr "ページの本文に書くコードです。その場所に、2列目の内容が表示されます。コードをクリックすると選択できます。"
+
+#: includes/admin/class-fictop-docs-admin.php:50
+msgid "Short answers, with a button that opens the right place."
+msgstr "短い答えと、該当する画面を開くボタンです。"
+
+#: includes/admin/class-fictop-docs-admin.php:55
+msgid "Nothing found. Try other words."
+msgstr "見つかりませんでした。別の言葉をお試しください。"
+
+#: includes/admin/class-fictop-docs-admin.php:78
+msgid "Start"
+msgstr "はじめに"
+
+#: includes/admin/class-fictop-docs-admin.php:80
+msgid "How do I show the stories in the menu of the site?"
+msgstr "サイトのメニューに作品を表示するには？"
+
+#: includes/admin/class-fictop-docs-admin.php:82
+msgid "Open Settings > General and go down to \"Menu\"."
+msgstr "「設定 > 一般」を開き、「メニュー」まで下に進みます。"
+
+#: includes/admin/class-fictop-docs-admin.php:83
+msgid "Choose a menu that you already have and click \"Add to the menu\"."
+msgstr "すでにあるメニューを選び、「メニューに追加」をクリックします。"
+
+#: includes/admin/class-fictop-docs-admin.php:86
+msgid "Open the menu options"
+msgstr "メニューの設定を開く"
+
+#: includes/admin/class-fictop-docs-admin.php:89
+msgid "How do I choose what shows on the home page?"
+msgstr "ホームページに表示する内容を選ぶには？"
+
+#: includes/admin/class-fictop-docs-admin.php:90
+msgid "The home page is made of blocks, such as the featured stories or the last updates. In Appearance, choose the blocks and their order. Visitors only see the changes after you publish them."
+msgstr "ホームページは、注目の作品や最近の更新などのブロックでできています。「外観」でブロックと順番を選んでください。変更は、公開するまで訪問者には見えません。"
+
+#: includes/admin/class-fictop-docs-admin.php:94
+msgid "How do I change the colors and the letters?"
+msgstr "色や文字を変えるには？"
+
+#: includes/admin/class-fictop-docs-admin.php:95
+msgid "In Appearance, with the site next to the options, so that you see each change before you publish it. The choices apply to all the pages of the stories."
+msgstr "「外観」で変更できます。設定の横にサイトが表示されるので、公開する前に変更を確認できます。作品のすべてのページに適用されます。"
+
+#: includes/admin/class-fictop-docs-admin.php:96
+msgid "Change the colors"
+msgstr "色を変更する"
+
+#: includes/admin/class-fictop-docs-admin.php:101
+msgid "When does a story become \"On Hiatus\" or \"Abandoned\"?"
+msgstr "作品はいつ「休載中」や「打ち切り」になりますか？"
+
+#: includes/admin/class-fictop-docs-admin.php:102
+msgid "When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again."
+msgstr "新しい章や本文の大きな変更がない期間が長く続いたときです。期間は自由に決められます。作者が章を公開すると、作品は再び連載中になります。"
+
+#: includes/admin/class-fictop-docs-admin.php:103
+msgid "Choose the times"
+msgstr "期間を選ぶ"
+
+#: includes/admin/class-fictop-docs-admin.php:106
+msgid "Why did the date not change when I corrected a word?"
+msgstr "言葉を1つ直したのに、日付が変わらないのはなぜですか？"
+
+#: includes/admin/class-fictop-docs-admin.php:107
+msgid "The date of a story only changes with a new chapter, or when a good part of a chapter changes: about 10% in a long one. This way, nobody goes back to the top of the list by correcting a comma."
+msgstr "作品の日付が変わるのは、新しい章が出たときか、章のかなりの部分が変わったとき（長い章なら約10%）だけです。読点を直しただけで一覧の先頭に戻ることはありません。"
+
+#: includes/admin/class-fictop-docs-admin.php:110
+msgid "How do people write a story together?"
+msgstr "複数人で1つの作品を書くには？"
+
+#: includes/admin/class-fictop-docs-admin.php:111
+msgid "The author edits the story and invites the others in \"Co-Authors\". Each person has to accept. After that, they can change the story and the chapters, but the story stays with its author."
+msgstr "作者が作品の編集画面を開き、「共著者」でほかの人を招待します。招待された人の承認が必要です。承認後は作品と章を変更できますが、作品は元の作者のものです。"
+
+#: includes/admin/class-fictop-docs-admin.php:112
+msgid "Allow it in the settings"
+msgstr "設定で許可する"
+
+#: includes/admin/class-fictop-docs-admin.php:115
+msgid "How do I link a translation to the original story?"
+msgstr "翻訳を元の作品とリンクするには？"
+
+#: includes/admin/class-fictop-docs-admin.php:116
+msgid "The same author publishes both stories, each one with its language, and links them in \"Linked Translations\", in the page that edits the story. Genres, warnings and fandoms become the same in both. The site needs the languages, which you turn on in Classifications."
+msgstr "同じ作者が両方の作品をそれぞれの言語で公開し、作品の編集ページの「リンクした翻訳」でつなぎます。ジャンル、警告、ファンダムは両方で同じになります。言語の機能が必要なので、「分類」でオンにしてください。"
+
+#: includes/admin/class-fictop-docs-admin.php:117
+msgid "Open Classifications"
+msgstr "「分類」を開く"
+
+#: includes/admin/class-fictop-docs-admin.php:122
+msgid "What is the difference between blocking a story and suspending a person?"
+msgstr "作品のブロックと、人の利用停止の違いは？"
+
+#: includes/admin/class-fictop-docs-admin.php:123
+msgid "Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "ブロックは、1つの作品や章を非表示にします。作者は理由を確認してモデレーターに連絡できますが、ブロックが解除されるまで編集できません。利用停止はアカウント全体が対象です。ログインはできますが、執筆もコメントもできず、すべての作品がブロックされます。"
+
+#: includes/admin/class-fictop-docs-admin.php:127
+msgid "What can a moderator do?"
+msgstr "モデレーターは何ができますか？"
+
+#: includes/admin/class-fictop-docs-admin.php:128
+msgid "Answer the reports and the messages of the authors, edit, hide and block stories, and suspend people. A moderator does not delete stories forever and does not see the settings."
+msgstr "通報や作者からのメッセージへの対応、作品の編集・非表示・ブロック、利用停止ができます。作品を完全に削除することはできず、設定も見られません。"
+
+#: includes/admin/class-fictop-docs-admin.php:129
+msgid "Choose moderators"
+msgstr "モデレーターを選ぶ"
+
+#: includes/admin/class-fictop-docs-admin.php:132
+msgid "How do I stop the robots?"
+msgstr "ロボットを防ぐには？"
+
+#: includes/admin/class-fictop-docs-admin.php:133
+msgid "With reCAPTCHA, a free service of Google. You ask Google for two keys and paste them in the settings."
+msgstr "Googleの無料サービス、reCAPTCHAを使います。Googleで2つのキーを取得し、設定に貼り付けてください。"
+
+#: includes/admin/class-fictop-docs-admin.php:137
+msgid "The site"
+msgstr "サイト"
+
+#: includes/admin/class-fictop-docs-admin.php:139
+msgid "A page does not open. What do I do?"
+msgstr "ページが開きません。どうすればいいですか？"
+
+#: includes/admin/class-fictop-docs-admin.php:140
+msgid "Click \"Repair\". The plugin clears its temporary copies and puts back the pages that are missing. Your stories do not change. If it does not work, ask a question at the end of this page."
+msgstr "「修復する」をクリックしてください。一時的なコピーを消し、なくなったページを元に戻します。作品は変わりません。それでも直らないときは、このページの最後から質問してください。"
+
+#: includes/admin/class-fictop-docs-admin.php:141
+msgid "Open the repair"
+msgstr "修復の画面を開く"
+
+#: includes/admin/class-fictop-docs-admin.php:144
+msgid "How do I take everything to another site?"
+msgstr "すべてを別のサイトに移すには？"
+
+#: includes/admin/class-fictop-docs-admin.php:145
+msgid "Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place."
+msgstr "作品のコピーと設定のコピーを保存します。移転先のサイトにプラグインをインストールし、同じ画面でファイルを取り込んでください。"
+
+#: includes/admin/class-fictop-docs-admin.php:146
+msgid "Open the copies"
+msgstr "コピーの画面を開く"
+
+#: includes/admin/class-fictop-docs-admin.php:194
+msgid "For programmers"
+msgstr "プログラマー向け"
+
+#: includes/admin/class-fictop-docs-admin.php:195
+msgid "The shortcodes, to show parts of the plugin in any page. In English."
+msgstr "プラグインの一部を好きなページに表示するショートコードです。英語です。"
+
+#: includes/admin/class-fictop-docs-admin.php:198
+msgid "See the list"
+msgstr "一覧を見る"
+
+#: includes/admin/class-fictop-docs-admin.php:203
+msgid "Did not find it?"
+msgstr "見つかりませんでしたか？"
+
+#: includes/admin/class-fictop-docs-admin.php:204
+msgid "Write to the author of the plugin on GitHub. You need an account there, and anyone can read what you write."
+msgstr "GitHubでプラグインの作者にご連絡ください。GitHubのアカウントが必要で、書いた内容は誰でも読めます。"
+
+#: includes/admin/class-fictop-docs-admin.php:207
+msgid "Ask a question"
+msgstr "質問する"
+
+#: includes/admin/class-fictop-start-admin.php:133
+msgid "Write a story"
+msgstr "作品を書く"
+
+#: includes/admin/class-fictop-start-admin.php:139
+msgid "Do you write here too?"
+msgstr "あなたもここで書きますか？"
+
+#: includes/admin/class-fictop-start-admin.php:140
+msgid "Your pages are on the site, like those of any author."
+msgstr "ほかの作者と同じように、あなたのページもサイトにあります。"

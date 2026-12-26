@@ -1,10 +1,6 @@
 <?php
 /**
- * Documentation Admin Page
- *
- * Renders the Documentation admin page with expandable accordions.
- * Each accordion fetches its content on first expand via AJAX, converting
- * the corresponding Markdown file to HTML server-side.
+ * Help: short answers with a button to the right place, and the list of shortcodes
  *
  * @package Fictopolis
  * @subpackage Admin
@@ -15,361 +11,245 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Class Fictop_Docs_Admin
- *
- * @since 2.2.0
- */
 class Fictop_Docs_Admin {
 
 	/**
-	 * Whitelist of doc IDs to file paths.
-	 * All paths must be inside the plugin directory.
-	 *
-	 * @since 2.2.0
-	 * @var array<string,string>|null
+	 * Where people ask questions to the author of the plugin.
 	 */
-	private static $docs_map = null;
+	const QUESTIONS_URL = 'https://github.com/Sammu89/fictopolis/issues';
 
 	/**
-	 * Register AJAX hooks.
+	 * Get the address of the page.
 	 *
-	 * @since 2.2.0
-	 * @return void
+	 * @param string $view Empty for the questions, or shortcodes.
+	 * @return string
 	 */
-	public static function init() {
-		add_action( 'wp_ajax_fictop_fetch_doc', array( __CLASS__, 'ajax_fetch_doc' ) );
+	public static function get_url( $view = '' ) {
+		return admin_url( 'admin.php?page=fictopolis-docs' . ( '' === $view ? '' : '&view=' . $view ) );
 	}
 
 	/**
-	 * Render the Documentation admin page.
+	 * Show the page.
 	 *
-	 * @since 2.2.0
 	 * @return void
 	 */
 	public static function render_page() {
-		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
+		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
-		$accordions = array(
-			array(
-				'id'    => 'status-system',
-				'label' => __( 'Status Classification System', 'fictopolis' ),
-			),
-			array(
-				'id'    => 'true-updates',
-				'label' => __( 'True Update Dates', 'fictopolis' ),
-			),
-			array(
-				'id'    => 'coauthors',
-				'label' => __( 'Co-Authors', 'fictopolis' ),
-			),
-			array(
-				'id'    => 'translated-stories',
-				'label' => __( 'Translated Stories', 'fictopolis' ),
-			),
-			array(
-				'id'    => 'blocking-and-suspension',
-				'label' => __( 'Blocking and Suspensions', 'fictopolis' ),
-			),
-			array(
-				'id'    => 'shortcode',
-				'label' => __( 'Shortcode', 'fictopolis' ),
-			),
-		);
-
-		$nonce    = wp_create_nonce( 'fictop_fetch_doc' );
-		$ajax_url = admin_url( 'admin-ajax.php' );
+		$is_shortcodes = isset( $_GET['view'] ) && 'shortcodes' === $_GET['view'];
+		$search_label  = $is_shortcodes ? __( 'Search the shortcodes', 'fictopolis' ) : __( 'What do you want to do?', 'fictopolis' );
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-			<p class="description"><?php esc_html_e( 'Reference guides for Fictopolis features and systems.', 'fictopolis' ); ?></p>
+			<h1><?php echo $is_shortcodes ? esc_html__( 'Shortcodes', 'fictopolis' ) : esc_html( get_admin_page_title() ); ?></h1>
+			<?php if ( $is_shortcodes ) : ?>
+				<p><a href="<?php echo esc_url( self::get_url() ); ?>"><?php esc_html_e( 'Back to Help', 'fictopolis' ); ?></a></p>
+				<p><?php esc_html_e( 'Codes to write in the text of a page. In their place, the plugin shows what the second column says. Click on a code to select it.', 'fictopolis' ); ?></p>
+			<?php else : ?>
+				<p><?php esc_html_e( 'Short answers, with a button that opens the right place.', 'fictopolis' ); ?></p>
+			<?php endif; ?>
 
-			<div class="fictop-docs-accordion" role="list">
-				<?php foreach ( $accordions as $item ) : ?>
-					<div class="fictop-docs-accordion-item"
-						 id="fictop-doc-item-<?php echo esc_attr( $item['id'] ); ?>"
-						 role="listitem">
-						<div class="fictop-docs-accordion-header">
-							<button
-								type="button"
-								class="fictop-docs-accordion-toggle"
-								data-doc="<?php echo esc_attr( $item['id'] ); ?>"
-								aria-expanded="false"
-								aria-controls="fictop-doc-body-<?php echo esc_attr( $item['id'] ); ?>">
-								<span class="fictop-docs-accordion-icon dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
-								<?php echo esc_html( $item['label'] ); ?>
-							</button>
-						</div>
-						<div
-							class="fictop-docs-accordion-body"
-							id="fictop-doc-body-<?php echo esc_attr( $item['id'] ); ?>"
-							role="region"
-							aria-labelledby="fictop-doc-item-<?php echo esc_attr( $item['id'] ); ?>"
-							hidden>
-							<div class="fictop-docs-accordion-content">
-								<div class="fictop-doc-loading">
-									<span class="spinner is-active"></span>
-									<?php esc_html_e( 'Loading&hellip;', 'fictopolis' ); ?>
-								</div>
-							</div>
-						</div>
-					</div>
-				<?php endforeach; ?>
+			<div class="fictop-help">
+				<input type="search" id="fictop-help-search" placeholder="<?php echo esc_attr( $search_label ); ?>" aria-label="<?php echo esc_attr( $search_label ); ?>">
+				<p id="fictop-help-empty" role="status" hidden><?php esc_html_e( 'Nothing found. Try other words.', 'fictopolis' ); ?></p>
+				<?php
+				if ( $is_shortcodes ) {
+					self::render_shortcodes();
+				} else {
+					self::render_questions();
+				}
+				?>
 			</div>
 		</div>
 		<?php
-		fictop_enqueue_script( 'admin/docs', array( 'jquery', 'wp-i18n' ), 'fictopDocsAdmin', array(
-			'ajaxUrl' => $ajax_url,
-			'nonce' => $nonce,
-		) );
+		fictop_enqueue_script( 'admin/docs' );
 	}
 
 	/**
-	 * AJAX handler: fetch and convert a documentation file.
+	 * Get the questions, by group. Each one has the question, the paragraphs or steps of the answer, and a link.
 	 *
-	 * @since 2.2.0
+	 * @return array<string,array[]>
+	 */
+	private static function get_questions() {
+		$settings = admin_url( 'admin.php?page=fictopolis-settings&tab=' );
+
+		$groups = array(
+			__( 'Start', 'fictopolis' )   => array(
+				array(
+					'question' => __( 'How do I show the stories in the menu of the site?', 'fictopolis' ),
+					'steps'    => array(
+						__( 'Open Settings > General and go down to "Menu".', 'fictopolis' ),
+						__( 'Choose a menu that you already have and click "Add to the menu".', 'fictopolis' ),
+						__( 'The links show and hide by themselves. For example, "Login" is only for people who are not logged in.', 'fictopolis' ),
+					),
+					'link'     => array( $settings . 'general#fictop-menu', __( 'Open the menu options', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'How do I choose what shows on the home page?', 'fictopolis' ),
+					'answer'   => __( 'The home page is made of blocks, such as the featured stories or the last updates. In Appearance, choose the blocks and their order. Visitors only see the changes after you publish them.', 'fictopolis' ),
+					'link'     => array( Fictop_Customizer::get_url( 'home' ), __( 'Choose the blocks of the home page', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'How do I change the colors and the letters?', 'fictopolis' ),
+					'answer'   => __( 'In Appearance, with the site next to the options, so that you see each change before you publish it. The choices apply to all the pages of the stories.', 'fictopolis' ),
+					'link'     => array( Fictop_Customizer::get_url( 'colors' ), __( 'Change the colors', 'fictopolis' ) ),
+				),
+			),
+			__( 'Stories', 'fictopolis' ) => array(
+				array(
+					'question' => __( 'When does a story become "On Hiatus" or "Abandoned"?', 'fictopolis' ),
+					'answer'   => __( 'When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again.', 'fictopolis' ),
+					'link'     => array( $settings . 'general', __( 'Choose the times', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'Why did the date not change when I corrected a word?', 'fictopolis' ),
+					'answer'   => __( 'The date of a story only changes with a new chapter, or when a good part of a chapter changes: about 10% in a long one. This way, nobody goes back to the top of the list by correcting a comma.', 'fictopolis' ),
+				),
+				array(
+					'question' => __( 'How do people write a story together?', 'fictopolis' ),
+					'answer'   => __( 'The author edits the story and invites the others in "Co-Authors". Each person has to accept. After that, they can change the story and the chapters, but the story stays with its author.', 'fictopolis' ),
+					'link'     => array( $settings . 'authors', __( 'Allow it in the settings', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'How do I link a translation to the original story?', 'fictopolis' ),
+					'answer'   => __( 'The same author publishes both stories, each one with its language, and links them in "Linked Translations", in the page that edits the story. Genres, warnings and fandoms become the same in both. The site needs the languages, which you turn on in Classifications.', 'fictopolis' ),
+					'link'     => array( Fictop_Taxonomies_Admin::get_url(), __( 'Open Classifications', 'fictopolis' ) ),
+				),
+			),
+			__( 'People', 'fictopolis' )  => array(
+				array(
+					'question' => __( 'What is the difference between blocking a story and suspending a person?', 'fictopolis' ),
+					'answer'   => __( 'Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked.', 'fictopolis' ),
+					'link'     => array( admin_url( 'admin.php?page=fictopolis-moderation' ), __( 'See reports', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'What can a moderator do?', 'fictopolis' ),
+					'answer'   => __( 'Answer the reports and the messages of the authors, edit, hide and block stories, and suspend people. A moderator does not delete stories forever and does not see the settings.', 'fictopolis' ),
+					'link'     => array( admin_url( 'admin.php?page=fictopolis-users' ), __( 'Choose moderators', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'How do I stop the robots?', 'fictopolis' ),
+					'answer'   => __( 'With reCAPTCHA, a free service of Google. You ask Google for two keys and paste them in the settings.', 'fictopolis' ),
+					'link'     => array( $settings . 'recaptcha', __( 'Open reCAPTCHA', 'fictopolis' ) ),
+				),
+			),
+			__( 'The site', 'fictopolis' ) => array(
+				array(
+					'question' => __( 'A page does not open. What do I do?', 'fictopolis' ),
+					'answer'   => __( 'Click "Repair". The plugin clears its temporary copies and puts back the pages that are missing. Your stories do not change. If it does not work, ask a question at the end of this page.', 'fictopolis' ),
+					'link'     => array( $settings . 'advanced', __( 'Open the repair', 'fictopolis' ) ),
+				),
+				array(
+					'question' => __( 'How do I take everything to another site?', 'fictopolis' ),
+					'answer'   => __( 'Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place.', 'fictopolis' ),
+					'link'     => array( $settings . 'import-export', __( 'Open the copies', 'fictopolis' ) ),
+				),
+			),
+		);
+
+		// Only the owner publishes, so there is nobody to block or to appoint.
+		if ( Fictop_Individual_Mode::is_active() ) {
+			array_splice( $groups[ __( 'People', 'fictopolis' ) ], 0, 2 );
+		}
+
+		return $groups;
+	}
+
+	/**
+	 * Show the questions, and where to find more.
+	 *
 	 * @return void
 	 */
-	public static function ajax_fetch_doc() {
-		check_ajax_referer( 'fictop_fetch_doc', 'nonce' );
+	private static function render_questions() {
+		foreach ( self::get_questions() as $title => $questions ) :
+			?>
+			<section data-fictop-help-group>
+				<h2><?php echo esc_html( $title ); ?></h2>
+				<?php foreach ( $questions as $item ) : ?>
+					<details class="fictop-panel" data-fictop-help-item>
+						<summary><?php echo esc_html( $item['question'] ); ?></summary>
+						<div class="fictop-panel-body">
+							<?php if ( isset( $item['steps'] ) ) : ?>
+								<ol>
+									<?php foreach ( $item['steps'] as $step ) : ?>
+										<li><?php echo esc_html( $step ); ?></li>
+									<?php endforeach; ?>
+								</ol>
+							<?php else : ?>
+								<p><?php echo esc_html( $item['answer'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( isset( $item['link'] ) ) : ?>
+								<p><a class="button" href="<?php echo esc_url( $item['link'][0] ); ?>"><?php echo esc_html( $item['link'][1] ); ?></a></p>
+							<?php endif; ?>
+						</div>
+					</details>
+				<?php endforeach; ?>
+			</section>
+		<?php endforeach; ?>
 
-		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'fictopolis' ) ) );
-		}
-
-		$doc_id  = isset( $_POST['doc'] ) ? sanitize_key( wp_unslash( $_POST['doc'] ) ) : '';
-		$map     = self::get_docs_map();
-
-		if ( '' === $doc_id || ! isset( $map[ $doc_id ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unknown documentation section.', 'fictopolis' ) ) );
-		}
-
-		$file_path = $map[ $doc_id ];
-
-		if ( ! file_exists( $file_path ) || ! is_readable( $file_path ) ) {
-			wp_send_json_error( array( 'message' => __( 'Documentation file not found.', 'fictopolis' ) ) );
-		}
-
-		$raw  = file_get_contents( $file_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$html = self::markdown_to_html( (string) $raw );
-
-		wp_send_json_success( array( 'html' => $html ) );
+		<div class="fictop-panel">
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'For programmers', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'The shortcodes, to show parts of the plugin in any page. In English.', 'fictopolis' ); ?></p>
+				</div>
+				<div class="fictop-option-control">
+					<a class="button" href="<?php echo esc_url( self::get_url( 'shortcodes' ) ); ?>"><?php esc_html_e( 'See the list', 'fictopolis' ); ?></a>
+				</div>
+			</div>
+			<div class="fictop-option">
+				<div class="fictop-option-text">
+					<strong><?php esc_html_e( 'Did not find it?', 'fictopolis' ); ?></strong>
+					<p><?php esc_html_e( 'Write to the author of the plugin on GitHub. You need an account there, and anyone can read what you write.', 'fictopolis' ); ?></p>
+				</div>
+				<div class="fictop-option-control">
+					<a class="button" href="<?php echo esc_url( self::QUESTIONS_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ask a question', 'fictopolis' ); ?></a>
+				</div>
+			</div>
+		</div>
+		<?php
 	}
 
 	/**
-	 * Return the whitelist map of doc IDs to absolute file paths.
+	 * Get the shortcodes and what each one shows, by group, from docs/backend/shortcodes.md.
 	 *
-	 * @since 2.2.0
-	 * @return array<string,string>
+	 * @return array<string,array<string,string>>
 	 */
-	private static function get_docs_map() {
-		if ( null === self::$docs_map ) {
-			self::$docs_map = array(
-				'status-system'      => FICTOP_PLUGIN_DIR . 'docs/backend/status-system.md',
-				'true-updates'       => FICTOP_PLUGIN_DIR . 'docs/backend/true-updates.md',
-				'coauthors'          => FICTOP_PLUGIN_DIR . 'docs/backend/coauthors.md',
-				'translated-stories' => FICTOP_PLUGIN_DIR . 'docs/backend/translated-stories.md',
-				'blocking-and-suspension' => FICTOP_PLUGIN_DIR . 'docs/backend/blocking-and-suspension.md',
-				'shortcode'          => FICTOP_PLUGIN_DIR . 'docs/backend/shortcodes.md',
-			);
-		}
-		return self::$docs_map;
-	}
-
-	// -------------------------------------------------------------------------
-	// Markdown → HTML converter
-	// -------------------------------------------------------------------------
-
-	/**
-	 * Convert a Markdown string to sanitized HTML.
-	 *
-	 * Supports: headings (h1-h4), paragraphs, fenced code blocks, inline code,
-	 * blockquotes, unordered lists, ordered lists, tables, horizontal rules,
-	 * bold, and italic.
-	 *
-	 * @since 2.2.0
-	 * @param string $markdown Raw Markdown text.
-	 * @return string Safe HTML.
-	 */
-	private static function markdown_to_html( $markdown ) {
-		$markdown = str_replace( array( "\r\n", "\r" ), "\n", $markdown );
-		$lines    = explode( "\n", $markdown );
-		$html     = '';
-		$i        = 0;
-		$count    = count( $lines );
-
-		while ( $i < $count ) {
-			$line = $lines[ $i ];
-
-			// --- Fenced code block ----------------------------------------
-			if ( preg_match( '/^```(\w*)$/', $line, $m ) ) {
-				$lang       = $m[1];
-				$code_lines = array();
-				$i++;
-				while ( $i < $count && '```' !== $lines[ $i ] ) {
-					$code_lines[] = esc_html( $lines[ $i ] );
-					$i++;
-				}
-				$lang_attr = $lang ? ' class="language-' . esc_attr( $lang ) . '"' : '';
-				$html     .= '<pre><code' . $lang_attr . '>' . implode( "\n", $code_lines ) . '</code></pre>' . "\n";
-				$i++;
-				continue;
-			}
-
-			// --- Heading (# through ####) ----------------------------------
-			if ( preg_match( '/^(#{1,4})\s+(.+)$/', $line, $m ) ) {
-				$level = strlen( $m[1] );
-				$html .= '<h' . $level . '>' . self::inline_markdown( $m[2] ) . '</h' . $level . '>' . "\n";
-				$i++;
-				continue;
-			}
-
-			// --- Horizontal rule ------------------------------------------
-			if ( preg_match( '/^[-*_]{3,}$/', trim( $line ) ) ) {
-				$html .= '<hr>' . "\n";
-				$i++;
-				continue;
-			}
-
-			// --- Blockquote -----------------------------------------------
-			if ( preg_match( '/^>\s?(.*)$/', $line, $m ) ) {
-				$bq_lines = array( $m[1] );
-				$i++;
-				while ( $i < $count && preg_match( '/^>\s?(.*)$/', $lines[ $i ], $bm ) ) {
-					$bq_lines[] = $bm[1];
-					$i++;
-				}
-				$html .= '<blockquote><p>' . self::inline_markdown( implode( ' ', $bq_lines ) ) . '</p></blockquote>' . "\n";
-				continue;
-			}
-
-			// --- Table (lines starting with |) ----------------------------
-			if ( preg_match( '/^\|/', $line ) ) {
-				$table_lines = array();
-				while ( $i < $count && preg_match( '/^\|/', $lines[ $i ] ) ) {
-					$table_lines[] = $lines[ $i ];
-					$i++;
-				}
-				$html .= self::render_md_table( $table_lines );
-				continue;
-			}
-
-			// --- Unordered list -------------------------------------------
-			if ( preg_match( '/^[-*+]\s+(.+)$/', $line, $m ) ) {
-				$html .= '<ul>' . "\n";
-				while ( $i < $count && preg_match( '/^[-*+]\s+(.+)$/', $lines[ $i ], $lm ) ) {
-					$html .= '<li>' . self::inline_markdown( $lm[1] ) . '</li>' . "\n";
-					$i++;
-				}
-				$html .= '</ul>' . "\n";
-				continue;
-			}
-
-			// --- Ordered list ---------------------------------------------
-			if ( preg_match( '/^\d+\.\s+(.+)$/', $line, $m ) ) {
-				$html .= '<ol>' . "\n";
-				while ( $i < $count && preg_match( '/^\d+\.\s+(.+)$/', $lines[ $i ], $lm ) ) {
-					$html .= '<li>' . self::inline_markdown( $lm[1] ) . '</li>' . "\n";
-					$i++;
-				}
-				$html .= '</ol>' . "\n";
-				continue;
-			}
-
-			// --- Blank line -----------------------------------------------
-			if ( '' === trim( $line ) ) {
-				$i++;
-				continue;
-			}
-
-			// --- Paragraph ------------------------------------------------
-			$para_lines = array();
-			$block_start = '/^(#{1,4}\s|[-*+]\s|\d+\.\s|>\s|```|[-*_]{3,}$|\|)/';
-			while ( $i < $count && '' !== trim( $lines[ $i ] ) && ! preg_match( $block_start, $lines[ $i ] ) ) {
-				$para_lines[] = $lines[ $i ];
-				$i++;
-			}
-			if ( ! empty( $para_lines ) ) {
-				$html .= '<p>' . self::inline_markdown( implode( ' ', $para_lines ) ) . '</p>' . "\n";
+	public static function get_shortcodes() {
+		$groups = array();
+		$title  = '';
+		foreach ( file( FICTOP_PLUGIN_DIR . 'docs/backend/shortcodes.md', FILE_IGNORE_NEW_LINES ) as $line ) {
+			if ( 0 === strpos( $line, '## ' ) ) {
+				$title = substr( $line, 3 );
+			} elseif ( preg_match( '/^\| (\[.+?\]) \| (.+) \|$/', $line, $row ) ) {
+				$groups[ $title ][ $row[1] ] = $row[2];
 			}
 		}
 
-		return wp_kses_post( $html );
+		return $groups;
 	}
 
 	/**
-	 * Apply inline Markdown formatting to a single text node.
+	 * Show the shortcodes.
 	 *
-	 * Escapes HTML first, then applies bold, italic, and inline code patterns.
-	 *
-	 * @since 2.2.0
-	 * @param string $text Raw text.
-	 * @return string Text with HTML inline elements.
+	 * @return void
 	 */
-	private static function inline_markdown( $text ) {
-		$text = esc_html( $text );
-
-		// Inline code — must be processed before bold/italic.
-		$text = preg_replace( '/`(.+?)`/', '<code>$1</code>', $text );
-
-		// Bold **text**.
-		$text = preg_replace( '/\*\*(.+?)\*\*/', '<strong>$1</strong>', $text );
-
-		// Italic *text* (single asterisk, not followed by another).
-		$text = preg_replace( '/\*([^*]+)\*/', '<em>$1</em>', $text );
-
-		return $text;
-	}
-
-	/**
-	 * Render a Markdown pipe table as an HTML table.
-	 *
-	 * @since 2.2.0
-	 * @param string[] $lines Raw table lines (all start with `|`).
-	 * @return string HTML table markup.
-	 */
-	private static function render_md_table( $lines ) {
-		if ( count( $lines ) < 2 ) {
-			return '';
-		}
-
-		$html = '<table class="widefat striped fictop-doc-table">' . "\n";
-
-		// Header row (index 0).
-		$header_cells = self::parse_table_row( $lines[0] );
-		$html        .= '<thead><tr>';
-		foreach ( $header_cells as $cell ) {
-			$html .= '<th>' . self::inline_markdown( $cell ) . '</th>';
-		}
-		$html .= '</tr></thead>' . "\n";
-
-		// Index 1 is the separator row (|---|---| etc.) — skip it.
-		$html .= '<tbody>' . "\n";
-		for ( $r = 2; $r < count( $lines ); $r++ ) {
-			$cells = self::parse_table_row( $lines[ $r ] );
-			$html .= '<tr>';
-			foreach ( $cells as $cell ) {
-				$html .= '<td>' . self::inline_markdown( $cell ) . '</td>';
-			}
-			$html .= '</tr>' . "\n";
-		}
-		$html .= '</tbody></table>' . "\n";
-
-		return $html;
-	}
-
-	/**
-	 * Split a Markdown table row string into cell values.
-	 *
-	 * @since 2.2.0
-	 * @param string $line Raw table row (e.g. `| Foo | Bar |`).
-	 * @return string[] Cell values.
-	 */
-	private static function parse_table_row( $line ) {
-		$line = trim( $line );
-		$line = preg_replace( '/^\||\|$/', '', $line );
-		return array_map( 'trim', explode( '|', $line ) );
+	private static function render_shortcodes() {
+		foreach ( self::get_shortcodes() as $title => $shortcodes ) :
+			?>
+			<section data-fictop-help-group lang="en">
+				<h2><?php echo esc_html( $title ); ?></h2>
+				<div class="fictop-panel">
+					<?php foreach ( $shortcodes as $shortcode => $text ) : ?>
+						<div class="fictop-help-shortcode" data-fictop-help-item>
+							<code><?php echo esc_html( $shortcode ); ?></code>
+							<span><?php echo esc_html( $text ); ?></span>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</section>
+			<?php
+		endforeach;
 	}
 }

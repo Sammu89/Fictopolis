@@ -116,8 +116,7 @@ msgstr "Kulang ang pahintulot mo para buksan ang pahinang ito."
 msgid "Security check failed."
 msgstr "Hindi pumasa sa pagsusuri ng seguridad."
 
-#: includes/admin/class-fictop-docs-admin.php:139
-#: includes/admin/class-fictop-emails-admin.php:314
+#: includes/admin/class-fictop-emails-admin.php:347
 msgid "Insufficient permissions."
 msgstr "Kulang ang pahintulot."
 
@@ -323,46 +322,9 @@ msgstr "Hindi ma-update. Subukan ulit."
 msgid "Failed to delete. Please try again."
 msgstr "Hindi mabura. Subukan ulit."
 
-#: includes/admin/class-fictop-docs-admin.php:58
-msgid "Status Classification System"
-msgstr "Sistema ng pag-uuri ayon sa status"
-
-#: includes/admin/class-fictop-docs-admin.php:62
-msgid "True Update Dates"
-msgstr "Mga tunay na petsa ng pag-update"
-
-#: includes/admin/class-fictop-docs-admin.php:66
 #: templates/template-story-form.php:787
 msgid "Co-Authors"
 msgstr "Mga kasamang may-akda"
-
-#: includes/admin/class-fictop-docs-admin.php:70
-msgid "Translated Stories"
-msgstr "Mga isinaling kuwento"
-
-#: includes/admin/class-fictop-docs-admin.php:74
-msgid "Blocking and Suspensions"
-msgstr "Mga block at suspensyon"
-
-#: includes/admin/class-fictop-docs-admin.php:78
-msgid "Shortcode"
-msgstr "Shortcode"
-
-#: includes/admin/class-fictop-docs-admin.php:87
-msgid "Reference guides for Fictopolis features and systems."
-msgstr "Mga gabay sa mga feature at sistema ng Fictopolis."
-
-#: includes/admin/class-fictop-docs-admin.php:114
-msgid "Loading&hellip;"
-msgstr "Naglo-load&hellip;"
-
-#: includes/admin/class-fictop-docs-admin.php:146
-msgid "Unknown documentation section."
-msgstr "Hindi kilalang seksyon ng dokumentasyon."
-
-#: includes/admin/class-fictop-docs-admin.php:152
-msgid "Documentation file not found."
-msgstr "Hindi nahanap ang file ng dokumentasyon."
 
 #: includes/admin/class-fictop-emails-admin.php:33
 msgid "To the author, when someone comments"
@@ -933,13 +895,11 @@ msgstr "Tulong"
 msgid "Users"
 msgstr "Mga user"
 
-#: includes/class-fictop-admin.php:182
-#: includes/class-fictop-admin.php:183
+#: includes/admin/class-fictop-start-admin.php:131
 msgid "My Dashboard"
 msgstr "Aking dashboard"
 
-#: includes/class-fictop-admin.php:197
-#: includes/class-fictop-admin.php:198
+#: includes/admin/class-fictop-start-admin.php:132
 msgid "My Profile"
 msgstr "Aking profile"
 
@@ -1298,7 +1258,9 @@ msgstr "Idagdag sa menu"
 msgid "All the menus of this site already have the Fanfiction items."
 msgstr "Nasa lahat na ng menu ng site na ito ang mga item ng Fanfiction."
 
-#: includes/admin/class-fictop-options-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:121
+#: includes/admin/class-fictop-docs-admin.php:153
+#: includes/admin/class-fictop-options-admin.php:128
 msgid "People"
 msgstr "Mga tao"
 
@@ -3477,8 +3439,9 @@ msgstr[1] "%s report na titingnan"
 msgid "Readers say that this content may break the rules."
 msgstr "Sinasabi ng mga mambabasa na maaaring labag sa mga patakaran ang content na ito."
 
-#: includes/admin/class-fictop-start-admin.php:84
-#: includes/class-fictop-admin.php:1025
+#: includes/admin/class-fictop-docs-admin.php:125
+#: includes/admin/class-fictop-start-admin.php:88
+#: includes/class-fictop-admin.php:548
 msgid "See reports"
 msgstr "Tingnan ang mga report"
 
@@ -5082,22 +5045,23 @@ msgstr "I-edit ang koleksyon"
 msgid "All types"
 msgstr "Lahat ng uri"
 
-#: includes/admin/class-fictop-start-admin.php:55
-#: includes/class-fictop-admin.php:107
-#: includes/class-fictop-moderation-table.php:830
-#: includes/class-fictop-moderation.php:312
+#: includes/admin/class-fictop-docs-admin.php:100
+#: includes/admin/class-fictop-start-admin.php:56
+#: includes/class-fictop-admin.php:108
+#: includes/class-fictop-moderation-table.php:92
+#: includes/class-fictop-moderation.php:252
 #: includes/class-fictop-pieces.php:192
 #: includes/class-fictop-post-types.php:54
 #: includes/class-fictop-privacy.php:218
-#: includes/class-fictop-templates.php:459
-#: includes/class-fictop-url-config.php:74
+#: includes/class-fictop-templates.php:480
+#: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3292
-#: includes/functions.php:3312
-#: includes/functions.php:3346
-#: includes/functions.php:3358
-#: includes/functions.php:3432
+#: includes/functions.php:3335
+#: includes/functions.php:3355
+#: includes/functions.php:3389
+#: includes/functions.php:3401
+#: includes/functions.php:3475
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
 #: templates/template-dashboard.php:645
@@ -11981,14 +11945,6 @@ msgstr "Mga pahina ng listahan ng post"
 msgid "No posts found."
 msgstr "Walang nahanap na post."
 
-#: assets/js/admin/docs.js:48
-msgid "Failed to load documentation."
-msgstr "Hindi ma-load ang dokumentasyon."
-
-#: assets/js/admin/docs.js:56
-msgid "Request failed. Please reload the page and try again."
-msgstr "Hindi nagtagumpay ang request. I-reload ang pahina at subukan ulit."
-
 #: assets/js/admin/emails.js:85
 msgid "Go back to the original text? The one that is saved is deleted."
 msgstr "Bumalik sa orihinal na teksto? Mabubura ang naka-save."
@@ -12746,7 +12702,8 @@ msgstr "Gamitin ang mga block bilang home page"
 msgid "The home page of this site has other content. The blocks, such as the featured stories, replace it. WordPress keeps the previous content in the revisions of the page."
 msgstr "May ibang laman ang home page ng site na ito. Papalitan ito ng mga block, gaya ng mga tampok na kuwento. Itinatago ng WordPress ang dating laman sa mga rebisyon ng pahina."
 
-#: includes/admin/class-fictop-options-admin.php:81
+#: includes/admin/class-fictop-docs-admin.php:92
+#: includes/admin/class-fictop-options-admin.php:88
 msgid "Choose the blocks of the home page"
 msgstr "Piliin ang mga block ng home page"
 
@@ -13242,7 +13199,8 @@ msgstr "Maaaring magpadala ang mga tao ng pabalat at larawan sa profile mula sa 
 msgid "The plugin changes the status of these stories by itself, once a day."
 msgstr "Kusang binabago ng plugin ang katayuan ng mga kuwentong ito, isang beses sa isang araw."
 
-#: includes/admin/class-fictop-options-admin.php:785
+#: includes/admin/class-fictop-docs-admin.php:85
+#: includes/admin/class-fictop-options-admin.php:798
 msgid "The links show and hide by themselves. For example, \"Login\" is only for people who are not logged in."
 msgstr "Kusang lumalabas at nawawala ang mga link. Halimbawa, ang link sa pag-log in ay para lang sa hindi pa naka-log in."
 
@@ -13412,6 +13370,7 @@ msgstr "Nilalagyan din nila ng tsek ang kahon bago mag-ulat. Mas ligtas, pero hi
 msgid "It needs Google reCAPTCHA, against robots."
 msgstr "Kailangan nito ang Google reCAPTCHA, laban sa mga robot."
 
+#: includes/admin/class-fictop-docs-admin.php:135
 #: includes/admin/class-fictop-options-admin.php:682
 msgid "Open reCAPTCHA"
 msgstr "Buksan ang reCAPTCHA"
@@ -13835,3 +13794,207 @@ msgid "%d row"
 msgid_plural "%d rows"
 msgstr[0] "%d hilera"
 msgstr[1] "%d hilera"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "Search the shortcodes"
+msgstr "Maghanap sa mga shortcode"
+
+#: includes/admin/class-fictop-docs-admin.php:42
+msgid "What do you want to do?"
+msgstr "Ano ang gusto mong gawin?"
+
+#: includes/admin/class-fictop-docs-admin.php:45
+msgid "Shortcodes"
+msgstr "Mga shortcode"
+
+#: includes/admin/class-fictop-docs-admin.php:47
+msgid "Back to Help"
+msgstr "Bumalik sa Tulong"
+
+#: includes/admin/class-fictop-docs-admin.php:48
+msgid "Codes to write in the text of a page. In their place, the plugin shows what the second column says. Click on a code to select it."
+msgstr "Mga code na isusulat sa teksto ng isang pahina. Sa puwesto nila, ipinapakita ng plugin ang sinasabi ng ikalawang column. I-click ang isang code para piliin ito."
+
+#: includes/admin/class-fictop-docs-admin.php:50
+msgid "Short answers, with a button that opens the right place."
+msgstr "Maiikling sagot, na may button na nagbubukas ng tamang lugar."
+
+#: includes/admin/class-fictop-docs-admin.php:55
+msgid "Nothing found. Try other words."
+msgstr "Walang nahanap. Sumubok ng ibang salita."
+
+#: includes/admin/class-fictop-docs-admin.php:78
+msgid "Start"
+msgstr "Magsimula"
+
+#: includes/admin/class-fictop-docs-admin.php:80
+msgid "How do I show the stories in the menu of the site?"
+msgstr "Paano ko ipapakita ang mga kuwento sa menu ng site?"
+
+#: includes/admin/class-fictop-docs-admin.php:82
+msgid "Open Settings > General and go down to \"Menu\"."
+msgstr "Buksan ang Mga setting > Pangkalahatan at bumaba sa \"Menu\"."
+
+#: includes/admin/class-fictop-docs-admin.php:83
+msgid "Choose a menu that you already have and click \"Add to the menu\"."
+msgstr "Pumili ng menu na mayroon ka na at i-click ang \"Idagdag sa menu\"."
+
+#: includes/admin/class-fictop-docs-admin.php:86
+msgid "Open the menu options"
+msgstr "Buksan ang mga opsyon ng menu"
+
+#: includes/admin/class-fictop-docs-admin.php:89
+msgid "How do I choose what shows on the home page?"
+msgstr "Paano ko pipiliin ang lalabas sa home page?"
+
+#: includes/admin/class-fictop-docs-admin.php:90
+msgid "The home page is made of blocks, such as the featured stories or the last updates. In Appearance, choose the blocks and their order. Visitors only see the changes after you publish them."
+msgstr "Binubuo ng mga block ang home page, gaya ng mga tampok na kuwento o mga huling update. Sa Itsura, piliin ang mga block at ang ayos nila. Makikita lang ng mga bisita ang mga pagbabago kapag nai-publish mo na."
+
+#: includes/admin/class-fictop-docs-admin.php:94
+msgid "How do I change the colors and the letters?"
+msgstr "Paano ko papalitan ang mga kulay at ang titik?"
+
+#: includes/admin/class-fictop-docs-admin.php:95
+msgid "In Appearance, with the site next to the options, so that you see each change before you publish it. The choices apply to all the pages of the stories."
+msgstr "Sa Itsura, na katabi ng mga opsyon ang site, para makita mo ang bawat pagbabago bago mo ito i-publish. Para sa lahat ng pahina ng mga kuwento ang mga pinili mo."
+
+#: includes/admin/class-fictop-docs-admin.php:96
+msgid "Change the colors"
+msgstr "Palitan ang mga kulay"
+
+#: includes/admin/class-fictop-docs-admin.php:101
+msgid "When does a story become \"On Hiatus\" or \"Abandoned\"?"
+msgstr "Kailan nagiging \"Naka-hiatus\" o \"Inabandona\" ang isang kuwento?"
+
+#: includes/admin/class-fictop-docs-admin.php:102
+msgid "When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again."
+msgstr "Kapag matagal na walang bagong kabanata o malaking pagbabago sa teksto. Ikaw ang pumipili kung gaano katagal. Kapag naglathala ng kabanata ang may-akda, tuloy-tuloy na ulit ang kuwento."
+
+#: includes/admin/class-fictop-docs-admin.php:103
+msgid "Choose the times"
+msgstr "Piliin ang mga panahon"
+
+#: includes/admin/class-fictop-docs-admin.php:106
+msgid "Why did the date not change when I corrected a word?"
+msgstr "Bakit hindi nagbago ang petsa noong nagtama ako ng isang salita?"
+
+#: includes/admin/class-fictop-docs-admin.php:107
+msgid "The date of a story only changes with a new chapter, or when a good part of a chapter changes: about 10% in a long one. This way, nobody goes back to the top of the list by correcting a comma."
+msgstr "Nagbabago lang ang petsa ng kuwento kapag may bagong kabanata, o kapag nabago ang malaking bahagi ng isang kabanata: mga 10% sa mahaba. Sa ganito, walang babalik sa itaas ng listahan dahil lang sa pagtama ng kuwit."
+
+#: includes/admin/class-fictop-docs-admin.php:110
+msgid "How do people write a story together?"
+msgstr "Paano magsulat ng kuwento nang magkakasama?"
+
+#: includes/admin/class-fictop-docs-admin.php:111
+msgid "The author edits the story and invites the others in \"Co-Authors\". Each person has to accept. After that, they can change the story and the chapters, but the story stays with its author."
+msgstr "Ine-edit ng may-akda ang kuwento at iniimbitahan ang iba sa \"Mga kasamang may-akda\". Kailangang tumanggap ang bawat isa. Pagkatapos, mababago nila ang kuwento at ang mga kabanata, pero sa may-akda pa rin ang kuwento."
+
+#: includes/admin/class-fictop-docs-admin.php:112
+msgid "Allow it in the settings"
+msgstr "Payagan ito sa mga setting"
+
+#: includes/admin/class-fictop-docs-admin.php:115
+msgid "How do I link a translation to the original story?"
+msgstr "Paano ko iuugnay ang salin sa orihinal na kuwento?"
+
+#: includes/admin/class-fictop-docs-admin.php:116
+msgid "The same author publishes both stories, each one with its language, and links them in \"Linked Translations\", in the page that edits the story. Genres, warnings and fandoms become the same in both. The site needs the languages, which you turn on in Classifications."
+msgstr "Inilalathala ng iisang may-akda ang dalawang kuwento, bawat isa ay may sariling wika, at iniuugnay ang mga ito sa \"Mga nakaugnay na salin\", sa pahina kung saan ine-edit ang kuwento. Nagiging pareho ang mga genre, babala at fandom sa dalawa. Kailangan ng site ang mga wika, na binubuksan mo sa Mga klasipikasyon."
+
+#: includes/admin/class-fictop-docs-admin.php:117
+msgid "Open Classifications"
+msgstr "Buksan ang Mga klasipikasyon"
+
+#: includes/admin/class-fictop-docs-admin.php:122
+msgid "What is the difference between blocking a story and suspending a person?"
+msgstr "Ano ang pagkakaiba ng pag-block ng kuwento at pagsuspinde ng tao?"
+
+#: includes/admin/class-fictop-docs-admin.php:123
+msgid "Blocking hides one story or chapter. The author sees the reason and can write to the moderators, but only edits it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked."
+msgstr "Itinatago ng pag-block ang isang kuwento o kabanata. Nakikita ng may-akda ang dahilan at makakasulat siya sa mga moderator, pero mae-edit lang niya ito ulit kapag na-unblock mo na. Para sa buong account ang pagsuspinde: makakapag-log in ang tao, pero hindi makakapagsulat o makakapagkomento, at naka-block ang lahat ng kuwento niya."
+
+#: includes/admin/class-fictop-docs-admin.php:127
+msgid "What can a moderator do?"
+msgstr "Ano ang magagawa ng isang moderator?"
+
+#: includes/admin/class-fictop-docs-admin.php:128
+msgid "Answer the reports and the messages of the authors, edit, hide and block stories, and suspend people. A moderator does not delete stories forever and does not see the settings."
+msgstr "Sumagot sa mga report at sa mga mensahe ng mga may-akda, mag-edit, magtago at mag-block ng mga kuwento, at magsuspinde ng mga tao. Hindi nagbubura ng kuwento nang tuluyan ang moderator at hindi nakikita ang mga setting."
+
+#: includes/admin/class-fictop-docs-admin.php:129
+msgid "Choose moderators"
+msgstr "Pumili ng mga moderator"
+
+#: includes/admin/class-fictop-docs-admin.php:132
+msgid "How do I stop the robots?"
+msgstr "Paano ko pipigilan ang mga robot?"
+
+#: includes/admin/class-fictop-docs-admin.php:133
+msgid "With reCAPTCHA, a free service of Google. You ask Google for two keys and paste them in the settings."
+msgstr "Gamit ang reCAPTCHA, libreng serbisyo ng Google. Humingi ng dalawang key sa Google at i-paste ang mga ito sa mga setting."
+
+#: includes/admin/class-fictop-docs-admin.php:137
+msgid "The site"
+msgstr "Ang site"
+
+#: includes/admin/class-fictop-docs-admin.php:139
+msgid "A page does not open. What do I do?"
+msgstr "Hindi bumubukas ang isang pahina. Ano ang gagawin ko?"
+
+#: includes/admin/class-fictop-docs-admin.php:140
+msgid "Click \"Repair\". The plugin clears its temporary copies and puts back the pages that are missing. Your stories do not change. If it does not work, ask a question at the end of this page."
+msgstr "I-click ang \"Ayusin\". Buburahin ng plugin ang mga pansamantalang kopya nito at ibabalik ang mga nawawalang pahina. Hindi magbabago ang mga kuwento mo. Kung hindi gumana, magtanong sa dulo ng pahinang ito."
+
+#: includes/admin/class-fictop-docs-admin.php:141
+msgid "Open the repair"
+msgstr "Buksan ang pag-aayos"
+
+#: includes/admin/class-fictop-docs-admin.php:144
+msgid "How do I take everything to another site?"
+msgstr "Paano ko dadalhin ang lahat sa ibang site?"
+
+#: includes/admin/class-fictop-docs-admin.php:145
+msgid "Save a copy of the stories and another of the settings. In the other site, install the plugin and bring the files in the same place."
+msgstr "Mag-save ng kopya ng mga kuwento at isa pa ng mga setting. Sa kabilang site, i-install ang plugin at ipasok ang mga file sa parehong lugar."
+
+#: includes/admin/class-fictop-docs-admin.php:146
+msgid "Open the copies"
+msgstr "Buksan ang mga kopya"
+
+#: includes/admin/class-fictop-docs-admin.php:194
+msgid "For programmers"
+msgstr "Para sa mga programmer"
+
+#: includes/admin/class-fictop-docs-admin.php:195
+msgid "The shortcodes, to show parts of the plugin in any page. In English."
+msgstr "Ang mga shortcode, para ipakita ang mga bahagi ng plugin sa kahit anong pahina. Nasa Ingles."
+
+#: includes/admin/class-fictop-docs-admin.php:198
+msgid "See the list"
+msgstr "Tingnan ang listahan"
+
+#: includes/admin/class-fictop-docs-admin.php:203
+msgid "Did not find it?"
+msgstr "Hindi mo nahanap?"
+
+#: includes/admin/class-fictop-docs-admin.php:204
+msgid "Write to the author of the plugin on GitHub. You need an account there, and anyone can read what you write."
+msgstr "Sumulat sa may-akda ng plugin sa GitHub. Kailangan mo ng account doon, at mababasa ng kahit sino ang isusulat mo."
+
+#: includes/admin/class-fictop-docs-admin.php:207
+msgid "Ask a question"
+msgstr "Magtanong"
+
+#: includes/admin/class-fictop-start-admin.php:133
+msgid "Write a story"
+msgstr "Sumulat ng kuwento"
+
+#: includes/admin/class-fictop-start-admin.php:139
+msgid "Do you write here too?"
+msgstr "Nagsusulat ka rin ba rito?"
+
+#: includes/admin/class-fictop-start-admin.php:140
+msgid "Your pages are on the site, like those of any author."
+msgstr "Nasa site ang mga pahina mo, gaya ng sa sinumang may-akda."

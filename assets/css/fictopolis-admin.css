@@ -965,189 +965,66 @@ body.fictop-admin-modal-open {
 	}
 }
 
-/* ==========================================================================
-   Documentation Page — Accordion
-   ========================================================================== */
-
-.fictop-docs-accordion {
-	max-width: 960px;
-	margin-top: 20px;
+/* Help */
+.fictop-help {
+	max-width: 870px;
 }
 
-.fictop-docs-accordion-item {
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
-	margin-bottom: 8px;
-	background: #fff;
-	overflow: hidden;
+.fictop-help h2 {
+	margin: 24px 0 8px;
+	font-size: 16px;
 }
 
-.fictop-docs-accordion-header {
-	margin: 0;
-}
-
-.fictop-docs-accordion-toggle {
-	display: flex;
-	align-items: center;
-	gap: 10px;
+.fictop-help [type="search"] {
 	width: 100%;
-	padding: 14px 18px;
-	background: #f6f7f7;
-	border: none;
-	border-bottom: 1px solid transparent;
-	cursor: pointer;
+	min-height: 40px;
+	margin-top: 8px;
+}
+
+.fictop-help details {
+	margin: 0 0 8px;
+}
+
+.fictop-help summary {
+	padding: 12px 16px;
 	font-size: 14px;
 	font-weight: 600;
-	color: #1d2327;
-	text-align: left;
-	transition: background 0.12s ease;
+	cursor: pointer;
 }
 
-.fictop-docs-accordion-toggle:hover,
-.fictop-docs-accordion-toggle:focus-visible {
-	background: #f0f0f1;
-	outline: 2px solid #2271b1;
-	outline-offset: -2px;
-}
-
-.fictop-docs-accordion-toggle[aria-expanded="true"] {
-	background: #fff;
-	border-bottom-color: #c3c4c7;
-}
-
-.fictop-docs-accordion-icon {
-	flex-shrink: 0;
-	color: #646970;
-	transition: color 0.12s ease;
-}
-
-.fictop-docs-accordion-toggle[aria-expanded="true"] .fictop-docs-accordion-icon {
-	color: #2271b1;
-}
-
-.fictop-docs-accordion-body {
-	padding: 24px 28px;
-}
-
-/* Loading state */
-.fictop-doc-loading {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	color: #646970;
-	font-size: 13px;
-}
-
-.fictop-doc-loading .spinner {
-	margin: 0;
-	float: none;
-}
-
-/* Rendered documentation prose */
-.fictop-docs-accordion-content h1,
-.fictop-docs-accordion-content h2,
-.fictop-docs-accordion-content h3,
-.fictop-docs-accordion-content h4 {
-	color: #1d2327;
-	margin-bottom: 0.4em;
-}
-
-.fictop-docs-accordion-content h1 {
-	font-size: 1.4em;
+.fictop-help .fictop-panel-body > p:first-child {
 	margin-top: 0;
-	padding-bottom: 0.35em;
-	border-bottom: 1px solid #c3c4c7;
 }
 
-.fictop-docs-accordion-content h2 {
-	font-size: 1.2em;
-	margin-top: 1.6em;
+.fictop-help ol {
+	margin: 0 0 12px 20px;
 }
 
-.fictop-docs-accordion-content h3 {
-	font-size: 1.05em;
-	margin-top: 1.4em;
-}
-
-.fictop-docs-accordion-content h4 {
-	font-size: 1em;
-	margin-top: 1.2em;
-}
-
-.fictop-docs-accordion-content p {
-	margin: 0.7em 0;
-	line-height: 1.65;
-	color: #2c3338;
-}
-
-.fictop-docs-accordion-content ul,
-.fictop-docs-accordion-content ol {
-	padding-left: 1.5em;
-	margin: 0.7em 0;
-}
-
-.fictop-docs-accordion-content li {
-	margin-bottom: 0.35em;
-	line-height: 1.6;
-	color: #2c3338;
-}
-
-.fictop-docs-accordion-content code {
-	background: #f0f0f1;
-	padding: 2px 6px;
-	border-radius: 3px;
-	font-family: Consolas, Monaco, monospace;
-	font-size: 0.875em;
-	color: #1d2327;
-}
-
-.fictop-docs-accordion-content pre {
-	background: #f0f0f1;
-	padding: 16px;
-	border-radius: 4px;
-	overflow-x: auto;
-	margin: 1em 0;
-	line-height: 1.5;
-}
-
-.fictop-docs-accordion-content pre code {
-	background: none;
-	padding: 0;
-	border-radius: 0;
-}
-
-.fictop-docs-accordion-content blockquote {
-	border-left: 4px solid #2271b1;
-	margin: 1em 0;
+.fictop-help-shortcode {
+	display: grid;
+	grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+	gap: 4px 16px;
 	padding: 10px 16px;
-	background: #f0f6fc;
-	border-radius: 0 4px 4px 0;
 }
 
-.fictop-docs-accordion-content blockquote p {
-	margin: 0;
-	color: #2c3338;
+.fictop-help-shortcode[hidden] {
+	display: none;
 }
 
-.fictop-docs-accordion-content hr {
-	border: none;
-	border-top: 1px solid #c3c4c7;
-	margin: 1.5em 0;
+.fictop-help-shortcode + .fictop-help-shortcode {
+	border-top: 1px solid #f0f0f1;
 }
 
-.fictop-docs-accordion-content strong {
-	font-weight: 600;
-	color: #1d2327;
+.fictop-help-shortcode code {
+	place-self: start;
+	overflow-wrap: anywhere;
+	user-select: all;
 }
 
-.fictop-doc-table {
-	margin: 1em 0;
-	font-size: 13px;
-}
-
-.fictop-doc-table th {
-	font-weight: 600;
-	white-space: nowrap;
+@media (max-width: 782px) {
+	.fictop-help-shortcode {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 /* Import / Export */
@@ -1425,6 +1302,12 @@ body.fictop-admin-modal-open {
 .fictop-option + .fictop-option,
 .fictop-panel-title + .fictop-option {
 	border-top: 1px solid #f0f0f1;
+}
+
+.fictop-option--buttons {
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 8px;
 }
 
 .fictop-option--child {
