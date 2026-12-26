@@ -84,9 +84,11 @@ This list contains every shortcode tag registered in the plugin.
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
 | [author-display-name] | Shows the author display name. |
-| [author-bio] | Shows author biography text or No biography available message. |
+| [author-bio] | Shows author biography text, or nothing without one. |
 | [author-avatar] | Shows author avatar image. |
 | [author-registration-date] | Shows the author's registration date. |
+| [author-summary] | Shows the numbers of the author and when they joined, in one line. |
+| [author-works] | Shows the stories, series and public collections of the author, each in its tab. |
 | [author-story-count] | Shows number of published stories by the author. |
 | [author-total-chapters] | Shows total published chapters across the author's stories. |
 | [author-total-words] | Shows total estimated words across the author's chapters. |

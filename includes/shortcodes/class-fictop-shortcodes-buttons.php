@@ -66,6 +66,11 @@ class Fictop_Shortcodes_Buttons {
 		}
 		$context_ids['context'] = $context;
 
+		// Nobody follows or reports themselves.
+		if ( 'author' === $context && fictop_get_effective_current_user_id() === (int) $context_ids['author_id'] ) {
+			return '';
+		}
+
 		// Generate nonce for AJAX actions
 		$nonce = wp_create_nonce( 'fictop_ajax_nonce' );
 

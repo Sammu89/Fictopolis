@@ -42,6 +42,8 @@ Each shortcode is implemented as a class method in organized shortcode handler c
 - `[author-bio]` - Author biography (plain text).
 - `[author-avatar]` - Author profile image URL (or placeholder).
 - `[author-registration-date]` - "Member since" date.
+- `[author-summary]` - Numbers of the author and date of entry, in one line.
+- `[author-works]` - Stories, series and public collections, each in its tab.
 - `[author-story-count]` - Total number of published stories.
 - `[author-total-chapters]` - Total chapters across all stories.
 - `[author-total-words]` - Total word count across all stories.

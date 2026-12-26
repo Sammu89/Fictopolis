@@ -44,6 +44,8 @@ class Fictop_Shortcodes_Author {
 		add_shortcode( 'author-completed-stories', array( __CLASS__, 'author_completed_stories' ) );
 		add_shortcode( 'author-ongoing-stories', array( __CLASS__, 'author_ongoing_stories' ) );
 		add_shortcode( 'author-featured-stories', array( __CLASS__, 'author_featured_stories' ) );
+		add_shortcode( 'author-summary', array( __CLASS__, 'author_summary' ) );
+		add_shortcode( 'author-works', array( __CLASS__, 'author_works' ) );
 	}
 
 	/**
@@ -125,7 +127,7 @@ class Fictop_Shortcodes_Author {
 		$bio = get_the_author_meta( 'description', $author_id );
 
 		if ( empty( $bio ) ) {
-			return '<p class="author-no-bio">' . esc_html__( 'No biography available.', 'fictopolis' ) . '</p>';
+			return '';
 		}
 
 		return '<div class="author-bio" role="region" aria-label="' . esc_attr__( 'Author biography', 'fictopolis' ) . '">' . wp_kses_post( wpautop( $bio ) ) . '</div>';
@@ -542,6 +544,135 @@ class Fictop_Shortcodes_Author {
 
 		wp_reset_postdata();
 		return $output;
+	}
+
+	/**
+	 * Author summary shortcode: the numbers of the author and their date of entry, in one line.
+	 *
+	 * [author-summary]
+	 *
+	 * @since 1.0.82
+	 * @param array $atts Shortcode attributes.
+	 * @return string
+	 */
+	public static function author_summary( $atts ) {
+		$user = get_userdata( (int) self::get_author_id( (array) $atts ) );
+		if ( ! $user ) {
+			return '';
+		}
+
+		$totals = Fictop_Member_Stats::get_writing_totals( $user->ID );
+		$parts  = array();
+		if ( $totals['stories'] ) {
+			/* translators: %s: number of stories */
+			$parts[] = esc_html( sprintf( _n( '%s story', '%s stories', $totals['stories'], 'fictopolis' ), number_format_i18n( $totals['stories'] ) ) );
+			/* translators: %s: number of chapters */
+			$parts[] = esc_html( sprintf( _n( '%s chapter', '%s chapters', $totals['chapters'], 'fictopolis' ), number_format_i18n( $totals['chapters'] ) ) );
+			/* translators: %s: number of views */
+			$parts[] = esc_html( sprintf( _n( '%s view', '%s views', $totals['views'], 'fictopolis' ), number_format_i18n( $totals['views'] ) ) );
+			if ( $totals['rating'] > 0 ) {
+				$parts[] = '<span class="screen-reader-text">' . esc_html__( 'average rating', 'fictopolis' ) . ' </span><span aria-hidden="true">★ </span>' . esc_html( number_format_i18n( $totals['rating'], 1 ) );
+			}
+		}
+		/* translators: %s: month and year */
+		$parts[] = esc_html( sprintf( __( 'here since %s', 'fictopolis' ), wp_date( 'F Y', strtotime( $user->user_registered . ' UTC' ) ) ) );
+
+		return '<p class="author-summary">' . implode( ' · ', $parts ) . '</p>';
+	}
+
+	/**
+	 * Author works shortcode: the stories, series and public collections, each in its tab.
+	 *
+	 * [author-works]
+	 *
+	 * @since 1.0.82
+	 * @param array $atts Shortcode attributes.
+	 * @return string
+	 */
+	public static function author_works( $atts ) {
+		$author_id = (int) self::get_author_id( (array) $atts );
+		if ( ! $author_id ) {
+			return '';
+		}
+
+		$tabs = array(
+			'stories'     => array( __( 'Stories', 'fictopolis' ), self::count_visible_stories( $author_id ) ),
+			'series'      => array( __( 'Series', 'fictopolis' ), array() ),
+			'collections' => array( __( 'Collections', 'fictopolis' ), array() ),
+		);
+		if ( Fictop_Series::is_enabled() ) {
+			$tabs['series'][1] = self::get_lists_with_stories( Fictop_Series::get_user_series( $author_id ), array( 'Fictop_Series', 'get_visible_story_ids' ) );
+		}
+		if ( Fictop_Collections::is_enabled() ) {
+			// The owner sees here what the others see.
+			$public                 = wp_list_filter( Fictop_Collections::get_user_collections( $author_id ), array( 'post_status' => 'publish' ) );
+			$tabs['collections'][1] = self::get_lists_with_stories( $public, array( 'Fictop_Collections', 'get_visible_story_ids' ) );
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+		$current = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		if ( empty( $tabs[ $current ][1] ) ) {
+			$current = 'stories';
+		}
+
+		$url  = fictop_get_user_profile_url( $author_id );
+		$html = '<nav class="fictop-tabs" aria-label="' . esc_attr__( 'What this person made', 'fictopolis' ) . '">';
+		foreach ( $tabs as $key => list( $label, $items ) ) {
+			$count = is_array( $items ) ? count( $items ) : $items;
+			if ( ! $count && 'stories' !== $key ) {
+				continue;
+			}
+			$html .= '<a href="' . esc_url( 'stories' === $key ? $url : add_query_arg( 'tab', $key, $url ) ) . '"' . ( $key === $current ? ' aria-current="page"' : '' ) . '>'
+				. esc_html( $label ) . ' <span class="fictop-tabs-count">' . esc_html( number_format_i18n( $count ) ) . '</span></a>';
+		}
+		$html .= '</nav>';
+
+		if ( 'stories' === $current ) {
+			return $html . self::author_story_list( array( 'author_id' => $author_id ) ) . self::author_coauthored_stories( array( 'author_id' => $author_id ) );
+		}
+
+		$html .= '<ul class="fictop-cover-grid">';
+		foreach ( $tabs[ $current ][1] as $list_id => $story_ids ) {
+			/* translators: %s: number of stories */
+			$count = sprintf( _n( '%s story', '%s stories', count( $story_ids ), 'fictopolis' ), number_format_i18n( count( $story_ids ) ) );
+			$html .= '<li><a href="' . esc_url( get_permalink( $list_id ) ) . '"><span class="fictop-cover-grid-cover" aria-hidden="true">' . fictop_get_story_cover_html( $story_ids[0], '160px' ) . '</span>'
+				. '<strong>' . esc_html( get_post_field( 'post_title', $list_id ) ) . '</strong></a><span>' . esc_html( $count ) . '</span></li>';
+		}
+
+		return $html . '</ul>';
+	}
+
+	/**
+	 * Count the stories that a profile shows, alone or with other authors.
+	 *
+	 * @param int $author_id Author ID.
+	 * @return int
+	 */
+	private static function count_visible_stories( $author_id ) {
+		$args    = array(
+			'post_type'      => 'fictopolis_story',
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ),
+		);
+		$count   = ( new WP_Query( array( 'author' => $author_id ) + $args ) )->found_posts;
+		$with_id = Fictop_Coauthors::is_enabled() ? array_map( 'absint', Fictop_Coauthors::get_user_coauthored_stories( $author_id, 'accepted' ) ) : array();
+
+		return $count + ( $with_id ? ( new WP_Query( array( 'post__in' => $with_id ) + $args ) )->found_posts : 0 );
+	}
+
+	/**
+	 * Keep the series or collections that have something to read.
+	 *
+	 * @param WP_Post[] $lists         Series or collections.
+	 * @param callable  $get_story_ids Gets the visible stories of one of them.
+	 * @return array<int,int[]> Story IDs by series or collection ID.
+	 */
+	private static function get_lists_with_stories( $lists, $get_story_ids ) {
+		$ids = wp_list_pluck( $lists, 'ID' );
+
+		return array_filter( array_combine( $ids, array_map( $get_story_ids, $ids ) ) );
 	}
 
 	/**

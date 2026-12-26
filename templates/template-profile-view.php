@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! function_exists( 'fictop_get_default_profile_view_template' ) ) :
 /**
  * Get the template of the ready-made profile layout
  *
@@ -27,40 +28,23 @@ function fictop_get_default_profile_view_template() {
 <div class="fictop-profile-single">
 	<header class="fictop-profile-header">
 		<div class="fictop-profile-avatar">
-			[author-avatar]
+			[author-avatar size="104"]
 		</div>
 		<div class="fictop-profile-info">
 			<h1>[author-display-name]</h1>
-			<div class="fictop-profile-meta">
-				<span class="fictop-profile-joined">
-					<?php esc_html_e( 'Joined:', 'fictopolis' ); ?> [author-registration-date]
-				</span>
-				<span class="fictop-profile-stories">
-					<?php esc_html_e( 'Stories:', 'fictopolis' ); ?> [author-story-count]
-				</span>
-			</div>
+			[author-bio]
+			[author-summary]
 		</div>
 	</header>
 
-	<div class="fictop-profile-bio">
-		<h2><?php esc_html_e( 'About', 'fictopolis' ); ?></h2>
-		[author-bio]
-	</div>
-
 	[fictopolis-action-buttons]
 
-	<div class="fictop-profile-stories">
-		<h2><?php esc_html_e( 'Stories', 'fictopolis' ); ?></h2>
-		[author-story-list]
-	</div>
-
-	<div class="fictop-profile-coauthored-stories">
-		[author-coauthored-stories]
-	</div>
+	[author-works]
 </div>
 <?php
 	return ob_get_clean();
 }
+endif;
 
 // Stop here if we're just loading the function definition (e.g., in admin settings)
 // The rest of this file is the actual template rendering logic
@@ -96,9 +80,17 @@ fictop_render_page_header( 'view-profile', array(
 	'user_id'  => $user_id,
 	'username' => $user->display_name,
 ) );
-if ( get_current_user_id() === $user_id ) {
+if ( fictop_get_effective_current_user_id() === $user_id ) :
 	Fictop_Flash_Messages::render_messages();
-}
+	?>
+	<div class="fictop-profile-own">
+		<p><?php esc_html_e( 'Only you see this line. The rest is what others see in your profile.', 'fictopolis' ); ?></p>
+		<?php if ( ! fictop_is_user_suspended( $user_id ) ) : ?>
+			<a href="<?php echo esc_url( fictop_get_edit_profile_url( $user_id ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit Profile', 'fictopolis' ); ?></a>
+		<?php endif; ?>
+	</div>
+	<?php
+endif;
 fictop_render_moderation_controls( 'view-profile', array( 'user_id' => $user_id ) );
 
 // Process shortcodes in the template

@@ -2898,68 +2898,55 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			return;
 		}
 
-		if ( $target_user_id === $current_user_id && ! $is_current_user_banned ) {
-			$edit_profile_url = fictop_get_edit_profile_url( $target_user_id );
-			if ( '' !== $edit_profile_url ) {
-				$buttons[] = sprintf(
-					'<a href="%1$s" class="fictop-button fictop-edit-button">%2$s</a>',
-					esc_url( $edit_profile_url ),
-					fictop_get_button_content_markup( __( 'Edit Profile', 'fictopolis' ), 'dashicons-edit' )
-				);
-			}
+		// Nobody moderates their own profile.
+		if ( $target_user_id === $current_user_id || ! $is_moderator || Fictop_Individual_Mode::is_active() ) {
+			return;
 		}
 
-		if ( ! $is_moderator || Fictop_Individual_Mode::is_active() ) {
-			if ( empty( $buttons ) ) {
-				return;
-			}
+		$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
+			? Fictop_Moderation_Messages::get_active_message( $target_user_id, 'user', $target_user_id, 'direct_profile' )
+			: null;
+		$has_active_direct_thread = ! empty( $direct_thread['id'] );
+		$has_unread_for_moderator = ! empty( $direct_thread['unread_for_moderator'] );
+		$is_profile_chat_closed   = function_exists( 'fictop_is_mod_chat_closed' )
+			? fictop_is_mod_chat_closed( 'user', $target_user_id )
+			: false;
+		$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
+
+		if ( $is_profile_chat_closed ) {
+			$buttons[] = sprintf(
+				'<button type="button" class="fictop-button secondary" disabled aria-disabled="true">%s</button>',
+				fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
+			);
 		} else {
+			$buttons[] = sprintf(
+				'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
+				$has_active_direct_thread ? ' fictop-message-chat-active' : '',
+				$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
+				absint( $target_user_id ),
+				$has_unread_for_moderator ? '1' : '0',
+				esc_attr( $open_label ),
+				fictop_get_button_content_markup( $has_active_direct_thread ? $open_label : __( 'Message User', 'fictopolis' ), 'dashicons-email-alt' )
+			);
+			$should_render_message_modal = true;
+		}
 
-			$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
-				? Fictop_Moderation_Messages::get_active_message( $target_user_id, 'user', $target_user_id, 'direct_profile' )
-				: null;
-			$has_active_direct_thread = ! empty( $direct_thread['id'] );
-			$has_unread_for_moderator = ! empty( $direct_thread['unread_for_moderator'] );
-			$is_profile_chat_closed   = function_exists( 'fictop_is_mod_chat_closed' )
-				? fictop_is_mod_chat_closed( 'user', $target_user_id )
-				: false;
-			$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
+		if ( Fictop_Roles_Caps::can_current_user_change_target_status( $target_user ) ) {
+			$is_target_banned = in_array( 'fictopolis_banned_user', (array) $target_user->roles, true );
+			$block_label      = esc_html__( 'Block User', 'fictopolis' );
+			$unblock_label    = esc_html__( 'Unblock User', 'fictopolis' );
 
-			if ( $is_profile_chat_closed ) {
-				$buttons[] = sprintf(
-					'<button type="button" class="fictop-button secondary" disabled aria-disabled="true">%s</button>',
-					fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
-				);
-			} else {
-				$buttons[] = sprintf(
-					'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
-					$has_active_direct_thread ? ' fictop-message-chat-active' : '',
-					$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
-					absint( $target_user_id ),
-					$has_unread_for_moderator ? '1' : '0',
-					esc_attr( $open_label ),
-					fictop_get_button_content_markup( $has_active_direct_thread ? $open_label : __( 'Message User', 'fictopolis' ), 'dashicons-email-alt' )
-				);
-				$should_render_message_modal = true;
-			}
-
-			if ( Fictop_Roles_Caps::can_current_user_change_target_status( $target_user ) ) {
-				$is_target_banned = in_array( 'fictopolis_banned_user', (array) $target_user->roles, true );
-				$block_label      = esc_html__( 'Block User', 'fictopolis' );
-				$unblock_label    = esc_html__( 'Unblock User', 'fictopolis' );
-
-				$buttons[] = sprintf(
-					'<button type="button" class="fictop-button secondary fictop-profile-ban-toggle%1$s" data-user-id="%2$d" data-nonce="%3$s" data-is-banned="%4$s" data-ban-label="%5$s" data-unban-label="%6$s" data-target-name="%7$s">%8$s</button>',
-					$is_target_banned ? ' is-banned' : '',
-					absint( $target_user_id ),
-					esc_attr( wp_create_nonce( 'fictop_user_action_' . $target_user_id ) ),
-					$is_target_banned ? '1' : '0',
-					esc_attr( $block_label ),
-					esc_attr( $unblock_label ),
-					esc_attr( $target_user->display_name ),
-					fictop_get_button_content_markup( $is_target_banned ? __( 'Unblock User', 'fictopolis' ) : __( 'Block User', 'fictopolis' ), $is_target_banned ? 'dashicons-unlock' : 'dashicons-lock' )
-				);
-			}
+			$buttons[] = sprintf(
+				'<button type="button" class="fictop-button secondary fictop-profile-ban-toggle%1$s" data-user-id="%2$d" data-nonce="%3$s" data-is-banned="%4$s" data-ban-label="%5$s" data-unban-label="%6$s" data-target-name="%7$s">%8$s</button>',
+				$is_target_banned ? ' is-banned' : '',
+				absint( $target_user_id ),
+				esc_attr( wp_create_nonce( 'fictop_user_action_' . $target_user_id ) ),
+				$is_target_banned ? '1' : '0',
+				esc_attr( $block_label ),
+				esc_attr( $unblock_label ),
+				esc_attr( $target_user->display_name ),
+				fictop_get_button_content_markup( $is_target_banned ? __( 'Unblock User', 'fictopolis' ) : __( 'Block User', 'fictopolis' ), $is_target_banned ? 'dashicons-unlock' : 'dashicons-lock' )
+			);
 		}
 	}
 
