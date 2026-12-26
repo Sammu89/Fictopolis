@@ -249,7 +249,7 @@ class Fictop_Email_Templates {
 			'series_title'   => '',
 			'series_url'     => '',
 			'comment_text'   => '',
-			'settings_url'   => fictop_get_dashboard_url() . '#notification-settings',
+			'settings_url'   => fictop_get_dashboard_url( 'account' ) . '#notification-settings',
 		);
 
 		$variables = array_merge( $defaults, $variables );

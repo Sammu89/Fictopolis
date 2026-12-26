@@ -650,7 +650,7 @@ class Fictop_Collections extends Fictop_Story_List {
 	private static function redirect( $collection_id = 0, $fragment = '' ) {
 		$url = $collection_id
 			? Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $collection_id ) . $fragment
-			: fictop_get_dashboard_url() . '#my-collections';
+			: fictop_get_dashboard_url( 'read' ) . '#my-collections';
 
 		wp_safe_redirect( $url );
 		exit;

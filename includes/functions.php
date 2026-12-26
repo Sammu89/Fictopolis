@@ -2184,10 +2184,13 @@ function fictop_get_main_url() {
 /**
  * Get URL for the dashboard page
  *
+ * @param string $tab Tab: read, write, notifications or account. Empty for the first one.
  * @return string The dashboard URL.
  */
-function fictop_get_dashboard_url() {
-	return fictop_get_page_url( 'dashboard' );
+function fictop_get_dashboard_url( $tab = '' ) {
+	$url = fictop_get_page_url( 'dashboard' );
+
+	return '' === $tab || '' === $url ? $url : add_query_arg( 'tab', $tab, $url );
 }
 
 /**

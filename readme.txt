@@ -4,7 +4,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.80
+Stable tag: 1.0.81
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.81 =
+* The dashboard has four tabs: Reading, Writing, Notifications and Account.
+* Reading shows where you stopped, the new chapters of what you follow, and how much you read.
+* Writing shows your stories by views, with a button to add a chapter and a menu to view, edit, hide or delete.
+* Fixed: after deleting a story, the page that opened did not exist.
 
 = 1.0.80 =
 * Help answers short questions, in all the languages of the plugin, with a button that opens the right place. It has a search, also for the shortcodes.

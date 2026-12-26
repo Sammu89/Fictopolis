@@ -1,0 +1,333 @@
+<?php
+/**
+ * Dashboard: the stories and series of the member
+ *
+ * @package Fictopolis
+ * @since 1.0.81
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$coauthored_ids = $coauthors_enabled ? array_map( 'absint', Fictop_Coauthors::get_user_coauthored_stories( $user_id, 'accepted' ) ) : array();
+$paged          = max( 1, absint( get_query_var( 'paged' ) ) );
+$per_page       = 10;
+
+// The most read stories go first.
+global $wpdb;
+$included  = $coauthored_ids ? 'OR p.ID IN (' . implode( ',', $coauthored_ids ) . ')' : '';
+$story_ids = array_map(
+	'absint',
+	$wpdb->get_col(
+		$wpdb->prepare(
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $included only has numbers.
+			"SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->prefix}fictop_story_search_index i ON i.story_id = p.ID WHERE p.post_type = 'fictopolis_story' AND p.post_status IN ( 'publish', 'draft', 'pending' ) AND ( p.post_author = %d {$included} ) ORDER BY COALESCE( i.view_count, 0 ) DESC, p.post_date DESC, p.ID DESC",
+			$user_id
+		)
+	)
+);
+$pages     = (int) ceil( count( $story_ids ) / $per_page );
+$story_ids = array_slice( $story_ids, ( $paged - 1 ) * $per_page, $per_page );
+
+$chapter_counts = array();
+if ( $story_ids ) {
+	_prime_post_caches( $story_ids );
+	fictop_preload_story_card_index_data( $story_ids );
+	// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only numbers are joined to the query.
+	$chapter_counts = $wpdb->get_results( "SELECT p.post_parent, COUNT(*) AS chapters FROM {$wpdb->posts} p WHERE p.post_type = 'fictopolis_chapter' AND p.post_status IN ( 'publish', 'draft', 'pending', 'future' ) AND p.post_parent IN (" . implode( ',', $story_ids ) . ') GROUP BY p.post_parent', OBJECT_K );
+}
+$totals = Fictop_Member_Stats::get_writing_totals( $user_id );
+?>
+<?php if ( $coauthors_enabled && ! empty( $pending_invitations ) ) : ?>
+	<section class="fictop-dashboard-invitations" aria-labelledby="coauthor-invitations-heading">
+		<h2 id="coauthor-invitations-heading"><?php esc_html_e( 'Pending Co-Author Invitations', 'fictopolis' ); ?></h2>
+		<div class="fictop-invitations-list">
+			<?php foreach ( $pending_invitations as $invitation ) : ?>
+				<?php
+				$story_id = isset( $invitation->story_id ) ? absint( $invitation->story_id ) : 0;
+				if ( ! $story_id ) {
+					continue;
+				}
+				$story_link = get_permalink( $story_id );
+				$story_title = isset( $invitation->story_title ) ? (string) $invitation->story_title : '';
+				$inviter_name = isset( $invitation->inviter_name ) ? (string) $invitation->inviter_name : '';
+				?>
+				<div class="fictop-invitation-item">
+					<p class="fictop-invitation-text">
+						<?php
+						printf(
+							/* translators: 1: inviter display name, 2: story title with link. */
+							esc_html__( '%1$s invited you to co-author %2$s.', 'fictopolis' ),
+							esc_html( $inviter_name ),
+							'"' . esc_html( $story_title ) . '"'
+						);
+						?>
+						<?php if ( $story_link ) : ?>
+							<a href="<?php echo esc_url( $story_link ); ?>" class="fictop-invitation-story-link"><?php esc_html_e( 'View Story', 'fictopolis' ); ?></a>
+						<?php endif; ?>
+					</p>
+					<div class="fictop-invitation-actions">
+						<button type="button" class="fictop-button fictop-accept-invitation" data-story-id="<?php echo esc_attr( $story_id ); ?>">
+							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Accept', 'fictopolis' ), 'dashicons-yes' ) ); ?>
+						</button>
+						<button type="button" class="fictop-button danger fictop-refuse-invitation" data-story-id="<?php echo esc_attr( $story_id ); ?>">
+							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Refuse', 'fictopolis' ), 'dashicons-no-alt' ) ); ?>
+						</button>
+						<button type="button" class="fictop-button danger fictop-block-invitation" data-story-id="<?php echo esc_attr( $story_id ); ?>">
+							<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Refuse & Block', 'fictopolis' ), 'dashicons-lock' ) ); ?>
+						</button>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</section>
+<?php endif; ?>
+
+<?php if ( $series_invitations ) : ?>
+	<section class="fictop-dashboard-invitations" id="series-invitations" aria-labelledby="series-invitations-heading">
+		<h2 id="series-invitations-heading"><?php esc_html_e( 'Pending Series Invitations', 'fictopolis' ); ?></h2>
+		<div class="fictop-invitations-list">
+			<?php foreach ( $series_invitations as $invitation ) : ?>
+				<?php
+				$inviter = get_userdata( $invitation->invited_by );
+				?>
+				<div class="fictop-invitation-item">
+					<p class="fictop-invitation-text">
+						<?php
+						echo esc_html(
+							sprintf(
+								/* translators: 1: user name, 2: story title, 3: series title */
+								__( '%1$s is asking to add "%2$s" to the series "%3$s".', 'fictopolis' ),
+								$inviter ? $inviter->display_name : __( 'Someone', 'fictopolis' ),
+								get_post_field( 'post_title', $invitation->story_id ),
+								get_post_field( 'post_title', $invitation->series_id )
+							)
+						);
+						?>
+						<?php if ( Fictop_Series::get_visible_story_ids( $invitation->series_id ) ) : ?>
+							<a href="<?php echo esc_url( get_permalink( $invitation->series_id ) ); ?>" class="fictop-invitation-story-link"><?php esc_html_e( 'View Series', 'fictopolis' ); ?></a>
+						<?php endif; ?>
+					</p>
+					<form method="post" class="fictop-invitation-actions">
+						<?php
+						Fictop_Series::render_form_fields( $invitation->series_id, $invitation->story_id );
+						Fictop_Series::render_form_button( 'accept', __( 'Accept', 'fictopolis' ), 'dashicons-yes' );
+						Fictop_Series::render_form_button( 'refuse', __( 'Refuse', 'fictopolis' ), 'dashicons-no-alt', 'danger' );
+						Fictop_Series::render_form_button( 'block', __( 'Refuse & Block', 'fictopolis' ), 'dashicons-lock', 'danger' );
+						?>
+					</form>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</section>
+<?php endif; ?>
+
+<section id="my-stories" aria-labelledby="stories-heading">
+	<h2 id="stories-heading"><?php esc_html_e( 'My stories', 'fictopolis' ); ?></h2>
+
+	<?php if ( $story_ids ) : ?>
+		<ul class="fictop-rows">
+			<?php foreach ( $story_ids as $story_id ) : ?>
+				<?php
+				$story_title        = get_the_title( $story_id );
+				$is_visible         = 'publish' === get_post_status( $story_id );
+				$is_blocked         = fictop_is_story_blocked( $story_id );
+				$is_original_author = (int) get_post_field( 'post_author', $story_id ) === (int) $user_id;
+				$chapter_count      = isset( $chapter_counts[ $story_id ] ) ? (int) $chapter_counts[ $story_id ]->chapters : 0;
+				$views              = (int) Fictop_Interactions::get_story_views( $story_id );
+				$status_terms       = get_the_terms( $story_id, 'fictopolis_status' );
+				$updated            = fictop_get_story_content_updated_date( $story_id );
+				$details            = array_filter(
+					array(
+						$status_terms && ! is_wp_error( $status_terms ) ? $status_terms[0]->name : '',
+						/* translators: %s: number of chapters */
+						sprintf( _n( '%s chapter', '%s chapters', $chapter_count, 'fictopolis' ), number_format_i18n( $chapter_count ) ),
+						/* translators: %s: number of views */
+						sprintf( _n( '%s view', '%s views', $views, 'fictopolis' ), number_format_i18n( $views ) ),
+						/* translators: %s: date */
+						$updated ? sprintf( __( 'updated on %s', 'fictopolis' ), wp_date( get_option( 'date_format' ), strtotime( $updated ) ) ) : '',
+					)
+				);
+				?>
+				<li class="fictop-row">
+					<span class="fictop-row-cover" aria-hidden="true"><?php echo fictop_get_story_cover_html( $story_id, '44px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
+					<div class="fictop-row-text">
+						<?php if ( $is_blocked ) : ?>
+							<strong><?php echo esc_html( $story_title ); ?></strong>
+							<span class="fictop-badge is-danger fictop-badge-blocked"><?php esc_html_e( 'Blocked', 'fictopolis' ); ?></span>
+						<?php else : ?>
+							<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php echo esc_html( $story_title ); ?></a>
+							<?php if ( ! $is_visible ) : ?>
+								<span class="fictop-badge is-warning fictop-badge-draft"><?php esc_html_e( 'Hidden', 'fictopolis' ); ?></span>
+							<?php endif; ?>
+						<?php endif; ?>
+						<?php if ( ! $is_original_author ) : ?>
+							<span class="fictop-badge is-info fictop-badge-coauthor"><?php esc_html_e( 'Co-author', 'fictopolis' ); ?></span>
+						<?php endif; ?>
+						<p><?php echo esc_html( $is_blocked ? fictop_get_blocked_story_message( $story_id ) : implode( ' · ', $details ) ); ?></p>
+					</div>
+					<?php if ( ! $is_banned_user ) : ?>
+						<div class="fictop-row-actions">
+							<?php if ( $is_blocked ) : ?>
+								<?php
+								$has_active_message = class_exists( 'Fictop_Moderation_Messages' )
+									? Fictop_Moderation_Messages::has_active_message( $current_user->ID, 'story', $story_id )
+									: false;
+								$has_unread_reply = ( class_exists( 'Fictop_Moderation_Messages' ) && method_exists( 'Fictop_Moderation_Messages', 'active_thread_has_unread_for_author' ) )
+									? Fictop_Moderation_Messages::active_thread_has_unread_for_author( $current_user->ID, 'story', $story_id )
+									: false;
+								$message_blacklisted = class_exists( 'Fictop_Blacklist' )
+									? Fictop_Blacklist::is_message_sender_blacklisted( $current_user->ID )
+									: false;
+								$is_story_chat_closed = function_exists( 'fictop_is_mod_chat_closed' )
+									? fictop_is_mod_chat_closed( 'story', $story_id )
+									: false;
+								?>
+								<?php if ( $is_story_chat_closed ) : ?>
+									<button type="button" class="fictop-button small secondary" disabled aria-disabled="true">
+										<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' ) ); ?>
+									</button>
+								<?php elseif ( $message_blacklisted && ! $has_active_message ) : ?>
+									<button type="button" class="fictop-button small secondary" disabled aria-disabled="true">
+										<?php esc_html_e( 'Messaging Unavailable', 'fictopolis' ); ?>
+									</button>
+								<?php else : ?>
+									<button
+										type="button"
+										class="fictop-button small secondary fictop-message-mod-btn<?php echo $has_active_message ? ' fictop-message-chat-active' : ''; ?><?php echo $has_unread_reply ? ' fictop-message-chat-has-unread' : ''; ?>"
+										data-target-type="story"
+										data-target-id="<?php echo esc_attr( $story_id ); ?>"
+										data-thread-context="restriction"
+										data-open-label="<?php echo esc_attr( __( 'Open Moderation Chat', 'fictopolis' ) ); ?>"
+										data-has-unread="<?php echo $has_unread_reply ? '1' : '0'; ?>">
+										<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Open Moderation Chat', 'fictopolis' ), 'dashicons-email-alt' ) ); ?>
+									</button>
+								<?php endif; ?>
+							<?php else : ?>
+								<a href="<?php echo esc_url( fictop_get_edit_chapter_url( 0, $story_id ) ); ?>" class="fictop-button small"><?php esc_html_e( 'New chapter', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></a>
+								<details class="fictop-more">
+									<summary class="fictop-button small secondary"><?php esc_html_e( 'More', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $story_title ); ?></span></summary>
+									<div class="fictop-actions-menu-items">
+										<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php esc_html_e( 'View', 'fictopolis' ); ?></a>
+										<a href="<?php echo esc_url( fictop_get_edit_story_url( $story_id ) ); ?>"><?php esc_html_e( 'Edit', 'fictopolis' ); ?></a>
+										<form method="post">
+											<?php wp_nonce_field( 'fictop_story_visibility_' . $story_id, 'fictop_story_visibility_nonce' ); ?>
+											<input type="hidden" name="fictop_story_id" value="<?php echo esc_attr( $story_id ); ?>">
+											<button type="submit" name="fictop_story_visibility" value="<?php echo $is_visible ? 'draft' : 'publish'; ?>"><?php echo $is_visible ? esc_html__( 'Hide', 'fictopolis' ) : esc_html__( 'Make visible', 'fictopolis' ); ?></button>
+										</form>
+										<?php if ( $is_original_author && current_user_can( 'delete_fictopolis_story', $story_id ) ) : ?>
+											<form method="post" onsubmit="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this story and all its chapters? This action cannot be undone.', 'fictopolis' ) ); ?>');">
+												<?php wp_nonce_field( 'fictop_delete_story_' . $story_id, 'fictop_delete_story_nonce' ); ?>
+												<input type="hidden" name="fictop_story_id" value="<?php echo esc_attr( $story_id ); ?>">
+												<button type="submit" name="fictop_delete_story_submit" value="1" class="fictop-more-danger"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
+											</form>
+										<?php endif; ?>
+									</div>
+								</details>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<?php if ( $pages > 1 ) : ?>
+			<div class="fictop-pagination">
+				<?php
+				echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+					array(
+						'base'      => add_query_arg( 'paged', '%#%', fictop_get_dashboard_url( 'write' ) ),
+						'format'    => '',
+						'total'     => $pages,
+						'current'   => $paged,
+						'prev_text' => esc_html__( '&laquo; Previous', 'fictopolis' ),
+						'next_text' => esc_html__( 'Next &raquo;', 'fictopolis' ),
+					)
+				);
+				?>
+			</div>
+		<?php endif; ?>
+	<?php else : ?>
+		<div class="fictop-empty-state">
+			<p><?php esc_html_e( 'You have not created any stories yet.', 'fictopolis' ); ?></p>
+			<?php if ( ! $is_banned_user ) : ?>
+				<a href="<?php echo esc_url( fictop_get_create_story_url() ); ?>" class="fictop-button"><?php esc_html_e( 'Create Your First Story', 'fictopolis' ); ?></a>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
+</section>
+
+<?php if ( $totals['stories'] ) : ?>
+	<section aria-labelledby="numbers-heading">
+		<h2 id="numbers-heading"><?php esc_html_e( 'My numbers', 'fictopolis' ); ?></h2>
+		<dl class="fictop-dashboard-numbers">
+			<div><dt><?php esc_html_e( 'visible stories', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['stories'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'chapters', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['chapters'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'views', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['views'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'comments', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['comments'] ) ); ?></dd></div>
+			<?php if ( $totals['rating'] > 0 ) : ?>
+				<div><dt><?php esc_html_e( 'average rating', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['rating'], 1 ) ); ?></dd></div>
+			<?php endif; ?>
+		</dl>
+	</section>
+<?php endif; ?>
+
+<?php if ( $series_enabled ) : ?>
+	<?php $other_entries = Fictop_Series::get_author_entries( $user_id, Fictop_Series::STATUS_ACCEPTED ); ?>
+	<section id="my-series" aria-labelledby="series-heading">
+		<h2 id="series-heading"><?php esc_html_e( 'My series', 'fictopolis' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Different stories that are read in order. For the universe, use the fandom.', 'fictopolis' ); ?></p>
+		<ul class="fictop-rows">
+			<?php foreach ( Fictop_Series::get_user_series( $user_id ) as $series ) : ?>
+				<?php $series_story_ids = Fictop_Series::get_visible_story_ids( $series->ID ); ?>
+				<li class="fictop-row">
+					<span class="fictop-row-cover" aria-hidden="true"><?php echo $series_story_ids ? fictop_get_story_cover_html( $series_story_ids[0], '44px' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
+					<div class="fictop-row-text">
+						<a href="<?php echo esc_url( get_permalink( $series ) ); ?>"><?php echo esc_html( $series->post_title ); ?></a>
+						<p>
+							<?php
+							/* translators: %s: number of stories */
+							echo esc_html( sprintf( _n( '%s story', '%s stories', count( $series_story_ids ), 'fictopolis' ), number_format_i18n( count( $series_story_ids ) ) ) );
+							?>
+						</p>
+					</div>
+					<?php if ( ! $is_banned_user ) : ?>
+						<a href="<?php echo esc_url( Fictop_URL_Manager::get_instance()->get_edit_url( 'series', $series->ID ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $series->post_title ); ?></span></a>
+					<?php endif; ?>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<?php if ( Fictop_Series::can_create( $user_id ) ) : ?>
+			<details class="fictop-dashboard-new">
+				<summary><?php esc_html_e( 'Create a series', 'fictopolis' ); ?></summary>
+				<form method="post" class="fictop-form-field fictop-inline-form">
+					<?php Fictop_Series::render_form_fields(); ?>
+					<label for="fictop_new_series_title"><?php esc_html_e( 'Title of the new series', 'fictopolis' ); ?></label>
+					<input type="text" id="fictop_new_series_title" name="fictop_series_title" class="fictop-input" maxlength="200" required>
+					<?php Fictop_Series::render_form_button( 'create', __( 'Create Series', 'fictopolis' ), 'dashicons-plus-alt' ); ?>
+				</form>
+			</details>
+		<?php endif; ?>
+
+		<?php if ( $other_entries ) : ?>
+			<h3><?php esc_html_e( 'Your stories in series of other people', 'fictopolis' ); ?></h3>
+			<ul class="fictop-rows">
+				<?php foreach ( $other_entries as $entry ) : ?>
+					<li class="fictop-row">
+						<div class="fictop-row-text">
+							<strong><?php echo esc_html( get_post_field( 'post_title', $entry->story_id ) ); ?></strong>
+							<p><?php echo esc_html( get_post_field( 'post_title', $entry->series_id ) ); ?></p>
+						</div>
+						<form method="post">
+							<?php
+							Fictop_Series::render_form_fields( $entry->series_id, $entry->story_id );
+							Fictop_Series::render_form_button( 'withdraw', __( 'Withdraw Story', 'fictopolis' ), 'dashicons-no-alt', 'small danger' );
+							?>
+						</form>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+	</section>
+<?php endif; ?>

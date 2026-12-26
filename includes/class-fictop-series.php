@@ -694,7 +694,7 @@ class Fictop_Series extends Fictop_Story_List {
 	private static function redirect( $series_id = 0, $fragment = '' ) {
 		$url = $series_id
 			? Fictop_URL_Manager::get_instance()->get_edit_url( 'series', $series_id ) . $fragment
-			: fictop_get_dashboard_url() . '#my-series';
+			: fictop_get_dashboard_url( 'write' ) . '#my-series';
 
 		wp_safe_redirect( $url );
 		exit;
@@ -736,7 +736,7 @@ class Fictop_Series extends Fictop_Story_List {
 			array(
 				'story_id'  => (int) $story_id,
 				'series_id' => (int) $series_id,
-				'post_url'  => $persistent ? fictop_get_dashboard_url() . '#series-invitations' : get_permalink( $series_id ),
+				'post_url'  => $persistent ? fictop_get_dashboard_url( 'write' ) . '#series-invitations' : get_permalink( $series_id ),
 			),
 			$persistent
 		);

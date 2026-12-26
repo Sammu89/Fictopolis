@@ -152,6 +152,7 @@ class Fictop_Core {
 		// Load Settings class (needed by cron jobs in all contexts)
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-settings.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-appearance.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-member-stats.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-home.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-display.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-system-pages.php';

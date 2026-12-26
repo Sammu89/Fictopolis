@@ -2072,14 +2072,14 @@
 	 */
 	function updateNotificationBadge(count) {
 		const badge = $('[data-badge-type="count"][data-badge-scope="notifications"]');
-		const heading = $('#notifications-heading');
+		const tab = $('[data-fictop-tab="notifications"]');
 
 		if (count > 0) {
 			if (badge.length) {
 				badge.text(count);
 			} else {
 				// Create badge if it doesn't exist
-				heading.append(`<span class="fictop-badge fictop-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="${escapeHtml(sprintf(
+				tab.append(`<span class="fictop-badge fictop-badge--count" data-badge-type="count" data-badge-scope="notifications" aria-label="${escapeHtml(sprintf(
 					/* translators: %d: number of notifications */
 					_n('%d unread notification', '%d unread notifications', count, 'fictopolis'),
 					count
@@ -2568,7 +2568,7 @@
 	'use strict';
 
 	function closeMenus(except) {
-		document.querySelectorAll('.fictop-actions-menu[open]').forEach(function(menu) {
+		document.querySelectorAll('.fictop-actions-menu[open], .fictop-more[open]').forEach(function(menu) {
 			if (menu !== except) {
 				menu.open = false;
 			}
@@ -2576,7 +2576,7 @@
 	}
 
 	document.addEventListener('click', function(event) {
-		var menu = event.target.closest('.fictop-actions-menu');
+		var menu = event.target.closest('.fictop-actions-menu, .fictop-more');
 		// A choice in the menu closes it too.
 		closeMenus(menu && event.target.closest('summary') ? menu : null);
 	});
@@ -2586,6 +2586,25 @@
 			closeMenus(null);
 		}
 	});
+})();
+
+/**
+ * Open the part of the account that a link points to. Not every browser does it.
+ */
+(function() {
+	'use strict';
+
+	function openTarget() {
+		var target = /^#[\w-]+$/.test(window.location.hash) && document.querySelector(window.location.hash);
+		var details = target && target.closest('.fictop-dashboard-account details');
+		if (details && !details.open) {
+			details.open = true;
+			details.scrollIntoView();
+		}
+	}
+
+	document.addEventListener('DOMContentLoaded', openTarget);
+	window.addEventListener('hashchange', openTarget);
 })();
 
 /**

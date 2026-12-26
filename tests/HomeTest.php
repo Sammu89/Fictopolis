@@ -74,22 +74,24 @@ class HomeTest extends Fictop_Test_Case {
 		$third     = $this->create_chapter( $story_id, 3 );
 		wp_set_current_user( $reader_id );
 
-		$this->assertSame( array(), Fictop_Home::get_next_chapter( 0 ) );
-		$this->assertSame( array(), Fictop_Home::get_next_chapter( $reader_id ) );
+		$this->assertSame( array(), Fictop_Member_Stats::get_unfinished( 0 ) );
+		$this->assertSame( array(), Fictop_Member_Stats::get_unfinished( $reader_id ) );
 
 		$this->mark_read( $reader_id, $second );
 		$this->assertSame(
 			array(
-				'story_id'   => $story_id,
-				'chapter_id' => $third,
-				'read'       => 1,
-				'total'      => 3,
+				array(
+					'story_id'   => $story_id,
+					'chapter_id' => $third,
+					'read'       => 1,
+					'total'      => 3,
+				),
 			),
-			Fictop_Home::get_next_chapter( $reader_id )
+			Fictop_Member_Stats::get_unfinished( $reader_id )
 		);
 
 		$this->mark_read( $reader_id, $third );
-		$this->assertSame( array(), Fictop_Home::get_next_chapter( $reader_id ) );
+		$this->assertSame( array(), Fictop_Member_Stats::get_unfinished( $reader_id ) );
 		$this->assertGreaterThan( 0, $first );
 	}
 

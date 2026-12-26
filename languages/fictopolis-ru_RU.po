@@ -47,12 +47,12 @@ msgstr "Цвета и шрифт"
 msgid "Layout"
 msgstr "Расположение"
 
-#: includes/class-fictop-core.php:2137
+#: includes/class-fictop-core.php:2141
 #: includes/shortcodes/class-fictop-shortcodes-search.php:893
-#: templates/template-dashboard.php:883
-#: templates/template-dashboard.php:987
-#: templates/template-dashboard.php:1006
-#: templates/template-dashboard.php:1035
+#: templates/dashboard/follows.php:39
+#: templates/dashboard/follows.php:58
+#: templates/dashboard/follows.php:87
+#: templates/dashboard/notifications.php:182
 msgid "Loading..."
 msgstr "Загрузка..."
 
@@ -156,19 +156,18 @@ msgstr "Выключить"
 #: includes/admin/class-fictop-custom-taxonomies-admin.php:188
 #: includes/admin/class-fictop-fandoms-admin.php:93
 #: includes/admin/class-fictop-fandoms-admin.php:275
-#: includes/admin/class-fictop-options-admin.php:843
-#: includes/class-fictop-admin.php:287
-#: includes/class-fictop-comments.php:286
+#: includes/admin/class-fictop-options-admin.php:894
+#: includes/class-fictop-admin.php:258
+#: includes/class-fictop-comments.php:287
 #: includes/class-fictop-messages-table.php:555
 #: includes/class-fictop-stories-table.php:106
 #: includes/class-fictop-stories-table.php:191
-#: includes/class-fictop-stories-table.php:639
-#: includes/functions.php:2519
-#: includes/functions.php:2631
+#: includes/class-fictop-stories-table.php:644
+#: includes/functions.php:2565
+#: includes/functions.php:2677
+#: templates/dashboard/write.php:224
 #: templates/modal-warnings.php:70
 #: templates/template-chapter-form.php:785
-#: templates/template-dashboard.php:551
-#: templates/template-dashboard.php:588
 #: templates/template-story-form.php:1233
 #: templates/template-story-form.php:1545
 #: templates/template-story-form.php:1565
@@ -200,8 +199,6 @@ msgstr "Ярлык"
 #: includes/class-fictop-taxonomies.php:241
 #: includes/class-fictop-taxonomies.php:242
 #: includes/shortcodes/class-fictop-shortcodes-search.php:421
-#: templates/template-dashboard.php:332
-#: templates/template-dashboard.php:476
 #: templates/template-series-form.php:57
 #: templates/template-story-form.php:633
 #: assets/js/fictop-search-bar-frontend.js:387
@@ -214,11 +211,6 @@ msgstr "Статус"
 #: includes/class-fictop-blocks-table.php:181
 #: includes/class-fictop-messages-table.php:125
 #: templates/template-collection-form.php:55
-#: templates/template-dashboard.php:334
-#: templates/template-dashboard.php:480
-#: templates/template-dashboard.php:646
-#: templates/template-dashboard.php:685
-#: templates/template-dashboard.php:724
 #: templates/template-series-form.php:58
 #: templates/template-story-form.php:1436
 #: templates/template-story-form.php:1500
@@ -231,20 +223,20 @@ msgstr "Действия"
 msgid "Select %s"
 msgstr "Выбрать «%s»"
 
-#: includes/class-fictop-comments.php:281
+#: includes/class-fictop-comments.php:282
 #: includes/class-fictop-stories-table.php:170
-#: includes/functions.php:3220
-#: includes/functions.php:3264
-#: includes/functions.php:3378
-#: includes/functions.php:3394
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:763
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:764
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1011
+#: includes/functions.php:3266
+#: includes/functions.php:3310
+#: includes/functions.php:3424
+#: includes/functions.php:3440
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:760
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:761
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1008
+#: templates/dashboard/account.php:21
+#: templates/dashboard/read.php:110
+#: templates/dashboard/write.php:214
+#: templates/dashboard/write.php:296
 #: templates/template-collection-view.php:45
-#: templates/template-dashboard.php:545
-#: templates/template-dashboard.php:577
-#: templates/template-dashboard.php:657
-#: templates/template-dashboard.php:736
 #: templates/template-series-view.php:41
 #: templates/template-story-form.php:1504
 #: templates/template-story-form.php:1550
@@ -524,20 +516,20 @@ msgstr "Выбрать показанные"
 msgid "Clear"
 msgstr "Очистить"
 
-#: includes/admin/class-fictop-export-import-admin.php:434
-#: includes/class-fictop-ajax-handlers.php:2160
-#: includes/class-fictop-core.php:2072
+#: includes/admin/class-fictop-export-import-admin.php:459
+#: includes/class-fictop-ajax-handlers.php:2171
+#: includes/class-fictop-core.php:2078
 #: includes/class-fictop-stories-table.php:334
-#: includes/handlers/class-fictop-story-handler.php:635
-#: includes/handlers/class-fictop-story-handler.php:906
-#: templates/template-chapter-form.php:441
+#: includes/handlers/class-fictop-story-handler.php:636
+#: includes/handlers/class-fictop-story-handler.php:907
+#: templates/dashboard/write.php:163
+#: templates/template-chapter-form.php:443
 #: templates/template-chapter-view.php:167
 #: templates/template-chapter-view.php:187
-#: templates/template-dashboard.php:493
 #: templates/template-series-form.php:127
 #: templates/template-story-form.php:408
 #: templates/template-story-form.php:1467
-#: assets/js/fictopolis-chapter-form.js:449
+#: assets/js/fictopolis-chapter-form.js:459
 msgid "Hidden"
 msgstr "Скрыта"
 
@@ -1011,17 +1003,17 @@ msgstr "Прежде чем продолжить, добавьте заметк�
 msgid "Confirm"
 msgstr "Подтвердить"
 
-#: includes/class-fictop-admin.php:362
-#: includes/class-fictop-ajax-handlers.php:2434
-#: includes/class-fictop-moderation.php:530
-#: templates/template-dashboard.php:366
+#: includes/class-fictop-admin.php:275
+#: includes/class-fictop-ajax-handlers.php:2445
+#: includes/class-fictop-moderation.php:470
+#: templates/dashboard/notifications.php:52
 msgid "Ignored"
 msgstr "Отклонено"
 
-#: includes/class-fictop-admin.php:363
-#: includes/class-fictop-ajax-handlers.php:2435
-#: includes/class-fictop-moderation.php:531
-#: templates/template-dashboard.php:367
+#: includes/class-fictop-admin.php:276
+#: includes/class-fictop-ajax-handlers.php:2446
+#: includes/class-fictop-moderation.php:471
+#: templates/dashboard/notifications.php:53
 msgid "Resolved"
 msgstr "Решено"
 
@@ -1843,9 +1835,8 @@ msgstr "Глава заблокирована."
 #: includes/class-fictop-core.php:2076
 #: includes/class-fictop-messages-table.php:397
 #: includes/class-fictop-stories-table.php:323
+#: templates/dashboard/write.php:159
 #: templates/template-chapter-form.php:440
-#: templates/template-dashboard.php:500
-#: templates/template-dashboard.php:511
 #: templates/template-story-form.php:404
 #: templates/template-story-form.php:1471
 msgid "Blocked"
@@ -1934,9 +1925,9 @@ msgstr "Модератор ответил о приостановке вашей
 msgid "Unread"
 msgstr "Не прочитано"
 
-#: includes/class-fictop-ajax-handlers.php:2436
-#: templates/template-dashboard.php:368
-#: assets/js/fictopolis-admin.js:257
+#: includes/class-fictop-ajax-handlers.php:2447
+#: templates/dashboard/notifications.php:54
+#: assets/js/fictopolis-admin.js:217
 msgid "Deleted"
 msgstr "Удалено"
 
@@ -2133,7 +2124,8 @@ msgstr "Вы делали это слишком часто. Попробуйте
 msgid "The imported stories are hidden. Check them and make them visible when you want."
 msgstr "Импортированные истории скрыты. Проверьте их и опубликуйте, когда захотите."
 
-#: includes/class-fictop-author-transfer.php:204
+#: includes/class-fictop-author-transfer.php:203
+#: templates/dashboard/account.php:98
 msgid "Take your stories with you"
 msgstr "Заберите свои истории с собой"
 
@@ -2316,9 +2308,6 @@ msgstr "Кто модерировал"
 #: includes/class-fictop-privacy.php:215
 #: includes/functions.php:1386
 #: templates/template-collection-form.php:122
-#: templates/template-dashboard.php:475
-#: templates/template-dashboard.php:644
-#: templates/template-dashboard.php:721
 #: templates/template-series-form.php:155
 #: templates/template-story-form.php:1433
 #: templates/template-story-form.php:1486
@@ -2387,10 +2376,8 @@ msgstr "Гость"
 #: includes/class-fictop-blocks-table.php:606
 #: includes/class-fictop-blocks-table.php:632
 #: includes/class-fictop-messages-table.php:365
-#: includes/class-fictop-moderation-table.php:318
-#: includes/class-fictop-moderation-table.php:319
-#: includes/class-fictop-moderation-table.php:490
-#: templates/template-dashboard.php:355
+#: includes/class-fictop-moderation-table.php:293
+#: templates/dashboard/notifications.php:41
 msgid "(Deleted)"
 msgstr "(Удалено)"
 
@@ -2635,7 +2622,6 @@ msgstr "Название нового сборника"
 
 #: includes/class-fictop-collections.php:482
 #: includes/class-fictop-privacy.php:217
-#: templates/template-dashboard.php:731
 msgid "Private"
 msgstr "Личный"
 
@@ -2941,13 +2927,11 @@ msgstr "Заблокировать главу"
 msgid "Change Story Author"
 msgstr "Сменить автора истории"
 
-#: includes/class-fictop-core.php:1321
+#: includes/class-fictop-core.php:1327
 #: includes/class-fictop-menu.php:111
-#: includes/functions.php:2861
-#: includes/functions.php:3345
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1021
-#: templates/template-dashboard.php:124
-#: templates/template-dashboard.php:203
+#: includes/functions.php:2907
+#: includes/functions.php:3330
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1018
 #: templates/template-edit-profile.php:88
 msgid "Edit Profile"
 msgstr "Изменить профиль"
@@ -3003,20 +2987,20 @@ msgstr "Ваша учётная запись приостановлена."
 msgid "You can view your content but cannot create or edit stories."
 msgstr "Вы можете просматривать свой контент, но не можете создавать и изменять истории."
 
-#: includes/class-fictop-core.php:1596
-#: includes/functions.php:6545
-#: templates/template-dashboard.php:559
+#: includes/class-fictop-core.php:1602
+#: includes/functions.php:6528
+#: templates/dashboard/write.php:194
 msgid "Messaging Unavailable"
 msgstr "Сообщения недоступны"
 
-#: includes/class-fictop-core.php:1607
-#: includes/class-fictop-core.php:1609
-#: includes/class-fictop-core.php:2040
-#: includes/functions.php:6555
-#: includes/functions.php:6557
-#: templates/template-dashboard.php:348
-#: templates/template-dashboard.php:568
-#: templates/template-dashboard.php:570
+#: includes/class-fictop-core.php:1613
+#: includes/class-fictop-core.php:1615
+#: includes/class-fictop-core.php:2046
+#: includes/functions.php:6538
+#: includes/functions.php:6540
+#: templates/dashboard/notifications.php:34
+#: templates/dashboard/write.php:203
+#: templates/dashboard/write.php:205
 msgid "Open Moderation Chat"
 msgstr "Открыть переписку с модерацией"
 
@@ -3062,13 +3046,13 @@ msgstr "Пояснение для автора (необязательно):"
 msgid "Add a short explanation for the author."
 msgstr "Напишите короткое пояснение для автора."
 
-#: includes/class-fictop-core.php:1767
-#: includes/class-fictop-core.php:1791
-#: includes/class-fictop-core.php:2041
-#: includes/functions.php:2719
-#: includes/functions.php:2812
-#: includes/functions.php:2880
-#: templates/template-dashboard.php:351
+#: includes/class-fictop-core.php:1773
+#: includes/class-fictop-core.php:1797
+#: includes/class-fictop-core.php:2047
+#: includes/functions.php:2765
+#: includes/functions.php:2858
+#: includes/functions.php:2926
+#: templates/dashboard/notifications.php:37
 msgid "Open Conversation"
 msgstr "Открыть переписку"
 
@@ -3237,24 +3221,24 @@ msgstr "Заблокировать: %s?"
 msgid "Unblock %s?"
 msgstr "Разблокировать: %s?"
 
-#: includes/class-fictop-core.php:2111
-#: templates/template-dashboard.php:958
+#: includes/class-fictop-core.php:2117
+#: templates/dashboard/follows.php:97
 msgid "No recent activity"
 msgstr "Недавних действий нет"
 
-#: includes/class-fictop-core.php:2112
-#: templates/template-dashboard.php:866
+#: includes/class-fictop-core.php:2118
+#: templates/dashboard/notifications.php:166
 msgid "Show more"
 msgstr "Показать ещё"
 
-#: includes/class-fictop-core.php:2113
+#: includes/class-fictop-core.php:2119
 #: includes/shortcodes/class-fictop-shortcodes-search.php:765
-#: templates/template-dashboard.php:870
+#: templates/dashboard/notifications.php:170
 msgid "Clear all"
 msgstr "Очистить все"
 
 #: includes/class-fictop-core.php:2120
-#: templates/template-dashboard.php:853
+#: templates/dashboard/notifications.php:152
 #: assets/js/fictopolis-frontend.js:2035
 msgid "Dismiss"
 msgstr "Закрыть"
@@ -3415,19 +3399,17 @@ msgstr "Создать учётную запись"
 #: includes/class-fictop-stories-table.php:72
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:270
 #: includes/shortcodes/class-fictop-shortcodes-search.php:717
-#: templates/template-dashboard.php:478
 #: templates/template-story-view.php:62
 msgid "Views"
 msgstr "Просмотры"
 
-#: includes/admin/class-fictop-start-admin.php:56
-#: includes/class-fictop-moderation-table.php:833
-#: includes/class-fictop-moderation.php:313
+#: includes/admin/class-fictop-start-admin.php:57
+#: includes/class-fictop-moderation-table.php:93
+#: includes/class-fictop-moderation.php:253
 #: includes/class-fictop-pieces.php:81
 #: includes/class-fictop-post-types.php:120
 #: includes/class-fictop-post-types.php:122
 #: includes/functions.php:1389
-#: templates/template-dashboard.php:477
 #: templates/template-story-form.php:1382
 #: templates/template-story-view.php:60
 #: templates/template-story-view.php:72
@@ -3984,12 +3966,11 @@ msgstr "Не удалось записать файл. Проверьте сво
 #: includes/class-fictop-fandoms.php:318
 #: includes/class-fictop-moderation-stamps.php:367
 #: includes/class-fictop-moderation-stamps.php:460
-#: includes/class-fictop-moderation.php:346
+#: includes/class-fictop-moderation.php:286
 #: includes/class-fictop-stories-table.php:299
 #: includes/class-fictop-wizard.php:927
 #: includes/fictop-story-card.php:1226
 #: includes/shortcodes/class-fictop-shortcodes-story.php:613
-#: templates/template-dashboard.php:492
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -4154,7 +4135,8 @@ msgid "The stories marked as featured, one at a time, with arrows to go through 
 msgstr "Избранные истории по одной, со стрелками для перехода между ними."
 
 #: includes/class-fictop-home.php:55
-#: includes/class-fictop-home.php:231
+#: includes/class-fictop-home.php:246
+#: templates/dashboard/read.php:25
 msgid "Continue reading"
 msgstr "Продолжить чтение"
 
@@ -4729,14 +4711,15 @@ msgstr "Написать историю"
 
 #: includes/class-fictop-menu.php:102
 #: includes/class-fictop-url-manager.php:1047
-#: includes/functions.php:2703
-#: includes/functions.php:2796
-#: includes/functions.php:3196
-#: includes/functions.php:3204
-#: includes/functions.php:3235
-#: includes/functions.php:3279
-#: includes/functions.php:3370
-#: includes/functions.php:3386
+#: includes/functions.php:2749
+#: includes/functions.php:2842
+#: includes/functions.php:3242
+#: includes/functions.php:3250
+#: includes/functions.php:3281
+#: includes/functions.php:3325
+#: includes/functions.php:3416
+#: includes/functions.php:3432
+#: templates/template-dashboard.php:130
 msgid "Dashboard"
 msgstr "Панель"
 
@@ -4989,9 +4972,11 @@ msgid "Moderated"
 msgstr "Проверено"
 
 #. translators: %s: time difference, such as "2 hours"
+#. translators: %s: time, such as "2 days"
 #: includes/class-fictop-moderation-stamps.php:469
-#: includes/class-fictop-moderation-table.php:740
+#: includes/class-fictop-moderation-table.php:503
 #: includes/class-fictop-stories-table.php:424
+#: templates/dashboard/read.php:64
 #, php-format
 msgid "%s ago"
 msgstr "%s назад"
@@ -5012,17 +4997,16 @@ msgstr "Действие"
 msgid "No reports found."
 msgstr "Жалобы не найдены."
 
-#: includes/class-fictop-moderation-table.php:513
+#: includes/class-fictop-moderation-table.php:285
 #: includes/class-fictop-pieces.php:55
 #: includes/class-fictop-post-types.php:55
 #: includes/class-fictop-post-types.php:57
 #: includes/class-fictop-privacy.php:180
 #: includes/class-fictop-privacy.php:203
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1132
 #: includes/shortcodes/class-fictop-shortcodes-stats.php:565
+#: templates/dashboard/notifications.php:40
 #: templates/template-collection-form.php:54
-#: templates/template-dashboard.php:355
-#: templates/template-dashboard.php:683
 #: templates/template-series-form.php:56
 msgid "Story"
 msgid_plural "Stories"
@@ -5030,16 +5014,16 @@ msgstr[0] "История"
 msgstr[1] "Истории"
 msgstr[2] "Истории"
 
-#: includes/class-fictop-moderation-table.php:516
+#: includes/class-fictop-moderation-table.php:286
 #: includes/class-fictop-pieces.php:134
 #: includes/class-fictop-post-types.php:121
 #: includes/class-fictop-post-types.php:123
 #: includes/class-fictop-url-schema.php:68
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1135
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:1132
 #: includes/shortcodes/class-fictop-shortcodes-navigation.php:268
 #: includes/shortcodes/class-fictop-shortcodes-stats.php:570
+#: templates/dashboard/notifications.php:40
 #: templates/template-chapter-form.php:493
-#: templates/template-dashboard.php:355
 msgid "Chapter"
 msgid_plural "Chapters"
 msgstr[0] "Глава"
@@ -5061,7 +5045,7 @@ msgstr "Изменить сборник"
 msgid "All types"
 msgstr "Все типы"
 
-#: includes/admin/class-fictop-docs-admin.php:100
+#: includes/admin/class-fictop-docs-admin.php:99
 #: includes/admin/class-fictop-start-admin.php:56
 #: includes/class-fictop-admin.php:108
 #: includes/class-fictop-moderation-table.php:92
@@ -5073,15 +5057,13 @@ msgstr "Все типы"
 #: includes/class-fictop-url-config.php:81
 #: includes/class-fictop-url-schema.php:48
 #: includes/class-fictop-wizard.php:1011
-#: includes/functions.php:3335
-#: includes/functions.php:3355
-#: includes/functions.php:3389
-#: includes/functions.php:3401
-#: includes/functions.php:3475
+#: includes/functions.php:3338
+#: includes/functions.php:3358
+#: includes/functions.php:3392
+#: includes/functions.php:3404
+#: includes/functions.php:3478
 #: templates/template-collection-form.php:47
 #: templates/template-collection-view.php:74
-#: templates/template-dashboard.php:645
-#: templates/template-dashboard.php:722
 #: templates/template-profile-view.php:53
 msgid "Stories"
 msgstr "Истории"
@@ -5858,8 +5840,8 @@ msgid "Add New Story"
 msgstr "Добавить новую историю"
 
 #: includes/class-fictop-post-types.php:62
+#: templates/dashboard/write.php:68
 #: templates/template-chapter-form.php:235
-#: templates/template-dashboard.php:236
 #: templates/template-story-form.php:102
 msgid "View Story"
 msgstr "Посмотреть историю"
@@ -5979,10 +5961,9 @@ msgstr "Список глав"
 msgid "Fanfiction story chapters"
 msgstr "Главы фанфиков"
 
-#: includes/admin/class-fictop-options-admin.php:197
+#: includes/admin/class-fictop-options-admin.php:333
 #: includes/class-fictop-post-types.php:187
 #: includes/class-fictop-url-schema.php:53
-#: templates/template-dashboard.php:684
 msgid "Series"
 msgstr "Серии"
 
@@ -6255,7 +6236,8 @@ msgid "Chapter Number"
 msgstr "Номер главы"
 
 #: includes/class-fictop-privacy.php:187
-#: templates/template-dashboard.php:782
+#: templates/dashboard/notifications.php:86
+#: templates/template-dashboard.php:73
 msgid "Notifications"
 msgstr "Уведомления"
 
@@ -6447,7 +6429,7 @@ msgstr "У этой истории нет автора, который мог б
 
 #. translators: 1: user name, 2: story title, 3: series title
 #: includes/class-fictop-series.php:421
-#: templates/template-dashboard.php:270
+#: templates/dashboard/write.php:102
 #, php-format
 msgid "%1$s is asking to add \"%2$s\" to the series \"%3$s\"."
 msgstr "%1$s предлагает добавить «%2$s» в серию «%3$s»."
@@ -6519,8 +6501,8 @@ msgstr "История убрана из серии."
 msgid "Series deleted. Its stories were kept."
 msgstr "Серия удалена. Истории сохранены."
 
-#: includes/class-fictop-series.php:730
-#: templates/template-dashboard.php:271
+#: includes/class-fictop-series.php:732
+#: templates/dashboard/write.php:103
 msgid "Someone"
 msgstr "Кто-то"
 
@@ -6978,7 +6960,6 @@ msgid "Chapter Count"
 msgstr "Глав"
 
 #: includes/class-fictop-stories-table.php:71
-#: templates/template-dashboard.php:722
 #: templates/template-story-form.php:1434
 #: templates/template-story-form.php:1489
 msgid "Visibility"
@@ -7012,7 +6993,8 @@ msgid "Make Visible"
 msgstr "Опубликовать"
 
 #: includes/class-fictop-stories-table.php:108
-#: includes/class-fictop-stories-table.php:627
+#: includes/class-fictop-stories-table.php:632
+#: templates/dashboard/write.php:218
 #: templates/template-story-form.php:1511
 #: templates/template-story-form.php:1557
 #: assets/js/fictopolis-form-modals.js:23
@@ -7036,13 +7018,14 @@ msgid "(no title)"
 msgstr "(без названия)"
 
 #: includes/class-fictop-stories-table.php:175
-#: templates/template-chapter-form.php:730
-#: templates/template-chapter-form.php:767
+#: templates/dashboard/write.php:213
+#: templates/template-chapter-form.php:732
+#: templates/template-chapter-form.php:769
 #: templates/template-story-form.php:1221
 #: templates/template-story-form.php:1507
 #: templates/template-story-form.php:1553
-#: assets/js/fictopolis-chapter-form.js:475
-#: assets/js/fictopolis-chapter-form.js:486
+#: assets/js/fictopolis-chapter-form.js:485
+#: assets/js/fictopolis-chapter-form.js:496
 #: assets/js/fictopolis-story-form.js:1312
 msgid "View"
 msgstr "Посмотреть"
@@ -7244,7 +7227,7 @@ msgstr "Выберите статус."
 msgid "Fandom Classification"
 msgstr "Классификация по фандомам"
 
-#: templates/template-dashboard.php:948
+#: templates/dashboard/account.php:89
 msgid "Save Settings"
 msgstr "Сохранить настройки"
 
@@ -7950,7 +7933,10 @@ msgstr[0] "%s скрытая история"
 msgstr[1] "%s скрытые истории"
 msgstr[2] "%s скрытых историй"
 
+#. translators: %s: number of stories
 #: includes/class-fictop-users-admin.php:348
+#: templates/dashboard/read.php:105
+#: templates/dashboard/write.php:291
 #, php-format
 msgid "%s story"
 msgid_plural "%s stories"
@@ -8291,8 +8277,8 @@ msgid "Completing setup..."
 msgstr "Завершение настройки..."
 
 #: includes/class-fictop-wizard.php:292
-#: includes/class-fictop-wizard.php:1266
-#: templates/template-dashboard.php:893
+#: includes/class-fictop-wizard.php:1233
+#: templates/dashboard/account.php:36
 msgid "Settings saved successfully!"
 msgstr "Настройки сохранены!"
 
@@ -8727,12 +8713,10 @@ msgstr "Испанский (Латинская Америка)"
 msgid "Posted"
 msgstr "Опубликована"
 
-#: includes/fictop-story-card.php:835
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:290
+#: includes/fictop-story-card.php:841
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:284
 #: includes/shortcodes/class-fictop-shortcodes-search.php:714
-#: templates/template-dashboard.php:332
-#: templates/template-dashboard.php:478
-#: templates/template-story-view.php:82
+#: templates/template-story-view.php:83
 msgid "Updated"
 msgstr "Обновлена"
 
@@ -9048,19 +9032,17 @@ msgstr "Удалить историю"
 msgid "Delete chapter"
 msgstr "Удалить главу"
 
-#: includes/functions.php:2694
-#: includes/functions.php:3331
-#: templates/template-dashboard.php:547
-#: templates/template-dashboard.php:579
+#: includes/functions.php:2740
+#: includes/functions.php:3316
 #: templates/template-story-form.php:1180
 #: templates/template-story-form.php:1385
 msgid "Add Chapter"
 msgstr "Добавить главу"
 
-#: includes/functions.php:2724
-#: includes/functions.php:2817
-#: includes/functions.php:2885
-#: templates/template-dashboard.php:555
+#: includes/functions.php:2770
+#: includes/functions.php:2863
+#: includes/functions.php:2931
+#: templates/dashboard/write.php:190
 msgid "Chat Closed"
 msgstr "Переписка закрыта"
 
@@ -9672,9 +9654,10 @@ msgstr "Дизлайк поставлен"
 msgid "Mark as Read"
 msgstr "Отметить прочитанным"
 
-#: includes/shortcodes/class-fictop-shortcodes-buttons.php:752
+#: includes/shortcodes/class-fictop-shortcodes-buttons.php:749
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:274
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:346
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:340
+#: templates/dashboard/read.php:71
 msgid "Read"
 msgstr "Прочитано"
 
@@ -10128,7 +10111,8 @@ msgstr "Следующая глава"
 msgid "No chapters available."
 msgstr "Нет доступных глав."
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:352
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:346
+#: templates/dashboard/write.php:267
 msgid "views"
 msgstr "просмотр ||| просмотра ||| просмотров"
 
@@ -10140,7 +10124,8 @@ msgstr "слово ||| слова ||| слов"
 msgid "likes"
 msgstr "лайк ||| лайка ||| лайков"
 
-#: includes/shortcodes/class-fictop-shortcodes-navigation.php:369
+#: includes/shortcodes/class-fictop-shortcodes-navigation.php:363
+#: templates/dashboard/write.php:268
 msgid "comments"
 msgstr "комментарий ||| комментария ||| комментариев"
 
@@ -10271,13 +10256,13 @@ msgid "Stories pagination"
 msgstr "Страницы историй"
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:872
-#: templates/template-dashboard.php:607
+#: templates/dashboard/write.php:244
 #: templates/template-user-list.php:129
 msgid "&laquo; Previous"
 msgstr "&laquo; Назад"
 
 #: includes/shortcodes/class-fictop-shortcodes-search.php:873
-#: templates/template-dashboard.php:608
+#: templates/dashboard/write.php:245
 #: templates/template-user-list.php:130
 msgid "Next &raquo;"
 msgstr "Далее &raquo;"
@@ -10485,7 +10470,7 @@ msgid "Take your story out of this collection? Its owner cannot add it again."
 msgstr "Убрать вашу историю из этого сборника? Владелец сборника не сможет добавить её снова."
 
 #: includes/shortcodes/class-fictop-shortcodes-story.php:549
-#: templates/template-dashboard.php:696
+#: templates/dashboard/write.php:325
 msgid "Withdraw Story"
 msgstr "Убрать историю"
 
@@ -10568,47 +10553,42 @@ msgstr "Недавно прочитанное"
 msgid "Read %s ago"
 msgstr "Прочитано %s назад"
 
-#: templates/template-dashboard.php:889
-msgid "Notification Settings"
-msgstr "Настройки уведомлений"
-
-#: templates/template-dashboard.php:900
+#: templates/dashboard/account.php:56
 msgid "Email Notifications"
 msgstr "Уведомления по эл. почте"
 
-#: templates/template-dashboard.php:904
+#: templates/dashboard/account.php:45
 msgid "Followed stories: new chapters and status changes"
 msgstr "Мои подписки на истории: новые главы и изменения статуса"
 
-#: templates/template-dashboard.php:908
+#: templates/dashboard/account.php:46
 msgid "Followed chapters: chapter content updates"
 msgstr "Главы, на которые вы подписаны: обновления текста"
 
-#: templates/template-dashboard.php:912
+#: templates/dashboard/account.php:47
 msgid "Followed authors: new stories and chapter updates"
 msgstr "Авторы, на которых вы подписаны: новые истории и обновления глав"
 
-#: templates/template-dashboard.php:922
-#: templates/template-dashboard.php:934
+#: templates/dashboard/account.php:49
+#: templates/dashboard/account.php:75
 msgid "New comments on my stories and replies to my comments"
 msgstr "Новые комментарии к моим историям и ответы на мои комментарии"
 
-#: templates/template-dashboard.php:926
+#: templates/dashboard/account.php:67
 msgid "Dashboard Notifications"
 msgstr "Уведомления в панели"
 
-#: templates/template-dashboard.php:930
+#: templates/dashboard/account.php:71
 msgid "New chapter updates"
 msgstr "Новые главы"
 
-#: templates/template-dashboard.php:938
+#: templates/dashboard/account.php:79
 msgid "Story update notifications"
 msgstr "Обновления историй"
 
 #. translators: %d: number of notifications
-#: templates/template-dashboard.php:784
 #: assets/js/fictopolis-frontend.js:2084
-#, php-format,js-format
+#, js-format
 msgid "%d unread notification"
 msgid_plural "%d unread notifications"
 msgstr[0] "%d непрочитанное уведомление"
@@ -11098,237 +11078,147 @@ msgstr "В панели находятся ваши истории, уведом
 msgid "Access Denied: You do not have permission to view the author dashboard."
 msgstr "Доступ запрещён: у вас нет прав на просмотр панели автора."
 
-#. translators: %s: User display name
-#: templates/template-dashboard.php:100
-#, php-format
-msgid "Welcome back, %s!"
-msgstr "С возвращением, %s!"
-
-#. translators: %s: registration date
-#: templates/template-dashboard.php:109
-#, php-format
-msgid "Joined %s"
-msgstr "На сайте с %s"
-
-#: templates/template-dashboard.php:119
-msgid "View Profile"
-msgstr "Посмотреть профиль"
-
-#: templates/template-dashboard.php:137
-msgid "Your Statistics"
-msgstr "Ваша статистика"
-
-#: templates/template-dashboard.php:146
-msgid "Total Stories"
-msgstr "Всего историй"
-
-#: templates/template-dashboard.php:157
-msgid "Total Chapters"
-msgstr "Всего глав"
-
-#: templates/template-dashboard.php:168
-msgid "Total Views"
-msgstr "Всего просмотров"
-
-#: templates/template-dashboard.php:180
-#: templates/template-dashboard.php:965
+#: templates/dashboard/follows.php:18
 msgid "Followed Stories"
 msgstr "Мои подписки на истории"
 
-#: templates/template-dashboard.php:189
-msgid "Quick Actions"
-msgstr "Быстрые действия"
-
 #. translators: %s: story title
-#: templates/template-dashboard.php:194
 #: templates/template-story-form.php:398
 msgid "Create New Story"
 msgstr "Создать новую историю"
 
-#: templates/template-dashboard.php:199
-msgid "View My Stories"
-msgstr "Смотреть мои истории"
-
-#: templates/template-dashboard.php:213
+#: templates/dashboard/write.php:45
 msgid "Pending Co-Author Invitations"
 msgstr "Ожидающие приглашения в соавторы"
 
 #. translators: 1: inviter display name, 2: story title with link.
-#: templates/template-dashboard.php:230
+#: templates/dashboard/write.php:62
 #, php-format
 msgid "%1$s invited you to co-author %2$s."
 msgstr "%1$s приглашает вас стать соавтором истории %2$s."
 
-#: templates/template-dashboard.php:241
-#: templates/template-dashboard.php:284
+#: templates/dashboard/write.php:73
+#: templates/dashboard/write.php:116
 msgid "Accept"
 msgstr "Принять"
 
-#: templates/template-dashboard.php:244
-#: templates/template-dashboard.php:285
+#: templates/dashboard/write.php:76
+#: templates/dashboard/write.php:117
 msgid "Refuse"
 msgstr "Отклонить"
 
-#: templates/template-dashboard.php:247
-#: templates/template-dashboard.php:286
+#: templates/dashboard/write.php:79
+#: templates/dashboard/write.php:118
 msgid "Refuse & Block"
 msgstr "Отклонить и заблокировать"
 
-#: templates/template-dashboard.php:258
+#: templates/dashboard/write.php:90
 msgid "Pending Series Invitations"
 msgstr "Ожидающие приглашения в серии"
 
-#: templates/template-dashboard.php:278
+#: templates/dashboard/write.php:110
 #: templates/template-series-form.php:43
 msgid "View Series"
 msgstr "Посмотреть серию"
 
-#: templates/template-dashboard.php:316
-msgid "Moderation Messages"
-msgstr "Сообщения модерации"
-
-#. translators: %d: number of conversations
-#: templates/template-dashboard.php:318
-#, php-format
-msgid "%d unread conversation"
-msgid_plural "%d unread conversations"
-msgstr[0] "%d непрочитанная переписка"
-msgstr[1] "%d непрочитанные переписки"
-msgstr[2] "%d непрочитанных переписок"
-
-#: templates/template-dashboard.php:329
-msgid "Context"
-msgstr "Связанный контент"
-
-#: templates/template-dashboard.php:330
-msgid "Latest message"
-msgstr "Последнее сообщение"
-
-#: templates/template-dashboard.php:347
+#: templates/dashboard/notifications.php:33
 msgid "Moderation conversation"
 msgstr "Переписка с модерацией"
 
-#: templates/template-dashboard.php:350
+#: templates/dashboard/notifications.php:36
 msgid "Direct message from moderation"
 msgstr "Личное сообщение модерации"
 
-#: templates/template-dashboard.php:358
+#: templates/dashboard/notifications.php:44
 msgid "Account suspension"
 msgstr "Приостановка учётной записи"
 
-#: templates/template-dashboard.php:366
+#: templates/dashboard/account.php:101
+#: templates/dashboard/notifications.php:51
 msgid "Open"
 msgstr "Открыта"
 
-#: templates/template-dashboard.php:378
+#: templates/dashboard/notifications.php:62
 msgid "New"
 msgstr "Новое"
 
-#: templates/template-dashboard.php:396
+#: templates/dashboard/notifications.php:76
 msgid "View Messages"
 msgstr "Посмотреть сообщение"
 
-#: templates/template-dashboard.php:405
-msgid "No moderation conversations yet."
-msgstr "Переписки с модерацией пока нет."
-
-#: templates/template-dashboard.php:412
-msgid "Your Stories"
-msgstr "Ваши истории"
-
-#: templates/template-dashboard.php:507
+#: templates/dashboard/write.php:167
 msgid "Co-author"
 msgstr "Соавтор"
 
-#: templates/template-dashboard.php:525
-msgid "Suspended (read-only)"
-msgstr "Приостановлено (только чтение)"
-
-#: templates/template-dashboard.php:582
+#: templates/dashboard/write.php:221
 msgid "Are you sure you want to delete this story and all its chapters? This action cannot be undone."
 msgstr "Удалить эту историю и все её главы? Это действие нельзя отменить."
 
-#: templates/template-dashboard.php:616
+#: templates/dashboard/write.php:253
 msgid "You have not created any stories yet."
 msgstr "У вас пока нет историй."
 
-#: templates/template-dashboard.php:619
+#: templates/dashboard/write.php:255
 msgid "Create Your First Story"
 msgstr "Создайте первую историю"
 
-#: templates/template-dashboard.php:635
-msgid "Your Series"
-msgstr "Ваши серии"
-
-#: templates/template-dashboard.php:636
+#: templates/dashboard/write.php:280
 msgid "Different stories that are read in order. For the universe, use the fandom."
 msgstr "Разные истории, которые читают по порядку. Для общей вселенной используйте фандом."
 
-#: templates/template-dashboard.php:670
+#: templates/dashboard/write.php:306
 msgid "Title of the new series"
 msgstr "Название новой серии"
 
-#: templates/template-dashboard.php:672
+#: templates/dashboard/write.php:308
 msgid "Create Series"
 msgstr "Создать серию"
 
-#: templates/template-dashboard.php:677
+#: templates/dashboard/write.php:314
 msgid "Your stories in series of other people"
 msgstr "Ваши истории в чужих сериях"
 
-#: templates/template-dashboard.php:712
-msgid "Your Collections"
-msgstr "Ваши сборники"
-
-#: templates/template-dashboard.php:713
+#: templates/dashboard/read.php:94
 msgid "Lists of stories you like, by any author."
 msgstr "Списки понравившихся вам историй любых авторов."
 
-#: templates/template-dashboard.php:731
-msgid "Public"
-msgstr "Открытый"
-
-#: templates/template-dashboard.php:751
+#: templates/dashboard/read.php:122
 msgid "Create Collection"
 msgstr "Создать сборник"
 
-#: templates/template-dashboard.php:770
-msgid "Dashboard Sidebar"
-msgstr "Боковая панель"
-
-#: templates/template-dashboard.php:851
+#: templates/dashboard/notifications.php:151
 #: assets/js/fictopolis-frontend.js:2034
 msgid "Dismiss notification"
 msgstr "Закрыть уведомление"
 
-#: templates/template-dashboard.php:876
+#: templates/dashboard/notifications.php:176
 #: assets/js/fictopolis-frontend.js:2115
 msgid "No notifications"
 msgstr "Нет уведомлений"
 
-#: templates/template-dashboard.php:917
+#: templates/dashboard/account.php:48
 msgid "Followed series: new stories"
 msgstr "Серии, на которые вы подписаны: новые истории"
 
-#: templates/template-dashboard.php:942
+#: templates/dashboard/account.php:84
 msgid "New stories in followed series"
 msgstr "Новые истории в сериях, на которые я подписан(а)"
 
-#: templates/template-dashboard.php:955
+#: templates/dashboard/follows.php:94
 msgid "Recent Activity"
 msgstr "Недавние действия"
 
-#: templates/template-dashboard.php:982
-#: templates/template-dashboard.php:1001
-#: templates/template-dashboard.php:1030
+#: templates/dashboard/follows.php:35
+#: templates/dashboard/follows.php:54
+#: templates/dashboard/follows.php:83
 msgid "Show More"
 msgstr "Показать ещё"
 
-#: templates/template-dashboard.php:994
+#: templates/dashboard/follows.php:47
 msgid "Followed Series"
 msgstr "Мои подписки на серии"
 
-#: templates/template-dashboard.php:1013
+#: templates/dashboard/follows.php:66
 msgid "Bookmarked Chapters"
 msgstr "Главы в закладках"
 
@@ -12466,8 +12356,9 @@ msgid "No files were dropped"
 msgstr "Файл не перетащен"
 
 #. translators: %s: number of views
+#: templates/dashboard/write.php:148
 #: assets/js/fictopolis-interactions.js:106
-#, js-format
+#, js-format,php-format
 msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] "%s просмотр"
@@ -12661,7 +12552,8 @@ msgstr "Сохранить пароль"
 msgid "Your password was saved. You can log in now."
 msgstr "Ваш пароль сохранён. Теперь вы можете войти."
 
-#: templates/template-dashboard.php:128
+#: templates/dashboard/account.php:110
+#: templates/dashboard/account.php:113
 msgid "Log Out"
 msgstr "Выйти"
 
@@ -14060,6 +13952,7 @@ msgid "Ask a question"
 msgstr "Задать вопрос"
 
 #: includes/admin/class-fictop-start-admin.php:133
+#: templates/template-dashboard.php:124
 msgid "Write a story"
 msgstr "Написать историю"
 
@@ -14070,3 +13963,194 @@ msgstr "Вы тоже здесь пишете?"
 #: includes/admin/class-fictop-start-admin.php:140
 msgid "Your pages are on the site, like those of any author."
 msgstr "Ваши страницы находятся на сайте, как у любого автора."
+
+#: includes/handlers/class-fictop-story-handler.php:1099
+msgid "Only you see the story now."
+msgstr "Теперь историю видите только вы."
+
+#: templates/dashboard/account.php:18
+#: templates/dashboard/account.php:21
+msgid "My profile"
+msgstr "Мой профиль"
+
+#: templates/dashboard/account.php:19
+msgid "Name, picture and text about you."
+msgstr "Имя, изображение и текст о вас."
+
+#: templates/dashboard/account.php:28
+msgid "What I receive"
+msgstr "Что я получаю"
+
+#: templates/dashboard/account.php:29
+msgid "Emails and notifications about new chapters, comments and replies."
+msgstr "Письма и уведомления о новых главах, комментариях и ответах."
+
+#: templates/dashboard/account.php:31
+msgid "Choose"
+msgstr "Выбрать"
+
+#: templates/dashboard/account.php:99
+msgid "Save a copy, or bring the ones that you have on another site."
+msgstr "Сохраните копию или перенесите истории с другого сайта."
+
+#: templates/dashboard/account.php:111
+msgid "Ends the session on this device."
+msgstr "Завершает сеанс на этом устройстве."
+
+#: templates/dashboard/follows.php:14
+msgid "Back to Reading"
+msgstr "Назад к чтению"
+
+#: templates/dashboard/notifications.php:21
+msgid "Conversations with the moderators"
+msgstr "Переписка с модераторами"
+
+#: templates/dashboard/notifications.php:87
+msgid "Choose what I receive"
+msgstr "Выбрать, что получать"
+
+#: templates/dashboard/read.php:36
+msgid "The stories that you start show here, at the chapter where you stopped."
+msgstr "Здесь появляются начатые истории — с той главы, где вы остановились."
+
+#: templates/dashboard/read.php:37
+msgid "Find stories"
+msgstr "Найти истории"
+
+#: templates/dashboard/read.php:44
+msgid "New chapters"
+msgstr "Новые главы"
+
+#: templates/dashboard/read.php:45
+msgid "See all that I follow"
+msgstr "Все мои подписки"
+
+#: templates/dashboard/read.php:76
+msgid "When a story or an author that you follow has a new chapter, it shows here."
+msgstr "Когда у истории или автора, на которых вы подписаны, выходит новая глава, она появляется здесь."
+
+#: templates/dashboard/read.php:82
+msgid "My readings"
+msgstr "Моё чтение"
+
+#: templates/dashboard/read.php:84
+msgid "chapters read"
+msgstr "прочитано глав"
+
+#: templates/dashboard/read.php:85
+msgid "stories read to the end"
+msgstr "историй прочитано до конца"
+
+#: templates/dashboard/read.php:86
+msgid "words read"
+msgstr "прочитано слов"
+
+#: templates/dashboard/read.php:93
+msgid "My collections"
+msgstr "Мои коллекции"
+
+#: templates/dashboard/read.php:105
+msgid "only you see it"
+msgstr "видите только вы"
+
+#: templates/dashboard/read.php:105
+msgid "everyone can see it"
+msgstr "видят все"
+
+#: templates/dashboard/read.php:117
+msgid "Create a collection"
+msgstr "Создать коллекцию"
+
+#: templates/dashboard/write.php:128
+msgid "My stories"
+msgstr "Мои истории"
+
+#. translators: %s: number of chapters
+#: templates/dashboard/write.php:146
+#, php-format
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s глава"
+msgstr[1] "%s главы"
+msgstr[2] "%s глав"
+
+#. translators: %s: date
+#: templates/dashboard/write.php:150
+#, php-format
+msgid "updated on %s"
+msgstr "обновлена %s"
+
+#: templates/dashboard/write.php:209
+msgid "New chapter"
+msgstr "Новая глава"
+
+#: templates/dashboard/write.php:211
+msgid "More"
+msgstr "Ещё"
+
+#: templates/dashboard/write.php:218
+msgid "Make visible"
+msgstr "Сделать видимой"
+
+#: templates/dashboard/write.php:263
+msgid "My numbers"
+msgstr "Мои цифры"
+
+#: templates/dashboard/write.php:265
+msgid "visible stories"
+msgstr "видимых историй"
+
+#: templates/dashboard/write.php:266
+msgid "chapters"
+msgstr "глав"
+
+#: templates/dashboard/write.php:270
+msgid "average rating"
+msgstr "средняя оценка"
+
+#: templates/dashboard/write.php:279
+msgid "My series"
+msgstr "Мои серии"
+
+#: templates/dashboard/write.php:303
+msgid "Create a series"
+msgstr "Создать серию"
+
+#: templates/template-dashboard.php:71
+msgid "Reading"
+msgstr "Чтение"
+
+#: templates/template-dashboard.php:72
+msgid "Writing"
+msgstr "Творчество"
+
+#: templates/template-dashboard.php:74
+msgid "Account"
+msgstr "Аккаунт"
+
+#. translators: %s: name of the member
+#: templates/template-dashboard.php:110
+#, php-format
+msgid "Hello, %s"
+msgstr "Здравствуйте, %s"
+
+#. translators: %s: number of chapters
+#: templates/template-dashboard.php:117
+#, php-format
+msgid "%s new chapter in what you follow"
+msgid_plural "%s new chapters in what you follow"
+msgstr[0] "%s новая глава в ваших подписках"
+msgstr[1] "%s новые главы в ваших подписках"
+msgstr[2] "%s новых глав в ваших подписках"
+
+#: templates/template-dashboard.php:126
+msgid "See my profile"
+msgstr "Мой профиль на сайте"
+
+#: templates/template-dashboard.php:144
+msgid "The moderators wrote to you."
+msgstr "Модераторы написали вам."
+
+#: templates/template-dashboard.php:145
+msgid "Read the message"
+msgstr "Прочитать сообщение"
