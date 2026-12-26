@@ -84,10 +84,10 @@ class RegistrationTest extends Fictop_Test_Case {
 	public function test_form_shows_recaptcha_only_with_keys() {
 		update_option( 'users_can_register', 1 );
 		wp_set_current_user( 0 );
-		$this->assertStringNotContainsString( 'data-fictop-recaptcha', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringNotContainsString( 'data-fictop-recaptcha', do_shortcode( '[fic-register-form]' ) );
 
 		$this->set_recaptcha( true );
-		$this->assertStringContainsString( 'data-fictop-recaptcha="normal"', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringContainsString( 'data-fictop-recaptcha="normal"', do_shortcode( '[fic-register-form]' ) );
 		$this->assertStringContainsString( '"siteKey":"site","type":"visible"', wp_scripts()->get_data( 'fictopolis-recaptcha', 'data' ) );
 	}
 
@@ -133,7 +133,7 @@ class RegistrationTest extends Fictop_Test_Case {
 		}
 
 		wp_set_current_user( $reader );
-		$html = do_shortcode( '[user-reading-history]' );
+		$html = do_shortcode( '[fic-reading-history]' );
 		$this->assertStringContainsString( '2 days', $html );
 		$this->assertStringContainsString( '1 hour', $html );
 		$this->assertLessThan( strpos( $html, get_permalink( $first ) ), strpos( $html, get_permalink( $second ) ) );

@@ -969,10 +969,10 @@ Wrap the existing delete form with:
 
 **File:** `includes/shortcodes/class-fictop-shortcodes-author.php`
 
-### New shortcode: `[author-coauthored-stories]`
+### New shortcode: `[fic-author-coauthored-stories]`
 Register alongside existing shortcodes (~line 32):
 ```php
-add_shortcode( 'author-coauthored-stories', array( __CLASS__, 'coauthored_stories' ) );
+add_shortcode( 'fic-author-coauthored-stories', array( __CLASS__, 'coauthored_stories' ) );
 ```
 
 Implementation:
@@ -1044,15 +1044,15 @@ In `fictop_get_default_profile_view_template()`, add the co-authored stories sec
 ```html
 <div class="fictop-profile-stories">
     <h2>Stories</h2>
-    [author-story-list]
+    [fic-author-story-list]
 </div>
 
 <div class="fictop-profile-coauthored-stories">
-    [author-coauthored-stories]
+    [fic-author-coauthored-stories]
 </div>
 ```
 
-The `[author-coauthored-stories]` shortcode renders nothing when disabled or no results, so it's safe to always include.
+The `[fic-author-coauthored-stories]` shortcode renders nothing when disabled or no results, so it's safe to always include.
 
 **Note:** The shortcode renders its own `<h2>Co-Authored Stories</h2>` header only when there are results.
 
@@ -1060,7 +1060,7 @@ The `[author-coauthored-stories]` shortcode renders nothing when disabled or no 
 
 ## 14. Display Changes
 
-### 14a. Story view — `[story-author-link]` shortcode
+### 14a. Story view — `[fic-story-author]` shortcode
 
 **File:** `includes/shortcodes/class-fictop-shortcodes-story.php`
 
@@ -1404,11 +1404,11 @@ if ( class_exists( 'Fictop_Search_Index' ) ) {
 | `includes/class-fictop-search-index.php` | Add co-author names to `build_index_text()` + store co-author IDs/names in `update_index()` |
 | `templates/template-story-form.php` | Add co-author autocomplete field UI |
 | `templates/template-dashboard.php` | Add invitation section + include co-authored stories in table + badge + hide delete |
-| `includes/shortcodes/class-fictop-shortcodes-author.php` | Add `[author-coauthored-stories]` shortcode |
+| `includes/shortcodes/class-fictop-shortcodes-author.php` | Add `[fic-author-coauthored-stories]` shortcode |
 | `includes/shortcodes/class-fictop-shortcodes-story.php` | Modify `story_author_link()` to include co-authors |
 | `includes/functions.php` | Update story card preload + card rendering to use index-cached co-author data |
 | `assets/css/fictopolis-frontend.css` | Co-author field, badge, and invitation styling |
-| `templates/template-profile-view.php` | Add `[author-coauthored-stories]` to default template |
+| `templates/template-profile-view.php` | Add `[fic-author-coauthored-stories]` to default template |
 
 ---
 

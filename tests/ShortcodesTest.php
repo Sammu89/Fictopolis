@@ -65,7 +65,7 @@ class ShortcodesTest extends Fictop_Test_Case {
 
 	public function test_templates_and_help_only_name_shortcodes_that_exist() {
 		// The page templates replace the action buttons themselves.
-		$known = array_merge( self::get_own_tags(), array( 'fictopolis-action-buttons', 'content-actions' ) );
+		$known = array_merge( self::get_own_tags(), array( 'fic-action-buttons', 'content-actions' ) );
 		$files = array_merge(
 			glob( FICTOP_PLUGIN_DIR . 'templates/*.php' ),
 			array(
@@ -79,7 +79,7 @@ class ShortcodesTest extends Fictop_Test_Case {
 
 		$count = 0;
 		foreach ( $files as $file ) {
-			preg_match_all( '/\[((?:fictop|fictopolis|story|chapter|chapters|author|user|url|edit|comment|comments|more)-[a-z-]+)[\] ]/', file_get_contents( $file ), $matches );
+			preg_match_all( '/\[(fic-[a-z-]+)[\] ]/', file_get_contents( $file ), $matches );
 			foreach ( $matches[1] as $tag ) {
 				$this->assertContains( $tag, $known, basename( $file ) );
 				$count++;
@@ -101,16 +101,16 @@ class ShortcodesTest extends Fictop_Test_Case {
 
 		$this->open_profile( 'maria' );
 
-		$this->assertSame( '1', self::get_text( 'author-story-count' ) );
-		$this->assertSame( '2', self::get_text( 'author-total-chapters' ) );
-		$this->assertSame( '300', self::get_text( 'author-total-words' ) );
-		$this->assertSame( '0', self::get_text( 'author-total-views' ) );
-		$this->assertMatchesRegularExpression( '/1\s*Story\s*2\s*Chapters\s*0\s*Views/', self::get_text( 'author-stats' ) );
-		foreach ( array( 'author-story-list', 'author-ongoing-stories' ) as $tag ) {
+		$this->assertSame( '1', self::get_text( 'fic-author-story-count' ) );
+		$this->assertSame( '2', self::get_text( 'fic-author-chapter-count' ) );
+		$this->assertSame( '300', self::get_text( 'fic-author-word-count' ) );
+		$this->assertSame( '0', self::get_text( 'fic-author-view-count' ) );
+		$this->assertMatchesRegularExpression( '/1\s*Story\s*2\s*Chapters\s*0\s*Views/', self::get_text( 'fic-author-stats' ) );
+		foreach ( array( 'fic-author-story-list', 'fic-author-ongoing-stories' ) as $tag ) {
 			$this->assertStringContainsString( 'Maria story', do_shortcode( "[$tag]" ), $tag );
 			$this->assertStringNotContainsString( 'Boss story', do_shortcode( "[$tag]" ), $tag );
 		}
-		$this->assertStringContainsString( 'width=\'200\'', do_shortcode( '[author-avatar size="200"]' ) );
+		$this->assertStringContainsString( 'width=\'200\'', do_shortcode( '[fic-author-avatar size="200"]' ) );
 	}
 
 	public function test_profile_of_a_member_without_stories_shows_zero() {
@@ -120,7 +120,7 @@ class ShortcodesTest extends Fictop_Test_Case {
 
 		$this->open_profile( 'maria' );
 
-		$this->assertMatchesRegularExpression( '/0\s*Stories\s*0\s*Chapters\s*0\s*Views/', self::get_text( 'author-stats' ) );
+		$this->assertMatchesRegularExpression( '/0\s*Stories\s*0\s*Chapters\s*0\s*Views/', self::get_text( 'fic-author-stats' ) );
 	}
 
 	public function test_numbers_follow_what_the_author_publishes() {
@@ -129,14 +129,14 @@ class ShortcodesTest extends Fictop_Test_Case {
 		$this->create_chapter( $story_id, 1 );
 		$GLOBALS['post'] = get_post( $story_id );
 
-		$tags = array( 'author-story-count', 'author-total-chapters', 'author-total-words', 'story-chapters', 'story-word-count-estimate' );
+		$tags = array( 'fic-author-story-count', 'fic-author-chapter-count', 'fic-author-word-count', 'fic-story-chapter-count', 'fic-story-word-count' );
 		$this->assertSame( array( '1', '1', '150', '1', '150' ), array_map( array( __CLASS__, 'get_text' ), $tags ) );
-		$this->assertStringNotContainsString( 'Second story', do_shortcode( '[author-story-list]' ) );
+		$this->assertStringNotContainsString( 'Second story', do_shortcode( '[fic-author-story-list]' ) );
 
 		$chapter_id = $this->create_chapter( $story_id, 2 );
 		$this->create_chapter( $this->create_story( $author, 'Second story' ), 1 );
 		$this->assertSame( array( '2', '3', '450', '2', '300' ), array_map( array( __CLASS__, 'get_text' ), $tags ) );
-		$this->assertStringContainsString( 'Second story', do_shortcode( '[author-story-list]' ) );
+		$this->assertStringContainsString( 'Second story', do_shortcode( '[fic-author-story-list]' ) );
 
 		wp_delete_post( $chapter_id, true );
 		$this->assertSame( array( '2', '2', '300', '1', '150' ), array_map( array( __CLASS__, 'get_text' ), $tags ) );
@@ -150,10 +150,10 @@ class ShortcodesTest extends Fictop_Test_Case {
 		$GLOBALS['post'] = get_post( $story_id );
 
 		wp_set_current_user( $author );
-		$this->assertSame( '2', self::get_text( 'story-chapters' ) );
+		$this->assertSame( '2', self::get_text( 'fic-story-chapter-count' ) );
 
 		wp_set_current_user( 0 );
-		$this->assertSame( '1', self::get_text( 'story-chapters' ) );
+		$this->assertSame( '1', self::get_text( 'fic-story-chapter-count' ) );
 	}
 
 	public function test_comments_show_nothing_on_the_wrong_page() {
@@ -162,11 +162,11 @@ class ShortcodesTest extends Fictop_Test_Case {
 		$chapter_id = $this->create_chapter( $story_id );
 
 		$GLOBALS['post'] = get_post( $chapter_id );
-		$this->assertSame( '', do_shortcode( '[story-comments]' ) );
-		$this->assertNotSame( '', do_shortcode( '[chapter-comments]' ) );
+		$this->assertSame( '', do_shortcode( '[fic-story-comments]' ) );
+		$this->assertNotSame( '', do_shortcode( '[fic-chapter-comments]' ) );
 
 		$GLOBALS['post'] = get_post( $story_id );
-		$this->assertSame( '', do_shortcode( '[chapter-comments]' ) );
-		$this->assertNotSame( '', do_shortcode( '[story-comments]' ) );
+		$this->assertSame( '', do_shortcode( '[fic-chapter-comments]' ) );
+		$this->assertNotSame( '', do_shortcode( '[fic-story-comments]' ) );
 	}
 }

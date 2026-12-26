@@ -16,4 +16,4 @@ fictop_render_breadcrumb( 'stories' );
 	<h1 class="fictop-title fictop-page-title"><?php echo esc_html( get_the_title() ); ?></h1>
 </header>
 <?php
-echo do_shortcode( '[fictop-search-bar][fictop-story-archive]' );
+echo do_shortcode( '[fic-search-bar][fic-search-results]' );

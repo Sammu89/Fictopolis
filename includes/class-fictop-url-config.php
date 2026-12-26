@@ -213,7 +213,7 @@ class Fictop_URL_Config {
 		$choices = array(
 			'fictopolis_page'   => array( __( 'The home page of Fictopolis', 'fictopolis' ), __( 'Made of blocks: featured stories, recently updated, most followed, a search and a button to see all the stories. You choose the blocks and their order.', 'fictopolis' ) ),
 			'stories'           => array( __( 'The list of all the stories', 'fictopolis' ), __( 'Visitors go straight to the list, with the advanced search at the top.', 'fictopolis' ) ),
-			'page'              => array( __( 'A page that you already have', 'fictopolis' ), __( 'One that you wrote in WordPress. To show the blocks of Fictopolis in it, write [fictop-home] where you want them.', 'fictopolis' ) ),
+			'page'              => array( __( 'A page that you already have', 'fictopolis' ), __( 'One that you wrote in WordPress. To show the blocks of Fictopolis in it, write [fic-home] where you want them.', 'fictopolis' ) ),
 			'wordpress_archive' => array( __( 'The posts of WordPress', 'fictopolis' ), __( 'For a site that is mostly a blog. The stories stay one click away, in the menu.', 'fictopolis' ) ),
 		);
 		if ( ! $pages ) {

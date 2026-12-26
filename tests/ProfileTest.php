@@ -45,6 +45,27 @@ class ProfileTest extends Fictop_Test_Case {
 		}
 	}
 
+	public function test_reading_history_only_shows_to_its_person() {
+		$chapters = Fictop_Shortcodes_Navigation::get_story_chapters( $this->story_id );
+		foreach ( array( $this->author_id, $this->reader_id ) as $user_id ) {
+			$GLOBALS['wpdb']->insert(
+				$GLOBALS['wpdb']->prefix . 'fictop_interactions',
+				array(
+					'user_id'          => $user_id,
+					'chapter_id'       => $chapters[0]->ID,
+					'interaction_type' => 'read',
+				)
+			);
+		}
+
+		$this->assertStringContainsString( 'tab=history', $this->render( $this->author_id ) );
+		$this->assertStringContainsString( 'Read ', $this->render( $this->author_id, 'history' ) );
+		foreach ( array( $this->reader_id, 0 ) as $user_id ) {
+			$this->assertStringNotContainsString( 'tab=history', $this->render( $user_id ) );
+			$this->assertStringNotContainsString( 'Read 1', $this->render( $user_id, 'history' ) );
+		}
+	}
+
 	public function test_moderators_do_not_moderate_themselves() {
 		get_userdata( $this->author_id )->set_role( 'fictopolis_moderator' );
 		$this->assertStringNotContainsString( 'fictop-message-mod-btn', $this->render( $this->author_id ) );
@@ -61,8 +82,8 @@ class ProfileTest extends Fictop_Test_Case {
 				'user_registered' => '2025-11-21 10:00:00',
 			)
 		);
-		$this->assertSame( '1 story · 1 chapter · 0 views · here since November 2025', wp_strip_all_tags( do_shortcode( '[author-summary author_id="' . $this->author_id . '"]' ) ) );
-		$this->assertStringStartsWith( 'here since', wp_strip_all_tags( do_shortcode( '[author-summary author_id="' . $this->reader_id . '"]' ) ), 'A person without stories has no zeros.' );
+		$this->assertSame( '1 story · 1 chapter · 0 views · here since November 2025', wp_strip_all_tags( do_shortcode( '[fic-author-summary author_id="' . $this->author_id . '"]' ) ) );
+		$this->assertStringStartsWith( 'here since', wp_strip_all_tags( do_shortcode( '[fic-author-summary author_id="' . $this->reader_id . '"]' ) ), 'A person without stories has no zeros.' );
 	}
 
 	public function test_tabs_show_series_and_only_public_collections() {

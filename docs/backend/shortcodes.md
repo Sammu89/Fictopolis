@@ -2,135 +2,134 @@ This list contains every shortcode tag registered in the plugin.
 
 - Some shortcodes only show output in the right context (for example, on a story page, chapter page, or when logged in).
 - Some shortcodes return nothing when there is no data to show.
-- ** [story-{taxonomy-slug}] ** is dynamic and is created automatically for each active custom taxonomy.
+- ** [fic-story-custom-{taxonomy-slug}] ** is dynamic and is created automatically for each active custom taxonomy.
 
 ## Story and Chapter Content
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fictop-story-title] | Shows the parent story title. On story/chapter pages it can also include the author/date meta and edit/status area. |
-| [fictop-chapter-title] | Shows the chapter title, or falls back to Prologue/Chapter N/Epilogue when no custom title exists. |
-| [fictop-chapter-published] | Shows the chapter publish date. |
-| [fictop-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
-| [fictop-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
-| [fictop-chapter-image] | Shows the chapter image if one is set. |
-| [chapter-label] | Shows "Chapter 1", "Prologue" or "Epilogue" when the chapter also has a title. |
-| [chapter-length] | Shows the number of words and the reading time of the chapter. |
-| [chapter-translations] | Shows available translated versions of the current chapter (single link or language dropdown). |
+| [fic-story-title] | Shows the parent story title. On story/chapter pages it can also include the author/date meta and edit/status area. |
+| [fic-chapter-title] | Shows the chapter title, or falls back to Prologue/Chapter N/Epilogue when no custom title exists. |
+| [fic-chapter-published] | Shows the chapter publish date. |
+| [fic-chapter-updated] | Shows the chapter last-updated date (only when meaningfully different from publish date). |
+| [fic-chapter-content] | Shows the full chapter body content, including normal WordPress content formatting. |
+| [fic-chapter-image] | Shows the chapter image if one is set. |
+| [fic-chapter-label] | Shows "Chapter 1", "Prologue" or "Epilogue" when the chapter also has a title. |
+| [fic-chapter-length] | Shows the number of words and the reading time of the chapter. |
+| [fic-chapter-translations] | Shows available translated versions of the current chapter (single link or language dropdown). |
 
 ## Story Metadata and Presentation
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [story-author-link] | Shows linked author name(s), including accepted co-authors when enabled. |
-| [story-intro] | Shows the story introduction/excerpt, with optional author notes placement. |
-| [story-genres-pills] | Shows story genres as pill-style linked badges. |
-| [story-fandoms] | Shows fandom labels (or Original Work when marked as original). |
-| [story-language] | Shows the story language label. |
-| [story-status] | Shows a status badge (for example Ongoing/Completed, depending on taxonomy terms). |
-| [story-publication-date] | Shows story publication date. |
-| [story-last-updated] | Shows story last modified date. |
-| [story-word-count-estimate] | Shows total estimated words across published chapters. |
-| [story-chapters] | Shows number of published chapters. |
-| [story-views] | Shows story total views. |
-| [story-likes] | Shows story total likes. |
-| [story-is-featured] | Shows a Featured badge if the story is flagged as featured. |
-| [fictop-story-image] | Shows story image from custom story image field (or featured image fallback). |
-| [story-cover-small] | Shows a small cover that decorates the page, such as the blurred background of the story page. |
-| [story-warnings] | Shows content warnings, optionally including age hints and a None declared state. |
-| [story-visible-tags] | Shows visible story tags as text badges. |
-| [story-age-badge] | Shows a derived age-rating badge based on warnings/default policy. |
-| [story-series] | Shows the story's part number in each of its series, with links to the previous and next story. |
-| [story-collections] | Shows the public collections the story is in and, to logged-in users, a form to add it to one. |
-| [more-from-author] | Shows up to 8 other stories by the author, last updated first. |
-| [story-translations] | Shows available translated versions of the story (single link or language dropdown). |
+| [fic-story-author] | Shows linked author name(s), including accepted co-authors when enabled. |
+| [fic-story-intro] | Shows the story introduction/excerpt, with optional author notes placement. |
+| [fic-story-genres] | Shows story genres as pill-style linked badges. |
+| [fic-story-fandoms] | Shows fandom labels (or Original Work when marked as original). |
+| [fic-story-language] | Shows the story language label. |
+| [fic-story-status] | Shows a status badge (for example Ongoing/Completed, depending on taxonomy terms). |
+| [fic-story-published] | Shows story publication date. |
+| [fic-story-updated] | Shows story last modified date. |
+| [fic-story-word-count] | Shows total estimated words across published chapters. |
+| [fic-story-chapter-count] | Shows number of published chapters. |
+| [fic-story-view-count] | Shows story total views. |
+| [fic-story-like-count] | Shows story total likes. |
+| [fic-story-featured-badge] | Shows a Featured badge if the story is flagged as featured. |
+| [fic-story-cover] | Shows story image from custom story image field (or featured image fallback). |
+| [fic-story-cover-small] | Shows a small cover that decorates the page, such as the blurred background of the story page. |
+| [fic-story-warnings] | Shows content warnings, optionally including age hints and a None declared state. |
+| [fic-story-tags] | Shows visible story tags as text badges. |
+| [fic-story-age-badge] | Shows a derived age-rating badge based on warnings/default policy. |
+| [fic-story-series] | Shows the story's part number in each of its series, with links to the previous and next story. |
+| [fic-story-collections] | Shows the public collections the story is in and, to logged-in users, a form to add it to one. |
+| [fic-author-more-stories] | Shows up to 8 other stories by the author, last updated first. |
+| [fic-story-translations] | Shows available translated versions of the story (single link or language dropdown). |
 
 ## Chapter Navigation
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [chapters-nav] | Shows previous/next chapter controls plus a chapter jump dropdown. |
-| [chapters-list] | Shows a chapter table with chapter links and key stats (views, words, rating, likes, comments, updated date). |
-| [first-chapter] | Shows a Start Reading link to the first chapter. |
-| [latest-chapter] | Shows a link to the most recent chapter. |
-| [story-chapters-dropdown] | Shows a jump to chapter dropdown for all chapters in a story. |
+| [fic-chapter-nav] | Shows previous/next chapter controls plus a chapter jump dropdown. |
+| [fic-story-chapter-list] | Shows a chapter table with chapter links and key stats (views, words, rating, likes, comments, updated date). |
+| [fic-story-first-chapter] | Shows a Start Reading link to the first chapter. |
+| [fic-story-latest-chapter] | Shows a link to the most recent chapter. |
+| [fic-story-chapter-dropdown] | Shows a jump to chapter dropdown for all chapters in a story. |
 
 ## Comments
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [story-comments] | Shows a complete story-specific comments block (list + form + states). |
-| [chapter-comments] | Shows a complete chapter-specific comments block (list + form + states). |
+| [fic-story-comments] | Shows a complete story-specific comments block (list + form + states). |
+| [fic-chapter-comments] | Shows a complete chapter-specific comments block (list + form + states). |
 
 ## Account, Auth, Ratings, and Reporting Forms
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fictop-login-form] | Shows frontend login form (username/email, password, remember me, submit). |
-| [fictop-register-form] | Shows frontend user registration form with validation messages. |
-| [fictop-password-reset-form] | Shows password reset request form by email. |
-| [chapter-rating-form] | Shows interactive chapter star rating widget and rating totals. |
+| [fic-login-form] | Shows frontend login form (username/email, password, remember me, submit). |
+| [fic-register-form] | Shows frontend user registration form with validation messages. |
+| [fic-password-reset-form] | Shows password reset request form by email. |
+| [fic-chapter-rating-form] | Shows interactive chapter star rating widget and rating totals. |
 
 ## Search and Archive
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fictop-home] | Shows the blocks of the home page, as chosen in Appearance > Home page (Customizer): featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
-| [fictop-search-bar] | Shows the stories search/filter interface (search, taxonomies, status, language, warnings, advanced filters, active filters). |
-| [fictop-story-archive] | Shows story results grid with pagination, no-results state, and taxonomy directory mode when applicable. |
+| [fic-home] | Shows the blocks of the home page, as chosen in Appearance > Home page (Customizer): featured stories, continue reading, search, recently updated, most followed, popular fandoms, welcome. |
+| [fic-search-bar] | Shows the stories search/filter interface (search, taxonomies, status, language, warnings, advanced filters, active filters). |
+| [fic-search-results] | Shows story results grid with pagination, no-results state, and taxonomy directory mode when applicable. |
 
 ## Author Profile and Author Story Lists
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [author-display-name] | Shows the author display name. |
-| [author-bio] | Shows author biography text, or nothing without one. |
-| [author-avatar] | Shows author avatar image. |
-| [author-registration-date] | Shows the author's registration date. |
-| [author-summary] | Shows the numbers of the author and when they joined, in one line. |
-| [author-works] | Shows the stories, series and public collections of the author, each in its tab. |
-| [author-story-count] | Shows number of published stories by the author. |
-| [author-total-chapters] | Shows total published chapters across the author's stories. |
-| [author-total-words] | Shows total estimated words across the author's chapters. |
-| [author-total-views] | Shows cumulative views across the author's stories. |
-| [author-average-rating] | Shows average rating value (or stars mode when configured). |
-| [author-story-list] | Shows a paginated list of the author's stories. |
-| [author-coauthored-stories] | Shows stories where the author is an accepted co-author. |
-| [author-completed-stories] | Shows the author's completed stories only. |
-| [author-ongoing-stories] | Shows the author's ongoing stories only. |
-| [author-featured-stories] | Shows the author's featured stories only. |
+| [fic-author-name] | Shows the author display name. |
+| [fic-author-bio] | Shows author biography text, or nothing without one. |
+| [fic-author-avatar] | Shows author avatar image. |
+| [fic-author-member-since] | Shows the author's registration date. |
+| [fic-author-summary] | Shows the numbers of the author and when they joined, in one line. |
+| [fic-author-works] | Shows the stories, series and public collections of the author, each in its tab. On their own profile, a person also sees a tab with their reading history. |
+| [fic-author-story-count] | Shows number of published stories by the author. |
+| [fic-author-chapter-count] | Shows total published chapters across the author's stories. |
+| [fic-author-word-count] | Shows total estimated words across the author's chapters. |
+| [fic-author-view-count] | Shows cumulative views across the author's stories. |
+| [fic-author-rating] | Shows average rating value (or stars mode when configured). |
+| [fic-author-story-list] | Shows a paginated list of the author's stories. |
+| [fic-author-coauthored-stories] | Shows stories where the author is an accepted co-author. |
+| [fic-author-completed-stories] | Shows the author's completed stories only. |
+| [fic-author-ongoing-stories] | Shows the author's ongoing stories only. |
+| [fic-author-featured-stories] | Shows the author's featured stories only. |
 
 ## Action Buttons
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [fictopolis-action-buttons] | Shows a context-aware action bar (for example follow/bookmark, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
-| [fictop-like-dislike] | Shows the like and dislike buttons on a chapter page. |
+| [fic-action-buttons] | Shows a context-aware action bar (for example follow/bookmark, like/dislike, mark as read, share, report, edit), depending on whether the page is a story, chapter, or author context and current permissions/settings. |
+| [fic-chapter-like-dislike] | Shows the like and dislike buttons on a chapter page. |
 
 ## Rankings, Counts, and Leaderboards
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [story-rating-display] | Shows compact story average rating with vote count (or No ratings yet). |
-| [top-rated-stories] | Shows Top Rated Stories cards list. |
-| [recently-rated-stories] | Shows recently rated stories cards list. |
-| [story-follow-button] | Shows follow/unfollow button for a story. |
-| [story-follow-count] | Shows follow count text for a story. |
-| [most-followed-stories] | Shows leaderboard of most-followed stories. |
-| [chapter-view-count] | Shows chapter views count text. |
-| [most-viewed-stories] | Shows leaderboard of most-viewed stories. |
-| [trending-stories] | Shows trending stories list. |
-| [author-stats] | Shows author statistics panel (stories, chapters, total views). |
+| [fic-story-rating] | Shows compact story average rating with vote count (or No ratings yet). |
+| [fic-top-rated-stories] | Shows Top Rated Stories cards list. |
+| [fic-story-follow-button] | Shows follow/unfollow button for a story. |
+| [fic-story-follow-count] | Shows follow count text for a story. |
+| [fic-most-followed-stories] | Shows leaderboard of most-followed stories. |
+| [fic-chapter-view-count] | Shows chapter views count text. |
+| [fic-most-viewed-stories] | Shows leaderboard of most-viewed stories. |
+| [fic-trending-stories] | Shows trending stories list. |
+| [fic-author-stats] | Shows author statistics panel (stories, chapters, total views). |
 
 ## Combined and Dynamic Taxonomy Outputs
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [story-taxonomies] | Shows a grouped taxonomy summary block for the current story (warnings, fandoms, language, and active custom taxonomies). |
-| [story-{taxonomy-slug}] | Dynamic shortcode created for each active custom taxonomy. It shows that taxonomy's selected term(s) for the current story (single-select as one value, multi-select as comma-separated values). |
+| [fic-story-classifications] | Shows a grouped taxonomy summary block for the current story (warnings, fandoms, language, and active custom taxonomies). |
+| [fic-story-custom-{taxonomy-slug}] | Dynamic shortcode created for each active custom taxonomy. It shows that taxonomy's selected term(s) for the current story (single-select as one value, multi-select as comma-separated values). |
 
 ## Reader
 
 | Shortcode | What It Outputs (WordPress User POV) |
 | --- | --- |
-| [user-reading-history] | Shows logged-in user's recently read chapters/stories. |
+| [fic-reading-history] | Shows logged-in user's recently read chapters/stories. |

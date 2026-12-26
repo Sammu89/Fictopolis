@@ -75,7 +75,7 @@ class LayoutsTest extends Fictop_Test_Case {
 		$this->log_in_administrator();
 		$post_id  = Fictop_Own_Layouts::create( 'chapter' );
 		$content  = get_post( $post_id )->post_content;
-		$response = $this->save_layout( $post_id, array( 'content' => str_replace( '[fictop-chapter-content]', '', $content ), 'status' => 'publish' ) );
+		$response = $this->save_layout( $post_id, array( 'content' => str_replace( '[fic-chapter-content]', '', $content ), 'status' => 'publish' ) );
 
 		$this->assertSame( 'fictop_no_chapter_text', $response->get_data()['code'] );
 		$this->assertSame( $content, get_post( $post_id )->post_content );
@@ -123,7 +123,7 @@ class LayoutsTest extends Fictop_Test_Case {
 			$pieces = array_merge( ...array_values( wp_list_pluck( Fictop_Pieces::get_groups( $page ), 'pieces' ) ) );
 			foreach ( array_keys( $pieces ) as $shortcode ) {
 				// The templates put the buttons of the page themselves.
-				$this->assertTrue( 'fictopolis-action-buttons' === $shortcode || shortcode_exists( $shortcode ), $shortcode );
+				$this->assertTrue( 'fic-action-buttons' === $shortcode || shortcode_exists( $shortcode ), $shortcode );
 			}
 			preg_match_all( '/\[([\w-]+)/', Fictop_Layouts::get_template( $page ), $used );
 			$this->assertSame( array(), array_diff( $used[1], array_keys( $pieces ) ) );

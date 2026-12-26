@@ -71,7 +71,7 @@ The menu item opens the Customizer of WordPress, in the Fictopolis panel (`Ficto
 
 - **Colors and letters** (`fictop_appearance`, see `Fictop_Appearance`): main color, background, font and corners. The background is a ready-made one, any color, a gradient, an image or drawn paper, and `Fictop_Appearance` keeps the text readable on all of them. The plugin works out the text colors that can be read on the main color, and darkens it for links when needed. The frontend CSS takes these choices from the `--fictop-*` properties.
 - **Width of the pages** (`fictop_page_width`): "automatic", pixels or a percentage.
-- **Home page** (`fictop_home`, see `Fictop_Home`): the blocks, their order, and the texts of the two welcomes: one for visitors, and one with the name for people who are logged in. While a text is empty, the plugin uses its own. `[fictop-home]` shows them. A block with nothing to show is left out.
+- **Home page** (`fictop_home`, see `Fictop_Home`): the blocks, their order, and the texts of the two welcomes: one for visitors, and one with the name for people who are logged in. While a text is empty, the plugin uses its own. `[fic-home]` shows them. A block with nothing to show is left out.
 - **Story list, Story page, Chapter page and Profile page:** the layout (`fictop_layouts`, see `Fictop_Layouts` and `docs/frontend-templates.md`), the column (`fictop_columns`) and what shows (`fictop_display_hidden`, see `Fictop_Display`). That option has the hidden items, so new items show. The parts of the page templates are in `Fictop_Display::TEMPLATE_PARTS`.
 
 The width, the blocks and the items have several fields each. `Fictop_Customize_Control` keeps their value as text in one hidden field, filled in by `assets/js/admin/customizer.js`.

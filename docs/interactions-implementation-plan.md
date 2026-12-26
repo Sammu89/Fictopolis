@@ -492,7 +492,7 @@ No legacy facade. All methods move into `Fictop_Interactions`:
 - Replace all `Fictop_Rating_System::get_story_rating()` → `Fictop_Interactions::get_story_rating()`
 - Replace `get_stars_html()` → `Fictop_Interactions::get_stars_html()` (half-star support)
 - Replace `get_top_rated_stories()` → `Fictop_Interactions::get_top_rated_stories($limit, $min, $period)`
-- Add period support to top-rated/most-liked shortcodes: `[top-rated-stories period="week"]`
+- Add period support to top-rated/most-liked shortcodes: `[fic-top-rated-stories period="week"]`
 
 **`includes/shortcodes/class-fictop-shortcodes-story.php`**: Update view/rating/like display calls
 
@@ -663,5 +663,5 @@ Phase 5+10 (Delete old files + tables) ← LAST, after testing
 6. **Sync on new device**: Log in on new browser → sync fires → DB data populates localStorage → UI shows correct state.
 7. **Dashboard**: Author stats show correct views, likes, ratings from search index.
 8. **Search results**: Story cards show aggregated ratings, likes, views from search index.
-9. **Top rated shortcodes**: `[top-rated-stories period="week"]` returns stories with highest `rating_avg_week` above minimum threshold.
+9. **Top rated shortcodes**: `[fic-top-rated-stories period="week"]` returns stories with highest `rating_avg_week` above minimum threshold.
 10. **Settings**: Toggle dislike on/off → button appears/disappears on chapter pages.

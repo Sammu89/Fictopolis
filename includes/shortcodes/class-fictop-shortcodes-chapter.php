@@ -30,21 +30,21 @@ class Fictop_Shortcodes_Chapter {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fictop-story-title', array( __CLASS__, 'story_title' ) );
-		add_shortcode( 'fictop-chapter-title', array( __CLASS__, 'chapter_title' ) );
-		add_shortcode( 'fictop-chapter-published', array( __CLASS__, 'chapter_published' ) );
-		add_shortcode( 'fictop-chapter-updated', array( __CLASS__, 'chapter_updated' ) );
-		add_shortcode( 'fictop-chapter-content', array( __CLASS__, 'chapter_content' ) );
-		add_shortcode( 'fictop-chapter-image', array( __CLASS__, 'fictop_chapter_image' ) );
-		add_shortcode( 'chapter-label', array( __CLASS__, 'chapter_label' ) );
-		add_shortcode( 'chapter-length', array( __CLASS__, 'chapter_length' ) );
-		add_shortcode( 'chapter-translations', array( __CLASS__, 'chapter_translations' ) );
+		add_shortcode( 'fic-story-title', array( __CLASS__, 'story_title' ) );
+		add_shortcode( 'fic-chapter-title', array( __CLASS__, 'chapter_title' ) );
+		add_shortcode( 'fic-chapter-published', array( __CLASS__, 'chapter_published' ) );
+		add_shortcode( 'fic-chapter-updated', array( __CLASS__, 'chapter_updated' ) );
+		add_shortcode( 'fic-chapter-content', array( __CLASS__, 'chapter_content' ) );
+		add_shortcode( 'fic-chapter-image', array( __CLASS__, 'fictop_chapter_image' ) );
+		add_shortcode( 'fic-chapter-label', array( __CLASS__, 'chapter_label' ) );
+		add_shortcode( 'fic-chapter-length', array( __CLASS__, 'chapter_length' ) );
+		add_shortcode( 'fic-chapter-translations', array( __CLASS__, 'chapter_translations' ) );
 	}
 
 	/**
 	 * Custom Chapter Image shortcode
 	 *
-	 * [fictop-chapter-image]
+	 * [fic-chapter-image]
 	 *
 	 * @since 1.0.26
 	 * @param array $atts Shortcode attributes.
@@ -61,7 +61,7 @@ class Fictop_Shortcodes_Chapter {
 				'alt'   => get_the_title( $chapter_id ),
 			),
 			$atts,
-			'fictop-chapter-image'
+			'fic-chapter-image'
 		);
 
 		// Sanitize attributes
@@ -91,9 +91,9 @@ class Fictop_Shortcodes_Chapter {
 	 * Displays the parent story title without a link.
 	 * Pass `with-badge` attribute to prepend an inline follow-badge inside the <h1>.
 	 *
-	 * [fictop-story-title]
-	 * [fictop-story-title with-badge]
-	 * [fictop-story-title dates="false"] leaves out the dates of the story.
+	 * [fic-story-title]
+	 * [fic-story-title with-badge]
+	 * [fic-story-title dates="false"] leaves out the dates of the story.
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -138,8 +138,8 @@ class Fictop_Shortcodes_Chapter {
 			$author_id_for_avatar = (int) get_post_field( 'post_author', $story_id );
 
 			if ( $is_story_view ) {
-				$author_link      = trim( (string) do_shortcode( '[story-author-link]' ) );
-				$publication_date = trim( (string) do_shortcode( '[story-publication-date]' ) );
+				$author_link      = trim( (string) do_shortcode( '[fic-story-author]' ) );
+				$publication_date = trim( (string) do_shortcode( '[fic-story-published]' ) );
 				$avatar_html      = function_exists( 'fictop_get_author_avatar_or_icon' )
 					? fictop_get_author_avatar_or_icon( $author_id_for_avatar, 20 )
 					: '<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>';
@@ -151,7 +151,7 @@ class Fictop_Shortcodes_Chapter {
 						sprintf( esc_html__( 'Created on %s', 'fictopolis' ), $publication_date ) . '</span>' .
 						'<span class="fictop-story-date">' .
 						/* translators: %s: date */
-						sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), do_shortcode( '[story-last-updated]' ) ) . '</span>';
+						sprintf( esc_html__( 'Updated: %s', 'fictopolis' ), do_shortcode( '[fic-story-updated]' ) ) . '</span>';
 				}
 				$meta_content .= '</div>';
 
@@ -167,7 +167,7 @@ class Fictop_Shortcodes_Chapter {
 			// In chapter view: render story title as a secondary element (no h1, no badges).
 		// Story title becomes a clickable link back to the story page.
 		$story_url      = get_permalink( $story_id );
-		$author_link_ch = trim( (string) do_shortcode( '[story-author-link]' ) );
+		$author_link_ch = trim( (string) do_shortcode( '[fic-story-author]' ) );
 			$avatar_html_ch = function_exists( 'fictop_get_author_avatar_or_icon' )
 				? fictop_get_author_avatar_or_icon( $author_id_for_avatar, 20 )
 				: '<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>';
@@ -235,8 +235,8 @@ class Fictop_Shortcodes_Chapter {
 	 * returns the chapter label instead (e.g., "Prologue", "Chapter 1").
 	 * Pass `with-badge` attribute to prepend an inline bookmarked-badge before the title text.
 	 *
-	 * [fictop-chapter-title]
-	 * [fictop-chapter-title with-badge]
+	 * [fic-chapter-title]
+	 * [fic-chapter-title with-badge]
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -301,7 +301,7 @@ class Fictop_Shortcodes_Chapter {
 	 *
 	 * A chapter without a title shows its label as the title, so there is nothing to add.
 	 *
-	 * [chapter-label]
+	 * [fic-chapter-label]
 	 *
 	 * @since 1.0.39
 	 * @return string
@@ -318,7 +318,7 @@ class Fictop_Shortcodes_Chapter {
 	/**
 	 * Chapter length shortcode: words and reading time, at 200 words per minute
 	 *
-	 * [chapter-length]
+	 * [fic-chapter-length]
 	 *
 	 * @since 1.0.39
 	 * @return string
@@ -346,7 +346,7 @@ class Fictop_Shortcodes_Chapter {
 	 *
 	 * Displays the chapter publication date (without time)
 	 *
-	 * [fictop-chapter-published]
+	 * [fic-chapter-published]
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -374,8 +374,8 @@ class Fictop_Shortcodes_Chapter {
 	 *
 	 * Displays the chapter last modified date (only if different from published date)
 	 *
-	 * [fictop-chapter-updated]
-	 * [fictop-chapter-updated with-label] adds "Updated" before the date.
+	 * [fic-chapter-updated]
+	 * [fic-chapter-updated with-label] adds "Updated" before the date.
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -419,7 +419,7 @@ class Fictop_Shortcodes_Chapter {
 	 *
 	 * Displays the chapter content
 	 *
-	 * [fictop-chapter-content]
+	 * [fic-chapter-content]
 	 *
 	 * @since 1.0.13
 	 * @param array $atts Shortcode attributes.
@@ -542,7 +542,7 @@ class Fictop_Shortcodes_Chapter {
 	/**
 	 * Chapter translations shortcode
 	 *
-	 * [chapter-translations]
+	 * [fic-chapter-translations]
 	 *
 	 * Displays links to translated sibling chapters matched by chapter structure
 	 * (type + number) across translated sibling stories.

@@ -153,8 +153,8 @@ Taxonomy Tables:
 
 ### Shortcodes
 The feature works automatically with:
-- `[fictop-story-archive]` - Main browse shortcode
-- `[fictop-search-bar]` - Search bar updates page title/description
+- `[fic-search-results]` - Main browse shortcode
+- `[fic-search-bar]` - Search bar updates page title/description
 
 ### Templates
 Also works with:

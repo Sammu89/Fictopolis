@@ -125,7 +125,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 		}
 		$this->assertStringNotContainsString( 'tab=fandoms', $html );
 		$this->assertStringNotContainsString( 'tab=languages', $html );
-		$this->assertStringNotContainsString( '[story-', $html );
+		$this->assertStringNotContainsString( '[fic-story-', $html );
 		// The tab of one that is off opens the general page.
 		$this->assertStringContainsString( 'name="fictop_settings[enable_language_classification]"', $this->render_classifications( 'languages' ) );
 
@@ -302,7 +302,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 
 		$_GET = array( 'view' => 'shortcodes' );
 		$html = $this->render( array( 'Fictop_Docs_Admin', 'render_page' ) );
-		$this->assertStringContainsString( '<code>[fictop-home]</code>', $html );
+		$this->assertStringContainsString( '<code>[fic-home]</code>', $html );
 		$this->assertSame( substr_count( file_get_contents( FICTOP_PLUGIN_DIR . 'docs/backend/shortcodes.md' ), "\n| [" ), substr_count( $html, '<code>' ) );
 		$_GET = array();
 
@@ -415,7 +415,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => 'Mine' ) );
 		update_option( 'fictop_system_page_ids', array( 'main' => $page_id ) );
 		$this->save_options( 'general', array( 'use_home_blocks' => '1', 'fictop_column_side' => 'middle' ) + $fields );
-		$this->assertStringContainsString( '[fictop-home]', get_post( $page_id )->post_content );
+		$this->assertStringContainsString( '[fic-home]', get_post( $page_id )->post_content );
 		$this->assertSame( 'fictopolis_page', get_option( 'fictop_homepage_source' ) );
 		$this->assertSame( 'left', Fictop_Columns::get_side() );
 	}
@@ -525,17 +525,17 @@ class AdminScreensTest extends Fictop_Test_Case {
 	public function test_the_text_of_a_page_only_changes_when_asked() {
 		$page_ids = $this->create_pages();
 		wp_update_post( array( 'ID' => $page_ids['login'], 'post_content' => 'Welcome' ) );
-		wp_update_post( array( 'ID' => $page_ids['register'], 'post_content' => 'Hello [fictop-register-form]' ) );
+		wp_update_post( array( 'ID' => $page_ids['register'], 'post_content' => 'Hello [fic-register-form]' ) );
 		$this->assertSame( array( 'login' ), wp_list_pluck( Fictop_Health::get_problems(), 'page' ) );
 
 		$this->repair();
 		$this->assertSame( 'Welcome', get_post_field( 'post_content', $page_ids['login'] ) );
 
 		$this->repair( 'register' );
-		$this->assertSame( 'Hello [fictop-register-form]', get_post_field( 'post_content', $page_ids['register'] ) );
+		$this->assertSame( 'Hello [fic-register-form]', get_post_field( 'post_content', $page_ids['register'] ) );
 
 		$this->repair( 'login' );
-		$this->assertStringContainsString( '[fictop-login-form]', get_post_field( 'post_content', $page_ids['login'] ) );
+		$this->assertStringContainsString( '[fic-login-form]', get_post_field( 'post_content', $page_ids['login'] ) );
 		$this->assertSame( array(), Fictop_Health::get_problems() );
 	}
 

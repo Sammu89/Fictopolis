@@ -50,8 +50,8 @@ class Fictop_Shortcodes_Search {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fictop-search-bar', array( __CLASS__, 'stories_search_bar' ) );
-		add_shortcode( 'fictop-story-archive', array( __CLASS__, 'stories_story_archive' ) );
+		add_shortcode( 'fic-search-bar', array( __CLASS__, 'stories_search_bar' ) );
+		add_shortcode( 'fic-search-results', array( __CLASS__, 'stories_story_archive' ) );
 	}
 
 	/**
@@ -594,7 +594,7 @@ class Fictop_Shortcodes_Search {
 	/**
 	 * Stories search bar shortcode
 	 *
-	 * [fictop-search-bar]
+	 * [fic-search-bar]
 	 *
 	 * Outputs the stories header, filters, and active filters list.
 	 *
@@ -776,7 +776,7 @@ class Fictop_Shortcodes_Search {
 	/**
 	 * Stories story archive shortcode
 	 *
-	 * [fictop-story-archive]
+	 * [fic-search-results]
 	 *
 	 * Outputs the story results and pagination container for stories pages.
 	 *

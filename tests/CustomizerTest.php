@@ -153,7 +153,7 @@ class CustomizerTest extends Fictop_Test_Case {
 		include FICTOP_PLUGIN_DIR . 'templates/template-story-index.php';
 		$html = ob_get_clean();
 		$this->assertStringContainsString( 'All of them</h1>', $html );
-		$this->assertStringNotContainsString( '[fictop-', $html );
+		$this->assertStringNotContainsString( '[fic-', $html );
 
 		$this->go_to( get_permalink( $main_id ) );
 		$this->assertFalse( Fictop_Templates::is_story_index(), 'A home page that someone wrote stays.' );

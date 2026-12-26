@@ -30,11 +30,11 @@ class Fictop_Shortcodes_Navigation {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'chapters-nav', array( __CLASS__, 'chapters_nav' ) );
-		add_shortcode( 'chapters-list', array( __CLASS__, 'chapters_list' ) );
-		add_shortcode( 'first-chapter', array( __CLASS__, 'first_chapter' ) );
-		add_shortcode( 'latest-chapter', array( __CLASS__, 'latest_chapter' ) );
-		add_shortcode( 'story-chapters-dropdown', array( __CLASS__, 'story_chapters_dropdown' ) );
+		add_shortcode( 'fic-chapter-nav', array( __CLASS__, 'chapters_nav' ) );
+		add_shortcode( 'fic-story-chapter-list', array( __CLASS__, 'chapters_list' ) );
+		add_shortcode( 'fic-story-first-chapter', array( __CLASS__, 'first_chapter' ) );
+		add_shortcode( 'fic-story-latest-chapter', array( __CLASS__, 'latest_chapter' ) );
+		add_shortcode( 'fic-story-chapter-dropdown', array( __CLASS__, 'story_chapters_dropdown' ) );
 	}
 
 	/**
@@ -93,7 +93,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * Chapters navigation shortcode
 	 *
-	 * [chapters-nav]
+	 * [fic-chapter-nav]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -227,7 +227,7 @@ class Fictop_Shortcodes_Navigation {
 	 * Renders a table of chapters with stats: views, words, rating, likes,
 	 * comments, and updated date. Badges (read, bookmarked) are driven by JS.
 	 *
-	 * [chapters-list]
+	 * [fic-story-chapter-list]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -382,7 +382,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * First chapter shortcode
 	 *
-	 * [first-chapter]
+	 * [fic-story-first-chapter]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -413,7 +413,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * Latest chapter shortcode
 	 *
-	 * [latest-chapter]
+	 * [fic-story-latest-chapter]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -444,7 +444,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * Story chapters dropdown shortcode
 	 *
-	 * [story-chapters-dropdown story_id="123"]
+	 * [fic-story-chapter-dropdown story_id="123"]
 	 *
 	 * Displays a dropdown menu of all chapters for a story.
 	 * Includes prologue, numbered chapters, and epilogue.
@@ -460,7 +460,7 @@ class Fictop_Shortcodes_Navigation {
 			array(
 				'story_id' => 0,
 			),
-			'story-chapters-dropdown'
+			'fic-story-chapter-dropdown'
 		);
 
 		// Get story ID from attribute or current context

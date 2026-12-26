@@ -12,11 +12,11 @@ class IndividualModeTest extends Fictop_Test_Case {
 		update_option( 'users_can_register', 1 );
 		$this->turn_on();
 		$this->assertSame( 0, get_option( 'users_can_register' ) );
-		$this->assertStringNotContainsString( '<form', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringNotContainsString( '<form', do_shortcode( '[fic-register-form]' ) );
 
 		Fictop_Individual_Mode::set_active( false );
 		$this->assertEquals( 1, get_option( 'users_can_register' ) );
-		$this->assertStringContainsString( '<form', do_shortcode( '[fictop-register-form]' ) );
+		$this->assertStringContainsString( '<form', do_shortcode( '[fic-register-form]' ) );
 	}
 
 	public function test_coauthors_and_reports_come_back_with_the_community() {

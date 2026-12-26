@@ -32,21 +32,19 @@ class Fictop_Shortcodes_User {
 	 */
 	public static function register() {
 		// Note: [user-dashboard] shortcode removed - dashboard now uses template-dashboard.php
-		add_shortcode( 'user-reading-history', array( __CLASS__, 'user_reading_history' ) );
+		add_shortcode( 'fic-reading-history', array( __CLASS__, 'user_reading_history' ) );
 	}
 
 	/**
 	 * User reading history shortcode
 	 *
-	 * [user-reading-history]
+	 * [fic-reading-history]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
 	 * @return string Reading history list HTML.
 	 */
 	public static function user_reading_history( $atts ) {
-		global $wpdb;
-
 		// Check if user is logged in
 		if ( ! is_user_logged_in() ) {
 			return self::login_prompt( __( 'Please log in to view your reading history.', 'fictopolis' ) );
@@ -54,13 +52,30 @@ class Fictop_Shortcodes_User {
 
 		$atts = shortcode_atts( array(
 			'limit' => 20,
-		), $atts, 'user-reading-history' );
+		), $atts, 'fic-reading-history' );
+		$list = self::get_reading_history( get_current_user_id(), absint( $atts['limit'] ) );
 
-		$user_id = get_current_user_id();
+		if ( '' === $list ) {
+			return '<div class="fictop-reading-history fictop-empty-state"><p>' . esc_html__( 'No reading history yet. Start reading stories!', 'fictopolis' ) . '</p></div>';
+		}
+
+		return '<div class="fictop-reading-history"><h2>' . esc_html__( 'Recently Read', 'fictopolis' ) . '</h2>' . $list . '</div>';
+	}
+
+	/**
+	 * Get the list of the last chapters that a person read. Show it only to that person.
+	 *
+	 * @since 1.0.88
+	 * @param int $user_id User ID. Must be the current user, who decides which stories can show.
+	 * @param int $limit   Number of chapters.
+	 * @return string HTML, or an empty string without chapters.
+	 */
+	public static function get_reading_history( $user_id, $limit = 20 ) {
+		global $wpdb;
 
 		$history = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT i.chapter_id, TIMESTAMPDIFF(SECOND, i.updated_at, NOW()) AS age
+				"SELECT i.chapter_id, c.post_parent AS story_id, TIMESTAMPDIFF(SECOND, i.updated_at, NOW()) AS age
 				FROM {$wpdb->prefix}fictop_interactions i
 				INNER JOIN {$wpdb->posts} c ON c.ID = i.chapter_id
 				INNER JOIN {$wpdb->posts} s ON s.ID = c.post_parent
@@ -70,51 +85,28 @@ class Fictop_Shortcodes_User {
 				ORDER BY i.updated_at DESC, i.id DESC
 				LIMIT %d",
 				$user_id,
-				absint( $atts['limit'] )
+				$limit
 			)
 		);
 
-		if ( empty( $history ) ) {
-			return '<div class="fictop-reading-history fictop-empty-state"><p>' . esc_html__( 'No reading history yet. Start reading stories!', 'fictopolis' ) . '</p></div>';
-		}
-
-		// Build output
-		$output = '<div class="fictop-reading-history">';
-		$output .= '<h2>' . esc_html__( 'Recently Read', 'fictopolis' ) . '</h2>';
-		$output .= '<ul class="fictop-history-list">';
-
+		$items = '';
 		foreach ( $history as $item ) {
-			$chapter = get_post( $item->chapter_id );
-			$story   = get_post( $chapter->post_parent );
-			if ( ! fictop_current_user_can_view_post( $story->ID ) ) {
+			$chapter_id = absint( $item->chapter_id );
+			$story_id   = absint( $item->story_id );
+			if ( ! fictop_current_user_can_view_post( $story_id ) ) {
 				continue;
 			}
 
-			$chapter_url = get_permalink( $chapter->ID );
-			$story_url = get_permalink( $story->ID );
-			$time_ago = human_time_diff( time() - (int) $item->age );
+			$chapter_title = Fictop_Shortcodes_Navigation::get_chapter_display_title( $chapter_id, get_post_field( 'post_title', $chapter_id ) );
+			/* translators: %s: time ago */
+			$read_ago = sprintf( __( 'Read %s ago', 'fictopolis' ), human_time_diff( time() - (int) $item->age ) );
 
-			$output .= '<li class="fictop-history-item">';
-			$output .= '<div class="fictop-history-info">';
-			$output .= '<h3><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h3>';
-			$output .= '<p class="fictop-history-chapter">';
-			$output .= '<a href="' . esc_url( $chapter_url ) . '">' . esc_html( Fictop_Shortcodes_Navigation::get_chapter_display_title( $chapter->ID, $chapter->post_title ) ) . '</a>';
-			$output .= '</p>';
-			$output .= '<p class="fictop-history-meta">';
-			$output .= sprintf(
-				/* translators: %s: time ago */
-				esc_html__( 'Read %s ago', 'fictopolis' ),
-				esc_html( $time_ago )
-			);
-			$output .= '</p>';
-			$output .= '</div>';
-			$output .= '</li>';
+			$items .= '<li class="fictop-row"><span class="fictop-row-cover" aria-hidden="true">' . fictop_get_story_cover_html( $story_id, '44px' ) . '</span>'
+				. '<div class="fictop-row-text"><a href="' . esc_url( get_permalink( $story_id ) ) . '">' . esc_html( get_the_title( $story_id ) ) . '</a>'
+				. '<p><a href="' . esc_url( get_permalink( $chapter_id ) ) . '">' . esc_html( $chapter_title ) . '</a> · ' . esc_html( $read_ago ) . '</p></div></li>';
 		}
 
-		$output .= '</ul>';
-		$output .= '</div>';
-
-		return $output;
+		return '' === $items ? '' : '<ul class="fictop-rows">' . $items . '</ul>';
 	}
 
 	/**

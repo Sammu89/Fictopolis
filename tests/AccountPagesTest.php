@@ -119,11 +119,11 @@ class AccountPagesTest extends Fictop_Test_Case {
 		$this->assertNull( Fictop_Account_Pages::get_password_user() );
 		$_COOKIE[ Fictop_Account_Pages::PASSWORD_COOKIE ] = wp_slash( $args['login'] . ':' . $args['key'] );
 		$this->assertSame( 'maria.', Fictop_Account_Pages::get_password_user()->user_login );
-		$this->assertStringContainsString( 'fictop_new_password_repeat', do_shortcode( '[fictop-password-reset-form]' ) );
+		$this->assertStringContainsString( 'fictop_new_password_repeat', do_shortcode( '[fic-password-reset-form]' ) );
 
 		$_COOKIE[ Fictop_Account_Pages::PASSWORD_COOKIE ] = 'maria.:wrong';
 		$this->assertWPError( Fictop_Account_Pages::get_password_user() );
-		$this->assertStringNotContainsString( 'fictop_new_password_repeat', do_shortcode( '[fictop-password-reset-form]' ) );
+		$this->assertStringNotContainsString( 'fictop_new_password_repeat', do_shortcode( '[fic-password-reset-form]' ) );
 	}
 
 	public function test_new_password_is_long_enough_and_repeated() {

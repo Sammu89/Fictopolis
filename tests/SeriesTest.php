@@ -227,7 +227,7 @@ class SeriesTest extends Fictop_Test_Case {
 		$second = $this->add_story( 'Second' );
 		$GLOBALS['post'] = get_post( $second );
 
-		$html = do_shortcode( '[story-series]' );
+		$html = do_shortcode( '[fic-story-series]' );
 
 		$this->assertStringContainsString( 'Part 2 of the series <a href="' . get_permalink( $this->series_id ) . '">Tales &amp; Songs</a>', $html );
 		$this->assertStringContainsString( get_permalink( $first ), $html );

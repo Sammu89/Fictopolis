@@ -32,15 +32,15 @@ function fictop_get_default_story_view_template( $layout ) {
 	?>
 <div class="fictop-story-page fictop-story-page--<?php echo esc_attr( $layout ); ?>">
 	<div class="fictop-story-hero">
-		<?php echo 'cover' === $layout ? '[story-cover-small]' : ''; ?>
+		<?php echo 'cover' === $layout ? '[fic-story-cover-small]' : ''; ?>
 
-		<figure class="fictop-story-featured-image">[fictop-story-image]</figure>
+		<figure class="fictop-story-featured-image">[fic-story-cover]</figure>
 		<header class="fictop-story-header">
-			[story-fandoms]
-			[fictop-story-title with-badge dates="false"]
+			[fic-story-fandoms]
+			[fic-story-title with-badge dates="false"]
 			<div class="fictop-story-meta-details">
-				[story-age-badge]
-				<div class="fictop-story-meta-details-left">[story-genres-pills]</div>
+				[fic-story-age-badge]
+				<div class="fictop-story-meta-details-left">[fic-story-genres]</div>
 			</div>
 		</header>
 	</div>
@@ -48,55 +48,55 @@ function fictop_get_default_story_view_template( $layout ) {
 	<div class="fictop-story-columns">
 		<div class="fictop-story-main">
 			<div class="fictop-story-actions">
-				[first-chapter]
-				[fictopolis-action-buttons]
+				[fic-story-first-chapter]
+				[fic-action-buttons]
 			</div>
 
 			<section class="fictop-story-intro">
-				[story-intro]
+				[fic-story-intro]
 			</section>
 
 			<div class="fictop-story-stats" role="group" aria-label="<?php esc_attr_e( 'Story statistics', 'fictopolis' ); ?>">
-				<div class="fictop-story-metric fictop-story-metric-chapters"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?> [story-chapters]</div>
-				<div class="fictop-story-metric fictop-story-metric-words"><?php esc_html_e( 'Words', 'fictopolis' ); ?> [story-word-count-estimate]</div>
-				<div class="fictop-story-metric fictop-story-metric-views"><?php esc_html_e( 'Views', 'fictopolis' ); ?> [story-views]</div>
+				<div class="fictop-story-metric fictop-story-metric-chapters"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?> [fic-story-chapter-count]</div>
+				<div class="fictop-story-metric fictop-story-metric-words"><?php esc_html_e( 'Words', 'fictopolis' ); ?> [fic-story-word-count]</div>
+				<div class="fictop-story-metric fictop-story-metric-views"><?php esc_html_e( 'Views', 'fictopolis' ); ?> [fic-story-view-count]</div>
 				<?php if ( $enable_likes ) : ?>
-					<div class="fictop-story-metric fictop-story-metric-likes"><?php esc_html_e( 'Likes', 'fictopolis' ); ?> [story-likes]</div>
+					<div class="fictop-story-metric fictop-story-metric-likes"><?php esc_html_e( 'Likes', 'fictopolis' ); ?> [fic-story-like-count]</div>
 				<?php endif; ?>
-				<section class="fictop-story-metric fictop-story-metric-rating">[story-rating-display]</section>
+				<section class="fictop-story-metric fictop-story-metric-rating">[fic-story-rating]</section>
 			</div>
 
-			[story-series]
+			[fic-story-series]
 
 			<section class="fictop-story-chapters-list" aria-labelledby="chapters-heading">
 				<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?></h2>
-				[chapters-list]
+				[fic-story-chapter-list]
 			</section>
 		</div>
 
 		<details class="fictop-story-details">
 			<summary><?php esc_html_e( 'About this story', 'fictopolis' ); ?></summary>
-			[story-taxonomies exclude="fandoms"]
+			[fic-story-classifications exclude="fandoms"]
 			<div class="fictop-story-taxonomies-group">
-				<div class="fictop-story-taxonomy-row fictop-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fictopolis' ); ?>:</strong> [story-follow-count]</div>
-				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fictopolis' ); ?>:</strong> [story-publication-date]</div>
-				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Updated', 'fictopolis' ); ?>:</strong> [story-last-updated]</div>
+				<div class="fictop-story-taxonomy-row fictop-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fictopolis' ); ?>:</strong> [fic-story-follow-count]</div>
+				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fictopolis' ); ?>:</strong> [fic-story-published]</div>
+				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Updated', 'fictopolis' ); ?>:</strong> [fic-story-updated]</div>
 			</div>
-			[story-translations]
+			[fic-story-translations]
 			<div class="fictop-story-tags-row">
-				[story-visible-tags show_label="false" format="pills"]
+				[fic-story-tags show_label="false" format="pills"]
 			</div>
 		</details>
 	</div>
 
-	[story-collections]
+	[fic-story-collections]
 
-	[more-from-author]
+	[fic-author-more-stories]
 
 	<?php if ( $enable_comments ) : ?>
 		<section class="fictop-story-comments" aria-labelledby="comments-heading">
 			<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fictopolis' ); ?></h2>
-			[story-comments]
+			[fic-story-comments]
 		</section>
 	<?php endif; ?>
 </div>
@@ -123,11 +123,11 @@ $enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_
 $enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 
 if ( ! $enable_likes ) {
-	$template = Fictop_Display::remove_part( (string) $template, 'fictop-story-metric-likes', 'story-likes' );
+	$template = Fictop_Display::remove_part( (string) $template, 'fictop-story-metric-likes', 'fic-story-like-count' );
 }
 
 if ( ! $enable_comments ) {
-	$template = Fictop_Display::remove_part( (string) $template, 'fictop-story-comments', 'story-comments' );
+	$template = Fictop_Display::remove_part( (string) $template, 'fictop-story-comments', 'fic-story-comments' );
 }
 
 $template = Fictop_Display::filter_template( 'story', (string) $template );
@@ -161,5 +161,5 @@ fictop_render_moderation_controls( 'view-story', array( 'story_id' => get_the_ID
 // Process shortcodes in the template
 $rendered_template = do_shortcode( $template );
 $action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
-$rendered_template = str_replace( '[fictopolis-action-buttons]', $action_buttons_markup, $rendered_template );
+$rendered_template = str_replace( '[fic-action-buttons]', $action_buttons_markup, $rendered_template );
 echo fictop_wrap_story_age_confirmation_gate( $rendered_template, get_the_ID(), 'story' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

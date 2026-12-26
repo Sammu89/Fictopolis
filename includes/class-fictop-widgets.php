@@ -27,6 +27,7 @@ class Fictop_Widgets {
 		'fictop_widget_my_stories'       => 'Fictop_Widget_My_Stories',
 		'fictop_widget_top_stories'      => 'Fictop_Widget_Top_Stories',
 		'fictop_widget_recent_stories'   => 'Fictop_Widget_Recent_Stories',
+		'fictop_widget_rated_stories'    => 'Fictop_Widget_Rated_Stories',
 		'fictop_widget_featured_stories' => 'Fictop_Widget_Featured_Stories',
 		'fictop_widget_same_author'      => 'Fictop_Widget_Same_Author',
 		'fictop_widget_similar_stories'  => 'Fictop_Widget_Similar_Stories',
@@ -146,6 +147,38 @@ class Fictop_Widgets {
 					)
 				);
 				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			},
+			Fictop_Cache::SHORT
+		);
+	}
+
+	/**
+	 * Get the stories that readers rated last.
+	 *
+	 * @since 1.0.88
+	 * @param int $count Number of stories.
+	 * @return object[] Rows with story_id and rating_avg_total. The last one rated goes first.
+	 */
+	public static function get_recently_rated_stories( $count ) {
+		return (array) Fictop_Cache::get(
+			Fictop_Cache::get_key( 'list', "widget_rated_{$count}", 0 ),
+			static function () use ( $count ) {
+				global $wpdb;
+
+				return $wpdb->get_results(
+					$wpdb->prepare(
+						"SELECT s.story_id, s.rating_avg_total
+						FROM {$wpdb->prefix}fictop_interactions i
+						INNER JOIN {$wpdb->posts} c ON c.ID = i.chapter_id AND c.post_type = 'fictopolis_chapter' AND c.post_status = 'publish'
+						INNER JOIN {$wpdb->prefix}fictop_story_search_index s ON s.story_id = c.post_parent AND s.story_status = 'publish'
+						LEFT JOIN {$wpdb->postmeta} b ON b.post_id = s.story_id AND b.meta_key = '_fictop_story_blocked' AND b.meta_value NOT IN ( '', '0' )
+						WHERE i.interaction_type = 'rating' AND b.meta_id IS NULL AND s.rating_avg_total > 0
+						GROUP BY s.story_id, s.rating_avg_total
+						ORDER BY MAX(i.updated_at) DESC, s.story_id DESC
+						LIMIT %d",
+						$count
+					)
+				);
 			},
 			Fictop_Cache::SHORT
 		);

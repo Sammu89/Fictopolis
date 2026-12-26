@@ -13,12 +13,12 @@ The plugin targets WCAG 2.1 AA compliance:
 - All images have alt text (or are marked as decorative).
 - Form labels properly associated with inputs.
 - ARIA attributes used where appropriate:
-  - `role="navigation"` on [chapters-nav].
+  - `role="navigation"` on [fic-chapter-nav].
   - `role="search"` on search form.
   - `aria-label` for icon-only buttons.
   - `aria-current="page"` on current chapter in navigation.
 
-The [story-chapters-dropdown] shortcode (and other dropdowns like sorting filters) uses ARIA attributes (aria-expanded="true" when open, aria-expanded="false" when closed) to announce “open” or “closed” states to screen readers. This ensures accessibility for keyboard and screen reader users navigating chapter selectors.
+The [fic-story-chapter-dropdown] shortcode (and other dropdowns like sorting filters) uses ARIA attributes (aria-expanded="true" when open, aria-expanded="false" when closed) to announce “open” or “closed” states to screen readers. This ensures accessibility for keyboard and screen reader users navigating chapter selectors.
 
 **Forms:**
 - All form inputs have associated labels.

@@ -792,7 +792,7 @@ class TransferTest extends Fictop_Test_Case {
 
 	public function test_settings_take_the_pages_and_the_layouts() {
 		$page_ids = (array) get_option( 'fictop_system_page_ids', array() );
-		$login    = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Come in', 'post_name' => 'enter', 'post_content' => 'It\'s "us" [fictop-login-form]' ) );
+		$login    = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Come in', 'post_name' => 'enter', 'post_content' => 'It\'s "us" [fic-login-form]' ) );
 		update_option( 'fictop_system_page_ids', array( 'login' => $login ) + $page_ids );
 		$layout  = Fictop_Own_Layouts::create( 'chapter' );
 		$content = get_post( $layout )->post_content;
@@ -803,11 +803,11 @@ class TransferTest extends Fictop_Test_Case {
 		// A site without layouts, with other texts and another address.
 		wp_delete_post( $layout, true );
 		Fictop_Layouts::set( 'chapter', Fictop_Layouts::DEFAULTS['chapter'] );
-		wp_update_post( array( 'ID' => $login, 'post_title' => 'Login', 'post_name' => 'login-here', 'post_content' => '[fictop-login-form]' ) );
+		wp_update_post( array( 'ID' => $login, 'post_title' => 'Login', 'post_name' => 'login-here', 'post_content' => '[fic-login-form]' ) );
 		$count = Fictop_Settings_Transfer::import( $data );
 
 		$this->assertSame( array( 1, 1 ), array( $count['pages'], $count['layouts'] ) );
-		$this->assertSame( array( 'Come in', 'It\'s "us" [fictop-login-form]', 'login-here' ), array( get_post( $login )->post_title, get_post( $login )->post_content, get_post( $login )->post_name ) );
+		$this->assertSame( array( 'Come in', 'It\'s "us" [fic-login-form]', 'login-here' ), array( get_post( $login )->post_title, get_post( $login )->post_content, get_post( $login )->post_name ) );
 		$this->assertSame( $content, Fictop_Own_Layouts::get_post( 'chapter' )->post_content );
 		$this->assertSame( 'custom', Fictop_Layouts::get( 'chapter' ) );
 

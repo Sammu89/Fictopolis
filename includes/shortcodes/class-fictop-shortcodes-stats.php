@@ -31,30 +31,29 @@ class Fictop_Shortcodes_Stats {
 	 */
 	public static function register() {
 		// Rating shortcodes
-		add_shortcode( 'story-rating-display', array( __CLASS__, 'story_rating_display' ) );
-		add_shortcode( 'top-rated-stories', array( __CLASS__, 'top_rated_stories' ) );
-		add_shortcode( 'recently-rated-stories', array( __CLASS__, 'recently_rated_stories' ) );
+		add_shortcode( 'fic-story-rating', array( __CLASS__, 'story_rating_display' ) );
+		add_shortcode( 'fic-top-rated-stories', array( __CLASS__, 'top_rated_stories' ) );
 
 		// Follow shortcodes
-		add_shortcode( 'story-follow-button', array( __CLASS__, 'story_follow_button' ) );
-		add_shortcode( 'story-follow-count', array( __CLASS__, 'story_follow_count' ) );
-		add_shortcode( 'most-followed-stories', array( __CLASS__, 'most_followed_stories' ) );
+		add_shortcode( 'fic-story-follow-button', array( __CLASS__, 'story_follow_button' ) );
+		add_shortcode( 'fic-story-follow-count', array( __CLASS__, 'story_follow_count' ) );
+		add_shortcode( 'fic-most-followed-stories', array( __CLASS__, 'most_followed_stories' ) );
 
 		// View shortcodes
-		add_shortcode( 'chapter-view-count', array( __CLASS__, 'chapter_view_count' ) );
-		add_shortcode( 'most-viewed-stories', array( __CLASS__, 'most_viewed_stories' ) );
+		add_shortcode( 'fic-chapter-view-count', array( __CLASS__, 'chapter_view_count' ) );
+		add_shortcode( 'fic-most-viewed-stories', array( __CLASS__, 'most_viewed_stories' ) );
 
 		// Trending shortcode
-		add_shortcode( 'trending-stories', array( __CLASS__, 'trending_stories' ) );
+		add_shortcode( 'fic-trending-stories', array( __CLASS__, 'trending_stories' ) );
 
 		// Author stats shortcode
-		add_shortcode( 'author-stats', array( __CLASS__, 'author_stats' ) );
+		add_shortcode( 'fic-author-stats', array( __CLASS__, 'author_stats' ) );
 	}
 
 	/**
 	 * Story rating display shortcode (read-only stars with count)
 	 *
-	 * [story-rating-display story_id="123" size="medium"]
+	 * [fic-story-rating story_id="123" size="medium"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -67,7 +66,7 @@ class Fictop_Shortcodes_Stats {
 				'story_id' => 0,
 				'size'     => 'medium',
 			),
-			'story-rating-display'
+			'fic-story-rating'
 		);
 
 		$story_id = absint( $atts['story_id'] );
@@ -101,7 +100,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Top rated stories shortcode
 	 *
-	 * [top-rated-stories limit="10" min_ratings="5" period="total"]
+	 * [fic-top-rated-stories limit="10" min_ratings="5" period="total"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -115,7 +114,7 @@ class Fictop_Shortcodes_Stats {
 				'min_ratings' => 5,
 				'period'      => 'total',
 			),
-			'top-rated-stories'
+			'fic-top-rated-stories'
 		);
 
 		$stories = Fictop_Interactions::get_top_rated_stories(
@@ -152,56 +151,9 @@ class Fictop_Shortcodes_Stats {
 	}
 
 	/**
-	 * Recently rated stories shortcode
-	 *
-	 * [recently-rated-stories limit="10"]
-	 *
-	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
-	 * @return string Recently rated stories list HTML.
-	 */
-	public static function recently_rated_stories( $atts ) {
-		$atts = Fictop_Shortcodes::sanitize_atts(
-			$atts,
-			array(
-				'limit' => 10,
-			),
-			'recently-rated-stories'
-		);
-
-		$story_ids = Fictop_Interactions::get_recently_rated_stories( absint( $atts['limit'] ) );
-
-		if ( empty( $story_ids ) ) {
-			return '<div class="fictop-recently-rated fictop-empty-state"><p>' . esc_html__( 'No recently rated stories.', 'fictopolis' ) . '</p></div>';
-		}
-
-		$output = '<div class="fictop-recently-rated">';
-		$output .= '<h3>' . esc_html__( 'Recently Rated', 'fictopolis' ) . '</h3>';
-		$output .= '<div class="fictop-story-cards">';
-
-		foreach ( $story_ids as $story_id ) {
-			$story = get_post( $story_id );
-			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
-				continue;
-			}
-
-			$rating_data = Fictop_Interactions::get_story_rating( $story_id );
-			$rating = $rating_data ? $rating_data->average_rating : 0;
-			$count = $rating_data ? $rating_data->total_votes : 0;
-
-			$output .= self::render_story_card( $story, $rating, $count );
-		}
-
-		$output .= '</div>';
-		$output .= '</div>';
-
-		return $output;
-	}
-
-	/**
 	 * Story follow button shortcode
 	 *
-	 * [story-follow-button story_id="123"]
+	 * [fic-story-follow-button story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -213,7 +165,7 @@ class Fictop_Shortcodes_Stats {
 			array(
 				'story_id' => 0,
 			),
-			'story-follow-button'
+			'fic-story-follow-button'
 		);
 
 		$story_id = absint( $atts['story_id'] );
@@ -258,7 +210,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Story follow count shortcode
 	 *
-	 * [story-follow-count story_id="123"]
+	 * [fic-story-follow-count story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -270,7 +222,7 @@ class Fictop_Shortcodes_Stats {
 			array(
 				'story_id' => 0,
 			),
-			'story-follow-count'
+			'fic-story-follow-count'
 		);
 
 		$story_id = absint( $atts['story_id'] );
@@ -296,7 +248,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Most followed stories shortcode
 	 *
-	 * [most-followed-stories limit="10" timeframe="all-time"]
+	 * [fic-most-followed-stories limit="10" timeframe="all-time"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -310,7 +262,7 @@ class Fictop_Shortcodes_Stats {
 				'min_follows' => 1,
 				'timeframe'     => 'all-time',
 			),
-			'most-followed-stories'
+			'fic-most-followed-stories'
 		);
 
 		// Build transient cache key including timeframe
@@ -399,7 +351,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Chapter view count shortcode
 	 *
-	 * [chapter-view-count chapter_id="123"]
+	 * [fic-chapter-view-count chapter_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -411,7 +363,7 @@ class Fictop_Shortcodes_Stats {
 			array(
 				'chapter_id' => 0,
 			),
-			'chapter-view-count'
+			'fic-chapter-view-count'
 		);
 
 		$chapter_id = absint( $atts['chapter_id'] );
@@ -439,7 +391,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Most viewed stories shortcode
 	 *
-	 * [most-viewed-stories limit="10" min_views="100" period="total"]
+	 * [fic-most-viewed-stories limit="10" min_views="100" period="total"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -453,7 +405,7 @@ class Fictop_Shortcodes_Stats {
 				'min_views' => 1,
 				'period'    => 'total',
 			),
-			'most-viewed-stories'
+			'fic-most-viewed-stories'
 		);
 
 		$stories = Fictop_Interactions::get_most_viewed_stories( absint( $atts['limit'] ), sanitize_key( $atts['period'] ) );
@@ -495,7 +447,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Trending stories shortcode
 	 *
-	 * [trending-stories limit="10" period="week"]
+	 * [fic-trending-stories limit="10" period="week"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -508,7 +460,7 @@ class Fictop_Shortcodes_Stats {
 				'limit'  => 10,
 				'period' => 'week',
 			),
-			'trending-stories'
+			'fic-trending-stories'
 		);
 
 		$story_ids = Fictop_Interactions::get_trending_stories( absint( $atts['limit'] ), sanitize_key( $atts['period'] ) );
@@ -540,7 +492,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Author statistics shortcode
 	 *
-	 * [author-stats author_id="123"]
+	 * [fic-author-stats author_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
