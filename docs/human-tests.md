@@ -83,6 +83,10 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 - [ ] Edit a story, move a chapter with the arrows and choose "Save Order". The story page and the previous and next links follow the new order.
 - [ ] Do the same on a phone, with the theme of the site.
 
+## Emails
+
+- [ ] In Settings > Emails, change a text, add a word that fills itself in, and see how it looks. Send yourself a test, and open it on a phone.
+
 ## Layouts
 
 - [ ] In Appearance, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.

@@ -237,6 +237,7 @@ class Fictop_Core {
 			Fictop_Health::init();
 			Fictop_Log_Admin::init();
 			Fictop_Appearance_Admin::init();
+			Fictop_Emails_Admin::init();
 			Fictop_URL_Config::init();
 			Fictop_Taxonomies_Admin::init();
 			Fictop_Fandoms_Admin::init();
@@ -299,7 +300,6 @@ class Fictop_Core {
 		Fictop_Notifications::init();
 
 		// Initialize email templates
-		Fictop_Email_Templates::init();
 
 		// Initialize email sender
 		Fictop_Email_Sender::init();

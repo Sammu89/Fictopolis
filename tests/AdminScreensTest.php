@@ -150,10 +150,37 @@ class AdminScreensTest extends Fictop_Test_Case {
 		$this->assertSame( array( array(), 0 ), $this->filter_by_stories( '11+' ) );
 	}
 
-	public function test_email_templates_explain_the_variables_with_a_real_one() {
-		$html = $this->render( array( 'Fictop_Settings', 'render_email_templates_tab' ) );
-		$this->assertStringNotContainsString( 'double_braces', $html );
-		$this->assertStringContainsString( 'such as {{story_title}}', $html );
+	public function test_emails_show_common_names_and_follow_the_colors_of_the_site() {
+		add_filter( 'user_can_richedit', '__return_true' );
+		$_GET['email'] = 'new_comment';
+		$html          = $this->render( array( 'Fictop_Emails_Admin', 'render' ) );
+		unset( $_GET['email'] );
+		$this->assertStringContainsString( '<span class="fictop-word" contenteditable="false" data-fictop-word="story_title">Story title</span>', $html );
+		$this->assertStringNotContainsString( '{{story_title}}', $html );
+
+		// The editor sends the body with the names and the colors.
+		preg_match( '/<textarea[^>]*>(.*?)<\/textarea>/s', $html, $textarea );
+		$body  = html_entity_decode( $textarea[1] );
+		$body .= '<p>Mine: <span class="fictop-word" data-fictop-word="site_name">Site name</span><script>alert(1)</script></p>';
+
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'fictop_email' );
+		$this->send_form( array( 'Fictop_Emails_Admin', 'save' ), array( 'fictop_type' => 'new_comment', 'fictop_subject' => 'About {{story_title}}', 'fictop_body' => $body ) );
+		$saved = Fictop_Email_Templates::get_template( 'new_comment' )['body'];
+		$this->assertStringContainsString( '<p>Mine: {{site_name}}', $saved );
+		$this->assertStringNotContainsString( '<script', $saved );
+		$this->assertStringContainsString( 'href="{{chapter_url}}"', $saved );
+		$this->assertStringNotContainsString( Fictop_Appearance::DEFAULTS['color'], $saved );
+
+		// A light color needs dark text on it, and darker links.
+		update_option( Fictop_Appearance::OPTION_NAME, array( 'color' => '#ffd700' ) );
+		$email = Fictop_Email_Templates::render_template( 'new_comment', array( 'story_title' => 'A & B' ) );
+		$this->assertSame( 'About A & B', $email['subject'] );
+		$this->assertStringContainsString( 'background: #ffd700;color: ' . Fictop_Appearance::TEXT_COLOR, $email['body'] );
+		$this->assertStringContainsString( 'color: ' . Fictop_Appearance::darken_until_readable( '#ffd700', '#ffffff' ), $email['body'] );
+		$this->assertStringNotContainsString( 'fictop-color', $email['body'] );
+
+		$this->send_form( array( 'Fictop_Emails_Admin', 'save' ), array( 'fictop_type' => 'new_comment', 'fictop_reset' => '1' ) );
+		$this->assertSame( Fictop_Email_Templates::get_default_template( 'new_comment' ), Fictop_Email_Templates::get_template( 'new_comment' ) );
 	}
 
 	public function test_menu_follows_the_role_and_the_individual_use() {
@@ -407,7 +434,7 @@ class AdminScreensTest extends Fictop_Test_Case {
 		update_option( Fictop_Email_Sender::LOG_OPTION, $log );
 
 		$html = $this->render( array( 'Fictop_Emails_Admin', 'render' ) );
-		$this->assertSame( 1, substr_count( $html, 'class="fictop-option"' ) );
+		$this->assertStringContainsString( '1 email did not go out', $html );
 		$this->assertStringContainsString( 'To: ' . get_userdata( $rui )->display_name, $html );
 		$this->assertStringNotContainsString( 'wp_mail', $html );
 

@@ -1484,6 +1484,48 @@ body.fictop-admin-modal-open {
 	overflow-wrap: anywhere;
 }
 
+.fictop-word {
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #e0effb;
+	color: #0a4b78;
+	white-space: nowrap;
+}
+
+.fictop-email-subject {
+	padding: 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	line-height: 1.8;
+}
+
+.fictop-email-words,
+.fictop-email-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.fictop-email-words .button {
+	border-radius: 20px;
+}
+
+.fictop-email-words .button::before {
+	content: "+ ";
+}
+
+.fictop-email-buttons .fictop-button-danger {
+	border-color: #d63638;
+	color: #d63638;
+}
+
+#fictop-email-preview iframe {
+	display: block;
+	width: 100%;
+	height: 640px;
+	border: 0;
+}
+
 .fictop-panel-body {
 	padding: 4px 16px 12px;
 }

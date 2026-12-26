@@ -958,12 +958,54 @@ msgstr ""
 msgid "Documentation file not found."
 msgstr ""
 
-#: includes/admin/class-fictop-emails-admin.php:27
-msgid "Emails that did not go out"
+#: includes/admin/class-fictop-emails-admin.php:33
+msgid "To the author, when someone comments"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:34
+msgid "To who wrote the comment"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:35
+msgid "To who follows the story or the author"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:36
+msgid "To who follows the chapter or the author"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:37
+msgid "To who follows the author"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:38
+msgid "To who follows the series"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:39
+msgid "To who follows the story. Example: it is now Finished"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:63
+msgid "Texts of the emails"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:64
+msgid "The site sends these emails by itself. You can change what they say."
+msgstr ""
+
+#. translators: %s: type of email, such as "New Comment"
+#: includes/admin/class-fictop-emails-admin.php:74
+#, php-format
+msgid "Change: %s"
 msgstr ""
 
 #: includes/admin/class-fictop-emails-admin.php:29
 msgid "The site could not send these emails in the last 7 days. If there are many, ask the company that hosts your site if it can send emails."
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:113
+msgid "See which"
 msgstr ""
 
 #: includes/admin/class-fictop-emails-admin.php:31
@@ -978,6 +1020,51 @@ msgstr ""
 
 #: includes/admin/class-fictop-emails-admin.php:42
 msgid "a reader without an account"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:149
+msgid "Back to the list of emails"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:160
+msgid "Subject"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:164
+msgid "Text of the email"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:187
+msgid "The colors are the ones of the site."
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:188
+msgid "Change them in Appearance"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:191
+msgid "Words that fill themselves in"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:192
+msgid "Tap one to put it in the text, where the cursor is. Example: \"Story title\" becomes \"My story\"."
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:202
+msgid "See how it looks"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:203
+msgid "Send me a test"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:204
+msgid "Go back to the original text"
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:209
+#: includes/admin/class-fictop-emails-admin.php:212
+msgid "How it looks"
 msgstr ""
 
 #: includes/admin/class-fictop-export-import-admin.php:110
@@ -2610,11 +2697,6 @@ msgstr ""
 #: includes/class-fictop-admin.php:414
 msgctxt "settings tab"
 msgid "Log"
-msgstr ""
-
-#: includes/class-fictop-admin.php:477
-#: includes/class-fictop-settings.php:475
-msgid "Email Templates"
 msgstr ""
 
 #. translators: %d: pending reports count.
@@ -5142,24 +5224,20 @@ msgstr ""
 msgid "The series {{series_title}} has a new story by {{author_name}}:"
 msgstr ""
 
+#: includes/class-fictop-email-templates.php:272
+msgid "Name of who receives it"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:273
+msgid "Name of who commented"
+msgstr ""
+
+#: includes/class-fictop-email-templates.php:273
+msgid "Name of the author"
+msgstr ""
+
 #: includes/class-fictop-email-templates.php:225
 msgid "Site name"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:226
-msgid "Site URL"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:227
-msgid "Recipient's display name"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:228
-msgid "Notification settings URL"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:232
-msgid "Story author name"
 msgstr ""
 
 #: includes/class-fictop-email-templates.php:233
@@ -5167,41 +5245,21 @@ msgstr ""
 msgid "Story title"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:234
-msgid "Story URL"
-msgstr ""
-
 #: includes/class-fictop-email-templates.php:237
 #: includes/class-fictop-pieces.php:137
 msgid "Chapter title"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:238
-msgid "Chapter URL"
+#: includes/class-fictop-email-templates.php:280
+msgid "Comment text"
 msgstr ""
 
-#: includes/class-fictop-email-templates.php:241
-msgid "Comment author name"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:242
-msgid "Comment URL"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:243
-msgid "Comment text (truncated)"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:254
-msgid "New story status"
+#: includes/class-fictop-email-templates.php:283
+msgid "New status"
 msgstr ""
 
 #: includes/class-fictop-email-templates.php:259
 msgid "Series title"
-msgstr ""
-
-#: includes/class-fictop-email-templates.php:260
-msgid "Series URL"
 msgstr ""
 
 #: includes/class-fictop-email-templates.php:333
@@ -7971,76 +8029,6 @@ msgstr ""
 msgid "\"%1$s\" is now in the series \"%2$s\""
 msgstr ""
 
-#: includes/class-fictop-settings.php:476
-msgid "Change the text of the emails. The words in double braces, such as {{story_title}}, are replaced with the real information when each email is sent."
-msgstr ""
-
-#: includes/class-fictop-settings.php:499
-msgid "Email Subject"
-msgstr ""
-
-#: includes/class-fictop-settings.php:508
-msgid "Subject line for this email type. You can use the same variables as in the body."
-msgstr ""
-
-#: includes/class-fictop-settings.php:516
-msgid "Email Body (HTML)"
-msgstr ""
-
-#: includes/class-fictop-settings.php:536
-msgid "You can use HTML tags and the variables listed below."
-msgstr ""
-
-#: includes/class-fictop-settings.php:544
-msgid "Available Variables"
-msgstr ""
-
-#: includes/class-fictop-settings.php:548
-msgid "Use these variables in both subject and body:"
-msgstr ""
-
-#: includes/class-fictop-settings.php:552
-msgid "Variable"
-msgstr ""
-
-#: includes/class-fictop-settings.php:573
-msgid "Save Template"
-msgstr ""
-
-#: includes/class-fictop-settings.php:578
-msgid "Preview Template"
-msgstr ""
-
-#: includes/class-fictop-settings.php:585
-#: assets/js/admin/email-templates.js:92
-msgid "Send Test Email to Me"
-msgstr ""
-
-#: includes/class-fictop-settings.php:593
-msgid "Reset to Default"
-msgstr ""
-
-#: includes/class-fictop-settings.php:604
-msgid "Email Preview"
-msgstr ""
-
-#: includes/class-fictop-settings.php:609
-msgid "Subject:"
-msgstr ""
-
-#. translators: %s: email address
-#: includes/class-fictop-settings.php:620
-#, php-format
-msgid "Send a test email to %s?"
-msgstr ""
-
-#: includes/class-fictop-settings.php:714
-#: includes/class-fictop-settings.php:828
-#: includes/class-fictop-settings.php:880
-#: includes/class-fictop-settings.php:950
-msgid "Invalid template type."
-msgstr ""
-
 #: includes/class-fictop-settings.php:790
 msgid "Settings saved successfully."
 msgstr ""
@@ -8051,29 +8039,6 @@ msgstr ""
 
 #: includes/class-fictop-settings.php:800
 msgid "Fanfiction could not be added to the menu."
-msgstr ""
-
-#. translators: %s: email address
-#: includes/class-fictop-settings.php:914
-#, php-format
-msgid "Test email sent successfully to %s!"
-msgstr ""
-
-#: includes/class-fictop-settings.php:922
-msgid "Failed to send test email. Please check your email configuration."
-msgstr ""
-
-#: includes/class-fictop-settings.php:959
-msgid "Template reset to default successfully."
-msgstr ""
-
-#: includes/class-fictop-settings.php:965
-#: assets/js/admin/email-templates.js:122
-msgid "Failed to reset template."
-msgstr ""
-
-#: includes/class-fictop-settings.php:981
-msgid "Reader Name"
 msgstr ""
 
 #: includes/class-fictop-settings.php:988
@@ -8093,8 +8058,28 @@ msgstr ""
 msgid "Chapter 5: The Adventure Begins"
 msgstr ""
 
+#: includes/admin/class-fictop-emails-admin.php:328
+msgid "Sample Series Title"
+msgstr ""
+
 #: includes/class-fictop-settings.php:994
 msgid "This is a great chapter! I cannot wait to see what happens next."
+msgstr ""
+
+#. translators: %s: subject of an email
+#: includes/admin/class-fictop-emails-admin.php:340
+#, php-format
+msgid "Test: %s"
+msgstr ""
+
+#. translators: %s: email address
+#: includes/admin/class-fictop-emails-admin.php:343
+#, php-format
+msgid "The test was sent to %s."
+msgstr ""
+
+#: includes/admin/class-fictop-emails-admin.php:345
+msgid "The test did not go out. Ask the company that hosts your site if it can send emails."
 msgstr ""
 
 #: includes/class-fictop-stories-table.php:67
@@ -13634,32 +13619,12 @@ msgstr ""
 msgid "Request failed. Please reload the page and try again."
 msgstr ""
 
-#: assets/js/admin/email-templates.js:35
-msgid "Preview failed."
+#: assets/js/admin/emails.js:85
+msgid "Go back to the original text? The one that is saved is deleted."
 msgstr ""
 
-#: assets/js/admin/email-templates.js:39
-msgid "Preview request failed."
-msgstr ""
-
-#: assets/js/admin/email-templates.js:83
-msgid "Test email sent successfully!"
-msgstr ""
-
-#: assets/js/admin/email-templates.js:85
-msgid "Failed to send test email."
-msgstr ""
-
-#: assets/js/admin/email-templates.js:89
-msgid "Test email request failed."
-msgstr ""
-
-#: assets/js/admin/email-templates.js:103
-msgid "Are you sure you want to reset this template to default? This cannot be undone."
-msgstr ""
-
-#: assets/js/admin/email-templates.js:127
-msgid "Reset request failed."
+#: assets/js/admin/emails.js:113
+msgid "Something went wrong. Reload the page and try again."
 msgstr ""
 
 #: assets/js/admin/languages.js:25

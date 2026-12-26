@@ -457,13 +457,9 @@ class Fictop_Admin {
 	}
 
 	/**
-	 * Render Layout page
-	 *
-	 * Displays the page template and layout settings with tabs:
-	 * General, Page Templates, Email Templates.
+	 * Render the Appearance page
 	 *
 	 * @since 1.0.0
-	 * @since 1.2.0 Added the tab for Email Templates.
 	 * @return void
 	 */
 	public static function render_layout_page() {
@@ -473,9 +469,7 @@ class Fictop_Admin {
 		}
 
 		// Get current tab with validation
-		$tabs        = Fictop_Appearance_Admin::get_tabs() + array(
-			'email-templates' => __( 'Email Templates', 'fictopolis' ),
-		);
+		$tabs        = Fictop_Appearance_Admin::get_tabs();
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'colors';
 		$current_tab = isset( $tabs[ $current_tab ] ) ? $current_tab : 'colors';
 
@@ -493,16 +487,7 @@ class Fictop_Admin {
 			</nav>
 
 			<div class="tab-content">
-				<?php
-				switch ( $current_tab ) {
-					case 'email-templates':
-						Fictop_Settings::render_email_templates_tab();
-						break;
-					default:
-						Fictop_Appearance_Admin::render( $current_tab );
-						break;
-				}
-				?>
+				<?php Fictop_Appearance_Admin::render( $current_tab ); ?>
 			</div>
 		</div>
 		<?php

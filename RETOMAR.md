@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 25 de dezembro de 2026, versão **1.0.65**.
+Ponto de situação a 25 de dezembro de 2026, versão **1.0.66**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.66, Emails:** os textos dos sete emails mudam-se em Definições > Emails, com palavras que se preenchem sozinhas e as cores do site.
 - **1.0.65, O meu modelo:** o administrador faz o seu modelo da história, do capítulo e do perfil no editor do WordPress, com as shortcodes como peças com nome comum. O separador Modelos de página saiu. Ver `docs/frontend-templates.md`.
 - **1.0.64, Aparência:** quatro separadores, Cores e letra, Disposição, Página inicial e O que se vê, cada um com o seu botão de guardar (`includes/admin/class-fictop-appearance-admin.php`).
 - **1.0.63, Log e Emails:** o Log mostra os eventos de segurança e os dados técnicos, e descarrega tudo num ficheiro. Definições > Emails mostra os emails que falharam (`includes/admin/class-fictop-emails-admin.php`), e o Início avisa.
@@ -63,7 +64,7 @@ Se voltar a falhar, anote a última frase que apareceu ao lado do botão: diz em
 
 ### 4. Simplificar os ecrãs de administração
 
-- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página) e 10 (CSS personalizado). A seguir vem a página 9.
+- [ ] Seguir `Implementation/plano-backend/README.md`: o que foi decidido para cada página, com maquetes, o que falta decidir e os defeitos já corrigidos. Do backend novo estão feitos o menu e as páginas 1 (Geral), 2 (endereços), 3 (estado), 4 (cache), 5 (exportar e importar), 6 (Log), 7 (Aparência), 8 (modelos de página), 9 (textos dos emails) e 10 (CSS personalizado). A seguir vem a página 11.
 
 ## A saber
 
