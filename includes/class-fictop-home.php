@@ -226,11 +226,18 @@ class Fictop_Home {
 	 * @return string HTML output.
 	 */
 	private static function render_continue() {
-		$next = self::get_next_chapter( get_current_user_id() );
-		if ( empty( $next ) ) {
-			return '';
-		}
+		$unfinished = Fictop_Member_Stats::get_unfinished( get_current_user_id() );
 
+		return $unfinished ? self::get_continue_html( $unfinished[0] ) : '';
+	}
+
+	/**
+	 * Get a story that the reader has not finished, with a button to the next chapter.
+	 *
+	 * @param array $next A story of Fictop_Member_Stats::get_unfinished().
+	 * @return string HTML output.
+	 */
+	public static function get_continue_html( $next ) {
 		$story_id = $next['story_id'];
 		fictop_preload_story_card_index_data( array( $story_id ) );
 
@@ -258,72 +265,6 @@ class Fictop_Home {
 		</section>
 		<?php
 		return ob_get_clean();
-	}
-
-	/**
-	 * Find where a reader stopped: the first chapter not read after the last one read.
-	 *
-	 * @param int $user_id User ID.
-	 * @return array{story_id:int,chapter_id:int,read:int,total:int}|array{} Empty when there is nothing to continue.
-	 */
-	public static function get_next_chapter( $user_id ) {
-		global $wpdb;
-
-		if ( ! $user_id ) {
-			return array();
-		}
-
-		$story_ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT p.post_parent
-				FROM {$wpdb->prefix}fictop_interactions i
-				INNER JOIN {$wpdb->posts} p ON p.ID = i.chapter_id
-				WHERE i.user_id = %d AND i.interaction_type = 'read' AND p.post_type = 'fictopolis_chapter'
-				GROUP BY p.post_parent
-				ORDER BY MAX(i.updated_at) DESC, p.post_parent DESC
-				LIMIT 10",
-				$user_id
-			)
-		);
-
-		foreach ( array_map( 'absint', $story_ids ) as $story_id ) {
-			if ( ! fictop_current_user_can_view_post( $story_id ) ) {
-				continue;
-			}
-
-			$chapter_ids = wp_list_pluck( Fictop_Shortcodes_Navigation::get_story_chapters( $story_id ), 'ID' );
-			if ( empty( $chapter_ids ) ) {
-				continue;
-			}
-
-			$placeholders = implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) );
-			$read_ids     = array_map(
-				'absint',
-				$wpdb->get_col(
-					$wpdb->prepare(
-						// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-						"SELECT chapter_id FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type = 'read' AND chapter_id IN ({$placeholders}) ORDER BY updated_at DESC, id DESC",
-						array_merge( array( $user_id ), $chapter_ids )
-					)
-				)
-			);
-			if ( empty( $read_ids ) ) {
-				continue;
-			}
-
-			$later   = array_slice( $chapter_ids, array_search( $read_ids[0], $chapter_ids, true ) + 1 );
-			$not_yet = array_values( array_diff( $later, $read_ids ) );
-			if ( ! empty( $not_yet ) ) {
-				return array(
-					'story_id'   => $story_id,
-					'chapter_id' => $not_yet[0],
-					'read'       => count( $read_ids ),
-					'total'      => count( $chapter_ids ),
-				);
-			}
-		}
-
-		return array();
 	}
 
 	/**

@@ -95,7 +95,7 @@ Tudo o que está em Aparência passa para o Personalizar do WordPress, numa aba 
 - [x] Denúncias: a tabela do WordPress com uma linha por conteúdo, pesquisa, ordenação e ações para várias linhas. «Ignorar» em vez de «Está tudo bem» (1.0.78).
 - [x] Histórias: ordenar por «Estado» não ordenava nada. Corrigido, sem mexer no resto (1.0.79).
 - [x] Ajuda, e no Início as ligações para O meu painel e O meu perfil, que saíram do menu (1.0.80).
-- [ ] O meu painel.
+- [x] O meu painel (1.0.81).
 - [ ] O meu perfil.
 
 ## 14. Mais tarde

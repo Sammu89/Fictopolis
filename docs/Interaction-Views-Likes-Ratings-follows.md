@@ -136,7 +136,7 @@ Follows participate in the same `apply_local_entry_to_db()` sync path as likes:
 
 ### 7.7 Dashboard Display
 
-The dashboard (`template-dashboard.php`) shows two separate follow sections:
+The dashboard (`templates/dashboard/follows.php`, opened from the Reading tab) shows two separate follow sections:
 
 - **"Followed Stories"** — `render_user_follows_dashboard($user_id, 'story', 20, 0)`
 - **"Followed Chapters"** — `render_user_follows_dashboard($user_id, 'chapter', 20, 0)`

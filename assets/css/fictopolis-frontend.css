@@ -4832,9 +4832,7 @@ body.fictop-member-profile .wp-block-post-title {
 	margin-left: auto;
 }
 
-.fictop-list-edit section,
-.fictop-dashboard-series,
-.fictop-dashboard-collections {
+.fictop-list-edit section {
 	margin-bottom: var(--space-8);
 }
 
@@ -9369,7 +9367,7 @@ ol.fictop-list-stories {
 	color: var(--color-text-muted);
 }
 
-:is(.fictop-dashboard-section, .fictop-archive-section, .fictop-content-section) {
+.fictop-content-section {
 	margin-bottom: 40px;
 }
 
@@ -9384,21 +9382,13 @@ ol.fictop-list-stories {
 	border-radius: var(--fictop-radius-button);
 }
 
-.fictop-actions-grid {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-}
-
-.fictop-stats-grid,
-.fictop-stats-container {
+.fictop-stats-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 	gap: 12px;
 	margin-block: 24px;
 }
 
-.fictop-stat-card,
 .fictop-stat-item {
 	padding: 16px;
 	border-radius: var(--fictop-radius);
@@ -9414,7 +9404,7 @@ ol.fictop-list-stories {
 	font-weight: 400;
 }
 
-.fictop-page :is(.fictop-stat-value, .fictop-stat-number) {
+.fictop-page .fictop-stat-value {
 	margin: 0;
 	font-family: var(--fictop-font-headings);
 	font-size: 28px;
@@ -9524,6 +9514,280 @@ ol.fictop-list-stories {
 
 .fictop-stories-table .fictop-actions-buttons {
 	flex-wrap: nowrap;
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+
+.fictop-dashboard-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 16px;
+}
+
+.fictop-dashboard-header .fictop-avatar-image {
+	flex: none;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.fictop-dashboard-welcome {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+.fictop-page .fictop-dashboard-welcome :is(h1, p) {
+	margin: 0;
+}
+
+.fictop-page .fictop-dashboard-title {
+	font-size: 28px;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+.fictop-dashboard-welcome p,
+.fictop-row-text :is(p, span:not(.fictop-badge)),
+.fictop-dashboard-numbers dt {
+	color: var(--color-text-muted);
+	font-size: 14px;
+}
+
+.fictop-dashboard-links,
+.fictop-row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Tabs with an address each */
+.fictop-tabs {
+	display: flex;
+	gap: 24px;
+	margin: 22px 0 28px;
+	border-bottom: 1px solid var(--color-border);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.fictop-page .fictop-tabs a {
+	flex: none;
+	padding: 12px 2px;
+	border-bottom: 3px solid transparent;
+	color: var(--color-text-muted);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.fictop-page .fictop-tabs a:hover {
+	color: var(--accent-dark);
+}
+
+.fictop-page .fictop-tabs a[aria-current] {
+	border-color: var(--base-color);
+	color: var(--accent-dark);
+}
+
+.fictop-dashboard-tab > :is(section, .fictop-dashboard-account) {
+	margin-bottom: 36px;
+}
+
+.fictop-page .fictop-dashboard-tab h2 {
+	margin: 0 0 12px;
+	font-size: 22px;
+}
+
+.fictop-dashboard-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 16px;
+}
+
+.fictop-dashboard-continue {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 14px;
+}
+
+.fictop-page .fictop-dashboard-continue :is(h2, p) {
+	margin: 0;
+	font-size: 16px;
+}
+
+/* One line for each story, series, collection or setting */
+.fictop-rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fictop-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.fictop-row-cover {
+	flex: none;
+	width: 44px;
+	aspect-ratio: 2 / 3;
+	overflow: hidden;
+	border-radius: calc(var(--fictop-radius) * 0.4);
+	background: var(--background);
+}
+
+.fictop-row-cover :is(img, svg) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.fictop-row-text {
+	flex: 1 1 180px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fictop-row-text > :is(a, strong) {
+	font-weight: 600;
+}
+
+.fictop-page .fictop-row-text > a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.fictop-page .fictop-row-text > a:hover {
+	color: var(--accent-dark);
+	text-decoration: underline;
+}
+
+.fictop-row-text > p {
+	margin: 2px 0 0;
+}
+
+.fictop-row-text > span:not(.fictop-badge) {
+	display: block;
+}
+
+.fictop-dashboard-numbers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+	gap: 12px;
+	margin: 0;
+}
+
+.fictop-dashboard-numbers > div {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	padding: 14px 16px;
+	border-radius: var(--fictop-radius);
+	background: var(--background);
+}
+
+.fictop-dashboard-numbers dd {
+	margin: 0;
+	font-family: var(--fictop-font-headings);
+	font-size: 26px;
+	font-weight: var(--fictop-heading-weight);
+	line-height: 1.2;
+}
+
+.fictop-dashboard-new {
+	margin-top: 14px;
+}
+
+.fictop-dashboard-new > summary {
+	width: fit-content;
+	color: var(--accent-dark);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.fictop-dashboard-new > form {
+	margin-top: 12px;
+}
+
+.fictop-dashboard-account summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.fictop-dashboard-account summary::-webkit-details-marker,
+.fictop-more > summary::-webkit-details-marker {
+	display: none;
+}
+
+.fictop-dashboard-account-body {
+	padding: 16px 0 24px;
+	border-bottom: 1px solid var(--color-border);
+}
+
+/* Menu of a line, with the box of .fictop-actions-menu */
+.fictop-more {
+	position: relative;
+}
+
+.fictop-more > summary {
+	list-style: none;
+}
+
+.fictop-more > summary::after {
+	content: "\25BE" / "";
+	margin-left: 6px;
+}
+
+:is(#fictop, html) .fictop-more :is(a, button) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: calc(var(--fictop-radius) * 0.6);
+	background: none;
+	color: var(--color-text);
+	font: inherit;
+	font-size: 15px;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+:is(#fictop, html) .fictop-more :is(a, button):hover {
+	background: var(--background);
+}
+
+:is(#fictop, html) .fictop-more .fictop-more-danger {
+	color: var(--color-error);
+}
+
+@media (max-width: 600px) {
+	.fictop-tabs {
+		gap: 14px;
+	}
+
+	.fictop-row-actions {
+		flex: 1 0 100%;
+	}
+
+	/* The button starts on the left there, and so does its menu */
+	.fictop-more .fictop-actions-menu-items {
+		right: auto;
+		left: 0;
+	}
 }
 
 /* Block themes keep the page title narrower than the page */

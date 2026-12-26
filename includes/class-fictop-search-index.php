@@ -561,7 +561,9 @@ class Fictop_Search_Index {
 			if ( ! ( $chapter instanceof WP_Post ) ) {
 				continue;
 			}
-			$total_words += fictop_count_words( $chapter->post_content );
+			$words        = fictop_count_words( $chapter->post_content );
+			$total_words += $words;
+			update_post_meta( $chapter->ID, '_fictop_word_count', $words );
 		}
 
 		$total_words = absint( $total_words );

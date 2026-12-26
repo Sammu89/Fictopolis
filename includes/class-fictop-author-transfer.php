@@ -90,7 +90,7 @@ class Fictop_Author_Transfer {
 			self::add_report( $result );
 		}
 
-		wp_safe_redirect( fictop_get_dashboard_url() . ( true === $result ? '#my-files' : '' ) );
+		wp_safe_redirect( fictop_get_dashboard_url( 'account' ) . ( true === $result ? '#my-files' : '' ) );
 		exit;
 	}
 
@@ -192,7 +192,7 @@ class Fictop_Author_Transfer {
 	 * @return void
 	 */
 	public static function render_section( $user_id ) {
-		$url         = fictop_get_dashboard_url();
+		$url         = fictop_get_dashboard_url( 'account' );
 		$has_stories = (bool) Fictop_Export::get_story_ids(
 			array(
 				'author'         => $user_id,
@@ -200,8 +200,7 @@ class Fictop_Author_Transfer {
 			)
 		);
 		?>
-		<section class="fictop-dashboard-transfer" id="my-files" aria-labelledby="transfer-heading">
-			<h2 id="transfer-heading"><?php esc_html_e( 'Take your stories with you', 'fictopolis' ); ?></h2>
+		<section class="fictop-dashboard-transfer" id="my-files" aria-label="<?php esc_attr_e( 'Take your stories with you', 'fictopolis' ); ?>">
 			<p class="description"><?php esc_html_e( 'Save your stories in a file, with their chapters, images, genres, warnings and age rating. You can import the file in your account on another site that uses this plugin. Views, votes and comments stay here.', 'fictopolis' ); ?></p>
 
 			<?php Fictop_Transfer_Files::enqueue_script(); ?>

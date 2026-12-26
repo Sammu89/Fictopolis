@@ -142,46 +142,4 @@ class Fictop_Shortcodes_User {
 
 		return $output;
 	}
-
-	/**
-	 * Get current user's favorites count
-	 *
-	 * Public helper method for templates to get the favorites count.
-	 *
-	 * @since 1.0.0
-	 * @param int $user_id Optional user ID (defaults to current user).
-	 * @return int Count of favorited stories.
-	 */
-	public static function get_favorites_count( $user_id = null ) {
-		if ( ! $user_id ) {
-			$user_id = get_current_user_id();
-		}
-		if ( ! $user_id ) {
-			return 0;
-		}
-
-		// Use cached follows count (5 minute cache)
-		$cache_key = 'fictop_follows_count_' . $user_id;
-		$cached = get_transient( $cache_key );
-
-		if ( false !== $cached ) {
-			return absint( $cached );
-		}
-
-		global $wpdb;
-		$interactions_table = $wpdb->prefix . 'fictop_interactions';
-
-		// Get total count
-		$count = $wpdb->get_var( $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$interactions_table} WHERE user_id = %d AND interaction_type = 'follow'",
-			$user_id
-		) );
-
-		$count = absint( $count );
-
-		// Cache for 5 minutes
-		set_transient( $cache_key, $count, 5 * MINUTE_IN_SECONDS );
-
-		return max( 0, $count );
-	}
 }

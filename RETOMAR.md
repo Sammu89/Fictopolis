@@ -1,11 +1,12 @@
 # Retomar o trabalho
 
-Ponto de situação a 26 de dezembro de 2026, versão **1.0.80**.
+Ponto de situação a 26 de dezembro de 2026, versão **1.0.81**.
 
 Para retomar com o Claude, abra uma conversa neste repositório e escreva: "Lê o `RETOMAR.md` e continua". Atualize este ficheiro sempre que algo aqui mudar.
 
 ## O que ficou feito por último
 
+- **1.0.81, O meu painel:** quatro separadores com endereço próprio (`?tab=read`, `write`, `notifications`, `account`), cada um no seu ficheiro em `templates/dashboard/`. Os números de quem lê e de quem escreve vêm de `Fictop_Member_Stats`, feita para os widgets a usarem também. Ocultar e tornar visível faz-se na lista (`Fictop_Story_Handler::handle_visibility()`). As palavras de cada capítulo guardam-se em `_fictop_word_count` quando a história é indexada.
 - **1.0.80, Ajuda e Início:** a Ajuda tem perguntas curtas em `Fictop_Docs_Admin::get_questions()`, traduzidas, com pesquisa e um botão para o sítio certo. A lista de shortcodes (em inglês, para programadores) lê `docs/backend/shortcodes.md`. Os outros documentos dessa pasta deixaram de ir no pacote. O meu painel, O meu perfil e Escrever uma história estão no Início; os dois primeiros saíram do menu.
 - **1.0.79, Histórias:** ordenar por «Estado» funciona. O resto da lista fica como estava.
 - **1.0.78, Denúncias:** continua a ser a tabela do WordPress, com uma linha por conteúdo denunciado (`Fictop_Moderation_Table`), pesquisa, ordenação, filtro por motivo e ações para várias linhas. Uma decisão fecha todas as denúncias do conteúdo (`Fictop_Moderation_Ajax::ajax_decide_reports()`). «Ignorar» é o nome escolhido pelo autor. Escrever ao autor usa a conversa direta que já existia. O motivo guarda-se como chave (`spam`, `copyright`…) e não no texto da língua de quem denunciou.

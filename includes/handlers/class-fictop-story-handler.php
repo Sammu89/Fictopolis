@@ -326,6 +326,7 @@ class Fictop_Story_Handler {
 		// Register form submission handlers
 		add_action( 'template_redirect', array( __CLASS__, 'handle_unified_story_form' ), 5 );
 		add_action( 'template_redirect', array( __CLASS__, 'handle_delete_story' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'handle_visibility' ) );
 
 		// Register AJAX handlers for logged-in users
 		add_action( 'wp_ajax_fictop_submit_story_form', array( __CLASS__, 'handle_unified_story_form' ) );
@@ -935,8 +936,8 @@ class Fictop_Story_Handler {
 	 * if that fails, constructs the URL manually using the configured slugs.
 	 *
 	 * @since 1.0.0
-	 * @param string $page_slug The page slug to look for (e.g., 'edit-story', 'manage-stories').
-	 * @param string $page_path The relative path after dashboard slug (e.g., 'edit-story', 'manage-stories').
+	 * @param string $page_slug The page slug to look for (e.g., 'edit-story').
+	 * @param string $page_path The relative path after dashboard slug (e.g., 'edit-story').
 	 * @return string The page URL.
 	 */
 	public static function get_page_url_with_fallback( $page_slug, $page_path = '' ) {
@@ -985,7 +986,7 @@ class Fictop_Story_Handler {
 		}
 
 		// Build URL based on whether it's a dashboard page or not
-		if ( in_array( $page_slug, array( 'dashboard', 'edit-story', 'edit-chapter', 'manage-stories', 'edit-profile' ), true ) ) {
+		if ( in_array( $page_slug, array( 'dashboard', 'edit-story', 'edit-chapter', 'edit-profile' ), true ) ) {
 			// Dashboard pages
 			$url = home_url( "/{$base_slug}/{$dashboard_slug}/{$page_path}/" );
 		} else {
@@ -1028,9 +1029,8 @@ class Fictop_Story_Handler {
 
 		if ( fictop_is_story_blocked( $story_id ) && fictop_current_user_is_content_owner( $story_id ) && ! current_user_can( 'delete_fictopolis_story', $story_id ) ) {
 			Fictop_Flash_Messages::add_message( 'error', fictop_get_blocked_story_message( $story_id ) );
-			$redirect_url = self::get_page_url_with_fallback( 'manage-stories' );
-			$fallback_url = self::get_story_edit_url( $story_id );
-			self::redirect_with_fallback( $redirect_url, $fallback_url );
+			wp_safe_redirect( fictop_get_dashboard_url( 'write' ) );
+			exit;
 		}
 
 		// Check permissions
@@ -1058,9 +1058,49 @@ class Fictop_Story_Handler {
 
 		// Redirect to manage stories with success message
         Fictop_Flash_Messages::add_message( 'success', __( 'Story deleted successfully.', 'fictopolis' ) );
-		$redirect_url = self::get_page_url_with_fallback( 'manage-stories' );
-		$fallback_url = function_exists( 'fictop_get_dashboard_url' ) ? fictop_get_dashboard_url() : home_url( '/' );
-		self::redirect_with_fallback( $redirect_url, $fallback_url );
+		wp_safe_redirect( fictop_get_dashboard_url( 'write' ) );
+		exit;
+	}
+
+	/**
+	 * Hide a story, or make it visible, from the dashboard.
+	 *
+	 * @since 1.0.81
+	 * @return void
+	 */
+	public static function handle_visibility() {
+		if ( ! isset( $_POST['fictop_story_visibility'], $_POST['fictop_story_id'], $_POST['fictop_story_visibility_nonce'] ) ) {
+			return;
+		}
+
+		$story_id = absint( $_POST['fictop_story_id'] );
+		$status   = 'publish' === $_POST['fictop_story_visibility'] ? 'publish' : 'draft';
+		if (
+			! wp_verify_nonce( sanitize_key( $_POST['fictop_story_visibility_nonce'] ), 'fictop_story_visibility_' . $story_id )
+			|| 'fictopolis_story' !== get_post_type( $story_id )
+			|| fictop_is_user_suspended()
+			|| fictop_is_story_blocked( $story_id )
+			|| ! fictop_current_user_can_edit( 'story', $story_id )
+		) {
+			return;
+		}
+
+		$missing = 'publish' === $status ? Fictop_Validation::can_publish_story( $story_id )['missing_fields'] : array();
+		if ( $missing ) {
+			Fictop_Flash_Messages::add_message( 'error', __( 'Cannot make story visible. Missing required fields:', 'fictopolis' ) . ' ' . implode( ' ', $missing ) );
+		} else {
+			wp_update_post(
+				array(
+					'ID'          => $story_id,
+					'post_status' => $status,
+				)
+			);
+			self::refresh_story_search_index( $story_id );
+			Fictop_Flash_Messages::add_message( 'success', 'publish' === $status ? __( 'Story is now visible to readers.', 'fictopolis' ) : __( 'Only you see the story now.', 'fictopolis' ) );
+		}
+
+		wp_safe_redirect( fictop_get_dashboard_url( 'write' ) );
+		exit;
 	}
 
 	/**

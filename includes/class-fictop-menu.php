@@ -430,7 +430,7 @@ class Fictop_Menu {
 			case 'dashboard':
 				return fictop_get_dashboard_url();
 			case 'my-stories':
-				return fictop_get_dashboard_url() . '#my-stories';
+				return fictop_get_dashboard_url( 'write' );
 			case 'edit-profile':
 				return fictop_get_edit_profile_url();
 			case 'logout':
