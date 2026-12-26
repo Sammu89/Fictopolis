@@ -48,45 +48,14 @@ class Fictop_Settings {
 	 */
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
-		add_action( 'admin_init', array( __CLASS__, 'handle_reset_page_template' ) );
 		add_action( 'admin_post_fictop_save_general_settings', array( __CLASS__, 'save_general_settings' ) );
 		add_action( 'admin_post_fictop_save_email_templates', array( __CLASS__, 'save_email_templates' ) );
-		add_action( 'admin_post_fictop_save_page_templates', array( __CLASS__, 'save_page_templates' ) );
 		add_action( 'admin_post_fictop_delete_data', array( __CLASS__, 'handle_delete_data' ) );
 
 		// AJAX handlers for email templates
 		add_action( 'wp_ajax_fictop_preview_email_template', array( __CLASS__, 'ajax_preview_email_template' ) );
 		add_action( 'wp_ajax_fictop_send_test_email', array( __CLASS__, 'ajax_send_test_email' ) );
 		add_action( 'wp_ajax_fictop_reset_email_template', array( __CLASS__, 'ajax_reset_email_template' ) );
-	}
-
-	/**
-	 * Handle request to reset page template to default
-	 *
-	 * @since 1.0.0
-	 */
-	public static function handle_reset_page_template() {
-		if ( isset( $_GET['reset_template'] ) && isset( $_GET['_wpnonce'] ) ) {
-			if ( ! current_user_can( 'manage_fictopolis_settings' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fictop_reset_page_template' ) ) {
-				wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-			}
-
-			$template_to_reset = sanitize_key( $_GET['reset_template'] );
-			switch ( $template_to_reset ) {
-				case 'story':
-					delete_option( 'fictop_shortcode_story_view' );
-					break;
-				case 'chapter':
-					delete_option( 'fictop_shortcode_chapter_view' );
-					break;
-				case 'profile':
-					delete_option( 'fictop_shortcode_profile_view' );
-					break;
-			}
-
-			wp_safe_redirect( admin_url( 'admin.php?page=fictopolis-layout&tab=page-templates&template_reset=true' ) );
-			exit;
-		}
 	}
 
 	/**
@@ -655,169 +624,6 @@ class Fictop_Settings {
 	}
 
 	/**
-	 * Render Page Templates settings tab
-	 *
-	 * Allows admins to customize templates for viewing stories, chapters, and profiles.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function render_page_templates_tab() {
-		// Get current templates
-		$story_template = Fictop_Layouts::get_template_to_edit( 'story' );
-		$chapter_template = Fictop_Layouts::get_template_to_edit( 'chapter' );
-		$profile_template = get_option( 'fictop_shortcode_profile_view', self::get_default_profile_template() );
-		?>
-		<div class="fictopolis-settings-tab">
-			<h2><?php esc_html_e( 'Page Templates', 'fictopolis' ); ?></h2>
-			<p><?php esc_html_e( 'Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates.', 'fictopolis' ); ?></p>
-			<p>
-				<?php esc_html_e( 'The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved.', 'fictopolis' ); ?>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-layout&tab=layout' ) ); ?>"><?php esc_html_e( 'Choose a layout', 'fictopolis' ); ?></a>
-			</p>
-
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fictop_save_page_templates">
-				<?php wp_nonce_field( 'fictop_page_templates_nonce', 'fictop_page_templates_nonce' ); ?>
-
-				<table class="form-table" role="presentation">
-					<tbody>
-						<!-- Story View Template -->
-						<tr>
-							<th scope="row">
-								<label for="story_view_template"><?php esc_html_e( 'Story View Shortcode Template', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<?php
-								wp_editor(
-									$story_template,
-									'story_view_template',
-									array(
-										'textarea_name' => 'fictop_shortcode_story_view',
-										'textarea_rows' => 15,
-										'media_buttons' => false,
-										'teeny'         => false,
-										'wpautop'       => false,
-										'tinymce'       => false, // The visual editor removes parts of the HTML.
-									)
-								);
-								?>
-								<p class="description">
-									<?php esc_html_e( 'Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[fictop-story-title]</code> <code>[story-author-link]</code> <code>[story-intro]</code> <code>[story-genres-pills]</code>
-									<code>[story-fandoms]</code> <code>[story-status]</code> <code>[story-word-count-estimate]</code> <code>[story-chapters]</code> <code>[story-views]</code>
-									<code>[story-rating-display]</code> <code>[fictopolis-action-buttons]</code> <code>[chapters-list]</code>
-									<code>[story-chapters-dropdown]</code> <code>[fictop-story-image]</code> <code>[story-comments]</code>
-								</p>
-								<p>
-									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'story'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
-										<?php esc_html_e( 'Reset to Default', 'fictopolis' ); ?>
-									</a>
-								</p>
-							</td>
-						</tr>
-
-						<!-- Chapter View Template -->
-						<tr>
-							<th scope="row">
-								<label for="chapter_view_template"><?php esc_html_e( 'Chapter View Shortcode Template', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<?php
-								wp_editor(
-									$chapter_template,
-									'chapter_view_template',
-									array(
-										'textarea_name' => 'fictop_shortcode_chapter_view',
-										'textarea_rows' => 15,
-										'media_buttons' => false,
-										'teeny'         => false,
-										'wpautop'       => false,
-										'tinymce'       => false, // The visual editor removes parts of the HTML.
-									)
-								);
-								?>
-								<p class="description">
-									<?php esc_html_e( 'Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[fictop-chapter-content]</code> <code>[fictop-story-title]</code> <code>[fictop-chapter-title]</code> <code>[chapters-nav]</code> <code>[fictopolis-action-buttons]</code>
-									<code>[chapter-rating-form]</code> <code>[chapter-comments]</code>
-									<br><?php esc_html_e( 'Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter.', 'fictopolis' ); ?>
-								</p>
-								<p>
-									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'chapter'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
-										<?php esc_html_e( 'Reset to Default', 'fictopolis' ); ?>
-									</a>
-								</p>
-							</td>
-						</tr>
-
-						<!-- Profile View Template -->
-						<tr>
-							<th scope="row">
-								<label for="profile_view_template"><?php esc_html_e( 'Profile View Shortcode Template', 'fictopolis' ); ?></label>
-							</th>
-							<td>
-								<?php
-								wp_editor(
-									$profile_template,
-									'profile_view_template',
-									array(
-										'textarea_name' => 'fictop_shortcode_profile_view',
-										'textarea_rows' => 15,
-										'media_buttons' => false,
-										'teeny'         => false,
-										'wpautop'       => false,
-										'tinymce'       => false, // The visual editor removes parts of the HTML.
-									)
-								);
-								?>
-								<p class="description">
-									<?php esc_html_e( 'Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:', 'fictopolis' ); ?>
-									<br><code>[author-display-name]</code> <code>[author-bio]</code> <code>[author-story-list]</code>
-									<code>[fictopolis-action-buttons]</code> <code>[author-avatar]</code>
-									<code>[author-story-count]</code>
-								</p>
-								<p>
-									<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( array('page' => 'fictopolis-layout', 'tab' => 'page-templates', 'reset_template' => 'profile'), admin_url( 'admin.php' ) ), 'fictop_reset_page_template' ) ); ?>" class="button">
-										<?php esc_html_e( 'Reset to Default', 'fictopolis' ); ?>
-									</a>
-								</p>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-
-				<p class="submit">
-					<?php submit_button( __( 'Save Page Templates', 'fictopolis' ), 'primary', 'submit', false ); ?>
-				</p>
-			</form>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Get default profile view template
-	 *
-	 * Loads the default content from template-profile-view.php.
-	 * The template file contains a function that returns the default user-editable content.
-	 *
-	 * @since 1.0.0
-	 * @return string Default template HTML
-	 */
-	private static function get_default_profile_template() {
-		$template_path = FICTOP_PLUGIN_DIR . 'templates/template-profile-view.php';
-		if ( file_exists( $template_path ) ) {
-			// Include the template file to load the function
-			require_once $template_path;
-			// Call the function that returns default content
-			if ( function_exists( 'fictop_get_default_profile_view_template' ) ) {
-				return fictop_get_default_profile_view_template();
-			}
-		}
-		return '';
-	}
-
-	/**
 	 * Save the options of one tab, or the button of the first screen that closes the site
 	 *
 	 * @since 1.0.0
@@ -931,48 +737,6 @@ class Fictop_Settings {
 	}
 
 	/**
-	 * Save Page Templates handler
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public static function save_page_templates() {
-		// Check user capabilities
-		if ( ! current_user_can( 'manage_fictopolis_settings' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
-		}
-
-		// Verify nonce
-		if ( ! isset( $_POST['fictop_page_templates_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_page_templates_nonce'] ) ), 'fictop_page_templates_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
-		}
-
-		// Get and sanitize templates - allow HTML but escape unsafe tags
-		$story_template = isset( $_POST['fictop_shortcode_story_view'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_shortcode_story_view'] ) ) : '';
-		$chapter_template = isset( $_POST['fictop_shortcode_chapter_view'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_shortcode_chapter_view'] ) ) : '';
-		$profile_template = isset( $_POST['fictop_shortcode_profile_view'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_shortcode_profile_view'] ) ) : '';
-
-		// Update templates
-		Fictop_Layouts::save_template( 'story', $story_template );
-		Fictop_Layouts::save_template( 'chapter', $chapter_template );
-		update_option( 'fictop_shortcode_profile_view', $profile_template );
-
-		// Redirect with success message
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'fictopolis-layout',
-					'tab'     => 'page-templates',
-					'updated' => 'true',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-		exit;
-	}
-
-	/**
 	 * Get the next time a daily task runs, at the hour of the settings.
 	 *
 	 * @since 2.8.0
@@ -1034,15 +798,6 @@ class Fictop_Settings {
 			?>
 			<div class="notice notice-<?php echo $menu_added ? 'success' : 'error'; ?> is-dismissible">
 				<p><?php echo $menu_added ? esc_html__( 'Fanfiction is now in the menu.', 'fictopolis' ) : esc_html__( 'Fanfiction could not be added to the menu.', 'fictopolis' ); ?></p>
-			</div>
-			<?php
-		}
-
-		// Success message for template reset
-		if ( isset( $_GET['template_reset'] ) && 'true' === $_GET['template_reset'] ) {
-			?>
-			<div class="notice notice-success is-dismissible">
-				<p><?php esc_html_e( 'Template reset to default.', 'fictopolis' ); ?></p>
 			</div>
 			<?php
 		}
@@ -1400,6 +1155,8 @@ class Fictop_Settings {
 		self::delete_posts_by_type( 'fictopolis_series' );
 
 		self::delete_posts_by_type( 'fictop_collection' );
+
+		self::delete_posts_by_type( Fictop_Own_Layouts::POST_TYPE );
 
 		$system_page_ids = get_option( 'fictop_system_page_ids', array() );
 		foreach ( (array) $system_page_ids as $page_id ) {

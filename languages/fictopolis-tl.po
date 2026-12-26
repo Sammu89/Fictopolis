@@ -1633,11 +1633,6 @@ msgctxt "settings tab"
 msgid "Log"
 msgstr "Log"
 
-#: includes/class-fictop-admin.php:561
-#: includes/class-fictop-settings.php:2213
-msgid "Page Templates"
-msgstr "Mga template ng pahina"
-
 #: includes/class-fictop-admin.php:564
 #: includes/class-fictop-settings.php:2006
 msgid "Email Templates"
@@ -1654,6 +1649,31 @@ msgstr "Pangunahing kulay"
 #: includes/class-fictop-admin.php:619
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "Ginagamit sa mga button, link at itaas ng bawat kuwento. Awtomatikong nagiging puti o madilim ang teksto sa ibabaw nito para laging madaling basahin."
+
+#: includes/admin/class-fictop-appearance-admin.php:141
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "My layout"
+msgstr "Ang aking ayos"
+
+#: includes/admin/class-fictop-appearance-admin.php:142
+msgid "The one you made in the WordPress editor."
+msgstr "Ang ginawa mo sa editor ng WordPress."
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Why can I not make my own list layout?"
+msgstr "Bakit hindi ako makagawa ng sarili kong ayos ng listahan?"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "In the lists, the order of the information is fixed."
+msgstr "Sa mga listahan, hindi nababago ang pagkakasunod ng impormasyon."
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
+msgstr "piliin ang ayos, ang mga kulay at titik, at kung anong impormasyon ang lalabas, sa "Ano ang makikita"."
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "change the order of the information, or hide the title and the author."
+msgstr "baguhin ang pagkakasunod ng impormasyon, o itago ang pamagat at ang may-akda."
 
 #: includes/class-fictop-admin.php:624
 msgid "Background"
@@ -1682,14 +1702,6 @@ msgstr "Ang mga sulok ng mga button at ng mga kahon."
 #: includes/admin/class-fictop-appearance-admin.php:98
 msgid "They apply to all the pages of the stories."
 msgstr "Para ito sa lahat ng pahina ng mga kuwento."
-
-#: includes/class-fictop-admin.php:672
-msgid "Custom"
-msgstr "Custom"
-
-#: includes/class-fictop-admin.php:673
-msgid "Your version, from the Page Templates tab."
-msgstr "Ang sarili mong bersyon, mula sa tab ng mga template ng pahina."
 
 #: includes/admin/class-fictop-appearance-admin.php:162
 msgid "On all the pages"
@@ -4113,14 +4125,6 @@ msgstr "Mga tagasunod"
 msgid "Comments"
 msgstr "Mga komento"
 
-#: includes/class-fictop-database-setup.php:1365
-msgid "Visible since:"
-msgstr "Nakikita mula noong:"
-
-#: includes/class-fictop-database-setup.php:1365
-msgid "Rate this chapter"
-msgstr "Bigyan ng rating ang kabanatang ito"
-
 #: includes/class-fictop-database-setup.php:1439
 msgid "Failed to create reports table."
 msgstr "Hindi magawa ang table ng mga report."
@@ -5172,6 +5176,18 @@ msgstr "Banda ng larawan"
 #: includes/class-fictop-layouts.php:92
 msgid "The title on the left and a low picture, cut at the top and bottom."
 msgstr "Nasa kaliwa ang pamagat at may mababang larawang putol sa itaas at ibaba."
+
+#: includes/class-fictop-layouts.php:90
+msgid "Profile page"
+msgstr "Pahina ng profile"
+
+#: includes/class-fictop-layouts.php:94
+msgid "Simple"
+msgstr "Simple"
+
+#: includes/class-fictop-layouts.php:95
+msgid "The photo next to the name, and the stories below."
+msgstr "Ang larawan sa tabi ng pangalan, at ang mga kuwento sa ibaba."
 
 #: includes/class-fictop-layouts.php:97
 msgid "Story lists on computers"
@@ -6355,6 +6371,35 @@ msgstr "Sinagot ni %1$s ang komento mo sa “%2$s”"
 msgid "%1$s commented on \"%2$s\""
 msgstr "Nagkomento si %1$s sa “%2$s”"
 
+#: includes/class-fictop-own-layouts.php:67
+msgid "Layouts"
+msgstr "Mga ayos"
+
+#: includes/class-fictop-own-layouts.php:276
+msgid "The layout was not saved, because it does not have the text of the chapter. Add the piece \"Chapter text\" with the + button."
+msgstr "Hindi na-save ang ayos, dahil wala itong teksto ng kabanata. Idagdag ang pirasong "Teksto ng kabanata" gamit ang button na +."
+
+#: includes/class-fictop-own-layouts.php:463
+#: includes/class-fictop-own-layouts.php:464
+#: includes/class-fictop-own-layouts.php:465
+msgid "Top"
+msgstr "Itaas"
+
+#: includes/class-fictop-own-layouts.php:466
+msgid "Columns"
+msgstr "Mga hanay"
+
+#: includes/class-fictop-own-layouts.php:467
+#: includes/class-fictop-pieces.php:90
+#: includes/class-fictop-pieces.php:202
+msgid "Numbers"
+msgstr "Mga numero"
+
+#: includes/class-fictop-own-layouts.php:469
+#: includes/class-fictop-pieces.php:136
+msgid "Chapter text"
+msgstr "Teksto ng kabanata"
+
 #: includes/class-fictop-permalinks-check.php:123
 msgid "Fictopolis requires Pretty Permalinks to be enabled to function correctly."
 msgstr "Kailangan ng Fictopolis na naka-on ang mga permalink para gumana nang tama."
@@ -6390,6 +6435,219 @@ msgstr "Na-on na ang mga permalink."
 #, php-format
 msgid "Your permalink structure is now set to %s. The Fictopolis plugin is now fully active and ready to use."
 msgstr "%s na ang istruktura ng permalink. Aktibo at handa nang gamitin ang plugin na Fictopolis."
+
+#: includes/class-fictop-pieces.php:27
+msgid "About the author"
+msgstr "Tungkol sa may-akda"
+
+#: includes/class-fictop-pieces.php:29
+msgid "Photo of the author"
+msgstr "Litrato ng may-akda"
+
+#: includes/class-fictop-pieces.php:29
+msgid "The picture of the author"
+msgstr "Ang larawan ng may-akda"
+
+#: includes/class-fictop-pieces.php:30
+msgid "Text of the author"
+msgstr "Teksto ng may-akda"
+
+#: includes/class-fictop-pieces.php:30
+msgid "What the author wrote about themselves"
+msgstr "Ang isinulat ng may-akda tungkol sa sarili"
+
+#: includes/class-fictop-pieces.php:35
+msgid "On any page"
+msgstr "Sa anumang pahina"
+
+#: includes/class-fictop-pieces.php:37
+msgid "Trending stories"
+msgstr "Mga trending na kuwento"
+
+#: includes/class-fictop-pieces.php:37
+msgid "The most read in these days"
+msgstr "Ang mga pinakabinabasa sa mga araw na ito"
+
+#: includes/class-fictop-pieces.php:38
+msgid "Most viewed"
+msgstr "Pinakamaraming view"
+
+#: includes/class-fictop-pieces.php:38
+msgid "The most read of all time"
+msgstr "Ang mga pinakabinasa sa lahat ng panahon"
+
+#: includes/class-fictop-pieces.php:39
+msgid "The ones with the most followers"
+msgstr "Ang mga may pinakamaraming tagasubaybay"
+
+#: includes/class-fictop-pieces.php:40
+msgid "Best ratings"
+msgstr "Pinakamataas na rating"
+
+#: includes/class-fictop-pieces.php:40
+msgid "The ones with the best rating"
+msgstr "Ang mga may pinakamagandang rating"
+
+#: includes/class-fictop-pieces.php:57
+msgid "Title and author"
+msgstr "Pamagat at may-akda"
+
+#: includes/class-fictop-pieces.php:57
+msgid "The name of the story, the author and the dates"
+msgstr "Ang pangalan ng kuwento, ang may-akda at ang mga petsa"
+
+#: includes/class-fictop-pieces.php:58
+msgid "Only the name, with a link to the profile"
+msgstr "Ang pangalan lang, na may link sa profile"
+
+#: includes/class-fictop-pieces.php:59
+msgid "The picture of the story"
+msgstr "Ang larawan ng kuwento"
+
+#: includes/class-fictop-pieces.php:60
+#: includes/class-fictop-pieces.php:153
+msgid "Small cover"
+msgstr "Maliit na pabalat"
+
+#: includes/class-fictop-pieces.php:60
+msgid "The cover in a small size"
+msgstr "Ang pabalat sa maliit na sukat"
+
+#: includes/class-fictop-pieces.php:61
+msgid "The text that presents the story"
+msgstr "Ang tekstong nagpapakilala sa kuwento"
+
+#: includes/class-fictop-pieces.php:62
+msgid "Example: Ongoing"
+msgstr "Halimbawa: Nagpapatuloy"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Featured badge"
+msgstr "Badge ng tampok"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Only shows on featured stories"
+msgstr "Lumalabas lang sa mga tampok na kuwento"
+
+#: includes/class-fictop-pieces.php:64
+#: includes/class-fictop-pieces.php:141
+msgid "When it was published"
+msgstr "Kung kailan ito na-publish"
+
+#: includes/class-fictop-pieces.php:65
+#: includes/class-fictop-pieces.php:142
+msgid "Last update"
+msgstr "Huling update"
+
+#: includes/class-fictop-pieces.php:65
+msgid "When it last changed"
+msgstr "Kung kailan ito huling nabago"
+
+#: includes/class-fictop-pieces.php:71
+msgid "Example: Romance, Mystery"
+msgstr "Halimbawa: Romansa, Misteryo"
+
+#: includes/class-fictop-pieces.php:72
+msgid "Example: Harry Potter"
+msgstr "Halimbawa: Harry Potter"
+
+#: includes/class-fictop-pieces.php:73
+msgid "Example: 16+"
+msgstr "Halimbawa: 16+"
+
+#: includes/class-fictop-pieces.php:74
+msgid "Example: Violence"
+msgstr "Halimbawa: Karahasan"
+
+#: includes/class-fictop-pieces.php:75
+msgid "The words that the author chose"
+msgstr "Ang mga salitang pinili ng may-akda"
+
+#: includes/class-fictop-pieces.php:76
+msgid "The language it is written in"
+msgstr "Ang wikang ginamit sa pagsulat"
+
+#: includes/class-fictop-pieces.php:77
+msgid "All the categories together"
+msgstr "Lahat ng kategorya nang magkakasama"
+
+#: includes/class-fictop-pieces.php:77
+msgid "Everything above, in one list"
+msgstr "Lahat ng nasa itaas, sa isang listahan"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Start reading"
+msgstr "Magsimulang magbasa"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Button to the first chapter"
+msgstr "Button papunta sa unang kabanata"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Latest chapter"
+msgstr "Pinakabagong kabanata"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Button to the most recent chapter"
+msgstr "Button papunta sa pinakahuling kabanata"
+
+#: includes/class-fictop-pieces.php:85
+msgid "List of chapters"
+msgstr "Listahan ng mga kabanata"
+
+#: includes/class-fictop-pieces.php:85
+msgid "All the chapters, with links"
+msgstr "Lahat ng kabanata, na may mga link"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "Go to the chapter"
+msgstr "Pumunta sa kabanata"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "A box to choose the chapter"
+msgstr "Isang kahon para piliin ang kabanata"
+
+#: includes/class-fictop-pieces.php:92
+msgid "Example: 12"
+msgstr "Halimbawa: 12"
+
+#: includes/class-fictop-pieces.php:93
+msgid "Example: 45,000"
+msgstr "Halimbawa: 45,000"
+
+#: includes/class-fictop-pieces.php:94
+#: includes/class-fictop-pieces.php:143
+msgid "How many times it was seen"
+msgstr "Kung ilang beses itong nakita"
+
+#: includes/class-fictop-pieces.php:95
+msgid "How many likes it got"
+msgstr "Kung ilang like ang nakuha nito"
+
+#: includes/class-fictop-pieces.php:96
+msgid "How many people follow it"
+msgstr "Kung ilang tao ang sumusubaybay rito"
+
+#: includes/class-fictop-pieces.php:97
+msgid "The stars of the readers"
+msgstr "Ang mga bituin ng mga mambabasa"
+
+#: includes/class-fictop-pieces.php:101
+#: includes/class-fictop-pieces.php:157
+msgid "Buttons and comments"
+msgstr "Mga button at komento"
+
+#: includes/class-fictop-pieces.php:103
+#: includes/class-fictop-pieces.php:161
+#: includes/class-fictop-pieces.php:188
+msgid "Buttons of the page"
+msgstr "Mga button ng pahina"
+
+#: includes/class-fictop-pieces.php:103
+msgid "Follow, share, RSS, report"
+msgstr "Subaybayan, ibahagi, RSS, i-report"
 
 #: includes/class-fictop-post-types.php:58
 #: includes/class-fictop-post-types.php:124
@@ -6531,6 +6789,212 @@ msgstr "Mga serye"
 msgctxt "singular"
 msgid "Series"
 msgstr "Serye"
+
+#: includes/class-fictop-pieces.php:111
+msgid "The series it belongs to"
+msgstr "Ang seryeng kinabibilangan nito"
+
+#: includes/class-fictop-pieces.php:112
+msgid "The same story in other languages"
+msgstr "Ang parehong kuwento sa ibang wika"
+
+#: includes/class-fictop-pieces.php:113
+msgid "Save it in a collection"
+msgstr "I-save ito sa isang koleksyon"
+
+#: includes/class-fictop-pieces.php:114
+#: includes/class-fictop-pieces.php:168
+msgid "Other stories of the author"
+msgstr "Iba pang kuwento ng may-akda"
+
+#: includes/class-fictop-pieces.php:120
+msgid "A category that this site created"
+msgstr "Isang kategoryang ginawa ng site na ito"
+
+#: includes/class-fictop-pieces.php:136
+msgid "Required. Without it, there is nothing to read"
+msgstr "Kailangan. Kung wala ito, walang mababasa"
+
+#: includes/class-fictop-pieces.php:137
+msgid "The name of the chapter"
+msgstr "Ang pangalan ng kabanata"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Chapter number"
+msgstr "Numero ng kabanata"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Example: Chapter 3"
+msgstr "Halimbawa: Kabanata 3"
+
+#: includes/class-fictop-pieces.php:139
+msgid "Chapter picture"
+msgstr "Larawan ng kabanata"
+
+#: includes/class-fictop-pieces.php:139
+msgid "The picture at the top, if there is one"
+msgstr "Ang larawan sa itaas, kung mayroon"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Words and reading time"
+msgstr "Mga salita at oras ng pagbasa"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Example: 1,200 words, 5 min"
+msgstr "Halimbawa: 1,200 salita, 5 min"
+
+#: includes/class-fictop-pieces.php:142
+msgid "Only shows if it changed later"
+msgstr "Lumalabas lang kung nabago ito pagkatapos"
+
+#: includes/class-fictop-pieces.php:144
+msgid "The chapter in other languages"
+msgstr "Ang kabanata sa ibang wika"
+
+#: includes/class-fictop-pieces.php:148
+msgid "Move through the story"
+msgstr "Lumibot sa kuwento"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Previous and next"
+msgstr "Nakaraan at susunod"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Buttons to change chapter"
+msgstr "Mga button para lumipat ng kabanata"
+
+#: includes/class-fictop-pieces.php:152
+msgid "The name of the story and the author"
+msgstr "Ang pangalan ng kuwento at ang may-akda"
+
+#: includes/class-fictop-pieces.php:153
+msgid "The cover of the story"
+msgstr "Ang pabalat ng kuwento"
+
+#: includes/class-fictop-pieces.php:159
+msgid "Rate"
+msgstr "Mag-rate"
+
+#: includes/class-fictop-pieces.php:159
+msgid "The stars for the reader to vote"
+msgstr "Ang mga bituin para makaboto ang mambabasa"
+
+#: includes/class-fictop-pieces.php:160
+msgid "Like and dislike"
+msgstr "Like at dislike"
+
+#: includes/class-fictop-pieces.php:160
+msgid "The like buttons"
+msgstr "Ang mga button na like"
+
+#: includes/class-fictop-pieces.php:161
+msgid "Bookmark, mark as read, share, report"
+msgstr "I-bookmark, markahang nabasa, ibahagi, i-report"
+
+#: includes/class-fictop-pieces.php:166
+msgid "At the end of the chapter"
+msgstr "Sa dulo ng kabanata"
+
+#: includes/class-fictop-pieces.php:182
+msgid "Person"
+msgstr "Tao"
+
+#: includes/class-fictop-pieces.php:184
+msgid "Photo"
+msgstr "Litrato"
+
+#: includes/class-fictop-pieces.php:184
+msgid "The picture of the member"
+msgstr "Ang larawan ng miyembro"
+
+#: includes/class-fictop-pieces.php:185
+msgid "The name that others see"
+msgstr "Ang pangalang nakikita ng iba"
+
+#: includes/class-fictop-pieces.php:186
+msgid "About me"
+msgstr "Tungkol sa akin"
+
+#: includes/class-fictop-pieces.php:186
+msgid "The text that the person wrote"
+msgstr "Ang tekstong isinulat ng tao"
+
+#: includes/class-fictop-pieces.php:187
+msgid "Member since"
+msgstr "Miyembro mula noong"
+
+#: includes/class-fictop-pieces.php:187
+msgid "When the account was created"
+msgstr "Kung kailan ginawa ang account"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Follow the author, share, report"
+msgstr "Subaybayan ang may-akda, ibahagi, i-report"
+
+#: includes/class-fictop-pieces.php:194
+msgid "All the stories"
+msgstr "Lahat ng kuwento"
+
+#: includes/class-fictop-pieces.php:194
+msgid "The stories of the person"
+msgstr "Ang mga kuwento ng tao"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories with others"
+msgstr "Mga kuwentong may kasama"
+
+#: includes/class-fictop-pieces.php:195
+msgid "The ones written with another person"
+msgstr "Ang mga isinulat kasama ang ibang tao"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Ongoing stories"
+msgstr "Mga nagpapatuloy na kuwento"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Only the ones that have not ended"
+msgstr "Ang mga hindi pa tapos lang"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Completed stories"
+msgstr "Mga kumpletong kuwento"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Only the finished ones"
+msgstr "Ang mga tapos na lang"
+
+#: includes/class-fictop-pieces.php:198
+msgid "Only the featured ones"
+msgstr "Ang mga tampok lang"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Number of stories"
+msgstr "Bilang ng mga kuwento"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Example: 7"
+msgstr "Halimbawa: 7"
+
+#: includes/class-fictop-pieces.php:205
+msgid "Example: 32"
+msgstr "Halimbawa: 32"
+
+#: includes/class-fictop-pieces.php:206
+msgid "Example: 85,000"
+msgstr "Halimbawa: 85,000"
+
+#: includes/class-fictop-pieces.php:207
+#: includes/class-fictop-pieces.php:208
+msgid "Of all the stories together"
+msgstr "Sa lahat ng kuwento nang magkakasama"
+
+#: includes/class-fictop-pieces.php:209
+msgid "All the numbers together"
+msgstr "Lahat ng numero nang magkakasama"
+
+#: includes/class-fictop-pieces.php:209
+msgid "The numbers in one box"
+msgstr "Ang mga numero sa isang kahon"
 
 #: includes/class-fictop-post-types.php:190
 msgid "Different stories that are read in order"
@@ -7080,6 +7544,72 @@ msgstr "Buksan ang Proteksyon"
 msgid "Unit"
 msgstr "Yunit"
 
+#: includes/admin/class-fictop-appearance-admin.php:234
+msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
+msgstr "Nagbubukas ng kopya ng handang ayos sa editor ng WordPress, kapareho ng sa mga pahina. Ilipat ang mga piraso, alisin ang ayaw mo at isulat ang iyong teksto. Hindi kailangang marunong ng HTML. Maaari kang bumalik sa handang ayos anumang oras, at mananatiling naka-save ang sa iyo."
+
+#: includes/admin/class-fictop-appearance-admin.php:236
+msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
+msgstr "Draft pa ang iyong ayos, at hindi ito nakikita ng mga bisita. Buksan at i-publish ito para magamit."
+
+#: includes/admin/class-fictop-appearance-admin.php:238
+msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
+msgstr "Nakikita ng mga bisita ang iyong ayos. Kung babalik ka sa handang ayos, mananatiling naka-save ang sa iyo."
+
+#: includes/admin/class-fictop-appearance-admin.php:240
+msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
+msgstr "Naka-save ang iyong ayos, pero handang ayos ang nakikita ng mga bisita. Para gamitin ang sa iyo, piliin ito sa itaas at i-save."
+
+#: includes/admin/class-fictop-appearance-admin.php:243
+msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
+msgstr "alisin ang teksto ng kabanata (nagbababala ang plugin at hindi nagse-save), o maglagay ng mga programa (JavaScript)."
+
+#: includes/admin/class-fictop-appearance-admin.php:244
+msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
+msgstr "maglagay ng mga programa (JavaScript) sa ayos. Inaalis ang mga ito kapag nag-save, para sa kaligtasan."
+
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "Make my own layout"
+msgstr "Gumawa ng sarili kong ayos"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Open in the WordPress editor"
+msgstr "Buksan sa editor ng WordPress"
+
+#: includes/admin/class-fictop-appearance-admin.php:252
+msgid "Go back to the ready-made layout"
+msgstr "Bumalik sa handang ayos"
+
+#: includes/admin/class-fictop-appearance-admin.php:255
+msgid "change the order of the pieces, take pieces out and add others, text or pictures."
+msgstr "baguhin ang pagkakasunod ng mga piraso, mag-alis ng mga piraso at magdagdag ng iba, teksto o mga larawan."
+
+#: includes/admin/class-fictop-appearance-admin.php:257
+msgid "Pieces that you can use"
+msgstr "Mga pirasong magagamit mo"
+
+#: includes/admin/class-fictop-appearance-admin.php:258
+msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
+msgstr "Sa editor, nasa button na + ang mga pirasong ito. Kung mas gusto mong magsulat, kopyahin ang code ng piraso."
+
+#. translators: %s: name of a piece of the page
+#: includes/admin/class-fictop-appearance-admin.php:272
+#, php-format
+msgid "Copy: %s"
+msgstr "Kopyahin: %s"
+
+#: includes/admin/class-fictop-appearance-admin.php:272
+msgid "Copy"
+msgstr "Kopyahin"
+
+#: includes/admin/class-fictop-appearance-admin.php:294
+msgid "You can:"
+msgstr "Maaari mong:"
+
+#: includes/admin/class-fictop-appearance-admin.php:295
+msgid "You cannot:"
+msgstr "Hindi mo maaaring:"
+
 #: includes/admin/class-fictop-appearance-admin.php:220
 msgid "Add Fanfiction to my menu"
 msgstr "Idagdag ang Fanfiction sa aking menu"
@@ -7344,42 +7874,6 @@ msgstr "Paksa:"
 msgid "Send a test email to %s?"
 msgstr "Magpadala ng test email sa %s?"
 
-#: includes/class-fictop-settings.php:2214
-msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
-msgstr "I-customize ang mga template na nagpapakita ng mga kuwento, kabanata at profile. Buuin ang mga template gamit ang mga shortcode."
-
-#: includes/class-fictop-settings.php:2216
-msgid "The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved."
-msgstr "Sa unang pagbabago mo sa template ng kuwento o kabanata, magsisimulang gamitin ng pahinang iyon ang bersyon mo. Makababalik ka sa handang layout kahit kailan, at mananatiling naka-save ang bersyon mo."
-
-#: includes/class-fictop-settings.php:2217
-msgid "Choose a layout"
-msgstr "Pumili ng layout"
-
-#: includes/class-fictop-settings.php:2229
-msgid "Story View Shortcode Template"
-msgstr "Template ng pahina ng kuwento"
-
-#: includes/class-fictop-settings.php:2247
-msgid "Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "I-customize kung paano ipinapakita ang bawat kuwento. Gawa sa mga shortcode ang layout. Mga available na shortcode:"
-
-#: includes/class-fictop-settings.php:2264
-msgid "Chapter View Shortcode Template"
-msgstr "Template ng pahina ng kabanata"
-
-#: includes/class-fictop-settings.php:2282
-msgid "Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "I-customize kung paano ipinapakita ang bawat kabanata. Gawa sa mga shortcode ang layout. Mga available na shortcode:"
-
-#: includes/class-fictop-settings.php:2298
-msgid "Profile View Shortcode Template"
-msgstr "Template ng pahina ng profile"
-
-#: includes/class-fictop-settings.php:2332
-msgid "Save Page Templates"
-msgstr "I-save ang mga template ng pahina"
-
 #: includes/class-fictop-settings.php:2632
 #: includes/class-fictop-settings.php:2970
 #: includes/class-fictop-settings.php:3022
@@ -7398,10 +7892,6 @@ msgstr "Nasa menu na ang Fanfiction."
 #: includes/class-fictop-settings.php:2824
 msgid "Fanfiction could not be added to the menu."
 msgstr "Hindi maidagdag ang Fanfiction sa menu."
-
-#: includes/class-fictop-settings.php:2833
-msgid "Template reset to default."
-msgstr "Naibalik ang default na template."
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -10573,6 +11063,19 @@ msgstr "Sundan ang may-akda"
 msgid "Follow"
 msgstr "Sundan"
 
+#: includes/class-fictop-pieces.php:104
+msgid "Only the button to follow"
+msgstr "Ang button lang para sumubaybay"
+
+#: includes/class-fictop-pieces.php:105
+#: includes/class-fictop-pieces.php:162
+msgid "Read and write comments"
+msgstr "Magbasa at magsulat ng mga komento"
+
+#: includes/class-fictop-pieces.php:109
+msgid "Links to other stories"
+msgstr "Mga link sa ibang kuwento"
+
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
@@ -12988,6 +13491,10 @@ msgstr "Sigurado ka bang gusto mong burahin ang wikang ito? Mawawalan ng nakatak
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "Sigurado ka bang gusto mong burahin ang mga napiling wika?"
 
+#: assets/js/admin/options.js:25
+msgid "Copied"
+msgstr "Nakopya"
+
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "Binubuo ulit…"
@@ -13779,14 +14286,6 @@ msgstr "Iba't ibang tao ang nagpa-publish ng mga kuwento, nagpa-follow sa isa't 
 #: includes/class-fictop-wizard.php:963
 msgid "Only me (individual use)"
 msgstr "Ako lang (indibidwal na paggamit)"
-
-#: includes/class-fictop-settings.php:2285
-msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
-msgstr "Panatilihin ang [fictop-chapter-content]. Kung wala ito, hindi ipinapakita ng pahina ang teksto ng kabanata."
-
-#: includes/class-fictop-settings.php:2316
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "I-customize kung paano ipinapakita ang mga profile. Gawa sa mga shortcode ang layout. Mga available na shortcode:"
 
 #: includes/class-fictop-taxonomies-admin.php:717
 msgid "Display story status"

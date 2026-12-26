@@ -7,8 +7,8 @@ Este documento é para o agente de código que continua o Fictopolis. Diz o que 
 ## Resumo
 
 - **Na 1.0.57 corrigiram-se os seis defeitos** encontrados na 1.0.56 e saiu a página do CSS personalizado (página 10).
-- **Na 1.0.58 construíram-se o menu novo, o Início e a página 1.** As outras páginas têm o nome novo no menu, mas por dentro ainda são as antigas. As Definições têm, no fim, os separadores antigos que faltam: Nomes dos URL, Estatísticas e estado, Cache e Registos.
-- **A seguir vem a página 2.**
+- **Entre a 1.0.58 e a 1.0.65 construíram-se o menu novo, o Início e as páginas 1 a 8.** Aparência ainda tem no fim o separador antigo Modelos de email, até à página 9.
+- **A seguir vem a página 9.** Depois faltam a 11 e a 12.
 - **Já está feito:** a exportação e importação em partes (página 5) e a limpeza das shortcodes.
 - **As 12 páginas estão decididas.** O autor aprovou a 25 de dezembro a proposta da página 12 e o lugar das opções criadas depois da revisão.
 - **5 páginas não chegaram a ser vistas:** Moderação, Documentação, Lista de histórias, O meu painel e O meu perfil. A maquete geral também não se fez.
@@ -111,18 +111,18 @@ Feita na 1.0.63. Um email conta como falhado nos últimos 7 dias, se nenhuma ten
 
 ### 7. Aspeto > Geral
 
-A divisão em quatro separadores está feita na 1.0.64 (`includes/admin/class-fictop-appearance-admin.php`). «O meu modelo» e as peças vêm a seguir, com a página 8.
+A divisão em quatro separadores está feita na 1.0.64 (`includes/admin/class-fictop-appearance-admin.php`). «O meu modelo» e as peças estão feitos na 1.0.65 (`includes/class-fictop-own-layouts.php` e `class-fictop-pieces.php`).
 
 - [x] **Aparência > Cores e letra:** cor principal, fundo, tipo de letra, cantos.
 - [x] **Aparência > Disposição:** modelos da história, do capítulo e das listas, coluna ao lado do texto, mostrar onde estou, largura das páginas, juntar o Fanfiction ao meu menu.
 - [x] **Aparência > Página inicial:** o que mostrar e por que ordem, título e texto de boas-vindas.
 - [x] **Aparência > O que se vê:** informações nas listas, na página da história e na do capítulo.
-- [x] Modelos prontos para a página da história, a do capítulo e as listas (1.0.39). O perfil ainda não tem.
-- [ ] **Escolher:** cada página tem modelos prontos ou «O meu modelo», com uma lista clara do que se pode e não se pode mudar.
-- [ ] **«O meu modelo»** faz-se no editor de blocos do WordPress, a partir de uma cópia do modelo pronto. Não obriga a saber HTML.
-- [ ] **As peças:** cada shortcode útil é uma peça com nome comum. No editor aparecem no botão «+», só as da página que se edita. Ao lado de «O meu modelo» há uma lista com o nome, o que mostra e a shortcode para copiar.
-- [ ] **O texto do capítulo é obrigatório:** o plugin avisa e não guarda um modelo de capítulo sem `[fictop-chapter-content]`. Hoje só há um aviso escrito na ajuda.
-- [ ] As listas de histórias ficam só com modelos prontos, porque a ordem delas é fixa no código (`includes/fictop-story-card.php`).
+- [x] Modelos prontos para a página da história, a do capítulo e as listas (1.0.39). O perfil tem um só.
+- [x] **Escolher:** cada página tem modelos prontos ou «O meu modelo», com uma lista clara do que se pode e não se pode mudar.
+- [x] **«O meu modelo»** faz-se no editor de blocos do WordPress, a partir de uma cópia do modelo pronto. Não obriga a saber HTML.
+- [x] **As peças:** cada shortcode útil é uma peça com nome comum. No editor aparecem no botão «+», só as da página que se edita. Ao lado de «O meu modelo» há uma lista com o nome, o que mostra e a shortcode para copiar.
+- [x] **O texto do capítulo é obrigatório:** o plugin avisa e não guarda um modelo de capítulo sem `[fictop-chapter-content]`.
+- [x] As listas de histórias ficam só com modelos prontos, porque a ordem delas é fixa no código (`includes/fictop-story-card.php`).
 
 ![Disposição da história](disposicao-historia.png)
 
@@ -141,13 +141,12 @@ A divisão em quatro separadores está feita na 1.0.64 (`includes/admin/class-fi
 - Os modelos ficaram num tipo de conteúdo próprio com `show_in_rest`, e o resultado de `do_blocks()` substituiu as opções `fictop_shortcode_story_view` e `fictop_shortcode_chapter_view`. Abriram sem blocos inválidos no Twenty Twenty-One e no Twenty Twenty-Five.
 - Na página da história, mover uma peça, acrescentar texto e guardar mudou a página pública nos dois temas. O modelo do capítulo só foi aberto e mostrado. O do perfil não foi experimentado.
 - Em temas clássicos foi preciso retirar o filtro `wp_restore_group_inner_container` enquanto o modelo é montado.
-- Ficou por afinar: pequenos desalinhamentos no tema de blocos, e o menu «•••» dos botões, que aparecia como ligações separadas.
-- O editor visual antigo foi desligado de propósito (`'tinymce' => false` em `class-fictop-settings.php`), porque apagava partes do HTML. Não o voltes a ligar.
+- Os desalinhamentos e o menu «•••» que ficaram por afinar no protótipo estão resolvidos na 1.0.65: uma cópia por mudar mostra-se igual ao modelo pronto nos dois temas, no telemóvel e no computador. No perfil, em ecrãs largos, «Membro desde» e o número de histórias ficam em duas linhas.
 
 ### 8. Aspeto > Modelos de página
 
-- [ ] A página desaparece. As três caixas de código passam a ser «O meu modelo» da história, do capítulo e do perfil.
-- [ ] «Repor a predefinição» passa a «Voltar ao modelo pronto».
+- [x] A página desaparece. As três caixas de código passam a ser «O meu modelo» da história, do capítulo e do perfil.
+- [x] «Repor a predefinição» passa a «Voltar ao modelo pronto».
 
 ### 9. Aspeto > Modelos de email
 
@@ -236,7 +235,7 @@ Não se conhece nenhum por corrigir. Os seis que restavam na 1.0.56 foram repeti
 
 - [x] Ficam 73, descritas em `docs/backend/shortcodes.md`. As outras 42 saíram na 1.0.53.
 - [x] As 65 peças desta lista estão todas registadas na 1.0.56.
-- [ ] Mostrá-las como peças, com estes nomes (página 7).
+- [x] Mostrá-las como peças, com estes nomes (página 7).
 
 Ficam fora da lista de peças, mas continuam a existir: `[fictop-home]`, `[fictop-search-bar]`, `[fictop-story-archive]`, `[fictop-login-form]`, `[fictop-register-form]`, `[fictop-password-reset-form]`, `[recently-rated-stories]` e `[user-reading-history]`. Cada taxonomia personalizada ativa cria mais uma, `[story-{slug}]`, que também deve aparecer como peça.
 

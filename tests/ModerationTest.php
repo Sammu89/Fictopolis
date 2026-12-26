@@ -98,7 +98,7 @@ class ModerationTest extends Fictop_Test_Case {
 		$term_id = self::factory()->term->create( array( 'taxonomy' => 'fictopolis_genre' ) );
 		$tabs    = array(
 			'render_settings_page' => array( 'readers', 'authors', 'emails', 'protection', 'import-export', 'advanced', 'addresses', 'logs' ),
-			'render_layout_page'   => array( 'colors', 'layout', 'home', 'display', 'page-templates', 'email-templates' ),
+			'render_layout_page'   => array( 'colors', 'layout', 'home', 'display', 'email-templates' ),
 		);
 
 		wp_set_current_user( $this->create_user( 'boss', 'fictopolis_admin' ) );

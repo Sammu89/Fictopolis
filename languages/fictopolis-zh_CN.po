@@ -1631,11 +1631,6 @@ msgctxt "settings tab"
 msgid "Log"
 msgstr "日志"
 
-#: includes/class-fictop-admin.php:561
-#: includes/class-fictop-settings.php:2213
-msgid "Page Templates"
-msgstr "页面模板"
-
 #: includes/class-fictop-admin.php:564
 #: includes/class-fictop-settings.php:2006
 msgid "Email Templates"
@@ -1652,6 +1647,31 @@ msgstr "主色"
 #: includes/class-fictop-admin.php:619
 msgid "Used in buttons, links and the top of each story. The text on it turns white or dark by itself, so that it can always be read."
 msgstr "用于按钮、链接和每部作品的顶部。其上的文字会自动变为白色或深色，确保始终清晰易读。"
+
+#: includes/admin/class-fictop-appearance-admin.php:141
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "My layout"
+msgstr "我的布局"
+
+#: includes/admin/class-fictop-appearance-admin.php:142
+msgid "The one you made in the WordPress editor."
+msgstr "您在 WordPress 编辑器中制作的布局。"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "Why can I not make my own list layout?"
+msgstr "为什么我不能制作自己的列表布局?"
+
+#: includes/admin/class-fictop-appearance-admin.php:168
+msgid "In the lists, the order of the information is fixed."
+msgstr "在列表中,信息的顺序是固定的。"
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "choose the layout, the colors and the letters, and which information shows, in \"What shows\"."
+msgstr "选择布局、颜色和字体,以及在“显示内容”中选择显示哪些信息。"
+
+#: includes/admin/class-fictop-appearance-admin.php:170
+msgid "change the order of the information, or hide the title and the author."
+msgstr "更改信息的顺序,或隐藏标题和作者。"
 
 #: includes/class-fictop-admin.php:624
 msgid "Background"
@@ -1680,14 +1700,6 @@ msgstr "按钮和方框的边角。"
 #: includes/admin/class-fictop-appearance-admin.php:98
 msgid "They apply to all the pages of the stories."
 msgstr "适用于所有故事页面。"
-
-#: includes/class-fictop-admin.php:672
-msgid "Custom"
-msgstr "自定义"
-
-#: includes/class-fictop-admin.php:673
-msgid "Your version, from the Page Templates tab."
-msgstr "您在页面模板选项卡中的版本。"
 
 #: includes/admin/class-fictop-appearance-admin.php:162
 msgid "On all the pages"
@@ -4104,14 +4116,6 @@ msgstr "关注者"
 msgid "Comments"
 msgstr "评论"
 
-#: includes/class-fictop-database-setup.php:1365
-msgid "Visible since:"
-msgstr "公开于："
-
-#: includes/class-fictop-database-setup.php:1365
-msgid "Rate this chapter"
-msgstr "为此章节评分"
-
 #: includes/class-fictop-database-setup.php:1439
 msgid "Failed to create reports table."
 msgstr "无法创建举报数据表。"
@@ -5158,6 +5162,18 @@ msgstr "图片横幅"
 #: includes/class-fictop-layouts.php:92
 msgid "The title on the left and a low picture, cut at the top and bottom."
 msgstr "标题在左，配一张上下裁切的矮图。"
+
+#: includes/class-fictop-layouts.php:90
+msgid "Profile page"
+msgstr "个人资料页面"
+
+#: includes/class-fictop-layouts.php:94
+msgid "Simple"
+msgstr "简洁"
+
+#: includes/class-fictop-layouts.php:95
+msgid "The photo next to the name, and the stories below."
+msgstr "照片在名字旁边,故事在下方。"
 
 #: includes/class-fictop-layouts.php:97
 msgid "Story lists on computers"
@@ -6335,6 +6351,35 @@ msgstr "%1$s 回复了您在“%2$s”中的评论"
 msgid "%1$s commented on \"%2$s\""
 msgstr "%1$s 评论了“%2$s”"
 
+#: includes/class-fictop-own-layouts.php:67
+msgid "Layouts"
+msgstr "布局"
+
+#: includes/class-fictop-own-layouts.php:276
+msgid "The layout was not saved, because it does not have the text of the chapter. Add the piece \"Chapter text\" with the + button."
+msgstr "布局未保存,因为缺少章节正文。请用 + 按钮添加部件“章节正文”。"
+
+#: includes/class-fictop-own-layouts.php:463
+#: includes/class-fictop-own-layouts.php:464
+#: includes/class-fictop-own-layouts.php:465
+msgid "Top"
+msgstr "顶部"
+
+#: includes/class-fictop-own-layouts.php:466
+msgid "Columns"
+msgstr "栏"
+
+#: includes/class-fictop-own-layouts.php:467
+#: includes/class-fictop-pieces.php:90
+#: includes/class-fictop-pieces.php:202
+msgid "Numbers"
+msgstr "数字"
+
+#: includes/class-fictop-own-layouts.php:469
+#: includes/class-fictop-pieces.php:136
+msgid "Chapter text"
+msgstr "章节正文"
+
 #: includes/class-fictop-permalinks-check.php:123
 msgid "Fictopolis requires Pretty Permalinks to be enabled to function correctly."
 msgstr "Fictopolis 需要启用固定链接才能正常工作。"
@@ -6370,6 +6415,219 @@ msgstr "固定链接已启用。"
 #, php-format
 msgid "Your permalink structure is now set to %s. The Fictopolis plugin is now fully active and ready to use."
 msgstr "固定链接结构现为 %s。Fictopolis 插件已启用，可以使用了。"
+
+#: includes/class-fictop-pieces.php:27
+msgid "About the author"
+msgstr "关于作者"
+
+#: includes/class-fictop-pieces.php:29
+msgid "Photo of the author"
+msgstr "作者照片"
+
+#: includes/class-fictop-pieces.php:29
+msgid "The picture of the author"
+msgstr "作者的图片"
+
+#: includes/class-fictop-pieces.php:30
+msgid "Text of the author"
+msgstr "作者的文字"
+
+#: includes/class-fictop-pieces.php:30
+msgid "What the author wrote about themselves"
+msgstr "作者对自己的介绍"
+
+#: includes/class-fictop-pieces.php:35
+msgid "On any page"
+msgstr "任何页面"
+
+#: includes/class-fictop-pieces.php:37
+msgid "Trending stories"
+msgstr "热门故事"
+
+#: includes/class-fictop-pieces.php:37
+msgid "The most read in these days"
+msgstr "这几天阅读最多的故事"
+
+#: includes/class-fictop-pieces.php:38
+msgid "Most viewed"
+msgstr "浏览最多"
+
+#: includes/class-fictop-pieces.php:38
+msgid "The most read of all time"
+msgstr "有史以来阅读最多的故事"
+
+#: includes/class-fictop-pieces.php:39
+msgid "The ones with the most followers"
+msgstr "关注者最多的故事"
+
+#: includes/class-fictop-pieces.php:40
+msgid "Best ratings"
+msgstr "最高评分"
+
+#: includes/class-fictop-pieces.php:40
+msgid "The ones with the best rating"
+msgstr "评分最高的故事"
+
+#: includes/class-fictop-pieces.php:57
+msgid "Title and author"
+msgstr "标题和作者"
+
+#: includes/class-fictop-pieces.php:57
+msgid "The name of the story, the author and the dates"
+msgstr "故事的名称、作者和日期"
+
+#: includes/class-fictop-pieces.php:58
+msgid "Only the name, with a link to the profile"
+msgstr "仅名字,带有个人资料链接"
+
+#: includes/class-fictop-pieces.php:59
+msgid "The picture of the story"
+msgstr "故事的图片"
+
+#: includes/class-fictop-pieces.php:60
+#: includes/class-fictop-pieces.php:153
+msgid "Small cover"
+msgstr "小封面"
+
+#: includes/class-fictop-pieces.php:60
+msgid "The cover in a small size"
+msgstr "小尺寸的封面"
+
+#: includes/class-fictop-pieces.php:61
+msgid "The text that presents the story"
+msgstr "介绍故事的文字"
+
+#: includes/class-fictop-pieces.php:62
+msgid "Example: Ongoing"
+msgstr "示例:连载中"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Featured badge"
+msgstr "精选徽章"
+
+#: includes/class-fictop-pieces.php:63
+msgid "Only shows on featured stories"
+msgstr "仅在精选故事上显示"
+
+#: includes/class-fictop-pieces.php:64
+#: includes/class-fictop-pieces.php:141
+msgid "When it was published"
+msgstr "发布的时间"
+
+#: includes/class-fictop-pieces.php:65
+#: includes/class-fictop-pieces.php:142
+msgid "Last update"
+msgstr "最后更新"
+
+#: includes/class-fictop-pieces.php:65
+msgid "When it last changed"
+msgstr "最后一次更改的时间"
+
+#: includes/class-fictop-pieces.php:71
+msgid "Example: Romance, Mystery"
+msgstr "示例:爱情、悬疑"
+
+#: includes/class-fictop-pieces.php:72
+msgid "Example: Harry Potter"
+msgstr "示例:哈利·波特"
+
+#: includes/class-fictop-pieces.php:73
+msgid "Example: 16+"
+msgstr "示例:16+"
+
+#: includes/class-fictop-pieces.php:74
+msgid "Example: Violence"
+msgstr "示例:暴力"
+
+#: includes/class-fictop-pieces.php:75
+msgid "The words that the author chose"
+msgstr "作者选择的词语"
+
+#: includes/class-fictop-pieces.php:76
+msgid "The language it is written in"
+msgstr "所用的语言"
+
+#: includes/class-fictop-pieces.php:77
+msgid "All the categories together"
+msgstr "所有分类合在一起"
+
+#: includes/class-fictop-pieces.php:77
+msgid "Everything above, in one list"
+msgstr "以上全部内容,合为一个列表"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Start reading"
+msgstr "开始阅读"
+
+#: includes/class-fictop-pieces.php:83
+msgid "Button to the first chapter"
+msgstr "前往第一章的按钮"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Latest chapter"
+msgstr "最新章节"
+
+#: includes/class-fictop-pieces.php:84
+msgid "Button to the most recent chapter"
+msgstr "前往最新章节的按钮"
+
+#: includes/class-fictop-pieces.php:85
+msgid "List of chapters"
+msgstr "章节列表"
+
+#: includes/class-fictop-pieces.php:85
+msgid "All the chapters, with links"
+msgstr "所有章节,带有链接"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "Go to the chapter"
+msgstr "前往章节"
+
+#: includes/class-fictop-pieces.php:86
+#: includes/class-fictop-pieces.php:151
+msgid "A box to choose the chapter"
+msgstr "用于选择章节的框"
+
+#: includes/class-fictop-pieces.php:92
+msgid "Example: 12"
+msgstr "示例:12"
+
+#: includes/class-fictop-pieces.php:93
+msgid "Example: 45,000"
+msgstr "示例:45,000"
+
+#: includes/class-fictop-pieces.php:94
+#: includes/class-fictop-pieces.php:143
+msgid "How many times it was seen"
+msgstr "被浏览的次数"
+
+#: includes/class-fictop-pieces.php:95
+msgid "How many likes it got"
+msgstr "获得的点赞数"
+
+#: includes/class-fictop-pieces.php:96
+msgid "How many people follow it"
+msgstr "关注的人数"
+
+#: includes/class-fictop-pieces.php:97
+msgid "The stars of the readers"
+msgstr "读者的星级评分"
+
+#: includes/class-fictop-pieces.php:101
+#: includes/class-fictop-pieces.php:157
+msgid "Buttons and comments"
+msgstr "按钮和评论"
+
+#: includes/class-fictop-pieces.php:103
+#: includes/class-fictop-pieces.php:161
+#: includes/class-fictop-pieces.php:188
+msgid "Buttons of the page"
+msgstr "页面按钮"
+
+#: includes/class-fictop-pieces.php:103
+msgid "Follow, share, RSS, report"
+msgstr "关注、分享、RSS、举报"
 
 #: includes/class-fictop-post-types.php:58
 #: includes/class-fictop-post-types.php:124
@@ -6511,6 +6769,212 @@ msgstr "系列"
 msgctxt "singular"
 msgid "Series"
 msgstr "系列"
+
+#: includes/class-fictop-pieces.php:111
+msgid "The series it belongs to"
+msgstr "所属的系列"
+
+#: includes/class-fictop-pieces.php:112
+msgid "The same story in other languages"
+msgstr "其他语言的同一故事"
+
+#: includes/class-fictop-pieces.php:113
+msgid "Save it in a collection"
+msgstr "保存到合集"
+
+#: includes/class-fictop-pieces.php:114
+#: includes/class-fictop-pieces.php:168
+msgid "Other stories of the author"
+msgstr "作者的其他故事"
+
+#: includes/class-fictop-pieces.php:120
+msgid "A category that this site created"
+msgstr "本站创建的分类"
+
+#: includes/class-fictop-pieces.php:136
+msgid "Required. Without it, there is nothing to read"
+msgstr "必需。没有它就没有可读的内容"
+
+#: includes/class-fictop-pieces.php:137
+msgid "The name of the chapter"
+msgstr "章节的名称"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Chapter number"
+msgstr "章节编号"
+
+#: includes/class-fictop-pieces.php:138
+msgid "Example: Chapter 3"
+msgstr "示例:第 3 章"
+
+#: includes/class-fictop-pieces.php:139
+msgid "Chapter picture"
+msgstr "章节图片"
+
+#: includes/class-fictop-pieces.php:139
+msgid "The picture at the top, if there is one"
+msgstr "顶部的图片(如果有)"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Words and reading time"
+msgstr "字数和阅读时间"
+
+#: includes/class-fictop-pieces.php:140
+msgid "Example: 1,200 words, 5 min"
+msgstr "示例:1,200 字,5 分钟"
+
+#: includes/class-fictop-pieces.php:142
+msgid "Only shows if it changed later"
+msgstr "仅在之后有更改时显示"
+
+#: includes/class-fictop-pieces.php:144
+msgid "The chapter in other languages"
+msgstr "其他语言的章节"
+
+#: includes/class-fictop-pieces.php:148
+msgid "Move through the story"
+msgstr "在故事中移动"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Previous and next"
+msgstr "上一章和下一章"
+
+#: includes/class-fictop-pieces.php:150
+msgid "Buttons to change chapter"
+msgstr "切换章节的按钮"
+
+#: includes/class-fictop-pieces.php:152
+msgid "The name of the story and the author"
+msgstr "故事的名称和作者"
+
+#: includes/class-fictop-pieces.php:153
+msgid "The cover of the story"
+msgstr "故事的封面"
+
+#: includes/class-fictop-pieces.php:159
+msgid "Rate"
+msgstr "评分"
+
+#: includes/class-fictop-pieces.php:159
+msgid "The stars for the reader to vote"
+msgstr "供读者投票的星星"
+
+#: includes/class-fictop-pieces.php:160
+msgid "Like and dislike"
+msgstr "喜欢和不喜欢"
+
+#: includes/class-fictop-pieces.php:160
+msgid "The like buttons"
+msgstr "点赞按钮"
+
+#: includes/class-fictop-pieces.php:161
+msgid "Bookmark, mark as read, share, report"
+msgstr "书签、标记为已读、分享、举报"
+
+#: includes/class-fictop-pieces.php:166
+msgid "At the end of the chapter"
+msgstr "在章节末尾"
+
+#: includes/class-fictop-pieces.php:182
+msgid "Person"
+msgstr "个人"
+
+#: includes/class-fictop-pieces.php:184
+msgid "Photo"
+msgstr "照片"
+
+#: includes/class-fictop-pieces.php:184
+msgid "The picture of the member"
+msgstr "成员的图片"
+
+#: includes/class-fictop-pieces.php:185
+msgid "The name that others see"
+msgstr "其他人看到的名字"
+
+#: includes/class-fictop-pieces.php:186
+msgid "About me"
+msgstr "关于我"
+
+#: includes/class-fictop-pieces.php:186
+msgid "The text that the person wrote"
+msgstr "此人写的文字"
+
+#: includes/class-fictop-pieces.php:187
+msgid "Member since"
+msgstr "注册时间"
+
+#: includes/class-fictop-pieces.php:187
+msgid "When the account was created"
+msgstr "创建账户的时间"
+
+#: includes/class-fictop-pieces.php:188
+msgid "Follow the author, share, report"
+msgstr "关注作者、分享、举报"
+
+#: includes/class-fictop-pieces.php:194
+msgid "All the stories"
+msgstr "所有故事"
+
+#: includes/class-fictop-pieces.php:194
+msgid "The stories of the person"
+msgstr "此人的故事"
+
+#: includes/class-fictop-pieces.php:195
+msgid "Stories with others"
+msgstr "合著故事"
+
+#: includes/class-fictop-pieces.php:195
+msgid "The ones written with another person"
+msgstr "与他人合写的故事"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Ongoing stories"
+msgstr "连载中的故事"
+
+#: includes/class-fictop-pieces.php:196
+msgid "Only the ones that have not ended"
+msgstr "仅尚未结束的故事"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Completed stories"
+msgstr "已完结的故事"
+
+#: includes/class-fictop-pieces.php:197
+msgid "Only the finished ones"
+msgstr "仅已完成的故事"
+
+#: includes/class-fictop-pieces.php:198
+msgid "Only the featured ones"
+msgstr "仅精选的故事"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Number of stories"
+msgstr "故事数量"
+
+#: includes/class-fictop-pieces.php:204
+msgid "Example: 7"
+msgstr "示例:7"
+
+#: includes/class-fictop-pieces.php:205
+msgid "Example: 32"
+msgstr "示例:32"
+
+#: includes/class-fictop-pieces.php:206
+msgid "Example: 85,000"
+msgstr "示例:85,000"
+
+#: includes/class-fictop-pieces.php:207
+#: includes/class-fictop-pieces.php:208
+msgid "Of all the stories together"
+msgstr "所有故事合计"
+
+#: includes/class-fictop-pieces.php:209
+msgid "All the numbers together"
+msgstr "所有数字合在一起"
+
+#: includes/class-fictop-pieces.php:209
+msgid "The numbers in one box"
+msgstr "放在一个框中的数字"
 
 #: includes/class-fictop-post-types.php:190
 msgid "Different stories that are read in order"
@@ -7060,6 +7524,72 @@ msgstr "打开“防护”"
 msgid "Unit"
 msgstr "单位"
 
+#: includes/admin/class-fictop-appearance-admin.php:234
+msgid "Opens a copy of the ready-made layout in the WordPress editor, the same one as for pages. Move the pieces, take out the ones you do not want and write your text. You do not need to know HTML. You can go back to a ready-made layout at any time, and yours stays saved."
+msgstr "在 WordPress 编辑器中打开现成布局的副本,与页面使用的编辑器相同。移动部件,去掉不需要的,并写下您的文字。无需了解 HTML。您可以随时恢复现成布局,您的布局仍会保存。"
+
+#: includes/admin/class-fictop-appearance-admin.php:236
+msgid "Your layout is still a draft, and visitors do not see it. Open it and publish it to use it."
+msgstr "您的布局仍是草稿,访客看不到。打开并发布后即可使用。"
+
+#: includes/admin/class-fictop-appearance-admin.php:238
+msgid "Visitors see your layout. If you go back to the ready-made one, yours stays saved."
+msgstr "访客看到的是您的布局。如果恢复现成布局,您的布局仍会保存。"
+
+#: includes/admin/class-fictop-appearance-admin.php:240
+msgid "Your layout is saved, but visitors see a ready-made one. To use yours, choose it above and save."
+msgstr "您的布局已保存,但访客看到的是现成布局。要使用您的布局,请在上方选择并保存。"
+
+#: includes/admin/class-fictop-appearance-admin.php:243
+msgid "take out the text of the chapter (the plugin warns you and does not save), or add programs (JavaScript)."
+msgstr "去掉章节正文(插件会提醒并且不保存),或添加程序(JavaScript)。"
+
+#: includes/admin/class-fictop-appearance-admin.php:244
+msgid "add programs (JavaScript) to the layout. They are taken out when you save, for safety."
+msgstr "在布局中添加程序(JavaScript)。为了安全,保存时会将其去除。"
+
+#: includes/admin/class-fictop-appearance-admin.php:247
+msgid "Make my own layout"
+msgstr "制作我自己的布局"
+
+#: includes/admin/class-fictop-appearance-admin.php:250
+msgid "Open in the WordPress editor"
+msgstr "在 WordPress 编辑器中打开"
+
+#: includes/admin/class-fictop-appearance-admin.php:252
+msgid "Go back to the ready-made layout"
+msgstr "恢复现成布局"
+
+#: includes/admin/class-fictop-appearance-admin.php:255
+msgid "change the order of the pieces, take pieces out and add others, text or pictures."
+msgstr "更改部件的顺序,去掉部件,添加其他部件、文字或图片。"
+
+#: includes/admin/class-fictop-appearance-admin.php:257
+msgid "Pieces that you can use"
+msgstr "可以使用的部件"
+
+#: includes/admin/class-fictop-appearance-admin.php:258
+msgid "In the editor, these pieces are in the + button. If you prefer to write, copy the code of the piece."
+msgstr "在编辑器中,这些部件位于 + 按钮中。如果您喜欢手写,请复制部件的代码。"
+
+#. translators: %s: name of a piece of the page
+#: includes/admin/class-fictop-appearance-admin.php:272
+#, php-format
+msgid "Copy: %s"
+msgstr "复制:%s"
+
+#: includes/admin/class-fictop-appearance-admin.php:272
+msgid "Copy"
+msgstr "复制"
+
+#: includes/admin/class-fictop-appearance-admin.php:294
+msgid "You can:"
+msgstr "您可以:"
+
+#: includes/admin/class-fictop-appearance-admin.php:295
+msgid "You cannot:"
+msgstr "您不能:"
+
 #: includes/admin/class-fictop-appearance-admin.php:220
 msgid "Add Fanfiction to my menu"
 msgstr "将 Fanfiction 添加到我的菜单"
@@ -7324,42 +7854,6 @@ msgstr "主题："
 msgid "Send a test email to %s?"
 msgstr "向 %s 发送测试邮件？"
 
-#: includes/class-fictop-settings.php:2214
-msgid "Customize the templates used to display stories, chapters, and user profiles. Use shortcodes to build your templates."
-msgstr "自定义用于显示作品、章节和个人资料的模板。使用短代码构建模板。"
-
-#: includes/class-fictop-settings.php:2216
-msgid "The first time you change the template of the story or the chapter, that page starts to use your version. You can go back to a ready-made layout at any time, and your version stays saved."
-msgstr "当您第一次更改作品或章节模板时，该页面会开始使用您的版本。您可以随时切换回现成的布局，您的版本仍会保留。"
-
-#: includes/class-fictop-settings.php:2217
-msgid "Choose a layout"
-msgstr "选择布局"
-
-#: includes/class-fictop-settings.php:2229
-msgid "Story View Shortcode Template"
-msgstr "作品页面模板"
-
-#: includes/class-fictop-settings.php:2247
-msgid "Customize how individual stories are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "自定义每部作品的显示方式。布局由短代码构成。可用短代码："
-
-#: includes/class-fictop-settings.php:2264
-msgid "Chapter View Shortcode Template"
-msgstr "章节页面模板"
-
-#: includes/class-fictop-settings.php:2282
-msgid "Customize how individual chapters are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "自定义每个章节的显示方式。布局由短代码构成。可用短代码："
-
-#: includes/class-fictop-settings.php:2298
-msgid "Profile View Shortcode Template"
-msgstr "个人资料页面模板"
-
-#: includes/class-fictop-settings.php:2332
-msgid "Save Page Templates"
-msgstr "保存页面模板"
-
 #: includes/class-fictop-settings.php:2632
 #: includes/class-fictop-settings.php:2970
 #: includes/class-fictop-settings.php:3022
@@ -7378,10 +7872,6 @@ msgstr "Fanfiction 已在菜单中。"
 #: includes/class-fictop-settings.php:2824
 msgid "Fanfiction could not be added to the menu."
 msgstr "无法将 Fanfiction 添加到菜单。"
-
-#: includes/class-fictop-settings.php:2833
-msgid "Template reset to default."
-msgstr "已恢复默认模板。"
 
 #. translators: %s: email address
 #: includes/class-fictop-settings.php:3056
@@ -10529,6 +11019,19 @@ msgstr "关注作者"
 msgid "Follow"
 msgstr "关注"
 
+#: includes/class-fictop-pieces.php:104
+msgid "Only the button to follow"
+msgstr "仅关注按钮"
+
+#: includes/class-fictop-pieces.php:105
+#: includes/class-fictop-pieces.php:162
+msgid "Read and write comments"
+msgstr "阅读和撰写评论"
+
+#: includes/class-fictop-pieces.php:109
+msgid "Links to other stories"
+msgstr "其他故事的链接"
+
 #: includes/shortcodes/class-fictop-shortcodes-buttons.php:739
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:265
 #: includes/shortcodes/class-fictop-shortcodes-chapter.php:266
@@ -12928,6 +13431,10 @@ msgstr "确定要删除此语言吗？使用它的作品将没有语言设置。
 msgid "Are you sure you want to delete the selected languages?"
 msgstr "确定要删除所选语言吗？"
 
+#: assets/js/admin/options.js:25
+msgid "Copied"
+msgstr "已复制"
+
 #: assets/js/admin/rebuild-statuses.js:8
 msgid "Rebuilding…"
 msgstr "正在重建…"
@@ -13715,14 +14222,6 @@ msgstr "不同的人发布作品、互相关注、共同创作，并由版主协
 #: includes/class-fictop-wizard.php:963
 msgid "Only me (individual use)"
 msgstr "只有我（个人使用）"
-
-#: includes/class-fictop-settings.php:2285
-msgid "Keep [fictop-chapter-content]. Without it, the page does not show the text of the chapter."
-msgstr "请保留 [fictop-chapter-content]。没有它，页面不会显示章节正文。"
-
-#: includes/class-fictop-settings.php:2316
-msgid "Customize how user profiles are displayed. Uses shortcodes to build the layout. Available shortcodes:"
-msgstr "自定义个人资料的显示方式。布局由短代码构成。可用短代码："
 
 #: includes/class-fictop-taxonomies-admin.php:717
 msgid "Display story status"

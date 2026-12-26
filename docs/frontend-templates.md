@@ -58,7 +58,7 @@ These pages exist as real WordPress pages in `wp_posts` table:
 
 - **Members Page** (`/plugin_base_name/members/`)
   - User profile directory or specific user profile display
-  - Template content configured in **Appearance > Page Templates** tab
+  - Layout chosen in **Appearance > Layout**
 
 ### **Dynamic Edit Modes (Query Parameter Based)**
 These do NOT exist as separate WordPress pages. They use `?action=edit` on existing URLs:
@@ -103,51 +103,20 @@ fictop_get_profile_edit_url($user_id)    // Returns profile edit URL
 fictop_current_user_can_edit($content_type, $content_id) // $content_type: 'story', 'chapter', or 'profile'
 ```
 
-## Page Templates Settings
+## Layouts of the story, chapter and profile pages
 
-The plugin provides a **Page Templates** settings tab (`Fictopolis > Appearance > Page Templates`) where administrators can customize the templates used to display stories, chapters, and user profiles.
+An administrator chooses them in **Fictopolis > Appearance > Layout**. The option `fictop_layouts` stores the choice (see `Fictop_Layouts`).
 
-### **Templates Available**
+- **Ready-made layouts** are the functions at the top of `templates/template-story-view.php`, `template-chapter-view.php` and `template-profile-view.php`. They return HTML with shortcodes.
+- **"My layout"** is made in the block editor (see `Fictop_Own_Layouts`). Each page has at most one, a post of the type `fictop_layout`. The option `fictop_own_layouts` stores their IDs.
+  - It starts as a draft with a copy of the layout in use. `Fictop_Own_Layouts::to_blocks()` turns the HTML into blocks: a new element or tag in a ready-made layout may need a change there.
+  - Publishing it makes it the `custom` layout of the page. Going back to a ready-made one keeps it, and the editor can move it to the trash to start again.
+  - Saving takes out scripts, and refuses a chapter layout without `[fictop-chapter-content]`.
+  - On the page, the parts of the ready-made layout lose the classes of the blocks, so that the theme does not change their spaces.
+- **Pieces** are the shortcodes with common names (see `Fictop_Pieces`). In the editor they are in the + button, as variations of the Shortcode block (`assets/js/admin/layout-pieces.js`). The Layout screen lists them with a button to copy each one.
+- The story lists have only ready-made layouts, one for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
 
-1. **Story View Template** - Displayed when viewing individual story pages (`/fanfiction/story-name/`)
-2. **Chapter View Template** - Displayed when viewing individual chapter pages (`/fanfiction/story-name/chapter-1/`)
-3. **User Profile Template** - Displayed when viewing user profile pages (`/fanfiction/members/username/`)
-
-### **How It Works**
-
-- The story and chapter pages use a ready-made layout, chosen in **Appearance > Layout** and stored in the option `fictop_layouts` (see `Fictop_Layouts`). The story lists have a layout for computers and another for phones, which are style sheets (`assets/css/list-*.css`).
-- A template that the administrator changed is the **Custom** layout of that page. Choosing a ready-made layout does not delete it.
-- Changed templates are stored as HTML with shortcodes in WordPress options:
-  - `fictop_shortcode_story_view`
-  - `fictop_shortcode_chapter_view`
-  - `fictop_profile_view_template`
-
-- The templates are loaded by the single post templates:
-  - `templates/template-story-view.php` - Loads story template
-  - `templates/template-chapter-view.php` - Loads chapter template
-  - `templates/template-members.php` - Loads profile template
-
-- Administrators can customize templates by adding/removing shortcodes and HTML
-- Each template has a "Reset to Default" button to restore the original template
-
-### **Available Shortcodes**
-
-The full list is in `docs/backend/shortcodes.md`. These are the most common.
-
-**Story Template:**
-- `[fictop-story-title]` `[story-author-link]` `[story-intro]` `[story-genres-pills]` `[story-status]`
-- `[story-word-count-estimate]` `[story-chapters]` `[story-views]` `[story-rating-display]`
-- `[fictopolis-action-buttons]` `[chapters-list]` `[story-chapters-dropdown]`
-- `[fictop-story-image]` `[story-comments]`
-
-**Chapter Template:**
-- `[fictop-chapter-content]` `[fictop-story-title]` `[fictop-chapter-title]` `[chapters-nav]`
-- `[fictopolis-action-buttons]` `[chapter-rating-form]` `[chapter-comments]`
-- **Note:** Without `[fictop-chapter-content]`, the page does not show the text of the chapter
-
-**Profile Template:**
-- `[author-display-name]` `[author-bio]` `[author-story-list]` `[fictopolis-action-buttons]`
-- `[author-avatar]` `[author-registration-date]` `[author-story-count]` `[author-stats]`
+The full list of shortcodes is in `docs/backend/shortcodes.md`.
 
 ### **Benefits**
 

@@ -87,7 +87,9 @@ Tests to do by hand on a real site. **Pending: not done yet.** Do them before in
 
 - [ ] In Appearance, choose each layout of the story page and of the chapter page. Look at both pages on a phone and on a computer, with the theme of the site.
 - [ ] Choose a different list layout for computers and for phones. Each one shows on its screen.
-- [ ] Change a word in Page Templates and save. "Custom" appears in Appearance and is chosen. Choose another layout, then "Custom" again. Your change is still there.
+- [ ] In Appearance > Layout, open the story page in the WordPress editor. Move a piece, add one from the + button and publish. The story page changes, and "My layout" is chosen. Go back to the ready-made layout, then choose "My layout" again. Your changes are still there.
+- [ ] Do the same with the chapter page, and take out the text of the chapter. The editor says that the layout was not saved.
+- [ ] Do the same with the profile page, on a phone.
 - [ ] Publish two stories without a cover. Each one gets its own drawing, which stays the same after a reload.
 
 ## Reading mode
