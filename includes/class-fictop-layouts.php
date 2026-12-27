@@ -1,0 +1,208 @@
+<?php
+/**
+ * Layouts of the story page, the chapter page, the profile page and the story lists
+ *
+ * @package Fictopolis
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Fictop_Layouts
+ *
+ * The layouts of the pages are templates with shortcodes. An administrator can make one
+ * of their own, which is the 'custom' layout of that page (see Fictop_Own_Layouts).
+ * The list layouts are style sheets, one for computers and one for phones.
+ *
+ * @since 1.0.39
+ */
+class Fictop_Layouts {
+
+	/**
+	 * Option that stores the layout of each page.
+	 */
+	const OPTION_NAME = 'fictop_layouts';
+
+	/**
+	 * Default layouts.
+	 */
+	const DEFAULTS = array(
+		'story'      => 'cover',
+		'chapter'    => 'centred',
+		'profile'    => 'standard',
+		'list'       => 'cards',
+		'list_phone' => 'rows',
+	);
+
+	/**
+	 * Get the pages and the ready-made layouts of each one.
+	 *
+	 * @return array<string,array{label:string,description:string,layouts:array<string,array{label:string,description:string}>}>
+	 */
+	public static function get_pages() {
+		$list_layouts = array(
+			'cards' => array(
+				'label'       => __( 'Cards', 'fictopolis' ),
+				'description' => __( 'Covers side by side, with the main information below. Further down you choose what stays only in Details.', 'fictopolis' ),
+			),
+			'rows'  => array(
+				'label'       => __( 'Rows', 'fictopolis' ),
+				'description' => __( 'One story per row, with a small cover and the summary.', 'fictopolis' ),
+			),
+		);
+
+		return array(
+			'story'      => array(
+				'label'       => __( 'Story page', 'fictopolis' ),
+				'description' => '',
+				'layouts'     => array(
+					'cover' => array(
+						'label'       => __( 'Cover in the background', 'fictopolis' ),
+						'description' => __( 'The blurred cover fills the top of the page.', 'fictopolis' ),
+					),
+					'light' => array(
+						'label'       => __( 'Light', 'fictopolis' ),
+						'description' => __( 'A small cover next to the title, without a colored band.', 'fictopolis' ),
+					),
+				),
+			),
+			'chapter'    => array(
+				'label'       => __( 'Chapter page', 'fictopolis' ),
+				'description' => '',
+				'layouts'     => array(
+					'centred' => array(
+						'label'       => __( 'Centered', 'fictopolis' ),
+						'description' => __( 'The title in the middle and the whole picture, not too large.', 'fictopolis' ),
+					),
+					'strip'   => array(
+						'label'       => __( 'Picture strip', 'fictopolis' ),
+						'description' => __( 'The title on the left and a low picture, cut at the top and bottom.', 'fictopolis' ),
+					),
+				),
+			),
+			'profile'    => array(
+				'label'       => __( 'Profile page', 'fictopolis' ),
+				'description' => '',
+				'layouts'     => array(
+					'standard' => array(
+						'label'       => __( 'Simple', 'fictopolis' ),
+						'description' => __( 'The photo next to the name, and the stories below.', 'fictopolis' ),
+					),
+				),
+			),
+			'list'       => array(
+				'label'       => __( 'Story lists on computers', 'fictopolis' ),
+				'description' => __( 'Also for the stories in profiles, series and collections.', 'fictopolis' ),
+				'layouts'     => $list_layouts,
+			),
+			'list_phone' => array(
+				'label'       => __( 'Story lists on phones', 'fictopolis' ),
+				'description' => '',
+				'layouts'     => $list_layouts,
+			),
+		);
+	}
+
+	/**
+	 * Get the layout of a page.
+	 *
+	 * @param string $page Page: 'story', 'chapter', 'profile', 'list' or 'list_phone'.
+	 * @return string
+	 */
+	public static function get( $page ) {
+		$layouts = self::sanitize( get_option( self::OPTION_NAME, array() ) );
+
+		return $layouts[ $page ];
+	}
+
+	/**
+	 * Keep only known layouts, with the default ones where a layout is missing.
+	 *
+	 * @param mixed $input Layout of each page.
+	 * @return array<string,string>
+	 */
+	public static function sanitize( $input ) {
+		$layouts = self::DEFAULTS;
+		foreach ( self::get_pages() as $page => $settings ) {
+			$layout = is_array( $input ) && isset( $input[ $page ] ) ? $input[ $page ] : '';
+			if ( is_string( $layout ) && ( isset( $settings['layouts'][ $layout ] ) || ( 'custom' === $layout && Fictop_Own_Layouts::is_ready( $page ) ) ) ) {
+				$layouts[ $page ] = $layout;
+			}
+		}
+
+		return $layouts;
+	}
+
+	/**
+	 * Get the template that a page uses.
+	 *
+	 * @param string $page Page: 'story', 'chapter' or 'profile'.
+	 * @return string Template with shortcodes.
+	 */
+	public static function get_template( $page ) {
+		$layout = self::get( $page );
+
+		return 'custom' === $layout ? Fictop_Own_Layouts::get_template( $page ) : self::get_layout_template( $page, $layout );
+	}
+
+	/**
+	 * Choose the layout of a page.
+	 *
+	 * @param string $page   Page.
+	 * @param string $layout Layout.
+	 * @return void
+	 */
+	public static function set( $page, $layout ) {
+		$layouts          = self::sanitize( get_option( self::OPTION_NAME, array() ) );
+		$layouts[ $page ] = $layout;
+		update_option( self::OPTION_NAME, self::sanitize( $layouts ) );
+	}
+
+	/**
+	 * Load the style sheets of the list layouts.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_list_styles() {
+		$media = array(
+			'list'       => '(min-width: 700px)',
+			'list_phone' => '(max-width: 699.98px)',
+		);
+		foreach ( $media as $page => $query ) {
+			$layout = self::get( $page );
+			if ( 'cards' !== $layout ) {
+				$file = 'assets/css/list-' . $layout . '.css';
+				wp_enqueue_style( 'fictop-' . str_replace( '_', '-', $page ), FICTOP_PLUGIN_URL . $file, array( 'fictopolis-frontend' ), (string) filemtime( FICTOP_PLUGIN_DIR . $file ), $query );
+			}
+		}
+	}
+
+	/**
+	 * Check whether story lists use a layout, on computers or on phones.
+	 *
+	 * @param string $layout Layout.
+	 * @return bool
+	 */
+	public static function lists_use( $layout ) {
+		return in_array( $layout, array( self::get( 'list' ), self::get( 'list_phone' ) ), true );
+	}
+
+	/**
+	 * Get the template of a ready-made layout.
+	 *
+	 * @param string $page   Page: 'story', 'chapter' or 'profile'.
+	 * @param string $layout Layout.
+	 * @return string
+	 */
+	private static function get_layout_template( $page, $layout ) {
+		require_once FICTOP_PLUGIN_DIR . 'templates/template-' . $page . '-view.php';
+
+		if ( 'profile' === $page ) {
+			return fictop_get_default_profile_view_template();
+		}
+
+		return 'story' === $page ? fictop_get_default_story_view_template( $layout ) : fictop_get_default_chapter_view_template( $layout );
+	}
+}

@@ -1,0 +1,666 @@
+<?php
+/**
+ * Statistics Shortcodes Class
+ *
+ * Handles all statistics display shortcodes (ratings, follows, views, trending).
+ *
+ * @package Fictopolis
+ * @subpackage Shortcodes
+ * @since 1.0.0
+ */
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Fictop_Shortcodes_Stats
+ *
+ * Statistics and leaderboard shortcodes.
+ *
+ * @since 1.0.0
+ */
+class Fictop_Shortcodes_Stats {
+
+	/**
+	 * Register statistics shortcodes
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public static function register() {
+		// Rating shortcodes
+		add_shortcode( 'fic-story-rating', array( __CLASS__, 'story_rating_display' ) );
+		add_shortcode( 'fic-top-rated-stories', array( __CLASS__, 'top_rated_stories' ) );
+
+		// Follow shortcodes
+		add_shortcode( 'fic-story-follow-button', array( __CLASS__, 'story_follow_button' ) );
+		add_shortcode( 'fic-story-follow-count', array( __CLASS__, 'story_follow_count' ) );
+		add_shortcode( 'fic-most-followed-stories', array( __CLASS__, 'most_followed_stories' ) );
+
+		// View shortcodes
+		add_shortcode( 'fic-chapter-view-count', array( __CLASS__, 'chapter_view_count' ) );
+		add_shortcode( 'fic-most-viewed-stories', array( __CLASS__, 'most_viewed_stories' ) );
+
+		// Trending shortcode
+		add_shortcode( 'fic-trending-stories', array( __CLASS__, 'trending_stories' ) );
+
+		// Author stats shortcode
+		add_shortcode( 'fic-author-stats', array( __CLASS__, 'author_stats' ) );
+	}
+
+	/**
+	 * Story rating display shortcode (read-only stars with count)
+	 *
+	 * [fic-story-rating story_id="123" size="medium"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Rating display HTML.
+	 */
+	public static function story_rating_display( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'story_id' => 0,
+				'size'     => 'medium',
+			),
+			'fic-story-rating'
+		);
+
+		$story_id = absint( $atts['story_id'] );
+
+		if ( ! $story_id ) {
+			$story_id = Fictop_Shortcodes::get_current_story_id();
+		}
+
+		if ( ! $story_id ) {
+			return '';
+		}
+
+		$rating_data = Fictop_Interactions::get_story_rating( $story_id );
+
+		if ( ! $rating_data || $rating_data->total_votes === 0 ) {
+			return '<div class="fictop-story-rating-display fictop-no-ratings"><p>' . esc_html__( 'No ratings yet', 'fictopolis' ) . '</p></div>';
+		}
+
+		$rating = $rating_data->average_rating;
+		$count = $rating_data->total_votes;
+
+		$output = '<div class="fictop-story-rating-display" data-avg="' . esc_attr( $rating ) . '" data-count="' . esc_attr( $count ) . '">';
+		$output .= '<span class="fictop-rating-average">' . esc_html( number_format_i18n( $rating, 1 ) ) . '</span>';
+		$output .= Fictop_Interactions::get_star_icon_html( 'full' );
+		$output .= '<span class="fictop-rating-count">(' . esc_html( number_format_i18n( $count ) ) . ')</span>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Top rated stories shortcode
+	 *
+	 * [fic-top-rated-stories limit="10" min_ratings="5" period="total"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Top rated stories list HTML.
+	 */
+	public static function top_rated_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'limit'       => 10,
+				'min_ratings' => 5,
+				'period'      => 'total',
+			),
+			'fic-top-rated-stories'
+		);
+
+		$stories = Fictop_Interactions::get_top_rated_stories(
+			absint( $atts['limit'] ),
+			absint( $atts['min_ratings'] ),
+			sanitize_key( $atts['period'] )
+		);
+
+		if ( empty( $stories ) ) {
+			return '<div class="fictop-top-rated fictop-empty-state"><p>' . esc_html__( 'No rated stories found.', 'fictopolis' ) . '</p></div>';
+		}
+
+		$output = '<div class="fictop-top-rated" role="region" aria-label="' . esc_attr__( 'Top rated stories', 'fictopolis' ) . '">';
+		$output .= '<h3>' . esc_html__( 'Top Rated Stories', 'fictopolis' ) . '</h3>';
+		$output .= '<div class="fictop-story-cards">';
+
+		foreach ( $stories as $story_data ) {
+			$story_id = $story_data['story_id'];
+			$rating = $story_data['rating'];
+			$count = $story_data['count'];
+
+			$story = get_post( $story_id );
+			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
+				continue;
+			}
+
+			$output .= self::render_story_card( $story, $rating, $count );
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Story follow button shortcode
+	 *
+	 * [fic-story-follow-button story_id="123"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Follow button HTML.
+	 */
+	public static function story_follow_button( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'story_id' => 0,
+			),
+			'fic-story-follow-button'
+		);
+
+		$story_id = absint( $atts['story_id'] );
+
+		if ( ! $story_id ) {
+			$story_id = Fictop_Shortcodes::get_current_story_id();
+		}
+
+		if ( ! $story_id ) {
+			return '';
+		}
+
+		return Fictop_Shortcodes_Buttons::get_story_follow_button( $story_id );
+	}
+
+	/**
+	 * Story follow count shortcode
+	 *
+	 * [fic-story-follow-count story_id="123"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Follow count HTML.
+	 */
+	public static function story_follow_count( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'story_id' => 0,
+			),
+			'fic-story-follow-count'
+		);
+
+		$story_id = absint( $atts['story_id'] );
+
+		if ( ! $story_id ) {
+			$story_id = Fictop_Shortcodes::get_current_story_id();
+		}
+
+		if ( ! $story_id ) {
+			return '';
+		}
+
+		$count = Fictop_Follows::get_follow_count( $story_id );
+
+		return sprintf(
+			'<span class="fictop-follow-count fictop-story-metric-value" data-story-id="%d" data-count="%d">%s</span>',
+			$story_id,
+			$count,
+			esc_html( Fictop_Shortcodes::format_engagement_number( $count ) )
+		);
+	}
+
+	/**
+	 * Most followed stories shortcode
+	 *
+	 * [fic-most-followed-stories limit="10" timeframe="all-time"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Most followed stories list HTML.
+	 */
+	public static function most_followed_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'limit'         => 10,
+				'min_follows' => 1,
+				'timeframe'     => 'all-time',
+			),
+			'fic-most-followed-stories'
+		);
+
+		// Build transient cache key including timeframe
+		$cache_key = 'fictop_most_followed_' . absint( $atts['limit'] ) . '_' . sanitize_key( $atts['timeframe'] );
+		$stories = get_transient( $cache_key );
+
+		if ( false === $stories ) {
+			global $wpdb;
+			$table_name = $wpdb->prefix . 'fictop_interactions';
+
+			// Calculate date filter based on timeframe
+			$date_filter = '';
+			$timeframe = sanitize_key( $atts['timeframe'] );
+
+			if ( 'all-time' !== $timeframe ) {
+				$date_threshold = self::get_date_threshold( $timeframe );
+				if ( $date_threshold ) {
+					$date_filter = $wpdb->prepare( ' AND b.created_at >= %s', $date_threshold );
+				}
+			}
+
+			// Query for most followed stories with optional timeframe filter
+			$query = $wpdb->prepare(
+				"SELECT b.chapter_id AS story_id, COUNT(b.id) as follow_count
+				FROM {$table_name} b
+				INNER JOIN {$wpdb->posts} p ON b.chapter_id = p.ID
+				WHERE b.interaction_type = 'follow'
+				AND p.post_type = 'fictopolis_story'
+				AND p.post_status = 'publish'
+				{$date_filter}
+				GROUP BY b.chapter_id
+				HAVING follow_count >= %d
+				ORDER BY follow_count DESC
+				LIMIT %d",
+				absint( $atts['min_follows'] ),
+				absint( $atts['limit'] )
+			);
+
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
+			$stories = $wpdb->get_results( $query );
+
+			// Cache for 1 hour
+			set_transient( $cache_key, $stories, HOUR_IN_SECONDS );
+		}
+
+		if ( empty( $stories ) ) {
+			return '<div class="fictop-most-followed fictop-empty-state"><p>' . esc_html__( 'No followed stories found.', 'fictopolis' ) . '</p></div>';
+		}
+
+		// Build timeframe heading
+		$timeframe_label = self::get_timeframe_label( $atts['timeframe'] );
+		$heading = sprintf(
+			/* translators: %s: timeframe label */
+			esc_html__( 'Most Followed Stories %s', 'fictopolis' ),
+			$timeframe_label
+		);
+
+		$output = '<div class="fictop-most-followed" role="region" aria-label="' . esc_attr( $heading ) . '">';
+		$output .= '<h3>' . esc_html( $heading ) . '</h3>';
+		$output .= '<div class="fictop-story-cards">';
+
+		foreach ( $stories as $story_data ) {
+			$story_id = $story_data->story_id;
+			$follow_count = $story_data->follow_count;
+
+			$story = get_post( $story_id );
+			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
+				continue;
+			}
+
+			// Get featured image if available
+			$thumbnail = '';
+			if ( has_post_thumbnail( $story_id ) ) {
+				$thumbnail = get_the_post_thumbnail( $story_id, 'thumbnail', array( 'loading' => 'lazy' ) );
+			}
+
+			$output .= self::render_story_card_with_thumbnail( $story, null, null, $follow_count, null, $thumbnail );
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Chapter view count shortcode
+	 *
+	 * [fic-chapter-view-count chapter_id="123"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string View count HTML.
+	 */
+	public static function chapter_view_count( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'chapter_id' => 0,
+			),
+			'fic-chapter-view-count'
+		);
+
+		$chapter_id = absint( $atts['chapter_id'] );
+
+		if ( ! $chapter_id ) {
+			$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
+		}
+
+		if ( ! $chapter_id ) {
+			return '';
+		}
+
+		$count = Fictop_Interactions::get_chapter_views( $chapter_id );
+
+		return sprintf(
+			'<span class="fictop-view-count" data-chapter-id="%1$d" data-count="%2$d" title="%3$s" aria-label="%3$s">%4$s %5$s</span>',
+			$chapter_id,
+			$count,
+			esc_attr( Fictop_Shortcodes::format_number( $count ) ),
+			esc_html( Fictop_Shortcodes::format_engagement_number( $count ) ),
+			esc_html( _n( 'view', 'views', $count, 'fictopolis' ) )
+		);
+	}
+
+	/**
+	 * Most viewed stories shortcode
+	 *
+	 * [fic-most-viewed-stories limit="10" min_views="100" period="total"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Most viewed stories list HTML.
+	 */
+	public static function most_viewed_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'limit'     => 10,
+				'min_views' => 1,
+				'period'    => 'total',
+			),
+			'fic-most-viewed-stories'
+		);
+
+		$stories = Fictop_Interactions::get_most_viewed_stories( absint( $atts['limit'] ), sanitize_key( $atts['period'] ) );
+		$stories = array_values(
+			array_filter(
+				(array) $stories,
+				function( $story_data ) use ( $atts ) {
+					return isset( $story_data['views'] ) && absint( $story_data['views'] ) >= absint( $atts['min_views'] );
+				}
+			)
+		);
+
+		if ( empty( $stories ) ) {
+			return '<div class="fictop-most-viewed fictop-empty-state"><p>' . esc_html__( 'No viewed stories found.', 'fictopolis' ) . '</p></div>';
+		}
+
+		$output = '<div class="fictop-most-viewed">';
+		$output .= '<h3>' . esc_html__( 'Most Viewed Stories', 'fictopolis' ) . '</h3>';
+		$output .= '<div class="fictop-story-cards">';
+
+		foreach ( $stories as $story_data ) {
+			$story_id = $story_data['story_id'];
+			$views = $story_data['views'];
+
+			$story = get_post( $story_id );
+			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
+				continue;
+			}
+
+			$output .= self::render_story_card( $story, null, null, null, $views );
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Trending stories shortcode
+	 *
+	 * [fic-trending-stories limit="10" period="week"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Trending stories list HTML.
+	 */
+	public static function trending_stories( $atts ) {
+		$atts = Fictop_Shortcodes::sanitize_atts(
+			$atts,
+			array(
+				'limit'  => 10,
+				'period' => 'week',
+			),
+			'fic-trending-stories'
+		);
+
+		$story_ids = Fictop_Interactions::get_trending_stories( absint( $atts['limit'] ), sanitize_key( $atts['period'] ) );
+
+		if ( empty( $story_ids ) ) {
+			return '<div class="fictop-trending fictop-empty-state"><p>' . esc_html__( 'No trending stories found.', 'fictopolis' ) . '</p></div>';
+		}
+
+		$output = '<div class="fictop-trending">';
+		$output .= '<h3>' . esc_html__( 'Trending Stories', 'fictopolis' ) . '</h3>';
+		$output .= '<div class="fictop-story-cards">';
+
+		foreach ( $story_ids as $story_id ) {
+			$story = get_post( $story_id );
+			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
+				continue;
+			}
+
+			$views = Fictop_Interactions::get_story_views( $story_id );
+			$output .= self::render_story_card( $story, null, null, null, $views );
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Author statistics shortcode
+	 *
+	 * [fic-author-stats author_id="123"]
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes.
+	 * @return string Author stats HTML.
+	 */
+	public static function author_stats( $atts ) {
+		$author_id = Fictop_Shortcodes_Author::get_author_id( $atts );
+		if ( ! $author_id || ! get_userdata( $author_id ) ) {
+			return '';
+		}
+
+		$story_count   = Fictop_Shortcodes_Author::get_story_count( $author_id );
+		$chapter_count = Fictop_Shortcodes_Author::get_total_chapters( $author_id );
+		$total_views   = Fictop_Shortcodes_Author::get_total_views( $author_id );
+
+		$output = '<div class="fictop-author-stats" role="region" aria-label="' . esc_attr__( 'Author statistics', 'fictopolis' ) . '">';
+		$output .= '<h3>' . esc_html__( 'Author Statistics', 'fictopolis' ) . '</h3>';
+		$output .= '<div class="fictop-stats-grid">';
+
+		$output .= '<div class="fictop-stat-item">';
+		$output .= '<span class="fictop-stat-value">' . esc_html( number_format_i18n( $story_count ) ) . '</span>';
+		$output .= '<span class="fictop-stat-label">' . esc_html( _n( 'Story', 'Stories', $story_count, 'fictopolis' ) ) . '</span>';
+		$output .= '</div>';
+
+		$output .= '<div class="fictop-stat-item">';
+		$output .= '<span class="fictop-stat-value">' . esc_html( number_format_i18n( $chapter_count ) ) . '</span>';
+		$output .= '<span class="fictop-stat-label">' . esc_html( _n( 'Chapter', 'Chapters', $chapter_count, 'fictopolis' ) ) . '</span>';
+		$output .= '</div>';
+
+		$output .= '<div class="fictop-stat-item">';
+		$output .= '<span class="fictop-stat-value" title="' . esc_attr( Fictop_Shortcodes::format_number( $total_views ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $total_views ) ) . '">' . esc_html( Fictop_Shortcodes::format_engagement_number( $total_views ) ) . '</span>';
+		$output .= '<span class="fictop-stat-label">' . esc_html( _nx( 'View', 'Views', $total_views, 'number of views', 'fictopolis' ) ) . '</span>';
+		$output .= '</div>';
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Render story card helper
+	 *
+	 * @since 1.0.0
+	 * @param WP_Post $story          Story post object.
+	 * @param float   $rating         Story rating (optional).
+	 * @param int     $rating_count   Rating count (optional).
+	 * @param int     $follow_count Follow count (optional).
+	 * @param int     $views          View count (optional).
+	 * @return string Story card HTML.
+	 */
+	private static function render_story_card( $story, $rating = null, $rating_count = null, $follow_count = null, $views = null ) {
+		$story_url = get_permalink( $story->ID );
+		$author_id = $story->post_author;
+		$author_name = get_the_author_meta( 'display_name', $author_id );
+		$author_url = fictop_get_user_profile_url( $author_id );
+
+		$output = '<div class="fictop-story-card">';
+		$output .= '<h4><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h4>';
+		$output .= '<p class="fictop-author">' . sprintf(
+			/* translators: %s: user name */
+			esc_html__( 'by %s', 'fictopolis' ),
+			'<a href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a>'
+		) . '</p>';
+
+		$output .= '<div class="fictop-story-meta">';
+
+		if ( null !== $rating ) {
+			$output .= '<span class="fictop-meta-item">';
+			$output .= Fictop_Interactions::get_stars_html( $rating, false, 'small' );
+			$output .= ' ' . esc_html( number_format_i18n( $rating, 1 ) );
+			if ( null !== $rating_count ) {
+				$output .= ' (' . esc_html( number_format_i18n( $rating_count ) ) . ')';
+			}
+			$output .= '</span>';
+		}
+
+		if ( null !== $follow_count ) {
+			$output .= '<span class="fictop-meta-item">&#9733; ' . esc_html( number_format_i18n( $follow_count ) ) . ' ' . esc_html( _n( 'follow', 'follows', $follow_count, 'fictopolis' ) ) . '</span>';
+		}
+
+		if ( null !== $views ) {
+			$output .= '<span class="fictop-meta-item" title="' . esc_attr( Fictop_Shortcodes::format_number( $views ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $views ) ) . '">&#128065; ' . esc_html( Fictop_Shortcodes::format_engagement_number( $views ) ) . ' ' . esc_html( _n( 'view', 'views', $views, 'fictopolis' ) ) . '</span>';
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Render story card with thumbnail helper
+	 *
+	 * @since 1.0.0
+	 * @param WP_Post $story          Story post object.
+	 * @param float   $rating         Story rating (optional).
+	 * @param int     $rating_count   Rating count (optional).
+	 * @param int     $follow_count Follow count (optional).
+	 * @param int     $views          View count (optional).
+	 * @param string  $thumbnail      Thumbnail HTML (optional).
+	 * @return string Story card HTML.
+	 */
+	private static function render_story_card_with_thumbnail( $story, $rating = null, $rating_count = null, $follow_count = null, $views = null, $thumbnail = '' ) {
+		$story_url = get_permalink( $story->ID );
+		$author_id = $story->post_author;
+		$author_name = get_the_author_meta( 'display_name', $author_id );
+		$author_url = fictop_get_user_profile_url( $author_id );
+
+		$output = '<div class="fictop-story-card">';
+
+		// Add thumbnail if available
+		if ( ! empty( $thumbnail ) ) {
+			$output .= '<div class="fictop-story-thumbnail"><a href="' . esc_url( $story_url ) . '">' . $thumbnail . '</a></div>';
+		}
+
+		$output .= '<div class="fictop-story-content">';
+		$output .= '<h4><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h4>';
+		$output .= '<p class="fictop-author">' . sprintf(
+			/* translators: %s: user name */
+			esc_html__( 'by %s', 'fictopolis' ),
+			'<a href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a>'
+		) . '</p>';
+
+		$output .= '<div class="fictop-story-meta">';
+
+		if ( null !== $rating ) {
+			$output .= '<span class="fictop-meta-item">';
+			$output .= Fictop_Interactions::get_stars_html( $rating, false, 'small' );
+			$output .= ' ' . esc_html( number_format_i18n( $rating, 1 ) );
+			if ( null !== $rating_count ) {
+				$output .= ' (' . esc_html( number_format_i18n( $rating_count ) ) . ')';
+			}
+			$output .= '</span>';
+		}
+
+		if ( null !== $follow_count ) {
+			$output .= '<span class="fictop-meta-item">&#9733; ' . esc_html( number_format_i18n( $follow_count ) ) . ' ' . esc_html( _n( 'follow', 'follows', $follow_count, 'fictopolis' ) ) . '</span>';
+		}
+
+		if ( null !== $views ) {
+			$output .= '<span class="fictop-meta-item" title="' . esc_attr( Fictop_Shortcodes::format_number( $views ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $views ) ) . '">&#128065; ' . esc_html( Fictop_Shortcodes::format_engagement_number( $views ) ) . ' ' . esc_html( _n( 'view', 'views', $views, 'fictopolis' ) ) . '</span>';
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+		$output .= '</div>';
+
+		return $output;
+	}
+
+	/**
+	 * Get date threshold for timeframe filtering
+	 *
+	 * @since 1.0.0
+	 * @param string $timeframe Timeframe (week, month, year, all-time).
+	 * @return string|false MySQL datetime string or false if invalid timeframe.
+	 */
+	private static function get_date_threshold( $timeframe ) {
+		$timeframe = sanitize_key( $timeframe );
+
+		switch ( $timeframe ) {
+			case 'week':
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-7 days' ) );
+			case 'month':
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+			case 'year':
+				return gmdate( 'Y-m-d H:i:s', strtotime( '-1 year' ) );
+			case 'all-time':
+			default:
+				return false;
+		}
+	}
+
+	/**
+	 * Get human-readable label for timeframe
+	 *
+	 * @since 1.0.0
+	 * @param string $timeframe Timeframe (week, month, year, all-time).
+	 * @return string Human-readable timeframe label.
+	 */
+	private static function get_timeframe_label( $timeframe ) {
+		$timeframe = sanitize_key( $timeframe );
+
+		switch ( $timeframe ) {
+			case 'week':
+				return esc_html__( '(This Week)', 'fictopolis' );
+			case 'month':
+				return esc_html__( '(This Month)', 'fictopolis' );
+			case 'year':
+				return esc_html__( '(This Year)', 'fictopolis' );
+			case 'all-time':
+			default:
+				return esc_html__( '(All Time)', 'fictopolis' );
+		}
+	}
+}

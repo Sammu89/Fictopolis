@@ -1,0 +1,108 @@
+[
+  { "slug": "af", "name": "Afrikaans", "native_name": "Afrikaans" },
+  { "slug": "sq", "name": "Albanian", "native_name": "Shqip" },
+  { "slug": "an", "name": "Aragonese", "native_name": "Aragonés" },
+  { "slug": "ar", "name": "Arabic", "native_name": "العربية" },
+  { "slug": "hy", "name": "Armenian", "native_name": "Հայերեն" },
+  { "slug": "ast", "name": "Asturian", "native_name": "Asturianu" },
+  { "slug": "az", "name": "Azerbaijani", "native_name": "Azərbaycan dili" },
+
+  { "slug": "eu", "name": "Basque", "native_name": "Euskara" },
+  { "slug": "bn", "name": "Bengali", "native_name": "বাংলা" },
+  { "slug": "bs", "name": "Bosnian", "native_name": "Bosanski" },
+  { "slug": "bg", "name": "Bulgarian", "native_name": "Български" },
+
+  { "slug": "ca", "name": "Catalan", "native_name": "Català" },
+  { "slug": "zh", "name": "Chinese", "native_name": "中文" },
+  { "slug": "zh-hans", "name": "Chinese (Simplified)", "native_name": "简体中文" },
+  { "slug": "zh-hant", "name": "Chinese (Traditional)", "native_name": "繁體中文" },
+  { "slug": "hr", "name": "Croatian", "native_name": "Hrvatski" },
+  { "slug": "cs", "name": "Czech", "native_name": "Čeština" },
+
+  { "slug": "da", "name": "Danish", "native_name": "Dansk" },
+  { "slug": "nl", "name": "Dutch", "native_name": "Nederlands" },
+
+  { "slug": "en", "name": "English", "native_name": "English" },
+  { "slug": "et", "name": "Estonian", "native_name": "Eesti" },
+  { "slug": "ext", "name": "Extremaduran", "native_name": "Estremeñu" },
+
+  { "slug": "fil", "name": "Filipino", "native_name": "Filipino" },
+  { "slug": "fi", "name": "Finnish", "native_name": "Suomi" },
+  { "slug": "fr", "name": "French", "native_name": "Français" },
+  { "slug": "fr-ca", "name": "French (Canada)", "native_name": "Français (Canada)" },
+
+  { "slug": "gl", "name": "Galician", "native_name": "Galego" },
+  { "slug": "ka", "name": "Georgian", "native_name": "ქართული" },
+  { "slug": "de", "name": "German", "native_name": "Deutsch" },
+  { "slug": "el", "name": "Greek", "native_name": "Ελληνικά" },
+
+  { "slug": "he", "name": "Hebrew", "native_name": "עברית" },
+  { "slug": "hi", "name": "Hindi", "native_name": "हिन्दी" },
+  { "slug": "hu", "name": "Hungarian", "native_name": "Magyar" },
+
+  { "slug": "is", "name": "Icelandic", "native_name": "Íslenska" },
+  { "slug": "id", "name": "Indonesian", "native_name": "Bahasa Indonesia" },
+  { "slug": "it", "name": "Italian", "native_name": "Italiano" },
+
+  { "slug": "ja", "name": "Japanese", "native_name": "日本語" },
+
+  { "slug": "kk", "name": "Kazakh", "native_name": "Қазақ тілі" },
+  { "slug": "ko", "name": "Korean", "native_name": "한국어" },
+  { "slug": "la", "name": "Latin", "native_name": "Latinum" },
+  { "slug": "lv", "name": "Latvian", "native_name": "Latviešu" },
+  { "slug": "lt", "name": "Lithuanian", "native_name": "Lietuvių" },
+  { "slug": "lle", "name": "Leonese", "native_name": "Llionés" },
+
+  { "slug": "mk", "name": "Macedonian", "native_name": "Македонски" },
+  { "slug": "ms", "name": "Malay", "native_name": "Bahasa Melayu" },
+  { "slug": "mr", "name": "Marathi", "native_name": "मराठी" },
+  { "slug": "mwl", "name": "Mirandese", "native_name": "Mirandés" },
+  { "slug": "mn", "name": "Mongolian", "native_name": "Монгол" },
+
+  { "slug": "ne", "name": "Nepali", "native_name": "नेपाली" },
+  { "slug": "no", "name": "Norwegian", "native_name": "Norsk" },
+
+  { "slug": "oc", "name": "Occitan", "native_name": "Occitan" },
+
+  { "slug": "fa", "name": "Persian", "native_name": "فارسی" },
+  { "slug": "pl", "name": "Polish", "native_name": "Polski" },
+  { "slug": "pt", "name": "Portuguese", "native_name": "Português" },
+  { "slug": "pt-br", "name": "Portuguese (Brazil)", "native_name": "Português do Brasil" },
+
+  { "slug": "ro", "name": "Romanian", "native_name": "Română" },
+  { "slug": "ru", "name": "Russian", "native_name": "Русский" },
+
+  { "slug": "sr", "name": "Serbian", "native_name": "Српски" },
+  { "slug": "sk", "name": "Slovak", "native_name": "Slovenčina" },
+  { "slug": "sl", "name": "Slovenian", "native_name": "Slovenščina" },
+  { "slug": "es-es", "name": "Spanish", "native_name": "Español" },
+  { "slug": "es-419", "name": "Spanish (Latin America)", "native_name": "Español (Latinoamérica)" },
+  { "slug": "sw", "name": "Swahili", "native_name": "Kiswahili" },
+  { "slug": "sv", "name": "Swedish", "native_name": "Svenska" },
+
+  { "slug": "ta", "name": "Tamil", "native_name": "தமிழ்" },
+  { "slug": "te", "name": "Telugu", "native_name": "తెలుగు" },
+  { "slug": "th", "name": "Thai", "native_name": "ไทย" },
+  { "slug": "tr", "name": "Turkish", "native_name": "Türkçe" },
+
+  { "slug": "uk", "name": "Ukrainian", "native_name": "Українська" },
+  { "slug": "ur", "name": "Urdu", "native_name": "اردو" },
+  { "slug": "uz", "name": "Uzbek", "native_name": "O‘zbekcha" },
+
+  { "slug": "vi", "name": "Vietnamese", "native_name": "Tiếng Việt" },
+  
+  { "slug": "eo", "name": "Esperanto", "native_name": "Esperanto" },
+{ "slug": "ia", "name": "Interlingua", "native_name": "Interlingua" },
+
+{ "slug": "dothraki", "name": "Dothraki", "native_name": "Dothraki" },
+{ "slug": "valyrian", "name": "High Valyrian", "native_name": "Valyrio Uēpyzȳ" },
+
+{ "slug": "qya", "name": "Quenya", "native_name": "Quenya" },
+{ "slug": "sjn", "name": "Sindarin", "native_name": "Sindarin" },
+
+{ "slug": "tlh", "name": "Klingon", "native_name": "tlhIngan Hol" },
+
+{ "slug": "huttese", "name": "Huttese", "native_name": "Huttese" },
+{ "slug": "aurebesh", "name": "Aurebesh", "native_name": "Aurebesh" },
+{ "slug": "nv", "name": "Naʼvi", "native_name": "Naʼvi" }
+]

@@ -1,0 +1,1593 @@
+/**
+ * Fictopolis - Admin Styles
+ *
+ * @package Fictopolis
+ * @since 1.0.0
+ *
+ * This file only contains minimal styling for layout and functionality.
+ * All color schemes and table styling are handled by WordPress core.
+ */
+
+/* Admin Page General Styles */
+.fictopolis-settings-tab {
+	padding: 20px 0;
+}
+
+/* Stories List Table */
+.fictop-stories-table {
+	width: 100%;
+}
+
+/* Unified Badge System */
+.fictop-badge,
+.fictop-todo-badge,
+.fictop-badge--age {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.fictop-badge--status {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.fictop-badge.is-warning,
+.fictop-badge--status.is-warning {
+	background: #fff8e5;
+	color: #8a6d1f;
+	border: 1px solid #f0d889;
+}
+
+.fictop-badge.is-success,
+.fictop-badge--status.is-success {
+	background: #edfaef;
+	color: #136333;
+	border: 1px solid #cce8d4;
+}
+
+.fictop-badge.is-info,
+.fictop-badge--status.is-info {
+	background: #e5f5fa;
+	color: #0a5d7a;
+	border: 1px solid #b7dfee;
+}
+
+.fictop-badge.is-muted,
+.fictop-badge--status.is-muted {
+	background: #fff3cd;
+	color: #7a5a00;
+	border: 1px solid #ffe69c;
+}
+
+.fictop-badge.is-danger,
+.fictop-badge--status.is-danger {
+	background: #fbeaea;
+	color: #b32d2e;
+	border: 1px solid #f5c6cb;
+}
+
+.fictop-badge--age.is-age-3-9 { background: #e8f5e9; color: #2e7d32; }
+.fictop-badge--age.is-age-10-12 { background: #f1f8e9; color: #558b2f; }
+.fictop-badge--age.is-age-13-15 { background: #fff8e1; color: #ef6c00; }
+.fictop-badge--age.is-age-16-17 { background: #fff3e0; color: #e65100; }
+.fictop-badge--age.is-age-18-plus { background: #ffebee; color: #c62828; }
+
+.fictop-badge[data-badge-scope="restriction-status"] {
+	background: #f0f0f1;
+	color: #50575e;
+	border: 1px solid #dcdcde;
+}
+
+.fictop-todo-badge {
+	background: #fcf9e8;
+	color: #997404;
+	border: 1px solid #f0e9c5;
+	text-transform: uppercase;
+	margin-left: 8px;
+}
+
+.fictop-badge--count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #d63638;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	vertical-align: middle;
+}
+
+/* In the tables a state is only text, as WordPress does with "Draft" */
+.wp-list-table .fictop-badge:not(.fictop-badge--count, .fictop-badge--age) {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+/* Visibility of a story, in the list */
+.fictop-visibility {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.fictop-visibility.is-visible {
+	color: #007017;
+}
+
+.fictop-visibility.is-hidden {
+	color: #646970;
+}
+
+.fictop-visibility.is-blocked {
+	color: #b32d2e;
+}
+
+.fictop-visibility-reason {
+	display: block;
+	margin-top: 2px;
+}
+
+/* Admin Modal Styles */
+.fictop-admin-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 160000; /* Above WordPress admin bar */
+	display: none;
+}
+
+.fictop-admin-modal[aria-hidden="false"] {
+	display: block;
+}
+
+.fictop-admin-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.6);
+	z-index: -1;
+}
+
+.fictop-fandoms-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.6);
+	z-index: -1;
+}
+
+.fictop-admin-modal-content {
+	background: #fff;
+	border-radius: 4px;
+	padding: 30px;
+	max-width: 600px;
+	width: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1;
+}
+
+.fictop-admin-modal-content h2 {
+	margin-top: 0;
+	margin-bottom: 15px;
+	font-size: 22px;
+	color: #23282d;
+}
+
+.fictop-admin-modal-content > p {
+	color: #555;
+	margin-bottom: 20px;
+	line-height: 1.5;
+}
+
+/* Modal Form Styles */
+.fictop-admin-modal-form {
+	margin: 20px 0;
+}
+
+.fictop-admin-modal-form label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: #23282d;
+}
+
+.fictop-admin-modal-form label .required {
+	color: #dc3232;
+}
+
+.fictop-admin-modal-form textarea {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 14px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	resize: vertical;
+	min-height: 120px;
+	box-sizing: border-box;
+}
+
+.fictop-admin-modal-form textarea:focus {
+	border-color: var(--base-color);
+	outline: 2px solid var(--color-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.1);
+}
+
+.fictop-admin-modal-form .description {
+	margin: 8px 0 0 0;
+	font-size: 12px;
+	color: #666;
+	font-style: italic;
+}
+
+/* Modal Actions */
+.fictop-admin-modal-actions {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid #ddd;
+}
+
+.fictop-admin-modal-actions button {
+	min-width: 100px;
+}
+
+/* Modal Messages */
+.fictop-admin-modal-message {
+	margin: 15px 0;
+}
+
+.fictop-admin-modal-message p {
+	padding: 10px 15px;
+	border-radius: 4px;
+	margin: 0;
+	font-size: 14px;
+}
+
+.fictop-admin-modal-message p.success {
+	background: var(--color-success-bg);
+	color: var(--color-success-text);
+	border: 1px solid #c3e6cb;
+}
+
+.fictop-admin-modal-message p.error {
+	background: var(--color-error-bg);
+	color: var(--color-error-text);
+	border: 1px solid #f5c6cb;
+}
+
+.fictop-admin-modal-message p.info {
+	background: var(--color-info-bg);
+	color: var(--color-info-text);
+	border: 1px solid #bee5eb;
+}
+
+/* Loading State */
+.fictop-admin-modal-loading {
+	text-align: center;
+	padding: 40px 20px;
+	color: #666;
+}
+
+/* Report Details Table */
+.fictop-report-details {
+	margin: 20px 0;
+}
+
+.fictop-report-details table.widefat {
+	border: 1px solid #ddd;
+}
+
+.fictop-report-details table.widefat th {
+	width: 180px;
+	font-weight: 600;
+	background: #f9f9f9;
+	padding: 12px 15px;
+	text-align: left;
+	border-bottom: 1px solid #ddd;
+	color: #23282d;
+}
+
+.fictop-report-details table.widefat td {
+	padding: 12px 15px;
+	border-bottom: 1px solid #ddd;
+	color: #555;
+}
+
+.fictop-report-details table.widefat tr:last-child th,
+.fictop-report-details table.widefat tr:last-child td {
+	border-bottom: none;
+}
+
+/* Status Badges in Modal */
+.fictop-report-details .fictop-badge--status {
+	vertical-align: middle;
+}
+
+.fictop-reports .fictop-report-about {
+	margin: 2px 0 0;
+	color: #50575e;
+}
+
+.fictop-reports .column-last {
+	width: 110px;
+}
+
+.fictop-reports .column-reason,
+.fictop-reports .column-reporter {
+	width: 18%;
+}
+
+.fictop-report-panel {
+	max-width: 760px;
+	margin: 0 0 12px 30px;
+	padding: 4px 14px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.fictop-report-panel label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.fictop-report-panel textarea {
+	width: 100%;
+}
+
+.fictop-report-message-empty {
+	color: #646970;
+	font-style: italic;
+}
+
+.fictop-badge[data-badge-scope="blacklist-status"] {
+	margin-left: 8px;
+	background: #ffebee;
+	color: #c62828;
+	border: 1px solid #f5c6cb;
+	vertical-align: middle;
+}
+
+.fictop-blacklist-message-sender {
+	margin-left: 8px;
+}
+
+/* Prevent body scroll when modal is open */
+body.fictop-admin-modal-open {
+	overflow: hidden;
+}
+
+/* Button Styles */
+.danger {
+	background-color: #dc3232 !important;
+	border-color: #dc3232 !important;
+	color: #fff !important;
+}
+
+.danger:hover {
+	background-color: #c62d2d !important;
+	border-color: #c62d2d !important;
+}
+
+.danger:disabled {
+	background-color: #999 !important;
+	border-color: #999 !important;
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.fictop-message-detail-row td {
+	background: #f6f7f7;
+	padding: 18px 16px;
+}
+
+.fictop-message-detail-inner {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.fictop-message-detail-notes-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.fictop-message-detail-note-field p {
+	margin: 0 0 6px;
+}
+
+.fictop-message-detail-note-field textarea {
+	width: 100%;
+	min-height: 96px;
+	resize: vertical;
+}
+
+.fictop-message-detail-notes-grid.is-readonly textarea {
+	background: #f6f7f7;
+	color: #50575e;
+}
+
+.fictop-message-full-text {
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid #dcdcde;
+	background: #fff;
+}
+
+.fictop-message-action-prompt {
+	padding: 16px 18px;
+	border: 1px solid #dcdcde;
+	background: #fff;
+}
+
+.fictop-message-action-prompt-title {
+	margin: 0 0 12px;
+	font-weight: 600;
+}
+
+.fictop-msg-prompt-actions {
+	margin-top: 14px;
+}
+
+.fictop-admin-thread-list {
+	max-height: 320px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.fictop-admin-thread-entry {
+	padding: 10px 12px;
+	border-radius: 6px;
+	border: 1px solid #dcdcde;
+}
+
+.fictop-admin-thread-entry-author {
+	background: #f0f6fc;
+	border-color: #c2d8f0;
+}
+
+.fictop-admin-thread-entry-moderator {
+	background: #f6f3ff;
+	border-color: #d9d2ff;
+}
+
+.fictop-admin-thread-entry-system {
+	background: #f6f7f7;
+}
+
+.fictop-admin-thread-entry-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	font-size: 12px;
+	color: #50575e;
+	margin-bottom: 6px;
+}
+
+.fictop-admin-thread-entry-message {
+	line-height: 1.45;
+}
+
+.fictop-admin-thread-reply-form {
+	margin-top: 14px;
+}
+
+.fictop-admin-thread-reply-form textarea {
+	width: 100%;
+	margin-top: 6px;
+	resize: vertical;
+}
+
+@media (max-width: 782px) {
+	.fictop-message-detail-notes-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.fictop-review {
+	margin-top: 12px;
+	padding: 0 14px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.fictop-review h3 {
+	margin: 0;
+	padding: 12px 0;
+	font-size: 14px;
+}
+
+.fictop-review-change {
+	padding: 10px 0;
+	border-top: 1px solid #dcdcde;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.fictop-review-change p {
+	margin: 2px 0 0;
+}
+
+.fictop-review-text {
+	max-height: 320px;
+	overflow: auto;
+}
+
+.fictop-review ins {
+	background: #d5f0dc;
+	color: #0f4f2a;
+	text-decoration: none;
+}
+
+.fictop-review del {
+	background: #fbdcda;
+	color: #8a1f1b;
+}
+
+.fictop-review img {
+	max-width: 120px;
+	height: auto;
+	border: 3px solid #d5f0dc;
+	vertical-align: top;
+}
+
+.fictop-review-drawing {
+	display: inline-block;
+	width: 120px;
+	vertical-align: top;
+}
+
+.fictop-review-drawing .fictop-auto-cover {
+	display: block;
+	aspect-ratio: 2 / 3;
+	background: var(--fictop-cover-back);
+}
+
+.fictop-review-drawing svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.fictop-review del img {
+	border-color: #fbdcda;
+	opacity: 0.6;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: more) {
+	table th {
+		border: 2px solid #000;
+	}
+
+	.button,
+	button {
+		border: 2px solid #000;
+	}
+
+	.fictop-validation-status,
+	.fictop-badge--status {
+		border: 2px solid #000;
+	}
+
+	*:focus {
+		outline-width: 3px;
+		outline-color: #000;
+	}
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.fictop-category-toggle {
+		transition-duration: 0.2s !important;
+	}
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.fictop-admin-modal-content {
+		padding: 20px;
+		max-width: 95%;
+	}
+
+	.fictop-admin-modal-actions {
+		flex-direction: column;
+	}
+
+	.fictop-admin-modal-actions button {
+		width: 100%;
+		min-height: 48px;
+	}
+
+	.fictop-report-details table.widefat th {
+		width: 120px;
+		font-size: 13px;
+	}
+
+	.fictop-report-details table.widefat th,
+	.fictop-report-details table.widefat td {
+		padding: 8px 10px;
+	}
+
+	/* Mobile: Increase touch targets */
+	button,
+	.button,
+	input[type="submit"],
+	input[type="button"] {
+		min-height: 48px;
+		min-width: 48px;
+		font-size: 16px;
+	}
+}
+
+.fictop-author-suggestions {
+	border: 1px solid #ccd0d4;
+	background: #fff;
+	margin-top: -6px;
+	margin-bottom: 10px;
+	max-height: 200px;
+	overflow-y: auto;
+}
+
+.fictop-author-suggestion {
+	display: block;
+	width: 100%;
+	text-align: left;
+	padding: 8px 10px;
+	border: 0;
+	background: #fff;
+	cursor: pointer;
+}
+
+.fictop-author-suggestion:hover {
+	background: #f6f7f7;
+}
+
+#wpbody-content > div.wrap > form > div.tablenav.top > div.alignleft.actions.bulkactions,
+#wpbody-content > div.wrap > form > div.tablenav.bottom > div.alignleft.actions.bulkactions {
+	display: none;
+}
+
+/* Fandoms Manager */
+.fictop-fandoms-manager {
+	margin-top: 20px;
+}
+
+.fictop-fandoms-search {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 20px 0;
+}
+
+.fictop-fandoms-search input[type="search"] {
+	flex: 1 1 auto;
+	max-width: 320px;
+}
+
+.fictop-fandoms-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin: 15px 0 25px;
+}
+
+.fictop-fandoms-search-results {
+	margin: 20px 0;
+}
+
+.fictop-fandoms-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.fictop-category-card {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.fictop-category-tags {
+	cursor: default;
+}
+
+.fictop-category-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.fictop-category-select {
+	width: 18px;
+	height: 18px;
+}
+
+.fictop-category-toggle {
+	font-size: 16px;
+	text-decoration: none !important;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	transition: transform 0.2s ease !important;
+	transform-origin: center;
+	transform: rotate(0deg);
+}
+
+.fictop-category-toggle:hover,
+.fictop-category-toggle:focus {
+	text-decoration: none;
+}
+
+.fictop-category-toggle[aria-expanded="true"] {
+	transform: rotate(90deg);
+}
+
+.fictop-category-header h2 {
+	margin: 0;
+	font-size: 16px;
+}
+
+.fictop-category-count {
+	font-size: 12px;
+	background: #e2e4e7;
+	border-radius: 10px;
+	padding: 2px 8px;
+	margin-right: auto;
+}
+
+.fictop-category-settings {
+	margin-left: auto;
+}
+
+.fictop-category-tags {
+	border: 1px solid #ccd0d4;
+	background: #fff;
+	padding: 10px;
+	border-radius: 4px;
+	min-height: 44px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	overflow: hidden;
+	max-height: 800px;
+	opacity: 1;
+	transition: max-height 0.25s ease, opacity 0.2s ease;
+	will-change: max-height, opacity;
+}
+
+.fictop-category-card.is-collapsed .fictop-category-tags {
+	max-height: 0;
+	opacity: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	border-width: 0;
+}
+
+.fictop-category-card.is-collapsed {
+	max-height: 25px;
+	overflow: hidden;
+}
+
+.fictop-category-tags--results {
+	margin-top: 10px;
+}
+
+.fictop-category-tags.is-drop-target {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+.fictop-fandom-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	background: #fff;
+	border: 1px solid #ccd0d4;
+	border-radius: 14px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.fictop-fandom-tag:focus {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 2px;
+}
+
+.fictop-fandom-tag.is-selected {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	background: #f0f6fc;
+}
+
+.fictop-fandom-tag--inactive {
+	opacity: 0.6;
+}
+
+.fictop-fandom-tag.dragging {
+	opacity: 0.4;
+}
+
+.fictop-fandom-edit-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.fictop-fandom-edit-grid select,
+.fictop-fandom-edit-grid input[type="text"] {
+	width: 100%;
+}
+
+.fictop-fandom-edit-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.fictop-fandom-edit-active {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+}
+
+@media (max-width: 782px) {
+	.fictop-fandom-edit-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 1100px) {
+	.fictop-fandoms-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+	.fictop-fandoms-search {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.fictop-fandoms-search input[type="search"] {
+		max-width: none;
+	}
+
+	.fictop-fandoms-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Help */
+.fictop-help {
+	max-width: 870px;
+}
+
+.fictop-help h2 {
+	margin: 24px 0 8px;
+	font-size: 16px;
+}
+
+.fictop-help [type="search"] {
+	width: 100%;
+	min-height: 40px;
+	margin-top: 8px;
+}
+
+.fictop-help details {
+	margin: 0 0 8px;
+}
+
+.fictop-help summary {
+	padding: 12px 16px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.fictop-help .fictop-panel-body > p:first-child {
+	margin-top: 0;
+}
+
+.fictop-help ol {
+	margin: 0 0 12px 20px;
+}
+
+.fictop-help-shortcode {
+	display: grid;
+	grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+	gap: 4px 16px;
+	padding: 10px 16px;
+}
+
+.fictop-help-shortcode[hidden] {
+	display: none;
+}
+
+.fictop-help-shortcode + .fictop-help-shortcode {
+	border-top: 1px solid #f0f0f1;
+}
+
+.fictop-help-shortcode code {
+	place-self: start;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+@media (max-width: 782px) {
+	.fictop-help-shortcode {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Import / Export */
+.fictop-word {
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #e0effb;
+	color: #0a4b78;
+	white-space: nowrap;
+}
+
+.fictop-email-subject {
+	padding: 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	line-height: 1.8;
+}
+
+.fictop-email-words,
+.fictop-email-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.fictop-email-words .button {
+	border-radius: 20px;
+}
+
+.fictop-email-words .button::before {
+	content: "+ ";
+}
+
+.fictop-email-buttons .fictop-button-danger {
+	border-color: #d63638;
+	color: #d63638;
+}
+
+#fictop-email-preview iframe {
+	display: block;
+	width: 100%;
+	height: 640px;
+	border: 0;
+}
+
+.fictop-panel-body {
+	padding: 4px 16px 12px;
+}
+
+.fictop-transfer-block {
+	padding: 4px 16px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.fictop-transfer-block h3 {
+	font-size: 14px;
+}
+
+.fictop-story-choice > p label {
+	display: block;
+	padding: 4px 0;
+}
+
+.fictop-transfer-block input[type="file"] {
+	max-width: 100%;
+}
+
+.fictop-transfer-warning {
+	max-width: 870px;
+	box-sizing: border-box;
+	margin: 16px 0;
+}
+
+.fictop-story-picker ul {
+	max-height: 260px;
+	margin: 0;
+	padding: 8px;
+	overflow-y: auto;
+	border: 1px solid #c3c4c7;
+}
+
+.fictop-transfer-messages {
+	max-height: 260px;
+	overflow-y: auto;
+}
+
+.fictop-part-size label {
+	display: block;
+}
+
+.fictop-export-parts ol {
+	max-height: 260px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.fictop-transfer-status {
+	margin-bottom: 16px;
+}
+
+.fictop-transfer-status progress {
+	width: 100%;
+}
+
+.fictop-transfer-status.is-error {
+	color: #b32d2e;
+}
+
+.fictop-admin-modal {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100000;
+}
+.fictop-admin-modal[aria-hidden="false"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.fictop-admin-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+.fictop-admin-modal-content {
+	position: relative;
+	background: #fff;
+	padding: 20px;
+	border-radius: 4px;
+	max-width: 500px;
+	width: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+.fictop-admin-modal-content h2 {
+	margin-top: 0;
+}
+.fictop-admin-modal-actions {
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid #ddd;
+}
+
+.fictop-report-action-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.fictop-report-action-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+@media screen and (min-width: 783px) {
+	.fictop-reports .row-actions .button-link {
+		font-size: inherit;
+		line-height: inherit;
+	}
+}
+
+/* Moderation reports on phones, where WordPress hides the filters */
+@media screen and (max-width: 782px) {
+	#fictop-reports-form .tablenav.top {
+		height: auto;
+	}
+
+	#fictop-reports-form .tablenav.top .actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding: 0 0 8px;
+	}
+
+	.fictop-report-panel {
+		margin-left: 0;
+	}
+}
+
+.fictop-info-box.box-warning h3 {
+	margin-top: 0;
+	color: #1976D2;
+}
+
+.fictop-info-box.box-warning ul {
+	margin: 15px 0;
+}
+
+.fictop-info-box.box-warning li {
+	margin-bottom: 8px;
+}
+
+/* Moderation log */
+.fictop-log-action {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.fictop-log-action-ban {
+	background: #ffebee;
+	color: #c62828;
+}
+.fictop-log-action-unban {
+	background: #e8f5e9;
+	color: #2e7d32;
+}
+.fictop-log-action-block {
+	background: #fff3e0;
+	color: #e65100;
+}
+.fictop-log-action-unblock {
+	background: #e3f2fd;
+	color: #1565c0;
+}
+.fictop-log-action-message {
+	background: #f3e8ff;
+	color: #6b21a8;
+}
+
+/* Moderation history box in the WordPress editor */
+.fictop-moderation-stamps { font-size: 12px; }
+.fictop-stamp { padding: 8px 0; border-bottom: 1px solid #dcdcde; }
+.fictop-stamp-action { font-weight: bold; color: #d63638; }
+.fictop-stamp-moderator { color: #2271b1; }
+.fictop-stamp-time { color: #646970; font-size: 11px; }
+
+/* Panels with one option per row */
+.fictop-panel {
+	max-width: 870px;
+	box-sizing: border-box;
+	margin: 16px 0;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+}
+
+.fictop-panel-title,
+.fictop-option {
+	padding: 12px 16px;
+}
+
+.fictop-panel-title h2,
+.fictop-panel-title p,
+.fictop-option-text p {
+	margin: 0;
+}
+
+.fictop-panel-title p,
+.fictop-option-text p {
+	margin-top: 4px;
+}
+
+.fictop-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.fictop-option[hidden] {
+	display: none;
+}
+
+.fictop-option + .fictop-option,
+.fictop-panel-title + .fictop-option {
+	border-top: 1px solid #f0f0f1;
+}
+
+.fictop-option--buttons {
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 8px;
+}
+
+.fictop-option--child {
+	padding-left: 40px;
+}
+
+/* Beside a list, the switch stays with the name of the option. */
+.fictop-option:has(ul) {
+	align-items: flex-start;
+}
+
+.fictop-option-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fictop-option-text > label,
+.fictop-option-text > strong {
+	font-weight: 600;
+}
+
+.fictop-option-text p {
+	color: #50575e;
+}
+
+.fictop-option-text .fictop-option-example {
+	color: #135e96;
+}
+
+.fictop-option--danger .fictop-option-text > strong {
+	color: #b32d2e;
+}
+
+.fictop-option-control {
+	flex-shrink: 0;
+	max-width: 65%;
+}
+
+.fictop-option-control > label {
+	display: block;
+	margin: 4px 0;
+}
+
+.fictop-option-control input[type="number"] {
+	width: 80px;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"] {
+	position: relative;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 0;
+	background: #8c8f94;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: none;
+	transition: background-color 0.1s;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.1s;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]:checked {
+	background: #2271b1;
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]:checked::before {
+	transform: translateX(16px);
+}
+
+.wp-core-ui .fictop-switch[type="checkbox"]:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.fictop-numbers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 12px;
+	max-width: 870px;
+	margin: 16px 0;
+}
+
+.fictop-panel.fictop-panel--problem {
+	border-color: #d63638;
+}
+
+.fictop-log-table {
+	max-width: 870px;
+	overflow-x: auto;
+}
+
+.fictop-technical-data {
+	max-width: 870px;
+	box-sizing: border-box;
+	padding: 12px 16px;
+	overflow: auto;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+}
+
+.fictop-numbers .fictop-panel {
+	margin: 0;
+	padding: 12px 16px;
+}
+
+.fictop-numbers dd {
+	margin: 4px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+	.fictop-option:not(:has(.fictop-switch)) {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.fictop-option-control {
+		max-width: 100%;
+	}
+
+	.fictop-option-control input[type="text"],
+	.fictop-option-control input[type="password"] {
+		width: 100%;
+	}
+}
+
+.fictop-email-controls {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+/* Members */
+.fictop-member .column-name img {
+	float: left;
+	margin: 1px 10px 0 0;
+}
+
+.fictop-member .row-actions {
+	padding-left: 42px;
+}
+
+.fictop-member .row-actions .button-link {
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.column-stories {
+	width: 90px;
+}
+
+summary.fictop-panel-title {
+	cursor: pointer;
+}
+
+summary.fictop-panel-title h2 {
+	display: inline;
+}
+
+/* Choices with a sentence below each one */
+.fictop-choices label {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.fictop-choices [type="radio"] {
+	flex: none;
+}
+
+.fictop-choices .description {
+	display: block;
+}
+
+.fictop-first-page-select {
+	margin: 0 0 12px 22px;
+}
+
+/* How the author sees the options of a classification */
+.fictop-choices .fictop-format {
+	margin-bottom: 18px;
+}
+
+.fictop-format-example {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	width: 380px;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin-top: 8px;
+	padding: 12px;
+	border: 1px solid #dcdcde;
+	background: #f6f7f7;
+	color: #50575e;
+}
+
+.fictop-format-field {
+	flex: 1 0 100%;
+	box-sizing: border-box;
+	padding: 5px 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.fictop-format-example--dropdown .fictop-format-field {
+	display: flex;
+	justify-content: space-between;
+}
+
+.fictop-format-chosen {
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #dcdcde;
+}
+
+.fictop-format-found {
+	flex: 1 0 100%;
+	box-sizing: border-box;
+	margin-top: -4px;
+	padding: 5px 8px;
+	border: 1px solid #dcdcde;
+	background: #fff;
+}
+
+/* Classifications */
+.fictop-classification-header {
+	margin: 10px 20px 0 2px;
+}
+
+.fictop-classification-header h1 {
+	margin: 0;
+	padding: 9px 0 4px;
+	font-size: 23px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.fictop-classification-intro {
+	max-width: 870px;
+	font-size: 14px;
+}
+
+.fictop-classification .fictop-option-control,
+[data-fictop-item] .fictop-option-control {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.fictop-option-text .fictop-classification-address {
+	font-size: 12px;
+}
+
+[data-fictop-item] .fictop-badge {
+	margin-left: 6px;
+}
+
+.fictop-classification-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+}
+
+.fictop-classification-tools input[type="search"] {
+	flex: 1 1 240px;
+	margin: 0;
+}
+
+.fictop-classification-all {
+	display: flex;
+	flex-basis: 100%;
+	gap: 16px;
+}
+
+.fictop-classification-save {
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	max-width: 870px;
+	padding: 8px 0;
+	background: #f0f0f1;
+}
+
+.fictop-classification-buttons {
+	justify-content: flex-start;
+}
+
+.fictop-admin-modal-form input[type="text"],
+.fictop-admin-modal-form input[type="number"] {
+	display: block;
+	width: 100%;
+	margin-top: 4px;
+}
+
+.fictop-admin-modal-form .fictop-modal-check {
+	font-weight: 400;
+}
+
+.fictop-choices legend {
+	margin-bottom: 8px;
+	padding: 0;
+}
+
+@media (max-width: 600px) {
+	.fictop-option.fictop-classification {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
