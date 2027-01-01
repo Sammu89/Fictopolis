@@ -26,13 +26,13 @@ if ( ! is_user_logged_in() ) {
 
 // Get current user data
 $current_user = wp_get_current_user();
-$display_name = $current_user->display_name;
+$fictop_display_name = $current_user->display_name;
 $user_email = $current_user->user_email;
 $user_url = $current_user->user_url;
-$bio = $current_user->description;
-$avatar_url = get_user_meta( $current_user->ID, '_fictop_avatar_url', true );
-$image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
-$image_upload_enabled = ! empty( $image_upload_settings['enabled'] );
+$fictop_bio = $current_user->description;
+$fictop_avatar_url = get_user_meta( $current_user->ID, '_fictop_avatar_url', true );
+$fictop_image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
+$fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled'] );
 
 ?>
 
@@ -67,7 +67,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 			<h2><?php esc_html_e( 'Edit Profile', 'fictopolis' ); ?></h2>
 		</div>
 
-		<form method="post" class="fictop-profile-form" id="fictop-profile-form"<?php echo $image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
+		<form method="post" class="fictop-profile-form" id="fictop-profile-form"<?php echo $fictop_image_upload_enabled ? ' enctype="multipart/form-data"' : ''; ?>>
 			<div class="fictop-form-content">
 				<?php wp_nonce_field( 'fictop_edit_profile_action', 'fictop_edit_profile_nonce' ); ?>
 
@@ -80,7 +80,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						name="display_name"
 						class="fictop-input"
 						required
-						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $display_name ); ?>"
+						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $fictop_display_name ); ?>"
 					/>
 				</div>
 
@@ -132,7 +132,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						class="fictop-textarea"
 						rows="6"
 						maxlength="5000"
-					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $bio ); ?></textarea>
+					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $fictop_bio ); ?></textarea>
 				</div>
 
 				<?php if ( Fictop_Collections::is_enabled() ) : ?>
@@ -171,7 +171,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 				<div class="fictop-form-field fictop-has-dropzone">
 					<label><?php esc_html_e( 'Avatar Image', 'fictopolis' ); ?></label>
 
-					<?php if ( $image_upload_enabled ) : ?>
+					<?php if ( $fictop_image_upload_enabled ) : ?>
 					<!--
 						File-input dropzone: uses <label for="fictop_avatar_file"> so a plain click
 						opens the native file picker — no wp.media dependency needed on the frontend.
@@ -184,13 +184,13 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						tabindex="0"
 						aria-label="<?php esc_attr_e( 'Click or drag to upload avatar image', 'fictopolis' ); ?>"
 					>
-						<div class="fictop-dropzone-placeholder" id="fictop-avatar-placeholder"<?php echo $avatar_url ? ' style="display:none;"' : ''; ?>>
+						<div class="fictop-dropzone-placeholder" id="fictop-avatar-placeholder"<?php echo $fictop_avatar_url ? ' style="display:none;"' : ''; ?>>
 							<span class="fictop-dropzone-placeholder-icon dashicons dashicons-cloud-upload" aria-hidden="true"></span>
 							<span class="fictop-dropzone-placeholder-text"><?php esc_html_e( 'Click to select avatar', 'fictopolis' ); ?></span>
 							<span class="fictop-dropzone-placeholder-hint"><?php esc_html_e( 'or drag and drop here', 'fictopolis' ); ?></span>
 						</div>
-						<div class="fictop-dropzone-preview" id="fictop-avatar-preview"<?php echo $avatar_url ? '' : ' style="display:none;"'; ?>>
-							<img src="<?php echo $avatar_url ? esc_url( $avatar_url ) : ''; ?>" alt="" id="fictop-avatar-preview-img">
+						<div class="fictop-dropzone-preview" id="fictop-avatar-preview"<?php echo $fictop_avatar_url ? '' : ' style="display:none;"'; ?>>
+							<img src="<?php echo $fictop_avatar_url ? esc_url( $fictop_avatar_url ) : ''; ?>" alt="" id="fictop-avatar-preview-img">
 							<button type="button" class="fictop-dropzone-remove" id="fictop-avatar-remove-btn" aria-label="<?php esc_attr_e( 'Remove avatar', 'fictopolis' ); ?>">&times;</button>
 						</div>
 					</label>
@@ -207,7 +207,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 					>
 
 					<!-- Preserves the current avatar URL on save; JS clears it to remove the avatar -->
-					<input type="hidden" id="fictop_avatar_url" name="fictop_avatar_url" value="<?php echo esc_attr( $avatar_url ); ?>">
+					<input type="hidden" id="fictop_avatar_url" name="fictop_avatar_url" value="<?php echo esc_attr( $fictop_avatar_url ); ?>">
 
 					<p class="description">
 						<?php esc_html_e( 'JPG, PNG, GIF or WebP. Click or drag-and-drop to upload.', 'fictopolis' ); ?>
@@ -220,7 +220,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						id="fictop_avatar_url"
 						name="fictop_avatar_url"
 						class="fictop-input"
-						value="<?php echo isset( $_POST['fictop_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_avatar_url'] ) ) ) : esc_attr( $avatar_url ); ?>"
+						value="<?php echo isset( $_POST['fictop_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_avatar_url'] ) ) ) : esc_attr( $fictop_avatar_url ); ?>"
 						placeholder="<?php esc_attr_e( 'Image URL', 'fictopolis' ); ?>"
 						aria-label="<?php esc_attr_e( 'Avatar image URL', 'fictopolis' ); ?>"
 					>
@@ -252,7 +252,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 </nav>
 
 <?php
-if ( $image_upload_enabled ) {
+if ( $fictop_image_upload_enabled ) {
 	fictop_enqueue_script( 'fictopolis-edit-profile' );
 }
 ?>

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$messages = array(
+$fictop_messages = array(
 	'invalid_story'   => array(
 		__( 'We could not find this story', 'fictopolis' ),
 		__( 'The author may have removed it, or the address may have changed.', 'fictopolis' ),
@@ -30,12 +30,12 @@ $messages = array(
 );
 
 $error = get_query_var( 'fictop_error' );
-list( $message_title, $message_text ) = isset( $messages[ $error ] ) ? $messages[ $error ] : array(
+list( $fictop_message_title, $fictop_message_text ) = isset( $fictop_messages[ $error ] ) ? $fictop_messages[ $error ] : array(
 	__( 'There is nothing to read here', 'fictopolis' ),
 	__( 'This address does not lead to a story. Try a search instead.', 'fictopolis' ),
 );
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the methods.
-echo Fictop_System_Pages::get_message_html( 'missing', $message_title, $message_text, Fictop_Home::render_search() );
+echo Fictop_System_Pages::get_message_html( 'missing', $fictop_message_title, $fictop_message_text, Fictop_Home::render_search() );
 echo Fictop_Home::render_updated_row();
 // phpcs:enable

@@ -111,7 +111,7 @@ class Fictop_Log_Admin {
 		}
 		check_admin_referer( 'fictop_download_log' );
 
-		$path = wp_tempnam( 'fictop-log' );
+		$path = Fictop_Transfer_Files::get_private_path( 'log' );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions
 		file_put_contents( $path, self::get_file_text() );
 		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'log', 'txt' ) );

@@ -530,21 +530,21 @@ class Fictop_Comments {
 		$defaults['title_reply_to']       = __( 'Reply to %s', 'fictopolis' );
 		$defaults['cancel_reply_link']    = __( 'Cancel Reply', 'fictopolis' );
 		$defaults['label_submit']         = __( 'Post Comment', 'fictopolis' );
-		$defaults['comment_field']        = '<p class="comment-form-comment"><label for="comment">' . __( 'Comment', 'fictopolis' ) . ' <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true"></textarea></p>';
+		$defaults['comment_field']        = '<p class="comment-form-comment"><label for="comment">' . esc_html__( 'Comment', 'fictopolis' ) . ' <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true"></textarea></p>';
 		$defaults['must_log_in']          = '<p class="must-log-in">' . sprintf(
 			/* translators: %s: Login URL */
-			__( 'You must be <a href="%s">logged in</a> to post a comment.', 'fictopolis' ),
+			wp_kses_post( __( 'You must be <a href="%s">logged in</a> to post a comment.', 'fictopolis' ) ),
 			esc_url( wp_login_url( fictop_get_current_url() ) )
 		) . '</p>';
 		$defaults['logged_in_as']         = '<p class="logged-in-as">' . sprintf(
 			/* translators: 1: User profile URL, 2: User name, 3: Logout URL */
-			__( 'Logged in as <a href="%1$s">%2$s</a>. <a href="%3$s">Log out?</a>', 'fictopolis' ),
+			wp_kses_post( __( 'Logged in as <a href="%1$s">%2$s</a>. <a href="%3$s">Log out?</a>', 'fictopolis' ) ),
 			esc_url( get_edit_user_link() ),
 			esc_html( wp_get_current_user()->display_name ),
 			esc_url( wp_logout_url( fictop_get_current_url() ) )
 		) . '</p>';
 		$defaults['comment_notes_before'] = '';
-		$defaults['comment_notes_after']  = '<p class="comment-notes">' . __( 'Your comment will be visible immediately after posting.', 'fictopolis' ) . '</p>';
+		$defaults['comment_notes_after']  = '<p class="comment-notes">' . esc_html__( 'Your comment will be visible immediately after posting.', 'fictopolis' ) . '</p>';
 
 		return $defaults;
 	}

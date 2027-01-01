@@ -110,7 +110,7 @@ Its scripts and styles load on its own pages, and on the pages where you place o
 
 #### What is the difference between a reader and an author?
 
-An author can write. Everyone who registers on the page of the plugin is an author at once. The accounts that already existed in your WordPress are readers until an administrator uses "Promote to author" in Members.
+An author can write. Who registers on the page of the plugin is a reader, unless the administrator turns on "Allow new users to write" in Fictopolis > Settings > General; then they are authors at once. The accounts that already existed in your WordPress are readers until an administrator uses "Promote to author" in Members.
 
 Nobody gains or loses the role by itself. The public list of authors only shows people with a visible story.
 
@@ -172,7 +172,7 @@ Yes, with the button of the loudspeaker. It starts at the paragraph in front of 
 
 #### What is a collection?
 
-A list of stories that you like, by any author, such as "To read on holiday". It can be public or private, with or without a reading order. Any account can create collections, and has 20 collections of 100 stories at most, unless the site changes these limits.
+A list of stories that you like, by any author, such as "To read on holiday". It can be public or private, with or without a reading order. Any account can create collections, and has 20 collections of 100 stories at most. An administrator can change these limits, or remove them.
 
 #### What is in my dashboard?
 
@@ -250,7 +250,7 @@ The date only changes with a new chapter, or when about 10% of the text changes.
 
 #### How do I write with other people?
 
-Invite up to 5 co-authors in the story form. An invited person can preview the story, and can accept or refuse. After they accept, they can edit the story and its chapters, and invite or remove other co-authors. The story still belongs to its author, who cannot be removed.
+Invite up to 5 co-authors in the story form. An administrator can change this limit, or remove it, in Settings > Authors. An invited person can preview the story, and can accept or refuse. After they accept, they can edit the story and its chapters, and invite or remove other co-authors. The story still belongs to its author, who cannot be removed.
 
 The site must have "Write with other people" on, in Settings > Authors.
 
@@ -277,7 +277,7 @@ Publish each version as a story of its own, with its language, and link them in 
 
 #### What are visible and invisible tags?
 
-Visible tags, up to 5, show on the page of the story. Invisible tags, up to 10, are not shown to readers but help the search. A story about magic can have the visible tag "magic" and the invisible tag "magic wand".
+Visible tags show on the page of the story. Invisible tags are not shown to readers but help the search. A story about magic can have the visible tag "magic" and the invisible tag "magic wand". A story has at most 5 visible and 10 invisible tags. An administrator can change these limits, or remove them, in Settings > Authors.
 
 #### Can I choose a license for my story?
 
@@ -314,7 +314,7 @@ At first, the plugin lives under a main address, `/fanfiction/`, and the front p
 
 #### What can the home page show?
 
-A welcome with the name of the person, featured stories, continue reading, a search, recent updates, a button to all the stories, the most followed stories, popular fandoms, and an invitation to create an account. You choose the blocks and their order. To use them in a page of your own, write `[fic-home]` in it.
+A welcome with the name of the person, featured stories, continue reading, a search, recent updates, a button to all the stories, the most followed stories, popular fandoms, and an invitation to create an account. You choose the blocks and their order. To use them in a page of your own, write `[fictopolis-home]` in it.
 
 #### How do I add the plugin to my menu?
 
@@ -352,7 +352,7 @@ Yes, with "Close the site for works" in Fictopolis > Home. The pages of the plug
 
 You choose in Settings > General:
 
-- **Anyone:** visitors can register, and can write at once.
+- **Anyone:** visitors can register. They can write at once only if "Allow new users to write" is on; it starts off.
 - **Only people I add:** there is no registration. You create the accounts in WordPress, and choose who writes in Members.
 - **Only me:** for a personal site.
 
@@ -381,7 +381,7 @@ A moderator cannot delete the stories of others, change the author of a story, o
 | Genre | Yes | Several | Change the names, add others |
 | Status | Yes | One | Change the names, add others |
 | Warnings and age rating | No | Up to 10 | Turn off, add and change |
-| Fandoms | No | Up to 5 | Turn off, add and change |
+| Fandoms | No | Up to 5, or what the site sets | Turn off, add and change |
 | Language | No | One | Turn off, choose which ones |
 | Your own | No | One or several, you choose | Create as many as you need |
 
@@ -604,13 +604,13 @@ Yes. The + button of the block editor finds the pieces by their common name. You
 
 | Shortcode | What it shows |
 |---|---|
-| `[fic-home]` | The blocks of the home page |
-| `[fic-search-bar]` and `[fic-search-results]` | The search and its results |
-| `[fic-most-followed-stories]` | The most followed stories |
-| `[fic-top-rated-stories]` | The stories with the best ratings |
-| `[fic-reading-history]` | The last chapters that the person read |
+| `[fictopolis-home]` | The blocks of the home page |
+| `[fictopolis-search-bar]` and `[fictopolis-search-results]` | The search and its results |
+| `[fictopolis-most-followed-stories]` | The most followed stories |
+| `[fictopolis-top-rated-stories]` | The stories with the best ratings |
+| `[fictopolis-reading-history]` | The last chapters that the person read |
 
-The names start with `fic-story-`, `fic-chapter-` or `fic-author-` when they need a story, a chapter or an author. The full list is in Fictopolis > Help and in [shortcodes.md](backend/shortcodes.md).
+The names start with `fictopolis-story-`, `fictopolis-chapter-` or `fictopolis-author-` when they need a story, a chapter or an author. The full list is in Fictopolis > Help and in [shortcodes.md](backend/shortcodes.md).
 
 #### Can I add my own CSS?
 

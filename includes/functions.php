@@ -1132,6 +1132,18 @@ function fictop_current_user_can_add_images() {
 }
 
 /**
+ * Tell a developer about a problem. It is only shown with WP_DEBUG, from WordPress 6.4.
+ *
+ * @since 1.0.121
+ * @param string $message Problem.
+ */
+function fictop_debug_notice( $message ) {
+	if ( function_exists( 'wp_trigger_error' ) ) {
+		wp_trigger_error( '', $message );
+	}
+}
+
+/**
  * Image types that people can upload, by extension.
  */
 const FICTOP_IMAGE_MIMES = array(
@@ -2929,18 +2941,16 @@ define( 'FICTOP_META_VISIBLE_TAGS', '_fictop_visible_tags' );
 define( 'FICTOP_META_INVISIBLE_TAGS', '_fictop_invisible_tags' );
 
 /**
- * Maximum number of visible tags per story
+ * Get the most tags that a story can have
  *
- * @since 1.2.0
+ * @param string $kind "visible" or "invisible".
+ * @return int 0 for no limit.
  */
-define( 'FICTOP_MAX_VISIBLE_TAGS', 5 );
-
-/**
- * Maximum number of invisible tags per story
- *
- * @since 1.2.0
- */
-define( 'FICTOP_MAX_INVISIBLE_TAGS', 10 );
+function fictop_get_max_tags( $kind ) {
+	return 'invisible' === $kind
+		? absint( Fictop_Settings::get_setting( 'max_invisible_tags', 10 ) )
+		: absint( Fictop_Settings::get_setting( 'max_visible_tags', 5 ) );
+}
 
 /**
  * Sanitize a single tag
@@ -2979,7 +2989,7 @@ function fictop_sanitize_tag( $tag ) {
  *
  * @since 1.2.0
  * @param array|string $tags  Tags to normalize (array or comma-separated string).
- * @param int          $limit Maximum number of tags allowed.
+ * @param int          $limit Maximum number of tags allowed, 0 for no limit.
  * @return array Normalized tags array
  */
 function fictop_normalize_tags( $tags, $limit ) {
@@ -3009,7 +3019,7 @@ function fictop_normalize_tags( $tags, $limit ) {
 	$sanitized = array_values( $sanitized );
 
 	// Enforce limit
-	if ( count( $sanitized ) > $limit ) {
+	if ( $limit > 0 && count( $sanitized ) > $limit ) {
 		$sanitized = array_slice( $sanitized, 0, $limit );
 	}
 
@@ -3067,7 +3077,7 @@ function fictop_get_invisible_tags( $story_id ) {
  * @return bool True on success, false on failure
  */
 function fictop_save_visible_tags( $story_id, $tags ) {
-	$normalized = fictop_normalize_tags( $tags, FICTOP_MAX_VISIBLE_TAGS );
+	$normalized = fictop_normalize_tags( $tags, fictop_get_max_tags( 'visible' ) );
 	return update_post_meta( $story_id, FICTOP_META_VISIBLE_TAGS, $normalized );
 }
 
@@ -3080,7 +3090,7 @@ function fictop_save_visible_tags( $story_id, $tags ) {
  * @return bool True on success, false on failure
  */
 function fictop_save_invisible_tags( $story_id, $tags ) {
-	$normalized = fictop_normalize_tags( $tags, FICTOP_MAX_INVISIBLE_TAGS );
+	$normalized = fictop_normalize_tags( $tags, fictop_get_max_tags( 'invisible' ) );
 	return update_post_meta( $story_id, FICTOP_META_INVISIBLE_TAGS, $normalized );
 }
 
@@ -3132,7 +3142,7 @@ function fictop_render_fandom_multiselect_field( $args = array() ) {
 		'results_aria_label'  => __( 'Fandom search results', 'fictopolis' ),
 		'description'         => '',
 		'selected_fandoms'    => array(),
-		'max_fandoms'         => Fictop_Fandoms::MAX_FANDOMS,
+		'max_fandoms'         => Fictop_Fandoms::get_max_fandoms(),
 		'field_disabled'      => false,
 		'disabled_title'      => '',
 		'preloaded_options'   => array(),

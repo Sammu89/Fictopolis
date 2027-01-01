@@ -26,7 +26,7 @@ class Fictop_Custom_Taxonomies {
 	/**
 	 * Start of the shortcode of each classification. The slug comes next.
 	 */
-	const SHORTCODE_PREFIX = 'fic-story-custom-';
+	const SHORTCODE_PREFIX = 'fictopolis-story-custom-';
 
 	/**
 	 * Cache group for custom taxonomies.

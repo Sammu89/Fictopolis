@@ -19,7 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Fictop_Fandoms {
 
 	const META_ORIGINAL = '_fictop_is_original_work';
-	const MAX_FANDOMS = 5;
 	const REST_NAMESPACE = 'fictopolis/v1';
 
 	/**
@@ -63,7 +62,8 @@ class Fictop_Fandoms {
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( __CLASS__, 'handle_search' ),
-				'permission_callback' => array( __CLASS__, 'can_search' ),
+				// Visitors filter the search by fandom, and the names are public.
+				'permission_callback' => '__return_true',
 				'args'                => array(
 					'q'     => array(
 						'type'     => 'string',
@@ -76,16 +76,6 @@ class Fictop_Fandoms {
 				),
 			)
 		);
-	}
-
-	/**
-	 * Permission callback for search
-	 *
-	 * @since 1.0.0
-	 * @return bool
-	 */
-	public static function can_search() {
-		return is_user_logged_in() && current_user_can( 'edit_fictopolis_stories' );
 	}
 
 	/**
@@ -408,6 +398,15 @@ class Fictop_Fandoms {
 	}
 
 	/**
+	 * Get the most fandoms that a story can have.
+	 *
+	 * @return int 0 for no limit.
+	 */
+	public static function get_max_fandoms() {
+		return absint( Fictop_Settings::get_setting( 'max_fandoms_per_story', 5 ) );
+	}
+
+	/**
 	 * Save story fandom relations and original flag
 	 *
 	 * @since 1.0.0
@@ -433,7 +432,7 @@ class Fictop_Fandoms {
 
 		delete_post_meta( $story_id, self::META_ORIGINAL );
 
-		$validated = self::filter_valid_fandom_ids( $fandom_ids, self::MAX_FANDOMS );
+		$validated = self::filter_valid_fandom_ids( $fandom_ids, self::get_max_fandoms() );
 		self::delete_story_relations( $story_id );
 
 		if ( empty( $validated ) ) {
@@ -469,7 +468,7 @@ class Fictop_Fandoms {
 	 * @param int   $limit Maximum number of items.
 	 * @return int[]
 	 */
-	public static function filter_valid_fandom_ids( $fandom_ids, $limit = 5 ) {
+	public static function filter_valid_fandom_ids( $fandom_ids, $limit = 0 ) {
 		$ids = array_map( 'absint', (array) $fandom_ids );
 		$ids = array_values( array_filter( array_unique( $ids ) ) );
 

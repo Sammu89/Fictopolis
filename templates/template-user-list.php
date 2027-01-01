@@ -35,8 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$paged = ( get_query_var( 'paged' ) ) ? absint( get_query_var( 'paged' ) ) : 1;
 
 		// Optimized WP_User_Query - only people with a published story
-		$load_more_key = 'members-directory';
-		$args = array(
+		$fictop_load_more_key = 'members-directory';
+		$fictop_args = array(
 			'has_published_posts' => array( 'fictopolis_story' ),
 			'role__not_in'        => array( 'fictopolis_banned_user' ),
 			'orderby'  => 'display_name',
@@ -47,49 +47,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 			'fields'   => array( 'ID', 'display_name', 'user_login' ),
 		);
 
-		$user_query = new WP_User_Query( $args );
-		$authors    = $user_query->get_results();
+		$fictop_user_query = new WP_User_Query( $fictop_args );
+		$fictop_authors    = $fictop_user_query->get_results();
 
-		if ( ! empty( $authors ) ) :
+		if ( ! empty( $fictop_authors ) ) :
 			?>
-			<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
+			<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="<?php echo esc_attr( $fictop_load_more_key ); ?>">
 			<div class="fictop-members-grid" data-fictop-load-more-list>
 				<?php
-				foreach ( $authors as $author ) :
+				foreach ( $fictop_authors as $fictop_author ) :
 					// Get user object with roles (fields parameter above doesn't include roles)
-					$user_obj = get_userdata( $author->ID );
+					$fictop_user_obj = get_userdata( $fictop_author->ID );
 
 					// Get published story count (optimized query)
-					$story_count = count_user_posts( $author->ID, 'fictopolis_story', true );
+					$fictop_story_count = count_user_posts( $fictop_author->ID, 'fictopolis_story', true );
 
 					// Determine special role
-					$special_role = '';
-					if ( in_array( 'administrator', (array) $user_obj->roles, true ) ) {
-						$special_role = __( 'Admin', 'fictopolis' );
-					} elseif ( in_array( 'fictopolis_admin', (array) $user_obj->roles, true ) ) {
-						$special_role = __( 'Admin', 'fictopolis' );
-					} elseif ( in_array( 'fictopolis_moderator', (array) $user_obj->roles, true ) ) {
-						$special_role = __( 'Moderator', 'fictopolis' );
+					$fictop_special_role = '';
+					if ( in_array( 'administrator', (array) $fictop_user_obj->roles, true ) ) {
+						$fictop_special_role = __( 'Admin', 'fictopolis' );
+					} elseif ( in_array( 'fictopolis_admin', (array) $fictop_user_obj->roles, true ) ) {
+						$fictop_special_role = __( 'Admin', 'fictopolis' );
+					} elseif ( in_array( 'fictopolis_moderator', (array) $fictop_user_obj->roles, true ) ) {
+						$fictop_special_role = __( 'Moderator', 'fictopolis' );
 					}
 
 					// Get profile URL
-					$url_manager = Fictop_URL_Manager::get_instance();
-					$profile_url = $url_manager->get_page_url( 'members', array( 'member_name' => $author->user_login ) );
+					$fictop_url_manager = Fictop_URL_Manager::get_instance();
+					$fictop_profile_url = $fictop_url_manager->get_page_url( 'members', array( 'member_name' => $fictop_author->user_login ) );
 					?>
 					<div class="fictop-member-card">
 						<div class="fictop-member-avatar">
-							<a href="<?php echo esc_url( $profile_url ); ?>" aria-hidden="true" tabindex="-1">
-								<?php echo get_avatar( $author->ID, 80, '', $author->display_name ); ?>
+							<a href="<?php echo esc_url( $fictop_profile_url ); ?>" aria-hidden="true" tabindex="-1">
+								<?php echo get_avatar( $fictop_author->ID, 80, '', $fictop_author->display_name ); ?>
 							</a>
 						</div>
 						<div class="fictop-member-info">
 							<h2 class="fictop-member-name">
-								<a href="<?php echo esc_url( $profile_url ); ?>">
-									<?php echo esc_html( $author->display_name ); ?>
+								<a href="<?php echo esc_url( $fictop_profile_url ); ?>">
+									<?php echo esc_html( $fictop_author->display_name ); ?>
 								</a>
-								<?php if ( $special_role ) : ?>
-									<span class="fictop-badge is-info fictop-role-<?php echo esc_attr( strtolower( $special_role ) ); ?>" data-badge-type="status" data-badge-scope="user-role">
-										<?php echo esc_html( $special_role ); ?>
+								<?php if ( $fictop_special_role ) : ?>
+									<span class="fictop-badge is-info fictop-role-<?php echo esc_attr( strtolower( $fictop_special_role ) ); ?>" data-badge-type="status" data-badge-scope="user-role">
+										<?php echo esc_html( $fictop_special_role ); ?>
 									</span>
 								<?php endif; ?>
 							</h2>
@@ -97,8 +97,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<?php
 								printf(
 									/* translators: %d: number of stories */
-									esc_html( _n( '%d visible story', '%d visible stories', $story_count, 'fictopolis' ) ),
-									absint( $story_count )
+									esc_html( _n( '%d visible story', '%d visible stories', $fictop_story_count, 'fictopolis' ) ),
+									absint( $fictop_story_count )
 								);
 								?>
 							</p>
@@ -109,21 +109,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			<?php
 			// Pagination
-			$total_users = $user_query->get_total();
-			$total_pages = ceil( $total_users / 20 );
+			$fictop_total_users = $fictop_user_query->get_total();
+			$fictop_total_pages = ceil( $fictop_total_users / 20 );
 
-			if ( $total_pages > 1 ) :
+			if ( $fictop_total_pages > 1 ) :
 				?>
-				<nav class="fictop-pagination" role="navigation" aria-label="<?php esc_attr_e( 'Authors pagination', 'fictopolis' ); ?>" data-fictop-load-more-pagination data-fictop-load-more-key="<?php echo esc_attr( $load_more_key ); ?>">
+				<nav class="fictop-pagination" role="navigation" aria-label="<?php esc_attr_e( 'Authors pagination', 'fictopolis' ); ?>" data-fictop-load-more-pagination data-fictop-load-more-key="<?php echo esc_attr( $fictop_load_more_key ); ?>">
 					<?php
 					echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 						array(
 							'base'      => get_pagenum_link( 1 ) . '%_%',
 							'format'    => 'page/%#%/',
 							'current'   => $paged,
-							'total'     => $total_pages,
-							'prev_text' => __( '&laquo; Previous', 'fictopolis' ),
-							'next_text' => __( 'Next &raquo;', 'fictopolis' ),
+							'total'     => $fictop_total_pages,
+							'prev_text' => esc_html__( '&laquo; Previous', 'fictopolis' ),
+							'next_text' => esc_html__( 'Next &raquo;', 'fictopolis' ),
 							'mid_size'  => 2,
 							'end_size'  => 1,
 						)

@@ -32,15 +32,15 @@ function fictop_get_default_story_view_template( $layout ) {
 	?>
 <div class="fictop-story-page fictop-story-page--<?php echo esc_attr( $layout ); ?>">
 	<div class="fictop-story-hero">
-		<?php echo 'cover' === $layout ? '[fic-story-cover-small]' : ''; ?>
+		<?php echo 'cover' === $layout ? '[fictopolis-story-cover-small]' : ''; ?>
 
-		<figure class="fictop-story-featured-image">[fic-story-cover]</figure>
+		<figure class="fictop-story-featured-image">[fictopolis-story-cover]</figure>
 		<header class="fictop-story-header">
-			[fic-story-fandoms]
-			[fic-story-title dates="false"]
+			[fictopolis-story-fandoms]
+			[fictopolis-story-title dates="false"]
 			<div class="fictop-story-meta-details">
-				[fic-story-age-badge]
-				<div class="fictop-story-meta-details-left">[fic-story-genres]</div>
+				[fictopolis-story-age-badge]
+				<div class="fictop-story-meta-details-left">[fictopolis-story-genres]</div>
 			</div>
 		</header>
 	</div>
@@ -48,55 +48,55 @@ function fictop_get_default_story_view_template( $layout ) {
 	<div class="fictop-story-columns">
 		<div class="fictop-story-main">
 			<div class="fictop-story-actions">
-				[fic-story-first-chapter]
-				[fic-action-buttons]
+				[fictopolis-story-first-chapter]
+				[fictopolis-action-buttons]
 			</div>
 
 			<section class="fictop-story-intro">
-				[fic-story-intro]
+				[fictopolis-story-intro]
 			</section>
 
 			<div class="fictop-story-stats" role="group" aria-label="<?php esc_attr_e( 'Story statistics', 'fictopolis' ); ?>">
-				<div class="fictop-story-metric fictop-story-metric-chapters"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?> [fic-story-chapter-count]</div>
-				<div class="fictop-story-metric fictop-story-metric-words"><?php esc_html_e( 'Words', 'fictopolis' ); ?> [fic-story-word-count]</div>
-				<div class="fictop-story-metric fictop-story-metric-views"><?php esc_html_e( 'Views', 'fictopolis' ); ?> [fic-story-view-count]</div>
+				<div class="fictop-story-metric fictop-story-metric-chapters"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?> [fictopolis-story-chapter-count]</div>
+				<div class="fictop-story-metric fictop-story-metric-words"><?php esc_html_e( 'Words', 'fictopolis' ); ?> [fictopolis-story-word-count]</div>
+				<div class="fictop-story-metric fictop-story-metric-views"><?php esc_html_e( 'Views', 'fictopolis' ); ?> [fictopolis-story-view-count]</div>
 				<?php if ( $enable_likes ) : ?>
-					<div class="fictop-story-metric fictop-story-metric-likes"><?php esc_html_e( 'Likes', 'fictopolis' ); ?> [fic-story-like-count]</div>
+					<div class="fictop-story-metric fictop-story-metric-likes"><?php esc_html_e( 'Likes', 'fictopolis' ); ?> [fictopolis-story-like-count]</div>
 				<?php endif; ?>
-				<section class="fictop-story-metric fictop-story-metric-rating">[fic-story-rating]</section>
+				<section class="fictop-story-metric fictop-story-metric-rating">[fictopolis-story-rating]</section>
 			</div>
 
-			[fic-story-series]
+			[fictopolis-story-series]
 
 			<section class="fictop-story-chapters-list" aria-labelledby="chapters-heading">
 				<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?></h2>
-				[fic-story-chapter-list]
+				[fictopolis-story-chapter-list]
 			</section>
 		</div>
 
 		<details class="fictop-story-details">
 			<summary><?php esc_html_e( 'About this story', 'fictopolis' ); ?></summary>
-			[fic-story-classifications exclude="fandoms"]
+			[fictopolis-story-classifications exclude="fandoms"]
 			<div class="fictop-story-taxonomies-group">
-				<div class="fictop-story-taxonomy-row fictop-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fictopolis' ); ?>:</strong> [fic-story-follow-count]</div>
-				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fictopolis' ); ?>:</strong> [fic-story-published]</div>
-				[fic-story-updated with-label]
+				<div class="fictop-story-taxonomy-row fictop-story-metric-followers"><strong><?php esc_html_e( 'Followers', 'fictopolis' ); ?>:</strong> [fictopolis-story-follow-count]</div>
+				<div class="fictop-story-taxonomy-row"><strong><?php esc_html_e( 'Posted', 'fictopolis' ); ?>:</strong> [fictopolis-story-published]</div>
+				[fictopolis-story-updated with-label]
 			</div>
-			[fic-story-translations]
+			[fictopolis-story-translations]
 			<div class="fictop-story-tags-row">
-				[fic-story-tags show_label="false" format="pills"]
+				[fictopolis-story-tags show_label="false" format="pills"]
 			</div>
 		</details>
 	</div>
 
-	[fic-story-collections]
+	[fictopolis-story-collections]
 
-	[fic-author-more-stories]
+	[fictopolis-author-more-stories]
 
 	<?php if ( $enable_comments ) : ?>
 		<section class="fictop-story-comments" aria-labelledby="comments-heading">
 			<h2 id="comments-heading"><?php esc_html_e( 'Comments', 'fictopolis' ); ?></h2>
-			[fic-story-comments]
+			[fictopolis-story-comments]
 		</section>
 	<?php endif; ?>
 </div>
@@ -117,34 +117,34 @@ if ( ! isset( $fictop_load_template ) || ! $fictop_load_template ) {
  * This section only runs when displaying the story on frontend.
  */
 
-$template = Fictop_Layouts::get_template( 'story' );
+$fictop_template = Fictop_Layouts::get_template( 'story' );
 
-$enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
-$enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
+$fictop_enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
+$fictop_enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 
-if ( ! $enable_likes ) {
-	$template = Fictop_Display::remove_part( (string) $template, 'fictop-story-metric-likes', 'fic-story-like-count' );
+if ( ! $fictop_enable_likes ) {
+	$fictop_template = Fictop_Display::remove_part( (string) $fictop_template, 'fictop-story-metric-likes', 'fictopolis-story-like-count' );
 }
 
-if ( ! $enable_comments ) {
-	$template = Fictop_Display::remove_part( (string) $template, 'fictop-story-comments', 'fic-story-comments' );
+if ( ! $fictop_enable_comments ) {
+	$fictop_template = Fictop_Display::remove_part( (string) $fictop_template, 'fictop-story-comments', 'fictopolis-story-comments' );
 }
 
-$template = Fictop_Display::filter_template( 'story', (string) $template );
+$fictop_template = Fictop_Display::filter_template( 'story', (string) $fictop_template );
 
-$story_post       = get_post();
-$is_story_author  = $story_post && fictop_effective_is_user_logged_in() && function_exists( 'fictop_user_is_story_author_or_coauthor' ) && fictop_user_is_story_author_or_coauthor( $story_post->ID, fictop_get_effective_current_user_id() );
-$is_story_blocked = $story_post && fictop_is_story_blocked( $story_post->ID );
+$fictop_story_post       = get_post();
+$fictop_is_story_author  = $fictop_story_post && fictop_effective_is_user_logged_in() && function_exists( 'fictop_user_is_story_author_or_coauthor' ) && fictop_user_is_story_author_or_coauthor( $fictop_story_post->ID, fictop_get_effective_current_user_id() );
+$fictop_is_story_blocked = $fictop_story_post && fictop_is_story_blocked( $fictop_story_post->ID );
 
-add_action( 'fictop_page_alerts', function( $context ) use ( $story_post, $is_story_author, $is_story_blocked ) {
-	if ( 'view-story' !== $context || ! $story_post || 'fictopolis_story' !== $story_post->post_type ) {
+add_action( 'fictop_page_alerts', function( $context ) use ( $fictop_story_post, $fictop_is_story_author, $fictop_is_story_blocked ) {
+	if ( 'view-story' !== $context || ! $fictop_story_post || 'fictopolis_story' !== $fictop_story_post->post_type ) {
 		return;
 	}
-	if ( $is_story_author && $is_story_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
-		fictop_render_restriction_notice( 'story', $story_post->ID, 'view-story', array(
+	if ( $fictop_is_story_author && $fictop_is_story_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
+		fictop_render_restriction_notice( 'story', $fictop_story_post->ID, 'view-story', array(
 			array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
 		) );
-	} elseif ( 'publish' !== $story_post->post_status ) {
+	} elseif ( 'publish' !== $fictop_story_post->post_status ) {
 		?>
 		<div class="fictop-message fictop-message-warning" role="status" aria-live="polite">
 			<span class="fictop-message-content">
@@ -159,7 +159,7 @@ fictop_render_page_header( 'view-story', array( 'story_id' => get_the_ID() ) );
 fictop_render_moderation_controls( 'view-story', array( 'story_id' => get_the_ID() ) );
 
 // Process shortcodes in the template
-$rendered_template = do_shortcode( $template );
-$action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
-$rendered_template = str_replace( '[fic-action-buttons]', $action_buttons_markup, $rendered_template );
-echo fictop_wrap_story_age_confirmation_gate( $rendered_template, get_the_ID(), 'story' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+$fictop_rendered_template = do_shortcode( $fictop_template );
+$fictop_action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
+$fictop_rendered_template = str_replace( '[fictopolis-action-buttons]', $fictop_action_buttons_markup, $fictop_rendered_template );
+echo fictop_wrap_story_age_confirmation_gate( $fictop_rendered_template, get_the_ID(), 'story' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

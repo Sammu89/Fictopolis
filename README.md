@@ -27,7 +27,7 @@ Fictopolis turns a WordPress site into a complete community for stories. Authors
 
 - Stories with chapters, a prologue and an epilogue, and chapters that publish themselves on the date you choose.
 - A cover maker with 24 backgrounds and 36 figures, for authors who have no image.
-- Up to five co-authors in each story, and series that can include stories by other authors.
+- Co-authors in each story, and series that can include stories by other authors.
 - A dashboard with views, invitations, notices and conversations with the moderators.
 - Creative Commons licenses, tags, author's notes, and export of their own stories.
 
@@ -94,7 +94,7 @@ Usage statistics are off by default and are sent only if an administrator ticks 
 
 ## Development
 
-Current version: 1.0.120. The latest changes are in [readme.txt](readme.txt), which is also the text of the WordPress.org page, and the older ones are in [changelog.txt](changelog.txt).
+Current version: 1.0.121. The latest changes are in [readme.txt](readme.txt), which is also the text of the WordPress.org page, and the older ones are in [changelog.txt](changelog.txt).
 
 | Folder | Content |
 |---|---|

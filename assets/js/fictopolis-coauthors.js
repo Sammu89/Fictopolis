@@ -22,7 +22,12 @@
 		var searchInput = container.querySelector('#fictop_coauthor_search');
 		var resultsBox = container.querySelector('.fictop-coauthor-results');
 		var selectedBox = container.querySelector('.fictop-pill-values');
-		var maxCoauthors = parseInt(container.getAttribute('data-max-coauthors'), 10) || parseInt(fictopCoauthors.maxCoauthors, 10) || 5;
+		var maxCoauthors = parseInt(container.getAttribute('data-max-coauthors'), 10) || parseInt(fictopCoauthors.maxCoauthors, 10) || 0;
+
+		// 0 means no limit.
+		function isAtLimit() {
+			return maxCoauthors > 0 && getSelectedIds().length >= maxCoauthors;
+		}
 
 		if (!searchInput || !resultsBox || !selectedBox) {
 			return;
@@ -110,7 +115,7 @@
 				return;
 			}
 
-			if (selectedIds.length >= maxCoauthors) {
+			if (isAtLimit()) {
 				clearResults();
 				return;
 			}
@@ -130,7 +135,7 @@
 				selectedMap[id] = true;
 			});
 
-			var atLimit = getSelectedIds().length >= maxCoauthors;
+			var atLimit = isAtLimit();
 
 			items.forEach(function(item) {
 				if (!item || !item.id || !item.display_name) {
@@ -175,7 +180,7 @@
 				return;
 			}
 
-			if (getSelectedIds().length >= maxCoauthors) {
+			if (isAtLimit()) {
 				clearResults();
 				return;
 			}

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="fictop-dashboard-account">
-	<?php if ( ! $is_banned_user ) : ?>
+	<?php if ( ! $fictop_is_banned_user ) : ?>
 		<div class="fictop-row">
 			<div class="fictop-row-text">
 				<strong><?php esc_html_e( 'My profile', 'fictopolis' ); ?></strong>
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	<?php endif; ?>
 
-	<details<?php echo $notification_settings_saved ? ' open' : ''; ?>>
+	<details<?php echo $fictop_notification_settings_saved ? ' open' : ''; ?>>
 		<summary class="fictop-row">
 			<span class="fictop-row-text">
 				<strong><?php esc_html_e( 'What I receive', 'fictopolis' ); ?></strong>
@@ -36,24 +36,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 				<?php
 				// Hidden, not removed, when the site does not send them: saving the form must keep the choice.
-				$email_settings = array(
+				$fictop_email_settings = array(
 					'email_followed_stories'  => __( 'Followed stories: new chapters and status changes', 'fictopolis' ),
 					'email_followed_chapters' => __( 'Favorite chapters: chapter content updates', 'fictopolis' ),
 					'email_followed_authors'  => __( 'Followed authors: new stories and chapter updates', 'fictopolis' ),
 					'email_followed_series'   => __( 'Followed series: new stories', 'fictopolis' ),
 					'email_new_comment'       => __( 'New comments on my stories and replies to my comments', 'fictopolis' ),
 				);
-				$offered_emails = array_filter( array_keys( $email_settings ), array( 'Fictop_Notification_Preferences', 'is_offered' ) );
-				if ( ! $series_enabled ) {
-					$offered_emails = array_diff( $offered_emails, array( 'email_followed_series' ) );
+				$fictop_offered_emails = array_filter( array_keys( $fictop_email_settings ), array( 'Fictop_Notification_Preferences', 'is_offered' ) );
+				if ( ! $fictop_series_enabled ) {
+					$fictop_offered_emails = array_diff( $fictop_offered_emails, array( 'email_followed_series' ) );
 				}
 				?>
-				<h3<?php echo $offered_emails ? '' : ' hidden'; ?>><?php esc_html_e( 'Email Notifications', 'fictopolis' ); ?></h3>
-				<div class="fictop-settings-group"<?php echo $offered_emails ? '' : ' hidden'; ?>>
-					<?php foreach ( $email_settings as $key => $label ) : ?>
-						<label<?php echo in_array( $key, $offered_emails, true ) ? '' : ' hidden'; ?>>
-							<input type="checkbox" name="<?php echo esc_attr( $key ); ?>" value="1" <?php checked( $notification_settings[ $key ], true ); ?>>
-							<?php echo esc_html( $label ); ?>
+				<h3<?php echo $fictop_offered_emails ? '' : ' hidden'; ?>><?php esc_html_e( 'Email Notifications', 'fictopolis' ); ?></h3>
+				<div class="fictop-settings-group"<?php echo $fictop_offered_emails ? '' : ' hidden'; ?>>
+					<?php foreach ( $fictop_email_settings as $fictop_key => $fictop_label ) : ?>
+						<label<?php echo in_array( $fictop_key, $fictop_offered_emails, true ) ? '' : ' hidden'; ?>>
+							<input type="checkbox" name="<?php echo esc_attr( $fictop_key ); ?>" value="1" <?php checked( $fictop_notification_settings[ $fictop_key ], true ); ?>>
+							<?php echo esc_html( $fictop_label ); ?>
 							<br>
 						</label>
 					<?php endforeach; ?>
@@ -62,20 +62,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<h3><?php esc_html_e( 'Dashboard Notifications', 'fictopolis' ); ?></h3>
 				<div class="fictop-settings-group">
 					<label>
-						<input type="checkbox" name="inapp_new_chapter" value="1" <?php checked( $notification_settings['inapp_new_chapter'], true ); ?>>
+						<input type="checkbox" name="inapp_new_chapter" value="1" <?php checked( $fictop_notification_settings['inapp_new_chapter'], true ); ?>>
 						<?php esc_html_e( 'New chapter updates', 'fictopolis' ); ?>
 					</label><br>
 					<label>
-						<input type="checkbox" name="inapp_new_comment" value="1" <?php checked( $notification_settings['inapp_new_comment'], true ); ?>>
+						<input type="checkbox" name="inapp_new_comment" value="1" <?php checked( $fictop_notification_settings['inapp_new_comment'], true ); ?>>
 						<?php esc_html_e( 'New comments on my stories and replies to my comments', 'fictopolis' ); ?>
 					</label><br>
 					<label>
-						<input type="checkbox" name="inapp_author_update" value="1" <?php checked( $notification_settings['inapp_author_update'], true ); ?>>
+						<input type="checkbox" name="inapp_author_update" value="1" <?php checked( $fictop_notification_settings['inapp_author_update'], true ); ?>>
 						<?php esc_html_e( 'Story update notifications', 'fictopolis' ); ?>
 					</label><br>
 					<?php // Hidden, not removed, when series are off: saving the form must keep the choice. ?>
-					<label<?php echo $series_enabled ? '' : ' hidden'; ?>>
-						<input type="checkbox" name="inapp_series_story" value="1" <?php checked( $notification_settings['inapp_series_story'], true ); ?>>
+					<label<?php echo $fictop_series_enabled ? '' : ' hidden'; ?>>
+						<input type="checkbox" name="inapp_series_story" value="1" <?php checked( $fictop_notification_settings['inapp_series_story'], true ); ?>>
 						<?php esc_html_e( 'New stories in followed series', 'fictopolis' ); ?>
 					</label>
 				</div>
@@ -87,7 +87,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</details>
 
-	<?php if ( $has_writing_tools ) : ?>
+	<?php if ( $fictop_has_writing_tools ) : ?>
 		<details>
 			<summary class="fictop-row">
 				<span class="fictop-row-text">
@@ -97,7 +97,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<span class="fictop-button small secondary" aria-hidden="true"><?php esc_html_e( 'Open', 'fictopolis' ); ?></span>
 			</summary>
 			<div class="fictop-dashboard-account-body">
-				<?php Fictop_Author_Transfer::render_section( $user_id ); ?>
+				<?php Fictop_Author_Transfer::render_section( $fictop_user_id ); ?>
 			</div>
 		</details>
 	<?php endif; ?>

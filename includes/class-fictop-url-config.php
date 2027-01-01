@@ -167,7 +167,7 @@ class Fictop_URL_Config {
 		check_admin_referer( 'fictop_save_url_config', 'fictop_url_config_nonce' );
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_URL_Schema::from_form() sanitizes it.
-		$slugs         = Fictop_URL_Schema::from_form( isset( $_POST['fictop_slugs'] ) ? wp_unslash( $_POST['fictop_slugs'] ) : array() );
+		$slugs         = Fictop_URL_Schema::from_form( isset( $_POST['fictop_slugs'] ) ? map_deep( wp_unslash( $_POST['fictop_slugs'] ), 'sanitize_text_field' ) : array() );
 		$use_base_slug = ! empty( $_POST['fictop_use_base_slug'] );
 		$errors        = Fictop_URL_Schema::get_errors( $slugs, $use_base_slug );
 		$redirect_url  = admin_url( 'admin.php?page=fictopolis-settings&tab=addresses' );
@@ -213,7 +213,7 @@ class Fictop_URL_Config {
 		$choices = array(
 			'fictopolis_page'   => array( __( 'The home page of Fictopolis', 'fictopolis' ), __( 'Made of blocks: featured stories, recently updated, most followed, a search and a button to see all the stories. You choose the blocks and their order.', 'fictopolis' ) ),
 			'stories'           => array( __( 'The list of all the stories', 'fictopolis' ), __( 'Visitors go straight to the list, with the advanced search at the top.', 'fictopolis' ) ),
-			'page'              => array( __( 'A page that you already have', 'fictopolis' ), __( 'One that you wrote in WordPress. To show the blocks of Fictopolis in it, write [fic-home] where you want them.', 'fictopolis' ) ),
+			'page'              => array( __( 'A page that you already have', 'fictopolis' ), __( 'One that you wrote in WordPress. To show the blocks of Fictopolis in it, write [fictopolis-home] where you want them.', 'fictopolis' ) ),
 			'wordpress_archive' => array( __( 'The posts of WordPress', 'fictopolis' ), __( 'For a site that is mostly a blog. The stories stay one click away, in the menu.', 'fictopolis' ) ),
 		);
 		if ( ! $pages ) {

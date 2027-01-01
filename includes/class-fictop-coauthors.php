@@ -23,7 +23,6 @@ class Fictop_Coauthors {
 	const STATUS_PENDING  = 'pending';
 	const STATUS_ACCEPTED = 'accepted';
 	const STATUS_REFUSED  = 'refused';
-	const MAX_COAUTHORS   = 5;
 	const REST_NAMESPACE  = 'fictopolis/v1';
 
 	/**
@@ -101,6 +100,15 @@ class Fictop_Coauthors {
 		}
 
 		return (bool) Fictop_Settings::get_setting( 'enable_coauthors', false );
+	}
+
+	/**
+	 * Get the most co-authors that a story can have.
+	 *
+	 * @return int 0 for no limit.
+	 */
+	public static function get_max_coauthors() {
+		return absint( Fictop_Settings::get_setting( 'max_coauthors_per_story', 5 ) );
 	}
 
 	/**
@@ -195,13 +203,14 @@ class Fictop_Coauthors {
 			)
 		);
 
-		if ( $current_count >= self::MAX_COAUTHORS ) {
+		$max = self::get_max_coauthors();
+		if ( $max && $current_count >= $max ) {
 			return array(
 				'success' => false,
 				'message' => sprintf(
 					/* translators: %d: max allowed co-authors. */
-					__( 'Maximum of %d co-authors reached for this story.', 'fictopolis' ),
-					self::MAX_COAUTHORS
+					__( 'This story reached the maximum number of co-authors: %d.', 'fictopolis' ),
+					$max
 				),
 			);
 		}
@@ -1092,10 +1101,18 @@ class Fictop_Coauthors {
 	 * REST permission callback for user search.
 	 *
 	 * @since 1.5.3
+	 * @param WP_REST_Request $request Request.
 	 * @return bool
 	 */
-	public static function can_search_users() {
-		return is_user_logged_in() && current_user_can( 'edit_fictopolis_stories' );
+	public static function can_search_users( $request ) {
+		if ( ! is_user_logged_in() || ! current_user_can( 'edit_fictopolis_stories' ) ) {
+			return false;
+		}
+
+		// With a story, the answer leaves out its co-authors, so only who manages them can ask.
+		$story_id = absint( $request->get_param( 'story_id' ) );
+
+		return ! $story_id || self::can_manage_coauthors( $story_id, get_current_user_id() );
 	}
 
 	/**

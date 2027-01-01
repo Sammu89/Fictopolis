@@ -15,23 +15,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Get current theme and version for caching
-$current_theme = get_template();
-$theme_version = wp_get_theme()->get( 'Version' );
-$transient_key = 'fictop_theme_detections_' . md5( $current_theme . $theme_version );
-$is_block_theme = function_exists( 'wp_is_block_theme' ) && wp_is_block_theme();
-$block_header_markup = '';
-$block_footer_markup = '';
-$use_block_shell = false;
+$fictop_current_theme = get_template();
+$fictop_theme_version = wp_get_theme()->get( 'Version' );
+$fictop_transient_key = 'fictop_theme_detections_' . md5( $fictop_current_theme . $fictop_theme_version );
+$fictop_is_block_theme = function_exists( 'wp_is_block_theme' ) && wp_is_block_theme();
+$fictop_block_header_markup = '';
+$fictop_block_footer_markup = '';
+$fictop_use_block_shell = false;
 
-if ( $is_block_theme ) {
-	$block_header_markup = trim( (string) do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' ) );
-	$block_footer_markup = trim( (string) do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ) );
-	$use_block_shell = ( '' !== $block_header_markup && '' !== $block_footer_markup );
+if ( $fictop_is_block_theme ) {
+	$fictop_block_header_markup = trim( (string) do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' ) );
+	$fictop_block_footer_markup = trim( (string) do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ) );
+	$fictop_use_block_shell = ( '' !== $fictop_block_header_markup && '' !== $fictop_block_footer_markup );
 }
 
 // Render theme header/footer in a way that works for both classic and block themes.
-$fictop_render_theme_header = static function() use ( $use_block_shell, $block_header_markup ) {
-	if ( $use_block_shell ) {
+$fictop_render_theme_header = static function() use ( $fictop_use_block_shell, $fictop_block_header_markup ) {
+	if ( $fictop_use_block_shell ) {
 		?>
 		<!doctype html>
 		<html <?php language_attributes(); ?>>
@@ -47,16 +47,16 @@ $fictop_render_theme_header = static function() use ( $use_block_shell, $block_h
 		}
 		// WordPress puts the templates of block themes in this element, and the themes give it the side margins
 		echo '<div class="wp-site-blocks">';
-		echo $block_header_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $fictop_block_header_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		return;
 	}
 
 	get_header();
 };
 
-$fictop_render_theme_footer = static function() use ( $use_block_shell, $block_footer_markup ) {
-	if ( $use_block_shell ) {
-		echo $block_footer_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+$fictop_render_theme_footer = static function() use ( $fictop_use_block_shell, $fictop_block_footer_markup ) {
+	if ( $fictop_use_block_shell ) {
+		echo $fictop_block_footer_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div>';
 		wp_footer();
 		?>
@@ -69,107 +69,107 @@ $fictop_render_theme_footer = static function() use ( $use_block_shell, $block_f
 	get_footer();
 };
 
-$has_main = false;
-$has_article = false;
-$has_h1 = false;
-$need_header_modification = false;
-$header_output = null;
+$fictop_has_main = false;
+$fictop_has_article = false;
+$fictop_has_h1 = false;
+$fictop_need_header_modification = false;
+$fictop_header_output = null;
 
-if ( $use_block_shell ) {
+if ( $fictop_use_block_shell ) {
 	// For block themes, render once with proper document shell.
 	$fictop_render_theme_header();
 } else {
 	// Check for cached detections
-	$detections = get_transient( $transient_key );
+	$fictop_detections = get_transient( $fictop_transient_key );
 
-	if ( false === $detections ) {
+	if ( false === $fictop_detections ) {
 		// Capture header output for detection
 		ob_start();
 		$fictop_render_theme_header();
-		$header_output = ob_get_clean();
+		$fictop_header_output = ob_get_clean();
 
 		// Detect tags in header using proper regex
-		$has_main    = (bool) preg_match( '/<main\b/i', $header_output );
-		$has_article = (bool) preg_match( '/<article\b/i', $header_output );
-		$has_h1      = (bool) preg_match( '/<h1\b/i', $header_output );
+		$fictop_has_main    = (bool) preg_match( '/<main\b/i', $fictop_header_output );
+		$fictop_has_article = (bool) preg_match( '/<article\b/i', $fictop_header_output );
+		$fictop_has_h1      = (bool) preg_match( '/<h1\b/i', $fictop_header_output );
 
 		// Cache detections
-		$detections = array(
-			'has_main'    => $has_main,
-			'has_article' => $has_article,
-			'has_h1'      => $has_h1,
+		$fictop_detections = array(
+			'has_main'    => $fictop_has_main,
+			'has_article' => $fictop_has_article,
+			'has_h1'      => $fictop_has_h1,
 		);
-		set_transient( $transient_key, $detections, YEAR_IN_SECONDS );
+		set_transient( $fictop_transient_key, $fictop_detections, YEAR_IN_SECONDS );
 
 		// Store the transient key for invalidation
-		$all_keys = get_option( 'fictop_detection_transients', array() );
-		if ( ! in_array( $transient_key, $all_keys, true ) ) {
-			$all_keys[] = $transient_key;
-			update_option( 'fictop_detection_transients', $all_keys );
+		$fictop_all_keys = get_option( 'fictop_detection_transients', array() );
+		if ( ! in_array( $fictop_transient_key, $fictop_all_keys, true ) ) {
+			$fictop_all_keys[] = $fictop_transient_key;
+			update_option( 'fictop_detection_transients', $fictop_all_keys );
 		}
 
-		$need_header_modification = $has_h1;
+		$fictop_need_header_modification = $fictop_has_h1;
 	} else {
 		// Use cached detections
-		$has_main    = $detections['has_main'];
-		$has_article = $detections['has_article'];
-		$has_h1      = $detections['has_h1'];
+		$fictop_has_main    = $fictop_detections['has_main'];
+		$fictop_has_article = $fictop_detections['has_article'];
+		$fictop_has_h1      = $fictop_detections['has_h1'];
 
-		$need_header_modification = $has_h1;
-		$header_output = null; // Will capture if needed
+		$fictop_need_header_modification = $fictop_has_h1;
+		$fictop_header_output = null; // Will capture if needed
 	}
 
 	// Only capture and modify header if we need to strip H1s
-	if ( $need_header_modification ) {
-		if ( null === $header_output ) {
+	if ( $fictop_need_header_modification ) {
+		if ( null === $fictop_header_output ) {
 			ob_start();
 			$fictop_render_theme_header();
-			$header_output = ob_get_clean();
+			$fictop_header_output = ob_get_clean();
 		}
 
 		// Remove H1 tags that match the page title (fast regex approach)
-		$page_title = preg_quote( get_the_title(), '/' );
-		$header_output = preg_replace(
-			'/<h1[^>]*>\s*' . $page_title . '\s*<\/h1>/i',
+		$fictop_page_title = preg_quote( get_the_title(), '/' );
+		$fictop_header_output = preg_replace(
+			'/<h1[^>]*>\s*' . $fictop_page_title . '\s*<\/h1>/i',
 			'',
-			$header_output
+			$fictop_header_output
 		);
 
-		echo $header_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	} elseif ( null !== $header_output ) {
+		echo $fictop_header_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	} elseif ( null !== $fictop_header_output ) {
 		// WordPress loads header.php only once, so print the header captured for detection
-		echo $header_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $fictop_header_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	} else {
 		// No modification needed, just output header directly
 		$fictop_render_theme_header();
 	}
 }
 
-$content_template = apply_filters( 'fictop_content_template', '' );
-$column_area      = Fictop_Columns::get_current_area( $content_template );
-$layout_class     = '' === $column_area ? 'fictop-without-column' : 'fictop-with-column fictop-column-' . Fictop_Columns::get_side();
+$fictop_content_template = apply_filters( 'fictop_content_template', '' );
+$fictop_column_area      = Fictop_Columns::get_current_area( $fictop_content_template );
+$fictop_layout_class     = '' === $fictop_column_area ? 'fictop-without-column' : 'fictop-with-column fictop-column-' . Fictop_Columns::get_side();
 
 // Decide main tag and attributes
-$main_tag = $has_main ? 'div' : 'main';
-if ( $has_main ) {
-    $main_id = 'primary';
-    $main_class = 'fictopolis-page-content';
-    $main_role = '';
+$fictop_main_tag = $fictop_has_main ? 'div' : 'main';
+if ( $fictop_has_main ) {
+    $fictop_main_id = 'primary';
+    $fictop_main_class = 'fictopolis-page-content';
+    $fictop_main_role = '';
 } else {
-    $main_id = 'primary';
-    $main_class = 'fictopolis-page-content';
-    $main_role = ' role="main"';
+    $fictop_main_id = 'primary';
+    $fictop_main_class = 'fictopolis-page-content';
+    $fictop_main_role = ' role="main"';
 }
 ?>
-<<?php echo esc_html( $main_tag ); ?> id="<?php echo esc_attr( $main_id ); ?>" class="<?php echo esc_attr( $main_class ); ?>"<?php echo $main_role; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-    <div id="fictopolis-wrapper" class="fictopolis-page-wrapper <?php echo esc_attr( $layout_class ); ?>">
+<<?php echo esc_html( $fictop_main_tag ); ?> id="<?php echo esc_attr( $fictop_main_id ); ?>" class="<?php echo esc_attr( $fictop_main_class ); ?>"<?php echo $fictop_main_role; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+    <div id="fictopolis-wrapper" class="fictopolis-page-wrapper <?php echo esc_attr( $fictop_layout_class ); ?>">
         <div class="fictopolis-page-main">
             <?php
             while ( have_posts() ) :
                 the_post();
 
                 // Open article if not in header
-                if ( ! $has_article ) :
+                if ( ! $fictop_has_article ) :
             ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class( 'fictopolis-page' ); ?>>
             <?php
@@ -177,40 +177,40 @@ if ( $has_main ) {
             ?>
                 <div class="entry-content">
                     <?php
-                    if ( ! empty( $content_template ) ) {
-                        $content_template_path = '';
+                    if ( ! empty( $fictop_content_template ) ) {
+                        $fictop_content_template_path = '';
 
                         // Check theme first
-                        $theme_template = locate_template( array(
-                            'fictopolis/' . $content_template,
-                            $content_template,
+                        $fictop_theme_template = locate_template( array(
+                            'fictopolis/' . $fictop_content_template,
+                            $fictop_content_template,
                         ) );
 
-                        if ( $theme_template ) {
-                            $content_template_path = $theme_template;
+                        if ( $fictop_theme_template ) {
+                            $fictop_content_template_path = $fictop_theme_template;
                         } else {
                             // Check plugin directory
-                            $plugin_template = FICTOP_PLUGIN_DIR . 'templates/' . $content_template;
-                            if ( file_exists( $plugin_template ) ) {
-                                $content_template_path = $plugin_template;
+                            $fictop_plugin_template = FICTOP_PLUGIN_DIR . 'templates/' . $fictop_content_template;
+                            if ( file_exists( $fictop_plugin_template ) ) {
+                                $fictop_content_template_path = $fictop_plugin_template;
                             }
                         }
 
-                        if ( $content_template_path ) {
+                        if ( $fictop_content_template_path ) {
                             // Set flag to allow template to load its content
                             $fictop_load_template = true;
-                            include $content_template_path;
+                            include $fictop_content_template_path;
                         } else {
                             the_content();
                         }
                     } else {
                         // The theme does not print the title here, so print it when the content has none.
-                        $page_content = apply_filters( 'the_content', get_the_content() );
-                        $page_content = str_replace( ']]>', ']]&gt;', $page_content );
-                        if ( ! is_front_page() && ! preg_match( '/<h1\b|class="fictop-home/', $page_content ) ) {
+                        $fictop_page_content = apply_filters( 'the_content', get_the_content() );
+                        $fictop_page_content = str_replace( ']]>', ']]&gt;', $fictop_page_content );
+                        if ( ! is_front_page() && ! preg_match( '/<h1\b|class="fictop-home/', $fictop_page_content ) ) {
                             the_title( '<header class="fictop-page-header"><h1 class="fictop-title fictop-page-title">', '</h1></header>' );
                         }
-                        echo $page_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        echo $fictop_page_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         wp_link_pages(
                             array(
                                 'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'fictopolis' ),
@@ -222,7 +222,7 @@ if ( $has_main ) {
                 </div>
             <?php
                 // Close article if we opened it
-                if ( ! $has_article ) :
+                if ( ! $fictop_has_article ) :
             ?>
             </article>
             <?php
@@ -231,12 +231,12 @@ if ( $has_main ) {
             ?>
         </div>
         
-        <?php if ( '' !== $column_area ) : ?>
+        <?php if ( '' !== $fictop_column_area ) : ?>
         <aside class="fictop-column">
-            <?php dynamic_sidebar( $column_area ); ?>
+            <?php dynamic_sidebar( $fictop_column_area ); ?>
         </aside>
         <?php endif; ?>
     </div>
-</<?php echo esc_html( $main_tag ); ?>>
+</<?php echo esc_html( $fictop_main_tag ); ?>>
 <?php
 $fictop_render_theme_footer();

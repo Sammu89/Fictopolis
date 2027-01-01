@@ -27,7 +27,14 @@ class Fictop_Warnings {
 	 * @since 1.2.0
 	 * @var int
 	 */
-	const MAX_WARNINGS = 10;
+	/**
+	 * Get the most content warnings that a story can have.
+	 *
+	 * @return int 0 for no limit.
+	 */
+	public static function get_max_warnings() {
+		return absint( Fictop_Settings::get_setting( 'max_warnings_per_story', 10 ) );
+	}
 
 	/**
 	 * Minimum allowed warning age.
@@ -298,7 +305,7 @@ class Fictop_Warnings {
 			);
 
 			if ( false === $result ) {
-				error_log( '[Fictop Warnings] Error inserting warning "' . $warning['name'] . '": ' . $wpdb->last_error );
+				fictop_debug_notice( '[Fictop Warnings] Error inserting warning "' . $warning['name'] . '": ' . $wpdb->last_error );
 			} elseif ( $result ) {
 				$inserted++;
 			}
@@ -757,8 +764,10 @@ class Fictop_Warnings {
 
 		$warning_ids = array_values( array_unique( array_filter( array_map( 'absint', $warning_ids ) ) ) );
 
-		// Limit to MAX_WARNINGS
-		$warning_ids = array_slice( $warning_ids, 0, self::MAX_WARNINGS );
+		$max = self::get_max_warnings();
+		if ( $max ) {
+			$warning_ids = array_slice( $warning_ids, 0, $max );
+		}
 
 		foreach ( $warning_ids as $warning_id ) {
 			$wpdb->insert(

@@ -62,16 +62,6 @@ class Fictop_Import {
 	const MAX_CONTENT_IMAGE_BYTES = 64 * MB_IN_BYTES;
 
 	/**
-	 * Most chapters of one story in an author's file.
-	 */
-	const MAX_AUTHOR_CHAPTERS = 1000;
-
-	/**
-	 * Most images in an author's file. Each one takes time to resize.
-	 */
-	const MAX_AUTHOR_IMAGES = 500;
-
-	/**
 	 * Numbers that the plugin gives to special chapters.
 	 */
 	const FIXED_CHAPTER_NUMBERS = array(
@@ -435,6 +425,22 @@ class Fictop_Import {
 	 */
 	private function remember_counters() {
 		$this->remember( 'other', 'counters', array_diff_key( $this->report, array( 'messages' => 1 ) ) );
+	}
+
+	/**
+	 * Tell the user that a limit of this site left something out
+	 *
+	 * @param string $title Story title.
+	 * @param string $what  What was left out.
+	 * @param int    $count How many the file has.
+	 * @param int    $max   Most that this site accepts, 0 for no limit.
+	 * @return void
+	 */
+	private function tell_cut( $title, $what, $count, $max ) {
+		if ( $max && $count > $max ) {
+			/* translators: 1: story title, 2: "co-authors", "fandoms", "visible tags", "search tags" or "content warnings", 3: number. */
+			$this->add_message( sprintf( __( '%1$s: some %2$s were not imported. Maximum on this site: %3$d.', 'fictopolis' ), $title, $what, $max ) );
+		}
 	}
 
 	/**
@@ -864,8 +870,15 @@ class Fictop_Import {
 		}
 
 		$chapters = array_values( self::get_array( $data, 'chapters' ) );
-		if ( ! $this->is_content() ) {
-			$chapters = array_slice( $chapters, 0, self::MAX_AUTHOR_CHAPTERS );
+		$max      = $this->is_content() ? 0 : absint( Fictop_Settings::get_setting( 'max_import_chapters', 1000 ) );
+		if ( $max && count( $chapters ) > $max ) {
+			$chapters = array_slice( $chapters, 0, $max );
+			// Another request may come here again for the same story.
+			if ( ! isset( $this->done['current']['cut'] ) ) {
+				/* translators: 1: story title, 2: number of chapters. */
+				$this->add_message( sprintf( __( '%1$s: some chapters were not imported. Maximum on this site: %2$d.', 'fictopolis' ), $title, $max ) );
+				$this->remember( 'current', 'cut' );
+			}
 		}
 		$updated = self::get_past_date( self::get_text( $data, 'updated' ), $date );
 		$numbers = array();
@@ -875,7 +888,7 @@ class Fictop_Import {
 		}
 
 		if ( $this->is_content() ) {
-			$this->import_coauthors( $story_id, $author_id, self::get_array( $data, 'coauthors' ) );
+			$this->import_coauthors( $story_id, $title, $author_id, self::get_array( $data, 'coauthors' ) );
 			$this->import_comments( $story_id, self::get_array( $data, 'comments' ) );
 			$this->import_interactions( $story_id, self::get_array( $data, 'interactions' ) );
 		}
@@ -1152,6 +1165,7 @@ class Fictop_Import {
 		if ( $this->is_content() || Fictop_Fandoms::is_enabled() ) {
 			$ids = $this->find_rows( 'fandoms', self::get_array( $data, 'fandoms' ), 'AND is_active = 1', $missing );
 			Fictop_Fandoms::save_story_fandoms( $story_id, $ids, self::is_on( $data, 'original' ) );
+			$this->tell_cut( $title, __( 'fandoms', 'fictopolis' ), count( $ids ), Fictop_Fandoms::get_max_fandoms() );
 		}
 		if ( $this->is_content() || Fictop_Languages::is_enabled() ) {
 			$language = self::get_array( $data, 'language' );
@@ -1166,6 +1180,9 @@ class Fictop_Import {
 			}
 		}
 		if ( $this->is_content() || Fictop_Settings::get_setting( 'enable_tags', true ) ) {
+			foreach ( array( 'visible', 'invisible' ) as $kind ) {
+				$this->tell_cut( $title, 'visible' === $kind ? __( 'visible tags', 'fictopolis' ) : __( 'search tags', 'fictopolis' ), count( array_filter( self::get_array( $data, $kind . '_tags' ), 'is_string' ) ), fictop_get_max_tags( $kind ) );
+			}
 			fictop_save_all_tags(
 				$story_id,
 				array_filter( self::get_array( $data, 'visible_tags' ), 'is_string' ),
@@ -1184,6 +1201,7 @@ class Fictop_Import {
 					}
 				}
 			}
+			$this->tell_cut( $title, __( 'content warnings', 'fictopolis' ), count( $ids ), Fictop_Warnings::get_max_warnings() );
 			Fictop_Warnings::save_story_warnings( $story_id, $ids );
 
 			$old_age = Fictop_Warnings::sanitize_age_label( self::get_text( $data, 'age' ) );
@@ -1310,7 +1328,14 @@ class Fictop_Import {
 			$key  = $author_id . '|' . $url;
 			$done = isset( $this->done['image'][ $key ] ) ? $this->done['image'][ $key ] : 0;
 			if ( is_int( $done ) ) {
-				if ( $done >= self::IMAGE_ATTEMPTS || ( ! $this->is_content() && count( $this->done['image'] ) >= self::MAX_AUTHOR_IMAGES ) ) {
+				$max    = $this->is_content() ? 0 : absint( Fictop_Settings::get_setting( 'max_import_images', 500 ) );
+				$is_cut = $max && count( $this->done['image'] ) >= $max;
+				if ( $is_cut && ! isset( $this->done['cut']['images'] ) ) {
+					/* translators: %d: number of images. */
+					$this->add_message( sprintf( __( 'Some images were not imported. Maximum from one file on this site: %d.', 'fictopolis' ), $max ) );
+					$this->remember( 'cut', 'images' );
+				}
+				if ( $is_cut || $done >= self::IMAGE_ATTEMPTS ) {
 					$this->remember( 'image', $key, false );
 				} else {
 					if ( $is_story ) {
@@ -1555,29 +1580,38 @@ class Fictop_Import {
 	 *
 	 * @since 2.15.0
 	 * @param int   $story_id  Story ID.
-	 * @param int   $author_id Author.
-	 * @param array $coauthors IDs in the file.
+	 * @param string $title     Story title.
+	 * @param int    $author_id Author.
+	 * @param array  $coauthors IDs in the file.
 	 * @return void
 	 */
-	private function import_coauthors( $story_id, $author_id, $coauthors ) {
+	private function import_coauthors( $story_id, $title, $author_id, $coauthors ) {
 		global $wpdb;
 
+		$user_ids = array();
 		foreach ( array_unique( array_filter( $coauthors, 'is_int' ) ) as $source_id ) {
 			$user_id = $this->get_user_id( $source_id );
 			if ( $user_id && $user_id !== $author_id ) {
-				// Replaced, because another request may come here again for the same story.
-				$wpdb->replace(
-					$wpdb->prefix . 'fictop_coauthors',
-					array(
-						'story_id'     => $story_id,
-						'user_id'      => $user_id,
-						'invited_by'   => $author_id,
-						'status'       => 'accepted',
-						'created_at'   => current_time( 'mysql' ),
-						'responded_at' => current_time( 'mysql' ),
-					)
-				);
+				$user_ids[] = $user_id;
 			}
+		}
+		$user_ids = array_values( array_unique( $user_ids ) );
+		$max      = Fictop_Coauthors::get_max_coauthors();
+		$this->tell_cut( $title, __( 'co-authors', 'fictopolis' ), count( $user_ids ), $max );
+
+		foreach ( $max ? array_slice( $user_ids, 0, $max ) : $user_ids as $user_id ) {
+			// Replaced, because another request may come here again for the same story.
+			$wpdb->replace(
+				$wpdb->prefix . 'fictop_coauthors',
+				array(
+					'story_id'     => $story_id,
+					'user_id'      => $user_id,
+					'invited_by'   => $author_id,
+					'status'       => 'accepted',
+					'created_at'   => current_time( 'mysql' ),
+					'responded_at' => current_time( 'mysql' ),
+				)
+			);
 		}
 	}
 

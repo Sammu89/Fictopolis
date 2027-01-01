@@ -167,8 +167,7 @@ class Fictop_Classification_List {
 
 		$type = isset( $_POST['fictop_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_type'] ) ) : '';
 		$tab  = isset( $_POST['fictop_tab'] ) ? sanitize_title( wp_unslash( $_POST['fictop_tab'] ) ) : '';
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the numbers of the keys and whether there is a value are used.
-		$items = isset( $_POST['fictop_items'] ) && is_array( $_POST['fictop_items'] ) ? wp_unslash( $_POST['fictop_items'] ) : array();
+		$items = isset( $_POST['fictop_items'] ) && is_array( $_POST['fictop_items'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['fictop_items'] ) ) : array();
 		if ( ! isset( self::TYPES[ $type ] ) ) {
 			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 		}

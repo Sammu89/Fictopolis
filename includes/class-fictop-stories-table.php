@@ -167,12 +167,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 			'edit' => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				esc_url( $edit_url ),
-				__( 'Edit', 'fictopolis' )
+				esc_html__( 'Edit', 'fictopolis' )
 			),
 			'view' => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				esc_url( $view_url ),
-				__( 'View', 'fictopolis' )
+				esc_html__( 'View', 'fictopolis' )
 			),
 			'delete' => sprintf(
 				'<a href="%s" class="submitdelete" onclick="return confirm(\'%s\');">%s</a>',
@@ -188,7 +188,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 					'fictop_story_action'
 				) ),
 				esc_js( __( 'Are you sure you want to delete this story and all its chapters?', 'fictopolis' ) ),
-				__( 'Delete', 'fictopolis' )
+				esc_html__( 'Delete', 'fictopolis' )
 			),
 		);
 
@@ -215,7 +215,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		if ( ! $author ) {
 			return sprintf(
 				'<span class="deleted-user">%s</span>',
-				__( '[Deleted User]', 'fictopolis' )
+				esc_html__( '[Deleted User]', 'fictopolis' )
 			);
 		}
 
@@ -296,7 +296,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		$statuses = get_the_terms( $story_id, 'fictopolis_status' );
 
 		if ( empty( $statuses ) || is_wp_error( $statuses ) ) {
-			return '<span class="status-unknown">' . __( 'Unknown', 'fictopolis' ) . '</span>';
+			return '<span class="status-unknown">' . esc_html__( 'Unknown', 'fictopolis' ) . '</span>';
 		}
 
 		$status = reset( $statuses );
@@ -382,7 +382,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		$genres = get_the_terms( $story_id, 'fictopolis_genre' );
 
 		if ( empty( $genres ) || is_wp_error( $genres ) ) {
-			return '<span class="genre-none">' . __( 'None', 'fictopolis' ) . '</span>';
+			return '<span class="genre-none">' . esc_html__( 'None', 'fictopolis' ) . '</span>';
 		}
 
 		$genre_names = array_map( function( $genre ) {
@@ -404,7 +404,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 		$rating_data = Fictop_Interactions::get_story_rating( $story_id );
 
 		if ( ! $rating_data || $rating_data->total_votes === 0 ) {
-			return '<span class="rating-none">' . __( 'No ratings', 'fictopolis' ) . '</span>';
+			return '<span class="rating-none">' . esc_html__( 'No ratings', 'fictopolis' ) . '</span>';
 		}
 
 		$rating = $rating_data->average_rating;

@@ -765,7 +765,7 @@
 
 					changes.reset(sentState);
 
-					var coauthorErrors = Array.isArray(data.coauthor_errors) ? data.coauthor_errors.join(' ') : '';
+					var coauthorErrors = (Array.isArray(data.coauthor_errors) ? data.coauthor_errors : []).concat(data.cut_notice || []).join(' ');
 					var messageType = coauthorErrors ? 'error' : 'success';
 					var message = coauthorErrors || data.message || __('Story saved successfully.', 'fictopolis');
 
@@ -860,7 +860,7 @@
 			return;
 		}
 
-		var maxTags = parseInt(typingInput.getAttribute('data-max-tags'), 10) || 10;
+		var maxTags = parseInt(typingInput.getAttribute('data-max-tags'), 10) || 0; // 0 means no limit.
 		var wrapper = typingInput.closest('.fictop-tags-input-wrapper');
 
 		// Click on wrapper focuses the typing input
@@ -890,7 +890,7 @@
 			}
 
 			var currentTags = getCurrentTags(pillsContainer);
-			if (currentTags.length >= maxTags) {
+			if (maxTags > 0 && currentTags.length >= maxTags) {
 				return;
 			}
 

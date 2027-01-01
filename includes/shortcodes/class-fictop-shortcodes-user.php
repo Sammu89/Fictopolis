@@ -32,13 +32,13 @@ class Fictop_Shortcodes_User {
 	 */
 	public static function register() {
 		// Note: [user-dashboard] shortcode removed - dashboard now uses template-dashboard.php
-		add_shortcode( 'fic-reading-history', array( __CLASS__, 'user_reading_history' ) );
+		add_shortcode( 'fictopolis-reading-history', array( __CLASS__, 'user_reading_history' ) );
 	}
 
 	/**
 	 * User reading history shortcode
 	 *
-	 * [fic-reading-history]
+	 * [fictopolis-reading-history]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -52,7 +52,7 @@ class Fictop_Shortcodes_User {
 
 		$atts = shortcode_atts( array(
 			'limit' => 20,
-		), $atts, 'fic-reading-history' );
+		), $atts, 'fictopolis-reading-history' );
 		$list = self::get_reading_history( get_current_user_id(), absint( $atts['limit'] ) );
 
 		if ( '' === $list ) {

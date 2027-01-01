@@ -83,6 +83,7 @@ class Fictop_Settings {
 			'featured_max_count'             => 6,
 			'maintenance_mode'               => false,
 			'individual_mode'                => false,
+			'new_users_can_write'            => false,
 			'cron_hour'                      => 3,
 			'recaptcha_type'                 => 'visible',
 			'recaptcha_require_logged_in'    => false,
@@ -103,6 +104,14 @@ class Fictop_Settings {
 			'allow_anonymous_comments'       => true,
 			'enable_coauthors'               => false,
 			'enable_series'                  => true,
+			// Limits that protect small servers. The administrator can change them, and 0 means no limit.
+			'max_coauthors_per_story'        => 5,
+			'max_fandoms_per_story'          => 5,
+			'max_warnings_per_story'         => 10,
+			'max_visible_tags'               => 5,
+			'max_invisible_tags'             => 10,
+			'max_import_chapters'            => 1000,
+			'max_import_images'              => 500,
 			'max_series_per_author'          => 50,
 			'max_stories_per_series'         => 50,
 			'enable_collections'             => true,
@@ -179,6 +188,7 @@ class Fictop_Settings {
 		$sanitized['maintenance_mode'] = isset( $settings['maintenance_mode'] ) && $settings['maintenance_mode'];
 
 		$sanitized['individual_mode'] = ! empty( $settings['individual_mode'] );
+		$sanitized['new_users_can_write'] = ! empty( $settings['new_users_can_write'] );
 
 		// Cron hour (0-23)
 		$cron_hour = isset( $settings['cron_hour'] ) ? absint( $settings['cron_hour'] ) : 3;
@@ -222,12 +232,16 @@ class Fictop_Settings {
 		$sanitized['enable_tags']      = isset( $settings['enable_tags'] ) && $settings['enable_tags'];
 		$sanitized['enable_comments']  = isset( $settings['enable_comments'] ) && $settings['enable_comments'];
 		$sanitized['enable_coauthors'] = isset( $settings['enable_coauthors'] ) && $settings['enable_coauthors'];
+		$defaults = self::get_default_settings();
+		foreach ( array( 'max_coauthors_per_story', 'max_fandoms_per_story', 'max_warnings_per_story', 'max_visible_tags', 'max_invisible_tags', 'max_import_chapters', 'max_import_images' ) as $limit ) {
+			$sanitized[ $limit ] = absint( $settings[ $limit ] ?? $defaults[ $limit ] );
+		}
 		$sanitized['enable_series'] = isset( $settings['enable_series'] ) ? (bool) $settings['enable_series'] : true;
-		$sanitized['max_series_per_author'] = isset( $settings['max_series_per_author'] ) ? absint( $settings['max_series_per_author'] ) : 50;
-		$sanitized['max_stories_per_series'] = isset( $settings['max_stories_per_series'] ) ? absint( $settings['max_stories_per_series'] ) : 50;
+		$sanitized['max_series_per_author'] = absint( $settings['max_series_per_author'] ?? 50 );
+		$sanitized['max_stories_per_series'] = absint( $settings['max_stories_per_series'] ?? 50 );
 		$sanitized['enable_collections'] = isset( $settings['enable_collections'] ) ? (bool) $settings['enable_collections'] : true;
-		$sanitized['max_collections_per_user'] = isset( $settings['max_collections_per_user'] ) ? absint( $settings['max_collections_per_user'] ) : 20;
-		$sanitized['max_stories_per_collection'] = isset( $settings['max_stories_per_collection'] ) ? absint( $settings['max_stories_per_collection'] ) : 100;
+		$sanitized['max_collections_per_user'] = absint( $settings['max_collections_per_user'] ?? 20 );
+		$sanitized['max_stories_per_collection'] = absint( $settings['max_stories_per_collection'] ?? 100 );
 		$sanitized['enable_licence']   = isset( $settings['enable_licence'] ) && $settings['enable_licence'];
 		$story_age_confirmation_minimum = isset( $settings['story_age_confirmation_minimum'] ) ? absint( $settings['story_age_confirmation_minimum'] ) : 18;
 		$sanitized['story_age_confirmation_minimum'] = min( 18, max( 1, $story_age_confirmation_minimum ) );
@@ -409,7 +423,7 @@ class Fictop_Settings {
 
 		$tab       = isset( $_POST['fictop_tab'] ) ? sanitize_key( wp_unslash( $_POST['fictop_tab'] ) ) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_settings() and save_other_options() sanitize it.
-		$submitted = isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ? wp_unslash( $_POST['fictop_settings'] ) : array();
+		$submitted = isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ? map_deep( wp_unslash( $_POST['fictop_settings'] ), 'sanitize_text_field' ) : array();
 		$urls      = array(
 			'home'            => admin_url( 'admin.php?page=fictopolis' ),
 			'classifications' => Fictop_Taxonomies_Admin::get_url(),
@@ -675,8 +689,8 @@ class Fictop_Settings {
 
 		wp_raise_memory_limit( 'admin' );
 
-		// Disable timeout.
-		@set_time_limit( 0 );
+		// Erasing all the content of a large archive takes longer than one normal request, and stopping half way leaves it half erased.
+		@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
 		// Before the options go, because erasing the reports needs the key.
 		Fictop_Usage_Statistics::set_allowed( false );

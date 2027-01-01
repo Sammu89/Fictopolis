@@ -415,6 +415,15 @@ class Fictop_Admin {
 				<?php endforeach; ?>
 			</nav>
 
+			<?php if ( ! Fictop_Individual_Mode::is_active() && ! Fictop_Settings::get_setting( 'new_users_can_write', false ) ) : ?>
+				<div class="notice notice-info inline">
+					<p>
+						<?php esc_html_e( 'At the moment, new registered users cannot write stories.', 'fictopolis' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings&tab=general' ) . '#new_users_can_write' ); ?>"><?php esc_html_e( 'Change this in the settings', 'fictopolis' ); ?></a>
+					</p>
+				</div>
+			<?php endif; ?>
+
 			<div class="tab-content">
 				<?php
 				switch ( $current_tab ) {

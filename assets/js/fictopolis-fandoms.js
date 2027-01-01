@@ -24,7 +24,7 @@
 		var resultsBox = container.querySelector('.fictop-fandom-results');
 		var selectedBox = container.querySelector('.fictop-selected-fandoms');
 		var originalCheckbox = document.querySelector('input[name="fictop_is_original_work"]');
-		var maxFandoms = parseInt(container.getAttribute('data-max-fandoms'), 10) || 5;
+		var maxFandoms = parseInt(container.getAttribute('data-max-fandoms'), 10) || 0; // 0 means no limit.
 		var parentForm = container.closest('form');
 		var disableEmptyFandoms = !!(parentForm && parentForm.classList.contains('fictop-stories-form'));
 		var showAllOnClick = container.getAttribute('data-show-all-on-click') === '1';
@@ -141,7 +141,7 @@
 		function addSelected(id, label) {
 			var selectedIds = getSelectedIds();
 
-			if (selectedIds.indexOf(String(id)) !== -1 || selectedIds.length >= maxFandoms) {
+			if (selectedIds.indexOf(String(id)) !== -1 || (maxFandoms > 0 && selectedIds.length >= maxFandoms)) {
 				return;
 			}
 
@@ -304,7 +304,7 @@
 				return;
 			}
 
-			if (selectedIds.length >= maxFandoms) {
+			if (maxFandoms > 0 && selectedIds.length >= maxFandoms) {
 				return;
 			}
 

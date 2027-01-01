@@ -30,22 +30,22 @@ class Fictop_Shortcodes_Author {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-author-name', array( __CLASS__, 'author_display_name' ) );
-		add_shortcode( 'fic-author-bio', array( __CLASS__, 'author_bio' ) );
-		add_shortcode( 'fic-author-avatar', array( __CLASS__, 'author_avatar' ) );
-		add_shortcode( 'fic-author-member-since', array( __CLASS__, 'author_registration_date' ) );
-		add_shortcode( 'fic-author-story-count', array( __CLASS__, 'author_story_count' ) );
-		add_shortcode( 'fic-author-chapter-count', array( __CLASS__, 'author_total_chapters' ) );
-		add_shortcode( 'fic-author-word-count', array( __CLASS__, 'author_total_words' ) );
-		add_shortcode( 'fic-author-view-count', array( __CLASS__, 'author_total_views' ) );
-		add_shortcode( 'fic-author-rating', array( __CLASS__, 'author_average_rating' ) );
-		add_shortcode( 'fic-author-story-list', array( __CLASS__, 'author_story_list' ) );
-		add_shortcode( 'fic-author-coauthored-stories', array( __CLASS__, 'author_coauthored_stories' ) );
-		add_shortcode( 'fic-author-completed-stories', array( __CLASS__, 'author_completed_stories' ) );
-		add_shortcode( 'fic-author-ongoing-stories', array( __CLASS__, 'author_ongoing_stories' ) );
-		add_shortcode( 'fic-author-featured-stories', array( __CLASS__, 'author_featured_stories' ) );
-		add_shortcode( 'fic-author-summary', array( __CLASS__, 'author_summary' ) );
-		add_shortcode( 'fic-author-works', array( __CLASS__, 'author_works' ) );
+		add_shortcode( 'fictopolis-author-name', array( __CLASS__, 'author_display_name' ) );
+		add_shortcode( 'fictopolis-author-bio', array( __CLASS__, 'author_bio' ) );
+		add_shortcode( 'fictopolis-author-avatar', array( __CLASS__, 'author_avatar' ) );
+		add_shortcode( 'fictopolis-author-member-since', array( __CLASS__, 'author_registration_date' ) );
+		add_shortcode( 'fictopolis-author-story-count', array( __CLASS__, 'author_story_count' ) );
+		add_shortcode( 'fictopolis-author-chapter-count', array( __CLASS__, 'author_total_chapters' ) );
+		add_shortcode( 'fictopolis-author-word-count', array( __CLASS__, 'author_total_words' ) );
+		add_shortcode( 'fictopolis-author-view-count', array( __CLASS__, 'author_total_views' ) );
+		add_shortcode( 'fictopolis-author-rating', array( __CLASS__, 'author_average_rating' ) );
+		add_shortcode( 'fictopolis-author-story-list', array( __CLASS__, 'author_story_list' ) );
+		add_shortcode( 'fictopolis-author-coauthored-stories', array( __CLASS__, 'author_coauthored_stories' ) );
+		add_shortcode( 'fictopolis-author-completed-stories', array( __CLASS__, 'author_completed_stories' ) );
+		add_shortcode( 'fictopolis-author-ongoing-stories', array( __CLASS__, 'author_ongoing_stories' ) );
+		add_shortcode( 'fictopolis-author-featured-stories', array( __CLASS__, 'author_featured_stories' ) );
+		add_shortcode( 'fictopolis-author-summary', array( __CLASS__, 'author_summary' ) );
+		add_shortcode( 'fictopolis-author-works', array( __CLASS__, 'author_works' ) );
 	}
 
 	/**
@@ -71,7 +71,7 @@ class Fictop_Shortcodes_Author {
 
 		// Check if we're on a profile page
 		if ( 'member_profile' === get_query_var( 'fictop_page' ) ) {
-			$user = get_user_by( 'login', get_query_var( 'member_name' ) );
+			$user = get_user_by( 'login', get_query_var( 'fictop_url_member_name' ) );
 			return $user ? $user->ID : false;
 		}
 
@@ -92,7 +92,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author display name shortcode
 	 *
-	 * [fic-author-name]
+	 * [fictopolis-author-name]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -111,7 +111,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author bio shortcode
 	 *
-	 * [fic-author-bio]
+	 * [fictopolis-author-bio]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -136,7 +136,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author avatar shortcode
 	 *
-	 * [fic-author-avatar]
+	 * [fictopolis-author-avatar]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -149,7 +149,7 @@ class Fictop_Shortcodes_Author {
 				'size'      => 96,
 				'author_id' => 0,
 			),
-			'fic-author-avatar'
+			'fictopolis-author-avatar'
 		);
 
 		$author_id = self::get_author_id( $atts );
@@ -189,7 +189,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author registration date shortcode
 	 *
-	 * [fic-author-member-since]
+	 * [fictopolis-author-member-since]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -202,7 +202,7 @@ class Fictop_Shortcodes_Author {
 				'format'    => get_option( 'date_format' ),
 				'author_id' => 0,
 			),
-			'fic-author-member-since'
+			'fictopolis-author-member-since'
 		);
 
 		$author_id = self::get_author_id( $atts );
@@ -227,7 +227,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author story count shortcode
 	 *
-	 * [fic-author-story-count]
+	 * [fictopolis-author-story-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -246,7 +246,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author total chapters shortcode
 	 *
-	 * [fic-author-chapter-count]
+	 * [fictopolis-author-chapter-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -265,7 +265,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author total words shortcode
 	 *
-	 * [fic-author-word-count]
+	 * [fictopolis-author-word-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -322,7 +322,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author total views shortcode
 	 *
-	 * [fic-author-view-count]
+	 * [fictopolis-author-view-count]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -341,7 +341,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author average rating shortcode
 	 *
-	 * [fic-author-rating author_id="5" author_username="john" display="number"]
+	 * [fictopolis-author-rating author_id="5" author_username="john" display="number"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -355,7 +355,7 @@ class Fictop_Shortcodes_Author {
 				'author_username' => '',
 				'display'         => 'number',
 			),
-			'fic-author-rating'
+			'fictopolis-author-rating'
 		);
 
 		$author_id = self::get_author_id( $atts );
@@ -441,7 +441,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author story list shortcode
 	 *
-	 * [fic-author-story-list author_id="5" author_username="john" limit="10" status="ongoing" paginate="true"]
+	 * [fictopolis-author-story-list author_id="5" author_username="john" limit="10" status="ongoing" paginate="true"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -457,7 +457,7 @@ class Fictop_Shortcodes_Author {
 				'status'          => '',
 				'paginate'        => 'true',
 			),
-			'fic-author-story-list'
+			'fictopolis-author-story-list'
 		);
 
 		$author_id = self::get_author_id( $atts );
@@ -472,7 +472,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author co-authored stories shortcode.
 	 *
-	 * [fic-author-coauthored-stories author_id="5" author_username="john" limit="10" paginate="true"]
+	 * [fictopolis-author-coauthored-stories author_id="5" author_username="john" limit="10" paginate="true"]
 	 *
 	 * @since 1.5.3
 	 * @param array $atts Shortcode attributes.
@@ -491,7 +491,7 @@ class Fictop_Shortcodes_Author {
 				'limit'           => 10,
 				'paginate'        => 'true',
 			),
-			'fic-author-coauthored-stories'
+			'fictopolis-author-coauthored-stories'
 		);
 
 		$author_id = self::get_author_id( $atts );
@@ -549,7 +549,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author summary shortcode: the numbers of the author and their date of entry, in one line.
 	 *
-	 * [fic-author-summary]
+	 * [fictopolis-author-summary]
 	 *
 	 * @since 1.0.82
 	 * @param array $atts Shortcode attributes.
@@ -586,7 +586,7 @@ class Fictop_Shortcodes_Author {
 	 * The tab with the followed stories and favorite chapters shows to others only if the person chose it.
 	 * On their own profile, a person also gets a tab with the last chapters they read. Nobody else sees it.
 	 *
-	 * [fic-author-works]
+	 * [fictopolis-author-works]
 	 *
 	 * @since 1.0.82
 	 * @param array $atts Shortcode attributes.
@@ -770,7 +770,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author completed stories shortcode
 	 *
-	 * [fic-author-completed-stories author_id="5" author_username="john" limit="10"]
+	 * [fictopolis-author-completed-stories author_id="5" author_username="john" limit="10"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -784,7 +784,7 @@ class Fictop_Shortcodes_Author {
 				'author_username' => '',
 				'limit'           => 10,
 			),
-			'fic-author-completed-stories'
+			'fictopolis-author-completed-stories'
 		);
 
 		// Force status to 'finished'
@@ -803,7 +803,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author ongoing stories shortcode
 	 *
-	 * [fic-author-ongoing-stories author_id="5" author_username="john" limit="10"]
+	 * [fictopolis-author-ongoing-stories author_id="5" author_username="john" limit="10"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -817,7 +817,7 @@ class Fictop_Shortcodes_Author {
 				'author_username' => '',
 				'limit'           => 10,
 			),
-			'fic-author-ongoing-stories'
+			'fictopolis-author-ongoing-stories'
 		);
 
 		// Force status to 'ongoing'
@@ -836,7 +836,7 @@ class Fictop_Shortcodes_Author {
 	/**
 	 * Author featured stories shortcode
 	 *
-	 * [fic-author-featured-stories author_id="5" author_username="john" limit="10"]
+	 * [fictopolis-author-featured-stories author_id="5" author_username="john" limit="10"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -850,7 +850,7 @@ class Fictop_Shortcodes_Author {
 				'author_username' => '',
 				'limit'           => 10,
 			),
-			'fic-author-featured-stories'
+			'fictopolis-author-featured-stories'
 		);
 
 		$author_id = self::get_author_id( $atts );

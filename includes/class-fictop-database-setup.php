@@ -120,7 +120,7 @@ class Fictop_Database_Setup {
 
 		// 1. Reading Progress Table
 		$table_reading = $prefix . 'fictop_reading_progress';
-		$sql_reading   = "CREATE TABLE IF NOT EXISTS {$table_reading} (
+		$sql_reading   = "CREATE TABLE {$table_reading} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			user_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
@@ -132,14 +132,14 @@ class Fictop_Database_Setup {
 			KEY idx_story (story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_reading );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_reading ) ) {
+		dbDelta( $sql_reading );
+		if ( ! self::verify_table_exists( $table_reading ) ) {
 			$errors[] = 'Failed to create reading progress table';
 		}
 
 		// 4. Email Subscriptions Table
 		$table_subscriptions = $prefix . 'fictop_email_subscriptions';
-		$sql_subscriptions   = "CREATE TABLE IF NOT EXISTS {$table_subscriptions} (
+		$sql_subscriptions   = "CREATE TABLE {$table_subscriptions} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			email varchar(255) NOT NULL,
 			target_id bigint(20) UNSIGNED NOT NULL,
@@ -153,14 +153,14 @@ class Fictop_Database_Setup {
 			KEY idx_target_type (target_id, subscription_type)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_subscriptions );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_subscriptions ) ) {
+		dbDelta( $sql_subscriptions );
+		if ( ! self::verify_table_exists( $table_subscriptions ) ) {
 			$errors[] = 'Failed to create email subscriptions table';
 		}
 
 		// 5. Notifications Table
 		$table_notifications = $prefix . 'fictop_notifications';
-		$sql_notifications   = "CREATE TABLE IF NOT EXISTS {$table_notifications} (
+		$sql_notifications   = "CREATE TABLE {$table_notifications} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			user_id bigint(20) UNSIGNED NOT NULL,
 			type varchar(50) NOT NULL,
@@ -175,14 +175,14 @@ class Fictop_Database_Setup {
 			KEY idx_type (type)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_notifications );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_notifications ) ) {
+		dbDelta( $sql_notifications );
+		if ( ! self::verify_table_exists( $table_notifications ) ) {
 			$errors[] = 'Failed to create notifications table';
 		}
 
 		// 6. Co-Authors Table
 		$table_coauthors = $prefix . 'fictop_coauthors';
-		$sql_coauthors   = "CREATE TABLE IF NOT EXISTS {$table_coauthors} (
+		$sql_coauthors   = "CREATE TABLE {$table_coauthors} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			story_id bigint(20) UNSIGNED NOT NULL,
 			user_id bigint(20) UNSIGNED NOT NULL,
@@ -196,14 +196,14 @@ class Fictop_Database_Setup {
 			KEY idx_story_status (story_id, status)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_coauthors );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_coauthors ) ) {
+		dbDelta( $sql_coauthors );
+		if ( ! self::verify_table_exists( $table_coauthors ) ) {
 			$errors[] = 'Failed to create coauthors table';
 		}
 
 		// 6b. Series Stories Table
 		$table_series_stories = $prefix . 'fictop_series_stories';
-		$sql_series_stories   = "CREATE TABLE IF NOT EXISTS {$table_series_stories} (
+		$sql_series_stories   = "CREATE TABLE {$table_series_stories} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			series_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
@@ -218,14 +218,14 @@ class Fictop_Database_Setup {
 			KEY idx_story_status (story_id, status)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_series_stories );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_series_stories ) ) {
+		dbDelta( $sql_series_stories );
+		if ( ! self::verify_table_exists( $table_series_stories ) ) {
 			$errors[] = 'Failed to create series stories table';
 		}
 
 		// 6c. Collection Stories Table
 		$table_collection_stories = $prefix . 'fictop_collection_stories';
-		$sql_collection_stories   = "CREATE TABLE IF NOT EXISTS {$table_collection_stories} (
+		$sql_collection_stories   = "CREATE TABLE {$table_collection_stories} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			collection_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
@@ -237,15 +237,15 @@ class Fictop_Database_Setup {
 			KEY idx_story_status (story_id, status)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_collection_stories );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_collection_stories ) ) {
+		dbDelta( $sql_collection_stories );
+		if ( ! self::verify_table_exists( $table_collection_stories ) ) {
 			$errors[] = 'Failed to create collection stories table';
 		}
 
 		// 6d. Chapter Text Table: empty until the site turns on the search in the text.
 		// InnoDB, because the search depends on its rules for short and common words.
 		$table_chapter_text = $prefix . 'fictop_chapter_text';
-		$sql_chapter_text   = "CREATE TABLE IF NOT EXISTS {$table_chapter_text} (
+		$sql_chapter_text   = "CREATE TABLE {$table_chapter_text} (
 			chapter_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
 			content longtext NOT NULL,
@@ -253,8 +253,8 @@ class Fictop_Database_Setup {
 			FULLTEXT KEY idx_content (content)
 		) ENGINE=InnoDB {$charset_collate};";
 
-		$result = dbDelta( $sql_chapter_text );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_chapter_text ) ) {
+		dbDelta( $sql_chapter_text );
+		if ( ! self::verify_table_exists( $table_chapter_text ) ) {
 			$errors[] = 'Failed to create chapter text table';
 		}
 
@@ -264,7 +264,7 @@ class Fictop_Database_Setup {
 		if ( $include_classification ) {
 		// 8. Fandoms Table
 		$table_fandoms = $prefix . 'fictop_fandoms';
-		$sql_fandoms   = "CREATE TABLE IF NOT EXISTS {$table_fandoms} (
+		$sql_fandoms   = "CREATE TABLE {$table_fandoms} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -278,14 +278,14 @@ class Fictop_Database_Setup {
 			FULLTEXT KEY idx_name_fulltext (name)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_fandoms );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_fandoms ) ) {
+		dbDelta( $sql_fandoms );
+		if ( ! self::verify_table_exists( $table_fandoms ) ) {
 			$errors[] = 'Failed to create fandoms table';
 		}
 
 		// 9. Story-Fandom Relations Table
 		$table_story_fandoms = $prefix . 'fictop_story_fandoms';
-		$sql_story_fandoms   = "CREATE TABLE IF NOT EXISTS {$table_story_fandoms} (
+		$sql_story_fandoms   = "CREATE TABLE {$table_story_fandoms} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			fandom_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_fandom (story_id, fandom_id),
@@ -293,14 +293,14 @@ class Fictop_Database_Setup {
 			KEY idx_fandom_story (fandom_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_fandoms );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_fandoms ) ) {
+		dbDelta( $sql_story_fandoms );
+		if ( ! self::verify_table_exists( $table_story_fandoms ) ) {
 			$errors[] = 'Failed to create story_fandoms table';
 		}
 
 		// 10. Warnings Table
 		$table_warnings = $prefix . 'fictop_warnings';
-		$sql_warnings   = "CREATE TABLE IF NOT EXISTS {$table_warnings} (
+		$sql_warnings   = "CREATE TABLE {$table_warnings} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -315,14 +315,14 @@ class Fictop_Database_Setup {
 			KEY idx_min_age (min_age)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_warnings );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_warnings ) ) {
+		dbDelta( $sql_warnings );
+		if ( ! self::verify_table_exists( $table_warnings ) ) {
 			$errors[] = 'Failed to create warnings table';
 		}
 
 		// 11. Story-Warning Relations Table
 		$table_story_warnings = $prefix . 'fictop_story_warnings';
-		$sql_story_warnings   = "CREATE TABLE IF NOT EXISTS {$table_story_warnings} (
+		$sql_story_warnings   = "CREATE TABLE {$table_story_warnings} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			warning_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_warning (story_id, warning_id),
@@ -330,14 +330,14 @@ class Fictop_Database_Setup {
 			KEY idx_warning_story (warning_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_warnings );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_warnings ) ) {
+		dbDelta( $sql_story_warnings );
+		if ( ! self::verify_table_exists( $table_story_warnings ) ) {
 			$errors[] = 'Failed to create story_warnings table';
 		}
 
 		// 12. Languages Table
 		$table_languages = $prefix . 'fictop_languages';
-		$sql_languages   = "CREATE TABLE IF NOT EXISTS {$table_languages} (
+		$sql_languages   = "CREATE TABLE {$table_languages} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -349,14 +349,14 @@ class Fictop_Database_Setup {
 			KEY idx_name (name)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_languages );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_languages ) ) {
+		dbDelta( $sql_languages );
+		if ( ! self::verify_table_exists( $table_languages ) ) {
 			$errors[] = 'Failed to create languages table';
 		}
 
 		// 13. Story-Language Relations Table
 		$table_story_languages = $prefix . 'fictop_story_languages';
-		$sql_story_languages   = "CREATE TABLE IF NOT EXISTS {$table_story_languages} (
+		$sql_story_languages   = "CREATE TABLE {$table_story_languages} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			language_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_language (story_id, language_id),
@@ -364,14 +364,14 @@ class Fictop_Database_Setup {
 			KEY idx_language_story (language_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_languages );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_languages ) ) {
+		dbDelta( $sql_story_languages );
+		if ( ! self::verify_table_exists( $table_story_languages ) ) {
 			$errors[] = 'Failed to create story_languages table';
 		}
 
 		// 14. Story Translation Groups Table
 		$table_story_translations = $prefix . 'fictop_story_translations';
-		$sql_story_translations   = "CREATE TABLE IF NOT EXISTS {$table_story_translations} (
+		$sql_story_translations   = "CREATE TABLE {$table_story_translations} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			group_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
@@ -381,8 +381,8 @@ class Fictop_Database_Setup {
 			KEY idx_group_story (group_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_translations );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_translations ) ) {
+		dbDelta( $sql_story_translations );
+		if ( ! self::verify_table_exists( $table_story_translations ) ) {
 			$errors[] = 'Failed to create story_translations table';
 		}
 
@@ -390,7 +390,7 @@ class Fictop_Database_Setup {
 
 		// 15. Custom Taxonomies Table
 		$table_custom_taxonomies = $prefix . 'fictop_custom_taxonomies';
-		$sql_custom_taxonomies   = "CREATE TABLE IF NOT EXISTS {$table_custom_taxonomies} (
+		$sql_custom_taxonomies   = "CREATE TABLE {$table_custom_taxonomies} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -406,14 +406,14 @@ class Fictop_Database_Setup {
 			KEY idx_sort (sort_order)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_custom_taxonomies );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_custom_taxonomies ) ) {
+		dbDelta( $sql_custom_taxonomies );
+		if ( ! self::verify_table_exists( $table_custom_taxonomies ) ) {
 			$errors[] = 'Failed to create custom_taxonomies table';
 		}
 
 		// 16. Custom Terms Table
 		$table_custom_terms = $prefix . 'fictop_custom_terms';
-		$sql_custom_terms   = "CREATE TABLE IF NOT EXISTS {$table_custom_terms} (
+		$sql_custom_terms   = "CREATE TABLE {$table_custom_terms} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			taxonomy_id bigint(20) UNSIGNED NOT NULL,
 			slug varchar(191) NOT NULL,
@@ -428,14 +428,14 @@ class Fictop_Database_Setup {
 			FULLTEXT KEY idx_name_fulltext (name)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_custom_terms );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_custom_terms ) ) {
+		dbDelta( $sql_custom_terms );
+		if ( ! self::verify_table_exists( $table_custom_terms ) ) {
 			$errors[] = 'Failed to create custom_terms table';
 		}
 
 		// 17. Story-Custom Terms Relations Table
 		$table_story_custom_terms = $prefix . 'fictop_story_custom_terms';
-		$sql_story_custom_terms   = "CREATE TABLE IF NOT EXISTS {$table_story_custom_terms} (
+		$sql_story_custom_terms   = "CREATE TABLE {$table_story_custom_terms} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			term_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_term (story_id, term_id),
@@ -443,14 +443,14 @@ class Fictop_Database_Setup {
 			KEY idx_term_story (term_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_custom_terms );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_custom_terms ) ) {
+		dbDelta( $sql_story_custom_terms );
+		if ( ! self::verify_table_exists( $table_story_custom_terms ) ) {
 			$errors[] = 'Failed to create story_custom_terms table';
 		}
 
 		// 17. Unified Interactions Table
 		$table_interactions = $prefix . 'fictop_interactions';
-		$sql_interactions   = "CREATE TABLE IF NOT EXISTS {$table_interactions} (
+		$sql_interactions   = "CREATE TABLE {$table_interactions} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			user_id bigint(20) UNSIGNED NULL DEFAULT NULL,
 			anon_hash binary(32) DEFAULT NULL,
@@ -468,14 +468,14 @@ class Fictop_Database_Setup {
 			KEY idx_anon_hash_updated (anon_hash, updated_at)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_interactions );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_interactions ) ) {
+		dbDelta( $sql_interactions );
+		if ( ! self::verify_table_exists( $table_interactions ) ) {
 			$errors[] = 'Failed to create interactions table';
 		}
 
 		// 18. Chapter Search Index Table
 		$table_chapter_index = $prefix . 'fictop_chapter_search_index';
-		$sql_chapter_index   = "CREATE TABLE IF NOT EXISTS {$table_chapter_index} (
+		$sql_chapter_index   = "CREATE TABLE {$table_chapter_index} (
 			chapter_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL DEFAULT 0,
 			views_total bigint(20) NOT NULL DEFAULT 0,
@@ -510,14 +510,14 @@ class Fictop_Database_Setup {
 			KEY idx_trending_month (trending_month)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_chapter_index );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_chapter_index ) ) {
+		dbDelta( $sql_chapter_index );
+		if ( ! self::verify_table_exists( $table_chapter_index ) ) {
 			$errors[] = 'Failed to create chapter_search_index table';
 		}
 
 		// 19. Story Search Index Table
 		$table_search_index = $prefix . 'fictop_story_search_index';
-		$sql_search_index   = "CREATE TABLE IF NOT EXISTS {$table_search_index} (
+		$sql_search_index   = "CREATE TABLE {$table_search_index} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			indexed_text longtext NOT NULL,
 			updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -601,14 +601,14 @@ class Fictop_Database_Setup {
 			FULLTEXT KEY idx_title_fulltext (story_title)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_search_index );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_search_index ) ) {
+		dbDelta( $sql_search_index );
+		if ( ! self::verify_table_exists( $table_search_index ) ) {
 			$errors[] = 'Failed to create story_search_index table';
 		}
 
 		// 20. Story Filter Map Table
 		$table_filter_map = $prefix . 'fictop_story_filter_map';
-		$sql_filter_map   = "CREATE TABLE IF NOT EXISTS {$table_filter_map} (
+		$sql_filter_map   = "CREATE TABLE {$table_filter_map} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			facet_type varchar(64) NOT NULL,
 			facet_value varchar(191) NOT NULL,
@@ -617,8 +617,8 @@ class Fictop_Database_Setup {
 			KEY idx_story_facet (story_id, facet_type)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_filter_map );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_filter_map ) ) {
+		dbDelta( $sql_filter_map );
+		if ( ! self::verify_table_exists( $table_filter_map ) ) {
 			$errors[] = 'Failed to create story_filter_map table';
 		}
 
@@ -630,7 +630,7 @@ class Fictop_Database_Setup {
 
 		// 22. Moderation Log Table
 		$table_moderation_log = $prefix . 'fictop_moderation_log';
-		$sql_moderation_log   = "CREATE TABLE IF NOT EXISTS {$table_moderation_log} (
+		$sql_moderation_log   = "CREATE TABLE {$table_moderation_log} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			actor_id bigint(20) UNSIGNED NOT NULL,
 			action varchar(50) NOT NULL,
@@ -645,14 +645,14 @@ class Fictop_Database_Setup {
 			KEY idx_action (action)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_moderation_log );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_moderation_log ) ) {
+		dbDelta( $sql_moderation_log );
+		if ( ! self::verify_table_exists( $table_moderation_log ) ) {
 			$errors[] = 'Failed to create moderation_log table';
 		}
 
 		// 23. Moderation Messages Table
 		$table_mod_messages = $prefix . 'fictop_moderation_messages';
-		$sql_mod_messages   = "CREATE TABLE IF NOT EXISTS {$table_mod_messages} (
+		$sql_mod_messages   = "CREATE TABLE {$table_mod_messages} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			author_id bigint(20) UNSIGNED NOT NULL,
 			target_type varchar(50) NOT NULL,
@@ -680,14 +680,14 @@ class Fictop_Database_Setup {
 			KEY idx_created (created_at)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_mod_messages );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_mod_messages ) ) {
+		dbDelta( $sql_mod_messages );
+		if ( ! self::verify_table_exists( $table_mod_messages ) ) {
 			$errors[] = 'Failed to create moderation_messages table';
 		}
 
 		// 24. Moderation Message Entries Table
 		$table_mod_entries = $prefix . 'fictop_moderation_message_entries';
-		$sql_mod_entries   = "CREATE TABLE IF NOT EXISTS {$table_mod_entries} (
+		$sql_mod_entries   = "CREATE TABLE {$table_mod_entries} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			message_id bigint(20) UNSIGNED NOT NULL,
 			sender_id bigint(20) UNSIGNED NOT NULL,
@@ -701,8 +701,8 @@ class Fictop_Database_Setup {
 			KEY idx_sender_role (sender_role)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_mod_entries );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_mod_entries ) ) {
+		dbDelta( $sql_mod_entries );
+		if ( ! self::verify_table_exists( $table_mod_entries ) ) {
 			$errors[] = 'Failed to create moderation_message_entries table';
 		}
 
@@ -745,7 +745,7 @@ class Fictop_Database_Setup {
 
 		// 1. Fandoms Table
 		$table_fandoms = $prefix . 'fictop_fandoms';
-		$sql_fandoms   = "CREATE TABLE IF NOT EXISTS {$table_fandoms} (
+		$sql_fandoms   = "CREATE TABLE {$table_fandoms} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -759,14 +759,14 @@ class Fictop_Database_Setup {
 			FULLTEXT KEY idx_name_fulltext (name)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_fandoms );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_fandoms ) ) {
+		dbDelta( $sql_fandoms );
+		if ( ! self::verify_table_exists( $table_fandoms ) ) {
 			$errors[] = 'Failed to create fandoms table';
 		}
 
 		// 2. Story-Fandom Relations Table
 		$table_story_fandoms = $prefix . 'fictop_story_fandoms';
-		$sql_story_fandoms   = "CREATE TABLE IF NOT EXISTS {$table_story_fandoms} (
+		$sql_story_fandoms   = "CREATE TABLE {$table_story_fandoms} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			fandom_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_fandom (story_id, fandom_id),
@@ -774,14 +774,14 @@ class Fictop_Database_Setup {
 			KEY idx_fandom_story (fandom_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_fandoms );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_fandoms ) ) {
+		dbDelta( $sql_story_fandoms );
+		if ( ! self::verify_table_exists( $table_story_fandoms ) ) {
 			$errors[] = 'Failed to create story_fandoms table';
 		}
 
 		// 3. Warnings Table
 		$table_warnings = $prefix . 'fictop_warnings';
-		$sql_warnings   = "CREATE TABLE IF NOT EXISTS {$table_warnings} (
+		$sql_warnings   = "CREATE TABLE {$table_warnings} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -796,14 +796,14 @@ class Fictop_Database_Setup {
 			KEY idx_min_age (min_age)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_warnings );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_warnings ) ) {
+		dbDelta( $sql_warnings );
+		if ( ! self::verify_table_exists( $table_warnings ) ) {
 			$errors[] = 'Failed to create warnings table';
 		}
 
 		// 4. Story-Warning Relations Table
 		$table_story_warnings = $prefix . 'fictop_story_warnings';
-		$sql_story_warnings   = "CREATE TABLE IF NOT EXISTS {$table_story_warnings} (
+		$sql_story_warnings   = "CREATE TABLE {$table_story_warnings} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			warning_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_warning (story_id, warning_id),
@@ -811,14 +811,14 @@ class Fictop_Database_Setup {
 			KEY idx_warning_story (warning_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_warnings );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_warnings ) ) {
+		dbDelta( $sql_story_warnings );
+		if ( ! self::verify_table_exists( $table_story_warnings ) ) {
 			$errors[] = 'Failed to create story_warnings table';
 		}
 
 		// 5. Languages Table
 		$table_languages = $prefix . 'fictop_languages';
-		$sql_languages   = "CREATE TABLE IF NOT EXISTS {$table_languages} (
+		$sql_languages   = "CREATE TABLE {$table_languages} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -830,14 +830,14 @@ class Fictop_Database_Setup {
 			KEY idx_name (name)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_languages );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_languages ) ) {
+		dbDelta( $sql_languages );
+		if ( ! self::verify_table_exists( $table_languages ) ) {
 			$errors[] = 'Failed to create languages table';
 		}
 
 		// 6. Story-Language Relations Table
 		$table_story_languages = $prefix . 'fictop_story_languages';
-		$sql_story_languages   = "CREATE TABLE IF NOT EXISTS {$table_story_languages} (
+		$sql_story_languages   = "CREATE TABLE {$table_story_languages} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			language_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_language (story_id, language_id),
@@ -845,14 +845,14 @@ class Fictop_Database_Setup {
 			KEY idx_language_story (language_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_languages );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_languages ) ) {
+		dbDelta( $sql_story_languages );
+		if ( ! self::verify_table_exists( $table_story_languages ) ) {
 			$errors[] = 'Failed to create story_languages table';
 		}
 
 		// 7. Story Translation Groups Table
 		$table_story_translations = $prefix . 'fictop_story_translations';
-		$sql_story_translations   = "CREATE TABLE IF NOT EXISTS {$table_story_translations} (
+		$sql_story_translations   = "CREATE TABLE {$table_story_translations} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			group_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
@@ -862,8 +862,8 @@ class Fictop_Database_Setup {
 			KEY idx_group_story (group_id, story_id)
 		) $charset_collate;";
 
-		$result = dbDelta( $sql_story_translations );
-		if ( empty( $result ) || ! self::verify_table_exists( $table_story_translations ) ) {
+		dbDelta( $sql_story_translations );
+		if ( ! self::verify_table_exists( $table_story_translations ) ) {
 			$errors[] = 'Failed to create story_translations table';
 		}
 
@@ -1164,7 +1164,7 @@ class Fictop_Database_Setup {
 		);
 
 		// The settings could change from the stories to the home page and leave the stories in it.
-		$defaults = array( implode( ' ', $english ), implode( ' ', $translated ), '[fic-search-bar] [fic-search-results]' );
+		$defaults = array( implode( ' ', $english ), implode( ' ', $translated ), '[fictopolis-search-bar] [fictopolis-search-results]' );
 		preg_match_all( '/<!-- wp:([a-z\/-]+)/', $page->post_content, $blocks );
 		if ( ! in_array( $get_text( $page->post_content ), $defaults, true )
 			|| array_diff( $blocks[1], array( 'heading', 'paragraph', 'buttons', 'button', 'shortcode' ) ) ) {
@@ -1240,7 +1240,7 @@ class Fictop_Database_Setup {
 	 * @return string
 	 */
 	private static function get_reports_table_sql( $table_name, $charset_collate ) {
-		return "CREATE TABLE IF NOT EXISTS {$table_name} (
+		return "CREATE TABLE {$table_name} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			reported_item_id bigint(20) UNSIGNED NOT NULL,
 			reported_item_type varchar(50) NOT NULL,
@@ -1275,7 +1275,7 @@ class Fictop_Database_Setup {
 	 * @return string
 	 */
 	private static function get_blacklist_table_sql( $table_name, $charset_collate ) {
-		return "CREATE TABLE IF NOT EXISTS {$table_name} (
+		return "CREATE TABLE {$table_name} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			blacklist_type varchar(30) NOT NULL,
 			user_id bigint(20) UNSIGNED NOT NULL DEFAULT 0,

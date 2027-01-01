@@ -50,8 +50,8 @@ class Fictop_Shortcodes_Search {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-search-bar', array( __CLASS__, 'stories_search_bar' ) );
-		add_shortcode( 'fic-search-results', array( __CLASS__, 'stories_story_archive' ) );
+		add_shortcode( 'fictopolis-search-bar', array( __CLASS__, 'stories_search_bar' ) );
+		add_shortcode( 'fictopolis-search-results', array( __CLASS__, 'stories_story_archive' ) );
 	}
 
 	/**
@@ -594,7 +594,7 @@ class Fictop_Shortcodes_Search {
 	/**
 	 * Stories search bar shortcode
 	 *
-	 * [fic-search-bar]
+	 * [fictopolis-search-bar]
 	 *
 	 * Outputs the stories header, filters, and active filters list.
 	 *
@@ -627,7 +627,7 @@ class Fictop_Shortcodes_Search {
 				array(
 					'restUrl'    => esc_url_raw( rest_url( Fictop_Fandoms::REST_NAMESPACE . '/fandoms/search' ) ),
 					'restNonce'  => wp_create_nonce( 'wp_rest' ),
-					'maxFandoms' => Fictop_Fandoms::MAX_FANDOMS,
+					'maxFandoms' => Fictop_Fandoms::get_max_fandoms(),
 					'strings'    => array(
 						'remove' => __( 'Remove fandom', 'fictopolis' ),
 					),
@@ -776,7 +776,7 @@ class Fictop_Shortcodes_Search {
 	/**
 	 * Stories story archive shortcode
 	 *
-	 * [fic-search-results]
+	 * [fictopolis-search-results]
 	 *
 	 * Outputs the story results and pagination container for stories pages.
 	 *

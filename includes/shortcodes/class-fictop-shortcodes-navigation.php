@@ -30,11 +30,11 @@ class Fictop_Shortcodes_Navigation {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-chapter-nav', array( __CLASS__, 'chapters_nav' ) );
-		add_shortcode( 'fic-story-chapter-list', array( __CLASS__, 'chapters_list' ) );
-		add_shortcode( 'fic-story-first-chapter', array( __CLASS__, 'first_chapter' ) );
-		add_shortcode( 'fic-story-latest-chapter', array( __CLASS__, 'latest_chapter' ) );
-		add_shortcode( 'fic-story-chapter-dropdown', array( __CLASS__, 'story_chapters_dropdown' ) );
+		add_shortcode( 'fictopolis-chapter-nav', array( __CLASS__, 'chapters_nav' ) );
+		add_shortcode( 'fictopolis-story-chapter-list', array( __CLASS__, 'chapters_list' ) );
+		add_shortcode( 'fictopolis-story-first-chapter', array( __CLASS__, 'first_chapter' ) );
+		add_shortcode( 'fictopolis-story-latest-chapter', array( __CLASS__, 'latest_chapter' ) );
+		add_shortcode( 'fictopolis-story-chapter-dropdown', array( __CLASS__, 'story_chapters_dropdown' ) );
 	}
 
 	/**
@@ -93,7 +93,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * Chapters navigation shortcode
 	 *
-	 * [fic-chapter-nav]
+	 * [fictopolis-chapter-nav]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -227,7 +227,7 @@ class Fictop_Shortcodes_Navigation {
 	 * Renders a table of chapters with stats: views, words, rating, likes,
 	 * comments, and updated date. After the title, what the chapter is for the reader (read, favorite).
 	 *
-	 * [fic-story-chapter-list]
+	 * [fictopolis-story-chapter-list]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -368,7 +368,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * First chapter shortcode
 	 *
-	 * [fic-story-first-chapter]
+	 * [fictopolis-story-first-chapter]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -399,7 +399,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * Latest chapter shortcode
 	 *
-	 * [fic-story-latest-chapter]
+	 * [fictopolis-story-latest-chapter]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -430,7 +430,7 @@ class Fictop_Shortcodes_Navigation {
 	/**
 	 * Story chapters dropdown shortcode
 	 *
-	 * [fic-story-chapter-dropdown story_id="123"]
+	 * [fictopolis-story-chapter-dropdown story_id="123"]
 	 *
 	 * Displays a dropdown menu of all chapters for a story.
 	 * Includes prologue, numbered chapters, and epilogue.
@@ -446,7 +446,7 @@ class Fictop_Shortcodes_Navigation {
 			array(
 				'story_id' => 0,
 			),
-			'fic-story-chapter-dropdown'
+			'fictopolis-story-chapter-dropdown'
 		);
 
 		// Get story ID from attribute or current context

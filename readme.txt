@@ -5,7 +5,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.120
+Stable tag: 1.0.121
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ Fictopolis turns a WordPress site into a complete community for stories. Authors
 
 * Stories with chapters, a prologue and an epilogue, and chapters that publish themselves on the date you choose.
 * A cover maker with 24 backgrounds and 36 figures, for authors who have no image.
-* Up to five co-authors in each story, and series that can include stories by other authors.
+* Co-authors in each story, and series that can include stories by other authors.
 * A dashboard with views, invitations, notices and conversations with the moderators.
 * Export of their own stories, to take them to another site that uses this plugin.
 
@@ -129,7 +129,7 @@ Yes. They can draw one with backgrounds, figures and their own colors. A story w
 
 = Can several people write the same story? =
 
-Yes. An author can invite up to 5 co-authors, who enter only if they accept. The story still belongs to its author.
+Yes. An author can invite co-authors, who enter only if they accept. The story still belongs to its author.
 
 = What is the difference between a series and a collection? =
 
@@ -146,7 +146,7 @@ An ongoing story without updates for 4 months becomes On Hiatus, and Abandoned 1
 = What is the difference between readers, authors, moderators and administrators? =
 
 * Readers follow, rate, comment and make collections.
-* Authors also write. Everyone who registers on the page of the plugin is an author. Other accounts of your WordPress are readers until you promote them in Fictopolis > Members.
+* Authors also write. People who register are readers until you promote them in Fictopolis > Members, unless you turn on "Allow new users to write". Other accounts of your WordPress are readers too.
 * Moderators also answer reports, edit, hide and block stories, and suspend people. They do not delete the stories of others or see the settings.
 * Fictopolis Admins also change the settings of the plugin, but nothing else on your site.
 
@@ -196,7 +196,7 @@ In Fictopolis > Settings > Export and import, export the stories and the setting
 
 = Can I use parts of the plugin in my own pages? =
 
-Yes. The + button of the block editor finds the pieces of the plugin by name, and all of them are also shortcodes, such as `[fic-home]` and `[fic-most-followed-stories]`. The full list is in Fictopolis > Help. There are also 10 widgets.
+Yes. The + button of the block editor finds the pieces of the plugin by name, and all of them are also shortcodes, such as `[fictopolis-home]` and `[fictopolis-most-followed-stories]`. The full list is in Fictopolis > Help. There are also 10 widgets.
 
 = Does it help with search engines? =
 
@@ -260,6 +260,18 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.121 =
+* Important: the shortcodes now start with "fictopolis-" instead of "fic-". Change them in the pages, widgets and layouts where you wrote them yourself.
+* Security: stronger permission checks. Update as soon as you can.
+* New accounts are readers. To let them write, turn on the new option in Fictopolis > Settings.
+* Every limit of co-authors, fandoms, tags, content warnings, series, collections and imports can be changed in the settings. 0 means no limit.
+* Imports say when a limit leaves something out.
+* The Escape key closes the enlarged image properly.
+* No more warnings when the plugin is activated.
+* Export and upload files are better protected.
+* GLightbox updated to 3.3.1.
+* Other changes asked by the WordPress.org review.
 
 = 1.0.120 =
 * Terms of use of the usage statistics, linked in this file.

@@ -31,29 +31,29 @@ class Fictop_Shortcodes_Stats {
 	 */
 	public static function register() {
 		// Rating shortcodes
-		add_shortcode( 'fic-story-rating', array( __CLASS__, 'story_rating_display' ) );
-		add_shortcode( 'fic-top-rated-stories', array( __CLASS__, 'top_rated_stories' ) );
+		add_shortcode( 'fictopolis-story-rating', array( __CLASS__, 'story_rating_display' ) );
+		add_shortcode( 'fictopolis-top-rated-stories', array( __CLASS__, 'top_rated_stories' ) );
 
 		// Follow shortcodes
-		add_shortcode( 'fic-story-follow-button', array( __CLASS__, 'story_follow_button' ) );
-		add_shortcode( 'fic-story-follow-count', array( __CLASS__, 'story_follow_count' ) );
-		add_shortcode( 'fic-most-followed-stories', array( __CLASS__, 'most_followed_stories' ) );
+		add_shortcode( 'fictopolis-story-follow-button', array( __CLASS__, 'story_follow_button' ) );
+		add_shortcode( 'fictopolis-story-follow-count', array( __CLASS__, 'story_follow_count' ) );
+		add_shortcode( 'fictopolis-most-followed-stories', array( __CLASS__, 'most_followed_stories' ) );
 
 		// View shortcodes
-		add_shortcode( 'fic-chapter-view-count', array( __CLASS__, 'chapter_view_count' ) );
-		add_shortcode( 'fic-most-viewed-stories', array( __CLASS__, 'most_viewed_stories' ) );
+		add_shortcode( 'fictopolis-chapter-view-count', array( __CLASS__, 'chapter_view_count' ) );
+		add_shortcode( 'fictopolis-most-viewed-stories', array( __CLASS__, 'most_viewed_stories' ) );
 
 		// Trending shortcode
-		add_shortcode( 'fic-trending-stories', array( __CLASS__, 'trending_stories' ) );
+		add_shortcode( 'fictopolis-trending-stories', array( __CLASS__, 'trending_stories' ) );
 
 		// Author stats shortcode
-		add_shortcode( 'fic-author-stats', array( __CLASS__, 'author_stats' ) );
+		add_shortcode( 'fictopolis-author-stats', array( __CLASS__, 'author_stats' ) );
 	}
 
 	/**
 	 * Story rating display shortcode (read-only stars with count)
 	 *
-	 * [fic-story-rating story_id="123" size="medium"]
+	 * [fictopolis-story-rating story_id="123" size="medium"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -66,7 +66,7 @@ class Fictop_Shortcodes_Stats {
 				'story_id' => 0,
 				'size'     => 'medium',
 			),
-			'fic-story-rating'
+			'fictopolis-story-rating'
 		);
 
 		$story_id = absint( $atts['story_id'] );
@@ -100,7 +100,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Top rated stories shortcode
 	 *
-	 * [fic-top-rated-stories limit="10" min_ratings="5" period="total"]
+	 * [fictopolis-top-rated-stories limit="10" min_ratings="5" period="total"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -114,7 +114,7 @@ class Fictop_Shortcodes_Stats {
 				'min_ratings' => 5,
 				'period'      => 'total',
 			),
-			'fic-top-rated-stories'
+			'fictopolis-top-rated-stories'
 		);
 
 		$stories = Fictop_Interactions::get_top_rated_stories(
@@ -153,7 +153,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Story follow button shortcode
 	 *
-	 * [fic-story-follow-button story_id="123"]
+	 * [fictopolis-story-follow-button story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -165,7 +165,7 @@ class Fictop_Shortcodes_Stats {
 			array(
 				'story_id' => 0,
 			),
-			'fic-story-follow-button'
+			'fictopolis-story-follow-button'
 		);
 
 		$story_id = absint( $atts['story_id'] );
@@ -184,7 +184,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Story follow count shortcode
 	 *
-	 * [fic-story-follow-count story_id="123"]
+	 * [fictopolis-story-follow-count story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -196,7 +196,7 @@ class Fictop_Shortcodes_Stats {
 			array(
 				'story_id' => 0,
 			),
-			'fic-story-follow-count'
+			'fictopolis-story-follow-count'
 		);
 
 		$story_id = absint( $atts['story_id'] );
@@ -222,7 +222,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Most followed stories shortcode
 	 *
-	 * [fic-most-followed-stories limit="10" timeframe="all-time"]
+	 * [fictopolis-most-followed-stories limit="10" timeframe="all-time"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -236,7 +236,7 @@ class Fictop_Shortcodes_Stats {
 				'min_follows' => 1,
 				'timeframe'     => 'all-time',
 			),
-			'fic-most-followed-stories'
+			'fictopolis-most-followed-stories'
 		);
 
 		// Build transient cache key including timeframe
@@ -325,7 +325,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Chapter view count shortcode
 	 *
-	 * [fic-chapter-view-count chapter_id="123"]
+	 * [fictopolis-chapter-view-count chapter_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -337,7 +337,7 @@ class Fictop_Shortcodes_Stats {
 			array(
 				'chapter_id' => 0,
 			),
-			'fic-chapter-view-count'
+			'fictopolis-chapter-view-count'
 		);
 
 		$chapter_id = absint( $atts['chapter_id'] );
@@ -365,7 +365,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Most viewed stories shortcode
 	 *
-	 * [fic-most-viewed-stories limit="10" min_views="100" period="total"]
+	 * [fictopolis-most-viewed-stories limit="10" min_views="100" period="total"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -379,7 +379,7 @@ class Fictop_Shortcodes_Stats {
 				'min_views' => 1,
 				'period'    => 'total',
 			),
-			'fic-most-viewed-stories'
+			'fictopolis-most-viewed-stories'
 		);
 
 		$stories = Fictop_Interactions::get_most_viewed_stories( absint( $atts['limit'] ), sanitize_key( $atts['period'] ) );
@@ -421,7 +421,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Trending stories shortcode
 	 *
-	 * [fic-trending-stories limit="10" period="week"]
+	 * [fictopolis-trending-stories limit="10" period="week"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -434,7 +434,7 @@ class Fictop_Shortcodes_Stats {
 				'limit'  => 10,
 				'period' => 'week',
 			),
-			'fic-trending-stories'
+			'fictopolis-trending-stories'
 		);
 
 		$story_ids = Fictop_Interactions::get_trending_stories( absint( $atts['limit'] ), sanitize_key( $atts['period'] ) );
@@ -466,7 +466,7 @@ class Fictop_Shortcodes_Stats {
 	/**
 	 * Author statistics shortcode
 	 *
-	 * [fic-author-stats author_id="123"]
+	 * [fictopolis-author-stats author_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.

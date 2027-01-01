@@ -82,7 +82,7 @@ class Fictop_Export_Import_Admin {
 	 * @return true|WP_Error True when the page shows the parts. A single file ends the request here.
 	 */
 	private static function export_content() {
-		$path   = wp_tempnam( 'fictop-export' );
+		$path   = Fictop_Transfer_Files::get_private_path( 'export' );
 		$result = self::start_content_export( $path );
 		$result = is_wp_error( $result ) ? $result : Fictop_Export::advance( $path );
 		if ( is_wp_error( $result ) ) {
@@ -123,7 +123,7 @@ class Fictop_Export_Import_Admin {
 	 * @return void
 	 */
 	private static function export_settings() {
-		$path = wp_tempnam( 'fictop-settings' );
+		$path = Fictop_Transfer_Files::get_private_path( 'settings' );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions
 		file_put_contents( $path, wp_json_encode( Fictop_Settings_Transfer::export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
 

@@ -31,13 +31,13 @@ class Fictop_Shortcodes_Buttons {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-chapter-like-dislike', array( __CLASS__, 'like_dislike_buttons' ) );
+		add_shortcode( 'fictopolis-chapter-like-dislike', array( __CLASS__, 'like_dislike_buttons' ) );
 	}
 
 	/**
 	 * Context-aware action buttons shortcode
 	 *
-	 * [fic-action-buttons]
+	 * [fictopolis-action-buttons]
 	 *
 	 * @since 2.0.0
 	 * @param array $atts Shortcode attributes.
@@ -141,7 +141,7 @@ class Fictop_Shortcodes_Buttons {
 	/**
 	 * Standalone like/dislike segmented buttons shortcode
 	 *
-	 * [fic-chapter-like-dislike]
+	 * [fictopolis-chapter-like-dislike]
 	 *
 	 * @since 2.0.0
 	 * @param array $atts Shortcode attributes.
@@ -194,7 +194,7 @@ class Fictop_Shortcodes_Buttons {
 		$fictop_page = (string) get_query_var( 'fictop_page' );
 
 		if ( ! $post ) {
-			if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) && '' !== (string) get_query_var( 'member_name' ) ) {
+			if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) && '' !== (string) get_query_var( 'fictop_url_member_name' ) ) {
 				return 'author';
 			}
 			return false;
@@ -221,7 +221,7 @@ class Fictop_Shortcodes_Buttons {
 			return 'author';
 		}
 
-		if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) && '' !== (string) get_query_var( 'member_name' ) ) {
+		if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) && '' !== (string) get_query_var( 'fictop_url_member_name' ) ) {
 			return 'author';
 		}
 
@@ -357,7 +357,7 @@ class Fictop_Shortcodes_Buttons {
 				if ( is_author() ) {
 					$ids['author_id'] = get_queried_object_id();
 				} elseif ( in_array( (string) get_query_var( 'fictop_page' ), array( 'user', 'members', 'member_profile' ), true ) ) {
-					$member_name = (string) get_query_var( 'member_name' );
+					$member_name = (string) get_query_var( 'fictop_url_member_name' );
 					$member_user = '' !== $member_name ? get_user_by( 'login', $member_name ) : false;
 					if ( ! $member_user instanceof WP_User ) {
 						return false;

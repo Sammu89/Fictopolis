@@ -146,7 +146,7 @@ class Fictop_Cover_Maker {
 	 */
 	private static function get_submitted() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The form handlers verify the nonce, and sanitize() keeps only known values.
-		$json = isset( $_POST[ self::FIELD ] ) && is_string( $_POST[ self::FIELD ] ) ? wp_unslash( $_POST[ self::FIELD ] ) : '';
+		$json = isset( $_POST[ self::FIELD ] ) && is_string( $_POST[ self::FIELD ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::FIELD ] ) ) : '';
 
 		return strlen( $json ) > 5000 ? array() : self::sanitize( json_decode( $json, true ) );
 	}

@@ -77,10 +77,10 @@ class Fictop_System_Pages {
 		}
 
 		if ( 'member_profile' === get_query_var( 'fictop_page' ) ) {
-			$error = get_user_by( 'login', get_query_var( 'member_name' ) ) ? '' : 'invalid_user';
+			$error = get_user_by( 'login', get_query_var( 'fictop_url_member_name' ) ) ? '' : 'invalid_user';
 		} elseif ( ! is_404() ) {
 			$error = '';
-		} elseif ( get_query_var( 'fictopolis_chapter' ) || get_query_var( 'chapter_number' ) || get_query_var( 'chapter_type' ) ) {
+		} elseif ( get_query_var( 'fictopolis_chapter' ) || get_query_var( 'fictop_url_chapter_number' ) || get_query_var( 'fictop_url_chapter_type' ) ) {
 			$error = 'invalid_chapter';
 		} else {
 			$error = get_query_var( 'fictopolis_story' ) ? 'invalid_story' : '';

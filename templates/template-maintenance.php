@@ -14,12 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$notice = '';
+$fictop_notice = '';
 if ( Fictop_System_Pages::can_skip_maintenance() ) {
-	$notice = Fictop_Settings::get_setting( 'maintenance_mode', false )
+	$fictop_notice = Fictop_Settings::get_setting( 'maintenance_mode', false )
 		? __( 'Maintenance mode is on. Visitors and members see this page instead of the fanfiction pages. Turn it off in the general settings.', 'fictopolis' )
 		: __( 'Maintenance mode is off. Only administrators can see this page.', 'fictopolis' );
-	$notice = '<p class="fictop-system-message-notice"><strong>' . esc_html__( 'Admin Notice:', 'fictopolis' ) . '</strong> ' . esc_html( $notice ) . '</p>';
+	$fictop_notice = '<p class="fictop-system-message-notice"><strong>' . esc_html__( 'Admin Notice:', 'fictopolis' ) . '</strong> ' . esc_html( $fictop_notice ) . '</p>';
 }
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above and by the method.
@@ -27,6 +27,6 @@ echo Fictop_System_Pages::get_message_html(
 	'closed',
 	__( 'We will be back soon', 'fictopolis' ),
 	__( 'The archive is closed for maintenance. The stories are safe and will be here when we open again.', 'fictopolis' ),
-	$notice
+	$fictop_notice
 );
 // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped

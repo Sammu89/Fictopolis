@@ -1203,7 +1203,8 @@
 			$(document).on('keydown', function(e) {
 				if (e.keyCode === 27 || e.key === 'Escape') {
 					// Close modals
-					const $visibleModals = $('[role="dialog"]').not('[data-static-modal="true"]').filter(function() {
+					// The lightbox closes itself: hiding it here would leave it half open.
+					const $visibleModals = $('[role="dialog"]').not('[data-static-modal="true"], .glightbox-container').filter(function() {
 						return $(this).is(':visible') ||
 						       $(this).css('display') === 'block' ||
 						       parseFloat($(this).css('opacity')) > 0;

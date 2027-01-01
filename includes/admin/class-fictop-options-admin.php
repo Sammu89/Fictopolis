@@ -152,6 +152,11 @@ class Fictop_Options_Admin {
 								'choices' => Fictop_Individual_Mode::get_accounts_choices(),
 								'value'   => Fictop_Individual_Mode::get_accounts(),
 							),
+							'new_users_can_write' => array(
+								'type'  => 'switch',
+								'label' => __( 'Allow new users to write', 'fictopolis' ),
+								'text'  => __( 'When it is off, people who register can read, but cannot write stories. You can let each one write in Fictopolis > Members.', 'fictopolis' ),
+							),
 						),
 					),
 					'share'    => array(
@@ -199,6 +204,10 @@ class Fictop_Options_Admin {
 					),
 				);
 
+				// Nobody else can register on a personal site.
+				if ( $is_individual ) {
+					unset( $sections['accounts']['options']['new_users_can_write'] );
+				}
 				return $sections;
 
 			case 'readers':
@@ -315,6 +324,15 @@ class Fictop_Options_Admin {
 								'label' => __( 'Write with other people', 'fictopolis' ),
 								'text'  => __( 'An author can invite other people to write the same story. Each person has to accept.', 'fictopolis' ),
 							),
+							'coauthor_limits' => array(
+								'type'   => 'numbers',
+								'parent' => 'enable_coauthors',
+								'label'  => __( 'Co-author Limit', 'fictopolis' ),
+								'text'   => __( 'How many co-authors each story can have. Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_coauthors_per_story' => __( 'co-authors per story', 'fictopolis' ),
+								),
+							),
 							'enable_series'    => array(
 								'type'    => 'switch',
 								'label'   => __( 'Series', 'fictopolis' ),
@@ -337,6 +355,32 @@ class Fictop_Options_Admin {
 								'text'    => __( 'Each author can give a story visible tags, which show on its page, and invisible tags, which nobody sees but also help the search to find it.', 'fictopolis' ),
 								'example' => __( 'Example: a story about magic has the visible tag "magic", the most obvious one, and the invisible tag "magic wand". Whoever searches for "magic wand" also finds the story.', 'fictopolis' ),
 							),
+							'tag_limits' => array(
+								'type'   => 'numbers',
+								'parent' => 'enable_tags',
+								'label'  => __( 'Tag Limits', 'fictopolis' ),
+								'text'   => __( 'Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_visible_tags' => __( 'visible tags per story', 'fictopolis' ),
+									'max_invisible_tags' => __( 'search tags per story', 'fictopolis' ),
+								),
+							),
+							'fandom_limits' => array(
+								'type'   => 'numbers',
+								'label'  => __( 'Fandom Limit', 'fictopolis' ),
+								'text'   => __( 'Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_fandoms_per_story' => __( 'fandoms per story', 'fictopolis' ),
+								),
+							),
+							'warning_limits' => array(
+								'type'   => 'numbers',
+								'label'  => __( 'Content Warning Limit', 'fictopolis' ),
+								'text'   => __( 'How many content warnings each story can have. Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_warnings_per_story' => __( 'warnings per story', 'fictopolis' ),
+								),
+							),
 							'enable_licence'   => array(
 								'type'    => 'switch',
 								'label'   => __( 'Licence', 'fictopolis' ),
@@ -345,10 +389,30 @@ class Fictop_Options_Admin {
 							),
 						),
 					),
+					'import'     => array(
+						'title'   => __( 'Import', 'fictopolis' ),
+						'options' => array(
+							'import_limits' => array(
+								'type'   => 'numbers',
+								'label'  => __( 'Import Limits', 'fictopolis' ),
+								'text'   => __( 'For the files that authors import. Use 0 for no limit.', 'fictopolis' ),
+								'fields' => array(
+									'max_import_chapters' => __( 'chapters per story', 'fictopolis' ),
+									'max_import_images'   => __( 'images per file', 'fictopolis' ),
+								),
+							),
+						),
+					),
 				);
 
 				if ( $is_individual ) {
-					unset( $sections['write']['options']['enable_coauthors'] );
+					unset( $sections['write']['options']['enable_coauthors'], $sections['write']['options']['coauthor_limits'] );
+				}
+				if ( ! Fictop_Fandoms::is_enabled() ) {
+					unset( $sections['write']['options']['fandom_limits'] );
+				}
+				if ( ! Fictop_Settings::get_setting( 'enable_warnings', true ) ) {
+					unset( $sections['write']['options']['warning_limits'] );
 				}
 				return $sections;
 

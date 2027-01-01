@@ -45,15 +45,15 @@ class Fictop_Shortcodes_Comments {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-story-comments', array( __CLASS__, 'story_comments' ) );
-		add_shortcode( 'fic-chapter-comments', array( __CLASS__, 'chapter_comments' ) );
+		add_shortcode( 'fictopolis-story-comments', array( __CLASS__, 'story_comments' ) );
+		add_shortcode( 'fictopolis-chapter-comments', array( __CLASS__, 'chapter_comments' ) );
 	}
 
 	/**
 	 * Display story-specific comments section
 	 *
-	 * [fic-story-comments]
-	 * [fic-story-comments story_id="123"]
+	 * [fictopolis-story-comments]
+	 * [fictopolis-story-comments story_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -70,7 +70,7 @@ class Fictop_Shortcodes_Comments {
 			array(
 				'story_id' => 0,
 			),
-			'fic-story-comments'
+			'fictopolis-story-comments'
 		);
 
 		// Get story ID
@@ -170,7 +170,7 @@ class Fictop_Shortcodes_Comments {
 							'label_submit'         => __( 'Post Comment', 'fictopolis' ),
 							'comment_field'        => '<p class="comment-form-comment"><label for="comment">' . __( 'Comment', 'fictopolis' ) . ' <span class="required" aria-label="' . esc_attr__( 'required', 'fictopolis' ) . '">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true" aria-describedby="comment-notes"></textarea></p>',
 							'comment_notes_before' => '',
-							'comment_notes_after'  => '<p id="comment-notes" class="comment-notes">' . __( 'Your comment will be visible immediately after posting.', 'fictopolis' ) . '</p>',
+							'comment_notes_after'  => '<p id="comment-notes" class="comment-notes">' . esc_html__( 'Your comment will be visible immediately after posting.', 'fictopolis' ) . '</p>',
 						)
 					);
 				}
@@ -184,8 +184,8 @@ class Fictop_Shortcodes_Comments {
 	/**
 	 * Display chapter-specific comments section
 	 *
-	 * [fic-chapter-comments]
-	 * [fic-chapter-comments chapter_id="123"]
+	 * [fictopolis-chapter-comments]
+	 * [fictopolis-chapter-comments chapter_id="123"]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -202,7 +202,7 @@ class Fictop_Shortcodes_Comments {
 			array(
 				'chapter_id' => 0,
 			),
-			'fic-chapter-comments'
+			'fictopolis-chapter-comments'
 		);
 
 		// Get chapter ID
@@ -302,7 +302,7 @@ class Fictop_Shortcodes_Comments {
 							'label_submit'         => __( 'Post Comment', 'fictopolis' ),
 							'comment_field'        => '<p class="comment-form-comment"><label for="comment">' . __( 'Comment', 'fictopolis' ) . ' <span class="required" aria-label="' . esc_attr__( 'required', 'fictopolis' ) . '">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true" aria-describedby="comment-notes"></textarea></p>',
 							'comment_notes_before' => '',
-							'comment_notes_after'  => '<p id="comment-notes" class="comment-notes">' . __( 'Your comment will be visible immediately after posting.', 'fictopolis' ) . '</p>',
+							'comment_notes_after'  => '<p id="comment-notes" class="comment-notes">' . esc_html__( 'Your comment will be visible immediately after posting.', 'fictopolis' ) . '</p>',
 						)
 					);
 				}

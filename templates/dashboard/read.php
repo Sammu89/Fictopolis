@@ -11,18 +11,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$unfinished     = Fictop_Member_Stats::get_unfinished( $user_id, 6 );
-$reading_totals = Fictop_Member_Stats::get_reading_totals( $user_id );
-$shown_chapters = array_slice( $new_chapters, 0, 10 );
-fictop_preload_story_card_index_data( array_merge( wp_list_pluck( $unfinished, 'story_id' ), array_map( 'wp_get_post_parent_id', $shown_chapters ) ) );
+$fictop_unfinished     = Fictop_Member_Stats::get_unfinished( $fictop_user_id, 6 );
+$fictop_reading_totals = Fictop_Member_Stats::get_reading_totals( $fictop_user_id );
+$fictop_shown_chapters = array_slice( $fictop_new_chapters, 0, 10 );
+fictop_preload_story_card_index_data( array_merge( wp_list_pluck( $fictop_unfinished, 'story_id' ), array_map( 'wp_get_post_parent_id', $fictop_shown_chapters ) ) );
 ?>
 <section aria-labelledby="continue-heading">
 	<h2 id="continue-heading"><?php esc_html_e( 'Continue reading', 'fictopolis' ); ?></h2>
-	<?php if ( $unfinished ) : ?>
+	<?php if ( $fictop_unfinished ) : ?>
 		<div class="fictop-dashboard-continue">
 			<?php
-			foreach ( $unfinished as $next ) {
-				echo Fictop_Home::get_continue_html( $next ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+			foreach ( $fictop_unfinished as $fictop_next ) {
+				echo Fictop_Home::get_continue_html( $fictop_next ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 			}
 			?>
 		</div>
@@ -36,31 +36,31 @@ fictop_preload_story_card_index_data( array_merge( wp_list_pluck( $unfinished, '
 
 <section aria-labelledby="new-chapters-heading">
 	<h2 id="new-chapters-heading"><?php esc_html_e( 'New chapters', 'fictopolis' ); ?></h2>
-	<?php if ( $shown_chapters ) : ?>
+	<?php if ( $fictop_shown_chapters ) : ?>
 		<ul class="fictop-rows">
-			<?php foreach ( $shown_chapters as $chapter_id ) : ?>
-				<?php $story_id = wp_get_post_parent_id( $chapter_id ); ?>
+			<?php foreach ( $fictop_shown_chapters as $fictop_chapter_id ) : ?>
+				<?php $fictop_story_id = wp_get_post_parent_id( $fictop_chapter_id ); ?>
 				<li class="fictop-row">
-					<span class="fictop-row-cover" aria-hidden="true"><?php echo fictop_get_story_cover_html( $story_id, '44px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
+					<span class="fictop-row-cover" aria-hidden="true"><?php echo fictop_get_story_cover_html( $fictop_story_id, '44px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
 					<div class="fictop-row-text">
-						<a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php echo esc_html( get_the_title( $story_id ) ); ?></a>
+						<a href="<?php echo esc_url( get_permalink( $fictop_story_id ) ); ?>"><?php echo esc_html( get_the_title( $fictop_story_id ) ); ?></a>
 						<p>
 							<?php
 							echo esc_html(
 								implode(
 									' · ',
 									array(
-										fictop_get_chapter_notification_label( get_post( $chapter_id ) ),
-										get_the_author_meta( 'display_name', get_post_field( 'post_author', $story_id ) ),
+										fictop_get_chapter_notification_label( get_post( $fictop_chapter_id ) ),
+										get_the_author_meta( 'display_name', get_post_field( 'post_author', $fictop_story_id ) ),
 										/* translators: %s: time, such as "2 days" */
-										sprintf( __( '%s ago', 'fictopolis' ), human_time_diff( get_post_timestamp( $chapter_id ) ) ),
+										sprintf( __( '%s ago', 'fictopolis' ), human_time_diff( get_post_timestamp( $fictop_chapter_id ) ) ),
 									)
 								)
 							);
 							?>
 						</p>
 					</div>
-					<a href="<?php echo esc_url( get_permalink( $chapter_id ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Read', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( get_the_title( $story_id ) ); ?></span></a>
+					<a href="<?php echo esc_url( get_permalink( $fictop_chapter_id ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Read', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( get_the_title( $fictop_story_id ) ); ?></span></a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
@@ -69,13 +69,13 @@ fictop_preload_story_card_index_data( array_merge( wp_list_pluck( $unfinished, '
 	<?php endif; ?>
 </section>
 
-<?php if ( $reading_totals['chapters'] ) : ?>
+<?php if ( $fictop_reading_totals['chapters'] ) : ?>
 	<section aria-labelledby="readings-heading">
 		<h2 id="readings-heading"><?php esc_html_e( 'My readings', 'fictopolis' ); ?></h2>
 		<dl class="fictop-dashboard-numbers">
-			<div><dt><?php esc_html_e( 'chapters read', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $reading_totals['chapters'] ) ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'stories read to the end', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $reading_totals['stories'] ) ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'words read', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $reading_totals['words'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'chapters read', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_reading_totals['chapters'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'stories read to the end', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_reading_totals['stories'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'words read', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_reading_totals['words'] ) ); ?></dd></div>
 		</dl>
 	</section>
 <?php endif; ?>
@@ -85,26 +85,26 @@ fictop_preload_story_card_index_data( array_merge( wp_list_pluck( $unfinished, '
 		<h2 id="collections-heading"><?php esc_html_e( 'My collections', 'fictopolis' ); ?></h2>
 		<p class="description"><?php esc_html_e( 'Lists of stories you like, by any author.', 'fictopolis' ); ?></p>
 		<ul class="fictop-rows">
-			<?php foreach ( Fictop_Collections::get_user_collections( $user_id ) as $collection ) : ?>
-				<?php $story_ids = Fictop_Collections::get_visible_story_ids( $collection->ID ); ?>
+			<?php foreach ( Fictop_Collections::get_user_collections( $fictop_user_id ) as $fictop_collection ) : ?>
+				<?php $fictop_story_ids = Fictop_Collections::get_visible_story_ids( $fictop_collection->ID ); ?>
 				<li class="fictop-row">
-					<span class="fictop-row-cover" aria-hidden="true"><?php echo fictop_get_list_cover_html( $collection->ID, $story_ids, '44px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
+					<span class="fictop-row-cover" aria-hidden="true"><?php echo fictop_get_list_cover_html( $fictop_collection->ID, $fictop_story_ids, '44px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
 					<div class="fictop-row-text">
-						<a href="<?php echo esc_url( get_permalink( $collection ) ); ?>"><?php echo esc_html( $collection->post_title ); ?></a>
+						<a href="<?php echo esc_url( get_permalink( $fictop_collection ) ); ?>"><?php echo esc_html( $fictop_collection->post_title ); ?></a>
 						<p>
 							<?php
 							/* translators: %s: number of stories */
-							echo esc_html( sprintf( _n( '%s story', '%s stories', count( $story_ids ), 'fictopolis' ), number_format_i18n( count( $story_ids ) ) ) . ' · ' . ( 'private' === $collection->post_status ? __( 'only you see it', 'fictopolis' ) : __( 'everyone can see it', 'fictopolis' ) ) );
+							echo esc_html( sprintf( _n( '%s story', '%s stories', count( $fictop_story_ids ), 'fictopolis' ), number_format_i18n( count( $fictop_story_ids ) ) ) . ' · ' . ( 'private' === $fictop_collection->post_status ? __( 'only you see it', 'fictopolis' ) : __( 'everyone can see it', 'fictopolis' ) ) );
 							?>
 						</p>
 					</div>
-					<?php if ( ! $is_banned_user ) : ?>
-						<a href="<?php echo esc_url( Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $collection->ID ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $collection->post_title ); ?></span></a>
+					<?php if ( ! $fictop_is_banned_user ) : ?>
+						<a href="<?php echo esc_url( Fictop_URL_Manager::get_instance()->get_edit_url( 'collection', $fictop_collection->ID ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit', 'fictopolis' ); ?><span class="screen-reader-text">: <?php echo esc_html( $fictop_collection->post_title ); ?></span></a>
 					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ul>
-		<?php if ( Fictop_Collections::can_create( $user_id ) ) : ?>
+		<?php if ( Fictop_Collections::can_create( $fictop_user_id ) ) : ?>
 			<details class="fictop-dashboard-new">
 				<summary><?php esc_html_e( 'Create a collection', 'fictopolis' ); ?></summary>
 				<form method="post" class="fictop-form-field fictop-inline-form">

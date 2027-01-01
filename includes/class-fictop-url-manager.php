@@ -174,21 +174,21 @@ class Fictop_URL_Manager {
 		// Prologue: /[base/]stories/{story-slug}/prologue/
 		add_rewrite_rule(
 			'^' . $prefix . $story_path . '/([^/]+)/' . $chapter_slugs['prologue'] . '/?$',
-			'index.php?fictopolis_chapter=$matches[1]&chapter_type=prologue',
+			'index.php?fictopolis_chapter=$matches[1]&fictop_url_chapter_type=prologue',
 			'top'
 		);
 
 		// Epilogue: /[base/]stories/{story-slug}/epilogue/
 		add_rewrite_rule(
 			'^' . $prefix . $story_path . '/([^/]+)/' . $chapter_slugs['epilogue'] . '/?$',
-			'index.php?fictopolis_chapter=$matches[1]&chapter_type=epilogue',
+			'index.php?fictopolis_chapter=$matches[1]&fictop_url_chapter_type=epilogue',
 			'top'
 		);
 
 		// Chapter: /[base/]stories/{story-slug}/chapter-{number}/
 		add_rewrite_rule(
 			'^' . $prefix . $story_path . '/([^/]+)/' . $chapter_slugs['chapter'] . '-([0-9]+)/?$',
-			'index.php?fictopolis_chapter=$matches[1]&chapter_number=$matches[2]',
+			'index.php?fictopolis_chapter=$matches[1]&fictop_url_chapter_number=$matches[2]',
 			'top'
 		);
 
@@ -242,7 +242,7 @@ class Fictop_URL_Manager {
 		if ( isset( $slugs['members'] ) ) {
 			add_rewrite_rule(
 				'^' . $prefix . $slugs['members'] . '/([^/]+)/?$',
-				'index.php?fictop_page=members&member_name=$matches[1]',
+				'index.php?fictop_page=members&fictop_url_member_name=$matches[1]',
 				'top'
 			);
 			add_rewrite_rule(
@@ -262,13 +262,13 @@ class Fictop_URL_Manager {
 	public function register_query_vars( $vars ) {
 		$vars[] = 'fictopolis_story';
 		$vars[] = 'fictopolis_chapter';
-		$vars[] = 'chapter_number';
-		$vars[] = 'chapter_type';
+		$vars[] = 'fictop_url_chapter_number';
+		$vars[] = 'fictop_url_chapter_type';
 		$vars[] = 'fictop_page';
 		$vars[] = 'fictop_user';
-		$vars[] = 'story_action';
-		$vars[] = 'chapter_action';
-		$vars[] = 'member_name';
+		$vars[] = 'fictop_url_story_action';
+		$vars[] = 'fictop_url_chapter_action';
+		$vars[] = 'fictop_url_member_name';
 		return $vars;
 	}
 
@@ -664,7 +664,7 @@ class Fictop_URL_Manager {
 		$fictop_page = get_query_var( 'fictop_page' );
 
 		// Differentiate between members archive and single profile
-		if ( 'members' === $fictop_page && get_query_var( 'member_name' ) ) {
+		if ( 'members' === $fictop_page && get_query_var( 'fictop_url_member_name' ) ) {
 			set_query_var( 'fictop_page', 'member_profile' );
 			$fictop_page = 'member_profile'; // Update for current function scope
 		}
@@ -741,7 +741,7 @@ class Fictop_URL_Manager {
 		}
 
 		$fictop_page = get_query_var( 'fictop_page' );
-		if ( 'members' === $fictop_page && get_query_var( 'member_name' ) ) {
+		if ( 'members' === $fictop_page && get_query_var( 'fictop_url_member_name' ) ) {
 			// Convert member list to profile view before building the virtual page post.
 			set_query_var( 'fictop_page', 'member_profile' );
 			$fictop_page = 'member_profile';
@@ -760,7 +760,7 @@ class Fictop_URL_Manager {
 
 		// Dynamically set title for member_profile
 		if ( 'member_profile' === $fictop_page ) {
-			$member_name = get_query_var( 'member_name' );
+			$member_name = get_query_var( 'fictop_url_member_name' );
 			$user = get_user_by( 'login', $member_name );
 			if ( $user ) {
 				$page_config['title'] = $user->display_name;
@@ -867,7 +867,7 @@ class Fictop_URL_Manager {
 		// Handle edit profile view on member profile URLs.
 		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
 		if ( 'member_profile' === $post->fictop_page_key && 'edit' === $action ) {
-			$member_name = get_query_var( 'member_name' );
+			$member_name = get_query_var( 'fictop_url_member_name' );
 			$user = $member_name ? get_user_by( 'login', $member_name ) : false;
 
 			if ( ! $user ) {

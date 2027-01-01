@@ -432,7 +432,7 @@ class Fictop_Core {
 		if ( $needs_setup ) {
 			$result = Fictop_Database_Setup::init( ! $skip_classification );
 			if ( is_wp_error( $result ) ) {
-				error_log( 'Fictopolis: Runtime database setup error - ' . $result->get_error_message() );
+				fictop_debug_notice( 'Fictopolis: Runtime database setup error - ' . $result->get_error_message() );
 				return;
 			}
 		}
@@ -912,8 +912,8 @@ class Fictop_Core {
 		$current_user_id = fictop_get_effective_current_user_id();
 		$story_slug = (string) $query->get( 'fictopolis_story' );
 		$chapter_slug = (string) $query->get( 'fictopolis_chapter' );
-		$chapter_number = $query->get( 'chapter_number' );
-		$chapter_type = $query->get( 'chapter_type' );
+		$chapter_number = $query->get( 'fictop_url_chapter_number' );
+		$chapter_type = $query->get( 'fictop_url_chapter_type' );
 
 		if ( '' !== $story_slug ) {
 			$story_ids = get_posts( array(
@@ -1047,7 +1047,7 @@ class Fictop_Core {
 		$post = get_queried_object();
 		$fictop_page = (string) get_query_var( 'fictop_page' );
 		if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) ) {
-			$member_name = (string) get_query_var( 'member_name' );
+			$member_name = (string) get_query_var( 'fictop_url_member_name' );
 			$member_user = '' !== $member_name ? get_user_by( 'login', $member_name ) : false;
 			if ( $member_user instanceof WP_User ) {
 				$post = $member_user;
@@ -1466,8 +1466,8 @@ class Fictop_Core {
 	public function handle_chapter_query_vars() {
 		// Check if we have chapter query vars
 		$story_slug = get_query_var( 'fictopolis_chapter' );
-		$chapter_number = get_query_var( 'chapter_number' );
-		$chapter_type = get_query_var( 'chapter_type' );
+		$chapter_number = get_query_var( 'fictop_url_chapter_number' );
+		$chapter_type = get_query_var( 'fictop_url_chapter_type' );
 
 		// Need story slug and either chapter number or type
 		if ( empty( $story_slug ) || ( empty( $chapter_number ) && empty( $chapter_type ) ) ) {
@@ -1650,7 +1650,7 @@ class Fictop_Core {
 		$post = get_queried_object();
 		$fictop_page = (string) get_query_var( 'fictop_page' );
 		if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) ) {
-			$member_name = (string) get_query_var( 'member_name' );
+			$member_name = (string) get_query_var( 'fictop_url_member_name' );
 			$member_user = '' !== $member_name ? get_user_by( 'login', $member_name ) : false;
 			if ( $member_user instanceof WP_User ) {
 				$post = $member_user;
@@ -1863,7 +1863,7 @@ class Fictop_Core {
 			return true;
 		}
 
-		foreach ( $GLOBALS['wp_query']->posts as $post ) {
+		foreach ( (array) $GLOBALS['wp_query']->posts as $post ) {
 			if ( $post instanceof WP_Post && preg_match_all( '/' . get_shortcode_regex() . '/', $post->post_content, $matches ) && array_filter( $matches[2], array( __CLASS__, 'is_own_shortcode' ) ) ) {
 				return true;
 			}
@@ -2228,7 +2228,7 @@ class Fictop_Core {
 				array(
 					'restUrl'   => esc_url_raw( rest_url( Fictop_Fandoms::REST_NAMESPACE . '/fandoms/search' ) ),
 					'restNonce' => wp_create_nonce( 'wp_rest' ),
-					'maxFandoms' => Fictop_Fandoms::MAX_FANDOMS,
+					'maxFandoms' => Fictop_Fandoms::get_max_fandoms(),
 					'strings'   => array(
 						'notApplicable' => __( 'Does not apply to an original work', 'fictopolis' ),
 						'remove' => __( 'Remove fandom', 'fictopolis' ),
@@ -2279,7 +2279,7 @@ class Fictop_Core {
 					array(
 						'restUrl'      => esc_url_raw( rest_url( Fictop_Coauthors::REST_NAMESPACE . '/users/search' ) ),
 						'restNonce'    => wp_create_nonce( 'wp_rest' ),
-						'maxCoauthors' => Fictop_Coauthors::MAX_COAUTHORS,
+						'maxCoauthors' => Fictop_Coauthors::get_max_coauthors(),
 						'strings'      => array(
 							'remove'  => __( 'Remove co-author', 'fictopolis' ),
 							'pending' => __( 'Pending', 'fictopolis' ),
@@ -2619,7 +2619,8 @@ class Fictop_Core {
 		add_filter( 'load_textdomain_mofile', array( __CLASS__, 'use_similar_translation' ) );
 		add_filter( 'load_script_translation_file', array( __CLASS__, 'use_similar_translation' ) );
 
-		load_plugin_textdomain(
+		// Needed up to WordPress 6.7, which does not read the translations that come with a plugin by itself.
+		load_plugin_textdomain( // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 			'fictopolis',
 			false,
 			dirname( plugin_basename( FICTOP_PLUGIN_FILE ) ) . '/languages/'
@@ -2711,7 +2712,7 @@ class Fictop_Core {
 		// wizard completion (step 5) so activation completes faster.
 		$db_result = Fictop_Database_Setup::init( false );
 		if ( is_wp_error( $db_result ) ) {
-			error_log( 'Fictopolis: Database setup error - ' . $db_result->get_error_message() );
+			fictop_debug_notice( 'Fictopolis: Database setup error - ' . $db_result->get_error_message() );
 		}
 
 		// Tell maybe_initialize_database() to keep skipping classification

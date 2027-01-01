@@ -396,6 +396,21 @@ class Fictop_Story_Handler {
 			wp_die( esc_html( $message ) );
 		}
 
+		// Checked before the form is read, because reading it already sends the image.
+		$allowed = $is_edit_mode
+			? ( fictop_current_user_can_edit( 'story', $story_id ) || Fictop_Block_Review::can_correct( $story_id ) )
+			: current_user_can( 'edit_fictopolis_stories' );
+		if ( ! $allowed ) {
+			$message = __( 'You do not have permission to edit this story.', 'fictopolis' );
+			if ( $is_ajax ) {
+				wp_send_json_error( array(
+					'message' => $message,
+					'errors'  => array( $message ),
+				) );
+			}
+			wp_die( esc_html( $message ) );
+		}
+
 		// Get and sanitize form data
 		$title = isset( $_POST['fictop_story_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_story_title'] ) ) : '';
 		$introduction = isset( $_POST['fictop_story_introduction'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_story_introduction'] ) ) : '';
@@ -412,6 +427,16 @@ class Fictop_Story_Handler {
 		$enable_warnings = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
 		$enable_tags     = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_tags', true ) : true;
 		$warning_ids = $enable_warnings && isset( $_POST['fictop_story_warnings'] ) ? array_map( 'absint', (array) $_POST['fictop_story_warnings'] ) : array();
+		$max_warnings = Fictop_Warnings::get_max_warnings();
+		$cut_notice   = '';
+		if ( $max_warnings && count( array_unique( array_filter( $warning_ids ) ) ) > $max_warnings ) {
+			/* translators: %d: number of content warnings. */
+			$cut_notice = sprintf( __( 'Some content warnings were not saved. Maximum per story: %d.', 'fictopolis' ), $max_warnings );
+			// The form that saves without loading the page gets it in the answer.
+			if ( ! $is_ajax ) {
+				Fictop_Flash_Messages::add_message( 'warning', $cut_notice );
+			}
+		}
 		$visible_tags_raw = $enable_tags && isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : '';
 		$invisible_tags_raw = $enable_tags && isset( $_POST['fictop_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_invisible_tags'] ) ) : '';
 
@@ -647,6 +672,7 @@ class Fictop_Story_Handler {
 					'add_chapter_url' => add_query_arg( 'action', 'add-chapter', $story_permalink ),
 					'edit_nonce'      => wp_create_nonce( 'fictop_story_form_action_' . $new_story_id ),
 					'coauthor_errors' => isset( $coauthor_sync['errors'] ) ? $coauthor_sync['errors'] : array(),
+					'cut_notice'      => $cut_notice,
 				) );
 			}
 
@@ -938,6 +964,7 @@ class Fictop_Story_Handler {
 					'add_chapter_url' => add_query_arg( 'action', 'add-chapter', get_permalink( $story_id ) ),
 					'edit_nonce'      => wp_create_nonce( 'fictop_story_form_action_' . $story_id ),
 					'coauthor_errors' => isset( $coauthor_sync['errors'] ) ? $coauthor_sync['errors'] : array(),
+					'cut_notice'      => $cut_notice,
 				) );
 			}
 

@@ -30,10 +30,10 @@ class Fictop_Shortcodes_Forms {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-login-form', array( __CLASS__, 'login_form' ) );
-		add_shortcode( 'fic-register-form', array( __CLASS__, 'register_form' ) );
-		add_shortcode( 'fic-password-reset-form', array( __CLASS__, 'password_reset_form' ) );
-		add_shortcode( 'fic-chapter-rating-form', array( __CLASS__, 'chapter_rating_form' ) );
+		add_shortcode( 'fictopolis-login-form', array( __CLASS__, 'login_form' ) );
+		add_shortcode( 'fictopolis-register-form', array( __CLASS__, 'register_form' ) );
+		add_shortcode( 'fictopolis-password-reset-form', array( __CLASS__, 'password_reset_form' ) );
+		add_shortcode( 'fictopolis-chapter-rating-form', array( __CLASS__, 'chapter_rating_form' ) );
 
 		// Register form submission handlers. This method already runs on init at the
 		// default priority, so the handlers need a later one to be called at all.
@@ -50,7 +50,7 @@ class Fictop_Shortcodes_Forms {
 	/**
 	 * Login form shortcode
 	 *
-	 * [fic-login-form]
+	 * [fictopolis-login-form]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -69,7 +69,7 @@ class Fictop_Shortcodes_Forms {
 			array(
 				'redirect' => '',
 			),
-			'fic-login-form'
+			'fictopolis-login-form'
 		);
 
 		// The page that sent the visitor here comes first.
@@ -152,7 +152,7 @@ class Fictop_Shortcodes_Forms {
 	/**
 	 * Registration form shortcode
 	 *
-	 * [fic-register-form]
+	 * [fictopolis-register-form]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -271,7 +271,7 @@ class Fictop_Shortcodes_Forms {
 	/**
 	 * Password reset form shortcode
 	 *
-	 * [fic-password-reset-form]
+	 * [fictopolis-password-reset-form]
 	 *
 	 * @since 1.0.0
 	 * @param array $atts Shortcode attributes.
@@ -356,7 +356,7 @@ class Fictop_Shortcodes_Forms {
 	/**
 	 * Chapter rating form shortcode
 	 *
-	 * [fic-chapter-rating-form]
+	 * [fictopolis-chapter-rating-form]
 	 * 1-5 star rating (new system v2.0)
 	 *
 	 * @since 1.0.0
@@ -536,7 +536,7 @@ class Fictop_Shortcodes_Forms {
 		}
 
 		$user = new WP_User( $user_id );
-		$user->set_role( 'fictopolis_author' );
+		$user->set_role( Fictop_Settings::get_setting( 'new_users_can_write', false ) ? 'fictopolis_author' : 'subscriber' );
 
 		return $user_id;
 	}

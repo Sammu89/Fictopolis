@@ -142,8 +142,7 @@ class Fictop_Author_Transfer {
 	 * @return true|WP_Error True when the dashboard shows the parts. A single file ends the request here.
 	 */
 	private static function export( $user_id ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		$path   = wp_tempnam( 'fictop-export' );
+		$path   = Fictop_Transfer_Files::get_private_path( 'export' );
 		$result = Fictop_Export::export_author( $path, $user_id );
 		if ( is_wp_error( $result ) ) {
 			wp_delete_file( $path );

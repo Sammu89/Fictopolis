@@ -125,8 +125,46 @@ class Fictop_Transfer_Files {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Some systems do not have permissions.
 			@chmod( self::get_base_folder(), 0700 );
 		}
+		self::deny_web_access();
 
 		return $folder;
+	}
+
+	/**
+	 * Get the path of a new private file of the current user, to write an export
+	 *
+	 * The file is created empty, in the folder that the web cannot read.
+	 *
+	 * @since 1.0.121
+	 * @param string $prefix Start of the name.
+	 * @return string
+	 */
+	public static function get_private_path( $prefix ) {
+		$path = self::get_folder( get_current_user_id() ) . sanitize_key( $prefix ) . '-' . bin2hex( random_bytes( 12 ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Writing to it reports the failure.
+		@touch( $path );
+
+		return $path;
+	}
+
+	/**
+	 * Keep the web away from the files, when the temporary folder is inside the site
+	 *
+	 * @since 1.0.121
+	 * @return void
+	 */
+	private static function deny_web_access() {
+		$files = array(
+			'.htaccess' => "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n",
+			'index.php' => "<?php\n// Silence is golden.\n",
+		);
+		foreach ( $files as $name => $content ) {
+			$path = self::get_base_folder() . $name;
+			if ( ! is_file( $path ) && is_dir( self::get_base_folder() ) ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Some systems do not have permissions.
+				@file_put_contents( $path, $content );
+			}
+		}
 	}
 
 	/**
@@ -201,7 +239,10 @@ class Fictop_Transfer_Files {
 	 * @return string
 	 */
 	private static function get_export_path( $kind ) {
-		return self::get_folder( get_current_user_id() ) . 'export-' . $kind;
+		$user_id = get_current_user_id();
+
+		// Nobody can guess the name, even on a server that ignores the deny rule.
+		return self::get_folder( $user_id ) . 'export-' . $kind . '-' . wp_hash( 'fictop_export_' . $kind . $user_id );
 	}
 
 	/**
@@ -462,7 +503,7 @@ class Fictop_Transfer_Files {
 
 		$export = self::get_export( $kind );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions
-		$file = $export && $export['set'] === $_GET['set'] && $part >= 1 && $part <= $export['parts'] ? fopen( $export['path'], 'rb' ) : false;
+		$file = $export && $export['set'] === sanitize_key( wp_unslash( $_GET['set'] ) ) && $part >= 1 && $part <= $export['parts'] ? fopen( $export['path'], 'rb' ) : false;
 		if ( ! $file ) {
 			wp_die( esc_html__( 'This file is no longer available. Export again to get new files.', 'fictopolis' ), '', array( 'response' => 404 ) );
 		}
@@ -620,9 +661,9 @@ class Fictop_Transfer_Files {
 		} elseif ( 'export' === $step ) {
 			$result = self::continue_export( $kind, $token );
 		} elseif ( 'start' === $step ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- JSON, checked by start().
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- JSON, cleaned by clean_file_list().
 			$files  = isset( $_POST['files'] ) ? json_decode( wp_unslash( $_POST['files'] ), true ) : null;
-			$result = self::start( $kind, is_array( $files ) ? $files : array() );
+			$result = self::start( $kind, self::clean_file_list( $files ) );
 		} elseif ( 'chunk' === $step ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- An uploaded file, checked here.
 			$chunk  = isset( $_FILES['chunk'] ) ? $_FILES['chunk'] : array();
@@ -754,6 +795,27 @@ class Fictop_Transfer_Files {
 		}
 
 		return in_array( $kind, array( Fictop_Export::KIND_CONTENT, Fictop_Settings_Transfer::KIND ), true ) && current_user_can( 'manage_fictopolis_settings' );
+	}
+
+	/**
+	 * Keep only what the list of files of the browser can have
+	 *
+	 * The position of each file replaces its key, which the browser could choose.
+	 *
+	 * @param mixed $files Decoded list.
+	 * @return array[] Size and first line of each file.
+	 */
+	private static function clean_file_list( $files ) {
+		$clean = array();
+		foreach ( is_array( $files ) ? array_values( $files ) : array() as $file ) {
+			$clean[] = array(
+				'size'   => isset( $file['size'] ) && is_int( $file['size'] ) ? max( 0, $file['size'] ) : 0,
+				// The length of the line counts, so it is checked and not changed.
+				'header' => isset( $file['header'] ) && is_string( $file['header'] ) ? wp_check_invalid_utf8( $file['header'] ) : '',
+			);
+		}
+
+		return $clean;
 	}
 
 	/**

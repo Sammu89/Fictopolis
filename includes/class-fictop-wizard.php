@@ -1275,7 +1275,7 @@ class Fictop_Wizard {
 		$draft = get_option( 'fictop_wizard_draft', array() );
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_URL_Schema::from_form() sanitizes it.
-		$slugs         = Fictop_URL_Schema::from_form( isset( $_POST['fictop_slugs'] ) ? wp_unslash( $_POST['fictop_slugs'] ) : array() );
+		$slugs         = Fictop_URL_Schema::from_form( isset( $_POST['fictop_slugs'] ) ? map_deep( wp_unslash( $_POST['fictop_slugs'] ), 'sanitize_text_field' ) : array() );
 		$use_base_slug = ! empty( $_POST['fictop_use_base_slug'] );
 		$errors        = Fictop_URL_Schema::get_errors( $slugs, $use_base_slug );
 		if ( $errors ) {
@@ -1965,10 +1965,6 @@ class Fictop_Wizard {
 		$file_contents = file_get_contents( $source_path );
 		if ( false === $file_contents ) {
 			return 0;
-		}
-
-		if ( ! function_exists( 'wp_upload_bits' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
 		$uploaded = wp_upload_bits( wp_basename( $source_path ), null, $file_contents );

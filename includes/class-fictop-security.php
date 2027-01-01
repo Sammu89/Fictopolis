@@ -229,7 +229,8 @@ class Fictop_Security {
 			'moderate'   => 'moderate_fictopolis',
 		);
 
-		return isset( $capabilities[ $action ] ) ? $capabilities[ $action ] : 'read';
+		// The handlers may also name a capability, which is checked as it is.
+		return isset( $capabilities[ $action ] ) ? $capabilities[ $action ] : $action;
 	}
 
 	/**

@@ -30,14 +30,14 @@ class Fictop_Shortcodes_Taxonomy {
 	 * @return void
 	 */
 	public static function register() {
-		add_shortcode( 'fic-story-classifications', array( __CLASS__, 'story_taxonomies' ) );
+		add_shortcode( 'fictopolis-story-classifications', array( __CLASS__, 'story_taxonomies' ) );
 	}
 
 	/**
 	 * Global taxonomy shortcode.
 	 *
-	 * [fic-story-classifications]
-	 * [fic-story-classifications exclude="fandoms"] for a template that shows the fandoms in another place.
+	 * [fictopolis-story-classifications]
+	 * [fictopolis-story-classifications exclude="fandoms"] for a template that shows the fandoms in another place.
 	 *
 	 * Outputs a combined list of warnings, fandoms, languages, and custom taxonomies.
 	 *
@@ -51,7 +51,7 @@ class Fictop_Shortcodes_Taxonomy {
 			return '';
 		}
 
-		$atts = shortcode_atts( array( 'exclude' => '' ), $atts, 'fic-story-classifications' );
+		$atts = shortcode_atts( array( 'exclude' => '' ), $atts, 'fictopolis-story-classifications' );
 		$rows = array();
 
 		// Warnings.
