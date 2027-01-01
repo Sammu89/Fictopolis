@@ -372,7 +372,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * A sun, whole or half behind the horizon.
 	 */
-	private static function sun( $n, $color, $highlight, $back ) {
+	private static function sun( $n, $color, $highlight ) {
 		$x      = self::between( $n[0], 70, 130 );
 		$shapes = self::circle( $x, 205, self::between( $n[1], 48, 66 ), $color );
 		if ( $n[2] % 2 ) {
@@ -464,7 +464,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Tiles with quarters of a circle.
 	 */
-	private static function tiles( $n, $color, $highlight, $back ) {
+	private static function tiles( $n, $color, $highlight ) {
 		$corners = array( 'M0 0h50A50 50 0 0 1 0 50z', 'M50 0v50A50 50 0 0 1 0 0z', 'M50 50H0A50 50 0 0 1 50 0z', 'M0 50V0A50 50 0 0 1 50 50z' );
 		$shapes  = '';
 		for ( $i = 0; $i < 12; $i++ ) {
@@ -491,7 +491,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * A frame with two lines.
 	 */
-	private static function frame( $n, $color, $highlight, $back ) {
+	private static function frame( $n, $color, $highlight ) {
 		$space = self::between( $n[0], 8, 11 );
 
 		return self::border( $space, 3, $color ) . self::border( $space + 5, 1, $highlight );
@@ -521,7 +521,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Two rows of fir trees.
 	 */
-	private static function forest( $n, $color, $highlight, $back ) {
+	private static function forest( $n, $color, $highlight ) {
 		$shapes = '';
 		for ( $i = 0; $i < 9; $i++ ) {
 			$near    = $i > 4;
@@ -536,7 +536,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Dunes below a sun.
 	 */
-	private static function dunes( $n, $color, $highlight, $back ) {
+	private static function dunes( $n, $color, $highlight ) {
 		return self::circle( self::between( $n[0], 40, 160 ), 170, self::between( $n[1], 20, 32 ), $highlight ) .
 			self::path( 'M0 230Q' . self::between( $n[2], 40, 80 ) . ' 180 110 225T200 215V300H0z', $color ) .
 			self::path( 'M0 270Q' . self::between( $n[3], 50, 90 ) . ' 235 130 262T200 250V300H0z', $highlight );
@@ -545,7 +545,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Rays of a sun on the horizon.
 	 */
-	private static function rays( $n, $color, $highlight, $back ) {
+	private static function rays( $n, $color, $highlight ) {
 		$x    = self::between( $n[0], 60, 140 );
 		$path = '';
 		for ( $i = 0; $i < 9; $i++ ) {
@@ -563,7 +563,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Clouds, the near ones larger.
 	 */
-	private static function clouds( $n, $color, $highlight, $back ) {
+	private static function clouds( $n, $color, $highlight ) {
 		$shapes = '';
 		foreach ( array( array( 165, '0.8' ), array( 205, '1' ), array( 250, '1.1' ), array( 285, '1.5' ) ) as $index => list( $y, $scale ) ) {
 			$shapes .= '<path transform="translate(' . self::between( $n[ $index ], 10, 110 ) . " {$y}) scale({$scale})\" d=\"M0 0a16 16 0 0 1 4-31a24 24 0 0 1 44-6a18 18 0 0 1 26 12a13 13 0 0 1 0 25z\" fill=\"" . ( $index % 2 ? $color : $highlight ) . '"/>';
@@ -575,7 +575,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Stars with four points.
 	 */
-	private static function stars( $n, $color, $highlight, $back ) {
+	private static function stars( $n, $color, $highlight ) {
 		$shapes = '';
 		for ( $i = 0; $i < 14; $i++ ) {
 			$x       = $i % 4 * 52 + self::between( $n[ $i ], 4, 40 );
@@ -590,7 +590,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Rain.
 	 */
-	private static function rain( $n, $color, $highlight, $back ) {
+	private static function rain( $n, $color, $highlight ) {
 		$lines = array( '', '' );
 		for ( $i = 0; $i < 30; $i++ ) {
 			$x = $i % 6 * 36 + self::between( $n[ $i % 16 ], 0, 24 );
@@ -605,7 +605,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Stripes.
 	 */
-	private static function stripes( $n, $color, $highlight, $back ) {
+	private static function stripes( $n, $color, $highlight ) {
 		$width  = self::between( $n[0], 12, 26 );
 		$shapes = '';
 		for ( $i = 0, $y = 165; $y < 300; $i++, $y += $width + 12 ) {
@@ -618,7 +618,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Dots.
 	 */
-	private static function dots( $n, $color, $highlight, $back ) {
+	private static function dots( $n, $color, $highlight ) {
 		$r      = self::between( $n[0], 5, 10 );
 		$shapes = '';
 		for ( $i = 0; $i < 48; $i++ ) {
@@ -632,7 +632,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * A chess board.
 	 */
-	private static function chess( $n, $color, $highlight, $back ) {
+	private static function chess( $n, $color, $highlight ) {
 		$size   = $n[0] % 2 ? 25 : 20;
 		$shapes = '';
 		for ( $row = 1; $row * $size <= 140; $row++ ) {
@@ -649,7 +649,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * Diamonds.
 	 */
-	private static function diamonds( $n, $color, $highlight, $back ) {
+	private static function diamonds( $n, $color, $highlight ) {
 		$width  = $n[0] % 2 ? 40 : 50;
 		$side   = $width / 2 - 4;
 		$shapes = '';
@@ -667,7 +667,7 @@ class Fictop_Auto_Cover {
 	/**
 	 * The curtains of a theatre.
 	 */
-	private static function curtain( $n, $color, $highlight, $back ) {
+	private static function curtain( $n, $color, $highlight ) {
 		$open   = self::between( $n[0], 6, 10 );
 		$shapes = self::path( 'M0 270h200v30H0zM0 122h200v8H0z', $highlight );
 		for ( $i = 0; $i < 4; $i++ ) {

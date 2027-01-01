@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<strong><?php esc_html_e( 'My profile', 'fictopolis' ); ?></strong>
 				<p><?php esc_html_e( 'Name, picture and text about you.', 'fictopolis' ); ?></p>
 			</div>
-			<a href="<?php echo esc_url( fictop_get_edit_profile_url( $current_user->ID ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit', 'fictopolis' ); ?><span class="screen-reader-text">: <?php esc_html_e( 'My profile', 'fictopolis' ); ?></span></a>
+			<a href="<?php echo esc_url( fictop_get_edit_profile_url( $fictop_current_user->ID ) ); ?>" class="fictop-button small secondary"><?php esc_html_e( 'Edit', 'fictopolis' ); ?><span class="screen-reader-text">: <?php esc_html_e( 'My profile', 'fictopolis' ); ?></span></a>
 		</div>
 	<?php endif; ?>
 
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</summary>
 		<div class="fictop-dashboard-account-body" id="notification-settings">
 			<form method="post" class="fictop-settings-form">
-				<?php wp_nonce_field( 'fictop_notification_settings_' . $current_user->ID, 'fictop_notification_settings_nonce' ); ?>
+				<?php wp_nonce_field( 'fictop_notification_settings_' . $fictop_current_user->ID, 'fictop_notification_settings_nonce' ); ?>
 
 				<?php
 				// Hidden, not removed, when the site does not send them: saving the form must keep the choice.

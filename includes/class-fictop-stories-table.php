@@ -63,16 +63,16 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function get_columns() {
 		return array(
-			'cb'               => '<input type="checkbox" />',
-			'title'            => __( 'Story Title', 'fictopolis' ),
-			'author'           => __( 'Author', 'fictopolis' ),
-			'chapter_count'    => __( 'Chapter Count', 'fictopolis' ),
-			'status'           => __( 'Status', 'fictopolis' ),
-			'publication'      => __( 'Visibility', 'fictopolis' ),
-			'views'            => __( 'Views', 'fictopolis' ),
-			'genre'            => __( 'Genre', 'fictopolis' ),
-			'average_rating'   => __( 'Average Rating', 'fictopolis' ),
-			'last_updated'     => __( 'Last Updated', 'fictopolis' ),
+			'cb'             => '<input type="checkbox" />',
+			'title'          => __( 'Story Title', 'fictopolis' ),
+			'author'         => __( 'Author', 'fictopolis' ),
+			'chapter_count'  => __( 'Chapter Count', 'fictopolis' ),
+			'status'         => __( 'Status', 'fictopolis' ),
+			'publication'    => __( 'Visibility', 'fictopolis' ),
+			'views'          => __( 'Views', 'fictopolis' ),
+			'genre'          => __( 'Genre', 'fictopolis' ),
+			'average_rating' => __( 'Average Rating', 'fictopolis' ),
+			'last_updated'   => __( 'Last Updated', 'fictopolis' ),
 		);
 	}
 
@@ -103,15 +103,15 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function get_bulk_actions() {
 		$actions = array(
-			'delete'         => __( 'Delete', 'fictopolis' ),
-			'publish'        => __( 'Make Visible', 'fictopolis' ),
-			'set_draft'      => __( 'Hide', 'fictopolis' ),
-			'feature'        => __( 'Feature', 'fictopolis' ),
-			'block'          => __( 'Block', 'fictopolis' ),
-			'unblock'        => __( 'Unblock', 'fictopolis' ),
-			'apply_genre'    => __( 'Change Genre', 'fictopolis' ),
-			'change_status'  => __( 'Change Status', 'fictopolis' ),
-			'change_author'  => __( 'Change Author', 'fictopolis' ),
+			'delete'        => __( 'Delete', 'fictopolis' ),
+			'publish'       => __( 'Make Visible', 'fictopolis' ),
+			'set_draft'     => __( 'Hide', 'fictopolis' ),
+			'feature'       => __( 'Feature', 'fictopolis' ),
+			'block'         => __( 'Block', 'fictopolis' ),
+			'unblock'       => __( 'Unblock', 'fictopolis' ),
+			'apply_genre'   => __( 'Change Genre', 'fictopolis' ),
+			'change_status' => __( 'Change Status', 'fictopolis' ),
+			'change_author' => __( 'Change Author', 'fictopolis' ),
 		);
 		if ( ! current_user_can( 'delete_others_fictopolis_stories' ) ) {
 			unset( $actions['delete'] );
@@ -146,7 +146,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function column_title( $item ) {
 		$story_id = absint( $item->ID );
-		$title = esc_html( $item->post_title );
+		$title    = esc_html( $item->post_title );
 
 		if ( empty( $title ) ) {
 			$title = __( '(no title)', 'fictopolis' );
@@ -164,29 +164,31 @@ class Fictop_Stories_Table extends WP_List_Table {
 
 		// Add row actions
 		$actions = array(
-			'edit' => sprintf(
+			'edit'   => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				esc_url( $edit_url ),
 				esc_html__( 'Edit', 'fictopolis' )
 			),
-			'view' => sprintf(
+			'view'   => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				esc_url( $view_url ),
 				esc_html__( 'View', 'fictopolis' )
 			),
 			'delete' => sprintf(
 				'<a href="%s" class="submitdelete" onclick="return confirm(\'%s\');">%s</a>',
-				esc_url( wp_nonce_url(
-					add_query_arg(
-						array(
-							'page'     => 'fictopolis-stories',
-							'action'   => 'delete',
-							'story_id' => $story_id,
+				esc_url(
+					wp_nonce_url(
+						add_query_arg(
+							array(
+								'page'     => 'fictopolis-stories',
+								'action'   => 'delete',
+								'story_id' => $story_id,
+							),
+							admin_url( 'admin.php' )
 						),
-						admin_url( 'admin.php' )
-					),
-					'fictop_story_action'
-				) ),
+						'fictop_story_action'
+					)
+				),
 				esc_js( __( 'Are you sure you want to delete this story and all its chapters?', 'fictopolis' ) ),
 				esc_html__( 'Delete', 'fictopolis' )
 			),
@@ -210,7 +212,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function column_author( $item ) {
 		$author_id = absint( $item->post_author );
-		$author = get_user_by( 'id', $author_id );
+		$author    = get_user_by( 'id', $author_id );
 
 		if ( ! $author ) {
 			return sprintf(
@@ -313,12 +315,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function column_publication( $item ) {
 		$post_status = $item->post_status;
-		$is_blocked = fictop_is_story_blocked( $item->ID );
+		$is_blocked  = fictop_is_story_blocked( $item->ID );
 
 		if ( $is_blocked ) {
-			$block_reason = get_post_meta( $item->ID, '_fictop_block_reason', true );
+			$block_reason  = get_post_meta( $item->ID, '_fictop_block_reason', true );
 			$reason_labels = self::get_block_reason_labels();
-			$reason_label = isset( $reason_labels[ $block_reason ] ) ? $reason_labels[ $block_reason ] : $block_reason;
+			$reason_label  = isset( $reason_labels[ $block_reason ] ) ? $reason_labels[ $block_reason ] : $block_reason;
 
 			$output = self::get_visibility_html( 'blocked', 'lock', __( 'Blocked', 'fictopolis' ) );
 			if ( $block_reason ) {
@@ -366,7 +368,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function column_views( $item ) {
 		$story_id = absint( $item->ID );
-		$views = Fictop_Interactions::get_story_views( $story_id );
+		$views    = Fictop_Interactions::get_story_views( $story_id );
 		return number_format_i18n( $views );
 	}
 
@@ -379,15 +381,18 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	public function column_genre( $item ) {
 		$story_id = absint( $item->ID );
-		$genres = get_the_terms( $story_id, 'fictopolis_genre' );
+		$genres   = get_the_terms( $story_id, 'fictopolis_genre' );
 
 		if ( empty( $genres ) || is_wp_error( $genres ) ) {
 			return '<span class="genre-none">' . esc_html__( 'None', 'fictopolis' ) . '</span>';
 		}
 
-		$genre_names = array_map( function( $genre ) {
-			return esc_html( $genre->name );
-		}, $genres );
+		$genre_names = array_map(
+			function ( $genre ) {
+				return esc_html( $genre->name );
+			},
+			$genres
+		);
 
 		return implode( ', ', $genre_names );
 	}
@@ -400,15 +405,15 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 * @return string Average rating (mean of all chapter ratings)
 	 */
 	public function column_average_rating( $item ) {
-		$story_id = absint( $item->ID );
+		$story_id    = absint( $item->ID );
 		$rating_data = Fictop_Interactions::get_story_rating( $story_id );
 
-		if ( ! $rating_data || $rating_data->total_votes === 0 ) {
+		if ( ! $rating_data || 0 === $rating_data->total_votes ) {
 			return '<span class="rating-none">' . esc_html__( 'No ratings', 'fictopolis' ) . '</span>';
 		}
 
 		$rating = $rating_data->average_rating;
-		$count = $rating_data->total_votes;
+		$count  = $rating_data->total_votes;
 
 		return sprintf(
 			'<span class="rating-display" title="%s">%.1f (%d)</span>',
@@ -427,8 +432,8 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 * @return string Last updated date
 	 */
 	public function column_last_updated( $item ) {
-		$date = strtotime( fictop_get_story_content_updated_date( $item->ID ) );
-		$time_diff = human_time_diff( $date, current_time( 'timestamp' ) );
+		$date      = strtotime( fictop_get_story_content_updated_date( $item->ID ) );
+		$time_diff = human_time_diff( $date, strtotime( current_time( 'mysql' ) ) );
 
 		return sprintf(
 			'<abbr title="%s">%s</abbr>',
@@ -461,11 +466,13 @@ class Fictop_Stories_Table extends WP_List_Table {
 
 		// Pre-fetch potential authors to avoid repeated queries
 		if ( null === $this->potential_authors ) {
-			$this->potential_authors = get_users( array(
-				'role__in' => Fictop_Roles_Caps::WRITER_ROLES,
-				'orderby' => 'display_name',
-				'order'   => 'ASC',
-			) );
+			$this->potential_authors = get_users(
+				array(
+					'role__in' => Fictop_Roles_Caps::WRITER_ROLES,
+					'orderby'  => 'display_name',
+					'order'    => 'ASC',
+				)
+			);
 		}
 
 		// Set column headers
@@ -476,9 +483,9 @@ class Fictop_Stories_Table extends WP_List_Table {
 		);
 
 		// Get current page
-		$per_page = 20;
+		$per_page     = 20;
 		$current_page = $this->get_pagenum();
-		$offset = ( $current_page - 1 ) * $per_page;
+		$offset       = ( $current_page - 1 ) * $per_page;
 
 		// Build query arguments
 		$args = array(
@@ -489,79 +496,79 @@ class Fictop_Stories_Table extends WP_List_Table {
 		);
 
 		// Handle search
-		if ( isset( $_REQUEST['s'] ) && ! empty( $_REQUEST['s'] ) ) {
-			$args['s'] = sanitize_text_field( wp_unslash( $_REQUEST['s'] ) );
+		if ( isset( $_REQUEST['s'] ) && ! empty( $_REQUEST['s'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
+			$args['s'] = sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 		}
 
 		// Filter by author
-		if ( isset( $_REQUEST['author_filter'] ) && ! empty( $_REQUEST['author_filter'] ) && 'all' !== $_REQUEST['author_filter'] ) {
-			$args['author'] = absint( $_REQUEST['author_filter'] );
+		if ( isset( $_REQUEST['author_filter'] ) && ! empty( $_REQUEST['author_filter'] ) && 'all' !== $_REQUEST['author_filter'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
+			$args['author'] = absint( $_REQUEST['author_filter'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 		}
 
 		// Filter by status taxonomy
-		if ( isset( $_REQUEST['status_filter'] ) && ! empty( $_REQUEST['status_filter'] ) && 'all' !== $_REQUEST['status_filter'] ) {
-			$args['tax_query'] = array(
+		if ( isset( $_REQUEST['status_filter'] ) && ! empty( $_REQUEST['status_filter'] ) && 'all' !== $_REQUEST['status_filter'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
+			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- A list of the admin screens, with pages.
 				array(
 					'taxonomy' => 'fictopolis_status',
 					'field'    => 'slug',
-					'terms'    => sanitize_text_field( wp_unslash( $_REQUEST['status_filter'] ) ),
+					'terms'    => sanitize_text_field( wp_unslash( $_REQUEST['status_filter'] ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 				),
 			);
 		}
 
 		// Filter by publication status
-		if ( isset( $_REQUEST['publication_filter'] ) && 'published_only' === $_REQUEST['publication_filter'] ) {
+		if ( isset( $_REQUEST['publication_filter'] ) && 'published_only' === $_REQUEST['publication_filter'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 			$args['post_status'] = 'publish';
 		} else {
 			$args['post_status'] = array( 'publish', 'draft' );
 		}
 
 		// Handle sorting
-		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) ) : 'last_updated';
-		$order = isset( $_REQUEST['order'] ) && 'asc' === sanitize_key( $_REQUEST['order'] ) ? 'ASC' : 'DESC';
+		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) ) : 'last_updated'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
+		$order   = isset( $_REQUEST['order'] ) && 'asc' === sanitize_key( $_REQUEST['order'] ) ? 'ASC' : 'DESC'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 
 		// Map sortable columns to WP_Query parameters
 		switch ( $orderby ) {
 			case 'title':
 				$args['orderby'] = 'title';
-				$args['order'] = $order;
+				$args['order']   = $order;
 				break;
 
 			case 'author':
 				$args['orderby'] = 'author';
-				$args['order'] = $order;
+				$args['order']   = $order;
 				break;
 
 			case 'last_updated':
 			default:
-				$args['meta_key'] = '_fictop_content_updated_date';
-				$args['orderby'] = 'meta_value';
-				$args['order'] = $order;
+				$args['meta_key'] = '_fictop_content_updated_date'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- A list of the admin screens, with pages.
+				$args['orderby']  = 'meta_value';
+				$args['order']    = $order;
 				break;
 		}
 
 		// Get stories (without special sorting first)
 		if ( ! in_array( $orderby, array( 'chapter_count', 'status', 'publication', 'views', 'average_rating' ), true ) ) {
-			$query = new WP_Query( $args );
-			$stories = $query->posts;
+			$query       = new WP_Query( $args );
+			$stories     = $query->posts;
 			$total_items = $query->found_posts;
 		} else {
 			// For special sorting (chapter_count, status, publication, views, average_rating), we need custom logic
 			// First, get all matching stories
 			$args['posts_per_page'] = -1;
-			$args['offset'] = 0;
+			$args['offset']         = 0;
 			unset( $args['orderby'] );
 			unset( $args['order'] );
 
-			$query = new WP_Query( $args );
+			$query       = new WP_Query( $args );
 			$all_stories = $query->posts;
 			$total_items = $query->found_posts;
 
 			// Add computed data for sorting
-				foreach ( $all_stories as $story ) {
-					$story_id = $story->ID;
+			foreach ( $all_stories as $story ) {
+				$story_id = $story->ID;
 
-				$story->chapter_count = $this->get_story_chapter_count( $story_id );
+				$story->chapter_count   = $this->get_story_chapter_count( $story_id );
 				$story->visibility_rank = $this->get_story_visibility_rank( $story );
 
 				if ( 'views' === $orderby ) {
@@ -569,34 +576,49 @@ class Fictop_Stories_Table extends WP_List_Table {
 				}
 
 				if ( 'average_rating' === $orderby ) {
-					$rating_data = Fictop_Interactions::get_story_rating( $story_id );
+					$rating_data   = Fictop_Interactions::get_story_rating( $story_id );
 					$story->rating = $rating_data ? $rating_data->average_rating : 0;
 				}
 			}
 
 			// Sort based on computed values
 			if ( 'chapter_count' === $orderby ) {
-				usort( $all_stories, function( $a, $b ) use ( $order ) {
-					return 'ASC' === $order ? $a->chapter_count - $b->chapter_count : $b->chapter_count - $a->chapter_count;
-				} );
+				usort(
+					$all_stories,
+					function ( $a, $b ) use ( $order ) {
+						return 'ASC' === $order ? $a->chapter_count - $b->chapter_count : $b->chapter_count - $a->chapter_count;
+					}
+				);
 			} elseif ( 'status' === $orderby ) {
-				usort( $all_stories, function( $a, $b ) use ( $order ) {
-					$result = strcasecmp( remove_accents( $this->column_status( $a ) ), remove_accents( $this->column_status( $b ) ) );
-					return 'ASC' === $order ? $result : -$result;
-				} );
+				usort(
+					$all_stories,
+					function ( $a, $b ) use ( $order ) {
+						$result = strcasecmp( remove_accents( $this->column_status( $a ) ), remove_accents( $this->column_status( $b ) ) );
+						return 'ASC' === $order ? $result : -$result;
+					}
+				);
 			} elseif ( 'publication' === $orderby ) {
-				usort( $all_stories, function( $a, $b ) use ( $order ) {
-					return 'ASC' === $order ? $a->visibility_rank - $b->visibility_rank : $b->visibility_rank - $a->visibility_rank;
-				} );
+				usort(
+					$all_stories,
+					function ( $a, $b ) use ( $order ) {
+						return 'ASC' === $order ? $a->visibility_rank - $b->visibility_rank : $b->visibility_rank - $a->visibility_rank;
+					}
+				);
 			} elseif ( 'views' === $orderby ) {
-				usort( $all_stories, function( $a, $b ) use ( $order ) {
-					return 'ASC' === $order ? $a->views_count - $b->views_count : $b->views_count - $a->views_count;
-				} );
+				usort(
+					$all_stories,
+					function ( $a, $b ) use ( $order ) {
+						return 'ASC' === $order ? $a->views_count - $b->views_count : $b->views_count - $a->views_count;
+					}
+				);
 			} elseif ( 'average_rating' === $orderby ) {
-				usort( $all_stories, function( $a, $b ) use ( $order ) {
-					$diff = $a->rating - $b->rating;
-					return 'ASC' === $order ? ( $diff > 0 ? 1 : -1 ) : ( $diff > 0 ? -1 : 1 );
-				} );
+				usort(
+					$all_stories,
+					function ( $a, $b ) use ( $order ) {
+						$diff = $a->rating - $b->rating;
+						return 'ASC' === $order ? ( $diff > 0 ? 1 : -1 ) : ( $diff > 0 ? -1 : 1 );
+					}
+				);
 			}
 
 			// Apply pagination
@@ -635,20 +657,20 @@ class Fictop_Stories_Table extends WP_List_Table {
 			&& 'automatic' !== Fictop_Settings::get_setting( 'featured_mode', 'manual' );
 		?>
 		<div class="alignleft actions">
-			<button type="button" id="bulk-publish-<?php echo esc_attr($which); ?>" class="button bulk-publish"><?php esc_html_e( 'Make Visible', 'fictopolis' ); ?></button>
-			<button type="button" id="bulk-set-draft-<?php echo esc_attr($which); ?>" class="button bulk-set-draft"><?php esc_html_e( 'Hide', 'fictopolis' ); ?></button>
+			<button type="button" id="bulk-publish-<?php echo esc_attr( $which ); ?>" class="button bulk-publish"><?php esc_html_e( 'Make Visible', 'fictopolis' ); ?></button>
+			<button type="button" id="bulk-set-draft-<?php echo esc_attr( $which ); ?>" class="button bulk-set-draft"><?php esc_html_e( 'Hide', 'fictopolis' ); ?></button>
 			<?php if ( $can_feature_manually ) : ?>
-				<button type="button" id="bulk-feature-<?php echo esc_attr($which); ?>" class="button bulk-feature"><?php esc_html_e( 'Feature', 'fictopolis' ); ?></button>
+				<button type="button" id="bulk-feature-<?php echo esc_attr( $which ); ?>" class="button bulk-feature"><?php esc_html_e( 'Feature', 'fictopolis' ); ?></button>
 			<?php endif; ?>
-			<button type="button" id="bulk-block-<?php echo esc_attr($which); ?>" class="button bulk-block"><?php esc_html_e( 'Block', 'fictopolis' ); ?></button>
-			<button type="button" id="bulk-unblock-<?php echo esc_attr($which); ?>" class="button bulk-unblock"><?php esc_html_e( 'Unblock', 'fictopolis' ); ?></button>
+			<button type="button" id="bulk-block-<?php echo esc_attr( $which ); ?>" class="button bulk-block"><?php esc_html_e( 'Block', 'fictopolis' ); ?></button>
+			<button type="button" id="bulk-unblock-<?php echo esc_attr( $which ); ?>" class="button bulk-unblock"><?php esc_html_e( 'Unblock', 'fictopolis' ); ?></button>
 			<?php if ( current_user_can( 'manage_fictopolis_settings' ) ) : ?>
-				<button type="button" id="bulk-change-author-<?php echo esc_attr($which); ?>" class="button bulk-change-author"><?php esc_html_e( 'Change Author', 'fictopolis' ); ?></button>
+				<button type="button" id="bulk-change-author-<?php echo esc_attr( $which ); ?>" class="button bulk-change-author"><?php esc_html_e( 'Change Author', 'fictopolis' ); ?></button>
 			<?php endif; ?>
-			<button type="button" id="bulk-apply-genre-<?php echo esc_attr($which); ?>" class="button bulk-apply-genre"><?php esc_html_e( 'Change Genre', 'fictopolis' ); ?></button>
-			<button type="button" id="bulk-change-status-<?php echo esc_attr($which); ?>" class="button bulk-change-status"><?php esc_html_e( 'Change Status', 'fictopolis' ); ?></button>
+			<button type="button" id="bulk-apply-genre-<?php echo esc_attr( $which ); ?>" class="button bulk-apply-genre"><?php esc_html_e( 'Change Genre', 'fictopolis' ); ?></button>
+			<button type="button" id="bulk-change-status-<?php echo esc_attr( $which ); ?>" class="button bulk-change-status"><?php esc_html_e( 'Change Status', 'fictopolis' ); ?></button>
 			<?php if ( current_user_can( 'delete_others_fictopolis_stories' ) ) : ?>
-				<button type="button" id="bulk-delete-<?php echo esc_attr($which); ?>" class="button button-link-delete bulk-delete"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
+				<button type="button" id="bulk-delete-<?php echo esc_attr( $which ); ?>" class="button button-link-delete bulk-delete"><?php esc_html_e( 'Delete', 'fictopolis' ); ?></button>
 			<?php endif; ?>
 		</div>
 		<div class="alignleft actions" style="display:none;">
@@ -677,10 +699,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	private function genre_bulk_dropdown() {
 		// Get all genre terms
-		$genres = get_terms( array(
-			'taxonomy'   => 'fictopolis_genre',
-			'hide_empty' => false,
-		) );
+		$genres = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_genre',
+				'hide_empty' => false,
+			)
+		);
 
 		if ( empty( $genres ) || is_wp_error( $genres ) ) {
 			return;
@@ -748,7 +772,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 * @since 1.2.0
 	 */
 	public function render_apply_genre_modal() {
-		$genres = get_terms( array( 'taxonomy' => 'fictopolis_genre', 'hide_empty' => false ) );
+		$genres = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_genre',
+				'hide_empty' => false,
+			)
+		);
 		?>
 		<div id="fictop-apply-genre-modal" style="display:none;" class="fictop-admin-modal">
 			<div class="fictop-admin-modal-overlay"></div>
@@ -784,7 +813,12 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 * @since 1.2.0
 	 */
 	public function render_change_status_modal() {
-		$statuses = get_terms( array( 'taxonomy' => 'fictopolis_status', 'hide_empty' => false ) );
+		$statuses = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_status',
+				'hide_empty' => false,
+			)
+		);
 		?>
 		<div id="fictop-change-status-modal" style="display:none;" class="fictop-admin-modal">
 			<div class="fictop-admin-modal-overlay"></div>
@@ -860,33 +894,40 @@ class Fictop_Stories_Table extends WP_List_Table {
 	 */
 	private function status_bulk_dropdown() {
 		// Get all status terms
-		$statuses = get_terms( array(
-			'taxonomy'   => 'fictopolis_status',
-			'hide_empty' => false,
-		) );
+		$statuses = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_status',
+				'hide_empty' => false,
+			)
+		);
 
 		if ( empty( $statuses ) || is_wp_error( $statuses ) ) {
 			return;
 		}
 
 		?>
-		        <div id="status-bulk-dropdown" style="display: none; margin-top: 10px;">
-		            <label for="bulk-status-select"><?php esc_html_e( 'Select Status:', 'fictopolis' ); ?></label>
-		            <select name="bulk_status" id="bulk-status-select">
-		                <option value=""><?php esc_html_e( '-- Select Status --', 'fictopolis' ); ?></option>
-		                <?php foreach ( $statuses as $status ) : ?>
-		                    <option value="<?php echo esc_attr( $status->term_id ); ?>">
-		                        <?php echo esc_html( $status->name ); ?>
-		                    </option>
-		                <?php endforeach; ?>
-		            </select>
-		        </div>
+				<div id="status-bulk-dropdown" style="display: none; margin-top: 10px;">
+					<label for="bulk-status-select"><?php esc_html_e( 'Select Status:', 'fictopolis' ); ?></label>
+					<select name="bulk_status" id="bulk-status-select">
+						<option value=""><?php esc_html_e( '-- Select Status --', 'fictopolis' ); ?></option>
+						<?php foreach ( $statuses as $status ) : ?>
+							<option value="<?php echo esc_attr( $status->term_id ); ?>">
+								<?php echo esc_html( $status->name ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
 		<?php
-		fictop_enqueue_script( 'admin/stories', array( 'jquery', 'wp-i18n' ), 'fictopStoriesAdmin', array(
-			'nonceBulkChangeAuthor' => wp_create_nonce( 'fictop_bulk_change_author' ),
-			'nonceBulkApplyGenre' => wp_create_nonce( 'fictop_bulk_apply_genre' ),
-			'nonceBulkChangeStatus' => wp_create_nonce( 'fictop_bulk_change_status' ),
-		) );
+		fictop_enqueue_script(
+			'admin/stories',
+			array( 'jquery', 'wp-i18n' ),
+			'fictopStoriesAdmin',
+			array(
+				'nonceBulkChangeAuthor' => wp_create_nonce( 'fictop_bulk_change_author' ),
+				'nonceBulkApplyGenre'   => wp_create_nonce( 'fictop_bulk_apply_genre' ),
+				'nonceBulkChangeStatus' => wp_create_nonce( 'fictop_bulk_change_status' ),
+			)
+		);
 	}
 
 	/**
@@ -957,7 +998,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 
 		$story_ids = array_filter(
 			array_map( 'absint', wp_unslash( $_REQUEST['story'] ) ),
-			static function( $story_id ) {
+			static function ( $story_id ) {
 				return 'fictopolis_story' === get_post_type( $story_id );
 			}
 		);
@@ -983,7 +1024,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 
 			case 'block':
 				// Get block reason from form
-				$block_reason = isset( $_REQUEST['block_reason'] ) ? sanitize_key( $_REQUEST['block_reason'] ) : 'other';
+				$block_reason  = isset( $_REQUEST['block_reason'] ) ? sanitize_key( $_REQUEST['block_reason'] ) : 'other';
 				$valid_reasons = array_keys( self::get_block_reason_labels() );
 				if ( ! in_array( $block_reason, $valid_reasons, true ) ) {
 					$block_reason = 'other';
@@ -1017,7 +1058,7 @@ class Fictop_Stories_Table extends WP_List_Table {
 				break;
 
 			case 'publish':
-				$published_count = 0;
+				$published_count        = 0;
 				$failed_stories_details = array();
 
 				foreach ( $story_ids as $story_id ) {
@@ -1031,13 +1072,15 @@ class Fictop_Stories_Table extends WP_List_Table {
 					$validation_result = Fictop_Validation::can_publish_story( $story_id );
 
 					if ( $validation_result['can_publish'] ) {
-						wp_update_post( array(
-							'ID'          => $story_id,
-							'post_status' => 'publish',
-						) );
-						$published_count++;
+						wp_update_post(
+							array(
+								'ID'          => $story_id,
+								'post_status' => 'publish',
+							)
+						);
+						++$published_count;
 					} else {
-						$missing_reasons = implode( ', ', $validation_result['missing_fields'] );
+						$missing_reasons          = implode( ', ', $validation_result['missing_fields'] );
 						$failed_stories_details[] = sprintf( '%s (%s)', esc_html( $story->post_title ), $missing_reasons );
 					}
 				}
@@ -1053,30 +1096,32 @@ class Fictop_Stories_Table extends WP_List_Table {
 					);
 				}
 
-					if ( ! empty( $failed_stories_details ) ) {
-						$error_message = sprintf(
-							/* translators: %s: Comma-separated list of failed story titles and reasons */
-							__( 'The following stories could not be made visible because they do not meet the requirements: %s', 'fictopolis' ),
-							implode( '; ', $failed_stories_details )
-						);
-						$this->add_notice( $error_message, 'error' );
-					}
+				if ( ! empty( $failed_stories_details ) ) {
+					$error_message = sprintf(
+						/* translators: %s: Comma-separated list of failed story titles and reasons */
+						__( 'The following stories could not be made visible because they do not meet the requirements: %s', 'fictopolis' ),
+						implode( '; ', $failed_stories_details )
+					);
+					$this->add_notice( $error_message, 'error' );
+				}
 				break;
 
 			case 'set_draft':
 				foreach ( $story_ids as $story_id ) {
-					wp_update_post( array(
-						'ID'          => $story_id,
-						'post_status' => 'draft',
-					) );
+					wp_update_post(
+						array(
+							'ID'          => $story_id,
+							'post_status' => 'draft',
+						)
+					);
 				}
 				$this->add_notice(
-						sprintf(
+					sprintf(
 							/* translators: %d: Number of stories */
-							_n( '%d story hidden.', '%d stories hidden.', count( $story_ids ), 'fictopolis' ),
-							count( $story_ids )
-						),
-						'success'
+						_n( '%d story hidden.', '%d stories hidden.', count( $story_ids ), 'fictopolis' ),
+						count( $story_ids )
+					),
+					'success'
 				);
 				break;
 
@@ -1171,13 +1216,15 @@ class Fictop_Stories_Table extends WP_List_Table {
 		Fictop_Moderation_Log::log_content_deleted( $story_id );
 
 		// Get all chapters
-		$chapters = get_posts( array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story_id,
-			'posts_per_page' => -1,
-			'post_status'    => 'any',
-			'fields'         => 'ids',
-		) );
+		$chapters = get_posts(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'posts_per_page' => -1,
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+			)
+		);
 
 		// Delete all chapters (and their interactions)
 		foreach ( $chapters as $chapter_id ) {
@@ -1195,7 +1242,10 @@ class Fictop_Stories_Table extends WP_List_Table {
 		// Delete follow interactions for this story
 		$wpdb->delete(
 			$wpdb->prefix . 'fictop_interactions',
-			array( 'chapter_id' => $story_id, 'interaction_type' => 'follow' ),
+			array(
+				'chapter_id'       => $story_id,
+				'interaction_type' => 'follow',
+			),
 			array( '%d', '%s' )
 		);
 

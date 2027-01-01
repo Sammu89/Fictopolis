@@ -101,17 +101,15 @@ class Fictop_Export_Import_Admin {
 	 * @return true|WP_Error
 	 */
 	public static function start_content_export( $path ) {
-		// phpcs:disable WordPress.Security.NonceVerification -- Checked in handle_request(), or by Fictop_AJAX_Security.
 		$story_ids = array();
-		if ( isset( $_POST['which'] ) && 'some' === $_POST['which'] ) {
-			$story_ids = isset( $_POST['story_ids'] ) ? wp_parse_id_list( sanitize_text_field( wp_unslash( $_POST['story_ids'] ) ) ) : array();
+		if ( isset( $_POST['which'] ) && 'some' === $_POST['which'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in handle_request(), or by Fictop_AJAX_Security.
+			$story_ids = isset( $_POST['story_ids'] ) ? wp_parse_id_list( sanitize_text_field( wp_unslash( $_POST['story_ids'] ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in handle_request(), or by Fictop_AJAX_Security.
 			$story_ids = array_filter( $story_ids );
 			if ( ! $story_ids ) {
 				return new WP_Error( 'no_stories', __( 'Choose at least one story.', 'fictopolis' ) );
 			}
 		}
-		$with_readers = ! empty( $_POST['with_readers'] );
-		// phpcs:enable
+		$with_readers = ! empty( $_POST['with_readers'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in handle_request(), or by Fictop_AJAX_Security.
 
 		return Fictop_Export::start_content( $path, $story_ids, $with_readers );
 	}
@@ -124,8 +122,7 @@ class Fictop_Export_Import_Admin {
 	 */
 	private static function export_settings() {
 		$path = Fictop_Transfer_Files::get_private_path( 'settings' );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions
-		file_put_contents( $path, wp_json_encode( Fictop_Settings_Transfer::export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
+		file_put_contents( $path, wp_json_encode( Fictop_Settings_Transfer::export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A private file that is sent and deleted in the next line.
 
 		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'settings', 'json' ) );
 	}
@@ -142,7 +139,7 @@ class Fictop_Export_Import_Admin {
 			return $path;
 		}
 
-		$dry_run = ! empty( $_POST['dry_run'] ); // phpcs:ignore WordPress.Security.NonceVerification -- Checked in handle_request().
+		$dry_run = ! empty( $_POST['dry_run'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in handle_request().
 		$report  = Fictop_Import::import_content( $path, $dry_run );
 		if ( is_wp_error( $report ) ) {
 			return $report;
@@ -226,7 +223,15 @@ class Fictop_Export_Import_Admin {
 	 * @return void
 	 */
 	private static function save_result( $type, $lines, $more = array() ) {
-		set_transient( self::RESULT_TRANSIENT . get_current_user_id(), compact( 'type', 'lines', 'more' ), 10 * MINUTE_IN_SECONDS );
+		set_transient(
+			self::RESULT_TRANSIENT . get_current_user_id(),
+			array(
+				'type'  => $type,
+				'lines' => $lines,
+				'more'  => $more,
+			),
+			10 * MINUTE_IN_SECONDS
+		);
 	}
 
 	/**
@@ -237,8 +242,7 @@ class Fictop_Export_Import_Admin {
 	 * @return string|WP_Error Path.
 	 */
 	private static function get_upload( $extension ) {
-		// phpcs:ignore WordPress.Security -- The nonce is checked in handle_request(), and the file when it is read.
-		return Fictop_Import::validate_uploaded_file( isset( $_FILES['file'] ) ? $_FILES['file'] : null, $extension );
+		return Fictop_Import::validate_uploaded_file( isset( $_FILES['file'] ) ? $_FILES['file'] : null, $extension ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checked in handle_request(). validate_uploaded_file() checks it.
 	}
 
 	/**

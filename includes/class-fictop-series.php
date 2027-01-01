@@ -148,7 +148,7 @@ class Fictop_Series extends Fictop_Story_List {
 
 		return $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT story_id, status FROM {$table} WHERE series_id = %d AND status != %s ORDER BY position ASC, id ASC",
+				"SELECT story_id, status FROM {$wpdb->prefix}fictop_series_stories WHERE series_id = %d AND status != %s ORDER BY position ASC, id ASC",
 				$series_id,
 				self::STATUS_REFUSED
 			)
@@ -187,7 +187,7 @@ class Fictop_Series extends Fictop_Story_List {
 		$table = self::get_table_name();
 		$ids   = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT DISTINCT s.series_id FROM {$table} s
+				"SELECT DISTINCT s.series_id FROM {$wpdb->prefix}fictop_series_stories s
 				INNER JOIN {$wpdb->posts} p ON p.ID = s.story_id AND p.post_status = 'publish'
 				LEFT JOIN {$wpdb->postmeta} b ON b.post_id = p.ID AND b.meta_key = '_fictop_story_blocked'
 				WHERE s.status = %s AND b.meta_id IS NULL",
@@ -240,7 +240,7 @@ class Fictop_Series extends Fictop_Story_List {
 		$table = self::get_table_name();
 		$ids   = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT series_id FROM {$table} WHERE story_id = %d AND status = %s ORDER BY id ASC",
+				"SELECT series_id FROM {$wpdb->prefix}fictop_series_stories WHERE story_id = %d AND status = %s ORDER BY id ASC",
 				$story_id,
 				self::STATUS_ACCEPTED
 			)
@@ -282,7 +282,7 @@ class Fictop_Series extends Fictop_Story_List {
 
 		return $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT s.series_id, s.story_id, s.invited_by FROM {$table} s
+				"SELECT s.series_id, s.story_id, s.invited_by FROM {$wpdb->prefix}fictop_series_stories s
 				INNER JOIN {$wpdb->posts} p ON p.ID = s.story_id AND p.post_author = %d
 				INNER JOIN {$wpdb->posts} sp ON sp.ID = s.series_id AND sp.post_author != %d
 				WHERE s.status = %s
@@ -311,7 +311,7 @@ class Fictop_Series extends Fictop_Story_List {
 				'posts_per_page' => -1,
 				'orderby'        => 'title',
 				'order'          => 'ASC',
-				'post__not_in'   => wp_list_pluck( self::get_entries( $series_id ), 'story_id' ),
+				'post__not_in'   => wp_list_pluck( self::get_entries( $series_id ), 'story_id' ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Only the stories of one author, without the few that the series has.
 			)
 		);
 	}
@@ -369,7 +369,7 @@ class Fictop_Series extends Fictop_Story_List {
 	 * @return bool
 	 */
 	private static function needs_consent( $series_id, $author_id, $user_id ) {
-		return (int) $author_id !== (int) $user_id && (int) $author_id !== (int) get_post_field( 'post_author', $series_id );
+		return (int) $author_id !== (int) $user_id && (int) get_post_field( 'post_author', $series_id ) !== (int) $author_id;
 	}
 
 	/**
@@ -385,7 +385,7 @@ class Fictop_Series extends Fictop_Story_List {
 		$table = self::get_table_name();
 
 		return $wpdb->prepare(
-			" AND u.ID IS NOT NULL AND p.ID NOT IN ( SELECT story_id FROM {$table} WHERE series_id = %d AND status = %s )",
+			" AND u.ID IS NOT NULL AND p.ID NOT IN ( SELECT story_id FROM {$wpdb->prefix}fictop_series_stories WHERE series_id = %d AND status = %s )",
 			$series_id,
 			self::STATUS_REFUSED
 		);
@@ -438,7 +438,7 @@ class Fictop_Series extends Fictop_Story_List {
 		}
 
 		$table  = self::get_table_name();
-		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE series_id = %d AND story_id = %d", $series_id, $story_id ) );
+		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$wpdb->prefix}fictop_series_stories WHERE series_id = %d AND story_id = %d", $series_id, $story_id ) );
 		if ( self::STATUS_REFUSED === $status ) {
 			return new WP_Error( 'refused', __( 'The author does not want this story in this series.', 'fictopolis' ) );
 		}
@@ -459,7 +459,7 @@ class Fictop_Series extends Fictop_Story_List {
 		}
 
 		$status   = $needs_consent ? self::STATUS_PENDING : self::STATUS_ACCEPTED;
-		$position = 1 + (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(position) FROM {$table} WHERE series_id = %d", $series_id ) );
+		$position = 1 + (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(position) FROM {$wpdb->prefix}fictop_series_stories WHERE series_id = %d", $series_id ) );
 		$inserted = $wpdb->insert(
 			$table,
 			array(
@@ -503,7 +503,7 @@ class Fictop_Series extends Fictop_Story_List {
 			return false;
 		}
 
-		$where      = array(
+		$where = array(
 			'series_id' => $series_id,
 			'story_id'  => $story_id,
 			'status'    => self::STATUS_PENDING,
@@ -565,7 +565,7 @@ class Fictop_Series extends Fictop_Story_List {
 		}
 
 		$table  = self::get_table_name();
-		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE series_id = %d AND story_id = %d", $series_id, $story_id ) );
+		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$wpdb->prefix}fictop_series_stories WHERE series_id = %d AND story_id = %d", $series_id, $story_id ) );
 		if ( ! $status || self::STATUS_REFUSED === $status ) {
 			return false;
 		}
@@ -665,6 +665,7 @@ class Fictop_Series extends Fictop_Story_List {
 			case 'save':
 				self::add_result_message( self::save_details( $series_id ), __( 'Series saved.', 'fictopolis' ) );
 				self::redirect( $series_id );
+				break;
 
 			case 'add':
 				$result = self::add_story( $series_id, $story_id, $user_id );
@@ -707,12 +708,10 @@ class Fictop_Series extends Fictop_Story_List {
 	 * @return true|WP_Error
 	 */
 	private static function save_details( $series_id ) {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- handle_request() verifies it.
-		$title = isset( $_POST['fictop_series_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_series_title'] ) ) : '';
-		$text  = isset( $_POST['fictop_series_description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fictop_series_description'] ) ) : '';
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- esc_url_raw() cleans it after the spaces are removed.
+		$title = isset( $_POST['fictop_series_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_series_title'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- handle_request() verifies it.
+		$text  = isset( $_POST['fictop_series_description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fictop_series_description'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- handle_request() verifies it.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- esc_url_raw() cleans it after the spaces are removed. handle_request() verifies it.
 		$cover = isset( $_POST['fictop_series_cover'] ) ? esc_url_raw( trim( wp_unslash( $_POST['fictop_series_cover'] ) ) ) : '';
-		// phpcs:enable
 
 		if ( '' === $title ) {
 			return new WP_Error( 'empty_title', __( 'Give the series a title.', 'fictopolis' ) );
@@ -886,7 +885,7 @@ class Fictop_Series extends Fictop_Story_List {
 	 * @return void
 	 */
 	public static function process_announcement( $series_id, $story_id ) {
-		if ( ! self::can_announce( $series_id, $story_id ) || in_array( (string) $story_id, get_post_meta( $series_id, self::ANNOUNCED_META ), true ) ) {
+		if ( ! self::can_announce( $series_id, $story_id ) || in_array( (string) $story_id, get_post_meta( $series_id, self::ANNOUNCED_META, false ), true ) ) {
 			return;
 		}
 		add_post_meta( $series_id, self::ANNOUNCED_META, $story_id );
@@ -947,15 +946,31 @@ class Fictop_Series extends Fictop_Story_List {
 
 		$table  = self::get_table_name();
 		$column = self::POST_TYPE === $post_type ? 'series_id' : 'story_id';
-		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT series_id, story_id FROM {$table} WHERE {$column} = %d AND status = %s", $post_id, self::STATUS_PENDING ) );
+		$rows   = self::POST_TYPE === $post_type
+			? $wpdb->get_results( $wpdb->prepare( "SELECT series_id, story_id FROM {$wpdb->prefix}fictop_series_stories WHERE series_id = %d AND status = %s", $post_id, self::STATUS_PENDING ) )
+			: $wpdb->get_results( $wpdb->prepare( "SELECT series_id, story_id FROM {$wpdb->prefix}fictop_series_stories WHERE story_id = %d AND status = %s", $post_id, self::STATUS_PENDING ) );
 		foreach ( $rows as $row ) {
 			self::delete_invite_notification( $row->series_id, $row->story_id );
 		}
 		$wpdb->delete( $table, array( $column => $post_id ), array( '%d' ) );
 
 		if ( self::POST_TYPE === $post_type ) {
-			$wpdb->delete( $wpdb->prefix . 'fictop_interactions', array( 'chapter_id' => $post_id, 'interaction_type' => 'follow' ), array( '%d', '%s' ) );
-			$wpdb->delete( $wpdb->prefix . 'fictop_email_subscriptions', array( 'target_id' => $post_id, 'subscription_type' => 'series' ), array( '%d', '%s' ) );
+			$wpdb->delete(
+				$wpdb->prefix . 'fictop_interactions',
+				array(
+					'chapter_id'       => $post_id,
+					'interaction_type' => 'follow',
+				),
+				array( '%d', '%s' )
+			);
+			$wpdb->delete(
+				$wpdb->prefix . 'fictop_email_subscriptions',
+				array(
+					'target_id'         => $post_id,
+					'subscription_type' => 'series',
+				),
+				array( '%d', '%s' )
+			);
 		}
 	}
 
@@ -982,7 +997,16 @@ class Fictop_Series extends Fictop_Story_List {
 			$cover_id = $cover ? attachment_url_to_postid( $cover ) : 0;
 
 			foreach ( array_filter( array( $series->ID, $cover_id ) ) as $post_id ) {
-				$wpdb->update( $wpdb->posts, array( 'post_author' => 0 ), array( 'ID' => $post_id, 'post_author' => $user_id ), array( '%d' ), array( '%d', '%d' ) );
+				$wpdb->update(
+					$wpdb->posts,
+					array( 'post_author' => 0 ),
+					array(
+						'ID'          => $post_id,
+						'post_author' => $user_id,
+					),
+					array( '%d' ),
+					array( '%d', '%d' )
+				);
 				clean_post_cache( $post_id );
 			}
 		}

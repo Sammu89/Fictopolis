@@ -64,13 +64,11 @@ class Fictop_Member_Stats {
 				continue;
 			}
 
-			$placeholders = implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) );
-			$read_ids     = array_map(
+			$read_ids   = array_map(
 				'absint',
 				$wpdb->get_col(
 					$wpdb->prepare(
-						// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-						"SELECT chapter_id FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type = 'read' AND chapter_id IN ({$placeholders}) ORDER BY updated_at DESC, id DESC",
+						"SELECT chapter_id FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type = 'read' AND chapter_id IN (" . implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) ) . ') ORDER BY updated_at DESC, id DESC',
 						array_merge( array( $user_id ), $chapter_ids )
 					)
 				)
@@ -157,7 +155,7 @@ class Fictop_Member_Stats {
 		update_object_term_cache( wp_list_pluck( $rows, 'story_id' ), 'fictopolis_story' );
 		foreach ( $rows as $row ) {
 			if ( has_term( 'finished', 'fictopolis_status', (int) $row->story_id ) && (int) $row->chapters >= (int) $row->chapter_count ) {
-				$finished++;
+				++$finished;
 			}
 		}
 

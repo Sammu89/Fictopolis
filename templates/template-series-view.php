@@ -20,13 +20,16 @@ $fictop_drawing    = $fictop_cover ? '' : Fictop_Cover_Maker::get_html( $fictop_
 $fictop_creator    = get_userdata( get_post_field( 'post_author', $fictop_series_id ) );
 
 if ( ! $fictop_story_ids ) {
-	add_action( 'fictop_page_alerts', function() {
-		?>
+	add_action(
+		'fictop_page_alerts',
+		function () {
+			?>
 		<div class="fictop-message fictop-message-warning" role="status">
 			<span class="fictop-message-content"><?php esc_html_e( 'Readers cannot see this series until it has a visible story.', 'fictopolis' ); ?></span>
 		</div>
-		<?php
-	} );
+			<?php
+		}
+	);
 }
 
 fictop_render_page_header( 'view-series', array( 'series_id' => $fictop_series_id ) );
@@ -38,7 +41,7 @@ fictop_render_page_header( 'view-series', array( 'series_id' => $fictop_series_i
 			<h1 class="fictop-title fictop-series-title"><?php the_title(); ?></h1>
 			<?php if ( $fictop_can_manage ) : ?>
 				<a href="<?php echo esc_url( Fictop_URL_Manager::get_instance()->get_edit_url( 'series', $fictop_series_id ) ); ?>" class="fictop-button small">
-					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Edit', 'fictopolis' ), 'dashicons-edit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Edit', 'fictopolis' ), 'dashicons-edit' ) ); ?>
 				</a>
 			<?php endif; ?>
 		</div>
@@ -69,10 +72,10 @@ fictop_render_page_header( 'view-series', array( 'series_id' => $fictop_series_i
 	<?php endif; ?>
 
 	<?php if ( '' !== get_post_field( 'post_content', $fictop_series_id ) ) : ?>
-		<div class="fictop-series-description"><?php echo wpautop( esc_html( get_post_field( 'post_content', $fictop_series_id ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<div class="fictop-series-description"><?php echo wp_kses_post( wpautop( esc_html( get_post_field( 'post_content', $fictop_series_id ) ) ) ); ?></div>
 	<?php endif; ?>
 
-	<?php echo Fictop_Shortcodes_Buttons::action_buttons( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<?php echo Fictop_Shortcodes_Buttons::action_buttons(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 
 	<section class="fictop-stories-page" aria-labelledby="series-stories-heading">
 		<h2 id="series-stories-heading"><?php esc_html_e( 'Stories in reading order', 'fictopolis' ); ?></h2>
@@ -84,7 +87,7 @@ fictop_render_page_header( 'view-series', array( 'series_id' => $fictop_series_i
 				<li>
 					<?php /* translators: %d: place of the story in the series */ ?>
 					<p class="fictop-list-part"><?php echo esc_html( sprintf( __( 'Part %d', 'fictopolis' ), $fictop_index + 1 ) ); ?></p>
-					<?php echo fictop_get_story_card_html( $fictop_story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo fictop_get_story_card_html( $fictop_story_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 				</li>
 			<?php endforeach; ?>
 		</ol>

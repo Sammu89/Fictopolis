@@ -271,7 +271,13 @@ class Fictop_Block_Review {
 
 		// WordPress saves nothing when the last revision already has this text.
 		if ( ! $revision_id || is_wp_error( $revision_id ) ) {
-			$latest      = wp_get_post_revisions( $chapter_id, array( 'check_enabled' => false, 'posts_per_page' => 1 ) );
+			$latest      = wp_get_post_revisions(
+				$chapter_id,
+				array(
+					'check_enabled'  => false,
+					'posts_per_page' => 1,
+				)
+			);
 			$revision_id = $latest ? reset( $latest )->ID : 0;
 		}
 
@@ -315,21 +321,21 @@ class Fictop_Block_Review {
 		};
 		$cover = (string) get_post_meta( $post_id, '_fictop_featured_image', true );
 		$state = array(
-			'title'     => $post->post_title,
-			'summary'   => $post->post_excerpt,
-			'cover'     => '' !== $cover ? $cover : (string) get_the_post_thumbnail_url( $post_id, 'medium' ),
-			'drawing'   => Fictop_Cover_Maker::get_design( $post_id ),
-			'genres'    => $names( wp_get_object_terms( $post_id, 'fictopolis_genre', array( 'fields' => 'names' ) ) ),
-			'status'    => $names( wp_get_object_terms( $post_id, 'fictopolis_status', array( 'fields' => 'names' ) ) ),
-			'fandoms'   => $names( wp_list_pluck( Fictop_Fandoms::get_story_fandom_labels( $post_id ), 'label' ) ),
-			'original'  => (bool) get_post_meta( $post_id, '_fictop_is_original_work', true ),
-			'warnings'  => $names( wp_list_pluck( Fictop_Warnings::get_story_warnings( $post_id ), 'name' ) ),
-			'language'  => (string) Fictop_Languages::get_story_language_label( $post_id, true ),
-			'licence'   => (string) get_post_meta( $post_id, '_fictop_licence', true ),
-			'tags'      => $names( array_merge( fictop_get_visible_tags( $post_id ), fictop_get_invisible_tags( $post_id ) ) ),
-			'notes'     => self::get_notes( $post_id ),
-			'other'     => array(),
-			'chapters'  => array(),
+			'title'    => $post->post_title,
+			'summary'  => $post->post_excerpt,
+			'cover'    => '' !== $cover ? $cover : (string) get_the_post_thumbnail_url( $post_id, 'medium' ),
+			'drawing'  => Fictop_Cover_Maker::get_design( $post_id ),
+			'genres'   => $names( wp_get_object_terms( $post_id, 'fictopolis_genre', array( 'fields' => 'names' ) ) ),
+			'status'   => $names( wp_get_object_terms( $post_id, 'fictopolis_status', array( 'fields' => 'names' ) ) ),
+			'fandoms'  => $names( wp_list_pluck( Fictop_Fandoms::get_story_fandom_labels( $post_id ), 'label' ) ),
+			'original' => (bool) get_post_meta( $post_id, '_fictop_is_original_work', true ),
+			'warnings' => $names( wp_list_pluck( Fictop_Warnings::get_story_warnings( $post_id ), 'name' ) ),
+			'language' => (string) Fictop_Languages::get_story_language_label( $post_id, true ),
+			'licence'  => (string) get_post_meta( $post_id, '_fictop_licence', true ),
+			'tags'     => $names( array_merge( fictop_get_visible_tags( $post_id ), fictop_get_invisible_tags( $post_id ) ) ),
+			'notes'    => self::get_notes( $post_id ),
+			'other'    => array(),
+			'chapters' => array(),
 		);
 
 		foreach ( Fictop_Custom_Taxonomies::get_active_taxonomies() as $taxonomy ) {
@@ -506,25 +512,28 @@ class Fictop_Block_Review {
 	 *
 	 * @since 1.0.84
 	 * @param string            $key Name of the value.
-	 * @param string|array|bool $old Value at the time of the block.
-	 * @param string|array|bool $new Value now.
+	 * @param string|array|bool $old_value Value at the time of the block.
+	 * @param string|array|bool $new_value Value now.
 	 * @return string HTML.
 	 */
-	private static function compare( $key, $old, $new ) {
+	private static function compare( $key, $old_value, $new_value ) {
 		if ( 'drawing' === $key ) {
 			$html = '';
-			foreach ( array( 'del' => $old, 'ins' => $new ) as $tag => $design ) {
+			foreach ( array(
+				'del' => $old_value,
+				'ins' => $new_value,
+			) as $tag => $design ) {
 				$html .= $design ? sprintf( '<%1$s class="fictop-review-drawing">%2$s</%1$s> ', $tag, Fictop_Auto_Cover::draw_design( $design, '' ) ) : '';
 			}
 			return '<p>' . $html . '</p>';
 		}
 
-		if ( is_array( $old ) ) {
-			$parts = array_map( 'esc_html', array_intersect( $old, $new ) );
-			foreach ( array_diff( $old, $new ) as $name ) {
+		if ( is_array( $old_value ) ) {
+			$parts = array_map( 'esc_html', array_intersect( $old_value, $new_value ) );
+			foreach ( array_diff( $old_value, $new_value ) as $name ) {
 				$parts[] = '<del>' . esc_html( $name ) . '</del>';
 			}
-			foreach ( array_diff( $new, $old ) as $name ) {
+			foreach ( array_diff( $new_value, $old_value ) as $name ) {
 				$parts[] = '<ins>+ ' . esc_html( $name ) . '</ins>';
 			}
 			return '<p>' . implode( ', ', $parts ) . '</p>';
@@ -532,27 +541,30 @@ class Fictop_Block_Review {
 
 		if ( 'cover' === $key ) {
 			$html = '';
-			foreach ( array( 'del' => $old, 'ins' => $new ) as $tag => $url ) {
+			foreach ( array(
+				'del' => $old_value,
+				'ins' => $new_value,
+			) as $tag => $url ) {
 				$html .= '' === $url ? '' : sprintf( '<%1$s><a href="%2$s" target="_blank" rel="noopener noreferrer"><img src="%2$s" alt="%3$s"></a></%1$s> ', $tag, esc_url( $url ), 'del' === $tag ? esc_attr__( 'Previous image', 'fictopolis' ) : esc_attr__( 'New image', 'fictopolis' ) );
 			}
 			return '<p>' . $html . '</p>';
 		}
 
 		if ( ! in_array( $key, array( 'summary', 'notes', 'text' ), true ) ) {
-			if ( is_bool( $old ) ) {
-				$old = $old ? __( 'Yes', 'fictopolis' ) : __( 'No', 'fictopolis' );
-				$new = $new ? __( 'Yes', 'fictopolis' ) : __( 'No', 'fictopolis' );
+			if ( is_bool( $old_value ) ) {
+				$old_value = $old_value ? __( 'Yes', 'fictopolis' ) : __( 'No', 'fictopolis' );
+				$new_value = $new_value ? __( 'Yes', 'fictopolis' ) : __( 'No', 'fictopolis' );
 			}
 			if ( 'licence' === $key ) {
-				$old = Fictop_Licence::get_label( $old );
-				$new = Fictop_Licence::get_label( $new );
+				$old_value = Fictop_Licence::get_label( $old_value );
+				$new_value = Fictop_Licence::get_label( $new_value );
 			}
-			return '<p>' . ( '' === $old ? '' : '<del>' . esc_html( $old ) . '</del> ' ) . ( '' === $new ? '' : '<ins>' . esc_html( $new ) . '</ins>' ) . '</p>';
+			return '<p>' . ( '' === $old_value ? '' : '<del>' . esc_html( $old_value ) . '</del> ' ) . ( '' === $new_value ? '' : '<ins>' . esc_html( $new_value ) . '</ins>' ) . '</p>';
 		}
 
-		$old = self::get_plain_text( $old );
-		$new = self::get_plain_text( $new );
-		if ( $old === $new ) {
+		$old_value = self::get_plain_text( $old_value );
+		$new_value = self::get_plain_text( $new_value );
+		if ( $old_value === $new_value ) {
 			return '<p>' . esc_html__( 'Only the formatting changed.', 'fictopolis' ) . '</p>';
 		}
 
@@ -563,9 +575,17 @@ class Fictop_Block_Review {
 				'trailing_context_lines' => 1,
 			)
 		);
-		$html     = $renderer->render( new Text_Diff( 'auto', array( explode( "\n", $old ), explode( "\n", $new ) ) ) );
+		$html     = $renderer->render( new Text_Diff( 'auto', array( explode( "\n", $old_value ), explode( "\n", $new_value ) ) ) );
 
-		return '<div class="fictop-review-text">' . nl2br( wp_kses( trim( $html ), array( 'ins' => array(), 'del' => array() ) ) ) . '</div>';
+		return '<div class="fictop-review-text">' . nl2br(
+			wp_kses(
+				trim( $html ),
+				array(
+					'ins' => array(),
+					'del' => array(),
+				)
+			)
+		) . '</div>';
 	}
 
 	/**
@@ -655,7 +675,7 @@ class Fictop_Block_Review {
 		$lines     = array();
 
 		if ( $requested ) {
-			$title   = __( 'Waiting for the moderators', 'fictopolis' );
+			$title = __( 'Waiting for the moderators', 'fictopolis' );
 			/* translators: %s: date and time */
 			$lines[] = esc_html( sprintf( __( 'You asked for a new review on %s. You can keep correcting: the moderators always see the last version you saved.', 'fictopolis' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $requested ) ) );
 		} else {

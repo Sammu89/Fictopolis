@@ -78,33 +78,33 @@ class Fictop_Post_Types {
 		);
 
 		// Get dynamic story path
-		$base_slug = get_option( 'fictop_base_slug', 'fanfiction' );
+		$base_slug  = get_option( 'fictop_base_slug', 'fanfiction' );
 		$story_path = get_option( 'fictop_story_path', 'stories' );
 
 		$args = array(
-			'labels'             => $labels,
-			'description'        => __( 'Fanfiction stories', 'fictopolis' ),
-			'public'             => true,
-			'publicly_queryable' => true,
-			'show_ui'            => false,
-			'show_in_menu'       => false,
-			'query_var'          => true,
-			'rewrite'            => array(
+			'labels'              => $labels,
+			'description'         => __( 'Fanfiction stories', 'fictopolis' ),
+			'public'              => true,
+			'publicly_queryable'  => true,
+			'show_ui'             => false,
+			'show_in_menu'        => false,
+			'query_var'           => true,
+			'rewrite'             => array(
 				'slug'       => $base_slug . '/' . $story_path,
 				'with_front' => false,
 				'feeds'      => true,
 				'pages'      => true,
 			),
-			'capability_type'    => array( 'fictopolis_story', 'fictopolis_stories' ),
-			'map_meta_cap'       => true,
-			'has_archive'        => false,
-			'hierarchical'       => true,
-			'menu_position'      => 5,
-			'menu_icon'          => 'dashicons-book',
-			'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields', 'comments', 'revisions' ),
+			'capability_type'     => array( 'fictopolis_story', 'fictopolis_stories' ),
+			'map_meta_cap'        => true,
+			'has_archive'         => false,
+			'hierarchical'        => true,
+			'menu_position'       => 5,
+			'menu_icon'           => 'dashicons-book',
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'custom-fields', 'comments', 'revisions' ),
 			'exclude_from_search' => true,
 			// Core REST routes ignore blocks and hidden parent stories.
-			'show_in_rest'       => false,
+			'show_in_rest'        => false,
 		);
 
 		register_post_type( 'fictopolis_story', $args );
@@ -140,33 +140,33 @@ class Fictop_Post_Types {
 		);
 
 		// Get dynamic story path
-		$base_slug = get_option( 'fictop_base_slug', 'fanfiction' );
+		$base_slug  = get_option( 'fictop_base_slug', 'fanfiction' );
 		$story_path = get_option( 'fictop_story_path', 'stories' );
 
 		$args = array(
-			'labels'             => $labels,
-			'description'        => __( 'Fanfiction story chapters', 'fictopolis' ),
-			'public'             => true,
-			'publicly_queryable' => true,
-			'show_ui'            => false,
-			'show_in_menu'       => false,
-			'query_var'          => true,
-			'rewrite'            => array(
+			'labels'              => $labels,
+			'description'         => __( 'Fanfiction story chapters', 'fictopolis' ),
+			'public'              => true,
+			'publicly_queryable'  => true,
+			'show_ui'             => false,
+			'show_in_menu'        => false,
+			'query_var'           => true,
+			'rewrite'             => array(
 				'slug'       => $base_slug . '/' . $story_path . '/%fictopolis_story%',
 				'with_front' => false,
 				'feeds'      => false,
 				'pages'      => false,
 			),
-			'capability_type'    => array( 'fictopolis_chapter', 'fictopolis_chapters' ),
-			'map_meta_cap'       => true,
-			'has_archive'        => false,
-			'hierarchical'       => true,
-			'menu_position'      => null,
-			'menu_icon'          => 'dashicons-media-document',
-			'supports'           => array( 'title', 'editor', 'custom-fields', 'page-attributes', 'comments', 'revisions' ),
+			'capability_type'     => array( 'fictopolis_chapter', 'fictopolis_chapters' ),
+			'map_meta_cap'        => true,
+			'has_archive'         => false,
+			'hierarchical'        => true,
+			'menu_position'       => null,
+			'menu_icon'           => 'dashicons-media-document',
+			'supports'            => array( 'title', 'editor', 'custom-fields', 'page-attributes', 'comments', 'revisions' ),
 			'exclude_from_search' => true,
 			// Core REST routes ignore blocks and hidden parent stories.
-			'show_in_rest'       => false,
+			'show_in_rest'        => false,
 		);
 
 		register_post_type( 'fictopolis_chapter', $args );

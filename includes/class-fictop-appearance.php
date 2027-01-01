@@ -327,8 +327,10 @@ class Fictop_Appearance {
 	 */
 	public static function lighten_until_readable( $color ) {
 		$result = $color;
-		for ( $amount = 5; $amount <= 100 && self::get_contrast( $result, self::TEXT_COLOR ) < self::TEXT_CONTRAST; $amount += 5 ) {
-			$result = self::mix( $color, '#ffffff', $amount / 100 );
+		$amount = 5;
+		while ( $amount <= 100 && self::get_contrast( $result, self::TEXT_COLOR ) < self::TEXT_CONTRAST ) {
+			$result  = self::mix( $color, '#ffffff', $amount / 100 );
+			$amount += 5;
 		}
 
 		return $result;
@@ -343,8 +345,10 @@ class Fictop_Appearance {
 	 */
 	public static function darken_until_readable( $color, $background ) {
 		$result = $color;
-		for ( $amount = 5; $amount <= 100 && self::get_contrast( $result, $background ) < 4.6; $amount += 5 ) {
-			$result = self::mix( $color, '#000000', $amount / 100 );
+		$amount = 5;
+		while ( $amount <= 100 && self::get_contrast( $result, $background ) < 4.6 ) {
+			$result  = self::mix( $color, '#000000', $amount / 100 );
+			$amount += 5;
 		}
 
 		return $result;

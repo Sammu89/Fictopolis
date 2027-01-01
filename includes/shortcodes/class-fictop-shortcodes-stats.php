@@ -81,14 +81,14 @@ class Fictop_Shortcodes_Stats {
 
 		$rating_data = Fictop_Interactions::get_story_rating( $story_id );
 
-		if ( ! $rating_data || $rating_data->total_votes === 0 ) {
+		if ( ! $rating_data || 0 === $rating_data->total_votes ) {
 			return '<div class="fictop-story-rating-display fictop-no-ratings"><p>' . esc_html__( 'No ratings yet', 'fictopolis' ) . '</p></div>';
 		}
 
 		$rating = $rating_data->average_rating;
-		$count = $rating_data->total_votes;
+		$count  = $rating_data->total_votes;
 
-		$output = '<div class="fictop-story-rating-display" data-avg="' . esc_attr( $rating ) . '" data-count="' . esc_attr( $count ) . '">';
+		$output  = '<div class="fictop-story-rating-display" data-avg="' . esc_attr( $rating ) . '" data-count="' . esc_attr( $count ) . '">';
 		$output .= '<span class="fictop-rating-average">' . esc_html( number_format_i18n( $rating, 1 ) ) . '</span>';
 		$output .= Fictop_Interactions::get_star_icon_html( 'full' );
 		$output .= '<span class="fictop-rating-count">(' . esc_html( number_format_i18n( $count ) ) . ')</span>';
@@ -127,14 +127,14 @@ class Fictop_Shortcodes_Stats {
 			return '<div class="fictop-top-rated fictop-empty-state"><p>' . esc_html__( 'No rated stories found.', 'fictopolis' ) . '</p></div>';
 		}
 
-		$output = '<div class="fictop-top-rated" role="region" aria-label="' . esc_attr__( 'Top rated stories', 'fictopolis' ) . '">';
+		$output  = '<div class="fictop-top-rated" role="region" aria-label="' . esc_attr__( 'Top rated stories', 'fictopolis' ) . '">';
 		$output .= '<h3>' . esc_html__( 'Top Rated Stories', 'fictopolis' ) . '</h3>';
 		$output .= '<div class="fictop-story-cards">';
 
 		foreach ( $stories as $story_data ) {
 			$story_id = $story_data['story_id'];
-			$rating = $story_data['rating'];
-			$count = $story_data['count'];
+			$rating   = $story_data['rating'];
+			$count    = $story_data['count'];
 
 			$story = get_post( $story_id );
 			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
@@ -232,24 +232,23 @@ class Fictop_Shortcodes_Stats {
 		$atts = Fictop_Shortcodes::sanitize_atts(
 			$atts,
 			array(
-				'limit'         => 10,
+				'limit'       => 10,
 				'min_follows' => 1,
-				'timeframe'     => 'all-time',
+				'timeframe'   => 'all-time',
 			),
 			'fictopolis-most-followed-stories'
 		);
 
 		// Build transient cache key including timeframe
 		$cache_key = 'fictop_most_followed_' . absint( $atts['limit'] ) . '_' . sanitize_key( $atts['timeframe'] );
-		$stories = get_transient( $cache_key );
+		$stories   = get_transient( $cache_key );
 
 		if ( false === $stories ) {
 			global $wpdb;
-			$table_name = $wpdb->prefix . 'fictop_interactions';
 
 			// Calculate date filter based on timeframe
 			$date_filter = '';
-			$timeframe = sanitize_key( $atts['timeframe'] );
+			$timeframe   = sanitize_key( $atts['timeframe'] );
 
 			if ( 'all-time' !== $timeframe ) {
 				$date_threshold = self::get_date_threshold( $timeframe );
@@ -261,16 +260,16 @@ class Fictop_Shortcodes_Stats {
 			// Query for most followed stories with optional timeframe filter
 			$query = $wpdb->prepare(
 				"SELECT b.chapter_id AS story_id, COUNT(b.id) as follow_count
-				FROM {$table_name} b
+				FROM {$wpdb->prefix}fictop_interactions b
 				INNER JOIN {$wpdb->posts} p ON b.chapter_id = p.ID
 				WHERE b.interaction_type = 'follow'
 				AND p.post_type = 'fictopolis_story'
-				AND p.post_status = 'publish'
-				{$date_filter}
-				GROUP BY b.chapter_id
+				AND p.post_status = 'publish'"
+				. $date_filter // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Empty, or prepared above.
+				. ' GROUP BY b.chapter_id
 				HAVING follow_count >= %d
 				ORDER BY follow_count DESC
-				LIMIT %d",
+				LIMIT %d',
 				absint( $atts['min_follows'] ),
 				absint( $atts['limit'] )
 			);
@@ -288,18 +287,18 @@ class Fictop_Shortcodes_Stats {
 
 		// Build timeframe heading
 		$timeframe_label = self::get_timeframe_label( $atts['timeframe'] );
-		$heading = sprintf(
+		$heading         = sprintf(
 			/* translators: %s: timeframe label */
 			esc_html__( 'Most Followed Stories %s', 'fictopolis' ),
 			$timeframe_label
 		);
 
-		$output = '<div class="fictop-most-followed" role="region" aria-label="' . esc_attr( $heading ) . '">';
+		$output  = '<div class="fictop-most-followed" role="region" aria-label="' . esc_attr( $heading ) . '">';
 		$output .= '<h3>' . esc_html( $heading ) . '</h3>';
 		$output .= '<div class="fictop-story-cards">';
 
 		foreach ( $stories as $story_data ) {
-			$story_id = $story_data->story_id;
+			$story_id     = $story_data->story_id;
 			$follow_count = $story_data->follow_count;
 
 			$story = get_post( $story_id );
@@ -386,7 +385,7 @@ class Fictop_Shortcodes_Stats {
 		$stories = array_values(
 			array_filter(
 				(array) $stories,
-				function( $story_data ) use ( $atts ) {
+				function ( $story_data ) use ( $atts ) {
 					return isset( $story_data['views'] ) && absint( $story_data['views'] ) >= absint( $atts['min_views'] );
 				}
 			)
@@ -396,13 +395,13 @@ class Fictop_Shortcodes_Stats {
 			return '<div class="fictop-most-viewed fictop-empty-state"><p>' . esc_html__( 'No viewed stories found.', 'fictopolis' ) . '</p></div>';
 		}
 
-		$output = '<div class="fictop-most-viewed">';
+		$output  = '<div class="fictop-most-viewed">';
 		$output .= '<h3>' . esc_html__( 'Most Viewed Stories', 'fictopolis' ) . '</h3>';
 		$output .= '<div class="fictop-story-cards">';
 
 		foreach ( $stories as $story_data ) {
 			$story_id = $story_data['story_id'];
-			$views = $story_data['views'];
+			$views    = $story_data['views'];
 
 			$story = get_post( $story_id );
 			if ( ! $story || ! fictop_is_story_publicly_visible( $story_id ) ) {
@@ -443,7 +442,7 @@ class Fictop_Shortcodes_Stats {
 			return '<div class="fictop-trending fictop-empty-state"><p>' . esc_html__( 'No trending stories found.', 'fictopolis' ) . '</p></div>';
 		}
 
-		$output = '<div class="fictop-trending">';
+		$output  = '<div class="fictop-trending">';
 		$output .= '<h3>' . esc_html__( 'Trending Stories', 'fictopolis' ) . '</h3>';
 		$output .= '<div class="fictop-story-cards">';
 
@@ -453,7 +452,7 @@ class Fictop_Shortcodes_Stats {
 				continue;
 			}
 
-			$views = Fictop_Interactions::get_story_views( $story_id );
+			$views   = Fictop_Interactions::get_story_views( $story_id );
 			$output .= self::render_story_card( $story, null, null, null, $views );
 		}
 
@@ -482,7 +481,7 @@ class Fictop_Shortcodes_Stats {
 		$chapter_count = Fictop_Shortcodes_Author::get_total_chapters( $author_id );
 		$total_views   = Fictop_Shortcodes_Author::get_total_views( $author_id );
 
-		$output = '<div class="fictop-author-stats" role="region" aria-label="' . esc_attr__( 'Author statistics', 'fictopolis' ) . '">';
+		$output  = '<div class="fictop-author-stats" role="region" aria-label="' . esc_attr__( 'Author statistics', 'fictopolis' ) . '">';
 		$output .= '<h3>' . esc_html__( 'Author Statistics', 'fictopolis' ) . '</h3>';
 		$output .= '<div class="fictop-stats-grid">';
 
@@ -519,12 +518,12 @@ class Fictop_Shortcodes_Stats {
 	 * @return string Story card HTML.
 	 */
 	private static function render_story_card( $story, $rating = null, $rating_count = null, $follow_count = null, $views = null ) {
-		$story_url = get_permalink( $story->ID );
-		$author_id = $story->post_author;
+		$story_url   = get_permalink( $story->ID );
+		$author_id   = $story->post_author;
 		$author_name = get_the_author_meta( 'display_name', $author_id );
-		$author_url = fictop_get_user_profile_url( $author_id );
+		$author_url  = fictop_get_user_profile_url( $author_id );
 
-		$output = '<div class="fictop-story-card">';
+		$output  = '<div class="fictop-story-card">';
 		$output .= '<h4><a href="' . esc_url( $story_url ) . '">' . esc_html( $story->post_title ) . '</a></h4>';
 		$output .= '<p class="fictop-author">' . sprintf(
 			/* translators: %s: user name */
@@ -571,10 +570,10 @@ class Fictop_Shortcodes_Stats {
 	 * @return string Story card HTML.
 	 */
 	private static function render_story_card_with_thumbnail( $story, $rating = null, $rating_count = null, $follow_count = null, $views = null, $thumbnail = '' ) {
-		$story_url = get_permalink( $story->ID );
-		$author_id = $story->post_author;
+		$story_url   = get_permalink( $story->ID );
+		$author_id   = $story->post_author;
 		$author_name = get_the_author_meta( 'display_name', $author_id );
-		$author_url = fictop_get_user_profile_url( $author_id );
+		$author_url  = fictop_get_user_profile_url( $author_id );
 
 		$output = '<div class="fictop-story-card">';
 

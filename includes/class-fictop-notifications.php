@@ -27,29 +27,29 @@ class Fictop_Notifications {
 	/**
 	 * Notification type constants
 	 */
-	const TYPE_NEW_COMMENT = 'new_comment';
-	const TYPE_NEW_CHAPTER = 'new_chapter';
-	const TYPE_NEW_STORY = 'new_story';
-	const TYPE_COMMENT_REPLY = 'comment_reply';
-	const TYPE_STORY_UPDATE = 'story_update';
-	const TYPE_COAUTHOR_INVITE = 'coauthor_invite';
-	const TYPE_COAUTHOR_ACCEPTED = 'coauthor_accepted';
-	const TYPE_COAUTHOR_REFUSED = 'coauthor_refused';
-	const TYPE_COAUTHOR_REMOVED = 'coauthor_removed';
-	const TYPE_COAUTHOR_DISABLED = 'coauthor_disabled';
-	const TYPE_COAUTHOR_ENABLED = 'coauthor_enabled';
-	const TYPE_SERIES_INVITE = 'series_invite';
-	const TYPE_SERIES_UPDATE = 'series_update';
-	const TYPE_SERIES_STORY = 'series_story';
-	const TYPE_CHAPTER_UPDATE = 'chapter_update';
-	const TYPE_STORY_STATUS_CHANGE = 'story_status_change';
-	const TYPE_USER_BANNED = 'user_banned';
-	const TYPE_USER_UNBANNED = 'user_unbanned';
-	const TYPE_MOD_CONTENT_BLOCKED = 'mod_content_blocked';
+	const TYPE_NEW_COMMENT           = 'new_comment';
+	const TYPE_NEW_CHAPTER           = 'new_chapter';
+	const TYPE_NEW_STORY             = 'new_story';
+	const TYPE_COMMENT_REPLY         = 'comment_reply';
+	const TYPE_STORY_UPDATE          = 'story_update';
+	const TYPE_COAUTHOR_INVITE       = 'coauthor_invite';
+	const TYPE_COAUTHOR_ACCEPTED     = 'coauthor_accepted';
+	const TYPE_COAUTHOR_REFUSED      = 'coauthor_refused';
+	const TYPE_COAUTHOR_REMOVED      = 'coauthor_removed';
+	const TYPE_COAUTHOR_DISABLED     = 'coauthor_disabled';
+	const TYPE_COAUTHOR_ENABLED      = 'coauthor_enabled';
+	const TYPE_SERIES_INVITE         = 'series_invite';
+	const TYPE_SERIES_UPDATE         = 'series_update';
+	const TYPE_SERIES_STORY          = 'series_story';
+	const TYPE_CHAPTER_UPDATE        = 'chapter_update';
+	const TYPE_STORY_STATUS_CHANGE   = 'story_status_change';
+	const TYPE_USER_BANNED           = 'user_banned';
+	const TYPE_USER_UNBANNED         = 'user_unbanned';
+	const TYPE_MOD_CONTENT_BLOCKED   = 'mod_content_blocked';
 	const TYPE_MOD_MESSAGE_UNBLOCKED = 'mod_message_unblocked';
-	const TYPE_MOD_MESSAGE_IGNORED = 'mod_message_ignored';
-	const TYPE_MOD_MESSAGE_DELETED = 'mod_message_deleted';
-	const TYPE_MOD_MESSAGE_REPLY = 'mod_message_reply';
+	const TYPE_MOD_MESSAGE_IGNORED   = 'mod_message_ignored';
+	const TYPE_MOD_MESSAGE_DELETED   = 'mod_message_deleted';
+	const TYPE_MOD_MESSAGE_REPLY     = 'mod_message_reply';
 
 	/**
 	 * Cron hook that announces a story or chapter to its followers.
@@ -175,15 +175,15 @@ class Fictop_Notifications {
 			return false;
 		}
 
-		$message     = sanitize_text_field( $message );
-		$persistent  = ! empty( $persistent ) ? 1 : 0;
+		$message    = sanitize_text_field( $message );
+		$persistent = ! empty( $persistent ) ? 1 : 0;
 
 		// Encode data as JSON
 		$data_json = ! empty( $data ) ? wp_json_encode( $data ) : null;
 
 		// Insert notification
 		$table_name = $wpdb->prefix . 'fictop_notifications';
-		$result = $wpdb->insert(
+		$result     = $wpdb->insert(
 			$table_name,
 			array(
 				'user_id'       => $user_id,
@@ -227,9 +227,7 @@ class Fictop_Notifications {
 			return array();
 		}
 
-		$table_name = $wpdb->prefix . 'fictop_notifications';
-
-		$sql = "SELECT * FROM {$table_name} WHERE user_id = %d";
+		$sql    = "SELECT * FROM {$wpdb->prefix}fictop_notifications WHERE user_id = %d";
 		$params = array( $user_id );
 
 		if ( $unread_only ) {
@@ -239,7 +237,7 @@ class Fictop_Notifications {
 		$sql .= ' ORDER BY created_at DESC';
 
 		if ( $limit > 0 ) {
-			$sql .= ' LIMIT %d OFFSET %d';
+			$sql     .= ' LIMIT %d OFFSET %d';
 			$params[] = absint( $limit );
 			$params[] = absint( $offset );
 		}
@@ -265,12 +263,12 @@ class Fictop_Notifications {
 			return 0;
 		}
 
-		$table_name = $wpdb->prefix . 'fictop_notifications';
-
-		$count = $wpdb->get_var( $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$table_name} WHERE user_id = %d AND is_read = 0",
-			$user_id
-		) );
+		$count = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_notifications WHERE user_id = %d AND is_read = 0",
+				$user_id
+			)
+		);
 
 		return absint( $count );
 	}
@@ -290,12 +288,12 @@ class Fictop_Notifications {
 			return 0;
 		}
 
-		$table_name = $wpdb->prefix . 'fictop_notifications';
-
-		$count = $wpdb->get_var( $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$table_name} WHERE user_id = %d",
-			$user_id
-		) );
+		$count = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_notifications WHERE user_id = %d",
+				$user_id
+			)
+		);
 
 		return absint( $count );
 	}
@@ -312,7 +310,7 @@ class Fictop_Notifications {
 		global $wpdb;
 
 		$notification_id = absint( $notification_id );
-		$user_id = absint( $user_id );
+		$user_id         = absint( $user_id );
 
 		if ( ! $notification_id || ! $user_id ) {
 			return false;
@@ -321,11 +319,13 @@ class Fictop_Notifications {
 		$table_name = $wpdb->prefix . 'fictop_notifications';
 
 		// Verify notification belongs to user
-		$notification = $wpdb->get_row( $wpdb->prepare(
-			"SELECT * FROM {$table_name} WHERE id = %d AND user_id = %d",
-			$notification_id,
-			$user_id
-		) );
+		$notification = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}fictop_notifications WHERE id = %d AND user_id = %d",
+				$notification_id,
+				$user_id
+			)
+		);
 
 		if ( ! $notification ) {
 			return false;
@@ -368,12 +368,11 @@ class Fictop_Notifications {
 			return;
 		}
 
-		$table_name   = $wpdb->prefix . 'fictop_notifications';
 		$story_pattern = '%' . $wpdb->esc_like( '"story_id":' . $story_id ) . '%';
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table_name} WHERE user_id = %d AND type = %s AND data LIKE %s",
+				"DELETE FROM {$wpdb->prefix}fictop_notifications WHERE user_id = %d AND type = %s AND data LIKE %s",
 				$user_id,
 				$type,
 				$story_pattern
@@ -399,11 +398,9 @@ class Fictop_Notifications {
 			return false;
 		}
 
-		$table_name = $wpdb->prefix . 'fictop_notifications';
-
 		$result = $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table_name} WHERE user_id = %d AND type NOT IN (%s, %s)",
+				"DELETE FROM {$wpdb->prefix}fictop_notifications WHERE user_id = %d AND type NOT IN (%s, %s)",
 				$user_id,
 				self::TYPE_COAUTHOR_INVITE,
 				self::TYPE_SERIES_INVITE
@@ -427,8 +424,7 @@ class Fictop_Notifications {
 		}
 
 		global $wpdb;
-		$table_name  = $wpdb->prefix . 'fictop_notifications';
-		$total_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table_name}" );
+		$total_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_notifications" );
 
 		if ( $total_count <= self::CLEANUP_MAX_ROWS ) {
 			self::release_cleanup_lock();
@@ -441,8 +437,8 @@ class Fictop_Notifications {
 		$time_budget   = self::get_cleanup_time_budget_seconds();
 
 		while ( $excess > 0 && ( microtime( true ) - $start ) < $time_budget ) {
-			$batch         = min( self::CLEANUP_BATCH_SIZE, $excess );
-			$deleted       = self::delete_oldest_notifications_batch( $batch );
+			$batch          = min( self::CLEANUP_BATCH_SIZE, $excess );
+			$deleted        = self::delete_oldest_notifications_batch( $batch );
 			$total_deleted += $deleted;
 			$excess        -= $deleted;
 
@@ -474,12 +470,11 @@ class Fictop_Notifications {
 	private static function delete_oldest_notifications_batch( $limit ) {
 		global $wpdb;
 
-		$table_name = $wpdb->prefix . 'fictop_notifications';
-		$limit      = max( 1, absint( $limit ) );
+		$limit = max( 1, absint( $limit ) );
 
 		$result = $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table_name} WHERE is_persistent = 0 ORDER BY id ASC LIMIT %d",
+				"DELETE FROM {$wpdb->prefix}fictop_notifications WHERE is_persistent = 0 ORDER BY id ASC LIMIT %d",
 				$limit
 			)
 		);
@@ -497,7 +492,7 @@ class Fictop_Notifications {
 	 */
 	public static function schedule_cleanup_cron() {
 		// Get configured cron hour from settings (default: 3 AM)
-		$settings = get_option( 'fictop_settings', array() );
+		$settings  = get_option( 'fictop_settings', array() );
 		$cron_hour = isset( $settings['cron_hour'] ) ? absint( $settings['cron_hour'] ) : 3;
 		$cron_hour = min( 23, max( 0, $cron_hour ) );
 
@@ -584,7 +579,7 @@ class Fictop_Notifications {
 	 * @return int Seconds.
 	 */
 	private static function get_cleanup_time_budget_seconds() {
-		$budget = self::CLEANUP_MAX_RUNTIME_SECONDS;
+		$budget   = self::CLEANUP_MAX_RUNTIME_SECONDS;
 		$max_exec = (int) ini_get( 'max_execution_time' );
 		if ( $max_exec > 0 ) {
 			$budget = max( 10, min( $budget, $max_exec - 5 ) );
@@ -602,29 +597,29 @@ class Fictop_Notifications {
 	 */
 	public static function get_notification_types() {
 		return array(
-			self::TYPE_NEW_COMMENT => __( 'New Comment', 'fictopolis' ),
-			self::TYPE_NEW_CHAPTER => __( 'New Chapter', 'fictopolis' ),
-			self::TYPE_NEW_STORY => __( 'New Story', 'fictopolis' ),
-			self::TYPE_COMMENT_REPLY => __( 'Comment Reply', 'fictopolis' ),
-			self::TYPE_STORY_UPDATE => __( 'Story Update', 'fictopolis' ),
-			self::TYPE_COAUTHOR_INVITE => __( 'Co-Author Invite', 'fictopolis' ),
-			self::TYPE_COAUTHOR_ACCEPTED => __( 'Co-Author Accepted', 'fictopolis' ),
-			self::TYPE_COAUTHOR_REFUSED => __( 'Co-Author Refused', 'fictopolis' ),
-			self::TYPE_COAUTHOR_REMOVED => __( 'Co-Author Removed', 'fictopolis' ),
-			self::TYPE_COAUTHOR_DISABLED => __( 'Co-Authors Disabled', 'fictopolis' ),
-			self::TYPE_COAUTHOR_ENABLED => __( 'Co-Authors Enabled', 'fictopolis' ),
-			self::TYPE_SERIES_INVITE => __( 'Series Invite', 'fictopolis' ),
-			self::TYPE_SERIES_UPDATE => __( 'Series Update', 'fictopolis' ),
-			self::TYPE_SERIES_STORY => __( 'New Story in a Series', 'fictopolis' ),
-			self::TYPE_CHAPTER_UPDATE => __( 'Chapter Update', 'fictopolis' ),
-			self::TYPE_STORY_STATUS_CHANGE => __( 'Story Status Change', 'fictopolis' ),
-			self::TYPE_USER_BANNED => __( 'Account Suspended', 'fictopolis' ),
-			self::TYPE_USER_UNBANNED => __( 'Account Reinstated', 'fictopolis' ),
-			self::TYPE_MOD_CONTENT_BLOCKED => __( 'Content Blocked', 'fictopolis' ),
+			self::TYPE_NEW_COMMENT           => __( 'New Comment', 'fictopolis' ),
+			self::TYPE_NEW_CHAPTER           => __( 'New Chapter', 'fictopolis' ),
+			self::TYPE_NEW_STORY             => __( 'New Story', 'fictopolis' ),
+			self::TYPE_COMMENT_REPLY         => __( 'Comment Reply', 'fictopolis' ),
+			self::TYPE_STORY_UPDATE          => __( 'Story Update', 'fictopolis' ),
+			self::TYPE_COAUTHOR_INVITE       => __( 'Co-Author Invite', 'fictopolis' ),
+			self::TYPE_COAUTHOR_ACCEPTED     => __( 'Co-Author Accepted', 'fictopolis' ),
+			self::TYPE_COAUTHOR_REFUSED      => __( 'Co-Author Refused', 'fictopolis' ),
+			self::TYPE_COAUTHOR_REMOVED      => __( 'Co-Author Removed', 'fictopolis' ),
+			self::TYPE_COAUTHOR_DISABLED     => __( 'Co-Authors Disabled', 'fictopolis' ),
+			self::TYPE_COAUTHOR_ENABLED      => __( 'Co-Authors Enabled', 'fictopolis' ),
+			self::TYPE_SERIES_INVITE         => __( 'Series Invite', 'fictopolis' ),
+			self::TYPE_SERIES_UPDATE         => __( 'Series Update', 'fictopolis' ),
+			self::TYPE_SERIES_STORY          => __( 'New Story in a Series', 'fictopolis' ),
+			self::TYPE_CHAPTER_UPDATE        => __( 'Chapter Update', 'fictopolis' ),
+			self::TYPE_STORY_STATUS_CHANGE   => __( 'Story Status Change', 'fictopolis' ),
+			self::TYPE_USER_BANNED           => __( 'Account Suspended', 'fictopolis' ),
+			self::TYPE_USER_UNBANNED         => __( 'Account Reinstated', 'fictopolis' ),
+			self::TYPE_MOD_CONTENT_BLOCKED   => __( 'Content Blocked', 'fictopolis' ),
 			self::TYPE_MOD_MESSAGE_UNBLOCKED => __( 'Content Unblocked', 'fictopolis' ),
-			self::TYPE_MOD_MESSAGE_IGNORED => __( 'Moderation Message Closed', 'fictopolis' ),
-			self::TYPE_MOD_MESSAGE_DELETED => __( 'Moderation Message Deleted', 'fictopolis' ),
-			self::TYPE_MOD_MESSAGE_REPLY => __( 'Moderation Reply', 'fictopolis' ),
+			self::TYPE_MOD_MESSAGE_IGNORED   => __( 'Moderation Message Closed', 'fictopolis' ),
+			self::TYPE_MOD_MESSAGE_DELETED   => __( 'Moderation Message Deleted', 'fictopolis' ),
+			self::TYPE_MOD_MESSAGE_REPLY     => __( 'Moderation Reply', 'fictopolis' ),
 		);
 	}
 
@@ -638,7 +633,7 @@ class Fictop_Notifications {
 	 * @return string Relative time string.
 	 */
 	public static function get_relative_time( $timestamp ) {
-		$time_diff = current_time( 'timestamp' ) - strtotime( $timestamp );
+		$time_diff = strtotime( current_time( 'mysql' ) ) - strtotime( $timestamp );
 
 		if ( $time_diff < 60 ) {
 			return __( 'Just now', 'fictopolis' );
@@ -683,13 +678,12 @@ class Fictop_Notifications {
 			return 0;
 		}
 
-		$message = sanitize_text_field( $message );
-		$data_json = ! empty( $data ) ? wp_json_encode( $data ) : null;
+		$message    = sanitize_text_field( $message );
+		$data_json  = ! empty( $data ) ? wp_json_encode( $data ) : null;
 		$created_at = current_time( 'mysql' );
 
 		// Build multi-row INSERT query
-		$table_name = $wpdb->prefix . 'fictop_notifications';
-		$values = array();
+		$values       = array();
 		$placeholders = array();
 
 		foreach ( $user_ids as $user_id ) {
@@ -699,11 +693,11 @@ class Fictop_Notifications {
 			}
 
 			$placeholders[] = '(%d, %s, %s, %s, 0, %s)';
-			$values[] = $user_id;
-			$values[] = $type;
-			$values[] = $message;
-			$values[] = $data_json;
-			$values[] = $created_at;
+			$values[]       = $user_id;
+			$values[]       = $type;
+			$values[]       = $message;
+			$values[]       = $data_json;
+			$values[]       = $created_at;
 		}
 
 		if ( empty( $placeholders ) ) {
@@ -711,7 +705,7 @@ class Fictop_Notifications {
 		}
 
 		// Execute multi-row INSERT
-		$sql = "INSERT INTO {$table_name} (user_id, type, message, data, is_read, created_at) VALUES " . implode( ', ', $placeholders );
+		$sql = "INSERT INTO {$wpdb->prefix}fictop_notifications (user_id, type, message, data, is_read, created_at) VALUES " . implode( ', ', $placeholders );
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$result = $wpdb->query( $wpdb->prepare( $sql, $values ) );
 
@@ -804,14 +798,14 @@ class Fictop_Notifications {
 
 			case self::TYPE_NEW_CHAPTER:
 				/* translators: 1: author name, 2: chapter label, 3: story title */
-				$message = sprintf( __( '%1$s published %2$s in "%3$s"', 'fictopolis' ), $variables['author_name'], $variables['chapter_title'], $variables['story_title'] );
+				$message            = sprintf( __( '%1$s published %2$s in "%3$s"', 'fictopolis' ), $variables['author_name'], $variables['chapter_title'], $variables['story_title'] );
 				$data['chapter_id'] = $post_id;
 				break;
 
 			case self::TYPE_CHAPTER_UPDATE:
 				/* translators: 1: chapter label, 2: story title */
-				$message  = sprintf( __( '%1$s of "%2$s" has been updated', 'fictopolis' ), $variables['chapter_title'], $variables['story_title'] );
-				$user_ids = array_merge( $user_ids, Fictop_Follows::get_post_follower_user_ids( $post_id, $author_id ) );
+				$message            = sprintf( __( '%1$s of "%2$s" has been updated', 'fictopolis' ), $variables['chapter_title'], $variables['story_title'] );
+				$user_ids           = array_merge( $user_ids, Fictop_Follows::get_post_follower_user_ids( $post_id, $author_id ) );
 				$data['chapter_id'] = $post_id;
 				break;
 
@@ -855,7 +849,7 @@ class Fictop_Notifications {
 				'fields'         => 'ids',
 				'orderby'        => 'ID',
 				'order'          => 'ASC',
-				'meta_query'     => array(
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
 					array(
 						'key'     => self::ANNOUNCED_META,
 						'compare' => 'NOT EXISTS',
@@ -887,7 +881,7 @@ class Fictop_Notifications {
 
 		$post_title = wp_specialchars_decode( $post->post_title, ENT_QUOTES );
 
-		$commenter = get_userdata( $comment->user_id );
+		$commenter      = get_userdata( $comment->user_id );
 		$commenter_name = $commenter ? $commenter->display_name : $comment->comment_author;
 
 		$data = array(
@@ -911,7 +905,7 @@ class Fictop_Notifications {
 			$parent_comment = get_comment( $comment->comment_parent );
 			if ( $parent_comment && $parent_comment->user_id > 0 ) {
 				// Don't notify if replying to own comment
-				if ( $parent_comment->user_id != $comment->user_id ) {
+				if ( (int) $parent_comment->user_id !== (int) $comment->user_id ) {
 					$reply_message = sprintf(
 						/* translators: 1: commenter name, 2: post title */
 						__( '%1$s replied to your comment on "%2$s"', 'fictopolis' ),
@@ -929,7 +923,7 @@ class Fictop_Notifications {
 		// 2. Notify the post author (story/chapter author) of ALL comments on their content
 		// Don't notify author of their own comments
 		// Don't notify if already notified as parent comment author
-		if ( $post->post_author > 0 && $post->post_author != $comment->user_id && ! in_array( (int) $post->post_author, $notified_users, true ) ) {
+		if ( $post->post_author > 0 && (int) $post->post_author !== (int) $comment->user_id && ! in_array( (int) $post->post_author, $notified_users, true ) ) {
 			$author_message = sprintf(
 				/* translators: 1: commenter name, 2: post title */
 				__( '%1$s commented on "%2$s"', 'fictopolis' ),

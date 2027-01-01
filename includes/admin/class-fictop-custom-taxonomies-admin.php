@@ -324,17 +324,15 @@ class Fictop_Custom_Taxonomies_Admin {
 	 * @return array
 	 */
 	private static function get_submitted_taxonomy() {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- check_form() runs before.
-		$type = isset( $_POST['taxonomy_selection_type'] ) && 'multi' === $_POST['taxonomy_selection_type'] ? 'multi' : 'single';
+		$type = isset( $_POST['taxonomy_selection_type'] ) && 'multi' === $_POST['taxonomy_selection_type'] ? 'multi' : 'single'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() runs before.
 		$data = array(
-			'name'           => isset( $_POST['taxonomy_name'] ) ? ucfirst( sanitize_text_field( wp_unslash( $_POST['taxonomy_name'] ) ) ) : '',
+			'name'           => isset( $_POST['taxonomy_name'] ) ? ucfirst( sanitize_text_field( wp_unslash( $_POST['taxonomy_name'] ) ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() runs before.
 			'selection_type' => $type,
-			'is_searchable'  => ! empty( $_POST['taxonomy_is_searchable'] ),
+			'is_searchable'  => ! empty( $_POST['taxonomy_is_searchable'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() runs before.
 		);
-		if ( 'multi' === $type && isset( $_POST['taxonomy_display_format'] ) ) {
-			$data['display_format'] = sanitize_key( wp_unslash( $_POST['taxonomy_display_format'] ) );
+		if ( 'multi' === $type && isset( $_POST['taxonomy_display_format'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() runs before.
+			$data['display_format'] = sanitize_key( wp_unslash( $_POST['taxonomy_display_format'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() runs before.
 		}
-		// phpcs:enable
 		return $data;
 	}
 
@@ -364,7 +362,7 @@ class Fictop_Custom_Taxonomies_Admin {
 	public static function handle_update_taxonomy() {
 		Fictop_Classification_List::check_form( 'fictop_update_custom_taxonomy' );
 
-		$taxonomy = Fictop_Custom_Taxonomies::get_taxonomy_by_id( isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0 );
+		$taxonomy = Fictop_Custom_Taxonomies::get_taxonomy_by_id( isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		if ( ! $taxonomy ) {
 			Fictop_Classification_List::redirect( 'general', 'error', 'not_found' );
 		}
@@ -375,7 +373,7 @@ class Fictop_Custom_Taxonomies_Admin {
 			Fictop_Classification_List::redirect( $tab, 'error', 'missing_fields' );
 		}
 
-		$result = Fictop_Custom_Taxonomies::update_taxonomy( $taxonomy['id'], $data + array( 'is_active' => ! empty( $_POST['taxonomy_is_active'] ) ) );
+		$result = Fictop_Custom_Taxonomies::update_taxonomy( $taxonomy['id'], $data + array( 'is_active' => ! empty( $_POST['taxonomy_is_active'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		if ( is_wp_error( $result ) ) {
 			Fictop_Classification_List::redirect( $tab, 'error', $result->get_error_code() );
 		}
@@ -392,7 +390,7 @@ class Fictop_Custom_Taxonomies_Admin {
 	public static function handle_delete_taxonomy() {
 		Fictop_Classification_List::check_form( 'fictop_delete_custom_taxonomy' );
 
-		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0;
+		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 
 		if ( ! $taxonomy_id ) {
 			Fictop_Classification_List::redirect( 'general', 'error', 'missing_fields' );
@@ -420,9 +418,9 @@ class Fictop_Custom_Taxonomies_Admin {
 	public static function handle_add_term() {
 		Fictop_Classification_List::check_form( 'fictop_add_custom_term' );
 
-		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0;
-		$tab         = 'custom-' . ( isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '' );
-		$names       = isset( $_POST['term_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['term_names'] ) ) : '';
+		$taxonomy_id = isset( $_POST['taxonomy_id'] ) ? absint( $_POST['taxonomy_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$tab         = 'custom-' . ( isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$names       = isset( $_POST['term_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['term_names'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		$names       = array_filter( array_map( 'trim', preg_split( '/[,\r\n]+/', $names ) ), 'strlen' );
 		if ( ! $taxonomy_id || ! $names ) {
 			Fictop_Classification_List::redirect( $tab, 'error', 'missing_fields' );
@@ -445,11 +443,11 @@ class Fictop_Custom_Taxonomies_Admin {
 	 * @return void
 	 */
 	public static function handle_update_term() {
-		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0;
+		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		Fictop_Classification_List::check_form( 'fictop_update_custom_term' );
 
-		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
-		$name          = isset( $_POST['term_name'] ) ? sanitize_text_field( wp_unslash( $_POST['term_name'] ) ) : '';
+		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$name          = isset( $_POST['term_name'] ) ? sanitize_text_field( wp_unslash( $_POST['term_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 
 		if ( ! $term_id || '' === $name ) {
 			Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );
@@ -471,10 +469,10 @@ class Fictop_Custom_Taxonomies_Admin {
 	 * @return void
 	 */
 	public static function handle_delete_term() {
-		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0;
+		$term_id = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		Fictop_Classification_List::check_form( 'fictop_delete_custom_term' );
 
-		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : '';
+		$taxonomy_slug = isset( $_POST['taxonomy_slug'] ) ? sanitize_title( wp_unslash( $_POST['taxonomy_slug'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 
 		if ( ! $term_id ) {
 			Fictop_Classification_List::redirect( 'custom-' . $taxonomy_slug, 'error', 'missing_fields' );

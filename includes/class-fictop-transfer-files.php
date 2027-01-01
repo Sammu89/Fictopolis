@@ -122,8 +122,7 @@ class Fictop_Transfer_Files {
 		$folder = self::get_base_folder() . 'user-' . absint( $user_id ) . '/';
 		if ( ! is_dir( $folder ) && wp_mkdir_p( $folder ) ) {
 			// Other accounts of the same server may use the same temporary folder.
-			// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Some systems do not have permissions.
-			@chmod( self::get_base_folder(), 0700 );
+			@chmod( self::get_base_folder(), 0700 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Some systems do not have permissions.
 		}
 		self::deny_web_access();
 
@@ -141,8 +140,7 @@ class Fictop_Transfer_Files {
 	 */
 	public static function get_private_path( $prefix ) {
 		$path = self::get_folder( get_current_user_id() ) . sanitize_key( $prefix ) . '-' . bin2hex( random_bytes( 12 ) );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Writing to it reports the failure.
-		@touch( $path );
+		@touch( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_touch -- Writing to it later reports the failure.
 
 		return $path;
 	}
@@ -161,8 +159,7 @@ class Fictop_Transfer_Files {
 		foreach ( $files as $name => $content ) {
 			$path = self::get_base_folder() . $name;
 			if ( ! is_file( $path ) && is_dir( self::get_base_folder() ) ) {
-				// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Some systems do not have permissions.
-				@file_put_contents( $path, $content );
+				@file_put_contents( $path, $content ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A second protection, because the name of the folder is already a secret.
 			}
 		}
 	}
@@ -201,8 +198,7 @@ class Fictop_Transfer_Files {
 	 * @return int Bytes, 0 for a single file.
 	 */
 	public static function get_requested_part_bytes() {
-		// phpcs:ignore WordPress.Security.NonceVerification -- Checked before the export starts.
-		return isset( $_POST['part_size'] ) ? min( absint( $_POST['part_size'] ), 100000 ) * MB_IN_BYTES : 0;
+		return isset( $_POST['part_size'] ) ? min( absint( $_POST['part_size'] ), 100000 ) * MB_IN_BYTES : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked before the export starts.
 	}
 
 	/**
@@ -221,8 +217,7 @@ class Fictop_Transfer_Files {
 			Fictop_Export::send_file( $path, $name );
 		}
 
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions -- The result is checked.
-		if ( ! @rename( $path, self::get_export_path( $kind ) ) ) {
+		if ( ! @rename( $path, self::get_export_path( $kind ) ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- A private file of the server. The result is checked.
 			wp_delete_file( $path );
 			return self::get_write_error();
 		}
@@ -390,13 +385,12 @@ class Fictop_Transfer_Files {
 	 * @return array|WP_Error Result of the work.
 	 */
 	private static function run_alone( $path, $callback ) {
-		// phpcs:disable WordPress.WP.AlternativeFunctions
-		$lock = fopen( $path . '.lock', 'c' );
+		$lock = fopen( $path . '.lock', 'c' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- A lock between requests, which WP_Filesystem does not have.
 		if ( ! $lock ) {
 			return self::get_write_error();
 		}
 		if ( ! flock( $lock, LOCK_EX | LOCK_NB ) ) {
-			fclose( $lock );
+			fclose( $lock ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A lock between requests, which WP_Filesystem does not have.
 			return array(
 				'finished' => false,
 				'busy'     => true,
@@ -404,8 +398,7 @@ class Fictop_Transfer_Files {
 		}
 
 		$result = $callback();
-		fclose( $lock );
-		// phpcs:enable
+		fclose( $lock ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A lock between requests, which WP_Filesystem does not have.
 
 		return $result;
 	}
@@ -502,8 +495,7 @@ class Fictop_Transfer_Files {
 		}
 
 		$export = self::get_export( $kind );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions
-		$file = $export && $export['set'] === sanitize_key( wp_unslash( $_GET['set'] ) ) && $part >= 1 && $part <= $export['parts'] ? fopen( $export['path'], 'rb' ) : false;
+		$file   = $export && sanitize_key( wp_unslash( $_GET['set'] ) ) === $export['set'] && $part >= 1 && $part <= $export['parts'] ? fopen( $export['path'], 'rb' ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Sends a large file piece by piece, to save memory.
 		if ( ! $file ) {
 			wp_die( esc_html__( 'This file is no longer available. Export again to get new files.', 'fictopolis' ), '', array( 'response' => 404 ) );
 		}
@@ -521,15 +513,15 @@ class Fictop_Transfer_Files {
 		header( 'Content-Length: ' . ( strlen( $header ) + $left ) );
 		header( 'X-Content-Type-Options: nosniff' );
 
-		echo $header; // phpcs:ignore WordPress.Security.EscapeOutput -- A download, not a page.
+		echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A download, not a page.
 		fseek( $file, ( $part - 1 ) * $export['slice'] );
 		while ( $left > 0 && ! feof( $file ) ) {
-			$text  = (string) fread( $file, min( $left, MB_IN_BYTES ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$text  = (string) fread( $file, min( $left, MB_IN_BYTES ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- Sends a large file piece by piece, to save memory.
 			$left -= strlen( $text );
-			echo $text; // phpcs:ignore WordPress.Security.EscapeOutput -- A download, not a page.
+			echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A download, not a page.
 			flush();
 		}
-		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Sends a large file piece by piece, to save memory.
 		exit;
 	}
 
@@ -554,14 +546,14 @@ class Fictop_Transfer_Files {
 	 *
 	 * @since 1.0.48
 	 * @param string $id    ID of the field.
-	 * @param string $class CSS class of the field.
+	 * @param string $css_class CSS class of the field.
 	 * @return void
 	 */
-	public static function render_size_field( $id, $class = '' ) {
+	public static function render_size_field( $id, $css_class = '' ) {
 		?>
 		<p class="fictop-part-size">
 			<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Largest size of each file, in MB', 'fictopolis' ); ?></label>
-			<input type="number" id="<?php echo esc_attr( $id ); ?>" name="part_size" min="1" step="1" value="<?php echo absint( self::DEFAULT_PART_SIZE ); ?>" class="<?php echo esc_attr( $class ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help">
+			<input type="number" id="<?php echo esc_attr( $id ); ?>" name="part_size" min="1" step="1" value="<?php echo absint( self::DEFAULT_PART_SIZE ); ?>" class="<?php echo esc_attr( $css_class ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help">
 		</p>
 		<p class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php esc_html_e( 'A larger export is split into several files, which are easier to download and to import again when the connection fails. Leave it empty to get a single file.', 'fictopolis' ); ?></p>
 		<?php
@@ -652,31 +644,26 @@ class Fictop_Transfer_Files {
 	 * @return void
 	 */
 	public static function handle_upload() {
-		// phpcs:disable WordPress.Security.NonceVerification -- Checked by Fictop_AJAX_Security.
-		$step  = isset( $_POST['step'] ) ? sanitize_key( wp_unslash( $_POST['step'] ) ) : '';
-		$token = isset( $_POST['token'] ) ? sanitize_key( wp_unslash( $_POST['token'] ) ) : '';
-		$kind  = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( $_POST['kind'] ) ) : '';
+		$step  = isset( $_POST['step'] ) ? sanitize_key( wp_unslash( $_POST['step'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$token = isset( $_POST['token'] ) ? sanitize_key( wp_unslash( $_POST['token'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$kind  = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( $_POST['kind'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 		if ( 'start_export' === $step ) {
 			$result = self::start_export( $kind, self::get_requested_part_bytes() );
 		} elseif ( 'export' === $step ) {
 			$result = self::continue_export( $kind, $token );
 		} elseif ( 'start' === $step ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- JSON, cleaned by clean_file_list().
-			$files  = isset( $_POST['files'] ) ? json_decode( wp_unslash( $_POST['files'] ), true ) : null;
+			$files  = isset( $_POST['files'] ) ? json_decode( wp_unslash( $_POST['files'] ), true ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_AJAX_Security verifies it before this runs. JSON, cleaned by clean_file_list().
 			$result = self::start( $kind, self::clean_file_list( $files ) );
 		} elseif ( 'chunk' === $step ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- An uploaded file, checked here.
-			$chunk  = isset( $_FILES['chunk'] ) ? $_FILES['chunk'] : array();
-			$result = isset( $chunk['tmp_name'], $chunk['error'], $_POST['offset'] ) && UPLOAD_ERR_OK === $chunk['error'] && is_uploaded_file( $chunk['tmp_name'] )
-				// phpcs:ignore WordPress.WP.AlternativeFunctions
-				? self::add_chunk( $token, absint( $_POST['offset'] ), (string) file_get_contents( $chunk['tmp_name'] ) )
+			$chunk  = isset( $_FILES['chunk'] ) ? $_FILES['chunk'] : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_AJAX_Security verifies it before this runs. An uploaded file, checked in the next line.
+			$result = isset( $chunk['tmp_name'], $chunk['error'], $_POST['offset'] ) && UPLOAD_ERR_OK === $chunk['error'] && is_uploaded_file( $chunk['tmp_name'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+				? self::add_chunk( $token, absint( $_POST['offset'] ), (string) file_get_contents( $chunk['tmp_name'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Fictop_AJAX_Security verifies it before this runs. A piece of an uploaded file, in the temporary folder of PHP.
 				: new WP_Error( 'upload_error', __( 'File upload failed.', 'fictopolis' ) );
 		} elseif ( 'import' === $step ) {
-			$result = self::import( $token, ! empty( $_POST['dry_run'] ) );
+			$result = self::import( $token, ! empty( $_POST['dry_run'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 		} else {
 			$result = new WP_Error( 'invalid_step', __( 'File upload failed.', 'fictopolis' ) );
 		}
-		// phpcs:enable
 
 		if ( is_wp_error( $result ) ) {
 			Fictop_AJAX_Security::send_error_response( $result->get_error_code(), $result->get_error_message() );
@@ -723,8 +710,7 @@ class Fictop_Transfer_Files {
 			return new WP_Error( 'no_space', sprintf( __( 'The server does not have enough free disk space for this import, which needs about %s. Free some space and try again.', 'fictopolis' ), size_format( 2 * $plan['bytes'] ) ) );
 		}
 		$token = bin2hex( random_bytes( 16 ) );
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions -- The result is checked.
-		if ( ! @touch( self::get_upload_path( $token ) ) ) {
+		if ( ! @touch( self::get_upload_path( $token ) ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_touch -- A private file of the server. The result is checked.
 			return self::get_write_error();
 		}
 
@@ -761,8 +747,7 @@ class Fictop_Transfer_Files {
 		$folder  = self::get_folder( get_current_user_id() );
 		$uploads = wp_get_upload_dir()['basedir'];
 		$get     = function ( $path ) {
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors -- Some hosts do not allow it.
-			$free = function_exists( 'disk_free_space' ) && is_dir( $path ) ? @disk_free_space( $path ) : false;
+			$free = function_exists( 'disk_free_space' ) && is_dir( $path ) ? @disk_free_space( $path ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- The result is checked, and some hosts do not allow it.
 
 			/**
 			 * Filters the free disk space of a folder.
@@ -779,7 +764,10 @@ class Fictop_Transfer_Files {
 			return $get( $folder ) >= $bytes;
 		}
 
-		return stat( $folder )['dev'] === stat( $uploads )['dev'] ? $get( $folder ) >= 2 * $bytes : min( $get( $folder ), $get( $uploads ) ) >= $bytes;
+		$folder_disk  = stat( $folder )['dev'];
+		$uploads_disk = stat( $uploads )['dev'];
+
+		return $folder_disk === $uploads_disk ? $get( $folder ) >= 2 * $bytes : min( $get( $folder ), $get( $uploads ) ) >= $bytes;
 	}
 
 	/**
@@ -835,7 +823,12 @@ class Fictop_Transfer_Files {
 				if ( 1 === count( $files ) && $size > 0 ) {
 					return array(
 						'bytes' => $size,
-						'files' => array( array( 'index' => $index, 'skip' => 0 ) ),
+						'files' => array(
+							array(
+								'index' => $index,
+								'skip'  => 0,
+							),
+						),
 					);
 				}
 				return new WP_Error( 'mixed_files', __( 'Choose a single file, or all the files of the same export.', 'fictopolis' ) );
@@ -947,9 +940,8 @@ class Fictop_Transfer_Files {
 			return $upload;
 		}
 
-		// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Pieces are added to a large file.
 		$path = self::get_upload_path( $token );
-		$file = is_file( $path ) ? @fopen( $path, 'r+b' ) : false;
+		$file = is_file( $path ) ? @fopen( $path, 'r+b' ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Adds a piece to a large file, which WP_Filesystem cannot do. The result is checked.
 		if ( ! $file || ! flock( $file, LOCK_EX ) ) {
 			return self::get_write_error();
 		}
@@ -958,15 +950,14 @@ class Fictop_Transfer_Files {
 		$length   = strlen( $chunk );
 		if ( $offset === $received && $received + $length <= $upload['bytes'] ) {
 			fseek( $file, $received );
-			if ( @fwrite( $file, $chunk ) !== $length || ! fflush( $file ) ) {
+			if ( @fwrite( $file, $chunk ) !== $length || ! fflush( $file ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Adds a piece to a large file, which WP_Filesystem cannot do. The result is checked.
 				ftruncate( $file, $received );
-				fclose( $file );
+				fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Adds a piece to a large file, which WP_Filesystem cannot do.
 				return self::get_write_error();
 			}
 			$received += $length;
 		}
-		fclose( $file );
-		// phpcs:enable
+		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Adds a piece to a large file, which WP_Filesystem cannot do.
 
 		return array( 'received' => $received );
 	}

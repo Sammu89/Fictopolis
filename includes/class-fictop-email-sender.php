@@ -121,12 +121,12 @@ class Fictop_Email_Sender {
 
 		// Add email to queue
 		$queue[] = array(
-			'user_id'          => $user_id,
+			'user_id'           => $user_id,
 			'notification_type' => $notification_type,
-			'variables'        => $variables,
-			'attempts'         => 0,
-			'queued_at'        => current_time( 'timestamp' ),
-			'next_retry'       => current_time( 'timestamp' ), // Process immediately
+			'variables'         => $variables,
+			'attempts'          => 0,
+			'queued_at'         => strtotime( current_time( 'mysql' ) ),
+			'next_retry'        => strtotime( current_time( 'mysql' ) ), // Process immediately
 		);
 
 		return update_option( self::QUEUE_OPTION, $queue );
@@ -145,9 +145,9 @@ class Fictop_Email_Sender {
 			return 0;
 		}
 
-		$processed = 0;
-		$new_queue = array();
-		$current_time = current_time( 'timestamp' );
+		$processed    = 0;
+		$new_queue    = array();
+		$current_time = strtotime( current_time( 'mysql' ) );
 
 		foreach ( $queue as $email ) {
 			// Check if we've reached batch limit
@@ -167,16 +167,16 @@ class Fictop_Email_Sender {
 
 			if ( $result ) {
 				// Email sent successfully
-				$processed++;
+				++$processed;
 			} else {
 				// Email failed, check if we should retry
-				$email['attempts']++;
+				++$email['attempts'];
 
 				if ( $email['attempts'] < self::MAX_ATTEMPTS ) {
 					// Calculate next retry time (exponential backoff)
-					$backoff_minutes = pow( 2, $email['attempts'] ) * 30; // 30 min, 1 hr, 2 hr
+					$backoff_minutes     = pow( 2, $email['attempts'] ) * 30; // 30 min, 1 hr, 2 hr
 					$email['next_retry'] = $current_time + ( $backoff_minutes * 60 );
-					$new_queue[] = $email;
+					$new_queue[]         = $email;
 				} else {
 					// Max attempts reached, log and discard
 					self::log_email( $email['user_id'], $email['notification_type'], 'failed', __( 'Max retry attempts reached', 'fictopolis' ) );
@@ -207,7 +207,7 @@ class Fictop_Email_Sender {
 		}
 
 		// Add user name to variables
-		$variables = $email['variables'];
+		$variables              = $email['variables'];
 		$variables['user_name'] = $user->display_name;
 
 		// Render template
@@ -277,11 +277,11 @@ class Fictop_Email_Sender {
 
 		// Add new log entry
 		$log[] = array(
-			'timestamp'        => current_time( 'timestamp' ),
-			'user_id'          => absint( $user_id ),
+			'timestamp'         => strtotime( current_time( 'mysql' ) ),
+			'user_id'           => absint( $user_id ),
 			'notification_type' => sanitize_text_field( $notification_type ),
-			'status'           => sanitize_text_field( $status ),
-			'error_message'    => sanitize_text_field( $error_message ),
+			'status'            => sanitize_text_field( $status ),
+			'error_message'     => sanitize_text_field( $error_message ),
 		);
 
 		// Keep only last 1000 entries
@@ -306,15 +306,21 @@ class Fictop_Email_Sender {
 		// Filter by user if specified
 		if ( null !== $user_id ) {
 			$user_id = absint( $user_id );
-			$log = array_filter( $log, function( $entry ) use ( $user_id ) {
-				return isset( $entry['user_id'] ) && $entry['user_id'] === $user_id;
-			} );
+			$log     = array_filter(
+				$log,
+				function ( $entry ) use ( $user_id ) {
+					return isset( $entry['user_id'] ) && $entry['user_id'] === $user_id;
+				}
+			);
 		}
 
 		// Sort by timestamp descending
-		usort( $log, function( $a, $b ) {
-			return $b['timestamp'] - $a['timestamp'];
-		} );
+		usort(
+			$log,
+			function ( $a, $b ) {
+				return $b['timestamp'] - $a['timestamp'];
+			}
+		);
 
 		// Limit results
 		if ( $limit > 0 ) {
@@ -346,7 +352,7 @@ class Fictop_Email_Sender {
 	 * @return array[] Entries of the log.
 	 */
 	public static function get_failed_emails() {
-		$since = current_time( 'timestamp' ) - WEEK_IN_SECONDS;
+		$since = strtotime( current_time( 'mysql' ) ) - WEEK_IN_SECONDS;
 		$last  = array();
 		// In reverse, because entries of the same second are in the order in which they were written.
 		foreach ( array_reverse( get_option( self::LOG_OPTION, array() ) ) as $entry ) {

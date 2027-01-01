@@ -65,12 +65,12 @@ class Fictop_Fandoms_Admin {
 			return;
 		}
 
-		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 
-		$categories = self::get_categories();
-		$fandoms = self::get_all_fandoms();
+		$categories          = self::get_categories();
+		$fandoms             = self::get_all_fandoms();
 		$fandoms_by_category = self::group_fandoms_by_category( $fandoms );
-		$search_results = '' !== $search ? self::search_fandoms( $search ) : array();
+		$search_results      = '' !== $search ? self::search_fandoms( $search ) : array();
 
 		?>
 		<div>
@@ -111,7 +111,7 @@ class Fictop_Fandoms_Admin {
 				<div class="fictop-fandoms-grid">
 					<?php foreach ( $categories as $category_slug ) : ?>
 						<?php
-						$category_label = self::format_category_label( $category_slug );
+						$category_label   = self::format_category_label( $category_slug );
 						$category_fandoms = isset( $fandoms_by_category[ $category_slug ] ) ? $fandoms_by_category[ $category_slug ] : array();
 						?>
 						<section class="fictop-category-card is-collapsed" data-category="<?php echo esc_attr( $category_slug ); ?>">
@@ -300,7 +300,7 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function render_fandom_tag( $fandom ) {
 		$is_active = ! empty( $fandom['is_active'] );
-		$classes = array( 'fictop-fandom-tag' );
+		$classes   = array( 'fictop-fandom-tag' );
 		if ( ! $is_active ) {
 			$classes[] = 'fictop-fandom-tag--inactive';
 		}
@@ -331,8 +331,8 @@ class Fictop_Fandoms_Admin {
 	public static function handle_add_fandom() {
 		self::check_admin_nonce( 'fictop_add_fandom', 'fictop_add_fandom_nonce' );
 
-		$name = isset( $_POST['fandom_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_name'] ) ) : '';
-		$category = isset( $_POST['fandom_category'] ) ? sanitize_title( wp_unslash( $_POST['fandom_category'] ) ) : '';
+		$name     = isset( $_POST['fandom_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$category = isset( $_POST['fandom_category'] ) ? sanitize_title( wp_unslash( $_POST['fandom_category'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 
 		if ( '' === $name || '' === $category ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -368,9 +368,9 @@ class Fictop_Fandoms_Admin {
 	public static function handle_add_category() {
 		self::check_admin_nonce( 'fictop_add_category', 'fictop_add_category_nonce' );
 
-		$name = isset( $_POST['category_name'] ) ? sanitize_text_field( wp_unslash( $_POST['category_name'] ) ) : '';
-		$fandom_names = isset( $_POST['fandom_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fandom_names'] ) ) : '';
-		$category = sanitize_title( $name );
+		$name         = isset( $_POST['category_name'] ) ? sanitize_text_field( wp_unslash( $_POST['category_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$fandom_names = isset( $_POST['fandom_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fandom_names'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$category     = sanitize_title( $name );
 
 		if ( '' === $category ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -397,8 +397,8 @@ class Fictop_Fandoms_Admin {
 	public static function handle_bulk_add_fandoms() {
 		self::check_admin_nonce( 'fictop_bulk_add_fandoms', 'fictop_bulk_add_fandoms_nonce' );
 
-		$category = isset( $_POST['fandom_category'] ) ? sanitize_title( wp_unslash( $_POST['fandom_category'] ) ) : '';
-		$fandom_names = isset( $_POST['fandom_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fandom_names'] ) ) : '';
+		$category     = isset( $_POST['fandom_category'] ) ? sanitize_title( wp_unslash( $_POST['fandom_category'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$fandom_names = isset( $_POST['fandom_names'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fandom_names'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 
 		if ( '' === $category ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -425,13 +425,13 @@ class Fictop_Fandoms_Admin {
 	 * @return void
 	 */
 	public static function handle_update_fandom() {
-		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( $_POST['fandom_id'] ) : 0;
+		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( $_POST['fandom_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 		self::check_admin_nonce( 'fictop_update_fandom_' . $fandom_id, 'fictop_update_fandom_nonce' );
 
-		$name = isset( $_POST['fandom_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_name'] ) ) : '';
-		$slug = isset( $_POST['fandom_slug'] ) ? sanitize_title( wp_unslash( $_POST['fandom_slug'] ) ) : '';
-		$category = isset( $_POST['fandom_category'] ) ? sanitize_title( wp_unslash( $_POST['fandom_category'] ) ) : '';
-		$is_active = isset( $_POST['fandom_is_active'] ) ? 1 : 0;
+		$name      = isset( $_POST['fandom_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$slug      = isset( $_POST['fandom_slug'] ) ? sanitize_title( wp_unslash( $_POST['fandom_slug'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$category  = isset( $_POST['fandom_category'] ) ? sanitize_title( wp_unslash( $_POST['fandom_category'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$is_active = isset( $_POST['fandom_is_active'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 
 		if ( ! $fandom_id || '' === $name || '' === $category ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -446,9 +446,9 @@ class Fictop_Fandoms_Admin {
 		$wpdb->update(
 			$table,
 			array(
-				'name'     => $name,
-				'slug'     => $slug,
-				'category' => $category,
+				'name'      => $name,
+				'slug'      => $slug,
+				'category'  => $category,
 				'is_active' => $is_active,
 			),
 			array( 'id' => $fandom_id ),
@@ -469,7 +469,7 @@ class Fictop_Fandoms_Admin {
 	 * @return void
 	 */
 	public static function handle_delete_fandom() {
-		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( $_POST['fandom_id'] ) : 0;
+		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( $_POST['fandom_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 		self::check_admin_nonce( 'fictop_delete_fandom_' . $fandom_id, 'fictop_delete_fandom_nonce' );
 
 		if ( ! $fandom_id ) {
@@ -492,23 +492,21 @@ class Fictop_Fandoms_Admin {
 	public static function handle_bulk_fandoms() {
 		self::check_admin_nonce( 'fictop_bulk_fandoms', 'fictop_bulk_fandoms_nonce' );
 
-		$action = isset( $_POST['bulk_action'] ) ? sanitize_text_field( wp_unslash( $_POST['bulk_action'] ) ) : '';
-		$ids_raw = isset( $_POST['fandom_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_ids'] ) ) : '';
-		$ids = array_filter( array_map( 'absint', explode( ',', $ids_raw ) ) );
+		$action  = isset( $_POST['bulk_action'] ) ? sanitize_text_field( wp_unslash( $_POST['bulk_action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$ids_raw = isset( $_POST['fandom_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_ids'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$ids     = array_filter( array_map( 'absint', explode( ',', $ids_raw ) ) );
 
 		if ( empty( $ids ) || '' === $action ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
 		}
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
 		if ( 'activate' === $action || 'deactivate' === $action ) {
 			$is_active = 'activate' === $action ? 1 : 0;
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$table} SET is_active = %d WHERE id IN ({$placeholders})",
+					"UPDATE {$wpdb->prefix}fictop_fandoms SET is_active = %d WHERE id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')',
 					array_merge( array( $is_active ), $ids )
 				)
 			);
@@ -518,7 +516,7 @@ class Fictop_Fandoms_Admin {
 		if ( 'delete' === $action ) {
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$table} WHERE id IN ({$placeholders})",
+					"DELETE FROM {$wpdb->prefix}fictop_fandoms WHERE id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')',
 					$ids
 				)
 			);
@@ -537,9 +535,9 @@ class Fictop_Fandoms_Admin {
 	public static function handle_bulk_move_fandoms() {
 		self::check_admin_nonce( 'fictop_bulk_move_fandoms', 'fictop_bulk_move_fandoms_nonce' );
 
-		$ids_raw = isset( $_POST['fandom_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_ids'] ) ) : '';
-		$new_category = isset( $_POST['new_category'] ) ? sanitize_title( wp_unslash( $_POST['new_category'] ) ) : '';
-		$ids = array_filter( array_map( 'absint', explode( ',', $ids_raw ) ) );
+		$ids_raw      = isset( $_POST['fandom_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['fandom_ids'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$new_category = isset( $_POST['new_category'] ) ? sanitize_title( wp_unslash( $_POST['new_category'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$ids          = array_filter( array_map( 'absint', explode( ',', $ids_raw ) ) );
 
 		if ( empty( $ids ) || '' === $new_category ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -548,12 +546,10 @@ class Fictop_Fandoms_Admin {
 		self::store_category( $new_category );
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$table} SET category = %s WHERE id IN ({$placeholders})",
+				"UPDATE {$wpdb->prefix}fictop_fandoms SET category = %s WHERE id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')',
 				array_merge( array( $new_category ), $ids )
 			)
 		);
@@ -570,10 +566,10 @@ class Fictop_Fandoms_Admin {
 	public static function handle_bulk_categories() {
 		self::check_admin_nonce( 'fictop_bulk_categories', 'fictop_bulk_categories_nonce' );
 
-		$action = isset( $_POST['category_action'] ) ? sanitize_text_field( wp_unslash( $_POST['category_action'] ) ) : '';
-		$slugs_raw = isset( $_POST['category_slugs'] ) ? sanitize_text_field( wp_unslash( $_POST['category_slugs'] ) ) : '';
-		$new_name = isset( $_POST['category_name'] ) ? sanitize_text_field( wp_unslash( $_POST['category_name'] ) ) : '';
-		$slugs = array_filter( array_map( 'sanitize_title', explode( ',', $slugs_raw ) ) );
+		$action    = isset( $_POST['category_action'] ) ? sanitize_text_field( wp_unslash( $_POST['category_action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$slugs_raw = isset( $_POST['category_slugs'] ) ? sanitize_text_field( wp_unslash( $_POST['category_slugs'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$new_name  = isset( $_POST['category_name'] ) ? sanitize_text_field( wp_unslash( $_POST['category_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$slugs     = array_filter( array_map( 'sanitize_title', explode( ',', $slugs_raw ) ) );
 
 		if ( empty( $slugs ) || '' === $action ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -581,13 +577,12 @@ class Fictop_Fandoms_Admin {
 
 		global $wpdb;
 		$table = self::get_fandoms_table();
-		$placeholders = implode( ',', array_fill( 0, count( $slugs ), '%s' ) );
 
 		if ( 'activate' === $action || 'deactivate' === $action ) {
 			$is_active = 'activate' === $action ? 1 : 0;
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$table} SET is_active = %d WHERE category IN ({$placeholders})",
+					"UPDATE {$wpdb->prefix}fictop_fandoms SET is_active = %d WHERE category IN (" . implode( ',', array_fill( 0, count( $slugs ), '%s' ) ) . ')',
 					array_merge( array( $is_active ), $slugs )
 				)
 			);
@@ -597,7 +592,7 @@ class Fictop_Fandoms_Admin {
 		if ( 'delete' === $action ) {
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM {$table} WHERE category IN ({$placeholders})",
+					"DELETE FROM {$wpdb->prefix}fictop_fandoms WHERE category IN (" . implode( ',', array_fill( 0, count( $slugs ), '%s' ) ) . ')',
 					$slugs
 				)
 			);
@@ -639,8 +634,8 @@ class Fictop_Fandoms_Admin {
 	public static function handle_move_fandom() {
 		self::check_admin_nonce( 'fictop_move_fandom', 'fictop_move_fandom_nonce' );
 
-		$fandom_id = isset( $_POST['fandom_id'] ) ? absint( wp_unslash( $_POST['fandom_id'] ) ) : 0;
-		$new_category = isset( $_POST['new_category'] ) ? sanitize_title( wp_unslash( $_POST['new_category'] ) ) : '';
+		$fandom_id    = isset( $_POST['fandom_id'] ) ? absint( wp_unslash( $_POST['fandom_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$new_category = isset( $_POST['new_category'] ) ? sanitize_title( wp_unslash( $_POST['new_category'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 
 		if ( ! $fandom_id || '' === $new_category ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -670,9 +665,9 @@ class Fictop_Fandoms_Admin {
 	public static function handle_category_action() {
 		self::check_admin_nonce( 'fictop_category_action', 'fictop_category_action_nonce' );
 
-		$category = isset( $_POST['category_slug'] ) ? sanitize_title( wp_unslash( $_POST['category_slug'] ) ) : '';
-		$action = isset( $_POST['category_action'] ) ? sanitize_text_field( wp_unslash( $_POST['category_action'] ) ) : '';
-		$new_name = isset( $_POST['category_name'] ) ? sanitize_text_field( wp_unslash( $_POST['category_name'] ) ) : '';
+		$category = isset( $_POST['category_slug'] ) ? sanitize_title( wp_unslash( $_POST['category_slug'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$action   = isset( $_POST['category_action'] ) ? sanitize_text_field( wp_unslash( $_POST['category_action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
+		$new_name = isset( $_POST['category_name'] ) ? sanitize_text_field( wp_unslash( $_POST['category_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_nonce() verifies it above.
 
 		if ( '' === $category || '' === $action ) {
 			self::redirect_with_message( 'error', 'missing_fields' );
@@ -745,8 +740,8 @@ class Fictop_Fandoms_Admin {
 	 * @return void
 	 */
 	private static function display_notices() {
-		if ( isset( $_GET['success'] ) ) {
-			$success = sanitize_text_field( wp_unslash( $_GET['success'] ) );
+		if ( isset( $_GET['success'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$success  = sanitize_text_field( wp_unslash( $_GET['success'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 			$messages = array(
 				'category_added'       => __( 'Category added.', 'fictopolis' ),
 				'category_updated'     => __( 'Category updated.', 'fictopolis' ),
@@ -767,8 +762,8 @@ class Fictop_Fandoms_Admin {
 			}
 		}
 
-		if ( isset( $_GET['error'] ) ) {
-			$error = sanitize_text_field( wp_unslash( $_GET['error'] ) );
+		if ( isset( $_GET['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$error    = sanitize_text_field( wp_unslash( $_GET['error'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 			$messages = array(
 				'missing_fields' => __( 'Required fields are missing.', 'fictopolis' ),
 			);
@@ -791,8 +786,8 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function get_categories() {
 		$db_categories = self::get_category_slugs_from_db();
-		$stored = self::get_stored_categories();
-		$merged = array_unique( array_merge( $db_categories, $stored ) );
+		$stored        = self::get_stored_categories();
+		$merged        = array_unique( array_merge( $db_categories, $stored ) );
 		sort( $merged, SORT_STRING );
 		return $merged;
 	}
@@ -805,8 +800,7 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function get_category_slugs_from_db() {
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$rows = $wpdb->get_col( "SELECT DISTINCT category FROM {$table} ORDER BY category ASC" );
+		$rows = $wpdb->get_col( "SELECT DISTINCT category FROM {$wpdb->prefix}fictop_fandoms ORDER BY category ASC" );
 		return array_filter( array_map( 'sanitize_title', $rows ) );
 	}
 
@@ -852,9 +846,14 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function remove_category( $category ) {
 		$stored = self::get_stored_categories();
-		$stored = array_values( array_filter( $stored, function( $item ) use ( $category ) {
-			return $item !== $category;
-		} ) );
+		$stored = array_values(
+			array_filter(
+				$stored,
+				function ( $item ) use ( $category ) {
+					return $item !== $category;
+				}
+			)
+		);
 		update_option( 'fictop_fandom_categories', $stored );
 	}
 
@@ -862,20 +861,25 @@ class Fictop_Fandoms_Admin {
 	 * Rename category slug
 	 *
 	 * @since 1.0.0
-	 * @param string $old Old slug.
-	 * @param string $new New slug.
+	 * @param string $old_name Old slug.
+	 * @param string $new_name New slug.
 	 * @return void
 	 */
-	private static function rename_category( $old, $new ) {
-		if ( $old === $new ) {
-			self::store_category( $new );
+	private static function rename_category( $old_name, $new_name ) {
+		if ( $old_name === $new_name ) {
+			self::store_category( $new_name );
 			return;
 		}
-		$stored = self::get_stored_categories();
-		$stored = array_values( array_filter( $stored, function( $item ) use ( $old ) {
-			return $item !== $old;
-		} ) );
-		$stored[] = $new;
+		$stored   = self::get_stored_categories();
+		$stored   = array_values(
+			array_filter(
+				$stored,
+				function ( $item ) use ( $old_name ) {
+					return $item !== $old_name;
+				}
+			)
+		);
+		$stored[] = $new_name;
 		update_option( 'fictop_fandom_categories', array_values( array_unique( $stored ) ) );
 	}
 
@@ -887,9 +891,8 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function get_all_fandoms() {
 		global $wpdb;
-		$table = self::get_fandoms_table();
 		$sql = "SELECT id, name, slug, category, is_active
-			FROM {$table}
+			FROM {$wpdb->prefix}fictop_fandoms
 			ORDER BY category ASC, name ASC";
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		return $wpdb->get_results( $sql, ARRAY_A );
@@ -904,10 +907,9 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function search_fandoms( $search ) {
 		global $wpdb;
-		$table = self::get_fandoms_table();
 		$like = '%' . $wpdb->esc_like( $search ) . '%';
-		$sql = "SELECT id, name, slug, category, is_active
-			FROM {$table}
+		$sql  = "SELECT id, name, slug, category, is_active
+			FROM {$wpdb->prefix}fictop_fandoms
 			WHERE name LIKE %s
 			ORDER BY name ASC
 			LIMIT 200";
@@ -976,9 +978,12 @@ class Fictop_Fandoms_Admin {
 			return array();
 		}
 		$parts = array_map( 'trim', explode( ',', $names ) );
-		$parts = array_filter( $parts, function( $value ) {
-			return '' !== $value;
-		} );
+		$parts = array_filter(
+			$parts,
+			function ( $value ) {
+				return '' !== $value;
+			}
+		);
 		return array_values( $parts );
 	}
 
@@ -1012,9 +1017,9 @@ class Fictop_Fandoms_Admin {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'    => 'fictopolis-taxonomies',
-					'tab'     => 'fandoms',
-					$type     => $code,
+					'page' => 'fictopolis-taxonomies',
+					'tab'  => 'fandoms',
+					$type  => $code,
 				),
 				admin_url( 'admin.php' )
 			)
@@ -1031,14 +1036,13 @@ class Fictop_Fandoms_Admin {
 	 */
 	private static function ensure_unique_slug( $slug, $exclude_id = 0 ) {
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$base = $slug ? $slug : 'fandom';
-		$unique = $base;
+		$base    = $slug ? $slug : 'fandom';
+		$unique  = $base;
 		$counter = 2;
 
-		while ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE slug = %s AND id != %d", $unique, $exclude_id ) ) > 0 ) {
+		while ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_fandoms WHERE slug = %s AND id != %d", $unique, $exclude_id ) ) > 0 ) {
 			$unique = $base . '-' . $counter;
-			$counter++;
+			++$counter;
 		}
 
 		return $unique;

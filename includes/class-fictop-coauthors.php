@@ -196,7 +196,7 @@ class Fictop_Coauthors {
 
 		$current_count = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table} WHERE story_id = %d AND status IN (%s, %s)",
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_coauthors WHERE story_id = %d AND status IN (%s, %s)",
 				$story_id,
 				self::STATUS_PENDING,
 				self::STATUS_ACCEPTED
@@ -217,7 +217,7 @@ class Fictop_Coauthors {
 
 		$existing_status = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT status FROM {$table} WHERE story_id = %d AND user_id = %d LIMIT 1",
+				"SELECT status FROM {$wpdb->prefix}fictop_coauthors WHERE story_id = %d AND user_id = %d LIMIT 1",
 				$story_id,
 				$user_id
 			)
@@ -245,11 +245,11 @@ class Fictop_Coauthors {
 		$inserted = $wpdb->insert(
 			$table,
 			array(
-				'story_id'     => $story_id,
-				'user_id'      => $user_id,
-				'invited_by'   => $invited_by,
-				'status'       => self::STATUS_PENDING,
-				'created_at'   => current_time( 'mysql' ),
+				'story_id'   => $story_id,
+				'user_id'    => $user_id,
+				'invited_by' => $invited_by,
+				'status'     => self::STATUS_PENDING,
+				'created_at' => current_time( 'mysql' ),
 			),
 			array( '%d', '%d', '%d', '%s', '%s' )
 		);
@@ -307,7 +307,7 @@ class Fictop_Coauthors {
 			return false;
 		}
 
-		$table = self::get_table_name();
+		$table   = self::get_table_name();
 		$updated = $wpdb->update(
 			$table,
 			array(
@@ -492,7 +492,7 @@ class Fictop_Coauthors {
 			return false;
 		}
 
-		$table = self::get_table_name();
+		$table   = self::get_table_name();
 		$updated = $wpdb->update(
 			$table,
 			array(
@@ -620,12 +620,14 @@ class Fictop_Coauthors {
 
 		// Read the current status before deleting so we know what kind of notification to send.
 		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		$row = $wpdb->get_row( $wpdb->prepare(
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-			'SELECT status FROM ' . self::get_table_name() . ' WHERE story_id = %d AND user_id = %d',
-			$story_id,
-			$user_id
-		) );
+				'SELECT status FROM ' . self::get_table_name() . ' WHERE story_id = %d AND user_id = %d',
+				$story_id,
+				$user_id
+			)
+		);
 
 		$deleted = $wpdb->delete(
 			self::get_table_name(),
@@ -645,8 +647,8 @@ class Fictop_Coauthors {
 
 		self::clear_caches();
 
-		$story_title     = get_the_title( $story_id );
-		$was_accepted    = $row && self::STATUS_ACCEPTED === $row->status;
+		$story_title  = get_the_title( $story_id );
+		$was_accepted = $row && self::STATUS_ACCEPTED === $row->status;
 
 		if ( $was_accepted ) {
 			// Co-author had already accepted — tell them they were removed.
@@ -665,15 +667,13 @@ class Fictop_Coauthors {
 					'removed_by'  => $removed_by,
 				)
 			);
-		} else {
+		} elseif ( class_exists( 'Fictop_Notifications' ) ) {
 			// Invitation was still pending — silently delete the invite notification, no removal notice.
-			if ( class_exists( 'Fictop_Notifications' ) ) {
-				Fictop_Notifications::delete_notifications_by_type_and_story(
-					$user_id,
-					Fictop_Notifications::TYPE_COAUTHOR_INVITE,
-					$story_id
-				);
-			}
+			Fictop_Notifications::delete_notifications_by_type_and_story(
+				$user_id,
+				Fictop_Notifications::TYPE_COAUTHOR_INVITE,
+				$story_id
+			);
 		}
 
 		self::reindex_story( $story_id );
@@ -705,11 +705,10 @@ class Fictop_Coauthors {
 			return array();
 		}
 
-		$table = self::get_table_name();
-		$rows  = $wpdb->get_results(
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT c.user_id, c.status, u.display_name, u.user_email
-				FROM {$table} c
+				FROM {$wpdb->prefix}fictop_coauthors c
 				INNER JOIN {$wpdb->users} u ON c.user_id = u.ID
 				WHERE c.story_id = %d AND c.status = %s
 				ORDER BY c.created_at ASC",
@@ -740,11 +739,10 @@ class Fictop_Coauthors {
 			return array();
 		}
 
-		$table = self::get_table_name();
-		$rows  = $wpdb->get_results(
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT c.user_id, c.status, u.display_name, u.user_email
-				FROM {$table} c
+				FROM {$wpdb->prefix}fictop_coauthors c
 				INNER JOIN {$wpdb->users} u ON c.user_id = u.ID
 				WHERE c.story_id = %d AND c.status IN (%s, %s)
 				ORDER BY c.created_at ASC",
@@ -778,10 +776,9 @@ class Fictop_Coauthors {
 			return array();
 		}
 
-		$table = self::get_table_name();
-		$rows  = $wpdb->get_col(
+		$rows = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT story_id FROM {$table} WHERE user_id = %d AND status = %s",
+				"SELECT story_id FROM {$wpdb->prefix}fictop_coauthors WHERE user_id = %d AND status = %s",
 				$user_id,
 				$status
 			)
@@ -809,13 +806,12 @@ class Fictop_Coauthors {
 			return array();
 		}
 
-		$table = self::get_table_name();
-		$rows  = $wpdb->get_results(
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT c.story_id, c.invited_by, c.created_at,
 					p.post_title AS story_title,
 					u.display_name AS inviter_name
-				FROM {$table} c
+				FROM {$wpdb->prefix}fictop_coauthors c
 				INNER JOIN {$wpdb->posts} p ON c.story_id = p.ID
 				INNER JOIN {$wpdb->users} u ON c.invited_by = u.ID
 				WHERE c.user_id = %d
@@ -855,10 +851,9 @@ class Fictop_Coauthors {
 		}
 
 		global $wpdb;
-		$table  = self::get_table_name();
 		$exists = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE story_id = %d AND user_id = %d AND status = %s LIMIT 1",
+				"SELECT id FROM {$wpdb->prefix}fictop_coauthors WHERE story_id = %d AND user_id = %d AND status = %s LIMIT 1",
 				$story_id,
 				$user_id,
 				self::STATUS_ACCEPTED
@@ -894,10 +889,9 @@ class Fictop_Coauthors {
 		}
 
 		global $wpdb;
-		$table  = self::get_table_name();
 		$exists = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE story_id = %d AND user_id = %d AND status = %s LIMIT 1",
+				"SELECT id FROM {$wpdb->prefix}fictop_coauthors WHERE story_id = %d AND user_id = %d AND status = %s LIMIT 1",
 				$story_id,
 				$user_id,
 				self::STATUS_PENDING
@@ -977,11 +971,10 @@ class Fictop_Coauthors {
 			return;
 		}
 
-		$table = self::get_table_name();
 		$user_ids = $wpdb->get_col(
-			"SELECT DISTINCT user_id FROM {$table} WHERE status IN ('pending', 'accepted')
+			"SELECT DISTINCT user_id FROM {$wpdb->prefix}fictop_coauthors WHERE status IN ('pending', 'accepted')
 			UNION
-			SELECT DISTINCT invited_by FROM {$table} WHERE status IN ('pending', 'accepted')"
+			SELECT DISTINCT invited_by FROM {$wpdb->prefix}fictop_coauthors WHERE status IN ('pending', 'accepted')"
 		);
 
 		$message = __( 'Co-author functionality has been disabled by the site administrator. Your co-author relationships are preserved and will be restored if the feature is re-enabled.', 'fictopolis' );
@@ -995,7 +988,7 @@ class Fictop_Coauthors {
 		}
 
 		$story_ids = $wpdb->get_col(
-			"SELECT DISTINCT story_id FROM {$table} WHERE status IN ('pending', 'accepted')"
+			"SELECT DISTINCT story_id FROM {$wpdb->prefix}fictop_coauthors WHERE status IN ('pending', 'accepted')"
 		);
 		self::reindex_stories( $story_ids );
 	}
@@ -1013,11 +1006,10 @@ class Fictop_Coauthors {
 			return;
 		}
 
-		$table = self::get_table_name();
 		$user_ids = $wpdb->get_col(
-			"SELECT DISTINCT user_id FROM {$table} WHERE status = 'accepted'
+			"SELECT DISTINCT user_id FROM {$wpdb->prefix}fictop_coauthors WHERE status = 'accepted'
 			UNION
-			SELECT DISTINCT invited_by FROM {$table} WHERE status = 'accepted'"
+			SELECT DISTINCT invited_by FROM {$wpdb->prefix}fictop_coauthors WHERE status = 'accepted'"
 		);
 
 		$message = __( 'Co-author functionality has been re-enabled by the site administrator. Your co-author relationships have been restored.', 'fictopolis' );
@@ -1031,7 +1023,7 @@ class Fictop_Coauthors {
 		}
 
 		$story_ids = $wpdb->get_col(
-			"SELECT DISTINCT story_id FROM {$table} WHERE status IN ('pending', 'accepted')"
+			"SELECT DISTINCT story_id FROM {$wpdb->prefix}fictop_coauthors WHERE status IN ('pending', 'accepted')"
 		);
 		self::reindex_stories( $story_ids );
 	}
@@ -1160,7 +1152,7 @@ class Fictop_Coauthors {
 				'search'         => '*' . $query . '*',
 				'search_columns' => array( 'display_name', 'user_login' ),
 				'role__in'       => Fictop_Roles_Caps::WRITER_ROLES,
-				'exclude'        => array_values( array_unique( array_filter( array_map( 'absint', $exclude ) ) ) ),
+				'exclude'        => array_values( array_unique( array_filter( array_map( 'absint', $exclude ) ) ) ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Only leaves out the few authors that the story already has.
 				'number'         => $limit,
 				'orderby'        => 'display_name',
 				'order'          => 'ASC',
@@ -1358,15 +1350,15 @@ class Fictop_Coauthors {
 	 *
 	 * @since 1.5.3
 	 * @param string $status Raw status.
-	 * @param string $default Default status.
+	 * @param string $fallback Default status.
 	 * @return string
 	 */
-	private static function sanitize_status( $status, $default ) {
+	private static function sanitize_status( $status, $fallback ) {
 		$status = sanitize_key( $status );
 		if ( in_array( $status, array( self::STATUS_PENDING, self::STATUS_ACCEPTED, self::STATUS_REFUSED ), true ) ) {
 			return $status;
 		}
-		return $default;
+		return $fallback;
 	}
 
 	/**
@@ -1472,7 +1464,7 @@ class Fictop_Coauthors {
 		}
 
 		$const_name = 'Fictop_Notifications::' . preg_replace( '/[^A-Z0-9_]/', '', (string) $type_const );
-		$type = defined( $const_name ) ? constant( $const_name ) : $fallback_type;
+		$type       = defined( $const_name ) ? constant( $const_name ) : $fallback_type;
 
 		Fictop_Notifications::create_notification( $user_id, $type, $message, $data, $persistent );
 	}

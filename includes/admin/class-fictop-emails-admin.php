@@ -50,7 +50,7 @@ class Fictop_Emails_Admin {
 	 */
 	public static function render() {
 		$types = Fictop_Email_Templates::get_types();
-		$type  = isset( $_GET['email'] ) ? sanitize_key( wp_unslash( $_GET['email'] ) ) : '';
+		$type  = isset( $_GET['email'] ) ? sanitize_key( wp_unslash( $_GET['email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		if ( isset( $types[ $type ] ) ) {
 			self::render_email( $type );
 			return;
@@ -268,10 +268,8 @@ class Fictop_Emails_Admin {
 	 * @return array{subject:string,body:string}
 	 */
 	private static function get_submitted_template() {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked by who calls it.
-		$subject = isset( $_POST['fictop_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_subject'] ) ) : '';
-		$body    = isset( $_POST['fictop_body'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_body'] ) ) : '';
-		// phpcs:enable
+		$subject = isset( $_POST['fictop_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_subject'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by who calls it.
+		$body    = isset( $_POST['fictop_body'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_body'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by who calls it.
 
 		return array(
 			'subject' => $subject,

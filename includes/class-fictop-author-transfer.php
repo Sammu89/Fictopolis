@@ -72,8 +72,7 @@ class Fictop_Author_Transfer {
 	 * @return void
 	 */
 	public static function handle_request() {
-		// phpcs:ignore WordPress.Security.NonceVerification -- Checked below.
-		$action = isset( $_GET[ self::ACTION ] ) ? sanitize_key( wp_unslash( $_GET[ self::ACTION ] ) ) : '';
+		$action = isset( $_GET[ self::ACTION ] ) ? sanitize_key( wp_unslash( $_GET[ self::ACTION ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- check_request() verifies it below.
 		if ( ! in_array( $action, array( 'export', 'import' ), true ) || ! is_user_logged_in() || ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
 			return;
 		}
@@ -160,8 +159,7 @@ class Fictop_Author_Transfer {
 	 * @return array|WP_Error Report.
 	 */
 	private static function import( $user_id ) {
-		// phpcs:ignore WordPress.Security -- The nonce is checked before, and the file when it is read.
-		$path = Fictop_Import::validate_uploaded_file( isset( $_FILES['fictop_transfer_file'] ) ? $_FILES['fictop_transfer_file'] : null, 'zip' );
+		$path = Fictop_Import::validate_uploaded_file( isset( $_FILES['fictop_transfer_file'] ) ? $_FILES['fictop_transfer_file'] : null, 'zip' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- check_request() ran before. validate_uploaded_file() checks it.
 
 		return is_wp_error( $path ) ? $path : Fictop_Import::import_author( $path, $user_id );
 	}

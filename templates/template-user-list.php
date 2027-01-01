@@ -32,19 +32,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<section class="fictop-content-section fictop-members-directory" aria-labelledby="fictop-main-content">
 		<?php
 		// Get current page for pagination
-		$paged = ( get_query_var( 'paged' ) ) ? absint( get_query_var( 'paged' ) ) : 1;
+		$fictop_paged = ( get_query_var( 'paged' ) ) ? absint( get_query_var( 'paged' ) ) : 1;
 
 		// Optimized WP_User_Query - only people with a published story
 		$fictop_load_more_key = 'members-directory';
-		$fictop_args = array(
+		$fictop_args          = array(
 			'has_published_posts' => array( 'fictopolis_story' ),
 			'role__not_in'        => array( 'fictopolis_banned_user' ),
-			'orderby'  => 'display_name',
-			'order'    => 'ASC',
-			'number'   => 20, // Authors per page
-			'paged'    => $paged,
+			'orderby'             => 'display_name',
+			'order'               => 'ASC',
+			'number'              => 20, // Authors per page
+			'paged'               => $fictop_paged,
 			// Only fetch fields we need for performance
-			'fields'   => array( 'ID', 'display_name', 'user_login' ),
+			'fields'              => array( 'ID', 'display_name', 'user_login' ),
 		);
 
 		$fictop_user_query = new WP_User_Query( $fictop_args );
@@ -120,7 +120,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						array(
 							'base'      => get_pagenum_link( 1 ) . '%_%',
 							'format'    => 'page/%#%/',
-							'current'   => $paged,
+							'current'   => $fictop_paged,
 							'total'     => $fictop_total_pages,
 							'prev_text' => esc_html__( '&laquo; Previous', 'fictopolis' ),
 							'next_text' => esc_html__( 'Next &raquo;', 'fictopolis' ),

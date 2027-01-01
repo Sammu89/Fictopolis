@@ -65,7 +65,7 @@ class Fictop_Profile_Handler {
 				$current_user = wp_get_current_user();
 				set_transient( 'fictop_profile_errors_' . $current_user->ID, array( __( 'Security verification failed (missing nonce). Please try again.', 'fictopolis' ) ), 60 );
 			}
-			wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
+			wp_safe_redirect( self::get_return_url() );
 			exit;
 		}
 
@@ -75,7 +75,7 @@ class Fictop_Profile_Handler {
 				$current_user = wp_get_current_user();
 				set_transient( 'fictop_profile_errors_' . $current_user->ID, array( __( 'Security verification failed. Please try again.', 'fictopolis' ) ), 60 );
 			}
-			wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
+			wp_safe_redirect( self::get_return_url() );
 			exit;
 		}
 
@@ -86,13 +86,13 @@ class Fictop_Profile_Handler {
 		}
 
 		$current_user = wp_get_current_user();
-		$errors = array();
+		$errors       = array();
 
 		// Get and sanitize form data
-		$display_name = isset( $_POST['display_name'] ) ? sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) : '';
-		$user_email = isset( $_POST['user_email'] ) ? sanitize_email( wp_unslash( $_POST['user_email'] ) ) : '';
-		$user_url = isset( $_POST['user_url'] ) ? esc_url_raw( wp_unslash( $_POST['user_url'] ) ) : '';
-		$description = isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '';
+		$display_name         = isset( $_POST['display_name'] ) ? sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) : '';
+		$user_email           = isset( $_POST['user_email'] ) ? sanitize_email( wp_unslash( $_POST['user_email'] ) ) : '';
+		$user_url             = isset( $_POST['user_url'] ) ? esc_url_raw( wp_unslash( $_POST['user_url'] ) ) : '';
+		$description          = isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '';
 		$avatar_url           = isset( $_POST['fictop_avatar_url'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_avatar_url'] ) ) : '';
 		$avatar_attachment_id = 0;
 
@@ -140,11 +140,10 @@ class Fictop_Profile_Handler {
 
 		// Change the password only when a new one was typed.
 		// Not unslashed, because WordPress also saves and checks passwords with the slashes.
-		// phpcs:disable WordPress.Security.ValidatedSanitizedInput
-		$new_password = isset( $_POST['fictop_new_password'] ) ? (string) $_POST['fictop_new_password'] : '';
+		$new_password = isset( $_POST['fictop_new_password'] ) ? (string) $_POST['fictop_new_password'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cleaning a password would change it, and WordPress also saves it with the slashes.
 		if ( '' !== $new_password ) {
-			$current_password = isset( $_POST['fictop_current_password'] ) ? trim( (string) $_POST['fictop_current_password'] ) : '';
-			$repeated         = isset( $_POST['fictop_new_password_repeat'] ) ? (string) $_POST['fictop_new_password_repeat'] : '';
+			$current_password = isset( $_POST['fictop_current_password'] ) ? trim( (string) $_POST['fictop_current_password'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cleaning a password would change it, and WordPress also saves it with the slashes.
+			$repeated         = isset( $_POST['fictop_new_password_repeat'] ) ? (string) $_POST['fictop_new_password_repeat'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cleaning a password would change it, and WordPress also saves it with the slashes.
 			$password_error   = wp_check_password( $current_password, $current_user->user_pass, $current_user->ID )
 				? Fictop_Account_Pages::get_password_error( $new_password, $repeated )
 				: __( 'The current password is not correct.', 'fictopolis' );
@@ -152,7 +151,6 @@ class Fictop_Profile_Handler {
 				$errors[] = $password_error;
 			}
 		}
-		// phpcs:enable
 
 		// If errors, store and redirect back
 		if ( ! empty( $errors ) ) {
@@ -168,7 +166,7 @@ class Fictop_Profile_Handler {
 					)
 				);
 			} else {
-				wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
+				wp_safe_redirect( self::get_return_url() );
 				exit;
 			}
 		}
@@ -203,7 +201,7 @@ class Fictop_Profile_Handler {
 					)
 				);
 			} else {
-				wp_safe_redirect( wp_get_raw_referer() ?: home_url() );
+				wp_safe_redirect( self::get_return_url() );
 				exit;
 			}
 		}
@@ -253,11 +251,22 @@ class Fictop_Profile_Handler {
 			// and WordPress may not resolve the rewrite rules for that URL after a POST
 			// redirect, causing it to fall back to the native WP author archive.
 			Fictop_Flash_Messages::add_message( 'success', __( 'Profile updated successfully!', 'fictopolis' ) );
-			$profile_url  = function_exists( 'fictop_get_user_profile_url' )
+			$profile_url = function_exists( 'fictop_get_user_profile_url' )
 				? fictop_get_user_profile_url( $current_user->ID )
 				: home_url();
 			wp_safe_redirect( $profile_url );
 			exit;
 		}
+	}
+
+	/**
+	 * Get the page to go back to after a request
+	 *
+	 * @return string
+	 */
+	private static function get_return_url() {
+		$referer = wp_get_raw_referer();
+
+		return $referer ? $referer : home_url();
 	}
 }

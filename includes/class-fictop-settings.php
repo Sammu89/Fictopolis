@@ -139,16 +139,16 @@ class Fictop_Settings {
 	 *
 	 * @since 1.0.0
 	 * @param string $key     Setting key
-	 * @param mixed  $default Default value if setting doesn't exist
+	 * @param mixed  $fallback Default value if setting doesn't exist
 	 * @return mixed Setting value
 	 */
-	public static function get_setting( $key, $default = null ) {
+	public static function get_setting( $key, $fallback = null ) {
 		$settings = get_option( self::OPTION_NAME, self::get_default_settings() );
 		if ( ! empty( $settings['individual_mode'] ) && in_array( $key, self::COMMUNITY_SETTINGS, true ) ) {
 			return false;
 		}
 
-		return isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
+		return isset( $settings[ $key ] ) ? $settings[ $key ] : $fallback;
 	}
 
 	/**
@@ -160,7 +160,7 @@ class Fictop_Settings {
 	 * @return bool True on success, false on failure
 	 */
 	public static function update_setting( $key, $value ) {
-		$settings = get_option( self::OPTION_NAME, self::get_default_settings() );
+		$settings         = get_option( self::OPTION_NAME, self::get_default_settings() );
 		$settings[ $key ] = $value;
 		return update_option( self::OPTION_NAME, $settings );
 	}
@@ -187,11 +187,11 @@ class Fictop_Settings {
 		// Maintenance mode
 		$sanitized['maintenance_mode'] = isset( $settings['maintenance_mode'] ) && $settings['maintenance_mode'];
 
-		$sanitized['individual_mode'] = ! empty( $settings['individual_mode'] );
+		$sanitized['individual_mode']     = ! empty( $settings['individual_mode'] );
 		$sanitized['new_users_can_write'] = ! empty( $settings['new_users_can_write'] );
 
 		// Cron hour (0-23)
-		$cron_hour = isset( $settings['cron_hour'] ) ? absint( $settings['cron_hour'] ) : 3;
+		$cron_hour              = isset( $settings['cron_hour'] ) ? absint( $settings['cron_hour'] ) : 3;
 		$sanitized['cron_hour'] = min( 23, max( 0, $cron_hour ) );
 
 		$sanitized['recaptcha_type'] = isset( $settings['recaptcha_type'] ) && 'invisible' === $settings['recaptcha_type'] ? 'invisible' : 'visible';
@@ -200,10 +200,10 @@ class Fictop_Settings {
 		$sanitized['recaptcha_require_logged_in'] = isset( $settings['recaptcha_require_logged_in'] ) && $settings['recaptcha_require_logged_in'];
 
 		// Image uploads
-		$sanitized['enable_image_uploads'] = isset( $settings['enable_image_uploads'] ) && $settings['enable_image_uploads'];
-		$sanitized['enable_fandom_classification'] = isset( $settings['enable_fandom_classification'] ) && $settings['enable_fandom_classification'];
+		$sanitized['enable_image_uploads']           = isset( $settings['enable_image_uploads'] ) && $settings['enable_image_uploads'];
+		$sanitized['enable_fandom_classification']   = isset( $settings['enable_fandom_classification'] ) && $settings['enable_fandom_classification'];
 		$sanitized['enable_language_classification'] = isset( $settings['enable_language_classification'] ) && $settings['enable_language_classification'];
-		$max_value = isset( $settings['image_upload_max_value'] ) ? absint( $settings['image_upload_max_value'] ) : 1;
+		$max_value                                   = isset( $settings['image_upload_max_value'] ) ? absint( $settings['image_upload_max_value'] ) : 1;
 		if ( $max_value < 1 ) {
 			$max_value = 1;
 		}
@@ -212,43 +212,43 @@ class Fictop_Settings {
 			$max_unit = 'mb';
 		}
 		$sanitized['image_upload_max_value'] = $max_value;
-		$sanitized['image_upload_max_unit'] = $max_unit;
+		$sanitized['image_upload_max_unit']  = $max_unit;
 
 		// Anonymous votes per chapter, network and day (0 = no limit)
 		$sanitized['anonymous_votes_per_network'] = isset( $settings['anonymous_votes_per_network'] ) ? absint( $settings['anonymous_votes_per_network'] ) : 3;
 
 		// Feature toggles (booleans)
-		$sanitized['enable_likes']     = isset( $settings['enable_likes'] ) && $settings['enable_likes'];
-		$sanitized['enable_dislikes']  = isset( $settings['enable_dislikes'] ) && $settings['enable_dislikes'];
-		$sanitized['enable_share']     = isset( $settings['enable_share'] ) && $settings['enable_share'];
-		$sanitized['share_buttons']    = isset( $settings['share_buttons'] ) && 'plugin' === $settings['share_buttons'] ? 'plugin' : 'fictopolis';
-		$sanitized['share_code']       = isset( $settings['share_code'] ) ? sanitize_text_field( $settings['share_code'] ) : '';
-		$sanitized['enable_reading_mode'] = isset( $settings['enable_reading_mode'] ) ? (bool) $settings['enable_reading_mode'] : true;
-		$sanitized['enable_feeds'] = isset( $settings['enable_feeds'] ) ? (bool) $settings['enable_feeds'] : true;
-		$sanitized['enable_chapter_text_search'] = ! empty( $settings['enable_chapter_text_search'] );
-		$sanitized['enable_report']    = isset( $settings['enable_report'] ) && $settings['enable_report'];
-		$sanitized['enable_warnings']  = isset( $settings['enable_warnings'] ) && $settings['enable_warnings'];
+		$sanitized['enable_likes']                  = isset( $settings['enable_likes'] ) && $settings['enable_likes'];
+		$sanitized['enable_dislikes']               = isset( $settings['enable_dislikes'] ) && $settings['enable_dislikes'];
+		$sanitized['enable_share']                  = isset( $settings['enable_share'] ) && $settings['enable_share'];
+		$sanitized['share_buttons']                 = isset( $settings['share_buttons'] ) && 'plugin' === $settings['share_buttons'] ? 'plugin' : 'fictopolis';
+		$sanitized['share_code']                    = isset( $settings['share_code'] ) ? sanitize_text_field( $settings['share_code'] ) : '';
+		$sanitized['enable_reading_mode']           = isset( $settings['enable_reading_mode'] ) ? (bool) $settings['enable_reading_mode'] : true;
+		$sanitized['enable_feeds']                  = isset( $settings['enable_feeds'] ) ? (bool) $settings['enable_feeds'] : true;
+		$sanitized['enable_chapter_text_search']    = ! empty( $settings['enable_chapter_text_search'] );
+		$sanitized['enable_report']                 = isset( $settings['enable_report'] ) && $settings['enable_report'];
+		$sanitized['enable_warnings']               = isset( $settings['enable_warnings'] ) && $settings['enable_warnings'];
 		$sanitized['enable_story_age_confirmation'] = isset( $settings['enable_story_age_confirmation'] ) && $settings['enable_story_age_confirmation'];
-		$sanitized['enable_tags']      = isset( $settings['enable_tags'] ) && $settings['enable_tags'];
-		$sanitized['enable_comments']  = isset( $settings['enable_comments'] ) && $settings['enable_comments'];
-		$sanitized['enable_coauthors'] = isset( $settings['enable_coauthors'] ) && $settings['enable_coauthors'];
-		$defaults = self::get_default_settings();
+		$sanitized['enable_tags']                   = isset( $settings['enable_tags'] ) && $settings['enable_tags'];
+		$sanitized['enable_comments']               = isset( $settings['enable_comments'] ) && $settings['enable_comments'];
+		$sanitized['enable_coauthors']              = isset( $settings['enable_coauthors'] ) && $settings['enable_coauthors'];
+		$defaults                                   = self::get_default_settings();
 		foreach ( array( 'max_coauthors_per_story', 'max_fandoms_per_story', 'max_warnings_per_story', 'max_visible_tags', 'max_invisible_tags', 'max_import_chapters', 'max_import_images' ) as $limit ) {
 			$sanitized[ $limit ] = absint( $settings[ $limit ] ?? $defaults[ $limit ] );
 		}
-		$sanitized['enable_series'] = isset( $settings['enable_series'] ) ? (bool) $settings['enable_series'] : true;
-		$sanitized['max_series_per_author'] = absint( $settings['max_series_per_author'] ?? 50 );
-		$sanitized['max_stories_per_series'] = absint( $settings['max_stories_per_series'] ?? 50 );
-		$sanitized['enable_collections'] = isset( $settings['enable_collections'] ) ? (bool) $settings['enable_collections'] : true;
-		$sanitized['max_collections_per_user'] = absint( $settings['max_collections_per_user'] ?? 20 );
-		$sanitized['max_stories_per_collection'] = absint( $settings['max_stories_per_collection'] ?? 100 );
-		$sanitized['enable_licence']   = isset( $settings['enable_licence'] ) && $settings['enable_licence'];
-		$story_age_confirmation_minimum = isset( $settings['story_age_confirmation_minimum'] ) ? absint( $settings['story_age_confirmation_minimum'] ) : 18;
+		$sanitized['enable_series']                  = isset( $settings['enable_series'] ) ? (bool) $settings['enable_series'] : true;
+		$sanitized['max_series_per_author']          = absint( $settings['max_series_per_author'] ?? 50 );
+		$sanitized['max_stories_per_series']         = absint( $settings['max_stories_per_series'] ?? 50 );
+		$sanitized['enable_collections']             = isset( $settings['enable_collections'] ) ? (bool) $settings['enable_collections'] : true;
+		$sanitized['max_collections_per_user']       = absint( $settings['max_collections_per_user'] ?? 20 );
+		$sanitized['max_stories_per_collection']     = absint( $settings['max_stories_per_collection'] ?? 100 );
+		$sanitized['enable_licence']                 = isset( $settings['enable_licence'] ) && $settings['enable_licence'];
+		$story_age_confirmation_minimum              = isset( $settings['story_age_confirmation_minimum'] ) ? absint( $settings['story_age_confirmation_minimum'] ) : 18;
 		$sanitized['story_age_confirmation_minimum'] = min( 18, max( 1, $story_age_confirmation_minimum ) );
 
 		// Anonymous user permissions
 		$sanitized['allow_anonymous_comments'] = isset( $settings['allow_anonymous_comments'] ) && $settings['allow_anonymous_comments'];
-		$sanitized['allow_anonymous_reports'] = isset( $settings['allow_anonymous_reports'] ) && $settings['allow_anonymous_reports'];
+		$sanitized['allow_anonymous_reports']  = isset( $settings['allow_anonymous_reports'] ) && $settings['allow_anonymous_reports'];
 
 		// Parent-child dependencies for action toggles.
 		if ( ! $sanitized['enable_comments'] ) {
@@ -267,7 +267,7 @@ class Fictop_Settings {
 		$has_recaptcha = ! empty( get_option( 'fictop_recaptcha_site_key', '' ) ) && ! empty( get_option( 'fictop_recaptcha_secret_key', '' ) );
 		if ( ! $has_recaptcha ) {
 			$sanitized['allow_anonymous_comments'] = false;
-			$sanitized['allow_anonymous_reports'] = false;
+			$sanitized['allow_anonymous_reports']  = false;
 		}
 
 		// Content restrictions (NEW in 1.2.0)
@@ -277,10 +277,10 @@ class Fictop_Settings {
 		// Inactivity thresholds
 		$sanitized['hiatus_threshold_value']    = max( 1, absint( $settings['hiatus_threshold_value'] ?? 4 ) );
 		$sanitized['abandoned_threshold_value'] = max( 1, absint( $settings['abandoned_threshold_value'] ?? 10 ) );
-		$allowed_units = array( 'days', 'weeks', 'months' );
-		$sanitized['hiatus_threshold_unit']    = in_array( $settings['hiatus_threshold_unit'] ?? '', $allowed_units, true )
+		$allowed_units                          = array( 'days', 'weeks', 'months' );
+		$sanitized['hiatus_threshold_unit']     = in_array( $settings['hiatus_threshold_unit'] ?? '', $allowed_units, true )
 			? $settings['hiatus_threshold_unit'] : 'months';
-		$sanitized['abandoned_threshold_unit'] = in_array( $settings['abandoned_threshold_unit'] ?? '', $allowed_units, true )
+		$sanitized['abandoned_threshold_unit']  = in_array( $settings['abandoned_threshold_unit'] ?? '', $allowed_units, true )
 			? $settings['abandoned_threshold_unit'] : 'months';
 
 		return $sanitized;
@@ -296,7 +296,7 @@ class Fictop_Settings {
 	public static function get_statistics( $period = 'all-time' ) {
 		global $wpdb;
 
-		$stats = array();
+		$stats      = array();
 		$date_query = array();
 
 		// Set date query based on period
@@ -329,7 +329,7 @@ class Fictop_Settings {
 			$story_args['date_query'] = array( $date_query );
 		}
 
-		$stories_query = new WP_Query( $story_args );
+		$stories_query          = new WP_Query( $story_args );
 		$stats['total_stories'] = $stories_query->found_posts;
 
 		// Total Chapters (across all published stories)
@@ -344,11 +344,11 @@ class Fictop_Settings {
 			$chapter_args['date_query'] = array( $date_query );
 		}
 
-		$chapters_query = new WP_Query( $chapter_args );
+		$chapters_query          = new WP_Query( $chapter_args );
 		$stats['total_chapters'] = $chapters_query->found_posts;
 
 		// Total Authors (users with at least 1 published story)
-		$authors_count = $wpdb->get_var(
+		$authors_count          = $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(DISTINCT post_author)
 				FROM {$wpdb->posts}
@@ -378,23 +378,23 @@ class Fictop_Settings {
 			}
 
 			if ( $date_limit ) {
-				$pending_where .= $wpdb->prepare( " AND created_at >= %s", $date_limit );
+				$pending_where .= $wpdb->prepare( ' AND created_at >= %s', $date_limit );
 			}
 		}
 
 		if ( Fictop_Database_Setup::table_exists( $reports_table ) ) {
-			$stats['pending_reports'] = (int) $wpdb->get_var(
-				"SELECT COUNT(*) FROM {$reports_table} WHERE {$pending_where}"
+			$stats['pending_reports'] = (int) $wpdb->get_var( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- The condition is fixed and its date is prepared above.
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_reports WHERE {$pending_where}" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The condition is fixed and its date is prepared above.
 			);
 		} else {
 			$stats['pending_reports'] = 0;
 		}
 
 		// Suspended Users (count)
-		$suspended_users_query = new WP_User_Query(
+		$suspended_users_query    = new WP_User_Query(
 			array(
-				'meta_key'   => 'fictop_suspended',
-				'meta_value' => '1',
+				'meta_key'    => 'fictop_suspended', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One count, for a screen of the admin.
+				'meta_value'  => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- One count, for a screen of the admin.
 				'count_total' => true,
 			)
 		);
@@ -417,11 +417,11 @@ class Fictop_Settings {
 
 		// Verify nonce
 		if ( ! isset( $_POST['fictop_general_settings_nonce'] ) ||
-		     ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_general_settings_nonce'] ) ), 'fictop_general_settings_nonce' ) ) {
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_general_settings_nonce'] ) ), 'fictop_general_settings_nonce' ) ) {
 			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 		}
 
-		$tab       = isset( $_POST['fictop_tab'] ) ? sanitize_key( wp_unslash( $_POST['fictop_tab'] ) ) : '';
+		$tab = isset( $_POST['fictop_tab'] ) ? sanitize_key( wp_unslash( $_POST['fictop_tab'] ) ) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_settings() and save_other_options() sanitize it.
 		$submitted = isset( $_POST['fictop_settings'] ) && is_array( $_POST['fictop_settings'] ) ? map_deep( wp_unslash( $_POST['fictop_settings'] ), 'sanitize_text_field' ) : array();
 		$urls      = array(
@@ -525,7 +525,7 @@ class Fictop_Settings {
 	 */
 	public static function display_admin_notices() {
 		// Success message for settings updated
-		if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) {
+		if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 			?>
 			<div class="notice notice-success is-dismissible">
 				<p><?php esc_html_e( 'Settings saved successfully.', 'fictopolis' ); ?></p>
@@ -534,8 +534,8 @@ class Fictop_Settings {
 		}
 
 		// Result of adding the Fanfiction submenu to a menu
-		if ( isset( $_GET['menu_added'] ) ) {
-			$menu_added = 'true' === $_GET['menu_added'];
+		if ( isset( $_GET['menu_added'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$menu_added = 'true' === $_GET['menu_added']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 			?>
 			<div class="notice notice-<?php echo $menu_added ? 'success' : 'error'; ?> is-dismissible">
 				<p><?php echo $menu_added ? esc_html__( 'Fanfiction is now in the menu.', 'fictopolis' ) : esc_html__( 'Fanfiction could not be added to the menu.', 'fictopolis' ); ?></p>
@@ -557,19 +557,21 @@ class Fictop_Settings {
 		$total_deleted = 0;
 
 		do {
-			$loop++;
-			$post_ids = get_posts( array(
-				'post_type'              => $post_type,
-				// 'any' leaves out the trash and the automatic drafts.
-				'post_status'            => array_keys( get_post_stati() ),
-				'fields'                 => 'ids',
-				'posts_per_page'         => 50, // Reduced from 200 to 50 for memory efficiency.
-				'orderby'                => 'ID',
-				'order'                  => 'ASC',
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => false,
-				'update_post_term_cache' => false,
-			) );
+			++$loop;
+			$post_ids = get_posts(
+				array(
+					'post_type'              => $post_type,
+					// 'any' leaves out the trash and the automatic drafts.
+					'post_status'            => array_keys( get_post_stati() ),
+					'fields'                 => 'ids',
+					'posts_per_page'         => 50, // Reduced from 200 to 50 for memory efficiency.
+					'orderby'                => 'ID',
+					'order'                  => 'ASC',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
 
 			if ( empty( $post_ids ) ) {
 				break;
@@ -611,18 +613,16 @@ class Fictop_Settings {
 			return;
 		}
 
-		$placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
-
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->postmeta} WHERE post_id IN ($placeholders)",
+				"DELETE FROM {$wpdb->postmeta} WHERE post_id IN (" . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ')',
 				$post_ids
 			)
 		);
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->term_relationships} WHERE object_id IN ($placeholders)",
+				"DELETE FROM {$wpdb->term_relationships} WHERE object_id IN (" . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ')',
 				$post_ids
 			)
 		);
@@ -630,22 +630,22 @@ class Fictop_Settings {
 		$wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->commentmeta} WHERE comment_id IN (
-					SELECT comment_ID FROM {$wpdb->comments} WHERE comment_post_ID IN ($placeholders)
-				)",
+					SELECT comment_ID FROM {$wpdb->comments} WHERE comment_post_ID IN (" . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ')
+				)',
 				$post_ids
 			)
 		);
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->comments} WHERE comment_post_ID IN ($placeholders)",
+				"DELETE FROM {$wpdb->comments} WHERE comment_post_ID IN (" . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ')',
 				$post_ids
 			)
 		);
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->posts} WHERE ID IN ($placeholders)",
+				"DELETE FROM {$wpdb->posts} WHERE ID IN (" . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ')',
 				$post_ids
 			)
 		);
@@ -690,7 +690,7 @@ class Fictop_Settings {
 		wp_raise_memory_limit( 'admin' );
 
 		// Erasing all the content of a large archive takes longer than one normal request, and stopping half way leaves it half erased.
-		@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+		@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged -- Erasing half of an archive leaves it broken. Only an administrator gets here. Some hosts do not allow it, and the work goes on without it.
 
 		// Before the options go, because erasing the reports needs the key.
 		Fictop_Usage_Statistics::set_allowed( false );
@@ -745,7 +745,7 @@ class Fictop_Settings {
 				if ( 0 !== strpos( $table_name, $wpdb->prefix . 'fictop_' ) ) {
 					continue;
 				}
-				$wpdb->query( "DROP TABLE IF EXISTS `{$table_name}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->query( "DROP TABLE IF EXISTS `{$table_name}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only the tables of the plugin, found above with SHOW TABLES, when the administrator deletes the data.
 			}
 		}
 		self::cleanup_memory();
@@ -754,7 +754,7 @@ class Fictop_Settings {
 			'fictopolis_genre',
 			'fictopolis_status',
 		);
-		$taxonomies = array_values(
+		$taxonomies         = array_values(
 			array_filter(
 				$builtin_taxonomies,
 				'taxonomy_exists'
@@ -762,53 +762,59 @@ class Fictop_Settings {
 		);
 
 		if ( ! empty( $taxonomies ) ) {
-			$in_clause = "'" . implode( "','", array_map( 'esc_sql', $taxonomies ) ) . "'";
-
 			// Remove taxonomy relationships first.
-			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query(
-				"DELETE tr
-				FROM {$wpdb->term_relationships} tr
-				INNER JOIN {$wpdb->term_taxonomy} tt
-					ON tt.term_taxonomy_id = tr.term_taxonomy_id
-				WHERE tt.taxonomy IN ({$in_clause})"
+				$wpdb->prepare(
+					"DELETE tr
+					FROM {$wpdb->term_relationships} tr
+					INNER JOIN {$wpdb->term_taxonomy} tt
+						ON tt.term_taxonomy_id = tr.term_taxonomy_id
+					WHERE tt.taxonomy IN (" . implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) ) . ')',
+					$taxonomies
+				)
 			);
 
 			// Remove term meta for terms used only by plugin taxonomies.
 			if ( ! empty( $wpdb->termmeta ) ) {
-				// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 				$wpdb->query(
-					"DELETE tm
-					FROM {$wpdb->termmeta} tm
-					INNER JOIN {$wpdb->term_taxonomy} tt_plugin
-						ON tt_plugin.term_id = tm.term_id
-					LEFT JOIN {$wpdb->term_taxonomy} tt_other
-						ON tt_other.term_id = tm.term_id
-						AND tt_other.taxonomy NOT IN ({$in_clause})
-					WHERE tt_plugin.taxonomy IN ({$in_clause})
-						AND tt_other.term_taxonomy_id IS NULL"
+					$wpdb->prepare(
+						"DELETE tm
+						FROM {$wpdb->termmeta} tm
+						INNER JOIN {$wpdb->term_taxonomy} tt_plugin
+							ON tt_plugin.term_id = tm.term_id
+						LEFT JOIN {$wpdb->term_taxonomy} tt_other
+							ON tt_other.term_id = tm.term_id
+							AND tt_other.taxonomy NOT IN (" . implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) ) . ')
+						WHERE tt_plugin.taxonomy IN (' . implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) ) . ')
+							AND tt_other.term_taxonomy_id IS NULL',
+						array_merge( $taxonomies, $taxonomies )
+					)
 				);
 			}
 
 			// Remove terms used only by plugin taxonomies.
-			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query(
-				"DELETE t
-				FROM {$wpdb->terms} t
-				INNER JOIN {$wpdb->term_taxonomy} tt_plugin
-					ON tt_plugin.term_id = t.term_id
-				LEFT JOIN {$wpdb->term_taxonomy} tt_other
-					ON tt_other.term_id = t.term_id
-					AND tt_other.taxonomy NOT IN ({$in_clause})
-				WHERE tt_plugin.taxonomy IN ({$in_clause})
-					AND tt_other.term_taxonomy_id IS NULL"
+				$wpdb->prepare(
+					"DELETE t
+					FROM {$wpdb->terms} t
+					INNER JOIN {$wpdb->term_taxonomy} tt_plugin
+						ON tt_plugin.term_id = t.term_id
+					LEFT JOIN {$wpdb->term_taxonomy} tt_other
+						ON tt_other.term_id = t.term_id
+						AND tt_other.taxonomy NOT IN (" . implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) ) . ')
+					WHERE tt_plugin.taxonomy IN (' . implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) ) . ')
+						AND tt_other.term_taxonomy_id IS NULL',
+					array_merge( $taxonomies, $taxonomies )
+				)
 			);
 
 			// Remove taxonomy rows for plugin taxonomies.
-			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$wpdb->query(
-				"DELETE FROM {$wpdb->term_taxonomy}
-				WHERE taxonomy IN ({$in_clause})"
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->term_taxonomy}
+					WHERE taxonomy IN (" . implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) ) . ')',
+					$taxonomies
+				)
 			);
 
 			foreach ( $taxonomies as $taxonomy ) {

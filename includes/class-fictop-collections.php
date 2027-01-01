@@ -191,9 +191,9 @@ class Fictop_Collections extends Fictop_Story_List {
 		$table = self::get_table_name();
 		$order = self::is_ordered( $collection_id ) ? 'position ASC, id ASC' : 'id DESC';
 
-		return $wpdb->get_results(
+		return $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- $order is one of the two fixed texts above.
 			$wpdb->prepare(
-				"SELECT story_id FROM {$table} WHERE collection_id = %d AND status = %s ORDER BY {$order}",
+				"SELECT story_id FROM {$wpdb->prefix}fictop_collection_stories WHERE collection_id = %d AND status = %s ORDER BY {$order}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $order is one of the two fixed texts above.
 				$collection_id,
 				self::STATUS_LISTED
 			)
@@ -240,7 +240,7 @@ class Fictop_Collections extends Fictop_Story_List {
 		$table = self::get_table_name();
 		$ids   = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT s.collection_id FROM {$table} s
+				"SELECT s.collection_id FROM {$wpdb->prefix}fictop_collection_stories s
 				INNER JOIN {$wpdb->posts} p ON p.ID = s.collection_id AND p.post_status = 'publish'
 				WHERE s.story_id = %d AND s.status = %s
 				ORDER BY s.id DESC",
@@ -321,7 +321,7 @@ class Fictop_Collections extends Fictop_Story_List {
 
 		// A story that its author took out cannot return, so every row counts.
 		$table = self::get_table_name();
-		$used  = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT collection_id FROM {$table} WHERE story_id = %d", $story_id ) ) );
+		$used  = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT collection_id FROM {$wpdb->prefix}fictop_collection_stories WHERE story_id = %d", $story_id ) ) );
 
 		return array_values(
 			array_filter(
@@ -346,7 +346,7 @@ class Fictop_Collections extends Fictop_Story_List {
 		$table = self::get_table_name();
 
 		return $wpdb->prepare(
-			" AND p.ID NOT IN ( SELECT story_id FROM {$table} WHERE collection_id = %d AND status = %s )
+			" AND p.ID NOT IN ( SELECT story_id FROM {$wpdb->prefix}fictop_collection_stories WHERE collection_id = %d AND status = %s )
 			AND ( p.post_author = %d OR NOT EXISTS ( SELECT 1 FROM {$wpdb->usermeta} o WHERE o.user_id = p.post_author AND o.meta_key = %s AND o.meta_value NOT IN ( '', '0' ) ) )",
 			$collection_id,
 			self::STATUS_REMOVED,
@@ -435,7 +435,7 @@ class Fictop_Collections extends Fictop_Story_List {
 		}
 
 		$table  = self::get_table_name();
-		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE collection_id = %d AND story_id = %d", $collection_id, $story_id ) );
+		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$wpdb->prefix}fictop_collection_stories WHERE collection_id = %d AND story_id = %d", $collection_id, $story_id ) );
 		if ( self::STATUS_REMOVED === $status ) {
 			return new WP_Error( 'removed', __( 'The author of this story took it out of this collection.', 'fictopolis' ) );
 		}
@@ -449,7 +449,7 @@ class Fictop_Collections extends Fictop_Story_List {
 			return new WP_Error( 'limit', sprintf( __( 'A collection can have a maximum of %d stories.', 'fictopolis' ), $max ) );
 		}
 
-		$position = 1 + (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(position) FROM {$table} WHERE collection_id = %d", $collection_id ) );
+		$position = 1 + (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(position) FROM {$wpdb->prefix}fictop_collection_stories WHERE collection_id = %d", $collection_id ) );
 		$inserted = $wpdb->insert(
 			$table,
 			array(
@@ -586,6 +586,7 @@ class Fictop_Collections extends Fictop_Story_List {
 					__( 'Collection saved.', 'fictopolis' )
 				);
 				self::redirect( $collection_id );
+				break;
 
 			case 'add':
 				self::add_result_message( self::add_story( $collection_id, $story_id ), __( 'Story added to the collection.', 'fictopolis' ) );

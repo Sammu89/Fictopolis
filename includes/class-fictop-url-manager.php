@@ -88,7 +88,7 @@ class Fictop_URL_Manager {
 		add_filter( 'the_posts', array( $this, 'create_virtual_page_post' ), 10, 2 );
 		add_filter( 'the_content', array( $this, 'inject_virtual_page_content' ) );
 		add_filter( 'body_class', array( $this, 'add_body_classes' ) );
-		add_filter( 'pre_get_shortlink', array( $this, 'shortlink_for_virtual_pages' ), 10, 4 );
+		add_filter( 'pre_get_shortlink', array( $this, 'shortlink_for_virtual_pages' ) );
 
 		// Setup virtual page postdata using 'wp' hook (most stable for persisting globals).
 		// Priority 999 ensures it runs AFTER other plugins/code that might modify globals.
@@ -113,8 +113,8 @@ class Fictop_URL_Manager {
 
 		// Load dynamic page slugs from individual options (same pattern as base and story_path)
 		$dynamic_slugs = array(
-			'dashboard'    => $this->sanitize_slug( get_option( 'fictop_dashboard_slug', 'dashboard' ) ),
-			'members'      => $this->sanitize_slug( get_option( 'fictop_members_slug', 'members' ) ),
+			'dashboard' => $this->sanitize_slug( get_option( 'fictop_dashboard_slug', 'dashboard' ) ),
+			'members'   => $this->sanitize_slug( get_option( 'fictop_members_slug', 'members' ) ),
 		);
 
 		return array(
@@ -146,10 +146,10 @@ class Fictop_URL_Manager {
 	 * Register story and chapter rewrite rules
 	 */
 	private function register_story_rules() {
-		$base          = $this->slugs['base'];
-		$story_path    = $this->slugs['story_path'];
-		$chapter_slugs = $this->slugs['chapters'];
-		$page_ids      = get_option( 'fictop_system_page_ids', array() );
+		$base            = $this->slugs['base'];
+		$story_path      = $this->slugs['story_path'];
+		$chapter_slugs   = $this->slugs['chapters'];
+		$page_ids        = get_option( 'fictop_system_page_ids', array() );
 		$stories_page_id = isset( $page_ids['stories'] ) ? absint( $page_ids['stories'] ) : 0;
 		// When base slug is off, $base is '' — prefix becomes '' so rules start at root.
 		$prefix = empty( $base ) ? '' : $base . '/';
@@ -293,11 +293,13 @@ class Fictop_URL_Manager {
 			$slug = 'story-' . $story->ID;
 		}
 
-		return $this->build_url( array(
-			$this->slugs['base'],
-			$this->slugs['story_path'],
-			$slug,
-		) );
+		return $this->build_url(
+			array(
+				$this->slugs['base'],
+				$this->slugs['story_path'],
+				$slug,
+			)
+		);
 	}
 
 	/**
@@ -387,8 +389,8 @@ class Fictop_URL_Manager {
 	public function get_page_url( $page_key, $args = array() ) {
 		// Special handling for create-story: use main page with ?action=create-story
 		if ( 'create-story' === $page_key ) {
-			$page_ids = get_option( 'fictop_system_page_ids', array() );
-			$use_base_slug = (bool) get_option( 'fictop_use_base_slug', true );
+			$page_ids       = get_option( 'fictop_system_page_ids', array() );
+			$use_base_slug  = (bool) get_option( 'fictop_use_base_slug', true );
 			$main_page_mode = (string) get_option( 'fictop_main_page_mode', 'custom_homepage' );
 			$target_page_id = 0;
 
@@ -445,7 +447,7 @@ class Fictop_URL_Manager {
 
 		// Special handling for members page.
 		if ( 'members' === $page_key && isset( $args['member_name'] ) ) {
-			$parts[]        = $args['member_name'];
+			$parts[] = $args['member_name'];
 			unset( $args['member_name'] );
 		}
 
@@ -477,11 +479,13 @@ class Fictop_URL_Manager {
 		// Use the members slug (same slug for member directory and individual profiles)
 		$members_slug = isset( $this->slugs['dynamic']['members'] ) ? $this->slugs['dynamic']['members'] : 'members';
 
-		return $this->build_url( array(
-			$this->slugs['base'],
-			$members_slug,
-			$user_obj->user_login,
-		) );
+		return $this->build_url(
+			array(
+				$this->slugs['base'],
+				$members_slug,
+				$user_obj->user_login,
+			)
+		);
 	}
 
 	/**
@@ -675,12 +679,12 @@ class Fictop_URL_Manager {
 
 		// Tell WordPress this is a page request.
 		global $wp_query;
-		$wp_query->is_page        = true;
-		$wp_query->is_singular    = true;
-		$wp_query->is_home        = false;
-		$wp_query->is_archive     = false;
-		$wp_query->is_category    = false;
-		$wp_query->is_404         = false;
+		$wp_query->is_page     = true;
+		$wp_query->is_singular = true;
+		$wp_query->is_home     = false;
+		$wp_query->is_archive  = false;
+		$wp_query->is_category = false;
+		$wp_query->is_404      = false;
 	}
 
 	/**
@@ -711,12 +715,12 @@ class Fictop_URL_Manager {
 
 		// Set all WordPress globals using $GLOBALS directly.
 		// Using $GLOBALS is more reliable than 'global' keyword for superglobals.
-		$GLOBALS['post'] = $virtual_post;
-		$wp_query->post = $virtual_post;
+		$GLOBALS['post'] = $virtual_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The theme reads the post of a virtual page from here.
+		$wp_query->post  = $virtual_post;
 		$wp_query->posts = array( $virtual_post );
 
 		// Essential for get_queried_object() to work with breadcrumbs and nav menus.
-		$wp_query->queried_object = $virtual_post;
+		$wp_query->queried_object    = $virtual_post;
 		$wp_query->queried_object_id = $virtual_post->ID;
 
 		// Setup postdata for template tags (the_title, the_content, etc.).
@@ -761,7 +765,7 @@ class Fictop_URL_Manager {
 		// Dynamically set title for member_profile
 		if ( 'member_profile' === $fictop_page ) {
 			$member_name = get_query_var( 'fictop_url_member_name' );
-			$user = get_user_by( 'login', $member_name );
+			$user        = get_user_by( 'login', $member_name );
 			if ( $user ) {
 				$page_config['title'] = $user->display_name;
 			} else {
@@ -770,7 +774,7 @@ class Fictop_URL_Manager {
 		}
 
 		// Create fake post object.
-		$post = new stdClass();
+		$post                        = new stdClass();
 		$post->ID                    = $this->resolve_virtual_page_post_id( $fictop_page );
 		$post->post_author           = 1;
 		$post->post_date             = current_time( 'mysql' );
@@ -821,15 +825,15 @@ class Fictop_URL_Manager {
 		$posts = array( $wp_post );
 
 		// Update query object.
-		$query->post_count = 1;
-		$query->found_posts = 1;
+		$query->post_count    = 1;
+		$query->found_posts   = 1;
 		$query->max_num_pages = 1;
 
 		// Set query objects immediately for breadcrumbs and other early theme features.
 		// Using $GLOBALS directly is more reliable than 'global' keyword for superglobals.
-		$GLOBALS['post'] = $wp_post;
-		$query->post = $wp_post;
-		$query->queried_object = $wp_post;
+		$GLOBALS['post']          = $wp_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The theme reads the post of a virtual page from here.
+		$query->post              = $wp_post;
+		$query->queried_object    = $wp_post;
 		$query->queried_object_id = $wp_post->ID;
 
 		return $posts;
@@ -865,10 +869,10 @@ class Fictop_URL_Manager {
 		}
 
 		// Handle edit profile view on member profile URLs.
-		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		if ( 'member_profile' === $post->fictop_page_key && 'edit' === $action ) {
 			$member_name = get_query_var( 'fictop_url_member_name' );
-			$user = $member_name ? get_user_by( 'login', $member_name ) : false;
+			$user        = $member_name ? get_user_by( 'login', $member_name ) : false;
 
 			if ( ! $user ) {
 				return '<div class="fictop-message fictop-message-error" role="alert"><span class="fictop-message-content">' .
@@ -939,7 +943,7 @@ class Fictop_URL_Manager {
 	 * @return array Modified body classes.
 	 */
 	public function add_body_classes( $classes ) {
-		$fictop_page = get_query_var( 'fictop_page' );
+		$fictop_page  = get_query_var( 'fictop_page' );
 		$preview_mode = function_exists( 'fictop_get_frontend_preview_mode' ) ? fictop_get_frontend_preview_mode() : 'admin';
 		if ( $this->is_plugin_page() ) {
 			$classes[] = 'fictop-page';
@@ -1006,7 +1010,7 @@ class Fictop_URL_Manager {
 		$candidate_id = isset( $virtual_ids[ $fictop_page ] ) ? $virtual_ids[ $fictop_page ] : 900001999;
 
 		while ( get_post( $candidate_id ) ) {
-			$candidate_id++;
+			++$candidate_id;
 		}
 
 		return $candidate_id;
@@ -1017,12 +1021,9 @@ class Fictop_URL_Manager {
 	 *
 	 * @since 2.0.0
 	 * @param false|string $shortlink   Short-circuit return value.
-	 * @param int          $id          Post ID or 0 for current post.
-	 * @param string       $context     The context for the link.
-	 * @param bool         $allow_slugs Whether to allow post slugs in the shortlink.
 	 * @return false|string Shortlink or false to allow default handling.
 	 */
-	public function shortlink_for_virtual_pages( $shortlink, $id, $context, $allow_slugs ) {
+	public function shortlink_for_virtual_pages( $shortlink ) {
 		if ( get_query_var( 'fictop_page' ) ) {
 			if ( function_exists( 'fictop_get_current_url' ) ) {
 				return fictop_get_current_url();
@@ -1043,11 +1044,11 @@ class Fictop_URL_Manager {
 	 */
 	private function get_virtual_page_config( $page_key ) {
 		$pages = array(
-			'dashboard' => array(
+			'dashboard'      => array(
 				'title'    => __( 'Dashboard', 'fictopolis' ),
 				'template' => 'dashboard',
 			),
-			'members' => array(
+			'members'        => array(
 				'title'    => __( 'Members', 'fictopolis' ),
 				'template' => 'user-list',
 			),

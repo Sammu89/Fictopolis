@@ -38,7 +38,7 @@ class Fictop_Docs_Admin {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
-		$is_shortcodes = isset( $_GET['view'] ) && 'shortcodes' === $_GET['view'];
+		$is_shortcodes = isset( $_GET['view'] ) && 'shortcodes' === $_GET['view']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		$search_label  = $is_shortcodes ? __( 'Search the shortcodes', 'fictopolis' ) : __( 'What do you want to do?', 'fictopolis' );
 		?>
 		<div class="wrap">
@@ -75,7 +75,7 @@ class Fictop_Docs_Admin {
 		$settings = admin_url( 'admin.php?page=fictopolis-settings&tab=' );
 
 		$groups = array(
-			__( 'Start', 'fictopolis' )   => array(
+			__( 'Start', 'fictopolis' )    => array(
 				array(
 					'question' => __( 'How do I show the stories in the menu of the site?', 'fictopolis' ),
 					'steps'    => array(
@@ -96,7 +96,7 @@ class Fictop_Docs_Admin {
 					'link'     => array( Fictop_Customizer::get_url( 'colors' ), __( 'Change the colors', 'fictopolis' ) ),
 				),
 			),
-			__( 'Stories', 'fictopolis' ) => array(
+			__( 'Stories', 'fictopolis' )  => array(
 				array(
 					'question' => __( 'When does a story become "On Hiatus" or "Abandoned"?', 'fictopolis' ),
 					'answer'   => __( 'When it goes a long time without new chapters or big changes to the text. You choose how long. When the author publishes a chapter, the story is ongoing again.', 'fictopolis' ),
@@ -117,7 +117,7 @@ class Fictop_Docs_Admin {
 					'link'     => array( Fictop_Taxonomies_Admin::get_url(), __( 'Open Classifications', 'fictopolis' ) ),
 				),
 			),
-			__( 'People', 'fictopolis' )  => array(
+			__( 'People', 'fictopolis' )   => array(
 				array(
 					'question' => __( 'What is the difference between blocking a story and suspending a person?', 'fictopolis' ),
 					'answer'   => __( 'Blocking hides one story or chapter. The author sees the reason, can correct it and ask for a new review, and can write to the moderators. Readers only see it again after you unblock it. Suspending is for the whole account: the person can log in, but cannot write or comment, and all their stories are blocked.', 'fictopolis' ),

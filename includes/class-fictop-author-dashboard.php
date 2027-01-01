@@ -86,7 +86,7 @@ class Fictop_Author_Dashboard {
 
 		// Verify story exists
 		$story = get_post( $story_id );
-		if ( ! $story || $story->post_type !== 'fictopolis_story' ) {
+		if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
 			wp_send_json_error(
 				array(
 					'message' => __( 'Story not found.', 'fictopolis' ),

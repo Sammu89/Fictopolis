@@ -87,7 +87,10 @@ class Fictop_Email_Queue {
 		$followers     = array();
 		switch ( $type ) {
 			case Fictop_Notifications::TYPE_NEW_CHAPTER:
-				$subscriptions = array( 'story' => $story->ID, 'author' => $author_id );
+				$subscriptions = array(
+					'story'  => $story->ID,
+					'author' => $author_id,
+				);
 				$followers     = array(
 					'email_followed_stories' => Fictop_Follows::get_post_follower_user_ids( $story->ID, $author_id ),
 					'email_followed_authors' => Fictop_Follows::get_author_follower_user_ids( $author_id ),

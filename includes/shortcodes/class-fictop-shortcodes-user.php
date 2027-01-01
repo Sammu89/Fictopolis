@@ -50,9 +50,13 @@ class Fictop_Shortcodes_User {
 			return self::login_prompt( __( 'Please log in to view your reading history.', 'fictopolis' ) );
 		}
 
-		$atts = shortcode_atts( array(
-			'limit' => 20,
-		), $atts, 'fictopolis-reading-history' );
+		$atts = shortcode_atts(
+			array(
+				'limit' => 20,
+			),
+			$atts,
+			'fictopolis-reading-history'
+		);
 		$list = self::get_reading_history( get_current_user_id(), absint( $atts['limit'] ) );
 
 		if ( '' === $list ) {
@@ -117,10 +121,10 @@ class Fictop_Shortcodes_User {
 	 * @return string Login prompt HTML.
 	 */
 	private static function login_prompt( $message ) {
-		$login_url = wp_login_url( fictop_get_current_url() );
+		$login_url    = wp_login_url( fictop_get_current_url() );
 		$register_url = wp_registration_url();
 
-		$output = '<div class="fictop-login-prompt">';
+		$output  = '<div class="fictop-login-prompt">';
 		$output .= '<p>' . esc_html( $message ) . '</p>';
 		$output .= '<p>';
 		$output .= '<a href="' . esc_url( $login_url ) . '" class="fictop-button">' . esc_html__( 'Log In', 'fictopolis' ) . '</a> ';

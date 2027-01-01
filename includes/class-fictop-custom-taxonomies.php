@@ -146,16 +146,14 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_taxonomies';
 
-		$sql = "SELECT * FROM {$table}";
+		$sql = "SELECT * FROM {$wpdb->prefix}fictop_custom_taxonomies";
 		if ( $active_only ) {
 			$sql .= ' WHERE is_active = 1';
 		}
 		$sql .= ' ORDER BY sort_order ASC, name ASC';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$results = $wpdb->get_results( $sql, ARRAY_A );
+		$results = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fixed texts, and the ID went through prepare().
 
 		if ( ! $results ) {
 			$results = array();
@@ -201,10 +199,9 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_taxonomies';
 
 		$result = $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_custom_taxonomies WHERE id = %d", $id ),
 			ARRAY_A
 		);
 
@@ -240,10 +237,9 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_taxonomies';
 
 		$result = $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE slug = %s", $slug ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_custom_taxonomies WHERE slug = %s", $slug ),
 			ARRAY_A
 		);
 
@@ -427,21 +423,17 @@ class Fictop_Custom_Taxonomies {
 
 		$table_taxonomies = $wpdb->prefix . 'fictop_custom_taxonomies';
 		$table_terms      = $wpdb->prefix . 'fictop_custom_terms';
-		$table_relations  = $wpdb->prefix . 'fictop_story_custom_terms';
 
 		// Get all term IDs for this taxonomy.
-		$term_ids = $wpdb->get_col(
-			$wpdb->prepare( "SELECT id FROM {$table_terms} WHERE taxonomy_id = %d", $id )
+		$term_ids           = $wpdb->get_col(
+			$wpdb->prepare( "SELECT id FROM {$wpdb->prefix}fictop_custom_terms WHERE taxonomy_id = %d", $id )
 		);
 		$affected_story_ids = array();
 
 		// Delete story relations for these terms.
 		if ( ! empty( $term_ids ) ) {
-			$placeholders = implode( ',', array_fill( 0, count( $term_ids ), '%d' ) );
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$affected_story_ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT story_id FROM {$table_relations} WHERE term_id IN ({$placeholders})", $term_ids ) );
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table_relations} WHERE term_id IN ({$placeholders})", $term_ids ) );
+			$affected_story_ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT story_id FROM {$wpdb->prefix}fictop_story_custom_terms WHERE term_id IN (" . implode( ',', array_fill( 0, count( $term_ids ), '%d' ) ) . ')', $term_ids ) );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}fictop_story_custom_terms WHERE term_id IN (" . implode( ',', array_fill( 0, count( $term_ids ), '%d' ) ) . ')', $term_ids ) );
 		}
 
 		// Delete terms.
@@ -491,16 +483,14 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
 
-		$sql = $wpdb->prepare( "SELECT * FROM {$table} WHERE taxonomy_id = %d", $taxonomy_id );
+		$sql = $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_custom_terms WHERE taxonomy_id = %d", $taxonomy_id );
 		if ( $active_only ) {
 			$sql .= ' AND is_active = 1';
 		}
 		$sql .= ' ORDER BY sort_order ASC, name ASC';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$results = $wpdb->get_results( $sql, ARRAY_A );
+		$results = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fixed texts, and the ID went through prepare().
 
 		if ( ! $results ) {
 			$results = array();
@@ -547,11 +537,10 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM {$table}
+				"SELECT * FROM {$wpdb->prefix}fictop_custom_terms
 				WHERE taxonomy_id = %d
 				AND is_active = 1
 				AND name LIKE %s
@@ -585,10 +574,9 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
 
 		return $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_custom_terms WHERE id = %d", $id ),
 			ARRAY_A
 		);
 	}
@@ -614,11 +602,10 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
 
 		return $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE taxonomy_id = %d AND slug = %s",
+				"SELECT * FROM {$wpdb->prefix}fictop_custom_terms WHERE taxonomy_id = %d AND slug = %s",
 				$taxonomy_id,
 				$slug
 			),
@@ -759,13 +746,13 @@ class Fictop_Custom_Taxonomies {
 
 		global $wpdb;
 
-		$table_terms     = $wpdb->prefix . 'fictop_custom_terms';
-		$table_relations = $wpdb->prefix . 'fictop_story_custom_terms';
-		$term = self::get_term_by_id( $id );
-		$taxonomy_id = absint( $term['taxonomy_id'] ?? 0 );
+		$table_terms        = $wpdb->prefix . 'fictop_custom_terms';
+		$table_relations    = $wpdb->prefix . 'fictop_story_custom_terms';
+		$term               = self::get_term_by_id( $id );
+		$taxonomy_id        = absint( $term['taxonomy_id'] ?? 0 );
 		$affected_story_ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT DISTINCT story_id FROM {$table_relations} WHERE term_id = %d",
+				"SELECT DISTINCT story_id FROM {$wpdb->prefix}fictop_story_custom_terms WHERE term_id = %d",
 				$id
 			)
 		);
@@ -811,13 +798,11 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table_terms     = $wpdb->prefix . 'fictop_custom_terms';
-		$table_relations = $wpdb->prefix . 'fictop_story_custom_terms';
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT t.* FROM {$table_terms} t
-				INNER JOIN {$table_relations} r ON t.id = r.term_id
+				"SELECT t.* FROM {$wpdb->prefix}fictop_custom_terms t
+				INNER JOIN {$wpdb->prefix}fictop_story_custom_terms r ON t.id = r.term_id
 				WHERE r.story_id = %d AND t.taxonomy_id = %d
 				ORDER BY t.sort_order ASC, t.name ASC",
 				$story_id,
@@ -880,14 +865,13 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table_terms     = $wpdb->prefix . 'fictop_custom_terms';
 		$table_relations = $wpdb->prefix . 'fictop_story_custom_terms';
 
 		// Get current term IDs for this taxonomy.
 		$current_term_ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT r.term_id FROM {$table_relations} r
-				INNER JOIN {$table_terms} t ON r.term_id = t.id
+				"SELECT r.term_id FROM {$wpdb->prefix}fictop_story_custom_terms r
+				INNER JOIN {$wpdb->prefix}fictop_custom_terms t ON r.term_id = t.id
 				WHERE r.story_id = %d AND t.taxonomy_id = %d",
 				$story_id,
 				$taxonomy_id
@@ -896,10 +880,8 @@ class Fictop_Custom_Taxonomies {
 
 		// Delete old relations for this taxonomy.
 		if ( ! empty( $current_term_ids ) ) {
-			$placeholders = implode( ',', array_fill( 0, count( $current_term_ids ), '%d' ) );
-			$args         = array_merge( array( $story_id ), $current_term_ids );
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table_relations} WHERE story_id = %d AND term_id IN ({$placeholders})", $args ) );
+			$args = array_merge( array( $story_id ), $current_term_ids );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}fictop_story_custom_terms WHERE story_id = %d AND term_id IN (" . implode( ',', array_fill( 0, count( $current_term_ids ), '%d' ) ) . ')', $args ) );
 		}
 
 		// Insert new relations.
@@ -942,13 +924,10 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_custom_terms';
 
-		$placeholders = implode( ',', array_fill( 0, count( $term_ids ), '%d' ) );
-		$args         = array_merge( array( $taxonomy_id ), $term_ids );
+		$args = array_merge( array( $taxonomy_id ), $term_ids );
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		return $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE taxonomy_id = %d AND id IN ({$placeholders}) AND is_active = 1", $args ) );
+		return $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}fictop_custom_terms WHERE taxonomy_id = %d AND id IN (" . implode( ',', array_fill( 0, count( $term_ids ), '%d' ) ) . ') AND is_active = 1', $args ) );
 	}
 
 	/**
@@ -1103,17 +1082,15 @@ class Fictop_Custom_Taxonomies {
 		}
 
 		global $wpdb;
-		$table_terms     = $wpdb->prefix . 'fictop_custom_terms';
-		$table_relations = $wpdb->prefix . 'fictop_story_custom_terms';
 
 		$term_count = (int) $wpdb->get_var(
-			$wpdb->prepare( "SELECT COUNT(*) FROM {$table_terms} WHERE taxonomy_id = %d", $taxonomy_id )
+			$wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_custom_terms WHERE taxonomy_id = %d", $taxonomy_id )
 		);
 
 		$story_count = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(DISTINCT r.story_id) FROM {$table_relations} r
-				INNER JOIN {$table_terms} t ON r.term_id = t.id
+				"SELECT COUNT(DISTINCT r.story_id) FROM {$wpdb->prefix}fictop_story_custom_terms r
+				INNER JOIN {$wpdb->prefix}fictop_custom_terms t ON r.term_id = t.id
 				WHERE t.taxonomy_id = %d",
 				$taxonomy_id
 			)

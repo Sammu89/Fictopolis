@@ -58,16 +58,17 @@ class Fictop_Zip_Writer {
 			'list'  => 0,
 			'names' => array(),
 		);
-		// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- A large file that grows.
-		foreach ( array( 'zip' => $path, 'list' => $path . '.list' ) as $key => $name ) {
-			$file = @fopen( $name, 'c+b' );
+		foreach ( array(
+			'zip'  => $path,
+			'list' => $path . '.list',
+		) as $key => $name ) {
+			$file = @fopen( $name, 'c+b' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Piece by piece, to save memory. The result is checked.
 			if ( ! $file || fstat( $file )['size'] < $this->state[ $key ] || ! ftruncate( $file, $this->state[ $key ] ) ) {
 				throw new RuntimeException( 'write_error' );
 			}
 			fseek( $file, 0, SEEK_END );
 			$this->files[ $key ] = $file;
 		}
-		// phpcs:enable
 	}
 
 	/**
@@ -109,18 +110,16 @@ class Fictop_Zip_Writer {
 	 * @throws RuntimeException When the file cannot be written.
 	 */
 	public function add_file( $name, $path ) {
-		// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- The results are checked.
-		$file = @fopen( $path, 'rb' );
-		$hash = $file ? @hash_file( 'crc32b', $path ) : false;
+		$file = @fopen( $path, 'rb' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Piece by piece, to save memory. The result is checked.
+		$hash = $file ? @hash_file( 'crc32b', $path ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Piece by piece, to save memory. The result is checked.
 		if ( ! $hash ) {
 			return false;
 		}
 
 		$size   = fstat( $file )['size'];
 		$fields = $this->start_entry( $name, 0, hexdec( $hash ), $size, $size );
-		$copied = @stream_copy_to_stream( $file, $this->files['zip'], $size );
-		fclose( $file );
-		// phpcs:enable
+		$copied = @stream_copy_to_stream( $file, $this->files['zip'], $size ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Piece by piece, to save memory. The result is checked.
+		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes the file that was read piece by piece.
 		if ( $copied !== $size ) {
 			throw new RuntimeException( 'write_error' );
 		}
@@ -157,8 +156,7 @@ class Fictop_Zip_Writer {
 		$count = count( $this->state['names'] );
 
 		rewind( $this->files['list'] );
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors -- The result is checked.
-		if ( @stream_copy_to_stream( $this->files['list'], $this->files['zip'] ) !== $size ) {
+		if ( @stream_copy_to_stream( $this->files['list'], $this->files['zip'] ) !== $size ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Piece by piece, to save memory. The result is checked.
 			throw new RuntimeException( 'write_error' );
 		}
 
@@ -230,8 +228,7 @@ class Fictop_Zip_Writer {
 	 * @throws RuntimeException When the disk is full.
 	 */
 	private function write( $key, $data ) {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- The result is checked.
-		if ( @fwrite( $this->files[ $key ], $data ) !== strlen( $data ) ) {
+		if ( @fwrite( $this->files[ $key ], $data ) !== strlen( $data ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Piece by piece, to save memory. The result is checked.
 			throw new RuntimeException( 'write_error' );
 		}
 	}

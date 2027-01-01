@@ -112,8 +112,7 @@ class Fictop_Log_Admin {
 		check_admin_referer( 'fictop_download_log' );
 
 		$path = Fictop_Transfer_Files::get_private_path( 'log' );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions
-		file_put_contents( $path, self::get_file_text() );
+		file_put_contents( $path, self::get_file_text() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A private file that is sent and deleted in the next line.
 		Fictop_Export::send_file( $path, Fictop_Export::get_file_name( 'log', 'txt' ) );
 	}
 
@@ -148,7 +147,7 @@ class Fictop_Log_Admin {
 		$theme  = wp_get_theme();
 
 		$sections = array(
-			'Versions'               => array(
+			'Versions'                   => array(
 				'Fictopolis' => FICTOP_VERSION,
 				'Database'   => get_option( 'fictop_db_version', '' ),
 				'WordPress'  => get_bloginfo( 'version' ),
@@ -157,13 +156,13 @@ class Fictop_Log_Admin {
 				'Permalinks' => get_option( 'permalink_structure' ),
 				'Language'   => get_locale(),
 			),
-			'First page, choice'     => $state,
-			'First page, expected'   => null === $target ? array( 'independent' => 'yes, the pages are in a folder' ) : $target,
-			'First page, now'        => array(
+			'First page, choice'         => $state,
+			'First page, expected'       => null === $target ? array( 'independent' => 'yes, the pages are in a folder' ) : $target,
+			'First page, now'            => array(
 				'show_on_front' => get_option( 'show_on_front', 'posts' ),
 				'page_on_front' => (int) get_option( 'page_on_front', 0 ),
 			),
-			'Addresses'              => Fictop_URL_Schema::get_current_slugs(),
+			'Addresses'                  => Fictop_URL_Schema::get_current_slugs(),
 			'Pages (id, state, address)' => array_map(
 				static function ( $page_id ) {
 					$page = get_post( $page_id );
@@ -171,9 +170,9 @@ class Fictop_Log_Admin {
 				},
 				get_option( 'fictop_system_page_ids', array() )
 			),
-			'Cache'                  => Fictop_Cache::get_stats(),
-			'Active plugins'         => array_values( get_option( 'active_plugins', array() ) ),
-			'Problems'               => wp_list_pluck( Fictop_Health::get_problems(), 'label' ),
+			'Cache'                      => Fictop_Cache::get_stats(),
+			'Active plugins'             => array_values( get_option( 'active_plugins', array() ) ),
+			'Problems'                   => wp_list_pluck( Fictop_Health::get_problems(), 'label' ),
 		);
 
 		$text = '';

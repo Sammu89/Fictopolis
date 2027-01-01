@@ -88,22 +88,26 @@ class Fictop_Auto_Draft_Warning {
 		$story_will_auto_draft = Fictop_Validation::will_story_auto_draft_if_chapter_removed( $chapter_id );
 
 		// Update chapter status to draft
-		$result = wp_update_post( array(
-			'ID'          => $chapter_id,
-			'post_status' => 'draft',
-		) );
+		$result = wp_update_post(
+			array(
+				'ID'          => $chapter_id,
+				'post_status' => 'draft',
+			)
+		);
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => __( 'Failed to hide chapter.', 'fictopolis' ) ) );
 		}
 
-		wp_send_json_success( array(
-			'message'               => __( 'Chapter hidden.', 'fictopolis' ),
-			'story_auto_drafted'    => $story_will_auto_draft,
-			'story_id'              => $story->ID,
-			'story_title'           => $story->post_title,
-			'chapter_title'         => $chapter->post_title,
-		) );
+		wp_send_json_success(
+			array(
+				'message'            => __( 'Chapter hidden.', 'fictopolis' ),
+				'story_auto_drafted' => $story_will_auto_draft,
+				'story_id'           => $story->ID,
+				'story_title'        => $story->post_title,
+				'chapter_title'      => $chapter->post_title,
+			)
+		);
 	}
 
 	/**
@@ -159,11 +163,13 @@ class Fictop_Auto_Draft_Warning {
 		$validation_result = Fictop_Validation::can_publish_chapter( $chapter_id );
 
 		if ( ! $validation_result['can_publish'] ) {
-			wp_send_json_error( array(
-				'message'         => __( 'Cannot make chapter visible. Missing required fields:', 'fictopolis' ),
-				'missing_fields'  => $validation_result['missing_fields'], // Array of field => message pairs
-				'errors'          => array_values( $validation_result['missing_fields'] ), // Just the messages
-			) );
+			wp_send_json_error(
+				array(
+					'message'        => __( 'Cannot make chapter visible. Missing required fields:', 'fictopolis' ),
+					'missing_fields' => $validation_result['missing_fields'], // Array of field => message pairs
+					'errors'         => array_values( $validation_result['missing_fields'] ), // Just the messages
+				)
+			);
 		}
 
 		// Update chapter status to publish
@@ -185,11 +191,13 @@ class Fictop_Auto_Draft_Warning {
 
 		$story_shown = Fictop_Validation::show_story_with_first_chapter( $chapter_id );
 
-		wp_send_json_success( array(
-			'message'     => $story_shown ? __( 'The chapter and the story are now visible to readers.', 'fictopolis' ) : __( 'Chapter is now visible!', 'fictopolis' ),
-			'chapter_url' => get_permalink( $chapter_id ),
-			'chapter_id'  => $chapter_id,
-			'story_id'    => $story->ID,
-		) );
+		wp_send_json_success(
+			array(
+				'message'     => $story_shown ? __( 'The chapter and the story are now visible to readers.', 'fictopolis' ) : __( 'Chapter is now visible!', 'fictopolis' ),
+				'chapter_url' => get_permalink( $chapter_id ),
+				'chapter_id'  => $chapter_id,
+				'story_id'    => $story->ID,
+			)
+		);
 	}
 }

@@ -103,14 +103,13 @@ class Fictop_Languages {
 		$limit = min( 100, max( 1, $limit ) );
 
 		global $wpdb;
-		$table = self::get_languages_table();
 
 		// If no query, return all active languages
 		if ( empty( $query ) ) {
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT id, name, native_name, slug
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_languages
 					WHERE is_active = 1
 					ORDER BY name ASC
 					LIMIT %d",
@@ -124,7 +123,7 @@ class Fictop_Languages {
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT id, name, native_name, slug
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_languages
 					WHERE is_active = 1
 					  AND (name LIKE %s OR native_name LIKE %s OR slug LIKE %s)
 					ORDER BY name ASC
@@ -193,7 +192,7 @@ class Fictop_Languages {
 		}
 
 		global $wpdb;
-		$table = self::get_languages_table();
+		$table    = self::get_languages_table();
 		$inserted = 0;
 
 		foreach ( $data as $lang ) {
@@ -201,14 +200,14 @@ class Fictop_Languages {
 				continue;
 			}
 
-			$slug = sanitize_title( $lang['slug'] );
-			$name = sanitize_text_field( $lang['name'] );
+			$slug        = sanitize_title( $lang['slug'] );
+			$name        = sanitize_text_field( $lang['name'] );
 			$native_name = isset( $lang['native_name'] ) ? sanitize_text_field( $lang['native_name'] ) : null;
 
 			// Check if slug already exists
 			$exists = $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT COUNT(*) FROM {$table} WHERE slug = %s",
+					"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_languages WHERE slug = %s",
 					$slug
 				)
 			);
@@ -229,7 +228,7 @@ class Fictop_Languages {
 			);
 
 			if ( false !== $result ) {
-				$inserted++;
+				++$inserted;
 			}
 		}
 
@@ -253,11 +252,10 @@ class Fictop_Languages {
 		}
 
 		global $wpdb;
-		$table = self::get_languages_table();
 
 		$results = $wpdb->get_results(
 			"SELECT id, slug, name, native_name
-			FROM {$table}
+			FROM {$wpdb->prefix}fictop_languages
 			WHERE is_active = 1
 			ORDER BY name ASC",
 			ARRAY_A
@@ -280,12 +278,11 @@ class Fictop_Languages {
 		}
 
 		global $wpdb;
-		$table = self::get_languages_table();
 
 		$result = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT id, slug, name, native_name, is_active
-				FROM {$table}
+				FROM {$wpdb->prefix}fictop_languages
 				WHERE id = %d",
 				absint( $language_id )
 			),
@@ -308,12 +305,11 @@ class Fictop_Languages {
 		}
 
 		global $wpdb;
-		$table = self::get_languages_table();
 
 		$result = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT id, slug, name, native_name, is_active
-				FROM {$table}
+				FROM {$wpdb->prefix}fictop_languages
 				WHERE slug = %s",
 				sanitize_title( $slug )
 			),
@@ -338,10 +334,9 @@ class Fictop_Languages {
 			return null;
 		}
 
-		$table = self::get_story_languages_table();
 		$language_id = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT language_id FROM {$table} WHERE story_id = %d LIMIT 1",
+				"SELECT language_id FROM {$wpdb->prefix}fictop_story_languages WHERE story_id = %d LIMIT 1",
 				$story_id
 			)
 		);
@@ -398,7 +393,7 @@ class Fictop_Languages {
 	 * @return void
 	 */
 	public static function save_story_language( $story_id, $language_id ) {
-		$story_id = absint( $story_id );
+		$story_id    = absint( $story_id );
 		$language_id = absint( $language_id );
 
 		if ( ! $story_id || ! self::tables_ready() ) {
@@ -460,11 +455,10 @@ class Fictop_Languages {
 		}
 
 		global $wpdb;
-		$table = self::get_languages_table();
 
 		$valid = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE is_active = 1 AND id = %d",
+				"SELECT id FROM {$wpdb->prefix}fictop_languages WHERE is_active = 1 AND id = %d",
 				$language_id
 			)
 		);
@@ -529,8 +523,7 @@ class Fictop_Languages {
 		}
 
 		global $wpdb;
-		$table = self::get_languages_table();
-		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_languages" );
 		return (int) $count > 0;
 	}
 
@@ -546,8 +539,8 @@ class Fictop_Languages {
 			return array();
 		}
 
-		$contents = file_get_contents( $file );
-		$data = json_decode( $contents, true );
+		$contents = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file that comes with the plugin, not an address.
+		$data     = json_decode( $contents, true );
 
 		return is_array( $data ) ? $data : array();
 	}

@@ -59,7 +59,7 @@ class Fictop_Shortcodes_Chapter {
 
 		$atts = shortcode_atts(
 			array(
-				'alt'   => get_the_title( $chapter_id ),
+				'alt' => get_the_title( $chapter_id ),
 			),
 			$atts,
 			'fictopolis-chapter-image'
@@ -67,7 +67,7 @@ class Fictop_Shortcodes_Chapter {
 
 		// Sanitize attributes
 		$class = 'fictop-chapter-image';
-		$alt = esc_attr( $atts['alt'] );
+		$alt   = esc_attr( $atts['alt'] );
 
 		$image_url = get_post_meta( $chapter_id, '_fictop_chapter_image_url', true );
 
@@ -115,7 +115,7 @@ class Fictop_Shortcodes_Chapter {
 		$is_chapter_view = is_singular( 'fictopolis_chapter' );
 
 		if ( $is_story_view || $is_chapter_view ) {
-			$side_content = self::build_story_title_side_content( $story_id, $is_story_view, $is_chapter_view );
+			$side_content = self::build_story_title_side_content( $story_id, $is_story_view );
 
 			$author_id_for_avatar = (int) get_post_field( 'post_author', $story_id );
 
@@ -126,7 +126,7 @@ class Fictop_Shortcodes_Chapter {
 					? fictop_get_author_avatar_or_icon( $author_id_for_avatar, 20 )
 					: '<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>';
 
-				$meta_content = '<div class="fictop-story-meta"><span class="fictop-story-author">' . $avatar_html . ' ' . $author_link . '</span>';
+				$meta_content  = '<div class="fictop-story-meta"><span class="fictop-story-author">' . $avatar_html . ' ' . $author_link . '</span>';
 				$meta_content .= Fictop_Featured_Stories::render_badge( $story_id );
 				if ( fictop_effective_is_user_logged_in() ) {
 					$meta_content .= fictop_get_state_html( 'following', $story_id, Fictop_Follows::visitor_follows_story( $story_id ) );
@@ -155,9 +155,9 @@ class Fictop_Shortcodes_Chapter {
 			}
 
 			// In chapter view: render story title as a secondary element (no h1).
-		// Story title becomes a clickable link back to the story page.
-		$story_url      = get_permalink( $story_id );
-		$author_link_ch = trim( (string) do_shortcode( '[fictopolis-story-author]' ) );
+			// Story title becomes a clickable link back to the story page.
+			$story_url      = get_permalink( $story_id );
+			$author_link_ch = trim( (string) do_shortcode( '[fictopolis-story-author]' ) );
 			$avatar_html_ch = function_exists( 'fictop_get_author_avatar_or_icon' )
 				? fictop_get_author_avatar_or_icon( $author_id_for_avatar, 20 )
 				: '<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>';
@@ -186,18 +186,17 @@ class Fictop_Shortcodes_Chapter {
 	 * @since 2.2.0
 	 * @param int  $story_id Story ID.
 	 * @param bool $is_story_view Whether current context is story view.
-	 * @param bool $is_chapter_view Whether current context is chapter view.
 	 * @return string HTML content.
 	 */
-	private static function build_story_title_side_content( $story_id, $is_story_view, $is_chapter_view ) {
+	private static function build_story_title_side_content( $story_id, $is_story_view ) {
 		$actions = '';
 
 		$status_badge = '';
 		if ( $is_story_view ) {
 			$statuses = get_the_terms( $story_id, 'fictopolis_status' );
 			if ( $statuses && ! is_wp_error( $statuses ) ) {
-				$status      = reset( $statuses );
-				$status_slug = sanitize_html_class( $status->slug );
+				$status       = reset( $statuses );
+				$status_slug  = sanitize_html_class( $status->slug );
 				$status_badge = sprintf(
 					'<span class="fictop-botaozinho status status-%1$s" role="status" aria-label="%2$s"><strong>%3$s</strong></span>',
 					esc_attr( $status_slug ),
@@ -227,10 +226,9 @@ class Fictop_Shortcodes_Chapter {
 	 * [fictopolis-chapter-title]
 	 *
 	 * @since 1.0.13
-	 * @param array $atts Shortcode attributes.
 	 * @return string Chapter title or label.
 	 */
-	public static function chapter_title( $atts ) {
+	public static function chapter_title() {
 		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
 
 		if ( ! $chapter_id ) {
@@ -345,17 +343,16 @@ class Fictop_Shortcodes_Chapter {
 	 * [fictopolis-chapter-published]
 	 *
 	 * @since 1.0.13
-	 * @param array $atts Shortcode attributes.
 	 * @return string Published date HTML.
 	 */
-	public static function chapter_published( $atts ) {
+	public static function chapter_published() {
 		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
 
 		if ( ! $chapter_id ) {
 			return '';
 		}
 
-		$published_date = get_the_date( get_option( 'date_format' ), $chapter_id );
+		$published_date     = get_the_date( get_option( 'date_format' ), $chapter_id );
 		$published_datetime = get_the_date( 'Y-m-d', $chapter_id );
 
 		return sprintf(
@@ -411,10 +408,9 @@ class Fictop_Shortcodes_Chapter {
 	 * [fictopolis-chapter-content]
 	 *
 	 * @since 1.0.13
-	 * @param array $atts Shortcode attributes.
 	 * @return string Chapter content.
 	 */
-	public static function chapter_content( $atts ) {
+	public static function chapter_content() {
 		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
 
 		if ( ! $chapter_id ) {
@@ -428,11 +424,12 @@ class Fictop_Shortcodes_Chapter {
 		}
 
 		// Apply the_content filters (including wpautop, embeds, etc.)
-		$content = apply_filters( 'the_content', $chapter->post_content );
+		$content = apply_filters( 'the_content', $chapter->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- A filter of WordPress, for the blocks and other plugins.
 
 		// Author's Notes
 		$notes_enabled  = get_post_meta( $chapter_id, '_fictop_author_notes_enabled', true );
-		$notes_position = get_post_meta( $chapter_id, '_fictop_author_notes_position', true ) ?: 'below';
+		$notes_position = get_post_meta( $chapter_id, '_fictop_author_notes_position', true );
+		$notes_position = $notes_position ? $notes_position : 'below';
 		$notes_raw      = get_post_meta( $chapter_id, '_fictop_author_notes', true );
 
 		if ( '1' === $notes_enabled && ! empty( $notes_raw ) ) {
@@ -440,7 +437,7 @@ class Fictop_Shortcodes_Chapter {
 				. '<h4 class="fictop-author-notes-title">' . esc_html__( "Author's Notes", 'fictopolis' ) . '</h4>'
 				. '<div class="fictop-author-notes-content">' . wp_kses_post( wpautop( $notes_raw ) ) . '</div>'
 				. '</aside>';
-			$content = ( 'above' === $notes_position ) ? $notes_html . $content : $content . $notes_html;
+			$content    = ( 'above' === $notes_position ) ? $notes_html . $content : $content . $notes_html;
 		}
 
 		return self::add_reading_tools( $content );
@@ -482,7 +479,7 @@ class Fictop_Shortcodes_Chapter {
 		wp_print_inline_script_tag( '(function(root){try{[["size","px"],["width","ch"]].forEach(function(item){var value=parseInt(localStorage.getItem("fictop_reading_"+item[0]),10);if(value){root.style.setProperty("--fictop-reading-"+item[0],value+item[1]);}});["font","leading","gap","shade"].forEach(function(name){var value=localStorage.getItem("fictop_reading_"+name);if(value){root.setAttribute("data-fictop-"+name,value);}});}catch(error){}})(document.documentElement);' );
 		self::render_reading_tools( false );
 		?>
-		<div class="<?php echo $has_reading_mode ? 'fictop-reading-mode-text' : 'fictop-reading-text'; ?>"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<div class="<?php echo $has_reading_mode ? 'fictop-reading-mode-text' : 'fictop-reading-text'; ?>"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The content of the chapter, after the filters of WordPress. ?></div>
 		<div class="fictop-reading-data" hidden<?php echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Numbers and an escaped value. ?> data-marker="<?php esc_attr_e( 'You stopped here', 'fictopolis' ); ?>"></div>
 		<div class="fictop-listen" role="group" aria-label="<?php esc_attr_e( 'Listen to the chapter', 'fictopolis' ); ?>" hidden>
 			<button type="button" data-fictop-listen="previous" aria-label="<?php esc_attr_e( 'Previous paragraph', 'fictopolis' ); ?>"><span class="dashicons dashicons-controls-skipback" aria-hidden="true"></span></button>
@@ -502,8 +499,8 @@ class Fictop_Shortcodes_Chapter {
 				<button type="button" class="fictop-reading-mode-close" data-fictop-reading-mode-close aria-label="<?php esc_attr_e( 'Exit reading mode', 'fictopolis' ); ?>" title="<?php esc_attr_e( 'Exit reading mode', 'fictopolis' ); ?>">&times;</button>
 			</div>
 			<div class="fictop-reading-mode-page" tabindex="-1" autofocus>
-				<h2 class="fictop-reading-mode-title"><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
-				<div class="fictop-chapter-navigation"><?php echo Fictop_Shortcodes_Navigation::chapters_nav( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+				<h2 class="fictop-reading-mode-title"><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></h2>
+				<div class="fictop-chapter-navigation"><?php echo Fictop_Shortcodes_Navigation::chapters_nav(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></div>
 			</div>
 		</dialog>
 		<?php endif; ?>
@@ -539,8 +536,20 @@ class Fictop_Shortcodes_Chapter {
 					<?php self::render_reading_steps( 'size' ); ?>
 				</div>
 				<?php
-				self::render_reading_choices( 'font', __( 'Font', 'fictopolis' ), array( '' => __( 'Site', 'fictopolis' ), 'serif' => __( 'Serif', 'fictopolis' ), 'sans' => __( 'Simple', 'fictopolis' ) ) );
-				$spacing = array( 'tight' => __( 'Tight', 'fictopolis' ), '' => __( 'Normal', 'fictopolis' ), 'wide' => __( 'Wide', 'fictopolis' ) );
+				self::render_reading_choices(
+					'font',
+					__( 'Font', 'fictopolis' ),
+					array(
+						''      => __( 'Site', 'fictopolis' ),
+						'serif' => __( 'Serif', 'fictopolis' ),
+						'sans'  => __( 'Simple', 'fictopolis' ),
+					)
+				);
+				$spacing = array(
+					'tight' => __( 'Tight', 'fictopolis' ),
+					''      => __( 'Normal', 'fictopolis' ),
+					'wide'  => __( 'Wide', 'fictopolis' ),
+				);
 				self::render_reading_choices( 'leading', __( 'Line spacing', 'fictopolis' ), $spacing );
 				self::render_reading_choices( 'gap', __( 'Paragraph spacing', 'fictopolis' ), $spacing );
 				?>
@@ -549,7 +558,17 @@ class Fictop_Shortcodes_Chapter {
 					<span><?php esc_html_e( 'Width', 'fictopolis' ); ?></span>
 					<?php self::render_reading_steps( 'width' ); ?>
 				</div>
-				<?php self::render_reading_choices( 'shade', __( 'Background', 'fictopolis' ), array( '' => __( 'Automatic', 'fictopolis' ), 'light' => __( 'Light', 'fictopolis' ), 'dark' => __( 'Dark', 'fictopolis' ) ) ); ?>
+					<?php
+					self::render_reading_choices(
+						'shade',
+						__( 'Background', 'fictopolis' ),
+						array(
+							''      => __( 'Automatic', 'fictopolis' ),
+							'light' => __( 'Light', 'fictopolis' ),
+							'dark'  => __( 'Dark', 'fictopolis' ),
+						)
+					);
+					?>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -659,5 +678,4 @@ class Fictop_Shortcodes_Chapter {
 		<?php
 		return ob_get_clean();
 	}
-
 }

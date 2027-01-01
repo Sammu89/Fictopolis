@@ -32,7 +32,7 @@ function fictop_template_story_has_prologue( $story_id, $exclude_chapter_id = 0 
 		'post_status'    => 'any',
 		'posts_per_page' => 1,
 		'fields'         => 'ids',
-		'meta_query'     => array(
+		'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
 			array(
 				'key'   => '_fictop_chapter_type',
 				'value' => 'prologue',
@@ -41,7 +41,7 @@ function fictop_template_story_has_prologue( $story_id, $exclude_chapter_id = 0 
 	);
 
 	if ( $exclude_chapter_id ) {
-		$args['post__not_in'] = array( $exclude_chapter_id );
+		$args['post__not_in'] = array( $exclude_chapter_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
 	}
 
 	$prologues = get_posts( $args );
@@ -58,7 +58,7 @@ function fictop_template_story_has_epilogue( $story_id, $exclude_chapter_id = 0 
 		'post_status'    => 'any',
 		'posts_per_page' => 1,
 		'fields'         => 'ids',
-		'meta_query'     => array(
+		'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
 			array(
 				'key'   => '_fictop_chapter_type',
 				'value' => 'epilogue',
@@ -67,7 +67,7 @@ function fictop_template_story_has_epilogue( $story_id, $exclude_chapter_id = 0 
 	);
 
 	if ( $exclude_chapter_id ) {
-		$args['post__not_in'] = array( $exclude_chapter_id );
+		$args['post__not_in'] = array( $exclude_chapter_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
 	}
 
 	$epilogues = get_posts( $args );
@@ -88,7 +88,7 @@ function fictop_template_get_available_chapter_numbers( $story_id, $exclude_chap
 	);
 
 	if ( $exclude_chapter_id ) {
-		$args['post__not_in'] = array( $exclude_chapter_id );
+		$args['post__not_in'] = array( $exclude_chapter_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
 	}
 
 	$chapters = get_posts( $args );
@@ -105,7 +105,7 @@ function fictop_template_get_available_chapter_numbers( $story_id, $exclude_chap
 	// Generate available numbers (1-999)
 	$available_numbers = array();
 	for ( $i = 1; $i <= 999; $i++ ) {
-		if ( ! in_array( $i, $used_numbers ) || ( $exclude_chapter_id && get_post_meta( $exclude_chapter_id, '_fictop_chapter_number', true ) == $i ) ) {
+		if ( ! in_array( $i, $used_numbers, true ) || ( $exclude_chapter_id && (int) get_post_meta( $exclude_chapter_id, '_fictop_chapter_number', true ) === $i ) ) {
 			$available_numbers[] = $i;
 		}
 	}
@@ -155,18 +155,18 @@ if ( in_array( 'fictopolis_banned_user', (array) $fictop_chapter_form_user->role
 }
 
 // Detect mode based on current post type
-$fictop_is_edit_mode = is_singular( 'fictopolis_chapter' );
+$fictop_is_edit_mode   = is_singular( 'fictopolis_chapter' );
 $fictop_is_create_mode = is_singular( 'fictopolis_story' );
 
-$fictop_story_id = 0;
+$fictop_story_id   = 0;
 $fictop_chapter_id = 0;
-$fictop_chapter = null;
-$fictop_story = null;
+$fictop_chapter    = null;
+$fictop_story      = null;
 
 if ( $fictop_is_edit_mode ) {
 	// Edit mode - on chapter post with ?action=edit
 	$fictop_chapter_id = get_the_ID();
-	$fictop_chapter = get_post( $fictop_chapter_id );
+	$fictop_chapter    = get_post( $fictop_chapter_id );
 
 	if ( ! $fictop_chapter || 'fictopolis_chapter' !== $fictop_chapter->post_type ) {
 		?>
@@ -178,11 +178,11 @@ if ( $fictop_is_edit_mode ) {
 	}
 
 	$fictop_story_id = $fictop_chapter->post_parent;
-	$fictop_story = get_post( $fictop_story_id );
+	$fictop_story    = get_post( $fictop_story_id );
 } elseif ( $fictop_is_create_mode ) {
 	// Create mode - on story post with ?action=add-chapter
 	$fictop_story_id = get_the_ID();
-	$fictop_story = get_post( $fictop_story_id );
+	$fictop_story    = get_post( $fictop_story_id );
 } else {
 	// Invalid context
 	?>
@@ -230,8 +230,15 @@ if ( $fictop_is_chapter_blocked || fictop_is_story_blocked( $fictop_story_id ) )
 			// There are no new chapters while the story is blocked
 			$fictop_is_edit_mode ? 'edit-chapter' : 'view-story',
 			array(
-				array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
-				array( 'label' => __( 'View Story', 'fictopolis' ), 'url' => get_permalink( $fictop_story_id ), 'class' => 'secondary' ),
+				array(
+					'label' => __( 'Back to Dashboard', 'fictopolis' ),
+					'url'   => fictop_get_dashboard_url(),
+				),
+				array(
+					'label' => __( 'View Story', 'fictopolis' ),
+					'url'   => get_permalink( $fictop_story_id ),
+					'class' => 'secondary',
+				),
 			)
 		);
 		if ( ! $fictop_is_correction ) {
@@ -241,29 +248,29 @@ if ( $fictop_is_chapter_blocked || fictop_is_story_blocked( $fictop_story_id ) )
 }
 
 // Get chapter data for edit mode
-$fictop_chapter_number = '';
-$fictop_chapter_type = 'chapter';
-$fictop_chapter_image_url = '';
+$fictop_chapter_number        = '';
+$fictop_chapter_type          = 'chapter';
+$fictop_chapter_image_url     = '';
 $fictop_can_edit_publish_date = function_exists( 'fictop_can_edit_publish_date' ) ? fictop_can_edit_publish_date( get_current_user_id() ) : false;
-$fictop_chapter_publish_date = current_time( 'Y-m-d\TH:i' );
+$fictop_chapter_publish_date  = current_time( 'Y-m-d\TH:i' );
 
 if ( $fictop_is_edit_mode ) {
-	$fictop_chapter_number = get_post_meta( $fictop_chapter_id, '_fictop_chapter_number', true );
-	$fictop_chapter_type = get_post_meta( $fictop_chapter_id, '_fictop_chapter_type', true );
-	$fictop_chapter_image_url = (string) get_post_meta( $fictop_chapter_id, '_fictop_chapter_image_url', true );
+	$fictop_chapter_number       = get_post_meta( $fictop_chapter_id, '_fictop_chapter_number', true );
+	$fictop_chapter_type         = get_post_meta( $fictop_chapter_id, '_fictop_chapter_type', true );
+	$fictop_chapter_image_url    = (string) get_post_meta( $fictop_chapter_id, '_fictop_chapter_image_url', true );
 	$fictop_chapter_publish_date = mysql2date( 'Y-m-d\TH:i', $fictop_chapter->post_date, false );
 	if ( empty( $fictop_chapter_type ) ) {
 		$fictop_chapter_type = 'chapter';
 	}
 }
-if ( isset( $_POST['fictop_chapter_publish_date'] ) ) {
-	$fictop_chapter_publish_date = sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) );
+if ( isset( $_POST['fictop_chapter_publish_date'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+	$fictop_chapter_publish_date = sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 }
 
 // Get chapter availability data
 $fictop_available_numbers = fictop_template_get_available_chapter_numbers( $fictop_story_id, $fictop_is_edit_mode ? $fictop_chapter_id : 0 );
-$fictop_has_prologue = fictop_template_story_has_prologue( $fictop_story_id, $fictop_is_edit_mode ? $fictop_chapter_id : 0 );
-$fictop_has_epilogue = fictop_template_story_has_epilogue( $fictop_story_id, $fictop_is_edit_mode ? $fictop_chapter_id : 0 );
+$fictop_has_prologue      = fictop_template_story_has_prologue( $fictop_story_id, $fictop_is_edit_mode ? $fictop_chapter_id : 0 );
+$fictop_has_epilogue      = fictop_template_story_has_epilogue( $fictop_story_id, $fictop_is_edit_mode ? $fictop_chapter_id : 0 );
 
 // Pre-fill chapter number for new chapters (create mode)
 if ( ! $fictop_is_edit_mode && empty( $fictop_chapter_number ) && 'chapter' === $fictop_chapter_type ) {
@@ -276,14 +283,14 @@ if ( ! $fictop_is_edit_mode && empty( $fictop_chapter_number ) && 'chapter' === 
 }
 
 // Get error messages
-$errors = get_transient( 'fictop_chapter_errors_' . get_current_user_id() );
-if ( $errors ) {
+$fictop_errors = get_transient( 'fictop_chapter_errors_' . get_current_user_id() );
+if ( $fictop_errors ) {
 	delete_transient( 'fictop_chapter_errors_' . get_current_user_id() );
 }
 
 // Build error map for field-level validation display
 $fictop_field_errors = array();
-if ( is_array( $errors ) ) {
+if ( is_array( $fictop_errors ) ) {
 	// The messages come translated, so compare them with the translated texts.
 	$fictop_messages_by_field = array(
 		'chapter_number'  => array(
@@ -293,7 +300,7 @@ if ( is_array( $errors ) ) {
 		'chapter_content' => array( __( 'Chapter content is required.', 'fictopolis' ) ),
 	);
 	foreach ( $fictop_messages_by_field as $fictop_field => $fictop_messages ) {
-		$fictop_found = array_intersect( $fictop_messages, $errors );
+		$fictop_found = array_intersect( $fictop_messages, $fictop_errors );
 		if ( $fictop_found ) {
 			$fictop_field_errors[ $fictop_field ] = reset( $fictop_found );
 		}
@@ -302,7 +309,7 @@ if ( is_array( $errors ) ) {
 
 // Get page title and description
 $fictop_story_title = $fictop_story->post_title;
-$fictop_page_title = $fictop_is_edit_mode
+$fictop_page_title  = $fictop_is_edit_mode
 	? sprintf( /* translators: %s: chapter title */ __( 'Edit Chapter: %s', 'fictopolis' ), get_the_title( $fictop_chapter_id ) )
 	: __( 'Create Chapter', 'fictopolis' );
 
@@ -313,22 +320,25 @@ $fictop_page_description = $fictop_is_edit_mode
 ?>
 
 <!-- Include Warning Modals Template -->
-<?php include( plugin_dir_path( __FILE__ ) . 'modal-warnings.php' ); ?>
+<?php require __DIR__ . '/modal-warnings.php'; ?>
 
 <?php
-fictop_render_page_header( 'edit-chapter', array(
-	'story_id'      => $fictop_story_id,
-	'story_title'   => $fictop_story_title,
-	'chapter_id'    => $fictop_chapter_id,
-	'chapter_title' => $fictop_is_edit_mode && $fictop_chapter ? $fictop_chapter->post_title : '',
-	'is_edit_mode'  => $fictop_is_edit_mode,
-) );
+fictop_render_page_header(
+	'edit-chapter',
+	array(
+		'story_id'      => $fictop_story_id,
+		'story_title'   => $fictop_story_title,
+		'chapter_id'    => $fictop_chapter_id,
+		'chapter_title' => $fictop_is_edit_mode && $fictop_chapter ? $fictop_chapter->post_title : '',
+		'is_edit_mode'  => $fictop_is_edit_mode,
+	)
+);
 ?>
 
 <?php
 // General form errors from chapter handler.
-if ( ! empty( $errors ) && is_array( $errors ) ) {
-	Fictop_Flash_Messages::show_now( 'error', '', $errors );
+if ( ! empty( $fictop_errors ) && is_array( $fictop_errors ) ) {
+	Fictop_Flash_Messages::show_now( 'error', '', $fictop_errors );
 }
 
 // Validation errors from transient (specific to chapter forms)
@@ -340,10 +350,13 @@ if ( $fictop_validation_errors_transient && is_array( $fictop_validation_errors_
 ?>
 <?php
 if ( $fictop_is_edit_mode ) {
-	fictop_render_moderation_controls( 'view-chapter', array(
-		'story_id'   => $fictop_story_id,
-		'chapter_id' => $fictop_chapter_id,
-	) );
+	fictop_render_moderation_controls(
+		'view-chapter',
+		array(
+			'story_id'   => $fictop_story_id,
+			'chapter_id' => $fictop_chapter_id,
+		)
+	);
 }
 ?>
 
@@ -369,7 +382,14 @@ if ( $fictop_is_edit_mode ) {
 				$fictop_chapter_badge_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $fictop_chapter_badge_class ) : 'is-muted';
 				?>
 				<span class="fictop-badge fictop-badge--status fictop-badge--status-lg <?php echo esc_attr( $fictop_chapter_badge_tone_class ); ?> fictop-status-<?php echo esc_attr( $fictop_chapter_badge_class ); ?>" data-badge-type="status" data-badge-scope="chapter-form-status" data-status="<?php echo esc_attr( $fictop_chapter_badge_class ); ?>">
-					<?php $fictop_chapter_badge_icons = array( 'blocked' => 'lock', 'published' => 'visibility', 'future' => 'clock', 'draft' => 'hidden' ); ?>
+					<?php
+					$fictop_chapter_badge_icons = array(
+						'blocked'   => 'lock',
+						'published' => 'visibility',
+						'future'    => 'clock',
+						'draft'     => 'hidden',
+					);
+					?>
 					<span class="dashicons dashicons-<?php echo esc_attr( $fictop_chapter_badge_icons[ $fictop_chapter_badge_class ] ); ?>" aria-hidden="true"></span>
 					<?php echo esc_html( $fictop_chapter_badge_text ); ?>
 				</span>
@@ -387,7 +407,7 @@ if ( $fictop_is_edit_mode ) {
 
 				<!-- Chapter Type, Number & Title (Row) -->
 				<?php
-				$fictop_selected_type = isset( $_POST['fictop_chapter_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_chapter_type'] ) ) : $fictop_chapter_type;
+				$fictop_selected_type = isset( $_POST['fictop_chapter_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_chapter_type'] ) ) : $fictop_chapter_type; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 				$fictop_chapter_types = array(
 					'chapter'  => __( 'Chapter', 'fictopolis' ),
 					'prologue' => __( 'Prologue', 'fictopolis' ),
@@ -403,8 +423,8 @@ if ( $fictop_is_edit_mode ) {
 					<div class="fictop-form-field fictop-chapter-type-field">
 						<label for="fictop_chapter_type"><?php esc_html_e( 'Type', 'fictopolis' ); ?></label>
 						<select id="fictop_chapter_type" name="fictop_chapter_type" class="fictop-select">
-							<?php foreach ( $fictop_chapter_types as $type => $fictop_type_label ) : ?>
-								<option value="<?php echo esc_attr( $type ); ?>" <?php selected( $fictop_selected_type, $type ); ?> <?php disabled( ! empty( $fictop_taken_types[ $type ] ) ); ?>><?php echo esc_html( $fictop_type_label ); ?></option>
+							<?php foreach ( $fictop_chapter_types as $fictop_type => $fictop_type_label ) : ?>
+								<option value="<?php echo esc_attr( $fictop_type ); ?>" <?php selected( $fictop_selected_type, $fictop_type ); ?> <?php disabled( ! empty( $fictop_taken_types[ $fictop_type ] ) ); ?>><?php echo esc_html( $fictop_type_label ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					</div>
@@ -417,7 +437,7 @@ if ( $fictop_is_edit_mode ) {
 							id="fictop_chapter_number"
 							name="fictop_chapter_number"
 							class="fictop-input fictop-chapter-number-input"
-							value="<?php echo isset( $_POST['fictop_chapter_number'] ) ? absint( $_POST['fictop_chapter_number'] ) : esc_attr( $fictop_chapter_number ); ?>"
+							value="<?php echo isset( $_POST['fictop_chapter_number'] ) ? absint( $_POST['fictop_chapter_number'] ) : esc_attr( $fictop_chapter_number ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 							min="1"
 							required
 						/>
@@ -434,7 +454,7 @@ if ( $fictop_is_edit_mode ) {
 							id="fictop_chapter_title"
 							name="fictop_chapter_title"
 							class="fictop-input"
-							value="<?php echo isset( $_POST['fictop_chapter_title'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) ) : ( $fictop_is_edit_mode ? esc_attr( $fictop_chapter->post_title ) : '' ); ?>"
+							value="<?php echo isset( $_POST['fictop_chapter_title'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) ) : ( $fictop_is_edit_mode ? esc_attr( $fictop_chapter->post_title ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 							placeholder="<?php esc_attr_e( 'Leave blank for default', 'fictopolis' ); ?>"
 						/>
 					</div>
@@ -480,7 +500,7 @@ if ( $fictop_is_edit_mode ) {
 				<div class="fictop-form-field">
 					<label><?php esc_html_e( 'Chapter Content', 'fictopolis' ); ?></label>
 					<?php
-					$fictop_editor_content = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : ( $fictop_is_edit_mode ? $fictop_chapter->post_content : '' );
+					$fictop_editor_content  = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : ( $fictop_is_edit_mode ? $fictop_chapter->post_content : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 					$fictop_editor_settings = array(
 						'textarea_name' => 'fictop_chapter_content',
 						'media_buttons' => false,
@@ -503,16 +523,16 @@ if ( $fictop_is_edit_mode ) {
 				<!-- Author's Notes -->
 				<?php
 				$fictop_notes_enabled  = $fictop_is_edit_mode ? get_post_meta( $fictop_chapter_id, '_fictop_author_notes_enabled', true ) : '0';
-				$fictop_notes_position = $fictop_is_edit_mode ? ( get_post_meta( $fictop_chapter_id, '_fictop_author_notes_position', true ) ?: 'below' ) : 'below';
+				$fictop_notes_position = $fictop_is_edit_mode && 'above' === get_post_meta( $fictop_chapter_id, '_fictop_author_notes_position', true ) ? 'above' : 'below';
 				$fictop_notes_content  = $fictop_is_edit_mode ? get_post_meta( $fictop_chapter_id, '_fictop_author_notes', true ) : '';
-				if ( isset( $_POST['fictop_author_notes_enabled'] ) ) {
+				if ( isset( $_POST['fictop_author_notes_enabled'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 					$fictop_notes_enabled = '1';
 				}
-				if ( isset( $_POST['fictop_author_notes_position'] ) ) {
-					$fictop_notes_position = ( 'above' === sanitize_key( wp_unslash( $_POST['fictop_author_notes_position'] ) ) ) ? 'above' : 'below';
+				if ( isset( $_POST['fictop_author_notes_position'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+					$fictop_notes_position = ( 'above' === sanitize_key( wp_unslash( $_POST['fictop_author_notes_position'] ) ) ) ? 'above' : 'below'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 				}
-				if ( isset( $_POST['fictop_author_notes'] ) ) {
-					$fictop_notes_content = wp_kses_post( wp_unslash( $_POST['fictop_author_notes'] ) );
+				if ( isset( $_POST['fictop_author_notes'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+					$fictop_notes_content = wp_kses_post( wp_unslash( $_POST['fictop_author_notes'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 				}
 				?>
 				<div class="fictop-form-field fictop-author-notes-field">
@@ -530,20 +550,24 @@ if ( $fictop_is_edit_mode ) {
 							<span><?php esc_html_e( 'the chapter content', 'fictopolis' ); ?></span>
 						</div>
 						<?php
-						wp_editor( $fictop_notes_content, 'fictop_chapter_author_notes', array(
-							'textarea_name' => 'fictop_author_notes',
-							'media_buttons' => false,
-							'teeny'         => false,
-							'quicktags'     => false,
-							'tinymce'       => array(
-								'toolbar1'  => 'bold italic underline bullist numlist blockquote undo redo',
-								'toolbar2'  => '',
-								'menubar'   => false,
-								'statusbar' => true,
-								'resize'    => 'vertical',
-								'height'    => 220,
-							),
-						) );
+						wp_editor(
+							$fictop_notes_content,
+							'fictop_chapter_author_notes',
+							array(
+								'textarea_name' => 'fictop_author_notes',
+								'media_buttons' => false,
+								'teeny'         => false,
+								'quicktags'     => false,
+								'tinymce'       => array(
+									'toolbar1'  => 'bold italic underline bullist numlist blockquote undo redo',
+									'toolbar2'  => '',
+									'menubar'   => false,
+									'statusbar' => true,
+									'resize'    => 'vertical',
+									'height'    => 220,
+								),
+							)
+						);
 						?>
 					</div>
 				</div>
@@ -554,12 +578,12 @@ if ( $fictop_is_edit_mode ) {
 				if ( '' === $fictop_chapter_comments ) {
 					$fictop_chapter_comments = '1';
 				}
-				if ( isset( $_POST['fictop_chapter_comments_enabled'] ) ) {
+				if ( isset( $_POST['fictop_chapter_comments_enabled'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 					$fictop_chapter_comments = '1';
-				} elseif ( ! empty( $_POST ) ) {
+				} elseif ( ! empty( $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 					$fictop_chapter_comments = '0';
 				}
-				$fictop_global_comments = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_comments', true ) : true;
+				$fictop_global_comments     = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 				$fictop_story_comments_meta = get_post_meta( $fictop_story_id, '_fictop_comments_enabled', true );
 				if ( '' === $fictop_story_comments_meta ) {
 					$fictop_story_comments_meta = '1';
@@ -634,25 +658,38 @@ if ( $fictop_is_edit_mode ) {
 </section>
 
 <?php
-fictop_enqueue_script( 'fictopolis-chapter-form', array( 'fictopolis-form-modals' ), 'fictopChapterForm', array(
-	'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-) );
+fictop_enqueue_script(
+	'fictopolis-chapter-form',
+	array( 'fictopolis-form-modals' ),
+	'fictopChapterForm',
+	array(
+		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+	)
+);
 
 // A new chapter keeps the same page after it is saved, so it needs these too
-fictop_enqueue_script( 'fictopolis-chapter-actions', array( 'fictopolis-frontend', 'fictopolis-form-modals' ), 'fictopChapterActions', array(
-	'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
-	'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
-) );
+fictop_enqueue_script(
+	'fictopolis-chapter-actions',
+	array( 'fictopolis-frontend', 'fictopolis-form-modals' ),
+	'fictopChapterActions',
+	array(
+		'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
+		'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
+	)
+);
 ?>
 
 <!-- Breadcrumb Navigation (Bottom) -->
 <?php
-fictop_render_breadcrumb( 'edit-chapter', array(
-	'story_id'      => $fictop_story_id,
-	'story_title'   => $fictop_story_title,
-	'chapter_id'    => $fictop_chapter_id,
-	'chapter_title' => $fictop_is_edit_mode && $fictop_chapter ? $fictop_chapter->post_title : '',
-	'is_edit_mode'  => $fictop_is_edit_mode,
-	'position'      => 'bottom',
-) );
+fictop_render_breadcrumb(
+	'edit-chapter',
+	array(
+		'story_id'      => $fictop_story_id,
+		'story_title'   => $fictop_story_title,
+		'chapter_id'    => $fictop_chapter_id,
+		'chapter_title' => $fictop_is_edit_mode && $fictop_chapter ? $fictop_chapter->post_title : '',
+		'is_edit_mode'  => $fictop_is_edit_mode,
+		'position'      => 'bottom',
+	)
+);
 ?>

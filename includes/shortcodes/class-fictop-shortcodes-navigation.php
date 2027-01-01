@@ -48,14 +48,16 @@ class Fictop_Shortcodes_Navigation {
 	 */
 	public static function get_story_chapters( $story_id ) {
 		$can_view_restricted = fictop_current_user_can_view_restricted_post( $story_id );
-		$chapters = get_posts( array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => $can_view_restricted ? 'any' : 'publish',
-			'posts_per_page' => -1,
-			'orderby'        => 'date',
-			'order'          => 'ASC',
-		) );
+		$chapters            = get_posts(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => $can_view_restricted ? 'any' : 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => 'date',
+				'order'          => 'ASC',
+			)
+		);
 
 		if ( empty( $chapters ) ) {
 			return array();
@@ -64,7 +66,7 @@ class Fictop_Shortcodes_Navigation {
 		$chapters = array_values(
 			array_filter(
 				$chapters,
-				static function( $chapter ) {
+				static function ( $chapter ) {
 					return fictop_current_user_can_view_post( $chapter->ID );
 				}
 			)
@@ -75,17 +77,20 @@ class Fictop_Shortcodes_Navigation {
 		}
 
 		// Sort chapters by chapter number
-		usort( $chapters, function( $a, $b ) {
-			$number_a = get_post_meta( $a->ID, '_fictop_chapter_number', true );
-			$number_b = get_post_meta( $b->ID, '_fictop_chapter_number', true );
+		usort(
+			$chapters,
+			function ( $a, $b ) {
+				$number_a = get_post_meta( $a->ID, '_fictop_chapter_number', true );
+				$number_b = get_post_meta( $b->ID, '_fictop_chapter_number', true );
 
-			// Convert to integers for proper comparison
-			$number_a = absint( $number_a );
-			$number_b = absint( $number_b );
+				// Convert to integers for proper comparison
+				$number_a = absint( $number_a );
+				$number_b = absint( $number_b );
 
-			// Prologue (0) comes first, then regular chapters (1-999), then epilogue (1000+)
-			return $number_a - $number_b;
-		} );
+				// Prologue (0) comes first, then regular chapters (1-999), then epilogue (1000+)
+				return $number_a - $number_b;
+			}
+		);
 
 		return $chapters;
 	}
@@ -96,10 +101,9 @@ class Fictop_Shortcodes_Navigation {
 	 * [fictopolis-chapter-nav]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Navigation HTML.
 	 */
-	public static function chapters_nav( $atts ) {
+	public static function chapters_nav() {
 		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
 
 		if ( ! $chapter_id ) {
@@ -122,7 +126,7 @@ class Fictop_Shortcodes_Navigation {
 			}
 		}
 
-		if ( $current_index === null ) {
+		if ( null === $current_index ) {
 			return '';
 		}
 
@@ -131,7 +135,7 @@ class Fictop_Shortcodes_Navigation {
 		// Previous button
 		if ( $current_index > 0 ) {
 			$prev_chapter = $chapters[ $current_index - 1 ];
-			$output .= sprintf(
+			$output      .= sprintf(
 				'<a href="%1$s" class="chapter-nav-prev" rel="prev" aria-label="%2$s" title="%2$s"><span aria-hidden="true">&larr;</span></a>',
 				esc_url( get_permalink( $prev_chapter->ID ) ),
 				esc_attr__( 'Previous chapter', 'fictopolis' )
@@ -143,9 +147,9 @@ class Fictop_Shortcodes_Navigation {
 		$output .= '<option value="">' . esc_html__( 'Select Chapter', 'fictopolis' ) . '</option>';
 
 		foreach ( $chapters as $chapter ) {
-			$selected = ( $chapter->ID === $chapter_id ) ? ' selected' : '';
+			$selected     = ( $chapter->ID === $chapter_id ) ? ' selected' : '';
 			$aria_current = ( $chapter->ID === $chapter_id ) ? ' aria-current="page"' : '';
-			$output .= sprintf(
+			$output      .= sprintf(
 				'<option value="%s"%s%s>%s</option>',
 				esc_url( get_permalink( $chapter->ID ) ),
 				$selected,
@@ -159,7 +163,7 @@ class Fictop_Shortcodes_Navigation {
 		// Next button
 		if ( $current_index < count( $chapters ) - 1 ) {
 			$next_chapter = $chapters[ $current_index + 1 ];
-			$output .= sprintf(
+			$output      .= sprintf(
 				'<a href="%1$s" class="chapter-nav-next" rel="next" aria-label="%2$s" title="%2$s"><span aria-hidden="true">&rarr;</span></a>',
 				esc_url( get_permalink( $next_chapter->ID ) ),
 				esc_attr__( 'Next chapter', 'fictopolis' )
@@ -179,7 +183,7 @@ class Fictop_Shortcodes_Navigation {
 	 * @return string Chapter label (e.g., "Prologue", "Chapter 1", "Epilogue").
 	 */
 	public static function get_chapter_label( $chapter_id ) {
-		$chapter_type = get_post_meta( $chapter_id, '_fictop_chapter_type', true );
+		$chapter_type   = get_post_meta( $chapter_id, '_fictop_chapter_type', true );
 		$chapter_number = get_post_meta( $chapter_id, '_fictop_chapter_number', true );
 
 		if ( 'prologue' === $chapter_type ) {
@@ -230,10 +234,9 @@ class Fictop_Shortcodes_Navigation {
 	 * [fictopolis-story-chapter-list]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Chapters table HTML.
 	 */
-	public static function chapters_list( $atts ) {
+	public static function chapters_list() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -252,11 +255,11 @@ class Fictop_Shortcodes_Navigation {
 			? Fictop_Interactions::batch_get_chapter_stats( $chapter_ids )
 			: array();
 
-		$states      = Fictop_Shortcodes_Chapter::get_states( $chapter_ids );
-		$date_format = get_option( 'date_format' );
-		$enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
-		$enable_likes = $enable_likes && Fictop_Display::shows( 'story', 'likes' );
-		$enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
+		$states              = Fictop_Shortcodes_Chapter::get_states( $chapter_ids );
+		$date_format         = get_option( 'date_format' );
+		$enable_likes        = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
+		$enable_likes        = $enable_likes && Fictop_Display::shows( 'story', 'likes' );
+		$enable_comments     = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 		$story_comments_meta = get_post_meta( $story_id, '_fictop_comments_enabled', true );
 		if ( '' === $story_comments_meta ) {
 			$story_comments_meta = '1';
@@ -335,14 +338,14 @@ class Fictop_Shortcodes_Navigation {
 				$output .= '<td class="fictop-col-stat fictop-col-words" data-label="' . esc_attr__( 'words', 'fictopolis' ) . '"><span title="' . esc_attr( Fictop_Shortcodes::format_number( $word_count ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $word_count ) ) . '">' . esc_html( Fictop_Shortcodes::format_engagement_number( $word_count ) ) . '</span></td>';
 			}
 			if ( Fictop_Display::shows( 'story', 'rating' ) ) {
-				$output .= '<td class="fictop-col-stat fictop-col-rating">'   . $rating_html . '</td>';
+				$output .= '<td class="fictop-col-stat fictop-col-rating">' . $rating_html . '</td>';
 			}
 			if ( $enable_likes ) {
 				$output .= '<td class="fictop-col-stat fictop-col-likes' . ( $stats['likes'] ? '' : ' is-zero' ) . '" data-label="' . esc_attr__( 'likes', 'fictopolis' ) . '"><span title="' . esc_attr( Fictop_Shortcodes::format_number( $stats['likes'] ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $stats['likes'] ) ) . '">' . esc_html( Fictop_Shortcodes::format_engagement_number( $stats['likes'] ) ) . '</span></td>';
 			}
 			if ( $show_comments ) {
 				$chapter_comments_open = comments_open( $chapter_id );
-				$comment_cell_value = '';
+				$comment_cell_value    = '';
 				if ( $chapter_comments_open ) {
 					$comment_cell_value = '<span title="' . esc_attr( Fictop_Shortcodes::format_number( $comment_count ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $comment_count ) ) . '">' . esc_html( Fictop_Shortcodes::format_engagement_number( $comment_count ) ) . '</span>';
 				}
@@ -371,10 +374,9 @@ class Fictop_Shortcodes_Navigation {
 	 * [fictopolis-story-first-chapter]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string First chapter link HTML.
 	 */
-	public static function first_chapter( $atts ) {
+	public static function first_chapter() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -402,10 +404,9 @@ class Fictop_Shortcodes_Navigation {
 	 * [fictopolis-story-latest-chapter]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Latest chapter link HTML.
 	 */
-	public static function latest_chapter( $atts ) {
+	public static function latest_chapter() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -484,14 +485,14 @@ class Fictop_Shortcodes_Navigation {
 		}
 
 		// Build dropdown HTML
-		$output = '<select class="fictop-chapters-dropdown" onchange="if(this.value) window.location.href=this.value" aria-label="' . esc_attr__( 'Jump to chapter', 'fictopolis' ) . '">';
+		$output  = '<select class="fictop-chapters-dropdown" onchange="if(this.value) window.location.href=this.value" aria-label="' . esc_attr__( 'Jump to chapter', 'fictopolis' ) . '">';
 		$output .= '<option value="">' . esc_html__( 'Jump to Chapter', 'fictopolis' ) . '</option>';
 
 		foreach ( $chapters as $chapter ) {
-			$selected = ( $chapter->ID === $current_chapter_id ) ? ' selected' : '';
-			$aria_current = ( $chapter->ID === $current_chapter_id ) ? ' aria-current="page"' : '';
+			$selected      = ( $chapter->ID === $current_chapter_id ) ? ' selected' : '';
+			$aria_current  = ( $chapter->ID === $current_chapter_id ) ? ' aria-current="page"' : '';
 			$display_title = self::get_chapter_display_title( $chapter->ID, $chapter->post_title );
-			$output .= sprintf(
+			$output       .= sprintf(
 				'<option value="%s"%s%s>%s</option>',
 				esc_url( get_permalink( $chapter->ID ) ),
 				$selected,

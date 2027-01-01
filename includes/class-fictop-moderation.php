@@ -87,8 +87,8 @@ class Fictop_Moderation {
 
 		// Get current main tab
 		$allowed_tabs = array( 'queue', 'comments', 'messages', 'log', 'blocks' );
-		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'queue';
-		$current_tab = in_array( $current_tab, $allowed_tabs, true ) ? $current_tab : 'queue';
+		$current_tab  = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'queue'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+		$current_tab  = in_array( $current_tab, $allowed_tabs, true ) ? $current_tab : 'queue';
 
 		// Display admin notices
 		Fictop_Moderation_Table::display_notices();
@@ -214,11 +214,11 @@ class Fictop_Moderation {
 	 */
 	private static function render_log_tab() {
 		// Get filter parameters
-		$action_filter = isset( $_GET['action_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['action_filter'] ) ) : '';
-		$target_filter = isset( $_GET['target_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['target_filter'] ) ) : '';
-		$per_page = 25;
-		$paged = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1;
-		$offset = ( $paged - 1 ) * $per_page;
+		$action_filter = isset( $_GET['action_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['action_filter'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+		$target_filter = isset( $_GET['target_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['target_filter'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+		$per_page      = 25;
+		$paged         = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+		$offset        = ( $paged - 1 ) * $per_page;
 
 		// Build query args
 		$args = array(
@@ -236,8 +236,8 @@ class Fictop_Moderation {
 		}
 
 		// Get log entries
-		$logs = Fictop_Moderation_Log::get_logs( $args );
-		$total_logs = Fictop_Moderation_Log::count( $args );
+		$logs        = Fictop_Moderation_Log::get_logs( $args );
+		$total_logs  = Fictop_Moderation_Log::count( $args );
 		$total_pages = ceil( $total_logs / $per_page );
 
 		?>
@@ -295,7 +295,7 @@ class Fictop_Moderation {
 					<?php foreach ( $logs as $log ) : ?>
 						<?php
 						// Get moderator info
-						$actor = get_userdata( $log['actor_id'] );
+						$actor      = get_userdata( $log['actor_id'] );
 						$actor_name = $actor ? $actor->display_name : __( 'Unknown', 'fictopolis' );
 
 						// Get target info
@@ -308,28 +308,28 @@ class Fictop_Moderation {
 								$target_link = fictop_get_user_profile_url( $target_user );
 							}
 						} elseif ( 'story' === $log['target_type'] ) {
-							$story = get_post( $log['target_id'] );
+							$story       = get_post( $log['target_id'] );
 							$target_name = $story ? $story->post_title : __( 'Unknown Story', 'fictopolis' );
 							if ( $story ) {
 								$target_link = fictop_get_edit_story_url( $story->ID );
 							}
 						} elseif ( 'chapter' === $log['target_type'] ) {
-							$chapter = get_post( $log['target_id'] );
+							$chapter     = get_post( $log['target_id'] );
 							$target_name = $chapter ? $chapter->post_title : __( 'Unknown Chapter', 'fictopolis' );
 							if ( $chapter ) {
 								$target_link = fictop_get_edit_chapter_url( $chapter->ID );
 							}
 						} elseif ( 'collection' === $log['target_type'] ) {
-							$collection = get_post( $log['target_id'] );
+							$collection  = get_post( $log['target_id'] );
 							$target_name = $collection ? $collection->post_title : __( 'Unknown Collection', 'fictopolis' );
 							if ( $collection ) {
 								$target_link = get_permalink( $collection );
 							}
 						} elseif ( 'comment' === $log['target_type'] ) {
-							$comment = get_comment( $log['target_id'] );
+							$comment     = get_comment( $log['target_id'] );
 							$target_name = __( 'Unknown Comment', 'fictopolis' );
 							if ( $comment ) {
-								$post = get_post( $comment->comment_post_ID );
+								$post        = get_post( $comment->comment_post_ID );
 								$target_name = $post ? $post->post_title : __( 'Unknown Comment Context', 'fictopolis' );
 								$target_link = get_comment_link( $comment );
 							}
@@ -337,36 +337,123 @@ class Fictop_Moderation {
 
 						// Format action badge
 						$action_badges = array(
-							'ban'                  => array( 'label' => __( 'Ban', 'fictopolis' ), 'class' => 'fictop-log-action-ban' ),
-							'unban'                => array( 'label' => __( 'Unban', 'fictopolis' ), 'class' => 'fictop-log-action-unban' ),
-							'block_manual'         => array( 'label' => __( 'Story Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'block_ban'            => array( 'label' => __( 'Story Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'block_rule'           => array( 'label' => __( 'Story Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'unblock'              => array( 'label' => __( 'Story Unblock', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
-							'chapter_block_manual' => array( 'label' => __( 'Chapter Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'chapter_block_ban'    => array( 'label' => __( 'Chapter Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'chapter_block_rule'   => array( 'label' => __( 'Chapter Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'chapter_unblock'      => array( 'label' => __( 'Chapter Unblock', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
-							'comment_blocked'      => array( 'label' => __( 'Comment Block', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'reporter_blacklisted' => array( 'label' => __( 'Reporter Blacklisted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'message_sender_blacklisted' => array( 'label' => __( 'Author Blacklisted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'reporter_unblacklisted' => array( 'label' => __( 'Reporter Unblacklisted', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
-							'message_sender_unblacklisted' => array( 'label' => __( 'Author Unblacklisted', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
-							'report_dismissed'     => array( 'label' => __( 'Report Dismissed', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'report_deleted'       => array( 'label' => __( 'Report Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'message_ignored'      => array( 'label' => __( 'Message Ignored', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'message_deleted'      => array( 'label' => __( 'Message Deleted', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'corrections_requested' => array( 'label' => __( 'Corrections Requested', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'comment_unblocked'    => array( 'label' => __( 'Unblock', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
-							'comment_approved'     => array( 'label' => __( 'Comment Approved', 'fictopolis' ), 'class' => 'fictop-log-action-unblock' ),
-							'comment_refused'      => array( 'label' => __( 'Comment Refused', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'chat_closed'          => array( 'label' => __( 'End Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'chat_opened'          => array( 'label' => __( 'Enable Chat', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'author_changed'       => array( 'label' => __( 'Change Author', 'fictopolis' ), 'class' => 'fictop-log-action-message' ),
-							'story_deleted'        => array( 'label' => __( 'Delete Story', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
-							'chapter_deleted'      => array( 'label' => __( 'Delete Chapter', 'fictopolis' ), 'class' => 'fictop-log-action-block' ),
+							'ban'                          => array(
+								'label' => __( 'Ban', 'fictopolis' ),
+								'class' => 'fictop-log-action-ban',
+							),
+							'unban'                        => array(
+								'label' => __( 'Unban', 'fictopolis' ),
+								'class' => 'fictop-log-action-unban',
+							),
+							'block_manual'                 => array(
+								'label' => __( 'Story Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'block_ban'                    => array(
+								'label' => __( 'Story Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'block_rule'                   => array(
+								'label' => __( 'Story Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'unblock'                      => array(
+								'label' => __( 'Story Unblock', 'fictopolis' ),
+								'class' => 'fictop-log-action-unblock',
+							),
+							'chapter_block_manual'         => array(
+								'label' => __( 'Chapter Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'chapter_block_ban'            => array(
+								'label' => __( 'Chapter Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'chapter_block_rule'           => array(
+								'label' => __( 'Chapter Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'chapter_unblock'              => array(
+								'label' => __( 'Chapter Unblock', 'fictopolis' ),
+								'class' => 'fictop-log-action-unblock',
+							),
+							'comment_blocked'              => array(
+								'label' => __( 'Comment Block', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'reporter_blacklisted'         => array(
+								'label' => __( 'Reporter Blacklisted', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'message_sender_blacklisted'   => array(
+								'label' => __( 'Author Blacklisted', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'reporter_unblacklisted'       => array(
+								'label' => __( 'Reporter Unblacklisted', 'fictopolis' ),
+								'class' => 'fictop-log-action-unblock',
+							),
+							'message_sender_unblacklisted' => array(
+								'label' => __( 'Author Unblacklisted', 'fictopolis' ),
+								'class' => 'fictop-log-action-unblock',
+							),
+							'report_dismissed'             => array(
+								'label' => __( 'Report Dismissed', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'report_deleted'               => array(
+								'label' => __( 'Report Deleted', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'message_ignored'              => array(
+								'label' => __( 'Message Ignored', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'message_deleted'              => array(
+								'label' => __( 'Message Deleted', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'corrections_requested'        => array(
+								'label' => __( 'Corrections Requested', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'comment_unblocked'            => array(
+								'label' => __( 'Unblock', 'fictopolis' ),
+								'class' => 'fictop-log-action-unblock',
+							),
+							'comment_approved'             => array(
+								'label' => __( 'Comment Approved', 'fictopolis' ),
+								'class' => 'fictop-log-action-unblock',
+							),
+							'comment_refused'              => array(
+								'label' => __( 'Comment Refused', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'chat_closed'                  => array(
+								'label' => __( 'End Chat', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'chat_opened'                  => array(
+								'label' => __( 'Enable Chat', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'author_changed'               => array(
+								'label' => __( 'Change Author', 'fictopolis' ),
+								'class' => 'fictop-log-action-message',
+							),
+							'story_deleted'                => array(
+								'label' => __( 'Delete Story', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
+							'chapter_deleted'              => array(
+								'label' => __( 'Delete Chapter', 'fictopolis' ),
+								'class' => 'fictop-log-action-block',
+							),
 						);
-						$badge = isset( $action_badges[ $log['action'] ] ) ? $action_badges[ $log['action'] ] : array( 'label' => ucfirst( str_replace( '_', ' ', $log['action'] ) ), 'class' => '' );
+						$badge         = isset( $action_badges[ $log['action'] ] ) ? $action_badges[ $log['action'] ] : array(
+							'label' => ucfirst( str_replace( '_', ' ', $log['action'] ) ),
+							'class' => '',
+						);
 						?>
 						<tr>
 							<td class="column-date">
@@ -389,7 +476,7 @@ class Fictop_Moderation {
 								<?php endif; ?>
 							</td>
 							<td class="column-reason">
-								<?php echo esc_html( $log['reason'] ?: '-' ); ?>
+								<?php echo esc_html( $log['reason'] ? $log['reason'] : '-' ); ?>
 							</td>
 						</tr>
 					<?php endforeach; ?>
@@ -422,7 +509,8 @@ class Fictop_Moderation {
 							admin_url( 'admin.php' )
 						);
 
-						if ( $paged > 1 ) : ?>
+						if ( $paged > 1 ) :
+							?>
 							<a class="first-page button" href="<?php echo esc_url( add_query_arg( 'paged', 1, $base_url ) ); ?>">
 								<span aria-hidden="true">&laquo;</span>
 							</a>
@@ -473,7 +561,7 @@ class Fictop_Moderation {
 
 		// Get current sub-tab
 		$allowed_sub = array( 'unread', 'ignored', 'resolved', 'all' );
-		$sub_tab     = isset( $_GET['sub'] ) ? sanitize_text_field( wp_unslash( $_GET['sub'] ) ) : 'unread';
+		$sub_tab     = isset( $_GET['sub'] ) ? sanitize_text_field( wp_unslash( $_GET['sub'] ) ) : 'unread'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		$sub_tab     = in_array( $sub_tab, $allowed_sub, true ) ? $sub_tab : 'unread';
 
 		?>
@@ -490,10 +578,10 @@ class Fictop_Moderation {
 			$last_key = array_key_last( $sub_tabs );
 			foreach ( $sub_tabs as $key => $label ) :
 				$count = isset( $counts[ $key ] ) ? absint( $counts[ $key ] ) : 0;
-			?>
+				?>
 			<li>
 				<a href="?page=fictopolis-moderation&tab=messages&sub=<?php echo esc_attr( $key ); ?>"
-				   <?php echo $key === $sub_tab ? 'class="current"' : ''; ?>>
+					<?php echo $key === $sub_tab ? 'class="current"' : ''; ?>>
 					<?php printf( '%s (%d)', esc_html( $label ), absint( $count ) ); ?>
 				</a><?php echo $key !== $last_key ? ' |' : ''; ?>
 			</li>
@@ -528,7 +616,7 @@ class Fictop_Moderation {
 		}
 
 		$allowed_sub_tabs = array( 'reporters', 'authors', 'stories', 'chapters', 'comments' );
-		$sub_tab          = isset( $_GET['sub'] ) ? sanitize_key( wp_unslash( $_GET['sub'] ) ) : 'reporters';
+		$sub_tab          = isset( $_GET['sub'] ) ? sanitize_key( wp_unslash( $_GET['sub'] ) ) : 'reporters'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		$sub_tab          = in_array( $sub_tab, $allowed_sub_tabs, true ) ? $sub_tab : 'reporters';
 
 		$sub_tabs = array(
@@ -600,9 +688,9 @@ class Fictop_Moderation {
 	 */
 	private static function display_notices() {
 		// Success notices (using standardized status values)
-		if ( isset( $_GET['success'] ) ) {
-			$success_code = sanitize_text_field( wp_unslash( $_GET['success'] ) );
-			$messages = array(
+		if ( isset( $_GET['success'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$success_code = sanitize_text_field( wp_unslash( $_GET['success'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$messages     = array(
 				'blocked'          => __( 'Report blocked successfully.', 'fictopolis' ),
 				'dismissed'        => __( 'Report dismissed successfully.', 'fictopolis' ),
 				'comment_approved' => __( 'Comment approved successfully.', 'fictopolis' ),
@@ -621,11 +709,11 @@ class Fictop_Moderation {
 		}
 
 		// Error notices
-		if ( isset( $_GET['error'] ) ) {
-			$error_code = sanitize_text_field( wp_unslash( $_GET['error'] ) );
-			$messages = array(
-				'update_failed'      => __( 'Error: Failed to update report status.', 'fictopolis' ),
-				'comment_not_found'  => __( 'Error: Comment not found.', 'fictopolis' ),
+		if ( isset( $_GET['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$error_code = sanitize_text_field( wp_unslash( $_GET['error'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+			$messages   = array(
+				'update_failed'     => __( 'Error: Failed to update report status.', 'fictopolis' ),
+				'comment_not_found' => __( 'Error: Comment not found.', 'fictopolis' ),
 			);
 
 			if ( isset( $messages[ $error_code ] ) ) {
@@ -637,5 +725,4 @@ class Fictop_Moderation {
 			}
 		}
 	}
-
 }

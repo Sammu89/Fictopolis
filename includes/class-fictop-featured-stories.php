@@ -33,10 +33,10 @@ class Fictop_Featured_Stories {
 	 *
 	 * @var string
 	 */
-	const META_IS_FEATURED   = 'fictop_is_featured';
-	const META_FEATURED_TYPE = 'fictop_featured_type';
+	const META_IS_FEATURED    = 'fictop_is_featured';
+	const META_FEATURED_TYPE  = 'fictop_featured_type';
 	const META_FEATURED_SCORE = 'fictop_featured_score';
-	const META_FEATURED_AT   = 'fictop_featured_at';
+	const META_FEATURED_AT    = 'fictop_featured_at';
 
 	/**
 	 * Daily start offset in minutes from cron_hour.
@@ -307,7 +307,7 @@ class Fictop_Featured_Stories {
 	 * @return array Weight map with only active features.
 	 */
 	public static function get_active_weights() {
-		$active = array();
+		$active       = array();
 		$total_all    = 0;
 		$total_active = 0;
 
@@ -488,22 +488,24 @@ class Fictop_Featured_Stories {
 			return $stories;
 		}
 
-		$stories = get_posts( array(
-			'post_type'      => 'fictopolis_story',
-			'post_status'    => 'publish',
-			'posts_per_page' => absint( $limit ),
-			'no_found_rows'  => true,
-			'meta_key'       => self::META_IS_FEATURED,
-			'meta_value'     => '1',
-			'orderby'        => 'meta_value_num',
-			'meta_query'     => array(
-				array(
-					'key'   => self::META_IS_FEATURED,
-					'value' => '1',
+		$stories = get_posts(
+			array(
+				'post_type'      => 'fictopolis_story',
+				'post_status'    => 'publish',
+				'posts_per_page' => absint( $limit ),
+				'no_found_rows'  => true,
+				'meta_key'       => self::META_IS_FEATURED, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Few stories are featured, and only this meta says which.
+				'meta_value'     => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Few stories are featured, and only this meta says which.
+				'orderby'        => 'meta_value_num',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few stories are featured, and only this meta says which.
+					array(
+						'key'   => self::META_IS_FEATURED,
+						'value' => '1',
+					),
+					fictop_get_unblocked_story_meta_clause(),
 				),
-				fictop_get_unblocked_story_meta_clause(),
-			),
-		) );
+			)
+		);
 
 		set_transient( $cache_key, $stories, 30 * MINUTE_IN_SECONDS );
 
@@ -582,19 +584,21 @@ class Fictop_Featured_Stories {
 	 * @return int[]
 	 */
 	public static function get_manual_featured_ids() {
-		$query = new WP_Query( array(
-			'post_type'      => 'fictopolis_story',
-			'post_status'    => 'publish',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			'meta_query'     => array(
-				array(
-					'key'   => self::META_FEATURED_TYPE,
-					'value' => 'manual',
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'fictopolis_story',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few stories are featured, and only this meta says which.
+					array(
+						'key'   => self::META_FEATURED_TYPE,
+						'value' => 'manual',
+					),
 				),
-			),
-		) );
+			)
+		);
 
 		return array_map( 'intval', $query->posts );
 	}
@@ -606,19 +610,21 @@ class Fictop_Featured_Stories {
 	 * @return int[]
 	 */
 	public static function get_auto_featured_ids() {
-		$query = new WP_Query( array(
-			'post_type'      => 'fictopolis_story',
-			'post_status'    => 'publish',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			'meta_query'     => array(
-				array(
-					'key'   => self::META_FEATURED_TYPE,
-					'value' => 'automatic',
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'fictopolis_story',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few stories are featured, and only this meta says which.
+					array(
+						'key'   => self::META_FEATURED_TYPE,
+						'value' => 'automatic',
+					),
 				),
-			),
-		) );
+			)
+		);
 
 		return array_map( 'intval', $query->posts );
 	}

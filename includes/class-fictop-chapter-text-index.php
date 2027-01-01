@@ -96,10 +96,9 @@ class Fictop_Chapter_Text_Index {
 		}
 
 		// MySQL leaves the row and its index alone when the text did not change.
-		$table = self::get_table();
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$table} (chapter_id, story_id, content) VALUES (%d, %d, %s)
+				"INSERT INTO {$wpdb->prefix}fictop_chapter_text (chapter_id, story_id, content) VALUES (%d, %d, %s)
 				ON DUPLICATE KEY UPDATE story_id = VALUES(story_id), content = VALUES(content)",
 				$chapter->ID,
 				$chapter->post_parent,
@@ -149,7 +148,8 @@ class Fictop_Chapter_Text_Index {
 		global $wpdb;
 
 		$words = array();
-		foreach ( preg_split( '/[^\p{L}\p{M}\p{N}_]+/u', mb_strtolower( $search ), -1, PREG_SPLIT_NO_EMPTY ) ?: array() as $word ) {
+		$words = preg_split( '/[^\p{L}\p{M}\p{N}_]+/u', mb_strtolower( $search ), -1, PREG_SPLIT_NO_EMPTY );
+		foreach ( $words ? $words : array() as $word ) {
 			if ( mb_strlen( $word ) >= self::MIN_WORD_LENGTH && ! in_array( $word, self::STOPWORDS, true ) ) {
 				$words[] = '+' . $word;
 			}
@@ -158,7 +158,6 @@ class Fictop_Chapter_Text_Index {
 			return array();
 		}
 
-		$table = self::get_table();
 		$terms = implode( ' ', array_unique( $words ) );
 
 		return array_map(
@@ -166,7 +165,7 @@ class Fictop_Chapter_Text_Index {
 			$wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT t.story_id
-					FROM {$table} t
+					FROM {$wpdb->prefix}fictop_chapter_text t
 					LEFT JOIN {$wpdb->postmeta} blocked ON blocked.post_id = t.chapter_id AND blocked.meta_key = '_fictop_chapter_blocked'
 					WHERE MATCH(t.content) AGAINST(%s IN BOOLEAN MODE)
 					AND blocked.meta_id IS NULL
@@ -201,8 +200,7 @@ class Fictop_Chapter_Text_Index {
 		if ( $is_enabled ) {
 			wp_schedule_single_event( time(), self::BUILD_HOOK, array( 0 ) );
 		} else {
-			$table = self::get_table();
-			$wpdb->query( "TRUNCATE TABLE {$table}" );
+			$wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}fictop_chapter_text" );
 		}
 	}
 
@@ -247,10 +245,8 @@ class Fictop_Chapter_Text_Index {
 	public static function get_progress() {
 		global $wpdb;
 
-		$table = self::get_table();
-
 		return array(
-			'indexed' => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ),
+			'indexed' => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_chapter_text" ),
 			'total'   => (int) wp_count_posts( 'fictopolis_chapter' )->publish,
 		);
 	}

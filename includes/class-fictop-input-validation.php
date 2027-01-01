@@ -100,9 +100,9 @@ class Fictop_Input_Validation {
 		global $wpdb;
 
 		// Validate inputs
-		$token = sanitize_text_field( $token );
-		$email = sanitize_email( $email );
-		$target_id = absint( $target_id );
+		$token             = sanitize_text_field( $token );
+		$email             = sanitize_email( $email );
+		$target_id         = absint( $target_id );
 		$subscription_type = sanitize_text_field( $subscription_type );
 
 		if ( empty( $token ) || empty( $email ) || ! $target_id ) {
@@ -114,21 +114,21 @@ class Fictop_Input_Validation {
 			return new WP_Error( 'invalid_subscription_type', __( 'Invalid subscription type.', 'fictopolis' ) );
 		}
 
-		$table_name = $wpdb->prefix . 'fictop_email_subscriptions';
-
 		// Check if token exists and matches
-		$subscription = $wpdb->get_row( $wpdb->prepare(
-			"SELECT * FROM {$table_name}
+		$subscription = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}fictop_email_subscriptions
 			WHERE token = %s
 			AND email = %s
 			AND target_id = %d
 			AND subscription_type = %s
 			LIMIT 1",
-			$token,
-			$email,
-			$target_id,
-			$subscription_type
-		) );
+				$token,
+				$email,
+				$target_id,
+				$subscription_type
+			)
+		);
 
 		if ( ! $subscription ) {
 			return new WP_Error( 'invalid_token', __( 'Invalid or expired unsubscribe token.', 'fictopolis' ) );

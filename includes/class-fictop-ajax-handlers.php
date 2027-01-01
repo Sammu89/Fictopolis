@@ -44,8 +44,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_toggle_follow' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -55,8 +55,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_subscribe_email' ),
 			false, // Allow anonymous
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -66,8 +66,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_get_chapter_stats' ),
 			false, // Allow anonymous
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -77,8 +77,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_record_interaction' ),
 			false, // Allow anonymous
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -88,8 +88,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_record_view' ),
 			false, // Allow anonymous
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -99,8 +99,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_sync_interactions' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -110,8 +110,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_delete_notification' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -120,8 +120,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_get_notifications' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -131,8 +131,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_toggle_featured' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'moderate_fictopolis',
+				'rate_limit' => true,
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -142,8 +142,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_load_user_follows' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -153,8 +153,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_clear_all_notifications' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -164,8 +164,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_report_content' ),
 			false, // Allow anonymous (with stricter rate limits)
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'read',
+				'rate_limit' => true,
+				'capability' => 'read',
 			)
 		);
 
@@ -251,8 +251,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_mod_message_action' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'moderate_fictopolis',
+				'rate_limit' => true,
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -262,8 +262,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_send_moderation_reply' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'moderate_fictopolis',
+				'rate_limit' => true,
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 
@@ -273,8 +273,8 @@ class Fictop_AJAX_Handlers {
 			array( __CLASS__, 'ajax_toggle_mod_chat' ),
 			true, // Require login
 			array(
-				'rate_limit'  => true,
-				'capability'  => 'moderate_fictopolis',
+				'rate_limit' => true,
+				'capability' => 'moderate_fictopolis',
 			)
 		);
 	}
@@ -301,9 +301,9 @@ class Fictop_AJAX_Handlers {
 			Fictop_AJAX_Security::send_error_response( 'invalid_nonce', __( 'Security check failed.', 'fictopolis' ), 403 );
 		}
 
-		$story_ids = is_array( $params['story_ids'] ) ? array_map( 'absint', $params['story_ids'] ) : array();
+		$story_ids     = is_array( $params['story_ids'] ) ? array_map( 'absint', $params['story_ids'] ) : array();
 		$new_author_id = absint( $params['new_author_id'] );
-		$moderator_id = get_current_user_id();
+		$moderator_id  = get_current_user_id();
 
 		if ( empty( $story_ids ) ) {
 			Fictop_AJAX_Security::send_error_response( 'no_stories', __( 'No stories were selected.', 'fictopolis' ), 400 );
@@ -316,7 +316,7 @@ class Fictop_AJAX_Handlers {
 		}
 
 		$updated_count = 0;
-		$errors = array();
+		$errors        = array();
 
 		foreach ( $story_ids as $story_id ) {
 			$story = get_post( $story_id );
@@ -333,14 +333,17 @@ class Fictop_AJAX_Handlers {
 
 			// Don't do anything if the author is already correct
 			if ( $original_author_id === $new_author_id ) {
-				$updated_count++;
+				++$updated_count;
 				continue;
 			}
 
-			$result = wp_update_post( array(
-				'ID' => $story_id,
-				'post_author' => $new_author_id,
-			), true );
+			$result = wp_update_post(
+				array(
+					'ID'          => $story_id,
+					'post_author' => $new_author_id,
+				),
+				true
+			);
 
 			if ( is_wp_error( $result ) ) {
 				$errors[] = sprintf(
@@ -372,10 +375,10 @@ class Fictop_AJAX_Handlers {
 
 				// Add to audit log
 				$log_entry = array(
-					'timestamp'      => current_time( 'timestamp', true ),
-					'moderator_id'   => $moderator_id,
+					'timestamp'          => time(),
+					'moderator_id'       => $moderator_id,
 					'original_author_id' => $original_author_id,
-					'new_author_id'  => $new_author_id,
+					'new_author_id'      => $new_author_id,
 				);
 				add_post_meta( $story_id, '_fictop_author_change_log', $log_entry );
 
@@ -387,7 +390,7 @@ class Fictop_AJAX_Handlers {
 					$story_id,
 					( $original_author ? $original_author->display_name : '#' . $original_author_id ) . ' → ' . $new_author->display_name
 				);
-				$updated_count++;
+				++$updated_count;
 			}
 		}
 
@@ -450,11 +453,13 @@ class Fictop_AJAX_Handlers {
 			Fictop_AJAX_Security::send_error_response( 'invalid_genre', __( 'Please select at least one genre.', 'fictopolis' ), 400 );
 		}
 
-		$genres = get_terms( array(
-			'taxonomy'   => 'fictopolis_genre',
-			'hide_empty' => false,
-			'include'    => $genre_ids,
-		) );
+		$genres = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_genre',
+				'hide_empty' => false,
+				'include'    => $genre_ids,
+			)
+		);
 
 		if ( empty( $genres ) || is_wp_error( $genres ) ) {
 			Fictop_AJAX_Security::send_error_response( 'invalid_genre', __( 'The selected genre is not valid.', 'fictopolis' ), 404 );
@@ -477,7 +482,7 @@ class Fictop_AJAX_Handlers {
 			if ( class_exists( 'Fictop_Cache' ) && method_exists( 'Fictop_Cache', 'invalidate_story' ) ) {
 				Fictop_Cache::invalidate_story( $story_id );
 			}
-			$updated_count++;
+			++$updated_count;
 		}
 
 		$genre_names = implode( ', ', wp_list_pluck( $genres, 'name' ) );
@@ -542,7 +547,7 @@ class Fictop_AJAX_Handlers {
 			if ( class_exists( 'Fictop_Cache' ) && method_exists( 'Fictop_Cache', 'invalidate_story' ) ) {
 				Fictop_Cache::invalidate_story( $story_id );
 			}
-			$updated_count++;
+			++$updated_count;
 		}
 
 		Fictop_AJAX_Security::send_success_response(
@@ -588,10 +593,10 @@ class Fictop_AJAX_Handlers {
 		}
 
 		$file_key = sanitize_key( $params['upload_file_key'] );
-		$context = sanitize_text_field( $params['context'] );
+		$context  = sanitize_text_field( $params['context'] );
 
 		// Double-check that a file was actually sent
-		if ( ! isset( $_FILES[ $file_key ]['error'] ) || UPLOAD_ERR_NO_FILE === $_FILES[ $file_key ]['error'] ) {
+		if ( ! isset( $_FILES[ $file_key ]['error'] ) || UPLOAD_ERR_NO_FILE === $_FILES[ $file_key ]['error'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 			Fictop_AJAX_Security::send_error_response(
 				'no_file_uploaded',
 				__( 'No file was uploaded. Please select a file and try again.', 'fictopolis' ),
@@ -600,7 +605,7 @@ class Fictop_AJAX_Handlers {
 		}
 
 		// Use the existing image upload handler function
-		$errors = array();
+		$errors        = array();
 		$upload_result = fictop_handle_image_upload( $file_key, $context, $errors );
 
 		// Check for errors from the handler
@@ -684,10 +689,10 @@ class Fictop_AJAX_Handlers {
 			);
 		}
 
-		$user_id    = get_current_user_id();
-		$chapter_id = absint( $params['chapter_id'] );
-		$type       = sanitize_key( $params['type'] );
-		$value      = isset( $params['value'] ) ? floatval( $params['value'] ) : 0;
+		$user_id        = get_current_user_id();
+		$chapter_id     = absint( $params['chapter_id'] );
+		$type           = sanitize_key( $params['type'] );
+		$value          = isset( $params['value'] ) ? floatval( $params['value'] ) : 0;
 		$anonymous_uuid = isset( $params['anonymous_uuid'] ) ? sanitize_text_field( $params['anonymous_uuid'] ) : '';
 
 		if ( ! $chapter_id ) {
@@ -1017,7 +1022,7 @@ class Fictop_AJAX_Handlers {
 		}
 
 		$notification_id = absint( $params['notification_id'] );
-		$user_id = get_current_user_id();
+		$user_id         = get_current_user_id();
 
 		if ( ! $notification_id ) {
 			Fictop_AJAX_Security::send_error_response(
@@ -1137,7 +1142,7 @@ class Fictop_AJAX_Handlers {
 
 		$offset      = absint( $params['offset'] );
 		$follow_type = sanitize_text_field( $params['follow_type'] );
-		$user_id       = get_current_user_id();
+		$user_id     = get_current_user_id();
 
 		$allowed_types = array( 'story', 'chapter', 'series', 'author' );
 		if ( ! in_array( $follow_type, $allowed_types, true ) ) {
@@ -1227,8 +1232,8 @@ class Fictop_AJAX_Handlers {
 			);
 		}
 
-		$post_id   = absint( $params['post_id'] );
-		$post_type = sanitize_key( $params['post_type'] );
+		$post_id            = absint( $params['post_id'] );
+		$post_type          = sanitize_key( $params['post_type'] );
 		$allowed_post_types = array( 'fictopolis_story', 'fictopolis_chapter', 'fictop_collection', 'comment' );
 		if ( ! in_array( $post_type, $allowed_post_types, true ) ) {
 			Fictop_AJAX_Security::send_error_response(
@@ -1285,10 +1290,10 @@ class Fictop_AJAX_Handlers {
 			}
 		}
 
-		$reporter_id = is_user_logged_in() ? get_current_user_id() : 0;
-		$reporter_ip = Fictop_Rate_Limit::get_ip_address();
+		$reporter_id    = is_user_logged_in() ? get_current_user_id() : 0;
+		$reporter_ip    = Fictop_Rate_Limit::get_ip_address();
 		$anonymous_uuid = isset( $params['anonymous_uuid'] ) ? sanitize_text_field( $params['anonymous_uuid'] ) : '';
-		$is_anonymous = ( 0 === $reporter_id );
+		$is_anonymous   = ( 0 === $reporter_id );
 
 		if ( $reporter_id > 0 && Fictop_Blacklist::is_reporter_blacklisted( $reporter_id ) ) {
 			Fictop_AJAX_Security::send_error_response(
@@ -1324,7 +1329,7 @@ class Fictop_AJAX_Handlers {
 				);
 			}
 
-			$recaptcha_token = isset( $params['recaptcha_token'] ) ? sanitize_text_field( $params['recaptcha_token'] ) : '';
+			$recaptcha_token  = isset( $params['recaptcha_token'] ) ? sanitize_text_field( $params['recaptcha_token'] ) : '';
 			$recaptcha_result = fictop_verify_recaptcha( $recaptcha_token );
 			if ( is_wp_error( $recaptcha_result ) ) {
 				Fictop_AJAX_Security::send_error_response(
@@ -1347,13 +1352,13 @@ class Fictop_AJAX_Handlers {
 		}
 
 		global $wpdb;
-		$table_name = $wpdb->prefix . 'fictop_reports';
+		$table_name       = $wpdb->prefix . 'fictop_reports';
 		$content_revision = fictop_get_report_revision_token( $post_id, $post_type );
 
 		if ( $reporter_id > 0 ) {
 			$duplicate = $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT id FROM {$table_name}
+					"SELECT id FROM {$wpdb->prefix}fictop_reports
 					WHERE reported_item_id = %d
 					AND reported_item_type = %s
 					AND reporter_id = %d
@@ -1365,7 +1370,7 @@ class Fictop_AJAX_Handlers {
 				)
 			);
 		} else {
-			$duplicate_sql = "SELECT id FROM {$table_name}
+			$duplicate_sql    = "SELECT id FROM {$wpdb->prefix}fictop_reports
 				WHERE reported_item_id = %d
 				AND reported_item_type = %s
 				AND content_revision = %s";
@@ -1376,10 +1381,10 @@ class Fictop_AJAX_Handlers {
 			);
 
 			if ( '' !== $anonymous_uuid ) {
-				$duplicate_sql .= ' AND anonymous_uuid = %s';
+				$duplicate_sql     .= ' AND anonymous_uuid = %s';
 				$duplicate_values[] = $anonymous_uuid;
 			} else {
-				$duplicate_sql .= ' AND reporter_ip = %s';
+				$duplicate_sql     .= ' AND reporter_ip = %s';
 				$duplicate_values[] = $reporter_ip;
 			}
 
@@ -1438,7 +1443,7 @@ class Fictop_AJAX_Handlers {
 	 * @return void
 	 */
 	public static function ajax_toggle_featured() {
-		$story_id = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0;
+		$story_id = isset( $_POST['story_id'] ) ? absint( $_POST['story_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 
 		if ( ! $story_id ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid story ID.', 'fictopolis' ) ) );
@@ -1518,7 +1523,7 @@ class Fictop_AJAX_Handlers {
 			$author_user = get_userdata( $author_id );
 			$sender_name = $author_user ? $author_user->display_name : __( 'Author', 'fictopolis' );
 		} elseif ( 'moderator' === $sender_role ) {
-			$moderator = $sender_id ? get_userdata( $sender_id ) : null;
+			$moderator   = $sender_id ? get_userdata( $sender_id ) : null;
 			$sender_name = $moderator ? $moderator->display_name : __( 'Moderator', 'fictopolis' );
 		}
 
@@ -1526,12 +1531,12 @@ class Fictop_AJAX_Handlers {
 		$created_ts = $created_at ? strtotime( $created_at ) : 0;
 
 		return array(
-			'id'         => isset( $entry['id'] ) ? absint( $entry['id'] ) : 0,
-			'sender_id'  => $sender_id,
-			'sender_role'=> $sender_role,
-			'sender_name'=> $sender_name,
-			'message'    => isset( $entry['message'] ) ? (string) $entry['message'] : '',
-			'created_at' => $created_at,
+			'id'            => isset( $entry['id'] ) ? absint( $entry['id'] ) : 0,
+			'sender_id'     => $sender_id,
+			'sender_role'   => $sender_role,
+			'sender_name'   => $sender_name,
+			'message'       => isset( $entry['message'] ) ? (string) $entry['message'] : '',
+			'created_at'    => $created_at,
 			'created_human' => $created_ts ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $created_ts ) : '',
 		);
 	}
@@ -1547,14 +1552,14 @@ class Fictop_AJAX_Handlers {
 			wp_send_json_error( array( 'message' => __( 'Messages system is not available.', 'fictopolis' ) ) );
 		}
 
-		$current_user_id = get_current_user_id();
-		$message_id      = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0;
-		$target_type     = isset( $_POST['target_type'] ) ? sanitize_key( wp_unslash( $_POST['target_type'] ) ) : '';
-		$target_id       = isset( $_POST['target_id'] ) ? absint( $_POST['target_id'] ) : 0;
-		$thread_context  = isset( $_POST['thread_context'] ) ? self::normalize_thread_context( sanitize_key( wp_unslash( $_POST['thread_context'] ) ) ) : 'restriction';
-		$is_moderator    = current_user_can( 'manage_options' ) || current_user_can( 'moderate_fictopolis' );
+		$current_user_id   = get_current_user_id();
+		$message_id        = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$target_type       = isset( $_POST['target_type'] ) ? sanitize_key( wp_unslash( $_POST['target_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$target_id         = isset( $_POST['target_id'] ) ? absint( $_POST['target_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$thread_context    = isset( $_POST['thread_context'] ) ? self::normalize_thread_context( sanitize_key( wp_unslash( $_POST['thread_context'] ) ) ) : 'restriction'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$is_moderator      = current_user_can( 'manage_options' ) || current_user_can( 'moderate_fictopolis' );
 		$is_moderator_view = false;
-		$thread          = null;
+		$thread            = null;
 
 		if ( $message_id > 0 ) {
 			$thread = Fictop_Moderation_Messages::get_message( $message_id );
@@ -1616,8 +1621,8 @@ class Fictop_AJAX_Handlers {
 						$restriction_context = function_exists( 'fictop_get_restriction_context' )
 							? fictop_get_restriction_context( $target_type, $target_id )
 							: array( 'is_restricted' => false );
-						$is_restricted = ! empty( $restriction_context['is_restricted'] );
-						$can_send      = $is_restricted;
+						$is_restricted       = ! empty( $restriction_context['is_restricted'] );
+						$can_send            = $is_restricted;
 					}
 
 					if ( $can_send && class_exists( 'Fictop_Blacklist' ) && Fictop_Blacklist::is_message_sender_blacklisted( $current_user_id ) ) {
@@ -1648,9 +1653,9 @@ class Fictop_AJAX_Handlers {
 			}
 		}
 
-		$thread_id = absint( $thread['id'] );
-		$entries   = Fictop_Moderation_Messages::get_message_entries( $thread_id, false );
-		$author_id = absint( $thread['author_id'] );
+		$thread_id      = absint( $thread['id'] );
+		$entries        = Fictop_Moderation_Messages::get_message_entries( $thread_id, false );
+		$author_id      = absint( $thread['author_id'] );
 		$thread_context = isset( $thread['thread_context'] ) ? self::normalize_thread_context( $thread['thread_context'] ) : $thread_context;
 
 		$payload_entries = array();
@@ -1668,21 +1673,21 @@ class Fictop_AJAX_Handlers {
 			$thread['unread_for_author'] = 0;
 		}
 
-		$target_type       = isset( $thread['target_type'] ) ? sanitize_key( $thread['target_type'] ) : '';
-		$target_id         = isset( $thread['target_id'] ) ? absint( $thread['target_id'] ) : 0;
-		$status            = isset( $thread['status'] ) ? sanitize_key( $thread['status'] ) : '';
-		$is_open           = 'unread' === $status;
-		$is_restricted     = false;
-		$author_can_send   = false;
-		$is_chat_closed    = function_exists( 'fictop_is_mod_chat_closed' ) ? fictop_is_mod_chat_closed( $target_type, $target_id ) : false;
-		$is_blacklisted    = class_exists( 'Fictop_Blacklist' ) && Fictop_Blacklist::is_message_sender_blacklisted( $current_user_id );
+		$target_type     = isset( $thread['target_type'] ) ? sanitize_key( $thread['target_type'] ) : '';
+		$target_id       = isset( $thread['target_id'] ) ? absint( $thread['target_id'] ) : 0;
+		$status          = isset( $thread['status'] ) ? sanitize_key( $thread['status'] ) : '';
+		$is_open         = 'unread' === $status;
+		$is_restricted   = false;
+		$author_can_send = false;
+		$is_chat_closed  = function_exists( 'fictop_is_mod_chat_closed' ) ? fictop_is_mod_chat_closed( $target_type, $target_id ) : false;
+		$is_blacklisted  = class_exists( 'Fictop_Blacklist' ) && Fictop_Blacklist::is_message_sender_blacklisted( $current_user_id );
 
 		if ( 'restriction' === $thread_context ) {
 			$restriction_context = function_exists( 'fictop_get_restriction_context' )
 				? fictop_get_restriction_context( $target_type, $target_id )
 				: array( 'is_restricted' => false );
-			$is_restricted   = ! empty( $restriction_context['is_restricted'] );
-			$author_can_send = $is_open && $is_restricted && ! $is_blacklisted && ! $is_chat_closed;
+			$is_restricted       = ! empty( $restriction_context['is_restricted'] );
+			$author_can_send     = $is_open && $is_restricted && ! $is_blacklisted && ! $is_chat_closed;
 		} else {
 			$author_can_send = $is_open
 				&& 'user' === $target_type
@@ -1716,10 +1721,10 @@ class Fictop_AJAX_Handlers {
 	 * @return void
 	 */
 	public static function ajax_send_moderation_message() {
-		$target_type = isset( $_POST['target_type'] ) ? sanitize_text_field( wp_unslash( $_POST['target_type'] ) ) : '';
-		$target_id   = isset( $_POST['target_id'] ) ? absint( $_POST['target_id'] ) : 0;
-		$message     = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
-		$thread_context = isset( $_POST['thread_context'] ) ? self::normalize_thread_context( sanitize_key( wp_unslash( $_POST['thread_context'] ) ) ) : 'restriction';
+		$target_type    = isset( $_POST['target_type'] ) ? sanitize_text_field( wp_unslash( $_POST['target_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$target_id      = isset( $_POST['target_id'] ) ? absint( $_POST['target_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$message        = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$thread_context = isset( $_POST['thread_context'] ) ? self::normalize_thread_context( sanitize_key( wp_unslash( $_POST['thread_context'] ) ) ) : 'restriction'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 
 		$valid_types = array( 'story', 'chapter', 'user' );
 		if ( ! in_array( $target_type, $valid_types, true ) ) {
@@ -1813,8 +1818,8 @@ class Fictop_AJAX_Handlers {
 
 		wp_send_json_success(
 			array(
-				'message'   => __( 'Message sent successfully.', 'fictopolis' ),
-				'thread_id' => $thread_id,
+				'message'        => __( 'Message sent successfully.', 'fictopolis' ),
+				'thread_id'      => $thread_id,
 				'thread_context' => $thread_context,
 			)
 		);
@@ -1827,10 +1832,10 @@ class Fictop_AJAX_Handlers {
 	 * @return void
 	 */
 	public static function ajax_toggle_chapter_block() {
-		$chapter_id         = isset( $_POST['chapter_id'] ) ? absint( $_POST['chapter_id'] ) : 0;
-		$block_reason       = isset( $_POST['block_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['block_reason'] ) ) : 'other';
-		$block_reason_text  = isset( $_POST['block_reason_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['block_reason_text'] ) ) : '';
-		$moderator_id       = get_current_user_id();
+		$chapter_id        = isset( $_POST['chapter_id'] ) ? absint( $_POST['chapter_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$block_reason      = isset( $_POST['block_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['block_reason'] ) ) : 'other'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$block_reason_text = isset( $_POST['block_reason_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['block_reason_text'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$moderator_id      = get_current_user_id();
 
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'fictopolis' ) ) );
@@ -1889,15 +1894,15 @@ class Fictop_AJAX_Handlers {
 
 		wp_send_json_success(
 			array(
-				'message'         => __( 'Chapter blocked successfully.', 'fictopolis' ),
-				'chapter_id'      => $chapter_id,
-				'is_blocked'      => true,
-				'post_status'     => get_post_status( $chapter_id ),
-				'status_class'    => 'blocked',
-				'status_label'    => __( 'Blocked', 'fictopolis' ),
-				'reason_label'    => function_exists( 'fictop_get_block_reason_label' ) ? fictop_get_block_reason_label( $normalized_reason ) : $normalized_reason,
-				'reason_text'     => $normalized_reason_text,
-				'reason_message'  => function_exists( 'fictop_get_blocked_chapter_message' ) ? fictop_get_blocked_chapter_message( $chapter_id ) : '',
+				'message'        => __( 'Chapter blocked successfully.', 'fictopolis' ),
+				'chapter_id'     => $chapter_id,
+				'is_blocked'     => true,
+				'post_status'    => get_post_status( $chapter_id ),
+				'status_class'   => 'blocked',
+				'status_label'   => __( 'Blocked', 'fictopolis' ),
+				'reason_label'   => function_exists( 'fictop_get_block_reason_label' ) ? fictop_get_block_reason_label( $normalized_reason ) : $normalized_reason,
+				'reason_text'    => $normalized_reason_text,
+				'reason_message' => function_exists( 'fictop_get_blocked_chapter_message' ) ? fictop_get_blocked_chapter_message( $chapter_id ) : '',
 			)
 		);
 	}
@@ -1909,10 +1914,10 @@ class Fictop_AJAX_Handlers {
 	 * @return void
 	 */
 	public static function ajax_mod_message_action() {
-		$message_id    = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0;
-		$action_type   = isset( $_POST['action_type'] ) ? sanitize_text_field( wp_unslash( $_POST['action_type'] ) ) : '';
-		$internal_note = isset( $_POST['internal_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['internal_note'] ) ) : '';
-		$author_reply  = isset( $_POST['author_reply'] ) ? sanitize_textarea_field( wp_unslash( $_POST['author_reply'] ) ) : '';
+		$message_id    = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$action_type   = isset( $_POST['action_type'] ) ? sanitize_text_field( wp_unslash( $_POST['action_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$internal_note = isset( $_POST['internal_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['internal_note'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$author_reply  = isset( $_POST['author_reply'] ) ? sanitize_textarea_field( wp_unslash( $_POST['author_reply'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'fictopolis' ) ) );
@@ -1940,10 +1945,10 @@ class Fictop_AJAX_Handlers {
 			wp_send_json_error( array( 'message' => __( 'This message has already been closed.', 'fictopolis' ) ) );
 		}
 
-		$mod_id      = get_current_user_id();
-		$target_type = $msg['target_type'];
-		$target_id   = absint( $msg['target_id'] );
-		$author_id   = absint( $msg['author_id'] );
+		$mod_id         = get_current_user_id();
+		$target_type    = $msg['target_type'];
+		$target_id      = absint( $msg['target_id'] );
+		$author_id      = absint( $msg['author_id'] );
 		$thread_context = isset( $msg['thread_context'] ) ? self::normalize_thread_context( $msg['thread_context'] ) : 'restriction';
 
 		$is_restricted = false;
@@ -1971,7 +1976,7 @@ class Fictop_AJAX_Handlers {
 
 				// The approval counts only for the version that the moderator read.
 				if ( in_array( $target_type, array( 'story', 'chapter' ), true ) && Fictop_Block_Review::has_changes( $target_id ) ) {
-					$version = isset( $_POST['version'] ) ? sanitize_key( wp_unslash( $_POST['version'] ) ) : '';
+					$version = isset( $_POST['version'] ) ? sanitize_key( wp_unslash( $_POST['version'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 					if ( Fictop_Block_Review::get_version( $target_id ) !== $version ) {
 						wp_send_json_error(
 							array(
@@ -2006,7 +2011,7 @@ class Fictop_AJAX_Handlers {
 
 				// Notify author.
 				if ( class_exists( 'Fictop_Notifications' ) ) {
-					$title = 'user' === $target_type ? '' : get_the_title( $target_id );
+					$title        = 'user' === $target_type ? '' : get_the_title( $target_id );
 					$reply_suffix = $author_reply
 						? ' ' . sprintf(
 							/* translators: %s: moderator reply text */
@@ -2057,7 +2062,7 @@ class Fictop_AJAX_Handlers {
 
 				// Notify author.
 				if ( class_exists( 'Fictop_Notifications' ) ) {
-					$title = 'user' === $target_type ? '' : get_the_title( $target_id );
+					$title        = 'user' === $target_type ? '' : get_the_title( $target_id );
 					$reply_suffix = $author_reply
 						? ' ' . sprintf(
 							/* translators: %s: moderator reply text */
@@ -2109,7 +2114,7 @@ class Fictop_AJAX_Handlers {
 				}
 
 				if ( $author_reply && class_exists( 'Fictop_Notifications' ) ) {
-					$title = 'user' === $target_type ? '' : get_the_title( $target_id );
+					$title            = 'user' === $target_type ? '' : get_the_title( $target_id );
 					$notification_msg = $title
 						? sprintf(
 							/* translators: 1: content title, 2: message text */
@@ -2147,27 +2152,29 @@ class Fictop_AJAX_Handlers {
 		$restriction_context = ( 'restriction' === $thread_context && function_exists( 'fictop_get_restriction_context' ) )
 			? fictop_get_restriction_context( $target_type, $target_id )
 			: array();
-		$status_labels = array(
+		$status_labels       = array(
 			'unread'   => __( 'Unread', 'fictopolis' ),
 			'ignored'  => __( 'Ignored', 'fictopolis' ),
 			'resolved' => __( 'Resolved', 'fictopolis' ),
 			'deleted'  => __( 'Deleted', 'fictopolis' ),
 		);
 
-		wp_send_json_success( array(
-			'message'            => __( 'Action completed successfully.', 'fictopolis' ),
-			'action_type'        => $action_type,
-			'message_id'         => $message_id,
-			'new_status'         => $new_status,
-			'thread_context'     => $thread_context,
-			'status_label'       => isset( $status_labels[ $new_status ] ) ? $status_labels[ $new_status ] : ucfirst( $new_status ),
-			'target_type'        => $target_type,
-			'target_id'          => $target_id,
-			'is_restricted'      => ! empty( $restriction_context['is_restricted'] ),
-			'reason_message'     => isset( $restriction_context['reason_message'] ) ? $restriction_context['reason_message'] : '',
-			'internal_note'      => $internal_note,
-			'author_reply'       => $author_reply,
-		) );
+		wp_send_json_success(
+			array(
+				'message'        => __( 'Action completed successfully.', 'fictopolis' ),
+				'action_type'    => $action_type,
+				'message_id'     => $message_id,
+				'new_status'     => $new_status,
+				'thread_context' => $thread_context,
+				'status_label'   => isset( $status_labels[ $new_status ] ) ? $status_labels[ $new_status ] : ucfirst( $new_status ),
+				'target_type'    => $target_type,
+				'target_id'      => $target_id,
+				'is_restricted'  => ! empty( $restriction_context['is_restricted'] ),
+				'reason_message' => isset( $restriction_context['reason_message'] ) ? $restriction_context['reason_message'] : '',
+				'internal_note'  => $internal_note,
+				'author_reply'   => $author_reply,
+			)
+		);
 	}
 
 	/**
@@ -2177,8 +2184,8 @@ class Fictop_AJAX_Handlers {
 	 * @return void
 	 */
 	public static function ajax_send_moderation_reply() {
-		$message_id = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0;
-		$reply      = isset( $_POST['reply'] ) ? sanitize_textarea_field( wp_unslash( $_POST['reply'] ) ) : '';
+		$message_id   = isset( $_POST['message_id'] ) ? absint( $_POST['message_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$reply        = isset( $_POST['reply'] ) ? sanitize_textarea_field( wp_unslash( $_POST['reply'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 		$moderator_id = get_current_user_id();
 
 		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'moderate_fictopolis' ) ) {
@@ -2203,9 +2210,9 @@ class Fictop_AJAX_Handlers {
 			wp_send_json_error( array( 'message' => __( 'Message thread not found.', 'fictopolis' ) ) );
 		}
 
-		$target_type = isset( $thread['target_type'] ) ? sanitize_key( $thread['target_type'] ) : '';
-		$target_id   = isset( $thread['target_id'] ) ? absint( $thread['target_id'] ) : 0;
-		$author_id   = isset( $thread['author_id'] ) ? absint( $thread['author_id'] ) : 0;
+		$target_type    = isset( $thread['target_type'] ) ? sanitize_key( $thread['target_type'] ) : '';
+		$target_id      = isset( $thread['target_id'] ) ? absint( $thread['target_id'] ) : 0;
+		$author_id      = isset( $thread['author_id'] ) ? absint( $thread['author_id'] ) : 0;
 		$thread_context = isset( $thread['thread_context'] ) ? self::normalize_thread_context( $thread['thread_context'] ) : 'restriction';
 
 		if ( 'restriction' === $thread_context && function_exists( 'fictop_set_restriction_reply_message' ) ) {
@@ -2213,7 +2220,7 @@ class Fictop_AJAX_Handlers {
 		}
 
 		if ( $author_id > 0 && class_exists( 'Fictop_Notifications' ) ) {
-			$title = 'user' === $target_type ? '' : get_the_title( $target_id );
+			$title            = 'user' === $target_type ? '' : get_the_title( $target_id );
 			$notification_msg = $title
 				? sprintf(
 					/* translators: 1: content title, 2: message text */
@@ -2244,8 +2251,8 @@ class Fictop_AJAX_Handlers {
 
 		wp_send_json_success(
 			array(
-				'message'    => __( 'Reply sent successfully.', 'fictopolis' ),
-				'message_id' => $message_id,
+				'message'        => __( 'Reply sent successfully.', 'fictopolis' ),
+				'message_id'     => $message_id,
 				'thread_context' => $thread_context,
 			)
 		);
@@ -2266,8 +2273,8 @@ class Fictop_AJAX_Handlers {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'fictopolis' ) ) );
 		}
 
-		$target_type = isset( $_POST['target_type'] ) ? sanitize_text_field( wp_unslash( $_POST['target_type'] ) ) : '';
-		$target_id   = isset( $_POST['target_id'] ) ? absint( $_POST['target_id'] ) : 0;
+		$target_type = isset( $_POST['target_type'] ) ? sanitize_text_field( wp_unslash( $_POST['target_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$target_id   = isset( $_POST['target_id'] ) ? absint( $_POST['target_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 
 		$valid_types = array( 'story', 'chapter', 'user' );
 		if ( ! in_array( $target_type, $valid_types, true ) ) {
@@ -2305,10 +2312,12 @@ class Fictop_AJAX_Handlers {
 			Fictop_Moderation_Log::insert( $mod_id, $log_action, $target_type, $target_id, '' );
 		}
 
-		wp_send_json_success( array(
-			'chat_closed' => $new_closed,
-			'target_type' => $target_type,
-			'target_id'   => $target_id,
-		) );
+		wp_send_json_success(
+			array(
+				'chat_closed' => $new_closed,
+				'target_type' => $target_type,
+				'target_id'   => $target_id,
+			)
+		);
 	}
 }

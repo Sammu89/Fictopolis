@@ -43,7 +43,8 @@ class Fictop_System_Pages {
 		if ( ! Fictop_Settings::get_setting( 'maintenance_mode', false ) ) {
 			// The page says that the site is closed, and it is not.
 			if ( $is_maintenance_page && ! self::can_skip_maintenance() ) {
-				wp_safe_redirect( fictop_get_main_url() ?: home_url( '/' ) );
+				$main_url = fictop_get_main_url();
+				wp_safe_redirect( $main_url ? $main_url : home_url( '/' ) );
 				exit;
 			}
 			return;
@@ -113,7 +114,7 @@ class Fictop_System_Pages {
 	 * @return string HTML output.
 	 */
 	public static function get_message_html( $cover, $title, $text, $actions = '' ) {
-		$covers                          = array(
+		$covers                           = array(
 			'missing' => array( 3, 5, 'books' ),
 			'closed'  => array( 1, 8, 'moon' ),
 			'private' => array( 2, 0, 'arches' ),
@@ -146,7 +147,7 @@ class Fictop_System_Pages {
 		}
 
 		$wp_query->query( array( 'page_id' => $page_id ) );
-		$post = $wp_query->post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$post = $wp_query->post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This request shows the system page instead.
 
 		status_header( $status );
 		nocache_headers();

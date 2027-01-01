@@ -70,7 +70,7 @@ function fictop_get_default_chapter_view_template( $layout ) {
 		[fictopolis-chapter-comments]
 	</section>
 </div>
-<?php
+	<?php
 	return ob_get_clean();
 }
 
@@ -102,14 +102,12 @@ if ( $fictop_chapter_post && 'fictopolis_chapter' === $fictop_chapter_post->post
 		// If story is hidden, check if user has permission to view restricted content.
 		if ( $fictop_story && 'publish' !== $fictop_story->post_status ) {
 			if ( ! fictop_current_user_can_view_post( $fictop_chapter_post->ID ) ) {
-				// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
-				echo Fictop_System_Pages::get_message_html(
+				echo Fictop_System_Pages::get_message_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
 					'private',
-					__( 'This chapter is not public', 'fictopolis' ),
-					__( 'This chapter is part of a story that is not currently visible to the public.', 'fictopolis' ),
+					__( 'This chapter is not public', 'fictopolis' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
+					__( 'This chapter is part of a story that is not currently visible to the public.', 'fictopolis' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
 					'<div class="fictop-buttons"><a href="' . esc_url( fictop_get_story_archive_url() ) . '" class="fictop-button">' . esc_html__( 'Back to Stories', 'fictopolis' ) . '</a></div>'
 				);
-				// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 				return;
 			}
 		}
@@ -124,9 +122,9 @@ if ( ! $fictop_enable_comments ) {
 }
 $fictop_template = Fictop_Display::filter_template( 'chapter', (string) $fictop_template );
 
-$fictop_parent_story_id      = $fictop_chapter_post ? absint( $fictop_chapter_post->post_parent ) : 0;
-$fictop_is_chapter_author    = false;
-$fictop_current_user_id      = fictop_get_effective_current_user_id();
+$fictop_parent_story_id   = $fictop_chapter_post ? absint( $fictop_chapter_post->post_parent ) : 0;
+$fictop_is_chapter_author = false;
+$fictop_current_user_id   = fictop_get_effective_current_user_id();
 if ( $fictop_chapter_post && fictop_effective_is_user_logged_in() ) {
 	$fictop_is_chapter_author = (int) $fictop_chapter_post->post_author === $fictop_current_user_id;
 	if ( ! $fictop_is_chapter_author && $fictop_parent_story_id && function_exists( 'fictop_user_is_story_author_or_coauthor' ) ) {
@@ -137,96 +135,111 @@ $fictop_parent_story_blocked = $fictop_parent_story_id ? fictop_is_story_blocked
 $fictop_chapter_blocked      = $fictop_chapter_post ? fictop_is_chapter_blocked( $fictop_chapter_post->ID ) : false;
 $fictop_parent_story         = $fictop_parent_story_id ? get_post( $fictop_parent_story_id ) : null;
 
-add_action( 'fictop_page_alerts', function( $context ) use ( $fictop_chapter_post, $fictop_is_chapter_author, $fictop_parent_story_id, $fictop_parent_story_blocked, $fictop_chapter_blocked, $fictop_parent_story ) {
-	if ( 'view-chapter' !== $context || ! $fictop_chapter_post || 'fictopolis_chapter' !== $fictop_chapter_post->post_type ) {
-		return;
-	}
-	if ( $fictop_is_chapter_author && $fictop_parent_story_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
-		fictop_render_restriction_notice(
-			'story',
-			$fictop_parent_story_id,
-			'view-chapter',
-			array(
-				array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
-			)
-		);
-	} elseif ( $fictop_is_chapter_author && $fictop_chapter_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
-		fictop_render_restriction_notice(
-			'chapter',
-			$fictop_chapter_post->ID,
-			'view-chapter',
-			array(
-				array( 'label' => __( 'Back to Story', 'fictopolis' ), 'url' => get_permalink( $fictop_parent_story_id ) ),
-			)
-		);
-	} else {
-		$warning_parts = array();
-
-		if ( 'publish' !== $fictop_chapter_post->post_status ) {
-			$chapter_status_labels = array(
-				'publish' => __( 'Visible', 'fictopolis' ),
-				'draft'   => __( 'Hidden', 'fictopolis' ),
-			);
-			$chapter_status_obj   = get_post_status_object( $fictop_chapter_post->post_status );
-			$chapter_status_label = isset( $chapter_status_labels[ $fictop_chapter_post->post_status ] )
-				? $chapter_status_labels[ $fictop_chapter_post->post_status ]
-				: ( $chapter_status_obj && ! empty( $chapter_status_obj->label ) ? $chapter_status_obj->label : $fictop_chapter_post->post_status );
-			$warning_parts[] = sprintf(
-				/* translators: %s: visibility status */
-				esc_html__( 'this chapter is %s', 'fictopolis' ),
-				esc_html( $chapter_status_label )
-			);
+add_action(
+	'fictop_page_alerts',
+	function ( $context ) use ( $fictop_chapter_post, $fictop_is_chapter_author, $fictop_parent_story_id, $fictop_parent_story_blocked, $fictop_chapter_blocked, $fictop_parent_story ) {
+		if ( 'view-chapter' !== $context || ! $fictop_chapter_post || 'fictopolis_chapter' !== $fictop_chapter_post->post_type ) {
+			return;
 		}
-
-		if ( $fictop_chapter_blocked ) {
-			$warning_parts[] = esc_html__( 'this chapter is blocked', 'fictopolis' );
-		}
-
-		if ( $fictop_parent_story && 'publish' !== $fictop_parent_story->post_status ) {
-			$story_status_labels = array(
-				'publish' => __( 'Visible', 'fictopolis' ),
-				'draft'   => __( 'Hidden', 'fictopolis' ),
+		if ( $fictop_is_chapter_author && $fictop_parent_story_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
+			fictop_render_restriction_notice(
+				'story',
+				$fictop_parent_story_id,
+				'view-chapter',
+				array(
+					array(
+						'label' => __( 'Back to Dashboard', 'fictopolis' ),
+						'url'   => fictop_get_dashboard_url(),
+					),
+				)
 			);
-			$story_status_obj   = get_post_status_object( $fictop_parent_story->post_status );
-			$story_status_label = isset( $story_status_labels[ $fictop_parent_story->post_status ] )
-				? $story_status_labels[ $fictop_parent_story->post_status ]
-				: ( $story_status_obj && ! empty( $story_status_obj->label ) ? $story_status_obj->label : $fictop_parent_story->post_status );
-			$warning_parts[] = sprintf(
-				/* translators: %s: visibility status */
-				esc_html__( 'the parent story is %s', 'fictopolis' ),
-				esc_html( $story_status_label )
+		} elseif ( $fictop_is_chapter_author && $fictop_chapter_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
+			fictop_render_restriction_notice(
+				'chapter',
+				$fictop_chapter_post->ID,
+				'view-chapter',
+				array(
+					array(
+						'label' => __( 'Back to Story', 'fictopolis' ),
+						'url'   => get_permalink( $fictop_parent_story_id ),
+					),
+				)
 			);
-		}
+		} else {
+			$warning_parts = array();
 
-		if ( ! empty( $warning_parts ) ) {
-			$text = sprintf(
+			if ( 'publish' !== $fictop_chapter_post->post_status ) {
+				$chapter_status_labels = array(
+					'publish' => __( 'Visible', 'fictopolis' ),
+					'draft'   => __( 'Hidden', 'fictopolis' ),
+				);
+				$chapter_status_obj    = get_post_status_object( $fictop_chapter_post->post_status );
+				$chapter_status_label  = isset( $chapter_status_labels[ $fictop_chapter_post->post_status ] )
+					? $chapter_status_labels[ $fictop_chapter_post->post_status ]
+					: ( $chapter_status_obj && ! empty( $chapter_status_obj->label ) ? $chapter_status_obj->label : $fictop_chapter_post->post_status );
+				$warning_parts[]       = sprintf(
+					/* translators: %s: visibility status */
+					esc_html__( 'this chapter is %s', 'fictopolis' ),
+					esc_html( $chapter_status_label )
+				);
+			}
+
+			if ( $fictop_chapter_blocked ) {
+				$warning_parts[] = esc_html__( 'this chapter is blocked', 'fictopolis' );
+			}
+
+			if ( $fictop_parent_story && 'publish' !== $fictop_parent_story->post_status ) {
+				$story_status_labels = array(
+					'publish' => __( 'Visible', 'fictopolis' ),
+					'draft'   => __( 'Hidden', 'fictopolis' ),
+				);
+				$story_status_obj    = get_post_status_object( $fictop_parent_story->post_status );
+				$story_status_label  = isset( $story_status_labels[ $fictop_parent_story->post_status ] )
+					? $story_status_labels[ $fictop_parent_story->post_status ]
+					: ( $story_status_obj && ! empty( $story_status_obj->label ) ? $story_status_obj->label : $fictop_parent_story->post_status );
+				$warning_parts[]     = sprintf(
+					/* translators: %s: visibility status */
+					esc_html__( 'the parent story is %s', 'fictopolis' ),
+					esc_html( $story_status_label )
+				);
+			}
+
+			if ( ! empty( $warning_parts ) ) {
+				$text = sprintf(
 				/* translators: %s: reasons why it is hidden */
-				esc_html__( 'This chapter is not visible to the public because %s.', 'fictopolis' ),
-				esc_html( implode( esc_html__( ' and ', 'fictopolis' ), $warning_parts ) )
-			);
+					esc_html__( 'This chapter is not visible to the public because %s.', 'fictopolis' ),
+					esc_html( implode( esc_html__( ' and ', 'fictopolis' ), $warning_parts ) )
+				);
 
-			$text = mb_strtolower( $text, 'UTF-8' );
-			$text = mb_strtoupper( mb_substr( $text, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $text, 1, null, 'UTF-8' );
-			?>
+				$text = mb_strtolower( $text, 'UTF-8' );
+				$text = mb_strtoupper( mb_substr( $text, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $text, 1, null, 'UTF-8' );
+				?>
 			<div class="fictop-message fictop-message-warning" role="status" aria-live="polite">
 				<span class="fictop-message-content"><?php echo esc_html( $text ); ?></span>
 			</div>
-			<?php
+				<?php
+			}
 		}
 	}
-} );
+);
 
-fictop_render_page_header( 'view-chapter', array(
-	'story_id'   => $fictop_parent_story_id,
-	'chapter_id' => $fictop_chapter_post ? absint( $fictop_chapter_post->ID ) : 0,
-) );
-fictop_render_moderation_controls( 'view-chapter', array(
-	'story_id'   => $fictop_parent_story_id,
-	'chapter_id' => $fictop_chapter_post ? absint( $fictop_chapter_post->ID ) : 0,
-) );
+fictop_render_page_header(
+	'view-chapter',
+	array(
+		'story_id'   => $fictop_parent_story_id,
+		'chapter_id' => $fictop_chapter_post ? absint( $fictop_chapter_post->ID ) : 0,
+	)
+);
+fictop_render_moderation_controls(
+	'view-chapter',
+	array(
+		'story_id'   => $fictop_parent_story_id,
+		'chapter_id' => $fictop_chapter_post ? absint( $fictop_chapter_post->ID ) : 0,
+	)
+);
 
 // Process shortcodes in the template
-$fictop_rendered_template = do_shortcode( $fictop_template );
+$fictop_rendered_template     = do_shortcode( $fictop_template );
 $fictop_action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
-$fictop_rendered_template = str_replace( '[fictopolis-action-buttons]', $fictop_action_buttons_markup, $fictop_rendered_template );
+$fictop_rendered_template     = str_replace( '[fictopolis-action-buttons]', $fictop_action_buttons_markup, $fictop_rendered_template );
 echo fictop_wrap_story_age_confirmation_gate( $fictop_rendered_template, $fictop_parent_story_id, 'chapter' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

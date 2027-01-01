@@ -31,7 +31,7 @@ class Fictop_Widget_My_Readings extends Fictop_Widget {
 	 * @param array $settings Settings.
 	 * @return string HTML.
 	 */
-	protected function get_content( $settings ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	protected function get_content( $settings ) {
 		$user_id = fictop_get_effective_current_user_id();
 		$totals  = $user_id ? Fictop_Member_Stats::get_reading_totals( $user_id ) : array( 'chapters' => 0 );
 		if ( ! $totals['chapters'] ) {

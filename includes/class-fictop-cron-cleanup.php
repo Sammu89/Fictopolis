@@ -175,9 +175,9 @@ class Fictop_Cron_Cleanup {
 		update_option(
 			self::STATE_OPTION,
 			array(
-				'started_at'      => current_time( 'mysql' ),
-				'remaining'       => $current_count,
-				'scheduled_jobs'  => $batches_needed,
+				'started_at'     => current_time( 'mysql' ),
+				'remaining'      => $current_count,
+				'scheduled_jobs' => $batches_needed,
 			),
 			false
 		);
@@ -212,7 +212,7 @@ class Fictop_Cron_Cleanup {
 			return $result;
 		}
 
-		$current_count = self::count_anonymous_interactions();
+		$current_count       = self::count_anonymous_interactions();
 		$result['remaining'] = $current_count;
 
 		if ( $current_count <= self::ANON_ROWS_TARGET ) {
@@ -222,16 +222,16 @@ class Fictop_Cron_Cleanup {
 			return $result;
 		}
 
-		$deleted = self::delete_oldest_anonymous_rows( self::DELETE_BATCH_SIZE );
-		$result['deleted'] = $deleted;
-		$current_count = self::count_anonymous_interactions();
+		$deleted             = self::delete_oldest_anonymous_rows( self::DELETE_BATCH_SIZE );
+		$result['deleted']   = $deleted;
+		$current_count       = self::count_anonymous_interactions();
 		$result['remaining'] = $current_count;
 
 		if ( $current_count <= self::ANON_ROWS_TARGET ) {
 			delete_option( self::STATE_OPTION );
 			wp_clear_scheduled_hook( self::CONTINUATION_HOOK );
 		} else {
-			$state = get_option( self::STATE_OPTION, array() );
+			$state          = get_option( self::STATE_OPTION, array() );
 			$scheduled_jobs = max( 0, absint( $state['scheduled_jobs'] ?? 0 ) - 1 );
 			update_option(
 				self::STATE_OPTION,
@@ -260,8 +260,7 @@ class Fictop_Cron_Cleanup {
 	 */
 	private static function count_anonymous_interactions() {
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
-		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE user_id IS NULL" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE user_id IS NULL" );
 		return absint( $count );
 	}
 
@@ -278,14 +277,13 @@ class Fictop_Cron_Cleanup {
 		global $wpdb;
 
 		$limit = max( 1, absint( $limit ) );
-		$table = $wpdb->prefix . 'fictop_interactions';
 
 		$sql = $wpdb->prepare(
-			"DELETE FROM {$table}
+			"DELETE FROM {$wpdb->prefix}fictop_interactions
 			WHERE id IN (
 				SELECT id FROM (
 					SELECT id
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_interactions
 					WHERE user_id IS NULL
 					ORDER BY updated_at ASC, id ASC
 					LIMIT %d

@@ -324,7 +324,7 @@ class Fictop_Menu {
 				'numberposts'  => -1,
 				'fields'       => 'ids',
 				'meta_key'     => '_menu_item_url', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs once, when the data is deleted.
-				'meta_value'   => '^' . self::PLACEHOLDER_PREFIX, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_value'   => '^' . self::PLACEHOLDER_PREFIX, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Runs once, when the data is deleted.
 				'meta_compare' => 'REGEXP',
 			)
 		);

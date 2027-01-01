@@ -37,7 +37,7 @@ $fictop_form_url   = Fictop_URL_Manager::get_instance()->get_edit_url( 'collecti
 	<header class="fictop-story-title-row">
 		<h1 class="fictop-title"><?php esc_html_e( 'Edit Collection', 'fictopolis' ); ?></h1>
 		<a href="<?php the_permalink(); ?>" class="fictop-button small secondary">
-			<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View Collection', 'fictopolis' ), 'dashicons-visibility' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View Collection', 'fictopolis' ), 'dashicons-visibility' ) ); ?>
 		</a>
 	</header>
 

@@ -25,38 +25,42 @@ if ( ! is_user_logged_in() ) {
 }
 
 // Get current user data
-$current_user = wp_get_current_user();
-$fictop_display_name = $current_user->display_name;
-$user_email = $current_user->user_email;
-$user_url = $current_user->user_url;
-$fictop_bio = $current_user->description;
-$fictop_avatar_url = get_user_meta( $current_user->ID, '_fictop_avatar_url', true );
-$fictop_image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
-$fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled'] );
+$fictop_current_user          = wp_get_current_user();
+$fictop_display_name          = $fictop_current_user->display_name;
+$fictop_user_email            = $fictop_current_user->user_email;
+$fictop_user_url              = $fictop_current_user->user_url;
+$fictop_bio                   = $fictop_current_user->description;
+$fictop_avatar_url            = get_user_meta( $fictop_current_user->ID, '_fictop_avatar_url', true );
+$fictop_image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array(
+	'enabled'   => false,
+	'max_value' => 1,
+	'max_unit'  => 'mb',
+);
+$fictop_image_upload_enabled  = ! empty( $fictop_image_upload_settings['enabled'] );
 
 ?>
 
 <?php fictop_render_page_header( 'edit-profile' ); ?>
 
 <?php
-if ( isset( $_GET['updated'] ) && 'success' === $_GET['updated'] ) {
+if ( isset( $_GET['updated'] ) && 'success' === $_GET['updated'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 	Fictop_Flash_Messages::show_now( 'success', __( 'Profile updated successfully.', 'fictopolis' ) );
 }
 
 // Validation errors from transient
-$errors = get_transient( 'fictop_profile_errors_' . $current_user->ID );
-if ( $errors ) {
-	delete_transient( 'fictop_profile_errors_' . $current_user->ID );
-	Fictop_Flash_Messages::show_now( 'error', '', $errors );
+$fictop_errors = get_transient( 'fictop_profile_errors_' . $fictop_current_user->ID );
+if ( $fictop_errors ) {
+	delete_transient( 'fictop_profile_errors_' . $fictop_current_user->ID );
+	Fictop_Flash_Messages::show_now( 'error', '', $fictop_errors );
 }
 
 /**
  * Hook for adding messages to the profile form.
  *
  * @since 1.2.0
- * @param WP_User $current_user The current user object.
+ * @param WP_User $fictop_current_user The current user object.
  */
-do_action( 'fictop_profile_form_messages', $current_user );
+do_action( 'fictop_profile_form_messages', $fictop_current_user );
 ?>
 
 <p><?php esc_html_e( 'Update your author profile information.', 'fictopolis' ); ?></p>
@@ -80,7 +84,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						name="display_name"
 						class="fictop-input"
 						required
-						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $fictop_display_name ); ?>"
+						value="<?php echo isset( $_POST['display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['display_name'] ) ) ) : esc_attr( $fictop_display_name ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 				</div>
 
@@ -93,7 +97,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						name="user_email"
 						class="fictop-input"
 						required
-						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['user_email'] ) ) ) : esc_attr( $user_email ); ?>"
+						value="<?php echo isset( $_POST['user_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['user_email'] ) ) ) : esc_attr( $fictop_user_email ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 				</div>
 
@@ -119,7 +123,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						id="user_url"
 						name="user_url"
 						class="fictop-input"
-						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['user_url'] ) ) ) : esc_attr( $user_url ); ?>"
+						value="<?php echo isset( $_POST['user_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['user_url'] ) ) ) : esc_attr( $fictop_user_url ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 				</div>
 
@@ -132,7 +136,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						class="fictop-textarea"
 						rows="6"
 						maxlength="5000"
-					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $fictop_bio ); ?></textarea>
+					><?php echo isset( $_POST['description'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) ) : esc_textarea( $fictop_bio ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?></textarea>
 				</div>
 
 				<?php if ( Fictop_Collections::is_enabled() ) : ?>
@@ -145,7 +149,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 							id="fictop_no_collections"
 							name="fictop_no_collections"
 							value="1"
-							<?php checked( (bool) get_user_meta( $current_user->ID, Fictop_Collections::OPT_OUT_META, true ) ); ?>
+							<?php checked( (bool) get_user_meta( $fictop_current_user->ID, Fictop_Collections::OPT_OUT_META, true ) ); ?>
 						/>
 						<?php esc_html_e( 'Do not allow my stories in the collections of other people', 'fictopolis' ); ?>
 					</label>
@@ -161,7 +165,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 							id="fictop_public_favorites"
 							name="fictop_public_favorites"
 							value="1"
-							<?php checked( (bool) get_user_meta( $current_user->ID, Fictop_Follows::PUBLIC_META, true ) ); ?>
+							<?php checked( (bool) get_user_meta( $fictop_current_user->ID, Fictop_Follows::PUBLIC_META, true ) ); ?>
 						/>
 						<?php esc_html_e( 'Show my favorites on my profile', 'fictopolis' ); ?>
 					</label>
@@ -220,7 +224,7 @@ do_action( 'fictop_profile_form_messages', $current_user );
 						id="fictop_avatar_url"
 						name="fictop_avatar_url"
 						class="fictop-input"
-						value="<?php echo isset( $_POST['fictop_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_avatar_url'] ) ) ) : esc_attr( $fictop_avatar_url ); ?>"
+						value="<?php echo isset( $_POST['fictop_avatar_url'] ) ? esc_attr( esc_url_raw( wp_unslash( $_POST['fictop_avatar_url'] ) ) ) : esc_attr( $fictop_avatar_url ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 						placeholder="<?php esc_attr_e( 'Image URL', 'fictopolis' ); ?>"
 						aria-label="<?php esc_attr_e( 'Avatar image URL', 'fictopolis' ); ?>"
 					>

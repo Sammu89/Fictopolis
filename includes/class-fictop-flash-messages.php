@@ -63,7 +63,7 @@ class Fictop_Flash_Messages {
 	 */
 	public static function add_message( $type, $message ) {
 		if ( ! is_user_logged_in() && empty( $_COOKIE[ self::COOKIE ] ) && ! headers_sent() ) {
-			$visitor                  = wp_generate_password( 32, false );
+			$visitor                 = wp_generate_password( 32, false );
 			$_COOKIE[ self::COOKIE ] = $visitor;
 			setcookie( self::COOKIE, $visitor, 0, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
 		}

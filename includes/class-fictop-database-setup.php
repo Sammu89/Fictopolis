@@ -262,9 +262,9 @@ class Fictop_Database_Setup {
 		// Skipped on activation when $include_classification is false;
 		// the setup wizard creates them on demand in step 1.
 		if ( $include_classification ) {
-		// 8. Fandoms Table
-		$table_fandoms = $prefix . 'fictop_fandoms';
-		$sql_fandoms   = "CREATE TABLE {$table_fandoms} (
+			// 8. Fandoms Table
+			$table_fandoms = $prefix . 'fictop_fandoms';
+			$sql_fandoms   = "CREATE TABLE {$table_fandoms} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -278,14 +278,14 @@ class Fictop_Database_Setup {
 			FULLTEXT KEY idx_name_fulltext (name)
 		) $charset_collate;";
 
-		dbDelta( $sql_fandoms );
-		if ( ! self::verify_table_exists( $table_fandoms ) ) {
-			$errors[] = 'Failed to create fandoms table';
-		}
+			dbDelta( $sql_fandoms );
+			if ( ! self::verify_table_exists( $table_fandoms ) ) {
+				$errors[] = 'Failed to create fandoms table';
+			}
 
-		// 9. Story-Fandom Relations Table
-		$table_story_fandoms = $prefix . 'fictop_story_fandoms';
-		$sql_story_fandoms   = "CREATE TABLE {$table_story_fandoms} (
+			// 9. Story-Fandom Relations Table
+			$table_story_fandoms = $prefix . 'fictop_story_fandoms';
+			$sql_story_fandoms   = "CREATE TABLE {$table_story_fandoms} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			fandom_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_fandom (story_id, fandom_id),
@@ -293,14 +293,14 @@ class Fictop_Database_Setup {
 			KEY idx_fandom_story (fandom_id, story_id)
 		) $charset_collate;";
 
-		dbDelta( $sql_story_fandoms );
-		if ( ! self::verify_table_exists( $table_story_fandoms ) ) {
-			$errors[] = 'Failed to create story_fandoms table';
-		}
+			dbDelta( $sql_story_fandoms );
+			if ( ! self::verify_table_exists( $table_story_fandoms ) ) {
+				$errors[] = 'Failed to create story_fandoms table';
+			}
 
-		// 10. Warnings Table
-		$table_warnings = $prefix . 'fictop_warnings';
-		$sql_warnings   = "CREATE TABLE {$table_warnings} (
+			// 10. Warnings Table
+			$table_warnings = $prefix . 'fictop_warnings';
+			$sql_warnings   = "CREATE TABLE {$table_warnings} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -315,14 +315,14 @@ class Fictop_Database_Setup {
 			KEY idx_min_age (min_age)
 		) $charset_collate;";
 
-		dbDelta( $sql_warnings );
-		if ( ! self::verify_table_exists( $table_warnings ) ) {
-			$errors[] = 'Failed to create warnings table';
-		}
+			dbDelta( $sql_warnings );
+			if ( ! self::verify_table_exists( $table_warnings ) ) {
+				$errors[] = 'Failed to create warnings table';
+			}
 
-		// 11. Story-Warning Relations Table
-		$table_story_warnings = $prefix . 'fictop_story_warnings';
-		$sql_story_warnings   = "CREATE TABLE {$table_story_warnings} (
+			// 11. Story-Warning Relations Table
+			$table_story_warnings = $prefix . 'fictop_story_warnings';
+			$sql_story_warnings   = "CREATE TABLE {$table_story_warnings} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			warning_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_warning (story_id, warning_id),
@@ -330,14 +330,14 @@ class Fictop_Database_Setup {
 			KEY idx_warning_story (warning_id, story_id)
 		) $charset_collate;";
 
-		dbDelta( $sql_story_warnings );
-		if ( ! self::verify_table_exists( $table_story_warnings ) ) {
-			$errors[] = 'Failed to create story_warnings table';
-		}
+			dbDelta( $sql_story_warnings );
+			if ( ! self::verify_table_exists( $table_story_warnings ) ) {
+				$errors[] = 'Failed to create story_warnings table';
+			}
 
-		// 12. Languages Table
-		$table_languages = $prefix . 'fictop_languages';
-		$sql_languages   = "CREATE TABLE {$table_languages} (
+			// 12. Languages Table
+			$table_languages = $prefix . 'fictop_languages';
+			$sql_languages   = "CREATE TABLE {$table_languages} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			slug varchar(191) NOT NULL,
 			name varchar(255) NOT NULL,
@@ -349,14 +349,14 @@ class Fictop_Database_Setup {
 			KEY idx_name (name)
 		) $charset_collate;";
 
-		dbDelta( $sql_languages );
-		if ( ! self::verify_table_exists( $table_languages ) ) {
-			$errors[] = 'Failed to create languages table';
-		}
+			dbDelta( $sql_languages );
+			if ( ! self::verify_table_exists( $table_languages ) ) {
+				$errors[] = 'Failed to create languages table';
+			}
 
-		// 13. Story-Language Relations Table
-		$table_story_languages = $prefix . 'fictop_story_languages';
-		$sql_story_languages   = "CREATE TABLE {$table_story_languages} (
+			// 13. Story-Language Relations Table
+			$table_story_languages = $prefix . 'fictop_story_languages';
+			$sql_story_languages   = "CREATE TABLE {$table_story_languages} (
 			story_id bigint(20) UNSIGNED NOT NULL,
 			language_id bigint(20) UNSIGNED NOT NULL,
 			UNIQUE KEY unique_story_language (story_id, language_id),
@@ -364,14 +364,14 @@ class Fictop_Database_Setup {
 			KEY idx_language_story (language_id, story_id)
 		) $charset_collate;";
 
-		dbDelta( $sql_story_languages );
-		if ( ! self::verify_table_exists( $table_story_languages ) ) {
-			$errors[] = 'Failed to create story_languages table';
-		}
+			dbDelta( $sql_story_languages );
+			if ( ! self::verify_table_exists( $table_story_languages ) ) {
+				$errors[] = 'Failed to create story_languages table';
+			}
 
-		// 14. Story Translation Groups Table
-		$table_story_translations = $prefix . 'fictop_story_translations';
-		$sql_story_translations   = "CREATE TABLE {$table_story_translations} (
+			// 14. Story Translation Groups Table
+			$table_story_translations = $prefix . 'fictop_story_translations';
+			$sql_story_translations   = "CREATE TABLE {$table_story_translations} (
 			id bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 			group_id bigint(20) UNSIGNED NOT NULL,
 			story_id bigint(20) UNSIGNED NOT NULL,
@@ -381,12 +381,11 @@ class Fictop_Database_Setup {
 			KEY idx_group_story (group_id, story_id)
 		) $charset_collate;";
 
-		dbDelta( $sql_story_translations );
-		if ( ! self::verify_table_exists( $table_story_translations ) ) {
-			$errors[] = 'Failed to create story_translations table';
+			dbDelta( $sql_story_translations );
+			if ( ! self::verify_table_exists( $table_story_translations ) ) {
+				$errors[] = 'Failed to create story_translations table';
+			}
 		}
-
-		} // end if ( $include_classification )
 
 		// 15. Custom Taxonomies Table
 		$table_custom_taxonomies = $prefix . 'fictop_custom_taxonomies';
@@ -938,7 +937,7 @@ class Fictop_Database_Setup {
 			global $wpdb;
 			$table = $wpdb->prefix . 'fictop_email_subscriptions';
 			if ( self::verify_table_exists( $table ) ) {
-				$wpdb->query( "UPDATE {$table} SET verified = 1 WHERE verified = 0" );
+				$wpdb->query( "UPDATE {$wpdb->prefix}fictop_email_subscriptions SET verified = 1 WHERE verified = 0" );
 			}
 		}
 
@@ -953,20 +952,18 @@ class Fictop_Database_Setup {
 			$story_table = $wpdb->prefix . 'fictop_story_search_index';
 			if ( self::verify_table_exists( $story_table ) ) {
 				// Add column if it doesn't exist.
-				$col_exists = $wpdb->get_results( "SHOW COLUMNS FROM {$story_table} LIKE 'comment_count'" );
+				$col_exists = $wpdb->get_results( "SHOW COLUMNS FROM {$wpdb->prefix}fictop_story_search_index LIKE 'comment_count'" );
 				if ( empty( $col_exists ) ) {
-					$wpdb->query( "ALTER TABLE {$story_table} ADD COLUMN comment_count bigint(20) NOT NULL DEFAULT 0 AFTER follow_count" );
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_story_search_index ADD COLUMN comment_count bigint(20) NOT NULL DEFAULT 0 AFTER follow_count" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 				}
 
 				// Backfill from wp_comments: count approved comments on stories + their chapters.
-				$posts_table    = $wpdb->posts;
-				$comments_table = $wpdb->comments;
 				$wpdb->query(
-					"UPDATE {$story_table} si
+					"UPDATE {$wpdb->prefix}fictop_story_search_index si
 					SET comment_count = (
 						SELECT COUNT(*)
-						FROM {$comments_table} c
-						INNER JOIN {$posts_table} p ON c.comment_post_ID = p.ID
+						FROM {$wpdb->comments} c
+						INNER JOIN {$wpdb->posts} p ON c.comment_post_ID = p.ID
 						WHERE c.comment_approved = '1'
 						AND (
 							(p.post_type = 'fictopolis_story' AND p.ID = si.story_id)
@@ -988,9 +985,9 @@ class Fictop_Database_Setup {
 			global $wpdb;
 			$log_table = $wpdb->prefix . 'fictop_moderation_log';
 			if ( self::verify_table_exists( $log_table ) ) {
-				$col = $wpdb->get_row( "SHOW COLUMNS FROM {$log_table} LIKE 'target_type'" );
-				if ( $col && false !== strpos( strtolower( $col->Type ), 'enum' ) ) {
-					$wpdb->query( "ALTER TABLE {$log_table} MODIFY COLUMN target_type varchar(50) NOT NULL" );
+				$col = $wpdb->get_row( "SHOW COLUMNS FROM {$wpdb->prefix}fictop_moderation_log LIKE 'target_type'" );
+				if ( $col && false !== strpos( strtolower( $col->Type ), 'enum' ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- MySQL gives this name to the column.
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_moderation_log MODIFY COLUMN target_type varchar(50) NOT NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 				}
 			}
 		}
@@ -1000,9 +997,9 @@ class Fictop_Database_Setup {
 			global $wpdb;
 			$messages_table = $wpdb->prefix . 'fictop_moderation_messages';
 			if ( self::verify_table_exists( $messages_table ) ) {
-				$col = $wpdb->get_row( "SHOW COLUMNS FROM {$messages_table} LIKE 'author_reply'" );
+				$col = $wpdb->get_row( "SHOW COLUMNS FROM {$wpdb->prefix}fictop_moderation_messages LIKE 'author_reply'" );
 				if ( ! $col ) {
-					$wpdb->query( "ALTER TABLE {$messages_table} ADD COLUMN author_reply text DEFAULT NULL AFTER moderator_note" );
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_moderation_messages ADD COLUMN author_reply text DEFAULT NULL AFTER moderator_note" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 				}
 			}
 		}
@@ -1017,19 +1014,19 @@ class Fictop_Database_Setup {
 			global $wpdb;
 			$messages_table = $wpdb->prefix . 'fictop_moderation_messages';
 			if ( self::verify_table_exists( $messages_table ) ) {
-				$col = $wpdb->get_row( "SHOW COLUMNS FROM {$messages_table} LIKE 'thread_context'" );
+				$col = $wpdb->get_row( "SHOW COLUMNS FROM {$wpdb->prefix}fictop_moderation_messages LIKE 'thread_context'" );
 				if ( ! $col ) {
-					$wpdb->query( "ALTER TABLE {$messages_table} ADD COLUMN thread_context varchar(30) NOT NULL DEFAULT 'restriction' AFTER target_id" );
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_moderation_messages ADD COLUMN thread_context varchar(30) NOT NULL DEFAULT 'restriction' AFTER target_id" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 				}
 
-				$has_target_context_index = $wpdb->get_var( "SHOW INDEX FROM {$messages_table} WHERE Key_name = 'idx_target_context'" );
+				$has_target_context_index = $wpdb->get_var( "SHOW INDEX FROM {$wpdb->prefix}fictop_moderation_messages WHERE Key_name = 'idx_target_context'" );
 				if ( ! $has_target_context_index ) {
-					$wpdb->query( "ALTER TABLE {$messages_table} ADD KEY idx_target_context (target_type, target_id, thread_context)" );
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_moderation_messages ADD KEY idx_target_context (target_type, target_id, thread_context)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 				}
 
-				$has_author_context_status_index = $wpdb->get_var( "SHOW INDEX FROM {$messages_table} WHERE Key_name = 'idx_author_context_status'" );
+				$has_author_context_status_index = $wpdb->get_var( "SHOW INDEX FROM {$wpdb->prefix}fictop_moderation_messages WHERE Key_name = 'idx_author_context_status'" );
 				if ( ! $has_author_context_status_index ) {
-					$wpdb->query( "ALTER TABLE {$messages_table} ADD KEY idx_author_context_status (author_id, thread_context, status)" );
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_moderation_messages ADD KEY idx_author_context_status (author_id, thread_context, status)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 				}
 			}
 		}
@@ -1046,11 +1043,10 @@ class Fictop_Database_Setup {
 		if ( version_compare( $current_version, '2.7.0', '<' ) ) {
 			global $wpdb;
 
-			$interactions_table = $wpdb->prefix . 'fictop_interactions';
-			$wpdb->query( "ALTER TABLE {$interactions_table} MODIFY interaction_type enum('like','dislike','rating','view','read','follow','follow_author') NOT NULL" );
+			$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_interactions MODIFY interaction_type enum('like','dislike','rating','view','read','follow','follow_author') NOT NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 
 			// The missing type made MySQL save author follows with an empty type.
-			$wpdb->query( "UPDATE {$interactions_table} SET interaction_type = 'follow_author' WHERE interaction_type = ''" );
+			$wpdb->query( "UPDATE {$wpdb->prefix}fictop_interactions SET interaction_type = 'follow_author' WHERE interaction_type = ''" );
 
 			// Templates saved by the old settings registration lost their subject.
 			$email_templates = get_option( 'fictop_email_templates', array() );
@@ -1070,7 +1066,7 @@ class Fictop_Database_Setup {
 		if ( version_compare( $current_version, '2.8.0', '<' ) ) {
 			global $wpdb;
 
-			$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_email_subscriptions MODIFY subscription_type enum('story','author','series') NOT NULL" );
+			$wpdb->query( "ALTER TABLE {$wpdb->prefix}fictop_email_subscriptions MODIFY subscription_type enum('story','author','series') NOT NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Only changes a table of the plugin, when the plugin is updated.
 
 			// WordPress builds the rules again, with the series URLs, on the next visit.
 			delete_option( 'rewrite_rules' );
@@ -1139,7 +1135,7 @@ class Fictop_Database_Setup {
 			return;
 		}
 
-		$get_text = static function( $content ) {
+		$get_text   = static function ( $content ) {
 			return trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES ) ) );
 		};
 		$english    = array(

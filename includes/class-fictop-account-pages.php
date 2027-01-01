@@ -96,7 +96,9 @@ class Fictop_Account_Pages {
 	 * @return string
 	 */
 	public static function get_start_url() {
-		return fictop_get_dashboard_url() ?: home_url( '/' );
+		$dashboard_url = fictop_get_dashboard_url();
+
+		return $dashboard_url ? $dashboard_url : home_url( '/' );
 	}
 
 	/**
@@ -195,7 +197,9 @@ class Fictop_Account_Pages {
 	 * @return string
 	 */
 	public static function filter_register_url( $url ) {
-		return self::get_page_url( 'register' ) ?: $url;
+		$page_url = self::get_page_url( 'register' );
+
+		return $page_url ? $page_url : $url;
 	}
 
 	/**
@@ -205,7 +209,9 @@ class Fictop_Account_Pages {
 	 * @return string
 	 */
 	public static function filter_lostpassword_url( $url ) {
-		return self::get_page_url( 'password-reset' ) ?: $url;
+		$page_url = self::get_page_url( 'password-reset' );
+
+		return $page_url ? $page_url : $url;
 	}
 
 	/**
@@ -261,10 +267,10 @@ class Fictop_Account_Pages {
 
 		return preg_replace_callback(
 			'~https?://\S+[?&]action=rp\b[^\s<>"]*~',
-			function ( $match ) use ( $page_url ) {
-				wp_parse_str( (string) wp_parse_url( $match[0], PHP_URL_QUERY ), $args );
+			function ( $link ) use ( $page_url ) {
+				wp_parse_str( (string) wp_parse_url( $link[0], PHP_URL_QUERY ), $args );
 				if ( empty( $args['key'] ) || empty( $args['login'] ) ) {
-					return $match[0];
+					return $link[0];
 				}
 
 				// The name can end in a period, which email programs leave out of a link, so it is not the last one.
@@ -323,13 +329,12 @@ class Fictop_Account_Pages {
 
 		nocache_headers();
 
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- The key of the email proves who opens the link.
-		if ( isset( $_GET['key'], $_GET['login'] ) && is_string( $_GET['key'] ) && is_string( $_GET['login'] ) ) {
-			self::set_password_cookie( sanitize_text_field( wp_unslash( $_GET['login'] ) ) . ':' . sanitize_text_field( wp_unslash( $_GET['key'] ) ) );
-			wp_safe_redirect( self::get_page_url( 'password-reset' ) ?: home_url( '/' ) );
+		if ( isset( $_GET['key'], $_GET['login'] ) && is_string( $_GET['key'] ) && is_string( $_GET['login'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The key of the email proves who opens the link.
+			self::set_password_cookie( sanitize_text_field( wp_unslash( $_GET['login'] ) ) . ':' . sanitize_text_field( wp_unslash( $_GET['key'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The key of the email proves who opens the link.
+			$page_url = self::get_page_url( 'password-reset' );
+			wp_safe_redirect( $page_url ? $page_url : home_url( '/' ) );
 			exit;
 		}
-		// phpcs:enable
 
 		if ( is_wp_error( self::get_password_user() ) ) {
 			self::set_password_cookie( '' );

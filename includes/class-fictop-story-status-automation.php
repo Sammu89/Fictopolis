@@ -224,11 +224,11 @@ class Fictop_Story_Status_Automation {
 				}
 
 				$last_story_id = max( $last_story_id, $story_id );
-				$result['scanned']++;
+				++$result['scanned'];
 
 				$target_status = sanitize_title( (string) $candidate->target_status );
 				if ( '' === $target_status || empty( $term_ids[ $target_status ] ) ) {
-					$result['errors']++;
+					++$result['errors'];
 					continue;
 				}
 
@@ -240,15 +240,15 @@ class Fictop_Story_Status_Automation {
 				);
 
 				if ( is_wp_error( $set_result ) || false === $set_result ) {
-					$result['errors']++;
+					++$result['errors'];
 					continue;
 				}
 
-				$result['transitioned']++;
+				++$result['transitioned'];
 				if ( 'on-hiatus' === $target_status ) {
-					$result['to_hiatus']++;
+					++$result['to_hiatus'];
 				} elseif ( 'abandoned' === $target_status ) {
-					$result['to_abandoned']++;
+					++$result['to_abandoned'];
 				}
 
 				if ( class_exists( 'Fictop_Search_Index' ) ) {
@@ -344,9 +344,6 @@ class Fictop_Story_Status_Automation {
 		$cutoff_hiatus    = date_i18n( 'Y-m-d H:i:s', self::get_hiatus_cutoff_timestamp() );
 		$cutoff_abandoned = date_i18n( 'Y-m-d H:i:s', self::get_abandoned_cutoff_timestamp() );
 
-		$table_index = $wpdb->prefix . 'fictop_story_search_index';
-		$table_map   = $wpdb->prefix . 'fictop_story_filter_map';
-
 		// Resolve current slugs from the ID map so renamed slugs still work.
 		$slugs = self::get_transition_slugs();
 
@@ -358,8 +355,8 @@ class Fictop_Story_Status_Automation {
 			            WHEN f.facet_value = %s THEN 'abandoned'
 			            ELSE ''
 			        END AS target_status
-			FROM {$table_index} i
-			INNER JOIN {$table_map} f
+			FROM {$wpdb->prefix}fictop_story_search_index i
+			INNER JOIN {$wpdb->prefix}fictop_story_filter_map f
 				ON f.story_id = i.story_id
 				AND f.facet_type = 'status'
 			WHERE i.story_id > %d
@@ -398,7 +395,7 @@ class Fictop_Story_Status_Automation {
 	private static function get_cutoff_timestamp( $value, $unit ) {
 		$value = max( 1, absint( $value ) );
 		$unit  = in_array( $unit, array( 'days', 'weeks', 'months' ), true ) ? $unit : 'months';
-		return strtotime( sprintf( '-%d %s', $value, $unit ), current_time( 'timestamp' ) );
+		return strtotime( sprintf( '-%d %s', $value, $unit ), strtotime( current_time( 'mysql' ) ) );
 	}
 
 	/**
@@ -473,7 +470,7 @@ class Fictop_Story_Status_Automation {
 	 * @return int Seconds.
 	 */
 	private static function get_time_budget_seconds() {
-		$budget = self::MAX_RUNTIME_SECONDS;
+		$budget   = self::MAX_RUNTIME_SECONDS;
 		$max_exec = (int) ini_get( 'max_execution_time' );
 		if ( $max_exec > 0 ) {
 			$budget = max( 10, min( $budget, $max_exec - 5 ) );
@@ -496,8 +493,8 @@ class Fictop_Story_Status_Automation {
 			return;
 		}
 
-		$map     = get_option( 'fictop_default_status_term_ids', array() );
-		$map     = is_array( $map ) ? array_map( 'absint', $map ) : array();
+		$map = get_option( 'fictop_default_status_term_ids', array() );
+		$map = is_array( $map ) ? array_map( 'absint', $map ) : array();
 		if ( ! in_array( absint( $term_id ), $map, true ) ) {
 			return;
 		}
@@ -538,7 +535,10 @@ class Fictop_Story_Status_Automation {
 		$wpdb->update(
 			$wpdb->prefix . 'fictop_story_filter_map',
 			array( 'facet_value' => $term->slug ),
-			array( 'facet_type' => 'status', 'facet_value' => $old_slug ),
+			array(
+				'facet_type'  => 'status',
+				'facet_value' => $old_slug,
+			),
 			array( '%s' ),
 			array( '%s', '%s' )
 		);

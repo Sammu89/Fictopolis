@@ -220,19 +220,17 @@ class Fictop_Email_Subscriptions {
 	public static function handle_confirmation_link() {
 		global $wpdb;
 
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- The token in the email is the proof.
-		if ( ! isset( $_GET['action'], $_GET['email'], $_GET['token'] ) || 'confirm_subscription' !== $_GET['action'] ) {
+		if ( ! isset( $_GET['action'], $_GET['email'], $_GET['token'] ) || 'confirm_subscription' !== $_GET['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 			return;
 		}
 
 		$subscription = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT * FROM {$wpdb->prefix}fictop_email_subscriptions WHERE email = %s AND token = %s",
-				sanitize_email( wp_unslash( $_GET['email'] ) ),
-				sanitize_text_field( wp_unslash( $_GET['token'] ) )
+				sanitize_email( wp_unslash( $_GET['email'] ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
+				sanitize_text_field( wp_unslash( $_GET['token'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 			)
 		);
-		// phpcs:enable
 
 		if ( ! $subscription ) {
 			wp_die(
@@ -272,7 +270,7 @@ class Fictop_Email_Subscriptions {
 		$wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->prefix}fictop_email_subscriptions WHERE verified = 0 AND created_at < %s",
-				gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - self::PENDING_DAYS * DAY_IN_SECONDS )
+				gmdate( 'Y-m-d H:i:s', strtotime( current_time( 'mysql' ) ) - self::PENDING_DAYS * DAY_IN_SECONDS )
 			)
 		);
 	}
@@ -345,11 +343,13 @@ class Fictop_Email_Subscriptions {
 		$table_name = $wpdb->prefix . 'fictop_email_subscriptions';
 
 		// Verify token matches any subscription for this email
-		$valid_subscription = $wpdb->get_var( $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$table_name} WHERE email = %s AND token = %s LIMIT 1",
-			$email,
-			$token
-		) );
+		$valid_subscription = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_email_subscriptions WHERE email = %s AND token = %s LIMIT 1",
+				$email,
+				$token
+			)
+		);
 
 		if ( ! $valid_subscription ) {
 			return new WP_Error( 'invalid_token', __( 'Invalid or expired token.', 'fictopolis' ) );
@@ -384,16 +384,16 @@ class Fictop_Email_Subscriptions {
 	public static function get_subscription( $email, $target_id, $subscription_type ) {
 		global $wpdb;
 
-		$table_name = $wpdb->prefix . 'fictop_email_subscriptions';
-
-		$subscription = $wpdb->get_row( $wpdb->prepare(
-			"SELECT * FROM {$table_name}
+		$subscription = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}fictop_email_subscriptions
 			WHERE email = %s AND target_id = %d AND subscription_type = %s
 			LIMIT 1",
-			sanitize_email( $email ),
-			absint( $target_id ),
-			sanitize_text_field( $subscription_type )
-		) );
+				sanitize_email( $email ),
+				absint( $target_id ),
+				sanitize_text_field( $subscription_type )
+			)
+		);
 
 		return $subscription;
 	}
@@ -414,15 +414,15 @@ class Fictop_Email_Subscriptions {
 			return array();
 		}
 
-		$table_name = $wpdb->prefix . 'fictop_email_subscriptions';
-
-		$emails = $wpdb->get_col( $wpdb->prepare(
-			"SELECT email FROM {$table_name}
+		$emails = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT email FROM {$wpdb->prefix}fictop_email_subscriptions
 			WHERE target_id = %d AND subscription_type = %s AND verified = 1
 			ORDER BY created_at ASC",
-			$target_id,
-			sanitize_text_field( $subscription_type )
-		) );
+				$target_id,
+				sanitize_text_field( $subscription_type )
+			)
+		);
 
 		return $emails ? $emails : array();
 	}
@@ -437,20 +437,20 @@ class Fictop_Email_Subscriptions {
 	 */
 	public static function handle_unsubscribe_link() {
 		// Check if unsubscribe action
-		if ( ! isset( $_GET['action'] ) ) {
+		if ( ! isset( $_GET['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 			return;
 		}
 
-		$action = sanitize_text_field( wp_unslash( $_GET['action'] ) );
+		$action = sanitize_text_field( wp_unslash( $_GET['action'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 
 		// Handle global unsubscribe
 		if ( 'unsubscribe_all' === $action ) {
-			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) ) {
+			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 				wp_die( esc_html__( 'Invalid unsubscribe link.', 'fictopolis' ) );
 			}
 
-			$email = sanitize_email( wp_unslash( $_GET['email'] ) );
-			$token = sanitize_text_field( wp_unslash( $_GET['token'] ) );
+			$email = sanitize_email( wp_unslash( $_GET['email'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
+			$token = sanitize_text_field( wp_unslash( $_GET['token'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 
 			$result = self::unsubscribe_all( $email, $token );
 
@@ -458,23 +458,25 @@ class Fictop_Email_Subscriptions {
 				wp_die( esc_html( $result->get_error_message() ) );
 			}
 
-			wp_die( sprintf(
+			wp_die(
+				sprintf(
 				/* translators: %d: number of subscriptions */
-				esc_html__( 'Successfully unsubscribed from %d subscription(s).', 'fictopolis' ),
-				absint( $result )
-			) );
+					esc_html__( 'Successfully unsubscribed from %d subscription(s).', 'fictopolis' ),
+					absint( $result )
+				)
+			);
 		}
 
 		// Handle single unsubscribe
 		if ( 'unsubscribe' === $action ) {
-			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) || ! isset( $_GET['target_id'] ) || ! isset( $_GET['type'] ) ) {
+			if ( ! isset( $_GET['email'] ) || ! isset( $_GET['token'] ) || ! isset( $_GET['target_id'] ) || ! isset( $_GET['type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 				wp_die( esc_html__( 'Invalid unsubscribe link.', 'fictopolis' ) );
 			}
 
-			$email     = sanitize_email( wp_unslash( $_GET['email'] ) );
-			$token     = sanitize_text_field( wp_unslash( $_GET['token'] ) );
-			$target_id = absint( $_GET['target_id'] );
-			$type      = sanitize_text_field( wp_unslash( $_GET['type'] ) );
+			$email     = sanitize_email( wp_unslash( $_GET['email'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
+			$token     = sanitize_text_field( wp_unslash( $_GET['token'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
+			$target_id = absint( $_GET['target_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
+			$type      = sanitize_text_field( wp_unslash( $_GET['type'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token of the email is the proof.
 
 			$result = self::unsubscribe( $email, $target_id, $type, $token );
 

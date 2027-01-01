@@ -151,9 +151,9 @@ class Fictop_Languages_Admin {
 	public static function handle_add_language() {
 		Fictop_Classification_List::check_form( 'fictop_add_language' );
 
-		$name = isset( $_POST['language_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_name'] ) ) : '';
-		$native_name = isset( $_POST['language_native_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_native_name'] ) ) : '';
-		$slug = isset( $_POST['language_slug'] ) ? sanitize_title( wp_unslash( $_POST['language_slug'] ) ) : '';
+		$name        = isset( $_POST['language_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$native_name = isset( $_POST['language_native_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_native_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$slug        = isset( $_POST['language_slug'] ) ? sanitize_title( wp_unslash( $_POST['language_slug'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 
 		if ( '' === $name ) {
 			Fictop_Classification_List::redirect( 'languages', 'error', 'missing_fields' );
@@ -173,7 +173,7 @@ class Fictop_Languages_Admin {
 			array(
 				'slug'        => $slug,
 				'name'        => $name,
-				'native_name' => $native_name ?: null,
+				'native_name' => $native_name ? $native_name : null,
 				'is_active'   => 1,
 			),
 			array( '%s', '%s', '%s', '%d' )
@@ -189,12 +189,12 @@ class Fictop_Languages_Admin {
 	 * @return void
 	 */
 	public static function handle_update_language() {
-		$language_id = isset( $_POST['language_id'] ) ? absint( $_POST['language_id'] ) : 0;
+		$language_id = isset( $_POST['language_id'] ) ? absint( $_POST['language_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		Fictop_Classification_List::check_form( 'fictop_update_language' );
 
-		$name = isset( $_POST['language_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_name'] ) ) : '';
-		$native_name = isset( $_POST['language_native_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_native_name'] ) ) : '';
-		$slug = isset( $_POST['language_slug'] ) ? sanitize_title( wp_unslash( $_POST['language_slug'] ) ) : '';
+		$name        = isset( $_POST['language_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$native_name = isset( $_POST['language_native_name'] ) ? sanitize_text_field( wp_unslash( $_POST['language_native_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$slug        = isset( $_POST['language_slug'] ) ? sanitize_title( wp_unslash( $_POST['language_slug'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 
 		if ( ! $language_id || '' === $name ) {
 			Fictop_Classification_List::redirect( 'languages', 'error', 'missing_fields' );
@@ -212,7 +212,7 @@ class Fictop_Languages_Admin {
 			$table,
 			array(
 				'name'        => $name,
-				'native_name' => $native_name ?: null,
+				'native_name' => $native_name ? $native_name : null,
 				'slug'        => $slug,
 			),
 			array( 'id' => $language_id ),
@@ -230,7 +230,7 @@ class Fictop_Languages_Admin {
 	 * @return void
 	 */
 	public static function handle_delete_language() {
-		$language_id = isset( $_POST['language_id'] ) ? absint( $_POST['language_id'] ) : 0;
+		$language_id = isset( $_POST['language_id'] ) ? absint( $_POST['language_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		Fictop_Classification_List::check_form( 'fictop_delete_language' );
 
 		if ( ! $language_id ) {
@@ -260,7 +260,7 @@ class Fictop_Languages_Admin {
 		Fictop_Classification_List::check_form( 'fictop_import_languages' );
 
 		$count = Fictop_Languages::import_from_json();
-		$code = $count > 0 ? 'language_imported' : 'language_imported_none';
+		$code  = $count > 0 ? 'language_imported' : 'language_imported_none';
 
 		Fictop_Classification_List::redirect( 'languages', 'success', $code );
 	}
@@ -275,14 +275,13 @@ class Fictop_Languages_Admin {
 	 */
 	private static function ensure_unique_slug( $slug, $exclude_id = 0 ) {
 		global $wpdb;
-		$table = self::get_languages_table();
-		$base = $slug ? $slug : 'lang';
-		$unique = $base;
+		$base    = $slug ? $slug : 'lang';
+		$unique  = $base;
 		$counter = 2;
 
-		while ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE slug = %s AND id != %d", $unique, $exclude_id ) ) > 0 ) {
+		while ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_languages WHERE slug = %s AND id != %d", $unique, $exclude_id ) ) > 0 ) {
 			$unique = $base . '-' . $counter;
-			$counter++;
+			++$counter;
 		}
 
 		return $unique;

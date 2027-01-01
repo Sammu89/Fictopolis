@@ -12,15 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $fictop_coauthored_ids = $fictop_coauthors_enabled ? array_map( 'absint', Fictop_Coauthors::get_user_coauthored_stories( $fictop_user_id, 'accepted' ) ) : array();
-$paged          = max( 1, absint( get_query_var( 'paged' ) ) );
-$per_page       = 10;
+$fictop_paged          = max( 1, absint( get_query_var( 'paged' ) ) );
+$fictop_per_page       = 10;
 
 // The most read stories go first.
 global $wpdb;
 $fictop_included  = $fictop_coauthored_ids ? 'OR p.ID IN (' . implode( ',', $fictop_coauthored_ids ) . ')' : '';
 $fictop_story_ids = array_map(
 	'absint',
-	$wpdb->get_col(
+	$wpdb->get_col( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only whole numbers are joined to the query, all through absint().
 		$wpdb->prepare(
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $included only has numbers.
 			"SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->prefix}fictop_story_search_index i ON i.story_id = p.ID WHERE p.post_type = 'fictopolis_story' AND p.post_status IN ( 'publish', 'draft', 'pending' ) AND ( p.post_author = %d {$fictop_included} ) ORDER BY COALESCE( i.view_count, 0 ) DESC, p.post_date DESC, p.ID DESC",
@@ -29,21 +29,21 @@ $fictop_story_ids = array_map(
 	)
 );
 
-$fictop_followers_paged    = isset( $_GET['followers'] ) ? max( 1, absint( wp_unslash( $_GET['followers'] ) ) ) : 1;
+$fictop_followers_paged    = isset( $_GET['followers'] ) ? max( 1, absint( wp_unslash( $_GET['followers'] ) ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 $fictop_followers_per_page = 20;
 $fictop_followers          = Fictop_Follows::get_followers( $fictop_user_id, $fictop_story_ids, $fictop_followers_per_page, ( $fictop_followers_paged - 1 ) * $fictop_followers_per_page );
 
-$pages     = (int) ceil( count( $fictop_story_ids ) / $per_page );
-$fictop_story_ids = array_slice( $fictop_story_ids, ( $paged - 1 ) * $per_page, $per_page );
+$fictop_pages     = (int) ceil( count( $fictop_story_ids ) / $fictop_per_page );
+$fictop_story_ids = array_slice( $fictop_story_ids, ( $fictop_paged - 1 ) * $fictop_per_page, $fictop_per_page );
 
 $fictop_chapter_counts = array();
 if ( $fictop_story_ids ) {
 	_prime_post_caches( $fictop_story_ids );
 	fictop_preload_story_card_index_data( $fictop_story_ids );
-	// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only numbers are joined to the query.
+	// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only whole numbers are joined to the query, all through absint().
 	$fictop_chapter_counts = $wpdb->get_results( "SELECT p.post_parent, COUNT(*) AS chapters FROM {$wpdb->posts} p WHERE p.post_type = 'fictopolis_chapter' AND p.post_status IN ( 'publish', 'draft', 'pending', 'future' ) AND p.post_parent IN (" . implode( ',', $fictop_story_ids ) . ') GROUP BY p.post_parent', OBJECT_K );
 }
-$totals = Fictop_Member_Stats::get_writing_totals( $fictop_user_id );
+$fictop_totals = Fictop_Member_Stats::get_writing_totals( $fictop_user_id );
 ?>
 <?php if ( $fictop_coauthors_enabled && ! empty( $fictop_pending_invitations ) ) : ?>
 	<section class="fictop-dashboard-invitations" aria-labelledby="coauthor-invitations-heading">
@@ -55,8 +55,8 @@ $totals = Fictop_Member_Stats::get_writing_totals( $fictop_user_id );
 				if ( ! $fictop_story_id ) {
 					continue;
 				}
-				$fictop_story_link = get_permalink( $fictop_story_id );
-				$fictop_story_title = isset( $fictop_invitation->story_title ) ? (string) $fictop_invitation->story_title : '';
+				$fictop_story_link   = get_permalink( $fictop_story_id );
+				$fictop_story_title  = isset( $fictop_invitation->story_title ) ? (string) $fictop_invitation->story_title : '';
 				$fictop_inviter_name = isset( $fictop_invitation->inviter_name ) ? (string) $fictop_invitation->inviter_name : '';
 				?>
 				<div class="fictop-invitation-item">
@@ -218,15 +218,15 @@ $totals = Fictop_Member_Stats::get_writing_totals( $fictop_user_id );
 				</li>
 			<?php endforeach; ?>
 		</ul>
-		<?php if ( $pages > 1 ) : ?>
+		<?php if ( $fictop_pages > 1 ) : ?>
 			<div class="fictop-pagination">
 				<?php
 				echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 					array(
 						'base'      => add_query_arg( 'paged', '%#%', fictop_get_dashboard_url( 'write' ) ),
 						'format'    => '',
-						'total'     => $pages,
-						'current'   => $paged,
+						'total'     => $fictop_pages,
+						'current'   => $fictop_paged,
 						'prev_text' => esc_html__( '&laquo; Previous', 'fictopolis' ),
 						'next_text' => esc_html__( 'Next &raquo;', 'fictopolis' ),
 					)
@@ -244,19 +244,19 @@ $totals = Fictop_Member_Stats::get_writing_totals( $fictop_user_id );
 	<?php endif; ?>
 </section>
 
-<?php if ( $totals['stories'] ) : ?>
+<?php if ( $fictop_totals['stories'] ) : ?>
 	<section aria-labelledby="numbers-heading">
 		<h2 id="numbers-heading"><?php esc_html_e( 'My numbers', 'fictopolis' ); ?></h2>
 		<dl class="fictop-dashboard-numbers">
-			<div><dt><?php esc_html_e( 'visible stories', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['stories'] ) ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'chapters', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['chapters'] ) ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'views', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['views'] ) ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'comments', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['comments'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'visible stories', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_totals['stories'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'chapters', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_totals['chapters'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'views', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_totals['views'] ) ); ?></dd></div>
+			<div><dt><?php esc_html_e( 'comments', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_totals['comments'] ) ); ?></dd></div>
 			<?php if ( $fictop_followers['total'] ) : ?>
 				<div><dt><?php esc_html_e( 'followers', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_followers['total'] ) ); ?></dd></div>
 			<?php endif; ?>
-			<?php if ( $totals['rating'] > 0 ) : ?>
-				<div><dt><?php esc_html_e( 'average rating', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $totals['rating'], 1 ) ); ?></dd></div>
+			<?php if ( $fictop_totals['rating'] > 0 ) : ?>
+				<div><dt><?php esc_html_e( 'average rating', 'fictopolis' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $fictop_totals['rating'], 1 ) ); ?></dd></div>
 			<?php endif; ?>
 		</dl>
 	</section>

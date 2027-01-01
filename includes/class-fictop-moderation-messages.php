@@ -570,11 +570,10 @@ class Fictop_Moderation_Messages {
 	public static function has_active_message( $author_id, $target_type, $target_id, $thread_context = 'restriction' ) {
 		global $wpdb;
 
-		$table = self::get_messages_table_name();
 		$thread_context = self::normalize_thread_context( $thread_context );
-		$count = $wpdb->get_var(
+		$count          = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table}
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_moderation_messages
 				WHERE author_id = %d
 				  AND target_type = %s
 				  AND target_id = %d
@@ -618,12 +617,11 @@ class Fictop_Moderation_Messages {
 	public static function get_active_message( $author_id, $target_type, $target_id, $thread_context = 'restriction' ) {
 		global $wpdb;
 
-		$table = self::get_messages_table_name();
 		$thread_context = self::normalize_thread_context( $thread_context );
 
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT * FROM {$table}
+				"SELECT * FROM {$wpdb->prefix}fictop_moderation_messages
 				WHERE author_id = %d
 				  AND target_type = %s
 				  AND target_id = %d
@@ -652,11 +650,9 @@ class Fictop_Moderation_Messages {
 	public static function get_message( $id ) {
 		global $wpdb;
 
-		$table = self::get_messages_table_name();
-
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE id = %d",
+				"SELECT * FROM {$wpdb->prefix}fictop_moderation_messages WHERE id = %d",
 				(int) $id
 			),
 			ARRAY_A
@@ -681,20 +677,16 @@ class Fictop_Moderation_Messages {
 			return array();
 		}
 
-		$entries_table = self::get_entries_table_name();
-		$where_sql     = 'WHERE message_id = %d';
-		$prepare_args  = array( $message_id );
+		$where_sql    = 'WHERE message_id = %d';
+		$prepare_args = array( $message_id );
 
 		if ( ! $include_internal ) {
-			$where_sql .= ' AND is_internal = %d';
+			$where_sql     .= ' AND is_internal = %d';
 			$prepare_args[] = 0;
 		}
 
-		$sql = "SELECT * FROM {$entries_table} {$where_sql} ORDER BY id ASC";
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( $sql, $prepare_args ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			ARRAY_A
-		);
+		$sql  = "SELECT * FROM {$wpdb->prefix}fictop_moderation_message_entries {$where_sql} ORDER BY id ASC";
+		$rows = $wpdb->get_results( $wpdb->prepare( $sql, $prepare_args ), ARRAY_A ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- The conditions are fixed texts with placeholders, and the order is from the list above.
 
 		return $rows ? $rows : array();
 	}
@@ -762,9 +754,8 @@ class Fictop_Moderation_Messages {
 	public static function count_needing_moderator() {
 		global $wpdb;
 
-		$table = self::get_messages_table_name();
 		$count = $wpdb->get_var(
-			"SELECT COUNT(*) FROM {$table} WHERE status = 'unread' AND unread_for_moderator = 1" // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_moderation_messages WHERE status = 'unread' AND unread_for_moderator = 1"
 		);
 
 		return (int) $count;
@@ -779,8 +770,6 @@ class Fictop_Moderation_Messages {
 	 */
 	public static function get_messages( $args = array() ) {
 		global $wpdb;
-
-		$table = self::get_messages_table_name();
 
 		$defaults = array(
 			'status'               => '',
@@ -851,15 +840,12 @@ class Fictop_Moderation_Messages {
 		$prepare_args[] = $offset;
 
 		if ( 'last_message_at' === $orderby ) {
-			$sql = "SELECT * FROM {$table} {$where_sql} ORDER BY COALESCE(last_message_at, created_at) {$order}, id {$order} LIMIT %d OFFSET %d";
+			$sql = "SELECT * FROM {$wpdb->prefix}fictop_moderation_messages {$where_sql} ORDER BY COALESCE(last_message_at, created_at) {$order}, id {$order} LIMIT %d OFFSET %d";
 		} else {
-			$sql = "SELECT * FROM {$table} {$where_sql} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d";
+			$sql = "SELECT * FROM {$wpdb->prefix}fictop_moderation_messages {$where_sql} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d";
 		}
 
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( $sql, $prepare_args ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			ARRAY_A
-		);
+		$rows = $wpdb->get_results( $wpdb->prepare( $sql, $prepare_args ), ARRAY_A ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- The conditions are fixed texts with placeholders, and the order is from the list above.
 
 		return $rows ? $rows : array();
 	}
@@ -873,8 +859,6 @@ class Fictop_Moderation_Messages {
 	 */
 	public static function count_messages( $args = array() ) {
 		global $wpdb;
-
-		$table = self::get_messages_table_name();
 
 		$defaults = array(
 			'status'               => '',
@@ -929,14 +913,12 @@ class Fictop_Moderation_Messages {
 		}
 
 		$where_sql = $where_clauses ? 'WHERE ' . implode( ' AND ', $where_clauses ) : '';
-		$sql       = "SELECT COUNT(*) FROM {$table} {$where_sql}";
+		$sql       = "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_moderation_messages {$where_sql}";
 
 		if ( $prepare_args ) {
-			$count = $wpdb->get_var(
-				$wpdb->prepare( $sql, $prepare_args ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			);
+			$count = $wpdb->get_var( $wpdb->prepare( $sql, $prepare_args ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- The conditions are fixed texts with placeholders, and the order is from the list above.
 		} else {
-			$count = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$count = $wpdb->get_var( $sql ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- The conditions are fixed texts with placeholders, and the order is from the list above.
 		}
 
 		return (int) $count;
@@ -951,10 +933,8 @@ class Fictop_Moderation_Messages {
 	public static function get_status_counts() {
 		global $wpdb;
 
-		$table = self::get_messages_table_name();
-
 		$rows = $wpdb->get_results(
-			"SELECT status, COUNT(*) AS cnt FROM {$table} GROUP BY status", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			"SELECT status, COUNT(*) AS cnt FROM {$wpdb->prefix}fictop_moderation_messages GROUP BY status",
 			ARRAY_A
 		);
 
@@ -1064,13 +1044,11 @@ class Fictop_Moderation_Messages {
 	public static function cleanup_old_messages( $days_old = 90 ) {
 		global $wpdb;
 
-		$days_old      = max( 1, (int) $days_old );
-		$table         = self::get_messages_table_name();
-		$entries_table = self::get_entries_table_name();
+		$days_old = max( 1, (int) $days_old );
 
 		$thread_ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT id FROM {$table}
+				"SELECT id FROM {$wpdb->prefix}fictop_moderation_messages
 				WHERE status IN ('resolved', 'deleted')
 				  AND created_at < DATE_SUB(NOW(), INTERVAL %d DAY)",
 				$days_old
@@ -1087,18 +1065,16 @@ class Fictop_Moderation_Messages {
 			return 0;
 		}
 
-		$placeholders = implode( ', ', array_fill( 0, count( $thread_ids ), '%d' ) );
-
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$entries_table} WHERE message_id IN ({$placeholders})",
+				"DELETE FROM {$wpdb->prefix}fictop_moderation_message_entries WHERE message_id IN (" . implode( ', ', array_fill( 0, count( $thread_ids ), '%d' ) ) . ')',
 				$thread_ids
 			)
 		);
 
 		$result = $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table} WHERE id IN ({$placeholders})",
+				"DELETE FROM {$wpdb->prefix}fictop_moderation_messages WHERE id IN (" . implode( ', ', array_fill( 0, count( $thread_ids ), '%d' ) ) . ')',
 				$thread_ids
 			)
 		);

@@ -104,11 +104,11 @@ class Fictop_Share {
 
 		// Jetpack reads the post of the page, and only knows about the chapters.
 		$previous        = $GLOBALS['post'] ?? null;
-		$GLOBALS['post'] = get_post( $post_id );
+		$GLOBALS['post'] = get_post( $post_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Jetpack reads the post from here. It is put back below.
 		add_filter( 'sharing_show', '__return_true' );
 		$html = trim( (string) sharing_display() );
 		remove_filter( 'sharing_show', '__return_true' );
-		$GLOBALS['post'] = $previous;
+		$GLOBALS['post'] = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Puts back the post of the page.
 
 		return $html;
 	}

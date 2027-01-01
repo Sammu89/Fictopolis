@@ -149,7 +149,7 @@ class Fictop_Classification_List {
 	 */
 	private static function render_hidden_fields( $action, $fields ) {
 		$fields = array(
-			'action'          => $action,
+			'action'           => $action,
 			$action . '_nonce' => wp_create_nonce( $action ),
 		) + $fields;
 		foreach ( $fields as $name => $value ) {
@@ -165,9 +165,9 @@ class Fictop_Classification_List {
 	public static function save() {
 		self::check_form( 'fictop_save_classification_list', 'fictop_classification_list_nonce' );
 
-		$type = isset( $_POST['fictop_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_type'] ) ) : '';
-		$tab  = isset( $_POST['fictop_tab'] ) ? sanitize_title( wp_unslash( $_POST['fictop_tab'] ) ) : '';
-		$items = isset( $_POST['fictop_items'] ) && is_array( $_POST['fictop_items'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['fictop_items'] ) ) : array();
+		$type  = isset( $_POST['fictop_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$tab   = isset( $_POST['fictop_tab'] ) ? sanitize_title( wp_unslash( $_POST['fictop_tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
+		$items = isset( $_POST['fictop_items'] ) && is_array( $_POST['fictop_items'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['fictop_items'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_form() verifies it above.
 		if ( ! isset( self::TYPES[ $type ] ) ) {
 			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 		}
@@ -209,7 +209,7 @@ class Fictop_Classification_List {
 	 */
 	public static function display_notices( $messages ) {
 		foreach ( array( 'success', 'error' ) as $type ) {
-			$code = isset( $_GET[ $type ] ) ? sanitize_key( wp_unslash( $_GET[ $type ] ) ) : '';
+			$code = isset( $_GET[ $type ] ) ? sanitize_key( wp_unslash( $_GET[ $type ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 			if ( isset( $messages[ $code ] ) ) {
 				?>
 				<div class="notice notice-<?php echo esc_attr( $type ); ?> is-dismissible"><p><?php echo esc_html( $messages[ $code ] ); ?></p></div>

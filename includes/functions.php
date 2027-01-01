@@ -32,10 +32,10 @@ function fictop_get_blocked_story_message( $story_id = 0 ) {
 		return __( 'This story has been blocked. If you believe this is a mistake, please contact the site administrator.', 'fictopolis' );
 	}
 
-	$block_type   = get_post_meta( $story_id, '_fictop_block_type', true );
-	$block_reason = get_post_meta( $story_id, '_fictop_block_reason', true );
+	$block_type        = get_post_meta( $story_id, '_fictop_block_type', true );
+	$block_reason      = get_post_meta( $story_id, '_fictop_block_reason', true );
 	$block_reason_text = get_post_meta( $story_id, '_fictop_block_reason_text', true );
-	$blocked_at   = get_post_meta( $story_id, '_fictop_blocked_timestamp', true );
+	$blocked_at        = get_post_meta( $story_id, '_fictop_blocked_timestamp', true );
 
 	$message = '';
 
@@ -321,7 +321,7 @@ function fictop_get_frontend_preview_modes( $context = '' ) {
  */
 function fictop_get_frontend_preview_context() {
 	$fictop_page = sanitize_key( (string) get_query_var( 'fictop_page' ) );
-	$action      = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+	$action      = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 
 	if ( 'dashboard' === $fictop_page ) {
 		return 'dashboard';
@@ -718,15 +718,15 @@ function fictop_apply_post_block( $post_id, $args = array() ) {
 	}
 
 	$defaults = array(
-		'actor_id'      => get_current_user_id(),
-		'block_type'    => 'manual',
-		'block_reason'  => '',
+		'actor_id'          => get_current_user_id(),
+		'block_type'        => 'manual',
+		'block_reason'      => '',
 		'block_reason_text' => '',
-		'change_status' => false,
-		'new_status'    => 'draft',
-		'save_status'   => false,
+		'change_status'     => false,
+		'new_status'        => 'draft',
+		'save_status'       => false,
 	);
-	$args = wp_parse_args( $args, $defaults );
+	$args     = wp_parse_args( $args, $defaults );
 
 	$flag_meta_key = fictop_get_block_flag_meta_key( $post );
 	if ( '' === $flag_meta_key ) {
@@ -789,7 +789,7 @@ function fictop_remove_post_block( $post_id, $args = array() ) {
 		'actor_id'       => get_current_user_id(),
 		'restore_status' => false,
 	);
-	$args = wp_parse_args( $args, $defaults );
+	$args     = wp_parse_args( $args, $defaults );
 
 	$flag_meta_key = fictop_get_block_flag_meta_key( $post );
 	if ( '' === $flag_meta_key ) {
@@ -1099,10 +1099,10 @@ function fictop_get_current_url() {
  * @return array Settings with enabled, max_bytes, max_value, max_unit.
  */
 function fictop_get_image_upload_settings() {
-	$settings = get_option( 'fictop_settings', array() );
-	$enabled = ! empty( $settings['enable_image_uploads'] );
+	$settings  = get_option( 'fictop_settings', array() );
+	$enabled   = ! empty( $settings['enable_image_uploads'] );
 	$max_value = isset( $settings['image_upload_max_value'] ) ? absint( $settings['image_upload_max_value'] ) : 1;
-	$max_unit = isset( $settings['image_upload_max_unit'] ) ? sanitize_key( $settings['image_upload_max_unit'] ) : 'mb';
+	$max_unit  = isset( $settings['image_upload_max_unit'] ) ? sanitize_key( $settings['image_upload_max_unit'] ) : 'mb';
 
 	if ( $max_value < 1 ) {
 		$max_value = 1;
@@ -1167,11 +1167,11 @@ function fictop_handle_image_upload( $file_key, $context_label, &$errors ) {
 		return null;
 	}
 
-	if ( empty( $_FILES[ $file_key ] ) || ! is_array( $_FILES[ $file_key ] ) ) {
+	if ( empty( $_FILES[ $file_key ] ) || ! is_array( $_FILES[ $file_key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The form handlers verify it.
 		return null;
 	}
 
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_check_filetype_and_ext() and wp_handle_upload() check the file below.
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- wp_check_filetype_and_ext() and wp_handle_upload() check the file below. The form handlers verify it.
 	$file = $_FILES[ $file_key ];
 	if ( isset( $file['error'] ) && UPLOAD_ERR_NO_FILE === $file['error'] ) {
 		return null;
@@ -1246,13 +1246,13 @@ function fictop_create_image_attachment( $upload, $name, $optimize = true, $auth
 		if ( ! is_wp_error( $image_editor ) ) {
 			// 1. Resize if necessary
 			$max_dimension = 1024;
-			$size = $image_editor->get_size();
+			$size          = $image_editor->get_size();
 			if ( $size['width'] > $max_dimension || $size['height'] > $max_dimension ) {
 				$image_editor->resize( $max_dimension, $max_dimension, false );
 			}
 
 			// 2. Convert to WebP
-			$path_info = pathinfo( $upload['file'] );
+			$path_info    = pathinfo( $upload['file'] );
 			$new_filename = wp_unique_filename( $path_info['dirname'], $path_info['filename'] . '.webp' );
 			$new_filepath = trailingslashit( $path_info['dirname'] ) . $new_filename;
 
@@ -1266,7 +1266,7 @@ function fictop_create_image_attachment( $upload, $name, $optimize = true, $auth
 
 				// Then, update the upload array
 				$upload['file'] = $saved_image['path'];
-				$upload['url'] = str_replace( $path_info['basename'], $new_filename, $upload['url'] );
+				$upload['url']  = str_replace( $path_info['basename'], $new_filename, $upload['url'] );
 				$upload['type'] = 'image/webp';
 			}
 		}
@@ -1306,10 +1306,9 @@ function fictop_create_image_attachment( $upload, $name, $optimize = true, $auth
  *
  * @param string $url Current avatar URL.
  * @param mixed  $id_or_email User ID, email, or object.
- * @param array  $args Avatar args.
  * @return string Avatar URL.
  */
-function fictop_get_local_avatar_url( $url, $id_or_email, $args ) {
+function fictop_get_local_avatar_url( $url, $id_or_email ) {
 	$user = null;
 
 	if ( is_numeric( $id_or_email ) ) {
@@ -1331,7 +1330,7 @@ function fictop_get_local_avatar_url( $url, $id_or_email, $args ) {
 
 	return $url;
 }
-add_filter( 'get_avatar_url', 'fictop_get_local_avatar_url', 10, 3 );
+add_filter( 'get_avatar_url', 'fictop_get_local_avatar_url', 10, 2 );
 
 /**
  * Return a round mini avatar img when the user has a custom profile picture,
@@ -1407,7 +1406,7 @@ function fictop_get_button_content_markup( $label, $icon_class = '' ) {
  * @return string
  */
 function fictop_get_state_html( $state, $post_id, $is_on ) {
-	$states = array(
+	$states               = array(
 		'featured'  => array( 'awards', __( 'Featured', 'fictopolis' ) ),
 		'following' => array( 'bell', __( 'Following', 'fictopolis' ) ),
 		'favorite'  => array( 'heart', __( 'Favorite', 'fictopolis' ) ),
@@ -1675,7 +1674,7 @@ function fictop_get_edit_story_url( $story_id ) {
  */
 function fictop_get_edit_chapter_url( $chapter_id, $story_id = 0 ) {
 	$chapter_id = absint( $chapter_id );
-	$story_id = absint( $story_id );
+	$story_id   = absint( $story_id );
 
 	// If chapter_id is 0 and story_id is provided, return add-chapter URL
 	if ( 0 === $chapter_id && $story_id > 0 ) {
@@ -1783,7 +1782,7 @@ function fictop_user_is_story_author_or_coauthor( $story_id, $user_id = 0 ) {
 	if ( ! $user_id ) {
 		$user_id = fictop_get_effective_current_user_id();
 	}
-	$user_id  = absint( $user_id );
+	$user_id = absint( $user_id );
 	if ( $story_id <= 0 || $user_id <= 0 ) {
 		return fictop_preview_treats_current_user_as_content_owner( $story_id );
 	}
@@ -1830,7 +1829,7 @@ function fictop_get_story_block_controls_markup( $story_id ) {
 		return '';
 	}
 
-	$block_endpoint   = admin_url( 'admin-post.php' );
+	$block_endpoint = admin_url( 'admin-post.php' );
 
 	ob_start();
 	if ( $is_story_blocked ) :
@@ -1911,7 +1910,7 @@ function fictop_get_chapter_block_controls_markup( $chapter_id ) {
 		return '';
 	}
 
-	$block_endpoint     = admin_url( 'admin-post.php' );
+	$block_endpoint = admin_url( 'admin-post.php' );
 
 	ob_start();
 	if ( $is_chapter_blocked ) :
@@ -2029,9 +2028,9 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 	$is_current_user_banned = fictop_is_user_suspended( $current_user_id );
 	$buttons                = array();
 	// The dashboard, moderation and deleting, apart from what the author uses every day
-	$tools                  = array();
+	$tools                       = array();
 	$should_render_message_modal = false;
-	$current_preview_context  = function_exists( 'fictop_get_frontend_preview_context' ) ? fictop_get_frontend_preview_context() : '';
+	$current_preview_context     = function_exists( 'fictop_get_frontend_preview_context' ) ? fictop_get_frontend_preview_context() : '';
 
 	if ( in_array( $context, array( 'view-story', 'edit-story' ), true ) ) {
 		$story_id = absint( $args['story_id'] );
@@ -2072,7 +2071,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			if ( 'view-story' === $context && ! Fictop_Individual_Mode::is_active() ) {
 				$story_author_id = (int) get_post_field( 'post_author', $story_id );
 				if ( $story_author_id > 0 && $story_author_id !== $current_user_id ) {
-					$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
+					$direct_thread            = class_exists( 'Fictop_Moderation_Messages' )
 						? Fictop_Moderation_Messages::get_active_message( $story_author_id, 'user', $story_author_id, 'direct_profile' )
 						: null;
 					$has_active_direct_thread = ! empty( $direct_thread['id'] );
@@ -2080,7 +2079,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 					$is_profile_chat_closed   = function_exists( 'fictop_is_mod_chat_closed' )
 						? fictop_is_mod_chat_closed( 'user', $story_author_id )
 						: false;
-					$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
+					$open_label               = esc_html__( 'Open Conversation', 'fictopolis' );
 
 					if ( $is_profile_chat_closed ) {
 						$tools[] = sprintf(
@@ -2088,7 +2087,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 							fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
 						);
 					} else {
-						$tools[] = sprintf(
+						$tools[]                     = sprintf(
 							'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
 							$has_active_direct_thread ? ' fictop-message-chat-active' : '',
 							$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
@@ -2160,7 +2159,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			if ( 'view-chapter' === $context && ! Fictop_Individual_Mode::is_active() ) {
 				$chapter_author_id = (int) get_post_field( 'post_author', $chapter_id );
 				if ( $chapter_author_id > 0 && $chapter_author_id !== $current_user_id ) {
-					$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
+					$direct_thread            = class_exists( 'Fictop_Moderation_Messages' )
 						? Fictop_Moderation_Messages::get_active_message( $chapter_author_id, 'user', $chapter_author_id, 'direct_profile' )
 						: null;
 					$has_active_direct_thread = ! empty( $direct_thread['id'] );
@@ -2168,7 +2167,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 					$is_profile_chat_closed   = function_exists( 'fictop_is_mod_chat_closed' )
 						? fictop_is_mod_chat_closed( 'user', $chapter_author_id )
 						: false;
-					$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
+					$open_label               = esc_html__( 'Open Conversation', 'fictopolis' );
 
 					if ( $is_profile_chat_closed ) {
 						$tools[] = sprintf(
@@ -2176,7 +2175,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 							fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
 						);
 					} else {
-						$tools[] = sprintf(
+						$tools[]                     = sprintf(
 							'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
 							$has_active_direct_thread ? ' fictop-message-chat-active' : '',
 							$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
@@ -2216,7 +2215,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 			return;
 		}
 
-		$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
+		$direct_thread            = class_exists( 'Fictop_Moderation_Messages' )
 			? Fictop_Moderation_Messages::get_active_message( $target_user_id, 'user', $target_user_id, 'direct_profile' )
 			: null;
 		$has_active_direct_thread = ! empty( $direct_thread['id'] );
@@ -2224,7 +2223,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 		$is_profile_chat_closed   = function_exists( 'fictop_is_mod_chat_closed' )
 			? fictop_is_mod_chat_closed( 'user', $target_user_id )
 			: false;
-		$open_label = esc_html__( 'Open Conversation', 'fictopolis' );
+		$open_label               = esc_html__( 'Open Conversation', 'fictopolis' );
 
 		if ( $is_profile_chat_closed ) {
 			$buttons[] = sprintf(
@@ -2232,7 +2231,7 @@ function fictop_render_moderation_controls( $context, $args = array() ) {
 				fictop_get_button_content_markup( __( 'Chat Closed', 'fictopolis' ), 'dashicons-lock' )
 			);
 		} else {
-			$buttons[] = sprintf(
+			$buttons[]                   = sprintf(
 				'<button type="button" class="fictop-button secondary fictop-message-mod-btn%1$s%2$s" data-target-type="user" data-target-id="%3$d" data-thread-context="direct_profile" data-is-moderator="1" data-has-unread="%4$s" data-open-label="%5$s">%6$s</button>',
 				$has_active_direct_thread ? ' fictop-message-chat-active' : '',
 				$has_unread_for_moderator ? ' fictop-message-chat-has-unread' : '',
@@ -2309,18 +2308,18 @@ function fictop_get_dynamic_action_buttons_markup() {
  * @since 1.0.35
  * @param string   $name   File name in assets/js, without the extension.
  * @param string[] $deps   Handles of the scripts it needs.
- * @param string   $object Name of the JavaScript object that holds the data.
+ * @param string   $object_name Name of the JavaScript object that holds the data.
  * @param array    $data   Data for the script.
  * @return void
  */
-function fictop_enqueue_script( $name, $deps = array(), $object = '', $data = array() ) {
+function fictop_enqueue_script( $name, $deps = array(), $object_name = '', $data = array() ) {
 	$handle = 0 === strpos( $name, 'fictop' ) ? $name : 'fictopolis-' . str_replace( '/', '-', $name );
 
 	wp_enqueue_script( $handle, FICTOP_PLUGIN_URL . 'assets/js/' . $name . '.js', $deps, FICTOP_VERSION, true );
 	wp_set_script_translations( $handle, 'fictopolis', FICTOP_PLUGIN_DIR . 'languages' );
 
-	if ( $object ) {
-		wp_localize_script( $handle, $object, $data );
+	if ( $object_name ) {
+		wp_localize_script( $handle, $object_name, $data );
 	}
 }
 
@@ -2329,7 +2328,7 @@ function fictop_render_dynamic_action_buttons() {
 		return;
 	}
 
-	$buttons_markup = trim( (string) Fictop_Shortcodes_Buttons::action_buttons( array() ) );
+	$buttons_markup = trim( (string) Fictop_Shortcodes_Buttons::action_buttons() );
 	if ( '' === $buttons_markup ) {
 		return;
 	}
@@ -2373,7 +2372,7 @@ function fictop_custom_comment_template( $comment, $args, $depth ) {
 					?>
 					<b class="fn" itemprop="author">
 						<?php
-						$author_name = get_comment_author( $comment );
+						$author_name    = get_comment_author( $comment );
 						$author_user_id = $comment->user_id;
 
 						if ( $author_user_id ) {
@@ -2443,9 +2442,9 @@ function fictop_custom_comment_template( $comment, $args, $depth ) {
 					)
 				);
 
-				$reporting_enabled = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_report', true ) : true;
+				$reporting_enabled       = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_report', true ) : true;
 				$allow_anonymous_reports = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'allow_anonymous_reports', false ) : false;
-				$can_report_comment = false;
+				$can_report_comment      = false;
 
 				if ( $reporting_enabled ) {
 					if ( fictop_effective_is_user_logged_in() ) {
@@ -2524,13 +2523,13 @@ function fictop_render_breadcrumb( $context, $args = array() ) {
 	$items = array();
 
 	// Home icon - always first.
-	$homepage_state     = Fictop_Homepage_State::get_current_state();
-	$stories_archive_url = fictop_get_story_archive_url();
-	$stories_is_homepage = (
+	$homepage_state         = Fictop_Homepage_State::get_current_state();
+	$stories_archive_url    = fictop_get_story_archive_url();
+	$stories_is_homepage    = (
 		'stories_homepage' === $homepage_state['main_page_mode'] &&
 		0 === (int) $homepage_state['use_base_slug']
 	);
-	$home_url = $stories_is_homepage ? $stories_archive_url : fictop_get_main_url();
+	$home_url               = $stories_is_homepage ? $stories_archive_url : fictop_get_main_url();
 	$stories_breadcrumb_url = $stories_is_homepage ? '' : $stories_archive_url;
 
 	$items[] = array(
@@ -2840,7 +2839,7 @@ function fictop_render_breadcrumb( $context, $args = array() ) {
 
 	// Add CSS class for bottom positioning
 	$nav_class = 'fictop-breadcrumb';
-	if ( $args['position'] === 'bottom' ) {
+	if ( 'bottom' === $args['position'] ) {
 		$nav_class .= ' fictop-breadcrumb-bottom';
 	}
 
@@ -3225,12 +3224,12 @@ function fictop_block_story( $story_id, $reason = '', $actor_id = 0, $reason_tex
 	return fictop_apply_post_block(
 		$story_id,
 		array(
-			'actor_id'      => $actor_id ? $actor_id : get_current_user_id(),
-			'block_type'    => 'manual',
-			'block_reason'  => $reason,
+			'actor_id'          => $actor_id ? $actor_id : get_current_user_id(),
+			'block_type'        => 'manual',
+			'block_reason'      => $reason,
 			'block_reason_text' => $reason_text,
-			'change_status' => false,
-			'save_status'   => false,
+			'change_status'     => false,
+			'save_status'       => false,
 		)
 	);
 }
@@ -3266,12 +3265,12 @@ function fictop_block_chapter( $chapter_id, $reason = '', $actor_id = 0, $reason
 	return fictop_apply_post_block(
 		$chapter_id,
 		array(
-			'actor_id'      => $actor_id ? $actor_id : get_current_user_id(),
-			'block_type'    => 'manual',
-			'block_reason'  => $reason,
+			'actor_id'          => $actor_id ? $actor_id : get_current_user_id(),
+			'block_type'        => 'manual',
+			'block_reason'      => $reason,
 			'block_reason_text' => $reason_text,
-			'change_status' => false,
-			'save_status'   => false,
+			'change_status'     => false,
+			'save_status'       => false,
 		)
 	);
 }
@@ -3348,7 +3347,7 @@ function fictop_parse_slug_list( $value ) {
 	if ( is_array( $value ) ) {
 		$values = $value;
 	} else {
-		$value = sanitize_text_field( wp_unslash( $value ) );
+		$value  = sanitize_text_field( wp_unslash( $value ) );
 		$values = preg_split( '/[\s,]+/', $value );
 	}
 
@@ -3406,8 +3405,8 @@ function fictop_sort_age_filter_values( $ages ) {
 
 	usort(
 		$ages,
-		function( $left, $right ) {
-			$left_weight = fictop_get_age_filter_sort_weight( $left );
+		function ( $left, $right ) {
+			$left_weight  = fictop_get_age_filter_sort_weight( $left );
 			$right_weight = fictop_get_age_filter_sort_weight( $right );
 			if ( $left_weight === $right_weight ) {
 				return strcmp( (string) $left, (string) $right );
@@ -3553,7 +3552,7 @@ function fictop_get_badge_age_modifier_class( $age_badge_class ) {
  * @return array{enabled:bool,minimum_age:int}
  */
 function fictop_get_story_age_confirmation_settings() {
-	$enabled = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_story_age_confirmation', false ) : false;
+	$enabled     = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_story_age_confirmation', false ) : false;
 	$minimum_age = class_exists( 'Fictop_Settings' ) ? absint( Fictop_Settings::get_setting( 'story_age_confirmation_minimum', 18 ) ) : 18;
 	$minimum_age = min( 18, max( 1, $minimum_age ) );
 
@@ -3640,10 +3639,10 @@ function fictop_wrap_story_age_confirmation_gate( $content, $story_id, $context 
 		$context = 'story';
 	}
 
-	$modal_id = 'fictop-age-confirmation-modal-' . $context . '-' . $gate['story_id'];
-	$title_id = $modal_id . '-title';
-	$text_id  = $modal_id . '-text';
-	$target_id = 'fictop-age-gate-target-' . $context . '-' . $gate['story_id'];
+	$modal_id    = 'fictop-age-confirmation-modal-' . $context . '-' . $gate['story_id'];
+	$title_id    = $modal_id . '-title';
+	$text_id     = $modal_id . '-text';
+	$target_id   = 'fictop-age-gate-target-' . $context . '-' . $gate['story_id'];
 	$story_title = wp_strip_all_tags( get_the_title( $gate['story_id'] ) );
 	if ( '' === $story_title ) {
 		$story_title = __( 'This story', 'fictopolis' );
@@ -3719,7 +3718,7 @@ function fictop_wrap_story_age_confirmation_gate( $content, $story_id, $context 
 		data-modal-id="<?php echo esc_attr( $modal_id ); ?>"
 		data-confirm-key="<?php echo esc_attr( $gate['confirm_key'] ); ?>"
 	>
-		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The page of the story, escaped where it is built. ?>
 	</div>
 	<?php
 
@@ -3740,11 +3739,11 @@ function fictop_get_available_age_filters() {
 
 	global $wpdb;
 
-	$ages = array();
+	$ages        = array();
 	$default_age = '';
 
 	if ( class_exists( 'Fictop_Warnings' ) ) {
-		$default_age = Fictop_Warnings::get_default_age_label( false );
+		$default_age = Fictop_Warnings::get_default_age_label();
 		if ( '' !== $default_age ) {
 			$ages[] = $default_age;
 		}
@@ -3762,10 +3761,9 @@ function fictop_get_available_age_filters() {
 
 	$index_table = $wpdb->prefix . 'fictop_story_search_index';
 	if ( Fictop_Database_Setup::table_exists( $index_table ) ) {
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$index_ages = $wpdb->get_col(
 			"SELECT DISTINCT age_rating
-			FROM {$index_table}
+			FROM {$wpdb->prefix}fictop_story_search_index
 			WHERE story_status = 'publish'
 			  AND age_rating != ''"
 		);
@@ -3802,7 +3800,7 @@ function fictop_get_age_filter_alias_map( $ages ) {
 		if ( '' === $canonical ) {
 			continue;
 		}
-		$upper = strtoupper( $canonical );
+		$upper             = strtoupper( $canonical );
 		$aliases[ $upper ] = $canonical;
 	}
 
@@ -3853,7 +3851,7 @@ function fictop_normalize_sort_filter( $value ) {
 		return '';
 	}
 
-	$value = sanitize_key( $value );
+	$value   = sanitize_key( $value );
 	$allowed = array( 'popularity', 'updated', 'alphabetical', 'created', 'likes', 'comments', 'views', 'rating', 'followers' );
 
 	return in_array( $value, $allowed, true ) ? $value : '';
@@ -3929,7 +3927,7 @@ function fictop_normalize_rating_min_filter( $value ) {
  * @return array Normalized params.
  */
 function fictop_get_stories_params( $source = null ) {
-	$source = is_array( $source ) ? $source : $_GET;
+	$source = is_array( $source ) ? $source : $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 
 	$search = '';
 	if ( isset( $source['q'] ) ) {
@@ -3948,7 +3946,7 @@ function fictop_get_stories_params( $source = null ) {
 			? $source['fandoms']
 			: preg_split( '/[\s,+]+/', (string) $source['fandoms'], -1, PREG_SPLIT_NO_EMPTY );
 
-		$legacy_ids = array();
+		$legacy_ids   = array();
 		$legacy_slugs = array();
 
 		foreach ( (array) $raw_values as $raw_value ) {
@@ -4001,19 +3999,19 @@ function fictop_get_stories_params( $source = null ) {
 	$match_all_filters = isset( $source['match_all_filters'] ) ? ( '1' === $source['match_all_filters'] ? '1' : '0' ) : '0';
 
 	$params = array(
-		'search'           => trim( $search ),
-		'genres'           => fictop_parse_slug_list( $source['genre'] ?? '' ),
-		'statuses'         => fictop_parse_slug_list( $source['status'] ?? '' ),
-		'fandoms'          => $fandom_slugs,
-		'languages'        => fictop_get_default_language_filter( $source ),
-		'exclude_warnings' => $exclude_warnings,
-		'include_warnings' => $include_warnings,
-		'age'              => $age_filter,
-		'sort'             => fictop_normalize_sort_filter( $source['sort'] ?? '' ),
-		'direction'        => fictop_normalize_sort_direction( $source['direction'] ?? '' ),
-		'rating_min'       => fictop_normalize_rating_min_filter( $source['rating_min'] ?? '' ),
+		'search'            => trim( $search ),
+		'genres'            => fictop_parse_slug_list( $source['genre'] ?? '' ),
+		'statuses'          => fictop_parse_slug_list( $source['status'] ?? '' ),
+		'fandoms'           => $fandom_slugs,
+		'languages'         => fictop_get_default_language_filter( $source ),
+		'exclude_warnings'  => $exclude_warnings,
+		'include_warnings'  => $include_warnings,
+		'age'               => $age_filter,
+		'sort'              => fictop_normalize_sort_filter( $source['sort'] ?? '' ),
+		'direction'         => fictop_normalize_sort_direction( $source['direction'] ?? '' ),
+		'rating_min'        => fictop_normalize_rating_min_filter( $source['rating_min'] ?? '' ),
 		'match_all_filters' => $match_all_filters,
-		'custom'           => array(),
+		'custom'            => array(),
 	);
 
 	// Parse custom taxonomy params.
@@ -4101,21 +4099,18 @@ function fictop_get_story_ids_by_filter_map_facet( $facet_type, $facet_values, $
 	$require_all_values = (bool) $require_all_values && count( $facet_values ) > 1;
 
 	global $wpdb;
-	$index_table = $wpdb->prefix . 'fictop_story_search_index';
-	$map_table   = $wpdb->prefix . 'fictop_story_filter_map';
-	$placeholders = implode( ',', array_fill( 0, count( $facet_values ), '%s' ) );
 
 	$sql = "SELECT m.story_id
-		FROM {$map_table} m
-		INNER JOIN {$index_table} idx ON idx.story_id = m.story_id
+		FROM {$wpdb->prefix}fictop_story_filter_map m
+		INNER JOIN {$wpdb->prefix}fictop_story_search_index idx ON idx.story_id = m.story_id
 		WHERE idx.story_status = 'publish'
 		  AND m.facet_type = %s
-		  AND m.facet_value IN ({$placeholders})
-		GROUP BY m.story_id";
+		  AND m.facet_value IN (" . implode( ',', array_fill( 0, count( $facet_values ), '%s' ) ) . ')
+		GROUP BY m.story_id';
 
 	$args = array_merge( array( $facet_type ), $facet_values );
 	if ( $require_all_values ) {
-		$sql .= ' HAVING COUNT(DISTINCT m.facet_value) >= %d';
+		$sql   .= ' HAVING COUNT(DISTINCT m.facet_value) >= %d';
 		$args[] = count( $facet_values );
 	}
 
@@ -4169,35 +4164,66 @@ function fictop_intersect_story_id_sets( $current, $incoming ) {
 function fictop_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged, $per_page, $direction = '', $rating_min = 0.0 ) {
 	global $wpdb;
 
-	$table        = $wpdb->prefix . 'fictop_story_search_index';
+	$table = $wpdb->prefix . 'fictop_story_search_index';
 	if ( ! Fictop_Database_Setup::table_exists( $table ) ) {
-		return array( 'ids' => array(), 'total' => 0 );
+		return array(
+			'ids'   => array(),
+			'total' => 0,
+		);
 	}
 
-	$sort_map = array(
-		'popularity'   => array( 'column' => fictop_build_story_popularity_score_sql(), 'direction' => 'DESC', 'expression' => true ),
-		'updated'      => array( 'column' => 'updated_date', 'direction' => 'DESC' ),
-		'created'      => array( 'column' => 'published_date', 'direction' => 'DESC' ),
-		'alphabetical' => array( 'column' => 'story_title', 'direction' => 'ASC' ),
-		'likes'        => array( 'column' => 'likes_total', 'direction' => 'DESC' ),
-		'comments'     => array( 'column' => 'comment_count', 'direction' => 'DESC' ),
-		'views'        => array( 'column' => 'view_count', 'direction' => 'DESC' ),
-		'rating'       => array( 'column' => 'rating_avg_total', 'direction' => 'DESC' ),
-		'followers'    => array( 'column' => 'follow_count', 'direction' => 'DESC' ),
+	$sort_map    = array(
+		'popularity'   => array(
+			'column'     => fictop_build_story_popularity_score_sql(),
+			'direction'  => 'DESC',
+			'expression' => true,
+		),
+		'updated'      => array(
+			'column'    => 'updated_date',
+			'direction' => 'DESC',
+		),
+		'created'      => array(
+			'column'    => 'published_date',
+			'direction' => 'DESC',
+		),
+		'alphabetical' => array(
+			'column'    => 'story_title',
+			'direction' => 'ASC',
+		),
+		'likes'        => array(
+			'column'    => 'likes_total',
+			'direction' => 'DESC',
+		),
+		'comments'     => array(
+			'column'    => 'comment_count',
+			'direction' => 'DESC',
+		),
+		'views'        => array(
+			'column'    => 'view_count',
+			'direction' => 'DESC',
+		),
+		'rating'       => array(
+			'column'    => 'rating_avg_total',
+			'direction' => 'DESC',
+		),
+		'followers'    => array(
+			'column'    => 'follow_count',
+			'direction' => 'DESC',
+		),
 	);
-	$sort_config  = isset( $sort_map[ $sort ] ) ? $sort_map[ $sort ] : $sort_map['updated'];
-	$order_col    = $sort_config['column'];
-	$order_dir    = 'asc' === strtolower( (string) $direction )
+	$sort_config = isset( $sort_map[ $sort ] ) ? $sort_map[ $sort ] : $sort_map['updated'];
+	$order_col   = $sort_config['column'];
+	$order_dir   = 'asc' === strtolower( (string) $direction )
 		? 'ASC'
 		: ( 'desc' === strtolower( (string) $direction ) ? 'DESC' : $sort_config['direction'] );
-	$order_expr   = ! empty( $sort_config['expression'] ) ? $order_col : "{$order_col} {$order_dir}";
+	$order_expr  = ! empty( $sort_config['expression'] ) ? $order_col : "{$order_col} {$order_dir}";
 
 	$where_clauses = array( "story_status = 'publish'" );
 	if ( ! fictop_current_user_can_use_moderation_controls() ) {
 		$where_clauses[] = "story_id NOT IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fictop_story_blocked')";
 	}
-	$bind_values   = array();
-	$rating_min    = max( 0.0, min( 5.0, (float) $rating_min ) );
+	$bind_values = array();
+	$rating_min  = max( 0.0, min( 5.0, (float) $rating_min ) );
 
 	if ( $rating_min > 0 ) {
 		$where_clauses[] = 'rating_avg_total >= %f';
@@ -4223,17 +4249,17 @@ function fictop_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged,
 		: "{$order_expr}, updated_date DESC, story_id DESC";
 
 	if ( empty( $bind_values ) ) {
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE {$where_sql}" );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT story_id FROM {$table} WHERE {$where_sql} ORDER BY {$order_sql} LIMIT %d, %d", $offset, $per_page ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The conditions, with their placeholders, and the order are built above from fixed texts.
+		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_story_search_index WHERE {$where_sql}" );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The conditions, with their placeholders, and the order are built above from fixed texts.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT story_id FROM {$wpdb->prefix}fictop_story_search_index WHERE {$where_sql} ORDER BY {$order_sql} LIMIT %d, %d", $offset, $per_page ) );
 	} else {
 		$count_values = $bind_values;
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE {$where_sql}", $count_values ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The conditions, with their placeholders, and the order are built above from fixed texts.
+		$total         = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_story_search_index WHERE {$where_sql}", $count_values ) );
 		$offset_values = array_merge( $bind_values, array( $offset, $per_page ) );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT story_id FROM {$table} WHERE {$where_sql} ORDER BY {$order_sql} LIMIT %d, %d", $offset_values ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The conditions, with their placeholders, and the order are built above from fixed texts.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT story_id FROM {$wpdb->prefix}fictop_story_search_index WHERE {$where_sql} ORDER BY {$order_sql} LIMIT %d, %d", $offset_values ) );
 	}
 
 	return array(
@@ -4252,8 +4278,8 @@ function fictop_sort_story_ids_via_index( $post_in, $post_not_in, $sort, $paged,
  * @return array{args: array, found_posts: int} Query args and total found posts count.
  */
 function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) {
-	$params = is_array( $params ) ? $params : array();
-	$paged = max( 1, absint( $paged ) );
+	$params   = is_array( $params ) ? $params : array();
+	$paged    = max( 1, absint( $paged ) );
 	$per_page = max( 1, absint( $per_page ) );
 
 	$query_args = array(
@@ -4264,15 +4290,15 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 		'ignore_sticky_posts' => true,
 	);
 
-	$post__in     = null;
-	$post__not_in = array();
-	$search_ids   = array();
+	$post__in          = null;
+	$post__not_in      = array();
+	$search_ids        = array();
 	$match_all_filters = ( $params['match_all_filters'] ?? '0' ) === '1';
-	$sort_direction = $params['direction'] ?? '';
+	$sort_direction    = $params['direction'] ?? '';
 
 	// Search index -> candidate IDs
 	if ( ! empty( $params['search'] ) && class_exists( 'Fictop_Search_Index' ) ) {
-		$limit = min( 2000, max( 200, $per_page * 20 ) );
+		$limit      = min( 2000, max( 200, $per_page * 20 ) );
 		$search_ids = array_map( 'absint', (array) Fictop_Search_Index::search( $params['search'], $limit ) );
 
 		if ( empty( $search_ids ) ) {
@@ -4288,7 +4314,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 
 	if ( ! empty( $params['include_warnings'] ) ) {
 		$include_warning_ids = fictop_get_story_ids_by_filter_map_facet( 'warning', $params['include_warnings'], $match_all_filters );
-		$filter_sets[] = $include_warning_ids;
+		$filter_sets[]       = $include_warning_ids;
 	}
 
 	// Exclude warnings: remove any story that has a selected warning.
@@ -4302,7 +4328,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	}
 
 	if ( ! empty( $params['genres'] ) ) {
-		$genre_ids = fictop_get_story_ids_by_filter_map_facet(
+		$genre_ids     = fictop_get_story_ids_by_filter_map_facet(
 			'genre',
 			$params['genres'],
 			$match_all_filters
@@ -4311,7 +4337,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	}
 
 	if ( ! empty( $params['statuses'] ) ) {
-		$status_ids = fictop_get_story_ids_by_filter_map_facet(
+		$status_ids    = fictop_get_story_ids_by_filter_map_facet(
 			'status',
 			$params['statuses'],
 			false
@@ -4320,7 +4346,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	}
 
 	if ( ! empty( $params['fandoms'] ) ) {
-		$fandom_ids = fictop_get_story_ids_by_filter_map_facet(
+		$fandom_ids    = fictop_get_story_ids_by_filter_map_facet(
 			'fandom',
 			$params['fandoms'],
 			$match_all_filters
@@ -4329,7 +4355,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	}
 
 	if ( ! empty( $params['languages'] ) ) {
-		$language_ids = fictop_get_story_ids_by_filter_map_facet(
+		$language_ids  = fictop_get_story_ids_by_filter_map_facet(
 			'language',
 			$params['languages'],
 			false
@@ -4338,7 +4364,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	}
 
 	if ( ! empty( $params['age'] ) ) {
-		$age_ids = fictop_get_story_ids_by_filter_map_facet(
+		$age_ids       = fictop_get_story_ids_by_filter_map_facet(
 			'age',
 			$params['age'],
 			false
@@ -4357,11 +4383,11 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 			}
 
 			$custom_taxonomy_config = Fictop_Custom_Taxonomies::get_taxonomy_by_slug( $taxonomy_slug );
-			$require_all_custom = $match_all_filters
+			$require_all_custom     = $match_all_filters
 				&& $custom_taxonomy_config
 				&& 'single' !== ( $custom_taxonomy_config['selection_type'] ?? 'single' );
 
-			$custom_ids = fictop_get_story_ids_by_filter_map_facet(
+			$custom_ids    = fictop_get_story_ids_by_filter_map_facet(
 				'custom:' . $taxonomy_slug,
 				$term_slugs,
 				$require_all_custom
@@ -4382,7 +4408,7 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
 	}
 
 	if ( ! empty( $post__not_in ) ) {
-		$query_args['post__not_in'] = array_values( array_unique( array_map( 'absint', $post__not_in ) ) );
+		$query_args['post__not_in'] = array_values( array_unique( array_map( 'absint', $post__not_in ) ) ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- The reader chose what to leave out, so the query is different for each one anyway.
 	}
 
 	// Determine sort key. Popularity is the default archive sort.
@@ -4466,10 +4492,10 @@ function fictop_build_stories_query_args( $params, $paged = 1, $per_page = 12 ) 
  */
 function fictop_build_stories_url_args( $params ) {
 	$params = is_array( $params ) ? $params : array();
-	$args = array();
+	$args   = array();
 
 	if ( ! empty( $params['search'] ) ) {
-		$args['q'] = urlencode( $params['search'] );
+		$args['q'] = urlencode( $params['search'] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode -- The form of the search also sends the spaces as plus signs.
 	}
 	if ( ! empty( $params['genres'] ) ) {
 		$args['genre'] = implode( '+', array_map( 'urlencode', $params['genres'] ) );
@@ -4524,7 +4550,7 @@ function fictop_build_stories_url_args( $params ) {
  * @return string URL.
  */
 function fictop_build_stories_url( $base_url, $params, $overrides = array() ) {
-	$params = is_array( $params ) ? $params : array();
+	$params    = is_array( $params ) ? $params : array();
 	$overrides = is_array( $overrides ) ? $overrides : array();
 
 	foreach ( $overrides as $key => $value ) {
@@ -4563,7 +4589,7 @@ function fictop_is_stories_all_terms_mode() {
  * @return array|null Array with 'key', 'type', and 'label', or null if not in browse all mode.
  */
 function fictop_get_stories_all_taxonomy() {
-	$source = $_GET;
+	$source = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 
 	// Check built-in taxonomies.
 	$taxonomies = array(
@@ -4639,29 +4665,31 @@ function fictop_get_taxonomy_terms_with_counts_for_stories_all( $taxonomy_config
 	$cache_key = '';
 	if ( class_exists( 'Fictop_Cache' ) ) {
 		$cache_key = Fictop_Cache::get_key( 'browse_all_terms', $taxonomy_config['key'] );
-		$cached = Fictop_Cache::get( $cache_key, null, Fictop_Cache::MEDIUM );
+		$cached    = Fictop_Cache::get( $cache_key, null, Fictop_Cache::MEDIUM );
 		if ( false !== $cached && is_array( $cached ) ) {
 			return $cached;
 		}
 	}
 
-	$terms = array();
+	$terms    = array();
 	$base_url = function_exists( 'fictop_get_page_url' ) ? fictop_get_page_url( 'stories' ) : '';
 	if ( empty( $base_url ) ) {
 		$base_url = home_url( '/' );
 	}
 
 	$type = $taxonomy_config['type'];
-	$key = $taxonomy_config['key'];
+	$key  = $taxonomy_config['key'];
 
 	// Handle WordPress taxonomies.
 	if ( 'wp_taxonomy' === $type ) {
-		$wp_terms = get_terms( array(
-			'taxonomy'   => $taxonomy_config['tax'],
-			'hide_empty' => true,
-			'orderby'    => 'name',
-			'order'      => 'ASC',
-		) );
+		$wp_terms = get_terms(
+			array(
+				'taxonomy'   => $taxonomy_config['tax'],
+				'hide_empty' => true,
+				'orderby'    => 'name',
+				'order'      => 'ASC',
+			)
+		);
 
 		if ( ! is_wp_error( $wp_terms ) && ! empty( $wp_terms ) ) {
 			foreach ( $wp_terms as $term ) {
@@ -4747,15 +4775,13 @@ function fictop_get_filter_map_counts_by_facet( $facet_type ) {
 	}
 
 	global $wpdb;
-	$index_table = $wpdb->prefix . 'fictop_story_search_index';
-	$map_table   = $wpdb->prefix . 'fictop_story_filter_map';
 
 	// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
 			"SELECT m.facet_value, COUNT(DISTINCT m.story_id) AS story_count
-			FROM {$map_table} m
-			INNER JOIN {$index_table} idx ON idx.story_id = m.story_id
+			FROM {$wpdb->prefix}fictop_story_filter_map m
+			INNER JOIN {$wpdb->prefix}fictop_story_search_index idx ON idx.story_id = m.story_id
 			WHERE idx.story_status = 'publish'
 			  AND m.facet_type = %s
 			GROUP BY m.facet_value",
@@ -4794,9 +4820,9 @@ function fictop_get_light_taxonomy_terms_with_counts( $taxonomy_key ) {
 	}
 
 	$counts = fictop_get_filter_map_counts_by_facet( $facet_type );
-	$terms = array();
+	$terms  = array();
 	foreach ( $counts as $slug => $count ) {
-		$slug = sanitize_title( $slug );
+		$slug  = sanitize_title( $slug );
 		$count = absint( $count );
 
 		if ( $count > 0 ) {
@@ -4882,21 +4908,18 @@ function fictop_get_search_filter_option_counts() {
 		return $empty;
 	}
 
-	$index_table = $wpdb->prefix . 'fictop_story_search_index';
-	$map_table   = $wpdb->prefix . 'fictop_story_filter_map';
-
 	$cache_key = '';
 	if ( class_exists( 'Fictop_Cache' ) ) {
 		$cache_key = Fictop_Cache::get_key( 'search', 'global_filter_counts' );
-		$cached = Fictop_Cache::get( $cache_key, null, Fictop_Cache::REALTIME );
+		$cached    = Fictop_Cache::get( $cache_key, null, Fictop_Cache::REALTIME );
 		if ( false !== $cached && is_array( $cached ) ) {
 			return wp_parse_args( $cached, $empty );
 		}
 	}
 
-	$counts = $empty;
+	$counts         = $empty;
 	$available_ages = fictop_get_available_age_filters();
-	$age_aliases = fictop_get_age_filter_alias_map( $available_ages );
+	$age_aliases    = fictop_get_age_filter_alias_map( $available_ages );
 	foreach ( (array) $available_ages as $age_value ) {
 		$counts['ages'][ $age_value ] = 0;
 	}
@@ -4959,7 +4982,7 @@ function fictop_get_search_filter_option_counts() {
 			continue;
 		}
 		$lookup_key = strtoupper( $raw_age );
-		$age = $age_aliases[ $lookup_key ] ?? ( $age_aliases[ str_replace( '+', '', $lookup_key ) ] ?? $raw_age );
+		$age        = $age_aliases[ $lookup_key ] ?? ( $age_aliases[ str_replace( '+', '', $lookup_key ) ] ?? $raw_age );
 		if ( ! isset( $counts['ages'][ $age ] ) ) {
 			$counts['ages'][ $age ] = 0;
 		}
@@ -5003,8 +5026,8 @@ function fictop_get_search_filter_option_counts() {
 			SUBSTRING_INDEX(m.facet_type, ':', -1) AS taxonomy_slug,
 			m.facet_value AS term_slug,
 			COUNT(DISTINCT m.story_id) AS story_count
-		FROM {$map_table} m
-		INNER JOIN {$index_table} idx ON idx.story_id = m.story_id
+		FROM {$wpdb->prefix}fictop_story_filter_map m
+		INNER JOIN {$wpdb->prefix}fictop_story_search_index idx ON idx.story_id = m.story_id
 		WHERE idx.story_status = 'publish'
 		  AND m.facet_type LIKE 'custom:%'
 		GROUP BY taxonomy_slug, term_slug",
@@ -5013,7 +5036,7 @@ function fictop_get_search_filter_option_counts() {
 
 	foreach ( (array) $custom_rows as $row ) {
 		$taxonomy_slug = sanitize_title( $row['taxonomy_slug'] ?? '' );
-		$term_slug = sanitize_title( $row['term_slug'] ?? '' );
+		$term_slug     = sanitize_title( $row['term_slug'] ?? '' );
 		if ( '' === $taxonomy_slug || '' === $term_slug ) {
 			continue;
 		}
@@ -5069,11 +5092,9 @@ function fictop_sync_story_content_updated_date( $story_id ) {
 		return '';
 	}
 
-	$postmeta_table = $wpdb->postmeta;
-	$posts_table    = $wpdb->posts;
-	$meta_key       = '_fictop_chapter_content_updated_date';
-	$current_value  = (string) get_post_meta( $story_id, '_fictop_content_updated_date', true );
-	$latest_update  = $wpdb->get_var(
+	$meta_key      = '_fictop_chapter_content_updated_date';
+	$current_value = (string) get_post_meta( $story_id, '_fictop_content_updated_date', true );
+	$latest_update = $wpdb->get_var(
 		$wpdb->prepare(
 			"SELECT MAX(
 				CASE
@@ -5081,8 +5102,8 @@ function fictop_sync_story_content_updated_date( $story_id ) {
 					ELSE ''
 				END
 			)
-			FROM {$posts_table} p
-			LEFT JOIN {$postmeta_table} pm
+			FROM {$wpdb->posts} p
+			LEFT JOIN {$wpdb->postmeta} pm
 				ON pm.post_id = p.ID
 				AND pm.meta_key = %s
 			WHERE p.post_parent = %d
@@ -5182,7 +5203,7 @@ function fictop_get_content_updated_date( $post_or_id ) {
  * @return int Unix timestamp or 0.
  */
 function fictop_get_content_updated_timestamp( $post_or_id ) {
-	$datetime = fictop_get_content_updated_date( $post_or_id );
+	$datetime  = fictop_get_content_updated_date( $post_or_id );
 	$timestamp = $datetime ? strtotime( $datetime ) : false;
 	return false !== $timestamp ? (int) $timestamp : 0;
 }
@@ -5292,10 +5313,10 @@ function fictop_get_blocked_chapter_message( $chapter_id = 0 ) {
 		return __( 'This chapter has been blocked by a moderator.', 'fictopolis' );
 	}
 
-	$block_type   = get_post_meta( $chapter_id, '_fictop_block_type', true );
-	$block_reason = get_post_meta( $chapter_id, '_fictop_block_reason', true );
+	$block_type        = get_post_meta( $chapter_id, '_fictop_block_type', true );
+	$block_reason      = get_post_meta( $chapter_id, '_fictop_block_reason', true );
 	$block_reason_text = get_post_meta( $chapter_id, '_fictop_block_reason_text', true );
-	$blocked_at   = get_post_meta( $chapter_id, '_fictop_blocked_timestamp', true );
+	$blocked_at        = get_post_meta( $chapter_id, '_fictop_blocked_timestamp', true );
 
 	$timestamp_text = '';
 	if ( $blocked_at ) {
@@ -5421,16 +5442,16 @@ function fictop_get_suspension_message( $user_id = 0 ) {
  */
 function fictop_get_restriction_context( $target_type, $target_id ) {
 	$context = array(
-		'is_restricted'      => false,
-		'restriction_type'   => '',
-		'target_type'        => $target_type,
-		'target_id'          => absint( $target_id ),
-		'reason_message'     => '',
-		'has_active_message' => false,
-		'active_message_id'  => 0,
+		'is_restricted'              => false,
+		'restriction_type'           => '',
+		'target_type'                => $target_type,
+		'target_id'                  => absint( $target_id ),
+		'reason_message'             => '',
+		'has_active_message'         => false,
+		'active_message_id'          => 0,
 		'has_unread_moderator_reply' => false,
-		'owner_id'           => 0,
-		'moderator_reply'    => '',
+		'owner_id'                   => 0,
+		'moderator_reply'            => '',
 	);
 
 	if ( 'story' === $target_type ) {
@@ -5465,15 +5486,15 @@ function fictop_get_restriction_context( $target_type, $target_id ) {
 	}
 
 	if ( $context['is_restricted'] && class_exists( 'Fictop_Moderation_Messages' ) ) {
-		$active_message = Fictop_Moderation_Messages::get_active_message(
+		$active_message                        = Fictop_Moderation_Messages::get_active_message(
 			$context['owner_id'],
 			$target_type,
 			$target_id
 		);
-		$context['has_active_message'] = ! empty( $active_message['id'] );
-		$context['active_message_id']  = ! empty( $active_message['id'] ) ? absint( $active_message['id'] ) : 0;
+		$context['has_active_message']         = ! empty( $active_message['id'] );
+		$context['active_message_id']          = ! empty( $active_message['id'] ) ? absint( $active_message['id'] ) : 0;
 		$context['has_unread_moderator_reply'] = ! empty( $active_message['unread_for_author'] );
-		$context['moderator_reply'] = fictop_get_restriction_reply_message( $target_type, $target_id );
+		$context['moderator_reply']            = fictop_get_restriction_reply_message( $target_type, $target_id );
 
 		if ( '' === $context['moderator_reply'] && $context['active_message_id'] > 0 && method_exists( 'Fictop_Moderation_Messages', 'get_message_entries' ) ) {
 			$entries = Fictop_Moderation_Messages::get_message_entries( $context['active_message_id'], false );
@@ -5614,7 +5635,7 @@ function fictop_get_admin_restriction_summary( $target_type, $target_id ) {
 			$actions = 'story' === $target_type
 				? array( 'block_manual', 'block_ban', 'block_rule' )
 				: array( 'chapter_block_manual', 'chapter_block_ban', 'chapter_block_rule' );
-			$logs = Fictop_Moderation_Log::get_logs(
+			$logs    = Fictop_Moderation_Log::get_logs(
 				array(
 					'target_type' => $target_type,
 					'target_id'   => $target_id,
@@ -5782,11 +5803,11 @@ function fictop_render_restriction_banner( $context, $nav_buttons = array() ) {
 		return;
 	}
 
-	$restriction_type = $context['restriction_type'];
-	$has_active       = ! empty( $context['has_active_message'] );
-	$has_unread_reply = ! empty( $context['has_unread_moderator_reply'] );
-	$target_type      = esc_attr( $context['target_type'] );
-	$target_id        = absint( $context['target_id'] );
+	$restriction_type    = $context['restriction_type'];
+	$has_active          = ! empty( $context['has_active_message'] );
+	$has_unread_reply    = ! empty( $context['has_unread_moderator_reply'] );
+	$target_type         = esc_attr( $context['target_type'] );
+	$target_id           = absint( $context['target_id'] );
 	$message_blacklisted = is_user_logged_in() && class_exists( 'Fictop_Blacklist' )
 		? Fictop_Blacklist::is_message_sender_blacklisted( get_current_user_id() )
 		: false;
@@ -5884,7 +5905,7 @@ function fictop_run_in_site_language( $callback ) {
 function fictop_count_words( $text ) {
 	$text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' );
 	// Some versions of PCRE also put the punctuation in these groups, so a letter is required below.
-	$cjk  = '\p{Han}\p{Hiragana}\p{Katakana}ー';
+	$cjk = '\p{Han}\p{Hiragana}\p{Katakana}ー';
 
 	return (int) preg_match_all( "/(?=\\p{L})[$cjk]|(?![$cjk])[\\p{L}\\p{N}](?:(?![$cjk])[\\p{L}\\p{M}\\p{N}'’_-])*/u", $text );
 }

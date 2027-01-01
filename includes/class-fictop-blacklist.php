@@ -175,11 +175,10 @@ class Fictop_Blacklist {
 			return false;
 		}
 
-		$table = self::get_table_name();
-		$sql   = "SELECT id FROM {$table} WHERE " . implode( ' AND ', $where_parts ) . ' LIMIT 1';
+		$sql = "SELECT id FROM {$wpdb->prefix}fictop_blacklist WHERE " . implode( ' AND ', $where_parts ) . ' LIMIT 1';
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-		$found = $wpdb->get_var( $wpdb->prepare( $sql, $args ) );
-		$is_blacklisted = ! empty( $found );
+		$found                            = $wpdb->get_var( $wpdb->prepare( $sql, $args ) );
+		$is_blacklisted                   = ! empty( $found );
 		self::$lookup_cache[ $cache_key ] = $is_blacklisted;
 
 		return $is_blacklisted;
@@ -262,7 +261,7 @@ class Fictop_Blacklist {
 			return false;
 		}
 
-		$table  = self::get_table_name();
+		$table   = self::get_table_name();
 		$deleted = $wpdb->delete( $table, array( 'id' => $id ), array( '%d' ) );
 
 		if ( ! empty( $deleted ) ) {
@@ -287,10 +286,9 @@ class Fictop_Blacklist {
 			return null;
 		}
 
-		$table = self::get_table_name();
-		$row   = $wpdb->get_row(
+		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE id = %d",
+				"SELECT * FROM {$wpdb->prefix}fictop_blacklist WHERE id = %d",
 				$id
 			),
 			ARRAY_A
@@ -321,7 +319,7 @@ class Fictop_Blacklist {
 			'orderby' => 'created_at',
 			'order'   => 'DESC',
 		);
-		$args = wp_parse_args( $args, $defaults );
+		$args     = wp_parse_args( $args, $defaults );
 
 		$allowed_orderby = array( 'id', 'created_at', 'user_id', 'moderator_id' );
 		$orderby         = in_array( $args['orderby'], $allowed_orderby, true ) ? $args['orderby'] : 'created_at';
@@ -329,8 +327,7 @@ class Fictop_Blacklist {
 		$limit           = max( 1, (int) $args['limit'] );
 		$offset          = max( 0, (int) $args['offset'] );
 
-		$table = self::get_table_name();
-		$sql   = "SELECT * FROM {$table} WHERE blacklist_type = %s ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d";
+		$sql = "SELECT * FROM {$wpdb->prefix}fictop_blacklist WHERE blacklist_type = %s ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d";
 
 		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results(
@@ -357,10 +354,9 @@ class Fictop_Blacklist {
 			return 0;
 		}
 
-		$table = self::get_table_name();
 		$count = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table} WHERE blacklist_type = %s",
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_blacklist WHERE blacklist_type = %s",
 				$type
 			)
 		);

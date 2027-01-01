@@ -315,9 +315,11 @@ class Fictop_Shortcodes_Search {
 				<div class="fictop-rating-range-header">
 					<label for="fictop-rating-min"><?php esc_html_e( 'Minimum rating', 'fictopolis' ); ?></label>
 					<span class="fictop-rating-range-value" data-fictop-rating-value>
-						<?php echo $rating_min > 0
+						<?php
+						echo $rating_min > 0
 							? esc_html( number_format_i18n( $rating_min, 1 ) . '+' )
-							: esc_html__( 'Any', 'fictopolis' ); ?>
+							: esc_html__( 'Any', 'fictopolis' );
+						?>
 					</span>
 				</div>
 				<input
@@ -353,7 +355,7 @@ class Fictop_Shortcodes_Search {
 		$custom_counts = isset( $context['filter_counts']['custom'][ $custom_taxonomy['slug'] ] ) && is_array( $context['filter_counts']['custom'][ $custom_taxonomy['slug'] ] )
 			? $context['filter_counts']['custom'][ $custom_taxonomy['slug'] ]
 			: array();
-		$options = array();
+		$options       = array();
 
 		foreach ( (array) $custom_taxonomy['available_terms'] as $term ) {
 			$term_slug = isset( $term['slug'] ) ? (string) $term['slug'] : '';
@@ -452,7 +454,7 @@ class Fictop_Shortcodes_Search {
 		if ( ! empty( $context['show_language_filter'] ) ) {
 			$language_options = array();
 			foreach ( (array) $context['available_languages'] as $language ) {
-				$language_slug = $language['slug'];
+				$language_slug  = $language['slug'];
 				$language_label = $language['name'];
 				if ( ! empty( $language['native_name'] ) && $language['native_name'] !== $language['name'] ) {
 					$language_label .= ' (' . $language['native_name'] . ')';
@@ -513,7 +515,7 @@ class Fictop_Shortcodes_Search {
 		if ( ! empty( $context['show_warnings_filters'] ) ) {
 			$warning_options = array();
 			foreach ( (array) $context['available_warnings'] as $warning ) {
-				$warning_slug = $warning['slug'];
+				$warning_slug      = $warning['slug'];
 				$warning_options[] = array(
 					'value' => $warning_slug,
 					'label' => $warning['name'],
@@ -664,16 +666,16 @@ class Fictop_Shortcodes_Search {
 				'customTaxonomies'       => $custom_taxonomy_configs,
 				'hasActiveQuery'         => ! empty( $context['has_filters'] ),
 				'i18n'                   => array(
-					'searchTermLabel'   => __( 'Search', 'fictopolis' ),
-					'removeSearchTerm'   => __( 'Remove search term', 'fictopolis' ),
-					'activeFilters'      => __( 'Current filters', 'fictopolis' ),
+					'searchTermLabel'  => __( 'Search', 'fictopolis' ),
+					'removeSearchTerm' => __( 'Remove search term', 'fictopolis' ),
+					'activeFilters'    => __( 'Current filters', 'fictopolis' ),
 				),
 			)
 		);
 
 		$open_wrapper = ! self::$stories_wrapper_open;
 		if ( $open_wrapper ) {
-			self::$stories_wrapper_open = true;
+			self::$stories_wrapper_open             = true;
 			self::$stories_wrapper_opened_by_search = true;
 		}
 
@@ -788,9 +790,9 @@ class Fictop_Shortcodes_Search {
 
 		$opened_here = false;
 		if ( ! self::$stories_wrapper_open ) {
-			self::$stories_wrapper_open = true;
+			self::$stories_wrapper_open             = true;
 			self::$stories_wrapper_opened_by_search = false;
-			$opened_here = true;
+			$opened_here                            = true;
 		}
 
 		// Check if we're in "stories all terms" mode.
@@ -814,7 +816,7 @@ class Fictop_Shortcodes_Search {
 			if ( $paged < 1 ) {
 				$paged = absint( get_query_var( 'page' ) );
 			}
-			$paged = max( 1, $paged );
+			$paged    = max( 1, $paged );
 			$per_page = (int) get_option( 'posts_per_page', 10 );
 
 			$stories_query = null;
@@ -862,16 +864,18 @@ class Fictop_Shortcodes_Search {
 							$pagination_base = function_exists( 'fictop_build_stories_url' )
 								? fictop_build_stories_url( $context['base_url'], $context['params'], array( 'paged' => null ) )
 								: $context['base_url'];
-							echo paginate_links( array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-								'base'      => add_query_arg( 'paged', '%#%', $pagination_base ),
-								'format'    => '',
-								'current'   => max( 1, $paged ),
-								'total'     => $found_posts >= 0
-								? max( 1, (int) ceil( $found_posts / $per_page ) )
-								: max( 1, (int) $stories_query->max_num_pages ),
-								'prev_text' => esc_html__( '&laquo; Previous', 'fictopolis' ),
-								'next_text' => esc_html__( 'Next &raquo;', 'fictopolis' ),
-							) );
+							echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress escapes the links.
+								array(
+									'base'      => add_query_arg( 'paged', '%#%', $pagination_base ),
+									'format'    => '',
+									'current'   => max( 1, $paged ),
+									'total'     => $found_posts >= 0
+									? max( 1, (int) ceil( $found_posts / $per_page ) )
+									: max( 1, (int) $stories_query->max_num_pages ),
+									'prev_text' => esc_html__( '&laquo; Previous', 'fictopolis' ),
+									'next_text' => esc_html__( 'Next &raquo;', 'fictopolis' ),
+								)
+							);
 							?>
 						</nav>
 					<?php else : ?>
@@ -901,7 +905,7 @@ class Fictop_Shortcodes_Search {
 			self::$stories_archive_rendered = true;
 
 			if ( $opened_here || self::$stories_wrapper_opened_by_search ) {
-				self::$stories_wrapper_open = false;
+				self::$stories_wrapper_open             = false;
 				self::$stories_wrapper_opened_by_search = false;
 				?>
 				</div>
@@ -947,13 +951,15 @@ class Fictop_Shortcodes_Search {
 					<p class="fictop-taxonomy-directory-description">
 						<?php
 						printf(
-							/* translators: %d: Number of terms */
-							esc_html( _n(
-								'%d term with stories available.',
-								'%d terms with stories available.',
-								count( $terms ),
-								'fictopolis'
-							) ),
+							esc_html(
+								/* translators: %d: Number of terms */
+								_n(
+									'%d term with stories available.',
+									'%d terms with stories available.',
+									count( $terms ),
+									'fictopolis'
+								)
+							),
 							count( $terms )
 						);
 						?>
@@ -971,13 +977,15 @@ class Fictop_Shortcodes_Search {
 									<span class="fictop-taxonomy-directory-count">
 										<?php
 										printf(
-											/* translators: %d: Number of stories */
-											esc_html( _n(
-												'%d story',
-												'%d stories',
-												$term['count'],
-												'fictopolis'
-											) ),
+											esc_html(
+												/* translators: %d: Number of stories */
+												_n(
+													'%d story',
+													'%d stories',
+													$term['count'],
+													'fictopolis'
+												)
+											),
 											absint( $term['count'] )
 										);
 										?>
@@ -1025,7 +1033,7 @@ class Fictop_Shortcodes_Search {
 			|| ! empty( $params['direction'] )
 			|| ! empty( $params['rating_min'] );
 
-		$non_pill_params = array( 'search', 'sort', 'direction' );
+		$non_pill_params  = array( 'search', 'sort', 'direction' );
 		$has_real_filters = false;
 		foreach ( $params as $param_key => $param_value ) {
 			if ( in_array( $param_key, $non_pill_params, true ) ) {
@@ -1037,20 +1045,24 @@ class Fictop_Shortcodes_Search {
 			}
 		}
 
-		$genres = get_terms( array(
-			'taxonomy'   => 'fictopolis_genre',
-			'hide_empty' => false,
-		) );
+		$genres = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_genre',
+				'hide_empty' => false,
+			)
+		);
 
-		$statuses = get_terms( array(
-			'taxonomy'   => 'fictopolis_status',
-			'hide_empty' => false,
-		) );
+		$statuses = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_status',
+				'hide_empty' => false,
+			)
+		);
 
 		$warnings_enabled = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
-		$warnings = class_exists( 'Fictop_Warnings' ) ? Fictop_Warnings::get_available_warnings() : array();
+		$warnings         = class_exists( 'Fictop_Warnings' ) ? Fictop_Warnings::get_available_warnings() : array();
 
-		$languages = array();
+		$languages         = array();
 		$languages_enabled = class_exists( 'Fictop_Languages' ) && Fictop_Languages::is_enabled();
 		if ( $languages_enabled ) {
 			$languages = Fictop_Languages::get_active_languages();
@@ -1077,7 +1089,7 @@ class Fictop_Shortcodes_Search {
 		}
 
 		$raw_filter_counts = function_exists( 'fictop_get_search_filter_option_counts' ) ? fictop_get_search_filter_option_counts() : array();
-		$age_options = function_exists( 'fictop_get_available_age_filters' ) ? fictop_get_available_age_filters() : array();
+		$age_options       = function_exists( 'fictop_get_available_age_filters' ) ? fictop_get_available_age_filters() : array();
 		if ( empty( $age_options ) && isset( $raw_filter_counts['ages'] ) && is_array( $raw_filter_counts['ages'] ) ) {
 			$age_options = array_keys( $raw_filter_counts['ages'] );
 		}
@@ -1099,7 +1111,7 @@ class Fictop_Shortcodes_Search {
 			: array();
 		if ( ! empty( $genres ) && ! is_wp_error( $genres ) ) {
 			foreach ( $genres as $genre ) {
-				$name_key = function_exists( 'fictop_normalize_filter_label_key' ) ? fictop_normalize_filter_label_key( $genre->name ) : strtolower( trim( (string) $genre->name ) );
+				$name_key                                = function_exists( 'fictop_normalize_filter_label_key' ) ? fictop_normalize_filter_label_key( $genre->name ) : strtolower( trim( (string) $genre->name ) );
 				$filter_counts['genres'][ $genre->slug ] = isset( $genre_name_counts[ $name_key ] ) ? absint( $genre_name_counts[ $name_key ] ) : 0;
 			}
 		}
@@ -1109,7 +1121,7 @@ class Fictop_Shortcodes_Search {
 			: array();
 		if ( ! empty( $statuses ) && ! is_wp_error( $statuses ) ) {
 			foreach ( $statuses as $status ) {
-				$name_key = function_exists( 'fictop_normalize_filter_label_key' ) ? fictop_normalize_filter_label_key( $status->name ) : strtolower( trim( (string) $status->name ) );
+				$name_key                                   = function_exists( 'fictop_normalize_filter_label_key' ) ? fictop_normalize_filter_label_key( $status->name ) : strtolower( trim( (string) $status->name ) );
 				$filter_counts['statuses'][ $status->slug ] = isset( $status_name_counts[ $name_key ] ) ? absint( $status_name_counts[ $name_key ] ) : 0;
 			}
 		}
@@ -1124,7 +1136,7 @@ class Fictop_Shortcodes_Search {
 			? $raw_filter_counts['languages']
 			: array();
 		foreach ( (array) $languages as $language ) {
-			$slug = $language['slug'];
+			$slug                                = $language['slug'];
 			$filter_counts['languages'][ $slug ] = isset( $language_counts[ $slug ] ) ? absint( $language_counts[ $slug ] ) : 0;
 		}
 
@@ -1132,31 +1144,31 @@ class Fictop_Shortcodes_Search {
 			? $raw_filter_counts['warnings']
 			: array();
 		foreach ( (array) $warnings as $warning ) {
-			$slug = $warning['slug'];
+			$slug                               = $warning['slug'];
 			$filter_counts['warnings'][ $slug ] = isset( $warning_counts[ $slug ] ) ? absint( $warning_counts[ $slug ] ) : 0;
 		}
 
 		$filter_counts['fandoms'] = isset( $raw_filter_counts['fandoms'] ) && is_array( $raw_filter_counts['fandoms'] )
 			? $raw_filter_counts['fandoms']
 			: array();
-		$filter_counts['custom'] = isset( $raw_filter_counts['custom'] ) && is_array( $raw_filter_counts['custom'] )
+		$filter_counts['custom']  = isset( $raw_filter_counts['custom'] ) && is_array( $raw_filter_counts['custom'] )
 			? $raw_filter_counts['custom']
 			: array();
 
-		$available_genres = ( ! empty( $genres ) && ! is_wp_error( $genres ) )
+		$available_genres      = ( ! empty( $genres ) && ! is_wp_error( $genres ) )
 			? self::filter_term_objects_by_counts( $genres, $filter_counts['genres'] )
 			: array();
-		$available_statuses = ( ! empty( $statuses ) && ! is_wp_error( $statuses ) )
+		$available_statuses    = ( ! empty( $statuses ) && ! is_wp_error( $statuses ) )
 			? self::filter_term_objects_by_counts( $statuses, $filter_counts['statuses'] )
 			: array();
 		$available_age_options = self::filter_scalar_values_by_counts( $age_options, $filter_counts['ages'] );
-		$available_languages = self::filter_array_items_by_counts( $languages, $filter_counts['languages'] );
-		$available_warnings = self::filter_array_items_by_counts( $warnings, $filter_counts['warnings'] );
-		$available_fandoms = array();
-		$has_fandom_options = ! empty(
+		$available_languages   = self::filter_array_items_by_counts( $languages, $filter_counts['languages'] );
+		$available_warnings    = self::filter_array_items_by_counts( $warnings, $filter_counts['warnings'] );
+		$available_fandoms     = array();
+		$has_fandom_options    = ! empty(
 			array_filter(
 				(array) $filter_counts['fandoms'],
-				static function( $count ) {
+				static function ( $count ) {
 					return absint( $count ) > 0;
 				}
 			)
@@ -1164,7 +1176,7 @@ class Fictop_Shortcodes_Search {
 
 		if ( $fandoms_enabled ) {
 			foreach ( (array) Fictop_Fandoms::get_all_active() as $fandom ) {
-				$fandom_slug = isset( $fandom['slug'] ) ? (string) $fandom['slug'] : '';
+				$fandom_slug  = isset( $fandom['slug'] ) ? (string) $fandom['slug'] : '';
 				$fandom_count = isset( $filter_counts['fandoms'][ $fandom_slug ] ) ? absint( $filter_counts['fandoms'][ $fandom_slug ] ) : 0;
 
 				if ( '' === $fandom_slug || $fandom_count <= 0 ) {
@@ -1186,7 +1198,7 @@ class Fictop_Shortcodes_Search {
 				? $filter_counts['custom'][ $custom_taxonomy['slug'] ]
 				: array();
 
-			$custom_taxonomies[ $custom_taxonomy_index ]['available_terms'] = self::filter_array_items_by_counts( $custom_taxonomy['terms'], $custom_counts );
+			$custom_taxonomies[ $custom_taxonomy_index ]['available_terms']     = self::filter_array_items_by_counts( $custom_taxonomy['terms'], $custom_counts );
 			$custom_taxonomies[ $custom_taxonomy_index ]['has_available_terms'] = ! empty( $custom_taxonomies[ $custom_taxonomy_index ]['available_terms'] );
 		}
 

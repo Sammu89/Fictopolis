@@ -26,44 +26,44 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		$GLOBALS['fictop_story_card_index_cache'] = array();
 	}
 
-	$cache = $GLOBALS['fictop_story_card_index_cache'];
+	$cache       = $GLOBALS['fictop_story_card_index_cache'];
 	$missing_ids = array();
 
 	foreach ( $story_ids as $story_id ) {
 		if ( ! array_key_exists( $story_id, $cache ) ) {
-			$missing_ids[] = $story_id;
+			$missing_ids[]      = $story_id;
 			$cache[ $story_id ] = array(
-				'story_title'           => '',
-				'story_slug'            => '',
-				'story_summary'         => '',
-				'author_id'             => 0,
-				'language_slug'         => '',
-				'translation_group_id'  => 0,
-				'translation_count'     => 0,
-				'published_date'        => '',
-				'updated_date'          => '',
-				'chapter_count'         => 0,
-				'word_count'            => 0,
-				'view_count'            => 0,
-				'likes_total'           => 0,
-				'follow_count'          => 0,
-				'rating_avg_total'      => 0,
-				'fandom_slugs'          => '',
-				'warning_slugs'         => '',
-				'age_rating'            => '',
-				'genre_names'           => '',
-				'status_name'           => '',
-				'coauthor_ids'          => '',
-				'coauthor_names'        => '',
-				'coauthor_logins'       => '',
-				'visible_tags'          => '',
-				'featured_image_id'     => 0,
-				'author_display_name'   => '',
-				'author_login'          => '',
-				'language_name'         => '',
-				'language_native_name'  => '',
-				'warning_names'         => '',
-				'fandom_names'          => '',
+				'story_title'            => '',
+				'story_slug'             => '',
+				'story_summary'          => '',
+				'author_id'              => 0,
+				'language_slug'          => '',
+				'translation_group_id'   => 0,
+				'translation_count'      => 0,
+				'published_date'         => '',
+				'updated_date'           => '',
+				'chapter_count'          => 0,
+				'word_count'             => 0,
+				'view_count'             => 0,
+				'likes_total'            => 0,
+				'follow_count'           => 0,
+				'rating_avg_total'       => 0,
+				'fandom_slugs'           => '',
+				'warning_slugs'          => '',
+				'age_rating'             => '',
+				'genre_names'            => '',
+				'status_name'            => '',
+				'coauthor_ids'           => '',
+				'coauthor_names'         => '',
+				'coauthor_logins'        => '',
+				'visible_tags'           => '',
+				'featured_image_id'      => 0,
+				'author_display_name'    => '',
+				'author_login'           => '',
+				'language_name'          => '',
+				'language_native_name'   => '',
+				'warning_names'          => '',
+				'fandom_names'           => '',
 				'custom_taxonomies_json' => '',
 			);
 		}
@@ -80,7 +80,7 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		return;
 	}
 
-	$available_columns = $wpdb->get_col( "SHOW COLUMNS FROM {$table}", 0 ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+	$available_columns = $wpdb->get_col( "SHOW COLUMNS FROM {$wpdb->prefix}fictop_story_search_index", 0 );
 	if ( empty( $available_columns ) || ! in_array( 'story_id', (array) $available_columns, true ) ) {
 		$GLOBALS['fictop_story_card_index_cache'] = $cache;
 		return;
@@ -121,19 +121,19 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		'fandom_names',
 		'custom_taxonomies_json',
 	);
-	$select_columns = array_values( array_intersect( $base_select_columns, (array) $available_columns ) );
+	$select_columns      = array_values( array_intersect( $base_select_columns, (array) $available_columns ) );
 	if ( ! in_array( 'story_id', $select_columns, true ) ) {
 		$GLOBALS['fictop_story_card_index_cache'] = $cache;
 		return;
 	}
 	$select_sql = implode( ', ', $select_columns );
 
-	$placeholders = implode( ',', array_fill( 0, count( $missing_ids ), '%d' ) );
-	$rows = $wpdb->get_results(
+	$rows = $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only names of the fixed list of columns above.
 		$wpdb->prepare(
-			"SELECT {$select_sql}
-			FROM {$table}
-			WHERE story_id IN ({$placeholders})",
+			'SELECT ' . $select_sql // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only names of the fixed list of columns above.
+			. "
+			FROM {$wpdb->prefix}fictop_story_search_index
+			WHERE story_id IN (" . implode( ',', array_fill( 0, count( $missing_ids ), '%d' ) ) . ')',
 			$missing_ids
 		),
 		ARRAY_A
@@ -147,37 +147,37 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 				continue;
 			}
 			$cache[ $sid ] = array(
-				'story_title'           => sanitize_text_field( (string) ( $row['story_title'] ?? '' ) ),
-				'story_slug'            => sanitize_title( (string) ( $row['story_slug'] ?? '' ) ),
-				'story_summary'         => sanitize_textarea_field( (string) ( $row['story_summary'] ?? '' ) ),
-				'author_id'             => absint( $row['author_id'] ?? 0 ),
-				'language_slug'        => sanitize_title( (string) ( $row['language_slug'] ?? '' ) ),
-				'translation_group_id' => absint( $row['translation_group_id'] ?? 0 ),
-				'translation_count'    => absint( $row['translation_count'] ?? 0 ),
-				'published_date'       => sanitize_text_field( (string) ( $row['published_date'] ?? '' ) ),
-				'updated_date'         => sanitize_text_field( (string) ( $row['updated_date'] ?? '' ) ),
-				'chapter_count'        => absint( $row['chapter_count'] ?? 0 ),
-				'word_count'           => absint( $row['word_count'] ?? 0 ),
-				'view_count'           => absint( $row['view_count'] ?? 0 ),
-				'likes_total'          => absint( $row['likes_total'] ?? 0 ),
-				'follow_count'         => absint( $row['follow_count'] ?? 0 ),
-				'rating_avg_total'     => isset( $row['rating_avg_total'] ) && is_numeric( $row['rating_avg_total'] ) ? (float) $row['rating_avg_total'] : 0,
-				'fandom_slugs'         => sanitize_text_field( (string) ( $row['fandom_slugs'] ?? '' ) ),
-				'warning_slugs'        => sanitize_text_field( (string) ( $row['warning_slugs'] ?? '' ) ),
-				'age_rating'           => sanitize_title( (string) ( $row['age_rating'] ?? '' ) ),
-				'genre_names'          => sanitize_text_field( (string) ( $row['genre_names'] ?? '' ) ),
-				'status_name'          => sanitize_text_field( (string) ( $row['status_name'] ?? '' ) ),
-				'coauthor_ids'          => sanitize_text_field( (string) ( $row['coauthor_ids'] ?? '' ) ),
-				'coauthor_names'        => sanitize_text_field( (string) ( $row['coauthor_names'] ?? '' ) ),
-				'coauthor_logins'       => sanitize_text_field( (string) ( $row['coauthor_logins'] ?? '' ) ),
-				'visible_tags'          => sanitize_text_field( (string) ( $row['visible_tags'] ?? '' ) ),
-				'featured_image_id'     => absint( $row['featured_image_id'] ?? 0 ),
-				'author_display_name'   => sanitize_text_field( (string) ( $row['author_display_name'] ?? '' ) ),
-				'author_login'          => sanitize_user( (string) ( $row['author_login'] ?? '' ), true ),
-				'language_name'         => sanitize_text_field( (string) ( $row['language_name'] ?? '' ) ),
-				'language_native_name'  => sanitize_text_field( (string) ( $row['language_native_name'] ?? '' ) ),
-				'warning_names'         => sanitize_text_field( (string) ( $row['warning_names'] ?? '' ) ),
-				'fandom_names'          => sanitize_text_field( (string) ( $row['fandom_names'] ?? '' ) ),
+				'story_title'            => sanitize_text_field( (string) ( $row['story_title'] ?? '' ) ),
+				'story_slug'             => sanitize_title( (string) ( $row['story_slug'] ?? '' ) ),
+				'story_summary'          => sanitize_textarea_field( (string) ( $row['story_summary'] ?? '' ) ),
+				'author_id'              => absint( $row['author_id'] ?? 0 ),
+				'language_slug'          => sanitize_title( (string) ( $row['language_slug'] ?? '' ) ),
+				'translation_group_id'   => absint( $row['translation_group_id'] ?? 0 ),
+				'translation_count'      => absint( $row['translation_count'] ?? 0 ),
+				'published_date'         => sanitize_text_field( (string) ( $row['published_date'] ?? '' ) ),
+				'updated_date'           => sanitize_text_field( (string) ( $row['updated_date'] ?? '' ) ),
+				'chapter_count'          => absint( $row['chapter_count'] ?? 0 ),
+				'word_count'             => absint( $row['word_count'] ?? 0 ),
+				'view_count'             => absint( $row['view_count'] ?? 0 ),
+				'likes_total'            => absint( $row['likes_total'] ?? 0 ),
+				'follow_count'           => absint( $row['follow_count'] ?? 0 ),
+				'rating_avg_total'       => isset( $row['rating_avg_total'] ) && is_numeric( $row['rating_avg_total'] ) ? (float) $row['rating_avg_total'] : 0,
+				'fandom_slugs'           => sanitize_text_field( (string) ( $row['fandom_slugs'] ?? '' ) ),
+				'warning_slugs'          => sanitize_text_field( (string) ( $row['warning_slugs'] ?? '' ) ),
+				'age_rating'             => sanitize_title( (string) ( $row['age_rating'] ?? '' ) ),
+				'genre_names'            => sanitize_text_field( (string) ( $row['genre_names'] ?? '' ) ),
+				'status_name'            => sanitize_text_field( (string) ( $row['status_name'] ?? '' ) ),
+				'coauthor_ids'           => sanitize_text_field( (string) ( $row['coauthor_ids'] ?? '' ) ),
+				'coauthor_names'         => sanitize_text_field( (string) ( $row['coauthor_names'] ?? '' ) ),
+				'coauthor_logins'        => sanitize_text_field( (string) ( $row['coauthor_logins'] ?? '' ) ),
+				'visible_tags'           => sanitize_text_field( (string) ( $row['visible_tags'] ?? '' ) ),
+				'featured_image_id'      => absint( $row['featured_image_id'] ?? 0 ),
+				'author_display_name'    => sanitize_text_field( (string) ( $row['author_display_name'] ?? '' ) ),
+				'author_login'           => sanitize_user( (string) ( $row['author_login'] ?? '' ), true ),
+				'language_name'          => sanitize_text_field( (string) ( $row['language_name'] ?? '' ) ),
+				'language_native_name'   => sanitize_text_field( (string) ( $row['language_native_name'] ?? '' ) ),
+				'warning_names'          => sanitize_text_field( (string) ( $row['warning_names'] ?? '' ) ),
+				'fandom_names'           => sanitize_text_field( (string) ( $row['fandom_names'] ?? '' ) ),
 				'custom_taxonomies_json' => isset( $row['custom_taxonomies_json'] ) ? (string) $row['custom_taxonomies_json'] : '',
 			);
 			if ( $cache[ $sid ]['translation_group_id'] > 0 ) {
@@ -192,17 +192,17 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 	$translation_cache = $GLOBALS['fictop_story_card_translation_cache'];
 
 	$translation_group_ids = array_values( array_unique( array_filter( array_map( 'absint', $translation_group_ids ) ) ) );
-	$missing_group_ids = array();
+	$missing_group_ids     = array();
 	foreach ( $translation_group_ids as $group_id ) {
 		if ( ! array_key_exists( $group_id, $translation_cache ) ) {
-			$missing_group_ids[] = $group_id;
+			$missing_group_ids[]            = $group_id;
 			$translation_cache[ $group_id ] = array();
 		}
 	}
 
 	if ( ! empty( $missing_group_ids ) ) {
 		if ( ! in_array( 'translation_group_id', (array) $available_columns, true ) || ! in_array( 'story_status', (array) $available_columns, true ) ) {
-			$GLOBALS['fictop_story_card_index_cache'] = $cache;
+			$GLOBALS['fictop_story_card_index_cache']       = $cache;
 			$GLOBALS['fictop_story_card_translation_cache'] = $translation_cache;
 			return;
 		}
@@ -222,15 +222,15 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		}
 		$translation_select_sql = implode( ', ', $translation_select_columns );
 
-		$group_placeholders = implode( ',', array_fill( 0, count( $missing_group_ids ), '%d' ) );
 		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$translation_rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT {$translation_select_sql}
-				FROM {$table}
+				'SELECT ' . $translation_select_sql // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Only the fixed names of columns above.
+				. "
+				FROM {$wpdb->prefix}fictop_story_search_index
 				WHERE story_status = 'publish'
-				  AND translation_group_id IN ({$group_placeholders})
-				ORDER BY translation_group_id ASC, view_count DESC, story_id ASC",
+				  AND translation_group_id IN (" . implode( ',', array_fill( 0, count( $missing_group_ids ), '%d' ) ) . ')
+				ORDER BY translation_group_id ASC, view_count DESC, story_id ASC',
 				$missing_group_ids
 			),
 			ARRAY_A
@@ -239,7 +239,7 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		if ( is_array( $translation_rows ) ) {
 			foreach ( $translation_rows as $translation_row ) {
 				$group_id = absint( $translation_row['translation_group_id'] ?? 0 );
-				$sid = absint( $translation_row['story_id'] ?? 0 );
+				$sid      = absint( $translation_row['story_id'] ?? 0 );
 				if ( ! $group_id || ! $sid ) {
 					continue;
 				}
@@ -255,7 +255,7 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 		}
 	}
 
-	$GLOBALS['fictop_story_card_index_cache'] = $cache;
+	$GLOBALS['fictop_story_card_index_cache']       = $cache;
 	$GLOBALS['fictop_story_card_translation_cache'] = $translation_cache;
 }
 
@@ -298,37 +298,37 @@ function fictop_preload_story_card_index_data( $story_ids ) {
 function fictop_get_story_card_index_data( $story_id ) {
 	$story_id = absint( $story_id );
 	$defaults = array(
-		'story_title'           => '',
-		'story_slug'            => '',
-		'story_summary'         => '',
-		'author_id'             => 0,
-		'language_slug'        => '',
-		'translation_group_id' => 0,
-		'translation_count'    => 0,
-		'published_date'       => '',
-		'updated_date'         => '',
-		'chapter_count'        => 0,
-		'word_count'           => 0,
-		'view_count'           => 0,
-		'likes_total'          => 0,
-		'follow_count'         => 0,
-		'rating_avg_total'     => 0,
-		'fandom_slugs'         => '',
-		'warning_slugs'        => '',
-		'age_rating'           => '',
-		'genre_names'          => '',
-		'status_name'          => '',
-		'coauthor_ids'          => '',
-		'coauthor_names'        => '',
-		'coauthor_logins'       => '',
-		'visible_tags'          => '',
-		'featured_image_id'     => 0,
-		'author_display_name'   => '',
-		'author_login'          => '',
-		'language_name'         => '',
-		'language_native_name'  => '',
-		'warning_names'         => '',
-		'fandom_names'          => '',
+		'story_title'            => '',
+		'story_slug'             => '',
+		'story_summary'          => '',
+		'author_id'              => 0,
+		'language_slug'          => '',
+		'translation_group_id'   => 0,
+		'translation_count'      => 0,
+		'published_date'         => '',
+		'updated_date'           => '',
+		'chapter_count'          => 0,
+		'word_count'             => 0,
+		'view_count'             => 0,
+		'likes_total'            => 0,
+		'follow_count'           => 0,
+		'rating_avg_total'       => 0,
+		'fandom_slugs'           => '',
+		'warning_slugs'          => '',
+		'age_rating'             => '',
+		'genre_names'            => '',
+		'status_name'            => '',
+		'coauthor_ids'           => '',
+		'coauthor_names'         => '',
+		'coauthor_logins'        => '',
+		'visible_tags'           => '',
+		'featured_image_id'      => 0,
+		'author_display_name'    => '',
+		'author_login'           => '',
+		'language_name'          => '',
+		'language_native_name'   => '',
+		'warning_names'          => '',
+		'fandom_names'           => '',
 		'custom_taxonomies_json' => '',
 	);
 
@@ -410,7 +410,7 @@ function fictop_story_card_format_language_label( $language_slug ) {
 
 	if ( class_exists( 'Fictop_Languages' ) && Fictop_Languages::is_enabled() ) {
 		$language = Fictop_Languages::get_by_slug( $language_slug );
-		$name = is_array( $language ) ? trim( (string) ( $language['name'] ?? '' ) ) : '';
+		$name     = is_array( $language ) ? trim( (string) ( $language['name'] ?? '' ) ) : '';
 		if ( '' !== $name ) {
 			$language_label_cache[ $language_slug ] = $name;
 			return $name;
@@ -465,7 +465,7 @@ function fictop_story_card_format_index_date( $mysql_datetime ) {
  */
 function fictop_story_card_build_story_url( $story_slug, $story_id = 0 ) {
 	$story_slug = sanitize_title( (string) $story_slug );
-	$story_id = absint( $story_id );
+	$story_id   = absint( $story_id );
 
 	if ( '' !== $story_slug && class_exists( 'Fictop_URL_Manager' ) ) {
 		$url_manager = Fictop_URL_Manager::get_instance();
@@ -494,7 +494,7 @@ function fictop_story_card_build_story_url( $story_slug, $story_id = 0 ) {
  * @return array<int,array{story_id:int,language_slug:string,story_slug:string,view_count:int,language_name:string}>
  */
 function fictop_get_story_card_translation_siblings( $story_id, $translation_group_id ) {
-	$story_id = absint( $story_id );
+	$story_id             = absint( $story_id );
 	$translation_group_id = absint( $translation_group_id );
 	if ( ! $story_id || ! $translation_group_id ) {
 		return array();
@@ -502,7 +502,7 @@ function fictop_get_story_card_translation_siblings( $story_id, $translation_gro
 
 	fictop_preload_story_card_index_data( array( $story_id ) );
 
-	$group_rows = $GLOBALS['fictop_story_card_translation_cache'][ $translation_group_id ] ?? array();
+	$group_rows      = $GLOBALS['fictop_story_card_translation_cache'][ $translation_group_id ] ?? array();
 	$cache_was_empty = empty( $group_rows );
 
 	// Check if cache only has the current story (no siblings).
@@ -518,7 +518,6 @@ function fictop_get_story_card_translation_siblings( $story_id, $translation_gro
 	if ( $cache_was_empty || $cache_has_only_self ) {
 		$group_rows = fictop_get_translation_siblings_fallback( $translation_group_id );
 	}
-
 
 	if ( empty( $group_rows ) || ! is_array( $group_rows ) ) {
 		return array();
@@ -571,15 +570,15 @@ function fictop_get_translation_siblings_fallback( $translation_group_id ) {
 	$siblings = array();
 	foreach ( $story_ids as $sibling_id ) {
 		$sibling_id = absint( $sibling_id );
-		$post = get_post( $sibling_id );
+		$post       = get_post( $sibling_id );
 		if ( ! $post || 'publish' !== $post->post_status || 'fanfiction' !== $post->post_type ) {
 			continue;
 		}
 
 		// Get language term.
 		$language_terms = get_the_terms( $sibling_id, 'fictop_language' );
-		$language_slug = '';
-		$language_name = '';
+		$language_slug  = '';
+		$language_name  = '';
 		if ( ! empty( $language_terms ) && ! is_wp_error( $language_terms ) ) {
 			$language_term = reset( $language_terms );
 			$language_slug = $language_term->slug;
@@ -602,9 +601,12 @@ function fictop_get_translation_siblings_fallback( $translation_group_id ) {
 	}
 
 	// Sort by view count descending.
-	usort( $siblings, function( $a, $b ) {
-		return $b['view_count'] - $a['view_count'];
-	} );
+	usort(
+		$siblings,
+		function ( $a, $b ) {
+			return $b['view_count'] - $a['view_count'];
+		}
+	);
 
 	return $siblings;
 }
@@ -621,9 +623,9 @@ function fictop_get_translation_siblings_fallback( $translation_group_id ) {
  * @return string
  */
 function fictop_story_card_build_clean_filter_url( $facet, $value, $custom_taxonomy_slug = '' ) {
-	$facet = sanitize_key( (string) $facet );
-	$value = (string) $value;
-	$value_slug = '';
+	$facet       = sanitize_key( (string) $facet );
+	$value       = (string) $value;
+	$value_slug  = '';
 	$search_text = '';
 	if ( 'search' === $facet ) {
 		$search_text = trim( sanitize_text_field( $value ) );
@@ -631,7 +633,7 @@ function fictop_story_card_build_clean_filter_url( $facet, $value, $custom_taxon
 		$value_slug = sanitize_title( $value );
 	}
 	$custom_taxonomy_slug = sanitize_title( (string) $custom_taxonomy_slug );
-	$base_url = function_exists( 'fictop_get_search_url' ) ? fictop_get_search_url() : '';
+	$base_url             = function_exists( 'fictop_get_search_url' ) ? fictop_get_search_url() : '';
 	if ( '' === $base_url && function_exists( 'fictop_get_story_archive_url' ) ) {
 		$base_url = fictop_get_story_archive_url();
 	}
@@ -722,12 +724,12 @@ function fictop_get_story_cover_html( $story_id, $sizes, $lazy = true ) {
 		$story_title = get_the_title( $story_id );
 	}
 
-	$featured_image_size = 'fictop_story_card_220';
-	$thumb_id = 0;
+	$featured_image_size         = 'fictop_story_card_220';
+	$thumb_id                    = 0;
 	$featured_meta_attachment_id = 0;
-	$featured_image_id = absint( $card_index_data['featured_image_id'] );
-	$featured_image_url = $featured_image_id ? (string) wp_get_attachment_image_url( $featured_image_id, $featured_image_size ) : '';
-	$featured_image_alt = $featured_image_id ? (string) get_post_meta( $featured_image_id, '_wp_attachment_image_alt', true ) : '';
+	$featured_image_id           = absint( $card_index_data['featured_image_id'] );
+	$featured_image_url          = $featured_image_id ? (string) wp_get_attachment_image_url( $featured_image_id, $featured_image_size ) : '';
+	$featured_image_alt          = $featured_image_id ? (string) get_post_meta( $featured_image_id, '_wp_attachment_image_alt', true ) : '';
 	if ( '' === $featured_image_url && $featured_image_id ) {
 		$featured_image_url = (string) wp_get_attachment_image_url( $featured_image_id, 'medium' );
 	}
@@ -836,7 +838,7 @@ function fictop_get_story_card_html( $story_id ) {
 
 	// Story-card metadata comes from search-index preload for table-driven cards.
 	$card_index_data = fictop_get_story_card_index_data( $story_id );
-	$story_title = trim( (string) $card_index_data['story_title'] );
+	$story_title     = trim( (string) $card_index_data['story_title'] );
 	if ( '' === $story_title ) {
 		$story_title = get_the_title( $story_id );
 	}
@@ -854,14 +856,14 @@ function fictop_get_story_card_html( $story_id ) {
 		$author_name = get_the_author_meta( 'display_name', $author_id );
 	}
 	$published_raw = trim( (string) $card_index_data['published_date'] );
-	$updated_raw = trim( (string) $card_index_data['updated_date'] );
+	$updated_raw   = trim( (string) $card_index_data['updated_date'] );
 
 	$story_date = fictop_story_card_format_index_date( $published_raw );
 	if ( '' === $story_date ) {
 		$story_date = get_the_date( '', $story );
 	}
 	$updated_date = fictop_story_card_format_index_date( $updated_raw );
-	$dates = array();
+	$dates        = array();
 	if ( '' !== $story_date ) {
 		$dates[] = array( 'calendar-alt', __( 'Posted', 'fictopolis' ), $story_date );
 	}
@@ -873,17 +875,17 @@ function fictop_get_story_card_html( $story_id ) {
 		$story_excerpt = has_excerpt( $story_id ) ? get_the_excerpt( $story ) : wp_trim_words( $story->post_content, 30 );
 	}
 
-	$status = trim( (string) $card_index_data['status_name'] );
+	$status      = trim( (string) $card_index_data['status_name'] );
 	$status_term = '' !== $status ? get_term_by( 'name', $status, 'fictopolis_status' ) : false;
 	// The color comes from the slug, because the name can be in any language.
-	$status_slug = $status_term ? $status_term->slug : $status;
-	$word_count = absint( $card_index_data['word_count'] );
-	$chapters = absint( $card_index_data['chapter_count'] );
-	$story_views = absint( $card_index_data['view_count'] );
-	$story_likes = absint( $card_index_data['likes_total'] );
-	$story_follows = absint( $card_index_data['follow_count'] );
+	$status_slug      = $status_term ? $status_term->slug : $status;
+	$word_count       = absint( $card_index_data['word_count'] );
+	$chapters         = absint( $card_index_data['chapter_count'] );
+	$story_views      = absint( $card_index_data['view_count'] );
+	$story_likes      = absint( $card_index_data['likes_total'] );
+	$story_follows    = absint( $card_index_data['follow_count'] );
 	$story_rating_avg = isset( $card_index_data['rating_avg_total'] ) && is_numeric( $card_index_data['rating_avg_total'] ) ? (float) $card_index_data['rating_avg_total'] : 0;
-	$word_count_help = sprintf(
+	$word_count_help  = sprintf(
 		/* translators: %s: word count */
 		__( 'Word count: %s', 'fictopolis' ),
 		Fictop_Shortcodes::format_number( $word_count )
@@ -908,7 +910,7 @@ function fictop_get_story_card_html( $story_id ) {
 		__( 'Rating: %s', 'fictopolis' ),
 		number_format_i18n( $story_rating_avg, 1 )
 	);
-	$language_slug = sanitize_title( (string) $card_index_data['language_slug'] );
+	$language_slug  = sanitize_title( (string) $card_index_data['language_slug'] );
 	$language_label = trim( (string) $card_index_data['language_name'] );
 	if ( '' === $language_label ) {
 		$language_label = fictop_story_card_format_language_label( $language_slug );
@@ -919,7 +921,7 @@ function fictop_get_story_card_html( $story_id ) {
 	// Only process translation data if Languages are enabled.
 	if ( $languages_enabled ) {
 		$translation_group_id = absint( $card_index_data['translation_group_id'] );
-		$translation_count = absint( $card_index_data['translation_count'] );
+		$translation_count    = absint( $card_index_data['translation_count'] );
 
 		// Fallback: if search index doesn't have translation data, try fetching directly.
 		if ( 0 === $translation_group_id && class_exists( 'Fictop_Translations' ) && Fictop_Translations::is_enabled() ) {
@@ -930,12 +932,12 @@ function fictop_get_story_card_html( $story_id ) {
 		}
 	} else {
 		$translation_group_id = 0;
-		$translation_count = 0;
+		$translation_count    = 0;
 	}
 	$genre_items = array();
 	foreach ( fictop_story_card_parse_csv_values( $card_index_data['genre_names'] ) as $genre_name ) {
 		$genre_label = trim( sanitize_text_field( (string) $genre_name ) );
-		$genre_slug = sanitize_title( (string) $genre_name );
+		$genre_slug  = sanitize_title( (string) $genre_name );
 		if ( '' === $genre_label || '' === $genre_slug ) {
 			continue;
 		}
@@ -953,7 +955,7 @@ function fictop_get_story_card_html( $story_id ) {
 		if ( '' === $warning_slug ) {
 			continue;
 		}
-		$warning_label = ( isset( $warning_name_parts[ $widx ] ) && '' !== trim( $warning_name_parts[ $widx ] ) )
+		$warning_label   = ( isset( $warning_name_parts[ $widx ] ) && '' !== trim( $warning_name_parts[ $widx ] ) )
 			? trim( $warning_name_parts[ $widx ] )
 			: fictop_story_card_format_slug_label( $warning_slug );
 		$warning_items[] = array(
@@ -970,7 +972,7 @@ function fictop_get_story_card_html( $story_id ) {
 		if ( '' === $fandom_slug ) {
 			continue;
 		}
-		$fandom_label = ( isset( $fandom_name_parts[ $fidx ] ) && '' !== trim( $fandom_name_parts[ $fidx ] ) )
+		$fandom_label   = ( isset( $fandom_name_parts[ $fidx ] ) && '' !== trim( $fandom_name_parts[ $fidx ] ) )
 			? trim( $fandom_name_parts[ $fidx ] )
 			: fictop_story_card_format_slug_label( $fandom_slug );
 		$fandom_items[] = array(
@@ -981,47 +983,47 @@ function fictop_get_story_card_html( $story_id ) {
 	}
 
 	$custom_taxonomy_rows_raw = json_decode( (string) ( $card_index_data['custom_taxonomies_json'] ?? '' ), true );
-	$custom_taxonomy_rows = array();
+	$custom_taxonomy_rows     = array();
 	if ( is_array( $custom_taxonomy_rows_raw ) ) {
 		foreach ( $custom_taxonomy_rows_raw as $custom_row ) {
-		$taxonomy_slug = sanitize_title( (string) ( $custom_row['slug'] ?? '' ) );
-		$taxonomy_label = trim( sanitize_text_field( (string) ( $custom_row['label'] ?? '' ) ) );
-		$is_searchable = ! empty( $custom_row['is_searchable'] );
-		$terms = array();
+			$taxonomy_slug  = sanitize_title( (string) ( $custom_row['slug'] ?? '' ) );
+			$taxonomy_label = trim( sanitize_text_field( (string) ( $custom_row['label'] ?? '' ) ) );
+			$is_searchable  = ! empty( $custom_row['is_searchable'] );
+			$terms          = array();
 
-		foreach ( (array) ( $custom_row['terms'] ?? array() ) as $term_row ) {
-			$term_slug = sanitize_title( (string) ( $term_row['slug'] ?? '' ) );
-			$term_label = trim( sanitize_text_field( (string) ( $term_row['label'] ?? '' ) ) );
-			if ( '' === $term_slug || '' === $term_label ) {
+			foreach ( (array) ( $custom_row['terms'] ?? array() ) as $term_row ) {
+				$term_slug  = sanitize_title( (string) ( $term_row['slug'] ?? '' ) );
+				$term_label = trim( sanitize_text_field( (string) ( $term_row['label'] ?? '' ) ) );
+				if ( '' === $term_slug || '' === $term_label ) {
+					continue;
+				}
+
+				$term_url = '';
+				if ( $is_searchable && '' !== $taxonomy_slug ) {
+					$term_url = fictop_story_card_build_clean_filter_url( 'custom', $term_slug, $taxonomy_slug );
+				}
+
+				$terms[] = array(
+					'slug'  => $term_slug,
+					'label' => $term_label,
+					'url'   => $term_url,
+				);
+			}
+
+			if ( '' === $taxonomy_slug || '' === $taxonomy_label || empty( $terms ) ) {
 				continue;
 			}
 
-			$term_url = '';
-			if ( $is_searchable && '' !== $taxonomy_slug ) {
-				$term_url = fictop_story_card_build_clean_filter_url( 'custom', $term_slug, $taxonomy_slug );
-			}
-
-			$terms[] = array(
-				'slug'  => $term_slug,
-				'label' => $term_label,
-				'url'   => $term_url,
+			$custom_taxonomy_rows[] = array(
+				'slug'          => $taxonomy_slug,
+				'label'         => $taxonomy_label,
+				'is_searchable' => $is_searchable,
+				'terms'         => $terms,
 			);
 		}
-
-		if ( '' === $taxonomy_slug || '' === $taxonomy_label || empty( $terms ) ) {
-			continue;
-		}
-
-		$custom_taxonomy_rows[] = array(
-			'slug'          => $taxonomy_slug,
-			'label'         => $taxonomy_label,
-			'is_searchable' => $is_searchable,
-			'terms'         => $terms,
-		);
-	}
 	}
 	$visible_tag_items = array();
-	$tags_enabled = ! class_exists( 'Fictop_Settings' ) || Fictop_Settings::get_setting( 'enable_tags', true );
+	$tags_enabled      = ! class_exists( 'Fictop_Settings' ) || Fictop_Settings::get_setting( 'enable_tags', true );
 	if ( $tags_enabled ) {
 		$visible_tags = fictop_story_card_parse_csv_values( (string) $card_index_data['visible_tags'] );
 		if ( empty( $visible_tags ) && function_exists( 'fictop_get_visible_tags' ) ) {
@@ -1037,14 +1039,14 @@ function fictop_get_story_card_html( $story_id ) {
 		$visible_tag_items = array_values( array_unique( $visible_tag_items ) );
 	}
 
-	$age_badge = '';
+	$age_badge   = '';
 	$highest_age = sanitize_title( (string) $card_index_data['age_rating'] );
 	if ( '' !== $highest_age ) {
 		$highest_age_label = fictop_get_age_display_label( $highest_age, true );
 		if ( '' !== $highest_age_label ) {
-			$highest_age_class = fictop_get_age_badge_class( $highest_age );
+			$highest_age_class    = fictop_get_age_badge_class( $highest_age );
 			$highest_age_modifier = function_exists( 'fictop_get_badge_age_modifier_class' ) ? fictop_get_badge_age_modifier_class( $highest_age_class ) : 'is-age-18-plus';
-			$age_badge = sprintf(
+			$age_badge            = sprintf(
 				'<span class="fictop-badge fictop-badge--age %1$s" aria-label="%2$s">%3$s</span>',
 				esc_attr( $highest_age_modifier ),
 				/* translators: %s: age rating */
@@ -1054,23 +1056,23 @@ function fictop_get_story_card_html( $story_id ) {
 		}
 	}
 
-	$coauthor_ids_str = (string) $card_index_data['coauthor_ids'];
-	$coauthor_names = (string) $card_index_data['coauthor_names'];
-	$coauthor_logins = (string) $card_index_data['coauthor_logins'];
+	$coauthor_ids_str    = (string) $card_index_data['coauthor_ids'];
+	$coauthor_names      = (string) $card_index_data['coauthor_names'];
+	$coauthor_logins     = (string) $card_index_data['coauthor_logins'];
 	$coauthor_links_html = '';
-	$members_base_url = trim( (string) fictop_get_page_url( 'members' ) );
-	$members_base_url = '' !== $members_base_url ? trailingslashit( $members_base_url ) : '';
+	$members_base_url    = trim( (string) fictop_get_page_url( 'members' ) );
+	$members_base_url    = '' !== $members_base_url ? trailingslashit( $members_base_url ) : '';
 
 	if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() && '' !== $coauthor_ids_str && '' !== $coauthor_names ) {
-		$coauthor_ids        = array_values( array_filter( array_map( 'absint', explode( ',', $coauthor_ids_str ) ) ) );
-		$coauthor_name_parts = array_values( array_filter( array_map( 'trim', explode( ',', $coauthor_names ) ) ) );
+		$coauthor_ids         = array_values( array_filter( array_map( 'absint', explode( ',', $coauthor_ids_str ) ) ) );
+		$coauthor_name_parts  = array_values( array_filter( array_map( 'trim', explode( ',', $coauthor_names ) ) ) );
 		$coauthor_login_parts = array_values( array_map( 'trim', explode( ',', $coauthor_logins ) ) );
-		$coauthor_links      = array();
-		$max = min( count( $coauthor_ids ), count( $coauthor_name_parts ) );
+		$coauthor_links       = array();
+		$max                  = min( count( $coauthor_ids ), count( $coauthor_name_parts ) );
 
 		for ( $i = 0; $i < $max; $i++ ) {
-			$coauthor_login = isset( $coauthor_login_parts[ $i ] ) ? sanitize_user( $coauthor_login_parts[ $i ], true ) : '';
-			$coauthor_url   = ( '' !== $coauthor_login && '' !== $members_base_url )
+			$coauthor_login   = isset( $coauthor_login_parts[ $i ] ) ? sanitize_user( $coauthor_login_parts[ $i ], true ) : '';
+			$coauthor_url     = ( '' !== $coauthor_login && '' !== $members_base_url )
 				? $members_base_url . rawurlencode( $coauthor_login ) . '/'
 				: fictop_get_user_profile_url( $coauthor_ids[ $i ] );
 			$coauthor_links[] = '<a href="' . esc_url( $coauthor_url ) . '">' . esc_html( $coauthor_name_parts[ $i ] ) . '</a>';
@@ -1083,13 +1085,12 @@ function fictop_get_story_card_html( $story_id ) {
 
 	$translation_siblings = fictop_get_story_card_translation_siblings( $story_id, $translation_group_id );
 
-
-	$translation_links = array();
+	$translation_links          = array();
 	$seen_translation_languages = array();
 	foreach ( $translation_siblings as $sibling ) {
 		$sibling_language_slug = sanitize_title( (string) ( $sibling['language_slug'] ?? '' ) );
-		$sibling_story_id = absint( $sibling['story_id'] ?? 0 );
-		$sibling_url = fictop_story_card_build_story_url( (string) ( $sibling['story_slug'] ?? '' ), $sibling_story_id );
+		$sibling_story_id      = absint( $sibling['story_id'] ?? 0 );
+		$sibling_url           = fictop_story_card_build_story_url( (string) ( $sibling['story_slug'] ?? '' ), $sibling_story_id );
 
 		// Fallback to permalink if URL builder fails.
 		if ( '' === $sibling_url && $sibling_story_id > 0 ) {
@@ -1105,8 +1106,8 @@ function fictop_get_story_card_html( $story_id ) {
 		if ( '' === $sibling_language_slug && $sibling_story_id > 0 ) {
 			$lang_terms = get_the_terms( $sibling_story_id, 'fictop_language' );
 			if ( ! empty( $lang_terms ) && ! is_wp_error( $lang_terms ) ) {
-				$lang_term = reset( $lang_terms );
-				$sibling_language_slug = $lang_term->slug;
+				$lang_term                = reset( $lang_terms );
+				$sibling_language_slug    = $lang_term->slug;
 				$sibling['language_name'] = $lang_term->name;
 			}
 		}
@@ -1120,14 +1121,14 @@ function fictop_get_story_card_html( $story_id ) {
 			continue;
 		}
 		$seen_translation_languages[ $sibling_language_slug ] = true;
-		$sibling_lang_name   = trim( (string) ( $sibling['language_name'] ?? '' ) );
-		$translation_links[] = array(
+		$sibling_lang_name                                    = trim( (string) ( $sibling['language_name'] ?? '' ) );
+		$translation_links[]                                  = array(
 			'label' => '' !== $sibling_lang_name ? $sibling_lang_name : fictop_story_card_format_language_label( $sibling_language_slug ),
 			'url'   => $sibling_url,
 		);
 	}
 
-	$author_login = sanitize_user( (string) $card_index_data['author_login'], true );
+	$author_login       = sanitize_user( (string) $card_index_data['author_login'], true );
 	$author_profile_url = ( '' !== $author_login && '' !== $members_base_url )
 		? $members_base_url . rawurlencode( $author_login ) . '/'
 		: fictop_get_user_profile_url( $author_id );
@@ -1145,7 +1146,7 @@ function fictop_get_story_card_html( $story_id ) {
 	?>
 	<?php if ( Fictop_Display::shows( 'list', 'cover' ) ) : ?>
 		<a class="search-story-card-cover" href="<?php echo esc_url( $story_url ); ?>" tabindex="-1" aria-hidden="true">
-			<?php echo fictop_get_story_cover_html( $story_id, '(max-width: 600px) 45vw, 220px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo fictop_get_story_cover_html( $story_id, '(max-width: 600px) 45vw, 220px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		</a>
 	<?php endif; ?>
 	<?php
@@ -1202,10 +1203,10 @@ function fictop_get_story_card_html( $story_id ) {
 		</h2>
 
 		<p class="search-story-card-byline">
-			<?php echo fictop_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo fictop_get_author_avatar_or_icon( $author_id, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 			<a href="<?php echo esc_url( $author_profile_url ); ?>"><?php echo esc_html( $author_name ); ?></a><?php echo $coauthor_links_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 			<?php if ( ! empty( $fandom_items ) && $lists_use_rows && $shows['fandoms'] ) : ?>
-				<span class="search-story-card-byline-fandoms"><?php echo fictop_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="search-story-card-byline-fandoms"><?php echo fictop_story_card_build_links( $fandom_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></span>
 			<?php endif; ?>
 		</p>
 
@@ -1268,7 +1269,7 @@ function fictop_get_story_card_html( $story_id ) {
 	<?php endif; ?>
 	<?php if ( ! empty( $warning_items ) && Fictop_Display::shows( 'list', 'warnings' ) ) : ?>
 		<p class="search-story-card-line">
-			<span class="dashicons dashicons-warning" aria-hidden="true"></span><?php esc_html_e( 'Warnings', 'fictopolis' ); ?>: <?php echo fictop_story_card_build_links( $warning_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span class="dashicons dashicons-warning" aria-hidden="true"></span><?php esc_html_e( 'Warnings', 'fictopolis' ); ?>: <?php echo fictop_story_card_build_links( $warning_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		</p>
 	<?php endif; ?>
 	<?php if ( $languages_enabled && Fictop_Display::shows( 'list', 'language' ) ) : ?>
@@ -1279,24 +1280,24 @@ function fictop_get_story_card_html( $story_id ) {
 		);
 		?>
 		<p class="search-story-card-line" title="<?php esc_attr_e( 'Language', 'fictopolis' ); ?>">
-			<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Language', 'fictopolis' ); ?>: </span><?php echo fictop_story_card_build_links( array( $language_item ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Language', 'fictopolis' ); ?>: </span><?php echo fictop_story_card_build_links( array( $language_item ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		</p>
 	<?php endif; ?>
 	<?php if ( ( ! empty( $translation_links ) || ( $translation_group_id && $translation_count > 0 ) ) && Fictop_Display::shows( 'list', 'translations' ) ) : ?>
 		<p class="search-story-card-line">
-			<span class="dashicons dashicons-translation" aria-hidden="true"></span><?php esc_html_e( 'Translations', 'fictopolis' ); ?>: <?php echo ! empty( $translation_links ) ? fictop_story_card_build_links( $translation_links ) : absint( $translation_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span class="dashicons dashicons-translation" aria-hidden="true"></span><?php esc_html_e( 'Translations', 'fictopolis' ); ?>: <?php echo ! empty( $translation_links ) ? fictop_story_card_build_links( $translation_links ) : absint( $translation_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		</p>
 	<?php endif; ?>
 	<dl class="fictop-facts">
 		<?php foreach ( Fictop_Display::shows( 'list', 'custom' ) ? $custom_taxonomy_rows : array() as $custom_taxonomy_row ) : ?>
 			<div>
 				<dt><?php echo esc_html( $custom_taxonomy_row['label'] ); ?></dt>
-				<dd><?php echo fictop_story_card_build_links( $custom_taxonomy_row['terms'], ! empty( $custom_taxonomy_row['is_searchable'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
+				<dd><?php echo fictop_story_card_build_links( $custom_taxonomy_row['terms'], ! empty( $custom_taxonomy_row['is_searchable'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?></dd>
 			</div>
 		<?php endforeach; ?>
 	</dl>
 	<?php
-	$details     = ob_get_clean();
+	$details = ob_get_clean();
 	// The rating has another place in the window, so only the words are compared.
 	$head_texts  = preg_replace( '/\s+/', '', array_map( 'wp_strip_all_tags', $heads ) );
 	$has_details = '' !== trim( wp_strip_all_tags( $details ) ) || $head_texts['card'] !== $head_texts['details'];

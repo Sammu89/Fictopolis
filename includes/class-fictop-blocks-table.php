@@ -101,7 +101,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 				'post_status'    => 'any',
 				'fields'         => 'ids',
 				'posts_per_page' => 1,
-				'meta_query'     => array(
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- A list of the admin screens, with pages.
 					array(
 						'key'   => $meta_key,
 						'value' => '1',
@@ -127,7 +127,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 			array(
 				'status'     => 'spam',
 				'count'      => true,
-				'meta_query' => array(
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- A list of the admin screens, with pages.
 					array(
 						'key'   => 'fictop_moderation_action',
 						'value' => 'spam',
@@ -235,16 +235,16 @@ class Fictop_Blocks_Table extends WP_List_Table {
 	 * @return void
 	 */
 	public function prepare_items() {
-		$columns  = $this->get_columns();
-		$hidden   = array();
-		$sortable = $this->get_sortable_columns();
+		$columns               = $this->get_columns();
+		$hidden                = array();
+		$sortable              = $this->get_sortable_columns();
 		$this->_column_headers = array( $columns, $hidden, $sortable );
 
 		$per_page     = 20;
 		$current_page = $this->get_pagenum();
 		$offset       = ( $current_page - 1 ) * $per_page;
 
-		$results = $this->get_items_for_current_type( $offset, $per_page );
+		$results     = $this->get_items_for_current_type( $offset, $per_page );
 		$this->items = isset( $results['items'] ) ? $results['items'] : array();
 		$total_items = isset( $results['total'] ) ? (int) $results['total'] : 0;
 
@@ -325,14 +325,14 @@ class Fictop_Blocks_Table extends WP_List_Table {
 				'post_status'    => 'any',
 				'posts_per_page' => $per_page,
 				'offset'         => $offset,
-				'meta_query'     => array(
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- A list of the admin screens, with pages.
 					array(
 						'key'   => $meta_key,
 						'value' => '1',
 					),
 				),
 				'orderby'        => 'meta_value_num',
-				'meta_key'       => '_fictop_blocked_timestamp',
+				'meta_key'       => '_fictop_blocked_timestamp', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- A list of the admin screens, with pages.
 				'order'          => 'DESC',
 				'no_found_rows'  => false,
 			)
@@ -343,14 +343,14 @@ class Fictop_Blocks_Table extends WP_List_Table {
 			foreach ( $query->posts as $post ) {
 				$target_type = ( 'fictopolis_story' === $post->post_type ) ? 'story' : 'chapter';
 				$items[]     = array(
-					'post_id'          => $post->ID,
-					'post'             => $post,
-					'author_id'        => absint( $post->post_author ),
-					'blocked_by'       => $this->get_latest_block_actor( $target_type, $post->ID ),
-					'block_reason'     => get_post_meta( $post->ID, '_fictop_block_reason', true ),
-					'block_reason_text'=> get_post_meta( $post->ID, '_fictop_block_reason_text', true ),
-					'blocked_at'       => get_post_meta( $post->ID, '_fictop_blocked_timestamp', true ),
-					'target_type'      => $target_type,
+					'post_id'           => $post->ID,
+					'post'              => $post,
+					'author_id'         => absint( $post->post_author ),
+					'blocked_by'        => $this->get_latest_block_actor( $target_type, $post->ID ),
+					'block_reason'      => get_post_meta( $post->ID, '_fictop_block_reason', true ),
+					'block_reason_text' => get_post_meta( $post->ID, '_fictop_block_reason_text', true ),
+					'blocked_at'        => get_post_meta( $post->ID, '_fictop_blocked_timestamp', true ),
+					'target_type'       => $target_type,
 				);
 			}
 		}
@@ -380,7 +380,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 				'offset'     => $offset,
 				'orderby'    => 'comment_date_gmt',
 				'order'      => 'DESC',
-				'meta_query' => array(
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- A list of the admin screens, with pages.
 					array(
 						'key'   => 'fictop_moderation_action',
 						'value' => 'spam',
@@ -423,7 +423,7 @@ class Fictop_Blocks_Table extends WP_List_Table {
 		$actions = ( 'story' === $target_type )
 			? array( 'block_manual', 'block_ban', 'block_rule' )
 			: array( 'chapter_block_manual', 'chapter_block_ban', 'chapter_block_rule' );
-		$logs = Fictop_Moderation_Log::get_logs(
+		$logs    = Fictop_Moderation_Log::get_logs(
 			array(
 				'target_type' => $target_type,
 				'target_id'   => absint( $target_id ),

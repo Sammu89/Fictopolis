@@ -91,16 +91,21 @@ class Fictop_Moderation_Stamps {
 
 		// Check if content actually changed
 		if ( $post_before->post_title === $post_after->post_title &&
-		     $post_before->post_content === $post_after->post_content &&
-		     $post_before->post_status === $post_after->post_status ) {
+			$post_before->post_content === $post_after->post_content &&
+			$post_before->post_status === $post_after->post_status ) {
 			return; // No actual changes
 		}
 
 		// Add moderation stamp
-		self::add_stamp( $post_id, 'edited', $current_user_id, array(
-			'previous_status' => $post_before->post_status,
-			'new_status'      => $post_after->post_status,
-		) );
+		self::add_stamp(
+			$post_id,
+			'edited',
+			$current_user_id,
+			array(
+				'previous_status' => $post_before->post_status,
+				'new_status'      => $post_after->post_status,
+			)
+		);
 	}
 
 	/**
@@ -255,11 +260,16 @@ class Fictop_Moderation_Stamps {
 		}
 
 		// Log deletion to post meta (can't use comment meta as comment will be deleted)
-		self::add_stamp( $post->ID, 'comment_deleted', $current_user_id, array(
-			'comment_id'     => $comment_id,
-			'comment_author' => $comment->comment_author,
-			'comment_date'   => $comment->comment_date,
-		) );
+		self::add_stamp(
+			$post->ID,
+			'comment_deleted',
+			$current_user_id,
+			array(
+				'comment_id'     => $comment_id,
+				'comment_author' => $comment->comment_author,
+				'comment_date'   => $comment->comment_date,
+			)
+		);
 	}
 
 	/**
@@ -363,9 +373,9 @@ class Fictop_Moderation_Stamps {
 		$stamps = array_reverse( $stamps );
 
 		foreach ( $stamps as $stamp ) {
-			$moderator = get_userdata( $stamp['moderator_id'] );
+			$moderator      = get_userdata( $stamp['moderator_id'] );
 			$moderator_name = $moderator ? $moderator->display_name : __( 'Unknown', 'fictopolis' );
-			$action_label = self::get_action_label( $stamp['action'] );
+			$action_label   = self::get_action_label( $stamp['action'] );
 
 			echo '<div class="fictop-stamp">';
 			echo '<div class="fictop-stamp-action">' . esc_html( $action_label ) . '</div>';
@@ -454,13 +464,13 @@ class Fictop_Moderation_Stamps {
 		}
 
 		$moderator_id = get_post_meta( $post_id, 'fictop_last_moderated_by', true );
-		$action = get_post_meta( $post_id, 'fictop_last_moderation_action', true );
+		$action       = get_post_meta( $post_id, 'fictop_last_moderation_action', true );
 
-		$moderator = $moderator_id ? get_userdata( $moderator_id ) : null;
+		$moderator      = $moderator_id ? get_userdata( $moderator_id ) : null;
 		$moderator_name = $moderator ? $moderator->display_name : __( 'Unknown', 'fictopolis' );
-		$action_label = $action ? self::get_action_label( $action ) : __( 'Moderated', 'fictopolis' );
+		$action_label   = $action ? self::get_action_label( $action ) : __( 'Moderated', 'fictopolis' );
 
-		$time_diff = human_time_diff( strtotime( $last_moderated_at ), current_time( 'timestamp' ) );
+		$time_diff = human_time_diff( strtotime( $last_moderated_at ), strtotime( current_time( 'mysql' ) ) );
 
 		echo '<div style="font-size: 12px;">';
 		echo '<strong style="color: #d63638;">' . esc_html( $action_label ) . '</strong><br>';

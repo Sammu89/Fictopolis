@@ -38,7 +38,7 @@ $fictop_part      = 0;
 	<header class="fictop-story-title-row">
 		<h1 class="fictop-title"><?php esc_html_e( 'Edit Series', 'fictopolis' ); ?></h1>
 		<a href="<?php the_permalink(); ?>" class="fictop-button small secondary">
-			<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View Series', 'fictopolis' ), 'dashicons-visibility' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View Series', 'fictopolis' ), 'dashicons-visibility' ) ); ?>
 		</a>
 	</header>
 

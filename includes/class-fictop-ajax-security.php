@@ -62,26 +62,38 @@ class Fictop_AJAX_Security {
 		self::$handlers[ $action ] = array(
 			'callback'      => $callback,
 			'require_login' => $require_login,
-			'options'       => wp_parse_args( $options, array(
-				'rate_limit'     => true,
-				'log_requests'   => true,
-				'check_referer'  => true,
-				'capability'     => 'read',
-			) ),
+			'options'       => wp_parse_args(
+				$options,
+				array(
+					'rate_limit'    => true,
+					'log_requests'  => true,
+					'check_referer' => true,
+					'capability'    => 'read',
+				)
+			),
 		);
 
 		// Register WordPress AJAX hooks
 		if ( $require_login ) {
-			add_action( 'wp_ajax_' . $action, function() use ( $action ) {
-				self::execute_ajax_action( $action );
-			} );
+			add_action(
+				'wp_ajax_' . $action,
+				function () use ( $action ) {
+					self::execute_ajax_action( $action );
+				}
+			);
 		} else {
-			add_action( 'wp_ajax_' . $action, function() use ( $action ) {
-				self::execute_ajax_action( $action );
-			} );
-			add_action( 'wp_ajax_nopriv_' . $action, function() use ( $action ) {
-				self::execute_ajax_action( $action );
-			} );
+			add_action(
+				'wp_ajax_' . $action,
+				function () use ( $action ) {
+					self::execute_ajax_action( $action );
+				}
+			);
+			add_action(
+				'wp_ajax_nopriv_' . $action,
+				function () use ( $action ) {
+					self::execute_ajax_action( $action );
+				}
+			);
 		}
 	}
 
@@ -153,7 +165,8 @@ class Fictop_AJAX_Security {
 			$identifier = self::get_rate_limit_identifier();
 
 			if ( Fictop_Rate_Limit::is_rate_limited( $identifier, $action ) || ( ! is_user_logged_in() && Fictop_Rate_Limit::is_network_rate_limited( $action ) ) ) {
-				$wait_time = Fictop_Rate_Limit::get_wait_time( $identifier, $action ) ?: MINUTE_IN_SECONDS;
+				$wait_time = Fictop_Rate_Limit::get_wait_time( $identifier, $action );
+				$wait_time = $wait_time ? $wait_time : MINUTE_IN_SECONDS;
 
 				self::send_error_response(
 					'rate_limited',
@@ -189,11 +202,14 @@ class Fictop_AJAX_Security {
 			}
 		} catch ( Exception $e ) {
 			// Log error
-			Fictop_Security::log_security_event( 'ajax_exception', array(
-				'action'  => $action,
-				'message' => $e->getMessage(),
-				'trace'   => $e->getTraceAsString(),
-			) );
+			Fictop_Security::log_security_event(
+				'ajax_exception',
+				array(
+					'action'  => $action,
+					'message' => $e->getMessage(),
+					'trace'   => $e->getTraceAsString(),
+				)
+			);
 
 			self::send_error_response(
 				'execution_error',
@@ -212,11 +228,13 @@ class Fictop_AJAX_Security {
 	 * @return void
 	 */
 	public static function send_success_response( $data = array(), $message = '' ) {
-		wp_send_json_success( array(
-			'data'      => $data,
-			'message'   => $message ? $message : __( 'Success', 'fictopolis' ),
-			'timestamp' => current_time( 'mysql' ),
-		) );
+		wp_send_json_success(
+			array(
+				'data'      => $data,
+				'message'   => $message ? $message : __( 'Success', 'fictopolis' ),
+				'timestamp' => current_time( 'mysql' ),
+			)
+		);
 	}
 
 	/**
@@ -231,11 +249,13 @@ class Fictop_AJAX_Security {
 	public static function send_error_response( $error_code, $message, $http_code = 400 ) {
 		status_header( $http_code );
 
-		wp_send_json_error( array(
-			'error_code' => $error_code,
-			'message'    => $message,
-			'timestamp'  => current_time( 'mysql' ),
-		) );
+		wp_send_json_error(
+			array(
+				'error_code' => $error_code,
+				'message'    => $message,
+				'timestamp'  => current_time( 'mysql' ),
+			)
+		);
 	}
 
 	/**
@@ -251,7 +271,7 @@ class Fictop_AJAX_Security {
 
 		// Check required keys
 		foreach ( $required_keys as $key ) {
-			if ( ! isset( $_POST[ $key ] ) ) {
+			if ( ! isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- execute_ajax_action() verifies it before.
 				return new WP_Error(
 					'missing_parameter',
 					sprintf(
@@ -262,13 +282,13 @@ class Fictop_AJAX_Security {
 				);
 			}
 
-			$data[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below.
+			$data[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Sanitized below. execute_ajax_action() verifies it before.
 		}
 
 		// Get optional keys
 		foreach ( $optional_keys as $key ) {
-			if ( isset( $_POST[ $key ] ) ) {
-				$data[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below.
+			if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- execute_ajax_action() verifies it before.
+				$data[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Sanitized below. execute_ajax_action() verifies it before.
 			}
 		}
 
@@ -292,8 +312,8 @@ class Fictop_AJAX_Security {
 
 		$anonymous_uuid = '';
 
-		if ( isset( $_POST['anonymous_uuid'] ) ) {
-			$anonymous_uuid = sanitize_text_field( wp_unslash( $_POST['anonymous_uuid'] ) );
+		if ( isset( $_POST['anonymous_uuid'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- execute_ajax_action() verifies it before.
+			$anonymous_uuid = sanitize_text_field( wp_unslash( $_POST['anonymous_uuid'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- execute_ajax_action() verifies it before.
 		}
 
 		if ( ! empty( $anonymous_uuid ) && preg_match( '/^[a-zA-Z0-9-]{16,128}$/', $anonymous_uuid ) ) {

@@ -31,7 +31,7 @@ class Fictop_Widget_Chapters extends Fictop_Widget {
 	 * @param array $settings Settings.
 	 * @return string HTML.
 	 */
-	protected function get_content( $settings ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	protected function get_content( $settings ) {
 		global $wpdb;
 
 		$chapters = array();

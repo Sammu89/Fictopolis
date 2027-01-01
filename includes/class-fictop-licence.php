@@ -67,37 +67,37 @@ class Fictop_Licence {
 				'description' => __( 'The author retains all rights. No reuse or modification allowed without permission.', 'fictopolis' ),
 				'group'       => 'standalone',
 			),
-			'cc-by'              => array(
+			'cc-by'               => array(
 				'label'       => __( 'CC BY', 'fictopolis' ),
 				'description' => __( 'Credit required. Reuse and modifications allowed. Commercial use allowed.', 'fictopolis' ),
 				'group'       => 'creative-commons',
 			),
-			'cc-by-sa'           => array(
+			'cc-by-sa'            => array(
 				'label'       => __( 'CC BY-SA', 'fictopolis' ),
 				'description' => __( 'Credit required. Modifications allowed. Must keep same licence. Commercial use allowed.', 'fictopolis' ),
 				'group'       => 'creative-commons',
 			),
-			'cc-by-nc'           => array(
+			'cc-by-nc'            => array(
 				'label'       => __( 'CC BY-NC', 'fictopolis' ),
 				'description' => __( 'Credit required. Modifications allowed. No commercial use.', 'fictopolis' ),
 				'group'       => 'creative-commons',
 			),
-			'cc-by-nc-sa'        => array(
+			'cc-by-nc-sa'         => array(
 				'label'       => __( 'CC BY-NC-SA', 'fictopolis' ),
 				'description' => __( 'Credit required. Modifications allowed. Must keep same licence. No commercial use.', 'fictopolis' ),
 				'group'       => 'creative-commons',
 			),
-			'cc-by-nd'           => array(
+			'cc-by-nd'            => array(
 				'label'       => __( 'CC BY-ND', 'fictopolis' ),
 				'description' => __( 'Credit required. No modifications. Commercial use allowed.', 'fictopolis' ),
 				'group'       => 'creative-commons',
 			),
-			'cc-by-nc-nd'        => array(
+			'cc-by-nc-nd'         => array(
 				'label'       => __( 'CC BY-NC-ND', 'fictopolis' ),
 				'description' => __( 'Credit required. No modifications. No commercial use.', 'fictopolis' ),
 				'group'       => 'creative-commons',
 			),
-			'public-domain'      => array(
+			'public-domain'       => array(
 				'label'       => __( 'Public Domain / CC0', 'fictopolis' ),
 				'description' => __( 'No rights reserved. Anyone can use, modify, or distribute this work for any purpose.', 'fictopolis' ),
 				'group'       => 'standalone',

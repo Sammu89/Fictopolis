@@ -131,7 +131,7 @@ class Fictop_Wizard {
 		add_action( 'current_screen', array( $this, 'set_wizard_page_title_early' ) );
 
 		// Set admin page title for wizard to prevent deprecation warnings
-		add_filter( 'admin_title', array( $this, 'set_wizard_admin_title' ), 10, 2 );
+		add_filter( 'admin_title', array( $this, 'set_wizard_admin_title' ) );
 
 		// AJAX handlers
 		add_action( 'wp_ajax_fictop_wizard_save_step', array( $this, 'ajax_save_step' ) );
@@ -165,9 +165,9 @@ class Fictop_Wizard {
 		);
 
 		// Set title immediately when registering the page
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
+		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			global $title;
-			$title = __( 'Setup Wizard', 'fictopolis' );
+			$title = __( 'Setup Wizard', 'fictopolis' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
 		}
 	}
 
@@ -178,11 +178,11 @@ class Fictop_Wizard {
 	 * @return void
 	 */
 	public function set_wizard_page_title_very_early() {
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
+		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			global $title, $parent_file, $submenu_file;
-			$title = __( 'Setup Wizard', 'fictopolis' );
-			$parent_file = '';
-			$submenu_file = 'fictop-setup-wizard';
+			$title        = __( 'Setup Wizard', 'fictopolis' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
+			$parent_file  = ''; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
+			$submenu_file = 'fictop-setup-wizard'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
 		}
 	}
 
@@ -190,15 +190,14 @@ class Fictop_Wizard {
 	 * Set page title early before admin-header.php runs
 	 *
 	 * @since 1.0.0
-	 * @param object $screen Current screen object.
 	 * @return void
 	 */
-	public function set_wizard_page_title_early( $screen ) {
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
+	public function set_wizard_page_title_early() {
+		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			global $title, $parent_file, $submenu_file;
-			$title = __( 'Setup Wizard', 'fictopolis' );
-			$parent_file = '';
-			$submenu_file = 'fictop-setup-wizard';
+			$title        = __( 'Setup Wizard', 'fictopolis' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
+			$parent_file  = ''; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
+			$submenu_file = 'fictop-setup-wizard'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
 		}
 	}
 
@@ -207,11 +206,10 @@ class Fictop_Wizard {
 	 *
 	 * @since 1.0.0
 	 * @param string $admin_title The page title.
-	 * @param string $title The title tag content.
 	 * @return string Modified admin title.
 	 */
-	public function set_wizard_admin_title( $admin_title, $title ) {
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
+	public function set_wizard_admin_title( $admin_title ) {
+		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			return __( 'Setup Wizard', 'fictopolis' ) . ' - ' . get_bloginfo( 'name' );
 		}
 		return $admin_title;
@@ -235,7 +233,7 @@ class Fictop_Wizard {
 		}
 
 		// Skip if current page is already the wizard
-		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) {
+		if ( isset( $_GET['page'] ) && 'fictop-setup-wizard' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			return;
 		}
 	}
@@ -278,19 +276,19 @@ class Fictop_Wizard {
 			'fictop-wizard',
 			'fictopWizard',
 			array(
-				'ajax_url'                    => admin_url( 'admin-ajax.php' ),
-				'admin_url'                   => admin_url(),
-				'home_url'                    => home_url(),
-				'nonce'                       => wp_create_nonce( 'fictop_wizard_nonce' ),
-				'current_step'                => $this->get_current_step(),
-				'total_steps'                 => $this->total_steps,
-				'completion_stages'           => $this->get_completion_stages(),
-				'strings'                     => array(
-					'error'           => __( 'An error occurred. Please try again.', 'fictopolis' ),
-					'saving'          => __( 'Saving...', 'fictopolis' ),
-					'completing'      => __( 'Completing setup...', 'fictopolis' ),
-					'success'         => __( 'Settings saved successfully!', 'fictopolis' ),
-					'complete_setup'  => __( 'Complete Setup', 'fictopolis' ),
+				'ajax_url'          => admin_url( 'admin-ajax.php' ),
+				'admin_url'         => admin_url(),
+				'home_url'          => home_url(),
+				'nonce'             => wp_create_nonce( 'fictop_wizard_nonce' ),
+				'current_step'      => $this->get_current_step(),
+				'total_steps'       => $this->total_steps,
+				'completion_stages' => $this->get_completion_stages(),
+				'strings'           => array(
+					'error'          => __( 'An error occurred. Please try again.', 'fictopolis' ),
+					'saving'         => __( 'Saving...', 'fictopolis' ),
+					'completing'     => __( 'Completing setup...', 'fictopolis' ),
+					'success'        => __( 'Settings saved successfully!', 'fictopolis' ),
+					'complete_setup' => __( 'Complete Setup', 'fictopolis' ),
 				),
 			)
 		);
@@ -303,8 +301,8 @@ class Fictop_Wizard {
 	 * @return int Current step number.
 	 */
 	private function get_current_step() {
-		if ( isset( $_GET['step'] ) ) {
-			$step = absint( $_GET['step'] );
+		if ( isset( $_GET['step'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses which step shows.
+			$step = absint( $_GET['step'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses which step shows.
 			return ( $step >= 1 && $step <= $this->total_steps ) ? $step : 1;
 		}
 		return 1;
@@ -387,15 +385,15 @@ class Fictop_Wizard {
 		global $title, $parent_file, $admin_title, $hook_suffix;
 
 		// Set all possible WordPress admin page variables
-		$title = __( 'Setup Wizard', 'fictopolis' );
-		$admin_title = __( 'Setup Wizard', 'fictopolis' );
-		$parent_file = '';
-		$hook_suffix = 'admin_page_fictop-setup-wizard';
+		$title       = __( 'Setup Wizard', 'fictopolis' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
+		$admin_title = __( 'Setup Wizard', 'fictopolis' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- This screen is not in the menu, so WordPress does not fill them in.
+		$parent_file = ''; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
+		$hook_suffix = 'admin_page_fictop-setup-wizard'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This screen is not in the menu, so WordPress does not fill them in.
 
 		// Check if wizard already completed and pages exist
 		$wizard_completed = get_option( 'fictop_wizard_completed', false );
-		$all_pages_exist = $this->all_pages_exist();
-		$force_run = isset( $_GET['force'] ) && 'true' === $_GET['force'];
+		$all_pages_exist  = $this->all_pages_exist();
+		$force_run        = isset( $_GET['force'] ) && 'true' === $_GET['force']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses which step shows.
 
 		// Show choice screen if wizard was completed and pages exist, unless forced
 		if ( $wizard_completed && $all_pages_exist && ! $force_run ) {
@@ -467,14 +465,14 @@ class Fictop_Wizard {
 		</div>
 		<?php
 	}
-/**
- * Render choice screen for re-activation
- *
- * @since 1.0.0
- * @return void
- */
+	/**
+	 * Render choice screen for re-activation
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
 	private function render_choice_screen() {
-	?>
+		?>
 	<div class="wrap fictop-wizard-wrap">
 		<h1><?php esc_html_e( 'Setup Wizard', 'fictopolis' ); ?></h1>
 			<div class="fictop-wizard-choice" style="max-width: 600px; margin: 40px auto; text-align: center;">
@@ -486,8 +484,8 @@ class Fictop_Wizard {
 			<div class="fictop-wizard-choice-buttons" style="margin-top: 30px;"><a href="<?php echo esc_url( admin_url( 'admin.php?page=fictopolis-settings' ) ); ?>" class="button button-primary button-hero"><?php esc_html_e( 'Go to Settings', 'fictopolis' ); ?></a> <a href="<?php echo esc_url( admin_url( 'admin.php?page=fictop-setup-wizard&force=true&step=1' ) ); ?>" class="button button-secondary button-hero"><?php esc_html_e( 'Run Wizard Again', 'fictopolis' ); ?></a></div>
 		</div>
 	</div>
-	<?php
-}
+		<?php
+	}
 
 	/**
 	 * Render step content
@@ -585,13 +583,15 @@ class Fictop_Wizard {
 	private function render_user_roles_step() {
 		// Get all WordPress users (excluding current user)
 		$current_user_id = get_current_user_id();
-		$users = get_users( array(
-			'exclude' => array( $current_user_id ),
-			'orderby' => 'display_name',
-		) );
+		$users           = get_users(
+			array(
+				'exclude' => array( $current_user_id ),
+				'orderby' => 'display_name',
+			)
+		);
 
 		$assigned_moderators = get_option( 'fictop_wizard_moderators', array() );
-		$assigned_admins = get_option( 'fictop_wizard_admins', array() );
+		$assigned_admins     = get_option( 'fictop_wizard_admins', array() );
 		?>
 		<form id="fictop-wizard-form-step-3" class="fictop-wizard-form">
 			<?php wp_nonce_field( 'fictop_wizard_step_3', 'fictop_wizard_nonce_step_3' ); ?>
@@ -638,7 +638,7 @@ class Fictop_Wizard {
 						<tbody>
 							<?php foreach ( $users as $user ) : ?>
 								<?php
-								$is_admin_choice = in_array( $user->ID, $assigned_admins, true );
+								$is_admin_choice     = in_array( $user->ID, $assigned_admins, true );
 								$is_moderator_choice = ! $is_admin_choice && in_array( $user->ID, $assigned_moderators, true );
 								?>
 								<tr>
@@ -693,25 +693,25 @@ class Fictop_Wizard {
 	 * @return void
 	 */
 	private function render_taxonomy_terms_step() {
-		$settings = get_option( Fictop_Settings::OPTION_NAME, array() );
-		$draft = get_option( 'fictop_wizard_draft', array() );
-		$step_4 = isset( $draft['step_4'] ) && is_array( $draft['step_4'] ) ? $draft['step_4'] : array();
-		$enable_fandoms = isset( $settings['enable_fandom_classification'] ) ? (bool) $settings['enable_fandom_classification'] : true;
-		$enable_warnings = isset( $settings['enable_warnings'] ) ? (bool) $settings['enable_warnings'] : true;
-		$enable_languages = isset( $settings['enable_language_classification'] ) ? (bool) $settings['enable_language_classification'] : true;
-		$enable_coauthors = array_key_exists( 'enable_coauthors', $step_4 )
+		$settings           = get_option( Fictop_Settings::OPTION_NAME, array() );
+		$draft              = get_option( 'fictop_wizard_draft', array() );
+		$step_4             = isset( $draft['step_4'] ) && is_array( $draft['step_4'] ) ? $draft['step_4'] : array();
+		$enable_fandoms     = isset( $settings['enable_fandom_classification'] ) ? (bool) $settings['enable_fandom_classification'] : true;
+		$enable_warnings    = isset( $settings['enable_warnings'] ) ? (bool) $settings['enable_warnings'] : true;
+		$enable_languages   = isset( $settings['enable_language_classification'] ) ? (bool) $settings['enable_language_classification'] : true;
+		$enable_coauthors   = array_key_exists( 'enable_coauthors', $step_4 )
 			? (bool) $step_4['enable_coauthors']
 			: true;
-		$enable_licence = array_key_exists( 'enable_licence', $step_4 )
+		$enable_licence     = array_key_exists( 'enable_licence', $step_4 )
 			? (bool) $step_4['enable_licence']
 			: ( isset( $settings['enable_licence'] ) ? (bool) $settings['enable_licence'] : false );
-		$enable_dislikes = array_key_exists( 'enable_dislikes', $step_4 )
+		$enable_dislikes    = array_key_exists( 'enable_dislikes', $step_4 )
 			? (bool) $step_4['enable_dislikes']
 			: ( isset( $settings['enable_dislikes'] ) ? (bool) $settings['enable_dislikes'] : false );
-		$create_samples = array_key_exists( 'create_samples', $step_4 )
+		$create_samples     = array_key_exists( 'create_samples', $step_4 )
 			? (bool) $step_4['create_samples']
 			: true;
-		$allow_sexual = isset( $settings['allow_sexual_content'] ) ? (bool) $settings['allow_sexual_content'] : false;
+		$allow_sexual       = isset( $settings['allow_sexual_content'] ) ? (bool) $settings['allow_sexual_content'] : false;
 		$allow_pornographic = isset( $settings['allow_pornographic_content'] ) ? (bool) $settings['allow_pornographic_content'] : false;
 		?>
 		<form id="fictop-wizard-form-step-4" class="fictop-wizard-form">
@@ -860,7 +860,7 @@ class Fictop_Wizard {
 	 */
 	private function render_configuration_synthesis() {
 		// Get draft data
-		$draft = get_option( 'fictop_wizard_draft', array() );
+		$draft  = get_option( 'fictop_wizard_draft', array() );
 		$step_1 = isset( $draft['step_1'] ) ? $draft['step_1'] : array();
 		$step_2 = isset( $draft['step_2'] ) ? $draft['step_2'] : array();
 		$step_4 = isset( $draft['step_4'] ) ? $draft['step_4'] : array();
@@ -871,7 +871,7 @@ class Fictop_Wizard {
 
 		// Get saved role data (step 3 saves directly)
 		$moderators = get_option( 'fictop_wizard_moderators', array() );
-		$admins = get_option( 'fictop_wizard_admins', array() );
+		$admins     = get_option( 'fictop_wizard_admins', array() );
 		?>
 		<div class="fictop-wizard-synthesis">
 			<p class="description" style="margin-bottom: 15px;">
@@ -1164,7 +1164,8 @@ class Fictop_Wizard {
 				?>
 			</div>
 
-		<?php endif;
+			<?php
+		endif;
 	}
 
 	/**
@@ -1217,10 +1218,12 @@ class Fictop_Wizard {
 			$next_url .= '&force=true';
 		}
 
-		wp_send_json_success( array(
-			'message'  => __( 'Settings saved successfully!', 'fictopolis' ),
-			'next_url' => $next_url,
-		) );
+		wp_send_json_success(
+			array(
+				'message'  => __( 'Settings saved successfully!', 'fictopolis' ),
+				'next_url' => $next_url,
+			)
+		);
 	}
 
 	/**
@@ -1239,22 +1242,22 @@ class Fictop_Wizard {
 		$step_data = array();
 
 		// Page that opens first
-		if ( isset( $_POST['fictop_first_page'] ) ) {
-			$step_data = Fictop_URL_Config::parse_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ), isset( $_POST['fictop_first_page_id'] ) ? absint( $_POST['fictop_first_page_id'] ) : 0 );
+		if ( isset( $_POST['fictop_first_page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+			$step_data = Fictop_URL_Config::parse_first_page( sanitize_text_field( wp_unslash( $_POST['fictop_first_page'] ) ), isset( $_POST['fictop_first_page_id'] ) ? absint( $_POST['fictop_first_page_id'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		}
 
 		// Menu that receives the Fanfiction submenu
-		if ( ! empty( $_POST['fictop_menu_id'] ) ) {
-			$step_data['menu_id'] = absint( $_POST['fictop_menu_id'] );
+		if ( ! empty( $_POST['fictop_menu_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+			$step_data['menu_id'] = absint( $_POST['fictop_menu_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		}
 
-		$accounts = isset( $_POST['fictop_accounts'] ) ? sanitize_key( wp_unslash( $_POST['fictop_accounts'] ) ) : '';
+		$accounts = isset( $_POST['fictop_accounts'] ) ? sanitize_key( wp_unslash( $_POST['fictop_accounts'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		if ( isset( Fictop_Individual_Mode::get_accounts_choices()[ $accounts ] ) ) {
 			$step_data['accounts'] = $accounts;
 		}
 
 		if ( '' !== Fictop_Usage_Statistics::get_endpoint() ) {
-			$step_data['usage_statistics'] = ! empty( $_POST[ Fictop_Usage_Statistics::FIELD ] );
+			$step_data['usage_statistics'] = ! empty( $_POST[ Fictop_Usage_Statistics::FIELD ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		}
 
 		// Save to draft
@@ -1274,9 +1277,9 @@ class Fictop_Wizard {
 		// Get draft
 		$draft = get_option( 'fictop_wizard_draft', array() );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fictop_URL_Schema::from_form() sanitizes it.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Fictop_URL_Schema::from_form() sanitizes it. The AJAX handler that calls it verifies it.
 		$slugs         = Fictop_URL_Schema::from_form( isset( $_POST['fictop_slugs'] ) ? map_deep( wp_unslash( $_POST['fictop_slugs'] ), 'sanitize_text_field' ) : array() );
-		$use_base_slug = ! empty( $_POST['fictop_use_base_slug'] );
+		$use_base_slug = ! empty( $_POST['fictop_use_base_slug'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		$errors        = Fictop_URL_Schema::get_errors( $slugs, $use_base_slug );
 		if ( $errors ) {
 			wp_send_json_error( array( 'message' => implode( ' ', $errors ) ) );
@@ -1329,18 +1332,18 @@ class Fictop_Wizard {
 	private function save_user_roles_step() {
 		// Save moderators
 		$moderators = array();
-		if ( isset( $_POST['fictop_moderators'] ) && is_array( $_POST['fictop_moderators'] ) ) {
-			$moderators = array_map( 'absint', wp_unslash( $_POST['fictop_moderators'] ) );
+		if ( isset( $_POST['fictop_moderators'] ) && is_array( $_POST['fictop_moderators'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+			$moderators = array_map( 'absint', wp_unslash( $_POST['fictop_moderators'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		}
 
 		// Save admins
 		$admins = array();
-		if ( isset( $_POST['fictop_admins'] ) && is_array( $_POST['fictop_admins'] ) ) {
-			$admins = array_map( 'absint', wp_unslash( $_POST['fictop_admins'] ) );
+		if ( isset( $_POST['fictop_admins'] ) && is_array( $_POST['fictop_admins'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+			$admins = array_map( 'absint', wp_unslash( $_POST['fictop_admins'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 		}
 
 		$moderators = array_values( array_unique( array_filter( $moderators ) ) );
-		$admins = array_values( array_unique( array_filter( $admins ) ) );
+		$admins     = array_values( array_unique( array_filter( $admins ) ) );
 		$moderators = array_values( array_diff( $moderators, $admins ) );
 
 		update_option( 'fictop_wizard_moderators', $moderators );
@@ -1363,14 +1366,14 @@ class Fictop_Wizard {
 		$step_data = array();
 
 		// Feature toggles
-		$step_data['enable_fandoms'] = isset( $_POST['fictop_enable_fandom_classification'] ) && '1' === $_POST['fictop_enable_fandom_classification'];
-		$step_data['enable_warnings'] = isset( $_POST['fictop_enable_warnings'] ) && '1' === $_POST['fictop_enable_warnings'];
-		$step_data['enable_languages'] = isset( $_POST['fictop_enable_language_classification'] ) && '1' === $_POST['fictop_enable_language_classification'];
-		$step_data['enable_coauthors'] = isset( $_POST['fictop_enable_coauthors'] ) && '1' === $_POST['fictop_enable_coauthors'];
-		$step_data['enable_dislikes'] = isset( $_POST['fictop_enable_dislikes'] ) && '1' === $_POST['fictop_enable_dislikes'];
-		$step_data['enable_licence'] = isset( $_POST['fictop_enable_licence'] ) && '1' === $_POST['fictop_enable_licence'];
-		$step_data['allow_sexual'] = $step_data['enable_warnings'] && isset( $_POST['fictop_allow_sexual_content'] ) && '1' === $_POST['fictop_allow_sexual_content'];
-		$step_data['allow_pornographic'] = $step_data['enable_warnings'] && isset( $_POST['fictop_allow_pornographic_content'] ) && '1' === $_POST['fictop_allow_pornographic_content'];
+		$step_data['enable_fandoms']     = isset( $_POST['fictop_enable_fandom_classification'] ) && '1' === $_POST['fictop_enable_fandom_classification']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['enable_warnings']    = isset( $_POST['fictop_enable_warnings'] ) && '1' === $_POST['fictop_enable_warnings']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['enable_languages']   = isset( $_POST['fictop_enable_language_classification'] ) && '1' === $_POST['fictop_enable_language_classification']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['enable_coauthors']   = isset( $_POST['fictop_enable_coauthors'] ) && '1' === $_POST['fictop_enable_coauthors']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['enable_dislikes']    = isset( $_POST['fictop_enable_dislikes'] ) && '1' === $_POST['fictop_enable_dislikes']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['enable_licence']     = isset( $_POST['fictop_enable_licence'] ) && '1' === $_POST['fictop_enable_licence']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['allow_sexual']       = $step_data['enable_warnings'] && isset( $_POST['fictop_allow_sexual_content'] ) && '1' === $_POST['fictop_allow_sexual_content']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
+		$step_data['allow_pornographic'] = $step_data['enable_warnings'] && isset( $_POST['fictop_allow_pornographic_content'] ) && '1' === $_POST['fictop_allow_pornographic_content']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 
 		// Pornographic content requires sexual content
 		if ( $step_data['allow_pornographic'] ) {
@@ -1378,7 +1381,7 @@ class Fictop_Wizard {
 		}
 
 		// Sample stories toggle
-		$step_data['create_samples'] = isset( $_POST['fictop_create_samples'] ) && '1' === $_POST['fictop_create_samples'];
+		$step_data['create_samples'] = isset( $_POST['fictop_create_samples'] ) && '1' === $_POST['fictop_create_samples']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The AJAX handler that calls it verifies it.
 
 		// Save to draft
 		$draft['step_4'] = $step_data;
@@ -1506,17 +1509,19 @@ class Fictop_Wizard {
 			wp_send_json_success();
 
 		} catch ( Exception $e ) {
-			wp_send_json_error( array(
-				'message' => sprintf(
+			wp_send_json_error(
+				array(
+					'message' => sprintf(
 					/* translators: %s: error message */
-					__( 'Wizard completion failed: %s', 'fictopolis' ),
-					$e->getMessage()
-				),
-				'details' => array(
-					__( 'Check the WordPress debug log for more details.', 'fictopolis' ),
-					$e->getFile() . ' on line ' . $e->getLine(),
-				),
-			) );
+						__( 'Wizard completion failed: %s', 'fictopolis' ),
+						$e->getMessage()
+					),
+					'details' => array(
+						__( 'Check the WordPress debug log for more details.', 'fictopolis' ),
+						$e->getFile() . ' on line ' . $e->getLine(),
+					),
+				)
+			);
 		}
 	}
 
@@ -1569,10 +1574,12 @@ class Fictop_Wizard {
 				}
 			}
 
-			wp_send_json_error( array(
-				'message' => $page_result['message'],
-				'details' => $error_details,
-			) );
+			wp_send_json_error(
+				array(
+					'message' => $page_result['message'],
+					'details' => $error_details,
+				)
+			);
 		}
 
 		if ( class_exists( 'Fictop_Homepage_State' ) ) {
@@ -1599,10 +1606,10 @@ class Fictop_Wizard {
 		$this->flush_rewrite_rules();
 
 		$gates_passed = true;
-		$gate_errors = array();
+		$gate_errors  = array();
 
 		// Check if user chose "no base slug" mode in step 2 (use_base_slug is set in URL settings step)
-		$step_2 = isset( $draft['step_2'] ) && is_array( $draft['step_2'] ) ? $draft['step_2'] : array();
+		$step_2        = isset( $draft['step_2'] ) && is_array( $draft['step_2'] ) ? $draft['step_2'] : array();
 		$use_base_slug = isset( $step_2['use_base_slug'] )
 			? (int) $step_2['use_base_slug']
 			: (int) get_option( 'fictop_use_base_slug', 1 );
@@ -1619,7 +1626,7 @@ class Fictop_Wizard {
 
 		$actual_base_slug = sanitize_title( (string) get_option( 'fictop_base_slug', '' ) );
 		if ( $expected_base_slug !== $actual_base_slug ) {
-			$gates_passed = false;
+			$gates_passed  = false;
 			$gate_errors[] = sprintf(
 				/* translators: 1: expected slug, 2: current slug */
 				__( 'Base slug mismatch: expected "%1$s", got "%2$s"', 'fictopolis' ),
@@ -1630,26 +1637,28 @@ class Fictop_Wizard {
 
 		if ( class_exists( 'Fictop_Homepage_State' ) ) {
 			$is_in_sync = Fictop_Homepage_State::is_wp_front_page_in_sync();
-			$state = Fictop_Homepage_State::get_current_state();
-			$target = Fictop_Homepage_State::resolve_wp_front_page_target( $state );
+			$state      = Fictop_Homepage_State::get_current_state();
+			$target     = Fictop_Homepage_State::resolve_wp_front_page_target( $state );
 
-			if ( ! $is_in_sync && $state['use_base_slug'] == 0 ) {
-				$gates_passed = false;
+			if ( ! $is_in_sync && 0 === (int) $state['use_base_slug'] ) {
+				$gates_passed  = false;
 				$gate_errors[] = __( 'Homepage settings do not match expected configuration', 'fictopolis' );
 			}
 		}
 
 		if ( ! $this->all_pages_exist() ) {
-			$gates_passed = false;
+			$gates_passed  = false;
 			$gate_errors[] = __( 'Some required pages are missing or not visible', 'fictopolis' );
 		}
 
 		// Check if all gates passed
 		if ( ! $gates_passed ) {
-			wp_send_json_error( array(
-				'message' => __( 'Setup verification failed. Please review the configuration.', 'fictopolis' ),
-				'details' => $gate_errors,
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Setup verification failed. Please review the configuration.', 'fictopolis' ),
+					'details' => $gate_errors,
+				)
+			);
 		}
 
 		update_option( 'fictop_wizard_completed', true );
@@ -1669,10 +1678,12 @@ class Fictop_Wizard {
 		$completion_time = current_time( 'mysql' );
 		update_option( 'fictop_wizard_completed_at', $completion_time );
 
-		wp_send_json_success( array(
-			'message'      => __( 'Setup completed successfully! Redirecting...', 'fictopolis' ),
-			'redirect_url' => admin_url( 'admin.php?page=fictopolis' ),
-		) );
+		wp_send_json_success(
+			array(
+				'message'      => __( 'Setup completed successfully! Redirecting...', 'fictopolis' ),
+				'redirect_url' => admin_url( 'admin.php?page=fictopolis' ),
+			)
+		);
 	}
 
 	/**
@@ -1689,10 +1700,10 @@ class Fictop_Wizard {
 
 		$step_4 = isset( $draft['step_4'] ) && is_array( $draft['step_4'] ) ? $draft['step_4'] : array();
 
-		$enable_fandoms = array_key_exists( 'enable_fandoms', $step_4 )
+		$enable_fandoms   = array_key_exists( 'enable_fandoms', $step_4 )
 			? (bool) $step_4['enable_fandoms']
 			: ( class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_fandom_classification', true ) : true );
-		$enable_warnings = array_key_exists( 'enable_warnings', $step_4 )
+		$enable_warnings  = array_key_exists( 'enable_warnings', $step_4 )
 			? (bool) $step_4['enable_warnings']
 			: ( class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_warnings', true ) : true );
 		$enable_languages = array_key_exists( 'enable_languages', $step_4 )
@@ -1831,15 +1842,13 @@ class Fictop_Wizard {
 
 		// Get selected users
 		$moderators = get_option( 'fictop_wizard_moderators', array() );
-		$admins = get_option( 'fictop_wizard_admins', array() );
+		$admins     = get_option( 'fictop_wizard_admins', array() );
 
 		// Assign moderator role
 		foreach ( $moderators as $user_id ) {
 			$user = get_user_by( 'id', $user_id );
 			if ( $user && ! in_array( $user_id, $admins, true ) ) { // Don't assign moderator if also admin
 				$user->add_role( 'fictopolis_moderator' );
-			} elseif ( ! $user ) {
-			} elseif ( in_array( $user_id, $admins, true ) ) {
 			}
 		}
 
@@ -1962,7 +1971,7 @@ class Fictop_Wizard {
 			return 0;
 		}
 
-		$file_contents = file_get_contents( $source_path );
+		$file_contents = file_get_contents( $source_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file that comes with the plugin, not an address.
 		if ( false === $file_contents ) {
 			return 0;
 		}
@@ -1972,7 +1981,7 @@ class Fictop_Wizard {
 			return 0;
 		}
 
-		$filetype = wp_check_filetype( wp_basename( $uploaded['file'] ), null );
+		$filetype      = wp_check_filetype( wp_basename( $uploaded['file'] ), null );
 		$attachment_id = wp_insert_attachment(
 			array(
 				'post_mime_type' => ! empty( $filetype['type'] ) ? $filetype['type'] : 'image/jpeg',
@@ -2046,19 +2055,23 @@ class Fictop_Wizard {
 		// --- Get available terms/items ---
 
 		// Genres (WordPress taxonomy)
-		$genre_terms = get_terms( array(
-			'taxonomy'   => 'fictopolis_genre',
-			'hide_empty' => false,
-		) );
+		$genre_terms = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_genre',
+				'hide_empty' => false,
+			)
+		);
 		if ( empty( $genre_terms ) || is_wp_error( $genre_terms ) ) {
 			return;
 		}
 
 		// Statuses (WordPress taxonomy) - Filter to only 'ongoing', 'abandoned', 'hiatus'
-		$all_status_terms = get_terms( array(
-			'taxonomy'   => 'fictopolis_status',
-			'hide_empty' => false,
-		) );
+		$all_status_terms      = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_status',
+				'hide_empty' => false,
+			)
+		);
 		$filtered_status_terms = array();
 		if ( ! empty( $all_status_terms ) && ! is_wp_error( $all_status_terms ) ) {
 			foreach ( $all_status_terms as $term ) {
@@ -2075,12 +2088,12 @@ class Fictop_Wizard {
 		// Check if Fictop_Warnings class exists and get_all method is callable
 		$warnings_available = array();
 		if ( class_exists( 'Fictop_Warnings' ) && method_exists( 'Fictop_Warnings', 'get_all' ) ) {
-			$warnings_all = Fictop_Warnings::get_all( true ); // Get all enabled warnings.
+			$warnings_all       = Fictop_Warnings::get_all( true ); // Get all enabled warnings.
 			$warnings_available = array_values(
 				array_filter(
 					(array) $warnings_all,
-					function( $warning ) {
-						$is_sexual = ! empty( $warning['is_sexual'] );
+					function ( $warning ) {
+						$is_sexual       = ! empty( $warning['is_sexual'] );
 						$is_pornographic = ! empty( $warning['is_pornographic'] );
 						return ! $is_sexual && ! $is_pornographic;
 					}
@@ -2090,10 +2103,10 @@ class Fictop_Wizard {
 
 		// Languages (Custom table)
 		// Check if Fictop_Languages class exists and get_active_languages method is callable
-		$languages_available = array();
+		$languages_available   = array();
 		$esperanto_language_id = null; // Story 2 preferred language.
-		$latin_language_id = null; // Story 1 preferred language.
-		$english_language_id = null; // Story 3 preferred language.
+		$latin_language_id     = null; // Story 1 preferred language.
+		$english_language_id   = null; // Story 3 preferred language.
 		if ( class_exists( 'Fictop_Languages' ) && method_exists( 'Fictop_Languages', 'get_active_languages' ) ) {
 			$languages_available = Fictop_Languages::get_active_languages();
 			// Find Esperanto and Latin IDs.
@@ -2173,25 +2186,27 @@ class Fictop_Wizard {
 
 		// --- Descriptions ---
 		// Lorem ipsum content (keep for Story 1)
-		$lorem_intro = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
-		$lorem_chapter = "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.\n\nUt enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?";
-		$story2_summary = "Ĉi tiu rakonto rakontas mian personan sagao­n pri mia koramiko, kiu dormas kiel anĝelo… sed ronkas kiel furioza besto. Nokte, dum mi provas trovi pacon kaj silenton, li transformiĝas en vivantan motoron, miksitan kun urso kaj rompita traktor­o. Ĉiu nokto estas nova aventuro: ĉu mi sukcesos dormi, aŭ ĉu mi denove migrados al la sofo kun kuseno kaj rezignacio? Amo estas forta, sed liaj ronkoj estas pli fortaj.";
+		$lorem_intro             = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+		$lorem_chapter           = "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.\n\nUt enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?";
+		$story2_summary          = 'Ĉi tiu rakonto rakontas mian personan sagao­n pri mia koramiko, kiu dormas kiel anĝelo… sed ronkas kiel furioza besto. Nokte, dum mi provas trovi pacon kaj silenton, li transformiĝas en vivantan motoron, miksitan kun urso kaj rompita traktor­o. Ĉiu nokto estas nova aventuro: ĉu mi sukcesos dormi, aŭ ĉu mi denove migrados al la sofo kun kuseno kaj rezignacio? Amo estas forta, sed liaj ronkoj estas pli fortaj.';
 		$story2_prologue_content = "En la komenco, estis silento. Bela, fragila silento. Tiu speco de silento, kiu promesas ripozon, revojn, kaj la dolĉan iluzion de ok horoj da dormo. Kaj tiam… li enspiris.\n\nTio ne estis ordinara ronko. Ne. Tio estis la sono de praa estaĵo, vekiĝanta el vintra dormo. La lito tremis. La aero vibris. Ie, najbara hundo ekdubis sian ekziston. Kaj mi, senkulpa animo kun kovrilo ĝis la nazo, komprenis ke mia nokto estis perdita.\n\nĈi tiu estas ne historio pri milito, sed pri bataloj. Ne pri drakoj, sed pri ronkado. Ne pri herooj kun glavoj, sed pri mi, armita nur per orelŝtopiloj, kusenoj, kaj senfina amo. Ĉar kiam oni amas iun, oni akceptas liajn mankojn… eĉ kiam tiuj mankoj sonas kiel demon-urso kun spirproblemoj.\n\nJen komenciĝas mia sagao. La sagao de amo, laceco, kaj noktoj sen kompatemo.";
 		$story2_chapter1_content = "Mi amas mian koramikon. Vere. Dumtage li estas ĉarma, dolĉa, preskaŭ silenta. Sed nokte… nokte li fariĝas porko. Ne metafore. Akustike.\n\nLa momento kiam li endormiĝas estas trompa. Li spiradas trankvile, kvazaŭ li estus sendanĝera estaĵo. Mi pensas: “Jen, ĉi-nokte mi dormos.” Naiva eraro. Post kvin minutoj venas la unua ronko. Profunda. Malseka. Decidema. La speco de sono, kiun vi atendus en farmo je la tria matene.\n\nMi provas ignori ĝin. Mi turniĝas. Mi metas kusenon super la kapon. Nenio helpas. La ronkoj venas en ondoj: foje rapidaj, foje longaj, foje kun paŭzo tiel longa ke mi pensas li mortis… ĝis li subite eksplodas per ronko kiu preskaŭ rompas la liton.\n\nMi rigardas lin dormantan, tute feliĉan, dum mi kalkulas minutojn ĝis la sunleviĝo. Amo estas pacienco, oni diras. Sed neniu avertis min, ke amo ankaŭ estas dormi apud porko kun supernatura pulmo-kapacito.\n\nKaj tiel finiĝas mia unua nokta batalo. Spoiler: ĝi ne estos la lasta.";
-		$story3_title = 'The Saga of My Snoring Partner';
-		$story3_summary = "This story tells my personal saga about my boyfriend, who sleeps like an angel... but snores like a furious beast. At night, while I try to find peace and silence, he turns into a living engine mixed with a bear and a broken tractor. Every night is a new adventure: will I manage to sleep, or will I migrate to the couch again with a pillow and resignation? Love is strong, but his snores are stronger.";
+		$story3_title            = 'The Saga of My Snoring Partner';
+		$story3_summary          = 'This story tells my personal saga about my boyfriend, who sleeps like an angel... but snores like a furious beast. At night, while I try to find peace and silence, he turns into a living engine mixed with a bear and a broken tractor. Every night is a new adventure: will I manage to sleep, or will I migrate to the couch again with a pillow and resignation? Love is strong, but his snores are stronger.';
 		$story3_prologue_content = "In the beginning, there was silence. Beautiful, fragile silence. The kind of silence that promises rest, dreams, and the sweet illusion of eight hours of sleep. And then... he inhaled.\n\nThat was not an ordinary snore. No. It was the sound of a primordial creature waking from hibernation. The bed trembled. The air vibrated. Somewhere, a neighbor's dog questioned its own existence. And I, an innocent soul with the blanket up to my nose, understood that my night was lost.\n\nThis is not a story about war, but about battles. Not about dragons, but about snoring. Not about heroes with swords, but about me, armed only with earplugs, pillows, and endless love. Because when you love someone, you accept their flaws... even when those flaws sound like a demon bear with breathing problems.\n\nHere begins my saga. The saga of love, exhaustion, and merciless nights.";
-		$story3_chapter1_title = 'My Boyfriend Snores Like a Pig';
+		$story3_chapter1_title   = 'My Boyfriend Snores Like a Pig';
 		$story3_chapter1_content = "I love my boyfriend. Truly. During the day he is charming, sweet, almost silent. But at night... at night he becomes a pig. Not metaphorically. Acoustically.\n\nThe moment he falls asleep is deceptive. He breathes peacefully, as if he were a harmless creature. I think: \"Tonight, I will sleep.\" Naive mistake. Five minutes later comes the first snore. Deep. Wet. Determined. The kind of sound you would expect on a farm at three in the morning.\n\nI try to ignore it. I turn over. I put a pillow over my head. Nothing helps. The snores come in waves: sometimes fast, sometimes long, sometimes with a pause so long that I think he died... until he suddenly explodes with a snore that almost breaks the bed.\n\nI watch him sleeping, completely happy, while I count minutes until sunrise. Love is patience, they say. But no one warned me that love also means sleeping beside a pig with supernatural lung capacity.\n\nAnd so ends my first nightly battle. Spoiler: it will not be the last.";
 
-		$story1_id = wp_insert_post( array(
-			'post_title'   => 'Lorem Ipsum',
-			'post_content' => $lorem_intro, // Keep original Lorem Ipsum.
-			'post_excerpt' => $lorem_intro, // Story intro UI and search summary read from excerpt.
-			'post_status'  => 'publish',
-			'post_type'    => 'fictopolis_story',
-			'post_author'  => $current_user_id,
-		) );
+		$story1_id = wp_insert_post(
+			array(
+				'post_title'   => 'Lorem Ipsum',
+				'post_content' => $lorem_intro, // Keep original Lorem Ipsum.
+				'post_excerpt' => $lorem_intro, // Story intro UI and search summary read from excerpt.
+				'post_status'  => 'publish',
+				'post_type'    => 'fictopolis_story',
+				'post_author'  => $current_user_id,
+			)
+		);
 
 		if ( ! is_wp_error( $story1_id ) && $story1_id > 0 ) {
 			// Set status taxonomy
@@ -2227,14 +2242,16 @@ class Fictop_Wizard {
 			);
 
 			// Chapter 1 (Published)
-			$chapter1_id = wp_insert_post( array(
-				'post_title'   => '1 - De Initio Verborum',
-				'post_content' => $lorem_chapter,
-				'post_status'  => 'publish',
-				'post_type'    => 'fictopolis_chapter',
-				'post_parent'  => $story1_id,
-				'post_author'  => $current_user_id,
-			) );
+			$chapter1_id = wp_insert_post(
+				array(
+					'post_title'   => '1 - De Initio Verborum',
+					'post_content' => $lorem_chapter,
+					'post_status'  => 'publish',
+					'post_type'    => 'fictopolis_chapter',
+					'post_parent'  => $story1_id,
+					'post_author'  => $current_user_id,
+				)
+			);
 
 			if ( ! is_wp_error( $chapter1_id ) && $chapter1_id > 0 ) {
 				update_post_meta( $chapter1_id, '_fictop_chapter_type', 'chapter' );
@@ -2242,14 +2259,16 @@ class Fictop_Wizard {
 			}
 
 			// Chapter 2 (Draft)
-			$chapter2_id = wp_insert_post( array(
-				'post_title'   => '2 - Fragmenta Sine Sensu',
-				'post_content' => $lorem_chapter,
-				'post_status'  => 'draft',
-				'post_type'    => 'fictopolis_chapter',
-				'post_parent'  => $story1_id,
-				'post_author'  => $current_user_id,
-			) );
+			$chapter2_id = wp_insert_post(
+				array(
+					'post_title'   => '2 - Fragmenta Sine Sensu',
+					'post_content' => $lorem_chapter,
+					'post_status'  => 'draft',
+					'post_type'    => 'fictopolis_chapter',
+					'post_parent'  => $story1_id,
+					'post_author'  => $current_user_id,
+				)
+			);
 
 			if ( ! is_wp_error( $chapter2_id ) && $chapter2_id > 0 ) {
 				update_post_meta( $chapter2_id, '_fictop_chapter_type', 'chapter' );
@@ -2261,14 +2280,16 @@ class Fictop_Wizard {
 			}
 		}
 
-		$story2_id = wp_insert_post( array(
-			'post_title'   => 'La Sagao de Mia Ronkanta Kunulo',
-			'post_content' => $story2_summary,
-			'post_excerpt' => $story2_summary,
-			'post_status'  => 'publish',
-			'post_type'    => 'fictopolis_story',
-			'post_author'  => $current_user_id,
-		) );
+		$story2_id = wp_insert_post(
+			array(
+				'post_title'   => 'La Sagao de Mia Ronkanta Kunulo',
+				'post_content' => $story2_summary,
+				'post_excerpt' => $story2_summary,
+				'post_status'  => 'publish',
+				'post_type'    => 'fictopolis_story',
+				'post_author'  => $current_user_id,
+			)
+		);
 
 		if ( ! is_wp_error( $story2_id ) && $story2_id > 0 ) {
 			// Set status taxonomy
@@ -2314,14 +2335,16 @@ class Fictop_Wizard {
 			$shared_chapter_featured_image_id  = 0;
 
 			// Prologue (Published, NO TITLE - blank title)
-			$prologue_id = wp_insert_post( array(
-				'post_title'   => '', // Blank title as requested
-				'post_content' => $story2_prologue_content,
-				'post_status'  => 'publish',
-				'post_type'    => 'fictopolis_chapter',
-				'post_parent'  => $story2_id,
-				'post_author'  => $current_user_id,
-			) );
+			$prologue_id = wp_insert_post(
+				array(
+					'post_title'   => '', // Blank title as requested
+					'post_content' => $story2_prologue_content,
+					'post_status'  => 'publish',
+					'post_type'    => 'fictopolis_chapter',
+					'post_parent'  => $story2_id,
+					'post_author'  => $current_user_id,
+				)
+			);
 
 			if ( ! is_wp_error( $prologue_id ) && $prologue_id > 0 ) {
 				update_post_meta( $prologue_id, '_fictop_chapter_type', 'prologue' );
@@ -2336,14 +2359,16 @@ class Fictop_Wizard {
 			}
 
 			// Chapter 1 (Published)
-			$chapter1_s2_id = wp_insert_post( array(
-				'post_title'   => 'Mia koramiko ronkas kiel porko', // "My boyfriend snores like a pig" in Esperanto
-				'post_content' => $story2_chapter1_content,
-				'post_status'  => 'publish',
-				'post_type'    => 'fictopolis_chapter',
-				'post_parent'  => $story2_id,
-				'post_author'  => $current_user_id,
-			) );
+			$chapter1_s2_id = wp_insert_post(
+				array(
+					'post_title'   => 'Mia koramiko ronkas kiel porko', // "My boyfriend snores like a pig" in Esperanto
+					'post_content' => $story2_chapter1_content,
+					'post_status'  => 'publish',
+					'post_type'    => 'fictopolis_chapter',
+					'post_parent'  => $story2_id,
+					'post_author'  => $current_user_id,
+				)
+			);
 
 			if ( ! is_wp_error( $chapter1_s2_id ) && $chapter1_s2_id > 0 ) {
 				update_post_meta( $chapter1_s2_id, '_fictop_chapter_type', 'chapter' );
@@ -2361,14 +2386,16 @@ class Fictop_Wizard {
 				Fictop_Search_Index::update_index( $story2_id );
 			}
 
-			$story3_id = wp_insert_post( array(
-				'post_title'   => $story3_title,
-				'post_content' => $story3_summary,
-				'post_excerpt' => $story3_summary,
-				'post_status'  => 'publish',
-				'post_type'    => 'fictopolis_story',
-				'post_author'  => $current_user_id,
-			) );
+			$story3_id = wp_insert_post(
+				array(
+					'post_title'   => $story3_title,
+					'post_content' => $story3_summary,
+					'post_excerpt' => $story3_summary,
+					'post_status'  => 'publish',
+					'post_type'    => 'fictopolis_story',
+					'post_author'  => $current_user_id,
+				)
+			);
 
 			if ( ! is_wp_error( $story3_id ) && $story3_id > 0 ) {
 				$this->assign_sample_featured_image( $story3_id, $shared_story_featured_image_id );
@@ -2429,14 +2456,16 @@ class Fictop_Wizard {
 				);
 
 				// Prologue (Published, blank title, translated content).
-				$prologue3_id = wp_insert_post( array(
-					'post_title'   => '',
-					'post_content' => $story3_prologue_content,
-					'post_status'  => 'publish',
-					'post_type'    => 'fictopolis_chapter',
-					'post_parent'  => $story3_id,
-					'post_author'  => $current_user_id,
-				) );
+				$prologue3_id = wp_insert_post(
+					array(
+						'post_title'   => '',
+						'post_content' => $story3_prologue_content,
+						'post_status'  => 'publish',
+						'post_type'    => 'fictopolis_chapter',
+						'post_parent'  => $story3_id,
+						'post_author'  => $current_user_id,
+					)
+				);
 
 				if ( ! is_wp_error( $prologue3_id ) && $prologue3_id > 0 ) {
 					update_post_meta( $prologue3_id, '_fictop_chapter_type', 'prologue' );
@@ -2445,14 +2474,16 @@ class Fictop_Wizard {
 				}
 
 				// Chapter 1 (Published, translated title/content).
-				$chapter1_s3_id = wp_insert_post( array(
-					'post_title'   => $story3_chapter1_title,
-					'post_content' => $story3_chapter1_content,
-					'post_status'  => 'publish',
-					'post_type'    => 'fictopolis_chapter',
-					'post_parent'  => $story3_id,
-					'post_author'  => $current_user_id,
-				) );
+				$chapter1_s3_id = wp_insert_post(
+					array(
+						'post_title'   => $story3_chapter1_title,
+						'post_content' => $story3_chapter1_content,
+						'post_status'  => 'publish',
+						'post_type'    => 'fictopolis_chapter',
+						'post_parent'  => $story3_id,
+						'post_author'  => $current_user_id,
+					)
+				);
 
 				if ( ! is_wp_error( $chapter1_s3_id ) && $chapter1_s3_id > 0 ) {
 					update_post_meta( $chapter1_s3_id, '_fictop_chapter_type', 'chapter' );

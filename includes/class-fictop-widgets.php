@@ -131,22 +131,14 @@ class Fictop_Widgets {
 			static function () use ( $order, $count, $author_id ) {
 				global $wpdb;
 
-				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $order is one of the columns above.
-				return $wpdb->get_results(
-					$wpdb->prepare(
-						"SELECT i.story_id, i.author_id, i.view_count, i.comment_count, i.rating_avg_total, i.follow_count, i.chapter_count, i.published_date
+				$sql = "SELECT i.story_id, i.author_id, i.view_count, i.comment_count, i.rating_avg_total, i.follow_count, i.chapter_count, i.published_date
 						FROM {$wpdb->prefix}fictop_story_search_index i
 						LEFT JOIN {$wpdb->postmeta} b ON b.post_id = i.story_id AND b.meta_key = '_fictop_story_blocked' AND b.meta_value NOT IN ( '', '0' )
 						WHERE i.story_status = 'publish' AND b.meta_id IS NULL AND ( %d = 0 OR i.author_id = %d ) AND ( '{$order}' = 'published_date' OR %d > 0 OR i.{$order} > 0 )
 						ORDER BY i.{$order} DESC, i.view_count DESC, i.story_id DESC
-						LIMIT %d",
-						$author_id,
-						$author_id,
-						$author_id,
-						$count
-					)
-				);
-				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+						LIMIT %d";
+
+				return $wpdb->get_results( $wpdb->prepare( $sql, $author_id, $author_id, $author_id, $count ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- $order is one of the columns above.
 			},
 			Fictop_Cache::SHORT
 		);

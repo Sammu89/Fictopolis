@@ -279,34 +279,38 @@ class Fictop_Shortcodes_Author {
 		}
 
 		// Use cached total words (15 minute cache - EXTREME bottleneck with triple nested loop)
-		$cache_key = Fictop_Cache::get_key( 'user', 'total_words', $author_id );
+		$cache_key   = Fictop_Cache::get_key( 'user', 'total_words', $author_id );
 		$total_words = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $author_id ) {
+			function () use ( $author_id ) {
 				// Get all stories by author
-				$stories = get_posts( array(
-					'post_type'      => 'fictopolis_story',
-					'author'         => $author_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+				$stories = get_posts(
+					array(
+						'post_type'      => 'fictopolis_story',
+						'author'         => $author_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
 
 				$total_words = 0;
 
 				foreach ( $stories as $story_id ) {
-					$chapters = get_posts( array(
-						'post_type'      => 'fictopolis_chapter',
-						'post_parent'    => $story_id,
-						'post_status'    => 'publish',
-						'posts_per_page' => -1,
-						'fields'         => 'ids',
-					) );
+					$chapters = get_posts(
+						array(
+							'post_type'      => 'fictopolis_chapter',
+							'post_parent'    => $story_id,
+							'post_status'    => 'publish',
+							'posts_per_page' => -1,
+							'fields'         => 'ids',
+						)
+					);
 
 					foreach ( $chapters as $chapter_id ) {
-						$content = get_post_field( 'post_content', $chapter_id );
-						$content = wp_strip_all_tags( $content );
-						$word_count = fictop_count_words( $content );
+						$content      = get_post_field( 'post_content', $chapter_id );
+						$content      = wp_strip_all_tags( $content );
+						$word_count   = fictop_count_words( $content );
 						$total_words += $word_count;
 					}
 				}
@@ -365,47 +369,52 @@ class Fictop_Shortcodes_Author {
 		}
 
 		// Use cached average rating (1 hour cache)
-		$cache_key = Fictop_Cache::get_key( 'user', 'average_rating', $author_id );
+		$cache_key      = Fictop_Cache::get_key( 'user', 'average_rating', $author_id );
 		$average_rating = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $author_id ) {
+			function () use ( $author_id ) {
 				global $wpdb;
 
 				// Get all stories by this author
-				$stories = get_posts( array(
-					'post_type'      => 'fictopolis_story',
-					'author'         => $author_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+				$stories = get_posts(
+					array(
+						'post_type'      => 'fictopolis_story',
+						'author'         => $author_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
 
 				if ( empty( $stories ) ) {
 					return 0;
 				}
 
 				// Get all chapters for these stories
-				$chapters = get_posts( array(
-					'post_type'      => 'fictopolis_chapter',
-					'post_parent__in' => $stories,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+				$chapters = get_posts(
+					array(
+						'post_type'       => 'fictopolis_chapter',
+						'post_parent__in' => $stories,
+						'post_status'     => 'publish',
+						'posts_per_page'  => -1,
+						'fields'          => 'ids',
+					)
+				);
 
 				if ( empty( $chapters ) ) {
 					return 0;
 				}
 
 				// Get average rating from unified interactions table
-				$chapter_ids  = array_map( 'absint', $chapters );
-				$placeholders = implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) );
+				$chapter_ids = array_map( 'absint', $chapters );
 
-				$average = $wpdb->get_var( $wpdb->prepare(
-					"SELECT AVG(value) FROM {$wpdb->prefix}fictop_interactions
-					WHERE interaction_type = 'rating' AND chapter_id IN ($placeholders)",
-					$chapter_ids
-				) );
+				$average = $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT AVG(value) FROM {$wpdb->prefix}fictop_interactions
+					WHERE interaction_type = 'rating' AND chapter_id IN (" . implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) ) . ')',
+						$chapter_ids
+					)
+				);
 
 				return $average ? floatval( $average ) : 0;
 			},
@@ -418,9 +427,9 @@ class Fictop_Shortcodes_Author {
 
 		// Display as stars or number
 		if ( 'stars' === $atts['display'] ) {
-			$output = '<span class="author-average-rating author-rating-stars">';
+			$output     = '<span class="author-average-rating author-rating-stars">';
 			$full_stars = floor( $average_rating );
-			$half_star = ( $average_rating - $full_stars ) >= 0.5;
+			$half_star  = ( $average_rating - $full_stars ) >= 0.5;
 
 			for ( $i = 0; $i < $full_stars; $i++ ) {
 				$output .= '<span class="star star-full">&#9733;</span>';
@@ -504,7 +513,7 @@ class Fictop_Shortcodes_Author {
 			return '';
 		}
 
-		$paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
+		$paged      = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
 		$query_args = array(
 			'post_type'      => 'fictopolis_story',
 			'post_status'    => 'publish',
@@ -513,7 +522,7 @@ class Fictop_Shortcodes_Author {
 			'paged'          => $paged,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
-			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ),
+			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the stories of one author.
 		);
 
 		$stories = new WP_Query( $query_args );
@@ -523,9 +532,9 @@ class Fictop_Shortcodes_Author {
 		}
 
 		$load_more_key = self::build_load_more_key( 'author-coauthored', $author_id );
-		$output = '<h2>' . esc_html__( 'Co-Authored Stories', 'fictopolis' ) . '</h2>';
-		$output .= '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
-		$preload_ids = wp_list_pluck( $stories->posts, 'ID' );
+		$output        = '<h2>' . esc_html__( 'Co-Authored Stories', 'fictopolis' ) . '</h2>';
+		$output       .= '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
+		$preload_ids   = wp_list_pluck( $stories->posts, 'ID' );
 		fictop_preload_story_card_index_data( $preload_ids );
 		$output .= '<div class="fictop-archive fictop-stories-page author-coauthored-stories" role="region" aria-label="' . esc_attr__( 'Co-authored stories', 'fictopolis' ) . '">';
 		$output .= '<div class="fictop-story-grid author-stories-list author-coauthored-stories-list" data-fictop-load-more-list>';
@@ -638,7 +647,7 @@ class Fictop_Shortcodes_Author {
 				continue;
 			}
 			$number = 'history' === $key ? '' : ' <span class="fictop-tabs-count">' . esc_html( number_format_i18n( $count ) ) . '</span>';
-			$html .= '<a href="' . esc_url( 'stories' === $key ? $url : add_query_arg( 'tab', $key, $url ) ) . '"' . ( $key === $current ? ' aria-current="page"' : '' ) . '>'
+			$html  .= '<a href="' . esc_url( 'stories' === $key ? $url : add_query_arg( 'tab', $key, $url ) ) . '"' . ( $key === $current ? ' aria-current="page"' : '' ) . '>'
 				. esc_html( $label ) . $number . '</a>';
 		}
 		$html .= '</nav>';
@@ -676,7 +685,7 @@ class Fictop_Shortcodes_Author {
 	 * @return string
 	 */
 	private static function render_favorites( $story_ids, $chapter_ids, $url ) {
-		list( $shown_stories, $story_pages )     = self::get_favorites_page( $story_ids, 24, 'stories_page', $url );
+		list( $shown_stories, $story_pages )    = self::get_favorites_page( $story_ids, 24, 'stories_page', $url );
 		list( $shown_chapters, $chapter_pages ) = self::get_favorites_page( $chapter_ids, 20, 'chapters_page', $url );
 		fictop_preload_story_card_index_data( array_merge( $shown_stories, array_map( 'wp_get_post_parent_id', $shown_chapters ) ) );
 
@@ -746,7 +755,7 @@ class Fictop_Shortcodes_Author {
 			'post_status'    => 'publish',
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
-			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ),
+			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the stories of one author.
 		);
 		$count   = ( new WP_Query( array( 'author' => $author_id ) + $args ) )->found_posts;
 		$with_id = Fictop_Coauthors::is_enabled() ? array_map( 'absint', Fictop_Coauthors::get_user_coauthored_stories( $author_id, 'accepted' ) ) : array();
@@ -788,7 +797,7 @@ class Fictop_Shortcodes_Author {
 		);
 
 		// Force status to 'finished'
-		$atts['status'] = 'finished';
+		$atts['status']   = 'finished';
 		$atts['paginate'] = 'true';
 
 		$author_id = self::get_author_id( $atts );
@@ -821,7 +830,7 @@ class Fictop_Shortcodes_Author {
 		);
 
 		// Force status to 'ongoing'
-		$atts['status'] = 'ongoing';
+		$atts['status']   = 'ongoing';
 		$atts['paginate'] = 'true';
 
 		$author_id = self::get_author_id( $atts );
@@ -869,7 +878,7 @@ class Fictop_Shortcodes_Author {
 			'author'         => $author_id,
 			'posts_per_page' => absint( $atts['limit'] ),
 			'paged'          => $paged,
-			'meta_query'     => array(
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the stories of one author.
 				array(
 					'key'     => 'fictop_is_featured',
 					'value'   => '1',
@@ -889,9 +898,9 @@ class Fictop_Shortcodes_Author {
 		$preload_ids = wp_list_pluck( $stories->posts, 'ID' );
 		fictop_preload_story_card_index_data( $preload_ids );
 		$load_more_key = self::build_load_more_key( 'author-featured', $author_id );
-		$output = '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
-		$output .= '<div class="fictop-archive fictop-stories-page author-featured-stories" role="region" aria-label="' . esc_attr__( 'Featured stories', 'fictopolis' ) . '">';
-		$output .= '<div class="fictop-story-grid author-featured-stories-list" data-fictop-load-more-list>';
+		$output        = '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
+		$output       .= '<div class="fictop-archive fictop-stories-page author-featured-stories" role="region" aria-label="' . esc_attr__( 'Featured stories', 'fictopolis' ) . '">';
+		$output       .= '<div class="fictop-story-grid author-featured-stories-list" data-fictop-load-more-list>';
 
 		while ( $stories->have_posts() ) {
 			$stories->the_post();
@@ -933,12 +942,12 @@ class Fictop_Shortcodes_Author {
 			'paged'          => $paged,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
-			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ),
+			'meta_query'     => array( fictop_get_unblocked_story_meta_clause() ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the stories of one author.
 		);
 
 		// Add status filter if provided
 		if ( ! empty( $atts['status'] ) ) {
-			$query_args['tax_query'] = array(
+			$query_args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- It only looks at the stories of one author.
 				array(
 					'taxonomy' => 'fictopolis_status',
 					'field'    => 'slug',
@@ -963,9 +972,9 @@ class Fictop_Shortcodes_Author {
 				'status' => isset( $atts['status'] ) ? (string) $atts['status'] : '',
 			)
 		);
-		$output = '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
-		$output .= '<div class="fictop-archive fictop-stories-page author-story-list-wrapper" role="region" aria-label="' . esc_attr__( 'Author stories', 'fictopolis' ) . '">';
-		$output .= '<div class="fictop-story-grid author-story-list" data-fictop-load-more-list>';
+		$output        = '<div class="fictop-load-more-region" data-fictop-load-more-region data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '">';
+		$output       .= '<div class="fictop-archive fictop-stories-page author-story-list-wrapper" role="region" aria-label="' . esc_attr__( 'Author stories', 'fictopolis' ) . '">';
+		$output       .= '<div class="fictop-story-grid author-story-list" data-fictop-load-more-list>';
 
 		while ( $stories->have_posts() ) {
 			$stories->the_post();
@@ -1013,7 +1022,7 @@ class Fictop_Shortcodes_Author {
 		}
 
 		$data_key_attr = '' !== $load_more_key ? ' data-fictop-load-more-key="' . esc_attr( $load_more_key ) . '"' : '';
-		$output = '<nav class="author-story-pagination" role="navigation" aria-label="' . esc_attr__( 'Story pagination', 'fictopolis' ) . '" data-fictop-load-more-pagination' . $data_key_attr . '>';
+		$output        = '<nav class="author-story-pagination" role="navigation" aria-label="' . esc_attr__( 'Story pagination', 'fictopolis' ) . '" data-fictop-load-more-pagination' . $data_key_attr . '>';
 
 		$pagination_args = array(
 			'base'      => str_replace( 999999999, '%#%', esc_url( get_pagenum_link( 999999999 ) ) ),
@@ -1067,9 +1076,9 @@ class Fictop_Shortcodes_Author {
 
 		// Use cached story count (30 minute cache)
 		$cache_key = Fictop_Cache::get_key( 'user', 'story_count', $user_id );
-		$count = Fictop_Cache::get(
+		$count     = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $user_id ) {
+			function () use ( $user_id ) {
 				return count_user_posts( $user_id, 'fictopolis_story', true );
 			},
 			Fictop_Cache::LONG
@@ -1094,29 +1103,33 @@ class Fictop_Shortcodes_Author {
 		}
 
 		// Use cached total chapters (15 minute cache - expensive nested query)
-		$cache_key = Fictop_Cache::get_key( 'user', 'total_chapters', $user_id );
+		$cache_key      = Fictop_Cache::get_key( 'user', 'total_chapters', $user_id );
 		$total_chapters = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $user_id ) {
+			function () use ( $user_id ) {
 				// Get all stories by author
-				$stories = get_posts( array(
-					'post_type'      => 'fictopolis_story',
-					'author'         => $user_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+				$stories = get_posts(
+					array(
+						'post_type'      => 'fictopolis_story',
+						'author'         => $user_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
 
 				$total_chapters = 0;
 
 				foreach ( $stories as $story_id ) {
-					$chapters = get_posts( array(
-						'post_type'      => 'fictopolis_chapter',
-						'post_parent'    => $story_id,
-						'post_status'    => 'publish',
-						'posts_per_page' => -1,
-						'fields'         => 'ids',
-					) );
+					$chapters        = get_posts(
+						array(
+							'post_type'      => 'fictopolis_chapter',
+							'post_parent'    => $story_id,
+							'post_status'    => 'publish',
+							'posts_per_page' => -1,
+							'fields'         => 'ids',
+						)
+					);
 					$total_chapters += count( $chapters );
 				}
 
@@ -1144,18 +1157,20 @@ class Fictop_Shortcodes_Author {
 		}
 
 		// Use cached total views (15 minute cache - expensive nested query)
-		$cache_key = Fictop_Cache::get_key( 'user', 'total_views', $user_id );
+		$cache_key   = Fictop_Cache::get_key( 'user', 'total_views', $user_id );
 		$total_views = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $user_id ) {
+			function () use ( $user_id ) {
 				// Get all stories by author
-				$stories = get_posts( array(
-					'post_type'      => 'fictopolis_story',
-					'author'         => $user_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+				$stories = get_posts(
+					array(
+						'post_type'      => 'fictopolis_story',
+						'author'         => $user_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
 
 				$total_views = 0;
 

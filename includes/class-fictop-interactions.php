@@ -191,7 +191,7 @@ class Fictop_Interactions {
 			}
 			$in_transaction = true;
 
-			$old_reaction = self::get_current_reaction_for_update( $table, $actor, $chapter_id );
+			$old_reaction = self::get_current_reaction_for_update( $actor, $chapter_id );
 			if ( is_wp_error( $old_reaction ) ) {
 				return $old_reaction;
 			}
@@ -202,7 +202,7 @@ class Fictop_Interactions {
 			}
 
 			if ( $old_reaction === $new_reaction ) {
-				$committed = $wpdb->query( 'COMMIT' );
+				$committed      = $wpdb->query( 'COMMIT' );
 				$in_transaction = false;
 				if ( false === $committed ) {
 					return new WP_Error( 'reaction_commit_nochange_failed', __( 'Could not finalize reaction transaction.', 'fictopolis' ) );
@@ -223,7 +223,7 @@ class Fictop_Interactions {
 			self::apply_reaction_transition_counters( $chapter_id, $story_id, $old_reaction, $new_reaction );
 			self::delete_stats_cache( $chapter_id, $story_id );
 
-			$committed = $wpdb->query( 'COMMIT' );
+			$committed      = $wpdb->query( 'COMMIT' );
 			$in_transaction = false;
 			if ( false === $committed ) {
 				return new WP_Error( 'reaction_commit_failed', __( 'Could not commit reaction changes.', 'fictopolis' ) );
@@ -318,12 +318,11 @@ class Fictop_Interactions {
 	 * Load current like/dislike reaction for actor with row lock.
 	 *
 	 * @since 2.1.0
-	 * @param string $table      Interactions table.
-	 * @param array  $actor      Actor payload.
-	 * @param int    $chapter_id Chapter ID.
+	 * @param array $actor      Actor payload.
+	 * @param int   $chapter_id Chapter ID.
 	 * @return string|WP_Error
 	 */
-	private static function get_current_reaction_for_update( $table, $actor, $chapter_id ) {
+	private static function get_current_reaction_for_update( $actor, $chapter_id ) {
 		global $wpdb;
 
 		$chapter_id = absint( $chapter_id );
@@ -335,7 +334,7 @@ class Fictop_Interactions {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT interaction_type, updated_at, id
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_interactions
 					WHERE user_id = %d
 					  AND chapter_id = %d
 					  AND interaction_type IN ('like','dislike')
@@ -350,7 +349,7 @@ class Fictop_Interactions {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT interaction_type, updated_at, id
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_interactions
 					WHERE anon_hash = %s
 					  AND user_id IS NULL
 					  AND chapter_id = %d
@@ -449,7 +448,7 @@ class Fictop_Interactions {
 			if ( ! empty( $actor['user_id'] ) ) {
 				$deleted = $wpdb->query(
 					$wpdb->prepare(
-						"DELETE FROM {$table}
+						"DELETE FROM {$wpdb->prefix}fictop_interactions
 						WHERE user_id = %d
 						  AND chapter_id = %d
 						  AND interaction_type IN ('like','dislike')",
@@ -460,7 +459,7 @@ class Fictop_Interactions {
 			} else {
 				$deleted = $wpdb->query(
 					$wpdb->prepare(
-						"DELETE FROM {$table}
+						"DELETE FROM {$wpdb->prefix}fictop_interactions
 						WHERE anon_hash = %s
 						  AND user_id IS NULL
 						  AND chapter_id = %d
@@ -753,7 +752,7 @@ class Fictop_Interactions {
 		}
 
 		self::apply_follow_increment( $post_id, $is_followed ? 1 : -1 );
-		do_action( $is_followed ? 'fictop_follow_added' : 'fictop_follow_removed', $post_id, $user_id );
+		do_action( $is_followed ? 'fictop_follow_added' : 'fictop_follow_removed', $post_id, $user_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Two fixed names, both with the prefix.
 
 		return array(
 			'success'     => true,
@@ -798,7 +797,7 @@ class Fictop_Interactions {
 			return $is_followed;
 		}
 
-		do_action( $is_followed ? 'fictop_author_follow_added' : 'fictop_author_follow_removed', $author_id, $user_id );
+		do_action( $is_followed ? 'fictop_author_follow_added' : 'fictop_author_follow_removed', $author_id, $user_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Two fixed names, both with the prefix.
 
 		return array(
 			'success'     => true,
@@ -853,7 +852,7 @@ class Fictop_Interactions {
 	 */
 	public static function get_chapter_stats( $chapter_id ) {
 		$chapter_id = absint( $chapter_id );
-		$defaults = array(
+		$defaults   = array(
 			'views'        => 0,
 			'likes'        => 0,
 			'dislikes'     => 0,
@@ -874,7 +873,7 @@ class Fictop_Interactions {
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT views_total, likes_total, dislikes_total, rating_avg_total, rating_count_total
-				FROM {$table}
+				FROM {$wpdb->prefix}fictop_chapter_search_index
 				WHERE chapter_id = %d",
 				$chapter_id
 			),
@@ -904,11 +903,11 @@ class Fictop_Interactions {
 	public static function get_story_stats( $story_id ) {
 		$story_id = absint( $story_id );
 		$defaults = array(
-			'views'          => 0,
-			'likes'          => 0,
-			'dislikes'       => 0,
-			'rating_avg'     => 0.0,
-			'rating_count'   => 0,
+			'views'        => 0,
+			'likes'        => 0,
+			'dislikes'     => 0,
+			'rating_avg'   => 0.0,
+			'rating_count' => 0,
 			'follow_count' => 0,
 		);
 
@@ -925,7 +924,7 @@ class Fictop_Interactions {
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT view_count, likes_total, dislikes_total, rating_avg_total, rating_count_total, follow_count
-				FROM {$table}
+				FROM {$wpdb->prefix}fictop_story_search_index
 				WHERE story_id = %d",
 				$story_id
 			),
@@ -937,11 +936,11 @@ class Fictop_Interactions {
 		}
 
 		return array(
-			'views'          => absint( $row['view_count'] ?? 0 ),
-			'likes'          => absint( $row['likes_total'] ?? 0 ),
-			'dislikes'       => absint( $row['dislikes_total'] ?? 0 ),
-			'rating_avg'     => round( floatval( $row['rating_avg_total'] ?? 0 ), 2 ),
-			'rating_count'   => absint( $row['rating_count_total'] ?? 0 ),
+			'views'        => absint( $row['view_count'] ?? 0 ),
+			'likes'        => absint( $row['likes_total'] ?? 0 ),
+			'dislikes'     => absint( $row['dislikes_total'] ?? 0 ),
+			'rating_avg'   => round( floatval( $row['rating_avg_total'] ?? 0 ), 2 ),
+			'rating_count' => absint( $row['rating_count_total'] ?? 0 ),
 			'follow_count' => absint( $row['follow_count'] ?? 0 ),
 		);
 	}
@@ -978,12 +977,11 @@ class Fictop_Interactions {
 			return $indexed;
 		}
 
-		$placeholders = implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) );
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT chapter_id, views_total, likes_total, dislikes_total, rating_avg_total, rating_count_total
-				FROM {$table}
-				WHERE chapter_id IN ({$placeholders})",
+				FROM {$wpdb->prefix}fictop_chapter_search_index
+				WHERE chapter_id IN (" . implode( ',', array_fill( 0, count( $chapter_ids ), '%d' ) ) . ')',
 				...$chapter_ids
 			),
 			ARRAY_A
@@ -1024,15 +1022,13 @@ class Fictop_Interactions {
 			return array();
 		}
 
-		$placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
 		// The clock of the database and the time of the chapters can be in different time zones, so the age is compared.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT chapter_id, interaction_type, `value`, TIMESTAMPDIFF( SECOND, updated_at, NOW() ) AS age
 				FROM {$wpdb->prefix}fictop_interactions
-				WHERE user_id = %d AND chapter_id IN ({$placeholders}) AND interaction_type IN ( 'like', 'dislike', 'rating', 'read', 'follow' )",
-				$user_id,
-				...$post_ids
+				WHERE user_id = %d AND chapter_id IN (" . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ") AND interaction_type IN ( 'like', 'dislike', 'rating', 'read', 'follow' )",
+				array_merge( array( $user_id ), $post_ids )
 			)
 		);
 
@@ -1081,8 +1077,7 @@ class Fictop_Interactions {
 			return;
 		}
 
-		$table = $wpdb->prefix . 'fictop_interactions';
-		$votes = $wpdb->get_results( $wpdb->prepare( "SELECT chapter_id, interaction_type FROM {$table} WHERE anon_hash = %s", $anonymous_hash ) );
+		$votes = $wpdb->get_results( $wpdb->prepare( "SELECT chapter_id, interaction_type FROM {$wpdb->prefix}fictop_interactions WHERE anon_hash = %s", $anonymous_hash ) );
 		foreach ( $votes as $vote ) {
 			$current = self::get_user_chapter_interactions_raw( $user_id, $vote->chapter_id );
 			if ( 'rating' === $vote->interaction_type && isset( $current['rating'] ) ) {
@@ -1095,7 +1090,7 @@ class Fictop_Interactions {
 		}
 
 		// The totals already count the votes that are left.
-		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET user_id = %d, anon_hash = NULL WHERE anon_hash = %s", $user_id, $anonymous_hash ) );
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}fictop_interactions SET user_id = %d, anon_hash = NULL WHERE anon_hash = %s", $user_id, $anonymous_hash ) );
 	}
 
 	/**
@@ -1154,8 +1149,8 @@ class Fictop_Interactions {
 	 * @return stdClass
 	 */
 	public static function get_story_rating( $story_id ) {
-		$stats = self::get_story_stats( $story_id );
-		$data = new stdClass();
+		$stats                = self::get_story_stats( $story_id );
+		$data                 = new stdClass();
 		$data->average_rating = round( floatval( $stats['rating_avg'] ?? 0 ), 2 );
 		$data->total_votes    = absint( $stats['rating_count'] ?? 0 );
 		return $data;
@@ -1177,8 +1172,8 @@ class Fictop_Interactions {
 			$state = 'full';
 		}
 
-		$path = self::$star_path;
-		$html = '<span class="fictop-rating-star-icon fictop-star-wrap" data-state="' . esc_attr( $state ) . '" aria-hidden="true">';
+		$path  = self::$star_path;
+		$html  = '<span class="fictop-rating-star-icon fictop-star-wrap" data-state="' . esc_attr( $state ) . '" aria-hidden="true">';
 		$html .= '<svg class="fictop-star-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
 		$html .= '<path class="fictop-star-bg" d="' . esc_attr( $path ) . '"/>';
 		$html .= '<path class="fictop-star-fg" d="' . esc_attr( $path ) . '"/>';
@@ -1245,22 +1240,23 @@ class Fictop_Interactions {
 
 		global $wpdb;
 		$table_story = $wpdb->prefix . 'fictop_story_search_index';
-		$posts_table = $wpdb->posts;
 		if ( ! Fictop_Database_Setup::table_exists( $table_story ) ) {
 			return array();
 		}
 
+		$sql = "SELECT idx.story_id, idx.{$avg_col} AS rating, idx.{$count_col} AS rating_count
+			FROM {$wpdb->prefix}fictop_story_search_index idx
+			INNER JOIN {$wpdb->posts} p ON p.ID = idx.story_id
+			WHERE p.post_type = 'fictopolis_story'
+			  AND p.post_status = 'publish'
+			  AND idx.{$count_col} >= %d
+			ORDER BY idx.{$avg_col} DESC, idx.{$count_col} DESC
+			LIMIT %d";
+
 		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT idx.story_id, idx.{$avg_col} AS rating, idx.{$count_col} AS rating_count
-				FROM {$table_story} idx
-				INNER JOIN {$posts_table} p ON p.ID = idx.story_id
-				WHERE p.post_type = 'fictopolis_story'
-				  AND p.post_status = 'publish'
-				  AND idx.{$count_col} >= %d
-				ORDER BY idx.{$avg_col} DESC, idx.{$count_col} DESC
-				LIMIT %d",
+				$sql, // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The names of the columns are fixed, above.
 				$min_ratings,
 				$limit
 			),
@@ -1288,7 +1284,7 @@ class Fictop_Interactions {
 	 * @return array<int,array{story_id:int,views:int}>
 	 */
 	public static function get_most_viewed_stories( $limit = 10, $period = 'total' ) {
-		$limit = max( 1, absint( $limit ) );
+		$limit  = max( 1, absint( $limit ) );
 		$period = self::normalize_period( $period );
 
 		$views_col = 'view_count';
@@ -1300,21 +1296,22 @@ class Fictop_Interactions {
 
 		global $wpdb;
 		$table_story = $wpdb->prefix . 'fictop_story_search_index';
-		$posts_table = $wpdb->posts;
 		if ( ! Fictop_Database_Setup::table_exists( $table_story ) ) {
 			return array();
 		}
 
+		$sql = "SELECT idx.story_id, idx.{$views_col} AS views
+			FROM {$wpdb->prefix}fictop_story_search_index idx
+			INNER JOIN {$wpdb->posts} p ON p.ID = idx.story_id
+			WHERE p.post_type = 'fictopolis_story'
+			  AND p.post_status = 'publish'
+			ORDER BY idx.{$views_col} DESC
+			LIMIT %d";
+
 		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT idx.story_id, idx.{$views_col} AS views
-				FROM {$table_story} idx
-				INNER JOIN {$posts_table} p ON p.ID = idx.story_id
-				WHERE p.post_type = 'fictopolis_story'
-				  AND p.post_status = 'publish'
-				ORDER BY idx.{$views_col} DESC
-				LIMIT %d",
+				$sql, // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The names of the columns are fixed, above.
 				$limit
 			),
 			ARRAY_A
@@ -1340,7 +1337,7 @@ class Fictop_Interactions {
 	 * @return int[]
 	 */
 	public static function get_trending_stories( $limit = 10, $period = 'week' ) {
-		$limit = max( 1, absint( $limit ) );
+		$limit  = max( 1, absint( $limit ) );
 		$period = self::normalize_period( $period );
 
 		$order_col = 'trending_week';
@@ -1352,21 +1349,22 @@ class Fictop_Interactions {
 
 		global $wpdb;
 		$table_story = $wpdb->prefix . 'fictop_story_search_index';
-		$posts_table = $wpdb->posts;
 		if ( ! Fictop_Database_Setup::table_exists( $table_story ) ) {
 			return array();
 		}
 
+		$sql = "SELECT idx.story_id
+			FROM {$wpdb->prefix}fictop_story_search_index idx
+			INNER JOIN {$wpdb->posts} p ON p.ID = idx.story_id
+			WHERE p.post_type = 'fictopolis_story'
+			  AND p.post_status = 'publish'
+			ORDER BY idx.{$order_col} DESC, idx.view_count DESC
+			LIMIT %d";
+
 		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT idx.story_id
-				FROM {$table_story} idx
-				INNER JOIN {$posts_table} p ON p.ID = idx.story_id
-				WHERE p.post_type = 'fictopolis_story'
-				  AND p.post_status = 'publish'
-				ORDER BY idx.{$order_col} DESC, idx.view_count DESC
-				LIMIT %d",
+				$sql, // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The names of the columns are fixed, above.
 				$limit
 			)
 		);
@@ -1406,7 +1404,7 @@ class Fictop_Interactions {
 		if ( $delta > 0 ) {
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$chapter_table}
+					"INSERT INTO {$wpdb->prefix}fictop_chapter_search_index
 						(chapter_id, story_id, likes_total, likes_week, likes_month, likes_week_stamp, likes_month_stamp)
 					VALUES (%d, %d, 1, 1, 1, %d, %d)
 					ON DUPLICATE KEY UPDATE
@@ -1429,7 +1427,7 @@ class Fictop_Interactions {
 
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$story_table}
+					"INSERT INTO {$wpdb->prefix}fictop_story_search_index
 						(story_id, indexed_text, likes_total, likes_week, likes_month, likes_week_stamp, likes_month_stamp)
 					VALUES (%d, '', 1, 1, 1, %d, %d)
 					ON DUPLICATE KEY UPDATE
@@ -1450,7 +1448,7 @@ class Fictop_Interactions {
 		} else {
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$chapter_table}
+					"UPDATE {$wpdb->prefix}fictop_chapter_search_index
 					SET likes_total = GREATEST(0, likes_total - 1),
 						likes_week = IF(likes_week_stamp = %d, GREATEST(0, likes_week - 1), likes_week),
 						likes_month = IF(likes_month_stamp = %d, GREATEST(0, likes_month - 1), likes_month)
@@ -1463,7 +1461,7 @@ class Fictop_Interactions {
 
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$story_table}
+					"UPDATE {$wpdb->prefix}fictop_story_search_index
 					SET likes_total = GREATEST(0, likes_total - 1),
 						likes_week = IF(likes_week_stamp = %d, GREATEST(0, likes_week - 1), likes_week),
 						likes_month = IF(likes_month_stamp = %d, GREATEST(0, likes_month - 1), likes_month)
@@ -1504,7 +1502,7 @@ class Fictop_Interactions {
 		if ( $delta > 0 ) {
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$chapter_table} (chapter_id, story_id, dislikes_total)
+					"INSERT INTO {$wpdb->prefix}fictop_chapter_search_index (chapter_id, story_id, dislikes_total)
 					VALUES (%d, %d, 1)
 					ON DUPLICATE KEY UPDATE
 						story_id = VALUES(story_id),
@@ -1516,7 +1514,7 @@ class Fictop_Interactions {
 
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$story_table} (story_id, indexed_text, dislikes_total)
+					"INSERT INTO {$wpdb->prefix}fictop_story_search_index (story_id, indexed_text, dislikes_total)
 					VALUES (%d, '', 1)
 					ON DUPLICATE KEY UPDATE
 						dislikes_total = dislikes_total + 1",
@@ -1526,7 +1524,7 @@ class Fictop_Interactions {
 		} else {
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$chapter_table}
+					"UPDATE {$wpdb->prefix}fictop_chapter_search_index
 					SET dislikes_total = GREATEST(0, dislikes_total - 1)
 					WHERE chapter_id = %d",
 					$chapter_id
@@ -1535,7 +1533,7 @@ class Fictop_Interactions {
 
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$story_table}
+					"UPDATE {$wpdb->prefix}fictop_story_search_index
 					SET dislikes_total = GREATEST(0, dislikes_total - 1)
 					WHERE story_id = %d",
 					$story_id
@@ -1575,7 +1573,7 @@ class Fictop_Interactions {
 		if ( $delta > 0 ) {
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$story_table} (story_id, indexed_text, follow_count)
+					"INSERT INTO {$wpdb->prefix}fictop_story_search_index (story_id, indexed_text, follow_count)
 					VALUES (%d, '', 1)
 					ON DUPLICATE KEY UPDATE
 						follow_count = follow_count + 1",
@@ -1585,7 +1583,7 @@ class Fictop_Interactions {
 		} else {
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$story_table}
+					"UPDATE {$wpdb->prefix}fictop_story_search_index
 					SET follow_count = GREATEST(0, follow_count - 1)
 					WHERE story_id = %d",
 					$post_id
@@ -1600,13 +1598,13 @@ class Fictop_Interactions {
 	 * @since 1.6.0
 	 * @param int   $chapter_id Chapter ID.
 	 * @param int   $story_id   Story ID.
-	 * @param float $new        New rating.
-	 * @param float $old        Old rating.
+	 * @param float $new_value        New rating.
+	 * @param float $old_value        Old rating.
 	 * @param bool  $is_new     New vote.
 	 * @param bool  $is_remove  Remove vote.
 	 * @return void
 	 */
-	private static function apply_rating_update( $chapter_id, $story_id, $new, $old, $is_new, $is_remove ) {
+	private static function apply_rating_update( $chapter_id, $story_id, $new_value, $old_value, $is_new, $is_remove ) {
 		global $wpdb;
 
 		$chapter_id = absint( $chapter_id );
@@ -1631,7 +1629,7 @@ class Fictop_Interactions {
 				"SELECT rating_sum_total, rating_count_total, rating_avg_total,
 						rating_sum_week, rating_count_week, rating_avg_week, rating_week_stamp,
 						rating_sum_month, rating_count_month, rating_avg_month, rating_month_stamp
-				FROM {$chapter_table}
+				FROM {$wpdb->prefix}fictop_chapter_search_index
 				WHERE chapter_id = %d",
 				$chapter_id
 			),
@@ -1640,8 +1638,8 @@ class Fictop_Interactions {
 
 		$chapter_values = self::compute_rating_rollup_values(
 			$chapter_row,
-			floatval( $new ),
-			floatval( $old ),
+			floatval( $new_value ),
+			floatval( $old_value ),
 			(bool) $is_new,
 			(bool) $is_remove,
 			$week_stamp,
@@ -1650,7 +1648,7 @@ class Fictop_Interactions {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$chapter_table}
+				"UPDATE {$wpdb->prefix}fictop_chapter_search_index
 				SET story_id = %d,
 					rating_sum_total = %f,
 					rating_count_total = %d,
@@ -1685,7 +1683,7 @@ class Fictop_Interactions {
 				"SELECT rating_sum_total, rating_count_total, rating_avg_total,
 						rating_sum_week, rating_count_week, rating_avg_week, rating_week_stamp,
 						rating_sum_month, rating_count_month, rating_avg_month, rating_month_stamp
-				FROM {$story_table}
+				FROM {$wpdb->prefix}fictop_story_search_index
 				WHERE story_id = %d",
 				$story_id
 			),
@@ -1694,8 +1692,8 @@ class Fictop_Interactions {
 
 		$story_values = self::compute_rating_rollup_values(
 			$story_row,
-			floatval( $new ),
-			floatval( $old ),
+			floatval( $new_value ),
+			floatval( $old_value ),
 			(bool) $is_new,
 			(bool) $is_remove,
 			$week_stamp,
@@ -1704,7 +1702,7 @@ class Fictop_Interactions {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$story_table}
+				"UPDATE {$wpdb->prefix}fictop_story_search_index
 				SET rating_sum_total = %f,
 					rating_count_total = %d,
 					rating_avg_total = %f,
@@ -1756,7 +1754,7 @@ class Fictop_Interactions {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$chapter_table}
+				"INSERT INTO {$wpdb->prefix}fictop_chapter_search_index
 					(chapter_id, story_id, views_total, views_week, views_month, views_week_stamp, views_month_stamp, trending_week, trending_month)
 				VALUES (%d, %d, 1, 1, 1, %d, %d, 1, 1)
 				ON DUPLICATE KEY UPDATE
@@ -1783,7 +1781,7 @@ class Fictop_Interactions {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$story_table}
+				"INSERT INTO {$wpdb->prefix}fictop_story_search_index
 					(story_id, indexed_text, view_count, views_week, views_month, views_week_stamp, views_month_stamp, trending_week, trending_month)
 				VALUES (%d, '', 1, 1, 1, %d, %d, 1, 1)
 				ON DUPLICATE KEY UPDATE
@@ -1812,15 +1810,15 @@ class Fictop_Interactions {
 	 *
 	 * @since 1.6.0
 	 * @param array|null $row         Current row values.
-	 * @param float      $new         New rating.
-	 * @param float      $old         Old rating.
+	 * @param float      $new_value         New rating.
+	 * @param float      $old_value         Old rating.
 	 * @param bool       $is_new      New vote.
 	 * @param bool       $is_remove   Removed vote.
 	 * @param int        $week_stamp  Current week stamp.
 	 * @param int        $month_stamp Current month stamp.
 	 * @return array<string,float|int>
 	 */
-	private static function compute_rating_rollup_values( $row, $new, $old, $is_new, $is_remove, $week_stamp, $month_stamp ) {
+	private static function compute_rating_rollup_values( $row, $new_value, $old_value, $is_new, $is_remove, $week_stamp, $month_stamp ) {
 		$row = is_array( $row ) ? $row : array();
 
 		$total_sum   = floatval( $row['rating_sum_total'] ?? 0 );
@@ -1833,53 +1831,49 @@ class Fictop_Interactions {
 		$month_old   = absint( $row['rating_month_stamp'] ?? 0 );
 
 		if ( $is_new ) {
-			$total_sum   += $new;
-			$total_count += 1;
+			$total_sum += $new_value;
+			++$total_count;
 		} elseif ( $is_remove ) {
-			$total_sum   = max( 0, $total_sum - $old );
+			$total_sum   = max( 0, $total_sum - $old_value );
 			$total_count = max( 0, $total_count - 1 );
 		} else {
-			$total_sum = max( 0, $total_sum + ( $new - $old ) );
+			$total_sum = max( 0, $total_sum + ( $new_value - $old_value ) );
 		}
 
 		if ( $week_old !== $week_stamp ) {
 			if ( $is_remove ) {
-				$week_sum = 0;
+				$week_sum   = 0;
 				$week_count = 0;
 			} else {
-				$week_sum = $new;
+				$week_sum   = $new_value;
 				$week_count = 1;
 			}
+		} elseif ( $is_new ) {
+				$week_sum += $new_value;
+				++$week_count;
+		} elseif ( $is_remove ) {
+			$week_sum   = max( 0, $week_sum - $old_value );
+			$week_count = max( 0, $week_count - 1 );
 		} else {
-			if ( $is_new ) {
-				$week_sum += $new;
-				$week_count += 1;
-			} elseif ( $is_remove ) {
-				$week_sum = max( 0, $week_sum - $old );
-				$week_count = max( 0, $week_count - 1 );
-			} else {
-				$week_sum = max( 0, $week_sum + ( $new - $old ) );
-			}
+			$week_sum = max( 0, $week_sum + ( $new_value - $old_value ) );
 		}
 
 		if ( $month_old !== $month_stamp ) {
 			if ( $is_remove ) {
-				$month_sum = 0;
+				$month_sum   = 0;
 				$month_count = 0;
 			} else {
-				$month_sum = $new;
+				$month_sum   = $new_value;
 				$month_count = 1;
 			}
+		} elseif ( $is_new ) {
+				$month_sum += $new_value;
+				++$month_count;
+		} elseif ( $is_remove ) {
+			$month_sum   = max( 0, $month_sum - $old_value );
+			$month_count = max( 0, $month_count - 1 );
 		} else {
-			if ( $is_new ) {
-				$month_sum += $new;
-				$month_count += 1;
-			} elseif ( $is_remove ) {
-				$month_sum = max( 0, $month_sum - $old );
-				$month_count = max( 0, $month_count - 1 );
-			} else {
-				$month_sum = max( 0, $month_sum + ( $new - $old ) );
-			}
+			$month_sum = max( 0, $month_sum + ( $new_value - $old_value ) );
 		}
 
 		$total_avg = $total_count > 0 ? ( $total_sum / $total_count ) : 0;
@@ -1920,7 +1914,7 @@ class Fictop_Interactions {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$chapter_table} (chapter_id, story_id)
+				"INSERT INTO {$wpdb->prefix}fictop_chapter_search_index (chapter_id, story_id)
 				VALUES (%d, %d)
 				ON DUPLICATE KEY UPDATE story_id = VALUES(story_id)",
 				$chapter_id,
@@ -1930,7 +1924,7 @@ class Fictop_Interactions {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$story_table} (story_id, indexed_text)
+				"INSERT INTO {$wpdb->prefix}fictop_story_search_index (story_id, indexed_text)
 				VALUES (%d, '')
 				ON DUPLICATE KEY UPDATE story_id = VALUES(story_id)",
 				$story_id
@@ -2060,8 +2054,8 @@ class Fictop_Interactions {
 	private static function upsert_interaction( $user_id, $chapter_id, $type, $value = null, $anonymous_hash = '' ) {
 		global $wpdb;
 
-		$user_id      = absint( $user_id );
-		$chapter_id   = absint( $chapter_id );
+		$user_id        = absint( $user_id );
+		$chapter_id     = absint( $chapter_id );
 		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
 
 		$table = $wpdb->prefix . 'fictop_interactions';
@@ -2082,7 +2076,7 @@ class Fictop_Interactions {
 			if ( null === $value ) {
 				$ok = $wpdb->query(
 					$wpdb->prepare(
-						"INSERT INTO {$table}
+						"INSERT INTO {$wpdb->prefix}fictop_interactions
 							(user_id, anon_hash, chapter_id, interaction_type, `value`, created_at, updated_at)
 						VALUES (%d, NULL, %d, %s, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 						ON DUPLICATE KEY UPDATE
@@ -2097,7 +2091,7 @@ class Fictop_Interactions {
 			} else {
 				$ok = $wpdb->query(
 					$wpdb->prepare(
-						"INSERT INTO {$table}
+						"INSERT INTO {$wpdb->prefix}fictop_interactions
 							(user_id, anon_hash, chapter_id, interaction_type, `value`, created_at, updated_at)
 						VALUES (%d, NULL, %d, %s, %f, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 						ON DUPLICATE KEY UPDATE
@@ -2111,11 +2105,10 @@ class Fictop_Interactions {
 					)
 				);
 			}
-		} else {
-			if ( null === $value ) {
+		} elseif ( null === $value ) {
 				$ok = $wpdb->query(
 					$wpdb->prepare(
-						"INSERT INTO {$table}
+						"INSERT INTO {$wpdb->prefix}fictop_interactions
 							(user_id, anon_hash, chapter_id, interaction_type, `value`, created_at, updated_at)
 						VALUES (NULL, %s, %d, %s, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 						ON DUPLICATE KEY UPDATE
@@ -2127,23 +2120,22 @@ class Fictop_Interactions {
 						$type
 					)
 				);
-			} else {
-				$ok = $wpdb->query(
-					$wpdb->prepare(
-						"INSERT INTO {$table}
+		} else {
+			$ok = $wpdb->query(
+				$wpdb->prepare(
+					"INSERT INTO {$wpdb->prefix}fictop_interactions
 							(user_id, anon_hash, chapter_id, interaction_type, `value`, created_at, updated_at)
 						VALUES (NULL, %s, %d, %s, %f, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 						ON DUPLICATE KEY UPDATE
 							user_id = NULL,
 							`value` = VALUES(`value`),
 							updated_at = CURRENT_TIMESTAMP",
-						$anonymous_hash,
-						$chapter_id,
-						$type,
-						floatval( $value )
-					)
-				);
-			}
+					$anonymous_hash,
+					$chapter_id,
+					$type,
+					floatval( $value )
+				)
+			);
 		}
 
 		return false !== $ok;
@@ -2232,8 +2224,8 @@ class Fictop_Interactions {
 	private static function has_interaction( $user_id, $chapter_id, $type, $anonymous_hash = '' ) {
 		global $wpdb;
 
-		$user_id      = absint( $user_id );
-		$chapter_id   = absint( $chapter_id );
+		$user_id        = absint( $user_id );
+		$chapter_id     = absint( $chapter_id );
 		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
 
 		$table = $wpdb->prefix . 'fictop_interactions';
@@ -2248,7 +2240,7 @@ class Fictop_Interactions {
 		if ( $user_id > 0 ) {
 			$exists = $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT 1 FROM {$table}
+					"SELECT 1 FROM {$wpdb->prefix}fictop_interactions
 					WHERE user_id = %d
 					  AND chapter_id = %d
 					  AND interaction_type = %s",
@@ -2260,7 +2252,7 @@ class Fictop_Interactions {
 		} else {
 			$exists = $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT 1 FROM {$table}
+					"SELECT 1 FROM {$wpdb->prefix}fictop_interactions
 					WHERE anon_hash = %s
 					  AND chapter_id = %d
 					  AND interaction_type = %s",
@@ -2284,8 +2276,8 @@ class Fictop_Interactions {
 	 * @return array<string,array<string,mixed>>
 	 */
 	private static function get_user_chapter_interactions_raw( $user_id, $chapter_id, $anonymous_hash = '' ) {
-		$user_id      = absint( $user_id );
-		$chapter_id   = absint( $chapter_id );
+		$user_id        = absint( $user_id );
+		$chapter_id     = absint( $chapter_id );
 		$anonymous_hash = is_string( $anonymous_hash ) ? $anonymous_hash : '';
 		if ( ! $chapter_id || ( ! $user_id && empty( $anonymous_hash ) ) ) {
 			return array();
@@ -2301,7 +2293,7 @@ class Fictop_Interactions {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT interaction_type, `value`, updated_at
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_interactions
 					WHERE user_id = %d
 					  AND chapter_id = %d",
 					$user_id,
@@ -2313,7 +2305,7 @@ class Fictop_Interactions {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT interaction_type, `value`, updated_at
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_interactions
 					WHERE anon_hash = %s
 					  AND chapter_id = %d",
 					$anonymous_hash,
@@ -2363,7 +2355,7 @@ class Fictop_Interactions {
 	 * @return array{week:int,month:int}
 	 */
 	private static function get_period_stamps() {
-		$timestamp = (int) current_time( 'timestamp', true );
+		$timestamp = time();
 		return array(
 			'week'  => (int) wp_date( 'oW', $timestamp ),
 			'month' => (int) wp_date( 'Ym', $timestamp ),

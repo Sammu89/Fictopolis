@@ -94,12 +94,12 @@ class Fictop_Templates {
 		}
 
 		// Check for action-based templates on stories and chapters
-		$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : '';
+		$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses the template, which checks the permissions.
 
 		// Check if this is a system page with create-story action
 		if ( is_page() && ! empty( $action ) && 'create-story' === $action ) {
-			$page_ids = get_option( 'fictop_system_page_ids', array() );
-			$is_main_page = isset( $page_ids['main'] ) && is_page( $page_ids['main'] );
+			$page_ids        = get_option( 'fictop_system_page_ids', array() );
+			$is_main_page    = isset( $page_ids['main'] ) && is_page( $page_ids['main'] );
 			$is_stories_page = isset( $page_ids['stories'] ) && is_page( $page_ids['stories'] );
 
 			if ( $is_main_page || $is_stories_page ) {
@@ -265,10 +265,12 @@ class Fictop_Templates {
 	 */
 	public static function locate_template( $template_name ) {
 		// Check theme directory first
-		$theme_template = locate_template( array(
-			'fictopolis/' . $template_name,
-			$template_name,
-		) );
+		$theme_template = locate_template(
+			array(
+				'fictopolis/' . $template_name,
+				$template_name,
+			)
+		);
 
 		if ( $theme_template ) {
 			return $theme_template;
@@ -418,14 +420,14 @@ class Fictop_Templates {
 		);
 
 		// Get custom page slugs from settings
-		$custom_slugs = get_option( 'fictop_system_page_slugs', array() );
+		$custom_slugs      = get_option( 'fictop_system_page_slugs', array() );
 		$stories_page_slug = sanitize_title( get_option( 'fictop_story_path', 'stories' ) );
 		if ( '' === $stories_page_slug ) {
 			$stories_page_slug = 'stories';
 		}
 
 		// Get URL strategy settings
-		$use_base_slug  = get_option( 'fictop_use_base_slug', true );
+		$use_base_slug = get_option( 'fictop_use_base_slug', true );
 
 		// ALWAYS create main page - determine slug and content based on settings
 		$main_page_slug = '';
@@ -461,32 +463,32 @@ class Fictop_Templates {
 
 		// Define all system pages with custom slugs
 		$pages = array(
-			'login'           => array(
+			'login'          => array(
 				'title'    => __( 'Login', 'fictopolis' ),
 				'slug'     => isset( $custom_slugs['login'] ) ? $custom_slugs['login'] : 'login',
 				'template' => 'login',
 			),
-			'register'        => array(
+			'register'       => array(
 				'title'    => __( 'Register', 'fictopolis' ),
 				'slug'     => isset( $custom_slugs['register'] ) ? $custom_slugs['register'] : 'register',
 				'template' => 'register',
 			),
-			'password-reset'  => array(
+			'password-reset' => array(
 				'title'    => __( 'Password Reset', 'fictopolis' ),
 				'slug'     => isset( $custom_slugs['password-reset'] ) ? $custom_slugs['password-reset'] : 'password-reset',
 				'template' => 'password-reset',
 			),
-			'stories'         => array(
+			'stories'        => array(
 				'title'    => __( 'Stories', 'fictopolis' ),
 				'slug'     => $stories_page_slug,
 				'template' => 'stories',
 			),
-			'error'           => array(
+			'error'          => array(
 				'title'    => __( 'Error', 'fictopolis' ),
 				'slug'     => isset( $custom_slugs['error'] ) ? $custom_slugs['error'] : 'error',
 				'template' => 'error',
 			),
-			'maintenance'     => array(
+			'maintenance'    => array(
 				'title'    => __( 'Maintenance', 'fictopolis' ),
 				'slug'     => isset( $custom_slugs['maintenance'] ) ? $custom_slugs['maintenance'] : 'maintenance',
 				'template' => 'maintenance',
@@ -520,10 +522,10 @@ class Fictop_Templates {
 				$page_ids[ $key ] = $page_id;
 			}
 
-			$page_count++;
+			++$page_count;
 
 			// Cleanup memory after every 3 pages
-			if ( $page_count % 3 === 0 ) {
+			if ( 0 === $page_count % 3 ) {
 				self::cleanup_memory_during_page_creation();
 			}
 		}
@@ -596,7 +598,7 @@ class Fictop_Templates {
 			}
 
 			$failed_count = count( $result['failed'] );
-			$message = sprintf(
+			$message      = sprintf(
 				/* translators: %d: number of pages that failed */
 				_n(
 					'Failed to create %d system page.',
@@ -655,12 +657,12 @@ class Fictop_Templates {
 	private static function resolve_slug_conflict( $slug ) {
 		// Check if a page with this slug already exists (excluding our own pages)
 		$existing_page = get_page_by_path( $slug );
-		$our_page_ids = get_option( 'fictop_system_page_ids', array() );
+		$our_page_ids  = get_option( 'fictop_system_page_ids', array() );
 
 		// If page exists and is not one of our pages, append -ff
 		if ( $existing_page && ! in_array( $existing_page->ID, $our_page_ids, true ) ) {
 			// Check if -ff version exists too
-			$ff_slug = $slug . '-ff';
+			$ff_slug          = $slug . '-ff';
 			$existing_ff_page = get_page_by_path( $ff_slug );
 
 			if ( $existing_ff_page && ! in_array( $existing_ff_page->ID, $our_page_ids, true ) ) {
@@ -708,21 +710,21 @@ class Fictop_Templates {
 		// Check if page already exists
 		if ( isset( $page_ids[ $key ] ) ) {
 			$existing_page = get_post( $page_ids[ $key ] );
-			if ( $existing_page && $existing_page->post_status !== 'trash' ) {
+			if ( $existing_page && 'trash' !== $existing_page->post_status ) {
 				// Page exists - check if updates are needed
 				$needs_update = false;
-				$update_data = array( 'ID' => $page_ids[ $key ] );
+				$update_data  = array( 'ID' => $page_ids[ $key ] );
 
 				// Check if slug needs updating
 				if ( $existing_page->post_name !== $post_name ) {
 					$update_data['post_name'] = $post_name;
-					$needs_update = true;
+					$needs_update             = true;
 				}
 
 				// Check if parent needs updating
-				if ( $existing_page->post_parent != $parent_id ) {
+				if ( (int) $existing_page->post_parent !== (int) $parent_id ) {
 					$update_data['post_parent'] = $parent_id;
-					$needs_update = true;
+					$needs_update               = true;
 				}
 
 				// Perform update if needed
@@ -826,7 +828,7 @@ class Fictop_Templates {
 			return;
 		}
 
-		$normalize = static function( $content ) {
+		$normalize = static function ( $content ) {
 			return preg_replace( '/\s+/', ' ', trim( $content ) );
 		};
 		$content   = self::get_main_page_content();
@@ -888,12 +890,12 @@ class Fictop_Templates {
 		if ( ! $use_base_slug ) {
 			// Add system page slugs
 			$page_slugs = get_option( 'fictop_system_page_slugs', array() );
-			$reserved = array_merge( $reserved, array_values( $page_slugs ) );
+			$reserved   = array_merge( $reserved, array_values( $page_slugs ) );
 
 			// Add dynamic page slugs from URL Manager
 			if ( class_exists( 'Fictop_URL_Manager' ) ) {
 				$dynamic_slugs = Fictop_URL_Manager::get_instance()->get_slugs();
-				$reserved = array_merge( $reserved, array_values( $dynamic_slugs ) );
+				$reserved      = array_merge( $reserved, array_values( $dynamic_slugs ) );
 			}
 
 			// Add story path
@@ -904,7 +906,7 @@ class Fictop_Templates {
 
 			// Add members slug
 			$members_slug = get_option( 'fictop_members_slug', 'members' );
-			$reserved[] = $members_slug;
+			$reserved[]   = $members_slug;
 
 			// Add base slug (in case it's defined but not used)
 			$base_slug = get_option( 'fictop_base_slug', 'fanfiction' );
@@ -929,7 +931,7 @@ class Fictop_Templates {
 	 */
 	public static function reserve_plugin_urls( $data, $postarr ) {
 		// Skip if not a page
-		if ( $data['post_type'] !== 'page' ) {
+		if ( 'page' !== $data['post_type'] ) {
 			return $data;
 		}
 
@@ -956,14 +958,18 @@ class Fictop_Templates {
 		// Check if slug is reserved
 		if ( in_array( $data['post_name'], $reserved_slugs, true ) ) {
 			// Append -page to avoid conflict
-			$original_slug = $data['post_name'];
+			$original_slug      = $data['post_name'];
 			$data['post_name'] .= '-page';
 
 			// Set admin notice
-			set_transient( 'fictop_slug_conflict', array(
-				'original' => $original_slug,
-				'modified' => $data['post_name'],
-			), 30 );
+			set_transient(
+				'fictop_slug_conflict',
+				array(
+					'original' => $original_slug,
+					'modified' => $data['post_name'],
+				),
+				30
+			);
 		}
 
 		return $data;

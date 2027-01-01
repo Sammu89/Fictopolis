@@ -67,14 +67,14 @@ class Fictop_Taxonomies_Admin {
 	private static function get_classifications() {
 		return array(
 			'genres'    => array(
-				'label'  => __( 'Genres', 'fictopolis' ),
-				'rule'   => __( 'Required. The author can choose several.', 'fictopolis' ),
-				'text'   => __( 'The kind of story.', 'fictopolis' ),
+				'label' => __( 'Genres', 'fictopolis' ),
+				'rule'  => __( 'Required. The author can choose several.', 'fictopolis' ),
+				'text'  => __( 'The kind of story.', 'fictopolis' ),
 			),
 			'status'    => array(
-				'label'  => __( 'Status', 'fictopolis' ),
-				'rule'   => __( 'Required. The author chooses only one.', 'fictopolis' ),
-				'text'   => __( 'It says if the story is still being written.', 'fictopolis' ),
+				'label' => __( 'Status', 'fictopolis' ),
+				'rule'  => __( 'Required. The author chooses only one.', 'fictopolis' ),
+				'text'  => __( 'It says if the story is still being written.', 'fictopolis' ),
 			),
 			'warnings'  => array(
 				'label'  => __( 'Warnings and age rating', 'fictopolis' ),
@@ -133,7 +133,7 @@ class Fictop_Taxonomies_Admin {
 			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fictopolis' ) );
 		}
 
-		$tab    = isset( $_GET['tab'] ) ? sanitize_title( wp_unslash( $_GET['tab'] ) ) : 'general';
+		$tab    = isset( $_GET['tab'] ) ? sanitize_title( wp_unslash( $_GET['tab'] ) ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		$is_new = Fictop_Custom_Taxonomies_Admin::NEW_TAB === $tab;
 		if ( ! $is_new && ( ! isset( self::get_tabs()[ $tab ] ) || isset( self::WORDPRESS_TABS[ $tab ] ) ) ) {
 			$tab = 'general';

@@ -15,7 +15,7 @@ Fictopolis turns a WordPress site into a complete community for stories. Authors
 ## Why Fictopolis
 
 - **It is made for a community.** Any number of authors can publish on the same site, each with a profile, a dashboard, followers and co-authors.
-- **Chose your fandoms and classifications.** About 3,500 fandoms are included, with genres, content warnings, age ratings, series, and links between translations. You can also create your own classifications and universes.
+- **Choose your fandoms and classifications.** About 3,500 fandoms are included, with genres, content warnings, age ratings, series, and links between translations. You can also create your own classifications and universes.
 - **Readers find what they want, and avoid what they don't.** They can filter by fandom, genre, status, language, age and warnings, and exclude what they prefer not to see.
 - **Moderation is included.** Reports are grouped by story. A blocked author sees the reason, corrects the text and asks for a new review, and the moderator sees exactly what changed.
 - **The stories stay yours.** They live in your own WordPress. You can move the whole archive to another site, even on a small server, and authors can take their own stories with them.
@@ -94,7 +94,9 @@ Usage statistics are off by default and are sent only if an administrator ticks 
 
 ## Development
 
-Current version: 1.0.121. The latest changes are in [readme.txt](readme.txt), which is also the text of the WordPress.org page, and the older ones are in [changelog.txt](changelog.txt).
+Stable tag: 1.0.122
+
+The latest changes are in [readme.txt](readme.txt), which is also the text of the WordPress.org page, and the older ones are in [changelog.txt](changelog.txt).
 
 | Folder | Content |
 |---|---|

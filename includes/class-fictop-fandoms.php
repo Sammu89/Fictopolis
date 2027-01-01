@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Fictop_Fandoms {
 
-	const META_ORIGINAL = '_fictop_is_original_work';
+	const META_ORIGINAL  = '_fictop_is_original_work';
 	const REST_NAMESPACE = 'fictopolis/v1';
 
 	/**
@@ -99,9 +99,6 @@ class Fictop_Fandoms {
 		}
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$relations_table = self::get_story_fandoms_table();
-		$index_table = $wpdb->prefix . 'fictop_story_search_index';
 		$like = $wpdb->esc_like( $query ) . '%';
 
 		$results = $wpdb->get_results(
@@ -111,9 +108,9 @@ class Fictop_Fandoms {
 					f.name,
 					f.slug,
 					COUNT(DISTINCT idx.story_id) AS story_count
-				FROM {$table} f
-				LEFT JOIN {$relations_table} sf ON sf.fandom_id = f.id
-				LEFT JOIN {$index_table} idx
+				FROM {$wpdb->prefix}fictop_fandoms f
+				LEFT JOIN {$wpdb->prefix}fictop_story_fandoms sf ON sf.fandom_id = f.id
+				LEFT JOIN {$wpdb->prefix}fictop_story_search_index idx
 					ON idx.story_id = sf.story_id
 				   AND idx.story_status = 'publish'
 				WHERE f.is_active = 1
@@ -130,28 +127,28 @@ class Fictop_Fandoms {
 		$results = is_array( $results ) ? $results : array();
 
 		if ( count( $results ) < $limit && strlen( $query ) >= 3 && self::has_fulltext_index() ) {
-			$remaining = $limit - count( $results );
+			$remaining    = $limit - count( $results );
 			$existing_ids = wp_list_pluck( $results, 'id' );
-			$exclude = ! empty( $existing_ids ) ? 'AND f.id NOT IN (' . implode( ',', array_map( 'absint', $existing_ids ) ) . ')' : '';
+			$exclude      = ! empty( $existing_ids ) ? 'AND f.id NOT IN (' . implode( ',', array_map( 'absint', $existing_ids ) ) . ')' : '';
 
-			$fulltext = $wpdb->get_results(
+			$fulltext = $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- $exclude only has whole numbers, through absint().
 				$wpdb->prepare(
 					"SELECT
 						f.id,
 						f.name,
 						f.slug,
 						COUNT(DISTINCT idx.story_id) AS story_count
-					FROM {$table} f
-					LEFT JOIN {$relations_table} sf ON sf.fandom_id = f.id
-					LEFT JOIN {$index_table} idx
+					FROM {$wpdb->prefix}fictop_fandoms f
+					LEFT JOIN {$wpdb->prefix}fictop_story_fandoms sf ON sf.fandom_id = f.id
+					LEFT JOIN {$wpdb->prefix}fictop_story_search_index idx
 						ON idx.story_id = sf.story_id
 					   AND idx.story_status = 'publish'
-					WHERE f.is_active = 1
-					  {$exclude}
-					  AND MATCH(f.name) AGAINST (%s IN NATURAL LANGUAGE MODE)
+					WHERE f.is_active = 1 "
+					. $exclude // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Empty, or a list of whole numbers.
+					. ' AND MATCH(f.name) AGAINST (%s IN NATURAL LANGUAGE MODE)
 					GROUP BY f.id, f.name, f.slug
 					ORDER BY f.name ASC
-					LIMIT %d",
+					LIMIT %d',
 					$query,
 					$remaining
 				),
@@ -165,7 +162,7 @@ class Fictop_Fandoms {
 
 		$response = array();
 		foreach ( $results as $row ) {
-			$count = absint( $row['story_count'] ?? 0 );
+			$count      = absint( $row['story_count'] ?? 0 );
 			$response[] = array(
 				'id'       => (int) $row['id'],
 				'label'    => $row['name'],
@@ -212,10 +209,9 @@ class Fictop_Fandoms {
 		}
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
 		$inserted = 0;
-		$seen = array();
-		$rows = array();
+		$seen     = array();
+		$rows     = array();
 
 		foreach ( $data as $category => $names ) {
 			if ( empty( $category ) || ! is_array( $names ) ) {
@@ -235,8 +231,7 @@ class Fictop_Fandoms {
 
 		// There are thousands of rows, and one query for each takes too long on slow servers.
 		foreach ( array_chunk( $rows, 250 ) as $chunk ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL -- Each row was prepared above.
-			$inserted += (int) $wpdb->query( "INSERT IGNORE INTO {$table} (slug, name, category, is_active) VALUES " . implode( ', ', $chunk ) );
+			$inserted += (int) $wpdb->query( "INSERT IGNORE INTO {$wpdb->prefix}fictop_fandoms (slug, name, category, is_active) VALUES " . implode( ', ', $chunk ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Each row went through prepare() above.
 		}
 
 		return $inserted;
@@ -257,10 +252,9 @@ class Fictop_Fandoms {
 			return array();
 		}
 
-		$table = self::get_story_fandoms_table();
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT fandom_id FROM {$table} WHERE story_id = %d",
+				"SELECT fandom_id FROM {$wpdb->prefix}fictop_story_fandoms WHERE story_id = %d",
 				$story_id
 			)
 		);
@@ -328,10 +322,9 @@ class Fictop_Fandoms {
 			return null;
 		}
 
-		$table = self::get_fandoms_table();
 		$id = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE slug = %s AND is_active = 1 LIMIT 1",
+				"SELECT id FROM {$wpdb->prefix}fictop_fandoms WHERE slug = %s AND is_active = 1 LIMIT 1",
 				$slug
 			)
 		);
@@ -357,10 +350,9 @@ class Fictop_Fandoms {
 			return null;
 		}
 
-		$table = self::get_fandoms_table();
 		$slug = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT slug FROM {$table} WHERE id = %d AND is_active = 1 LIMIT 1",
+				"SELECT slug FROM {$wpdb->prefix}fictop_fandoms WHERE id = %d AND is_active = 1 LIMIT 1",
 				$fandom_id
 			)
 		);
@@ -386,10 +378,9 @@ class Fictop_Fandoms {
 			return null;
 		}
 
-		$table = self::get_fandoms_table();
 		$name = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT name FROM {$table} WHERE id = %d AND is_active = 1 LIMIT 1",
+				"SELECT name FROM {$wpdb->prefix}fictop_fandoms WHERE id = %d AND is_active = 1 LIMIT 1",
 				$fandom_id
 			)
 		);
@@ -485,12 +476,10 @@ class Fictop_Fandoms {
 		}
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
 		$valid = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE is_active = 1 AND id IN ({$placeholders})",
+				"SELECT id FROM {$wpdb->prefix}fictop_fandoms WHERE is_active = 1 AND id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')',
 				$ids
 			)
 		);
@@ -534,10 +523,10 @@ class Fictop_Fandoms {
 	 * @return bool
 	 */
 	public static function tables_ready() {
-		$fandoms_table = self::get_fandoms_table();
+		$fandoms_table   = self::get_fandoms_table();
 		$relations_table = self::get_story_fandoms_table();
 
-		$fandoms_ready = Fictop_Database_Setup::table_exists( $fandoms_table );
+		$fandoms_ready   = Fictop_Database_Setup::table_exists( $fandoms_table );
 		$relations_ready = Fictop_Database_Setup::table_exists( $relations_table );
 
 		return $fandoms_ready && $relations_ready;
@@ -555,8 +544,7 @@ class Fictop_Fandoms {
 		}
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_fandoms" );
 		return (int) $count > 0;
 	}
 
@@ -568,14 +556,13 @@ class Fictop_Fandoms {
 	 */
 	private static function has_fulltext_index() {
 		global $wpdb;
-		$table = self::get_fandoms_table();
-		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$table} WHERE Index_type = 'FULLTEXT'" );
+		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$wpdb->prefix}fictop_fandoms WHERE Index_type = 'FULLTEXT'" );
 		if ( empty( $indexes ) ) {
 			return false;
 		}
 
 		foreach ( $indexes as $index ) {
-			if ( isset( $index->Column_name ) && 'name' === $index->Column_name ) {
+			if ( isset( $index->Column_name ) && 'name' === $index->Column_name ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- MySQL gives this name to the column.
 				return true;
 			}
 		}
@@ -595,8 +582,8 @@ class Fictop_Fandoms {
 			return array();
 		}
 
-		$contents = file_get_contents( $file );
-		$data = json_decode( $contents, true );
+		$contents = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file that comes with the plugin, not an address.
+		$data     = json_decode( $contents, true );
 
 		return is_array( $data ) ? $data : array();
 	}
@@ -615,11 +602,11 @@ class Fictop_Fandoms {
 			$base = 'fandom';
 		}
 
-		$slug = $base;
+		$slug    = $base;
 		$counter = 2;
 		while ( isset( $seen[ $slug ] ) ) {
 			$slug = $base . '-' . $counter;
-			$counter++;
+			++$counter;
 		}
 
 		$seen[ $slug ] = true;
@@ -655,10 +642,9 @@ class Fictop_Fandoms {
 		}
 
 		global $wpdb;
-		$table = self::get_fandoms_table();
 
 		$results = $wpdb->get_results(
-			"SELECT id, slug, name, category FROM {$table} WHERE is_active = 1 ORDER BY name ASC",
+			"SELECT id, slug, name, category FROM {$wpdb->prefix}fictop_fandoms WHERE is_active = 1 ORDER BY name ASC",
 			ARRAY_A
 		);
 

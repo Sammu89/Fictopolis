@@ -35,8 +35,8 @@ class Fictop_Cache_Hooks {
 	 */
 	public static function init() {
 		// Story and chapter save/delete hooks
-		add_action( 'save_post_fictopolis_story', array( __CLASS__, 'on_story_save' ), 10, 3 );
-		add_action( 'save_post_fictopolis_chapter', array( __CLASS__, 'on_chapter_save' ), 10, 3 );
+		add_action( 'save_post_fictopolis_story', array( __CLASS__, 'on_story_save' ), 10, 2 );
+		add_action( 'save_post_fictopolis_chapter', array( __CLASS__, 'on_chapter_save' ), 10, 2 );
 		add_action( 'before_delete_post', array( __CLASS__, 'on_post_delete' ), 10, 2 );
 
 		// Taxonomy change hooks
@@ -49,20 +49,20 @@ class Fictop_Cache_Hooks {
 
 		// Comment hooks
 		add_action( 'wp_insert_comment', array( __CLASS__, 'on_comment_posted' ), 10, 2 );
-		add_action( 'edit_comment', array( __CLASS__, 'on_comment_edited' ), 10, 2 );
+		add_action( 'edit_comment', array( __CLASS__, 'on_comment_edited' ) );
 		add_action( 'deleted_comment', array( __CLASS__, 'on_comment_deleted' ), 10, 2 );
 
 		// Comment status transition (approved ↔ unapproved)
 		add_action( 'transition_comment_status', array( __CLASS__, 'on_comment_status_transition' ), 10, 3 );
 
 		// Featured stories cache invalidation
-		add_action( 'updated_post_meta', array( __CLASS__, 'on_featured_meta_change' ), 10, 4 );
-		add_action( 'added_post_meta', array( __CLASS__, 'on_featured_meta_change' ), 10, 4 );
-		add_action( 'deleted_post_meta', array( __CLASS__, 'on_featured_meta_change' ), 10, 4 );
+		add_action( 'updated_post_meta', array( __CLASS__, 'on_featured_meta_change' ), 10, 3 );
+		add_action( 'added_post_meta', array( __CLASS__, 'on_featured_meta_change' ), 10, 3 );
+		add_action( 'deleted_post_meta', array( __CLASS__, 'on_featured_meta_change' ), 10, 3 );
 
 		// Plugin-specific interaction hooks
-		add_action( 'fictop_follow_added', array( __CLASS__, 'on_follow_add' ), 10, 2 );
-		add_action( 'fictop_follow_removed', array( __CLASS__, 'on_follow_remove' ), 10, 2 );
+		add_action( 'fictop_follow_added', array( __CLASS__, 'on_follow_add' ) );
+		add_action( 'fictop_follow_removed', array( __CLASS__, 'on_follow_remove' ) );
 		add_action( 'fictop_translations_updated', array( __CLASS__, 'invalidate_translation_caches' ), 10, 2 );
 	}
 
@@ -75,10 +75,9 @@ class Fictop_Cache_Hooks {
 	 * @since 1.0.0
 	 * @param int     $post_id Post ID.
 	 * @param WP_Post $post    Post object.
-	 * @param bool    $update  Whether this is an existing post being updated.
 	 * @return void
 	 */
-	public static function on_story_save( $post_id, $post, $update ) {
+	public static function on_story_save( $post_id, $post ) {
 		// Skip autosaves
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
@@ -115,10 +114,9 @@ class Fictop_Cache_Hooks {
 	 * @since 1.0.0
 	 * @param int     $post_id Post ID.
 	 * @param WP_Post $post    Post object.
-	 * @param bool    $update  Whether this is an existing post being updated.
 	 * @return void
 	 */
-	public static function on_chapter_save( $post_id, $post, $update ) {
+	public static function on_chapter_save( $post_id, $post ) {
 		// Skip autosaves
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
@@ -310,7 +308,7 @@ class Fictop_Cache_Hooks {
 		}
 
 		// Update comment_count in search index (only for approved comments).
-		if ( '1' == $comment->comment_approved ) {
+		if ( '1' === (string) $comment->comment_approved ) {
 			$story_id = ( 'fictopolis_chapter' === $post->post_type && $post->post_parent )
 				? $post->post_parent
 				: $post->ID;
@@ -325,10 +323,9 @@ class Fictop_Cache_Hooks {
 	 *
 	 * @since 1.0.0
 	 * @param int        $comment_id Comment ID.
-	 * @param array|null $data       Comment data.
 	 * @return void
 	 */
-	public static function on_comment_edited( $comment_id, $data = null ) {
+	public static function on_comment_edited( $comment_id ) {
 		self::on_comment_posted( $comment_id, $comment_id );
 	}
 
@@ -369,7 +366,7 @@ class Fictop_Cache_Hooks {
 		}
 
 		// Decrement comment_count in search index (only for approved comments).
-		if ( '1' == $comment->comment_approved ) {
+		if ( '1' === (string) $comment->comment_approved ) {
 			$story_id = ( 'fictopolis_chapter' === $post->post_type && $post->post_parent )
 				? $post->post_parent
 				: $post->ID;
@@ -386,11 +383,9 @@ class Fictop_Cache_Hooks {
 	 * additional related caches here.
 	 *
 	 * @since 1.0.0
-	 * @param int $story_id Story ID.
-	 * @param int $user_id  User ID.
 	 * @return void
 	 */
-	public static function on_follow_add( $story_id, $user_id ) {
+	public static function on_follow_add() {
 		// Clear popular stories lists that might be affected
 		delete_transient( 'fictop_most_followed_stories_10_1' );
 		delete_transient( 'fictop_most_followed_stories_20_1' );
@@ -407,11 +402,9 @@ class Fictop_Cache_Hooks {
 	 * additional related caches here.
 	 *
 	 * @since 1.0.0
-	 * @param int $story_id Story ID.
-	 * @param int $user_id  User ID.
 	 * @return void
 	 */
-	public static function on_follow_remove( $story_id, $user_id ) {
+	public static function on_follow_remove() {
 		// Clear popular stories lists that might be affected
 		delete_transient( 'fictop_most_followed_stories_10_1' );
 		delete_transient( 'fictop_most_followed_stories_20_1' );
@@ -558,11 +551,13 @@ class Fictop_Cache_Hooks {
 	 */
 	private static function clear_filtered_list_caches( $taxonomy ) {
 		// Get all terms for this taxonomy
-		$terms = get_terms( array(
-			'taxonomy'   => $taxonomy,
-			'hide_empty' => false,
-			'fields'     => 'ids',
-		) );
+		$terms = get_terms(
+			array(
+				'taxonomy'   => $taxonomy,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		);
 
 		if ( is_wp_error( $terms ) || empty( $terms ) ) {
 			return;
@@ -682,10 +677,9 @@ class Fictop_Cache_Hooks {
 	 * @param int    $meta_id    Meta ID.
 	 * @param int    $post_id    Post ID.
 	 * @param string $meta_key   Meta key.
-	 * @param mixed  $meta_value Meta value.
 	 * @return void
 	 */
-	public static function on_featured_meta_change( $meta_id, $post_id, $meta_key, $meta_value ) {
+	public static function on_featured_meta_change( $meta_id, $post_id, $meta_key ) {
 		if ( 'fictop_is_featured' !== $meta_key ) {
 			return;
 		}
@@ -714,12 +708,10 @@ class Fictop_Cache_Hooks {
 			return;
 		}
 
-		$table = $wpdb->prefix . 'fictop_story_search_index';
-
 		if ( $delta > 0 ) {
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$table} (story_id, indexed_text, comment_count)
+					"INSERT INTO {$wpdb->prefix}fictop_story_search_index (story_id, indexed_text, comment_count)
 					VALUES (%d, '', 1)
 					ON DUPLICATE KEY UPDATE
 						comment_count = comment_count + 1",
@@ -729,7 +721,7 @@ class Fictop_Cache_Hooks {
 		} else {
 			$wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$table}
+					"UPDATE {$wpdb->prefix}fictop_story_search_index
 					SET comment_count = GREATEST(0, comment_count - 1)
 					WHERE story_id = %d",
 					$story_id

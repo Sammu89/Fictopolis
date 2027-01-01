@@ -55,12 +55,12 @@ class Fictop_Roles_Caps {
 		$author_caps = array_merge(
 			$author_base_caps,
 			array(
-				'edit_fictopolis_stories'      => true,
-				'publish_fictopolis_stories'   => true,
-				'delete_fictopolis_stories'    => true,
-				'edit_fictopolis_chapters'     => true,
-				'publish_fictopolis_chapters'  => true,
-				'delete_fictopolis_chapters'   => true,
+				'edit_fictopolis_stories'     => true,
+				'publish_fictopolis_stories'  => true,
+				'delete_fictopolis_stories'   => true,
+				'edit_fictopolis_chapters'    => true,
+				'publish_fictopolis_chapters' => true,
+				'delete_fictopolis_chapters'  => true,
 			)
 		);
 
@@ -76,15 +76,15 @@ class Fictop_Roles_Caps {
 		$moderator_caps = array_merge(
 			$author_base_caps,
 			array(
-				'edit_fictopolis_stories'          => true,
-				'edit_others_fictopolis_stories'   => true,
-				'publish_fictopolis_stories'       => true,
-				'delete_fictopolis_stories'        => true,
-				'edit_fictopolis_chapters'         => true,
-				'edit_others_fictopolis_chapters'  => true,
-				'publish_fictopolis_chapters'      => true,
-				'delete_fictopolis_chapters'       => true,
-				'moderate_fictopolis'              => true,
+				'edit_fictopolis_stories'         => true,
+				'edit_others_fictopolis_stories'  => true,
+				'publish_fictopolis_stories'      => true,
+				'delete_fictopolis_stories'       => true,
+				'edit_fictopolis_chapters'        => true,
+				'edit_others_fictopolis_chapters' => true,
+				'publish_fictopolis_chapters'     => true,
+				'delete_fictopolis_chapters'      => true,
+				'moderate_fictopolis'             => true,
 			)
 		);
 
@@ -102,11 +102,11 @@ class Fictop_Roles_Caps {
 			array(
 				'delete_others_fictopolis_stories'  => true,
 				'delete_others_fictopolis_chapters' => true,
-				'manage_fictopolis_settings'    => true,
-				'manage_fictopolis_taxonomies'  => true,
-				'manage_fictopolis_url_config'  => true,
-				'manage_fictopolis_emails'      => true,
-				'manage_fictopolis_css'         => true,
+				'manage_fictopolis_settings'        => true,
+				'manage_fictopolis_taxonomies'      => true,
+				'manage_fictopolis_url_config'      => true,
+				'manage_fictopolis_emails'          => true,
+				'manage_fictopolis_css'             => true,
 			)
 		);
 
@@ -155,10 +155,10 @@ class Fictop_Roles_Caps {
 	 */
 	private static function get_role_rank( $role ) {
 		$ranks = array(
-			'administrator'        => 300,
-			'fictopolis_admin'     => 200,
-			'fictopolis_moderator' => 100,
-			'fictopolis_author'    => 20,
+			'administrator'          => 300,
+			'fictopolis_admin'       => 200,
+			'fictopolis_moderator'   => 100,
+			'fictopolis_author'      => 20,
 			'fictopolis_banned_user' => 0,
 		);
 
@@ -215,7 +215,7 @@ class Fictop_Roles_Caps {
 		}
 
 		$highest_role = self::get_highest_ranked_role( (array) $user->roles );
-		$rank = self::get_role_rank( $highest_role );
+		$rank         = self::get_role_rank( $highest_role );
 
 		if ( in_array( 'fictopolis_banned_user', (array) $user->roles, true ) ) {
 			$original_role = get_user_meta( $user->ID, 'fictop_original_role', true );
@@ -384,7 +384,7 @@ class Fictop_Roles_Caps {
 		if ( in_array( $cap, $fictop_caps, true ) ) {
 			// Check if user is WordPress administrator, or has a role of another plugin that manages the site.
 			// IMPORTANT: Don't use user_can() here - it causes infinite recursion!
-			$user = get_userdata( $user_id );
+			$user     = get_userdata( $user_id );
 			$is_admin = $user && ( in_array( 'administrator', $user->roles, true ) || ! empty( $user->allcaps['manage_options'] ) );
 
 			// WordPress admins bypass all checks - they have manage_options which is top-level
@@ -416,25 +416,23 @@ class Fictop_Roles_Caps {
 					} elseif ( 'fictopolis_chapter' === $post->post_type ) {
 						return array( 'edit_fictopolis_chapters' );
 					}
-				} else {
+				} elseif ( 'fictopolis_story' === $post->post_type ) {
 					// Not the author - requires 'edit_others' capability
-					if ( 'fictopolis_story' === $post->post_type ) {
-						if ( class_exists( 'Fictop_Coauthors' )
-							&& Fictop_Coauthors::is_enabled()
-							&& Fictop_Coauthors::is_coauthor( $post->ID, $user_id ) ) {
-							return array( 'edit_fictopolis_stories' );
-						}
-						return array( 'edit_others_fictopolis_stories' );
-					} elseif ( 'fictopolis_chapter' === $post->post_type ) {
-						$story_id = (int) $post->post_parent;
-						if ( $story_id > 0
-							&& class_exists( 'Fictop_Coauthors' )
-							&& Fictop_Coauthors::is_enabled()
-							&& Fictop_Coauthors::is_coauthor( $story_id, $user_id ) ) {
-							return array( 'edit_fictopolis_chapters' );
-						}
-						return array( 'edit_others_fictopolis_chapters' );
+					if ( class_exists( 'Fictop_Coauthors' )
+						&& Fictop_Coauthors::is_enabled()
+						&& Fictop_Coauthors::is_coauthor( $post->ID, $user_id ) ) {
+						return array( 'edit_fictopolis_stories' );
 					}
+					return array( 'edit_others_fictopolis_stories' );
+				} elseif ( 'fictopolis_chapter' === $post->post_type ) {
+					$story_id = (int) $post->post_parent;
+					if ( $story_id > 0
+						&& class_exists( 'Fictop_Coauthors' )
+						&& Fictop_Coauthors::is_enabled()
+						&& Fictop_Coauthors::is_coauthor( $story_id, $user_id ) ) {
+						return array( 'edit_fictopolis_chapters' );
+					}
+					return array( 'edit_others_fictopolis_chapters' );
 				}
 			}
 		}
@@ -470,20 +468,18 @@ class Fictop_Roles_Caps {
 					} elseif ( 'fictopolis_chapter' === $post->post_type ) {
 						return array( 'delete_fictopolis_chapters' );
 					}
-				} else {
+				} elseif ( 'fictopolis_story' === $post->post_type ) {
 					// Not the author - requires 'delete_others' capability
-					if ( 'fictopolis_story' === $post->post_type ) {
-						return array( 'delete_others_fictopolis_stories' );
-					} elseif ( 'fictopolis_chapter' === $post->post_type ) {
-						$story_id = (int) $post->post_parent;
-						if ( $story_id > 0
-							&& class_exists( 'Fictop_Coauthors' )
-							&& Fictop_Coauthors::is_enabled()
-							&& Fictop_Coauthors::is_coauthor( $story_id, $user_id ) ) {
-							return array( 'delete_fictopolis_chapters' );
-						}
-						return array( 'delete_others_fictopolis_chapters' );
+					return array( 'delete_others_fictopolis_stories' );
+				} elseif ( 'fictopolis_chapter' === $post->post_type ) {
+					$story_id = (int) $post->post_parent;
+					if ( $story_id > 0
+						&& class_exists( 'Fictop_Coauthors' )
+						&& Fictop_Coauthors::is_enabled()
+						&& Fictop_Coauthors::is_coauthor( $story_id, $user_id ) ) {
+						return array( 'delete_fictopolis_chapters' );
 					}
+					return array( 'delete_others_fictopolis_chapters' );
 				}
 			}
 		}
@@ -548,7 +544,7 @@ class Fictop_Roles_Caps {
 			// WordPress admins should have already been granted access above,
 			// but double-check here as a safety net
 			// IMPORTANT: Don't use user_can() - it causes infinite recursion!
-			$user = get_userdata( $user_id );
+			$user     = get_userdata( $user_id );
 			$is_admin = $user && in_array( 'administrator', $user->roles, true );
 			if ( $is_admin ) {
 				return array( 'manage_options' );

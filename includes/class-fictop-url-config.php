@@ -206,7 +206,7 @@ class Fictop_URL_Config {
 		}
 		$pages   = get_pages(
 			array(
-				'exclude'     => array_values( get_option( 'fictop_system_page_ids', array() ) ),
+				'exclude'     => array_values( get_option( 'fictop_system_page_ids', array() ) ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Only leaves out the few pages of the plugin, in a screen of the admin.
 				'sort_column' => 'post_title',
 			)
 		);

@@ -126,18 +126,18 @@ class Fictop_Customizer {
 	 *
 	 * @param WP_Customize_Manager $manager      Customizer.
 	 * @param string               $id           Name of the option, with the key in brackets when it has several.
-	 * @param mixed                $default      Default value.
+	 * @param mixed                $initial      Default value.
 	 * @param callable             $sanitize     Function that cleans the value.
 	 * @param callable|null        $sanitize_js  Function that turns the value into text for the form.
 	 * @return void
 	 */
-	private static function add_setting( $manager, $id, $default, $sanitize, $sanitize_js = null ) {
+	private static function add_setting( $manager, $id, $initial, $sanitize, $sanitize_js = null ) {
 		$manager->add_setting(
 			$id,
 			array(
 				'type'                 => 'option',
 				'capability'           => 'manage_fictopolis_settings',
-				'default'              => $default,
+				'default'              => $initial,
 				'sanitize_callback'    => $sanitize,
 				'sanitize_js_callback' => $sanitize_js ? $sanitize_js : '',
 			)

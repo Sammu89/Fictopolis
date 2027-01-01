@@ -35,7 +35,15 @@ class Fictop_Reading_Position {
 	 * @return void
 	 */
 	public static function init() {
-		Fictop_AJAX_Security::register_ajax_handler( 'fictop_save_position', array( __CLASS__, 'ajax_save' ), true, array( 'rate_limit' => false, 'log_requests' => false ) );
+		Fictop_AJAX_Security::register_ajax_handler(
+			'fictop_save_position',
+			array( __CLASS__, 'ajax_save' ),
+			true,
+			array(
+				'rate_limit'   => false,
+				'log_requests' => false,
+			)
+		);
 	}
 
 	/**
@@ -44,10 +52,8 @@ class Fictop_Reading_Position {
 	 * @return void
 	 */
 	public static function ajax_save() {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
-		$chapter_id = isset( $_POST['chapter_id'] ) ? absint( $_POST['chapter_id'] ) : 0;
-		$paragraph  = isset( $_POST['paragraph'] ) ? absint( $_POST['paragraph'] ) : 0;
-		// phpcs:enable
+		$chapter_id = isset( $_POST['chapter_id'] ) ? absint( $_POST['chapter_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
+		$paragraph  = isset( $_POST['paragraph'] ) ? absint( $_POST['paragraph'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Fictop_AJAX_Security verifies it before this runs.
 
 		if ( 'fictopolis_chapter' === get_post_type( $chapter_id ) && fictop_current_user_can_view_post( $chapter_id ) ) {
 			self::save( get_current_user_id(), $chapter_id, $paragraph );

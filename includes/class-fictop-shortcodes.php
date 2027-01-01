@@ -217,19 +217,19 @@ class Fictop_Shortcodes {
 
 		$divisors = array(
 			array(
-				'min'    => 1000000000,
+				'min'     => 1000000000,
 				'divisor' => 1000000000,
-				'suffix' => 'B',
+				'suffix'  => 'B',
 			),
 			array(
-				'min'    => 1000000,
+				'min'     => 1000000,
 				'divisor' => 1000000,
-				'suffix' => 'M',
+				'suffix'  => 'M',
 			),
 			array(
-				'min'    => 10000,
+				'min'     => 10000,
 				'divisor' => 1000,
-				'suffix' => 'K',
+				'suffix'  => 'K',
 			),
 		);
 
@@ -249,8 +249,8 @@ class Fictop_Shortcodes {
 			$value  = round( $number / $config['divisor'], 1 );
 		}
 
-		$formatted = number_format_i18n( $value, 1 );
-		$sample    = number_format_i18n( 1.1, 1 );
+		$formatted         = number_format_i18n( $value, 1 );
+		$sample            = number_format_i18n( 1.1, 1 );
 		$decimal_separator = preg_replace( '/[0-9]/', '', $sample );
 		$decimal_separator = is_string( $decimal_separator ) ? $decimal_separator : '';
 

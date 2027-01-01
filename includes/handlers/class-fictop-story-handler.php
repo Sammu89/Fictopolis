@@ -39,16 +39,16 @@ class Fictop_Story_Handler {
 	 */
 	private static function get_story_image_input( &$errors ) {
 		// Get image URL from text input first
-		$image_url = isset( $_POST['fictop_story_image'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) : '';
+		$image_url     = isset( $_POST['fictop_story_image'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The form handlers verify it.
 		$attachment_id = 0;
 
 		// Then, check for a file upload, which takes precedence
 		if ( function_exists( 'fictop_handle_image_upload' ) ) {
 			// Check if a file was actually uploaded for this field
-			if ( ! empty( $_FILES['fictop_story_image_file']['name'] ) && isset( $_FILES['fictop_story_image_file']['error'] ) && UPLOAD_ERR_OK === $_FILES['fictop_story_image_file']['error'] ) {
+			if ( ! empty( $_FILES['fictop_story_image_file']['name'] ) && isset( $_FILES['fictop_story_image_file']['error'] ) && UPLOAD_ERR_OK === $_FILES['fictop_story_image_file']['error'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The form handlers verify it.
 				$upload = fictop_handle_image_upload( 'fictop_story_image_file', __( 'Story image', 'fictopolis' ), $errors );
 				if ( $upload && ! empty( $upload['url'] ) ) {
-					$image_url = $upload['url'];
+					$image_url     = $upload['url'];
 					$attachment_id = ! empty( $upload['attachment_id'] ) ? absint( $upload['attachment_id'] ) : 0;
 				}
 			}
@@ -123,7 +123,7 @@ class Fictop_Story_Handler {
 			return false;
 		}
 
-		if ( $local_ts > current_time( 'timestamp' ) ) {
+		if ( $local_ts > strtotime( current_time( 'mysql' ) ) ) {
 			$errors[] = __( 'Publication date cannot be in the future.', 'fictopolis' );
 			return false;
 		}
@@ -191,7 +191,7 @@ class Fictop_Story_Handler {
 			return $result;
 		}
 
-		$selected_ids = self::sanitize_coauthor_ids( $selected_ids, $story_id );
+		$selected_ids  = self::sanitize_coauthor_ids( $selected_ids, $story_id );
 		$existing_rows = Fictop_Coauthors::get_all_story_coauthors( $story_id );
 		$existing_ids  = array_values( array_unique( array_filter( array_map( 'absint', wp_list_pluck( (array) $existing_rows, 'ID' ) ) ) ) );
 
@@ -350,48 +350,54 @@ class Fictop_Story_Handler {
 		// Check if user is logged in
 		if ( ! is_user_logged_in() ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'You must be logged in to perform this action.', 'fictopolis' ),
-					'errors'  => array( __( 'You must be logged in to perform this action.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'You must be logged in to perform this action.', 'fictopolis' ),
+						'errors'  => array( __( 'You must be logged in to perform this action.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
 
 		// Detect mode.
 		$is_edit_mode = false;
-		$story_id = 0;
+		$story_id     = 0;
 		if ( $is_ajax ) {
-			$form_mode = isset( $_POST['fictop_story_form_mode'] ) ? sanitize_key( wp_unslash( $_POST['fictop_story_form_mode'] ) ) : 'create';
-			$story_id = isset( $_POST['fictop_story_id'] ) ? absint( $_POST['fictop_story_id'] ) : 0;
+			$form_mode    = isset( $_POST['fictop_story_form_mode'] ) ? sanitize_key( wp_unslash( $_POST['fictop_story_form_mode'] ) ) : 'create';
+			$story_id     = isset( $_POST['fictop_story_id'] ) ? absint( $_POST['fictop_story_id'] ) : 0;
 			$is_edit_mode = ( 'edit' === $form_mode && $story_id > 0 );
 		} else {
 			$is_edit_mode = is_singular( 'fictopolis_story' ) && isset( $_GET['action'] ) && 'edit' === $_GET['action'];
-			$story_id = $is_edit_mode ? get_the_ID() : 0;
+			$story_id     = $is_edit_mode ? get_the_ID() : 0;
 		}
 
 		// Verify nonce
 		$nonce_action = 'fictop_story_form_action' . ( $is_edit_mode ? '_' . $story_id : '' );
 		if ( ! wp_verify_nonce( sanitize_key( $_POST['fictop_story_nonce'] ), $nonce_action ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'Security check failed.', 'fictopolis' ),
-					'errors'  => array( __( 'Security check failed.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'Security check failed.', 'fictopolis' ),
+						'errors'  => array( __( 'Security check failed.', 'fictopolis' ) ),
+					)
+				);
 			}
 			wp_die( esc_html__( 'Security check failed.', 'fictopolis' ) );
 		}
 
 		$current_user = wp_get_current_user();
-		$errors = array();
+		$errors       = array();
 
 		if ( in_array( 'fictopolis_banned_user', (array) $current_user->roles, true ) ) {
 			$message = __( 'Your account is suspended. You cannot create or edit stories.', 'fictopolis' );
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => $message,
-					'errors'  => array( $message ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => $message,
+						'errors'  => array( $message ),
+					)
+				);
 			}
 			wp_die( esc_html( $message ) );
 		}
@@ -403,32 +409,34 @@ class Fictop_Story_Handler {
 		if ( ! $allowed ) {
 			$message = __( 'You do not have permission to edit this story.', 'fictopolis' );
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => $message,
-					'errors'  => array( $message ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => $message,
+						'errors'  => array( $message ),
+					)
+				);
 			}
 			wp_die( esc_html( $message ) );
 		}
 
 		// Get and sanitize form data
-		$title = isset( $_POST['fictop_story_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_story_title'] ) ) : '';
-		$introduction = isset( $_POST['fictop_story_introduction'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_story_introduction'] ) ) : '';
-		$genres = isset( $_POST['fictop_story_genres'] ) ? array_map( 'absint', (array) $_POST['fictop_story_genres'] ) : array();
-		$status = isset( $_POST['fictop_story_status'] ) ? absint( $_POST['fictop_story_status'] ) : 0;
-		$fandom_ids = isset( $_POST['fictop_story_fandoms'] ) ? array_map( 'absint', (array) $_POST['fictop_story_fandoms'] ) : array();
-		$coauthor_ids = isset( $_POST['fictop_story_coauthors'] ) ? array_map( 'absint', (array) $_POST['fictop_story_coauthors'] ) : array();
-		$is_original_work = isset( $_POST['fictop_is_original_work'] ) && '1' === $_POST['fictop_is_original_work'];
+		$title                                   = isset( $_POST['fictop_story_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_story_title'] ) ) : '';
+		$introduction                            = isset( $_POST['fictop_story_introduction'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_story_introduction'] ) ) : '';
+		$genres                                  = isset( $_POST['fictop_story_genres'] ) ? array_map( 'absint', (array) $_POST['fictop_story_genres'] ) : array();
+		$status                                  = isset( $_POST['fictop_story_status'] ) ? absint( $_POST['fictop_story_status'] ) : 0;
+		$fandom_ids                              = isset( $_POST['fictop_story_fandoms'] ) ? array_map( 'absint', (array) $_POST['fictop_story_fandoms'] ) : array();
+		$coauthor_ids                            = isset( $_POST['fictop_story_coauthors'] ) ? array_map( 'absint', (array) $_POST['fictop_story_coauthors'] ) : array();
+		$is_original_work                        = isset( $_POST['fictop_is_original_work'] ) && '1' === $_POST['fictop_is_original_work'];
 		list( $image_url, $image_attachment_id ) = self::get_story_image_input( $errors );
-		$form_action = isset( $_POST['fictop_form_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_form_action'] ) ) : 'save_draft';
-		$comments_enabled = isset( $_POST['fictop_comments_enabled'] ) ? '1' : '0';
+		$form_action                             = isset( $_POST['fictop_form_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_form_action'] ) ) : 'save_draft';
+		$comments_enabled                        = isset( $_POST['fictop_comments_enabled'] ) ? '1' : '0';
 
 		// Get warnings and tags (Phase 4.1)
 		$enable_warnings = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
 		$enable_tags     = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_tags', true ) : true;
-		$warning_ids = $enable_warnings && isset( $_POST['fictop_story_warnings'] ) ? array_map( 'absint', (array) $_POST['fictop_story_warnings'] ) : array();
-		$max_warnings = Fictop_Warnings::get_max_warnings();
-		$cut_notice   = '';
+		$warning_ids     = $enable_warnings && isset( $_POST['fictop_story_warnings'] ) ? array_map( 'absint', (array) $_POST['fictop_story_warnings'] ) : array();
+		$max_warnings    = Fictop_Warnings::get_max_warnings();
+		$cut_notice      = '';
 		if ( $max_warnings && count( array_unique( array_filter( $warning_ids ) ) ) > $max_warnings ) {
 			/* translators: %d: number of content warnings. */
 			$cut_notice = sprintf( __( 'Some content warnings were not saved. Maximum per story: %d.', 'fictopolis' ), $max_warnings );
@@ -437,12 +445,12 @@ class Fictop_Story_Handler {
 				Fictop_Flash_Messages::add_message( 'warning', $cut_notice );
 			}
 		}
-		$visible_tags_raw = $enable_tags && isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : '';
+		$visible_tags_raw   = $enable_tags && isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : '';
 		$invisible_tags_raw = $enable_tags && isset( $_POST['fictop_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_invisible_tags'] ) ) : '';
 
 		// Get language (Phase 4.x)
-		$language_id = isset( $_POST['fictop_story_language'] ) ? absint( $_POST['fictop_story_language'] ) : 0;
-		$publish_date_raw = isset( $_POST['fictop_story_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_story_publish_date'] ) ) : '';
+		$language_id       = isset( $_POST['fictop_story_language'] ) ? absint( $_POST['fictop_story_language'] ) : 0;
+		$publish_date_raw  = isset( $_POST['fictop_story_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_story_publish_date'] ) ) : '';
 		$publish_date_data = null;
 		if ( '' !== $publish_date_raw && self::user_can_edit_publish_date( get_current_user_id() ) ) {
 			$publish_date_data = self::parse_publication_date_input( $publish_date_raw, $errors );
@@ -464,7 +472,7 @@ class Fictop_Story_Handler {
 		}
 
 		// Parse tags from comma-separated string
-		$visible_tags = $enable_tags ? array_filter( array_map( 'trim', explode( ',', $visible_tags_raw ) ) ) : array();
+		$visible_tags   = $enable_tags ? array_filter( array_map( 'trim', explode( ',', $visible_tags_raw ) ) ) : array();
 		$invisible_tags = $enable_tags ? array_filter( array_map( 'trim', explode( ',', $invisible_tags_raw ) ) ) : array();
 
 		// Validate
@@ -484,8 +492,8 @@ class Fictop_Story_Handler {
 		// only when the story's content update date does not meet the ongoing threshold.
 		// If no content update date exists (e.g. new story, no chapters yet) the change is allowed.
 		// Administrators, fanfiction admins, and moderators bypass this restriction entirely.
-		$privileged_roles   = array( 'administrator', 'fictopolis_admin', 'fictopolis_moderator' );
-		$current_user_roles = (array) $current_user->roles;
+		$privileged_roles          = array( 'administrator', 'fictopolis_admin', 'fictopolis_moderator' );
+		$current_user_roles        = (array) $current_user->roles;
 		$bypass_status_restriction = count( array_intersect( $privileged_roles, $current_user_roles ) ) > 0;
 
 		if ( ! $bypass_status_restriction && $is_edit_mode && $story_id > 0 && $status > 0 ) {
@@ -496,8 +504,8 @@ class Fictop_Story_Handler {
 			$id_abandoned  = isset( $status_id_map['abandoned'] ) ? $status_id_map['abandoned'] : 0;
 
 			if ( $id_ongoing > 0 && $status === $id_ongoing ) {
-				$current_terms    = wp_get_post_terms( $story_id, 'fictopolis_status', array( 'fields' => 'ids' ) );
-				$current_term_ids = ( ! is_wp_error( $current_terms ) ) ? array_map( 'absint', $current_terms ) : array();
+				$current_terms      = wp_get_post_terms( $story_id, 'fictopolis_status', array( 'fields' => 'ids' ) );
+				$current_term_ids   = ( ! is_wp_error( $current_terms ) ) ? array_map( 'absint', $current_terms ) : array();
 				$is_from_restricted = ( $id_on_hiatus > 0 && in_array( $id_on_hiatus, $current_term_ids, true ) ) ||
 					( $id_abandoned > 0 && in_array( $id_abandoned, $current_term_ids, true ) );
 
@@ -523,10 +531,12 @@ class Fictop_Story_Handler {
 		// If errors, store in transient and redirect back
 		if ( ! empty( $errors ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => implode( ' ', $errors ),
-					'errors'  => $errors,
-				) );
+				wp_send_json_error(
+					array(
+						'message' => implode( ' ', $errors ),
+						'errors'  => $errors,
+					)
+				);
 			}
 			set_transient( 'fictop_story_errors_' . $current_user->ID, $errors, 60 );
 			$fallback_url = self::get_page_url_with_fallback( 'create-story' );
@@ -551,7 +561,7 @@ class Fictop_Story_Handler {
 				'post_author'  => $current_user->ID,
 			);
 			if ( is_array( $publish_date_data ) ) {
-				$insert_data['post_date'] = $publish_date_data['local'];
+				$insert_data['post_date']     = $publish_date_data['local'];
 				$insert_data['post_date_gmt'] = $publish_date_data['gmt'];
 			}
 
@@ -560,10 +570,12 @@ class Fictop_Story_Handler {
 			if ( is_wp_error( $new_story_id ) ) {
 				$errors[] = $new_story_id->get_error_message();
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => implode( ' ', $errors ),
-						'errors'  => $errors,
-					) );
+					wp_send_json_error(
+						array(
+							'message' => implode( ' ', $errors ),
+							'errors'  => $errors,
+						)
+					);
 				}
 				set_transient( 'fictop_story_errors_' . $current_user->ID, $errors, 60 );
 				$fallback_url = self::get_page_url_with_fallback( 'create-story' );
@@ -660,38 +672,40 @@ class Fictop_Story_Handler {
 
 			if ( $is_ajax ) {
 				$status_label = __( 'Hidden', 'fictopolis' );
-				wp_send_json_success( array(
-					'message'         => __( 'Story saved successfully.', 'fictopolis' ),
-					'story_id'        => $new_story_id,
-					'post_status'     => 'draft',
-					'status_class'    => 'draft',
-					'status_label'    => $status_label,
-					'form_mode'       => 'edit',
-					'redirect_url'    => $redirect_url,
-					'edit_url'        => add_query_arg( 'action', 'edit', $story_permalink ),
-					'add_chapter_url' => add_query_arg( 'action', 'add-chapter', $story_permalink ),
-					'edit_nonce'      => wp_create_nonce( 'fictop_story_form_action_' . $new_story_id ),
-					'coauthor_errors' => isset( $coauthor_sync['errors'] ) ? $coauthor_sync['errors'] : array(),
-					'cut_notice'      => $cut_notice,
-				) );
+				wp_send_json_success(
+					array(
+						'message'         => __( 'Story saved successfully.', 'fictopolis' ),
+						'story_id'        => $new_story_id,
+						'post_status'     => 'draft',
+						'status_class'    => 'draft',
+						'status_label'    => $status_label,
+						'form_mode'       => 'edit',
+						'redirect_url'    => $redirect_url,
+						'edit_url'        => add_query_arg( 'action', 'edit', $story_permalink ),
+						'add_chapter_url' => add_query_arg( 'action', 'add-chapter', $story_permalink ),
+						'edit_nonce'      => wp_create_nonce( 'fictop_story_form_action_' . $new_story_id ),
+						'coauthor_errors' => isset( $coauthor_sync['errors'] ) ? $coauthor_sync['errors'] : array(),
+						'cut_notice'      => $cut_notice,
+					)
+				);
 			}
 
 			wp_safe_redirect( $redirect_url );
 			exit;
-		}
-
-		// EDIT MODE
-		else {
+		} else {
+			// EDIT MODE
 			$story = get_post( $story_id );
 
 			// Check permissions
 			$is_correction = $story && ! fictop_current_user_can_edit( 'story', $story_id );
 			if ( ! $story || ( $is_correction && ! Fictop_Block_Review::can_correct( $story_id ) ) ) {
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => __( 'You do not have permission to edit this story.', 'fictopolis' ),
-						'errors'  => array( __( 'You do not have permission to edit this story.', 'fictopolis' ) ),
-					) );
+					wp_send_json_error(
+						array(
+							'message' => __( 'You do not have permission to edit this story.', 'fictopolis' ),
+							'errors'  => array( __( 'You do not have permission to edit this story.', 'fictopolis' ) ),
+						)
+					);
 				}
 				wp_die( esc_html__( 'You do not have permission to edit this story.', 'fictopolis' ) );
 			}
@@ -703,18 +717,18 @@ class Fictop_Story_Handler {
 			}
 
 			// Determine post status based on action
-			$current_status = get_post_status( $story_id );
-			$post_status = $current_status;
-			$existing_content_updated_date = (string) get_post_meta( $story_id, '_fictop_content_updated_date', true );
-			$current_publish_date = isset( $story->post_date ) ? substr( (string) $story->post_date, 0, 10 ) : '';
-			$new_publish_date = is_array( $publish_date_data ) ? substr( (string) $publish_date_data['local'], 0, 10 ) : $current_publish_date;
-			$publish_date_changed = is_array( $publish_date_data ) && $new_publish_date !== $current_publish_date;
-			$content_unchanged = ( (string) $story->post_title === $title ) && ( (string) $story->post_excerpt === str_replace( "\r\n", "\n", $introduction ) );
-			$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
+			$current_status                 = get_post_status( $story_id );
+			$post_status                    = $current_status;
+			$existing_content_updated_date  = (string) get_post_meta( $story_id, '_fictop_content_updated_date', true );
+			$current_publish_date           = isset( $story->post_date ) ? substr( (string) $story->post_date, 0, 10 ) : '';
+			$new_publish_date               = is_array( $publish_date_data ) ? substr( (string) $publish_date_data['local'], 0, 10 ) : $current_publish_date;
+			$publish_date_changed           = is_array( $publish_date_data ) && $new_publish_date !== $current_publish_date;
+			$content_unchanged              = ( (string) $story->post_title === $title ) && ( str_replace( "\r\n", "\n", $introduction ) === (string) $story->post_excerpt );
+			$preserve_content_updated_meta  = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
 			$is_forward_publish_date_change = false;
 			if ( is_array( $publish_date_data ) ) {
 				$current_publish_ts = strtotime( (string) $story->post_date );
-				$new_publish_ts = strtotime( (string) $publish_date_data['local'] );
+				$new_publish_ts     = strtotime( (string) $publish_date_data['local'] );
 				if ( false !== $current_publish_ts && false !== $new_publish_ts ) {
 					$is_forward_publish_date_change = $new_publish_ts > $current_publish_ts;
 				}
@@ -732,10 +746,12 @@ class Fictop_Story_Handler {
 
 			if ( ! empty( $errors ) ) {
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => implode( ' ', $errors ),
-						'errors'  => $errors,
-					) );
+					wp_send_json_error(
+						array(
+							'message' => implode( ' ', $errors ),
+							'errors'  => $errors,
+						)
+					);
 				}
 				set_transient( 'fictop_story_errors_' . $current_user->ID, $errors, 60 );
 				$fallback_url = self::get_story_edit_url( $story_id );
@@ -759,7 +775,7 @@ class Fictop_Story_Handler {
 				'edit_date'    => true,
 			);
 			if ( is_array( $publish_date_data ) ) {
-				$update_data['post_date'] = $publish_date_data['local'];
+				$update_data['post_date']     = $publish_date_data['local'];
 				$update_data['post_date_gmt'] = $publish_date_data['gmt'];
 			}
 
@@ -768,10 +784,12 @@ class Fictop_Story_Handler {
 			if ( is_wp_error( $result ) ) {
 				$errors[] = $result->get_error_message();
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => implode( ' ', $errors ),
-						'errors'  => $errors,
-					) );
+					wp_send_json_error(
+						array(
+							'message' => implode( ' ', $errors ),
+							'errors'  => $errors,
+						)
+					);
 				}
 				set_transient( 'fictop_story_errors_' . $current_user->ID, $errors, 60 );
 				$fallback_url = self::get_story_edit_url( $story_id );
@@ -782,10 +800,12 @@ class Fictop_Story_Handler {
 			if ( ! $result || 0 === $result ) {
 				$errors[] = __( 'Failed to update story. Please try again.', 'fictopolis' );
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => implode( ' ', $errors ),
-						'errors'  => $errors,
-					) );
+					wp_send_json_error(
+						array(
+							'message' => implode( ' ', $errors ),
+							'errors'  => $errors,
+						)
+					);
 				}
 				set_transient( 'fictop_story_errors_' . $current_user->ID, $errors, 60 );
 				$fallback_url = self::get_story_edit_url( $story_id );
@@ -813,10 +833,12 @@ class Fictop_Story_Handler {
 
 				if ( ! empty( $validation_errors ) ) {
 					if ( $is_ajax ) {
-						wp_send_json_error( array(
-							'message' => __( 'Story could not be made visible due to validation errors. Please correct them.', 'fictopolis' ),
-							'errors'  => array_values( $validation_errors ),
-						) );
+						wp_send_json_error(
+							array(
+								'message' => __( 'Story could not be made visible due to validation errors. Please correct them.', 'fictopolis' ),
+								'errors'  => array_values( $validation_errors ),
+							)
+						);
 					}
 					// Validation failed - story stays as draft, show errors
 					set_transient( 'fictop_story_validation_errors_' . $current_user->ID . '_' . $story_id, $validation_errors, 60 );
@@ -830,10 +852,12 @@ class Fictop_Story_Handler {
 				}
 
 				// Validation passed - now publish
-				wp_update_post( array(
-					'ID'          => $story_id,
-					'post_status' => 'publish',
-				) );
+				wp_update_post(
+					array(
+						'ID'          => $story_id,
+						'post_status' => 'publish',
+					)
+				);
 
 				// Clear cache again
 				clean_post_cache( $story_id );
@@ -928,7 +952,7 @@ class Fictop_Story_Handler {
 					Fictop_Flash_Messages::add_message( 'success', __( 'Story updated. Now add your first chapter!', 'fictopolis' ) );
 				}
 				$story_permalink = get_permalink( $story_id );
-				$redirect_url = add_query_arg( 'action', 'add-chapter', $story_permalink );
+				$redirect_url    = add_query_arg( 'action', 'add-chapter', $story_permalink );
 			} else {
 				if ( ! $is_ajax ) {
 					Fictop_Flash_Messages::add_message( 'success', __( 'Story updated successfully!', 'fictopolis' ) );
@@ -939,9 +963,9 @@ class Fictop_Story_Handler {
 			}
 
 			if ( $is_ajax ) {
-				$final_status = get_post_status( $story_id );
-				$status_class = ( 'publish' === $final_status ) ? 'published' : 'draft';
-				$status_label = ( 'publish' === $final_status ) ? __( 'Visible', 'fictopolis' ) : __( 'Hidden', 'fictopolis' );
+				$final_status    = get_post_status( $story_id );
+				$status_class    = ( 'publish' === $final_status ) ? 'published' : 'draft';
+				$status_label    = ( 'publish' === $final_status ) ? __( 'Visible', 'fictopolis' ) : __( 'Hidden', 'fictopolis' );
 				$success_message = ( 'add_chapter' === $form_action )
 					? __( 'Story updated. You can now add a chapter.', 'fictopolis' )
 					: __( 'Story updated successfully!', 'fictopolis' );
@@ -951,21 +975,23 @@ class Fictop_Story_Handler {
 					$success_message = __( 'Correction saved. Readers still do not see it.', 'fictopolis' );
 				}
 
-				wp_send_json_success( array(
-					'block_notice'    => $is_correction ? Fictop_Block_Review::get_notice( $story_id, 'edit-story' ) : '',
-					'message'         => $success_message,
-					'story_id'        => $story_id,
-					'post_status'     => $final_status,
-					'status_class'    => $status_class,
-					'status_label'    => $status_label,
-					'form_mode'       => 'edit',
-					'redirect_url'    => $redirect_url,
-					'edit_url'        => self::get_story_edit_url( $story_id ),
-					'add_chapter_url' => add_query_arg( 'action', 'add-chapter', get_permalink( $story_id ) ),
-					'edit_nonce'      => wp_create_nonce( 'fictop_story_form_action_' . $story_id ),
-					'coauthor_errors' => isset( $coauthor_sync['errors'] ) ? $coauthor_sync['errors'] : array(),
-					'cut_notice'      => $cut_notice,
-				) );
+				wp_send_json_success(
+					array(
+						'block_notice'    => $is_correction ? Fictop_Block_Review::get_notice( $story_id, 'edit-story' ) : '',
+						'message'         => $success_message,
+						'story_id'        => $story_id,
+						'post_status'     => $final_status,
+						'status_class'    => $status_class,
+						'status_label'    => $status_label,
+						'form_mode'       => 'edit',
+						'redirect_url'    => $redirect_url,
+						'edit_url'        => self::get_story_edit_url( $story_id ),
+						'add_chapter_url' => add_query_arg( 'action', 'add-chapter', get_permalink( $story_id ) ),
+						'edit_nonce'      => wp_create_nonce( 'fictop_story_form_action_' . $story_id ),
+						'coauthor_errors' => isset( $coauthor_sync['errors'] ) ? $coauthor_sync['errors'] : array(),
+						'cut_notice'      => $cut_notice,
+					)
+				);
 			}
 
 			$fallback_url = self::get_story_edit_url( $story_id );
@@ -988,13 +1014,13 @@ class Fictop_Story_Handler {
 		// Special handling for create-story: use URL manager which returns main page with ?action=create-story
 		if ( 'create-story' === $page_slug ) {
 			$url_manager = Fictop_URL_Manager::get_instance();
-			$url = $url_manager->get_page_url( 'create-story' );
+			$url         = $url_manager->get_page_url( 'create-story' );
 			if ( ! empty( $url ) ) {
 				return $url;
 			}
 			// Fallback if URL manager fails
-			$page_ids = get_option( 'fictop_system_page_ids', array() );
-			$use_base_slug = (bool) get_option( 'fictop_use_base_slug', true );
+			$page_ids       = get_option( 'fictop_system_page_ids', array() );
+			$use_base_slug  = (bool) get_option( 'fictop_use_base_slug', true );
 			$main_page_mode = (string) get_option( 'fictop_main_page_mode', 'custom_homepage' );
 			$target_page_id = 0;
 
@@ -1021,7 +1047,7 @@ class Fictop_Story_Handler {
 		}
 
 		// Fallback to manual URL construction
-		$base_slug = get_option( 'fictop_base_slug', 'fanfiction' );
+		$base_slug      = get_option( 'fictop_base_slug', 'fanfiction' );
 		$dashboard_slug = get_option( 'fictop_dashboard_slug', 'dashboard' );
 
 		// If no custom page_path provided, use the page_slug
@@ -1065,7 +1091,7 @@ class Fictop_Story_Handler {
 		}
 
 		$current_user = wp_get_current_user();
-		$story = get_post( $story_id );
+		$story        = get_post( $story_id );
 
 		if ( ! $story ) {
 			return;
@@ -1085,13 +1111,15 @@ class Fictop_Story_Handler {
 		Fictop_Moderation_Log::log_content_deleted( $story_id );
 
 		// Delete all chapters first
-		$chapters = get_posts( array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-		) );
+		$chapters = get_posts(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
 
 		foreach ( $chapters as $chapter_id ) {
 			wp_delete_post( $chapter_id, true );
@@ -1101,7 +1129,7 @@ class Fictop_Story_Handler {
 		wp_delete_post( $story_id, true );
 
 		// Redirect to manage stories with success message
-        Fictop_Flash_Messages::add_message( 'success', __( 'Story deleted successfully.', 'fictopolis' ) );
+		Fictop_Flash_Messages::add_message( 'success', __( 'Story deleted successfully.', 'fictopolis' ) );
 		wp_safe_redirect( fictop_get_dashboard_url( 'write' ) );
 		exit;
 	}

@@ -73,7 +73,7 @@ class Fictop_Notification_Preferences {
 	public static function save_from_request( $user_id ) {
 		$settings = array();
 		foreach ( array_keys( self::get_defaults() ) as $key ) {
-			$settings[ $key ] = isset( $_POST[ $key ] );
+			$settings[ $key ] = isset( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The dashboard verifies it before it calls this.
 		}
 
 		update_user_meta( absint( $user_id ), self::META_KEY, $settings );

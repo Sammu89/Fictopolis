@@ -202,8 +202,7 @@ class Fictop_Import {
 	 * @return array|WP_Error Content of the file.
 	 */
 	public static function read_settings( $path ) {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions -- An uploaded file.
-		$data  = json_decode( (string) file_get_contents( $path, false, null, 0, 50 * MB_IN_BYTES ), true );
+		$data  = json_decode( (string) file_get_contents( $path, false, null, 0, 50 * MB_IN_BYTES ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- The uploaded file, and no more than 50 MB of it.
 		$valid = self::check_manifest( $data, Fictop_Settings_Transfer::KIND );
 
 		return is_wp_error( $valid ) ? $valid : $data;
@@ -243,8 +242,7 @@ class Fictop_Import {
 	 * @return bool
 	 */
 	public static function is_upload_too_large() {
-		// phpcs:ignore WordPress.Security.NonceVerification -- There is no nonce, because everything was dropped.
-		return empty( $_POST ) && empty( $_FILES ) && ! empty( $_SERVER['CONTENT_LENGTH'] );
+		return empty( $_POST ) && empty( $_FILES ) && ! empty( $_SERVER['CONTENT_LENGTH'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- There is no nonce, because PHP dropped everything.
 	}
 
 	/**
@@ -358,15 +356,16 @@ class Fictop_Import {
 	 * @return bool
 	 */
 	private function open_log( $path ) {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- The result is checked.
-		$this->log = @fopen( $path, 'a+b' );
+		$this->log = @fopen( $path, 'a+b' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- A log that grows line by line. The result is checked.
 		if ( ! $this->log ) {
 			return false;
 		}
 
 		rewind( $this->log );
-		while ( false !== ( $line = fgets( $this->log ) ) ) {
-			$row = json_decode( $line, true );
+		$line = fgets( $this->log );
+		while ( false !== $line ) {
+			$row  = json_decode( $line, true );
+			$line = fgets( $this->log );
 			if ( ! is_array( $row ) ) {
 				continue;
 			}
@@ -395,8 +394,7 @@ class Fictop_Import {
 	 * @return bool
 	 */
 	private function write_log( $line ) {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- The result is checked.
-		return ! $this->log || @fwrite( $this->log, $line . "\n" ) === strlen( $line ) + 1;
+		return ! $this->log || @fwrite( $this->log, $line . "\n" ) === strlen( $line ) + 1; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- A log that grows line by line. The result is checked.
 	}
 
 	/**
@@ -438,7 +436,7 @@ class Fictop_Import {
 	 */
 	private function tell_cut( $title, $what, $count, $max ) {
 		if ( $max && $count > $max ) {
-			/* translators: 1: story title, 2: "co-authors", "fandoms", "visible tags", "search tags" or "content warnings", 3: number. */
+			/* translators: 1: story title, 2: what was left out, such as "fandoms" or "visible tags", 3: number. */
 			$this->add_message( sprintf( __( '%1$s: some %2$s were not imported. Maximum on this site: %3$d.', 'fictopolis' ), $title, $what, $max ) );
 		}
 	}
@@ -565,7 +563,7 @@ class Fictop_Import {
 
 		// The size that the file declares may be a lie, so the real one is measured.
 		$text = stream_get_contents( $stream, $max_bytes + 1 );
-		fclose( $stream ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		fclose( $stream ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A file inside the ZIP, read piece by piece to save memory.
 
 		return false === $text || strlen( $text ) > $max_bytes ? null : $text;
 	}
@@ -601,12 +599,12 @@ class Fictop_Import {
 			$this->next_part();
 			$story = $this->read_json( $name );
 			if ( $this->find_imported( 'fictopolis_story', $source_id, $story ) ) {
-				$this->report['skipped']++;
+				++$this->report['skipped'];
 			} else {
-				$this->report['stories']++;
+				++$this->report['stories'];
 				$this->report['comments'] += count( self::get_array( $story, 'comments' ) );
 				foreach ( self::get_array( $story, 'chapters' ) as $chapter ) {
-					$this->report['chapters']++;
+					++$this->report['chapters'];
 					$this->report['comments'] += count( self::get_array( $chapter, 'comments' ) );
 				}
 			}
@@ -616,7 +614,7 @@ class Fictop_Import {
 
 		foreach ( array_diff_key( $this->users, $this->done['user'] ) as $source_id => $user ) {
 			$this->next_part();
-			$email = self::get_text( $user, 'email' );
+			$email                  = self::get_text( $user, 'email' );
 			$this->report['users'] += is_email( $email ) && ! email_exists( $email ) ? 1 : 0;
 			$this->remember( 'user', $source_id, 0 );
 		}
@@ -643,7 +641,7 @@ class Fictop_Import {
 				$existing = $this->is_current( $source_id ) ? 0 : $this->find_imported( 'fictopolis_story', $source_id, $story );
 				if ( $existing ) {
 					$this->next_part();
-					$this->report['skipped']++;
+					++$this->report['skipped'];
 				} else {
 					if ( ! $this->log ) {
 						$this->clock->next();
@@ -728,12 +726,12 @@ class Fictop_Import {
 		}
 
 		$args = array(
-			'post_type'        => $post_type,
-			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-			'posts_per_page'   => 1,
-			'fields'           => 'ids',
-			'meta_key'         => self::SOURCE_META,
-			'meta_value'       => $this->get_source( $source_id ),
+			'post_type'      => $post_type,
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_key'       => self::SOURCE_META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- It stops at the first one, and only an import asks.
+			'meta_value'     => $this->get_source( $source_id ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- It stops at the first one, and only an import asks.
 		);
 		if ( ! $this->is_content() ) {
 			$args['author'] = $this->user_id;
@@ -767,7 +765,10 @@ class Fictop_Import {
 	 * @return bool
 	 */
 	private static function is_same_post( $post, $data ) {
-		return Fictop_Export::get_gmt_date( $post ) === self::get_text( $data, 'date' ) || $post->post_title === self::get_text( $data, 'title' );
+		$date  = self::get_text( $data, 'date' );
+		$title = self::get_text( $data, 'title' );
+
+		return Fictop_Export::get_gmt_date( $post ) === $date || $post->post_title === $title;
 	}
 
 	/**
@@ -809,11 +810,11 @@ class Fictop_Import {
 	private static function get_chapter_ids( $story_id ) {
 		return get_posts(
 			array(
-				'post_type'        => 'fictopolis_chapter',
-				'post_parent'      => $story_id,
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
-				'posts_per_page'   => -1,
-				'fields'           => 'ids',
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
 			)
 		);
 	}
@@ -917,7 +918,7 @@ class Fictop_Import {
 		if ( $this->is_content() ) {
 			$this->save_story_stats( $story_id, self::get_array( $data, 'stats' ) );
 		}
-		$this->report['stories']++;
+		++$this->report['stories'];
 		delete_post_meta( $story_id, self::UNFINISHED_META );
 
 		return $story_id;
@@ -1034,7 +1035,7 @@ class Fictop_Import {
 		} else {
 			$number = max( 1, self::get_int( $data, 'number' ) );
 			while ( isset( $numbers[ $number ] ) || in_array( $number, self::FIXED_CHAPTER_NUMBERS, true ) ) {
-				$number++;
+				++$number;
 			}
 		}
 		$numbers[ $number ] = true;
@@ -1107,7 +1108,7 @@ class Fictop_Import {
 			$this->save_chapter_stats( $chapter_id, $story_id, self::get_array( $data, 'stats' ) );
 		}
 
-		$this->report['chapters']++;
+		++$this->report['chapters'];
 		$this->remember_counters();
 		$this->remember( 'current', 'chapter-' . $index, $number );
 	}
@@ -1155,7 +1156,13 @@ class Fictop_Import {
 
 		$status = Fictop_Settings_Transfer::find_term( 'fictopolis_status', self::get_array( $data, 'status' ) );
 		if ( ! $status ) {
-			$status = Fictop_Settings_Transfer::find_term( 'fictopolis_status', array( 'key' => 'ongoing', 'slug' => 'ongoing' ) );
+			$status = Fictop_Settings_Transfer::find_term(
+				'fictopolis_status',
+				array(
+					'key'  => 'ongoing',
+					'slug' => 'ongoing',
+				)
+			);
 		}
 		if ( $status ) {
 			wp_set_post_terms( $story_id, array( $status ), 'fictopolis_status' );
@@ -1210,10 +1217,10 @@ class Fictop_Import {
 				$this->add_message(
 					sprintf(
 					/* translators: 1: story title, 2: old age rating, 3: new age rating */
-					__( '%1$s: the age rating was %2$s and is %3$s here. Check the warnings before you make it visible.', 'fictopolis' ),
-					$title,
-					fictop_get_age_display_label( $old_age ),
-					fictop_get_age_display_label( $new_age )
+						__( '%1$s: the age rating was %2$s and is %3$s here. Check the warnings before you make it visible.', 'fictopolis' ),
+						$title,
+						fictop_get_age_display_label( $old_age ),
+						fictop_get_age_display_label( $new_age )
 					)
 				);
 			}
@@ -1349,7 +1356,7 @@ class Fictop_Import {
 			if ( $image ) {
 				$urls[ $url ] = $image['url'];
 			} else {
-				$failed++;
+				++$failed;
 			}
 		}
 
@@ -1383,12 +1390,10 @@ class Fictop_Import {
 		// The limit of the server is only for what a browser sends in one request.
 		$max_bytes = $this->is_content() ? self::MAX_CONTENT_IMAGE_BYTES : fictop_get_image_upload_settings()['max_bytes'];
 		$path      = wp_tempnam( 'fictop-image' );
-		// phpcs:disable WordPress.WP.AlternativeFunctions -- Piece by piece, to save memory.
-		$copy  = fopen( $path, 'wb' );
-		$bytes = $copy ? stream_copy_to_stream( $stream, $copy, $max_bytes + 1 ) : 0;
-		fclose( $stream );
-		$is_complete = $copy && fclose( $copy ) && $bytes && $bytes <= $max_bytes;
-		// phpcs:enable
+		$copy      = fopen( $path, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- A file inside the ZIP, read piece by piece to save memory.
+		$bytes     = $copy ? stream_copy_to_stream( $stream, $copy, $max_bytes + 1 ) : 0;
+		fclose( $stream ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A file inside the ZIP, read piece by piece to save memory.
+		$is_complete = $copy && fclose( $copy ) && $bytes && $bytes <= $max_bytes; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A file inside the ZIP, read piece by piece to save memory.
 		if ( ! $is_complete ) {
 			wp_delete_file( $path );
 			return false;
@@ -1481,8 +1486,10 @@ class Fictop_Import {
 		$base  = substr( sanitize_user( self::get_text( $data, 'login' ), true ), 0, 50 );
 		$base  = '' === $base ? 'user' : $base;
 		$login = $base;
-		for ( $i = 2; username_exists( $login ); $i++ ) {
+		$i     = 2;
+		while ( username_exists( $login ) ) {
 			$login = $base . '-' . $i;
+			++$i;
 		}
 
 		$suspended = self::is_on( $data, 'suspended' );
@@ -1494,7 +1501,7 @@ class Fictop_Import {
 			return array( 'cost' => 4 ) + $options;
 		};
 		add_filter( 'wp_hash_password_options', $fast_hash );
-		$user_id   = wp_insert_user(
+		$user_id = wp_insert_user(
 			wp_slash(
 				array(
 					'user_login'      => $login,
@@ -1541,7 +1548,7 @@ class Fictop_Import {
 			}
 		}
 
-		$this->report['users']++;
+		++$this->report['users'];
 
 		return $user_id;
 	}
@@ -1637,7 +1644,16 @@ class Fictop_Import {
 		}
 		if ( $comments && $this->log && ! isset( $this->done['current'][ $key . 'end' ] ) ) {
 			// The server may have stopped before the last comment was written in the log.
-			foreach ( array_diff( get_comments( array( 'post_id' => $post_id, 'status' => 'all', 'fields' => 'ids' ) ), $done ) as $comment_id ) {
+			foreach ( array_diff(
+				get_comments(
+					array(
+						'post_id' => $post_id,
+						'status'  => 'all',
+						'fields'  => 'ids',
+					)
+				),
+				$done
+			) as $comment_id ) {
 				wp_delete_comment( $comment_id, true );
 			}
 		}
@@ -1673,7 +1689,7 @@ class Fictop_Import {
 			if ( $comment_id ) {
 				$source_id         = self::get_int( $data, 'id' );
 				$ids[ $source_id ] = (int) $comment_id;
-				$this->report['comments']++;
+				++$this->report['comments'];
 				$this->remember( 'current', $key . $index, array( $source_id, (int) $comment_id ) );
 			}
 		}
@@ -1732,7 +1748,7 @@ class Fictop_Import {
 		global $wpdb;
 
 		$value = null === $value ? 'NULL' : sprintf( '%.1F', $value );
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- A formatted number.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- A formatted number. $value is a formatted number, or NULL.
 		$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->prefix}fictop_interactions (user_id, chapter_id, interaction_type, value, created_at, updated_at) VALUES (%d, %d, %s, {$value}, %s, %s)", $user_id, $post_id, $type, $date, $date ) );
 	}
 
@@ -1790,10 +1806,8 @@ class Fictop_Import {
 		global $wpdb;
 
 		$post_ids = implode( ',', array_map( 'intval', array_merge( array( $story_id ), self::get_chapter_ids( $story_id ) ) ) );
-		// phpcs:disable WordPress.DB.PreparedSQL -- The IDs are integers.
-		$follows  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE interaction_type = 'follow' AND chapter_id = " . (int) $story_id );
-		$comments = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = '1' AND comment_post_ID IN ({$post_ids})" );
-		// phpcs:enable
+		$follows  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE interaction_type = 'follow' AND chapter_id = %d", $story_id ) );
+		$comments = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = '1' AND comment_post_ID IN ({$post_ids})" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only whole numbers are joined to the query, all through intval().
 
 		$wpdb->update(
 			$wpdb->prefix . 'fictop_story_search_index',
@@ -1859,11 +1873,11 @@ class Fictop_Import {
 	 * they may come in another file.
 	 *
 	 * @since 2.15.0
-	 * @param string $class Fictop_Series or Fictop_Collections.
+	 * @param string $list_class Fictop_Series or Fictop_Collections.
 	 * @param mixed  $data  Series or collection.
 	 * @return void
 	 */
-	private function import_story_list( $class, $data ) {
+	private function import_story_list( $list_class, $data ) {
 		$source_id = self::get_int( $data, 'id' );
 		$title     = sanitize_text_field( self::get_text( $data, 'title' ) );
 		$story_ids = $this->get_story_ids( self::get_array( $data, 'stories' ) );
@@ -1871,13 +1885,13 @@ class Fictop_Import {
 			return;
 		}
 
-		$list_id = $this->find_imported( $class::POST_TYPE, $source_id, $data );
+		$list_id = $this->find_imported( $list_class::POST_TYPE, $source_id, $data );
 		if ( ! $this->is_content() ) {
 			$this->import_own_series( $list_id, $source_id, $title, $data, $story_ids );
 			return;
 		}
 		if ( $list_id ) {
-			self::add_stories_to_list( $class, $list_id, $story_ids );
+			self::add_stories_to_list( $list_class, $list_id, $story_ids );
 			// Another request of this same import created it, and stopped in the middle of the next part.
 			if ( isset( $this->done['other'][ 'list-' . $list_id ] ) ) {
 				$this->import_interactions( $list_id, self::get_array( $data, 'interactions' ) );
@@ -1893,11 +1907,11 @@ class Fictop_Import {
 		$images    = $this->import_images( $data, $owner_id );
 		$cover     = self::get_text( $data, 'cover' );
 		$date      = $this->get_date( $data );
-		$is_series = Fictop_Series::class === $class;
+		$is_series = Fictop_Series::class === $list_class;
 		$list_id   = wp_insert_post(
 			wp_slash(
 				array(
-					'post_type'     => $class::POST_TYPE,
+					'post_type'     => $list_class::POST_TYPE,
 					'post_title'    => $title,
 					'post_name'     => sanitize_title( self::get_text( $data, 'slug' ) ),
 					'post_content'  => sanitize_textarea_field( self::get_text( $data, 'description' ) ),
@@ -1925,7 +1939,7 @@ class Fictop_Import {
 
 		$this->remember( 'other', 'list-' . $list_id );
 
-		self::add_stories_to_list( $class, $list_id, $story_ids );
+		self::add_stories_to_list( $list_class, $list_id, $story_ids );
 		$this->import_interactions( $list_id, self::get_array( $data, 'interactions' ) );
 	}
 
@@ -1933,21 +1947,19 @@ class Fictop_Import {
 	 * Add stories to the end of a series or collection
 	 *
 	 * @since 2.15.0
-	 * @param string     $class     Fictop_Series or Fictop_Collections.
+	 * @param string     $list_class     Fictop_Series or Fictop_Collections.
 	 * @param int        $list_id   Series or collection.
 	 * @param array<int> $story_ids Stories. The ones that it already has are ignored.
 	 * @return void
 	 */
-	private static function add_stories_to_list( $class, $list_id, $story_ids ) {
+	private static function add_stories_to_list( $list_class, $list_id, $story_ids ) {
 		global $wpdb;
 
-		$table     = $wpdb->prefix . $class::TABLE;
-		$column    = $class::LIST_COLUMN;
-		$is_series = Fictop_Series::class === $class;
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$known    = $wpdb->get_col( $wpdb->prepare( "SELECT story_id FROM {$table} WHERE {$column} = %d", $list_id ) );
-		$position = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(position) FROM {$table} WHERE {$column} = %d", $list_id ) );
-		// phpcs:enable
+		$table     = $wpdb->prefix . $list_class::TABLE;
+		$column    = $list_class::LIST_COLUMN;
+		$is_series = Fictop_Series::class === $list_class;
+		$known     = $wpdb->get_col( $wpdb->prepare( "SELECT story_id FROM {$table} WHERE {$column} = %d", $list_id ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The table and the column are constants of the class.
+		$position  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(position) FROM {$table} WHERE {$column} = %d", $list_id ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The table and the column are constants of the class.
 		foreach ( array_diff( $story_ids, array_map( 'intval', $known ) ) as $story_id ) {
 			$row = array(
 				$column      => $list_id,
@@ -2043,7 +2055,7 @@ class Fictop_Import {
 			$group_id = $group_id ? $group_id : (int) Fictop_Translations::get_group_id( $story_id );
 		}
 		$table    = $wpdb->prefix . 'fictop_story_translations';
-		$group_id = $group_id ? $group_id : 1 + (int) $wpdb->get_var( "SELECT MAX(group_id) FROM {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$group_id = $group_id ? $group_id : 1 + (int) $wpdb->get_var( "SELECT MAX(group_id) FROM {$wpdb->prefix}fictop_story_translations" );
 		foreach ( $story_ids as $story_id ) {
 			if ( ! Fictop_Translations::get_group_id( $story_id ) ) {
 				$wpdb->insert(
@@ -2078,11 +2090,11 @@ class Fictop_Import {
 	 *
 	 * @since 2.15.0
 	 * @param string $date    Date in UTC.
-	 * @param string $default Date to use when it is not valid.
+	 * @param string $fallback Date to use when it is not valid.
 	 * @return string Date in UTC.
 	 */
-	private static function get_past_date( $date, $default ) {
-		$date = self::get_valid_date( $date, $default );
+	private static function get_past_date( $date, $fallback ) {
+		$date = self::get_valid_date( $date, $fallback );
 
 		return min( $date, gmdate( 'Y-m-d H:i:s' ) );
 	}
@@ -2092,13 +2104,13 @@ class Fictop_Import {
 	 *
 	 * @since 2.15.0
 	 * @param string $date    Date.
-	 * @param string $default Date to use when it is not valid.
+	 * @param string $fallback Date to use when it is not valid.
 	 * @return string
 	 */
-	private static function get_valid_date( $date, $default ) {
+	private static function get_valid_date( $date, $fallback ) {
 		$parsed = DateTime::createFromFormat( '!Y-m-d H:i:s', $date );
 
-		return $parsed && $parsed->format( 'Y-m-d H:i:s' ) === $date && $date > '1970-01-02' ? $date : $default;
+		return $parsed && $parsed->format( 'Y-m-d H:i:s' ) === $date && $date > '1970-01-02' ? $date : $fallback;
 	}
 
 	/**

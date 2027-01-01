@@ -100,13 +100,9 @@ class Fictop_Privacy {
 		$done    = true;
 
 		foreach ( self::get_export_queries( $email, $user_id ) as $group_id => $group ) {
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					$group['sql'] . ' ORDER BY id LIMIT %d OFFSET %d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-					array_merge( $group['values'], array( self::EXPORT_BATCH_SIZE, ( $page - 1 ) * self::EXPORT_BATCH_SIZE ) )
-				),
-				ARRAY_A
-			);
+			$sql    = $group['sql'] . ' ORDER BY id LIMIT %d OFFSET %d';
+			$values = array_merge( $group['values'], array( self::EXPORT_BATCH_SIZE, ( $page - 1 ) * self::EXPORT_BATCH_SIZE ) );
+			$rows   = $wpdb->get_results( $wpdb->prepare( $sql, $values ), ARRAY_A ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- The queries are fixed, in get_export_queries(), and their values go through prepare().
 
 			foreach ( (array) $rows as $row ) {
 				$data[] = self::get_export_item( $group_id, $group['label'], $row['id'], call_user_func( $group['format'], $row ) );
@@ -138,11 +134,10 @@ class Fictop_Privacy {
 	private static function get_export_queries( $email, $user_id ) {
 		global $wpdb;
 
-		$prefix  = $wpdb->prefix . 'fictop_';
 		$queries = array(
 			'fictop-subscriptions' => array(
 				'label'  => __( 'Email subscriptions', 'fictopolis' ),
-				'sql'    => "SELECT id, target_id, subscription_type, created_at FROM {$prefix}email_subscriptions WHERE email = %s",
+				'sql'    => "SELECT id, target_id, subscription_type, created_at FROM {$wpdb->prefix}fictop_email_subscriptions WHERE email = %s",
 				'values' => array( $email ),
 				'format' => function ( $row ) {
 					return array(
@@ -160,7 +155,7 @@ class Fictop_Privacy {
 		return $queries + array(
 			'fictop-interactions'  => array(
 				'label'  => __( 'Follows, likes, ratings and views', 'fictopolis' ),
-				'sql'    => "SELECT id, chapter_id, interaction_type, value, created_at FROM {$prefix}interactions WHERE user_id = %d",
+				'sql'    => "SELECT id, chapter_id, interaction_type, value, created_at FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) {
 					return array(
@@ -173,19 +168,19 @@ class Fictop_Privacy {
 			),
 			'fictop-reading'       => array(
 				'label'  => __( 'Chapters read', 'fictopolis' ),
-				'sql'    => "SELECT id, story_id, chapter_number, marked_at FROM {$prefix}reading_progress WHERE user_id = %d",
+				'sql'    => "SELECT id, story_id, chapter_number, marked_at FROM {$wpdb->prefix}fictop_reading_progress WHERE user_id = %d",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) {
 					return array(
-						__( 'Story', 'fictopolis' )          => self::get_post_name( $row['story_id'] ),
+						__( 'Story', 'fictopolis' ) => self::get_post_name( $row['story_id'] ),
 						__( 'Chapter Number', 'fictopolis' ) => $row['chapter_number'],
-						__( 'Date', 'fictopolis' )           => $row['marked_at'],
+						__( 'Date', 'fictopolis' )  => $row['marked_at'],
 					);
 				},
 			),
 			'fictop-notifications' => array(
 				'label'  => __( 'Notifications', 'fictopolis' ),
-				'sql'    => "SELECT id, message, created_at FROM {$prefix}notifications WHERE user_id = %d",
+				'sql'    => "SELECT id, message, created_at FROM {$wpdb->prefix}fictop_notifications WHERE user_id = %d",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) {
 					return array(
@@ -196,7 +191,7 @@ class Fictop_Privacy {
 			),
 			'fictop-coauthor'      => array(
 				'label'  => __( 'Co-author invitations', 'fictopolis' ),
-				'sql'    => "SELECT id, story_id, status, created_at FROM {$prefix}coauthors WHERE user_id = %d",
+				'sql'    => "SELECT id, story_id, status, created_at FROM {$wpdb->prefix}fictop_coauthors WHERE user_id = %d",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) {
 					return array(
@@ -222,7 +217,7 @@ class Fictop_Privacy {
 			),
 			'fictop-reports'       => array(
 				'label'  => __( 'Reports sent', 'fictopolis' ),
-				'sql'    => "SELECT id, reported_item_id, reported_item_type, reporter_ip, reason, details, created_at FROM {$prefix}reports WHERE reporter_id = %d",
+				'sql'    => "SELECT id, reported_item_id, reported_item_type, reporter_ip, reason, details, created_at FROM {$wpdb->prefix}fictop_reports WHERE reporter_id = %d",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) {
 					return array(
@@ -236,7 +231,7 @@ class Fictop_Privacy {
 			),
 			'fictop-messages'      => array(
 				'label'  => __( 'Messages with moderators', 'fictopolis' ),
-				'sql'    => "SELECT id, sender_id, message, created_at FROM {$prefix}moderation_message_entries WHERE is_internal = 0 AND message_id IN ( SELECT id FROM {$prefix}moderation_messages WHERE author_id = %d )",
+				'sql'    => "SELECT id, sender_id, message, created_at FROM {$wpdb->prefix}fictop_moderation_message_entries WHERE is_internal = 0 AND message_id IN ( SELECT id FROM {$wpdb->prefix}fictop_moderation_messages WHERE author_id = %d )",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) use ( $user_id ) {
 					return array(
@@ -248,7 +243,7 @@ class Fictop_Privacy {
 			),
 			'fictop-moderation'    => array(
 				'label'  => __( 'Moderation actions', 'fictopolis' ),
-				'sql'    => "SELECT id, action, reason, created_at FROM {$prefix}moderation_log WHERE target_type = 'user' AND target_id = %d",
+				'sql'    => "SELECT id, action, reason, created_at FROM {$wpdb->prefix}fictop_moderation_log WHERE target_type = 'user' AND target_id = %d",
 				'values' => array( $user_id ),
 				'format' => function ( $row ) {
 					return array(
@@ -277,7 +272,7 @@ class Fictop_Privacy {
 				__( 'Fanfiction account', 'fictopolis' ),
 				$user->ID,
 				array(
-					__( 'Avatar', 'fictopolis' ) => get_user_meta( $user->ID, '_fictop_avatar_url', true ),
+					__( 'Avatar', 'fictopolis' )     => get_user_meta( $user->ID, '_fictop_avatar_url', true ),
 					__( 'Last login', 'fictopolis' ) => $last_login ? wp_date( 'Y-m-d H:i:s', $last_login ) : '',
 					__( 'Notification settings', 'fictopolis' ) => $settings ? wp_json_encode( $settings ) : '',
 					__( 'Stories not allowed in collections', 'fictopolis' ) => get_user_meta( $user->ID, Fictop_Collections::OPT_OUT_META, true ) ? __( 'Yes', 'fictopolis' ) : '',
@@ -341,10 +336,9 @@ class Fictop_Privacy {
 	 *
 	 * @since 2.7.0
 	 * @param string $email Email address.
-	 * @param int    $page  Page. One is enough.
 	 * @return array{items_removed:bool,items_retained:bool,messages:array,done:bool}
 	 */
-	public static function erase( $email, $page = 1 ) {
+	public static function erase( $email ) {
 		$user     = get_user_by( 'email', $email );
 		$removed  = self::erase_subscriptions( $email );
 		$messages = array();
@@ -396,7 +390,14 @@ class Fictop_Privacy {
 			if ( $new_author_id ) {
 				self::give_post( $story_id, $user_id, $new_author_id );
 				// The author of a story is not also its co-author.
-				$wpdb->delete( $wpdb->prefix . 'fictop_coauthors', array( 'story_id' => $story_id, 'user_id' => $new_author_id ), array( '%d', '%d' ) );
+				$wpdb->delete(
+					$wpdb->prefix . 'fictop_coauthors',
+					array(
+						'story_id' => $story_id,
+						'user_id'  => $new_author_id,
+					),
+					array( '%d', '%d' )
+				);
 				Fictop_Search_Index::update_index( $story_id );
 				continue;
 			}
@@ -406,7 +407,14 @@ class Fictop_Privacy {
 				$wpdb->delete( $wpdb->prefix . 'fictop_interactions', array( 'chapter_id' => $chapter_id ), array( '%d' ) );
 				wp_delete_post( (int) $chapter_id, true );
 			}
-			$wpdb->delete( $wpdb->prefix . 'fictop_interactions', array( 'chapter_id' => $story_id, 'interaction_type' => 'follow' ), array( '%d', '%s' ) );
+			$wpdb->delete(
+				$wpdb->prefix . 'fictop_interactions',
+				array(
+					'chapter_id'       => $story_id,
+					'interaction_type' => 'follow',
+				),
+				array( '%d', '%s' )
+			);
 			wp_delete_post( $story_id, true );
 		}
 
@@ -464,7 +472,16 @@ class Fictop_Privacy {
 		$image_ids[] = (int) get_post_thumbnail_id( $post_id );
 
 		foreach ( array_filter( array_merge( array( $post_id ), $image_ids ) ) as $id ) {
-			$wpdb->update( $wpdb->posts, array( 'post_author' => $new_author_id ), array( 'ID' => $id, 'post_author' => $user_id ), array( '%d' ), array( '%d', '%d' ) );
+			$wpdb->update(
+				$wpdb->posts,
+				array( 'post_author' => $new_author_id ),
+				array(
+					'ID'          => $id,
+					'post_author' => $user_id,
+				),
+				array( '%d' ),
+				array( '%d', '%d' )
+			);
 			clean_post_cache( $id );
 		}
 	}
@@ -491,8 +508,22 @@ class Fictop_Privacy {
 		}
 
 		// Nobody can follow or subscribe to a user who no longer exists.
-		$wpdb->delete( $wpdb->prefix . 'fictop_interactions', array( 'chapter_id' => $user_id, 'interaction_type' => 'follow_author' ), array( '%d', '%s' ) );
-		$wpdb->delete( $wpdb->prefix . 'fictop_email_subscriptions', array( 'target_id' => $user_id, 'subscription_type' => 'author' ), array( '%d', '%s' ) );
+		$wpdb->delete(
+			$wpdb->prefix . 'fictop_interactions',
+			array(
+				'chapter_id'       => $user_id,
+				'interaction_type' => 'follow_author',
+			),
+			array( '%d', '%s' )
+		);
+		$wpdb->delete(
+			$wpdb->prefix . 'fictop_email_subscriptions',
+			array(
+				'target_id'         => $user_id,
+				'subscription_type' => 'author',
+			),
+			array( '%d', '%s' )
+		);
 		$wpdb->delete( $wpdb->prefix . 'fictop_blacklist', array( 'user_id' => $user_id ), array( '%d' ) );
 	}
 
@@ -522,12 +553,11 @@ class Fictop_Privacy {
 
 		delete_user_meta( $user_id, Fictop_Reading_Position::META_KEY );
 
-		$prefix       = $wpdb->prefix . 'fictop_';
-		$interactions = $prefix . 'interactions';
-		$removed      = 0;
+		$prefix  = $wpdb->prefix . 'fictop_';
+		$removed = 0;
 
 		// Unfollow one by one, so the follow counters stay right.
-		$follows = $wpdb->get_results( $wpdb->prepare( "SELECT chapter_id, interaction_type FROM {$interactions} WHERE user_id = %d AND interaction_type IN ('follow', 'follow_author')", $user_id ) );
+		$follows = $wpdb->get_results( $wpdb->prepare( "SELECT chapter_id, interaction_type FROM {$wpdb->prefix}fictop_interactions WHERE user_id = %d AND interaction_type IN ('follow', 'follow_author')", $user_id ) );
 		foreach ( $follows as $follow ) {
 			if ( 'follow' === $follow->interaction_type ) {
 				Fictop_Interactions::toggle_follow( $follow->chapter_id, $user_id );
@@ -536,13 +566,20 @@ class Fictop_Privacy {
 			}
 			++$removed;
 		}
-		$removed += (int) $wpdb->delete( $interactions, array( 'user_id' => $user_id, 'interaction_type' => 'read' ), array( '%d', '%s' ) );
+		$removed += (int) $wpdb->delete(
+			$wpdb->prefix . 'fictop_interactions',
+			array(
+				'user_id'          => $user_id,
+				'interaction_type' => 'read',
+			),
+			array( '%d', '%s' )
+		);
 
 		// Likes, ratings and views stay as anonymous numbers. Each row gets its own
 		// random hash, so they cannot be linked to the user or to each other.
 		$removed += (int) $wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$interactions} SET user_id = NULL, anon_hash = UNHEX( SHA2( CONCAT( id, RAND(), %s ), 256 ) ), updated_at = updated_at WHERE user_id = %d",
+				"UPDATE {$wpdb->prefix}fictop_interactions SET user_id = NULL, anon_hash = UNHEX( SHA2( CONCAT( id, RAND(), %s ), 256 ) ), updated_at = updated_at WHERE user_id = %d",
 				wp_generate_password( 64 ),
 				$user_id
 			)
@@ -569,7 +606,7 @@ class Fictop_Privacy {
 
 		if ( $erase_messages ) {
 			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$prefix}moderation_message_entries WHERE message_id IN ( SELECT id FROM {$prefix}moderation_messages WHERE author_id = %d )", $user_id ) );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}fictop_moderation_message_entries WHERE message_id IN ( SELECT id FROM {$wpdb->prefix}fictop_moderation_messages WHERE author_id = %d )", $user_id ) );
 			$removed += (int) $wpdb->delete( $prefix . 'moderation_messages', array( 'author_id' => $user_id ), array( '%d' ) );
 		}
 

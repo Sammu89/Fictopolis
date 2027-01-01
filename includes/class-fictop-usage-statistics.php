@@ -90,7 +90,7 @@ class Fictop_Usage_Statistics {
 	 * @return void
 	 */
 	public static function init() {
-		add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval -- Two days.
+		add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) );
 		add_action( self::SEND_HOOK, array( __CLASS__, 'send_report' ) );
 		add_action( self::ERASE_HOOK, array( __CLASS__, 'send_erase_request' ), 10, 3 );
 		register_shutdown_function(
@@ -149,7 +149,7 @@ class Fictop_Usage_Statistics {
 	 * @return void
 	 */
 	public static function set_allowed( $allowed ) {
-		if ( $allowed === self::is_allowed() ) {
+		if ( self::is_allowed() === $allowed ) {
 			return;
 		}
 
@@ -182,7 +182,7 @@ class Fictop_Usage_Statistics {
 	public static function schedule_cron() {
 		if ( self::is_allowed() && ! wp_next_scheduled( self::SEND_HOOK ) ) {
 			// WordPress refuses an interval that it does not know, and activation runs before init().
-			add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval -- Two days.
+			add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) );
 			wp_schedule_event( time() + HOUR_IN_SECONDS, self::SCHEDULE, self::SEND_HOOK );
 		}
 	}
@@ -245,7 +245,7 @@ class Fictop_Usage_Statistics {
 			wp_schedule_single_event( time() + HOUR_IN_SECONDS, self::SEND_HOOK );
 		}
 		if ( isset( $errors[ $id ] ) ) {
-			$errors[ $id ]['count']++;
+			++$errors[ $id ]['count'];
 		} elseif ( count( $errors ) < self::MAX_ERRORS ) {
 			$errors[ $id ] = $entry + array( 'count' => 1 );
 		}
@@ -264,7 +264,13 @@ class Fictop_Usage_Statistics {
 	public static function send_report() {
 		if ( self::is_allowed() ) {
 			$consent = get_option( self::OPTION_NAME );
-			if ( self::post( array( 'action' => 'report', 'plugin' => self::PLUGIN, 'key' => $consent['key'] ) + self::get_report() ) ) {
+			if ( self::post(
+				array(
+					'action' => 'report',
+					'plugin' => self::PLUGIN,
+					'key'    => $consent['key'],
+				) + self::get_report()
+			) ) {
 				delete_option( self::ERRORS_OPTION );
 			}
 		}

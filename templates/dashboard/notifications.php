@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $fictop_notif_per_page = 30;
-$fictop_notif_all      = Fictop_Notifications::get_user_notifications( $current_user->ID, false, $fictop_notif_per_page, 0 );
-$fictop_notif_total    = Fictop_Notifications::get_total_count( $current_user->ID );
+$fictop_notif_all      = Fictop_Notifications::get_user_notifications( $fictop_current_user->ID, false, $fictop_notif_per_page, 0 );
+$fictop_notif_total    = Fictop_Notifications::get_total_count( $fictop_current_user->ID );
 $fictop_notif_has_more = $fictop_notif_total > $fictop_notif_per_page;
 ?>
 <?php if ( $fictop_dashboard_threads ) : ?>
@@ -36,9 +36,9 @@ $fictop_notif_has_more = $fictop_notif_total > $fictop_notif_per_page;
 					$fictop_context_label = __( 'Direct message from moderation', 'fictopolis' );
 					$fictop_open_label    = __( 'Open Conversation', 'fictopolis' );
 				} elseif ( 'story' === $fictop_target_type || 'chapter' === $fictop_target_type ) {
-					$fictop_target_post = get_post( $fictop_target_id );
-					$fictop_type_label  = 'story' === $fictop_target_type ? __( 'Story', 'fictopolis' ) : __( 'Chapter', 'fictopolis' );
-					$fictop_post_title  = $fictop_target_post ? $fictop_target_post->post_title : __( '(Deleted)', 'fictopolis' );
+					$fictop_target_post   = get_post( $fictop_target_id );
+					$fictop_type_label    = 'story' === $fictop_target_type ? __( 'Story', 'fictopolis' ) : __( 'Chapter', 'fictopolis' );
+					$fictop_post_title    = $fictop_target_post ? $fictop_target_post->post_title : __( '(Deleted)', 'fictopolis' );
 					$fictop_context_label = sprintf( '%1$s: %2$s', $fictop_type_label, $fictop_post_title );
 				} elseif ( 'user' === $fictop_target_type ) {
 					$fictop_context_label = __( 'Account suspension', 'fictopolis' );
@@ -53,7 +53,7 @@ $fictop_notif_has_more = $fictop_notif_total > $fictop_notif_per_page;
 					'resolved' => __( 'Resolved', 'fictopolis' ),
 					'deleted'  => __( 'Deleted', 'fictopolis' ),
 				);
-				$fictop_status_label = isset( $fictop_status_labels[ $fictop_thread_status ] ) ? $fictop_status_labels[ $fictop_thread_status ] : ucfirst( $fictop_thread_status );
+				$fictop_status_label   = isset( $fictop_status_labels[ $fictop_thread_status ] ) ? $fictop_status_labels[ $fictop_thread_status ] : ucfirst( $fictop_thread_status );
 				?>
 				<li class="fictop-row">
 					<div class="fictop-row-text">

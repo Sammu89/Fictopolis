@@ -153,7 +153,7 @@ class Fictop_Email_Templates {
 	 */
 	public static function get_default_template( $type ) {
 		$defaults = array(
-			Fictop_Notifications::TYPE_NEW_COMMENT => array(
+			Fictop_Notifications::TYPE_NEW_COMMENT         => array(
 				'subject' => __( 'New comment on "{{story_title}}"', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'New Comment', 'fictopolis' ),
@@ -161,7 +161,7 @@ class Fictop_Email_Templates {
 					true
 				),
 			),
-			Fictop_Notifications::TYPE_COMMENT_REPLY => array(
+			Fictop_Notifications::TYPE_COMMENT_REPLY       => array(
 				'subject' => __( '{{author_name}} replied to your comment on "{{story_title}}"', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'New Reply', 'fictopolis' ),
@@ -169,14 +169,14 @@ class Fictop_Email_Templates {
 					true
 				),
 			),
-			Fictop_Notifications::TYPE_NEW_CHAPTER => array(
+			Fictop_Notifications::TYPE_NEW_CHAPTER         => array(
 				'subject' => __( 'New chapter in "{{story_title}}": {{chapter_title}}', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'New Chapter Published', 'fictopolis' ),
 					__( '{{author_name}} just published {{chapter_title}} in:', 'fictopolis' )
 				),
 			),
-			Fictop_Notifications::TYPE_CHAPTER_UPDATE => array(
+			Fictop_Notifications::TYPE_CHAPTER_UPDATE      => array(
 				'subject' => __( 'Updated chapter in "{{story_title}}": {{chapter_title}}', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'Chapter Updated', 'fictopolis' ),
@@ -190,28 +190,28 @@ class Fictop_Email_Templates {
 					__( 'A story you follow by {{author_name}} is now {{story_status}}:', 'fictopolis' )
 				),
 			),
-			self::TYPE_FINISHED => array(
+			self::TYPE_FINISHED                            => array(
 				'subject' => __( '"{{story_title}}" is finished', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'Story Finished', 'fictopolis' ),
 					__( '{{author_name}} finished a story you follow. You can now read it to the end:', 'fictopolis' )
 				),
 			),
-			self::TYPE_ABANDONED => array(
+			self::TYPE_ABANDONED                           => array(
 				'subject' => __( '"{{story_title}}" was abandoned', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'Story Abandoned', 'fictopolis' ),
 					__( 'A story you follow by {{author_name}} was abandoned, and may not have more chapters. You can still read what is published:', 'fictopolis' )
 				),
 			),
-			Fictop_Notifications::TYPE_NEW_STORY => array(
+			Fictop_Notifications::TYPE_NEW_STORY           => array(
 				'subject' => __( 'New story: "{{story_title}}" by {{author_name}}', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'New Story Published', 'fictopolis' ),
 					__( '{{author_name}} just published a new story:', 'fictopolis' )
 				),
 			),
-			Fictop_Notifications::TYPE_SERIES_STORY => array(
+			Fictop_Notifications::TYPE_SERIES_STORY        => array(
 				'subject' => __( 'New story in the series "{{series_title}}": {{story_title}}', 'fictopolis' ),
 				'body'    => self::get_default_template_body(
 					__( 'New Story in a Series', 'fictopolis' ),
@@ -220,7 +220,10 @@ class Fictop_Email_Templates {
 			),
 		);
 
-		return isset( $defaults[ $type ] ) ? $defaults[ $type ] : array( 'subject' => '', 'body' => '' );
+		return isset( $defaults[ $type ] ) ? $defaults[ $type ] : array(
+			'subject' => '',
+			'body'    => '',
+		);
 	}
 
 	/**
@@ -237,19 +240,19 @@ class Fictop_Email_Templates {
 
 		// Default variables
 		$defaults = array(
-			'site_name'      => get_bloginfo( 'name' ),
-			'site_url'       => home_url(),
-			'user_name'      => '',
-			'author_name'    => '',
-			'story_title'    => '',
-			'story_url'      => '',
-			'chapter_title'  => '',
-			'chapter_url'    => '',
-			'story_status'   => '',
-			'series_title'   => '',
-			'series_url'     => '',
-			'comment_text'   => '',
-			'settings_url'   => fictop_get_dashboard_url( 'account' ) . '#notification-settings',
+			'site_name'     => get_bloginfo( 'name' ),
+			'site_url'      => home_url(),
+			'user_name'     => '',
+			'author_name'   => '',
+			'story_title'   => '',
+			'story_url'     => '',
+			'chapter_title' => '',
+			'chapter_url'   => '',
+			'story_status'  => '',
+			'series_title'  => '',
+			'series_url'    => '',
+			'comment_text'  => '',
+			'settings_url'  => fictop_get_dashboard_url( 'account' ) . '#notification-settings',
 		);
 
 		$variables = array_merge( $defaults, $variables );

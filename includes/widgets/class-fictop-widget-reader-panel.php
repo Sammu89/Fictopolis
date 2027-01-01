@@ -31,7 +31,7 @@ class Fictop_Widget_Reader_Panel extends Fictop_Widget {
 	 * @param array $settings Settings.
 	 * @return string HTML.
 	 */
-	protected function get_content( $settings ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	protected function get_content( $settings ) {
 		$user_id = fictop_get_effective_current_user_id();
 		if ( ! $user_id ) {
 			if ( Fictop_Individual_Mode::is_active() ) {

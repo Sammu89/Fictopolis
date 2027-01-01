@@ -58,11 +58,9 @@ class Fictop_Members_Table extends WP_List_Table {
 			)
 		);
 
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only chooses what the list shows.
-		$role         = isset( $_GET['role'] ) ? sanitize_key( wp_unslash( $_GET['role'] ) ) : '';
+		$role         = isset( $_GET['role'] ) ? sanitize_key( wp_unslash( $_GET['role'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 		$this->role   = isset( Fictop_Users_Admin::ROLES[ $role ] ) ? $role : '';
-		$this->search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-		// phpcs:enable
+		$this->search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 	}
 
 	/**
@@ -130,10 +128,8 @@ class Fictop_Members_Table extends WP_List_Table {
 	}
 
 	public function prepare_items() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only chooses the order of the list.
-		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'joined';
-		$order   = isset( $_GET['order'] ) && 'asc' === $_GET['order'] ? 'ASC' : 'DESC';
-		// phpcs:enable
+		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'joined'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
+		$order   = isset( $_GET['order'] ) && 'asc' === $_GET['order'] ? 'ASC' : 'DESC'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 
 		$members       = Fictop_Users_Admin::get_members( $this->role, $this->search, $this->get_pagenum(), $orderby, $order );
 		$this->items   = $members->get_results();

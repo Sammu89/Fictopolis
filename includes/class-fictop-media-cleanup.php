@@ -108,7 +108,7 @@ class Fictop_Media_Cleanup {
 	 */
 	public static function schedule_cron() {
 		$cron_hour = Fictop_Settings::get_setting( 'cron_hour', 3 );
-		$next_run = Fictop_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
+		$next_run  = Fictop_Settings::get_next_daily_run( $cron_hour, self::CRON_OFFSET_MINUTES );
 		return wp_schedule_event( $next_run, 'daily', self::CRON_HOOK );
 	}
 
@@ -179,12 +179,12 @@ class Fictop_Media_Cleanup {
 			return $result;
 		}
 
-		$state = get_option( self::STATE_OPTION, array( 'last_attachment_id' => 0 ) );
+		$state              = get_option( self::STATE_OPTION, array( 'last_attachment_id' => 0 ) );
 		$last_attachment_id = isset( $state['last_attachment_id'] ) ? max( 0, absint( $state['last_attachment_id'] ) ) : 0;
-		$start = microtime( true );
-		$time_budget = self::get_time_budget_seconds();
-		$has_more = false;
-		$timed_out = false;
+		$start              = microtime( true );
+		$time_budget        = self::get_time_budget_seconds();
+		$has_more           = false;
+		$timed_out          = false;
 
 		do {
 			$attachments = self::get_attachment_batch( $last_attachment_id, self::BATCH_SIZE );
@@ -200,11 +200,11 @@ class Fictop_Media_Cleanup {
 				}
 
 				$last_attachment_id = max( $last_attachment_id, $attachment_id );
-				$result['processed']++;
+				++$result['processed'];
 
 				if ( ! self::is_attachment_used( $attachment_id ) ) {
 					if ( wp_delete_attachment( $attachment_id, true ) ) {
-						$result['deleted']++;
+						++$result['deleted'];
 					}
 				}
 
@@ -247,7 +247,7 @@ class Fictop_Media_Cleanup {
 		global $wpdb;
 
 		$after_id = max( 0, absint( $after_id ) );
-		$limit = max( 1, absint( $limit ) );
+		$limit    = max( 1, absint( $limit ) );
 
 		$sql = $wpdb->prepare(
 			"SELECT DISTINCT p.ID
@@ -364,7 +364,7 @@ class Fictop_Media_Cleanup {
 	 * @return int Seconds.
 	 */
 	private static function get_time_budget_seconds() {
-		$budget = self::MAX_RUNTIME_SECONDS;
+		$budget   = self::MAX_RUNTIME_SECONDS;
 		$max_exec = (int) ini_get( 'max_execution_time' );
 		if ( $max_exec > 0 ) {
 			$budget = max( 10, min( $budget, $max_exec - 5 ) );

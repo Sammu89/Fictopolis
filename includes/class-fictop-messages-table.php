@@ -63,11 +63,13 @@ class Fictop_Messages_Table extends WP_List_Table {
 	 * @since 2.3.0
 	 */
 	public function __construct() {
-		parent::__construct( array(
-			'singular' => 'Message',
-			'plural'   => 'Messages',
-			'ajax'     => false,
-		) );
+		parent::__construct(
+			array(
+				'singular' => 'Message',
+				'plural'   => 'Messages',
+				'ajax'     => false,
+			)
+		);
 	}
 
 	/**
@@ -134,8 +136,8 @@ class Fictop_Messages_Table extends WP_List_Table {
 		$current_page = $this->get_pagenum();
 		$offset       = ( $current_page - 1 ) * $per_page;
 
-		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'created_at';
-		$order   = isset( $_GET['order'] ) ? sanitize_key( wp_unslash( $_GET['order'] ) ) : 'DESC';
+		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'created_at'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
+		$order   = isset( $_GET['order'] ) ? sanitize_key( wp_unslash( $_GET['order'] ) ) : 'DESC'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only filters and sorts the list.
 
 		$filter_args = array(
 			'status'  => 'all' === $status_filter ? '' : $status_filter,
@@ -145,16 +147,23 @@ class Fictop_Messages_Table extends WP_List_Table {
 
 		$total = Fictop_Moderation_Messages::count_messages( $filter_args );
 
-		$this->items = Fictop_Moderation_Messages::get_messages( array_merge( $filter_args, array(
-			'limit'  => $per_page,
-			'offset' => $offset,
-		) ) );
+		$this->items = Fictop_Moderation_Messages::get_messages(
+			array_merge(
+				$filter_args,
+				array(
+					'limit'  => $per_page,
+					'offset' => $offset,
+				)
+			)
+		);
 
-		$this->set_pagination_args( array(
-			'total_items' => $total,
-			'per_page'    => $per_page,
-			'total_pages' => (int) ceil( $total / $per_page ),
-		) );
+		$this->set_pagination_args(
+			array(
+				'total_items' => $total,
+				'per_page'    => $per_page,
+				'total_pages' => (int) ceil( $total / $per_page ),
+			)
+		);
 	}
 
 	/**
@@ -170,10 +179,10 @@ class Fictop_Messages_Table extends WP_List_Table {
 	 * @return void
 	 */
 	public function single_row( $item ) {
-		$message_id  = absint( $item['id'] );
-		$target_type = isset( $item['target_type'] ) ? $item['target_type'] : '';
-		$target_id   = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
-		$status      = isset( $item['status'] ) ? $item['status'] : '';
+		$message_id     = absint( $item['id'] );
+		$target_type    = isset( $item['target_type'] ) ? $item['target_type'] : '';
+		$target_id      = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
+		$status         = isset( $item['status'] ) ? $item['status'] : '';
 		$thread_context = isset( $item['thread_context'] ) ? sanitize_key( $item['thread_context'] ) : 'restriction';
 
 		// Standard data row.
@@ -194,20 +203,20 @@ class Fictop_Messages_Table extends WP_List_Table {
 			}
 		}
 
-		$existing_note = isset( $item['moderator_note'] ) ? $item['moderator_note'] : '';
-		$existing_reply = isset( $item['author_reply'] ) ? $item['author_reply'] : '';
-		$fields_readonly = 'unread' !== $status;
+		$existing_note             = isset( $item['moderator_note'] ) ? $item['moderator_note'] : '';
+		$existing_reply            = isset( $item['author_reply'] ) ? $item['author_reply'] : '';
+		$fields_readonly           = 'unread' !== $status;
 		$admin_restriction_summary = ( 'restriction' === $thread_context && function_exists( 'fictop_get_admin_restriction_summary' ) )
 			? fictop_get_admin_restriction_summary( $target_type, $target_id )
 			: '';
-		$show_unblocked_note = ( 'restriction' === $thread_context && ! $is_restricted );
+		$show_unblocked_note       = ( 'restriction' === $thread_context && ! $is_restricted );
 
 		// Hidden detail row.
 		?>
 		<tr class="fictop-message-detail-row"
 			id="fictop-msg-detail-<?php echo esc_attr( $message_id ); ?>"
 			data-message-id="<?php echo esc_attr( $message_id ); ?>"
-<?php echo $this->is_review_requested( $item ) ? '' : ' style="display:none;"'; ?>>
+		<?php echo $this->is_review_requested( $item ) ? '' : ' style="display:none;"'; ?>>
 			<td colspan="<?php echo esc_attr( count( $this->get_columns() ) ); ?>">
 				<div class="fictop-message-detail-inner">
 
@@ -323,10 +332,10 @@ class Fictop_Messages_Table extends WP_List_Table {
 	}
 
 	private function get_message_target_context( $item ) {
-		$target_type = isset( $item['target_type'] ) ? $item['target_type'] : '';
-		$target_id   = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
+		$target_type    = isset( $item['target_type'] ) ? $item['target_type'] : '';
+		$target_id      = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
 		$thread_context = isset( $item['thread_context'] ) ? sanitize_key( $item['thread_context'] ) : 'restriction';
-		$context     = array(
+		$context        = array(
 			'prefix'        => '',
 			'title'         => __( '(Deleted)', 'fictopolis' ),
 			'url'           => '',
@@ -352,16 +361,16 @@ class Fictop_Messages_Table extends WP_List_Table {
 		}
 
 		if ( 'story' === $target_type || 'chapter' === $target_type ) {
-			$post                    = get_post( $target_id );
-			$context['prefix']       = 'story' === $target_type ? __( 'Story:', 'fictopolis' ) : __( 'Chapter:', 'fictopolis' );
-			$context['title']        = $post && '' !== $post->post_title ? $post->post_title : __( '(No Title)', 'fictopolis' );
-			$context['url']          = $post ? get_permalink( $target_id ) : '';
-			$context['edit_url']     = $post ? get_permalink( $target_id ) : '';
+			$post                     = get_post( $target_id );
+			$context['prefix']        = 'story' === $target_type ? __( 'Story:', 'fictopolis' ) : __( 'Chapter:', 'fictopolis' );
+			$context['title']         = $post && '' !== $post->post_title ? $post->post_title : __( '(No Title)', 'fictopolis' );
+			$context['url']           = $post ? get_permalink( $target_id ) : '';
+			$context['edit_url']      = $post ? get_permalink( $target_id ) : '';
 			$context['is_restricted'] = ( 'story' === $target_type )
 				? fictop_is_story_blocked( $target_id )
 				: fictop_is_chapter_blocked( $target_id );
-			$context['badge_label'] = __( 'Blocked', 'fictopolis' );
-			$context['badge_class'] = 'fictop-badge is-danger';
+			$context['badge_label']   = __( 'Blocked', 'fictopolis' );
+			$context['badge_class']   = 'fictop-badge is-danger';
 
 			return $context;
 		}
@@ -369,9 +378,9 @@ class Fictop_Messages_Table extends WP_List_Table {
 		if ( 'user' === $target_type ) {
 			$user = get_userdata( $target_id );
 
-			$context['prefix']    = __( 'User:', 'fictopolis' );
-			$context['title']     = $user ? $user->display_name : __( '(Deleted User)', 'fictopolis' );
-			$context['edit_url']  = $user ? fictop_get_user_profile_url( $user ) : '';
+			$context['prefix']        = __( 'User:', 'fictopolis' );
+			$context['title']         = $user ? $user->display_name : __( '(Deleted User)', 'fictopolis' );
+			$context['edit_url']      = $user ? fictop_get_user_profile_url( $user ) : '';
 			$context['is_restricted'] = ( '1' === get_user_meta( $target_id, 'fictop_banned', true ) );
 			$context['badge_label']   = __( 'Suspended', 'fictopolis' );
 			$context['badge_class']   = 'fictop-badge is-danger';
@@ -454,12 +463,12 @@ class Fictop_Messages_Table extends WP_List_Table {
 	 * @return string Column HTML.
 	 */
 	protected function column_actions( $item ) {
-		$message_id  = absint( $item['id'] );
-		$target_type = isset( $item['target_type'] ) ? $item['target_type'] : '';
-		$target_id   = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
-		$status      = isset( $item['status'] ) ? $item['status'] : '';
+		$message_id     = absint( $item['id'] );
+		$target_type    = isset( $item['target_type'] ) ? $item['target_type'] : '';
+		$target_id      = absint( isset( $item['target_id'] ) ? $item['target_id'] : 0 );
+		$status         = isset( $item['status'] ) ? $item['status'] : '';
 		$thread_context = isset( $item['thread_context'] ) ? sanitize_key( $item['thread_context'] ) : 'restriction';
-		$is_restricted = false;
+		$is_restricted  = false;
 		$is_chat_closed = function_exists( 'fictop_is_mod_chat_closed' ) ? fictop_is_mod_chat_closed( $target_type, $target_id ) : false;
 
 		$actions = array();
@@ -519,7 +528,7 @@ class Fictop_Messages_Table extends WP_List_Table {
 			$toggle_label = $is_chat_closed
 				? esc_html__( 'Enable Chat', 'fictopolis' )
 				: esc_html__( 'End Chat', 'fictopolis' );
-			$actions[] = sprintf(
+			$actions[]    = sprintf(
 				'<button type="button" class="button fictop-msg-toggle-chat%s" data-target-type="%s" data-target-id="%d" data-chat-closed="%s">%s</button>',
 				$is_chat_closed ? ' fictop-chat-is-closed' : '',
 				esc_attr( $target_type ),

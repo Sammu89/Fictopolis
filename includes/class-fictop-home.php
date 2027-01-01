@@ -302,7 +302,7 @@ class Fictop_Home {
 					?>
 					<article class="fictop-home-slide" aria-roledescription="slide">
 						<a class="fictop-home-slide-cover" href="<?php echo esc_url( get_permalink( $story ) ); ?>" tabindex="-1" aria-hidden="true">
-							<?php echo fictop_get_story_cover_html( $story_id, '220px', $index > 0 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php echo fictop_get_story_cover_html( $story_id, '220px', $index > 0 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 						</a>
 						<div class="fictop-home-slide-text">
 							<p class="fictop-home-slide-label"><?php esc_html_e( 'Featured', 'fictopolis' ); ?></p>
@@ -319,7 +319,7 @@ class Fictop_Home {
 			<?php if ( count( $story_ids ) > 1 ) : ?>
 				<div class="fictop-home-slides-controls" data-fictop-carousel-controls hidden>
 					<button type="button" class="fictop-button" data-fictop-carousel-step="-1" aria-label="<?php esc_attr_e( 'Previous story', 'fictopolis' ); ?>"><span aria-hidden="true">‹</span></button>
-					<span class="fictop-home-dots" aria-hidden="true"><?php echo str_repeat( '<span></span>', count( $story_ids ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="fictop-home-dots" aria-hidden="true"><?php echo wp_kses_post( str_repeat( '<span></span>', count( $story_ids ) ) ); ?></span>
 					<button type="button" class="fictop-button" data-fictop-carousel-step="1" aria-label="<?php esc_attr_e( 'Next story', 'fictopolis' ); ?>"><span aria-hidden="true">›</span></button>
 				</div>
 			<?php endif; ?>
@@ -353,7 +353,7 @@ class Fictop_Home {
 		?>
 		<section class="fictop-home-continue" aria-label="<?php esc_attr_e( 'Continue reading', 'fictopolis' ); ?>">
 			<a class="fictop-home-continue-cover" href="<?php echo esc_url( get_permalink( $story_id ) ); ?>" tabindex="-1" aria-hidden="true">
-				<?php echo fictop_get_story_cover_html( $story_id, '64px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo fictop_get_story_cover_html( $story_id, '64px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 			</a>
 			<div class="fictop-home-continue-text">
 				<h2><a href="<?php echo esc_url( get_permalink( $story_id ) ); ?>"><?php echo esc_html( get_the_title( $story_id ) ); ?></a></h2>

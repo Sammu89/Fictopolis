@@ -54,9 +54,9 @@ class Fictop_Validation {
 		// Verify this is a fanfiction story
 		if ( get_post_type( $story_id ) !== 'fictopolis_story' ) {
 			return array(
-				'can_publish'     => false,
-				'missing_fields'  => array(
-					'invalid_post_type' => __( 'Invalid content type.', 'fictopolis' )
+				'can_publish'    => false,
+				'missing_fields' => array(
+					'invalid_post_type' => __( 'Invalid content type.', 'fictopolis' ),
 				),
 			);
 		}
@@ -116,21 +116,16 @@ class Fictop_Validation {
 		// Verify this is a fanfiction chapter
 		if ( get_post_type( $chapter_id ) !== 'fictopolis_chapter' ) {
 			return array(
-				'can_publish'     => false,
-				'missing_fields'  => array(
-					'invalid_post_type' => __( 'Invalid content type.', 'fictopolis' )
+				'can_publish'    => false,
+				'missing_fields' => array(
+					'invalid_post_type' => __( 'Invalid content type.', 'fictopolis' ),
 				),
 			);
 		}
 
 		$chapter = get_post( $chapter_id );
 
-		// Check title - NO LONGER REQUIRED FOR CHAPTERS
-		// if ( ! $chapter || empty( trim( $chapter->post_title ) ) ) {
-		//	$missing_fields['title'] = __( 'Your chapter must have a title.', 'fictopolis' );
-		// }
-
-		// Check content
+		// A chapter may have no title, but it needs content
 		if ( ! $chapter || ! self::has_text( $chapter->post_content ) ) {
 			$missing_fields['content'] = __( 'Your chapter must have content.', 'fictopolis' );
 		}
@@ -149,11 +144,9 @@ class Fictop_Validation {
 			$chapter_number = get_post_meta( $chapter_id, '_fictop_chapter_number', true );
 			if ( empty( $chapter_number ) || $chapter_number < 1 ) {
 				$missing_fields['chapter_number'] = __( 'Your chapter must have a number assigned.', 'fictopolis' );
-			} else {
+			} elseif ( self::is_chapter_number_taken( $chapter->post_parent, $chapter_number, $chapter_id ) ) {
 				// Check if another chapter has the same number
-				if ( self::is_chapter_number_taken( $chapter->post_parent, $chapter_number, $chapter_id ) ) {
-					$missing_fields['duplicate_chapter_number'] = __( 'Another chapter in this story already has this number.', 'fictopolis' );
-				}
+				$missing_fields['duplicate_chapter_number'] = __( 'Another chapter in this story already has this number.', 'fictopolis' );
 			}
 		}
 
@@ -175,20 +168,22 @@ class Fictop_Validation {
 	 * @return bool
 	 */
 	public static function is_chapter_number_taken( $story_id, $number, $exclude_id = 0 ) {
-		return (bool) get_posts( array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'any',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'post__not_in'   => array_filter( array( $exclude_id ) ),
-			'meta_query'     => array(
-				array(
-					'key'   => '_fictop_chapter_number',
-					'value' => $number,
+		return (bool) get_posts(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'post__not_in'   => array_filter( array( $exclude_id ) ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
+					array(
+						'key'   => '_fictop_chapter_number',
+						'value' => $number,
+					),
 				),
-			),
-		) );
+			)
+		);
 	}
 
 	/**
@@ -250,7 +245,7 @@ class Fictop_Validation {
 		);
 
 		if ( $exclude_post_id ) {
-			$args['post__not_in'] = array( $exclude_post_id );
+			$args['post__not_in'] = array( $exclude_post_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
 		}
 
 		return get_posts( $args );
@@ -281,9 +276,9 @@ class Fictop_Validation {
 		}
 
 		$story_id = $chapter->post_parent;
-		$story = get_post( $story_id );
+		$story    = get_post( $story_id );
 
-		if ( ! $story || $story->post_status !== 'publish' ) {
+		if ( ! $story || 'publish' !== $story->post_status ) {
 			return;
 		}
 
@@ -320,16 +315,16 @@ class Fictop_Validation {
 	 */
 	public static function handle_chapter_status_change( $new_status, $old_status, $post ) {
 		// Only care about chapters
-		if ( $post->post_type !== 'fictopolis_chapter' ) {
+		if ( 'fictopolis_chapter' !== $post->post_type ) {
 			return;
 		}
 
 		// Only care if a chapter is being hidden
 		if ( 'publish' === $old_status && 'publish' !== $new_status ) {
 			$story_id = $post->post_parent;
-			$story = get_post( $story_id );
+			$story    = get_post( $story_id );
 
-			if ( ! $story || $story->post_status !== 'publish' ) {
+			if ( ! $story || 'publish' !== $story->post_status ) {
 				return;
 			}
 

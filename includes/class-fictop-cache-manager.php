@@ -136,7 +136,7 @@ class Fictop_Cache_Manager {
 	 */
 	public static function invalidate_post_cache_by_id( $post_id ) {
 		$post_id = absint( $post_id );
-		$count = 0;
+		$count   = 0;
 
 		$post = get_post( $post_id );
 		if ( ! $post ) {
@@ -155,7 +155,7 @@ class Fictop_Cache_Manager {
 
 			foreach ( $cache_keys as $key ) {
 				self::delete_transient( $key );
-				$count++;
+				++$count;
 			}
 
 			// Also invalidate parent story
@@ -172,7 +172,7 @@ class Fictop_Cache_Manager {
 
 			foreach ( $cache_keys as $key ) {
 				self::delete_transient( $key );
-				$count++;
+				++$count;
 			}
 		}
 
@@ -188,7 +188,7 @@ class Fictop_Cache_Manager {
 	 */
 	public static function invalidate_user_cache( $user_id ) {
 		$user_id = absint( $user_id );
-		$count = 0;
+		$count   = 0;
 
 		$cache_keys = array(
 			'fictop_user_' . $user_id . '_notifications',
@@ -198,7 +198,7 @@ class Fictop_Cache_Manager {
 
 		foreach ( $cache_keys as $key ) {
 			self::delete_transient( $key );
-			$count++;
+			++$count;
 		}
 
 		return $count;
@@ -216,41 +216,39 @@ class Fictop_Cache_Manager {
 	 */
 	public static function update_rating_cache_incrementally( $chapter_id, $new_rating, $old_rating = null, $is_new = false ) {
 		$cache_key = 'fictop_chapter_' . $chapter_id . '_stats';
-		$stats = self::get_transient( $cache_key );
+		$stats     = self::get_transient( $cache_key );
 
 		if ( false === $stats ) {
 			// No cache exists, build from database
 			global $wpdb;
 
-			$result = $wpdb->get_row( $wpdb->prepare(
-				"SELECT COUNT(*) as count, AVG(value) as average, SUM(value) as sum
+			$result = $wpdb->get_row(
+				$wpdb->prepare(
+					"SELECT COUNT(*) as count, AVG(value) as average, SUM(value) as sum
 				FROM {$wpdb->prefix}fictop_interactions
 				WHERE chapter_id = %d AND interaction_type = 'rating'",
-				$chapter_id
-			), ARRAY_A );
+					$chapter_id
+				),
+				ARRAY_A
+			);
 
 			$stats = array(
 				'rating_count'   => absint( $result['count'] ),
 				'rating_average' => round( floatval( $result['average'] ), 2 ),
 				'rating_sum'     => absint( $result['sum'] ),
 			);
-		} else {
-			// Update cache incrementally
-			if ( $is_new ) {
-				// New rating
-				$old_count = $stats['rating_count'];
-				$old_sum = $stats['rating_sum'];
+		} elseif ( $is_new ) {
+			// Add the new rating to the cache
+			$old_count = $stats['rating_count'];
+			$old_sum   = $stats['rating_sum'];
 
-				$stats['rating_count'] = $old_count + 1;
-				$stats['rating_sum'] = $old_sum + $new_rating;
-				$stats['rating_average'] = round( $stats['rating_sum'] / $stats['rating_count'], 2 );
-			} else {
-				// Update existing rating
-				if ( null !== $old_rating ) {
-					$stats['rating_sum'] = $stats['rating_sum'] - $old_rating + $new_rating;
-					$stats['rating_average'] = round( $stats['rating_sum'] / $stats['rating_count'], 2 );
-				}
-			}
+			$stats['rating_count']   = $old_count + 1;
+			$stats['rating_sum']     = $old_sum + $new_rating;
+			$stats['rating_average'] = round( $stats['rating_sum'] / $stats['rating_count'], 2 );
+		} elseif ( null !== $old_rating ) {
+			// Update existing rating
+			$stats['rating_sum']     = $stats['rating_sum'] - $old_rating + $new_rating;
+			$stats['rating_average'] = round( $stats['rating_sum'] / $stats['rating_count'], 2 );
 		}
 
 		// Store updated cache
@@ -269,16 +267,18 @@ class Fictop_Cache_Manager {
 	 */
 	public static function update_like_cache_incrementally( $chapter_id, $increment ) {
 		$cache_key = 'fictop_chapter_' . $chapter_id . '_stats';
-		$stats = self::get_transient( $cache_key );
+		$stats     = self::get_transient( $cache_key );
 
 		if ( false === $stats ) {
 			// No cache exists, build from database
 			global $wpdb;
 
-			$like_count = $wpdb->get_var( $wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE chapter_id = %d AND interaction_type = 'like'",
-				$chapter_id
-			) );
+			$like_count = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions WHERE chapter_id = %d AND interaction_type = 'like'",
+					$chapter_id
+				)
+			);
 
 			$stats = array(
 				'like_count' => absint( $like_count ),
@@ -337,11 +337,11 @@ class Fictop_Cache_Manager {
 	public static function update_rating_cache_on_delete( $chapter_id, $user_id, $rating ) {
 		// Subtract the deleted rating
 		$cache_key = 'fictop_chapter_' . $chapter_id . '_stats';
-		$stats = self::get_transient( $cache_key );
+		$stats     = self::get_transient( $cache_key );
 
 		if ( false !== $stats && isset( $stats['rating_count'] ) ) {
 			$stats['rating_count'] = max( 0, $stats['rating_count'] - 1 );
-			$stats['rating_sum'] = max( 0, $stats['rating_sum'] - $rating );
+			$stats['rating_sum']   = max( 0, $stats['rating_sum'] - $rating );
 
 			if ( $stats['rating_count'] > 0 ) {
 				$stats['rating_average'] = round( $stats['rating_sum'] / $stats['rating_count'], 2 );

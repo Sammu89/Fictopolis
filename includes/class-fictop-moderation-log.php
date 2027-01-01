@@ -145,7 +145,6 @@ class Fictop_Moderation_Log {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_moderation_log';
 
 		$defaults = array(
 			'limit'       => 50,
@@ -204,8 +203,9 @@ class Fictop_Moderation_Log {
 		$prepare_args[] = (int) $args['limit'];
 		$prepare_args[] = (int) $args['offset'];
 
+		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The values of the conditions are in the same array.
 		$query = $wpdb->prepare(
-			"SELECT * FROM {$table} {$where} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d",
+			"SELECT * FROM {$wpdb->prefix}fictop_moderation_log {$where} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The conditions and the order are built above from fixed texts.
 			$prepare_args
 		);
 
@@ -228,10 +228,9 @@ class Fictop_Moderation_Log {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_moderation_log';
 
 		return $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $log_id ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_moderation_log WHERE id = %d", $log_id ),
 			ARRAY_A
 		);
 	}
@@ -249,7 +248,6 @@ class Fictop_Moderation_Log {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_moderation_log';
 
 		// Build WHERE clause (same logic as get_logs)
 		$where_clauses = array();
@@ -287,11 +285,12 @@ class Fictop_Moderation_Log {
 		$where = ! empty( $where_clauses ) ? 'WHERE ' . implode( ' AND ', $where_clauses ) : '';
 
 		if ( ! empty( $prepare_args ) ) {
-			$query = $wpdb->prepare( "SELECT COUNT(*) FROM {$table} {$where}", $prepare_args );
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- The conditions, with their placeholders, are built above from fixed texts.
+			$query = $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_moderation_log {$where}", $prepare_args );
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$count = (int) $wpdb->get_var( $query );
 		} else {
-			$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+			$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_moderation_log" );
 		}
 
 		return $count;

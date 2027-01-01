@@ -258,10 +258,10 @@ class Fictop_Users_Admin {
 	 */
 	private static function render_help() {
 		$roles = array(
-			__( 'Reader', 'fictopolis' )        => __( 'Follows stories, rates them and comments.', 'fictopolis' ),
-			__( 'Author', 'fictopolis' )        => __( 'Also writes and publishes stories.', 'fictopolis' ),
-			__( 'Moderator', 'fictopolis' )     => __( 'Also edits the stories of others, sees reports and suspends people.', 'fictopolis' ),
-			__( 'Administrator', 'fictopolis' ) => __( 'Also changes the settings of Fictopolis.', 'fictopolis' ),
+			__( 'Reader', 'fictopolis' )              => __( 'Follows stories, rates them and comments.', 'fictopolis' ),
+			__( 'Author', 'fictopolis' )              => __( 'Also writes and publishes stories.', 'fictopolis' ),
+			__( 'Moderator', 'fictopolis' )           => __( 'Also edits the stories of others, sees reports and suspends people.', 'fictopolis' ),
+			__( 'Administrator', 'fictopolis' )       => __( 'Also changes the settings of Fictopolis.', 'fictopolis' ),
 			_x( 'Suspended', 'member', 'fictopolis' ) => __( 'Can log in, but not publish. The stories are hidden.', 'fictopolis' ),
 		);
 		?>
@@ -308,11 +308,9 @@ class Fictop_Users_Admin {
 	 * @return void
 	 */
 	public static function ajax_ban_user() {
-		$user = self::get_target( 'ban' );
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked in get_target().
-		$reason = isset( $_POST['suspension_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['suspension_reason'] ) ) : '';
-		$text   = isset( $_POST['suspension_reason_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['suspension_reason_text'] ) ) : '';
-		// phpcs:enable
+		$user   = self::get_target( 'ban' );
+		$reason = isset( $_POST['suspension_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['suspension_reason'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in get_target().
+		$text   = isset( $_POST['suspension_reason_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['suspension_reason_text'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in get_target().
 
 		self::ban_user( $user, $reason, $text );
 

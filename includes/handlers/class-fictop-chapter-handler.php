@@ -97,7 +97,7 @@ class Fictop_Chapter_Handler {
 	 * @return string prologue, chapter or epilogue.
 	 */
 	private static function get_submitted_chapter_type() {
-		$type = isset( $_POST['fictop_chapter_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_chapter_type'] ) ) : '';
+		$type = isset( $_POST['fictop_chapter_type'] ) ? sanitize_key( wp_unslash( $_POST['fictop_chapter_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The form handlers verify it.
 
 		return in_array( $type, array( 'prologue', 'epilogue' ), true ) ? $type : 'chapter';
 	}
@@ -110,11 +110,11 @@ class Fictop_Chapter_Handler {
 	 * @return void
 	 */
 	private static function save_submitted_image( $chapter_id ) {
-		if ( ! isset( $_POST['fictop_chapter_image_url'] ) ) {
+		if ( ! isset( $_POST['fictop_chapter_image_url'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The form handlers verify it.
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- esc_url_raw() cleans it after the spaces are removed.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- esc_url_raw() cleans it after the spaces are removed. The form handlers verify it.
 		$image_url = esc_url_raw( trim( wp_unslash( $_POST['fictop_chapter_image_url'] ) ) );
 		if ( '' === $image_url ) {
 			delete_post_meta( $chapter_id, '_fictop_chapter_image_url' );
@@ -163,8 +163,8 @@ class Fictop_Chapter_Handler {
 			return $percent < 90;
 		}
 
-		$max_len = max( $old_len, $new_len );
-		$diff    = abs( $old_len - $new_len );
+		$max_len        = max( $old_len, $new_len );
+		$diff           = abs( $old_len - $new_len );
 		$change_percent = ( $diff / $max_len ) * 100;
 		return $change_percent >= 10;
 	}
@@ -251,10 +251,12 @@ class Fictop_Chapter_Handler {
 		// Verify nonce
 		if ( ! isset( $_POST['fictop_create_chapter_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fictop_create_chapter_nonce'] ), 'fictop_create_chapter_action_' . $story_id ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'Security check failed.', 'fictopolis' ),
-					'errors'  => array( __( 'Security check failed.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'Security check failed.', 'fictopolis' ),
+						'errors'  => array( __( 'Security check failed.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
@@ -262,24 +264,28 @@ class Fictop_Chapter_Handler {
 		// Check if user is logged in
 		if ( ! is_user_logged_in() ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'You must be logged in to create chapters.', 'fictopolis' ),
-					'errors'  => array( __( 'You must be logged in to create chapters.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'You must be logged in to create chapters.', 'fictopolis' ),
+						'errors'  => array( __( 'You must be logged in to create chapters.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
 
 		$current_user = wp_get_current_user();
-		$story = get_post( $story_id );
+		$story        = get_post( $story_id );
 
 		if ( in_array( 'fictopolis_banned_user', (array) $current_user->roles, true ) ) {
 			$message = __( 'Your account is suspended. You cannot create or edit chapters.', 'fictopolis' );
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => $message,
-					'errors'  => array( $message ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => $message,
+						'errors'  => array( $message ),
+					)
+				);
 			}
 			return;
 		}
@@ -287,10 +293,12 @@ class Fictop_Chapter_Handler {
 		// Check permissions
 		if ( ! $story || 'fictopolis_story' !== $story->post_type || ! fictop_current_user_can_edit( 'story', $story_id ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'You do not have permission to create chapters for this story.', 'fictopolis' ),
-					'errors'  => array( __( 'You do not have permission to create chapters for this story.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'You do not have permission to create chapters for this story.', 'fictopolis' ),
+						'errors'  => array( __( 'You do not have permission to create chapters for this story.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
@@ -298,12 +306,12 @@ class Fictop_Chapter_Handler {
 		$errors = array();
 
 		// Get and sanitize form data
-		$chapter_action = isset( $_POST['fictop_chapter_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_action'] ) ) : 'publish';
-		$chapter_status = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
-		$chapter_type = self::get_submitted_chapter_type();
-		$title = isset( $_POST['fictop_chapter_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) : '';
-		$content = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : '';
-		$publish_date_raw = isset( $_POST['fictop_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) ) : '';
+		$chapter_action    = isset( $_POST['fictop_chapter_action'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_action'] ) ) : 'publish';
+		$chapter_status    = ( 'draft' === $chapter_action ) ? 'draft' : 'publish';
+		$chapter_type      = self::get_submitted_chapter_type();
+		$title             = isset( $_POST['fictop_chapter_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) : '';
+		$content           = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : '';
+		$publish_date_raw  = isset( $_POST['fictop_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) ) : '';
 		$publish_date_data = null;
 		if ( '' !== $publish_date_raw && self::user_can_edit_publish_date( get_current_user_id() ) ) {
 			$publish_date_data = self::parse_publication_date_input( $publish_date_raw, $errors );
@@ -321,7 +329,7 @@ class Fictop_Chapter_Handler {
 		// Auto-calculate chapter number based on type
 		$chapter_number = 0;
 		if ( 'prologue' === $chapter_type ) {
-			$chapter_number = self::get_next_prologue_number( $story_id );
+			$chapter_number = self::get_next_prologue_number();
 		} elseif ( 'epilogue' === $chapter_type ) {
 			$chapter_number = self::get_next_epilogue_number( $story_id );
 		} else {
@@ -348,10 +356,12 @@ class Fictop_Chapter_Handler {
 		// If errors, store and redirect back
 		if ( ! empty( $errors ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => implode( ' ', $errors ),
-					'errors'  => $errors,
-				) );
+				wp_send_json_error(
+					array(
+						'message' => implode( ' ', $errors ),
+						'errors'  => $errors,
+					)
+				);
 			}
 			set_transient( 'fictop_chapter_errors_' . $current_user->ID, $errors, 60 );
 			wp_safe_redirect( wp_get_referer() );
@@ -360,7 +370,7 @@ class Fictop_Chapter_Handler {
 
 		// Create chapter as draft first if publishing, so we can validate
 		$initial_status = ( 'publish' === $chapter_status ) ? 'draft' : $chapter_status;
-		$insert_data = array(
+		$insert_data    = array(
 			'post_type'    => 'fictopolis_chapter',
 			'post_title'   => wp_slash( $title ),
 			'post_content' => wp_slash( $content ),
@@ -369,7 +379,7 @@ class Fictop_Chapter_Handler {
 			'post_parent'  => $story_id,
 		);
 		if ( is_array( $publish_date_data ) ) {
-			$insert_data['post_date'] = $publish_date_data['local'];
+			$insert_data['post_date']     = $publish_date_data['local'];
 			$insert_data['post_date_gmt'] = $publish_date_data['gmt'];
 		}
 
@@ -378,10 +388,12 @@ class Fictop_Chapter_Handler {
 		if ( is_wp_error( $chapter_id ) ) {
 			$errors[] = $chapter_id->get_error_message();
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => implode( ' ', $errors ),
-					'errors'  => $errors,
-				) );
+				wp_send_json_error(
+					array(
+						'message' => implode( ' ', $errors ),
+						'errors'  => $errors,
+					)
+				);
 			}
 			set_transient( 'fictop_chapter_errors_' . $current_user->ID, $errors, 60 );
 			wp_safe_redirect( wp_get_referer() );
@@ -409,10 +421,12 @@ class Fictop_Chapter_Handler {
 
 			if ( ! $validation['can_publish'] ) {
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => __( 'Chapter could not be made visible due to validation errors. Please correct them.', 'fictopolis' ),
-						'errors'  => array_values( $validation['missing_fields'] ),
-					) );
+					wp_send_json_error(
+						array(
+							'message' => __( 'Chapter could not be made visible due to validation errors. Please correct them.', 'fictopolis' ),
+							'errors'  => array_values( $validation['missing_fields'] ),
+						)
+					);
 				}
 				// Validation failed - keep as draft, show errors
 				$validation_errors = array_values( $validation['missing_fields'] );
@@ -421,16 +435,18 @@ class Fictop_Chapter_Handler {
 
 				// Redirect to chapter edit page
 				$chapter_url = get_permalink( $chapter_id );
-				$edit_url = add_query_arg( 'action', 'edit', $chapter_url );
+				$edit_url    = add_query_arg( 'action', 'edit', $chapter_url );
 				wp_safe_redirect( $edit_url );
 				exit;
 			}
 
 			// Validation passed - now publish
-			wp_update_post( array(
-				'ID'          => $chapter_id,
-				'post_status' => 'publish',
-			) );
+			wp_update_post(
+				array(
+					'ID'          => $chapter_id,
+					'post_status' => 'publish',
+				)
+			);
 
 			// WordPress schedules a chapter with a future date instead of publishing it.
 			$chapter_status = get_post_status( $chapter_id );
@@ -446,7 +462,7 @@ class Fictop_Chapter_Handler {
 
 		// Redirect to chapter edit page
 		$chapter_url = get_permalink( $chapter_id );
-		$edit_url = add_query_arg( 'action', 'edit', $chapter_url );
+		$edit_url    = add_query_arg( 'action', 'edit', $chapter_url );
 
 		if ( ! $is_ajax ) {
 			$success_message = self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id, $story_shown );
@@ -457,18 +473,20 @@ class Fictop_Chapter_Handler {
 		if ( wp_doing_ajax() ) {
 			// Return JSON response for AJAX
 			$chapter_edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
-			wp_send_json_success( array(
-				'message'            => self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id, $story_shown ),
-				'redirect_url'       => $edit_url,
-				'edit_url'           => $chapter_edit_url,
-				'chapter_id'         => $chapter_id,
-				'chapter_type'       => $chapter_type,
-				'chapter_number' => $chapter_number,
-				'chapter_status' => get_post_status( $chapter_id ),
-				'story_status'       => get_post_status( $story_id ),
-				'form_mode'          => 'edit',
-				'edit_nonce'         => wp_create_nonce( 'fictop_edit_chapter_action_' . $chapter_id ),
-			) );
+			wp_send_json_success(
+				array(
+					'message'        => self::get_chapter_success_message( __( 'Chapter saved successfully.', 'fictopolis' ), $story_id, $chapter_id, $story_shown ),
+					'redirect_url'   => $edit_url,
+					'edit_url'       => $chapter_edit_url,
+					'chapter_id'     => $chapter_id,
+					'chapter_type'   => $chapter_type,
+					'chapter_number' => $chapter_number,
+					'chapter_status' => get_post_status( $chapter_id ),
+					'story_status'   => get_post_status( $story_id ),
+					'form_mode'      => 'edit',
+					'edit_nonce'     => wp_create_nonce( 'fictop_edit_chapter_action_' . $chapter_id ),
+				)
+			);
 		} else {
 			// Regular form submission - redirect
 			wp_safe_redirect( $edit_url );
@@ -513,10 +531,12 @@ class Fictop_Chapter_Handler {
 		// Verify nonce
 		if ( ! isset( $_POST['fictop_edit_chapter_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['fictop_edit_chapter_nonce'] ), 'fictop_edit_chapter_action_' . $chapter_id ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'Security check failed.', 'fictopolis' ),
-					'errors'  => array( __( 'Security check failed.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'Security check failed.', 'fictopolis' ),
+						'errors'  => array( __( 'Security check failed.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
@@ -524,25 +544,29 @@ class Fictop_Chapter_Handler {
 		// Check if user is logged in
 		if ( ! is_user_logged_in() ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'You must be logged in to edit chapters.', 'fictopolis' ),
-					'errors'  => array( __( 'You must be logged in to edit chapters.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'You must be logged in to edit chapters.', 'fictopolis' ),
+						'errors'  => array( __( 'You must be logged in to edit chapters.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
 
 		$current_user = wp_get_current_user();
-		$chapter = get_post( $chapter_id );
-		$story_id = $chapter ? (int) $chapter->post_parent : 0;
+		$chapter      = get_post( $chapter_id );
+		$story_id     = $chapter ? (int) $chapter->post_parent : 0;
 
 		if ( in_array( 'fictopolis_banned_user', (array) $current_user->roles, true ) ) {
 			$message = __( 'Your account is suspended. You cannot create or edit chapters.', 'fictopolis' );
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => $message,
-					'errors'  => array( $message ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => $message,
+						'errors'  => array( $message ),
+					)
+				);
 			}
 			return;
 		}
@@ -551,10 +575,12 @@ class Fictop_Chapter_Handler {
 		$is_correction = $chapter && ! fictop_current_user_can_edit( 'chapter', $chapter_id );
 		if ( ! $chapter || 'fictopolis_chapter' !== $chapter->post_type || $story_id <= 0 || ( $is_correction && ! Fictop_Block_Review::can_correct( $chapter_id ) ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => __( 'You do not have permission to edit this chapter.', 'fictopolis' ),
-					'errors'  => array( __( 'You do not have permission to edit this chapter.', 'fictopolis' ) ),
-				) );
+				wp_send_json_error(
+					array(
+						'message' => __( 'You do not have permission to edit this chapter.', 'fictopolis' ),
+						'errors'  => array( __( 'You do not have permission to edit this chapter.', 'fictopolis' ) ),
+					)
+				);
 			}
 			return;
 		}
@@ -568,10 +594,10 @@ class Fictop_Chapter_Handler {
 		if ( 'update' === $chapter_action || $is_correction ) {
 			$chapter_status = $chapter->post_status;
 		}
-		$chapter_type = self::get_submitted_chapter_type();
-		$title = isset( $_POST['fictop_chapter_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) : '';
-		$content = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : '';
-		$publish_date_raw = isset( $_POST['fictop_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) ) : '';
+		$chapter_type      = self::get_submitted_chapter_type();
+		$title             = isset( $_POST['fictop_chapter_title'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_title'] ) ) : '';
+		$content           = isset( $_POST['fictop_chapter_content'] ) ? wp_kses_post( wp_unslash( $_POST['fictop_chapter_content'] ) ) : '';
+		$publish_date_raw  = isset( $_POST['fictop_chapter_publish_date'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_chapter_publish_date'] ) ) : '';
 		$publish_date_data = null;
 		if ( '' !== $publish_date_raw && ! $is_correction && self::user_can_edit_publish_date( get_current_user_id() ) ) {
 			$publish_date_data = self::parse_publication_date_input( $publish_date_raw, $errors );
@@ -583,16 +609,16 @@ class Fictop_Chapter_Handler {
 		}
 
 		// Get story ID from chapter
-		$story_id = $chapter->post_parent;
-		$existing_content_updated_date = (string) get_post_meta( $story_id, '_fictop_content_updated_date', true );
-		$publish_date_changed = is_array( $publish_date_data );
-		$new_content = self::normalize_line_breaks( $content );
-		$content_unchanged = self::normalize_line_breaks( $chapter->post_content ) === $new_content;
-		$preserve_content_updated_meta = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
+		$story_id                       = $chapter->post_parent;
+		$existing_content_updated_date  = (string) get_post_meta( $story_id, '_fictop_content_updated_date', true );
+		$publish_date_changed           = is_array( $publish_date_data );
+		$new_content                    = self::normalize_line_breaks( $content );
+		$content_unchanged              = self::normalize_line_breaks( $chapter->post_content ) === $new_content;
+		$preserve_content_updated_meta  = $publish_date_changed && $content_unchanged && '' !== $existing_content_updated_date;
 		$is_forward_publish_date_change = false;
 		if ( is_array( $publish_date_data ) ) {
 			$current_publish_ts = strtotime( (string) $chapter->post_date );
-			$new_publish_ts = strtotime( (string) $publish_date_data['local'] );
+			$new_publish_ts     = strtotime( (string) $publish_date_data['local'] );
 			if ( false !== $current_publish_ts && false !== $new_publish_ts ) {
 				$is_forward_publish_date_change = $new_publish_ts > $current_publish_ts;
 			}
@@ -631,7 +657,7 @@ class Fictop_Chapter_Handler {
 			if ( 'prologue' === $old_type ) {
 				$chapter_number = get_post_meta( $chapter_id, '_fictop_chapter_number', true );
 			} else {
-				$chapter_number = self::get_next_prologue_number( $story_id );
+				$chapter_number = self::get_next_prologue_number();
 			}
 		} elseif ( 'epilogue' === $chapter_type ) {
 			// When editing, preserve the existing epilogue number if it was already an epilogue
@@ -664,10 +690,12 @@ class Fictop_Chapter_Handler {
 		// If errors, store and redirect back
 		if ( ! empty( $errors ) ) {
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => implode( ' ', $errors ),
-					'errors'  => $errors,
-				) );
+				wp_send_json_error(
+					array(
+						'message' => implode( ' ', $errors ),
+						'errors'  => $errors,
+					)
+				);
 			}
 			set_transient( 'fictop_chapter_errors_' . $current_user->ID, $errors, 60 );
 			wp_safe_redirect( wp_get_referer() );
@@ -676,10 +704,10 @@ class Fictop_Chapter_Handler {
 
 		// Get old status BEFORE updating
 		$old_status = get_post_status( $chapter_id );
-		$story = get_post( $story_id );
+		$story      = get_post( $story_id );
 		// Update chapter - keep as draft if trying to publish, so we can validate first
 		$update_status = ( 'publish' === $chapter_status && 'publish' !== $old_status ) ? 'draft' : $chapter_status;
-		$update_data = array(
+		$update_data   = array(
 			'ID'           => $chapter_id,
 			'post_title'   => wp_slash( $title ),
 			'post_content' => wp_slash( $content ),
@@ -687,7 +715,7 @@ class Fictop_Chapter_Handler {
 			'edit_date'    => true,
 		);
 		if ( is_array( $publish_date_data ) ) {
-			$update_data['post_date'] = $publish_date_data['local'];
+			$update_data['post_date']     = $publish_date_data['local'];
 			$update_data['post_date_gmt'] = $publish_date_data['gmt'];
 		}
 
@@ -696,10 +724,12 @@ class Fictop_Chapter_Handler {
 		if ( is_wp_error( $result ) ) {
 			$errors[] = $result->get_error_message();
 			if ( $is_ajax ) {
-				wp_send_json_error( array(
-					'message' => implode( ' ', $errors ),
-					'errors'  => $errors,
-				) );
+				wp_send_json_error(
+					array(
+						'message' => implode( ' ', $errors ),
+						'errors'  => $errors,
+					)
+				);
 			}
 			set_transient( 'fictop_chapter_errors_' . $current_user->ID, $errors, 60 );
 			wp_safe_redirect( wp_get_referer() );
@@ -727,10 +757,12 @@ class Fictop_Chapter_Handler {
 
 			if ( ! $validation['can_publish'] ) {
 				if ( $is_ajax ) {
-					wp_send_json_error( array(
-						'message' => __( 'Chapter could not be made visible due to validation errors. Please correct them.', 'fictopolis' ),
-						'errors'  => array_values( $validation['missing_fields'] ),
-					) );
+					wp_send_json_error(
+						array(
+							'message' => __( 'Chapter could not be made visible due to validation errors. Please correct them.', 'fictopolis' ),
+							'errors'  => array_values( $validation['missing_fields'] ),
+						)
+					);
 				}
 				// Validation failed - keep as draft, show errors
 				$validation_errors = array_values( $validation['missing_fields'] );
@@ -739,16 +771,18 @@ class Fictop_Chapter_Handler {
 
 				// Redirect back with validation error
 				$chapter_url = get_permalink( $chapter_id );
-				$edit_url = add_query_arg( 'action', 'edit', $chapter_url );
+				$edit_url    = add_query_arg( 'action', 'edit', $chapter_url );
 				wp_safe_redirect( $edit_url );
 				exit;
 			}
 
 			// Validation passed - now publish
-			wp_update_post( array(
-				'ID'          => $chapter_id,
-				'post_status' => 'publish',
-			) );
+			wp_update_post(
+				array(
+					'ID'          => $chapter_id,
+					'post_status' => 'publish',
+				)
+			);
 		}
 
 		// WordPress decides between scheduled and visible by the date.
@@ -758,19 +792,21 @@ class Fictop_Chapter_Handler {
 
 			// Check if we're drafting the last published child
 			$was_story_auto_drafted = false;
-			if ( 'draft' === $chapter_status && 'publish' === $old_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
-				// Count other published children (excluding this one)
-				$published_chapters = Fictop_Validation::get_published_story_children( $story_id, $chapter_id );
+		if ( 'draft' === $chapter_status && 'publish' === $old_status && in_array( $chapter_type, array( 'prologue', 'chapter', 'epilogue' ), true ) ) {
+			// Count other published children (excluding this one)
+			$published_chapters = Fictop_Validation::get_published_story_children( $story_id, $chapter_id );
 
-				// If no other published children remain, auto-draft the story
-				if ( empty( $published_chapters ) ) {
-					wp_update_post( array(
+			// If no other published children remain, auto-draft the story
+			if ( empty( $published_chapters ) ) {
+				wp_update_post(
+					array(
 						'ID'          => $story_id,
 						'post_status' => 'draft',
-					) );
-					$was_story_auto_drafted = true;
-				}
+					)
+				);
+				$was_story_auto_drafted = true;
 			}
+		}
 
 		if ( ! $is_ajax ) {
 			// Add success message
@@ -790,21 +826,23 @@ class Fictop_Chapter_Handler {
 
 		if ( $is_ajax ) {
 			$edit_url = add_query_arg( 'action', 'edit', get_permalink( $chapter_id ) );
-			wp_send_json_success( array(
-				'message' => $is_correction ? __( 'Correction saved. Readers still do not see it.', 'fictopolis' ) : self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id, $story_shown ),
-				'block_notice' => $is_correction ? Fictop_Block_Review::get_notice( Fictop_Block_Review::get_blocked_id( $chapter_id ), 'edit-chapter' ) : '',
-				'chapter_id' => $chapter_id,
-				'chapter_type' => $chapter_type,
-				'chapter_number' => $chapter_number,
-				'chapter_status' => get_post_status( $chapter_id ),
-				'story_status' => get_post_status( $story_id ),
-				'story_auto_drafted' => $was_story_auto_drafted,
-				'story_id' => $story_id,
-				'redirect_url' => $edit_url,
-				'edit_url' => $edit_url,
-				'form_mode' => 'edit',
-				'edit_nonce' => wp_create_nonce( 'fictop_edit_chapter_action_' . $chapter_id ),
-			) );
+			wp_send_json_success(
+				array(
+					'message'            => $is_correction ? __( 'Correction saved. Readers still do not see it.', 'fictopolis' ) : self::get_chapter_success_message( __( 'Chapter updated successfully!', 'fictopolis' ), $story_id, $chapter_id, $story_shown ),
+					'block_notice'       => $is_correction ? Fictop_Block_Review::get_notice( Fictop_Block_Review::get_blocked_id( $chapter_id ), 'edit-chapter' ) : '',
+					'chapter_id'         => $chapter_id,
+					'chapter_type'       => $chapter_type,
+					'chapter_number'     => $chapter_number,
+					'chapter_status'     => get_post_status( $chapter_id ),
+					'story_status'       => get_post_status( $story_id ),
+					'story_auto_drafted' => $was_story_auto_drafted,
+					'story_id'           => $story_id,
+					'redirect_url'       => $edit_url,
+					'edit_url'           => $edit_url,
+					'form_mode'          => 'edit',
+					'edit_nonce'         => wp_create_nonce( 'fictop_edit_chapter_action_' . $chapter_id ),
+				)
+			);
 		}
 
 		wp_safe_redirect( wp_get_referer() );
@@ -836,7 +874,7 @@ class Fictop_Chapter_Handler {
 		}
 
 		$current_user = wp_get_current_user();
-		$chapter = get_post( $chapter_id );
+		$chapter      = get_post( $chapter_id );
 
 		// Check if chapter exists
 		if ( ! $chapter || 'fictopolis_chapter' !== $chapter->post_type ) {
@@ -859,16 +897,18 @@ class Fictop_Chapter_Handler {
 
 		// Check if this is the last publishable child.
 		$is_last_publishable_chapter = false;
-		$other_chapters = Fictop_Validation::get_published_story_children( $story->ID, $chapter_id );
+		$other_chapters              = Fictop_Validation::get_published_story_children( $story->ID, $chapter_id );
 
 		if ( empty( $other_chapters ) ) {
 			$is_last_publishable_chapter = true;
 
 			// Auto-draft the story
-			wp_update_post( array(
-				'ID'          => $story->ID,
-				'post_status' => 'draft',
-			) );
+			wp_update_post(
+				array(
+					'ID'          => $story->ID,
+					'post_status' => 'draft',
+				)
+			);
 		}
 
 		// Delete the chapter
@@ -878,25 +918,31 @@ class Fictop_Chapter_Handler {
 		// Check for errors
 		if ( ! $result || is_wp_error( $result ) ) {
 			$error_message = is_wp_error( $result ) ? $result->get_error_message() : __( 'wp_delete_post returned false', 'fictopolis' );
-			wp_send_json_error( array(
-				/* translators: %s: error message */
-				'message' => sprintf( __( 'Failed to delete chapter: %s', 'fictopolis' ), $error_message )
-			) );
+			wp_send_json_error(
+				array(
+					/* translators: %s: error message */
+					'message' => sprintf( __( 'Failed to delete chapter: %s', 'fictopolis' ), $error_message ),
+				)
+			);
 		}
 
 		// Verify the post was actually deleted
 		$verify = get_post( $chapter_id );
 		if ( $verify && 'trash' !== $verify->post_status ) {
-			wp_send_json_error( array(
-				'message' => __( 'Delete operation completed but chapter still exists in database.', 'fictopolis' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Delete operation completed but chapter still exists in database.', 'fictopolis' ),
+				)
+			);
 		}
 
-		wp_send_json_success( array(
-			'message' => __( 'Chapter deleted successfully.', 'fictopolis' ),
-			'chapter_id' => $chapter_id,
-			'story_auto_drafted' => $is_last_publishable_chapter,
-		) );
+		wp_send_json_success(
+			array(
+				'message'            => __( 'Chapter deleted successfully.', 'fictopolis' ),
+				'chapter_id'         => $chapter_id,
+				'story_auto_drafted' => $is_last_publishable_chapter,
+			)
+		);
 	}
 
 	/**
@@ -929,20 +975,21 @@ class Fictop_Chapter_Handler {
 		// Use centralized function to check if removing this chapter will auto-draft the story
 		$will_auto_draft = Fictop_Validation::will_story_auto_draft_if_chapter_removed( $chapter_id );
 
-		wp_send_json_success( array(
-			'is_last_chapter' => $will_auto_draft,
-			'chapter_type'    => get_post_meta( $chapter_id, '_fictop_chapter_type', true ),
-		) );
+		wp_send_json_success(
+			array(
+				'is_last_chapter' => $will_auto_draft,
+				'chapter_type'    => get_post_meta( $chapter_id, '_fictop_chapter_type', true ),
+			)
+		);
 	}
 
 	/**
 	 * Get prologue number for a story
 	 *
 	 * @since 1.0.0
-	 * @param int $story_id Story ID.
 	 * @return int Prologue number (always 0).
 	 */
-	private static function get_next_prologue_number( $story_id ) {
+	private static function get_next_prologue_number() {
 		// Prologue is always number 0
 		return 0;
 	}
@@ -981,8 +1028,8 @@ class Fictop_Chapter_Handler {
 
 		// Start from 1000 and find the first available number
 		$epilogue_number = 1000;
-		while ( in_array( $epilogue_number, $used_numbers ) ) {
-			$epilogue_number++;
+		while ( in_array( $epilogue_number, $used_numbers, true ) ) {
+			++$epilogue_number;
 		}
 
 		return $epilogue_number;
@@ -1003,7 +1050,7 @@ class Fictop_Chapter_Handler {
 			'post_status'    => 'any',
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
-			'meta_query'     => array(
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
 				array(
 					'key'   => '_fictop_chapter_type',
 					'value' => 'prologue',
@@ -1012,7 +1059,7 @@ class Fictop_Chapter_Handler {
 		);
 
 		if ( $exclude_chapter_id ) {
-			$args['post__not_in'] = array( $exclude_chapter_id );
+			$args['post__not_in'] = array( $exclude_chapter_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
 		}
 
 		$prologues = get_posts( $args );
@@ -1034,7 +1081,7 @@ class Fictop_Chapter_Handler {
 			'post_status'    => 'any',
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
-			'meta_query'     => array(
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
 				array(
 					'key'   => '_fictop_chapter_type',
 					'value' => 'epilogue',
@@ -1043,7 +1090,7 @@ class Fictop_Chapter_Handler {
 		);
 
 		if ( $exclude_chapter_id ) {
-			$args['post__not_in'] = array( $exclude_chapter_id );
+			$args['post__not_in'] = array( $exclude_chapter_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out one chapter of the story.
 		}
 
 		$epilogues = get_posts( $args );

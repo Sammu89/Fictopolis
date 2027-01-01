@@ -102,7 +102,8 @@ class Fictop_Individual_Mode {
 			'me'       => array( __( 'Only me', 'fictopolis' ), __( 'Personal site. Comments and votes are turned off, but you can turn them on.', 'fictopolis' ) ),
 		);
 		if ( ! self::can_change_registration() ) {
-			unset( $choices[ 'everyone' === self::get_community_accounts() ? 'added' : 'everyone' ] );
+			$hidden = 'everyone' === self::get_community_accounts() ? 'added' : 'everyone';
+			unset( $choices[ $hidden ] );
 		}
 
 		return $choices;

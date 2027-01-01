@@ -23,11 +23,11 @@ class Fictop_Options_Admin {
 	 */
 	public static function get_tabs() {
 		return array(
-			'general'    => __( 'General', 'fictopolis' ),
-			'readers'    => __( 'Readers', 'fictopolis' ),
-			'authors'    => __( 'Authors', 'fictopolis' ),
-			'recaptcha'  => __( 'reCAPTCHA', 'fictopolis' ),
-			'advanced'   => __( 'Advanced', 'fictopolis' ),
+			'general'   => __( 'General', 'fictopolis' ),
+			'readers'   => __( 'Readers', 'fictopolis' ),
+			'authors'   => __( 'Authors', 'fictopolis' ),
+			'recaptcha' => __( 'reCAPTCHA', 'fictopolis' ),
+			'advanced'  => __( 'Advanced', 'fictopolis' ),
 		);
 	}
 
@@ -146,7 +146,7 @@ class Fictop_Options_Admin {
 					'accounts' => array(
 						'title'   => __( 'Accounts', 'fictopolis' ),
 						'options' => array(
-							'accounts' => array(
+							'accounts'            => array(
 								'type'    => 'choice',
 								'label'   => __( 'Who can have an account on this site?', 'fictopolis' ),
 								'choices' => Fictop_Individual_Mode::get_accounts_choices(),
@@ -212,7 +212,7 @@ class Fictop_Options_Admin {
 
 			case 'readers':
 				$sections = array(
-					'react'    => array(
+					'react'  => array(
 						'title'   => __( 'React to stories', 'fictopolis' ),
 						'options' => array(
 							'enable_comments'          => array(
@@ -250,7 +250,7 @@ class Fictop_Options_Admin {
 							),
 						),
 					),
-					'keep'     => array(
+					'keep'   => array(
 						'title'   => __( 'Advanced features', 'fictopolis' ),
 						'options' => array(
 							'enable_collections'         => array(
@@ -289,7 +289,7 @@ class Fictop_Options_Admin {
 							),
 						),
 					),
-					'safety'   => array(
+					'safety' => array(
 						'title'   => __( 'Reports', 'fictopolis' ),
 						'options' => array(
 							'enable_report'           => array(
@@ -316,7 +316,7 @@ class Fictop_Options_Admin {
 
 			case 'authors':
 				$sections = array(
-					'write'      => array(
+					'write'  => array(
 						'title'   => __( 'Write', 'fictopolis' ),
 						'options' => array(
 							'enable_coauthors' => array(
@@ -324,7 +324,7 @@ class Fictop_Options_Admin {
 								'label' => __( 'Write with other people', 'fictopolis' ),
 								'text'  => __( 'An author can invite other people to write the same story. Each person has to accept.', 'fictopolis' ),
 							),
-							'coauthor_limits' => array(
+							'coauthor_limits'  => array(
 								'type'   => 'numbers',
 								'parent' => 'enable_coauthors',
 								'label'  => __( 'Co-author Limit', 'fictopolis' ),
@@ -355,17 +355,17 @@ class Fictop_Options_Admin {
 								'text'    => __( 'Each author can give a story visible tags, which show on its page, and invisible tags, which nobody sees but also help the search to find it.', 'fictopolis' ),
 								'example' => __( 'Example: a story about magic has the visible tag "magic", the most obvious one, and the invisible tag "magic wand". Whoever searches for "magic wand" also finds the story.', 'fictopolis' ),
 							),
-							'tag_limits' => array(
+							'tag_limits'       => array(
 								'type'   => 'numbers',
 								'parent' => 'enable_tags',
 								'label'  => __( 'Tag Limits', 'fictopolis' ),
 								'text'   => __( 'Use 0 for no limit.', 'fictopolis' ),
 								'fields' => array(
-									'max_visible_tags' => __( 'visible tags per story', 'fictopolis' ),
+									'max_visible_tags'   => __( 'visible tags per story', 'fictopolis' ),
 									'max_invisible_tags' => __( 'search tags per story', 'fictopolis' ),
 								),
 							),
-							'fandom_limits' => array(
+							'fandom_limits'    => array(
 								'type'   => 'numbers',
 								'label'  => __( 'Fandom Limit', 'fictopolis' ),
 								'text'   => __( 'Use 0 for no limit.', 'fictopolis' ),
@@ -373,7 +373,7 @@ class Fictop_Options_Admin {
 									'max_fandoms_per_story' => __( 'fandoms per story', 'fictopolis' ),
 								),
 							),
-							'warning_limits' => array(
+							'warning_limits'   => array(
 								'type'   => 'numbers',
 								'label'  => __( 'Content Warning Limit', 'fictopolis' ),
 								'text'   => __( 'How many content warnings each story can have. Use 0 for no limit.', 'fictopolis' ),
@@ -389,7 +389,7 @@ class Fictop_Options_Admin {
 							),
 						),
 					),
-					'import'     => array(
+					'import' => array(
 						'title'   => __( 'Import', 'fictopolis' ),
 						'options' => array(
 							'import_limits' => array(

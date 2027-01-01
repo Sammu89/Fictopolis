@@ -105,9 +105,12 @@ class Fictop_Security {
 	public static function verify_ajax_request( $action, $nonce_field = 'nonce' ) {
 		// Check if AJAX request
 		if ( ! wp_doing_ajax() ) {
-			self::log_security_event( 'invalid_ajax_context', array(
-				'action' => $action,
-			) );
+			self::log_security_event(
+				'invalid_ajax_context',
+				array(
+					'action' => $action,
+				)
+			);
 			return new WP_Error( 'invalid_context', __( 'Invalid request context.', 'fictopolis' ) );
 		}
 
@@ -116,18 +119,24 @@ class Fictop_Security {
 
 		// Try verifying against action-specific nonce first, then fall back to unified nonce
 		if ( ! wp_verify_nonce( $nonce, $action ) && ! wp_verify_nonce( $nonce, 'fictop_ajax_nonce' ) ) {
-			self::log_security_event( 'invalid_nonce', array(
-				'action'      => $action,
-				'nonce_field' => $nonce_field,
-			) );
+			self::log_security_event(
+				'invalid_nonce',
+				array(
+					'action'      => $action,
+					'nonce_field' => $nonce_field,
+				)
+			);
 			return new WP_Error( 'invalid_nonce', __( 'Security check failed. Please refresh the page and try again.', 'fictopolis' ) );
 		}
 
 		// Check if user is logged in for non-public actions
 		if ( ! is_user_logged_in() && ! self::is_public_action( $action ) ) {
-			self::log_security_event( 'unauthorized_access', array(
-				'action' => $action,
-			) );
+			self::log_security_event(
+				'unauthorized_access',
+				array(
+					'action' => $action,
+				)
+			);
 			return new WP_Error( 'unauthorized', __( 'You must be logged in to perform this action.', 'fictopolis' ) );
 		}
 
@@ -178,20 +187,26 @@ class Fictop_Security {
 		// Check if user is banned
 		$is_banned = ! $allow_suspended && self::is_user_banned( $user_id );
 		if ( $is_banned ) {
-			self::log_security_event( 'banned_user_attempt', array(
-				'user_id' => $user_id,
-				'action'  => $action,
-			) );
+			self::log_security_event(
+				'banned_user_attempt',
+				array(
+					'user_id' => $user_id,
+					'action'  => $action,
+				)
+			);
 			return new WP_Error( 'user_banned', __( 'Your account has been banned from interacting.', 'fictopolis' ) );
 		}
 
 		// Check if user is suspended
 		$is_suspended = ! $allow_suspended && self::is_user_suspended( $user_id );
 		if ( $is_suspended ) {
-			self::log_security_event( 'suspended_user_attempt', array(
-				'user_id' => $user_id,
-				'action'  => $action,
-			) );
+			self::log_security_event(
+				'suspended_user_attempt',
+				array(
+					'user_id' => $user_id,
+					'action'  => $action,
+				)
+			);
 			return new WP_Error( 'user_suspended', __( 'Your account has been temporarily suspended.', 'fictopolis' ) );
 		}
 
@@ -199,11 +214,14 @@ class Fictop_Security {
 		$required_cap = self::get_required_capability( $action );
 
 		if ( ! user_can( $user, $required_cap ) ) {
-			self::log_security_event( 'insufficient_capabilities', array(
-				'user_id'      => $user_id,
-				'action'       => $action,
-				'required_cap' => $required_cap,
-			) );
+			self::log_security_event(
+				'insufficient_capabilities',
+				array(
+					'user_id'      => $user_id,
+					'action'       => $action,
+					'required_cap' => $required_cap,
+				)
+			);
 			return new WP_Error( 'insufficient_permissions', __( 'You do not have permission to perform this action.', 'fictopolis' ) );
 		}
 
@@ -222,7 +240,7 @@ class Fictop_Security {
 			'read'       => 'read',
 			'rate'       => 'read',
 			'like'       => 'read',
-			'follow'   => 'read',
+			'follow'     => 'read',
 			'subscribe'  => 'read',
 			'comment'    => 'read',
 			'edit_story' => 'edit_fictopolis_stories',
@@ -357,12 +375,12 @@ class Fictop_Security {
 		$log = get_option( self::SECURITY_LOG_OPTION, array() );
 
 		$entry = array(
-			'event_type' => sanitize_key( $event_type ),
-			'details'    => $details,
-			'timestamp'  => current_time( 'mysql' ),
-			'user_id'    => get_current_user_id(),
-			'ip'         => Fictop_Rate_Limit::get_ip_address(),
-			'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
+			'event_type'  => sanitize_key( $event_type ),
+			'details'     => $details,
+			'timestamp'   => current_time( 'mysql' ),
+			'user_id'     => get_current_user_id(),
+			'ip'          => Fictop_Rate_Limit::get_ip_address(),
+			'user_agent'  => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
 			'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
 		);
 
@@ -401,9 +419,12 @@ class Fictop_Security {
 
 		// Filter by event type if specified
 		if ( $event_type ) {
-			$log = array_filter( $log, function( $entry ) use ( $event_type ) {
-				return isset( $entry['event_type'] ) && $entry['event_type'] === $event_type;
-			} );
+			$log = array_filter(
+				$log,
+				function ( $entry ) use ( $event_type ) {
+					return isset( $entry['event_type'] ) && $entry['event_type'] === $event_type;
+				}
+			);
 		}
 
 		// Limit results
@@ -426,9 +447,12 @@ class Fictop_Security {
 			return true;
 		}
 
-		self::log_security_event( 'login_required', array(
-			'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
-		) );
+		self::log_security_event(
+			'login_required',
+			array(
+				'request_uri' => isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '',
+			)
+		);
 
 		if ( $redirect ) {
 			$login_url = wp_login_url( isset( $_SERVER['REQUEST_URI'] ) ? home_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) : '' );
@@ -451,13 +475,16 @@ class Fictop_Security {
 		// Keep only logs from last 30 days
 		$cutoff = strtotime( '-30 days' );
 
-		$log = array_filter( $log, function( $entry ) use ( $cutoff ) {
-			if ( ! isset( $entry['timestamp'] ) ) {
-				return false;
-			}
+		$log = array_filter(
+			$log,
+			function ( $entry ) use ( $cutoff ) {
+				if ( ! isset( $entry['timestamp'] ) ) {
+					return false;
+				}
 
-			return strtotime( $entry['timestamp'] ) > $cutoff;
-		} );
+				return strtotime( $entry['timestamp'] ) > $cutoff;
+			}
+		);
 
 		// Reindex array
 		$log = array_values( $log );

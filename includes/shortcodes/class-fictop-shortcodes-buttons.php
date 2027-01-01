@@ -40,10 +40,9 @@ class Fictop_Shortcodes_Buttons {
 	 * [fictopolis-action-buttons]
 	 *
 	 * @since 2.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Action buttons HTML.
 	 */
-	public static function action_buttons( $atts ) {
+	public static function action_buttons() {
 		$context = self::detect_context();
 
 		// Return empty if context couldn't be determined
@@ -77,13 +76,13 @@ class Fictop_Shortcodes_Buttons {
 		// Build output
 		$output = '<div class="fictop-buttons fictop-buttons-' . esc_attr( $context ) . '" data-context="' . esc_attr( $context ) . '">';
 
-		$has_dislike = in_array( 'dislike', $available_actions, true );
+		$has_dislike  = in_array( 'dislike', $available_actions, true );
 		$skip_dislike = false;
 
 		// The less used actions are in a menu.
-		$menu = '';
+		$menu          = '';
 		$share_buttons = '';
-		$menu_actions = in_array( $context, array( 'story', 'chapter' ), true ) ? array( 'share', 'rss', 'report' ) : array();
+		$menu_actions  = in_array( $context, array( 'story', 'chapter' ), true ) ? array( 'share', 'rss', 'report' ) : array();
 
 		foreach ( $available_actions as $action ) {
 			// Skip dislike if already rendered inside segmented like/dislike group.
@@ -93,10 +92,10 @@ class Fictop_Shortcodes_Buttons {
 
 			// Segmented like/dislike group (YouTube-style).
 			if ( 'like' === $action && $has_dislike ) {
-				$output .= '<div class="fictop-segmented-like-dislike">';
-				$output .= self::render_button( 'like', $context, $context_ids, $nonce, 'segmented-start' );
-				$output .= self::render_button( 'dislike', $context, $context_ids, $nonce, 'segmented-end' );
-				$output .= '</div>';
+				$output      .= '<div class="fictop-segmented-like-dislike">';
+				$output      .= self::render_button( 'like', $context, $context_ids, $nonce, 'segmented-start' );
+				$output      .= self::render_button( 'dislike', $context, $context_ids, $nonce, 'segmented-end' );
+				$output      .= '</div>';
 				$skip_dislike = true;
 				continue;
 			}
@@ -144,10 +143,9 @@ class Fictop_Shortcodes_Buttons {
 	 * [fictopolis-chapter-like-dislike]
 	 *
 	 * @since 2.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Like/dislike buttons HTML.
 	 */
-	public static function like_dislike_buttons( $atts ) {
+	public static function like_dislike_buttons() {
 		$context = self::detect_context();
 
 		if ( 'chapter' !== $context ) {
@@ -236,10 +234,10 @@ class Fictop_Shortcodes_Buttons {
 	 * @return array Available actions.
 	 */
 	private static function get_context_actions( $context ) {
-		$enable_likes = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_likes', true ) : true;
+		$enable_likes    = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_likes', true ) : true;
 		$enable_dislikes = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_dislikes', false ) : false;
-		$enable_share = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_share', true ) : true;
-		$enable_report = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_report', true ) : true;
+		$enable_share    = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_share', true ) : true;
+		$enable_report   = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_report', true ) : true;
 
 		$actions = array();
 
@@ -329,7 +327,7 @@ class Fictop_Shortcodes_Buttons {
 				if ( ! $post || 'fictopolis_story' !== $post->post_type ) {
 					return false;
 				}
-				$ids['story_id'] = $post->ID;
+				$ids['story_id']  = $post->ID;
 				$ids['author_id'] = $post->post_author;
 				break;
 
@@ -338,10 +336,10 @@ class Fictop_Shortcodes_Buttons {
 					return false;
 				}
 				$ids['chapter_id'] = $post->ID;
-				$ids['story_id'] = $post->post_parent;
-				$ids['author_id'] = $post->post_author;
+				$ids['story_id']   = $post->post_parent;
+				$ids['author_id']  = $post->post_author;
 				// Get chapter number from post meta for mark-as-read functionality
-				$chapter_number = get_post_meta( $post->ID, '_fictop_chapter_number', true );
+				$chapter_number        = get_post_meta( $post->ID, '_fictop_chapter_number', true );
 				$ids['chapter_number'] = $chapter_number ? absint( $chapter_number ) : 1;
 				break;
 
@@ -390,12 +388,12 @@ class Fictop_Shortcodes_Buttons {
 
 		// Handle Edit button separately (it's a link, not a button)
 		if ( 'edit' === $action ) {
-			return self::render_edit_link( $context, $context_ids, $user_id );
+			return self::render_edit_link( $context, $context_ids );
 		}
 
 		// Handle Report button separately (opens modal/form)
 		if ( 'report' === $action ) {
-			return self::render_report_button( $context, $context_ids, $nonce );
+			return self::render_report_button( $context, $context_ids );
 		}
 
 		// A link to the feed of the story
@@ -407,7 +405,7 @@ class Fictop_Shortcodes_Buttons {
 
 		// Check if action requires login and user is not logged in
 		$requires_login = self::action_requires_login( $action );
-		$is_disabled = $requires_login && ! $user_id;
+		$is_disabled    = $requires_login && ! $user_id;
 
 		// Get current state for toggle buttons
 		$current_state = self::get_button_state( $action, $context_ids, $user_id );
@@ -446,7 +444,7 @@ class Fictop_Shortcodes_Buttons {
 		// Build data attributes
 		$data_attrs = array(
 			'data-action' => $action,
-			'data-nonce' => $nonce,
+			'data-nonce'  => $nonce,
 		);
 
 		foreach ( $context_ids as $key => $value ) {
@@ -479,13 +477,13 @@ class Fictop_Shortcodes_Buttons {
 		}
 
 		// Get button label and icon
-		$label = self::get_button_label( $action, $current_state, $context );
-		$icon = self::get_button_icon( $action, $current_state );
+		$label      = self::get_button_label( $action, $current_state, $context );
+		$icon       = self::get_button_icon( $action, $current_state );
 		$aria_label = self::get_button_aria_label( $action, $current_state, $context );
 
 		// Get inactive and active labels for JavaScript toggle
 		$inactive_label = self::get_button_label( $action, false, $context );
-		$active_label = self::get_button_label( $action, true, $context );
+		$active_label   = self::get_button_label( $action, true, $context );
 
 		// Get text class name for JavaScript updates
 		$text_class = self::get_text_class_for_action( $action );
@@ -499,8 +497,8 @@ class Fictop_Shortcodes_Buttons {
 		// Add data attributes for text toggling (used by JavaScript)
 		if ( $text_class ) {
 			$data_attr_names = self::get_data_attr_names_for_action( $action );
-			$output .= ' data-' . esc_attr( $data_attr_names['inactive'] ) . '="' . esc_attr( $inactive_label ) . '"';
-			$output .= ' data-' . esc_attr( $data_attr_names['active'] ) . '="' . esc_attr( $active_label ) . '"';
+			$output         .= ' data-' . esc_attr( $data_attr_names['inactive'] ) . '="' . esc_attr( $inactive_label ) . '"';
+			$output         .= ' data-' . esc_attr( $data_attr_names['active'] ) . '="' . esc_attr( $active_label ) . '"';
 		}
 
 		// Not the disabled attribute: a click has to show the message.
@@ -522,7 +520,7 @@ class Fictop_Shortcodes_Buttons {
 			if ( $is_segmented ) {
 				// Segmented: just show the number (no parentheses).
 				$count_text = absint( $like_count ) > 0 ? Fictop_Shortcodes::format_engagement_number( $like_count ) : '';
-				$output .= '<span class="fictop-button-count like-count" data-count="' . absint( $like_count ) . '" title="' . esc_attr( Fictop_Shortcodes::format_number( $like_count ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $like_count ) ) . '">' . esc_html( $count_text ) . '</span>';
+				$output    .= '<span class="fictop-button-count like-count" data-count="' . absint( $like_count ) . '" title="' . esc_attr( Fictop_Shortcodes::format_number( $like_count ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $like_count ) ) . '">' . esc_html( $count_text ) . '</span>';
 			} else {
 				// Standalone: "Like" when 0, "X like(s)" when > 0.
 				$like_count_int = absint( $like_count );
@@ -541,7 +539,7 @@ class Fictop_Shortcodes_Buttons {
 			if ( $is_segmented ) {
 				// Segmented: just show the number (no parentheses).
 				$count_text = $dislike_count > 0 ? Fictop_Shortcodes::format_engagement_number( $dislike_count ) : '';
-				$output .= '<span class="fictop-button-count dislike-count" data-count="' . $dislike_count . '" title="' . esc_attr( Fictop_Shortcodes::format_number( $dislike_count ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $dislike_count ) ) . '">' . esc_html( $count_text ) . '</span>';
+				$output    .= '<span class="fictop-button-count dislike-count" data-count="' . $dislike_count . '" title="' . esc_attr( Fictop_Shortcodes::format_number( $dislike_count ) ) . '" aria-label="' . esc_attr( Fictop_Shortcodes::format_number( $dislike_count ) ) . '">' . esc_html( $count_text ) . '</span>';
 			} else {
 				// Standalone: "Dislike" when 0, "X dislike(s)" when > 0.
 				if ( $dislike_count > 0 ) {
@@ -590,7 +588,7 @@ class Fictop_Shortcodes_Buttons {
 					break;
 				}
 
-				$share_data['url'] = function_exists( 'fictop_get_story_url' ) ? fictop_get_story_url( $story_id ) : get_permalink( $story_id );
+				$share_data['url']   = function_exists( 'fictop_get_story_url' ) ? fictop_get_story_url( $story_id ) : get_permalink( $story_id );
 				$share_data['title'] = get_the_title( $story_id );
 				$share_data['text']  = self::normalize_share_text( $story->post_excerpt );
 				break;
@@ -639,8 +637,8 @@ class Fictop_Shortcodes_Buttons {
 					break;
 				}
 
-				$profile_url = function_exists( 'fictop_get_user_profile_url' ) ? fictop_get_user_profile_url( $author_id ) : '';
-				$share_data['url'] = ! empty( $profile_url ) ? $profile_url : get_author_posts_url( $author_id );
+				$profile_url         = function_exists( 'fictop_get_user_profile_url' ) ? fictop_get_user_profile_url( $author_id ) : '';
+				$share_data['url']   = ! empty( $profile_url ) ? $profile_url : get_author_posts_url( $author_id );
 				$share_data['title'] = (string) get_the_author_meta( 'display_name', $author_id );
 				$share_data['text']  = self::normalize_share_text( get_the_author_meta( 'description', $author_id ) );
 				break;
@@ -732,22 +730,22 @@ class Fictop_Shortcodes_Buttons {
 	 */
 	private static function get_button_label( $action, $current_state, $context = 'story' ) {
 		$labels = array(
-			'follow' => array(
+			'follow'    => array(
 				'inactive' => 'author' === $context ? __( 'Follow Author', 'fictopolis' ) : __( 'Follow', 'fictopolis' ),
 				'active'   => 'author' === $context ? __( 'Following Author', 'fictopolis' ) : __( 'Following', 'fictopolis' ),
 			),
-			'favorite' => array(
+			'favorite'  => array(
 				'inactive' => __( 'Favorite', 'fictopolis' ),
 				'active'   => __( 'In your favorites', 'fictopolis' ),
 			),
 			'subscribe' => array(
 				'inactive' => __( 'Subscribe', 'fictopolis' ),
 			),
-			'like' => array(
+			'like'      => array(
 				'inactive' => __( 'Like', 'fictopolis' ),
 				'active'   => __( 'Liked', 'fictopolis' ),
 			),
-			'dislike' => array(
+			'dislike'   => array(
 				'inactive' => __( 'Dislike', 'fictopolis' ),
 				'active'   => __( 'Disliked', 'fictopolis' ),
 			),
@@ -755,15 +753,15 @@ class Fictop_Shortcodes_Buttons {
 				'inactive' => __( 'Mark as Read', 'fictopolis' ),
 				'active'   => __( 'Read', 'fictopolis' ),
 			),
-			'share' => array(
+			'share'     => array(
 				'inactive' => __( 'Share', 'fictopolis' ),
 				'active'   => __( 'Share', 'fictopolis' ),
 			),
-			'report' => array(
+			'report'    => array(
 				'inactive' => __( 'Report', 'fictopolis' ),
 				'active'   => __( 'Report', 'fictopolis' ),
 			),
-			'edit' => array(
+			'edit'      => array(
 				'inactive' => __( 'Edit', 'fictopolis' ),
 				'active'   => __( 'Edit', 'fictopolis' ),
 			),
@@ -791,22 +789,22 @@ class Fictop_Shortcodes_Buttons {
 		$thumb_down_filled = 'M12.982 0.007c9.088 0 9.159 0.377 10.284 1.225 0.597 0.449 1.723 0.76 5.838 1.028 0.299 0.019 0.583 0.134 0.773 0.365 0.087 0.107 2.143 3.105 2.143 7.907 0 4.732-1.471 6.89-1.534 6.991-0.183 0.292-0.503 0.469-0.848 0.469-3.378 0-8.062 4.313-11.211 11.841-0.544 1.302-0.657 2.158-2.657 2.158-1.137 0-2.412-0.814-3.043-1.86-1.291-2.135-0.636-6.721-0.028-9.171-2.063 0.017-5.796 0.045-7.572 0.045-2.471 0-4.106-1.474-4.157-3.628-0.016-0.711 0.077-1.62 0.283-2.088-0.543-0.543-1.245-1.361-1.276-2.415-0.038-1.36 0.852-2.395 1.42-2.989-0.13-0.396-0.391-0.92-0.366-1.547 0.063-1.542 1.253-2.536 1.995-3.054-0.061-0.42-0.109-1.217 0.026-1.832 0.535-2.457 4.138-3.445 9.928-3.445z';
 
 		$icons = array(
-			'follow' => array(
+			'follow'    => array(
 				'inactive' => '<span class="dashicons dashicons-bell" aria-hidden="true"></span>',
 				'active'   => '<span class="dashicons dashicons-bell" aria-hidden="true"></span>',
 			),
-			'favorite' => array(
+			'favorite'  => array(
 				'inactive' => '<span class="dashicons dashicons-heart" aria-hidden="true"></span>',
 				'active'   => '<span class="dashicons dashicons-heart" aria-hidden="true"></span>',
 			),
 			'subscribe' => array(
 				'inactive' => '<span class="dashicons dashicons-bell" aria-hidden="true"></span>',
 			),
-			'like' => array(
+			'like'      => array(
 				'inactive' => '<svg class="fictop-thumb-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="fictop-thumb-bg" d="' . esc_attr( $thumb_up_outline ) . '"/><path class="fictop-thumb-fg" d="' . esc_attr( $thumb_up_filled ) . '"/></svg>',
 				'active'   => '<svg class="fictop-thumb-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="fictop-thumb-bg" d="' . esc_attr( $thumb_up_outline ) . '"/><path class="fictop-thumb-fg" d="' . esc_attr( $thumb_up_filled ) . '"/></svg>',
 			),
-			'dislike' => array(
+			'dislike'   => array(
 				'inactive' => '<svg class="fictop-thumb-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="fictop-thumb-bg" d="' . esc_attr( $thumb_down_outline ) . '"/><path class="fictop-thumb-fg" d="' . esc_attr( $thumb_down_filled ) . '"/></svg>',
 				'active'   => '<svg class="fictop-thumb-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="fictop-thumb-bg" d="' . esc_attr( $thumb_down_outline ) . '"/><path class="fictop-thumb-fg" d="' . esc_attr( $thumb_down_filled ) . '"/></svg>',
 			),
@@ -814,15 +812,15 @@ class Fictop_Shortcodes_Buttons {
 				'inactive' => '',
 				'active'   => '<span class="fictop-read-check" aria-hidden="true">&#10003;</span>', // Same checkmark used by read badge
 			),
-			'share' => array(
+			'share'     => array(
 				'inactive' => '<span class="dashicons dashicons-share" aria-hidden="true"></span>',
 				'active'   => '<span class="dashicons dashicons-share" aria-hidden="true"></span>',
 			),
-			'report' => array(
+			'report'    => array(
 				'inactive' => '<span class="dashicons dashicons-flag" aria-hidden="true"></span>',
 				'active'   => '<span class="dashicons dashicons-flag" aria-hidden="true"></span>',
 			),
-			'edit' => array(
+			'edit'      => array(
 				'inactive' => '&#9998;', // Pencil
 				'active'   => '&#9998;', // Pencil
 			),
@@ -864,13 +862,13 @@ class Fictop_Shortcodes_Buttons {
 		$object_type = self::get_object_label( $context );
 
 		$labels = array(
-			'follow' => array(
+			'follow'    => array(
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Follow this %s', 'fictopolis' ), $object_type ),
 				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Remove follow from this %s', 'fictopolis' ), $object_type ),
 			),
-			'favorite' => array(
+			'favorite'  => array(
 				'inactive' => __( 'Add this chapter to your favorites', 'fictopolis' ),
 				'active'   => __( 'Remove this chapter from your favorites', 'fictopolis' ),
 			),
@@ -878,13 +876,13 @@ class Fictop_Shortcodes_Buttons {
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Receive emails about this %s', 'fictopolis' ), $object_type ),
 			),
-			'like' => array(
+			'like'      => array(
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Like this %s', 'fictopolis' ), $object_type ),
 				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Unlike this %s', 'fictopolis' ), $object_type ),
 			),
-			'dislike' => array(
+			'dislike'   => array(
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Dislike this %s', 'fictopolis' ), $object_type ),
 				/* translators: %s: content type */
@@ -894,19 +892,19 @@ class Fictop_Shortcodes_Buttons {
 				'inactive' => __( 'Mark this chapter as read', 'fictopolis' ),
 				'active'   => __( 'Chapter marked as read', 'fictopolis' ),
 			),
-			'share' => array(
+			'share'     => array(
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Share this %s', 'fictopolis' ), $object_type ),
 				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Share this %s', 'fictopolis' ), $object_type ),
 			),
-			'report' => array(
+			'report'    => array(
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Report this %s', 'fictopolis' ), $object_type ),
 				/* translators: %s: content type */
 				'active'   => sprintf( __( 'Report this %s', 'fictopolis' ), $object_type ),
 			),
-			'edit' => array(
+			'edit'      => array(
 				/* translators: %s: content type */
 				'inactive' => sprintf( __( 'Edit this %s', 'fictopolis' ), $object_type ),
 				/* translators: %s: content type */
@@ -951,19 +949,19 @@ class Fictop_Shortcodes_Buttons {
 	 */
 	private static function get_data_attr_names_for_action( $action ) {
 		$data_attrs = array(
-			'like' => array(
+			'like'      => array(
 				'inactive' => 'like-text',
 				'active'   => 'liked-text',
 			),
-			'dislike' => array(
+			'dislike'   => array(
 				'inactive' => 'dislike-text',
 				'active'   => 'disliked-text',
 			),
-			'follow' => array(
+			'follow'    => array(
 				'inactive' => 'follow-text',
 				'active'   => 'followed-text',
 			),
-			'favorite' => array(
+			'favorite'  => array(
 				'inactive' => 'follow-text',
 				'active'   => 'followed-text',
 			),
@@ -974,7 +972,10 @@ class Fictop_Shortcodes_Buttons {
 			// 'subscribe' is NOT a toggle button - it opens a subscription form
 		);
 
-		return isset( $data_attrs[ $action ] ) ? $data_attrs[ $action ] : array( 'inactive' => $action . '-text', 'active' => $action . 'd-text' );
+		return isset( $data_attrs[ $action ] ) ? $data_attrs[ $action ] : array(
+			'inactive' => $action . '-text',
+			'active'   => $action . 'd-text',
+		);
 	}
 
 	/**
@@ -983,22 +984,21 @@ class Fictop_Shortcodes_Buttons {
 	 * @since 2.0.0
 	 * @param string $context     Context (story, chapter, author).
 	 * @param array  $context_ids Context IDs.
-	 * @param int    $user_id     Current user ID.
 	 * @return string Edit link HTML or empty string.
 	 */
-	private static function render_edit_link( $context, $context_ids, $user_id ) {
+	private static function render_edit_link( $context, $context_ids ) {
 		// Get the post ID or user ID to check permissions
-		$content_id = 0;
+		$content_id   = 0;
 		$content_type = '';
 
 		if ( 'chapter' === $context && isset( $context_ids['chapter_id'] ) ) {
-			$content_id = $context_ids['chapter_id'];
+			$content_id   = $context_ids['chapter_id'];
 			$content_type = 'chapter';
 		} elseif ( 'story' === $context && isset( $context_ids['story_id'] ) ) {
-			$content_id = $context_ids['story_id'];
+			$content_id   = $context_ids['story_id'];
 			$content_type = 'story';
 		} elseif ( 'author' === $context && isset( $context_ids['author_id'] ) ) {
-			$content_id = $context_ids['author_id'];
+			$content_id   = $context_ids['author_id'];
 			$content_type = 'profile';
 		}
 
@@ -1030,24 +1030,24 @@ class Fictop_Shortcodes_Buttons {
 			return '';
 		}
 
-		$label = __( 'Edit', 'fictopolis' );
+		$label       = __( 'Edit', 'fictopolis' );
 		$aria_object = self::get_object_label( $context );
 
 		if ( 'story' === $content_type ) {
-			$label = __( 'Edit Story', 'fictopolis' );
+			$label       = __( 'Edit Story', 'fictopolis' );
 			$aria_object = self::get_object_label( 'story' );
 		} elseif ( 'chapter' === $content_type ) {
-			$label = __( 'Edit Chapter', 'fictopolis' );
+			$label       = __( 'Edit Chapter', 'fictopolis' );
 			$aria_object = self::get_object_label( 'chapter' );
 		} elseif ( 'profile' === $content_type ) {
-			$label = __( 'Edit Profile', 'fictopolis' );
+			$label       = __( 'Edit Profile', 'fictopolis' );
 			$aria_object = self::get_object_label( 'profile' );
 		}
 
 		// Render as link (not button) since it navigates to a different page
 		// Uses same structure and classes as other action buttons for visual consistency
 		/* translators: %s: content type */
-		$output = '<a href="' . esc_url( $edit_url ) . '" class="fictop-button fictop-edit-button" aria-label="' . esc_attr( sprintf( __( 'Edit this %s', 'fictopolis' ), $aria_object ) ) . '" role="button">';
+		$output  = '<a href="' . esc_url( $edit_url ) . '" class="fictop-button fictop-edit-button" aria-label="' . esc_attr( sprintf( __( 'Edit this %s', 'fictopolis' ), $aria_object ) ) . '" role="button">';
 		$output .= function_exists( 'fictop_get_button_content_markup' )
 			? fictop_get_button_content_markup( $label, 'dashicons-edit' )
 			: fictop_get_button_content_markup( $label, 'dashicons-edit' );
@@ -1062,25 +1062,24 @@ class Fictop_Shortcodes_Buttons {
 	 * @since 2.0.0
 	 * @param string $context     Context (story, chapter, author).
 	 * @param array  $context_ids Context IDs.
-	 * @param string $nonce       AJAX nonce.
 	 * @return string Report button HTML.
 	 */
-	private static function render_report_button( $context, $context_ids, $nonce ) {
+	private static function render_report_button( $context, $context_ids ) {
 		// Get the content ID to report
-		$content_id = 0;
+		$content_id  = 0;
 		$report_type = '';
 
 		if ( 'chapter' === $context && isset( $context_ids['chapter_id'] ) ) {
-			$content_id = $context_ids['chapter_id'];
+			$content_id  = $context_ids['chapter_id'];
 			$report_type = 'chapter';
 		} elseif ( 'story' === $context && isset( $context_ids['story_id'] ) ) {
-			$content_id = $context_ids['story_id'];
+			$content_id  = $context_ids['story_id'];
 			$report_type = 'story';
 		} elseif ( 'author' === $context && isset( $context_ids['author_id'] ) ) {
-			$content_id = $context_ids['author_id'];
+			$content_id  = $context_ids['author_id'];
 			$report_type = 'author';
 		} elseif ( 'collection' === $context && isset( $context_ids['collection_id'] ) ) {
-			$content_id = $context_ids['collection_id'];
+			$content_id  = $context_ids['collection_id'];
 			$report_type = 'collection';
 		}
 
@@ -1117,9 +1116,9 @@ class Fictop_Shortcodes_Buttons {
 	 * @return string
 	 */
 	public static function render_report_trigger( $content_id, $report_type, $aria_label = '', $extra_class = '' ) {
-		$content_id  = absint( $content_id );
-		$report_type = sanitize_key( (string) $report_type );
-		$extra_class = trim( (string) $extra_class );
+		$content_id     = absint( $content_id );
+		$report_type    = sanitize_key( (string) $report_type );
+		$extra_class    = trim( (string) $extra_class );
 		$is_blacklisted = false;
 
 		if ( ! $content_id || '' === $report_type ) {
@@ -1145,8 +1144,8 @@ class Fictop_Shortcodes_Buttons {
 		}
 
 		if ( $is_blacklisted ) {
-			$classes[]   = 'fictop-report-button-disabled';
-			$aria_label  = __( 'Reporting is unavailable', 'fictopolis' );
+			$classes[]  = 'fictop-report-button-disabled';
+			$aria_label = __( 'Reporting is unavailable', 'fictopolis' );
 		}
 
 		$report_revision = fictop_get_report_revision_token( $content_id, $report_type );
@@ -1168,7 +1167,7 @@ class Fictop_Shortcodes_Buttons {
 			}
 		}
 
-		$output = '<button type="button" class="' . esc_attr( implode( ' ', $classes ) ) . '" ';
+		$output  = '<button type="button" class="' . esc_attr( implode( ' ', $classes ) ) . '" ';
 		$output .= 'data-content-id="' . $content_id . '" ';
 		$output .= 'data-report-type="' . esc_attr( $report_type ) . '" ';
 		$output .= 'data-report-revision="' . esc_attr( $report_revision ) . '" ';

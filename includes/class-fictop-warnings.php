@@ -127,8 +127,7 @@ class Fictop_Warnings {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_warnings';
-		$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+		$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fictop_warnings" );
 		return $count > 0;
 	}
 
@@ -149,140 +148,140 @@ class Fictop_Warnings {
 		// Default warnings as defined in requirements
 		$warnings = array(
 			array(
-				'slug'             => 'graphic_violence',
-				'name'             => __( 'Graphic Violence', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Detailed, bloody, or intense depictions of fighting or injury', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'graphic_violence',
+				'name'            => __( 'Graphic Violence', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Detailed, bloody, or intense depictions of fighting or injury', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'character_death',
-				'name'             => __( 'Character Death', 'fictopolis' ),
-				'min_age'          => '13',
-				'description'      => __( 'Death of a major or important character (can be emotional)', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'character_death',
+				'name'            => __( 'Character Death', 'fictopolis' ),
+				'min_age'         => '13',
+				'description'     => __( 'Death of a major or important character (can be emotional)', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'sexual_violence',
-				'name'             => __( 'Sexual Violence', 'fictopolis' ),
-				'min_age'          => '18',
-				'description'      => __( 'Rape, sexual assault, or coercion (non-consensual)', 'fictopolis' ),
-				'is_sexual'        => 1,
-				'is_pornographic'  => 0,
+				'slug'            => 'sexual_violence',
+				'name'            => __( 'Sexual Violence', 'fictopolis' ),
+				'min_age'         => '18',
+				'description'     => __( 'Rape, sexual assault, or coercion (non-consensual)', 'fictopolis' ),
+				'is_sexual'       => 1,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'incest',
-				'name'             => __( 'Incest', 'fictopolis' ),
-				'min_age'          => '18',
-				'description'      => __( 'Sexual content between family members', 'fictopolis' ),
-				'is_sexual'        => 1,
-				'is_pornographic'  => 0,
+				'slug'            => 'incest',
+				'name'            => __( 'Incest', 'fictopolis' ),
+				'min_age'         => '18',
+				'description'     => __( 'Sexual content between family members', 'fictopolis' ),
+				'is_sexual'       => 1,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'non_explicit_sexual',
-				'name'             => __( 'Non-explicit Sexual Content', 'fictopolis' ),
-				'min_age'          => '13',
-				'description'      => __( 'Implied or non-explicit sexual scenes: fade-to-black, heavy kissing and touching, sensuality without graphic detail', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'non_explicit_sexual',
+				'name'            => __( 'Non-explicit Sexual Content', 'fictopolis' ),
+				'min_age'         => '13',
+				'description'     => __( 'Implied or non-explicit sexual scenes: fade-to-black, heavy kissing and touching, sensuality without graphic detail', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'explicit_sexual',
-				'name'             => __( 'Explicit Sexual Descriptions', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Detailed, graphic descriptions of sexual acts (not necessarily pornographic)', 'fictopolis' ),
-				'is_sexual'        => 1,
-				'is_pornographic'  => 0,
+				'slug'            => 'explicit_sexual',
+				'name'            => __( 'Explicit Sexual Descriptions', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Detailed, graphic descriptions of sexual acts (not necessarily pornographic)', 'fictopolis' ),
+				'is_sexual'       => 1,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'pornographic',
-				'name'             => __( 'Pornographic Sexual Content', 'fictopolis' ),
-				'min_age'          => '18',
-				'description'      => __( 'Focus on explicit sex as main purpose, highly detailed and erotic', 'fictopolis' ),
-				'is_sexual'        => 1,
-				'is_pornographic'  => 1,
+				'slug'            => 'pornographic',
+				'name'            => __( 'Pornographic Sexual Content', 'fictopolis' ),
+				'min_age'         => '18',
+				'description'     => __( 'Focus on explicit sex as main purpose, highly detailed and erotic', 'fictopolis' ),
+				'is_sexual'       => 1,
+				'is_pornographic' => 1,
 			),
 			array(
-				'slug'             => 'self_harm',
-				'name'             => __( 'Self-Harm', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Depictions or discussions of cutting, burning, etc.', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'self_harm',
+				'name'            => __( 'Self-Harm', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Depictions or discussions of cutting, burning, etc.', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'suicide',
-				'name'             => __( 'Suicide', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Suicide attempts, completion, or heavy ideation', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'suicide',
+				'name'            => __( 'Suicide', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Suicide attempts, completion, or heavy ideation', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'abuse',
-				'name'             => __( 'Abuse', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Physical, emotional, or psychological domestic/family abuse', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'abuse',
+				'name'            => __( 'Abuse', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Physical, emotional, or psychological domestic/family abuse', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'substance_abuse',
-				'name'             => __( 'Substance Abuse', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Heavy or addictive drug or alcohol use, addiction portrayal', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'substance_abuse',
+				'name'            => __( 'Substance Abuse', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Heavy or addictive drug or alcohol use, addiction portrayal', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'eating_disorders',
-				'name'             => __( 'Eating Disorders', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Anorexia, bulimia, binge eating, or body dysmorphia', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'eating_disorders',
+				'name'            => __( 'Eating Disorders', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Anorexia, bulimia, binge eating, or body dysmorphia', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'miscarriage_abortion',
-				'name'             => __( 'Miscarriage / Abortion', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Detailed pregnancy loss, termination, or traumatic birth', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'miscarriage_abortion',
+				'name'            => __( 'Miscarriage / Abortion', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Detailed pregnancy loss, termination, or traumatic birth', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'torture',
-				'name'             => __( 'Torture', 'fictopolis' ),
-				'min_age'          => '18',
-				'description'      => __( 'Prolonged, sadistic infliction of pain or injury', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'torture',
+				'name'            => __( 'Torture', 'fictopolis' ),
+				'min_age'         => '18',
+				'description'     => __( 'Prolonged, sadistic infliction of pain or injury', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'blood_gore',
-				'name'             => __( 'Blood / Gore', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Extreme blood, mutilation, or detailed injury descriptions', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'blood_gore',
+				'name'            => __( 'Blood / Gore', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Extreme blood, mutilation, or detailed injury descriptions', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'animal_cruelty',
-				'name'             => __( 'Animal Cruelty', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Abuse, killing, or suffering of animals', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'animal_cruelty',
+				'name'            => __( 'Animal Cruelty', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Abuse, killing, or suffering of animals', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 			array(
-				'slug'             => 'homophobia',
-				'name'             => __( 'Homophobia', 'fictopolis' ),
-				'min_age'          => '16',
-				'description'      => __( 'Depictions of hate speech, discrimination, or slurs', 'fictopolis' ),
-				'is_sexual'        => 0,
-				'is_pornographic'  => 0,
+				'slug'            => 'homophobia',
+				'name'            => __( 'Homophobia', 'fictopolis' ),
+				'min_age'         => '16',
+				'description'     => __( 'Depictions of hate speech, discrimination, or slurs', 'fictopolis' ),
+				'is_sexual'       => 0,
+				'is_pornographic' => 0,
 			),
 		);
 
@@ -290,7 +289,7 @@ class Fictop_Warnings {
 
 		foreach ( $warnings as $warning ) {
 			$min_age = self::sanitize_age_label( $warning['min_age'] );
-			$result = $wpdb->insert(
+			$result  = $wpdb->insert(
 				$table,
 				array(
 					'slug'            => $warning['slug'],
@@ -307,7 +306,7 @@ class Fictop_Warnings {
 			if ( false === $result ) {
 				fictop_debug_notice( '[Fictop Warnings] Error inserting warning "' . $warning['name'] . '": ' . $wpdb->last_error );
 			} elseif ( $result ) {
-				$inserted++;
+				++$inserted;
 			}
 		}
 
@@ -508,7 +507,7 @@ class Fictop_Warnings {
 
 		usort(
 			$unique,
-			function( $left, $right ) {
+			function ( $left, $right ) {
 				$left_weight  = self::get_age_sort_weight( $left );
 				$right_weight = self::get_age_sort_weight( $right );
 				if ( $left_weight === $right_weight ) {
@@ -520,10 +519,10 @@ class Fictop_Warnings {
 		);
 
 		$priority = array();
-		$rank = 1;
+		$rank     = 1;
 		foreach ( $unique as $age_value ) {
 			$priority[ $age_value ] = $rank;
-			$rank++;
+			++$rank;
 		}
 
 		return $priority;
@@ -547,10 +546,9 @@ class Fictop_Warnings {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_warnings';
 		$where = $enabled_only ? "WHERE enabled = 1 AND min_age != ''" : "WHERE min_age != ''";
 
-		$sql = "SELECT DISTINCT min_age FROM {$table} {$where}";
+		$sql = "SELECT DISTINCT min_age FROM {$wpdb->prefix}fictop_warnings {$where}";
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 		$ages = $wpdb->get_col( $sql );
 
@@ -573,10 +571,9 @@ class Fictop_Warnings {
 	 * Get the default derived age label.
 	 *
 	 * @since 1.2.0
-	 * @param bool $enabled_only Whether to use only enabled warnings.
 	 * @return string Default age label.
 	 */
-	public static function get_default_age_label( $enabled_only = false ) {
+	public static function get_default_age_label() {
 		return self::DEFAULT_NO_WARNING_AGE;
 	}
 
@@ -593,7 +590,7 @@ class Fictop_Warnings {
 			return self::$age_runtime_cache['priority'][ $cache_key ];
 		}
 
-		$ages = self::get_distinct_age_labels( $enabled_only );
+		$ages     = self::get_distinct_age_labels( $enabled_only );
 		$priority = self::build_age_priority_map_from_values( $ages );
 		$priority = array( self::DEFAULT_NO_WARNING_AGE => 0 ) + $priority;
 		self::$age_runtime_cache['priority'][ $cache_key ] = $priority;
@@ -637,7 +634,6 @@ class Fictop_Warnings {
 	 */
 	public static function ensure_lowest_age_assignment() {
 		self::reset_age_runtime_cache();
-		return;
 	}
 
 	/**
@@ -649,18 +645,17 @@ class Fictop_Warnings {
 	 */
 	public static function get_all( $enabled_only = true ) {
 		static $warnings = array();
-		$cache_key = $enabled_only ? 'enabled' : 'all';
+		$cache_key       = $enabled_only ? 'enabled' : 'all';
 		if ( isset( $warnings[ $cache_key ] ) ) {
 			return $warnings[ $cache_key ];
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_warnings';
 
 		$where = $enabled_only ? 'WHERE enabled = 1' : '';
 
-		$results = $wpdb->get_results(
-			"SELECT * FROM {$table} {$where} ORDER BY name ASC",
+		$results = $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where is one of the two fixed texts above.
+			"SELECT * FROM {$wpdb->prefix}fictop_warnings {$where} ORDER BY name ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $where is one of the two fixed texts above.
 			ARRAY_A
 		);
 
@@ -677,10 +672,9 @@ class Fictop_Warnings {
 	 */
 	public static function get_by_id( $warning_id ) {
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_warnings';
 
 		return $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $warning_id ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_warnings WHERE id = %d", $warning_id ),
 			ARRAY_A
 		);
 	}
@@ -694,10 +688,9 @@ class Fictop_Warnings {
 	 */
 	public static function get_by_slug( $slug ) {
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_warnings';
 
 		return $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE slug = %s", $slug ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}fictop_warnings WHERE slug = %s", $slug ),
 			ARRAY_A
 		);
 	}
@@ -715,13 +708,11 @@ class Fictop_Warnings {
 		}
 
 		global $wpdb;
-		$warnings_table  = $wpdb->prefix . 'fictop_warnings';
-		$relations_table = $wpdb->prefix . 'fictop_story_warnings';
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT w.* FROM {$warnings_table} w
-				INNER JOIN {$relations_table} r ON w.id = r.warning_id
+				"SELECT w.* FROM {$wpdb->prefix}fictop_warnings w
+				INNER JOIN {$wpdb->prefix}fictop_story_warnings r ON w.id = r.warning_id
 				WHERE r.story_id = %d
 				ORDER BY w.name ASC",
 				$story_id
@@ -744,7 +735,7 @@ class Fictop_Warnings {
 	 */
 	public static function save_story_warnings( $story_id, $warning_ids ) {
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_story_warnings';
+		$table    = $wpdb->prefix . 'fictop_story_warnings';
 		$story_id = absint( $story_id );
 		if ( ! $story_id ) {
 			return false;
@@ -798,7 +789,7 @@ class Fictop_Warnings {
 	 * @return string Age rating label.
 	 */
 	public static function calculate_derived_age( $warning_ids ) {
-		$default_age = self::get_default_age_label( false );
+		$default_age = self::get_default_age_label();
 
 		if ( empty( $warning_ids ) || ! is_array( $warning_ids ) ) {
 			return $default_age;
@@ -810,10 +801,8 @@ class Fictop_Warnings {
 		}
 
 		global $wpdb;
-		$table        = $wpdb->prefix . 'fictop_warnings';
-		$placeholders = implode( ',', array_fill( 0, count( $warning_ids ), '%d' ) );
 		$age_rows = $wpdb->get_col(
-			$wpdb->prepare( "SELECT min_age FROM {$table} WHERE id IN ({$placeholders})", $warning_ids )
+			$wpdb->prepare( "SELECT min_age FROM {$wpdb->prefix}fictop_warnings WHERE id IN (" . implode( ',', array_fill( 0, count( $warning_ids ), '%d' ) ) . ')', $warning_ids )
 		);
 		if ( empty( $age_rows ) ) {
 			return $default_age;
@@ -853,10 +842,9 @@ class Fictop_Warnings {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_story_warnings';
 
 		$warning_ids = $wpdb->get_col(
-			$wpdb->prepare( "SELECT warning_id FROM {$table} WHERE story_id = %d", $story_id )
+			$wpdb->prepare( "SELECT warning_id FROM {$wpdb->prefix}fictop_story_warnings WHERE story_id = %d", $story_id )
 		);
 
 		return array_values( array_unique( array_filter( array_map( 'absint', (array) $warning_ids ) ) ) );
@@ -937,9 +925,8 @@ class Fictop_Warnings {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_story_warnings';
 		$story_ids = $wpdb->get_col(
-			$wpdb->prepare( "SELECT DISTINCT story_id FROM {$table} WHERE warning_id = %d", $warning_id )
+			$wpdb->prepare( "SELECT DISTINCT story_id FROM {$wpdb->prefix}fictop_story_warnings WHERE warning_id = %d", $warning_id )
 		);
 
 		self::sync_story_age_ratings( $story_ids );
@@ -1110,7 +1097,7 @@ class Fictop_Warnings {
 			self::reset_age_runtime_cache();
 		}
 
-		return $result !== false;
+		return false !== $result;
 	}
 
 	/**

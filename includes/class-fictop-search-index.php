@@ -47,20 +47,20 @@ class Fictop_Search_Index {
 		add_action( 'fictop_translations_updated', array( __CLASS__, 'on_translations_updated' ), 10, 2 );
 
 		// Featured image changes → reindex the story.
-		add_action( 'updated_post_meta', array( __CLASS__, 'on_post_meta_change' ), 10, 4 );
-		add_action( 'added_post_meta', array( __CLASS__, 'on_post_meta_change' ), 10, 4 );
-		add_action( 'deleted_post_meta', array( __CLASS__, 'on_post_meta_delete' ), 10, 4 );
+		add_action( 'updated_post_meta', array( __CLASS__, 'on_post_meta_change' ), 10, 3 );
+		add_action( 'added_post_meta', array( __CLASS__, 'on_post_meta_change' ), 10, 3 );
+		add_action( 'deleted_post_meta', array( __CLASS__, 'on_post_meta_delete' ), 10, 3 );
 
 		// Taxonomy term renames → reindex affected stories.
-		add_action( 'edited_fictopolis_genre', array( __CLASS__, 'on_term_updated' ), 10, 2 );
-		add_action( 'edited_fictopolis_status', array( __CLASS__, 'on_term_updated' ), 10, 2 );
+		add_action( 'edited_fictopolis_genre', array( __CLASS__, 'on_term_updated' ) );
+		add_action( 'edited_fictopolis_status', array( __CLASS__, 'on_term_updated' ) );
 
 		// Fandom/warning renames (admin actions fire these custom hooks).
 		add_action( 'fictop_fandom_updated', array( __CLASS__, 'on_fandom_updated' ), 10, 1 );
 		add_action( 'fictop_warning_updated', array( __CLASS__, 'on_warning_updated' ), 10, 1 );
 		add_action( 'fictop_custom_taxonomy_updated', array( __CLASS__, 'on_custom_taxonomy_updated' ), 10, 1 );
 		add_action( 'fictop_custom_taxonomy_deleted', array( __CLASS__, 'on_custom_taxonomy_deleted' ), 10, 2 );
-		add_action( 'fictop_custom_term_updated', array( __CLASS__, 'on_custom_term_updated' ), 10, 2 );
+		add_action( 'fictop_custom_term_updated', array( __CLASS__, 'on_custom_term_updated' ) );
 		add_action( 'fictop_custom_term_deleted', array( __CLASS__, 'on_custom_term_deleted' ), 10, 3 );
 	}
 
@@ -118,13 +118,13 @@ class Fictop_Search_Index {
 	 * @return void
 	 */
 	private static function add_facet_row( &$rows, $facet_type, $facet_value ) {
-		$facet_type = strtolower( trim( sanitize_text_field( (string) $facet_type ) ) );
+		$facet_type  = strtolower( trim( sanitize_text_field( (string) $facet_type ) ) );
 		$facet_value = sanitize_title( (string) $facet_value );
 		if ( '' === $facet_type || '' === $facet_value ) {
 			return;
 		}
 
-		$key = $facet_type . '|' . $facet_value;
+		$key          = $facet_type . '|' . $facet_value;
 		$rows[ $key ] = array(
 			'facet_type'  => $facet_type,
 			'facet_value' => $facet_value,
@@ -260,7 +260,7 @@ class Fictop_Search_Index {
 
 		// Get story
 		$story = get_post( $story_id );
-		if ( ! $story || $story->post_type !== 'fictopolis_story' ) {
+		if ( ! $story || 'fictopolis_story' !== $story->post_type ) {
 			return '';
 		}
 
@@ -899,10 +899,10 @@ class Fictop_Search_Index {
 			return '';
 		}
 
-		$rows = array();
+		$rows              = array();
 		$custom_taxonomies = Fictop_Custom_Taxonomies::get_active_taxonomies();
 		foreach ( (array) $custom_taxonomies as $taxonomy ) {
-			$taxonomy_id = absint( $taxonomy['id'] ?? 0 );
+			$taxonomy_id   = absint( $taxonomy['id'] ?? 0 );
 			$taxonomy_slug = sanitize_title( (string) ( $taxonomy['slug'] ?? '' ) );
 			$taxonomy_name = sanitize_text_field( (string) ( $taxonomy['name'] ?? '' ) );
 			$is_searchable = ! empty( $taxonomy['is_searchable'] ) ? 1 : 0;
@@ -967,17 +967,17 @@ class Fictop_Search_Index {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_story_search_index';
-		$existing_columns = $wpdb->get_col( "SHOW COLUMNS FROM {$table}", 0 );
+		$table            = $wpdb->prefix . 'fictop_story_search_index';
+		$existing_columns = $wpdb->get_col( "SHOW COLUMNS FROM {$wpdb->prefix}fictop_story_search_index", 0 );
 
 		// Build all data
-		$translation_meta = self::get_translation_meta( $story_id );
-		$coauthor_ids_str = '';
+		$translation_meta   = self::get_translation_meta( $story_id );
+		$coauthor_ids_str   = '';
 		$coauthor_names_str = '';
 		if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
 			$coauthors = Fictop_Coauthors::get_story_coauthors( $story_id, Fictop_Coauthors::STATUS_ACCEPTED );
 			if ( ! empty( $coauthors ) ) {
-				$coauthor_ids_str = implode( ',', array_map( 'absint', wp_list_pluck( $coauthors, 'ID' ) ) );
+				$coauthor_ids_str   = implode( ',', array_map( 'absint', wp_list_pluck( $coauthors, 'ID' ) ) );
 				$coauthor_names_str = implode( ', ', array_map( 'sanitize_text_field', wp_list_pluck( $coauthors, 'display_name' ) ) );
 			}
 		}
@@ -1010,7 +1010,7 @@ class Fictop_Search_Index {
 			'follow_count',
 			'comment_count',
 		);
-		$counters = array_fill_keys( $counter_columns, 0 );
+		$counters        = array_fill_keys( $counter_columns, 0 );
 
 		$available_counter_columns = array_values( array_intersect( $counter_columns, (array) $existing_columns ) );
 		if ( ! empty( $available_counter_columns ) ) {
@@ -1018,7 +1018,7 @@ class Fictop_Search_Index {
 			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- Only fixed table names, columns and conditions are joined to the query. Values go through prepare() or esc_sql().
 			$existing_counter_row = $wpdb->get_row(
 				$wpdb->prepare(
-					"SELECT {$counter_select} FROM {$table} WHERE story_id = %d",
+					"SELECT {$counter_select} FROM {$wpdb->prefix}fictop_story_search_index WHERE story_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only names of the fixed list of columns above.
 					$story_id
 				),
 				ARRAY_A
@@ -1036,63 +1036,63 @@ class Fictop_Search_Index {
 		}
 
 		$data = array(
-			'story_id'             => $story_id,
-			'indexed_text'         => self::build_index_text( $story_id ),
-			'story_title'          => self::get_story_title( $story_id ),
-			'story_slug'           => self::get_story_slug( $story_id ),
-			'story_summary'        => self::get_story_summary( $story_id ),
-			'story_status'         => self::get_story_status( $story_id ),
-			'author_id'            => self::get_author_id( $story_id ),
-			'coauthor_ids'         => $coauthor_ids_str,
-			'coauthor_names'       => $coauthor_names_str,
-			'published_date'       => self::get_published_date( $story_id ),
-			'updated_date'         => self::get_updated_date( $story_id ),
-			'chapter_count'        => self::get_chapter_count( $story_id ),
-			'word_count'           => self::get_word_count( $story_id ),
-			'view_count'           => $counters['view_count'],
-			'views_week'           => $counters['views_week'],
-			'views_month'          => $counters['views_month'],
-			'views_week_stamp'     => $counters['views_week_stamp'],
-			'views_month_stamp'    => $counters['views_month_stamp'],
-			'likes_total'          => $counters['likes_total'],
-			'likes_week'           => $counters['likes_week'],
-			'likes_month'          => $counters['likes_month'],
-			'likes_week_stamp'     => $counters['likes_week_stamp'],
-			'likes_month_stamp'    => $counters['likes_month_stamp'],
-			'dislikes_total'       => $counters['dislikes_total'],
-			'rating_sum_total'     => $counters['rating_sum_total'],
-			'rating_count_total'   => $counters['rating_count_total'],
-			'rating_avg_total'     => $counters['rating_avg_total'],
-			'rating_sum_week'      => $counters['rating_sum_week'],
-			'rating_count_week'    => $counters['rating_count_week'],
-			'rating_avg_week'      => $counters['rating_avg_week'],
-			'rating_week_stamp'    => $counters['rating_week_stamp'],
-			'rating_sum_month'     => $counters['rating_sum_month'],
-			'rating_count_month'   => $counters['rating_count_month'],
-			'rating_avg_month'     => $counters['rating_avg_month'],
-			'rating_month_stamp'   => $counters['rating_month_stamp'],
-			'trending_week'        => $counters['trending_week'],
-			'trending_month'       => $counters['trending_month'],
-			'follow_count'         => $counters['follow_count'],
-			'comment_count'        => $counters['comment_count'],
-			'fandom_slugs'         => self::get_fandom_slugs( $story_id ),
-			'language_slug'        => self::get_language_slug( $story_id ),
-			'translation_group_id' => absint( $translation_meta['group_id'] ),
-			'translation_count'    => absint( $translation_meta['count'] ),
-			'warning_slugs'        => self::get_warning_slugs( $story_id ),
-			'age_rating'           => self::get_age_rating( $story_id ),
-			'visible_tags'         => self::get_visible_tags_string( $story_id ),
-			'invisible_tags'       => self::get_invisible_tags_string( $story_id ),
-			'genre_names'          => self::get_genre_names( $story_id ),
-			'status_name'          => self::get_status_name( $story_id ),
-			'featured_image_id'     => self::get_featured_image_id( $story_id ),
-			'author_display_name'   => self::get_author_display_name( $story_id ),
-			'author_login'          => self::get_author_login( $story_id ),
-			'coauthor_logins'       => self::get_coauthor_logins( $story_id ),
-			'language_name'         => self::get_language_name( $story_id ),
-			'language_native_name'  => self::get_language_native_name( $story_id ),
-			'fandom_names'          => self::get_fandom_names( $story_id ),
-			'warning_names'         => self::get_warning_names( $story_id ),
+			'story_id'               => $story_id,
+			'indexed_text'           => self::build_index_text( $story_id ),
+			'story_title'            => self::get_story_title( $story_id ),
+			'story_slug'             => self::get_story_slug( $story_id ),
+			'story_summary'          => self::get_story_summary( $story_id ),
+			'story_status'           => self::get_story_status( $story_id ),
+			'author_id'              => self::get_author_id( $story_id ),
+			'coauthor_ids'           => $coauthor_ids_str,
+			'coauthor_names'         => $coauthor_names_str,
+			'published_date'         => self::get_published_date( $story_id ),
+			'updated_date'           => self::get_updated_date( $story_id ),
+			'chapter_count'          => self::get_chapter_count( $story_id ),
+			'word_count'             => self::get_word_count( $story_id ),
+			'view_count'             => $counters['view_count'],
+			'views_week'             => $counters['views_week'],
+			'views_month'            => $counters['views_month'],
+			'views_week_stamp'       => $counters['views_week_stamp'],
+			'views_month_stamp'      => $counters['views_month_stamp'],
+			'likes_total'            => $counters['likes_total'],
+			'likes_week'             => $counters['likes_week'],
+			'likes_month'            => $counters['likes_month'],
+			'likes_week_stamp'       => $counters['likes_week_stamp'],
+			'likes_month_stamp'      => $counters['likes_month_stamp'],
+			'dislikes_total'         => $counters['dislikes_total'],
+			'rating_sum_total'       => $counters['rating_sum_total'],
+			'rating_count_total'     => $counters['rating_count_total'],
+			'rating_avg_total'       => $counters['rating_avg_total'],
+			'rating_sum_week'        => $counters['rating_sum_week'],
+			'rating_count_week'      => $counters['rating_count_week'],
+			'rating_avg_week'        => $counters['rating_avg_week'],
+			'rating_week_stamp'      => $counters['rating_week_stamp'],
+			'rating_sum_month'       => $counters['rating_sum_month'],
+			'rating_count_month'     => $counters['rating_count_month'],
+			'rating_avg_month'       => $counters['rating_avg_month'],
+			'rating_month_stamp'     => $counters['rating_month_stamp'],
+			'trending_week'          => $counters['trending_week'],
+			'trending_month'         => $counters['trending_month'],
+			'follow_count'           => $counters['follow_count'],
+			'comment_count'          => $counters['comment_count'],
+			'fandom_slugs'           => self::get_fandom_slugs( $story_id ),
+			'language_slug'          => self::get_language_slug( $story_id ),
+			'translation_group_id'   => absint( $translation_meta['group_id'] ),
+			'translation_count'      => absint( $translation_meta['count'] ),
+			'warning_slugs'          => self::get_warning_slugs( $story_id ),
+			'age_rating'             => self::get_age_rating( $story_id ),
+			'visible_tags'           => self::get_visible_tags_string( $story_id ),
+			'invisible_tags'         => self::get_invisible_tags_string( $story_id ),
+			'genre_names'            => self::get_genre_names( $story_id ),
+			'status_name'            => self::get_status_name( $story_id ),
+			'featured_image_id'      => self::get_featured_image_id( $story_id ),
+			'author_display_name'    => self::get_author_display_name( $story_id ),
+			'author_login'           => self::get_author_login( $story_id ),
+			'coauthor_logins'        => self::get_coauthor_logins( $story_id ),
+			'language_name'          => self::get_language_name( $story_id ),
+			'language_native_name'   => self::get_language_native_name( $story_id ),
+			'fandom_names'           => self::get_fandom_names( $story_id ),
+			'warning_names'          => self::get_warning_names( $story_id ),
 			'custom_taxonomies_json' => self::get_custom_taxonomies_json( $story_id ),
 		);
 
@@ -1434,9 +1434,8 @@ class Fictop_Search_Index {
 	 * @param int    $meta_id    Meta ID.
 	 * @param int    $object_id  Object (post) ID.
 	 * @param string $meta_key   Meta key.
-	 * @param mixed  $meta_value Meta value.
 	 */
-	public static function on_post_meta_change( $meta_id, $object_id, $meta_key, $meta_value ) {
+	public static function on_post_meta_change( $meta_id, $object_id, $meta_key ) {
 		if ( '_thumbnail_id' !== $meta_key ) {
 			return;
 		}
@@ -1453,9 +1452,8 @@ class Fictop_Search_Index {
 	 * @param string[] $meta_ids   Array of meta IDs.
 	 * @param int      $object_id  Object (post) ID.
 	 * @param string   $meta_key   Meta key.
-	 * @param mixed    $meta_value Meta value.
 	 */
-	public static function on_post_meta_delete( $meta_ids, $object_id, $meta_key, $meta_value ) {
+	public static function on_post_meta_delete( $meta_ids, $object_id, $meta_key ) {
 		if ( '_thumbnail_id' !== $meta_key ) {
 			return;
 		}
@@ -1470,9 +1468,8 @@ class Fictop_Search_Index {
 	 * Handle taxonomy term rename → reindex all stories with that term.
 	 *
 	 * @param int $term_id Term ID.
-	 * @param int $tt_id   Term taxonomy ID.
 	 */
-	public static function on_term_updated( $term_id, $tt_id ) {
+	public static function on_term_updated( $term_id ) {
 		global $wpdb;
 		$story_ids = $wpdb->get_col(
 			$wpdb->prepare(
@@ -1498,11 +1495,10 @@ class Fictop_Search_Index {
 		$table = $wpdb->prefix . 'fictop_story_fandoms';
 		if ( Fictop_Database_Setup::table_exists( $table ) ) {
 			$story_ids = $wpdb->get_col(
-				$wpdb->prepare( "SELECT story_id FROM {$table} WHERE fandom_id = %d", $fandom_id )
+				$wpdb->prepare( "SELECT story_id FROM {$wpdb->prefix}fictop_story_fandoms WHERE fandom_id = %d", $fandom_id )
 			);
 		} else {
-			$index_table = $wpdb->prefix . 'fictop_story_search_index';
-			$story_ids = $wpdb->get_col( "SELECT story_id FROM {$index_table} WHERE fandom_slugs != '' AND fandom_slugs IS NOT NULL" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$story_ids = $wpdb->get_col( "SELECT story_id FROM {$wpdb->prefix}fictop_story_search_index WHERE fandom_slugs != '' AND fandom_slugs IS NOT NULL" );
 		}
 		foreach ( (array) $story_ids as $story_id ) {
 			self::update_index( absint( $story_id ) );
@@ -1519,11 +1515,10 @@ class Fictop_Search_Index {
 		$table = $wpdb->prefix . 'fictop_story_warnings';
 		if ( Fictop_Database_Setup::table_exists( $table ) ) {
 			$story_ids = $wpdb->get_col(
-				$wpdb->prepare( "SELECT story_id FROM {$table} WHERE warning_id = %d", $warning_id )
+				$wpdb->prepare( "SELECT story_id FROM {$wpdb->prefix}fictop_story_warnings WHERE warning_id = %d", $warning_id )
 			);
 		} else {
-			$index_table = $wpdb->prefix . 'fictop_story_search_index';
-			$story_ids = $wpdb->get_col( "SELECT story_id FROM {$index_table} WHERE warning_slugs != '' AND warning_slugs IS NOT NULL" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$story_ids = $wpdb->get_col( "SELECT story_id FROM {$wpdb->prefix}fictop_story_search_index WHERE warning_slugs != '' AND warning_slugs IS NOT NULL" );
 		}
 		foreach ( (array) $story_ids as $story_id ) {
 			self::update_index( absint( $story_id ) );
@@ -1545,7 +1540,7 @@ class Fictop_Search_Index {
 			return;
 		}
 
-		$table_terms = $wpdb->prefix . 'fictop_custom_terms';
+		$table_terms     = $wpdb->prefix . 'fictop_custom_terms';
 		$table_relations = $wpdb->prefix . 'fictop_story_custom_terms';
 		if ( ! Fictop_Database_Setup::table_exists( $table_relations ) || ! Fictop_Database_Setup::table_exists( $table_terms ) ) {
 			return;
@@ -1554,8 +1549,8 @@ class Fictop_Search_Index {
 		$story_ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT DISTINCT r.story_id
-				FROM {$table_relations} r
-				INNER JOIN {$table_terms} t ON t.id = r.term_id
+				FROM {$wpdb->prefix}fictop_story_custom_terms r
+				INNER JOIN {$wpdb->prefix}fictop_custom_terms t ON t.id = r.term_id
 				WHERE t.taxonomy_id = %d",
 				$taxonomy_id
 			)
@@ -1585,10 +1580,9 @@ class Fictop_Search_Index {
 	 *
 	 * @since 2.1.0
 	 * @param int $term_id     Custom term ID.
-	 * @param int $taxonomy_id Custom taxonomy ID.
 	 * @return void
 	 */
-	public static function on_custom_term_updated( $term_id, $taxonomy_id ) {
+	public static function on_custom_term_updated( $term_id ) {
 		global $wpdb;
 
 		$term_id = absint( $term_id );
@@ -1604,7 +1598,7 @@ class Fictop_Search_Index {
 		$story_ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT DISTINCT story_id
-				FROM {$table_relations}
+				FROM {$wpdb->prefix}fictop_story_custom_terms
 				WHERE term_id = %d",
 				$term_id
 			)
@@ -1650,7 +1644,6 @@ class Fictop_Search_Index {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_story_search_index';
 
 		// Sanitize keyword for FULLTEXT search
 		$keyword = trim( sanitize_text_field( $keyword ) );
@@ -1658,11 +1651,11 @@ class Fictop_Search_Index {
 			return array();
 		}
 
-		$limit = max( 1, absint( $limit ) );
+		$limit     = max( 1, absint( $limit ) );
 		$cache_key = '';
 		if ( class_exists( 'Fictop_Cache' ) ) {
 			$cache_key = Fictop_Cache::get_key( 'search', 'index_' . md5( $keyword . '|' . $limit . '|' . (int) Fictop_Chapter_Text_Index::is_enabled() ) );
-			$cached = Fictop_Cache::get( $cache_key, null, Fictop_Cache::SHORT );
+			$cached    = Fictop_Cache::get( $cache_key, null, Fictop_Cache::SHORT );
 			if ( false !== $cached ) {
 				return array_map( 'intval', (array) $cached );
 			}
@@ -1672,7 +1665,7 @@ class Fictop_Search_Index {
 		$results = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT story_id
-				FROM {$table}
+				FROM {$wpdb->prefix}fictop_story_search_index
 				WHERE MATCH(indexed_text) AGAINST(%s IN NATURAL LANGUAGE MODE)
 				ORDER BY MATCH(indexed_text) AGAINST(%s IN NATURAL LANGUAGE MODE) DESC
 				LIMIT %d",

@@ -91,8 +91,8 @@ class Fictop_Shortcodes_Story {
 
 		$atts = shortcode_atts(
 			array(
-				'alt'   => get_the_title( $story_id ),
-				'size'  => 'full', // Allow size attribute for thumbnail
+				'alt'  => get_the_title( $story_id ),
+				'size' => 'full', // Allow size attribute for thumbnail
 			),
 			$atts,
 			'fictopolis-story-cover'
@@ -100,8 +100,8 @@ class Fictop_Shortcodes_Story {
 
 		// Sanitize attributes
 		$class = 'fictop-story-image';
-		$alt = esc_attr( $atts['alt'] );
-		$size = sanitize_key( $atts['size'] );
+		$alt   = esc_attr( $atts['alt'] );
+		$size  = sanitize_key( $atts['size'] );
 
 		// 1. Prioritize the custom URL meta field
 		$image_url = get_post_meta( $story_id, '_fictop_featured_image', true );
@@ -149,21 +149,20 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-author]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Author link HTML.
 	 */
-	public static function story_author_link( $atts ) {
+	public static function story_author_link() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
 			return '';
 		}
 
-		$author_id = get_post_field( 'post_author', $story_id );
+		$author_id   = get_post_field( 'post_author', $story_id );
 		$author_name = get_the_author_meta( 'display_name', $author_id );
-		$author_url = fictop_get_user_profile_url( $author_id );
-		$links = array();
-		$links[] = sprintf(
+		$author_url  = fictop_get_user_profile_url( $author_id );
+		$links       = array();
+		$links[]     = sprintf(
 			'<a href="%s" class="story-author-link">%s</a>',
 			esc_url( $author_url ),
 			esc_html( $author_name )
@@ -192,10 +191,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-intro]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Story introduction/excerpt.
 	 */
-	public static function story_intro( $atts ) {
+	public static function story_intro() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -204,13 +202,14 @@ class Fictop_Shortcodes_Story {
 
 		$excerpt = get_post_field( 'post_excerpt', $story_id );
 		$heading = '<h3 class="fictop-story-intro-title">' . esc_html__( 'Summary', 'fictopolis' ) . '</h3>';
-		$intro = empty( $excerpt )
+		$intro   = empty( $excerpt )
 			? '<p class="story-no-intro">' . esc_html__( 'No introduction available.', 'fictopolis' ) . '</p>'
 			: '<div class="story-intro">' . wp_kses_post( wpautop( $excerpt ) ) . '</div>';
 
 		// Author's Notes
 		$notes_enabled  = get_post_meta( $story_id, '_fictop_author_notes_enabled', true );
-		$notes_position = get_post_meta( $story_id, '_fictop_author_notes_position', true ) ?: 'below';
+		$notes_position = get_post_meta( $story_id, '_fictop_author_notes_position', true );
+		$notes_position = $notes_position ? $notes_position : 'below';
 		$notes_raw      = get_post_meta( $story_id, '_fictop_author_notes', true );
 
 		if ( '1' === $notes_enabled && ! empty( $notes_raw ) ) {
@@ -230,10 +229,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-genres]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Genres as card-style pills.
 	 */
-	public static function story_genres_pills( $atts ) {
+	public static function story_genres_pills() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -272,10 +270,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-fandoms]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Fandom list HTML.
 	 */
-	public static function story_fandoms( $atts ) {
+	public static function story_fandoms() {
 		if ( ! class_exists( 'Fictop_Fandoms' ) || ! Fictop_Fandoms::is_enabled() ) {
 			return '';
 		}
@@ -304,7 +301,7 @@ class Fictop_Shortcodes_Story {
 
 			$fandom_slug = sanitize_title( (string) ( $fandom['slug'] ?? '' ) );
 			if ( '' !== $fandom_slug ) {
-				$fandom_url = self::get_story_filter_url( 'fandom', $fandom_slug );
+				$fandom_url     = self::get_story_filter_url( 'fandom', $fandom_slug );
 				$fandom_items[] = '<a href="' . esc_url( $fandom_url ) . '" class="story-fandom-link">' . esc_html( $fandom_label ) . '</a>';
 			} else {
 				$fandom_items[] = '<span class="story-fandom">' . esc_html( $fandom_label ) . '</span>';
@@ -358,7 +355,7 @@ class Fictop_Shortcodes_Story {
 		$language_slug = sanitize_title( (string) ( $language['slug'] ?? '' ) );
 		if ( '' !== $language_slug ) {
 			$language_url = self::get_story_filter_url( 'language', $language_slug );
-			$label = '<a href="' . esc_url( $language_url ) . '" class="story-language-link">' . $label . '</a>';
+			$label        = '<a href="' . esc_url( $language_url ) . '" class="story-language-link">' . $label . '</a>';
 		}
 
 		return '<div class="fictop-story-language"><strong>' . esc_html__( 'Language:', 'fictopolis' ) . '</strong> <span class="story-language" aria-label="' . esc_attr__( 'Story language', 'fictopolis' ) . '">' . $label . '</span></div>';
@@ -597,10 +594,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-status]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Status badge HTML.
 	 */
-	public static function story_status( $atts ) {
+	public static function story_status() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -613,7 +609,7 @@ class Fictop_Shortcodes_Story {
 			return '<span class="story-status story-status-unknown">' . esc_html__( 'Unknown', 'fictopolis' ) . '</span>';
 		}
 
-		$status = reset( $statuses );
+		$status      = reset( $statuses );
 		$status_slug = sanitize_html_class( $status->slug );
 
 		return sprintf(
@@ -702,10 +698,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-word-count]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Word count.
 	 */
-	public static function story_word_count_estimate( $atts ) {
+	public static function story_word_count_estimate() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -713,25 +708,27 @@ class Fictop_Shortcodes_Story {
 		}
 
 		// Use cached word count calculation (6 hour cache - critical bottleneck)
-		$cache_key = Fictop_Cache::get_key( 'story', 'word_count', $story_id );
+		$cache_key   = Fictop_Cache::get_key( 'story', 'word_count', $story_id );
 		$total_words = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $story_id ) {
+			function () use ( $story_id ) {
 				// Get all chapters
-				$chapters = get_posts( array(
-					'post_type'      => 'fictopolis_chapter',
-					'post_parent'    => $story_id,
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-				) );
+				$chapters = get_posts(
+					array(
+						'post_type'      => 'fictopolis_chapter',
+						'post_parent'    => $story_id,
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'fields'         => 'ids',
+					)
+				);
 
 				$total_words = 0;
 
 				foreach ( $chapters as $chapter_id ) {
-					$content = get_post_field( 'post_content', $chapter_id );
-					$content = wp_strip_all_tags( $content );
-					$word_count = fictop_count_words( $content );
+					$content      = get_post_field( 'post_content', $chapter_id );
+					$content      = wp_strip_all_tags( $content );
+					$word_count   = fictop_count_words( $content );
 					$total_words += $word_count;
 				}
 
@@ -749,10 +746,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-chapter-count]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Chapter count.
 	 */
-	public static function story_chapters( $atts ) {
+	public static function story_chapters() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -761,14 +757,16 @@ class Fictop_Shortcodes_Story {
 
 		$can_view_restricted = fictop_current_user_can_view_restricted_post( $story_id );
 
-		$count_chapters = function() use ( $story_id, $can_view_restricted ) {
-			$chapters = get_posts( array(
-				'post_type'      => 'fictopolis_chapter',
-				'post_parent'    => $story_id,
-				'post_status'    => $can_view_restricted ? 'any' : 'publish',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			) );
+		$count_chapters = function () use ( $story_id, $can_view_restricted ) {
+			$chapters = get_posts(
+				array(
+					'post_type'      => 'fictopolis_chapter',
+					'post_parent'    => $story_id,
+					'post_status'    => $can_view_restricted ? 'any' : 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				)
+			);
 
 			return count( array_filter( $chapters, 'fictop_current_user_can_view_post' ) );
 		};
@@ -787,10 +785,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-view-count]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string View count.
 	 */
-	public static function story_views( $atts ) {
+	public static function story_views() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -798,10 +795,10 @@ class Fictop_Shortcodes_Story {
 		}
 
 		// Use cached view count (5 minute cache - frequently changing data)
-		$cache_key = Fictop_Cache::get_key( 'story', 'view_count', $story_id );
+		$cache_key   = Fictop_Cache::get_key( 'story', 'view_count', $story_id );
 		$total_views = Fictop_Cache::get(
 			$cache_key,
-			function() use ( $story_id ) {
+			function () use ( $story_id ) {
 				return class_exists( 'Fictop_Interactions' ) ? Fictop_Interactions::get_story_views( $story_id ) : 0;
 			},
 			Fictop_Cache::SHORT
@@ -820,10 +817,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-like-count]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Likes count.
 	 */
-	public static function story_likes( $atts ) {
+	public static function story_likes() {
 		$enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
 		if ( ! $enable_likes ) {
 			return '';
@@ -848,10 +844,9 @@ class Fictop_Shortcodes_Story {
 	 * [fictopolis-story-featured-badge]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Featured badge HTML or empty string.
 	 */
-	public static function story_is_featured( $atts ) {
+	public static function story_is_featured() {
 		$story_id = Fictop_Shortcodes::get_current_story_id();
 
 		if ( ! $story_id ) {
@@ -876,10 +871,10 @@ class Fictop_Shortcodes_Story {
 	public static function story_warnings( $atts ) {
 		$atts = shortcode_atts(
 			array(
-				'show_none'    => 'true',  // Show "None declared" if no warnings
-				'show_label'   => 'true',  // Show "Warnings:" label
-				'show_age'     => 'true',  // Show age badge next to each warning
-				'link'         => 'true',  // Whether warning names are clickable filter links
+				'show_none'  => 'true',  // Show "None declared" if no warnings
+				'show_label' => 'true',  // Show "Warnings:" label
+				'show_age'   => 'true',  // Show age badge next to each warning
+				'link'       => 'true',  // Whether warning names are clickable filter links
 			),
 			$atts,
 			'fictopolis-story-warnings'
@@ -899,10 +894,10 @@ class Fictop_Shortcodes_Story {
 			return '';
 		}
 
-		$warnings = Fictop_Warnings::get_story_warnings( $story_id );
-		$show_label = filter_var( $atts['show_label'], FILTER_VALIDATE_BOOLEAN );
-		$show_none = filter_var( $atts['show_none'], FILTER_VALIDATE_BOOLEAN );
-		$show_age = filter_var( $atts['show_age'], FILTER_VALIDATE_BOOLEAN );
+		$warnings      = Fictop_Warnings::get_story_warnings( $story_id );
+		$show_label    = filter_var( $atts['show_label'], FILTER_VALIDATE_BOOLEAN );
+		$show_none     = filter_var( $atts['show_none'], FILTER_VALIDATE_BOOLEAN );
+		$show_age      = filter_var( $atts['show_age'], FILTER_VALIDATE_BOOLEAN );
 		$link_warnings = filter_var( $atts['link'], FILTER_VALIDATE_BOOLEAN );
 
 		$output = '<div class="fictop-story-warnings">';
@@ -924,24 +919,24 @@ class Fictop_Shortcodes_Story {
 				}
 
 				$warning_name_html = esc_html( $warning_name );
-				$warning_slug = sanitize_title( (string) ( $warning['slug'] ?? '' ) );
+				$warning_slug      = sanitize_title( (string) ( $warning['slug'] ?? '' ) );
 				if ( $link_warnings && '' !== $warning_slug ) {
-					$warning_url = self::get_story_filter_url( 'warning', $warning_slug );
+					$warning_url       = self::get_story_filter_url( 'warning', $warning_slug );
 					$warning_name_html = '<a href="' . esc_url( $warning_url ) . '" class="story-warning-link">' . esc_html( $warning_name ) . '</a>';
 				}
 
-				$item = '<span class="story-warning-item">';
+				$item  = '<span class="story-warning-item">';
 				$item .= '<span class="story-warning-name">' . $warning_name_html . '</span>';
 				if ( $show_age && ! empty( $warning['min_age'] ) ) {
 					$warning_age_label = function_exists( 'fictop_get_age_display_label' ) ? fictop_get_age_display_label( $warning['min_age'], false ) : (string) $warning['min_age'];
 					if ( '' === $warning_age_label ) {
 						$warning_age_label = (string) $warning['min_age'];
 					}
-					$warning_age_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $warning['min_age'] ) : 'is-age-18-plus';
+					$warning_age_class    = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $warning['min_age'] ) : 'is-age-18-plus';
 					$warning_age_modifier = function_exists( 'fictop_get_badge_age_modifier_class' ) ? fictop_get_badge_age_modifier_class( $warning_age_class ) : 'is-age-18-plus';
-					$item .= ' <span class="fictop-badge fictop-badge--age ' . esc_attr( $warning_age_modifier ) . '">' . esc_html( $warning_age_label ) . '</span>';
+					$item                .= ' <span class="fictop-badge fictop-badge--age ' . esc_attr( $warning_age_modifier ) . '">' . esc_html( $warning_age_label ) . '</span>';
 				}
-				$item .= '</span>';
+				$item           .= '</span>';
 				$warning_items[] = $item;
 			}
 			$output .= '<span class="story-warnings" aria-label="' . esc_attr__( 'Content warnings', 'fictopolis' ) . '">' . implode( ', ', $warning_items ) . '</span>';
@@ -988,10 +983,10 @@ class Fictop_Shortcodes_Story {
 			return '';
 		}
 
-		$tags = fictop_get_visible_tags( $story_id );
+		$tags       = fictop_get_visible_tags( $story_id );
 		$show_label = filter_var( $atts['show_label'], FILTER_VALIDATE_BOOLEAN );
-		$show_none = filter_var( $atts['show_none'], FILTER_VALIDATE_BOOLEAN );
-		$format = strtolower( sanitize_key( (string) $atts['format'] ) );
+		$show_none  = filter_var( $atts['show_none'], FILTER_VALIDATE_BOOLEAN );
+		$format     = strtolower( sanitize_key( (string) $atts['format'] ) );
 		if ( ! in_array( $format, array( 'text', 'pills' ), true ) ) {
 			$format = 'text';
 		}
@@ -1022,7 +1017,7 @@ class Fictop_Shortcodes_Story {
 				continue;
 			}
 
-			$tag_url = self::get_story_filter_url( 'search', $tag_label );
+			$tag_url  = self::get_story_filter_url( 'search', $tag_label );
 			$tag_html = '<a href="' . esc_url( $tag_url ) . '" class="story-tag-item story-tag-link">' . esc_html( $tag_label ) . '</a>';
 			if ( 'pills' === $format ) {
 				$tag_items[] = '<a href="' . esc_url( $tag_url ) . '" class="fictop-botaozinho tags story-tag-item story-tag-link">' . esc_html( $tag_label ) . '</a>';
@@ -1077,11 +1072,11 @@ class Fictop_Shortcodes_Story {
 			return '';
 		}
 
-		$warnings = Fictop_Warnings::get_story_warnings( $story_id );
-		$show_label = filter_var( $atts['show_label'], FILTER_VALIDATE_BOOLEAN );
+		$warnings    = Fictop_Warnings::get_story_warnings( $story_id );
+		$show_label  = filter_var( $atts['show_label'], FILTER_VALIDATE_BOOLEAN );
 		$default_age = trim( (string) $atts['default'] );
 		if ( '' === $default_age ) {
-			$default_age = Fictop_Warnings::get_default_age_label( false );
+			$default_age = Fictop_Warnings::get_default_age_label();
 		}
 		$warning_ids = array_map( 'absint', wp_list_pluck( (array) $warnings, 'id' ) );
 		$highest_age = ! empty( $warning_ids ) ? Fictop_Warnings::calculate_derived_age( $warning_ids ) : $default_age;
@@ -1099,9 +1094,9 @@ class Fictop_Shortcodes_Story {
 		if ( '' === $highest_age_label ) {
 			$highest_age_label = (string) $highest_age;
 		}
-		$highest_age_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $highest_age ) : 'is-age-18-plus';
+		$highest_age_class  = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $highest_age ) : 'is-age-18-plus';
 		$age_modifier_class = function_exists( 'fictop_get_badge_age_modifier_class' ) ? fictop_get_badge_age_modifier_class( $highest_age_class ) : 'is-age-18-plus';
-		$age_class = 'fictop-badge fictop-badge--age ' . $age_modifier_class;
+		$age_class          = 'fictop-badge fictop-badge--age ' . $age_modifier_class;
 		/* translators: %s: age rating */
 		$output .= '<span class="' . esc_attr( $age_class ) . '" aria-label="' . esc_attr( sprintf( __( 'Age rating: %s', 'fictopolis' ), $highest_age_label ) ) . '">' . esc_html( $highest_age_label ) . '</span>';
 
@@ -1109,5 +1104,4 @@ class Fictop_Shortcodes_Story {
 
 		return $output;
 	}
-
 }

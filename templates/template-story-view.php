@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string Template with shortcodes.
  */
 function fictop_get_default_story_view_template( $layout ) {
-	$enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
+	$enable_likes    = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
 	$enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 	ob_start();
 	?>
@@ -100,7 +100,7 @@ function fictop_get_default_story_view_template( $layout ) {
 		</section>
 	<?php endif; ?>
 </div>
-<?php
+	<?php
 	return ob_get_clean();
 }
 
@@ -119,7 +119,7 @@ if ( ! isset( $fictop_load_template ) || ! $fictop_load_template ) {
 
 $fictop_template = Fictop_Layouts::get_template( 'story' );
 
-$fictop_enable_likes = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
+$fictop_enable_likes    = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_likes', true ) : true;
 $fictop_enable_comments = class_exists( 'Fictop_Settings' ) ? (bool) Fictop_Settings::get_setting( 'enable_comments', true ) : true;
 
 if ( ! $fictop_enable_likes ) {
@@ -136,30 +136,41 @@ $fictop_story_post       = get_post();
 $fictop_is_story_author  = $fictop_story_post && fictop_effective_is_user_logged_in() && function_exists( 'fictop_user_is_story_author_or_coauthor' ) && fictop_user_is_story_author_or_coauthor( $fictop_story_post->ID, fictop_get_effective_current_user_id() );
 $fictop_is_story_blocked = $fictop_story_post && fictop_is_story_blocked( $fictop_story_post->ID );
 
-add_action( 'fictop_page_alerts', function( $context ) use ( $fictop_story_post, $fictop_is_story_author, $fictop_is_story_blocked ) {
-	if ( 'view-story' !== $context || ! $fictop_story_post || 'fictopolis_story' !== $fictop_story_post->post_type ) {
-		return;
-	}
-	if ( $fictop_is_story_author && $fictop_is_story_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
-		fictop_render_restriction_notice( 'story', $fictop_story_post->ID, 'view-story', array(
-			array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
-		) );
-	} elseif ( 'publish' !== $fictop_story_post->post_status ) {
-		?>
+add_action(
+	'fictop_page_alerts',
+	function ( $context ) use ( $fictop_story_post, $fictop_is_story_author, $fictop_is_story_blocked ) {
+		if ( 'view-story' !== $context || ! $fictop_story_post || 'fictopolis_story' !== $fictop_story_post->post_type ) {
+			return;
+		}
+		if ( $fictop_is_story_author && $fictop_is_story_blocked && function_exists( 'fictop_render_restriction_notice' ) ) {
+			fictop_render_restriction_notice(
+				'story',
+				$fictop_story_post->ID,
+				'view-story',
+				array(
+					array(
+						'label' => __( 'Back to Dashboard', 'fictopolis' ),
+						'url'   => fictop_get_dashboard_url(),
+					),
+				)
+			);
+		} elseif ( 'publish' !== $fictop_story_post->post_status ) {
+			?>
 		<div class="fictop-message fictop-message-warning" role="status" aria-live="polite">
 			<span class="fictop-message-content">
 				<?php esc_html_e( 'This story is hidden from the public.', 'fictopolis' ); ?>
 			</span>
 		</div>
-		<?php
+			<?php
+		}
 	}
-} );
+);
 
 fictop_render_page_header( 'view-story', array( 'story_id' => get_the_ID() ) );
 fictop_render_moderation_controls( 'view-story', array( 'story_id' => get_the_ID() ) );
 
 // Process shortcodes in the template
-$fictop_rendered_template = do_shortcode( $fictop_template );
+$fictop_rendered_template     = do_shortcode( $fictop_template );
 $fictop_action_buttons_markup = fictop_get_dynamic_action_buttons_markup();
-$fictop_rendered_template = str_replace( '[fictopolis-action-buttons]', $fictop_action_buttons_markup, $fictop_rendered_template );
+$fictop_rendered_template     = str_replace( '[fictopolis-action-buttons]', $fictop_action_buttons_markup, $fictop_rendered_template );
 echo fictop_wrap_story_age_confirmation_gate( $fictop_rendered_template, get_the_ID(), 'story' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

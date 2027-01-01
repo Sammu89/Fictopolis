@@ -52,9 +52,9 @@ if ( in_array( 'fictopolis_banned_user', (array) $fictop_story_form_user->roles,
 
 // Detect if we're in edit mode based on whether we're viewing a singular story
 $fictop_is_edit_mode = is_singular( 'fictopolis_story' );
-$fictop_story_id = $fictop_is_edit_mode ? get_the_ID() : 0;
-$fictop_story = null;
-$fictop_story_title = '';
+$fictop_story_id     = $fictop_is_edit_mode ? get_the_ID() : 0;
+$fictop_story        = null;
+$fictop_story_title  = '';
 
 // The author of a blocked story only corrects it
 $fictop_is_correction = false;
@@ -96,10 +96,22 @@ if ( $fictop_is_edit_mode ) {
 	if ( $fictop_is_blocked ) {
 		$fictop_is_moderator_view = function_exists( 'fictop_current_user_can_use_moderation_controls' ) && fictop_current_user_can_use_moderation_controls();
 		if ( ! $fictop_is_moderator_view && function_exists( 'fictop_render_restriction_notice' ) ) {
-			fictop_render_restriction_notice( 'story', $fictop_story_id, 'edit-story', array(
-				array( 'label' => __( 'Back to Dashboard', 'fictopolis' ), 'url' => fictop_get_dashboard_url() ),
-				array( 'label' => __( 'View Story', 'fictopolis' ), 'url' => get_permalink( $fictop_story_id ), 'class' => 'secondary' ),
-			) );
+			fictop_render_restriction_notice(
+				'story',
+				$fictop_story_id,
+				'edit-story',
+				array(
+					array(
+						'label' => __( 'Back to Dashboard', 'fictopolis' ),
+						'url'   => fictop_get_dashboard_url(),
+					),
+					array(
+						'label' => __( 'View Story', 'fictopolis' ),
+						'url'   => get_permalink( $fictop_story_id ),
+						'class' => 'secondary',
+					),
+				)
+			);
 		}
 		if ( ! $fictop_is_moderator_view && ! Fictop_Block_Review::can_correct( $fictop_story_id ) ) {
 			return;
@@ -108,16 +120,14 @@ if ( $fictop_is_edit_mode ) {
 	}
 
 	$fictop_story_title = $fictop_story->post_title;
-} else {
+} elseif ( ! current_user_can( 'edit_fictopolis_stories' ) ) {
 	// Create mode - check if user has capability to create stories
-	if ( ! current_user_can( 'edit_fictopolis_stories' ) ) {
-		?>
-		<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
-			<span class="fictop-message-content"><?php esc_html_e( 'Access Denied: You do not have permission to create stories.', 'fictopolis' ); ?></span>
-		</div>
-		<?php
-		return;
-	}
+	?>
+	<div class="fictop-message fictop-message-error" role="alert" aria-live="assertive">
+		<span class="fictop-message-content"><?php esc_html_e( 'Access Denied: You do not have permission to create stories.', 'fictopolis' ); ?></span>
+	</div>
+	<?php
+	return;
 }
 
 // ========================================================================
@@ -131,30 +141,33 @@ if ( $fictop_is_edit_mode ) {
 ?>
 
 <!-- Include Warning Modals Template -->
-<?php include( plugin_dir_path( __FILE__ ) . 'modal-warnings.php' ); ?>
+<?php require __DIR__ . '/modal-warnings.php'; ?>
 
 <?php
-fictop_render_page_header( 'edit-story', array(
-	'story_id'     => $fictop_story_id,
-	'story_title'  => $fictop_story_title,
-	'is_edit_mode' => $fictop_is_edit_mode,
-) );
+fictop_render_page_header(
+	'edit-story',
+	array(
+		'story_id'     => $fictop_story_id,
+		'story_title'  => $fictop_story_title,
+		'is_edit_mode' => $fictop_is_edit_mode,
+	)
+);
 ?>
 
 <?php
-if ( isset( $_GET['success'] ) && 'true' === $_GET['success'] ) {
+if ( isset( $_GET['success'] ) && 'true' === $_GET['success'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 	Fictop_Flash_Messages::show_now( 'success', __( 'Story updated successfully!', 'fictopolis' ) );
 }
 
-if ( isset( $_GET['error'] ) ) {
-	Fictop_Flash_Messages::show_now( 'error', sanitize_text_field( wp_unslash( $_GET['error'] ) ) );
+if ( isset( $_GET['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
+	Fictop_Flash_Messages::show_now( 'error', sanitize_text_field( wp_unslash( $_GET['error'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 }
 
 // Validation errors from transient
-$errors = get_transient( 'fictop_story_errors_' . get_current_user_id() );
-if ( $errors ) {
+$fictop_errors = get_transient( 'fictop_story_errors_' . get_current_user_id() );
+if ( $fictop_errors ) {
 	delete_transient( 'fictop_story_errors_' . get_current_user_id() );
-	Fictop_Flash_Messages::show_now( 'error', '', $errors );
+	Fictop_Flash_Messages::show_now( 'error', '', $fictop_errors );
 }
 
 // Pre-save validation errors
@@ -184,29 +197,29 @@ if ( $fictop_is_edit_mode ) {
 // PREPARE FORM VARIABLES
 // ========================================================================
 
-$fictop_current_genres = array();
-$fictop_current_status = '';
-$fictop_current_fandoms = array();
+$fictop_current_genres        = array();
+$fictop_current_status        = '';
+$fictop_current_fandoms       = array();
 $fictop_current_fandom_labels = array();
-$fictop_current_coauthors = array();
-$fictop_is_original_work = false;
-$fictop_featured_image = '';
-$fictop_story_introduction = '';
+$fictop_current_coauthors     = array();
+$fictop_is_original_work      = false;
+$fictop_featured_image        = '';
+$fictop_story_introduction    = '';
 $fictop_default_create_status = 0;
 $fictop_can_edit_publish_date = function_exists( 'fictop_can_edit_publish_date' ) ? fictop_can_edit_publish_date( get_current_user_id() ) : false;
-$fictop_story_publish_date = current_time( 'Y-m-d' );
-$fictop_story_licence = 'all-rights-reserved';
-$fictop_story_licence_type = 'all-rights-reserved';
+$fictop_story_publish_date    = current_time( 'Y-m-d' );
+$fictop_story_licence         = 'all-rights-reserved';
+$fictop_story_licence_type    = 'all-rights-reserved';
 
 if ( $fictop_is_edit_mode ) {
 	// Pre-populate variables for edit mode
-	$fictop_current_genres = wp_get_object_terms( $fictop_story->ID, 'fictopolis_genre', array( 'fields' => 'ids' ) );
+	$fictop_current_genres     = wp_get_object_terms( $fictop_story->ID, 'fictopolis_genre', array( 'fields' => 'ids' ) );
 	$fictop_current_status_obj = wp_get_object_terms( $fictop_story->ID, 'fictopolis_status', array( 'fields' => 'ids' ) );
-	$fictop_current_status = ! empty( $fictop_current_status_obj ) ? $fictop_current_status_obj[0] : '';
+	$fictop_current_status     = ! empty( $fictop_current_status_obj ) ? $fictop_current_status_obj[0] : '';
 	if ( class_exists( 'Fictop_Fandoms' ) && Fictop_Fandoms::is_enabled() ) {
-		$fictop_current_fandoms = Fictop_Fandoms::get_story_fandom_ids( $fictop_story->ID );
+		$fictop_current_fandoms       = Fictop_Fandoms::get_story_fandom_ids( $fictop_story->ID );
 		$fictop_current_fandom_labels = Fictop_Fandoms::get_story_fandom_labels( $fictop_story->ID, true );
-		$fictop_is_original_work = (bool) get_post_meta( $fictop_story->ID, Fictop_Fandoms::META_ORIGINAL, true );
+		$fictop_is_original_work      = (bool) get_post_meta( $fictop_story->ID, Fictop_Fandoms::META_ORIGINAL, true );
 	}
 	if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() ) {
 		$fictop_db_coauthors = Fictop_Coauthors::get_all_story_coauthors( $fictop_story->ID );
@@ -232,20 +245,20 @@ if ( $fictop_is_edit_mode ) {
 		$fictop_story_licence = Fictop_Licence::get_story_licence( $fictop_story->ID );
 	}
 }
-if ( isset( $_POST['fictop_story_publish_date'] ) ) {
-	$fictop_story_publish_date = sanitize_text_field( wp_unslash( $_POST['fictop_story_publish_date'] ) );
+if ( isset( $_POST['fictop_story_publish_date'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+	$fictop_story_publish_date = sanitize_text_field( wp_unslash( $_POST['fictop_story_publish_date'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 }
-if ( isset( $_POST['fictop_story_licence'] ) ) {
-	$fictop_story_licence = sanitize_text_field( wp_unslash( $_POST['fictop_story_licence'] ) );
+if ( isset( $_POST['fictop_story_licence'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+	$fictop_story_licence = sanitize_text_field( wp_unslash( $_POST['fictop_story_licence'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 }
 if ( in_array( $fictop_story_licence, array( 'cc-by', 'cc-by-sa', 'cc-by-nc', 'cc-by-nc-sa', 'cc-by-nd', 'cc-by-nc-nd' ), true ) ) {
 	$fictop_story_licence_type = 'creative-commons';
 } elseif ( 'public-domain' === $fictop_story_licence ) {
 	$fictop_story_licence_type = 'public-domain';
 }
-if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() && isset( $_POST['fictop_story_coauthors'] ) ) {
-	$fictop_posted_coauthor_ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $_POST['fictop_story_coauthors'] ) ) ) );
-	$fictop_status_map = array();
+if ( class_exists( 'Fictop_Coauthors' ) && Fictop_Coauthors::is_enabled() && isset( $_POST['fictop_story_coauthors'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+	$fictop_posted_coauthor_ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $_POST['fictop_story_coauthors'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+	$fictop_status_map          = array();
 	foreach ( $fictop_current_coauthors as $fictop_existing_coauthor ) {
 		if ( isset( $fictop_existing_coauthor['id'] ) ) {
 			$fictop_status_map[ absint( $fictop_existing_coauthor['id'] ) ] = isset( $fictop_existing_coauthor['status'] ) ? (string) $fictop_existing_coauthor['status'] : '';
@@ -294,8 +307,12 @@ if ( ! $fictop_is_edit_mode ) {
 		}
 	}
 }
-$fictop_image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array( 'enabled' => false, 'max_value' => 1, 'max_unit' => 'mb' );
-$fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled'] );
+$fictop_image_upload_settings = function_exists( 'fictop_get_image_upload_settings' ) ? fictop_get_image_upload_settings() : array(
+	'enabled'   => false,
+	'max_value' => 1,
+	'max_unit'  => 'mb',
+);
+$fictop_image_upload_enabled  = ! empty( $fictop_image_upload_settings['enabled'] );
 
 ?>
 
@@ -315,14 +332,18 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 						$fictop_post_status = get_post_status( $fictop_story_id );
 						if ( fictop_is_story_blocked( $fictop_story_id ) ) {
 							$fictop_status_class = 'blocked';
-							$fictop_status_text = __( 'Blocked', 'fictopolis' );
+							$fictop_status_text  = __( 'Blocked', 'fictopolis' );
 						} else {
 							$fictop_status_class = 'publish' === $fictop_post_status ? 'published' : 'draft';
 							// Use plain-language labels: "Visible" and "Hidden" instead of "Published" / "Draft"
 							$fictop_status_text = 'publish' === $fictop_post_status ? __( 'Visible', 'fictopolis' ) : __( 'Hidden', 'fictopolis' );
 						}
 						$fictop_status_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $fictop_status_class ) : 'is-muted';
-						$fictop_status_icons      = array( 'blocked' => 'lock', 'published' => 'visibility', 'draft' => 'hidden' );
+						$fictop_status_icons      = array(
+							'blocked'   => 'lock',
+							'published' => 'visibility',
+							'draft'     => 'hidden',
+						);
 						?>
 						<span class="fictop-badge fictop-badge--status fictop-badge--status-lg <?php echo esc_attr( $fictop_status_tone_class ); ?> fictop-status-<?php echo esc_attr( $fictop_status_class ); ?>" data-badge-type="status" data-badge-scope="story-form-status" data-status="<?php echo esc_attr( $fictop_status_class ); ?>">
 							<span class="dashicons dashicons-<?php echo esc_attr( $fictop_status_icons[ $fictop_status_class ] ); ?>" aria-hidden="true"></span>
@@ -335,16 +356,16 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 					<?php wp_nonce_field( 'fictop_story_form_action' . ( $fictop_is_edit_mode ? '_' . $fictop_story_id : '' ), 'fictop_story_nonce' ); ?>
 					<?php
 					$fictop_notes_enabled  = $fictop_is_edit_mode ? get_post_meta( $fictop_story_id, '_fictop_author_notes_enabled', true ) : '0';
-					$fictop_notes_position = $fictop_is_edit_mode ? ( get_post_meta( $fictop_story_id, '_fictop_author_notes_position', true ) ?: 'below' ) : 'below';
+					$fictop_notes_position = $fictop_is_edit_mode && 'above' === get_post_meta( $fictop_story_id, '_fictop_author_notes_position', true ) ? 'above' : 'below';
 					$fictop_notes_content  = $fictop_is_edit_mode ? get_post_meta( $fictop_story_id, '_fictop_author_notes', true ) : '';
-					if ( isset( $_POST['fictop_author_notes_enabled'] ) ) {
+					if ( isset( $_POST['fictop_author_notes_enabled'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 						$fictop_notes_enabled = '1';
 					}
-					if ( isset( $_POST['fictop_author_notes_position'] ) ) {
-						$fictop_notes_position = ( 'above' === sanitize_key( wp_unslash( $_POST['fictop_author_notes_position'] ) ) ) ? 'above' : 'below';
+					if ( isset( $_POST['fictop_author_notes_position'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+						$fictop_notes_position = ( 'above' === sanitize_key( wp_unslash( $_POST['fictop_author_notes_position'] ) ) ) ? 'above' : 'below'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 					}
-					if ( isset( $_POST['fictop_author_notes'] ) ) {
-						$fictop_notes_content = wp_kses_post( wp_unslash( $_POST['fictop_author_notes'] ) );
+					if ( isset( $_POST['fictop_author_notes'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+						$fictop_notes_content = wp_kses_post( wp_unslash( $_POST['fictop_author_notes'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 					}
 					?>
 
@@ -360,7 +381,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								class="fictop-input"
 								maxlength="200"
 								required
-								value="<?php echo isset( $_POST['fictop_story_title'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_story_title'] ) ) ) : ( $fictop_is_edit_mode ? esc_attr( $fictop_story->post_title ) : '' ); ?>"
+								value="<?php echo isset( $_POST['fictop_story_title'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_story_title'] ) ) ) : ( $fictop_is_edit_mode ? esc_attr( $fictop_story->post_title ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 							/>
 						</div>
 
@@ -374,7 +395,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								rows="8"
 								maxlength="10000"
 								required
-							><?php echo isset( $_POST['fictop_story_introduction'] ) ? esc_html( wp_kses_post( wp_unslash( $_POST['fictop_story_introduction'] ) ) ) : ( $fictop_is_edit_mode ? esc_html( $fictop_story->post_excerpt ) : '' ); ?></textarea>
+							><?php echo isset( $_POST['fictop_story_introduction'] ) ? esc_html( wp_kses_post( wp_unslash( $_POST['fictop_story_introduction'] ) ) ) : ( $fictop_is_edit_mode ? esc_html( $fictop_story->post_excerpt ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?></textarea>
 						</div>
 
 						<!-- Author's Notes -->
@@ -393,20 +414,24 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 									<span><?php esc_html_e( 'the story content', 'fictopolis' ); ?></span>
 								</div>
 								<?php
-								wp_editor( $fictop_notes_content, 'fictop_story_author_notes', array(
-									'textarea_name' => 'fictop_author_notes',
-									'media_buttons' => false,
-									'teeny'         => false,
-									'quicktags'     => false,
-									'tinymce'       => array(
-										'toolbar1'  => 'bold italic underline bullist numlist blockquote undo redo',
-										'toolbar2'  => '',
-										'menubar'   => false,
-										'statusbar' => true,
-										'resize'    => 'vertical',
-										'height'    => 220,
-									),
-								) );
+								wp_editor(
+									$fictop_notes_content,
+									'fictop_story_author_notes',
+									array(
+										'textarea_name' => 'fictop_author_notes',
+										'media_buttons' => false,
+										'teeny'         => false,
+										'quicktags'     => false,
+										'tinymce'       => array(
+											'toolbar1'  => 'bold italic underline bullist numlist blockquote undo redo',
+											'toolbar2'  => '',
+											'menubar'   => false,
+											'statusbar' => true,
+											'resize'    => 'vertical',
+											'height'    => 220,
+										),
+									)
+								);
 								?>
 							</div>
 						</div>
@@ -424,19 +449,21 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								<select id="fictop_story_status" name="fictop_story_status" class="fictop-select" required>
 									<option value=""><?php esc_html_e( 'Select a status...', 'fictopolis' ); ?></option>
 									<?php
-									$fictop_statuses = get_terms( array(
-										'taxonomy' => 'fictopolis_status',
-										'hide_empty' => false,
-									) );
+									$fictop_statuses = get_terms(
+										array(
+											'taxonomy'   => 'fictopolis_status',
+											'hide_empty' => false,
+										)
+									);
 
-									foreach ( $fictop_statuses as $status ) {
-										$fictop_posted_status = isset( $_POST['fictop_story_status'] ) ? absint( $_POST['fictop_story_status'] ) : 0;
-										$fictop_is_selected = isset( $_POST['fictop_story_status'] ) ?
-											$fictop_posted_status === absint( $status->term_id ) :
-											( $fictop_is_edit_mode ? absint( $fictop_current_status ) === absint( $status->term_id ) : $fictop_default_create_status === absint( $status->term_id ) );
+									foreach ( $fictop_statuses as $fictop_story_status ) {
+										$fictop_posted_status = isset( $_POST['fictop_story_status'] ) ? absint( $_POST['fictop_story_status'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+										$fictop_is_selected   = isset( $_POST['fictop_story_status'] ) ? // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+											absint( $fictop_story_status->term_id ) === $fictop_posted_status :
+											( absint( $fictop_story_status->term_id ) === ( $fictop_is_edit_mode ? absint( $fictop_current_status ) : $fictop_default_create_status ) );
 										?>
-										<option value="<?php echo esc_attr( $status->term_id ); ?>" <?php selected( $fictop_is_selected ); ?>>
-											<?php echo esc_html( $status->name ); ?>
+										<option value="<?php echo esc_attr( $fictop_story_status->term_id ); ?>" <?php selected( $fictop_is_selected ); ?>>
+											<?php echo esc_html( $fictop_story_status->name ); ?>
 										</option>
 										<?php
 									}
@@ -452,9 +479,9 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 									$fictop_current_language_id = Fictop_Languages::get_story_language_id( $fictop_story_id );
 								} else {
 									// Default to WordPress locale with explicit pt/es/zh fallback priority.
-									$fictop_site_locale = strtolower( str_replace( '_', '-', (string) get_locale() ) );
-									$fictop_site_locale_base   = strtok( $fictop_site_locale, '-' );
-									$fictop_candidates = array();
+									$fictop_site_locale      = strtolower( str_replace( '_', '-', (string) get_locale() ) );
+									$fictop_site_locale_base = strtok( $fictop_site_locale, '-' );
+									$fictop_candidates       = array();
 
 									if ( 'pt' === $fictop_site_locale_base ) {
 										$fictop_candidates = ( 'pt-br' === $fictop_site_locale )
@@ -484,8 +511,8 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 									}
 								}
 								// Check for POST data
-								if ( isset( $_POST['fictop_story_language'] ) ) {
-									$fictop_current_language_id = absint( $_POST['fictop_story_language'] );
+								if ( isset( $_POST['fictop_story_language'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+									$fictop_current_language_id = absint( $_POST['fictop_story_language'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 								}
 								$fictop_available_languages = Fictop_Languages::get_active_languages();
 								?>
@@ -554,15 +581,28 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 									<div class="fictop-selected-coauthors fictop-pill-values" aria-live="polite">
 										<?php foreach ( $fictop_current_coauthors as $fictop_coauthor ) : ?>
 											<?php
-											$fictop_coauthor_id = isset( $fictop_coauthor['id'] ) ? absint( $fictop_coauthor['id'] ) : 0;
-											$fictop_coauthor_name = isset( $fictop_coauthor['display_name'] ) ? (string) $fictop_coauthor['display_name'] : '';
+											$fictop_coauthor_id     = isset( $fictop_coauthor['id'] ) ? absint( $fictop_coauthor['id'] ) : 0;
+											$fictop_coauthor_name   = isset( $fictop_coauthor['display_name'] ) ? (string) $fictop_coauthor['display_name'] : '';
 											$fictop_coauthor_status = isset( $fictop_coauthor['status'] ) ? sanitize_key( $fictop_coauthor['status'] ) : '';
 											if ( ! $fictop_coauthor_id || '' === $fictop_coauthor_name ) {
 												continue;
 											}
 											?>
 											<span class="fictop-pill-value" data-id="<?php echo esc_attr( $fictop_coauthor_id ); ?>" data-status="<?php echo esc_attr( $fictop_coauthor_status ); ?>">
-												<?php echo wp_kses_post( get_avatar( $fictop_coauthor_id, 20, '', $fictop_coauthor_name, array( 'class' => 'fictop-coauthor-avatar', 'loading' => 'lazy' ) ) ); ?>
+												<?php
+												echo wp_kses_post(
+													get_avatar(
+														$fictop_coauthor_id,
+														20,
+														'',
+														$fictop_coauthor_name,
+														array(
+															'class'   => 'fictop-coauthor-avatar',
+															'loading' => 'lazy',
+														)
+													)
+												);
+												?>
 												<span class="fictop-pill-value-text"><?php echo esc_html( $fictop_coauthor_name ); ?></span>
 												<?php if ( 'pending' === $fictop_coauthor_status ) : ?>
 													<span class="fictop-badge is-muted" data-badge-type="status" data-badge-scope="coauthor-status" data-status="pending"><?php esc_html_e( 'Pending', 'fictopolis' ); ?></span>
@@ -591,7 +631,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								array(
 									'field'       => 'fictop_story_image',
 									'label'       => __( 'Cover', 'fictopolis' ),
-									'image_url'   => isset( $_POST['fictop_story_image'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) : (string) $fictop_featured_image,
+									'image_url'   => isset( $_POST['fictop_story_image'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_story_image'] ) ) : (string) $fictop_featured_image, // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 									'post_id'     => absint( $fictop_story_id ),
 									'title_field' => 'fictop_story_title',
 									'plain_cover' => $fictop_is_edit_mode ? Fictop_Auto_Cover::draw_plain( $fictop_story_id, $fictop_story->post_title ) : '',
@@ -605,15 +645,17 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								<label><?php esc_html_e( 'Genres', 'fictopolis' ); ?><?php fictop_required_field_indicator(); ?></label>
 								<div class="fictop-checkboxes fictop-checkboxes-grid">
 									<?php
-									$fictop_genres = get_terms( array(
-										'taxonomy' => 'fictopolis_genre',
-										'hide_empty' => false,
-									) );
+									$fictop_genres = get_terms(
+										array(
+											'taxonomy'   => 'fictopolis_genre',
+											'hide_empty' => false,
+										)
+									);
 
 									foreach ( $fictop_genres as $fictop_genre ) {
-										$fictop_is_checked = isset( $_POST['fictop_story_genres'] ) ?
-											in_array( $fictop_genre->term_id, array_map( 'absint', (array) wp_unslash( $_POST['fictop_story_genres'] ) ) ) :
-											( $fictop_is_edit_mode && in_array( $fictop_genre->term_id, $fictop_current_genres ) );
+										$fictop_is_checked = isset( $_POST['fictop_story_genres'] ) ? // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+											in_array( (int) $fictop_genre->term_id, array_map( 'absint', (array) wp_unslash( $_POST['fictop_story_genres'] ) ), true ) : // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+											( $fictop_is_edit_mode && in_array( (int) $fictop_genre->term_id, array_map( 'absint', $fictop_current_genres ), true ) );
 										?>
 										<label class="fictop-checkbox-label">
 											<input
@@ -653,16 +695,16 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								<?php
 								echo fictop_render_fandom_multiselect_field( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 									array(
-										'wrapper_class'       => 'fictop-form-field fictop-fandoms-field fictop-group-original-fandoms',
-										'input_id'            => 'fictop_fandom_search',
-										'selected_fandoms'    => $fictop_current_fandom_labels,
+										'wrapper_class'    => 'fictop-form-field fictop-fandoms-field fictop-group-original-fandoms',
+										'input_id'         => 'fictop_fandom_search',
+										'selected_fandoms' => $fictop_current_fandom_labels,
 										'trigger_placeholder' => __( 'Select Fandoms', 'fictopolis' ),
-										'search_placeholder'  => __( 'Search fandoms...', 'fictopolis' ),
-										'description'         => ( Fictop_Fandoms::get_max_fandoms()
+										'search_placeholder' => __( 'Search fandoms...', 'fictopolis' ),
+										'description'      => ( Fictop_Fandoms::get_max_fandoms()
 											/* translators: %d: max fandoms per story. */
 											? sprintf( __( 'Maximum number of fandoms: %d.', 'fictopolis' ), Fictop_Fandoms::get_max_fandoms() ) . ' '
 											: '' ) . __( 'Search requires at least 2 characters.', 'fictopolis' ),
-										'max_fandoms'         => Fictop_Fandoms::get_max_fandoms(),
+										'max_fandoms'      => Fictop_Fandoms::get_max_fandoms(),
 									)
 								);
 								?>
@@ -687,8 +729,8 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 									}
 									// Check for POST data
 									$fictop_post_key = 'fictop_custom_' . $fictop_custom_taxonomy['slug'];
-									if ( isset( $_POST[ $fictop_post_key ] ) ) {
-										$fictop_current_term_ids = array_map( 'absint', (array) $_POST[ $fictop_post_key ] );
+									if ( isset( $_POST[ $fictop_post_key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+										$fictop_current_term_ids = array_map( 'absint', (array) $_POST[ $fictop_post_key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 									}
 									?>
 									<?php $fictop_ct_display_format = isset( $fictop_custom_taxonomy['display_format'] ) ? $fictop_custom_taxonomy['display_format'] : 'grid'; ?>
@@ -697,9 +739,9 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 										<?php if ( 'single' === $fictop_custom_taxonomy['selection_type'] ) : ?>
 											<select id="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>" class="fictop-select">
 												<option value=""><?php esc_html_e( 'Select...', 'fictopolis' ); ?></option>
-												<?php foreach ( $fictop_custom_terms as $term ) : ?>
-													<option value="<?php echo esc_attr( $term['id'] ); ?>" <?php selected( in_array( (int) $term['id'], $fictop_current_term_ids, true ) ); ?>>
-														<?php echo esc_html( $term['name'] ); ?>
+												<?php foreach ( $fictop_custom_terms as $fictop_term ) : ?>
+													<option value="<?php echo esc_attr( $fictop_term['id'] ); ?>" <?php selected( in_array( (int) $fictop_term['id'], $fictop_current_term_ids, true ) ); ?>>
+														<?php echo esc_html( $fictop_term['name'] ); ?>
 													</option>
 												<?php endforeach; ?>
 											</select>
@@ -707,9 +749,9 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 											<!-- Multi-select dropdown -->
 											<?php
 											$fictop_ct_selected_names = array();
-											foreach ( $fictop_custom_terms as $term ) {
-												if ( in_array( (int) $term['id'], $fictop_current_term_ids, true ) ) {
-													$fictop_ct_selected_names[] = $term['name'];
+											foreach ( $fictop_custom_terms as $fictop_term ) {
+												if ( in_array( (int) $fictop_term['id'], $fictop_current_term_ids, true ) ) {
+													$fictop_ct_selected_names[] = $fictop_term['name'];
 												}
 											}
 											$fictop_ct_placeholder = sprintf(
@@ -737,11 +779,11 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 													?>
 												</button>
 												<div class="multi-select__dropdown">
-													<?php foreach ( $fictop_custom_terms as $term ) : ?>
-														<?php $fictop_is_checked = in_array( (int) $term['id'], $fictop_current_term_ids, true ); ?>
+													<?php foreach ( $fictop_custom_terms as $fictop_term ) : ?>
+														<?php $fictop_is_checked = in_array( (int) $fictop_term['id'], $fictop_current_term_ids, true ); ?>
 														<label>
-															<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>" <?php checked( $fictop_is_checked ); ?>>
-															<span class="fictop-custom-term-name"><?php echo esc_html( $term['name'] ); ?></span>
+															<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $fictop_term['id'] ); ?>" <?php checked( $fictop_is_checked ); ?>>
+															<span class="fictop-custom-term-name"><?php echo esc_html( $fictop_term['name'] ); ?></span>
 														</label>
 													<?php endforeach; ?>
 												</div>
@@ -751,12 +793,12 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 											<div class="fictop-custom-search-field" data-taxonomy="<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>" data-taxonomy-id="<?php echo esc_attr( $fictop_custom_taxonomy['id'] ); ?>">
 												<div class="fictop-pill-input-wrapper">
 													<div class="fictop-selected-custom-terms fictop-pill-values" aria-live="polite">
-														<?php foreach ( $fictop_custom_terms as $term ) : ?>
-															<?php if ( in_array( (int) $term['id'], $fictop_current_term_ids, true ) ) : ?>
-																<span class="fictop-pill-value" data-id="<?php echo esc_attr( $term['id'] ); ?>">
-																	<span class="fictop-pill-value-text"><?php echo esc_html( $term['name'] ); ?></span>
+														<?php foreach ( $fictop_custom_terms as $fictop_term ) : ?>
+															<?php if ( in_array( (int) $fictop_term['id'], $fictop_current_term_ids, true ) ) : ?>
+																<span class="fictop-pill-value" data-id="<?php echo esc_attr( $fictop_term['id'] ); ?>">
+																	<span class="fictop-pill-value-text"><?php echo esc_html( $fictop_term['name'] ); ?></span>
 																	<button type="button" class="fictop-pill-value-remove" aria-label="<?php esc_attr_e( 'Remove', 'fictopolis' ); ?>">&times;</button>
-																	<input type="hidden" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>">
+																	<input type="hidden" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $fictop_term['id'] ); ?>">
 																</span>
 															<?php endif; ?>
 														<?php endforeach; ?>
@@ -774,11 +816,11 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 										<?php else : ?>
 											<!-- Grid (default for multi) -->
 											<div class="fictop-checkboxes fictop-checkboxes-grid">
-												<?php foreach ( $fictop_custom_terms as $term ) : ?>
-													<?php $fictop_is_checked = in_array( (int) $term['id'], $fictop_current_term_ids, true ); ?>
+												<?php foreach ( $fictop_custom_terms as $fictop_term ) : ?>
+													<?php $fictop_is_checked = in_array( (int) $fictop_term['id'], $fictop_current_term_ids, true ); ?>
 													<label class="fictop-checkbox-label">
-														<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $term['id'] ); ?>" class="fictop-checkbox" <?php checked( $fictop_is_checked ); ?>>
-														<?php echo esc_html( $term['name'] ); ?>
+														<input type="checkbox" name="fictop_custom_<?php echo esc_attr( $fictop_custom_taxonomy['slug'] ); ?>[]" value="<?php echo esc_attr( $fictop_term['id'] ); ?>" class="fictop-checkbox" <?php checked( $fictop_is_checked ); ?>>
+														<?php echo esc_html( $fictop_term['name'] ); ?>
 													</label>
 												<?php endforeach; ?>
 											</div>
@@ -806,7 +848,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 							}
 							$fictop_current_warnings = array();
 							if ( $fictop_enable_warnings && $fictop_is_edit_mode && class_exists( 'Fictop_Warnings' ) ) {
-								$fictop_story_warnings = Fictop_Warnings::get_story_warnings( $fictop_story_id );
+								$fictop_story_warnings   = Fictop_Warnings::get_story_warnings( $fictop_story_id );
 								$fictop_current_warnings = wp_list_pluck( $fictop_story_warnings, 'id' );
 							}
 							?>
@@ -820,12 +862,12 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 									<div class="multi-select__dropdown">
 										<?php foreach ( $fictop_available_warnings as $fictop_warning ) : ?>
 											<?php
-											$fictop_is_checked = isset( $_POST['fictop_story_warnings'] ) ?
-												in_array( $fictop_warning['id'], array_map( 'absint', (array) wp_unslash( $_POST['fictop_story_warnings'] ) ) ) :
-												( $fictop_is_edit_mode && in_array( $fictop_warning['id'], $fictop_current_warnings ) );
-											$fictop_age_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $fictop_warning['min_age'], 'fictop-warning-age-' ) : 'fictop-warning-age-18-plus';
+											$fictop_is_checked         = isset( $_POST['fictop_story_warnings'] ) ? // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+												in_array( (int) $fictop_warning['id'], array_map( 'absint', (array) wp_unslash( $_POST['fictop_story_warnings'] ) ), true ) : // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
+												( $fictop_is_edit_mode && in_array( (int) $fictop_warning['id'], array_map( 'absint', $fictop_current_warnings ), true ) );
+											$fictop_age_class          = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $fictop_warning['min_age'], 'fictop-warning-age-' ) : 'fictop-warning-age-18-plus';
 											$fictop_age_modifier_class = function_exists( 'fictop_get_age_badge_class' ) ? fictop_get_age_badge_class( $fictop_warning['min_age'] ) : 'is-age-18-plus';
-											$fictop_age_label = function_exists( 'fictop_get_age_display_label' ) ? fictop_get_age_display_label( $fictop_warning['min_age'], false ) : (string) $fictop_warning['min_age'];
+											$fictop_age_label          = function_exists( 'fictop_get_age_display_label' ) ? fictop_get_age_display_label( $fictop_warning['min_age'], false ) : (string) $fictop_warning['min_age'];
 											if ( '' === $fictop_age_label ) {
 												$fictop_age_label = (string) $fictop_warning['min_age'];
 											}
@@ -844,13 +886,15 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 										<?php endforeach; ?>
 									</div>
 								</div>
-								<p class="description"><?php
+								<p class="description">
+								<?php
 								if ( Fictop_Warnings::get_max_warnings() ) {
 									/* translators: %d: number of content warnings. */
 									echo esc_html( sprintf( __( 'Maximum number of content warnings: %d.', 'fictopolis' ), Fictop_Warnings::get_max_warnings() ) ) . ' ';
 								}
 								esc_html_e( 'Select content warnings that apply to your story. Warnings affect the minimum age rating.', 'fictopolis' );
-								?></p>
+								?>
+								</p>
 							</div>
 							<?php endif; ?>
 
@@ -860,7 +904,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 							if ( $fictop_enable_tags && $fictop_is_edit_mode && function_exists( 'fictop_get_visible_tags' ) ) {
 								$fictop_current_visible_tags = fictop_get_visible_tags( $fictop_story_id );
 							}
-							$fictop_visible_tags_value = isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : implode( ', ', $fictop_current_visible_tags );
+							$fictop_visible_tags_value = isset( $_POST['fictop_visible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_visible_tags'] ) ) : implode( ', ', $fictop_current_visible_tags ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 							?>
 							<?php if ( $fictop_enable_tags ) : ?>
 								<div class="fictop-form-field">
@@ -900,7 +944,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 							if ( $fictop_enable_tags && $fictop_is_edit_mode && function_exists( 'fictop_get_invisible_tags' ) ) {
 								$fictop_current_invisible_tags = fictop_get_invisible_tags( $fictop_story_id );
 							}
-							$fictop_invisible_tags_value = isset( $_POST['fictop_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_invisible_tags'] ) ) : implode( ', ', $fictop_current_invisible_tags );
+							$fictop_invisible_tags_value = isset( $_POST['fictop_invisible_tags'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_invisible_tags'] ) ) : implode( ', ', $fictop_current_invisible_tags ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 							?>
 							<?php if ( $fictop_enable_tags ) : ?>
 								<div class="fictop-form-field">
@@ -1037,9 +1081,9 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 							if ( '' === $fictop_comments_enabled ) {
 								$fictop_comments_enabled = '1';
 							}
-							if ( isset( $_POST['fictop_comments_enabled'] ) ) {
+							if ( isset( $_POST['fictop_comments_enabled'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 								$fictop_comments_enabled = '1';
-							} elseif ( ! empty( $_POST ) ) {
+							} elseif ( ! empty( $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent.
 								$fictop_comments_enabled = '0';
 							}
 							$fictop_global_comments = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_comments', true ) : true;
@@ -1095,13 +1139,17 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 							<?php
 							$fictop_is_published           = 'publish' === get_post_status( $fictop_story_id );
 							$fictop_has_published_chapters = ! empty( Fictop_Validation::get_published_story_children( $fictop_story_id ) );
-							$fictop_has_chapters           = $fictop_has_published_chapters || ! empty( get_posts( array(
-								'post_type'      => 'fictopolis_chapter',
-								'post_parent'    => $fictop_story_id,
-								'post_status'    => array( 'draft', 'pending', 'future' ),
-								'posts_per_page' => 1,
-								'fields'         => 'ids',
-							) ) );
+							$fictop_has_chapters           = $fictop_has_published_chapters || ! empty(
+								get_posts(
+									array(
+										'post_type'      => 'fictopolis_chapter',
+										'post_parent'    => $fictop_story_id,
+										'post_status'    => array( 'draft', 'pending', 'future' ),
+										'posts_per_page' => 1,
+										'fields'         => 'ids',
+									)
+								)
+							);
 							?>
 
 							<!-- Disabled until something changes -->
@@ -1137,45 +1185,45 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 
 	<!-- Help Sidebar (Create mode only) -->
 	<?php if ( ! $fictop_is_edit_mode ) : ?>
-	<?php
-	$fictop_help_genres = array();
-	$fictop_genre_terms = get_terms(
-		array(
-			'taxonomy'   => 'fictopolis_genre',
-			'hide_empty' => false,
-		)
-	);
-	if ( ! is_wp_error( $fictop_genre_terms ) && ! empty( $fictop_genre_terms ) ) {
-		foreach ( $fictop_genre_terms as $fictop_genre_term ) {
-			$fictop_name = trim( (string) $fictop_genre_term->name );
-			if ( '' === $fictop_name ) {
-				continue;
+		<?php
+		$fictop_help_genres = array();
+		$fictop_genre_terms = get_terms(
+			array(
+				'taxonomy'   => 'fictopolis_genre',
+				'hide_empty' => false,
+			)
+		);
+		if ( ! is_wp_error( $fictop_genre_terms ) && ! empty( $fictop_genre_terms ) ) {
+			foreach ( $fictop_genre_terms as $fictop_genre_term ) {
+				$fictop_name = trim( (string) $fictop_genre_term->name );
+				if ( '' === $fictop_name ) {
+					continue;
+				}
+
+				$fictop_help_genres[] = array(
+					'name'        => $fictop_name,
+					'description' => trim( wp_strip_all_tags( (string) $fictop_genre_term->description ) ),
+				);
 			}
-
-			$fictop_help_genres[] = array(
-				'name'        => $fictop_name,
-				'description' => trim( wp_strip_all_tags( (string) $fictop_genre_term->description ) ),
-			);
 		}
-	}
 
-	$fictop_help_warnings = array();
-	$fictop_warnings_enabled_for_help = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
-	if ( $fictop_warnings_enabled_for_help && class_exists( 'Fictop_Warnings' ) ) {
-		$fictop_available_help_warnings = Fictop_Warnings::get_available_warnings();
-		foreach ( (array) $fictop_available_help_warnings as $fictop_warning ) {
-			$fictop_name = isset( $fictop_warning['name'] ) ? trim( (string) $fictop_warning['name'] ) : '';
-			if ( '' === $fictop_name ) {
-				continue;
+		$fictop_help_warnings             = array();
+		$fictop_warnings_enabled_for_help = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
+		if ( $fictop_warnings_enabled_for_help && class_exists( 'Fictop_Warnings' ) ) {
+			$fictop_available_help_warnings = Fictop_Warnings::get_available_warnings();
+			foreach ( (array) $fictop_available_help_warnings as $fictop_warning ) {
+				$fictop_name = isset( $fictop_warning['name'] ) ? trim( (string) $fictop_warning['name'] ) : '';
+				if ( '' === $fictop_name ) {
+					continue;
+				}
+
+				$fictop_help_warnings[] = array(
+					'name'        => $fictop_name,
+					'description' => isset( $fictop_warning['description'] ) ? trim( wp_strip_all_tags( (string) $fictop_warning['description'] ) ) : '',
+				);
 			}
-
-			$fictop_help_warnings[] = array(
-				'name'        => $fictop_name,
-				'description' => isset( $fictop_warning['description'] ) ? trim( wp_strip_all_tags( (string) $fictop_warning['description'] ) ) : '',
-			);
 		}
-	}
-	?>
+		?>
 	<aside class="fictop-content-sidebar" aria-labelledby="help-heading">
 		<h2 id="help-heading"><?php esc_html_e( 'Tips & Guidelines', 'fictopolis' ); ?></h2>
 
@@ -1262,7 +1310,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 
 	<!-- Chapters Management Section (Edit mode only) — outside the column layout -->
 	<?php if ( $fictop_is_edit_mode ) : ?>
-	<?php $fictop_add_chapter_url = fictop_get_edit_chapter_url( 0, $fictop_story_id ); ?>
+		<?php $fictop_add_chapter_url = fictop_get_edit_chapter_url( 0, $fictop_story_id ); ?>
 	<section class="fictop-content-section fictop-chapters-section" aria-labelledby="chapters-heading">
 		<div class="fictop-section-header">
 			<h2 id="chapters-heading"><?php esc_html_e( 'Chapters', 'fictopolis' ); ?></h2>
@@ -1282,21 +1330,24 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 		);
 
 		$fictop_chapters_query = new WP_Query( $fictop_chapters_args );
-		$fictop_chapters = $fictop_chapters_query->posts;
+		$fictop_chapters       = $fictop_chapters_query->posts;
 
 		// Sort chapters by chapter number
 		if ( ! empty( $fictop_chapters ) ) {
-			usort( $fictop_chapters, function( $a, $b ) {
-				$number_a = get_post_meta( $a->ID, '_fictop_chapter_number', true );
-				$number_b = get_post_meta( $b->ID, '_fictop_chapter_number', true );
+			usort(
+				$fictop_chapters,
+				function ( $a, $b ) {
+					$number_a = get_post_meta( $a->ID, '_fictop_chapter_number', true );
+					$number_b = get_post_meta( $b->ID, '_fictop_chapter_number', true );
 
-				// Convert to integers for proper comparison
-				$number_a = absint( $number_a );
-				$number_b = absint( $number_b );
+					// Convert to integers for proper comparison
+					$number_a = absint( $number_a );
+					$number_b = absint( $number_b );
 
-				// Prologue (0) comes first, then regular chapters (1-999), then epilogue (1000+)
-				return $number_a - $number_b;
-			} );
+					// Prologue (0) comes first, then regular chapters (1-999), then epilogue (1000+)
+					return $number_a - $number_b;
+				}
+			);
 		}
 
 		if ( ! empty( $fictop_chapters ) ) :
@@ -1320,8 +1371,8 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 				<tbody>
 					<?php
 					foreach ( $fictop_chapters as $fictop_chapter ) :
-						$fictop_chapter_id = $fictop_chapter->ID;
-						$fictop_chapter_type = get_post_meta( $fictop_chapter_id, '_fictop_chapter_type', true );
+						$fictop_chapter_id            = $fictop_chapter->ID;
+						$fictop_chapter_type          = get_post_meta( $fictop_chapter_id, '_fictop_chapter_type', true );
 						$fictop_stored_chapter_number = get_post_meta( $fictop_chapter_id, '_fictop_chapter_number', true );
 
 						// Display chapter label based on type
@@ -1335,26 +1386,26 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 						}
 
 						// Get word count
-						$fictop_content = $fictop_chapter->post_content;
+						$fictop_content    = $fictop_chapter->post_content;
 						$fictop_word_count = fictop_count_words( $fictop_content );
 
 						// Get status
-						$status = $fictop_chapter->post_status;
-						$fictop_is_chapter_blocked = fictop_is_chapter_blocked( $fictop_chapter_id );
-						$fictop_can_moderate_chapter = function_exists( 'fictop_current_user_can_use_moderation_controls' ) && fictop_current_user_can_use_moderation_controls();
+						$fictop_chapter_status         = $fictop_chapter->post_status;
+						$fictop_is_chapter_blocked     = fictop_is_chapter_blocked( $fictop_chapter_id );
+						$fictop_can_moderate_chapter   = function_exists( 'fictop_current_user_can_use_moderation_controls' ) && fictop_current_user_can_use_moderation_controls();
 						$fictop_chapter_block_endpoint = admin_url( 'admin-post.php' );
-						$fictop_status_labels = array(
+						$fictop_status_labels          = array(
 							'publish' => __( 'Visible', 'fictopolis' ),
 							'draft'   => __( 'Hidden', 'fictopolis' ),
 							'pending' => __( 'Pending', 'fictopolis' ),
 							'future'  => __( 'Scheduled', 'fictopolis' ),
 						);
-						$fictop_status_label = $fictop_is_chapter_blocked ? __( 'Blocked', 'fictopolis' ) : ( isset( $fictop_status_labels[ $status ] ) ? $fictop_status_labels[ $status ] : $status );
-						$fictop_status_class = $fictop_is_chapter_blocked ? 'blocked' : $status;
-						$fictop_status_tone_class = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $fictop_status_class ) : 'is-muted';
+						$fictop_status_label           = $fictop_is_chapter_blocked ? __( 'Blocked', 'fictopolis' ) : ( isset( $fictop_status_labels[ $fictop_chapter_status ] ) ? $fictop_status_labels[ $fictop_chapter_status ] : $fictop_chapter_status );
+						$fictop_status_class           = $fictop_is_chapter_blocked ? 'blocked' : $fictop_chapter_status;
+						$fictop_status_tone_class      = function_exists( 'fictop_get_badge_tone_for_status' ) ? fictop_get_badge_tone_for_status( $fictop_status_class ) : 'is-muted';
 						?>
 						<?php $fictop_is_movable = ! $fictop_is_correction && ! in_array( $fictop_chapter_type, array( 'prologue', 'epilogue' ), true ); ?>
-						<tr class="fictop-chapter-row<?php echo $fictop_is_movable ? ' fictop-chapter-movable' : ''; ?>" data-chapter-id="<?php echo absint( $fictop_chapter_id ); ?>" data-post-status="<?php echo esc_attr( $status ); ?>">
+						<tr class="fictop-chapter-row<?php echo $fictop_is_movable ? ' fictop-chapter-movable' : ''; ?>" data-chapter-id="<?php echo absint( $fictop_chapter_id ); ?>" data-post-status="<?php echo esc_attr( $fictop_chapter_status ); ?>">
 							<td data-label="<?php esc_attr_e( 'Chapter #', 'fictopolis' ); ?>">
 								<strong class="fictop-chapter-label"><?php echo esc_html( $fictop_display_number ); ?></strong>
 								<?php if ( $fictop_is_movable ) : ?>
@@ -1371,7 +1422,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 								<span class="fictop-badge fictop-badge--status <?php echo esc_attr( $fictop_status_tone_class ); ?> fictop-status-<?php echo esc_attr( $fictop_status_class ); ?>" data-badge-type="status" data-badge-scope="chapter-row-status" data-status="<?php echo esc_attr( $fictop_status_class ); ?>">
 									<?php echo esc_html( $fictop_status_label ); ?>
 								</span>
-								<?php if ( 'future' === $status && ! $fictop_is_chapter_blocked ) : ?>
+								<?php if ( 'future' === $fictop_chapter_status && ! $fictop_is_chapter_blocked ) : ?>
 									<small class="fictop-chapter-schedule"><?php echo esc_html( get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $fictop_chapter ) ); ?></small>
 								<?php endif; ?>
 							</td>
@@ -1387,7 +1438,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 										<a href="<?php echo esc_url( get_permalink( $fictop_chapter_id ) ); ?>" class="fictop-button small" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'View chapter', 'fictopolis' ); ?>">
 											<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View', 'fictopolis' ), 'dashicons-external' ) ); ?>
 										</a>
-										<?php if ( 'publish' === $status ) : ?>
+										<?php if ( 'publish' === $fictop_chapter_status ) : ?>
 											<button type="button" class="fictop-button small fictop-button-warning fictop-hide-chapter" data-chapter-id="<?php echo absint( $fictop_chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $fictop_chapter->post_title ); ?>" data-story-id="<?php echo absint( $fictop_story_id ); ?>" aria-label="<?php esc_attr_e( 'Hide chapter', 'fictopolis' ); ?>">
 												<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
 											</button>
@@ -1439,7 +1490,7 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 										<a href="<?php echo esc_url( get_permalink( $fictop_chapter_id ) ); ?>" class="fictop-button small" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'View chapter', 'fictopolis' ); ?>">
 											<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'View', 'fictopolis' ), 'dashicons-external' ) ); ?>
 										</a>
-										<?php if ( 'publish' === $status ) : ?>
+										<?php if ( 'publish' === $fictop_chapter_status ) : ?>
 											<button type="button" class="fictop-button small fictop-button-warning fictop-hide-chapter" data-chapter-id="<?php echo absint( $fictop_chapter_id ); ?>" data-chapter-title="<?php echo esc_attr( $fictop_chapter->post_title ); ?>" data-story-id="<?php echo absint( $fictop_story_id ); ?>" aria-label="<?php esc_attr_e( 'Hide chapter', 'fictopolis' ); ?>">
 												<?php echo wp_kses_post( fictop_get_button_content_markup( __( 'Hide', 'fictopolis' ), 'dashicons-hidden' ) ); ?>
 											</button>
@@ -1476,25 +1527,33 @@ $fictop_image_upload_enabled = ! empty( $fictop_image_upload_settings['enabled']
 
 <!-- Breadcrumb Navigation (Bottom) -->
 <?php
-fictop_render_breadcrumb( 'edit-story', array(
-	'story_id'     => $fictop_story_id,
-	'story_title'  => $fictop_story_title,
-	'is_edit_mode' => $fictop_is_edit_mode,
-	'position'     => 'bottom',
-) );
+fictop_render_breadcrumb(
+	'edit-story',
+	array(
+		'story_id'     => $fictop_story_id,
+		'story_title'  => $fictop_story_title,
+		'is_edit_mode' => $fictop_is_edit_mode,
+		'position'     => 'bottom',
+	)
+);
 ?>
 
 <?php
-fictop_enqueue_script( 'fictopolis-story-form', array( 'fictopolis-frontend', 'fictopolis-form-modals' ), 'fictopStoryForm', array(
-	'isEditMode' => $fictop_is_edit_mode,
-	'termSearchUrl' => rest_url( 'fictopolis/v1/custom-terms/search' ),
-	'nonceWpRest' => wp_create_nonce( 'wp_rest' ),
-	'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-	'storyId' => $fictop_story_id,
-	'nonceReorderChapters' => wp_create_nonce( 'fictop_reorder_chapters' ),
-	'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
-	'nonceHideChapter' => wp_create_nonce( 'fictop_hide_chapter' ),
-	'noncePublishChapter' => wp_create_nonce( 'fictop_publish_chapter' ),
-	'nonceDeleteChapter' => wp_create_nonce( 'fictop_delete_chapter' ),
-) );
+fictop_enqueue_script(
+	'fictopolis-story-form',
+	array( 'fictopolis-frontend', 'fictopolis-form-modals' ),
+	'fictopStoryForm',
+	array(
+		'isEditMode'            => $fictop_is_edit_mode,
+		'termSearchUrl'         => rest_url( 'fictopolis/v1/custom-terms/search' ),
+		'nonceWpRest'           => wp_create_nonce( 'wp_rest' ),
+		'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
+		'storyId'               => $fictop_story_id,
+		'nonceReorderChapters'  => wp_create_nonce( 'fictop_reorder_chapters' ),
+		'nonceCheckLastChapter' => wp_create_nonce( 'fictop_check_last_chapter' ),
+		'nonceHideChapter'      => wp_create_nonce( 'fictop_hide_chapter' ),
+		'noncePublishChapter'   => wp_create_nonce( 'fictop_publish_chapter' ),
+		'nonceDeleteChapter'    => wp_create_nonce( 'fictop_delete_chapter' ),
+	)
+);
 ?>

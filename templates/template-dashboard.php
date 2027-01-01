@@ -17,31 +17,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Check if user is effectively logged in for fanfiction rendering.
 if ( ! fictop_effective_is_user_logged_in() ) {
-	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the method.
-	echo Fictop_System_Pages::get_message_html(
+	echo Fictop_System_Pages::get_message_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
 		'private',
-		__( 'Log in to continue', 'fictopolis' ),
-		__( 'Your dashboard has your stories, your notifications and what you are reading.', 'fictopolis' ),
+		__( 'Log in to continue', 'fictopolis' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
+		__( 'Your dashboard has your stories, your notifications and what you are reading.', 'fictopolis' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
 		'<div class="fictop-buttons"><a href="' . esc_url( wp_login_url( fictop_get_current_url() ) ) . '" class="fictop-button">' . esc_html__( 'Log In', 'fictopolis' ) . '</a></div>'
 	);
-	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	return;
 }
 
-$current_user = wp_get_current_user();
-$fictop_is_banned_user = fictop_is_user_suspended( $current_user->ID );
+$fictop_current_user                = wp_get_current_user();
+$fictop_is_banned_user              = fictop_is_user_suspended( $fictop_current_user->ID );
 $fictop_notification_settings_saved = false;
 
 if ( isset( $_POST['fictop_save_notification_settings'] ) &&
 	isset( $_POST['fictop_notification_settings_nonce'] ) &&
-	wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_notification_settings_nonce'] ) ), 'fictop_notification_settings_' . $current_user->ID )
+	wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fictop_notification_settings_nonce'] ) ), 'fictop_notification_settings_' . $fictop_current_user->ID )
 ) {
-	Fictop_Notification_Preferences::save_from_request( $current_user->ID );
+	Fictop_Notification_Preferences::save_from_request( $fictop_current_user->ID );
 	$fictop_notification_settings_saved = true;
 	Fictop_Flash_Messages::show_now( 'success', __( 'Settings saved successfully!', 'fictopolis' ) );
 }
 
-$fictop_notification_settings = Fictop_Notification_Preferences::get_settings( $current_user->ID );
+$fictop_notification_settings = Fictop_Notification_Preferences::get_settings( $fictop_current_user->ID );
 
 // Readers have no stories. Suspended authors can still see theirs.
 $fictop_can_write         = fictop_current_user_has_preview_cap( 'edit_fictopolis_stories' );
@@ -55,7 +53,12 @@ $fictop_pending_invitations = $fictop_coauthors_enabled ? Fictop_Coauthors::get_
 $fictop_series_enabled     = Fictop_Series::is_enabled();
 $fictop_series_invitations = $fictop_series_enabled && $fictop_user_id && ! $fictop_is_banned_user ? Fictop_Series::get_author_entries( $fictop_user_id, Fictop_Series::STATUS_PENDING ) : array();
 
-$fictop_dashboard_threads        = Fictop_Moderation_Messages::get_messages( array( 'author_id' => $current_user->ID, 'limit' => 20 ) );
+$fictop_dashboard_threads        = Fictop_Moderation_Messages::get_messages(
+	array(
+		'author_id' => $fictop_current_user->ID,
+		'limit'     => 20,
+	)
+);
 $fictop_dashboard_unread_threads = array_filter( wp_list_pluck( $fictop_dashboard_threads, 'unread_for_author' ) );
 $fictop_new_chapters             = Fictop_Member_Stats::get_new_chapters( $fictop_user_id );
 
@@ -63,13 +66,13 @@ $fictop_new_chapters             = Fictop_Member_Stats::get_new_chapters( $ficto
 $fictop_dashboard_tabs = array(
 	'read'          => array( __( 'Reading', 'fictopolis' ), 0 ),
 	'write'         => array( __( 'My stories', 'fictopolis' ), count( $fictop_pending_invitations ) + count( $fictop_series_invitations ) ),
-	'notifications' => array( __( 'Notifications', 'fictopolis' ), Fictop_Notifications::get_unread_count( $current_user->ID ) ),
+	'notifications' => array( __( 'Notifications', 'fictopolis' ), Fictop_Notifications::get_unread_count( $fictop_current_user->ID ) ),
 	'account'       => array( __( 'Account', 'fictopolis' ), 0 ),
 );
 if ( ! $fictop_has_writing_tools ) {
 	unset( $fictop_dashboard_tabs['write'] );
 }
-$fictop_dashboard_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+$fictop_dashboard_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 if ( ! isset( $fictop_dashboard_tabs[ $fictop_dashboard_tab ] ) ) {
 	// In individual use, only who writes on the site has an account.
 	$fictop_dashboard_tab = Fictop_Individual_Mode::is_active() && $fictop_has_writing_tools ? 'write' : 'read';
@@ -85,12 +88,12 @@ fictop_render_page_header( 'dashboard' );
 ?>
 
 <header class="fictop-dashboard-header">
-	<?php echo get_avatar( $current_user->ID, 64, '', '', array( 'class' => 'fictop-avatar-image' ) ); ?>
+	<?php echo get_avatar( $fictop_current_user->ID, 64, '', '', array( 'class' => 'fictop-avatar-image' ) ); ?>
 	<div class="fictop-dashboard-welcome">
 		<h1 class="fictop-dashboard-title">
 			<?php
 			/* translators: %s: name of the member */
-			echo esc_html( sprintf( __( 'Hello, %s', 'fictopolis' ), $current_user->display_name ) );
+			echo esc_html( sprintf( __( 'Hello, %s', 'fictopolis' ), $fictop_current_user->display_name ) );
 			?>
 		</h1>
 		<?php if ( $fictop_new_chapters ) : ?>
@@ -106,7 +109,7 @@ fictop_render_page_header( 'dashboard' );
 		<?php if ( $fictop_can_write ) : ?>
 			<a href="<?php echo esc_url( fictop_get_create_story_url() ); ?>" class="fictop-button"><?php esc_html_e( 'Write a story', 'fictopolis' ); ?></a>
 		<?php endif; ?>
-		<a href="<?php echo esc_url( fictop_get_user_profile_url( $current_user ) ); ?>" class="fictop-button secondary"><?php esc_html_e( 'See my profile', 'fictopolis' ); ?></a>
+		<a href="<?php echo esc_url( fictop_get_user_profile_url( $fictop_current_user ) ); ?>" class="fictop-button secondary"><?php esc_html_e( 'See my profile', 'fictopolis' ); ?></a>
 	</div>
 </header>
 

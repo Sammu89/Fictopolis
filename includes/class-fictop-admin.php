@@ -53,7 +53,7 @@ class Fictop_Admin {
 		}
 
 		$current_user = wp_get_current_user();
-		$roles = (array) $current_user->roles;
+		$roles        = (array) $current_user->roles;
 
 		// WordPress administrators keep full wp-admin access.
 		if ( in_array( 'administrator', $roles, true ) ) {
@@ -182,7 +182,7 @@ class Fictop_Admin {
 		}
 
 		global $pagenow;
-		$pagenow = is_string( $pagenow ) ? $pagenow : '';
+		$pagenow = is_string( $pagenow ) ? $pagenow : ''; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Some requests leave it empty, and WordPress reads it as text.
 
 		// Form handlers, the Customizer and the comparison of story revisions check the permissions themselves.
 		if ( in_array( $pagenow, array( 'admin-post.php', 'customize.php', 'revision.php' ), true ) ) {
@@ -190,14 +190,14 @@ class Fictop_Admin {
 		}
 
 		// Genres and statuses are managed in the WordPress screens for terms, which check the permissions themselves.
-		$taxonomy = isset( $_REQUEST['taxonomy'] ) ? sanitize_key( wp_unslash( $_REQUEST['taxonomy'] ) ) : '';
+		$taxonomy = isset( $_REQUEST['taxonomy'] ) ? sanitize_key( wp_unslash( $_REQUEST['taxonomy'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 		if ( in_array( $pagenow, array( 'edit-tags.php', 'term.php' ), true ) && in_array( $taxonomy, array( 'fictopolis_genre', 'fictopolis_status' ), true ) ) {
 			return;
 		}
 
 		// Allow the fanfiction admin pages only.
 		if ( 'admin.php' === $pagenow ) {
-			$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+			$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			if ( 0 === strpos( $page, 'fictopolis' ) || 0 === strpos( $page, 'fictop-' ) ) {
 				return;
 			}
@@ -270,50 +270,50 @@ class Fictop_Admin {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'fictop_ajax_nonce' ),
 			'strings' => array(
-				'confirmUnblock'      => __( 'Unblock this restricted item?', 'fictopolis' ),
-				'confirmDelete'       => __( 'Delete this moderation message?', 'fictopolis' ),
-				'actionSuccess'       => __( 'Action completed successfully.', 'fictopolis' ),
-				'actionError'         => __( 'An error occurred. Please try again.', 'fictopolis' ),
-				'unblockLabel'        => __( 'Unblock', 'fictopolis' ),
-				'ignoreLabel'         => __( 'Ignore', 'fictopolis' ),
-				'deleteLabel'         => __( 'Delete', 'fictopolis' ),
-				'correctionsLabel'    => __( 'Ask for new corrections', 'fictopolis' ),
-				'correctionsEmpty'    => __( 'Write to the author what is still missing.', 'fictopolis' ),
-				'authorMessageTitle'  => __( 'Author Message', 'fictopolis' ),
-				'authorMessageLabel'  => __( 'Message', 'fictopolis' ),
-				'threadLoading'       => __( 'Loading conversation...', 'fictopolis' ),
-				'threadEmpty'         => __( 'No messages in this conversation yet.', 'fictopolis' ),
-				'threadReplyLabel'    => __( 'Reply to Author', 'fictopolis' ),
-				'threadReplySend'     => __( 'Send Reply', 'fictopolis' ),
-				'threadReplySending'  => __( 'Sending...', 'fictopolis' ),
-				'threadReplyEmpty'    => __( 'Please enter a reply before sending.', 'fictopolis' ),
-				'threadReplySent'     => __( 'Reply sent successfully.', 'fictopolis' ),
-				'messagePromptTitle'  => __( 'Before continuing, add moderator notes for:', 'fictopolis' ),
-				'confirmActionPrefix' => __( 'Confirm', 'fictopolis' ),
-				'unblockPromptLabel'  => __( 'Unblock', 'fictopolis' ),
-				'ignorePromptLabel'   => __( 'Ignore', 'fictopolis' ),
-				'statusIgnored'       => __( 'Ignored', 'fictopolis' ),
-				'statusResolved'      => __( 'Resolved', 'fictopolis' ),
-				'chatClosedLabel'     => __( 'Chat closed', 'fictopolis' ),
-				'alreadyUnblockedNote'=> __( 'This target is already unblocked. Unblock is unavailable, but the message remains for review.', 'fictopolis' ),
-				'banUserTitle'        => __( 'Suspend User', 'fictopolis' ),
-				'banUserDescription'  => __( 'Choose a suspension reason before confirming. This reason will be shown to the author.', 'fictopolis' ),
-				'banReasonLabel'      => __( 'Suspension reason', 'fictopolis' ),
-				'banReasonTextLabel'  => __( 'Additional details', 'fictopolis' ),
-				'banReasonPlaceholder'=> __( 'Add optional context for the user.', 'fictopolis' ),
-				'banReasonRequired'   => __( 'Please choose a suspension reason.', 'fictopolis' ),
-				'banConfirm'          => __( 'Suspend User', 'fictopolis' ),
-				'banCancel'           => __( 'Cancel', 'fictopolis' ),
-				'banSubmitting'       => __( 'Suspending...', 'fictopolis' ),
-				'blacklistReporterConfirm' => __( 'Stop accepting reports from this person? You can change it later in Blocks.', 'fictopolis' ),
+				'confirmUnblock'                => __( 'Unblock this restricted item?', 'fictopolis' ),
+				'confirmDelete'                 => __( 'Delete this moderation message?', 'fictopolis' ),
+				'actionSuccess'                 => __( 'Action completed successfully.', 'fictopolis' ),
+				'actionError'                   => __( 'An error occurred. Please try again.', 'fictopolis' ),
+				'unblockLabel'                  => __( 'Unblock', 'fictopolis' ),
+				'ignoreLabel'                   => __( 'Ignore', 'fictopolis' ),
+				'deleteLabel'                   => __( 'Delete', 'fictopolis' ),
+				'correctionsLabel'              => __( 'Ask for new corrections', 'fictopolis' ),
+				'correctionsEmpty'              => __( 'Write to the author what is still missing.', 'fictopolis' ),
+				'authorMessageTitle'            => __( 'Author Message', 'fictopolis' ),
+				'authorMessageLabel'            => __( 'Message', 'fictopolis' ),
+				'threadLoading'                 => __( 'Loading conversation...', 'fictopolis' ),
+				'threadEmpty'                   => __( 'No messages in this conversation yet.', 'fictopolis' ),
+				'threadReplyLabel'              => __( 'Reply to Author', 'fictopolis' ),
+				'threadReplySend'               => __( 'Send Reply', 'fictopolis' ),
+				'threadReplySending'            => __( 'Sending...', 'fictopolis' ),
+				'threadReplyEmpty'              => __( 'Please enter a reply before sending.', 'fictopolis' ),
+				'threadReplySent'               => __( 'Reply sent successfully.', 'fictopolis' ),
+				'messagePromptTitle'            => __( 'Before continuing, add moderator notes for:', 'fictopolis' ),
+				'confirmActionPrefix'           => __( 'Confirm', 'fictopolis' ),
+				'unblockPromptLabel'            => __( 'Unblock', 'fictopolis' ),
+				'ignorePromptLabel'             => __( 'Ignore', 'fictopolis' ),
+				'statusIgnored'                 => __( 'Ignored', 'fictopolis' ),
+				'statusResolved'                => __( 'Resolved', 'fictopolis' ),
+				'chatClosedLabel'               => __( 'Chat closed', 'fictopolis' ),
+				'alreadyUnblockedNote'          => __( 'This target is already unblocked. Unblock is unavailable, but the message remains for review.', 'fictopolis' ),
+				'banUserTitle'                  => __( 'Suspend User', 'fictopolis' ),
+				'banUserDescription'            => __( 'Choose a suspension reason before confirming. This reason will be shown to the author.', 'fictopolis' ),
+				'banReasonLabel'                => __( 'Suspension reason', 'fictopolis' ),
+				'banReasonTextLabel'            => __( 'Additional details', 'fictopolis' ),
+				'banReasonPlaceholder'          => __( 'Add optional context for the user.', 'fictopolis' ),
+				'banReasonRequired'             => __( 'Please choose a suspension reason.', 'fictopolis' ),
+				'banConfirm'                    => __( 'Suspend User', 'fictopolis' ),
+				'banCancel'                     => __( 'Cancel', 'fictopolis' ),
+				'banSubmitting'                 => __( 'Suspending...', 'fictopolis' ),
+				'blacklistReporterConfirm'      => __( 'Stop accepting reports from this person? You can change it later in Blocks.', 'fictopolis' ),
 				'blacklistMessageSenderConfirm' => __( 'Blacklist this author? They will no longer be able to send moderation messages.', 'fictopolis' ),
-				'unblacklistConfirm' => __( 'Remove this blacklist entry?', 'fictopolis' ),
-				'unblockConfirm' => __( 'Unblock this content?', 'fictopolis' ),
-				'blacklistSuccess' => __( 'Blacklist updated successfully.', 'fictopolis' ),
-				'unblacklistSuccess' => __( 'Blacklist entry removed successfully.', 'fictopolis' ),
-				'endChatLabel'      => __( 'End Chat', 'fictopolis' ),
-				'enableChatLabel'   => __( 'Enable Chat', 'fictopolis' ),
-				'confirmEndChat'    => __( 'End the chat for this item? The author will no longer be able to send messages about it.', 'fictopolis' ),
+				'unblacklistConfirm'            => __( 'Remove this blacklist entry?', 'fictopolis' ),
+				'unblockConfirm'                => __( 'Unblock this content?', 'fictopolis' ),
+				'blacklistSuccess'              => __( 'Blacklist updated successfully.', 'fictopolis' ),
+				'unblacklistSuccess'            => __( 'Blacklist entry removed successfully.', 'fictopolis' ),
+				'endChatLabel'                  => __( 'End Chat', 'fictopolis' ),
+				'enableChatLabel'               => __( 'Enable Chat', 'fictopolis' ),
+				'confirmEndChat'                => __( 'End the chat for this item? The author will no longer be able to send messages about it.', 'fictopolis' ),
 			),
 		);
 
@@ -399,7 +399,7 @@ class Fictop_Admin {
 				'logs'          => _x( 'Log', 'settings tab', 'fictopolis' ),
 			)
 		);
-		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+		$current_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows.
 		$current_tab  = isset( $tabs[ $current_tab ] ) ? $current_tab : 'general';
 
 		// Display admin notices
@@ -507,7 +507,7 @@ class Fictop_Admin {
 		$reports_table = $wpdb->prefix . 'fictop_reports';
 		if ( Fictop_Database_Setup::table_exists( $reports_table ) ) {
 			// The same number as the list, which has one row for each content.
-			$counts['reports'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT( DISTINCT reported_item_type, reported_item_id ) FROM {$reports_table} WHERE status = %s", 'pending' ) );
+			$counts['reports'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM ( SELECT DISTINCT reported_item_type, reported_item_id FROM {$wpdb->prefix}fictop_reports WHERE status = %s ) AS contents", 'pending' ) );
 		}
 
 		if ( class_exists( 'Fictop_Moderation_Messages' ) ) {
@@ -535,7 +535,7 @@ class Fictop_Admin {
 			return;
 		}
 
-		$current_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$current_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 		if ( in_array( $current_page, array( 'fictopolis', 'fictopolis-moderation' ), true ) ) {
 			return;
 		}

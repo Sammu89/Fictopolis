@@ -142,7 +142,7 @@ abstract class Fictop_Story_List {
 			esc_attr( $action ),
 			esc_attr( $classes ),
 			disabled( $disabled, true, false ),
-			fictop_get_button_content_markup( $label, $icon ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			fictop_get_button_content_markup( $label, $icon ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 			esc_attr( static::FORM_PREFIX )
 		);
 	}
@@ -270,18 +270,16 @@ abstract class Fictop_Story_List {
 		}
 		$where .= static::get_search_condition( $list_id );
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Every part of $where is prepared.
-		return $wpdb->get_results(
-			"SELECT p.ID, u.display_name AS author_name,
+		$sql  = "SELECT p.ID, u.display_name AS author_name,
 				( SELECT COUNT(*) FROM {$wpdb->posts} c WHERE c.post_parent = p.ID AND c.post_type = 'fictopolis_chapter' AND c.post_status = 'publish' ) AS chapters
 			FROM {$wpdb->posts} p
 			LEFT JOIN {$wpdb->users} u ON u.ID = p.post_author
 			WHERE p.post_type = 'fictopolis_story' AND p.post_status = 'publish'
 				AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} b WHERE b.post_id = p.ID AND b.meta_key = '_fictop_story_blocked' )
-				{$where}" .
-			$wpdb->prepare( ' ORDER BY p.post_title LIKE %s DESC, p.post_title ASC, p.ID ASC LIMIT %d, %d', $wpdb->esc_like( $query ) . '%', $offset, self::SEARCH_PAGE_SIZE + 1 )
-		);
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				{$where}";
+		$sql .= $wpdb->prepare( ' ORDER BY p.post_title LIKE %s DESC, p.post_title ASC, p.ID ASC LIMIT %d, %d', $wpdb->esc_like( $query ) . '%', $offset, self::SEARCH_PAGE_SIZE + 1 );
+
+		return $wpdb->get_results( $sql ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Every part of $where went through prepare().
 	}
 
 	/**

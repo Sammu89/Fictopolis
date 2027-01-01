@@ -7,3 +7,20 @@
 /docs/*.md export-ignore
 /docs/backend/*.md export-ignore
 /docs/backend/shortcodes.md -export-ignore
+
+# The archives that GitHub makes have only the plugin, as in the zip of the release
+/* export-ignore
+/assets -export-ignore
+/changelog.txt -export-ignore
+/database -export-ignore
+/docs -export-ignore
+/fictopolis.php -export-ignore
+/github-updater -export-ignore
+/includes -export-ignore
+/languages -export-ignore
+/license.txt -export-ignore
+/readme.txt -export-ignore
+/templates -export-ignore
+/docs/faq.md export-ignore
+/docs/statistics-privacy.md export-ignore
+/docs/statistics-terms.md export-ignore

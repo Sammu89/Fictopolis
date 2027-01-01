@@ -225,7 +225,7 @@ class Fictop_Health {
 		<div class="fictop-panel <?php echo $problems ? 'fictop-panel--problem' : 'fictop-panel--good'; ?>">
 			<?php if ( ! $problems ) : ?>
 				<div class="fictop-panel-title">
-					<h2><?php isset( $_GET['repaired'] ) ? esc_html_e( 'Done. Everything is working', 'fictopolis' ) : esc_html_e( 'Everything is working', 'fictopolis' ); ?></h2>
+					<h2><?php isset( $_GET['repaired'] ) ? esc_html_e( 'Done. Everything is working', 'fictopolis' ) : esc_html_e( 'Everything is working', 'fictopolis' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses what shows. ?></h2>
 					<p><?php esc_html_e( 'If there is a problem, it shows here with a button to fix it.', 'fictopolis' ); ?></p>
 				</div>
 			<?php endif; ?>
@@ -271,7 +271,11 @@ class Fictop_Health {
 			}
 			$text = __( 'Please run the setup wizard to configure and activate the plugin.', 'fictopolis' );
 			$link = array( 'fictop-setup-wizard', __( 'Run Setup Wizard', 'fictopolis' ) );
-		} elseif ( array_filter( self::get_problems(), static function ( $problem ) { return ! isset( $problem['link'] ); } ) ) {
+		} elseif ( array_filter(
+			self::get_problems(),
+			static function ( $problem ) {
+				return ! isset( $problem['link'] ); }
+		) ) {
 			$text = __( 'Something on the site is not working.', 'fictopolis' );
 			$link = array( 'fictopolis', __( 'See the problem', 'fictopolis' ) );
 		} else {

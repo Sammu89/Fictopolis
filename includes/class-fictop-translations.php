@@ -79,12 +79,12 @@ class Fictop_Translations {
 				'callback'            => array( __CLASS__, 'handle_story_search' ),
 				'permission_callback' => array( __CLASS__, 'can_search' ),
 				'args'                => array(
-					'q'        => array(
+					'q'                   => array(
 						'type'     => 'string',
 						'required' => false,
 						'default'  => '',
 					),
-					'story_id' => array(
+					'story_id'            => array(
 						'type'     => 'integer',
 						'required' => false,
 						'default'  => 0,
@@ -94,7 +94,7 @@ class Fictop_Translations {
 						'required' => false,
 						'default'  => 0,
 					),
-					'limit'    => array(
+					'limit'               => array(
 						'type'    => 'integer',
 						'default' => 20,
 					),
@@ -141,10 +141,10 @@ class Fictop_Translations {
 	 * @return WP_REST_Response
 	 */
 	public static function handle_story_search( $request ) {
-		$query_text = trim( (string) $request->get_param( 'q' ) );
-		$story_id   = absint( $request->get_param( 'story_id' ) );
+		$query_text          = trim( (string) $request->get_param( 'q' ) );
+		$story_id            = absint( $request->get_param( 'story_id' ) );
 		$current_language_id = absint( $request->get_param( 'current_language_id' ) );
-		$limit      = min( 50, max( 1, absint( $request->get_param( 'limit' ) ) ) );
+		$limit               = min( 50, max( 1, absint( $request->get_param( 'limit' ) ) ) );
 
 		$current_user_id = get_current_user_id();
 
@@ -157,7 +157,7 @@ class Fictop_Translations {
 		}
 
 		// Get current group members (if any) to identify already-linked stories
-		$current_group_id   = self::get_group_id( $story_id );
+		$current_group_id       = self::get_group_id( $story_id );
 		$current_group_lang_ids = array();
 		if ( $story_id && $current_group_id ) {
 			$group_stories = self::get_group_stories( $current_group_id );
@@ -182,7 +182,7 @@ class Fictop_Translations {
 			'order'          => 'ASC',
 		);
 		if ( $story_id ) {
-			$args['post__not_in'] = array( $story_id );
+			$args['post__not_in'] = array( $story_id ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- It only leaves out the story itself.
 		}
 
 		if ( ! empty( $query_text ) ) {
@@ -193,7 +193,11 @@ class Fictop_Translations {
 		$results = array();
 
 		if ( $query->have_posts() ) {
-			while ( $query->have_posts() && count( $results ) < $limit ) {
+			while ( $query->have_posts() ) {
+				if ( count( $results ) >= $limit ) {
+					break;
+				}
+
 				$query->the_post();
 				$sid = get_the_ID();
 
@@ -236,14 +240,14 @@ class Fictop_Translations {
 				}
 
 				$results[] = array(
-					'id'             => $sid,
-					'title'          => get_the_title( $sid ),
-					'label'          => get_the_title( $sid ) . ' - ' . $lang_label,
-					'language_id'    => $lang_id,
-					'language_name'  => $lang['name'],
+					'id'              => $sid,
+					'title'           => get_the_title( $sid ),
+					'label'           => get_the_title( $sid ) . ' - ' . $lang_label,
+					'language_id'     => $lang_id,
+					'language_name'   => $lang['name'],
 					'language_native' => $lang['native_name'],
-					'language_slug'  => $lang['slug'],
-					'language_label' => $lang_label,
+					'language_slug'   => $lang['slug'],
+					'language_label'  => $lang_label,
 				);
 			}
 			wp_reset_postdata();
@@ -291,8 +295,8 @@ class Fictop_Translations {
 		$fandom_ids       = array();
 		$fandoms          = array();
 		if ( class_exists( 'Fictop_Fandoms' ) && Fictop_Fandoms::is_enabled() ) {
-			$fandom_ids = Fictop_Fandoms::get_story_fandom_ids( $source_story_id );
-			$fandom_ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $fandom_ids ) ) ) );
+			$fandom_ids  = Fictop_Fandoms::get_story_fandom_ids( $source_story_id );
+			$fandom_ids  = array_values( array_unique( array_filter( array_map( 'absint', (array) $fandom_ids ) ) ) );
 			$fandom_rows = Fictop_Fandoms::get_story_fandom_labels( $source_story_id, true );
 			foreach ( (array) $fandom_rows as $row ) {
 				$fandom_id = absint( $row['id'] ?? 0 );
@@ -348,11 +352,10 @@ class Fictop_Translations {
 		}
 
 		global $wpdb;
-		$table = self::get_translations_table();
 
 		$group_id = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT group_id FROM {$table} WHERE story_id = %d LIMIT 1",
+				"SELECT group_id FROM {$wpdb->prefix}fictop_story_translations WHERE story_id = %d LIMIT 1",
 				$story_id
 			)
 		);
@@ -374,11 +377,10 @@ class Fictop_Translations {
 		}
 
 		global $wpdb;
-		$table = self::get_translations_table();
 
 		$results = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT story_id FROM {$table} WHERE group_id = %d",
+				"SELECT story_id FROM {$wpdb->prefix}fictop_story_translations WHERE group_id = %d",
 				$group_id
 			)
 		);
@@ -409,7 +411,7 @@ class Fictop_Translations {
 		}
 
 		$group_stories = self::get_group_stories( $group_id );
-		$siblings = array();
+		$siblings      = array();
 
 		foreach ( $group_stories as $sibling_id ) {
 			if ( $sibling_id === $story_id ) {
@@ -421,7 +423,7 @@ class Fictop_Translations {
 				continue;
 			}
 
-			$lang = Fictop_Languages::get_story_language( $sibling_id );
+			$lang       = Fictop_Languages::get_story_language( $sibling_id );
 			$lang_label = '';
 			$lang_slug  = '';
 			if ( $lang ) {
@@ -433,13 +435,13 @@ class Fictop_Translations {
 			}
 
 			$siblings[] = array(
-				'story_id'       => $sibling_id,
-				'title'          => get_the_title( $sibling_id ),
-				'permalink'      => get_permalink( $sibling_id ),
-				'post_status'    => (string) $sibling_post->post_status,
-				'language_label' => $lang_label,
-				'language_slug'  => $lang_slug,
-				'language_name'  => $lang ? $lang['name'] : '',
+				'story_id'        => $sibling_id,
+				'title'           => get_the_title( $sibling_id ),
+				'permalink'       => get_permalink( $sibling_id ),
+				'post_status'     => (string) $sibling_post->post_status,
+				'language_label'  => $lang_label,
+				'language_slug'   => $lang_slug,
+				'language_name'   => $lang ? $lang['name'] : '',
 				'language_native' => $lang ? $lang['native_name'] : '',
 			);
 		}
@@ -505,12 +507,12 @@ class Fictop_Translations {
 
 		$matched_chapter_ids = get_posts(
 			array(
-				'post_type'      => 'fictopolis_chapter',
-				'post_parent__in'=> $sibling_story_ids,
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'meta_query'     => array(
+				'post_type'       => 'fictopolis_chapter',
+				'post_parent__in' => $sibling_story_ids,
+				'post_status'     => 'publish',
+				'posts_per_page'  => -1,
+				'fields'          => 'ids',
+				'meta_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of a few translations of one story.
 					'relation' => 'AND',
 					array(
 						'key'   => '_fictop_chapter_type',
@@ -550,7 +552,7 @@ class Fictop_Translations {
 				continue;
 			}
 			$matched_chapter_id = $chapter_by_story[ $sibling_story_id ];
-			$results[] = array(
+			$results[]          = array(
 				'story_id'       => $sibling_story_id,
 				'chapter_id'     => $matched_chapter_id,
 				'permalink'      => get_permalink( $matched_chapter_id ),
@@ -584,10 +586,10 @@ class Fictop_Translations {
 
 		$linked_story_ids = array_map( 'absint', array_filter( (array) $linked_story_ids ) );
 		$current_user_id  = get_current_user_id();
-		$group_id_before = self::get_group_id( $story_id );
+		$group_id_before  = self::get_group_id( $story_id );
 
 		// Get current siblings
-		$current_siblings = self::get_translation_siblings( $story_id, false );
+		$current_siblings    = self::get_translation_siblings( $story_id, false );
 		$current_sibling_ids = wp_list_pluck( $current_siblings, 'story_id' );
 		$current_sibling_ids = array_map( 'absint', $current_sibling_ids );
 
@@ -660,7 +662,7 @@ class Fictop_Translations {
 			return array();
 		}
 
-		$payload = self::get_story_classification_payload( $source_story_id );
+		$payload             = self::get_story_classification_payload( $source_story_id );
 		$refreshed_story_ids = array( $source_story_id );
 
 		foreach ( $group_story_ids as $target_story_id ) {
@@ -736,8 +738,22 @@ class Fictop_Translations {
 			// Neither has a group - create new group
 			$new_group_id = self::get_next_group_id();
 
-			$wpdb->insert( $table, array( 'group_id' => $new_group_id, 'story_id' => $story_a_id ), array( '%d', '%d' ) );
-			$wpdb->insert( $table, array( 'group_id' => $new_group_id, 'story_id' => $story_b_id ), array( '%d', '%d' ) );
+			$wpdb->insert(
+				$table,
+				array(
+					'group_id' => $new_group_id,
+					'story_id' => $story_a_id,
+				),
+				array( '%d', '%d' )
+			);
+			$wpdb->insert(
+				$table,
+				array(
+					'group_id' => $new_group_id,
+					'story_id' => $story_b_id,
+				),
+				array( '%d', '%d' )
+			);
 
 		} elseif ( $group_a && ! $group_b ) {
 			// A has group, B doesn't - validate language not duplicate in group
@@ -745,7 +761,14 @@ class Fictop_Translations {
 			if ( is_wp_error( $error ) ) {
 				return $error;
 			}
-			$wpdb->insert( $table, array( 'group_id' => $group_a, 'story_id' => $story_b_id ), array( '%d', '%d' ) );
+			$wpdb->insert(
+				$table,
+				array(
+					'group_id' => $group_a,
+					'story_id' => $story_b_id,
+				),
+				array( '%d', '%d' )
+			);
 
 		} elseif ( ! $group_a && $group_b ) {
 			// B has group, A doesn't - validate language not duplicate in group
@@ -753,7 +776,14 @@ class Fictop_Translations {
 			if ( is_wp_error( $error ) ) {
 				return $error;
 			}
-			$wpdb->insert( $table, array( 'group_id' => $group_b, 'story_id' => $story_a_id ), array( '%d', '%d' ) );
+			$wpdb->insert(
+				$table,
+				array(
+					'group_id' => $group_b,
+					'story_id' => $story_a_id,
+				),
+				array( '%d', '%d' )
+			);
 
 		} else {
 			// Both have different groups - merge: move all from group_b into group_a
@@ -908,7 +938,7 @@ class Fictop_Translations {
 			$genre_ids = array();
 		}
 
-		$warning_ids = array();
+		$warning_ids      = array();
 		$warnings_enabled = class_exists( 'Fictop_Settings' ) ? Fictop_Settings::get_setting( 'enable_warnings', true ) : true;
 		if ( $warnings_enabled && class_exists( 'Fictop_Warnings' ) && method_exists( 'Fictop_Warnings', 'get_story_warning_ids' ) ) {
 			$warning_ids = Fictop_Warnings::get_story_warning_ids( $story_id );
@@ -993,9 +1023,8 @@ class Fictop_Translations {
 	 */
 	private static function get_next_group_id() {
 		global $wpdb;
-		$table = self::get_translations_table();
 
-		$max = $wpdb->get_var( "SELECT COALESCE(MAX(group_id), 0) FROM {$table}" );
+		$max = $wpdb->get_var( "SELECT COALESCE(MAX(group_id), 0) FROM {$wpdb->prefix}fictop_story_translations" );
 
 		return absint( $max ) + 1;
 	}

@@ -113,7 +113,13 @@ class Fictop_Start_Admin {
 					<p><?php esc_html_e( 'There are no reports, comments or messages to answer.', 'fictopolis' ); ?></p>
 				<?php endif; ?>
 			</div>
-			<?php foreach ( array_filter( $rows, static function ( $row ) { return $row['count'] > 0; } ) as $row ) : ?>
+			<?php
+			foreach ( array_filter(
+				$rows,
+				static function ( $row ) {
+					return $row['count'] > 0; }
+			) as $row ) :
+				?>
 				<div class="fictop-option">
 					<div class="fictop-option-text">
 						<strong><?php echo esc_html( sprintf( $row['label'], number_format_i18n( $row['count'] ) ) ); ?></strong>

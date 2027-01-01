@@ -5,7 +5,7 @@ Tags: fanfiction, stories, writing, community, archive
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.121
+Stable tag: 1.0.122
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -260,6 +260,10 @@ The plugin stores what members write and what readers do on the site, such as fo
 * Figtree, Gabarito, IBM Plex Sans and Newsreader fonts, SIL Open Font License. The licences are in `assets/fonts`.
 
 == Changelog ==
+
+= 1.0.122 =
+* The code was cleaned to follow the coding rules of WordPress. Nothing changes in how the plugin works.
+* Fixed: the count of pending reports on sites that use SQLite, such as WordPress Playground.
 
 = 1.0.121 =
 * Important: the shortcodes now start with "fictopolis-" instead of "fic-". Change them in the pages, widgets and layouts where you wrote them yourself.

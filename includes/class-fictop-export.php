@@ -227,8 +227,7 @@ class Fictop_Export {
 	 * @return array{finished:bool,done:int,total:int}|WP_Error
 	 */
 	public static function advance( $path, $seconds = null ) {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions -- A file of this class.
-		$state = json_decode( (string) file_get_contents( $path . '.state' ), true );
+		$state = json_decode( (string) file_get_contents( $path . '.state' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A private file of this class. The result is checked.
 		if ( ! is_array( $state ) ) {
 			return self::get_write_error();
 		}
@@ -287,12 +286,12 @@ class Fictop_Export {
 	public static function get_story_ids( $args = array() ) {
 		return get_posts(
 			$args + array(
-				'post_type'        => 'fictopolis_story',
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-				'posts_per_page'   => -1,
-				'fields'           => 'ids',
-				'orderby'          => 'ID',
-				'order'            => 'ASC',
+				'post_type'      => 'fictopolis_story',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
 			)
 		);
 	}
@@ -321,7 +320,7 @@ class Fictop_Export {
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $name ) . '"' );
 		header( 'Content-Length: ' . filesize( $path ) );
 		header( 'X-Content-Type-Options: nosniff' );
-		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- Sends a private file of the server, piece by piece.
 		wp_delete_file( $path );
 		exit;
 	}
@@ -410,8 +409,7 @@ class Fictop_Export {
 		);
 		// Under another name first, because the server may stop in the middle.
 		$path = $this->path . '.state';
-		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- The result is checked.
-		if ( @file_put_contents( $path . '.new', $state ) !== strlen( $state ) || ! @rename( $path . '.new', $path ) ) {
+		if ( @file_put_contents( $path . '.new', $state ) !== strlen( $state ) || ! @rename( $path . '.new', $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.WP.AlternativeFunctions.rename_rename -- A private file of this class. The result is checked.
 			wp_delete_file( $path . '.new' );
 			throw new RuntimeException( 'write_error' );
 		}
@@ -469,7 +467,7 @@ class Fictop_Export {
 				$this->clock->next();
 				$this->add_json( 'stories/' . $story_id . '.json', $data );
 			}
-			$this->done['stories']++;
+			++$this->done['stories'];
 			$this->save_sometimes();
 			if ( 0 === $this->done['stories'] % 50 ) {
 				wp_cache_flush_runtime();
@@ -491,7 +489,8 @@ class Fictop_Export {
 
 		// The last, because comments and collections add accounts.
 		$groups = $is_content ? array_chunk( array_keys( $this->user_ids ), self::USERS_PER_FILE ) : array();
-		while ( $this->done['users'] < count( $groups ) ) {
+		$total  = count( $groups );
+		while ( $this->done['users'] < $total ) {
 			$number = $this->done['users'] + 1;
 			$users  = $this->get_users( $groups[ $number - 1 ] );
 			$this->clock->next();
@@ -571,12 +570,12 @@ class Fictop_Export {
 
 		$chapters = get_posts(
 			array(
-				'post_type'        => 'fictopolis_chapter',
-				'post_parent'      => $story_id,
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-				'posts_per_page'   => -1,
-				'orderby'          => 'ID',
-				'order'            => 'ASC',
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'posts_per_page' => -1,
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
 			)
 		);
 		foreach ( $chapters as $chapter ) {
@@ -652,8 +651,7 @@ class Fictop_Export {
 	private function get_classification( $story_id ) {
 		global $wpdb;
 
-		$prefix = $wpdb->prefix . 'fictop_';
-		$terms  = array();
+		$terms = array();
 		foreach ( array( 'fictopolis_genre', 'fictopolis_status' ) as $taxonomy ) {
 			$terms[ $taxonomy ] = array();
 			foreach ( wp_get_post_terms( $story_id, $taxonomy ) as $term ) {
@@ -665,9 +663,8 @@ class Fictop_Export {
 			}
 		}
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$custom = array();
-		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT x.slug AS taxonomy, t.slug, t.name FROM {$prefix}story_custom_terms r JOIN {$prefix}custom_terms t ON t.id = r.term_id JOIN {$prefix}custom_taxonomies x ON x.id = t.taxonomy_id WHERE r.story_id = %d ORDER BY t.id", $story_id ), ARRAY_A );
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT x.slug AS taxonomy, t.slug, t.name FROM {$wpdb->prefix}fictop_story_custom_terms r JOIN {$wpdb->prefix}fictop_custom_terms t ON t.id = r.term_id JOIN {$wpdb->prefix}fictop_custom_taxonomies x ON x.id = t.taxonomy_id WHERE r.story_id = %d ORDER BY t.id", $story_id ), ARRAY_A );
 		foreach ( $rows as $row ) {
 			$custom[ $row['taxonomy'] ][] = array(
 				'slug' => $row['slug'],
@@ -679,15 +676,14 @@ class Fictop_Export {
 			'genres'         => $terms['fictopolis_genre'],
 			'status'         => $terms['fictopolis_status'] ? $terms['fictopolis_status'][0] : null,
 			'original'       => (bool) get_post_meta( $story_id, Fictop_Fandoms::META_ORIGINAL, true ),
-			'fandoms'        => $wpdb->get_results( $wpdb->prepare( "SELECT t.slug, t.name FROM {$prefix}story_fandoms r JOIN {$prefix}fandoms t ON t.id = r.fandom_id WHERE r.story_id = %d ORDER BY t.id", $story_id ), ARRAY_A ),
-			'warnings'       => $wpdb->get_results( $wpdb->prepare( "SELECT t.slug, t.name FROM {$prefix}story_warnings r JOIN {$prefix}warnings t ON t.id = r.warning_id WHERE r.story_id = %d ORDER BY t.id", $story_id ), ARRAY_A ),
-			'language'       => $wpdb->get_row( $wpdb->prepare( "SELECT t.slug, t.name FROM {$prefix}story_languages r JOIN {$prefix}languages t ON t.id = r.language_id WHERE r.story_id = %d", $story_id ), ARRAY_A ),
+			'fandoms'        => $wpdb->get_results( $wpdb->prepare( "SELECT t.slug, t.name FROM {$wpdb->prefix}fictop_story_fandoms r JOIN {$wpdb->prefix}fictop_fandoms t ON t.id = r.fandom_id WHERE r.story_id = %d ORDER BY t.id", $story_id ), ARRAY_A ),
+			'warnings'       => $wpdb->get_results( $wpdb->prepare( "SELECT t.slug, t.name FROM {$wpdb->prefix}fictop_story_warnings r JOIN {$wpdb->prefix}fictop_warnings t ON t.id = r.warning_id WHERE r.story_id = %d ORDER BY t.id", $story_id ), ARRAY_A ),
+			'language'       => $wpdb->get_row( $wpdb->prepare( "SELECT t.slug, t.name FROM {$wpdb->prefix}fictop_story_languages r JOIN {$wpdb->prefix}fictop_languages t ON t.id = r.language_id WHERE r.story_id = %d", $story_id ), ARRAY_A ),
 			'custom'         => (object) $custom,
 			'visible_tags'   => array_values( array_filter( (array) get_post_meta( $story_id, FICTOP_META_VISIBLE_TAGS, true ) ) ),
 			'invisible_tags' => array_values( array_filter( (array) get_post_meta( $story_id, FICTOP_META_INVISIBLE_TAGS, true ) ) ),
 			'age'            => (string) get_post_meta( $story_id, '_fictop_age_rating', true ),
 		);
-		// phpcs:enable
 
 		return $data;
 	}
@@ -720,8 +716,7 @@ class Fictop_Export {
 	private function get_stats( $table, $id_column, $view_column, $post_id ) {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT {$view_column} AS views, likes_total, dislikes_total, rating_sum_total, rating_count_total FROM {$wpdb->prefix}{$table} WHERE {$id_column} = %d", $post_id ) );
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT {$view_column} AS views, likes_total, dislikes_total, rating_sum_total, rating_count_total FROM {$wpdb->prefix}{$table} WHERE {$id_column} = %d", $post_id ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The table and the columns are fixed names of the plugin.
 
 		return array(
 			'views'        => $row ? (int) $row->views : 0,
@@ -820,9 +815,8 @@ class Fictop_Export {
 		global $wpdb;
 
 		foreach ( array_chunk( array_map( 'absint', $story_ids ), 500 ) as $chunk ) {
-			$ids = implode( ',', $chunk );
-			// phpcs:ignore WordPress.DB.PreparedSQL -- The IDs are integers.
-			$user_ids = $wpdb->get_col( "SELECT post_author FROM {$wpdb->posts} WHERE ID IN ({$ids}) OR ( post_parent IN ({$ids}) AND post_type = 'fictopolis_chapter' ) UNION SELECT user_id FROM {$wpdb->prefix}fictop_coauthors WHERE status = 'accepted' AND story_id IN ({$ids})" );
+			$ids             = implode( ',', $chunk );
+			$user_ids        = $wpdb->get_col( "SELECT post_author FROM {$wpdb->posts} WHERE ID IN ({$ids}) OR ( post_parent IN ({$ids}) AND post_type = 'fictopolis_chapter' ) UNION SELECT user_id FROM {$wpdb->prefix}fictop_coauthors WHERE status = 'accepted' AND story_id IN ({$ids})" ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only whole numbers are joined to the query, all through absint().
 			$this->user_ids += array_fill_keys( array_filter( array_map( 'intval', $user_ids ) ), true );
 		}
 	}
@@ -914,20 +908,19 @@ class Fictop_Export {
 	 * Get the series or collections with exported stories
 	 *
 	 * @since 2.15.0
-	 * @param string          $class     Fictop_Series or Fictop_Collections.
+	 * @param string          $list_class     Fictop_Series or Fictop_Collections.
 	 * @param string          $status    Status of the stories that are in the list.
 	 * @param array<int,bool> $exported  Exported stories, as keys.
 	 * @param int             $author_id Only the lists of this user, 0 for all.
 	 * @return array
 	 */
-	private function get_story_lists( $class, $status, $exported, $author_id ) {
+	private function get_story_lists( $list_class, $status, $exported, $author_id ) {
 		global $wpdb;
 
-		$table   = $wpdb->prefix . $class::TABLE;
-		$column  = $class::LIST_COLUMN;
+		$table   = $wpdb->prefix . $list_class::TABLE;
+		$column  = $list_class::LIST_COLUMN;
 		$stories = array();
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT {$column} AS list_id, story_id FROM {$table} WHERE status = %s ORDER BY {$column}, position, id", $status ) ) as $row ) {
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT {$column} AS list_id, story_id FROM {$table} WHERE status = %s ORDER BY {$column}, position, id", $status ) ) as $row ) { // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The table and the columns are fixed names of the plugin.
 			if ( isset( $exported[ (int) $row->story_id ] ) ) {
 				$stories[ (int) $row->list_id ][] = (int) $row->story_id;
 			}
@@ -936,14 +929,14 @@ class Fictop_Export {
 		$data = array();
 		foreach ( $stories as $list_id => $story_ids ) {
 			$post = get_post( $list_id );
-			if ( ! $post || $class::POST_TYPE !== $post->post_type || ! in_array( $post->post_status, array( 'publish', 'private' ), true ) ) {
+			if ( ! $post || $list_class::POST_TYPE !== $post->post_type || ! in_array( $post->post_status, array( 'publish', 'private' ), true ) ) {
 				continue;
 			}
 			if ( $author_id && $author_id !== (int) $post->post_author ) {
 				continue;
 			}
 			// A collection is personal, so it only goes with the account of its owner.
-			if ( Fictop_Collections::class === $class && ! $this->exports_user( $post->post_author ) ) {
+			if ( Fictop_Collections::class === $list_class && ! $this->exports_user( $post->post_author ) ) {
 				continue;
 			}
 

@@ -27,8 +27,5 @@ function fictop_get_validation_error_heading( $type = 'story' ) {
 	}
 	return __( 'Story cannot be made visible due to the following issues:', 'fictopolis' );
 }
-?>
 
-<?php
 fictop_enqueue_script( 'fictopolis-form-modals', array( 'wp-i18n' ) );
-?>

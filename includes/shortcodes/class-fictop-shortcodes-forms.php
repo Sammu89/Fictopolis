@@ -73,7 +73,7 @@ class Fictop_Shortcodes_Forms {
 		);
 
 		// The page that sent the visitor here comes first.
-		$redirect_to = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$redirect_to = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only the page to open after the login, and it must be of this site.
 		if ( '' === $redirect_to ) {
 			$redirect_to = ! empty( $atts['redirect'] ) ? $atts['redirect'] : Fictop_Account_Pages::get_start_url();
 		}
@@ -97,7 +97,7 @@ class Fictop_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="username"
-						value="<?php echo isset( $_POST['fictop_username'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_username'] ) ) ) : ''; ?>"
+						value="<?php echo isset( $_POST['fictop_username'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_username'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 				</div>
 
@@ -155,10 +155,9 @@ class Fictop_Shortcodes_Forms {
 	 * [fictopolis-register-form]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Registration form HTML.
 	 */
-	public static function register_form( $atts ) {
+	public static function register_form() {
 		// If user is already logged in, show message
 		if ( is_user_logged_in() ) {
 			return '<div class="fictop-message fictop-message-info" role="status"><div class="fictop-message-content">' .
@@ -195,7 +194,7 @@ class Fictop_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="username"
-						value="<?php echo isset( $_POST['fictop_reg_username'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reg_username'] ) ) ) : ''; ?>"
+						value="<?php echo isset( $_POST['fictop_reg_username'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reg_username'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 					<p class="fictop-field-description"><?php esc_html_e( 'Username cannot be changed later.', 'fictopolis' ); ?></p>
 				</div>
@@ -213,7 +212,7 @@ class Fictop_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="email"
-						value="<?php echo isset( $_POST['fictop_reg_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reg_email'] ) ) ) : ''; ?>"
+						value="<?php echo isset( $_POST['fictop_reg_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reg_email'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 					<p class="fictop-field-description"><?php esc_html_e( 'We will send a link to this address so that you can choose your password.', 'fictopolis' ); ?></p>
 				</div>
@@ -228,7 +227,7 @@ class Fictop_Shortcodes_Forms {
 						id="fictop_reg_display_name"
 						class="fictop-input"
 						autocomplete="name"
-						value="<?php echo isset( $_POST['fictop_reg_display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reg_display_name'] ) ) ) : ''; ?>"
+						value="<?php echo isset( $_POST['fictop_reg_display_name'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reg_display_name'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 					<p class="fictop-field-description"><?php esc_html_e( 'If left empty, your username will be used.', 'fictopolis' ); ?></p>
 				</div>
@@ -243,13 +242,13 @@ class Fictop_Shortcodes_Forms {
 						class="fictop-textarea"
 						rows="4"
 						maxlength="3000"
-					><?php echo isset( $_POST['fictop_reg_bio'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['fictop_reg_bio'] ) ) ) : ''; ?></textarea>
+					><?php echo isset( $_POST['fictop_reg_bio'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['fictop_reg_bio'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?></textarea>
 					<p class="fictop-field-description"><?php esc_html_e( 'Plain text only, max 3000 characters.', 'fictopolis' ); ?></p>
 				</div>
 
 				<?php
 				/** This action is documented in wp-login.php */
-				do_action( 'register_form' );
+				do_action( 'register_form' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- An action of WordPress, for other plugins.
 				?>
 
 				<input type="hidden" name="fictop_register_submit" value="1" />
@@ -274,10 +273,9 @@ class Fictop_Shortcodes_Forms {
 	 * [fictopolis-password-reset-form]
 	 *
 	 * @since 1.0.0
-	 * @param array $atts Shortcode attributes.
 	 * @return string Password reset form HTML.
 	 */
-	public static function password_reset_form( $atts ) {
+	public static function password_reset_form() {
 		// The visitor opened the link of the email
 		if ( Fictop_Account_Pages::get_password_user() instanceof WP_User ) {
 			return self::new_password_form();
@@ -309,7 +307,7 @@ class Fictop_Shortcodes_Forms {
 						required
 						aria-required="true"
 						autocomplete="email"
-						value="<?php echo isset( $_POST['fictop_reset_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reset_email'] ) ) ) : ''; ?>"
+						value="<?php echo isset( $_POST['fictop_reset_email'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['fictop_reset_email'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only shows again what the person sent. ?>"
 					/>
 					<p class="fictop-field-description"><?php esc_html_e( 'Enter your email address and we will send you instructions to reset your password.', 'fictopolis' ); ?></p>
 				</div>
@@ -361,31 +359,30 @@ class Fictop_Shortcodes_Forms {
 	 *
 	 * @since 1.0.0
 	 * @since 2.0.0 Updated to use new rating system with browser fingerprinting
-	 * @param array $atts Shortcode attributes.
 	 * @return string Chapter rating form HTML.
 	 */
-	public static function chapter_rating_form( $atts ) {
+	public static function chapter_rating_form() {
 		$chapter_id = Fictop_Shortcodes::get_current_chapter_id();
 
 		if ( ! $chapter_id ) {
 			return '';
 		}
 
-		$chapter = get_post( $chapter_id );
-		$story_id = $chapter ? absint( $chapter->post_parent ) : 0;
-		$rating_stats = Fictop_Interactions::get_chapter_stats( $chapter_id );
-		$avg_rating = isset( $rating_stats['rating_avg'] ) ? floatval( $rating_stats['rating_avg'] ) : 0.0;
+		$chapter       = get_post( $chapter_id );
+		$story_id      = $chapter ? absint( $chapter->post_parent ) : 0;
+		$rating_stats  = Fictop_Interactions::get_chapter_stats( $chapter_id );
+		$avg_rating    = isset( $rating_stats['rating_avg'] ) ? floatval( $rating_stats['rating_avg'] ) : 0.0;
 		$total_ratings = isset( $rating_stats['rating_count'] ) ? absint( $rating_stats['rating_count'] ) : 0;
 
 		ob_start();
 		?>
 		<div class="fictop-rating-widget" data-story-id="<?php echo esc_attr( $story_id ); ?>" data-chapter-id="<?php echo esc_attr( $chapter_id ); ?>" data-avg="<?php echo esc_attr( $avg_rating ); ?>" data-count="<?php echo esc_attr( $total_ratings ); ?>">
-			<?php echo Fictop_Interactions::get_stars_html( $avg_rating, fictop_current_user_can_vote(), 'medium' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo Fictop_Interactions::get_stars_html( $avg_rating, fictop_current_user_can_vote(), 'medium' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 			<div class="fictop-rating-info">
 				<span class="fictop-rating-average"><?php echo esc_html( number_format_i18n( $avg_rating, 1 ) ); ?></span>
 				<span class="fictop-rating-count">
 					<?php
-					if ( $total_ratings === 0 ) {
+					if ( 0 === $total_ratings ) {
 						esc_html_e( '(No ratings yet)', 'fictopolis' );
 					} else {
 						printf(
@@ -439,8 +436,8 @@ class Fictop_Shortcodes_Forms {
 		$username = isset( $_POST['fictop_username'] ) ? sanitize_text_field( wp_unslash( $_POST['fictop_username'] ) ) : '';
 		// Not unslashed, because WordPress also saves and checks passwords with the slashes
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaning a password would change it, and it only goes to wp_signon().
-		$password = isset( $_POST['fictop_password'] ) ? $_POST['fictop_password'] : '';
-		$remember = isset( $_POST['fictop_remember'] ) ? true : false;
+		$password    = isset( $_POST['fictop_password'] ) ? $_POST['fictop_password'] : '';
+		$remember    = isset( $_POST['fictop_remember'] ) ? true : false;
 		$redirect_to = isset( $_POST['fictop_redirect_to'] ) ? esc_url_raw( wp_unslash( $_POST['fictop_redirect_to'] ) ) : home_url();
 
 		// Validate
@@ -477,7 +474,7 @@ class Fictop_Shortcodes_Forms {
 	public static function show_register_recaptcha() {
 		if ( fictop_has_recaptcha_keys() ) {
 			// The WordPress form is narrower than the normal box
-			echo '<div class="fictop-form-field">' . fictop_get_recaptcha_field( did_action( 'login_init' ) ? 'compact' : 'normal' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<div class="fictop-form-field">' . fictop_get_recaptcha_field( did_action( 'login_init' ) ? 'compact' : 'normal' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fictop_get_recaptcha_field() escapes it.
 		}
 	}
 
@@ -490,7 +487,7 @@ class Fictop_Shortcodes_Forms {
 	 */
 	public static function validate_register_recaptcha( $errors ) {
 		if ( fictop_has_recaptcha_keys() && ! $errors->has_errors() ) {
-			$verified = fictop_verify_recaptcha( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$verified = fictop_verify_recaptcha( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The registration form of WordPress has no nonce. reCAPTCHA checks who sends it.
 			if ( is_wp_error( $verified ) ) {
 				$errors->add( $verified->get_error_code(), $verified->get_error_message() );
 			}
@@ -672,10 +669,8 @@ class Fictop_Shortcodes_Forms {
 		}
 
 		// Not unslashed, because WordPress also saves and checks passwords with the slashes
-		// phpcs:disable WordPress.Security.ValidatedSanitizedInput
-		$password = isset( $_POST['fictop_new_password'] ) ? (string) $_POST['fictop_new_password'] : '';
-		$repeated = isset( $_POST['fictop_new_password_repeat'] ) ? (string) $_POST['fictop_new_password_repeat'] : '';
-		// phpcs:enable
+		$password = isset( $_POST['fictop_new_password'] ) ? (string) $_POST['fictop_new_password'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cleaning a password would change it, and WordPress also saves it with the slashes.
+		$repeated = isset( $_POST['fictop_new_password_repeat'] ) ? (string) $_POST['fictop_new_password_repeat'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cleaning a password would change it, and WordPress also saves it with the slashes.
 
 		$errors  = new WP_Error();
 		$message = Fictop_Account_Pages::get_password_error( $password, $repeated );
@@ -684,7 +679,7 @@ class Fictop_Shortcodes_Forms {
 		}
 
 		/** This action is documented in wp-login.php */
-		do_action( 'validate_password_reset', $errors, $user );
+		do_action( 'validate_password_reset', $errors, $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- An action of WordPress, for other plugins.
 
 		if ( $errors->has_errors() ) {
 			foreach ( $errors->get_error_messages() as $error ) {

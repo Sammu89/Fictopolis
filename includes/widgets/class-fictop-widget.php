@@ -64,7 +64,7 @@ abstract class Fictop_Widget extends WP_Widget {
 	 * @param array $settings Settings.
 	 * @return string
 	 */
-	protected function get_default_title( $settings ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	protected function get_default_title( $settings ) {
 		return $this->default_title;
 	}
 
@@ -119,12 +119,10 @@ abstract class Fictop_Widget extends WP_Widget {
 		}
 
 		$title = apply_filters( 'widget_title', '' === $settings['title'] ? $this->get_default_title( $settings ) : $settings['title'], $instance, $this->id_base );
-		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup from the theme, and content escaped where it is built.
-		echo $args['before_widget'];
-		echo $args['before_title'] . esc_html( $title ) . $args['after_title'];
-		echo $content;
-		echo $args['after_widget'];
-		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup that the theme gives for its widgets.
+		echo $args['before_title'] . esc_html( $title ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup that the theme gives for its widgets.
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each widget escapes its content where it is built.
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup that the theme gives for its widgets.
 	}
 
 	/**

@@ -269,7 +269,7 @@ class Fictop_Own_Layouts {
 			}
 			$content = wp_kses_post( $layouts[ $page ]['content'] );
 			if ( self::is_complete( $page, $content ) && self::save( $page, sanitize_text_field( $layouts[ $page ]['title'] ), $content, empty( $layouts[ $page ]['published'] ) ? 'draft' : 'publish' ) ) {
-				$count++;
+				++$count;
 			}
 		}
 
@@ -327,12 +327,12 @@ class Fictop_Own_Layouts {
 	/**
 	 * Open the layouts in the block editor, also when a plugin turns it off.
 	 *
-	 * @param bool   $use       Whether to use it.
+	 * @param bool   $use_editor       Whether to use it.
 	 * @param string $post_type Post type.
 	 * @return bool
 	 */
-	public static function use_block_editor( $use, $post_type ) {
-		return self::POST_TYPE === $post_type ? true : $use;
+	public static function use_block_editor( $use_editor, $post_type ) {
+		return self::POST_TYPE === $post_type ? true : $use_editor;
 	}
 
 	/**
@@ -505,14 +505,14 @@ class Fictop_Own_Layouts {
 		}
 
 		$names = array(
-			'fictop-story-hero'       => __( 'Top', 'fictopolis' ),
-			'fictop-chapter-header'   => __( 'Top', 'fictopolis' ),
-			'fictop-profile-header'   => __( 'Top', 'fictopolis' ),
-			'fictop-story-columns'    => __( 'Columns', 'fictopolis' ),
-			'fictop-story-stats'      => __( 'Numbers', 'fictopolis' ),
-			'fictop-story-comments'   => __( 'Comments', 'fictopolis' ),
-			'fictopolis-chapter-content'  => __( 'Chapter text', 'fictopolis' ),
-			'fictop-chapter-comments' => __( 'Comments', 'fictopolis' ),
+			'fictop-story-hero'          => __( 'Top', 'fictopolis' ),
+			'fictop-chapter-header'      => __( 'Top', 'fictopolis' ),
+			'fictop-profile-header'      => __( 'Top', 'fictopolis' ),
+			'fictop-story-columns'       => __( 'Columns', 'fictopolis' ),
+			'fictop-story-stats'         => __( 'Numbers', 'fictopolis' ),
+			'fictop-story-comments'      => __( 'Comments', 'fictopolis' ),
+			'fictopolis-chapter-content' => __( 'Chapter text', 'fictopolis' ),
+			'fictop-chapter-comments'    => __( 'Comments', 'fictopolis' ),
 		);
 		if ( isset( $names[ $element['class'] ] ) ) {
 			$attributes['metadata'] = array( 'name' => $names[ $element['class'] ] );

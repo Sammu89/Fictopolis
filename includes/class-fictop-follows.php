@@ -56,18 +56,24 @@ class Fictop_Follows {
 
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			return array( 'success' => false, 'error' => __( 'Post not found', 'fictopolis' ) );
+			return array(
+				'success' => false,
+				'error'   => __( 'Post not found', 'fictopolis' ),
+			);
 		}
 
 		$result = Fictop_Interactions::toggle_follow( $post_id, $user_id );
 		if ( is_wp_error( $result ) ) {
-			return array( 'success' => false, 'error' => $result->get_error_message() );
+			return array(
+				'success' => false,
+				'error'   => $result->get_error_message(),
+			);
 		}
 
 		self::clear_follow_cache( $post_id, $user_id );
 
 		return array(
-			'success'       => true,
+			'success'     => true,
 			'is_followed' => ! empty( $result['is_followed'] ),
 		);
 	}
@@ -86,12 +92,18 @@ class Fictop_Follows {
 
 		$author = get_userdata( $author_id );
 		if ( ! $author instanceof WP_User ) {
-			return array( 'success' => false, 'error' => __( 'Author not found', 'fictopolis' ) );
+			return array(
+				'success' => false,
+				'error'   => __( 'Author not found', 'fictopolis' ),
+			);
 		}
 
 		$result = Fictop_Interactions::toggle_author_follow( $author_id, $user_id );
 		if ( is_wp_error( $result ) ) {
-			return array( 'success' => false, 'error' => $result->get_error_message() );
+			return array(
+				'success' => false,
+				'error'   => $result->get_error_message(),
+			);
 		}
 
 		delete_transient( 'fictop_follow_stats' );
@@ -167,11 +179,10 @@ class Fictop_Follows {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
 
 		$count = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table}
+				"SELECT COUNT(*) FROM {$wpdb->prefix}fictop_interactions
 				WHERE chapter_id = %d AND interaction_type = 'follow'",
 				$post_id
 			)
@@ -202,16 +213,13 @@ class Fictop_Follows {
 		}
 
 		global $wpdb;
-		$table       = $wpdb->prefix . 'fictop_interactions';
-		$posts_table = $wpdb->posts;
-		$users_table = $wpdb->users;
 
 		if ( 'author' === $follow_type ) {
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT i.chapter_id AS post_id, i.created_at
-					FROM {$table} i
-					INNER JOIN {$users_table} u ON u.ID = i.chapter_id
+					FROM {$wpdb->prefix}fictop_interactions i
+					INNER JOIN {$wpdb->users} u ON u.ID = i.chapter_id
 					WHERE i.user_id = %d
 					  AND i.interaction_type = 'follow_author'
 					ORDER BY i.created_at DESC
@@ -235,8 +243,8 @@ class Fictop_Follows {
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT i.chapter_id AS post_id, i.created_at
-				FROM {$table} i
-				INNER JOIN {$posts_table} p ON p.ID = i.chapter_id
+				FROM {$wpdb->prefix}fictop_interactions i
+				INNER JOIN {$wpdb->posts} p ON p.ID = i.chapter_id
 				WHERE i.user_id = %d
 				  AND i.interaction_type = 'follow'
 				  AND p.post_type = %s
@@ -310,14 +318,12 @@ class Fictop_Follows {
 		}
 
 		global $wpdb;
-		$table       = $wpdb->prefix . 'fictop_interactions';
-		$posts_table = $wpdb->posts;
 
 		if ( 'author' === $follow_type ) {
 			return (int) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT COUNT(*)
-					FROM {$table}
+					FROM {$wpdb->prefix}fictop_interactions
 					WHERE user_id = %d
 					  AND interaction_type = 'follow_author'",
 					$user_id
@@ -330,8 +336,8 @@ class Fictop_Follows {
 		$count = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(*)
-				FROM {$table} i
-				INNER JOIN {$posts_table} p ON p.ID = i.chapter_id
+				FROM {$wpdb->prefix}fictop_interactions i
+				INNER JOIN {$wpdb->posts} p ON p.ID = i.chapter_id
 				WHERE i.user_id = %d
 				  AND i.interaction_type = 'follow'
 				  AND p.post_type = %s
@@ -576,11 +582,10 @@ class Fictop_Follows {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . 'fictop_interactions';
 
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT DISTINCT user_id FROM {$table}
+				"SELECT DISTINCT user_id FROM {$wpdb->prefix}fictop_interactions
 				WHERE chapter_id = %d
 				  AND interaction_type = 'follow_author'
 				  AND user_id > 0
@@ -614,26 +619,24 @@ class Fictop_Follows {
 		}
 		$from = "FROM {$wpdb->prefix}fictop_interactions i INNER JOIN {$wpdb->users} u ON u.ID = i.user_id WHERE {$where} AND i.user_id != {$author_id}";
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Only numbers are joined to the query.
 		$people = array_fill_keys(
 			array_map(
 				'absint',
-				$wpdb->get_col( $wpdb->prepare( "SELECT i.user_id {$from} GROUP BY i.user_id ORDER BY MAX( i.created_at ) DESC, i.user_id DESC LIMIT %d OFFSET %d", $limit, $offset ) )
+				$wpdb->get_col( $wpdb->prepare( "SELECT i.user_id {$from} GROUP BY i.user_id ORDER BY MAX( i.created_at ) DESC, i.user_id DESC LIMIT %d OFFSET %d", $limit, $offset ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only whole numbers are joined to the query, all through absint().
 			),
 			array()
 		);
 		if ( $people ) {
-			$rows = $wpdb->get_results( "SELECT i.user_id, i.interaction_type, i.chapter_id {$from} AND i.user_id IN (" . implode( ',', array_keys( $people ) ) . ') ORDER BY i.interaction_type DESC, i.created_at DESC' );
+			$rows = $wpdb->get_results( "SELECT i.user_id, i.interaction_type, i.chapter_id {$from} AND i.user_id IN (" . implode( ',', array_keys( $people ) ) . ') ORDER BY i.interaction_type DESC, i.created_at DESC' ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Only whole numbers are joined to the query, all through absint().
 			foreach ( $rows as $row ) {
 				$people[ (int) $row->user_id ][] = 'follow_author' === $row->interaction_type ? 0 : (int) $row->chapter_id;
 			}
 		}
 
 		return array(
-			'total'  => (int) $wpdb->get_var( "SELECT COUNT( DISTINCT i.user_id ) {$from}" ),
+			'total'  => (int) $wpdb->get_var( "SELECT COUNT( DISTINCT i.user_id ) {$from}" ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only whole numbers are joined to the query, all through absint().
 			'people' => $people,
 		);
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**
@@ -660,7 +663,7 @@ class Fictop_Follows {
 		}
 
 		// Reset in-request follow rendering caches.
-		self::$followed_ids_cache = array();
+		self::$followed_ids_cache   = array();
 		self::$latest_chapter_cache = array();
 	}
 
@@ -705,9 +708,9 @@ class Fictop_Follows {
 		}
 
 		$latest_chapter_label = self::get_chapter_label_helper( $latest_chapter->ID );
-		$display_date        = fictop_get_chapter_content_updated_date( $latest_chapter->ID );
-		$display_ts          = $display_date ? strtotime( $display_date ) : false;
-		$latest_chapter_date = $display_ts ? wp_date( get_option( 'date_format' ), $display_ts ) : '';
+		$display_date         = fictop_get_chapter_content_updated_date( $latest_chapter->ID );
+		$display_ts           = $display_date ? strtotime( $display_date ) : false;
+		$latest_chapter_date  = $display_ts ? wp_date( get_option( 'date_format' ), $display_ts ) : '';
 
 		return sprintf(
 			'<p class="fictop-follow-story-latest-update">%1$s <a href="%2$s">%3$s</a> %4$s</p>',
@@ -738,18 +741,20 @@ class Fictop_Follows {
 		}
 
 		if ( array_key_exists( $story_id, self::$latest_chapter_cache ) ) {
-			return self::$latest_chapter_cache[ $story_id ] ?: null;
+			return self::$latest_chapter_cache[ $story_id ] ? self::$latest_chapter_cache[ $story_id ] : null;
 		}
 
-		$chapters = get_posts( array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story_id,
-			'post_status'    => 'publish',
-			'posts_per_page' => 1,
-			'meta_key'       => '_fictop_chapter_number',
-			'orderby'        => 'meta_value_num',
-			'order'          => 'DESC',
-		) );
+		$chapters = get_posts(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story_id,
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'meta_key'       => '_fictop_chapter_number', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- It only looks at the chapters of one story.
+				'orderby'        => 'meta_value_num',
+				'order'          => 'DESC',
+			)
+		);
 
 		if ( empty( $chapters ) ) {
 			self::$latest_chapter_cache[ $story_id ] = false;

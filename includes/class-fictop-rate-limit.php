@@ -40,15 +40,42 @@ class Fictop_Rate_Limit {
 	 * @var array
 	 */
 	private static $default_limits = array(
-		'rate'       => array( 'limit' => 10, 'window' => 60 ),      // 10 ratings per minute
-		'like'       => array( 'limit' => 10, 'window' => 60 ),      // 10 likes per minute
-		'follow'   => array( 'limit' => 5, 'window' => 60 ),       // 5 follows per minute
-		'subscribe'  => array( 'limit' => 2, 'window' => 60 ),       // 2 subscriptions per minute
-		'comment'    => array( 'limit' => 5, 'window' => 300 ),      // 5 comments per 5 minutes
-		'view'       => array( 'limit' => 100, 'window' => 60 ),     // 100 views per minute
-		'search'     => array( 'limit' => 30, 'window' => 60 ),      // 30 searches per minute
-		'ajax'       => array( 'limit' => 60, 'window' => 60 ),      // 60 AJAX calls per minute
-		'fictop_record_interaction' => array( 'limit' => 120, 'window' => 60 ), // 120 interaction writes per minute
+		'rate'                      => array(
+			'limit'  => 10,
+			'window' => 60,
+		),      // 10 ratings per minute
+		'like'                      => array(
+			'limit'  => 10,
+			'window' => 60,
+		),      // 10 likes per minute
+		'follow'                    => array(
+			'limit'  => 5,
+			'window' => 60,
+		),       // 5 follows per minute
+		'subscribe'                 => array(
+			'limit'  => 2,
+			'window' => 60,
+		),       // 2 subscriptions per minute
+		'comment'                   => array(
+			'limit'  => 5,
+			'window' => 300,
+		),      // 5 comments per 5 minutes
+		'view'                      => array(
+			'limit'  => 100,
+			'window' => 60,
+		),     // 100 views per minute
+		'search'                    => array(
+			'limit'  => 30,
+			'window' => 60,
+		),      // 30 searches per minute
+		'ajax'                      => array(
+			'limit'  => 60,
+			'window' => 60,
+		),      // 60 AJAX calls per minute
+		'fictop_record_interaction' => array(
+			'limit'  => 120,
+			'window' => 60,
+		), // 120 interaction writes per minute
 	);
 
 	/**
@@ -57,9 +84,9 @@ class Fictop_Rate_Limit {
 	 * @var array
 	 */
 	private static $suspicious_thresholds = array(
-		'rapid_actions'     => 20,  // More than 20 actions in 10 seconds
-		'unique_actions'    => 5,   // More than 5 different action types in 10 seconds
-		'failed_attempts'   => 10,  // More than 10 rate-limited attempts in 5 minutes
+		'rapid_actions'   => 20,  // More than 20 actions in 10 seconds
+		'unique_actions'  => 5,   // More than 5 different action types in 10 seconds
+		'failed_attempts' => 10,  // More than 10 rate-limited attempts in 5 minutes
 	);
 
 	/**
@@ -96,7 +123,7 @@ class Fictop_Rate_Limit {
 
 		// Get current counter
 		$transient_key = self::get_transient_key( $identifier, $action );
-		$counter = get_transient( $transient_key );
+		$counter       = get_transient( $transient_key );
 
 		// If no counter exists, not limited
 		if ( false === $counter ) {
@@ -123,7 +150,7 @@ class Fictop_Rate_Limit {
 
 		// Get or create counter
 		$transient_key = self::get_transient_key( $identifier, $action );
-		$counter = get_transient( $transient_key );
+		$counter       = get_transient( $transient_key );
 
 		if ( false === $counter ) {
 			// Initialize counter
@@ -148,16 +175,10 @@ class Fictop_Rate_Limit {
 	 * @return int Seconds until reset (0 if not limited).
 	 */
 	public static function get_wait_time( $identifier, $action ) {
-		global $wpdb;
-
 		$transient_key = self::get_transient_key( $identifier, $action );
-		$timeout_key = '_transient_timeout_' . $transient_key;
+		$timeout_key   = '_transient_timeout_' . $transient_key;
 
-		// Get timeout from database
-		$timeout = $wpdb->get_var( $wpdb->prepare(
-			"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
-			$timeout_key
-		) );
+		$timeout = get_option( $timeout_key );
 
 		if ( ! $timeout ) {
 			return 0;
@@ -182,7 +203,7 @@ class Fictop_Rate_Limit {
 		}
 
 		// Track rapid actions (10 second window)
-		$rapid_key = self::get_transient_key( $identifier, 'rapid_check' );
+		$rapid_key   = self::get_transient_key( $identifier, 'rapid_check' );
 		$rapid_count = get_transient( $rapid_key );
 
 		if ( false === $rapid_count ) {
@@ -200,15 +221,13 @@ class Fictop_Rate_Limit {
 		}
 
 		// Track unique action types
-		$actions_key = self::get_transient_key( $identifier, 'action_types' );
+		$actions_key  = self::get_transient_key( $identifier, 'action_types' );
 		$action_types = get_transient( $actions_key );
 
 		if ( false === $action_types ) {
 			$action_types = array( $action );
-		} else {
-			if ( ! in_array( $action, $action_types, true ) ) {
+		} elseif ( ! in_array( $action, $action_types, true ) ) {
 				$action_types[] = $action;
-			}
 		}
 
 		set_transient( $actions_key, $action_types, 10 );
@@ -220,7 +239,7 @@ class Fictop_Rate_Limit {
 		}
 
 		// Track failed rate limit attempts
-		$failed_key = self::get_transient_key( $identifier, 'failed_attempts' );
+		$failed_key   = self::get_transient_key( $identifier, 'failed_attempts' );
 		$failed_count = get_transient( $failed_key );
 
 		if ( self::is_rate_limited( $identifier, $action ) ) {
@@ -345,7 +364,10 @@ class Fictop_Rate_Limit {
 		}
 
 		// Fallback to generic limit
-		return array( 'limit' => 10, 'window' => 60 );
+		return array(
+			'limit'  => 10,
+			'window' => 60,
+		);
 	}
 
 	/**
@@ -358,7 +380,7 @@ class Fictop_Rate_Limit {
 	 */
 	private static function get_transient_key( $identifier, $action ) {
 		$identifier = sanitize_key( $identifier );
-		$action = sanitize_key( $action );
+		$action     = sanitize_key( $action );
 
 		return 'fictop_rl_' . md5( $identifier . '_' . $action );
 	}

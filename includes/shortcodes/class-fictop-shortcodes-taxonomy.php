@@ -51,7 +51,7 @@ class Fictop_Shortcodes_Taxonomy {
 			return '';
 		}
 
-		$atts = shortcode_atts( array( 'exclude' => '' ), $atts, 'fictopolis-story-classifications' );
+		$atts = shortcode_atts( array( 'exclude' => '' ), $atts, 'fictopolis-story-classifications' ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- An attribute of the shortcode, not a query.
 		$rows = array();
 
 		// Warnings.
@@ -70,7 +70,7 @@ class Fictop_Shortcodes_Taxonomy {
 				}
 
 				$warning_slug = sanitize_title( (string) ( $warning['slug'] ?? '' ) );
-				$warning_url = '';
+				$warning_url  = '';
 				if ( '' !== $warning_slug && function_exists( 'fictop_story_card_build_clean_filter_url' ) ) {
 					$warning_url = fictop_story_card_build_clean_filter_url( 'warning', $warning_slug );
 				}
@@ -101,7 +101,7 @@ class Fictop_Shortcodes_Taxonomy {
 					}
 
 					$fandom_slug = sanitize_title( (string) ( $fandom['slug'] ?? '' ) );
-					$fandom_url = '';
+					$fandom_url  = '';
 					if ( '' !== $fandom_slug && function_exists( 'fictop_story_card_build_clean_filter_url' ) ) {
 						$fandom_url = fictop_story_card_build_clean_filter_url( 'fandom', $fandom_slug );
 					}
@@ -131,7 +131,7 @@ class Fictop_Shortcodes_Taxonomy {
 				}
 
 				$language_slug = sanitize_title( (string) ( $language['slug'] ?? '' ) );
-				$language_url = '';
+				$language_url  = '';
 				if ( '' !== $language_slug && function_exists( 'fictop_story_card_build_clean_filter_url' ) ) {
 					$language_url = fictop_story_card_build_clean_filter_url( 'language', $language_slug );
 				}
@@ -157,7 +157,7 @@ class Fictop_Shortcodes_Taxonomy {
 					continue;
 				}
 				$term_names = array_map(
-					function( $term ) {
+					function ( $term ) {
 						return $term['name'] ?? '';
 					},
 					$terms
@@ -175,7 +175,7 @@ class Fictop_Shortcodes_Taxonomy {
 					}
 
 					$term_slug = sanitize_title( (string) ( $term['slug'] ?? '' ) );
-					$term_url = '';
+					$term_url  = '';
 					if ( ! empty( $taxonomy['is_searchable'] ) && '' !== $term_slug && function_exists( 'fictop_story_card_build_clean_filter_url' ) ) {
 						$term_url = fictop_story_card_build_clean_filter_url( 'custom', $term_slug, (string) $taxonomy['slug'] );
 					}
@@ -226,15 +226,15 @@ class Fictop_Shortcodes_Taxonomy {
 		$output = '<div class="fictop-story-taxonomies-group">';
 		foreach ( $rows as $row ) {
 			$searchable_class = isset( $row['is_searchable'] ) && ! $row['is_searchable'] ? ' fictop-taxonomy-not-searchable' : '';
-			$value_markup = array();
+			$value_markup     = array();
 			foreach ( (array) ( $row['values'] ?? array() ) as $value_item ) {
 				$value_label = trim( sanitize_text_field( (string) ( $value_item['label'] ?? '' ) ) );
 				if ( '' === $value_label ) {
 					continue;
 				}
 
-				$value_url     = trim( (string) ( $value_item['url'] ?? '' ) );
-				$tooltip_attr  = '';
+				$value_url    = trim( (string) ( $value_item['url'] ?? '' ) );
+				$tooltip_attr = '';
 				if ( ! empty( $value_item['tooltip'] ) ) {
 					$tooltip_attr = ' title="' . esc_attr( $value_item['tooltip'] ) . '"';
 				}

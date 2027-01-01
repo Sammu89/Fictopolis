@@ -52,11 +52,11 @@ class Fictop_Core {
 	 * @return bool
 	 */
 	private function is_wizard_admin_page() {
-		if ( ! is_admin() || ! isset( $_GET['page'] ) ) {
+		if ( ! is_admin() || ! isset( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 			return false;
 		}
 
-		$page = sanitize_key( wp_unslash( $_GET['page'] ) );
+		$page = sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 		return 'fictop-setup-wizard' === $page;
 	}
 
@@ -125,6 +125,7 @@ class Fictop_Core {
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-story-status-automation.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-featured-stories.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-settings-transfer.php';
+		require_once FICTOP_INCLUDES_DIR . 'class-fictop-transfer-pause.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-transfer-clock.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-zip-writer.php';
 		require_once FICTOP_INCLUDES_DIR . 'class-fictop-export.php';
@@ -182,6 +183,7 @@ class Fictop_Core {
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation.php';
 			// Load WP_List_Table implementation for moderation queue
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-table.php';
+			require_once FICTOP_INCLUDES_DIR . 'class-fictop-moderation-ajax.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-blocks-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-messages-table.php';
 			require_once FICTOP_INCLUDES_DIR . 'class-fictop-held-comments-table.php';
@@ -421,8 +423,8 @@ class Fictop_Core {
 		// create the tables so nothing is left missing permanently.
 		$classification_missing = ! Fictop_Database_Setup::classification_tables_exist();
 		$on_wizard_page         = is_admin()
-			&& isset( $_GET['page'] )
-			&& 'fictop-setup-wizard' === $_GET['page'];
+			&& isset( $_GET['page'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
+			&& 'fictop-setup-wizard' === $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open.
 		$skip_classification    = $classification_missing
 			&& ( $on_wizard_page || get_transient( 'fictop_skip_classification' ) );
 
@@ -481,8 +483,7 @@ class Fictop_Core {
 		$current_user = wp_get_current_user();
 
 		// They can still export their stories, and that request checks what they may do.
-		// phpcs:ignore WordPress.Security.NonceVerification -- Checked by Fictop_AJAX_Security.
-		if ( wp_doing_ajax() && isset( $_REQUEST['action'] ) && Fictop_Transfer_Files::UPLOAD_ACTION === $_REQUEST['action'] ) {
+		if ( wp_doing_ajax() && isset( $_REQUEST['action'] ) && Fictop_Transfer_Files::UPLOAD_ACTION === $_REQUEST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- That request checks its nonce.
 			return;
 		}
 
@@ -606,13 +607,15 @@ class Fictop_Core {
 			return;
 		}
 
-		$stories = get_posts( array(
-			'post_type'      => 'fictopolis_story',
-			'post_status'    => 'any',
-			'author'         => $user_id,
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-		) );
+		$stories = get_posts(
+			array(
+				'post_type'      => 'fictopolis_story',
+				'post_status'    => 'any',
+				'author'         => $user_id,
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
 
 		$timestamp = time();
 
@@ -672,19 +675,21 @@ class Fictop_Core {
 			return;
 		}
 
-		$stories = get_posts( array(
-			'post_type'      => 'fictopolis_story',
-			'post_status'    => 'any',
-			'author'         => $user_id,
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-			'meta_query'     => array(
-				array(
-					'key'   => '_fictop_block_type',
-					'value' => 'ban',
+		$stories = get_posts(
+			array(
+				'post_type'      => 'fictopolis_story',
+				'post_status'    => 'any',
+				'author'         => $user_id,
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the stories of one author, when a moderator suspends or restores them.
+					array(
+						'key'   => '_fictop_block_type',
+						'value' => 'ban',
+					),
 				),
-			),
-		) );
+			)
+		);
 
 		foreach ( $stories as $story_id ) {
 			fictop_remove_post_block(
@@ -725,13 +730,13 @@ class Fictop_Core {
 		}
 
 		if ( ! is_post_type_archive( 'fictopolis_story' ) &&
-		     ! is_tax( array( 'fictopolis_genre', 'fictopolis_status', 'fictopolis_rating', 'fictopolis_character', 'fictopolis_relationship' ) ) ) {
+			! is_tax( array( 'fictopolis_genre', 'fictopolis_status', 'fictopolis_rating', 'fictopolis_character', 'fictopolis_relationship' ) ) ) {
 			return;
 		}
 
-		$params = function_exists( 'fictop_get_stories_params' ) ? fictop_get_stories_params() : array();
-		$paged = (int) $query->get( 'paged' );
-		$paged = $paged > 0 ? $paged : max( 1, (int) get_query_var( 'paged' ) );
+		$params   = function_exists( 'fictop_get_stories_params' ) ? fictop_get_stories_params() : array();
+		$paged    = (int) $query->get( 'paged' );
+		$paged    = $paged > 0 ? $paged : max( 1, (int) get_query_var( 'paged' ) );
 		$per_page = (int) $query->get( 'posts_per_page' );
 		if ( $per_page <= 0 ) {
 			$per_page = (int) get_option( 'posts_per_page', 10 );
@@ -744,7 +749,7 @@ class Fictop_Core {
 			// Preserve existing tax query (taxonomy archives) and merge with URL filters
 			$existing_tax_query = (array) $query->get( 'tax_query', array() );
 			if ( ! empty( $args['tax_query'] ) ) {
-				$merged_tax_query = array_merge( $existing_tax_query, $args['tax_query'] );
+				$merged_tax_query             = array_merge( $existing_tax_query, $args['tax_query'] );
 				$merged_tax_query['relation'] = 'AND';
 				$query->set( 'tax_query', $merged_tax_query );
 			} elseif ( ! empty( $existing_tax_query ) ) {
@@ -776,10 +781,10 @@ class Fictop_Core {
 		}
 
 		// Check if this is a singular fanfiction query
-		$is_story = ! empty( $query->get( 'fictopolis_story' ) ) ||
-		            ( $query->is_singular() && $query->get( 'post_type' ) === 'fictopolis_story' );
+		$is_story   = ! empty( $query->get( 'fictopolis_story' ) ) ||
+					( $query->is_singular() && $query->get( 'post_type' ) === 'fictopolis_story' );
 		$is_chapter = ! empty( $query->get( 'fictopolis_chapter' ) ) ||
-		              ( $query->is_singular() && $query->get( 'post_type' ) === 'fictopolis_chapter' );
+						( $query->is_singular() && $query->get( 'post_type' ) === 'fictopolis_chapter' );
 
 		// Only apply to fanfiction post types
 		if ( ! $is_story && ! $is_chapter ) {
@@ -794,8 +799,8 @@ class Fictop_Core {
 		// Check if user has permission to view drafts
 		// This includes authors (who can view their own drafts) and moderators/admins
 		$can_view_drafts = fictop_current_user_has_preview_cap( 'edit_fictopolis_stories' ) ||
-		                   fictop_current_user_has_preview_cap( 'edit_others_fictopolis_stories' ) ||
-		                   $this->current_user_can_view_requested_fictopolis_draft( $query );
+							fictop_current_user_has_preview_cap( 'edit_others_fictopolis_stories' ) ||
+							$this->current_user_can_view_requested_fictopolis_draft( $query );
 
 		if ( $can_view_drafts ) {
 			// Include draft and publish statuses in the query
@@ -821,7 +826,7 @@ class Fictop_Core {
 		}
 
 		// Check if we're querying by fictopolis_story or fictopolis_chapter slug
-		$story_slug = $query->get( 'fictopolis_story' );
+		$story_slug   = $query->get( 'fictopolis_story' );
 		$chapter_slug = $query->get( 'fictopolis_chapter' );
 
 		if ( empty( $story_slug ) && empty( $chapter_slug ) ) {
@@ -831,8 +836,8 @@ class Fictop_Core {
 		// If user is logged in and can edit stories, allow draft access
 		if ( fictop_effective_is_user_logged_in() ) {
 			$can_view_drafts = fictop_current_user_has_preview_cap( 'edit_fictopolis_stories' ) ||
-			                   fictop_current_user_has_preview_cap( 'edit_others_fictopolis_stories' ) ||
-			                   $this->current_user_can_view_requested_fictopolis_draft( $query );
+								fictop_current_user_has_preview_cap( 'edit_others_fictopolis_stories' ) ||
+								$this->current_user_can_view_requested_fictopolis_draft( $query );
 
 			if ( $can_view_drafts ) {
 				// Set query to look for both published and draft posts
@@ -859,7 +864,7 @@ class Fictop_Core {
 		}
 
 		// Check if this is a fanfiction query
-		$story_slug = $query->get( 'fictopolis_story' );
+		$story_slug   = $query->get( 'fictopolis_story' );
 		$chapter_slug = $query->get( 'fictopolis_chapter' );
 
 		if ( empty( $story_slug ) && empty( $chapter_slug ) ) {
@@ -872,8 +877,8 @@ class Fictop_Core {
 		}
 
 		$can_view_drafts = fictop_current_user_has_preview_cap( 'edit_fictopolis_stories' ) ||
-		                   fictop_current_user_has_preview_cap( 'edit_others_fictopolis_stories' ) ||
-		                   $this->current_user_can_view_requested_fictopolis_draft( $query );
+							fictop_current_user_has_preview_cap( 'edit_others_fictopolis_stories' ) ||
+							$this->current_user_can_view_requested_fictopolis_draft( $query );
 
 		if ( ! $can_view_drafts ) {
 			return $where;
@@ -910,20 +915,22 @@ class Fictop_Core {
 		}
 
 		$current_user_id = fictop_get_effective_current_user_id();
-		$story_slug = (string) $query->get( 'fictopolis_story' );
-		$chapter_slug = (string) $query->get( 'fictopolis_chapter' );
-		$chapter_number = $query->get( 'fictop_url_chapter_number' );
-		$chapter_type = $query->get( 'fictop_url_chapter_type' );
+		$story_slug      = (string) $query->get( 'fictopolis_story' );
+		$chapter_slug    = (string) $query->get( 'fictopolis_chapter' );
+		$chapter_number  = $query->get( 'fictop_url_chapter_number' );
+		$chapter_type    = $query->get( 'fictop_url_chapter_type' );
 
 		if ( '' !== $story_slug ) {
-			$story_ids = get_posts( array(
-				'post_type'      => 'fictopolis_story',
-				'name'           => $story_slug,
-				'post_status'    => 'any',
-				'posts_per_page' => 1,
-				'author'         => $current_user_id,
-				'fields'         => 'ids',
-			) );
+			$story_ids = get_posts(
+				array(
+					'post_type'      => 'fictopolis_story',
+					'name'           => $story_slug,
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'author'         => $current_user_id,
+					'fields'         => 'ids',
+				)
+			);
 
 			if ( ! empty( $story_ids ) ) {
 				return true;
@@ -932,28 +939,32 @@ class Fictop_Core {
 
 		if ( '' !== $chapter_slug ) {
 			if ( ! empty( $chapter_number ) || ! empty( $chapter_type ) ) {
-				$story_ids = get_posts( array(
-					'post_type'      => 'fictopolis_story',
-					'name'           => $chapter_slug,
-					'post_status'    => 'any',
-					'posts_per_page' => 1,
-					'author'         => $current_user_id,
-					'fields'         => 'ids',
-				) );
+				$story_ids = get_posts(
+					array(
+						'post_type'      => 'fictopolis_story',
+						'name'           => $chapter_slug,
+						'post_status'    => 'any',
+						'posts_per_page' => 1,
+						'author'         => $current_user_id,
+						'fields'         => 'ids',
+					)
+				);
 
 				if ( ! empty( $story_ids ) ) {
 					return true;
 				}
 			}
 
-			$chapter_ids = get_posts( array(
-				'post_type'      => 'fictopolis_chapter',
-				'name'           => $chapter_slug,
-				'post_status'    => 'any',
-				'posts_per_page' => 1,
-				'author'         => $current_user_id,
-				'fields'         => 'ids',
-			) );
+			$chapter_ids = get_posts(
+				array(
+					'post_type'      => 'fictopolis_chapter',
+					'name'           => $chapter_slug,
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'author'         => $current_user_id,
+					'fields'         => 'ids',
+				)
+			);
 
 			if ( ! empty( $chapter_ids ) ) {
 				return true;
@@ -977,8 +988,8 @@ class Fictop_Core {
 
 		$preview_context = function_exists( 'fictop_get_frontend_preview_context' ) ? fictop_get_frontend_preview_context() : '';
 		$modes           = fictop_get_frontend_preview_modes( $preview_context );
-		$active_mode = fictop_get_frontend_preview_mode();
-		$current_url = fictop_get_current_url();
+		$active_mode     = fictop_get_frontend_preview_mode();
+		$current_url     = fictop_get_current_url();
 
 		$wp_admin_bar->add_node(
 			array(
@@ -1025,7 +1036,7 @@ class Fictop_Core {
 						'fictop_set_frontend_preview_mode_' . $mode
 					),
 					'meta'   => array(
-						'class'      => $is_active ? 'fictop-frontend-preview-current' : '',
+						'class'        => $is_active ? 'fictop-frontend-preview-current' : '',
 						'aria-current' => $is_active ? 'true' : 'false',
 					),
 				)
@@ -1044,7 +1055,7 @@ class Fictop_Core {
 	 * @return void
 	 */
 	private function add_frontend_context_action_admin_bar_menu( $wp_admin_bar, $current_url ) {
-		$post = get_queried_object();
+		$post        = get_queried_object();
 		$fictop_page = (string) get_query_var( 'fictop_page' );
 		if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) ) {
 			$member_name = (string) get_query_var( 'fictop_url_member_name' );
@@ -1101,20 +1112,20 @@ class Fictop_Core {
 		if ( current_user_can( 'delete_fictopolis_story', $story_id ) ) {
 			$wp_admin_bar->add_node(
 				array(
-					'parent'  => 'fictop-frontend-preview',
-						'id'      => 'fictop-story-action-delete',
-						'title'   => esc_html__( 'Delete Story', 'fictopolis' ),
-						'position' => 22,
-						'href'    => '#',
-						'meta'    => array(
-							'class'   => 'fictop-admin-bar-delete-story-trigger',
-							'onclick' => sprintf(
-								"window.FictopStoryDelete && window.FictopStoryDelete.openConfirm({trigger:this, buttonElement:this, storyId:%d, storyTitle:%s, nonce:%s, redirectUrl:%s}); return false;",
-								$story_id,
-								wp_json_encode( get_the_title( $story_id ) ),
-								wp_json_encode( wp_create_nonce( 'fictop_delete_story' ) ),
-								wp_json_encode( fictop_get_dashboard_url() )
-							),
+					'parent'   => 'fictop-frontend-preview',
+					'id'       => 'fictop-story-action-delete',
+					'title'    => esc_html__( 'Delete Story', 'fictopolis' ),
+					'position' => 22,
+					'href'     => '#',
+					'meta'     => array(
+						'class'   => 'fictop-admin-bar-delete-story-trigger',
+						'onclick' => sprintf(
+							'window.FictopStoryDelete && window.FictopStoryDelete.openConfirm({trigger:this, buttonElement:this, storyId:%d, storyTitle:%s, nonce:%s, redirectUrl:%s}); return false;',
+							$story_id,
+							wp_json_encode( get_the_title( $story_id ) ),
+							wp_json_encode( wp_create_nonce( 'fictop_delete_story' ) ),
+							wp_json_encode( fictop_get_dashboard_url() )
+						),
 					),
 				)
 			);
@@ -1130,21 +1141,21 @@ class Fictop_Core {
 
 			$wp_admin_bar->add_node(
 				array(
-					'parent' => 'fictop-frontend-preview',
-					'id'     => 'fictop-story-action-feature',
-					'title'  => esc_html( $feature_label ),
+					'parent'   => 'fictop-frontend-preview',
+					'id'       => 'fictop-story-action-feature',
+					'title'    => esc_html( $feature_label ),
 					'position' => 20,
-					'href'   => wp_nonce_url(
+					'href'     => wp_nonce_url(
 						add_query_arg(
 							array(
-							'action'   => 'fictop_admin_bar_toggle_featured',
-							'story_id' => $story_id,
-							'redirect' => rawurlencode( $current_url ),
+								'action'   => 'fictop_admin_bar_toggle_featured',
+								'story_id' => $story_id,
+								'redirect' => rawurlencode( $current_url ),
+							),
+							admin_url( 'admin-post.php' )
 						),
-						admin_url( 'admin-post.php' )
+						'fictop_admin_bar_toggle_featured_' . $story_id
 					),
-					'fictop_admin_bar_toggle_featured_' . $story_id
-				),
 				)
 			);
 
@@ -1166,30 +1177,30 @@ class Fictop_Core {
 
 		$wp_admin_bar->add_node(
 			array(
-				'parent' => 'fictop-frontend-preview',
-				'id'     => 'fictop-story-action-block-toggle',
-				'title'  => esc_html( $block_title ),
+				'parent'   => 'fictop-frontend-preview',
+				'id'       => 'fictop-story-action-block-toggle',
+				'title'    => esc_html( $block_title ),
 				'position' => 21,
-				'href'   => $block_href,
-				'meta'   => $block_class ? array( 'class' => $block_class ) : array(),
+				'href'     => $block_href,
+				'meta'     => $block_class ? array( 'class' => $block_class ) : array(),
 			)
 		);
 
 		if ( current_user_can( 'manage_fictopolis_settings' ) ) {
 			$wp_admin_bar->add_node(
 				array(
-					'parent' => 'fictop-frontend-preview',
-					'id'     => 'fictop-story-action-change-author',
-					'title'  => esc_html__( 'Change Author', 'fictopolis' ),
+					'parent'   => 'fictop-frontend-preview',
+					'id'       => 'fictop-story-action-change-author',
+					'title'    => esc_html__( 'Change Author', 'fictopolis' ),
 					'position' => 23,
-					'href'   => '#',
-					'meta'   => array(
+					'href'     => '#',
+					'meta'     => array(
 						'class' => 'fictop-admin-bar-change-author-trigger',
 					),
 				)
 			);
 		}
-		}
+	}
 
 	/**
 	 * Add current-page admin bar actions for chapter pages.
@@ -1232,7 +1243,7 @@ class Fictop_Core {
 		}
 
 		$chapter_author_id = (int) $chapter->post_author;
-		if ( $chapter_author_id > 0 && $chapter_author_id !== get_current_user_id() ) {
+		if ( $chapter_author_id > 0 && get_current_user_id() !== $chapter_author_id ) {
 			$wp_admin_bar->add_node(
 				array(
 					'parent' => 'fictop-frontend-preview',
@@ -1246,31 +1257,31 @@ class Fictop_Core {
 			);
 		}
 
-			if ( $story_id ) {
-				$feature_label = class_exists( 'Fictop_Featured_Stories' ) && Fictop_Featured_Stories::is_featured( $story_id )
-					? __( 'Unfeature Story', 'fictopolis' )
-					: __( 'Feature Story', 'fictopolis' );
+		if ( $story_id ) {
+			$feature_label = class_exists( 'Fictop_Featured_Stories' ) && Fictop_Featured_Stories::is_featured( $story_id )
+				? __( 'Unfeature Story', 'fictopolis' )
+				: __( 'Feature Story', 'fictopolis' );
 
-				$wp_admin_bar->add_node(
-					array(
-						'parent' => 'fictop-frontend-preview',
-						'id'     => 'fictop-chapter-action-feature-story',
-						'title'  => esc_html( $feature_label ),
-						'position' => 20,
-						'href'   => wp_nonce_url(
-							add_query_arg(
-								array(
-									'action'   => 'fictop_admin_bar_toggle_featured',
-									'story_id' => $story_id,
-									'redirect' => rawurlencode( $current_url ),
-								),
-								admin_url( 'admin-post.php' )
+			$wp_admin_bar->add_node(
+				array(
+					'parent'   => 'fictop-frontend-preview',
+					'id'       => 'fictop-chapter-action-feature-story',
+					'title'    => esc_html( $feature_label ),
+					'position' => 20,
+					'href'     => wp_nonce_url(
+						add_query_arg(
+							array(
+								'action'   => 'fictop_admin_bar_toggle_featured',
+								'story_id' => $story_id,
+								'redirect' => rawurlencode( $current_url ),
 							),
-							'fictop_admin_bar_toggle_featured_' . $story_id
+							admin_url( 'admin-post.php' )
 						),
-					)
-				);
-			}
+						'fictop_admin_bar_toggle_featured_' . $story_id
+					),
+				)
+			);
+		}
 
 			$block_title = $is_blocked ? __( 'Unblock Chapter', 'fictopolis' ) : __( 'Block Chapter', 'fictopolis' );
 			$block_href  = $is_blocked
@@ -1287,30 +1298,30 @@ class Fictop_Core {
 
 			$wp_admin_bar->add_node(
 				array(
-					'parent' => 'fictop-frontend-preview',
-					'id'     => 'fictop-chapter-action-block-toggle',
-					'title'  => esc_html( $block_title ),
+					'parent'   => 'fictop-frontend-preview',
+					'id'       => 'fictop-chapter-action-block-toggle',
+					'title'    => esc_html( $block_title ),
 					'position' => 21,
-					'href'   => $block_href,
-					'meta'   => $block_class ? array( 'class' => $block_class ) : array(),
+					'href'     => $block_href,
+					'meta'     => $block_class ? array( 'class' => $block_class ) : array(),
 				)
 			);
 
-			if ( current_user_can( 'manage_fictopolis_settings' ) ) {
-				$wp_admin_bar->add_node(
-					array(
-						'parent' => 'fictop-frontend-preview',
-						'id'     => 'fictop-chapter-action-change-author',
-						'title'  => esc_html__( 'Change Story Author', 'fictopolis' ),
-						'position' => 22,
-						'href'   => '#',
-						'meta'   => array(
-							'class' => 'fictop-admin-bar-change-author-trigger',
-						),
-					)
-				);
-			}
+		if ( current_user_can( 'manage_fictopolis_settings' ) ) {
+			$wp_admin_bar->add_node(
+				array(
+					'parent'   => 'fictop-frontend-preview',
+					'id'       => 'fictop-chapter-action-change-author',
+					'title'    => esc_html__( 'Change Story Author', 'fictopolis' ),
+					'position' => 22,
+					'href'     => '#',
+					'meta'     => array(
+						'class' => 'fictop-admin-bar-change-author-trigger',
+					),
+				)
+			);
 		}
+	}
 
 	/**
 	 * Add current-page admin bar actions for public profile pages.
@@ -1465,9 +1476,9 @@ class Fictop_Core {
 	 */
 	public function handle_chapter_query_vars() {
 		// Check if we have chapter query vars
-		$story_slug = get_query_var( 'fictopolis_chapter' );
+		$story_slug     = get_query_var( 'fictopolis_chapter' );
 		$chapter_number = get_query_var( 'fictop_url_chapter_number' );
-		$chapter_type = get_query_var( 'fictop_url_chapter_type' );
+		$chapter_type   = get_query_var( 'fictop_url_chapter_type' );
 
 		// Need story slug and either chapter number or type
 		if ( empty( $story_slug ) || ( empty( $chapter_number ) && empty( $chapter_type ) ) ) {
@@ -1475,13 +1486,15 @@ class Fictop_Core {
 		}
 
 		// Find the parent story by slug
-		$story_query = new WP_Query( array(
-			'post_type'      => 'fictopolis_story',
-			'name'           => $story_slug,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
-			'no_found_rows'  => true,
-		) );
+		$story_query = new WP_Query(
+			array(
+				'post_type'      => 'fictopolis_story',
+				'name'           => $story_slug,
+				'posts_per_page' => 1,
+				'post_status'    => 'any',
+				'no_found_rows'  => true,
+			)
+		);
 
 		if ( ! $story_query->have_posts() ) {
 			// Story not found - let WordPress show 404
@@ -1495,29 +1508,31 @@ class Fictop_Core {
 
 		if ( ! empty( $chapter_number ) ) {
 			$meta_query[] = array(
-				'key'   => '_fictop_chapter_number',
-				'value' => absint( $chapter_number ),
+				'key'     => '_fictop_chapter_number',
+				'value'   => absint( $chapter_number ),
 				'compare' => '=',
 			);
 		}
 
 		if ( ! empty( $chapter_type ) ) {
 			$meta_query[] = array(
-				'key'   => '_fictop_chapter_type',
-				'value' => sanitize_text_field( $chapter_type ),
+				'key'     => '_fictop_chapter_type',
+				'value'   => sanitize_text_field( $chapter_type ),
 				'compare' => '=',
 			);
 		}
 
 		// Query for the chapter
-		$chapter_query = new WP_Query( array(
-			'post_type'      => 'fictopolis_chapter',
-			'post_parent'    => $story->ID,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
-			'meta_query'     => $meta_query,
-			'no_found_rows'  => true,
-		) );
+		$chapter_query = new WP_Query(
+			array(
+				'post_type'      => 'fictopolis_chapter',
+				'post_parent'    => $story->ID,
+				'posts_per_page' => 1,
+				'post_status'    => 'any',
+				'meta_query'     => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- It only looks at the chapters of one story.
+				'no_found_rows'  => true,
+			)
+		);
 
 		if ( ! $chapter_query->have_posts() ) {
 			// Chapter not found - let WordPress show 404
@@ -1531,25 +1546,25 @@ class Fictop_Core {
 		global $wp_query;
 
 		// Set the posts array with our chapter
-		$wp_query->posts = array( $chapter );
-		$wp_query->post = $chapter;
-		$wp_query->post_count = 1;
-		$wp_query->found_posts = 1;
+		$wp_query->posts         = array( $chapter );
+		$wp_query->post          = $chapter;
+		$wp_query->post_count    = 1;
+		$wp_query->found_posts   = 1;
 		$wp_query->max_num_pages = 1;
 
 		// Set query flags for singular post
 		$wp_query->is_singular = true;
-		$wp_query->is_single = true;
-		$wp_query->is_404 = false;
-		$wp_query->is_page = false;
-		$wp_query->is_archive = false;
+		$wp_query->is_single   = true;
+		$wp_query->is_404      = false;
+		$wp_query->is_page     = false;
+		$wp_query->is_archive  = false;
 
 		// Set queried object
-		$wp_query->queried_object = $chapter;
+		$wp_query->queried_object    = $chapter;
 		$wp_query->queried_object_id = $chapter->ID;
 
 		// Set global $post
-		$GLOBALS['post'] = $chapter;
+		$GLOBALS['post'] = $chapter; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The theme reads the chapter of this address from here.
 
 		// Setup postdata for template tags
 		setup_postdata( $chapter );
@@ -1580,17 +1595,17 @@ class Fictop_Core {
 		}
 
 		// Get suspension details
-		$suspension_message = function_exists( 'fictop_get_suspension_message' )
+		$suspension_message  = function_exists( 'fictop_get_suspension_message' )
 			? fictop_get_suspension_message( $current_user->ID )
 			: __( 'Your account has been suspended.', 'fictopolis' );
-		$has_active_message = class_exists( 'Fictop_Moderation_Messages' )
+		$has_active_message  = class_exists( 'Fictop_Moderation_Messages' )
 			? Fictop_Moderation_Messages::has_active_message( $current_user->ID, 'user', $current_user->ID, 'restriction' )
 			: false;
-		$has_unread_reply = class_exists( 'Fictop_Moderation_Messages' ) && method_exists( 'Fictop_Moderation_Messages', 'active_thread_has_unread_for_author' )
+		$has_unread_reply    = class_exists( 'Fictop_Moderation_Messages' ) && method_exists( 'Fictop_Moderation_Messages', 'active_thread_has_unread_for_author' )
 			? Fictop_Moderation_Messages::active_thread_has_unread_for_author( $current_user->ID, 'user', $current_user->ID, 'restriction' )
 			: false;
 		$message_blacklisted = Fictop_Blacklist::is_message_sender_blacklisted( $current_user->ID );
-		$admin_bar_showing  = is_admin_bar_showing();
+		$admin_bar_showing   = is_admin_bar_showing();
 
 		?>
 		<div id="fictop-suspension-notice" class="fictop-suspension-notice <?php echo $admin_bar_showing ? 'fictop-suspension-notice-with-admin-bar' : ''; ?>">
@@ -1647,7 +1662,7 @@ class Fictop_Core {
 			return;
 		}
 
-		$post = get_queried_object();
+		$post        = get_queried_object();
 		$fictop_page = (string) get_query_var( 'fictop_page' );
 		if ( in_array( $fictop_page, array( 'user', 'members', 'member_profile' ), true ) ) {
 			$member_name = (string) get_query_var( 'fictop_url_member_name' );
@@ -1755,8 +1770,8 @@ class Fictop_Core {
 
 		if ( $post_object instanceof WP_Post && 'fictopolis_chapter' === $post_object->post_type ) {
 			$chapter_author_id = (int) $post_object->post_author;
-			if ( $chapter_author_id > 0 && $chapter_author_id !== get_current_user_id() ) {
-				$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
+			if ( $chapter_author_id > 0 && get_current_user_id() !== $chapter_author_id ) {
+				$direct_thread            = class_exists( 'Fictop_Moderation_Messages' )
 					? Fictop_Moderation_Messages::get_active_message( $chapter_author_id, 'user', $chapter_author_id, 'direct_profile' )
 					: null;
 				$has_active_direct_thread = ! empty( $direct_thread['id'] );
@@ -1779,8 +1794,8 @@ class Fictop_Core {
 		}
 
 		if ( $profile_user instanceof WP_User ) {
-			$target_user_id = absint( $profile_user->ID );
-			$direct_thread = class_exists( 'Fictop_Moderation_Messages' )
+			$target_user_id           = absint( $profile_user->ID );
+			$direct_thread            = class_exists( 'Fictop_Moderation_Messages' )
 				? Fictop_Moderation_Messages::get_active_message( $target_user_id, 'user', $target_user_id, 'direct_profile' )
 				: null;
 			$has_active_direct_thread = ! empty( $direct_thread['id'] );
@@ -1816,9 +1831,14 @@ class Fictop_Core {
 			<?php
 		}
 
-		fictop_enqueue_script( 'fictopolis-admin-bar', array( 'wp-i18n' ), 'fictopAdminBar', array(
-			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-		) );
+		fictop_enqueue_script(
+			'fictopolis-admin-bar',
+			array( 'wp-i18n' ),
+			'fictopAdminBar',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			)
+		);
 	}
 
 	/**
@@ -1928,7 +1948,7 @@ class Fictop_Core {
 		$page_width = get_option( 'fictop_page_width', Fictop_Customizer::DEFAULT_WIDTH );
 		if ( 'automatic' !== $page_width && preg_match( '/^(\d+)(px|%)$/', $page_width, $matches ) ) {
 			$value = $matches[1];
-			$unit = $matches[2];
+			$unit  = $matches[2];
 
 			// Handle px and % differently for proper responsive behavior
 			// margin: 0 auto centers the element horizontally
@@ -1992,9 +2012,9 @@ class Fictop_Core {
 
 		// Enqueue unified interactions JS (Phase 5)
 		$interactions_js_version = (string) filemtime( FICTOP_PLUGIN_DIR . 'assets/js/fictopolis-interactions.js' );
-		$read_tracking_config = $this->get_read_tracking_config();
+		$read_tracking_config    = $this->get_read_tracking_config();
 		$allow_anonymous_reports = (bool) Fictop_Settings::get_setting( 'allow_anonymous_reports', false );
-		$needs_recaptcha = is_user_logged_in() ? fictop_recaptcha_checks_members() : fictop_has_recaptcha_keys();
+		$needs_recaptcha         = is_user_logged_in() ? fictop_recaptcha_checks_members() : fictop_has_recaptcha_keys();
 		if ( $needs_recaptcha ) {
 			fictop_enqueue_recaptcha();
 		}
@@ -2024,77 +2044,77 @@ class Fictop_Core {
 			'fictopolis-interactions',
 			'fictopAjax',
 			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'fictop_ajax_nonce' ),
-				'isLoggedIn' => fictop_effective_is_user_logged_in(),
+				'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
+				'nonce'                 => wp_create_nonce( 'fictop_ajax_nonce' ),
+				'isLoggedIn'            => fictop_effective_is_user_logged_in(),
 				'allowAnonymousReports' => $allow_anonymous_reports,
-				'needsRecaptcha' => $needs_recaptcha,
-				'userId'     => fictop_get_effective_current_user_id(),
-				'chapter'    => $chapter_data,
-				'enableDislikes' => (bool) Fictop_Settings::get_setting( 'enable_dislikes', false ),
-			'canFeatureStories' => Fictop_Featured_Stories::can_user_feature(),
-				'readTracking' => $read_tracking_config,
-				'strings' => array(
-					'ratingUpdated'     => __( 'Rating updated!', 'fictopolis' ),
-					'liked'             => '', // No message - button text change is enough
-					'unliked'           => '', // No message - button text change is enough
-					'markedRead'        => '', // No message - button text change is enough
-					'error'             => __( 'An error occurred. Please try again.', 'fictopolis' ),
-					'rateLimited'       => __( 'Too many requests. Please wait a moment.', 'fictopolis' ),
-					'loginRequired'     => __( 'You must be logged in to do that.', 'fictopolis' ),
-				'copiedLink'        => __( 'Copied link.', 'fictopolis' ),
-				'copyThisLinkPrompt' => __( 'Copy this link:', 'fictopolis' ),
-				'anonymousReportsDisabled' => __( 'Anonymous reports are disabled. Please log in to report content.', 'fictopolis' ),
-				'reportReasonRequired' => __( 'Please choose a report reason.', 'fictopolis' ),
-				'reportDetailsRequired' => __( 'Please add details when selecting Other.', 'fictopolis' ),
-					'reportAlreadySubmitted' => __( 'You have already reported this version of the content. You can report it again after it receives a qualifying update.', 'fictopolis' ),
-					'reportedState'     => __( 'Reported', 'fictopolis' ),
-					'reportLabel'       => __( 'Report', 'fictopolis' ),
-					'reportSubmitted'   => __( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fictopolis' ),
-					'featureStory'       => __( 'Feature', 'fictopolis' ),
-					'unfeatureStory'     => __( 'Unfeature', 'fictopolis' ),
-					'modMessageSent'     => __( 'Message sent successfully.', 'fictopolis' ),
-					'modMessageOpenState'=> __( 'Open Moderation Chat', 'fictopolis' ),
-					'modMessageOpenStateDirect' => __( 'Open Conversation', 'fictopolis' ),
-					'modMessageError'    => __( 'Failed to send message. Please try again.', 'fictopolis' ),
-					'modMessageTooLong'  => __( 'Message must be between 1 and 1000 characters.', 'fictopolis' ),
-					'modMessageEmpty'    => __( 'Please enter a message before sending.', 'fictopolis' ),
-					'modThreadLoading'   => __( 'Loading conversation...', 'fictopolis' ),
-					'modThreadEmpty'     => __( 'No messages yet. Send the first message to moderation.', 'fictopolis' ),
-					'modThreadEmptyDirect' => __( 'No messages yet in this conversation.', 'fictopolis' ),
-					'modThreadUnread'    => __( 'New moderator reply', 'fictopolis' ),
-					'modThreadClosed'    => __( 'This conversation is closed.', 'fictopolis' ),
-					'modThreadNotStarted' => __( 'Moderation has not started this conversation yet.', 'fictopolis' ),
-					'modThreadPreviewBanned' => __( 'Preview mode: this account is not actually banned.', 'fictopolis' ),
-					'modModalTitleRestriction' => __( 'Moderation Chat', 'fictopolis' ),
-					'modModalTitleDirect' => __( 'Direct Moderation Message', 'fictopolis' ),
-					'modModalDescriptionRestriction' => __( 'Use this chat to discuss a restriction with moderators.', 'fictopolis' ),
-					'modModalDescriptionDirectAuthor' => __( 'Use this chat to reply to a moderator-initiated conversation.', 'fictopolis' ),
+				'needsRecaptcha'        => $needs_recaptcha,
+				'userId'                => fictop_get_effective_current_user_id(),
+				'chapter'               => $chapter_data,
+				'enableDislikes'        => (bool) Fictop_Settings::get_setting( 'enable_dislikes', false ),
+				'canFeatureStories'     => Fictop_Featured_Stories::can_user_feature(),
+				'readTracking'          => $read_tracking_config,
+				'strings'               => array(
+					'ratingUpdated'                      => __( 'Rating updated!', 'fictopolis' ),
+					'liked'                              => '', // No message - button text change is enough
+					'unliked'                            => '', // No message - button text change is enough
+					'markedRead'                         => '', // No message - button text change is enough
+					'error'                              => __( 'An error occurred. Please try again.', 'fictopolis' ),
+					'rateLimited'                        => __( 'Too many requests. Please wait a moment.', 'fictopolis' ),
+					'loginRequired'                      => __( 'You must be logged in to do that.', 'fictopolis' ),
+					'copiedLink'                         => __( 'Copied link.', 'fictopolis' ),
+					'copyThisLinkPrompt'                 => __( 'Copy this link:', 'fictopolis' ),
+					'anonymousReportsDisabled'           => __( 'Anonymous reports are disabled. Please log in to report content.', 'fictopolis' ),
+					'reportReasonRequired'               => __( 'Please choose a report reason.', 'fictopolis' ),
+					'reportDetailsRequired'              => __( 'Please add details when selecting Other.', 'fictopolis' ),
+					'reportAlreadySubmitted'             => __( 'You have already reported this version of the content. You can report it again after it receives a qualifying update.', 'fictopolis' ),
+					'reportedState'                      => __( 'Reported', 'fictopolis' ),
+					'reportLabel'                        => __( 'Report', 'fictopolis' ),
+					'reportSubmitted'                    => __( 'Report submitted successfully. Thank you for helping keep our community safe.', 'fictopolis' ),
+					'featureStory'                       => __( 'Feature', 'fictopolis' ),
+					'unfeatureStory'                     => __( 'Unfeature', 'fictopolis' ),
+					'modMessageSent'                     => __( 'Message sent successfully.', 'fictopolis' ),
+					'modMessageOpenState'                => __( 'Open Moderation Chat', 'fictopolis' ),
+					'modMessageOpenStateDirect'          => __( 'Open Conversation', 'fictopolis' ),
+					'modMessageError'                    => __( 'Failed to send message. Please try again.', 'fictopolis' ),
+					'modMessageTooLong'                  => __( 'Message must be between 1 and 1000 characters.', 'fictopolis' ),
+					'modMessageEmpty'                    => __( 'Please enter a message before sending.', 'fictopolis' ),
+					'modThreadLoading'                   => __( 'Loading conversation...', 'fictopolis' ),
+					'modThreadEmpty'                     => __( 'No messages yet. Send the first message to moderation.', 'fictopolis' ),
+					'modThreadEmptyDirect'               => __( 'No messages yet in this conversation.', 'fictopolis' ),
+					'modThreadUnread'                    => __( 'New moderator reply', 'fictopolis' ),
+					'modThreadClosed'                    => __( 'This conversation is closed.', 'fictopolis' ),
+					'modThreadNotStarted'                => __( 'Moderation has not started this conversation yet.', 'fictopolis' ),
+					'modThreadPreviewBanned'             => __( 'Preview mode: this account is not actually banned.', 'fictopolis' ),
+					'modModalTitleRestriction'           => __( 'Moderation Chat', 'fictopolis' ),
+					'modModalTitleDirect'                => __( 'Direct Moderation Message', 'fictopolis' ),
+					'modModalDescriptionRestriction'     => __( 'Use this chat to discuss a restriction with moderators.', 'fictopolis' ),
+					'modModalDescriptionDirectAuthor'    => __( 'Use this chat to reply to a moderator-initiated conversation.', 'fictopolis' ),
 					'modModalDescriptionDirectModerator' => __( 'Use this chat to send direct messages to this user.', 'fictopolis' ),
-					'modModalSendLabelRestriction' => __( 'Send message:', 'fictopolis' ),
-					'modModalSendLabelDirect' => __( 'Send message:', 'fictopolis' ),
-					'modModalPlaceholderRestriction' => __( 'Write your message to moderation...', 'fictopolis' ),
-					'modModalPlaceholderDirect' => __( 'Write your message...', 'fictopolis' ),
-					'modModalSubmitRestriction' => __( 'Send Message', 'fictopolis' ),
-					'modModalSubmitDirect' => __( 'Send Message', 'fictopolis' ),
-					'chapterBlockReasonRequired' => __( 'Please choose a block reason.', 'fictopolis' ),
-					'chapterBlockConfirm' => __( 'Block this chapter? Authors will be limited to view-only access.', 'fictopolis' ),
-					'chapterUnblockConfirm' => __( 'Unblock this chapter?', 'fictopolis' ),
-					'chapterBlocking'    => __( 'Blocking...', 'fictopolis' ),
-					'chapterUnblocking'  => __( 'Unblocking...', 'fictopolis' ),
-					'chapterBlock'       => __( 'Block', 'fictopolis' ),
-					'chapterUnblock'     => __( 'Unblock', 'fictopolis' ),
-					'chapterBlocked'     => __( 'Blocked', 'fictopolis' ),
-					'chapterVisible'     => __( 'Visible', 'fictopolis' ),
-					'chapterHidden'      => __( 'Hidden', 'fictopolis' ),
-					'profileBlockUser'   => __( 'Block User', 'fictopolis' ),
-					'profileUnblockUser' => __( 'Unblock User', 'fictopolis' ),
+					'modModalSendLabelRestriction'       => __( 'Send message:', 'fictopolis' ),
+					'modModalSendLabelDirect'            => __( 'Send message:', 'fictopolis' ),
+					'modModalPlaceholderRestriction'     => __( 'Write your message to moderation...', 'fictopolis' ),
+					'modModalPlaceholderDirect'          => __( 'Write your message...', 'fictopolis' ),
+					'modModalSubmitRestriction'          => __( 'Send Message', 'fictopolis' ),
+					'modModalSubmitDirect'               => __( 'Send Message', 'fictopolis' ),
+					'chapterBlockReasonRequired'         => __( 'Please choose a block reason.', 'fictopolis' ),
+					'chapterBlockConfirm'                => __( 'Block this chapter? Authors will be limited to view-only access.', 'fictopolis' ),
+					'chapterUnblockConfirm'              => __( 'Unblock this chapter?', 'fictopolis' ),
+					'chapterBlocking'                    => __( 'Blocking...', 'fictopolis' ),
+					'chapterUnblocking'                  => __( 'Unblocking...', 'fictopolis' ),
+					'chapterBlock'                       => __( 'Block', 'fictopolis' ),
+					'chapterUnblock'                     => __( 'Unblock', 'fictopolis' ),
+					'chapterBlocked'                     => __( 'Blocked', 'fictopolis' ),
+					'chapterVisible'                     => __( 'Visible', 'fictopolis' ),
+					'chapterHidden'                      => __( 'Hidden', 'fictopolis' ),
+					'profileBlockUser'                   => __( 'Block User', 'fictopolis' ),
+					'profileUnblockUser'                 => __( 'Unblock User', 'fictopolis' ),
 					/* translators: %s: user display name */
-					'profileBanConfirm'  => __( 'Block %s?', 'fictopolis' ),
+					'profileBanConfirm'                  => __( 'Block %s?', 'fictopolis' ),
 					/* translators: %s: user display name */
-					'profileUnbanConfirm' => __( 'Unblock %s?', 'fictopolis' ),
-					'profileBlocking'    => __( 'Blocking...', 'fictopolis' ),
-					'profileUnblocking'  => __( 'Unblocking...', 'fictopolis' ),
+					'profileUnbanConfirm'                => __( 'Unblock %s?', 'fictopolis' ),
+					'profileBlocking'                    => __( 'Blocking...', 'fictopolis' ),
+					'profileUnblocking'                  => __( 'Unblocking...', 'fictopolis' ),
 				),
 			)
 		);
@@ -2190,8 +2210,8 @@ class Fictop_Core {
 				'fictopolis-image-upload',
 				'fictopUploader',
 				array(
-					'maxBytes'  => $max_image_bytes,
-					'tooLarge'  => sprintf(
+					'maxBytes'     => $max_image_bytes,
+					'tooLarge'     => sprintf(
 						/* translators: %s: maximum size, e.g. "1 MB" */
 						__( 'The image exceeds the maximum size of %s.', 'fictopolis' ),
 						size_format( $max_image_bytes )
@@ -2226,12 +2246,12 @@ class Fictop_Core {
 				'fictopolis-fandoms',
 				'fictopFandoms',
 				array(
-					'restUrl'   => esc_url_raw( rest_url( Fictop_Fandoms::REST_NAMESPACE . '/fandoms/search' ) ),
-					'restNonce' => wp_create_nonce( 'wp_rest' ),
+					'restUrl'    => esc_url_raw( rest_url( Fictop_Fandoms::REST_NAMESPACE . '/fandoms/search' ) ),
+					'restNonce'  => wp_create_nonce( 'wp_rest' ),
 					'maxFandoms' => Fictop_Fandoms::get_max_fandoms(),
-					'strings'   => array(
+					'strings'    => array(
 						'notApplicable' => __( 'Does not apply to an original work', 'fictopolis' ),
-						'remove' => __( 'Remove fandom', 'fictopolis' ),
+						'remove'        => __( 'Remove fandom', 'fictopolis' ),
 					),
 				)
 			);
@@ -2254,7 +2274,7 @@ class Fictop_Core {
 					'restUrl'        => esc_url_raw( rest_url( Fictop_Translations::REST_NAMESPACE . '/translations/search-stories' ) ),
 					'inheritRestUrl' => esc_url_raw( rest_url( Fictop_Translations::REST_NAMESPACE . '/translations/inheritance-data' ) ),
 					'restNonce'      => wp_create_nonce( 'wp_rest' ),
-					'strings'   => array(
+					'strings'        => array(
 						'remove'       => __( 'Remove translation link', 'fictopolis' ),
 						'removeFandom' => __( 'Remove fandom', 'fictopolis' ),
 					),
@@ -2301,9 +2321,9 @@ class Fictop_Core {
 					'fictopolis-coauthors-dashboard',
 					'fictopCoauthorsDashboard',
 					array(
-						'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
-						'nonce'    => wp_create_nonce( 'fictop_ajax_nonce' ),
-						'strings'  => array(
+						'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+						'nonce'   => wp_create_nonce( 'fictop_ajax_nonce' ),
+						'strings' => array(
 							'error'        => __( 'Failed to process invitation response.', 'fictopolis' ),
 							'invalidStory' => __( 'Invalid story.', 'fictopolis' ),
 						),
@@ -2392,15 +2412,15 @@ class Fictop_Core {
 			return;
 		}
 
-		$is_story = 'fictopolis_story' === $post->post_type;
-		$story_id = $is_story ? (int) $post->ID : (int) $post->post_parent;
+		$is_story   = 'fictopolis_story' === $post->post_type;
+		$story_id   = $is_story ? (int) $post->ID : (int) $post->post_parent;
 		$chapter_id = $is_story ? 0 : (int) $post->ID;
 
 		if ( ! $story_id ) {
 			return;
 		}
 
-		$story_is_blocked = fictop_is_story_blocked( $story_id );
+		$story_is_blocked   = fictop_is_story_blocked( $story_id );
 		$chapter_is_blocked = $chapter_id ? fictop_is_chapter_blocked( $chapter_id ) : false;
 
 		if ( ! $story_is_blocked && ! $chapter_is_blocked ) {
@@ -2432,11 +2452,11 @@ class Fictop_Core {
 	 * @return void
 	 */
 	public function handle_chapter_block_toggle() {
-		$chapter_id = isset( $_REQUEST['chapter_id'] ) ? absint( wp_unslash( $_REQUEST['chapter_id'] ) ) : 0;
-		$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : '';
-		$block_reason = isset( $_REQUEST['block_reason'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['block_reason'] ) ) : 'other';
+		$chapter_id        = isset( $_REQUEST['chapter_id'] ) ? absint( wp_unslash( $_REQUEST['chapter_id'] ) ) : 0;
+		$nonce             = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : '';
+		$block_reason      = isset( $_REQUEST['block_reason'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['block_reason'] ) ) : 'other';
 		$block_reason_text = isset( $_REQUEST['block_reason_text'] ) ? sanitize_textarea_field( wp_unslash( $_REQUEST['block_reason_text'] ) ) : '';
-		$redirect_url = wp_get_referer();
+		$redirect_url      = wp_get_referer();
 
 		if ( ! $redirect_url ) {
 			$redirect_url = home_url( '/' );
@@ -2568,16 +2588,16 @@ class Fictop_Core {
 						$args['status'] = $term->slug;
 						break;
 					default:
-						$param = str_replace( 'fictopolis_', '', $term->taxonomy );
+						$param          = str_replace( 'fictopolis_', '', $term->taxonomy );
 						$args[ $param ] = $term->slug;
 						break;
 				}
 			}
 		}
 
-		if ( ! empty( $_GET ) ) {
-			$raw_params = wp_unslash( $_GET );
-			$sanitized = array();
+		if ( ! empty( $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses the address to open.
+			$raw_params = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses the address to open.
+			$sanitized  = array();
 			foreach ( $raw_params as $key => $value ) {
 				$key = sanitize_key( $key );
 				if ( is_array( $value ) ) {
@@ -2590,21 +2610,24 @@ class Fictop_Core {
 			$args = array_merge( $args, $sanitized );
 		}
 
-		$target = add_query_arg( $args, $stories_url );
+		$target              = add_query_arg( $args, $stories_url );
 		$current_request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$current_url = '' !== $current_request_uri ? home_url( $current_request_uri ) : home_url( '/' );
+		$current_url         = '' !== $current_request_uri ? home_url( $current_request_uri ) : home_url( '/' );
 
-		$current_path = untrailingslashit( (string) wp_parse_url( $current_url, PHP_URL_PATH ) );
-		$target_path = untrailingslashit( (string) wp_parse_url( $target, PHP_URL_PATH ) );
-		$current_query = (string) wp_parse_url( $current_url, PHP_URL_QUERY );
-		$target_query = (string) wp_parse_url( $target, PHP_URL_QUERY );
+		$current_path       = untrailingslashit( (string) wp_parse_url( $current_url, PHP_URL_PATH ) );
+		$target_path        = untrailingslashit( (string) wp_parse_url( $target, PHP_URL_PATH ) );
+		$current_query      = (string) wp_parse_url( $current_url, PHP_URL_QUERY );
+		$target_query       = (string) wp_parse_url( $target, PHP_URL_QUERY );
 		$current_query_args = array();
-		$target_query_args = array();
+		$target_query_args  = array();
 		wp_parse_str( $current_query, $current_query_args );
 		wp_parse_str( $target_query, $target_query_args );
 
+		ksort( $current_query_args );
+		ksort( $target_query_args );
+
 		// Prevent self-redirect loops when archive URL and stories page URL resolve to the same endpoint.
-		if ( $current_path === $target_path && $current_query_args == $target_query_args ) {
+		if ( $current_path === $target_path && $current_query_args === $target_query_args ) {
 			return;
 		}
 
@@ -2620,7 +2643,7 @@ class Fictop_Core {
 		add_filter( 'load_script_translation_file', array( __CLASS__, 'use_similar_translation' ) );
 
 		// Needed up to WordPress 6.7, which does not read the translations that come with a plugin by itself.
-		load_plugin_textdomain( // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
+		load_plugin_textdomain( // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- WordPress needs it up to version 6.7, and the plugin works since 6.1.
 			'fictopolis',
 			false,
 			dirname( plugin_basename( FICTOP_PLUGIN_FILE ) ) . '/languages/'
@@ -2648,8 +2671,8 @@ class Fictop_Core {
 		);
 		$similar       = preg_replace_callback(
 			'/(fictopolis-)(es|fr|pt)_[A-Za-z0-9_]+(?=\.mo$|-[^\/]+\.json$)/',
-			static function( $match ) use ( $main_variants ) {
-				return $match[1] . $main_variants[ $match[2] ];
+			static function ( $parts ) use ( $main_variants ) {
+				return $parts[1] . $main_variants[ $parts[2] ];
 			},
 			$file
 		);

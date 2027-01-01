@@ -77,7 +77,7 @@ class Fictop_Settings_Transfer {
 			$value = call_user_func( $sanitize, $values[ $option ] );
 			if ( null !== $value ) {
 				update_option( $option, $value );
-				$count++;
+				++$count;
 			}
 		}
 
@@ -245,18 +245,16 @@ class Fictop_Settings_Transfer {
 	public static function get_lists( $story_ids = null ) {
 		global $wpdb;
 
-		$prefix = $wpdb->prefix . 'fictop_';
-		// phpcs:disable WordPress.DB.PreparedSQL
-		$fandoms   = $wpdb->get_results( "SELECT id, slug, name, category, is_active FROM {$prefix}fandoms ORDER BY id", ARRAY_A );
-		$languages = $wpdb->get_results( "SELECT id, slug, name, native_name, is_active FROM {$prefix}languages ORDER BY id", ARRAY_A );
+		$fandoms   = $wpdb->get_results( "SELECT id, slug, name, category, is_active FROM {$wpdb->prefix}fictop_fandoms ORDER BY id", ARRAY_A );
+		$languages = $wpdb->get_results( "SELECT id, slug, name, native_name, is_active FROM {$wpdb->prefix}fictop_languages ORDER BY id", ARRAY_A );
 		if ( null !== $story_ids ) {
 			$fandoms   = self::keep_used( $fandoms, 'story_fandoms', 'fandom_id', $story_ids );
 			$languages = self::keep_used( $languages, 'story_languages', 'language_id', $story_ids );
 		}
 
-		$custom = $wpdb->get_results( "SELECT id, slug, name, selection_type, display_format, is_searchable, is_active FROM {$prefix}custom_taxonomies ORDER BY sort_order, id", ARRAY_A );
+		$custom = $wpdb->get_results( "SELECT id, slug, name, selection_type, display_format, is_searchable, is_active FROM {$wpdb->prefix}fictop_custom_taxonomies ORDER BY sort_order, id", ARRAY_A );
 		foreach ( $custom as $index => $taxonomy ) {
-			$custom[ $index ]['terms'] = $wpdb->get_results( $wpdb->prepare( "SELECT slug, name, is_active FROM {$prefix}custom_terms WHERE taxonomy_id = %d ORDER BY sort_order, id", $taxonomy['id'] ), ARRAY_A );
+			$custom[ $index ]['terms'] = $wpdb->get_results( $wpdb->prepare( "SELECT slug, name, is_active FROM {$wpdb->prefix}fictop_custom_terms WHERE taxonomy_id = %d ORDER BY sort_order, id", $taxonomy['id'] ), ARRAY_A );
 			unset( $custom[ $index ]['id'] );
 		}
 
@@ -264,11 +262,10 @@ class Fictop_Settings_Transfer {
 			'genres'    => self::get_terms( 'fictopolis_genre' ),
 			'statuses'  => self::get_terms( 'fictopolis_status' ),
 			'fandoms'   => self::without_ids( $fandoms ),
-			'warnings'  => $wpdb->get_results( "SELECT slug, name, min_age, description, is_sexual, is_pornographic, enabled FROM {$prefix}warnings ORDER BY id", ARRAY_A ),
+			'warnings'  => $wpdb->get_results( "SELECT slug, name, min_age, description, is_sexual, is_pornographic, enabled FROM {$wpdb->prefix}fictop_warnings ORDER BY id", ARRAY_A ),
 			'languages' => self::without_ids( $languages ),
 			'custom'    => $custom,
 		);
-		// phpcs:enable
 	}
 
 	/**
@@ -330,8 +327,7 @@ class Fictop_Settings_Transfer {
 
 		$used = array();
 		foreach ( array_chunk( array_map( 'absint', $story_ids ), 500 ) as $chunk ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL -- The IDs are integers.
-			$used += array_flip( $wpdb->get_col( "SELECT DISTINCT {$column} FROM {$wpdb->prefix}fictop_{$table} WHERE story_id IN (" . implode( ',', $chunk ) . ')' ) );
+			$used += array_flip( $wpdb->get_col( "SELECT DISTINCT {$column} FROM {$wpdb->prefix}fictop_{$table} WHERE story_id IN (" . implode( ',', $chunk ) . ')' ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- The table and the column are fixed names, and the IDs went through absint().
 		}
 
 		return array_filter(
@@ -457,7 +453,7 @@ class Fictop_Settings_Transfer {
 
 			$term_id = self::find_term( $taxonomy, $row );
 			if ( ! $term_id ) {
-				$result = wp_insert_term( wp_slash( $args['name'] ), $taxonomy, wp_slash( $args + array( 'slug' => $row['slug'] ) ) );
+				$result          = wp_insert_term( wp_slash( $args['name'] ), $taxonomy, wp_slash( $args + array( 'slug' => $row['slug'] ) ) );
 				$count['added'] += is_wp_error( $result ) ? 0 : 1;
 				continue;
 			}
@@ -467,7 +463,7 @@ class Fictop_Settings_Transfer {
 				$args['parent'] = $term->parent;
 			}
 			if ( $update && ( wp_specialchars_decode( $term->name, ENT_QUOTES ) !== $args['name'] || $term->description !== $args['description'] || $term->parent !== $args['parent'] ) ) {
-				$result = wp_update_term( $term_id, $taxonomy, wp_slash( $args ) );
+				$result            = wp_update_term( $term_id, $taxonomy, wp_slash( $args ) );
 				$count['updated'] += is_wp_error( $result ) ? 0 : 1;
 			}
 		}
@@ -519,8 +515,7 @@ class Fictop_Settings_Transfer {
 
 		foreach ( array( 'slug', 'name' ) as $field ) {
 			if ( is_array( $row ) && ! empty( $row[ $field ] ) && is_string( $row[ $field ] ) ) {
-				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}fictop_{$table} WHERE {$field} = %s {$where} ORDER BY id LIMIT 1", $row[ $field ] ) );
+				$id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}fictop_{$table} WHERE {$field} = %s {$where} ORDER BY id LIMIT 1", $row[ $field ] ) ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The table, the columns and the condition are fixed in the code that calls it.
 				if ( $id ) {
 					return (int) $id;
 				}
@@ -547,8 +542,7 @@ class Fictop_Settings_Transfer {
 
 		$table    = $wpdb->prefix . 'fictop_' . $table;
 		$existing = array();
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		foreach ( $wpdb->get_results( "SELECT * FROM {$table}", ARRAY_A ) as $row ) {
+		foreach ( $wpdb->get_results( "SELECT * FROM {$table}", ARRAY_A ) as $row ) { // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The table, the columns and the condition are fixed in the code that calls it.
 			$existing[ $row['slug'] ] = $row;
 		}
 
@@ -563,7 +557,7 @@ class Fictop_Settings_Transfer {
 			if ( ! isset( $existing[ $row['slug'] ] ) ) {
 				if ( $wpdb->insert( $table, array( 'slug' => $row['slug'] ) + $values ) ) {
 					$existing[ $row['slug'] ] = array( 'id' => $wpdb->insert_id ) + $values;
-					$count['added']++;
+					++$count['added'];
 				}
 				continue;
 			}
@@ -572,9 +566,9 @@ class Fictop_Settings_Transfer {
 			// The database gives every value as text.
 			if ( $update && array_map( 'strval', $values ) !== array_map( 'strval', array_intersect_key( array_merge( $values, $old ), $values ) ) ) {
 				$wpdb->update( $table, $values, array( 'id' => $old['id'] ) );
-				$count['updated']++;
+				++$count['updated'];
 				if ( $action ) {
-					do_action( $action, (int) $old['id'] );
+					do_action( $action, (int) $old['id'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The plugin gives the name, with the prefix.
 				}
 			}
 		}
@@ -604,7 +598,7 @@ class Fictop_Settings_Transfer {
 
 			$old = Fictop_Warnings::get_by_slug( $row['slug'] );
 			if ( ! $old ) {
-				$id = Fictop_Warnings::create_warning( $data );
+				$id              = Fictop_Warnings::create_warning( $data );
 				$count['added'] += $id ? 1 : 0;
 				// A new one is always enabled.
 				if ( $id && ! $data['enabled'] ) {
@@ -617,7 +611,7 @@ class Fictop_Settings_Transfer {
 			if ( $update && array_map( 'strval', $data ) !== array_map( 'strval', array_merge( $data, array_intersect_key( $old, $data ) ) ) ) {
 				Fictop_Warnings::update_warning( (int) $old['id'], $data );
 				do_action( 'fictop_warning_updated', (int) $old['id'] );
-				$count['updated']++;
+				++$count['updated'];
 				$has_updates = true;
 			}
 		}

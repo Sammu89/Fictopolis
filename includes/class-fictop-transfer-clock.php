@@ -15,15 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Class Fictop_Transfer_Pause
- *
- * Thrown when the time of a request is over. What is done was already saved.
- *
- * @since 1.0.49
- */
-class Fictop_Transfer_Pause extends Exception {}
-
-/**
  * Class Fictop_Transfer_Clock
  *
  * @since 1.0.49
@@ -71,8 +62,7 @@ class Fictop_Transfer_Clock {
 	public static function remove_limit() {
 		// A function that the host turned off does not exist since PHP 8.
 		// Large imports and exports take longer than one normal request. Only those call this.
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors, Squiz.PHP.DiscouragedFunctions.Discouraged -- The result is checked.
-		return function_exists( 'set_time_limit' ) && @set_time_limit( 0 );
+		return function_exists( 'set_time_limit' ) && @set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged -- Only large imports and exports call it. Some hosts do not allow it, and the work goes on without it.
 	}
 
 	/**

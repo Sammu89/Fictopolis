@@ -29,13 +29,11 @@ $fictop_messages = array(
 	),
 );
 
-$error = get_query_var( 'fictop_error' );
-list( $fictop_message_title, $fictop_message_text ) = isset( $fictop_messages[ $error ] ) ? $fictop_messages[ $error ] : array(
+$fictop_error                                       = get_query_var( 'fictop_error' );
+list( $fictop_message_title, $fictop_message_text ) = isset( $fictop_messages[ $fictop_error ] ) ? $fictop_messages[ $fictop_error ] : array(
 	__( 'There is nothing to read here', 'fictopolis' ),
 	__( 'This address does not lead to a story. Try a search instead.', 'fictopolis' ),
 );
 
-// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the methods.
-echo Fictop_System_Pages::get_message_html( 'missing', $fictop_message_title, $fictop_message_text, Fictop_Home::render_search() );
-echo Fictop_Home::render_updated_row();
-// phpcs:enable
+echo Fictop_System_Pages::get_message_html( 'missing', $fictop_message_title, $fictop_message_text, Fictop_Home::render_search() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_message_html() escapes the texts.
+echo Fictop_Home::render_updated_row(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.

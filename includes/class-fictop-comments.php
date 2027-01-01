@@ -42,7 +42,7 @@ class Fictop_Comments {
 	public static function init() {
 		// Enable comments on fanfiction post types
 		add_filter( 'comments_open', array( __CLASS__, 'enable_comments' ), 10, 2 );
-		add_filter( 'option_comment_registration', array( __CLASS__, 'filter_comment_registration_for_fictop' ), 10, 2 );
+		add_filter( 'option_comment_registration', array( __CLASS__, 'filter_comment_registration_for_fictop' ) );
 
 		// Set comment threading depth
 		add_filter( 'thread_comments_depth', array( __CLASS__, 'set_thread_depth' ) );
@@ -135,8 +135,8 @@ class Fictop_Comments {
 	 * @return int
 	 */
 	private static function get_comment_target_post_id() {
-		if ( isset( $_POST['comment_post_ID'] ) ) {
-			return absint( wp_unslash( $_POST['comment_post_ID'] ) );
+		if ( isset( $_POST['comment_post_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only reads which post the comment is for.
+			return absint( wp_unslash( $_POST['comment_post_ID'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only reads which post the comment is for.
 		}
 
 		if ( is_singular( array( 'fictopolis_story', 'fictopolis_chapter' ) ) ) {
@@ -158,10 +158,9 @@ class Fictop_Comments {
 	 *
 	 * @since 1.0.0
 	 * @param mixed  $value  Current option value.
-	 * @param string $option Option name.
 	 * @return mixed
 	 */
-	public static function filter_comment_registration_for_fictop( $value, $option = '' ) {
+	public static function filter_comment_registration_for_fictop( $value ) {
 		if ( is_user_logged_in() ) {
 			return $value;
 		}
@@ -285,7 +284,7 @@ class Fictop_Comments {
 		$comment_user_id = absint( $comment->user_id );
 
 		// Check if user owns the comment or is moderator/admin
-		$is_owner = ( $current_user_id === $comment_user_id );
+		$is_owner     = ( $current_user_id === $comment_user_id );
 		$is_moderator = current_user_can( 'moderate_fictopolis' ) || current_user_can( 'manage_options' );
 
 		if ( ! $is_owner && ! $is_moderator ) {
@@ -293,9 +292,9 @@ class Fictop_Comments {
 		}
 
 		// Check if within grace period (30 minutes)
-		$comment_time = strtotime( $comment->comment_date_gmt );
-		$current_time = current_time( 'timestamp', true );
-		$elapsed_minutes = ( $current_time - $comment_time ) / 60;
+		$comment_time        = strtotime( $comment->comment_date_gmt );
+		$current_time        = time();
+		$elapsed_minutes     = ( $current_time - $comment_time ) / 60;
 		$within_grace_period = ( $elapsed_minutes <= self::GRACE_PERIOD_MINUTES );
 
 		// Moderators can always edit/delete
@@ -356,7 +355,7 @@ class Fictop_Comments {
 		}
 
 		// Get comment ID and new content
-		$comment_id = isset( $_POST['comment_id'] ) ? absint( $_POST['comment_id'] ) : 0;
+		$comment_id  = isset( $_POST['comment_id'] ) ? absint( $_POST['comment_id'] ) : 0;
 		$new_content = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
 
 		if ( empty( $comment_id ) || empty( $new_content ) ) {
@@ -371,8 +370,8 @@ class Fictop_Comments {
 
 		// Verify permissions
 		$current_user_id = get_current_user_id();
-		$is_owner = ( $current_user_id === absint( $comment->user_id ) );
-		$is_moderator = current_user_can( 'moderate_fictopolis' ) || current_user_can( 'manage_options' );
+		$is_owner        = ( absint( $comment->user_id ) === $current_user_id );
+		$is_moderator    = current_user_can( 'moderate_fictopolis' ) || current_user_can( 'manage_options' );
 
 		if ( ! $is_owner && ! $is_moderator ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this comment.', 'fictopolis' ) ) );
@@ -380,8 +379,8 @@ class Fictop_Comments {
 
 		// Check grace period for non-moderators
 		if ( ! $is_moderator ) {
-			$comment_time = strtotime( $comment->comment_date_gmt );
-			$current_time = current_time( 'timestamp', true );
+			$comment_time    = strtotime( $comment->comment_date_gmt );
+			$current_time    = time();
 			$elapsed_minutes = ( $current_time - $comment_time ) / 60;
 
 			if ( $elapsed_minutes > self::GRACE_PERIOD_MINUTES ) {
@@ -444,8 +443,8 @@ class Fictop_Comments {
 
 		// Verify permissions
 		$current_user_id = get_current_user_id();
-		$is_owner = ( $current_user_id === absint( $comment->user_id ) );
-		$is_moderator = current_user_can( 'moderate_fictopolis' ) || current_user_can( 'manage_options' );
+		$is_owner        = ( absint( $comment->user_id ) === $current_user_id );
+		$is_moderator    = current_user_can( 'moderate_fictopolis' ) || current_user_can( 'manage_options' );
 
 		if ( ! $is_owner && ! $is_moderator ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this comment.', 'fictopolis' ) ) );
@@ -453,8 +452,8 @@ class Fictop_Comments {
 
 		// Check grace period for non-moderators
 		if ( ! $is_moderator ) {
-			$comment_time = strtotime( $comment->comment_date_gmt );
-			$current_time = current_time( 'timestamp', true );
+			$comment_time    = strtotime( $comment->comment_date_gmt );
+			$current_time    = time();
 			$elapsed_minutes = ( $current_time - $comment_time ) / 60;
 
 			if ( $elapsed_minutes > self::GRACE_PERIOD_MINUTES ) {
@@ -525,18 +524,18 @@ class Fictop_Comments {
 			return $defaults;
 		}
 
-		$defaults['title_reply']          = __( 'Leave a Comment', 'fictopolis' );
+		$defaults['title_reply'] = __( 'Leave a Comment', 'fictopolis' );
 		/* translators: %s: comment author name */
-		$defaults['title_reply_to']       = __( 'Reply to %s', 'fictopolis' );
-		$defaults['cancel_reply_link']    = __( 'Cancel Reply', 'fictopolis' );
-		$defaults['label_submit']         = __( 'Post Comment', 'fictopolis' );
-		$defaults['comment_field']        = '<p class="comment-form-comment"><label for="comment">' . esc_html__( 'Comment', 'fictopolis' ) . ' <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true"></textarea></p>';
-		$defaults['must_log_in']          = '<p class="must-log-in">' . sprintf(
+		$defaults['title_reply_to']    = __( 'Reply to %s', 'fictopolis' );
+		$defaults['cancel_reply_link'] = __( 'Cancel Reply', 'fictopolis' );
+		$defaults['label_submit']      = __( 'Post Comment', 'fictopolis' );
+		$defaults['comment_field']     = '<p class="comment-form-comment"><label for="comment">' . esc_html__( 'Comment', 'fictopolis' ) . ' <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" aria-required="true"></textarea></p>';
+		$defaults['must_log_in']       = '<p class="must-log-in">' . sprintf(
 			/* translators: %s: Login URL */
 			wp_kses_post( __( 'You must be <a href="%s">logged in</a> to post a comment.', 'fictopolis' ) ),
 			esc_url( wp_login_url( fictop_get_current_url() ) )
 		) . '</p>';
-		$defaults['logged_in_as']         = '<p class="logged-in-as">' . sprintf(
+		$defaults['logged_in_as'] = '<p class="logged-in-as">' . sprintf(
 			/* translators: 1: User profile URL, 2: User name, 3: Logout URL */
 			wp_kses_post( __( 'Logged in as <a href="%1$s">%2$s</a>. <a href="%3$s">Log out?</a>', 'fictopolis' ) ),
 			esc_url( get_edit_user_link() ),
@@ -582,7 +581,7 @@ class Fictop_Comments {
 		}
 
 		$post_id = isset( $commentdata['comment_post_ID'] ) ? absint( $commentdata['comment_post_ID'] ) : 0;
-		$post = $post_id ? get_post( $post_id ) : null;
+		$post    = $post_id ? get_post( $post_id ) : null;
 		if ( ! $post || ! in_array( $post->post_type, array( 'fictopolis_story', 'fictopolis_chapter' ), true ) ) {
 			return $commentdata;
 		}
@@ -685,7 +684,7 @@ class Fictop_Comments {
 			);
 		}
 
-		$verified = fictop_verify_recaptcha( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '' );
+		$verified = fictop_verify_recaptcha( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The comment form of WordPress has no nonce. reCAPTCHA checks who sends it.
 		if ( is_wp_error( $verified ) ) {
 			wp_die(
 				esc_html( $verified->get_error_message() ),
